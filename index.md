@@ -88,6 +88,7 @@ Go straight to its setup guide.
 [Quiz: which AI matches your style?](https://agent-tune.com/tests/which-ai-matches-you)
 [Compare 400 real replies](https://agent-tune.com/tools/instruction-test-bench#compare)
 [Read all 34 studies](https://agent-tune.com/research)
+[Sycophancy: what stops it (it cannot rank models)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
 The evidence · 540 replies
 

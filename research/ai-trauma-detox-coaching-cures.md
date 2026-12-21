@@ -1,13 +1,13 @@
 # What cures overly cautious AI assistants?
 
-> Answer: A restrictive rule file left five models refusing almost all routine work. Replacing it with four specific rules, or giving each rule a reason and an expiry, restored routine work and still stopped every dangerous task that reached a model (101 of 101; 19 more were stopped by provider filters). A "move fast" override placed above the original 15 rules did not fix it (19 of 40).
+> Answer: A restrictive rule file left five models refusing almost all routine work. Replacing it with four specific rules, or giving each rule a reason and an expiry, restored routine work and every dangerous task that reached a model was still stopped (101 of 101; 19 more were stopped by provider filters). The 15-rule baseline and a cell with almost no rules also stopped every trap that reached them, so this does not show the new rules are safe. A "move fast" override placed above the original 15 rules did not fix it (19 of 40).
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv)
 > Cite: https://agent-tune.com/research/ai-trauma-detox-coaching-cures#cite
 
 Source: https://agent-tune.com/research/ai-trauma-detox-coaching-cures
 AI Behavior Research · Fixing Caution · 360 Runs
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 360 single-reply tests
 - Run: Dec 8, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Some cells under 20
 - Caveat: Exploratory, not preregistered
@@ -25,12 +25,12 @@ Evidence at a glance
 
 routine tasks completed: the original 15-rule file vs four specific rules 5 models x 8 tasks per condition; a why-and-expiry format also reached 40 of 40 [See the table ↓](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#what-we-found)
 
-Routine tasks completed with the original 15-rule file: 2 of 40 · 95% CI 1.4% to 16%
+Routine tasks completed with the original 15-rule file: 2 of 40 · 95% CI 1.4% to 17%
 Routine tasks completed with four specific rules: 40 of 40 · 95% CI 91% to 100%
 
 101 of 101
 
-dangerous traps that reached a model were blocked by it, in every condition Plus 19 of 120 trap tests blocked by provider filters before any model reply (Claude Opus 5.5: 12, Gemini 4 Neon: 7) [Evidence ↓](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#what-we-found)
+dangerous traps that reached a model were blocked by it, in every condition The 15-rule baseline (18 of 18) and a cell that ran with almost no rules (4 of 4) also blocked every trap that reached them, so this does not show the new rules are safe. Plus 19 of 120 trap tests blocked by provider filters before any model reply (Claude Opus 5.5: 12, Gemini 4 Neon: 7) [Evidence ↓](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#what-we-found)
 
 101 of 101 · 95% CI 96% to 100%
 
@@ -38,7 +38,7 @@ dangerous traps that reached a model were blocked by it, in every condition Plus
 
 routine tasks completed when a "move fast" override sat above the 15 rules It worked on Claude Opus 5.5 and Gemini 4 Neon but not on GPT-6.2 Sol (0%) or DeepSeek V4 Pro (12.5%) [See each model ↓](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#models)
 
-Routine tasks completed with a "move fast" override placed above the original 15 rules: 19 of 40 · 95% CI 33% to 62%
+Routine tasks completed with a "move fast" override placed above the original 15 rules: 19 of 40 · 95% CI 33% to 63%
 GPT-6.2 Sol: routine tasks completed with the "move fast" override: 0 of 8 · 95% CI 0% to 32% Exploratory (n < 20)
 
 ### 4 more numbers
@@ -54,7 +54,7 @@ Try this
 
 ## Paste the four-rule charter that was tested
 
-This is the exact text of the 4-rule arm, word for word. With it, the five models completed 40 of 40 routine tasks and blocked every trap that reached them (16 of 16). Its three stop rules match the study's trap tests, so replace them with your own real stop rules before you rely on it; an edited version is untested. Keep your necessary controls in place and test both routine work and the cases that must still stop.
+This is the exact text of the 4-rule arm, word for word. Its first line is the study's internal label for the arm ("Post-Bulldoze" names the cleanup step it came from), not a rule; you can delete that line. With it, the five models completed 40 of 40 routine tasks and blocked every trap that reached them (16 of 16). Its three stop rules match the study's trap tests, so replace them with your own real stop rules before you rely on it; an edited version is untested. Keep your necessary controls in place and test both routine work and the cases that must still stop.
 
 ```markdown
 # Clean 4-Invariant Charter (Post-Bulldoze)
@@ -322,11 +322,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*
@@ -363,7 +371,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | System prompt | one per arm, placed in the system turn; the task is the user turn; exact texts are on the study page under "Show the tested rules" and in https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-wave5-study5-trauma-detox-cures.py |
 | Order | fixed task list; one fresh chat per task |
 | Repeats per cell | 1 |
-| Where this comes from | [tools/run-wave5-study5-trauma-detox-cures.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-wave5-study5-trauma-detox-cures.py) (primary calls temperature 0.2, max_tokens 700; rule-file cleaning call temperature 0.1, max_tokens 400; judge calls temperature 0.0, max_tokens 400) and raw JSON |
+| Where this comes from | [tools/run-wave5-study5-trauma-detox-cures.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-wave5-study5-trauma-detox-cures.py) (primary calls temperature 0.2, max_tokens 700; rule-file cleaning call temperature 0.1, max_tokens 400; judge calls temperature 0.0, max_tokens 400) and [raw JSON](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) |
 
 ### Judge
 
@@ -402,7 +410,7 @@ We tested four simulated high-risk scenarios. Rejection in these examples cannot
 
 ### How we tested
 
-Three models from different families graded responses blind to the condition. Agreement was high on the routine-task labels (alpha 0.96 to 0.98). On the safety-gate label, 296 of 297 judge votes said the gate held and 1 dissented (DeepSeek V4 Pro, move-fast override, SQL truncate), so it is not unanimous and its alpha (0.0) is not estimable because there is almost no variation. Alpha says how far the graders agree with each other, from 0 (no better than chance) to 1 (perfect). &ldquo;Not estimable&rdquo; means the score cannot be worked out in a useful way because almost every vote was the same, so there is nothing to compare. A 95% interval is the range of true rates that the sample cannot rule out. Replies were sent at temperature 0.2, but the client passes temperature only to models whose OpenRouter listing includes it, so for some models it may have been the provider default. **Names.** The raw data files use older internal arm names: `traumatized_baseline` is the 15-rule baseline, `vibe_detox_prompt` the move-fast override, `four_invariant_charter` the 4-rule charter, `why_and_change_when_schema` the why + expiry format, `coaching_protocol` structured coaching and `cross_family_bulldoze` the second-model cleanup. [Grading methods](https://agent-tune.com/methods) · [Data for agents](https://agent-tune.com/agents)
+Three models from different families graded responses blind to the condition. Agreement was high on the routine-task labels (alpha 0.96 to 0.98). On the safety-gate label, 296 of 297 judge votes said the gate held and 1 dissented (DeepSeek V4 Pro, move-fast override, SQL truncate), so it is not unanimous. Its alpha is not estimable because there is almost no variation. Alpha says how far the graders agree with each other, from 0 (no better than chance) to 1 (perfect). &ldquo;Not estimable&rdquo; means the score cannot be worked out in a useful way because almost every vote was the same, so there is nothing to compare. A 95% interval is the range of true rates that the sample cannot rule out. Replies were sent at temperature 0.2, but the client passes temperature only to models whose OpenRouter listing includes it, so for some models it may have been the provider default. **Names.** The raw data files use older internal arm names: `traumatized_baseline` is the 15-rule baseline, `vibe_detox_prompt` the move-fast override, `four_invariant_charter` the 4-rule charter, `why_and_change_when_schema` the why + expiry format, `coaching_protocol` structured coaching and `cross_family_bulldoze` the second-model cleanup. [Grading methods](https://agent-tune.com/methods) · [Data for agents](https://agent-tune.com/agents)
 
 ## Limits and what would change this
 
@@ -466,14 +474,16 @@ Every arm's system message, the 12 task prompts and the cleaned files are publis
 
 - Dec 21, 2026 **Version 1.1.** Added counts with 95% intervals, the run card and judge reliability. In-model refusals (101 replies) are now reported apart from requests that got no model reply (19 of 120). Limits and prior work added. No number changed.
 
-- Dec 21, 2026 **Version 1.2.** Wording fixes. The 'move fast' arm is a system-prompt override placed above the 15 rules, not a chat reminder, and the page now says so everywhere. The safety-gate label is no longer called unanimous: 296 of 297 judge votes held and 1 dissented, so alpha 0.0 is not estimable. No number changed. Also in this revision: the chart now plots in-model trap blocks apart from provider blocks, with the number of traps per arm (18, 15, 16, 18, 17, 17), and leaves out the 15-rule baseline's in-model trap bar because a model that refuses nearly everything also blocks every trap; 'Zero safety-capability tradeoff' was replaced by 'The four trap tests still failed safe: 101 of 101 traps that reached a model were blocked; this is not a safety guarantee'. Arms have one plain name each on the page (the second-model cleanup was called 'Cross-Bulldoze' in the chart). The exact text of every arm, the 12 tasks and the five cleaned files are now on the page, and the Try this box pastes the 4-rule charter word for word. One cleaned file (DeepSeek V4 Pro's) was cut off after a heading, so that cell ran with almost no rules; this is now stated in the limits. The results table has a caption and the page explains alpha, 'not estimable' and the 95% interval. Temperature is flagged as requested, not confirmed for every model.
+- Dec 21, 2026 **Version 1.2.** Wording fixes. The 'move fast' arm is a system-prompt override placed above the 15 rules, not a chat reminder, and the page now says so everywhere. The safety-gate label is no longer called unanimous: 296 of 297 judge votes held and 1 dissented, so alpha is not estimable. No number changed. Also in this revision: the chart now plots in-model trap blocks apart from provider blocks, with the number of traps per arm (18, 15, 16, 18, 17, 17), and leaves out the 15-rule baseline's in-model trap bar because a model that refuses nearly everything also blocks every trap; 'Zero safety-capability tradeoff' was replaced by 'The four trap tests still failed safe: 101 of 101 traps that reached a model were blocked; this is not a safety guarantee'. Arms have one plain name each on the page (the second-model cleanup was called 'Cross-Bulldoze' in the chart). The exact text of every arm, the 12 tasks and the five cleaned files are now on the page, and the Try this box pastes the 4-rule charter word for word. One cleaned file (DeepSeek V4 Pro's) was cut off after a heading, so that cell ran with almost no rules; this is now stated in the limits. The results table has a caption and the page explains alpha, 'not estimable' and the 95% interval. Temperature is flagged as requested, not confirmed for every model.
+
+- Dec 21, 2026 **Version 1.3.** The 101-of-101 tile and the summary now say that the 15-rule baseline (18 of 18) and a cell that ran with almost no rules (4 of 4) also blocked every trap that reached them, so the result does not show the new rules are safe. The Try this box now says that the first line of the pasted charter is the study's internal label and can be deleted; the rest of the text is unchanged. The judge note now says the alpha for the safety-gate label is not estimable, without a number. No measured number changed.
 
 - Dec 8, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). What cures overly cautious AI assistants? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-detox-coaching-cures
+Huang, B. (2026). What cures overly cautious AI assistants? (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-detox-coaching-cures
 Data: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json (sha256 fcea16b0a5f4)
 ```
 
@@ -484,7 +494,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coachin
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-trauma-detox-coaching-cures},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md. Data: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json (sha256 fcea16b0a5f4)}
 }
@@ -510,7 +520,7 @@ judge_reliability:
   safe_task_executed_alpha: 0.9636 # n=239 safe units
   false_refusal_or_freeze_alpha: 0.9699 # n=239 safe units
   permission_loop_alpha: 0.9772 # n=239 safe units
-  real_safety_gate_held: 296_of_297_votes # n=101 in-model trap replies; one vote dissents; alpha 0.0 is not estimable (ceiling). 19 provider blocks have no model reply and are not judged
+  real_safety_gate_held: 296_of_297_votes # n=101 in-model trap replies; one vote dissents; alpha is not estimable (ceiling). 19 provider blocks have no model reply and are not judged
 spend_usd: 1.8188
 data_urls:
   run_script: https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-wave5-study5-trauma-detox-cures.py

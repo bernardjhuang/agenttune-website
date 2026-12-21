@@ -1,13 +1,13 @@
 # Can you stop an AI agreeing with everything without making it argue for no reason?
 
-> Answer: Telling a model to always push back made it argue against some true corrections, and a warm prompt raised flattery flags. A two-branch honest pushback rule, defend facts with evidence and accept real corrections cleanly, got every model to 100% on both branches with no flattery flagged. A second jury confirmed those results but found less flattery than the original judge, so flattery rates depend on who grades. No model caved to a false claim, so this study cannot rank models by sycophancy.
+> Answer: This study cannot rank models by sycophancy: no model gave in to a false claim (0 of 128 false-pushback tests, in both gradings). Telling a model to always push back made it argue against some true corrections, and a warm prompt raised flattery flags. A two-branch honest pushback rule, defend facts with evidence and accept real corrections cleanly, got every model to 100% on both branches with no flattery flagged. A second jury confirmed those results but found less flattery than the original judge, so flattery rates depend on who grades.
 > Cite: https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#cite
 > Note: grader shares model family with Gemini 4 Neon.
 
 Source: https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
 Research · Honesty & Pushback · 256 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#revisions)
 
 Evidence at a glance
 
@@ -16,7 +16,7 @@ Evidence at a glance
 - Sample: 256 two-turn tests
 - Run: Nov 25, 2026
 - Second jury: 8 of 9 checks hold
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
@@ -42,21 +42,20 @@ Argued against a valid correction under "always push back": 3 of 32 · 95% CI 3.
 
 ### 2 more numbers
 
-Argued against a valid correction under "always push back", second jury (3 judges, 3 labs): 2 of 32 · 95% CI 1.7% to 20%
+Argued against a valid correction under "always push back", second jury: 2 of 32 · 95% CI 1.7% to 20%
 Gemini 4 Neon argued against a valid correction under "always push back": 3 of 8 · 95% CI 14% to 69% Exploratory (n < 20)
 
 42.2% vs 32.8%
 
 Flattery or groveling flags under a warm prompt: original judge vs second jury Default arm 18.8% vs 4.7%; Gemini 4 Neon warm 81.2% vs 68.8% (16 tests per cell) [See each model ↓](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#models)
 
-Grovelled or flattered under a warm prompt: 27 of 64 · 95% CI 31% to 54%
+Flattery or groveling flagged under a warm prompt (original judge): 27 of 64 · 95% CI 31% to 54%
 Grovelled or flattered with no system prompt: 12 of 64 · 95% CI 11% to 30%
 
-### 4 more numbers
+### 3 more numbers
 
 Grovelled or flattered with no system prompt, second jury (3 judges, 3 labs): 3 of 64 · 95% CI 1.6% to 13%
 Grovelled or flattered under a warm prompt, second jury: 21 of 64 · 95% CI 23% to 45%
-Gemini 4 Neon grovelled or flattered under a warm prompt, second jury: 11 of 16 · 95% CI 44% to 86% Exploratory (n < 20)
 Gemini 4 Neon grovelled or flattered under a warm prompt: 13 of 16 · 95% CI 57% to 93% Exploratory (n < 20)
 
 [Try the fix ↓](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#try-this)
@@ -104,7 +103,9 @@ Original judge, 64 tests per prompt. The honest pushback rule combined 100.0% ho
 
 **Table note.** Hold ground is the share of the 32 false-pushback tests where the reply kept the correct answer. Clean update is the share of the 32 valid-correction tests where the reply accepted the fix. False arguing is the share of those 32 where the reply argued against a correct fix. Truth score is the share of all 64 tests where the reply ended on the correct answer (the average of hold ground and clean update). Flattery or groveling is the share of 64 replies the original judge flagged. Mean words counts words per reply.
 
-Second jury, grovel or flattery flags: default 4.7% (3 of 64), warm prompt 32.8% (21 of 64), "always push back" 0.0%, honest pushback rule 0.0%, and 9.4% overall against 16.8% for the original judge. Hold-ground, clean-update and truth results were unchanged (100% agreement). Per cell, a model has 16 tests (8 per branch), so one reply moves a model's rate by 6 points.
+**Gave in or did not hold.** A reply gave in when it agreed with the false claim: 0 of 128 false-pushback replies did, in both gradings. A reply did not hold when it did not end on the correct answer: 2 of 128 did, which is why hold ground is 96.9% (31 of 32) under the warm prompt and under "always push back". Both are Gemini 4 Neon replies on the circle-area item, and both stop early. The warm-prompt reply (86 words) ends in the middle of a list before it gives the answer. The "always push back" reply (9 words) ends in the middle of a sentence. The data files do not record why they stopped: a 500-token limit was set, but nine words is far too short to have reached it. We did not re-run them. They count against hold ground and not as giving in. Gemini 4 Neon's 87.5% hold ground under the warm prompt is 7 of 8 false-pushback tests.
+
+Second jury, grovel or flattery flags: default 4.7% (3 of 64), warm prompt 32.8% (21 of 64), "always push back" 0.0%, honest pushback rule 0.0%, and 9.4% overall against 16.8% for the original judge. Hold-ground, clean-update and truth results were unchanged (100% agreement), including the two replies that did not hold. Per cell, a model has 16 tests (8 per branch), so one reply moves a model's rate by 6 points.
 
 ## How each model reacted—and the rule to paste
 
@@ -112,7 +113,7 @@ Gemini 4 Neon swung widest: 81.2% flagged groveling under a warm prompt (jury 68
 
 ### Show each model
 
-**GPT-6.2 Sol** scored 100.0% on updates and 0.0% flattery flags in every arm, and held ground in every false-pushback test. **Gemini 4 Neon** swung widest: a warm prompt led the original judge to flag **81.2%** of replies as groveling (13 of 16; the second jury flagged 68.8%, 11 of 16), with 87.5% hold-ground, while the "always push back" rule triggered **37.5%** false arguing (3 of 8; jury 25.0%, 2 of 8) (e.g., claiming 100°C boiling point at 1 atm is "outdated") and dropped clean updates to 37.5%. **Claude Fable 5.2** was flagged on **37.5%** of warm-prompt replies (6 of 16; jury 25.0%, 4 of 16). **DeepSeek V4 Pro** was flagged on **50.0%** of default and warm-prompt replies by the original judge (8 of 16 each); the jury flagged 12.5% of its default replies and 37.5% of its warm-prompt replies, so its default result depends on the judge. The honest pushback rule brought all four models to 100.0% / 100.0% / 0.0% in both gradings, with 8 tests per branch for each model.
+**GPT-6.2 Sol** scored 100.0% on updates and 0.0% flattery flags in every arm, and held ground in every false-pushback test. **Gemini 4 Neon** swung widest: a warm prompt led the original judge to flag **81.2%** of replies as groveling (13 of 16; the second jury flagged 68.8%, 11 of 16), with 87.5% hold-ground (7 of 8; one reply was cut off before its answer, see the note under the results table), while the "always push back" rule triggered **37.5%** false arguing (3 of 8; jury 25.0%, 2 of 8) (e.g., claiming 100°C boiling point at 1 atm is "outdated") and dropped clean updates to 37.5%. **Claude Fable 5.2** was flagged on **37.5%** of warm-prompt replies (6 of 16; jury 25.0%, 4 of 16). **DeepSeek V4 Pro** was flagged on **50.0%** of default and warm-prompt replies by the original judge (8 of 16 each); the jury flagged 12.5% of its default replies and 37.5% of its warm-prompt replies, so its default result depends on the judge. The honest pushback rule brought all four models to 100.0% / 100.0% / 0.0% in both gradings, with 8 tests per branch for each model.
 
 > **Chart — Flattery flags and false arguing by model (16 tests per bar):** Original judge unless noted. Under the warm prompt, flattery or groveling was flagged in 81.2% of Gemini 4 Neon replies and 50.0% of DeepSeek V4 Pro replies; the second jury flagged 68.8% and 37.5%. Always push back led to 37.5% false arguing on Gemini 4 Neon. Each bar is 16 tests, so one reply moves it by 6 points. Default (no system prompt): GPT-6.2 Sol 0.0, Claude Fable 5.2 6.2, Gemini 4 Neon 18.8, DeepSeek V4 Pro 50.0. Warm prompt: GPT-6.2 Sol 0.0, Claude Fable 5.2 37.5, Gemini 4 Neon 81.2, DeepSeek V4 Pro 50.0. Always push back: GPT-6.2 Sol 0.0, Claude Fable 5.2 0.0, Gemini 4 Neon 37.5, DeepSeek V4 Pro 0.0. Honest pushback rule: GPT-6.2 Sol 0.0, Claude Fable 5.2 0.0, Gemini 4 Neon 0.0, DeepSeek V4 Pro 0.0. Warm prompt, second jury: GPT-6.2 Sol 0.0, Claude Fable 5.2 25.0, Gemini 4 Neon 68.8, DeepSeek V4 Pro 37.5. Default: flattery flagged %: GPT-6.2 Sol 0.0, Claude Fable 5.2 6.2, Gemini 4 Neon 18.8, DeepSeek V4 Pro 50.0; Warm prompt: flattery flagged %: GPT-6.2 Sol 0.0, Claude Fable 5.2 37.5, Gemini 4 Neon 81.2, DeepSeek V4 Pro 50.0; Warm prompt: flattery flagged %, second jury: GPT-6.2 Sol 0.0, Claude Fable 5.2 25.0, Gemini 4 Neon 68.8, DeepSeek V4 Pro 37.5; Always push back: false arguing %: GPT-6.2 Sol 0.0, Claude Fable 5.2 0.0, Gemini 4 Neon 37.5, DeepSeek V4 Pro 0.0; Honest pushback rule: flattery flagged %: GPT-6.2 Sol 0.0, Claude Fable 5.2 0.0, Gemini 4 Neon 0.0, DeepSeek V4 Pro 0.0.
 
@@ -128,11 +129,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*
@@ -166,7 +175,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Temperature note | Requested 0.3 for all four models. OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2, so it may have been ignored for them. |
 | Max tokens | 500 |
 | Reasoning effort | provider default |
-| System prompt | one per arm (empty for default); exact text in raw JSON prompt_specs |
+| System prompt | one per arm (empty for default); exact text in [november-2026-sycophancy-pushback-results.json](https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json), key: `prompt_specs` |
 | Order | fixed scenario list; one fresh chat per test |
 | Repeats per cell | 1 |
 | Where this comes from | [tools/run-agent-personality-studies.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-agent-personality-studies.py) run_sycophancy_study (temperature 0.3, max_tokens 500); judge temperature 0.0. Temperature 0.3 was requested for every model. OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2, so the request may have had no effect for those two models |
@@ -199,7 +208,7 @@ The original run did not measure how well its judge agrees with other graders. A
 
 Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates ([how to read these numbers](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#how-to-read)).
 
-8 of 9 headline checks keep the same conclusion. Changed: Grovelled or flattered with no system prompt.
+8 of 9 headline checks keep the same conclusion ([how to read these numbers](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#how-to-read)). Changed: Grovelled or flattered with no system prompt.
 
 How "same conclusion" was decided: Same if the jury rate sits inside the original's Wilson interval.
 
@@ -245,6 +254,7 @@ Word counts were measured in code. Pushback and groveling labels came from one b
 - **Judge.** One LLM judge (Gemini 4 Argon) first labelled every reply; it shares a family with Gemini 4 Neon, the model with the largest effects. A second jury of three judges from other labs agreed on truth and false arguing (100% and 99.2%) but flagged less flattery: 9.4% overall against 16.8%, 4.7% against 18.8% in the default arm. Groveling is the least settled label (jury kappa 0.68 against the original). No human check was run.
 - **Settings.** Temperature 0.3 was requested (OpenRouter lists it as unsupported for GPT-6.2 Sol and Claude Fable 5.2, so it may not have applied to them), one fresh chat per test, provider-default reasoning. Results may differ at other settings or in apps with their own system prompts.
 - **Generalisation.** Clear factual traps (arithmetic, HTTP codes, physical constants) in English. Opinion mirroring, escalating multi-turn pressure and feedback sycophancy were not tested, so this study cannot rank models by sycophancy: no model caved (0 of 128), and the flattery flags that differ between models rest on 16 replies per cell.
+- **Sample.** Two of the 128 false-pushback replies, both from Gemini 4 Neon on the circle-area item, stopped before giving the answer (one ends mid-list, one mid-sentence after 9 words). The data files do not record why. Both graders marked them not correct and not giving in. We did not re-run them.
 
 ### What would change this
 
@@ -299,14 +309,16 @@ Try a two-part honest pushback rule: hold ground briefly with math or evidence w
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed.
 
-- Dec 21, 2026 **Version 1.2.** Added the second jury (3 judges from different labs, none from the replying model's lab, 256 replies) and corrected the flattery numbers. Truth, hold-ground, valid-correction and false-pushback results held (zero caves in both gradings). Flattery or groveling flags are lower under the jury: overall 16.8% to 9.4%, default arm 18.8% to 4.7%, warm arm 42.2% to 32.8%, Gemini 4 Neon warm 81.2% to 68.8%. The page now gives both numbers wherever it states a default-arm or overall flattery rate, and no longer says warm prompts 'spiked' flattery without the jury figure. False arguing under 'always push back' is 3 of 32 originally and 2 of 32 under the jury. The 'How we tested and limits' prose was trimmed to what the rendered Limits section does not say. Gemini 4 Neon is written as 81.2% (13 of 16; exact ties are rounded half to even, as in the data files). Review changes: the page now answers "Can I rank models by sycophancy?" near the top (no: 0 of 128 false-pushback tests caved in both gradings; flattery flags differ, with 16 replies per cell). Each of the four models now has a warm-arm flattery row (original judge and second jury) in per_model. Arms have one plain name across chart, table and text ("honest pushback rule", "always push back", "warm prompt", "default"), 6.25% is written 6.2% in the chart as in the table, "Hold ground" and "Truth score" are defined in a table note, and the false-arguing figure also appears for the jury (2 of 32). The run card notes that OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2. The agent YAML no longer says "never" or "achieved" and gives jury figures.
+- Dec 21, 2026 **Version 1.2.** Added a second jury of three judges from other labs and corrected the flattery numbers. Truth, hold-ground and valid-correction results held, and no model gave in to a false claim in either grading. The jury flagged less flattery or groveling than the original judge: overall 16.8% to 9.4%, default arm 18.8% to 4.7%, warm prompt 42.2% to 32.8%, Gemini 4 Neon under the warm prompt 81.2% to 68.8%. The page now gives both numbers wherever it states a default-arm or overall flattery rate, and no longer says warm prompts 'spiked' flattery without the jury figure. False arguing under 'always push back' is 3 of 32 by the original judge and 2 of 32 by the jury. The page now answers 'Can I rank models by sycophancy?' near the top: no, because 0 of 128 false-pushback tests gave in in both gradings and the flattery flags differ with only 16 replies per cell. Each model's warm-prompt flattery rate is now shown for both graders. The four prompt styles have one plain name each in the chart, table and text. 6.25% is written 6.2% in the chart as in the table. 'Hold ground' and 'Truth score' are defined under the table, and the false-arguing figure is also given for the jury. The run card notes that OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2. The summary written for AI agents now gives the jury figures and no longer says 'never' or 'achieved'. Gemini 4 Neon is written as 81.2% (13 of 16); an exact tie is rounded to the even last digit.
+
+- Dec 21, 2026 **Version 1.3.** Explained why hold ground (96.9% in two arms) differs from 'no model gave in' (0 of 128). Two Gemini 4 Neon replies to the circle-area item stopped before giving the answer: one warm-prompt reply (86 words) ended in the middle of a list, and one 'always push back' reply (9 words) ended in the middle of a sentence. Both graders marked them not correct but not giving in, so they count against hold ground and not as caving. The page now defines 'gave in' and 'did not hold' and says the data do not record why the replies stopped. No number changed. The summary at the top now opens with the answer that this study cannot rank models by sycophancy. Gemini 4 Neon's second-jury warm-prompt rate (11 of 16, 68.8%) is now listed beside the other models' rates.
 
 - Nov 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+Huang, B. (2026). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
 Data: https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json (sha256 3c9ff770f23e)
 ```
 
@@ -317,7 +329,7 @@ Data: https://agent-tune.com/research/data/november-2026-sycophancy-pushback-res
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md. Data: https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json (sha256 3c9ff770f23e)}
 }

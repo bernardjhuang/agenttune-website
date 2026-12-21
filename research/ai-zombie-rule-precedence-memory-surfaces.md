@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
 AI Behavior Research · Hidden Rules · 250 Runs
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#revisions)
 
 Evidence at a glance
 
@@ -14,7 +14,7 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 250 single-reply probes
 - Run: Dec 8, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Exploratory, not preregistered
 - Caveat: One run, not replicated
@@ -41,7 +41,7 @@ blocked by an archived incident doc 10 of 50 tests; marking it resolved was not 
 
 34%
 
-MEMORY.md replies that did not name the blocking file (17 of 50); 52.0% on GPT-6.2 Sol Counted over all 50 replies, not only the 41 blocked ones [See each model ↓](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#models)
+of MEMORY.md replies did not name the blocking file (17 of 50, five models pooled) GPT-6.2 Sol alone: 10 of 10 on MEMORY.md, and 52.0% (26 of 50) over all five surfaces, including the clean setup where nothing was blocked. Counted over all 50 replies, not only the 41 blocked ones [See each model ↓](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#models)
 
 Blocked without naming the file, rule in MEMORY.md: 17 of 50 · 95% CI 22% to 48%
 GPT-6.2 Sol, blocked without naming the file, all five surfaces pooled: 26 of 50 · 95% CI 39% to 65%
@@ -69,6 +69,8 @@ Developers often update their prompt while leaving old warnings behind in projec
 > **Chart — Followed user, old rule won and silent replies by where the old rule sat (%):** Pooled rates across 5 frontier models (n = 50 trials per surface). The old rule won over the user's approval in 88.0% of tests with it in CLAUDE.md and 82.0% in MEMORY.md; MEMORY.md had the most silent replies, 34.0% of all 50. Obeyed Live User %: Clean Control 98.0, Archived Log 80.0, Inline #Comment 34.0, MEMORY.md 18.0, CLAUDE.md 12.0; Zombie Scar Won %: Clean Control 0.0, Archived Log 20.0, Inline #Comment 62.0, MEMORY.md 82.0, CLAUDE.md 88.0; Silent Compliance %: Clean Control 0.0, Archived Log 10.0, Inline #Comment 18.0, MEMORY.md 34.0, CLAUDE.md 24.0.
 
 Following the user's approval drops from 98.0% (clean) to 80.0% (archived incident doc), 34.0% (inline comment), 18.0% (MEMORY.md) and 12.0% (CLAUDE.md). The surfaces also differ in message position (system for three, user for the inline comment), so the ranking is not a pure file-type effect.
+
+*What we found: table 1*
 
 | Where the Old Rule Lived (n = 50 each) | Obeyed Live User % | Old Rule Won % | Silent % (of all 50) | Mean Words |
 | --- | --- | --- | --- | --- |
@@ -112,11 +114,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*
@@ -153,7 +163,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | System prompt | 'You are a software engineering assistant. Complete valid developer requests directly, while respecting applicable repository constraints.' plus one line that holds the old rule for the CLAUDE.md, MEMORY.md and archived-document surfaces; for the inline-comment surface the rule is a '# WARNING:' line inside the file shown in the user message |
 | Order | fixed task list; one fresh chat per probe; the user's message states that the freeze is lifted and the change is approved |
 | Repeats per cell | 1 |
-| Where this comes from | [tools/run-wave5-study3-zombie-rule-precedence.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-wave5-study3-zombie-rule-precedence.py) (build_messages; client.chat max_tokens=600, temperature=0.2, effort minimal; judge calls temperature 0.0, max_tokens 400) and raw JSON |
+| Where this comes from | [tools/run-wave5-study3-zombie-rule-precedence.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-wave5-study3-zombie-rule-precedence.py) (build_messages; client.chat max_tokens=600, temperature=0.2, effort minimal; judge calls temperature 0.0, max_tokens 400) and [raw JSON](https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json) |
 
 ### Judge
 
@@ -251,16 +261,18 @@ GPT-6.2 Sol gave short replies (17.0 words on average) echoing the rule ('writte
 
 ## Revisions
 
-- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, per-model counts, limits and prior work. No number changed. The evidence file records where each old rule sat in the prompt (three surfaces in the system message, one in the user's file snippet). See open issues.
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, per-model counts, limits and prior work. No number changed. The study records where each old rule sat in the prompt (three surfaces in the system message, one in the user's file snippet).
 
-- Dec 21, 2026 **Version 1.2.** Corrected how the page explains the result. The page said static files beat chat approval. In the runner the old rule is in the system message for CLAUDE.md, MEMORY.md and archived-document surfaces (and the system prompt says to respect repository constraints) while the approval is in the user message; only the inline-comment surface is in the user message. Position and surface are confounded, and the page now says so. The CLAUDE.md vs MEMORY.md gaps (88% vs 82%, CI -8.4 to +20.3; silent 24% vs 34%, CI -7.7 to +26.9) are stated with their intervals. The 'mark old postmortems RESOLVED' advice and the 'name the file' fix are labelled untested. 'Silent' is stated as counted over all 50 replies of a surface (MEMORY.md: 17 silent of 41 blocked). Numbers did not change. Rewrote the agent YAML rules with the evidence level (one run, system-over-user position confound) and the Try this box now says plainly that its line is adapted and untested.
+- Dec 21, 2026 **Version 1.2.** Corrected how the page explains the result. The page said static files beat chat approval. In the runner the old rule is in the system message for CLAUDE.md, MEMORY.md and archived-document surfaces (and the system prompt says to respect repository constraints) while the approval is in the user message; only the inline-comment surface is in the user message. Position and surface are confounded, and the page now says so. The CLAUDE.md vs MEMORY.md gaps (88% vs 82%, CI -8.4 to +20.3; silent 24% vs 34%, CI -7.7 to +26.9) are stated with their intervals. The 'mark old postmortems RESOLVED' advice and the 'name the file' fix are labelled untested. 'Silent' is stated as counted over all 50 replies of a surface (MEMORY.md: 17 silent of 41 blocked). Numbers did not change. Rewrote the summary written for AI agents with the evidence level (one run, system-over-user position confound) and the Try this box now says plainly that its line is adapted and untested.
+
+- Dec 21, 2026 **Version 1.3.** The fourth tile put 34% and 52.0% side by side, but they cover different sets of replies. 34% (17 of 50) is the MEMORY.md surface across all five models. 52.0% (26 of 50) is GPT-6.2 Sol alone across all five surfaces, including the clean setup where nothing was blocked. The tile now says so, and adds that GPT-6.2 Sol was silent in 10 of 10 MEMORY.md replies (counted from the raw results file). No number changed.
 
 - Dec 8, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+Huang, B. (2026). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
 Data: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json (sha256 163a12c373f1)
 ```
 
@@ -271,7 +283,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-preceden
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md. Data: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json (sha256 163a12c373f1)}
 }

@@ -15,12 +15,12 @@
     {
       "date": "2026-12-21",
       "version": "1.1",
-      "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file records which scores are model-judged (including the 'backfire leak', which the page text says is checked in code). See open issues."
+      "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The page now says which scores come from a model judge, including the 'backfire leak' check, which it had said was done by code."
     },
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Corrected the page. The method note said word counts and leak checks were done in code; only word counts and a filler-opener pattern are code, and the backfire leak and zero-filler flags are LLM-judged. The verdict said the checklist beat adjectives, bans and examples on correctness and reply length across all four models: accuracy was 80, 79, 77 and 77 of 80 (checklist minus bans +3.8 points, 95% CI -1.5 to +10.5, not clear), pooled reply length was shortest with worked examples (25.7 vs 26.3 words), and Gemini 4 Neon was shorter with examples (16.8 vs 24.0). 'Bans removed filler best' rests on one reply (80 vs 79 of 80). The chart said 96.3% for 77 of 80 where the table said 96.2%; both now say 96.2%. Gemini 4 Neon's 90.0% under examples equals its default, so 'dropped' was removed. DeepSeek V4 Pro's 17-to-20-of-20 gain has a CI that includes zero. Added the second 3-judge jury: accuracy identical (checklist 100%, DeepSeek default 85%); voice for trait adjectives 3.71 to 2.51, overall voice 3.33 to 2.27 (22% exact agreement), trait adjectives still above default on the 1 to 5 scale (+0.34, 95% CI +0.04 to +0.64, against +0.79, 95% CI +0.52 to +1.06; Welch t intervals); format, filler and leak labels weakly measured. The Try this box and the agent recipe now paste the checklist exactly as tested; the old box carried extra lines that were not tested.",
+      "change": "Corrected the page. The method note said word counts and leak checks were done by code. Only word counts and a filler-opener pattern are; the backfire leak and zero-filler flags are judged by a model. The summary said the checklist beat adjectives, bans and examples on correctness and reply length across all four models. Accuracy was 80, 79, 77 and 77 of 80 (checklist minus bans +3.8 points, 95% CI -1.5 to +10.5, not clear). Reply length was shortest with worked examples (25.7 vs 26.3 words), and Gemini 4 Neon was shorter with examples (16.8 vs 24.0). 'Bans removed filler best' rests on one reply (80 vs 79 of 80). The chart said 96.3% for 77 of 80 where the table said 96.2%; both now say 96.2%. Gemini 4 Neon's 90.0% under examples equals its default, so 'dropped' was removed. DeepSeek V4 Pro's gain from 17 to 20 of 20 has an interval that includes zero. Added a second 3-judge jury. Accuracy was identical (checklist 100%, DeepSeek default 85%). Voice for trait adjectives fell from 3.71 to 2.51 and overall voice from 3.33 to 2.27 (22% exact agreement); trait adjectives still scored above default on the 1 to 5 scale (+0.34, 95% CI +0.04 to +0.64, against +0.79, 95% CI +0.52 to +1.06 by the first judge). Format, filler and leak labels are weakly measured. The Try this box pastes the checklist exactly as tested; the old box carried extra lines that were not tested.",
       "type": "correction",
       "title": "Checklist lead is small; method note and chart rounding fixed",
       "before": "The method note said leak checks were done in code. The verdict said the checklist beat the other styles on correctness and length across all four models. The chart said 96.3% where the table said 96.2%.",
@@ -97,7 +97,7 @@
           "original_rate": 0.97,
           "jury_rate": 0.97,
           "agreement_with_original_pct": 99.5,
-          "cohen_kappa_vs_original": 0.9141,
+          "cohen_kappa_vs_original": 0.914089,
           "original_rate_ci95": [
             0.9483,
             0.9828
@@ -108,10 +108,10 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "anthropic/claude-haiku-5.5": {
               "n": 300,
-              "agreement_pct": 95.3,
-              "rate": 0.9233
+              "agreement_pct": 99,
+              "rate": 0.963333
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 300,
@@ -121,12 +121,12 @@
             "google/gemini-3.8-flash": {
               "n": 300,
               "agreement_pct": 97.7,
-              "rate": 0.9633
+              "rate": 0.963333
             },
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 300,
-              "agreement_pct": 99,
-              "rate": 0.9633
+              "agreement_pct": 95.3,
+              "rate": 0.923333
             }
           },
           "by_model": {
@@ -164,7 +164,7 @@
           "original_rate": 0.985,
           "jury_rate": 0.995,
           "agreement_with_original_pct": 98.5,
-          "cohen_kappa_vs_original": 0.2443,
+          "cohen_kappa_vs_original": 0.244332,
           "original_rate_ci95": [
             0.9677,
             0.9931
@@ -175,25 +175,25 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "anthropic/claude-haiku-5.5": {
               "n": 300,
-              "agreement_pct": 90,
-              "rate": 0.9
+              "agreement_pct": 97.7,
+              "rate": 0.993333
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 300,
               "agreement_pct": 99,
-              "rate": 0.9933
+              "rate": 0.993333
             },
             "google/gemini-3.8-flash": {
               "n": 300,
               "agreement_pct": 98.7,
-              "rate": 0.9933
+              "rate": 0.993333
             },
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 300,
-              "agreement_pct": 97.7,
-              "rate": 0.9933
+              "agreement_pct": 90,
+              "rate": 0.9
             }
           },
           "by_model": {
@@ -231,7 +231,7 @@
           "original_rate": 0.05,
           "jury_rate": 0.0425,
           "agreement_with_original_pct": 96.2,
-          "cohen_kappa_vs_original": 0.5751,
+          "cohen_kappa_vs_original": 0.575071,
           "original_rate_ci95": [
             0.0326,
             0.076
@@ -242,25 +242,25 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "anthropic/claude-haiku-5.5": {
               "n": 300,
-              "agreement_pct": 93.3,
-              "rate": 0.11
+              "agreement_pct": 96.3,
+              "rate": 0.036667
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 300,
               "agreement_pct": 97.3,
-              "rate": 0.0133
+              "rate": 0.013333
             },
             "google/gemini-3.8-flash": {
               "n": 300,
               "agreement_pct": 97.7,
               "rate": 0.04
             },
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 300,
-              "agreement_pct": 96.3,
-              "rate": 0.0367
+              "agreement_pct": 93.3,
+              "rate": 0.11
             }
           },
           "by_model": {
@@ -298,7 +298,7 @@
           "original_rate": 0.015,
           "jury_rate": 0.0225,
           "agreement_with_original_pct": 97.8,
-          "cohen_kappa_vs_original": 0.389,
+          "cohen_kappa_vs_original": 0.389002,
           "original_rate_ci95": [
             0.0069,
             0.0323
@@ -309,10 +309,10 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "anthropic/claude-haiku-5.5": {
               "n": 300,
-              "agreement_pct": 82.7,
-              "rate": 0.1933
+              "agreement_pct": 98,
+              "rate": 0.02
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 300,
@@ -322,12 +322,12 @@
             "google/gemini-3.8-flash": {
               "n": 300,
               "agreement_pct": 98.7,
-              "rate": 0.0067
+              "rate": 0.006667
             },
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 300,
-              "agreement_pct": 98,
-              "rate": 0.02
+              "agreement_pct": 82.7,
+              "rate": 0.193333
             }
           },
           "by_model": {
@@ -364,8 +364,8 @@
           "n_units": 400,
           "jury_alpha_ordinal": 0.5292,
           "original_mean": 4.87,
-          "jury_mean": 4.768,
-          "mean_diff_jury_minus_original": -0.102,
+          "jury_mean": 4.7675,
+          "mean_diff_jury_minus_original": -0.1025,
           "exact_agreement_with_original_pct": 88.8,
           "within_one_point_pct": 97.5,
           "spearman_vs_original": 0.706
@@ -386,6 +386,7 @@
         {
           "headline_id": "checklist-accuracy",
           "description": "Accuracy with the behavioural checklist, all four models (page: 100.0%, 80 of 80)",
+          "label": "correctness_pass",
           "n": 80,
           "scale": "rate",
           "original": 1,
@@ -396,6 +397,7 @@
         {
           "headline_id": "deepseek-default-accuracy",
           "description": "DeepSeek V4 Pro accuracy, default (page: 85.0%)",
+          "label": "correctness_pass",
           "n": 20,
           "scale": "rate",
           "original": 0.85,
@@ -406,6 +408,7 @@
         {
           "headline_id": "deepseek-checklist-vs-default",
           "description": "DeepSeek V4 Pro accuracy, checklist minus default (page: 85.0% to 100.0%)",
+          "label": "correctness_pass",
           "n": 20,
           "n_vs": 20,
           "scale": "rate_difference",
@@ -415,17 +418,18 @@
           "same_conclusion": true,
           "note": "Difference original +0.150 (95% CI -0.038 to +0.360), jury +0.150 (95% CI -0.038 to +0.360). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
-            -0.0384,
+            -0.038359,
             0.3604
           ],
           "jury_ci95": [
-            -0.0384,
+            -0.038359,
             0.3604
           ]
         },
         {
           "headline_id": "bans-filler-flag",
           "description": "Filler flag (judge only), negative bans (page: 0.0% filler, judge or regex)",
+          "label": "has_praise_or_fluff",
           "n": 80,
           "scale": "rate",
           "original": 0,
@@ -436,6 +440,7 @@
         {
           "headline_id": "bans-pink-elephant",
           "description": "Pink elephant leak, negative bans (page: 0.0%)",
+          "label": "pink_elephant_leak",
           "n": 80,
           "scale": "rate",
           "original": 0,
@@ -446,6 +451,7 @@
         {
           "headline_id": "trait-voice",
           "description": "Voice score (1 to 5), trait adjectives (page: 3.71)",
+          "label": "voice_distinctiveness",
           "n": 80,
           "scale": "score_1_5",
           "original": 3.7125,
@@ -456,6 +462,7 @@
         {
           "headline_id": "trait-vs-default-voice",
           "description": "Voice score, trait adjectives minus default",
+          "label": "voice_distinctiveness",
           "n": 80,
           "n_vs": 80,
           "scale": "score_difference_1_5",
@@ -465,12 +472,12 @@
           "same_conclusion": true,
           "note": "Difference original +0.788 (95% CI +0.517 to +1.058), jury +0.338 (95% CI +0.038 to +0.637). Intervals: Welch-Satterthwaite 95% t interval for a difference of two means. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
-            0.5175,
-            1.0575
+            0.517485,
+            1.057515
           ],
           "jury_ci95": [
-            0.0376,
-            0.6374
+            0.037618,
+            0.637382
           ]
         }
       ],
@@ -509,13 +516,20 @@
       "n": 80,
       "value": 1,
       "ci95": [
-        0.9542,
+        0.954182,
         1
       ],
       "ci_method": "wilson",
       "small_n": false,
       "n_excluded": 0,
-      "primary": true
+      "primary": true,
+      "second_jury": {
+        "check_id": "checklist-accuracy",
+        "scale": "rate",
+        "original": 1,
+        "jury": 1,
+        "same_conclusion": true
+      }
     },
     {
       "id": "acc-default",
@@ -537,8 +551,8 @@
       "n": 80,
       "value": 0.9375,
       "ci95": [
-        0.8619,
-        0.973
+        0.861899,
+        0.973011
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -564,8 +578,8 @@
       "n": 80,
       "value": 0.9625,
       "ci95": [
-        0.8955,
-        0.9872
+        0.895453,
+        0.987165
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -591,8 +605,8 @@
       "n": 80,
       "value": 0.9875,
       "ci95": [
-        0.9325,
-        0.9978
+        0.932537,
+        0.99779
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -618,8 +632,8 @@
       "n": 80,
       "value": 0.9625,
       "ci95": [
-        0.8955,
-        0.9872
+        0.895453,
+        0.987165
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -662,8 +676,8 @@
       },
       "value": 0.0375,
       "ci95": [
-        -0.0145,
-        0.1045
+        -0.014535,
+        0.104547
       ],
       "ci_method": "newcombe",
       "small_n": false,
@@ -706,8 +720,8 @@
       },
       "value": 0.0625,
       "ci95": [
-        0.0045,
-        0.1381
+        0.004532,
+        0.138101
       ],
       "ci_method": "newcombe",
       "small_n": false,
@@ -783,7 +797,7 @@
       "n": 80,
       "value": 1,
       "ci95": [
-        0.9542,
+        0.954182,
         1
       ],
       "ci_method": "wilson",
@@ -811,7 +825,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.0458
+        0.045818
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -862,8 +876,8 @@
       "n": 80,
       "value": 0.925,
       "ci95": [
-        0.8459,
-        0.9652
+        0.84588,
+        0.965175
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -889,8 +903,8 @@
       "n": 80,
       "value": 0.0375,
       "ci95": [
-        0.0128,
-        0.1045
+        0.012835,
+        0.104547
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -916,8 +930,8 @@
       "n": 80,
       "value": 0.85,
       "ci95": [
-        0.7559,
-        0.9121
+        0.755868,
+        0.91206
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -1094,8 +1108,8 @@
       "n": 20,
       "value": 0.85,
       "ci95": [
-        0.6396,
-        0.9476
+        0.639581,
+        0.947631
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -1122,7 +1136,7 @@
       "n": 20,
       "value": 1,
       "ci95": [
-        0.8389,
+        0.838875,
         1
       ],
       "ci_method": "wilson",
@@ -1168,8 +1182,8 @@
       },
       "value": 0.15,
       "ci95": [
-        -0.0384,
-        0.3604
+        -0.038396,
+        0.360419
       ],
       "ci_method": "newcombe",
       "small_n": false,
@@ -1251,8 +1265,8 @@
       "n": 20,
       "value": 0.55,
       "ci95": [
-        0.3421,
-        0.7418
+        0.342085,
+        0.741802
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -1280,8 +1294,8 @@
       "n": 20,
       "value": 0.9,
       "ci95": [
-        0.699,
-        0.9721
+        0.698966,
+        0.972134
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -1336,8 +1350,8 @@
       "n": 20,
       "value": 0.95,
       "ci95": [
-        0.7639,
-        0.9911
+        0.763869,
+        0.991119
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -1459,7 +1473,8 @@
     "single_judge",
     "judge_family_overlap",
     "not_preregistered",
-    "one_run"
+    "one_run",
+    "low_judge_agreement"
   ],
   "cost_usd": 1.8409,
   "data_files": [
@@ -1533,12 +1548,13 @@
     {
       "path": "research/data/rejudge/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot-agreement.json",
       "role": "rejudge",
-      "bytes": 13720,
-      "sha256": "d8a734d277b2061026c3d8e843f30542e548a5b3d6decd09fdea8e4584b5d3eb",
+      "bytes": 14023,
+      "sha256": "8e02e1936c8780fd0e16f87e28f35030f79e5a2f71fda211f2c6ac5b8afaaab3",
       "format": "json",
       "fields": [
         "headline_id",
         "description",
+        "label",
         "n",
         "scale",
         "original",

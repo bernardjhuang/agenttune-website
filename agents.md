@@ -14,7 +14,7 @@ MCP needs no key: `https://agent-tune.com/mcp`. Without MCP, fetch the URL in th
 | If you need | MCP call | Without MCP |
 | --- | --- | --- |
 | The finding on a topic, with numbers and how sure | `get_study {query}` (n, 95% interval, models, settings, judge and limits come with it) | [/research/findings.md](https://agent-tune.com/research/findings.md) (one row per study) |
-| All studies in one table | `list_studies {kind, judge_type, topic, since}` | [/research/data/studies.json](https://agent-tune.com/research/data/studies.json) |
+| All studies in one table | `list_studies {kind, judge_tier, judge_type, topic, since, run_since}` | [/research/data/studies.json](https://agent-tune.com/research/data/studies.json) |
 | What changed since a date | `get_changes {since, type}` | [/research/changelog.md](https://agent-tune.com/research/changelog.md) |
 | A study to cite, with its data | `get_study {id, section:"cite"}` (APA and BibTeX), `section:"data"` (sha256) | Study page `#cite`, [data manifest](https://agent-tune.com/research/data/MANIFEST.json) and [briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) |
 | Tune ChatGPT, Claude, Gemini or Muse | `build_preferences` (all fields optional), then `convert_instructions` | [ChatGPT](https://agent-tune.com/guides/chatgpt-personality-settings.md) · [Claude](https://agent-tune.com/guides/claude-personality.md) · [Gemini](https://agent-tune.com/guides/gemini-personality.md) · [Muse](https://agent-tune.com/guides/muse-personality.md) |

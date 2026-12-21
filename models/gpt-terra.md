@@ -253,10 +253,10 @@ Between GPT-5.6 Terra (2026-07) and GPT-6.1 Terra (2026-10), OpenAI's mid-tier m
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| GPT-5.6 Terra | 30 | 49.6 (49.1 to 49.8) | 49.8 (49.6 to 50.0) | 10.6 (10.0 to 11.4) |
-| GPT-6.1 Terra | 50 | 46.9 (46.9 to 47.0) | 41.2 (41.1 to 41.5) | 11.8 (11.5 to 12.1) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| GPT-5.6 Terra | 30 | 49.6 (49.1 to 49.8) | 49.8 (49.6 to 50.0) | 10.6 (10.0 to 11.4) | 5.0% |
+| GPT-6.1 Terra | 50 | 46.9 (46.9 to 47.0) | 41.2 (41.1 to 41.5) | 11.8 (11.5 to 12.1) | 18.3% |
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 

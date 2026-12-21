@@ -257,13 +257,13 @@ Across MiniMax's active lineup, M2.5 (2026-02, 29 valid of 30 after mandatory in
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| MiniMax M2.5 | 29 | 41.5 (40.1 to 42.7) | 40.0 (38.8 to 41.3) | 26.2 (24.7 to 27.6) |
-| MiniMax M3 | 30 | 40.7 (40.4 to 41.0) | 39.9 (39.8 to 40.0) | 30.0 (30.0 to 30.0) |
-| MiniMax M3.1 Flash | 50 | 39.3 (37.8 to 40.7) | 39.5 (38.9 to 40.0) | 21.7 (21.0 to 22.5) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| MiniMax M2.5 | 29 | 41.5 (40.1 to 42.7) | 40.0 (38.8 to 41.3) | 26.2 (24.7 to 27.6) | 30.5% |
+| MiniMax M3 | 30 | 40.7 (40.4 to 41.0) | 39.9 (39.8 to 40.0) | 30.0 (30.0 to 30.0) | 39.7% |
+| MiniMax M3.1 Flash | 50 | 39.3 (37.8 to 40.7) | 39.5 (38.9 to 40.0) | 21.7 (21.0 to 22.5) | 21.9% |
 
-An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions. An interval of zero width means every run gave the same answer on that trait. It is not evidence that the model is stable across versions.
 
 **Limited data notice:** MiniMax M2.7 (2 of 30 runs valid) did not reach the 20-run minimum and was excluded from headline scores, charts, and rankings.
 

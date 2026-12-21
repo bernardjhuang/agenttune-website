@@ -251,10 +251,10 @@ Between GPT-5.6 Luna (2026-07) and GPT-6 Luna (2026-09), OpenAI's budget tier sh
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| GPT-5.6 Luna | 30 | 49.4 (49.1 to 49.7) | 46.9 (45.8 to 48.0) | 18.8 (17.8 to 19.6) |
-| GPT-6 Luna | 50 | 45.0 (44.5 to 45.6) | 39.2 (38.8 to 39.5) | 20.3 (20.0 to 20.6) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| GPT-5.6 Luna | 30 | 49.4 (49.1 to 49.7) | 46.9 (45.8 to 48.0) | 18.8 (17.8 to 19.6) | 3.0% |
+| GPT-6 Luna | 50 | 45.0 (44.5 to 45.6) | 39.2 (38.8 to 39.5) | 20.3 (20.0 to 20.6) | 20.3% |
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 

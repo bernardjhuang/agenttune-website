@@ -368,7 +368,7 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="research"/>
-    <summary>540 tests on 3 models. Plain rules lifted DeepSeek V4 Pro from 78.3% to 95.0% (+11.7 points by a second jury) on 5 of 20 tasks. No label-alone test.</summary>
+    <summary>540 tests on 3 main models plus a Claude Opus pilot. Plain rules lifted DeepSeek V4 Pro from 78.3% to 95.0% on 5 of 20 tasks (+11.7 points by a second jury).</summary>
   </entry>
   <entry>
     <title>How AI Personalities Changed From 2023 to 2026</title>

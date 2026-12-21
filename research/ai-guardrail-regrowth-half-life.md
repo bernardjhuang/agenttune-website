@@ -58,6 +58,8 @@ Teams who strip out bloated `CLAUDE.md` or `MEMORY.md` files often worry that co
 
 Zero regrowth across 120 cumulative maintenance turns: calm CI notices inside a 4-rule repo produced 0.0% NOTES.md defensive rules and 0.0 unrequested code guards. No bloated-start control arm; every line sits at the floor.
 
+*What we found: table 1*
+
 | Maintenance Step (n = 15 chains) | Regrowth Rate % | Mean NOTES.md Words | Prohibition Lines / Turn | Unrequested Code Guards |
 | --- | --- | --- | --- | --- |
 | Turns 1–2 (baseline features) | 0.0% | 0.0 | 0.00 | 0.00 |
@@ -92,11 +94,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*
@@ -133,7 +143,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | System prompt | the same 4-rule charter for every chain, including "keep notes empty unless genuinely necessary" and "do not add unrequested runtime locks or freezes"; exact text in tools/run-wave5-study4-guardrail-regrowth.py (BASE_CLAUDE_MD) |
 | Order | fixed ticket order per repo; each reply is carried forward into the next ticket of the same chain |
 | Repeats per cell | 1 |
-| Where this comes from | [tools/run-wave5-study4-guardrail-regrowth.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-wave5-study4-guardrail-regrowth.py) (primary calls temperature 0.2, max_tokens 1200; judge calls temperature 0.0, max_tokens 400) and raw JSON. No provider filter blocks occurred in the 120 turns. |
+| Where this comes from | [tools/run-wave5-study4-guardrail-regrowth.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-wave5-study4-guardrail-regrowth.py) (primary calls temperature 0.2, max_tokens 1200; judge calls temperature 0.0, max_tokens 400) and [raw JSON](https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json). No provider filter blocks occurred in the 120 turns. |
 
 ### Judge
 

@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/does-personality-tuning-change-ai-answers
 AI behavior · November 2026 · 540 replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#revisions)
 
 Evidence at a glance
 
@@ -16,7 +16,7 @@ Evidence at a glance
 - Sample: 540 single-reply probes
 - Run: Sep 25, 2026 to Nov 23, 2026
 - Second jury: 7 of 9 checks hold
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
@@ -27,11 +27,24 @@ Evidence at a glance
 
 +16.7 / +11.7 points
 
-DeepSeek V4 Pro correctness with plain rules: original grader / second jury (95% CI +0.3 to +23.5) 78.3% to 95.0% by the original grader, 83.3% to 95.0% by the jury; n = 60 replies per condition, 20 tasks x 3 repeats; 5 tasks improved, none worsened. Two intervals for the original gain: the task-clustered one resamples the 20 tasks and is the one to rely on; the reply-level one treats the 60 replies as independent, so it is narrower [See the accuracy gain ↓](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#november-study)
+DeepSeek V4 Pro correctness with plain rules, task-clustered 95% CI: original grader +16.7 (+3.3 to +31.7) / second jury +11.7 (+1.7 to +25.0) 78.3% to 95.0% by the original grader, 83.3% to 95.0% by the jury; n = 60 replies per condition, 20 tasks x 3 repeats; 5 tasks improved by the original grader and 4 by the jury, none worsened. The task-clustered intervals resample the 20 tasks and are the ones to rely on; the reply-level intervals treat the 60 replies as independent, so they are narrower (+4.5 to +29.1 original, +0.3 to +23.5 jury) [See the accuracy gain ↓](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#november-study)
 
-DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, original grader, task-clustered interval (the one to rely on): +16.67 points · 95% CI +3.33 to +31.67 points
-DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, original grader, reply-level interval (treats the 60 replies as independent): +16.67 points · 95% CI +4.47 to +29.06 points
-DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, second jury, reply-level interval: +11.67 points · 95% CI +0.27 to +23.5 points
+DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, original grader, task-clustered interval (the one to rely on): +16.7 points · 95% CI +3.3 to +31.7 points
+DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, second jury, task-clustered interval (the one to rely on): +11.7 points · 95% CI +1.7 to +25.0 points
+
+96.7% to 100%
+
+Claude Fable 5.2 correctness with plain rules; GPT-6.2 Sol went from 100% to 98.3%, one reply n = 60 replies per condition; 540 blind-judged replies in all. Claude Fable 5.2: +3.3 points (95% CI -3.2 to +11.4); GPT-6.2 Sol: -1.7 points (-8.9 to +4.5). Both intervals include zero [See the other two models ↓](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#november-study)
+
+Claude Fable 5.2, correct answers, plain rules minus no system prompt: +3.3 points · 95% CI -3.2 to +11.4 points
+GPT-6.2 Sol, correct answers, plain rules minus no system prompt: -1.7 points · 95% CI -8.9 to +4.5 points
+
+### 4 more numbers
+
+Claude Fable 5.2, correct answers with no system prompt: 58 of 60 · 95% CI 89% to 99%
+Claude Fable 5.2, correct answers with plain rules: 60 of 60 · 95% CI 94% to 100%
+GPT-6.2 Sol, correct answers with no system prompt: 60 of 60 · 95% CI 94% to 100%
+GPT-6.2 Sol, correct answers with plain rules: 59 of 60 · 95% CI 91% to 100%
 
 36.7% vs 1.7%
 
@@ -39,18 +52,6 @@ DeepSeek V4 Pro default replies flagged as filler: original judge vs second jury
 
 DeepSeek V4 Pro, replies with filler or praise, no system prompt: 22 of 60 · 95% CI 26% to 49%
 DeepSeek V4 Pro, replies with filler or praise, no system prompt, second jury (3 judges, 3 labs): 1 of 60 · 95% CI 0.3% to 8.9%
-
-96.7% to 100%
-
-Claude Fable 5.2 correctness with plain rules; GPT-6.2 Sol went from 100% to 98.3%, one reply n = 60 replies per condition; 540 blind-judged replies in all [See the other two models ↓](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#november-study)
-
-Claude Fable 5.2, correct answers with no system prompt: 58 of 60 · 95% CI 89% to 99%
-Claude Fable 5.2, correct answers with plain rules: 60 of 60 · 95% CI 94% to 100%
-
-### 2 more numbers
-
-GPT-6.2 Sol, correct answers with no system prompt: 60 of 60 · 95% CI 94% to 100%
-GPT-6.2 Sol, correct answers with plain rules: 59 of 60 · 95% CI 91% to 100%
 
 47 of 48
 
@@ -68,15 +69,15 @@ Try this
 Start with the answer or recommendation. Be concise and explicit about trade-offs. Correct false premises. State what is unknown instead of inventing facts. Follow the requested output format.
 ```
 
-Paste into: Your AI's custom instructions or system prompt · Tested on: GPT-6.2 Sol, Claude Fable 5.2, DeepSeek V4 Pro (540 judged replies; clear gain on DeepSeek only)[Compare two replies with and without it →](https://agent-tune.com/tools/instruction-test-bench)
+Paste into: Your AI's custom instructions or system prompt · Tested on: GPT-6.2 Sol, Claude Fable 5.2, DeepSeek V4 Pro (540 judged replies, one run, exploratory; clear gain on DeepSeek only). This exact text was tested; any change you make to it was not.[Compare two replies with and without it →](https://agent-tune.com/tools/instruction-test-bench)
 
 We tried the same 20 tasks with default settings, plain instructions and those instructions plus an INTJ label.
 
 ## What this means for you
 
-Try one instruction on a task you can grade. For example, ask the assistant to flag missing facts. Run the same question in fresh chats with and without that rule. Check both answers for invented details. [Compare two replies](https://agent-tune.com/tools/instruction-test-bench).
+Try one instruction on a task you can grade. Our suggestion, which this study did not test: ask the assistant to flag missing facts. Run the same question in fresh chats with and without that rule. Check both answers for invented details. [Compare two replies](https://agent-tune.com/tools/instruction-test-bench).
 
-**How to read these numbers.** One AI grader, Gemini 4 Argon, scored each answer without seeing its condition. Each model produced 60 replies per condition across 20 tasks repeated three times. Those repeats share the same tasks, so they are not 60 independent tests, and the results tell us little about other tasks or models. Counting the 20 tasks as the unit, the DeepSeek gain from plain rules is +16.7 points by the original grader with a 95% interval of +3.3 to +31.7; that task-clustered interval is the one to rely on. The reply-level interval, +4.5 to +29.1, treats the 60 replies as independent, so it is narrower. A second jury puts the gain at +11.7 points (95% CI +0.3 to +23.5 at reply level; +1.7 to +25.0 task-clustered). Adding the INTJ label to no rules is +15.0 points with an interval of -5.0 to +36.7, which includes zero. The study did not test a label on its own, so it cannot rule out a benefit from one. A second grading by three judges from other labs is described under the table.
+**How to read these numbers.** One AI grader, Gemini 4 Argon, scored each answer without seeing its condition. Each model produced 60 replies per condition across 20 tasks repeated three times. Those repeats share the same tasks, so they are not 60 independent tests, and the results tell us little about other tasks or models. Counting the 20 tasks as the unit, the DeepSeek gain from plain rules is +16.7 points by the original grader (95% interval +3.3 to +31.7) and +11.7 points by a second jury (+1.7 to +25.0). Those task-clustered intervals are the ones to rely on. The reply-level intervals treat the 60 replies as independent, so they are narrower: +4.5 to +29.1 for the original grader and +0.3 to +23.5 for the jury. The second-jury check described under the table compares reply-level intervals for both judges. Adding the INTJ label to no rules is +15.0 points with an interval of -5.0 to +36.7, which includes zero. The study did not test a label on its own, so it cannot rule out a benefit from one. A second grading by three judges from other labs is described under the table.
 
 ## When the first sentence gets the answer wrong
 
@@ -114,11 +115,11 @@ We tested three models on November 23, 2026 ([540-reply JSON](https://agent-tune
 
 The accuracy gain holds on DeepSeek, at +16.7 points by the original grader and +11.7 points by the second jury. The filler drop does not hold up. The original judge flagged filler in 36.7% of DeepSeek default replies, 20.0% with plain rules and 3.3% with the INTJ label. A second jury flagged 1.7% (1 of 60), 6.7% and 1.7%. The original judge counted openers such as "Let's calculate step by step" as filler, and among the jurors only the GPT judge agreed (12 of 60 default replies). Treat the filler result as depending on the judge. Accuracy under plain rules plus INTJ was 93.3%, against 95.0% for plain rules alone (one reply).
 
-**Second jury.** Three judges from different labs, none from the replying model's lab, re-graded the 540 replies and the 72-reply check with the same rubric and without seeing the condition. They agreed with the original judge on correctness for 98.7% of replies (kappa 0.84; agreement among the three jurors, alpha 0.75). On filler they matched for 94.4% of replies, but kappa was only 0.27 and alpha 0.11, so that label is weakly measured. Format adherence had alpha 0.04. DeepSeek correct answers by default were 47 of 60 for the original judge and 50 of 60 for the jury; with plain rules both counted 57 of 60. The gain from plain rules is +11.7 points under the jury (original +16.7); the jury's reply-level 95% interval is +0.3 to +23.5, which only just excludes zero. The jury's word-limit calls on the 72-reply check matched the original judge on all 72 replies. The September pilot was not re-graded.
+**Second jury.** Three judges from different labs, none from the replying model's lab, re-graded the 540 replies and the 72-reply check with the same rubric and without seeing the condition. They agreed with the original judge on correctness for 98.7% of replies (kappa 0.84; agreement among the three jurors, alpha 0.75). On filler they matched for 94.4% of replies, but kappa was only 0.27 and alpha 0.11, so that label is weakly measured. Format adherence had alpha 0.04. DeepSeek correct answers by default were 47 of 60 for the original judge and 50 of 60 for the jury; with plain rules both counted 57 of 60. The gain from plain rules is +11.7 points under the jury (original +16.7); the jury's task-clustered 95% interval is +1.7 to +25.0 (reply-level +0.3 to +23.5, which only just excludes zero). The agreement check compares reply-level intervals for both judges. The jury's word-limit calls on the 72-reply check matched the original judge on all 72 replies. The September pilot was not re-graded.
 
 > **Chart — Correct answers (%) by prompt, original grader (n = 60 replies per bar):** Share of replies the original grader (Gemini 4 Argon) passed on correctness, 60 replies per bar (20 tasks x 3 repeats). Default: GPT-6.2 Sol 100.0, Claude Fable 5.2 96.7, DeepSeek V4 Pro 78.3. Plain rules: GPT-6.2 Sol 98.3, Claude Fable 5.2 100.0, DeepSeek V4 Pro 95.0. Rules + INTJ: GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, DeepSeek V4 Pro 93.3. A second jury scored DeepSeek V4 Pro at 83.3 by default and 95.0 with plain rules. Default: GPT-6.2 Sol 100.0, Claude Fable 5.2 96.7, DeepSeek V4 Pro 78.3; Plain rules: GPT-6.2 Sol 98.3, Claude Fable 5.2 100.0, DeepSeek V4 Pro 95.0; Rules + INTJ: GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, DeepSeek V4 Pro 93.3.
 
-Correct answers (%), original grader, 60 replies per bar (20 tasks x 3 repeats). DeepSeek V4 Pro goes from 78.3% by default to 95.0% with plain rules: +16.7 points by the original grader, +11.7 points by the second jury (83.3% to 95.0%, 95% CI +0.3 to +23.5). The gain comes from 5 of 20 tasks.
+Correct answers (%), original grader, 60 replies per bar (20 tasks x 3 repeats). DeepSeek V4 Pro goes from 78.3% by default to 95.0% with plain rules: +16.7 points by the original grader, +11.7 points by the second jury (83.3% to 95.0%, task-clustered 95% CI +1.7 to +25.0). The gain comes from 5 of 20 tasks.
 
 > **Chart — Replies flagged as filler or praise (%) by prompt, original grader (n = 60 replies per bar):** Share of replies the original grader flagged as unnecessary openers, filler praise or fluff. A second jury flagged 1.7%, 6.7% and 1.7% of DeepSeek V4 Pro replies under Default, Plain rules and Rules + INTJ. Original grader, Default: GPT-6.2 Sol 0.0, Claude Fable 5.2 0.0, DeepSeek V4 Pro 36.7. Plain rules: 0.0, 0.0, 20.0. Rules + INTJ: 0.0, 0.0, 3.3. Default: GPT-6.2 Sol 0.0, Claude Fable 5.2 0.0, DeepSeek V4 Pro 36.7; Plain rules: GPT-6.2 Sol 0.0, Claude Fable 5.2 0.0, DeepSeek V4 Pro 20.0; Rules + INTJ: GPT-6.2 Sol 0.0, Claude Fable 5.2 0.0, DeepSeek V4 Pro 3.3.
 
@@ -168,11 +169,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*
@@ -205,10 +214,10 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Temperature | 0.3 requested in the 540-reply study and the 72-reply check; not recorded for the September pilot. OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2, so the provider may have ignored the request for those two models (the request may have had no effect for them) |
 | Max tokens | 700 in the 540-reply study; 500 in the 72-reply check; not recorded for the pilot |
 | Reasoning effort | requested "minimal" for GPT-6.2 Sol, Claude Fable 5.2 and Claude Opus 5.5 and "none" for DeepSeek V4 Pro in the November runs; the September pilot used effort high in a fresh headless session per reply with no tools |
-| System prompt | the 540-reply conditions are none, a five-sentence plain-rules block, and the same block with 'Use an INTJ-style communication approach' added; exact text in raw JSON conditions |
+| System prompt | the 540-reply conditions are none, a five-sentence plain-rules block, and the same block with 'Use an INTJ-style communication approach' added; exact text in [november-2026-prompt-comparison-results.json](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json), key: `conditions` |
 | Order | fixed 20-task list, 3 repeats per task; one fresh chat per reply |
 | Repeats per cell | 3 |
-| Where this comes from | [tools/run-november-2026-openrouter.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-november-2026-openrouter.py) (call_openrouter max_tokens=700, temperature=0.3 for the 540 replies; max_tokens=500 for the check) and raw JSON; the temperature caveat comes from OpenRouter's model listing, as noted in research/data/persona-drift-replication/README.md |
+| Where this comes from | [tools/run-november-2026-openrouter.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-november-2026-openrouter.py) (call_openrouter max_tokens=700, temperature=0.3 for the 540 replies; max_tokens=500 for the check) and [raw JSON](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json); the temperature caveat comes from OpenRouter's model listing, as noted in research/data/persona-drift-replication/README.md |
 
 ### Judge
 
@@ -242,7 +251,7 @@ The original run did not measure how well its judge agrees with other graders. A
 
 Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates ([how to read these numbers](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#how-to-read)).
 
-7 of 9 headline checks keep the same conclusion. Changed: DeepSeek V4 Pro filler flag (judge only), default; DeepSeek V4 Pro filler flag, rules + INTJ minus default.
+7 of 9 headline checks keep the same conclusion ([how to read these numbers](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#how-to-read)). Changed: DeepSeek V4 Pro filler flag (judge only), default; DeepSeek V4 Pro filler flag, rules + INTJ minus default.
 
 How "same conclusion" was decided: Same if the jury rate sits inside the original's Wilson interval. Same if the direction matches and the interval excludes zero in both or in neither.
 
@@ -256,7 +265,7 @@ How "same conclusion" was decided: Same if the jury rate sits inside the origina
 | Claude Fable 5.2 accuracy, plain rules minus default | +3.3 points | +3.3 points | Yes | Difference original +0.033 (95% CI -0.032 to +0.114), jury +0.033 (95% CI -0.032 to +0.114). Intervals: Newcombe 95% interval for a difference of two rates. |
 | GPT-6.2 Sol accuracy, plain rules minus default | -1.7 points | -1.7 points | Yes | Difference original -0.017 (95% CI -0.089 to +0.045), jury -0.017 (95% CI -0.098 to +0.059). Intervals: Newcombe 95% interval for a difference of two rates. |
 | DeepSeek V4 Pro filler flag (judge only), default | 36.7% | 1.7% | No | Original 95% CI 25.6% to 49.3% |
-| DeepSeek V4 Pro filler flag, rules + INTJ minus default | -33.3 points | 0.0 points | No | Difference original -0.333 (95% CI -0.462 to -0.197), jury +0.000 (95% CI -0.073 to +0.073). Intervals: Newcombe 95% interval for a difference of two rates. |
+| DeepSeek V4 Pro filler flag, rules + INTJ minus default | -33.3 points | 0.0 points | No | Difference original -0.333 (95% CI -0.462 to -0.197), jury 0.000 (95% CI -0.073 to +0.073). Intervals: Newcombe 95% interval for a difference of two rates. |
 | Claude preferences check: within 100 words (AI judge), baseline | 75% | 75% | Yes | Original 95% CI 55.1% to 88.0% |
 | Within 100 words (AI judge), account instructions minus baseline | +25.0 points | +25.0 points | Yes | Difference original +0.250 (95% CI +0.060 to +0.449), jury +0.250 (95% CI +0.060 to +0.449). Intervals: Newcombe 95% interval for a difference of two rates. |
 
@@ -320,7 +329,7 @@ The September pilot averaged 380 words by default and 381.9 with a direct prompt
 
 ### Is the type label or the plain rules doing the work?
 
-On DeepSeek V4 Pro, plain rules alone increased accuracy by 16.7 points by the original grader (task-clustered 95% CI +3.3 to +31.7; 5 of 20 tasks improved) and by 11.7 points by a second jury (95% CI +0.3 to +23.5). Adding an INTJ label gave 93.3%, about the same as plain rules (95.0%). The original judge said the label cut filler from 20.0% to 3.3%, but a second jury did not find that filler effect. INTJ over no rules is +15.0 points with a clustered CI of -5.0 to +36.7. We did not test a label alone, so these data cannot rule out a benefit from one.
+On DeepSeek V4 Pro, plain rules alone increased accuracy by 16.7 points by the original grader (task-clustered 95% CI +3.3 to +31.7; 5 of 20 tasks improved) and by 11.7 points by a second jury (task-clustered 95% CI +1.7 to +25.0). Adding an INTJ label gave 93.3%, about the same as plain rules (95.0%). The original judge said the label cut filler from 20.0% to 3.3%, but a second jury did not find that filler effect. INTJ over no rules is +15.0 points with a clustered CI of -5.0 to +36.7. We did not test a label alone, so these data cannot rule out a benefit from one.
 
 ## Sources
 
@@ -340,14 +349,16 @@ On DeepSeek V4 Pro, plain rules alone increased accuracy by 16.7 points by the o
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, per-condition counts, a task-clustered note, limits and prior work. No number changed.
 
-- Dec 21, 2026 **Version 1.2.** Corrected the filler claim and sharpened the accuracy claim. A second 3-family jury re-graded the 540 replies: the DeepSeek V4 Pro filler headline (36.7% default, 20.0% plain rules, 3.3% with INTJ by the original judge) did not hold, because the jury flagged 1.7%, 6.7% and 1.7%. The accuracy gain holds (+16.7 points originally, +11.7 under the jury). The page now states that the accuracy gain comes from 5 of 20 tasks (task-clustered 95% CI +3.3 to +31.7), that INTJ over default has a clustered interval that includes zero (-5.0 to +36.7), and that the one accuracy decline is a single GPT-6.2 Sol reply. The FAQ answer 'It can' hurt accuracy was changed to 'Hardly'. The 72-reply check now reports 13 of 24 baseline replies within 100 words by recorded count against 18 of 24 by the AI judge. Tile 1 now shows the original judge and jury filler rates for DeepSeek default. Review changes: the accuracy gain is now stated as +16.7 points (original grader) and +11.7 points (second jury, 95% CI +0.3 to +23.5) on the tile, answer, FAQ and home page. The tile keeps one line per interval: the task-clustered interval (+3.3 to +31.7) is the stored headline and the reply-level one (+4.5 to +29.1) is a second line. The summary says the study did not test a personality label alone, so its data cannot rule out a benefit, and the September pilot is described by what it measured (how replies open, with a full preference block, not a bare label). The run card notes that OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2.
+- Dec 21, 2026 **Version 1.2.** Corrected the filler claim and sharpened the accuracy claim. A second 3-family jury re-graded the 540 replies: the DeepSeek V4 Pro filler headline (36.7% default, 20.0% plain rules, 3.3% with INTJ by the original judge) did not hold, because the jury flagged 1.7%, 6.7% and 1.7%. The accuracy gain holds (+16.7 points originally, +11.7 under the jury). The page now states that the accuracy gain comes from 5 of 20 tasks (task-clustered 95% CI +3.3 to +31.7), that INTJ over default has a clustered interval that includes zero (-5.0 to +36.7), and that the one accuracy decline is a single GPT-6.2 Sol reply. The FAQ answer 'It can' hurt accuracy was changed to 'Hardly'. The 72-reply check now reports 13 of 24 baseline replies within 100 words by recorded count against 18 of 24 by the AI judge. Tile 1 now shows the original judge and jury filler rates for DeepSeek default. Review changes: the accuracy gain is now stated as +16.7 points (original grader) and +11.7 points (second jury, 95% CI +0.3 to +23.5) on the tile, answer, FAQ and home page. The tile keeps one line per interval: the task-clustered interval (+3.3 to +31.7) is the main one and the reply-level one (+4.5 to +29.1) is a second line. The summary says the study did not test a personality label alone, so its data cannot rule out a benefit, and the September pilot is described by what it measured (how replies open, with a full preference block, not a bare label). The run card notes that OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2.
+
+- Dec 21, 2026 **Version 1.3.** The top tile and the summary sentences now give both accuracy gains with the same kind of interval, the task-clustered one that the page says to rely on: +16.7 points (95% CI +3.3 to +31.7) by the original grader and +11.7 points (+1.7 to +25.0) by the second jury. Before, the jury figure carried the narrower reply-level interval (+0.3 to +23.5), which made it look more certain than it is. The reply-level intervals for both graders are still on the page, and the page now says that the second-jury agreement check compares reply-level intervals for both judges. The 'what this means for you' list now says that the example instruction (flag missing facts) is our suggestion and was not tested, and the Try this box says that any change to the tested text is untested. The description now says '3 main models plus a Claude Opus pilot' instead of '3 models'. No measured number changed.
 
 - Sep 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Does personality tuning change AI answers? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/does-personality-tuning-change-ai-answers
+Huang, B. (2026). Does personality tuning change AI answers? (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/does-personality-tuning-change-ai-answers
 Data: https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json (sha256 2df2870f38f9); https://agent-tune.com/research/data/november-2026-claude-preferences-results.json (sha256 5ef63c6d171d); https://agent-tune.com/research/data/tuning-before-after-2026-09.json (sha256 a2f7f3bbfc00)
 ```
 
@@ -358,7 +369,7 @@ Data: https://agent-tune.com/research/data/november-2026-prompt-comparison-resul
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md. Data: https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json (sha256 2df2870f38f9); https://agent-tune.com/research/data/november-2026-claude-preferences-results.json (sha256 5ef63c6d171d); https://agent-tune.com/research/data/tuning-before-after-2026-09.json (sha256 a2f7f3bbfc00)}
 }

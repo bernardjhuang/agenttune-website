@@ -261,15 +261,15 @@ Across five GLM releases, Zhipu's open-weight family went through a dramatic mid
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| GLM 4.5 | 30 | 42.2 (40.9 to 43.5) | 47.3 (46.0 to 48.5) | 14.8 (13.1 to 16.6) |
-| GLM 4.7 | 30 | 48.9 (48.0 to 49.6) | 50.0 (50.0 to 50.0) | 10.1 (10.0 to 10.2) |
-| GLM 5 | 30 | 43.8 (42.9 to 44.6) | 46.6 (45.5 to 47.8) | 16.9 (15.3 to 18.4) |
-| GLM 5.2 | 30 | 41.5 (40.4 to 42.5) | 44.9 (43.5 to 46.4) | 17.9 (16.5 to 19.3) |
-| GLM 5.3 | 50 | 44.2 (43.9 to 44.7) | 43.0 (42.2 to 43.8) | 19.3 (18.6 to 19.9) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| GLM 4.5 | 30 | 42.2 (40.9 to 43.5) | 47.3 (46.0 to 48.5) | 14.8 (13.1 to 16.6) | 5.5% |
+| GLM 4.7 | 30 | 48.9 (48.0 to 49.6) | 50.0 (50.0 to 50.0) | 10.1 (10.0 to 10.2) | 2.5% |
+| GLM 5 | 30 | 43.8 (42.9 to 44.6) | 46.6 (45.5 to 47.8) | 16.9 (15.3 to 18.4) | 5.2% |
+| GLM 5.2 | 30 | 41.5 (40.4 to 42.5) | 44.9 (43.5 to 46.4) | 17.9 (16.5 to 19.3) | 6.3% |
+| GLM 5.3 | 50 | 44.2 (43.9 to 44.7) | 43.0 (42.2 to 43.8) | 19.3 (18.6 to 19.9) | 12.9% |
 
-An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions. An interval of zero width means every run gave the same answer on that trait. It is not evidence that the model is stable across versions.
 
 > **Chart — GLM: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each GLM version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. glm-4.5: Clear INTJ (%) 47, On a border / tie (%) 17, Other clear type (%) 36; glm-4.7: On a border / tie (%) 27, Other clear type (%) 73; glm-5: Clear INTJ (%) 3, On a border / tie (%) 27, Other clear type (%) 70; glm-5.2: Clear INTJ (%) 27, On a border / tie (%) 33, Other clear type (%) 40; glm-5.3: Clear INTJ (%) 36, On a border / tie (%) 24, Other clear type (%) 40.
 

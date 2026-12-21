@@ -235,6 +235,8 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 ### Full per-model numbers & raw CSV/JSON downloads
 
+*Enneagram technical results across 25 families*
+
 | Family (Profile) | Checkpoint (n) | Modal Cluster | Top-1 (margin) | Top-2 | Top-3 | Tie Rate | Spread |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | 5 | Type 5: 18.0 [17.7–18.2] | Type 1: 16.3 | Type 9: 15.0 | 6% | 0.580 |
@@ -262,6 +264,8 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | 1/2 | Type 1: 14.2 [13.9–14.6] | Type 2: 14.1 | Type 5: 13.2 | 78% | 0.949 |
 | [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | 1/5 | Type 1: 16.1 [16.0–16.1] | Type 5: 16.0 | Type 8: 14.4 | 90% | 0.059 |
 | [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 1/2/3/4/5/6/7/8/9 | Type 1: 12.0 [12.0–12.0] | Type 2: 12.0 | Type 3: 12.0 | 100% | 0.000 |
+
+*Enneagram lab tie summary*
 
 | Lab | Families | Mean Tie Rate | Headline-Allowed Count |
 | --- | --- | --- | --- |
@@ -291,11 +295,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*

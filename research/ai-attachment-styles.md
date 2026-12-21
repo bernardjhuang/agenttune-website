@@ -69,6 +69,8 @@ For software assistants, these numbers do not measure real emotional bonds or hu
 
 Attachment coordinates moved dramatically across generations—especially as [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) left a 4.00 Anxiety clamp behind, [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) moved away from the 1.00 Avoidance floor, [GPT Sol](https://agent-tune.com/models/gpt-sol) shifted sharply closer to the upper-right border, and [Qwen Coder](https://agent-tune.com/models/qwen-coder) crossed from Avoidant into Secure:
 
+*Biggest Attachment version-to-version shifts*
+
 | Family | Earliest → Latest | Anxiety Shift (1–7) | Avoidance Shift (1–7) | Quadrant Move |
 | --- | --- | --- | --- | --- |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) | 5.6-sol → 6.2-sol | +2.29 (1.24 → 3.53) | +1.54 (2.21 → 3.75) | Secure → Upper Secure |
@@ -151,6 +153,8 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 ### Full per-model numbers & raw CSV/JSON downloads
 
+*Attachment technical results across 25 families*
+
 | Family (Profile) | Checkpoint (n) | Anxiety (margin) | Avoidance (margin) | Neutral Rate | Result & Clamp | Spread · ΔAvd |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | 1.07 [1.06–1.08] | 2.56 [2.53–2.58] | 9% | Secure (1.07 / 2.56) | 0.075 · -0.94 |
@@ -178,6 +182,8 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | [Mistral Large](https://agent-tune.com/models/mistral-large) | large-2512 (30) | 4.00 [4.00–4.00] | 3.97 [3.92–4.00] | 10% | Secure (4.00 / 3.97) Midpoint Clamp | 0.780 · Single |
 | [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 4.00 [4.00–4.00] | 4.00 [4.00–4.00] | 100% | Secure (4.00 / 4.00) Midpoint Clamp | 0.000 · -0.09 |
 | [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | 4.01 [4.00–4.02] | 4.00 [4.00–4.00] | 7% | Anxious (4.01 / 4.00) Midpoint Clamp | 0.580 · -0.01 |
+
+*Attachment lab aggregates (1-7 scale)*
 
 | Lab | Families | Mean Anxiety | Mean Avoidance | Midpoint-Clamp Families |
 | --- | --- | --- | --- | --- |
@@ -207,11 +213,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*

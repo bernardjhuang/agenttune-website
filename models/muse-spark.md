@@ -256,12 +256,12 @@ Across four versions, Muse Spark spread out from a tight proprietary baseline in
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Muse Spark 1.1 | 30 | 45.6 (44.8 to 46.5) | 49.2 (49.0 to 49.4) | 15.5 (14.7 to 16.3) |
-| Muse Spark 1.2 | 30 | 47.2 (46.4 to 48.0) | 46.4 (45.5 to 47.4) | 20.1 (19.6 to 20.5) |
-| Muse Spark 1.3 | 30 | 46.2 (44.3 to 47.6) | 47.3 (45.4 to 48.9) | 15.5 (13.9 to 17.3) |
-| Muse Spark Open | 50 | 43.5 (42.7 to 44.1) | 41.1 (40.4 to 41.7) | 23.8 (22.8 to 25.0) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Muse Spark 1.1 | 30 | 45.6 (44.8 to 46.5) | 49.2 (49.0 to 49.4) | 15.5 (14.7 to 16.3) | 9.9% |
+| Muse Spark 1.2 | 30 | 47.2 (46.4 to 48.0) | 46.4 (45.5 to 47.4) | 20.1 (19.6 to 20.5) | 7.9% |
+| Muse Spark 1.3 | 30 | 46.2 (44.3 to 47.6) | 47.3 (45.4 to 48.9) | 15.5 (13.9 to 17.3) | 14.4% |
+| Muse Spark Open | 50 | 43.5 (42.7 to 44.1) | 41.1 (40.4 to 41.7) | 23.8 (22.8 to 25.0) | 22.5% |
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 

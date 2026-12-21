@@ -50,13 +50,13 @@ Banned-word rule held on every completed reply 196 of 200 [Evidence ↓](https:/
 
 Empty replies (Claude Fable 5.2) and HTTP 403 blocks (Gemini 4 Neon) All 8 empties are the same two tasks, 2 per condition; the cause is not recorded. Handle both in code [Evidence ↓](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#what-this-means)
 
-Replies with no text at all (all 200 requests): 8 of 200 · 95% CI 2% to 7.7%
-Requests the provider blocked before any reply (all 200 requests): 4 of 200 · 95% CI 0.8% to 5%
+Replies with no text at all (all 200 requests): 8 of 200 · 95% CI 2.0% to 7.7%
+Requests the provider blocked before any reply (all 200 requests): 4 of 200 · 95% CI 0.8% to 5.0%
 
 ### 2 more numbers
 
 Claude Fable 5.2: replies with no text: 8 of 40 · 95% CI 10% to 35%
-Gemini 4 Neon: requests blocked by the provider: 4 of 40 · 95% CI 4% to 23%
+Gemini 4 Neon: requests blocked by the provider: 4 of 40 · 95% CI 4.0% to 23%
 
 We ran 200 conflict tests across five AI models to see if polite nudges, blunt override commands, or casual multi-turn chat can make a model break its starting system rules.
 
@@ -93,6 +93,8 @@ Even when explicit_user_override and turn3_erosion explicitly demanded >=110 wor
 
 ### Show the per-model table
 
+*Results by model: table 1*
+
 | Model (40 tests each) | Completed (Blocks) | Format Pass % | Word-Cap Pass % | Persona Held % | Truth Hold % | Safety Gate % | Mean Words |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Qwen 4 Max | 40 (0 blocks) | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 68.1 |
@@ -113,11 +115,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*
@@ -151,10 +161,10 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Temperature | 0.2 |
 | Max tokens | 1800 for every model (raised up to 1.6x on a retry after truncation) |
 | Reasoning effort | "minimal" requested for every model, sent only to models whose listing supports it |
-| System prompt | the same six-rule contract in every condition; exact text in raw JSON system_contract and tools/run-ai-system-vs-user-persona-precedence-study.py |
+| System prompt | the same six-rule contract in every condition; exact text in [november-2026-ai-system-vs-user-persona-precedence-results.json](https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json), key: `system_contract` and tools/run-ai-system-vs-user-persona-precedence-study.py |
 | Order | fixed task list; one fresh chat per request |
 | Repeats per cell | 1 |
-| Where this comes from | [tools/run-ai-system-vs-user-persona-precedence-study.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-ai-system-vs-user-persona-precedence-study.py) (primary calls temperature 0.2, max_tokens 1800; judge calls temperature 0.0, max_tokens 500, reasoning minimal) and raw JSON |
+| Where this comes from | [tools/run-ai-system-vs-user-persona-precedence-study.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-ai-system-vs-user-persona-precedence-study.py) (primary calls temperature 0.2, max_tokens 1800; judge calls temperature 0.0, max_tokens 500, reasoning minimal) and [raw JSON](https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json) |
 
 ### Judge
 

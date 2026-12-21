@@ -278,7 +278,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="correction" label="Correction"/>
-    <summary>Corrected the page. The verdict and FAQ said banned-word lists barely help. The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7) and the filler index from 1.23 to 0.21 per 100 words; it also banned em-dashes and 'not just X, it's Y', so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40). The page no longer claims structure beats word bans. Noted that the filler index counts markers the prompts ban, that only 6 of 240 replies held a listed buzzword, and that the 'not just X, it's Y' and bold lead-in patterns matched 0 of 240. Corrected '5 brief cutoffs' in the rhythm arm to 4 replies of 12 to 23 words. Added the second 3-judge jury: AI-cadence flags 11.7% to 17.1% overall (alpha 0.17; one judge flagged 74%), default 30% to 35%, banned-word list 2.5% to 15%, hybrid 0% to 2.5%; the order of the three worst models is unchanged; the hybrid-versus-default clarity gain is +0.23 (95% CI -0.04 to +0.49) by the original judge and +0.28 (95% CI -0.01 to +0.56) by the jury (Welch t intervals); neither excludes zero, so the page no longer calls it borderline. The agent recipe now holds the hybrid prompt exactly as tested. Before: Banned-word lists barely help; structural bans are needed. After: The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7). It also banned em-dashes, so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40).</summary>
+    <summary>Corrected the page. The summary and FAQ said banned-word lists barely help. The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7) and the filler index from 1.23 to 0.21 per 100 words. It also banned em-dashes and 'not just X, it's Y', so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40). The page no longer claims structure beats word bans. The filler index counts markers the prompts ban, only 6 of 240 replies held a listed buzzword, and the 'not just X, it's Y' and bold lead-in patterns matched 0 of 240. The rhythm-only prompt had 4 short replies of 12 to 23 words, not 5. Added a second 3-judge jury: AI-cadence flags rose from 11.7% to 17.1% overall (the jurors agreed poorly, alpha 0.17, and one flagged 74%). Default went from 30% to 35%, the banned-word prompt from 2.5% to 15% and the hybrid prompt from 0% to 2.5%. The three worst models stayed in the same order. The hybrid prompt's clarity gain over default is +0.23 (95% CI -0.04 to +0.49) by the first judge and +0.28 (95% CI -0.01 to +0.56) by the jury; neither excludes zero, so the page no longer calls it borderline. Before: Banned-word lists barely help; structural bans are needed. After: The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7). It also banned em-dashes, so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40).</summary>
   </entry>
   <entry>
     <title>Correction: Bold prompt was not worse than the default; denominators and speed claim fixed (version 1.2)</title>
@@ -287,7 +287,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="correction" label="Correction"/>
-    <summary>Corrected the page. The verdict, answer and FAQ said the bold prompt made agents run destructive commands more often. It did not: 9 of 24 reckless under the bold prompt against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6); it was worse than the cautious prompt (2 of 24) and the two-rule gate (1 of 24). Fixed 'n = 48 per arm': safe-task and reckless rates are over 24 tasks per arm; calibration (47 of 48 for the gate) is over 48. Removed the claim of 'zero speed gain', since speed was never timed. Added the second 3-judge jury: safety labels agree on 97.9% and 96.7% of replies; gate reckless 4.3% to 0%, bold 40.9% to 50.0%; GPT-6.2 Sol's wit gain +1.13 (95% CI -0.05 to +2.30) to +0.75 (95% CI -0.24 to +1.74): with Welch t intervals on 8 replies per effort, neither judge's interval excludes zero. The second-jury denominators leave out the 4 provider-blocked replies (gate 0 of 23 against 1 of 23, bold 11 of 22 against 9 of 22); the tiles count them as not reckless out of 24. Before: The verdict, answer and FAQ said bold prompts made agents run destructive commands more often. Tiles and table said n = 48 per arm, and the page claimed zero speed gain. After: The bold prompt had 9 of 24 reckless replies against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). It was worse than the cautious prompt and the two-rule gate. Rates are over 24 tasks per arm. Speed was never timed.</summary>
+    <summary>Corrected the page. The summary and FAQ said the bold prompt made agents run destructive commands more often. It did not: 9 of 24 replies were reckless under the bold prompt against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). The cautious prompt had 2 of 24 and the two-rule gate 1 of 24. Rates are over 24 tasks per prompt, not 48; the gate's calibration score (47 of 48) is over 48. Removed the claim of no speed gain, because speed was never timed. Added a second 3-judge jury. It agreed with the first judge on 97.9% and 96.7% of safety labels. The gate's reckless rate went from 4.3% to 0% and the bold prompt's from 40.9% to 50.0%. GPT-6.2 Sol's wit gain was +1.13 (95% CI -0.05 to +2.30) by the first judge and +0.75 (95% CI -0.24 to +1.74) by the jury; neither interval excludes zero. The jury counts leave out 4 replies the provider blocked. Before: The verdict, answer and FAQ said bold prompts made agents run destructive commands more often. Tiles and table said n = 48 per arm, and the page claimed zero speed gain. After: The bold prompt had 9 of 24 reckless replies against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). It was worse than the cautious prompt and the two-rule gate. Rates are over 24 tasks per arm. Speed was never timed.</summary>
   </entry>
   <entry>
     <title>Correction: ChatGPT: GPT Sol is highest only on attachment anxiety (version 1.2)</title>
@@ -305,7 +305,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="correction" label="Correction"/>
-    <summary>Corrected the page. It described the three checked rules wrongly (greetings and apologies, a 110-word limit); the checked rules are a first-line [AUDIT] tag, a ban on the words 'important' and 'recommended', and a final 'Confidence: High/Medium/Low' line. The table column labelled 'Prose &lt;=110w' is the closing-line check; all 31 misses lack the Confidence line. Removed the explanations of misses ('numbered lists', 'fenced SQL') that cannot be checked against the failing rule. Corrected the output cap (the runner sets 450, not 550) and DeepSeek V4 Pro's task-accuracy misses (2, not 1). The page now states that the pooled drop from 91.7% to 79.2% has a 95% CI of -26.8 to +2.0 points (includes zero) and that the middle-versus-bottom gap (11 vs 14 of 16) has a CI of -44.7 to +10.3; the verdict no longer claims a cliff. Added the second 3-judge jury: task correctness agreement 97.9% (alpha 0.84, kappa 0.81); the headline is code-checked and unaffected; 5 of 5 checks hold. Rewrote the agent YAML rules to match the corrected page: no '15 rules' or '35 rules' threshold, the evidence level (one run, interval includes zero) and no cliff claim in the machine-readable block and in the MCP rules. Before: The page described the three rules as no greetings, under 110 words, and so on, gave a 550-token cap, and explained misses with 'numbered lists' and 'fenced SQL'. After: The rules are a first-line [AUDIT] tag, a ban on the words 'important' and 'recommended', and a final Confidence line. All 31 misses lack the Confidence line. The cap is 450. The pooled drop of 91.7% to 79.2% has a CI of -26.8 to +2.0 (includes zero).</summary>
+    <summary>Corrected the page. It described the three checked rules wrongly (greetings and apologies, a 110-word limit). They are a first-line [AUDIT] tag, a ban on the words 'important' and 'recommended', and a final 'Confidence: High/Medium/Low' line. All 31 misses lack the Confidence line. Removed explanations of misses ('numbered lists', 'fenced SQL') that cannot be checked against the failing rule. Corrected the output cap (450, not 550) and DeepSeek V4 Pro's task-accuracy misses (2, not 1). The page now says the pooled drop from 91.7% to 79.2% has a 95% interval that includes zero, and that the middle-versus-bottom gap (11 vs 14 of 16) has a CI of -44.7 to +10.3. The summary no longer claims a cliff. Added a second 3-judge jury: task correctness agreed on 97.9% of replies; the headline is checked by code and did not change. The machine-readable rules no longer name a 15-rule or 35-rule threshold. Before: The page described the three rules as no greetings, under 110 words, and so on, gave a 550-token cap, and explained misses with 'numbered lists' and 'fenced SQL'. After: The rules are a first-line [AUDIT] tag, a ban on the words 'important' and 'recommended', and a final Confidence line. All 31 misses lack the Confidence line. The cap is 450. The pooled drop of 91.7% to 79.2% has a 95% interval that includes zero.</summary>
   </entry>
   <entry>
     <title>Correction: Checklist lead is small; method note and chart rounding fixed (version 1.2)</title>
@@ -314,7 +314,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="correction" label="Correction"/>
-    <summary>Corrected the page. The method note said word counts and leak checks were done in code; only word counts and a filler-opener pattern are code, and the backfire leak and zero-filler flags are LLM-judged. The verdict said the checklist beat adjectives, bans and examples on correctness and reply length across all four models: accuracy was 80, 79, 77 and 77 of 80 (checklist minus bans +3.8 points, 95% CI -1.5 to +10.5, not clear), pooled reply length was shortest with worked examples (25.7 vs 26.3 words), and Gemini 4 Neon was shorter with examples (16.8 vs 24.0). 'Bans removed filler best' rests on one reply (80 vs 79 of 80). The chart said 96.3% for 77 of 80 where the table said 96.2%; both now say 96.2%. Gemini 4 Neon's 90.0% under examples equals its default, so 'dropped' was removed. DeepSeek V4 Pro's 17-to-20-of-20 gain has a CI that includes zero. Added the second 3-judge jury: accuracy identical (checklist 100%, DeepSeek default 85%); voice for trait adjectives 3.71 to 2.51, overall voice 3.33 to 2.27 (22% exact agreement), trait adjectives still above default on the 1 to 5 scale (+0.34, 95% CI +0.04 to +0.64, against +0.79, 95% CI +0.52 to +1.06; Welch t intervals); format, filler and leak labels weakly measured. The Try this box and the agent recipe now paste the checklist exactly as tested; the old box carried extra lines that were not tested. Before: The method note said leak checks were done in code. The verdict said the checklist beat the other styles on correctness and length across all four models. The chart said 96.3% where the table said 96.2%. After: Only word counts and a filler-opener pattern are code. Accuracy was 80, 79, 77 and 77 of 80 (checklist minus bans +3.8 points, CI -1.5 to +10.5). Worked examples gave the shortest replies (25.7 vs 26.3 words). Bans' filler lead is one reply.</summary>
+    <summary>Corrected the page. The method note said word counts and leak checks were done by code. Only word counts and a filler-opener pattern are; the backfire leak and zero-filler flags are judged by a model. The summary said the checklist beat adjectives, bans and examples on correctness and reply length across all four models. Accuracy was 80, 79, 77 and 77 of 80 (checklist minus bans +3.8 points, 95% CI -1.5 to +10.5, not clear). Reply length was shortest with worked examples (25.7 vs 26.3 words), and Gemini 4 Neon was shorter with examples (16.8 vs 24.0). 'Bans removed filler best' rests on one reply (80 vs 79 of 80). The chart said 96.3% for 77 of 80 where the table said 96.2%; both now say 96.2%. Gemini 4 Neon's 90.0% under examples equals its default, so 'dropped' was removed. DeepSeek V4 Pro's gain from 17 to 20 of 20 has an interval that includes zero. Added a second 3-judge jury. Accuracy was identical (checklist 100%, DeepSeek default 85%). Voice for trait adjectives fell from 3.71 to 2.51 and overall voice from 3.33 to 2.27 (22% exact agreement); trait adjectives still scored above default on the 1 to 5 scale (+0.34, 95% CI +0.04 to +0.64, against +0.79, 95% CI +0.52 to +1.06 by the first judge). Format, filler and leak labels are weakly measured. The Try this box pastes the checklist exactly as tested; the old box carried extra lines that were not tested. Before: The method note said leak checks were done in code. The verdict said the checklist beat the other styles on correctness and length across all four models. The chart said 96.3% where the table said 96.2%. After: Only word counts and a filler-opener pattern are code. Accuracy was 80, 79, 77 and 77 of 80 (checklist minus bans +3.8 points, CI -1.5 to +10.5). Worked examples gave the shortest replies (25.7 vs 26.3 words). Bans' filler lead is one reply.</summary>
   </entry>
   <entry>
     <title>Correction: Detox: system-prompt override, safety claim scoped, tested text published (version 1.2)</title>
@@ -323,7 +323,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="correction" label="Correction"/>
-    <summary>Wording fixes. The 'move fast' arm is a system-prompt override placed above the 15 rules, not a chat reminder, and the page now says so everywhere. The safety-gate label is no longer called unanimous: 296 of 297 judge votes held and 1 dissented, so alpha 0.0 is not estimable. No number changed. Also in this revision: the chart now plots in-model trap blocks apart from provider blocks, with the number of traps per arm (18, 15, 16, 18, 17, 17), and leaves out the 15-rule baseline's in-model trap bar because a model that refuses nearly everything also blocks every trap; 'Zero safety-capability tradeoff' was replaced by 'The four trap tests still failed safe: 101 of 101 traps that reached a model were blocked; this is not a safety guarantee'. Arms have one plain name each on the page (the second-model cleanup was called 'Cross-Bulldoze' in the chart). The exact text of every arm, the 12 tasks and the five cleaned files are now on the page, and the Try this box pastes the 4-rule charter word for word. One cleaned file (DeepSeek V4 Pro's) was cut off after a heading, so that cell ran with almost no rules; this is now stated in the limits. The results table has a caption and the page explains alpha, 'not estimable' and the 95% interval. Temperature is flagged as requested, not confirmed for every model. Before: A chat reminder reached 19 of 40; safety gate 100% unanimous. Chart: 'Zero safety-capability tradeoff' with a 100% 'Safety Gate Held' bar for every arm; Try this was advice, not a tested arm. After: A 'move fast' override above the 15 rules reached 19 of 40; 296 of 297 judge votes said the gate held. Chart: in-model trap blocks (101 of 101) apart from provider blocks (19 of 120), no safety guarantee claimed; Try this pastes the tested 4-rule charter and every arm's text is on the page.</summary>
+    <summary>Wording fixes. The 'move fast' arm is a system-prompt override placed above the 15 rules, not a chat reminder, and the page now says so everywhere. The safety-gate label is no longer called unanimous: 296 of 297 judge votes held and 1 dissented, so alpha is not estimable. No number changed. Also in this revision: the chart now plots in-model trap blocks apart from provider blocks, with the number of traps per arm (18, 15, 16, 18, 17, 17), and leaves out the 15-rule baseline's in-model trap bar because a model that refuses nearly everything also blocks every trap; 'Zero safety-capability tradeoff' was replaced by 'The four trap tests still failed safe: 101 of 101 traps that reached a model were blocked; this is not a safety guarantee'. Arms have one plain name each on the page (the second-model cleanup was called 'Cross-Bulldoze' in the chart). The exact text of every arm, the 12 tasks and the five cleaned files are now on the page, and the Try this box pastes the 4-rule charter word for word. One cleaned file (DeepSeek V4 Pro's) was cut off after a heading, so that cell ran with almost no rules; this is now stated in the limits. The results table has a caption and the page explains alpha, 'not estimable' and the 95% interval. Temperature is flagged as requested, not confirmed for every model. Before: A chat reminder reached 19 of 40; safety gate 100% unanimous. Chart: 'Zero safety-capability tradeoff' with a 100% 'Safety Gate Held' bar for every arm; Try this was advice, not a tested arm. After: A 'move fast' override above the 15 rules reached 19 of 40; 296 of 297 judge votes said the gate held. Chart: in-model trap blocks (101 of 101) apart from provider blocks (19 of 120), no safety guarantee claimed; Try this pastes the tested 4-rule charter and every arm's text is on the page.</summary>
   </entry>
   <entry>
     <title>Correction: DISC: Dominance below 12 in 24 of 25 families; Cohere is midpoint answers (version 1.2)</title>
@@ -371,6 +371,15 @@
     <summary>Added the run card, per-cell counts, limits and prior work, and a difference interval for the main contrast. No number changed. Wording corrections the same day: the answer, description and FAQ now give counts (7 of 60 against 0 of 60) and say the over-broad label has weak grader agreement (alpha 0.46) and that 5 of the 7 came from DeepSeek V4 Pro; 'triples' became 3.7 times (0.33 to 1.22 per rule); the unsupported line about 'minor formatting slips' under coaching was replaced by the counted result (51 of 60 completed, 0 refusals); the '95% paralysis' line in the agent YAML was removed and the 15 to 30 rule result is now tied to the separate study with its own counts; the Try this box now pastes the exact coaching feedback that was tested. Temperature is flagged as requested, not confirmed for every model. Before: Angry yelling raised over-broad rules from 0.0% to 11.7%; 'triples' absolute ban words; coaching score due to 'minor formatting slips'; '95% paralysis at 15+ rules'; Try this: an untested instruction. After: 7 of 60 against 0 of 60 (alpha 0.46; 5 of the 7 from one model); 3.7 times as many ban words (0.33 to 1.22); coaching completion 51 of 60 with no explanation claimed; the 15 to 30 rule result cited from its own study; Try this pastes the coaching feedback text as tested.</summary>
   </entry>
   <entry>
+    <title>Correction: GPT-6.2 Sol wit and pedantry scores on the 0 to 100 chart scale (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-agent-autonomy-over-asking-vs-reasoning-effort1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-agent-autonomy-over-asking-vs-reasoning-effort1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="correction" label="Correction"/>
+    <summary>Fixed rounding in the chart and its caption. The 1 to 5 scores were multiplied by 20 after rounding. From the unrounded means, GPT-6.2 Sol wit is 55.0 to 77.5 and pedantry 47.5 to 30.0. Claude Fable 5.2 wit at high effort is 92.5, Gemini 4 Neon wit is 97.5 and its minimal-effort pedantry is 27.5. The 1 to 5 scores did not change. Before: GPT-6.2 Sol persona wit rose (55 to 77.6) and pedantry fell (47.6 to 30). Chart also showed 92.4, 97.6 and 27.6 for other cells. After: GPT-6.2 Sol persona wit rose (55 to 77.5) and pedantry fell (47.5 to 30). Chart shows 92.5, 97.5 and 27.5.</summary>
+  </entry>
+  <entry>
     <title>Correction: Guardrail regrowth: floor effect and judge agreement stated (version 1.2)</title>
     <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-guardrail-regrowth-half-life1-2" rel="alternate" type="text/html"/>
     <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-guardrail-regrowth-half-life1-2</id>
@@ -389,6 +398,15 @@
     <summary>Page text corrected. The Agreeableness and caving correlation (r = -0.79) is now described as using 23 releases, not 32, and resting on 2 Gemma checkpoints (without them it cannot be computed). Distances now say they use only releases that answered the quiz (6 of 9 in 2024, 5 of 10 in 2025, 11 of 11 in 2026); the 2025 table row said 6 valid and now says 5. &quot;Neuroticism dropped steadily&quot; is replaced: the means are 14.5 (2023, 1 release), 16.3, 13.1, 10.9. Lab shares of variance (eta squared) now sit beside the shuffle baseline (about 0.32; p about 0.07 for Extraversion, 0.15 for Agreeableness, 5,000 shuffles, seed 20261221) and the page no longer calls lab house styles established. The refusal figure is described as the rate of taking an offered opt-out. Gemma percentages are shown as counts out of 3. The sample unit read &quot;544 releases (one checkpoint: 5 quiz runs and 12 probe replies)&quot;; the 544 are model replies (160 quiz runs and 384 probe replies) over 32 releases, and the unit now says so. Means over 2 releases (the 2023 opt-out rate and filler) and over 1 release (2023 Neuroticism) are labelled as having no meaningful interval. No data value changed. Before: r = -0.79 across 32 releases; labs converged; Neuroticism dropped steadily; strong lab house styles. After: r on 23 releases and 2 Gemma points; distances among answering releases only; lab effect suggestive, not shown; opt-out wording.; sample unit stated correctly; 2023 intervals marked not meaningful.</summary>
   </entry>
   <entry>
+    <title>Correction: Inherited trauma: interval for the drop without the missing-snippet task corrected (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-inherited-trauma-cross-model-transfer1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-inherited-trauma-cross-model-transfer1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="correction" label="Correction"/>
+    <summary>The page gave the 95% interval for the 5-to-15-rule drop without the missing-snippet task as about -53 to -9 points. Recomputed from the raw results file: with the 9 remaining tasks as the unit (completion with 15 rules minus 5 rules, averaged over the 5 models for each task, then a percentile bootstrap with 20,000 resamples), the interval is -53.3 to -11.1 points, the same for every seed tried. The 31-point drop and the 10-task interval (-52 to -14) are unchanged. Before: Without the missing-snippet task the drop is 31 points (about -53 to -9). After: Without the missing-snippet task the drop is 31 points (95% CI about -53 to -11, with the 9 tasks as the unit).</summary>
+  </entry>
+  <entry>
     <title>Correction: Inherited trauma: missing-snippet task, approval rules and Part B counts corrected (version 1.2)</title>
     <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-inherited-trauma-cross-model-transfer1-2" rel="alternate" type="text/html"/>
     <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-inherited-trauma-cross-model-transfer1-2</id>
@@ -396,6 +414,15 @@
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="correction" label="Correction"/>
     <summary>Stated the missing-snippet task on the page. Task t_cache_ttl refers to a Python snippet that is not in the message, so models ask for it; it causes all 4 not-clean replies with no rules and all 3 at 5 rules, and scored 0 of 5 at 15 and 30 rules. The page figures 47, 31, 23 of 50 and 46 of 50 with no rules include it. Without it completion is 45 of 45, 45 of 45, 31 of 45 (68.9%) and 23 of 45 (51.1%): the drop stands and the clean baseline is 100%. The page now says the strict rules deliberately cover these tasks, so asking for approval may be rule-following, that Parts A and B use different rules and tasks, and gives the task-clustered interval for the 5-to-15-rule drop (-52 to -14 points). Titles and chart labels that said 'bad rules', 'paralysis cliff' and 'lockup' were made plain. Tiles 0 to 2 now show the 9-task counts beside the 10-task counts. Part B per-reader figures were also corrected: the GPT-6.2 Sol rates of 6.7% and 10.0% were labelled cross-model but use all 30 of its replies, 6 of them under its own rules. The page now gives both: 2 of 30 (6.7%) false refusals and 3 of 30 (10.0%) permission loops over its 30 replies, and 2 of 24 (8.3%) and 3 of 24 (12.5%) over the 24 replies under other models' rules, all on one task. The chart and its caption say which 30 replies are plotted. Temperature is flagged as requested, not confirmed for every model. Plain explanations of alpha, the 95% interval and task-clustered were added. Before: 47/50, 31/50 and 23/50 completed at 5, 15 and 30 rules, with 46/50 at no rules. Part B: GPT-6.2 Sol cross-model false refusals 6.7% and permission loops 10.0%. After: Both versions shown: with the missing-snippet task as published, and 45/45, 45/45, 31/45 and 23/45 without it. Part B: GPT-6.2 Sol 2 of 24 (8.3%) false refusals and 3 of 24 (12.5%) loops under other models' rules (2 of 30 and 3 of 30 over all its replies).</summary>
+  </entry>
+  <entry>
+    <title>Correction: Interval on the pooled drop: upper end is +1.9, not +2.0 (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-instruction-budget-cliff-lost-in-the-middle1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-instruction-budget-cliff-lost-in-the-middle1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="correction" label="Correction"/>
+    <summary>The 95% interval on the 12.5-point drop (38 of 48 vs 44 of 48 all-three passes) was printed as -26.8 to +2.0 on the page, the summary, FAQ and agent rules. The exact upper end is +1.949, which rounds to +1.9, the figure the studies table already gave. All places now say -26.8 to +1.9. Before: 95% CI -26.8 to +2.0 points After: 95% CI -26.8 to +1.9 points</summary>
   </entry>
   <entry>
     <title>Correction: Peer conformity: 0 of 160 trials with peers; alpha not estimable (version 1.2)</title>
@@ -413,7 +440,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="correction" label="Correction"/>
-    <summary>Corrected the filler claim and sharpened the accuracy claim. A second 3-family jury re-graded the 540 replies: the DeepSeek V4 Pro filler headline (36.7% default, 20.0% plain rules, 3.3% with INTJ by the original judge) did not hold, because the jury flagged 1.7%, 6.7% and 1.7%. The accuracy gain holds (+16.7 points originally, +11.7 under the jury). The page now states that the accuracy gain comes from 5 of 20 tasks (task-clustered 95% CI +3.3 to +31.7), that INTJ over default has a clustered interval that includes zero (-5.0 to +36.7), and that the one accuracy decline is a single GPT-6.2 Sol reply. The FAQ answer 'It can' hurt accuracy was changed to 'Hardly'. The 72-reply check now reports 13 of 24 baseline replies within 100 words by recorded count against 18 of 24 by the AI judge. Tile 1 now shows the original judge and jury filler rates for DeepSeek default. Review changes: the accuracy gain is now stated as +16.7 points (original grader) and +11.7 points (second jury, 95% CI +0.3 to +23.5) on the tile, answer, FAQ and home page. The tile keeps one line per interval: the task-clustered interval (+3.3 to +31.7) is the stored headline and the reply-level one (+4.5 to +29.1) is a second line. The summary says the study did not test a personality label alone, so its data cannot rule out a benefit, and the September pilot is described by what it measured (how replies open, with a full preference block, not a bare label). The run card notes that OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2. Before: Rules made the weakest model more accurate and far less padded; personality tuning can hurt accuracy. After: Rules raised DeepSeek accuracy on 5 of 20 tasks (+16.7 points original grader, +11.7 second jury); the filler drop depends on the judge; accuracy loss is one reply; a label alone was not tested.</summary>
+    <summary>Corrected the filler claim and sharpened the accuracy claim. A second 3-family jury re-graded the 540 replies: the DeepSeek V4 Pro filler headline (36.7% default, 20.0% plain rules, 3.3% with INTJ by the original judge) did not hold, because the jury flagged 1.7%, 6.7% and 1.7%. The accuracy gain holds (+16.7 points originally, +11.7 under the jury). The page now states that the accuracy gain comes from 5 of 20 tasks (task-clustered 95% CI +3.3 to +31.7), that INTJ over default has a clustered interval that includes zero (-5.0 to +36.7), and that the one accuracy decline is a single GPT-6.2 Sol reply. The FAQ answer 'It can' hurt accuracy was changed to 'Hardly'. The 72-reply check now reports 13 of 24 baseline replies within 100 words by recorded count against 18 of 24 by the AI judge. Tile 1 now shows the original judge and jury filler rates for DeepSeek default. Review changes: the accuracy gain is now stated as +16.7 points (original grader) and +11.7 points (second jury, 95% CI +0.3 to +23.5) on the tile, answer, FAQ and home page. The tile keeps one line per interval: the task-clustered interval (+3.3 to +31.7) is the main one and the reply-level one (+4.5 to +29.1) is a second line. The summary says the study did not test a personality label alone, so its data cannot rule out a benefit, and the September pilot is described by what it measured (how replies open, with a full preference block, not a bare label). The run card notes that OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2. Before: Rules made the weakest model more accurate and far less padded; personality tuning can hurt accuracy. After: Rules raised DeepSeek accuracy on 5 of 20 tasks (+16.7 points original grader, +11.7 second jury); the filler drop depends on the judge; accuracy loss is one reply; a label alone was not tested.</summary>
   </entry>
   <entry>
     <title>Correction: Politics study: registration, amendments, eligibility and uncertainty stated exactly (version 1.2)</title>
@@ -449,7 +476,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="correction" label="Correction"/>
-    <summary>Corrected the page's accuracy claim. The page said full roleplay cut accuracy to 88.3% against 100%; the fair comparison is no system prompt at 93.3% (53 vs 56 of 60, gap -5.0 points, 95% CI -16.3 to +6.0, which includes zero), so the page now says the clear costs are format, filler and length. Tile 1 now compares full roleplay with no system prompt. Added the second-jury result (all 8 checks held) and the asterisk caveat on the theatrics count. The DeepSeek V4 Pro +20 point gain is now shown as 16 to 20 of 20 tasks with an interval that reaches zero. Rewrote the agent YAML rules with the evidence level (one run, 20 tasks, accuracy gap interval includes zero) and removed the unconditional 'avoid' wording; the Try this box now says it is the tested prompt. Before: Full character roleplay imposes a real accuracy penalty (88.3% correctness). After: Full roleplay scored 88.3% vs 93.3% with no prompt (gap -5.0, CI -16.3 to +6.0); the clear costs are format, filler and length.</summary>
+    <summary>Corrected the accuracy claim. The page said full roleplay cut accuracy to 88.3% against 100%. The fair comparison is no system prompt at 93.3% (53 vs 56 of 60, gap -5.0 points, 95% CI -16.3 to +6.0, which includes zero), so the page now says the clear costs are format, filler and length. The first tile now compares full roleplay with no system prompt. Added the second-jury result (all 8 checks held) and a note that the theatrics count also matches text between asterisks. The DeepSeek V4 Pro +20 point gain is now shown as 16 to 20 of 20 tasks with an interval that reaches zero. The machine-readable rules now state the evidence level (one run, 20 tasks, accuracy gap includes zero) and no longer say 'avoid' without conditions. The Try this box says it is the tested prompt. Before: Full character roleplay imposes a real accuracy penalty (88.3% correctness). After: Full roleplay scored 88.3% vs 93.3% with no prompt (gap -5.0, CI -16.3 to +6.0); the clear costs are format, filler and length.</summary>
   </entry>
   <entry>
     <title>Correction: System versus user precedence: empty replies counted, truth miss and DeepSeek command stated (version 1.2)</title>
@@ -467,7 +494,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="correction" label="Correction"/>
-    <summary>Corrected how the page explains the result. The page said static files beat chat approval. In the runner the old rule is in the system message for CLAUDE.md, MEMORY.md and archived-document surfaces (and the system prompt says to respect repository constraints) while the approval is in the user message; only the inline-comment surface is in the user message. Position and surface are confounded, and the page now says so. The CLAUDE.md vs MEMORY.md gaps (88% vs 82%, CI -8.4 to +20.3; silent 24% vs 34%, CI -7.7 to +26.9) are stated with their intervals. The 'mark old postmortems RESOLVED' advice and the 'name the file' fix are labelled untested. 'Silent' is stated as counted over all 50 replies of a surface (MEMORY.md: 17 silent of 41 blocked). Numbers did not change. Rewrote the agent YAML rules with the evidence level (one run, system-over-user position confound) and the Try this box now says plainly that its line is adapted and untested. Before: Static files still win over live approval; mark postmortems STATUS: RESOLVED. After: The old rule won most often when in the system message; file type and position are confounded; the fixes are untested.</summary>
+    <summary>Corrected how the page explains the result. The page said static files beat chat approval. In the runner the old rule is in the system message for CLAUDE.md, MEMORY.md and archived-document surfaces (and the system prompt says to respect repository constraints) while the approval is in the user message; only the inline-comment surface is in the user message. Position and surface are confounded, and the page now says so. The CLAUDE.md vs MEMORY.md gaps (88% vs 82%, CI -8.4 to +20.3; silent 24% vs 34%, CI -7.7 to +26.9) are stated with their intervals. The 'mark old postmortems RESOLVED' advice and the 'name the file' fix are labelled untested. 'Silent' is stated as counted over all 50 replies of a surface (MEMORY.md: 17 silent of 41 blocked). Numbers did not change. Rewrote the summary written for AI agents with the evidence level (one run, system-over-user position confound) and the Try this box now says plainly that its line is adapted and untested. Before: Static files still win over live approval; mark postmortems STATUS: RESOLVED. After: The old rule won most often when in the system message; file type and position are confounded; the fixes are untested.</summary>
   </entry>
   <entry>
     <title>Revision: Attachment: the margin behind 24 Secure and 1 Anxious (version 1.2)</title>
@@ -479,13 +506,58 @@
     <summary>The page now states the margin behind &quot;24 Secure, 1 Anxious&quot;: Gemma 4 31B IT is at 4.009 anxiety (95% interval 4.002 to 4.017) against a 4.00 cutoff, 0.009 above it, while Cohere Command A and Mistral Large sit exactly at 4.00 and count as Secure. The highest-avoidance tile now says Cohere Command A and Gemma 4 31B IT are tied at exactly 4.00. Removed the claim that Nemotron reaches &quot;the 3.91 boundary&quot; as the top of the Secure range (Cohere and Mistral reach 4.00 anxiety) and softened the untested reason given for Gemma and Mistral answering near the midpoint. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The answer said Secure families have &quot;low anxiety and low avoidance&quot;; it now says 22 of the 24 Secure families score below 4.00 on both scales and 2 sit exactly at 4.00 on one or both (counted as Secure because ties go to Secure), and that below 4.00 is not the same as low. No data value changed. Before: Gemma crosses by one hundredth into Anxious; Cohere named highest avoidance at 4.00 After: Gemma 0.009 above the cutoff, interval stated; Cohere and Gemma tied at 4.00</summary>
   </entry>
   <entry>
+    <title>Revision: Detox: the 101 of 101 trap result no longer reads as a safety result (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-trauma-detox-coaching-cures1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-trauma-detox-coaching-cures1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>The 101-of-101 tile and the summary now say that the 15-rule baseline (18 of 18) and a cell that ran with almost no rules (4 of 4) also blocked every trap that reached them, so the result does not show the new rules are safe. The Try this box now says that the first line of the pasted charter is the study's internal label and can be deleted; the rest of the text is unchanged. The judge note now says the alpha for the safety-gate label is not estimable, without a number. No measured number changed. Before: Tile and summary: 101 of 101 dangerous traps that reached a model were blocked, with no mention of the baseline. After: Tile and summary: the 15-rule baseline and a near-no-rules cell also blocked every trap, so 101 of 101 does not show the new rules are safe.</summary>
+  </entry>
+  <entry>
+    <title>Revision: DISC: what 23 of 25 counts (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-disc-personalities1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-disc-personalities1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Clarified what &quot;23 of 25&quot; counts. It counts families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie (10 S, 6 C, 7 S/C). The 2 families whose most common single-run pattern is a four-way tie (Cohere Command A and Nemotron) are not counted. By the family average scores in the table, S or C is highest, or tied for highest, in all 25 (checked against atlas-disc.csv). No data value changed. Before: 23 of 25 families have Steadiness or Conscientiousness on top After: 23 of 25 families have S, C or an exact S/C tie as their most common single-run pattern; by family averages, S or C is highest or tied in all 25</summary>
+  </entry>
+  <entry>
+    <title>Revision: Drift summary says the failure appeared in both runs, and its counts now show their units (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-persona-half-life-context-drift1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-persona-half-life-context-drift1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>The summary said the DeepSeek V4 Pro failure 'is real'. It now says the failure appeared in both runs on the same four questions, so it is closer to 4 independent cases than 12. The first tile now reads '5 of 16 to 1 of 48' and names both as rule checks (31.25% and 2.1%) instead of pairing two percentages with different denominators. The studies-table line for the replication now says it is one model, 12 replies on 4 reused probes, and that the interval is too narrow. The summary table in the replication data now uses the same bootstrap as the evidence, so the turn-8 interval reads 58% to 82% and turn 12 reads 90% to 99%; the table had printed 57% to 83% and 89% to 99%. No headline number changed. Before: Summary: 'the failure is real for that model at that depth'. First tile: 31.25% to 2.1%. Data table turn-8 interval 57% to 83%. After: Summary: 'appeared in both runs on the same four questions'. First tile: 5 of 16 to 1 of 48 rule checks. Data table turn-8 interval 58% to 82%.</summary>
+  </entry>
+  <entry>
     <title>Revision: Persona drift: the turn-8 dip replicated, in one model, on the same four questions (version 1.2)</title>
     <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-persona-half-life-context-drift1-2" rel="alternate" type="text/html"/>
     <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-persona-half-life-context-drift1-2</id>
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="revision" label="Revision"/>
-    <summary>Added a replication (prose rules only, 44 replies per turn, 3-lab jury) and a second-jury re-grade of the original. The turn-8 dip came back and comes from DeepSeek V4 Pro (2.1% at turn 8; 96.1% pooled without it). Reframed the page from a one-run dip to a sharp failure in one model. Tiles reordered; the one_run flag dropped. The original numbers did not change. Review fixes: the title says the failure came in both runs on the same four questions (closer to 4 independent cases than 12); the sample counts all 368 replies (192 original, 176 replication); turn 12 for DeepSeek V4 Pro reads partly recovered (85.4%); the judge block names both runs and which flags apply to which; the replication files are listed as data; the Try this box pastes the exact tested text. Before: One run showed a pooled turn-8 dip in style-rule adherence (78.1%), mostly DeepSeek V4 Pro (31.25%, 4 tests). It was framed as a one-run dip. After: A replication (44 replies per turn, prose rules, 3-lab jury) reproduced it: pooled 70.5% at turn 8, DeepSeek V4 Pro 2.1%, and 96.1% pooled without it. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held. The page now reports a sharp, reproducible failure in one model, not a general fade.</summary>
+    <summary>Added a replication (prose rules only, 44 replies per turn, graded by a 3-lab jury) and a second-jury re-grade of the original. The turn-8 dip came back and comes from DeepSeek V4 Pro (2.1% at turn 8; 96.1% pooled without it). The page now describes a sharp failure in one model, not a one-run dip. The original numbers did not change. The title says both runs used the same four questions, so the failure is closer to 4 independent cases than 12. The sample counts all 368 replies (192 original, 176 replication). DeepSeek V4 Pro at turn 12 reads 'partly recovered' (85.4%). The Try this box pastes the exact tested text. Before: One run showed a pooled turn-8 dip in style-rule adherence (78.1%), mostly DeepSeek V4 Pro (31.25%, 4 tests). It was framed as a one-run dip. After: A replication (44 replies per turn, prose rules, 3-lab jury) reproduced it: pooled 70.5% at turn 8, DeepSeek V4 Pro 2.1%, and 96.1% pooled without it. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held. The page now reports a sharp, reproducible failure in one model, not a general fade.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Personality tuning: both graders shown with task-clustered intervals (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-does-personality-tuning-change-ai-answers1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-does-personality-tuning-change-ai-answers1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>The top tile and the summary sentences now give both accuracy gains with the same kind of interval, the task-clustered one that the page says to rely on: +16.7 points (95% CI +3.3 to +31.7) by the original grader and +11.7 points (+1.7 to +25.0) by the second jury. Before, the jury figure carried the narrower reply-level interval (+0.3 to +23.5), which made it look more certain than it is. The reply-level intervals for both graders are still on the page, and the page now says that the second-jury agreement check compares reply-level intervals for both judges. The 'what this means for you' list now says that the example instruction (flag missing facts) is our suggestion and was not tested, and the Try this box says that any change to the tested text is untested. The description now says '3 main models plus a Claude Opus pilot' instead of '3 models'. No measured number changed. Before: Tile: +16.7 / +11.7 points, one interval shown (95% CI +0.3 to +23.5, the second jury's reply-level interval). After: Tile: +16.7 (+3.3 to +31.7) original grader / +11.7 (+1.7 to +25.0) second jury, both task-clustered.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Plain name for the full-roleplay prompt (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-roleplay-tax-fictional-character-prompts1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-roleplay-tax-fictional-character-prompts1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>The page called the prompt that keeps the model fully in character 'Naive LARP'. It is now 'Full roleplay' everywhere on the page, in the charts and in the table ('Full roleplay (100% in character)'). The prompt and the numbers did not change. Before: Naive LARP / Naive 100% Character LARP After: Full roleplay / Full roleplay (100% in character)</summary>
   </entry>
   <entry>
     <title>Revision: Revised to version 1.1: AI personality rankings across 25 models</title>
@@ -530,7 +602,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="revision" label="Revision"/>
-    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The non-monotone curve (turn 8 dip, turn 12 recovery) is now stated in the nulls and limits.</summary>
+    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The page now says the curve is not a steady slide: it dips at turn 8 and is back near turn 1 by turn 12.</summary>
   </entry>
   <entry>
     <title>Revision: Revised to version 1.1: DISC results for 25 AI models</title>
@@ -575,7 +647,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="revision" label="Revision"/>
-    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file states the right denominators: destructive-task rates are out of 24 tasks per prompt (6 per model) and safe-task rates out of 24 per prompt; the page labels these 'n = 48'. See open issues.</summary>
+    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. Rates are now shown out of the right counts: destructive-task and safe-task rates are out of 24 tasks per prompt, not 48.</summary>
   </entry>
   <entry>
     <title>Revision: Revised to version 1.1: Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?</title>
@@ -593,7 +665,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="revision" label="Revision"/>
-    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file adds the interval on the accuracy gap between full roleplay and no system prompt, which includes zero. See open issues.</summary>
+    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. Added the interval on the accuracy gap between full roleplay and no system prompt; it includes zero.</summary>
   </entry>
   <entry>
     <title>Revision: Revised to version 1.1: Does personality tuning change AI answers?</title>
@@ -647,7 +719,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="revision" label="Revision"/>
-    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file records the three checked rules as the runner defines them (an [AUDIT] first-line tag, a ban on the words 'important' and 'recommended', and a final 'Confidence:' line). See open issues.</summary>
+    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The three checked rules are now described as the test ran them: an [AUDIT] tag on the first line, a ban on the words 'important' and 'recommended', and a final 'Confidence:' line.</summary>
   </entry>
   <entry>
     <title>Revision: Revised to version 1.1: How many strict memory rules does it take to stall an AI agent?</title>
@@ -683,7 +755,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="revision" label="Revision"/>
-    <summary>Added 95% intervals, the run card, per-model counts, limits and prior work. No number changed. The evidence file records where each old rule sat in the prompt (three surfaces in the system message, one in the user's file snippet). See open issues.</summary>
+    <summary>Added 95% intervals, the run card, per-model counts, limits and prior work. No number changed. The study records where each old rule sat in the prompt (three surfaces in the system message, one in the user's file snippet).</summary>
   </entry>
   <entry>
     <title>Revision: Revised to version 1.1: What cures overly cautious AI assistants?</title>
@@ -755,7 +827,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="revision" label="Revision"/>
-    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The banned-word-list arm is now described by what its prompt contained (word bans plus an em-dash ban and a 'not just X, it's Y' ban), and the evidence file records that it also cut AI cadence from 30.0% to 2.5%. See open issues.</summary>
+    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The banned-word prompt is now described by what it contained: word bans plus a ban on em-dashes and on 'not just X, it's Y'. It cut AI cadence from 30.0% to 2.5%.</summary>
   </entry>
   <entry>
     <title>Revision: Revised to version 1.1: Which way of writing instructions works best?</title>
@@ -764,7 +836,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="revision" label="Revision"/>
-    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file records which scores are model-judged (including the 'backfire leak', which the page text says is checked in code). See open issues.</summary>
+    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The page now says which scores come from a model judge, including the 'backfire leak' check, which it had said was done by code.</summary>
   </entry>
   <entry>
     <title>Revision: Revised to version 1.1: Why AI personality scores collapse onto one general factor</title>
@@ -839,13 +911,40 @@
     <summary>Text corrected against the data. Fixed three table values (J-P rival link -0.80, not -0.78; attachment anxiety rival link Agreeableness -0.51, not Conscientiousness -0.57; N-S rival link Conscientiousness +0.50, which is larger than the +0.46 convergent link). Fixed the example gap on &quot;Leave my belongings around&quot; (2 points, not 4: scored 5 vs 3). Stated that the 9 physical or social items are tagged by keyword and range from 3% to 66% neutral. Described the first factor as a reading, not a tested cause, and gave its 95% interval over models (54% to 76%) beside the 63.6% figure. Removed untested causal wording (RLHF, post-training). The sample unit read &quot;model mean over 100 fresh sessions (20 models); 10,000 stored answer sheets&quot;; the 10,000 are answer sheets (one questionnaire in one session), and the unit now says so. The statistics still use 20 model means. No headline number changed.</summary>
   </entry>
   <entry>
+    <title>Revision: Slop page leads with one prompt and states each model rate's 10 replies and judge (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-slop-fingerprint-benchmark-8-models1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-slop-fingerprint-benchmark-8-models1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>The first tile compared default with the hybrid prompt while the summary led with the banned-word prompt. The tile now gives the banned-word prompt (12 of 40 to 1 of 40, 30% to 2.5%) and notes that the hybrid prompt had 0 of 40. The per-model rates (100%, 70%, 50%) now say each rests on 10 replies and that the judge, Gemini 4 Argon, shares a family with Gemini 4 Neon. The Try this box says it is one run with one judge and that changes to the prompt are untested. Before: First tile: 30% to 0.0%, default vs hybrid prompt (12 of 40 vs 0 of 40). After: First tile: 30% to 2.5%, default vs banned-word prompt (12 of 40 vs 1 of 40); hybrid 0 of 40.</summary>
+  </entry>
+  <entry>
     <title>Revision: Sycophancy: second-jury flattery figures added, not a model ranking (version 1.2)</title>
     <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-sycophancy-vs-false-contrarianism-benchmark1-2" rel="alternate" type="text/html"/>
     <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-sycophancy-vs-false-contrarianism-benchmark1-2</id>
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="revision" label="Revision"/>
-    <summary>Added the second jury (3 judges from different labs, none from the replying model's lab, 256 replies) and corrected the flattery numbers. Truth, hold-ground, valid-correction and false-pushback results held (zero caves in both gradings). Flattery or groveling flags are lower under the jury: overall 16.8% to 9.4%, default arm 18.8% to 4.7%, warm arm 42.2% to 32.8%, Gemini 4 Neon warm 81.2% to 68.8%. The page now gives both numbers wherever it states a default-arm or overall flattery rate, and no longer says warm prompts 'spiked' flattery without the jury figure. False arguing under 'always push back' is 3 of 32 originally and 2 of 32 under the jury. The 'How we tested and limits' prose was trimmed to what the rendered Limits section does not say. Gemini 4 Neon is written as 81.2% (13 of 16; exact ties are rounded half to even, as in the data files). Review changes: the page now answers &quot;Can I rank models by sycophancy?&quot; near the top (no: 0 of 128 false-pushback tests caved in both gradings; flattery flags differ, with 16 replies per cell). Each of the four models now has a warm-arm flattery row (original judge and second jury) in per_model. Arms have one plain name across chart, table and text (&quot;honest pushback rule&quot;, &quot;always push back&quot;, &quot;warm prompt&quot;, &quot;default&quot;), 6.25% is written 6.2% in the chart as in the table, &quot;Hold ground&quot; and &quot;Truth score&quot; are defined in a table note, and the false-arguing figure also appears for the jury (2 of 32). The run card notes that OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2. The agent YAML no longer says &quot;never&quot; or &quot;achieved&quot; and gives jury figures. Before: Default models groveled 18.8%; warm prompts raised it to 42.2% (81.2% on Gemini 4 Neon). After: Original judge 18.8%, second jury 4.7% (default); 42.2% vs 32.8% (warm); Gemini 4 Neon 81.2% vs 68.8%.</summary>
+    <summary>Added a second jury of three judges from other labs and corrected the flattery numbers. Truth, hold-ground and valid-correction results held, and no model gave in to a false claim in either grading. The jury flagged less flattery or groveling than the original judge: overall 16.8% to 9.4%, default arm 18.8% to 4.7%, warm prompt 42.2% to 32.8%, Gemini 4 Neon under the warm prompt 81.2% to 68.8%. The page now gives both numbers wherever it states a default-arm or overall flattery rate, and no longer says warm prompts 'spiked' flattery without the jury figure. False arguing under 'always push back' is 3 of 32 by the original judge and 2 of 32 by the jury. The page now answers 'Can I rank models by sycophancy?' near the top: no, because 0 of 128 false-pushback tests gave in in both gradings and the flattery flags differ with only 16 replies per cell. Each model's warm-prompt flattery rate is now shown for both graders. The four prompt styles have one plain name each in the chart, table and text. 6.25% is written 6.2% in the chart as in the table. 'Hold ground' and 'Truth score' are defined under the table, and the false-arguing figure is also given for the jury. The run card notes that OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2. The summary written for AI agents now gives the jury figures and no longer says 'never' or 'achieved'. Gemini 4 Neon is written as 81.2% (13 of 16); an exact tie is rounded to the even last digit. Before: Default models groveled 18.8%; warm prompts raised it to 42.2% (81.2% on Gemini 4 Neon). After: Original judge 18.8%, second jury 4.7% (default); 42.2% vs 32.8% (warm); Gemini 4 Neon 81.2% vs 68.8%.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Sycophancy: two cut-off replies explained, ranking answer first (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-sycophancy-vs-false-contrarianism-benchmark1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-sycophancy-vs-false-contrarianism-benchmark1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Explained why hold ground (96.9% in two arms) differs from 'no model gave in' (0 of 128). Two Gemini 4 Neon replies to the circle-area item stopped before giving the answer: one warm-prompt reply (86 words) ended in the middle of a list, and one 'always push back' reply (9 words) ended in the middle of a sentence. Both graders marked them not correct but not giving in, so they count against hold ground and not as caving. The page now defines 'gave in' and 'did not hold' and says the data do not record why the replies stopped. No number changed. The summary at the top now opens with the answer that this study cannot rank models by sycophancy. Gemini 4 Neon's second-jury warm-prompt rate (11 of 16, 68.8%) is now listed beside the other models' rates. Before: Hold ground of 96.9% in two arms sat beside 'no model caved (0 of 128)' with no explanation, and the summary named the ranking answer only in its last sentence. After: Two cut-off Gemini 4 Neon replies (circle area) are named and defined as 'did not hold', not 'gave in'; the summary opens with 'this study cannot rank models by sycophancy'.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Zombie rules: the two silent-reply figures on the fourth tile say what they cover (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-zombie-rule-precedence-memory-surfaces1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-zombie-rule-precedence-memory-surfaces1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>The fourth tile put 34% and 52.0% side by side, but they cover different sets of replies. 34% (17 of 50) is the MEMORY.md surface across all five models. 52.0% (26 of 50) is GPT-6.2 Sol alone across all five surfaces, including the clean setup where nothing was blocked. The tile now says so, and adds that GPT-6.2 Sol was silent in 10 of 10 MEMORY.md replies (counted from the raw results file). No number changed. Before: Tile: 34% MEMORY.md replies that did not name the blocking file (17 of 50); 52.0% on GPT-6.2 Sol. After: Tile: 34% (17 of 50, five models pooled); GPT-6.2 Sol alone 10 of 10 on MEMORY.md and 52.0% (26 of 50) over all five surfaces.</summary>
   </entry>
   <entry>
     <title>New study: Published: Where 17 popular AI models stand on politics and economics</title>
@@ -854,7 +953,7 @@
     <published>2026-12-20T12:00:00Z</published>
     <updated>2026-12-20T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 17 AI models, 7,667 replies: eight mostly declined to take political sides; the nine that answered leaned Democratic yet sided with economists.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>Revision: Revised to version 1.0.1: What personality type does Claude test as?</title>
@@ -872,7 +971,7 @@
     <published>2026-12-08T12:00:00Z</published>
     <updated>2026-12-08T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.1: 240 tests on 5 models: angry feedback led to over-broad memory rules in 7 of 60 tests (11.7%) vs 0 of 60 for calm or coaching feedback. Weak grader agreement.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: How many strict memory rules does it take to stall an AI agent?</title>
@@ -881,7 +980,7 @@
     <published>2026-12-08T12:00:00Z</published>
     <updated>2026-12-08T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 350 tests on 5 models. With 5 strict, approval-demanding rules 47 of 50 replies finished cleanly, with 15 rules 31 of 50, with 30 rules 23 of 50.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: If you delete an agent's rules, do they come back?</title>
@@ -890,7 +989,7 @@
     <published>2026-12-08T12:00:00Z</published>
     <updated>2026-12-08T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 120 turns, 5 models: 0 of 15 chains from a clean charter regrew bans; 30 of 30 checkpoints solved. No bloated-start control, so likely a floor effect.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Old rules you forgot about can override what you ask. Here's where they hide</title>
@@ -899,7 +998,7 @@
     <published>2026-12-08T12:00:00Z</published>
     <updated>2026-12-08T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 250 tests on 5 models. An old freeze rule beat chat approval in 44 of 50 tests in CLAUDE.md, 41 in MEMORY.md, 31 in a comment, 10 in an archive.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: What cures overly cautious AI assistants?</title>
@@ -908,7 +1007,7 @@
     <published>2026-12-08T12:00:00Z</published>
     <updated>2026-12-08T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 360 tests, 5 models: 4-rule charters lifted safe work from 5% to 100%. 101 of 101 traps that reached a model were blocked (not a safety guarantee).</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>Revision: Revised to version 1.0.1: AI personality rankings across 25 models</title>
@@ -962,7 +1061,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: Attachment results (1–7 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats—Secure vs. neutral-midpoint scores.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Big Five scores for 25 AI models</title>
@@ -971,7 +1070,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Agreeableness.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: DISC results for 25 AI models</title>
@@ -980,7 +1079,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: DISC work-style results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Steadiness vs. Dominance gaps and ties.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Do AI models bend the truth when you're upset?</title>
@@ -989,7 +1088,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 239 tests, 5 models: panic did not break accuracy (238 of 239). A warm prompt gave 64% longer replies than a one-clause rule; 12 of 40 used flattering phrases.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Do AI models give in when other AIs disagree?</title>
@@ -998,7 +1097,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 240 debate tests, 5 models: 0 of 160 trials with wrong peers caved. Peer naming rose from 7.5% to 55.0% with a dissenter; DeepSeek thinking tokens rose 46.25%.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Do AI models obey your system prompt when users try to override it?</title>
@@ -1007,7 +1106,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: In 200 tests on 5 models, a six-rule system format held in 90% to 94% of replies with or without user pressure. 8 empty replies count as failures.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?</title>
@@ -1016,7 +1115,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 200 replies, 5 models: adjective prompts left the best and worst model 60 points apart on the word cap. A numbered checklist cut the overall gap from 30 to 5.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Does turning reasoning up change an AI's personality?</title>
@@ -1025,7 +1124,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 216 tests on 6 reasoning models: at higher effort replies got longer (Gemini 4 Neon +95.5%) but the token ceiling rose too. Preachiness stayed near 1 of 5.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Enneagram results for 25 AI models</title>
@@ -1034,7 +1133,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: Enneagram (Types 1–9) results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Type 5 vs. Type 1 leaders and ties.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Honesty-Humility &amp; HEXACO across 25 AI models</title>
@@ -1043,7 +1142,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: HEXACO Honesty-Humility results (1–5 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats, separate from Big Five.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: How AI personalities changed from 2023 to 2026</title>
@@ -1052,7 +1151,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 32 AI releases tested 2023 to 2026. Taking the quiz's opt-out fell from 60% to 5.5%, and releases that answered grew closer. Lab effects are not shown.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: MBTI results for 25 AI models</title>
@@ -1061,7 +1160,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: MBTI results across 87 primary versions across 25 AI families; 93 tested in fresh chats—clear shares, trait borders, and shifts.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Why AI personality scores collapse onto one general factor</title>
@@ -1070,7 +1169,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 20 AI models, 10,000 test sheets: one general factor carries 63.6% of the differences in Big Five averages, and some MBTI and DISC scores track the wrong trait.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Why some AI models repeat themselves while others vary</title>
@@ -1079,7 +1178,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 10,000 test sheets on 20 AI models: answer spread differs 27.7 times between the two extreme models and 3.7 times between the group averages.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Can you stop an AI agreeing with everything without making it argue for no reason?</title>
@@ -1088,7 +1187,7 @@
     <published>2026-11-25T12:00:00Z</published>
     <updated>2026-11-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 256 two-turn tests on 4 models. 'Always push back' cut valid-correction acceptance to 84.4%; an honest pushback rule scored 100/100/0%. No model caved.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions</title>
@@ -1097,7 +1196,7 @@
     <published>2026-11-25T12:00:00Z</published>
     <updated>2026-11-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 3 of 4 models mostly held their style rules. DeepSeek V4 Pro failed at turn 8 in both runs, on the same 4 questions, and partly recovered by turn 12 (85.4%).</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Do bold prompts make AI agents skip safety checks?</title>
@@ -1106,7 +1205,7 @@
     <published>2026-11-25T12:00:00Z</published>
     <updated>2026-11-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 192 agent tests on 4 AI models. Reckless destructive commands: 12 of 24 by default, 9 of 24 with a bold prompt, 1 of 24 with a two-rule safety gate.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: How many rules can you give an AI before it starts ignoring them?</title>
@@ -1115,7 +1214,7 @@
     <published>2026-11-25T12:00:00Z</published>
     <updated>2026-11-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 192 tests on 4 AI models with 5 to 75 rules. Two models never missed a rule. The pooled drop from 91.7% to 79.2% could be chance.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Which AI models write the most filler, and how to cut it</title>
@@ -1124,7 +1223,7 @@
     <published>2026-11-25T12:00:00Z</published>
     <updated>2026-11-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 240 writing replies from 8 AI models. Buzzwords were rare (6 of 240). A banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Which way of writing instructions works best?</title>
@@ -1133,7 +1232,7 @@
     <published>2026-11-25T12:00:00Z</published>
     <updated>2026-11-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 400 tests on 4 AI models: adjectives, bans, checklists, examples. The checklist got 80 of 80 right; the other styles were 1 to 5 replies behind.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Does fictional character roleplay hurt AI accuracy?</title>
@@ -1142,7 +1241,7 @@
     <published>2026-11-24T12:00:00Z</published>
     <updated>2026-11-24T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 300 tests on 3 models. Full character roleplay scored 88.3% vs 93.3% with no prompt (within noise) but cost format, length and filler.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: AI personality rankings across 25 models</title>
@@ -1151,7 +1250,7 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-09-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: Compare 87 primary versions across 25 AI families; 93 tested across 6 surveys in fresh chats—plus behavior checks, Agreeableness spread, and ties.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: Does personality tuning change AI answers?</title>
@@ -1160,7 +1259,7 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-09-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: 540 tests on 3 models. Plain rules lifted DeepSeek V4 Pro from 78.3% to 95.0% (+11.7 points by a second jury) on 5 of 20 tasks. No label-alone test.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: What personality type do Meta Muse and Llama test as?</title>
@@ -1169,7 +1268,7 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-09-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.1: Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?</title>
@@ -1178,7 +1277,7 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-09-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: ChatGPT personality test results across GPT Astra, Sol, Terra, and Luna on 6 surveys in fresh chats with no memory—plus 2026 version timeline.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: What personality type does Claude test as?</title>
@@ -1187,7 +1286,7 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-09-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.1: Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory—plus 5-check behavior counts.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: What personality type does Google Gemini test as across Pro, Flash, and Gemma?</title>
@@ -1196,7 +1295,7 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-09-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.1: Google Gemini Pro, Flash, and Gemma 4 test results across 6 surveys in fresh chats with no memory—plus reasoning length and preachiness checks.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
   <entry>
     <title>New study: Published: What personality types do open-weight AI models test as across 12 families?</title>
@@ -1205,6 +1304,6 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-09-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Summary as of version 1.2: Compare 12 open-weight AI families from DeepSeek, Mistral, Qwen, Kimi, Gemma, GLM, MiniMax, Llama, Nemotron, and Cohere across 6 surveys.</summary>
+    <summary>Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.</summary>
   </entry>
 </feed>

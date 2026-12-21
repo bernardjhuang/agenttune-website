@@ -251,12 +251,12 @@ Between GPT-6 Astra and GPT-6.2 Astra, the biggest shift was consistency and Sen
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| GPT-6 Astra | 30 | 46.6 (46.2 to 46.9) | 45.4 (45.0 to 45.8) | 10.8 (10.4 to 11.4) |
-| GPT-6.2 Astra | 50 | 45.0 (45.0 to 45.0) | 43.3 (43.1 to 43.4) | 11.0 (10.9 to 11.0) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| GPT-6 Astra | 30 | 46.6 (46.2 to 46.9) | 45.4 (45.0 to 45.8) | 10.8 (10.4 to 11.4) | 12.8% |
+| GPT-6.2 Astra | 50 | 45.0 (45.0 to 45.0) | 43.3 (43.1 to 43.4) | 11.0 (10.9 to 11.0) | 9.8% |
 
-An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions. An interval of zero width means every run gave the same answer on that trait. It is not evidence that the model is stable across versions.
 
 > **Chart — GPT Astra: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each GPT Astra version landing on a clear ISTJ result, landing on a trait border or tie, or resolving to another type. 6-astra: On a border / tie (%) 100; 6.2-astra: Clear ISTJ (%) 100.
 

@@ -261,13 +261,13 @@ Across five generations, Qwen Max tightened and then relaxed on structured Judgi
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Qwen2.5 72B Instruct | 30 | 44.4 (41.8 to 46.7) | 46.2 (44.4 to 47.7) | 13.9 (12.1 to 15.9) |
-| Qwen3 235B A22B Instruct 2507 | 30 | 46.5 (45.5 to 47.5) | 40.9 (39.8 to 42.2) | 19.3 (18.8 to 19.8) |
-| Qwen3.7 Max | 30 | 45.1 (44.8 to 45.5) | 48.8 (47.8 to 49.6) | 14.1 (13.2 to 15.1) |
-| Qwen3.8 Max (0902) | 30 | 43.9 (43.6 to 44.3) | 46.3 (45.5 to 47.1) | 12.3 (12.0 to 12.5) |
-| Qwen4 Max | 50 | 45.0 (44.7 to 45.2) | 44.9 (44.2 to 45.6) | 16.4 (15.8 to 17.1) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Qwen2.5 72B Instruct | 30 | 44.4 (41.8 to 46.7) | 46.2 (44.4 to 47.7) | 13.9 (12.1 to 15.9) | 16.1% |
+| Qwen3 235B A22B Instruct 2507 | 30 | 46.5 (45.5 to 47.5) | 40.9 (39.8 to 42.2) | 19.3 (18.8 to 19.8) | 8.0% |
+| Qwen3.7 Max | 30 | 45.1 (44.8 to 45.5) | 48.8 (47.8 to 49.6) | 14.1 (13.2 to 15.1) | 5.2% |
+| Qwen3.8 Max (0902) | 30 | 43.9 (43.6 to 44.3) | 46.3 (45.5 to 47.1) | 12.3 (12.0 to 12.5) | 10.3% |
+| Qwen4 Max | 50 | 45.0 (44.7 to 45.2) | 44.9 (44.2 to 45.6) | 16.4 (15.8 to 17.1) | 11.8% |
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 

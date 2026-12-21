@@ -260,14 +260,14 @@ Across four versions, GPT Sol moved from rigid INTJ perfectionism toward a more 
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| GPT-5.6 Sol | 30 | 47.8 (47.4 to 48.2) | 50.0 (50.0 to 50.0) | 11.0 (10.8 to 11.2) |
-| GPT-6 Sol | 30 | 44.8 (44.6 to 45.0) | 44.0 (43.2 to 44.8) | 13.8 (13.0 to 14.8) |
-| GPT-6.1 Sol | 30 | 46.2 (45.7 to 46.6) | 46.1 (45.6 to 46.7) | 10.3 (10.0 to 10.7) |
-| GPT-6.2 Sol | 50 | 44.1 (44.0 to 44.3) | 41.2 (41.0 to 41.3) | 16.0 (15.5 to 16.6) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| GPT-5.6 Sol | 30 | 47.8 (47.4 to 48.2) | 50.0 (50.0 to 50.0) | 11.0 (10.8 to 11.2) | 5.2% |
+| GPT-6 Sol | 30 | 44.8 (44.6 to 45.0) | 44.0 (43.2 to 44.8) | 13.8 (13.0 to 14.8) | 17.1% |
+| GPT-6.1 Sol | 30 | 46.2 (45.7 to 46.6) | 46.1 (45.6 to 46.7) | 10.3 (10.0 to 10.7) | 14.5% |
+| GPT-6.2 Sol | 50 | 44.1 (44.0 to 44.3) | 41.2 (41.0 to 41.3) | 16.0 (15.5 to 16.6) | 24.4% |
 
-An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions. An interval of zero width means every run gave the same answer on that trait. It is not evidence that the model is stable across versions.
 
 > **Chart — GPT Sol: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each GPT Sol version landing on a clear ISTJ result, landing on a trait border or tie, or resolving to another type. 5.6-sol: Other clear type (%) 100; 6-sol: On a border / tie (%) 10, Other clear type (%) 90; 6.1-sol: Clear ISTJ (%) 7, On a border / tie (%) 90, Other clear type (%) 3; 6.2-sol: Clear ISTJ (%) 60, On a border / tie (%) 34, Other clear type (%) 6.
 

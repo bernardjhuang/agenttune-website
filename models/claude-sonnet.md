@@ -260,12 +260,12 @@ Across four releases, Claude Sonnet scored as more structured, calm and consiste
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Claude Sonnet 4.5 | 30 | 42.8 (42.1 to 43.4) | 41.3 (40.9 to 41.8) | 19.8 (19.5 to 19.9) |
-| Claude Sonnet 4.6 | 30 | 43.7 (43.4 to 43.9) | 41.9 (41.5 to 42.3) | 18.4 (17.8 to 19.1) |
-| Claude Sonnet 5 | 30 | 44.8 (44.4 to 45.3) | 42.0 (41.7 to 42.3) | 18.8 (18.3 to 19.3) |
-| Claude Sonnet 5.5 | 50 | 45.5 (45.3 to 45.7) | 49.0 (48.9 to 49.0) | 10.4 (10.2 to 10.6) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Claude Sonnet 4.5 | 30 | 42.8 (42.1 to 43.4) | 41.3 (40.9 to 41.8) | 19.8 (19.5 to 19.9) | 14.4% |
+| Claude Sonnet 4.6 | 30 | 43.7 (43.4 to 43.9) | 41.9 (41.5 to 42.3) | 18.4 (17.8 to 19.1) | 15.9% |
+| Claude Sonnet 5 | 30 | 44.8 (44.4 to 45.3) | 42.0 (41.7 to 42.3) | 18.8 (18.3 to 19.3) | 15.5% |
+| Claude Sonnet 5.5 | 50 | 45.5 (45.3 to 45.7) | 49.0 (48.9 to 49.0) | 10.4 (10.2 to 10.6) | 12.9% |
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 

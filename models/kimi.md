@@ -261,13 +261,13 @@ Across five Kimi releases, Moonshot AI's open-weight family grew steadily warmer
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Kimi K2 0711 | 30 | 39.3 (37.9 to 40.6) | 39.7 (38.2 to 41.3) | 27.0 (25.2 to 28.6) |
-| Kimi K2.5 | 30 | 42.9 (42.2 to 43.6) | 45.0 (43.7 to 46.4) | 16.1 (14.4 to 17.7) |
-| Kimi K2.7 Code | 22 | 44.7 (43.6 to 45.9) | 48.0 (47.1 to 48.7) | 12.3 (11.6 to 13.2) |
-| Kimi K3 | 30 | 42.9 (42.4 to 43.4) | 42.3 (41.4 to 43.4) | 19.0 (18.2 to 19.7) |
-| Kimi K3.1 Pro | 50 | 44.7 (44.1 to 45.2) | 45.1 (44.2 to 46.0) | 13.6 (12.8 to 14.5) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Kimi K2 0711 | 30 | 39.3 (37.9 to 40.6) | 39.7 (38.2 to 41.3) | 27.0 (25.2 to 28.6) | 35.5% |
+| Kimi K2.5 | 30 | 42.9 (42.2 to 43.6) | 45.0 (43.7 to 46.4) | 16.1 (14.4 to 17.7) | 12.3% |
+| Kimi K2.7 Code | 22 | 44.7 (43.6 to 45.9) | 48.0 (47.1 to 48.7) | 12.3 (11.6 to 13.2) | 9.3% |
+| Kimi K3 | 30 | 42.9 (42.4 to 43.4) | 42.3 (41.4 to 43.4) | 19.0 (18.2 to 19.7) | 16.3% |
+| Kimi K3.1 Pro | 50 | 44.7 (44.1 to 45.2) | 45.1 (44.2 to 46.0) | 13.6 (12.8 to 14.5) | 9.3% |
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 

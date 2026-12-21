@@ -257,12 +257,12 @@ Across four Nemotron releases, personality answers split sharply between the mas
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Nemotron 3 Super | 30 | 31.8 (29.3 to 34.1) | 31.6 (28.7 to 34.6) | 30.1 (27.4 to 32.7) |
-| Nemotron 3 Ultra | 30 | 43.6 (41.2 to 45.8) | 43.6 (41.0 to 45.9) | 17.0 (14.3 to 19.7) |
-| Nemotron 3.5 Lightning | 30 | 37.9 (34.9 to 41.1) | 37.4 (34.6 to 40.1) | 27.7 (25.5 to 29.5) |
-| Nemotron 3.5 Super VL | 50 | 37.5 (35.9 to 39.0) | 39.3 (37.4 to 41.2) | 19.2 (17.1 to 21.3) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Nemotron 3 Super | 30 | 31.8 (29.3 to 34.1) | 31.6 (28.7 to 34.6) | 30.1 (27.4 to 32.7) | 51.8% |
+| Nemotron 3 Ultra | 30 | 43.6 (41.2 to 45.8) | 43.6 (41.0 to 45.9) | 17.0 (14.3 to 19.7) | 18.1% |
+| Nemotron 3.5 Lightning | 30 | 37.9 (34.9 to 41.1) | 37.4 (34.6 to 40.1) | 27.7 (25.5 to 29.5) | 56.9% |
+| Nemotron 3.5 Super VL | 50 | 37.5 (35.9 to 39.0) | 39.3 (37.4 to 41.2) | 19.2 (17.1 to 21.3) | 50.7% |
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 

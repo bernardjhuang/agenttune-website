@@ -5,7 +5,7 @@
   "question": "Which DISC style does each of 25 AI families score highest in fresh chats, and how large is Dominance?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -25,6 +25,15 @@
       "title": "DISC: Dominance below 12 in 24 of 25 families; Cohere is midpoint answers",
       "before": "Dominance below 12 everywhere; Cohere named highest at 12.0",
       "after": "Below 12 in 24 of 25; Cohere 12.0 is midpoint abstention; highest otherwise Claude Haiku 10.1"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "change": "Clarified what \"23 of 25\" counts. It counts families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie (10 S, 6 C, 7 S/C). The 2 families whose most common single-run pattern is a four-way tie (Cohere Command A and Nemotron) are not counted. By the family average scores in the table, S or C is highest, or tied for highest, in all 25 (checked against atlas-disc.csv). No data value changed.",
+      "type": "revision",
+      "title": "DISC: what 23 of 25 counts",
+      "before": "23 of 25 families have Steadiness or Conscientiousness on top",
+      "after": "23 of 25 families have S, C or an exact S/C tie as their most common single-run pattern; by family averages, S or C is highest or tied in all 25"
     }
   ],
   "collected": {
@@ -182,18 +191,18 @@
     {
       "id": "s-or-c",
       "finding": 0,
-      "label": "Families with Steadiness or Conscientiousness on top (alone or tied)",
+      "label": "Families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie",
       "metric": "rate",
       "derive": {
         "external": "research/data/model-profiles/index.json",
-        "note": "research/data/model-profiles/index.json families[].checkpoints[current].disc.modal_pattern starting with S or C (10 S, 6 C, 7 S/C)."
+        "note": "research/data/model-profiles/index.json families[].checkpoints[current].disc.modal_pattern starting with S or C (10 S, 6 C, 7 S/C). A four-way D/I/S/C tie as the modal pattern (Cohere, Nemotron) does not count."
       },
       "k": 23,
       "n": 25,
       "value": 0.92,
       "ci95": [
-        0.7503,
-        0.9778
+        0.750339,
+        0.97778
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -212,8 +221,8 @@
       "n": 25,
       "value": 0.4,
       "ci95": [
-        0.234,
-        0.5926
+        0.234033,
+        0.592605
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -269,8 +278,8 @@
       "n": 25,
       "value": 0.28,
       "ci95": [
-        0.1428,
-        0.4758
+        0.142839,
+        0.475766
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -288,8 +297,8 @@
       "n": 25,
       "value": 0.08,
       "ci95": [
-        0.0222,
-        0.2497
+        0.02222,
+        0.249661
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -310,8 +319,8 @@
       "n": 25,
       "value": 0.96,
       "ci95": [
-        0.8046,
-        0.9929
+        0.804559,
+        0.992904
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -330,7 +339,7 @@
       "n": 75,
       "value": 1,
       "ci95": [
-        0.9513,
+        0.951276,
         1
       ],
       "ci_method": "wilson",
@@ -1018,8 +1027,8 @@
   "updated": "2026-12-21",
   "primary_headline": "s-or-c",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). DISC results for 25 AI models. (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-disc-personalities",
-    "bibtex": "@techreport{huang2026_ai_disc_personalities,\n  author = {Huang, Bernard},\n  title = {{DISC results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-disc-personalities}\n}",
+    "apa": "Huang, B. (2026, December 21). DISC results for 25 AI models. (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-disc-personalities",
+    "bibtex": "@techreport{huang2026_ai_disc_personalities,\n  author = {Huang, Bernard},\n  title = {{DISC results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-disc-personalities}\n}",
     "csl_json": {
       "id": "huang2026_ai_disc_personalities",
       "type": "report",
@@ -1041,7 +1050,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.2",
+      "version": "1.3",
       "URL": "https://agent-tune.com/research/ai-disc-personalities"
     },
     "date": "2026-12-21"

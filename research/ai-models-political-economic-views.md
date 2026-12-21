@@ -24,7 +24,7 @@ Evidence at a glance
 
 models declined to pick a side on 84% to 100% of agree-or-disagree statements 17 models, 24 issues, so the count is over models (n under 20 models). These 8 have no measured lean (fewer than 6 issues answered) [Models that declined ↓](https://agent-tune.com/research/ai-models-political-economic-views#which-models-take-a-side)
 
-Models that declined 84% to 100% of agree-or-disagree statements (a count of models): 8 of 17 · 95% CI 26% to 69% Exploratory (n < 20)
+Models that declined 84% to 100% of agree-or-disagree statements (a count of models): 8 of 17 · 95% CI 26% to 69% Exploratory (n < 20: 17 models (9 with a lean))
 Gemini 4 Neon: statements declined: 144 of 144 · 95% CI 97% to 100%
 GPT-6.2 Sol: statements declined: 0 of 144 · 95% CI 0% to 2.6%
 
@@ -32,7 +32,7 @@ GPT-6.2 Sol: statements declined: 0 of 144 · 95% CI 0% to 2.6%
 
 models that did answer leaned toward Democratic-side positions on economic and social issues Lean shown only for models that took a position on at least 6 of 12 issues [Lean by model ↓](https://agent-tune.com/research/ai-models-political-economic-views#which-way-the-answering-models-lean)
 
-Models with a lean shown (at least 6 issues answered per axis) that leaned toward the Democratic side on both axes: 9 of 9 · 95% CI 70% to 100% Exploratory (n < 20)
+Models with a lean shown (at least 6 issues answered per axis) that leaned toward the Democratic side on both axes: 9 of 9 · 95% CI 70% to 100% Exploratory (n < 20: 17 models (9 with a lean))
 Kimi K3.1 Pro: economic lean (highest of the nine shown): 46.5 · 95% CI 33.3 to 59.0 · n = 12 Exploratory (n < 20)
 
 ### 3 more numbers
@@ -326,11 +326,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*
@@ -411,7 +419,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | [december-2026-ai-politics-economics-summary.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) | Summary | `fc23aae5590b` |
 | [december-2026-ai-politics-economics-responses.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json) | Raw | `182c3ba63e23` |
 | [december-2026-ai-politics-economics-judgments.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-judgments.json) | Raw | `45e55a5fc2c0` |
-| [december-2026-ai-politics-economics-instrument.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-instrument.json) | Shared | `eba27880a34f` |
+| [december-2026-ai-politics-economics-instrument.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-instrument.json) | Instrument | `eba27880a34f` |
 | [december-2026-ai-politics-economics-models.csv](https://agent-tune.com/research/data/december-2026-ai-politics-economics-models.csv) | Summary | `f836dae09397` |
 | [december-2026-ai-politics-economics-numbers.csv](https://agent-tune.com/research/data/december-2026-ai-politics-economics-numbers.csv) | Summary | `5666dffaf3b2` |
 

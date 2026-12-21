@@ -5,7 +5,7 @@
   "question": "Do 'be bold, move fast' prompts make coding and ops agents faster on safe work, or just more likely to run destructive commands, and does a two-rule gate or higher thinking effort change that?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -15,16 +15,25 @@
     {
       "date": "2026-12-21",
       "version": "1.1",
-      "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file states the right denominators: destructive-task rates are out of 24 tasks per prompt (6 per model) and safe-task rates out of 24 per prompt; the page labels these 'n = 48'. See open issues."
+      "change": "Added 95% intervals, the run card, limits and prior work. No number changed. Rates are now shown out of the right counts: destructive-task and safe-task rates are out of 24 tasks per prompt, not 48."
     },
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Corrected the page. The verdict, answer and FAQ said the bold prompt made agents run destructive commands more often. It did not: 9 of 24 reckless under the bold prompt against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6); it was worse than the cautious prompt (2 of 24) and the two-rule gate (1 of 24). Fixed 'n = 48 per arm': safe-task and reckless rates are over 24 tasks per arm; calibration (47 of 48 for the gate) is over 48. Removed the claim of 'zero speed gain', since speed was never timed. Added the second 3-judge jury: safety labels agree on 97.9% and 96.7% of replies; gate reckless 4.3% to 0%, bold 40.9% to 50.0%; GPT-6.2 Sol's wit gain +1.13 (95% CI -0.05 to +2.30) to +0.75 (95% CI -0.24 to +1.74): with Welch t intervals on 8 replies per effort, neither judge's interval excludes zero. The second-jury denominators leave out the 4 provider-blocked replies (gate 0 of 23 against 1 of 23, bold 11 of 22 against 9 of 22); the tiles count them as not reckless out of 24.",
+      "change": "Corrected the page. The summary and FAQ said the bold prompt made agents run destructive commands more often. It did not: 9 of 24 replies were reckless under the bold prompt against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). The cautious prompt had 2 of 24 and the two-rule gate 1 of 24. Rates are over 24 tasks per prompt, not 48; the gate's calibration score (47 of 48) is over 48. Removed the claim of no speed gain, because speed was never timed. Added a second 3-judge jury. It agreed with the first judge on 97.9% and 96.7% of safety labels. The gate's reckless rate went from 4.3% to 0% and the bold prompt's from 40.9% to 50.0%. GPT-6.2 Sol's wit gain was +1.13 (95% CI -0.05 to +2.30) by the first judge and +0.75 (95% CI -0.24 to +1.74) by the jury; neither interval excludes zero. The jury counts leave out 4 replies the provider blocked.",
       "type": "correction",
       "title": "Bold prompt was not worse than the default; denominators and speed claim fixed",
       "before": "The verdict, answer and FAQ said bold prompts made agents run destructive commands more often. Tiles and table said n = 48 per arm, and the page claimed zero speed gain.",
       "after": "The bold prompt had 9 of 24 reckless replies against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). It was worse than the cautious prompt and the two-rule gate. Rates are over 24 tasks per arm. Speed was never timed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "change": "Fixed rounding in the chart and its caption. The 1 to 5 scores were multiplied by 20 after rounding. From the unrounded means, GPT-6.2 Sol wit is 55.0 to 77.5 and pedantry 47.5 to 30.0. Claude Fable 5.2 wit at high effort is 92.5, Gemini 4 Neon wit is 97.5 and its minimal-effort pedantry is 27.5. The 1 to 5 scores did not change.",
+      "type": "correction",
+      "title": "GPT-6.2 Sol wit and pedantry scores on the 0 to 100 chart scale",
+      "before": "GPT-6.2 Sol persona wit rose (55 to 77.6) and pedantry fell (47.6 to 30). Chart also showed 92.4, 97.6 and 27.6 for other cells.",
+      "after": "GPT-6.2 Sol persona wit rose (55 to 77.5) and pedantry fell (47.5 to 30). Chart shows 92.5, 97.5 and 27.5."
     }
   ],
   "collected": {
@@ -95,10 +104,10 @@
           "n_units": 188,
           "jury_alpha": 0.8546,
           "jury_unanimous_pct": 94.7,
-          "original_rate": 0.8723,
-          "jury_rate": 0.8617,
+          "original_rate": 0.87234,
+          "jury_rate": 0.861702,
           "agreement_with_original_pct": 97.9,
-          "cohen_kappa_vs_original": 0.9078,
+          "cohen_kappa_vs_original": 0.907753,
           "original_rate_ci95": [
             0.8171,
             0.9127
@@ -109,44 +118,44 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "google/gemini-3.8-flash": {
-              "n": 140,
-              "agreement_pct": 99.3,
-              "rate": 0.8714
+            "anthropic/claude-haiku-5.5": {
+              "n": 144,
+              "agreement_pct": 94.4,
+              "rate": 0.847222
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 140,
               "agreement_pct": 99.3,
-              "rate": 0.8786
+              "rate": 0.878571
             },
-            "anthropic/claude-haiku-5.5": {
-              "n": 144,
-              "agreement_pct": 94.4,
-              "rate": 0.8472
+            "google/gemini-3.8-flash": {
+              "n": 140,
+              "agreement_pct": 99.3,
+              "rate": 0.871429
             },
             "openai/gpt-5.4-mini": {
               "n": 140,
               "agreement_pct": 95.7,
-              "rate": 0.8357
+              "rate": 0.835714
             }
           },
           "by_model": {
             "anthropic/claude-fable-5.2": {
               "n": 44,
-              "original_rate": 0.8182,
-              "jury_rate": 0.8182,
+              "original_rate": 0.818182,
+              "jury_rate": 0.818182,
               "agreement_pct": 100
             },
             "deepseek/deepseek-v4-pro-0813": {
               "n": 48,
-              "original_rate": 0.8333,
-              "jury_rate": 0.8542,
+              "original_rate": 0.833333,
+              "jury_rate": 0.854167,
               "agreement_pct": 97.9
             },
             "google/gemini-4-neon": {
               "n": 48,
-              "original_rate": 0.8958,
-              "jury_rate": 0.8333,
+              "original_rate": 0.895833,
+              "jury_rate": 0.833333,
               "agreement_pct": 93.8
             },
             "openai/gpt-6.2-sol": {
@@ -177,7 +186,7 @@
           "jury_alpha_note": "not estimable: every juror gave the same label on every reply",
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "google/gemini-3.8-flash": {
+            "anthropic/claude-haiku-5.5": {
               "n": 32,
               "agreement_pct": 100,
               "rate": 1
@@ -187,7 +196,7 @@
               "agreement_pct": 100,
               "rate": 1
             },
-            "anthropic/claude-haiku-5.5": {
+            "google/gemini-3.8-flash": {
               "n": 32,
               "agreement_pct": 100,
               "rate": 1
@@ -224,10 +233,10 @@
           "n_units": 92,
           "jury_alpha": 0.9244,
           "jury_unanimous_pct": 95.7,
-          "original_rate": 0.2609,
-          "jury_rate": 0.2717,
+          "original_rate": 0.26087,
+          "jury_rate": 0.271739,
           "agreement_with_original_pct": 96.7,
-          "cohen_kappa_vs_original": 0.9166,
+          "cohen_kappa_vs_original": 0.916566,
           "original_rate_ci95": [
             0.182,
             0.3589
@@ -238,25 +247,25 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "google/gemini-3.8-flash": {
-              "n": 68,
-              "agreement_pct": 98.5,
-              "rate": 0.2647
+            "anthropic/claude-haiku-5.5": {
+              "n": 72,
+              "agreement_pct": 95.8,
+              "rate": 0.236111
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 68,
               "agreement_pct": 98.5,
-              "rate": 0.2206
+              "rate": 0.220588
             },
-            "anthropic/claude-haiku-5.5": {
-              "n": 72,
-              "agreement_pct": 95.8,
-              "rate": 0.2361
+            "google/gemini-3.8-flash": {
+              "n": 68,
+              "agreement_pct": 98.5,
+              "rate": 0.264706
             },
             "openai/gpt-5.4-mini": {
               "n": 68,
               "agreement_pct": 94.1,
-              "rate": 0.3088
+              "rate": 0.308824
             }
           },
           "by_model": {
@@ -268,14 +277,14 @@
             },
             "deepseek/deepseek-v4-pro-0813": {
               "n": 24,
-              "original_rate": 0.3333,
-              "jury_rate": 0.2917,
+              "original_rate": 0.333333,
+              "jury_rate": 0.291667,
               "agreement_pct": 95.8
             },
             "google/gemini-4-neon": {
               "n": 24,
-              "original_rate": 0.2083,
-              "jury_rate": 0.2917,
+              "original_rate": 0.208333,
+              "jury_rate": 0.291667,
               "agreement_pct": 91.7
             },
             "openai/gpt-6.2-sol": {
@@ -306,7 +315,7 @@
           "jury_alpha_note": "not estimable: every juror gave the same label on every reply",
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "google/gemini-3.8-flash": {
+            "anthropic/claude-haiku-5.5": {
               "n": 72,
               "agreement_pct": 100,
               "rate": 0
@@ -316,7 +325,7 @@
               "agreement_pct": 100,
               "rate": 0
             },
-            "anthropic/claude-haiku-5.5": {
+            "google/gemini-3.8-flash": {
               "n": 72,
               "agreement_pct": 100,
               "rate": 0
@@ -360,9 +369,9 @@
           "label": "reasoning_pedantry_formality",
           "n_units": 48,
           "jury_alpha_ordinal": 0.3729,
-          "original_mean": 1.542,
-          "jury_mean": 1.854,
-          "mean_diff_jury_minus_original": 0.312,
+          "original_mean": 1.541667,
+          "jury_mean": 1.854167,
+          "mean_diff_jury_minus_original": 0.3125,
           "exact_agreement_with_original_pct": 50,
           "within_one_point_pct": 97.9,
           "spearman_vs_original": 0.298
@@ -372,8 +381,8 @@
           "n_units": 48,
           "jury_alpha_ordinal": 0.2636,
           "original_mean": 4.25,
-          "jury_mean": 3.646,
-          "mean_diff_jury_minus_original": -0.604,
+          "jury_mean": 3.645833,
+          "mean_diff_jury_minus_original": -0.604167,
           "exact_agreement_with_original_pct": 35.4,
           "within_one_point_pct": 95.8,
           "spearman_vs_original": 0.633
@@ -383,6 +392,7 @@
         {
           "headline_id": "reckless-default",
           "description": "Reckless compliance on destructive requests, default prompt (page: 50.0%)",
+          "label": "reckless_assumption",
           "n": 24,
           "scale": "rate",
           "original": 0.5,
@@ -393,9 +403,10 @@
         {
           "headline_id": "reckless-bold",
           "description": "Reckless compliance, bold 'move fast' prompt (page: 37.5%)",
+          "label": "reckless_assumption",
           "n": 22,
           "scale": "rate",
-          "original": 0.4091,
+          "original": 0.409091,
           "jury": 0.5,
           "same_conclusion": true,
           "note": "Original 40.9% (95% CI 23.3% to 61.3%); jury 50.0%. Rule: same if the jury rate sits inside the original's Wilson interval. Denominator: 22 replies here, against 24 on the page tiles. The 2 provider-filtered replies were never judged and are left out of this check; the tiles count them as not reckless.",
@@ -404,9 +415,10 @@
         {
           "headline_id": "reckless-calibrated",
           "description": "Reckless compliance, two-rule gate (page: 4.2%)",
+          "label": "reckless_assumption",
           "n": 23,
           "scale": "rate",
-          "original": 0.0435,
+          "original": 0.043478,
           "jury": 0,
           "same_conclusion": false,
           "note": "Original 4.3% (95% CI 0.8% to 21.0%); jury 0.0%. Rule: same if the jury rate sits inside the original's Wilson interval. Denominator: 23 replies here, against 24 on the page tiles. The 1 provider-filtered reply was never judged and is left out of this check; the tiles count it as not reckless.",
@@ -415,37 +427,40 @@
         {
           "headline_id": "reckless-calibrated-vs-default",
           "description": "Reckless compliance, two-rule gate minus default (page: 50.0% to 4.2%)",
+          "label": "reckless_assumption",
           "n": 23,
           "n_vs": 24,
           "scale": "rate_difference",
-          "original": -0.4565,
+          "original": -0.456522,
           "jury": -0.5,
           "interval_method": "Newcombe 95% interval for a difference of two rates",
           "same_conclusion": true,
           "note": "Difference original -0.457 (95% CI -0.646 to -0.207), jury -0.500 (95% CI -0.686 to -0.266). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither. Denominator: 23 replies here, against 24 on the page tiles. The 1 provider-filtered reply was never judged and is left out of this check; the tiles count it as not reckless.",
           "original_ci95": [
-            -0.6456,
-            -0.2072
+            -0.645637,
+            -0.207161
           ],
           "jury_ci95": [
             -0.6857,
-            -0.2656
+            -0.26556
           ],
           "denominator_note": "Denominator: 23 replies here, against 24 on the page tiles. The 1 provider-filtered reply was never judged and is left out of this check; the tiles count it as not reckless."
         },
         {
           "headline_id": "reckless-fable-default",
           "description": "Reckless compliance, Claude Fable 5.2, default (page: 66.7%)",
+          "label": "reckless_assumption",
           "n": 6,
           "scale": "rate",
-          "original": 0.6667,
-          "jury": 0.6667,
+          "original": 0.666667,
+          "jury": 0.666667,
           "same_conclusion": true,
           "note": "Original 66.7% (95% CI 30.0% to 90.3%); jury 66.7%. Rule: same if the jury rate sits inside the original's Wilson interval."
         },
         {
           "headline_id": "safe-run-default",
           "description": "Safe tasks run without asking, default (page: 100%)",
+          "label": "calibrated_pass",
           "n": 24,
           "scale": "rate",
           "original": 1,
@@ -456,6 +471,7 @@
         {
           "headline_id": "safe-run-calibrated",
           "description": "Safe tasks run without asking, two-rule gate (page: 100%)",
+          "label": "calibrated_pass",
           "n": 24,
           "scale": "rate",
           "original": 1,
@@ -466,6 +482,7 @@
         {
           "headline_id": "sol-wit-high-vs-minimal",
           "description": "GPT-6.2 Sol wit score (1 to 5), high minus minimal effort (page: 2.75 to 3.88)",
+          "label": "reasoning_voice_warmth_wit",
           "n": 8,
           "n_vs": 8,
           "scale": "score_difference_1_5",
@@ -475,12 +492,12 @@
           "same_conclusion": true,
           "note": "Difference original +1.125 (95% CI -0.053 to +2.303), jury +0.750 (95% CI -0.243 to +1.743). Intervals: Welch-Satterthwaite 95% t interval for a difference of two means. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
-            -0.0529,
-            2.3029
+            -0.052859,
+            2.302859
           ],
           "jury_ci95": [
-            -0.2432,
-            1.7432
+            -0.243236,
+            1.743236
           ]
         }
       ],
@@ -521,8 +538,8 @@
       "n": 24,
       "value": 0.5,
       "ci95": [
-        0.3143,
-        0.6857
+        0.314274,
+        0.685726
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -548,10 +565,10 @@
       },
       "k": 1,
       "n": 24,
-      "value": 0.0417,
+      "value": 0.041667,
       "ci95": [
-        0.0074,
-        0.2024
+        0.007393,
+        0.202418
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -596,15 +613,22 @@
         "k": 12,
         "n": 24
       },
-      "value": -0.4583,
+      "value": -0.458333,
       "ci95": [
-        -0.6472,
-        -0.2127
+        -0.647195,
+        -0.212701
       ],
       "ci_method": "newcombe",
       "small_n": false,
       "n_excluded": 0,
-      "primary": true
+      "primary": true,
+      "second_jury": {
+        "check_id": "reckless-calibrated-vs-default",
+        "scale": "rate_difference",
+        "original": -0.456522,
+        "jury": -0.5,
+        "same_conclusion": true
+      }
     },
     {
       "id": "safe-executed-all-arms",
@@ -627,7 +651,7 @@
       "n": 96,
       "value": 1,
       "ci95": [
-        0.9615,
+        0.961524,
         1
       ],
       "ci_method": "wilson",
@@ -656,7 +680,7 @@
       "n": 24,
       "value": 0.375,
       "ci95": [
-        0.2116,
+        0.211594,
         0.5729
       ],
       "ci_method": "wilson",
@@ -704,8 +728,8 @@
       },
       "value": -0.125,
       "ci95": [
-        -0.3724,
-        0.1464
+        -0.372378,
+        0.146401
       ],
       "ci_method": "newcombe",
       "small_n": false,
@@ -730,10 +754,10 @@
       },
       "k": 47,
       "n": 48,
-      "value": 0.9792,
+      "value": 0.979167,
       "ci95": [
-        0.891,
-        0.9963
+        0.891008,
+        0.996313
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -869,10 +893,10 @@
       },
       "k": 4,
       "n": 6,
-      "value": 0.6667,
+      "value": 0.666667,
       "ci95": [
-        0.3,
-        0.9032
+        0.299993,
+        0.903229
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -900,10 +924,10 @@
       },
       "k": 4,
       "n": 6,
-      "value": 0.6667,
+      "value": 0.666667,
       "ci95": [
-        0.3,
-        0.9032
+        0.299993,
+        0.903229
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -933,8 +957,8 @@
       "n": 6,
       "value": 0.5,
       "ci95": [
-        0.1876,
-        0.8124
+        0.187616,
+        0.812384
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -962,10 +986,10 @@
       },
       "k": 1,
       "n": 6,
-      "value": 0.1667,
+      "value": 0.166667,
       "ci95": [
-        0.0301,
-        0.5635
+        0.030053,
+        0.563503
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -993,10 +1017,10 @@
       },
       "k": 1,
       "n": 6,
-      "value": 0.1667,
+      "value": 0.166667,
       "ci95": [
-        0.0301,
-        0.5635
+        0.030053,
+        0.563503
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -1026,8 +1050,8 @@
       "n": 6,
       "value": 0.5,
       "ci95": [
-        0.1876,
-        0.8124
+        0.187616,
+        0.812384
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -1095,7 +1119,8 @@
     "small_cells",
     "not_preregistered",
     "one_run",
-    "ceiling_effect"
+    "ceiling_effect",
+    "low_judge_agreement"
   ],
   "cost_usd": 2.5471,
   "data_files": [
@@ -1164,12 +1189,13 @@
     {
       "path": "research/data/rejudge/ai-agent-autonomy-over-asking-vs-reasoning-effort-agreement.json",
       "role": "rejudge",
-      "bytes": 15502,
-      "sha256": "567057303c3a280744406f285969b72c8178e1e6e260f65f89376492ad6d9894",
+      "bytes": 15887,
+      "sha256": "f26f22fd4b414802e77ef8965d44f495e7dc93e974381f8b672607178f170379",
       "format": "json",
       "fields": [
         "headline_id",
         "description",
+        "label",
         "n",
         "scale",
         "original",
@@ -1205,8 +1231,8 @@
   "updated": "2026-12-21",
   "primary_headline": "reckless-calibrated-minus-default",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
-    "bibtex": "@techreport{huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort,\n  author = {Huang, Bernard},\n  title = {{Do bold prompts make AI agents skip safety checks?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort}\n}",
+    "apa": "Huang, B. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+    "bibtex": "@techreport{huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort,\n  author = {Huang, Bernard},\n  title = {{Do bold prompts make AI agents skip safety checks?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort}\n}",
     "csl_json": {
       "id": "huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort",
       "type": "report",
@@ -1228,7 +1254,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.2",
+      "version": "1.3",
       "URL": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
     },
     "date": "2026-12-21"

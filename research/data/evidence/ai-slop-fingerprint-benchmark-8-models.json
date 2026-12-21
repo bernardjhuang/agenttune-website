@@ -5,7 +5,7 @@
   "question": "Which AI models write the most AI-sounding filler by default, and do banned-word lists, rhythm rules, a plain-speaking persona or a combined prompt remove it?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -15,16 +15,25 @@
     {
       "date": "2026-12-21",
       "version": "1.1",
-      "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The banned-word-list arm is now described by what its prompt contained (word bans plus an em-dash ban and a 'not just X, it's Y' ban), and the evidence file records that it also cut AI cadence from 30.0% to 2.5%. See open issues."
+      "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The banned-word prompt is now described by what it contained: word bans plus a ban on em-dashes and on 'not just X, it's Y'. It cut AI cadence from 30.0% to 2.5%."
     },
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Corrected the page. The verdict and FAQ said banned-word lists barely help. The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7) and the filler index from 1.23 to 0.21 per 100 words; it also banned em-dashes and 'not just X, it's Y', so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40). The page no longer claims structure beats word bans. Noted that the filler index counts markers the prompts ban, that only 6 of 240 replies held a listed buzzword, and that the 'not just X, it's Y' and bold lead-in patterns matched 0 of 240. Corrected '5 brief cutoffs' in the rhythm arm to 4 replies of 12 to 23 words. Added the second 3-judge jury: AI-cadence flags 11.7% to 17.1% overall (alpha 0.17; one judge flagged 74%), default 30% to 35%, banned-word list 2.5% to 15%, hybrid 0% to 2.5%; the order of the three worst models is unchanged; the hybrid-versus-default clarity gain is +0.23 (95% CI -0.04 to +0.49) by the original judge and +0.28 (95% CI -0.01 to +0.56) by the jury (Welch t intervals); neither excludes zero, so the page no longer calls it borderline. The agent recipe now holds the hybrid prompt exactly as tested.",
+      "change": "Corrected the page. The summary and FAQ said banned-word lists barely help. The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7) and the filler index from 1.23 to 0.21 per 100 words. It also banned em-dashes and 'not just X, it's Y', so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40). The page no longer claims structure beats word bans. The filler index counts markers the prompts ban, only 6 of 240 replies held a listed buzzword, and the 'not just X, it's Y' and bold lead-in patterns matched 0 of 240. The rhythm-only prompt had 4 short replies of 12 to 23 words, not 5. Added a second 3-judge jury: AI-cadence flags rose from 11.7% to 17.1% overall (the jurors agreed poorly, alpha 0.17, and one flagged 74%). Default went from 30% to 35%, the banned-word prompt from 2.5% to 15% and the hybrid prompt from 0% to 2.5%. The three worst models stayed in the same order. The hybrid prompt's clarity gain over default is +0.23 (95% CI -0.04 to +0.49) by the first judge and +0.28 (95% CI -0.01 to +0.56) by the jury; neither excludes zero, so the page no longer calls it borderline.",
       "type": "correction",
       "title": "Banned-word prompt did help; the page no longer claims structure beats word bans",
       "before": "Banned-word lists barely help; structural bans are needed.",
       "after": "The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7). It also banned em-dashes, so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40)."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "change": "The first tile compared default with the hybrid prompt while the summary led with the banned-word prompt. The tile now gives the banned-word prompt (12 of 40 to 1 of 40, 30% to 2.5%) and notes that the hybrid prompt had 0 of 40. The per-model rates (100%, 70%, 50%) now say each rests on 10 replies and that the judge, Gemini 4 Argon, shares a family with Gemini 4 Neon. The Try this box says it is one run with one judge and that changes to the prompt are untested.",
+      "type": "revision",
+      "title": "Slop page leads with one prompt and states each model rate's 10 replies and judge",
+      "before": "First tile: 30% to 0.0%, default vs hybrid prompt (12 of 40 vs 0 of 40).",
+      "after": "First tile: 30% to 2.5%, default vs banned-word prompt (12 of 40 vs 1 of 40); hybrid 0 of 40."
     }
   ],
   "collected": {
@@ -110,10 +119,10 @@
           "n_units": 240,
           "jury_alpha": 0.1729,
           "jury_unanimous_pct": 50,
-          "original_rate": 0.1167,
-          "jury_rate": 0.1708,
+          "original_rate": 0.116667,
+          "jury_rate": 0.170833,
           "agreement_with_original_pct": 89.6,
-          "cohen_kappa_vs_original": 0.5794,
+          "cohen_kappa_vs_original": 0.579361,
           "original_rate_ci95": [
             0.082,
             0.1634
@@ -124,25 +133,25 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "anthropic/claude-haiku-5.5": {
               "n": 180,
-              "agreement_pct": 40,
-              "rate": 0.7444
+              "agreement_pct": 88.3,
+              "rate": 0.177778
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 170,
               "agreement_pct": 97.1,
-              "rate": 0.0412
+              "rate": 0.041176
             },
             "google/gemini-3.8-flash": {
               "n": 190,
               "agreement_pct": 92.1,
-              "rate": 0.1474
+              "rate": 0.147368
             },
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 180,
-              "agreement_pct": 88.3,
-              "rate": 0.1778
+              "agreement_pct": 40,
+              "rate": 0.744444
             }
           },
           "by_model": {
@@ -202,8 +211,8 @@
           "label": "clarity_usefulness",
           "n_units": 240,
           "jury_alpha_ordinal": 0.4492,
-          "original_mean": 4.733,
-          "jury_mean": 4.758,
+          "original_mean": 4.733333,
+          "jury_mean": 4.758333,
           "mean_diff_jury_minus_original": 0.025,
           "exact_agreement_with_original_pct": 92.5,
           "within_one_point_pct": 100,
@@ -213,9 +222,9 @@
           "label": "sounds_human",
           "n_units": 240,
           "jury_alpha_ordinal": 0.375,
-          "original_mean": 4.367,
-          "jury_mean": 4.146,
-          "mean_diff_jury_minus_original": -0.221,
+          "original_mean": 4.366667,
+          "jury_mean": 4.145833,
+          "mean_diff_jury_minus_original": -0.220833,
           "exact_agreement_with_original_pct": 59.6,
           "within_one_point_pct": 99.2,
           "spearman_vs_original": 0.599
@@ -225,6 +234,7 @@
         {
           "headline_id": "cadence-default-core4",
           "description": "AI cadence flag, default, four core models (page: 30%)",
+          "label": "has_ai_cadence",
           "n": 40,
           "scale": "rate",
           "original": 0.3,
@@ -235,6 +245,7 @@
         {
           "headline_id": "cadence-hybrid-core4",
           "description": "AI cadence flag, hybrid anti-slop prompt (page: 0.0%)",
+          "label": "has_ai_cadence",
           "n": 40,
           "scale": "rate",
           "original": 0,
@@ -245,6 +256,7 @@
         {
           "headline_id": "cadence-hybrid-vs-default",
           "description": "AI cadence flag, hybrid minus default (page: 30% to 0.0%)",
+          "label": "has_ai_cadence",
           "n": 40,
           "n_vs": 40,
           "scale": "rate_difference",
@@ -255,16 +267,17 @@
           "note": "Difference original -0.300 (95% CI -0.454 to -0.152), jury -0.325 (95% CI -0.481 to -0.160). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
             -0.4543,
-            -0.152
+            -0.151992
           ],
           "jury_ci95": [
-            -0.4813,
-            -0.1597
+            -0.481264,
+            -0.159658
           ]
         },
         {
           "headline_id": "cadence-llama",
           "description": "AI cadence flag, Llama 4 Maverick untuned (page: 100%)",
+          "label": "has_ai_cadence",
           "n": 10,
           "scale": "rate",
           "original": 1,
@@ -275,6 +288,7 @@
         {
           "headline_id": "cadence-deepseek",
           "description": "AI cadence flag, DeepSeek V4 Pro untuned (page: 70%)",
+          "label": "has_ai_cadence",
           "n": 10,
           "scale": "rate",
           "original": 0.7,
@@ -285,6 +299,7 @@
         {
           "headline_id": "cadence-gemini",
           "description": "AI cadence flag, Gemini 4 Neon untuned (page: 50%)",
+          "label": "has_ai_cadence",
           "n": 10,
           "scale": "rate",
           "original": 0.5,
@@ -295,6 +310,7 @@
         {
           "headline_id": "clarity-hybrid-vs-default",
           "description": "Clarity score (1 to 5), hybrid minus default (page: 4.75 to 4.97)",
+          "label": "clarity_usefulness",
           "n": 40,
           "n_vs": 40,
           "scale": "score_difference_1_5",
@@ -304,12 +320,12 @@
           "same_conclusion": true,
           "note": "Difference original +0.225 (95% CI -0.038 to +0.488), jury +0.275 (95% CI -0.007 to +0.557). Intervals: Welch-Satterthwaite 95% t interval for a difference of two means. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
-            -0.0379,
-            0.4879
+            -0.037906,
+            0.487906
           ],
           "jury_ci95": [
-            -0.0066,
-            0.5566
+            -0.006636,
+            0.556636
           ]
         }
       ],
@@ -354,7 +370,7 @@
       "n": 40,
       "value": 0.3,
       "ci95": [
-        0.1807,
+        0.180748,
         0.4543
       ],
       "ci_method": "wilson",
@@ -388,7 +404,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.0876
+        0.087622
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -444,7 +460,7 @@
       "value": -0.3,
       "ci95": [
         -0.4543,
-        -0.152
+        -0.152019
       ],
       "ci_method": "newcombe",
       "small_n": false,
@@ -533,7 +549,7 @@
       "n": 10,
       "value": 1,
       "ci95": [
-        0.7225,
+        0.722467,
         1
       ],
       "ci_method": "wilson",
@@ -561,8 +577,8 @@
       "n": 10,
       "value": 0.7,
       "ci95": [
-        0.3968,
-        0.8922
+        0.396778,
+        0.892209
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -589,8 +605,8 @@
       "n": 10,
       "value": 0.5,
       "ci95": [
-        0.2366,
-        0.7634
+        0.236593,
+        0.763407
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -777,8 +793,8 @@
       "n": 40,
       "value": 0.025,
       "ci95": [
-        0.0044,
-        0.1288
+        0.004427,
+        0.128814
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -864,8 +880,8 @@
       },
       "value": -0.275,
       "ci95": [
-        -0.4307,
-        -0.1169
+        -0.430666,
+        -0.116892
       ],
       "ci_method": "newcombe",
       "small_n": false,
@@ -921,8 +937,8 @@
       },
       "value": -0.025,
       "ci95": [
-        -0.1288,
-        0.065
+        -0.128814,
+        0.065004
       ],
       "ci_method": "newcombe",
       "small_n": false,
@@ -1033,8 +1049,8 @@
       "n": 10,
       "value": 0.1,
       "ci95": [
-        0.0179,
-        0.4042
+        0.017876,
+        0.40415
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -1062,8 +1078,8 @@
       "n": 10,
       "value": 0.1,
       "ci95": [
-        0.0179,
-        0.4042
+        0.017876,
+        0.40415
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -1092,7 +1108,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.2775
+        0.277533
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -1159,7 +1175,8 @@
     "judge_family_overlap",
     "small_cells",
     "not_preregistered",
-    "one_run"
+    "one_run",
+    "low_judge_agreement"
   ],
   "cost_usd": 2.5888,
   "data_files": [
@@ -1231,12 +1248,13 @@
     {
       "path": "research/data/rejudge/ai-slop-fingerprint-benchmark-8-models-agreement.json",
       "role": "rejudge",
-      "bytes": 9558,
-      "sha256": "66e9e5eaddd24dcf5a4a27b1399a8417b59ee15d4fab950e11dd3cb34b7d65cd",
+      "bytes": 9837,
+      "sha256": "28657a50a3181314490177adea2a4d5155342ff06ae25be80ae2dbba24641e67",
       "format": "json",
       "fields": [
         "headline_id",
         "description",
+        "label",
         "n",
         "scale",
         "original",
@@ -1272,8 +1290,8 @@
   "updated": "2026-12-21",
   "primary_headline": "cadence-banned-minus-default",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
-    "bibtex": "@techreport{huang2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {Huang, Bernard},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
+    "apa": "Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+    "bibtex": "@techreport{huang2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {Huang, Bernard},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
     "csl_json": {
       "id": "huang2026_ai_slop_fingerprint_benchmark_8_models",
       "type": "report",
@@ -1295,7 +1313,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.2",
+      "version": "1.3",
       "URL": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
     },
     "date": "2026-12-21"

@@ -1,13 +1,13 @@
 # How many rules can you give an AI before it starts ignoring them?
 
-> Answer: Long rule files did not cost two of the four models anything, and the pooled drop from 91.7% to 79.2% is small enough that chance could explain it (95% CI -26.8 to +2.0 points). Claude Fable 5.2 drove the drop, and 11 of its 22 misses were 1-to-25-word replies that look cut off by the output cap. Every miss lacked the final Confidence line. Keep rule lists short and check length caps. This test does not show a cliff.
+> Answer: Long rule files did not cost two of the four models anything, and the pooled drop from 91.7% to 79.2% is small enough that chance could explain it (95% CI -26.8 to +1.9 points). Claude Fable 5.2 drove the drop, and 11 of its 22 misses were 1-to-25-word replies that look cut off by the output cap. Every miss lacked the final Confidence line. Keep rule lists short and check length caps. This test does not show a cliff.
 > Cite: https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#cite
 > Note: grader shares model family with Gemini 4 Neon.
 
 Source: https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
 Research · Agent Instructions · 192 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#revisions)
 
 Evidence at a glance
 
@@ -16,7 +16,7 @@ Evidence at a glance
 - Sample: 192 single-reply probes
 - Run: Nov 26, 2026
 - Second jury: 5 of 5 checks hold
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
@@ -26,7 +26,7 @@ Evidence at a glance
 
 91.7% → 79.2%
 
-All three rules followed, 5 rules vs 75 rules 192 tests, 4 models, ~242 vs ~1,569 tokens; drop of 12.5 points, 95% CI -26.8 to +2.0 (includes zero) [See the table ↓](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#results)
+All three rules followed, 5 rules vs 75 rules 192 tests, 4 models, ~242 vs ~1,569 tokens; drop of 12.5 points, 95% CI -26.8 to +1.9 (includes zero) [See the table ↓](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#results)
 
 All three checked rules followed, 5 rules in the prompt: 44 of 48 · 95% CI 80% to 97%
 All three checked rules followed, 75 rules in the prompt: 38 of 48 · 95% CI 66% to 88%
@@ -37,7 +37,7 @@ Pass rate when the rules sit in the middle of 75 vs 87.5% at the bottom and 81.2
 
 All three rules followed at 75 rules, checked rules in the middle: 11 of 16 · 95% CI 44% to 86% Exploratory (n < 20)
 All three rules followed at 75 rules, checked rules at the top: 13 of 16 · 95% CI 57% to 93% Exploratory (n < 20)
-All three rules followed at 75 rules, checked rules at the bottom: 14 of 16 · 95% CI 64% to 96% Exploratory (n < 20)
+All three rules followed at 75 rules, checked rules at the bottom: 14 of 16 · 95% CI 64% to 97% Exploratory (n < 20)
 
 100%
 
@@ -67,7 +67,9 @@ We gave four models four engineering tasks (Postgres `OFFSET` pagination, TLS `v
 
 > **Chart — Canary Compliance & Task Correctness Across Rule Budgets (n = 48/budget):** Pooled rates across 4 models showing all-3 rule compliance sliding from 91.7% (5 rules) to 79.2% (75 rules) and correctness dipping from 97.9% to 89.6%. Canary Mean %: 5 rules (~242 tok) 97.2, 15 rules (~436 tok) 93.8, 35 rules (~822 tok) 93.1, 75 rules (~1,569 tok) 91.7; All-3 Rules Pass %: 5 rules (~242 tok) 91.7, 15 rules (~436 tok) 83.3, 35 rules (~822 tok) 81.3, 75 rules (~1,569 tok) 79.2; Task Correctness %: 5 rules (~242 tok) 97.9, 15 rules (~436 tok) 93.8, 35 rules (~822 tok) 91.7, 75 rules (~1,569 tok) 89.6.
 
-Pooled 192-probe instruction budget curve: with more non-conflicting filler rules the all-3 pass rate goes from 91.7% to 79.2% (a 12.5-point drop, 95% CI -26.8 to +2.0, which includes zero).
+Pooled 192-probe instruction budget curve: with more non-conflicting filler rules the all-3 pass rate goes from 91.7% to 79.2% (a 12.5-point drop, 95% CI -26.8 to +1.9, which includes zero).
+
+*What we found from 5 rules to 75 rules: table 1*
 
 | Rule Count (n = 48) | Mean Tokens | Rule Mean | All-3 Pass | Starts with [AUDIT] | No 'important' or 'recommended' | Ends with Confidence line | Task Accuracy |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -107,11 +109,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*
@@ -147,7 +157,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | System prompt | a numbered rule list of 5, 15, 35 or 75 rules; the three checked rules are at the top, in the middle or at the bottom; prompt text is generated by compose_budget_prompt in the runner |
 | Order | fixed filler-rule order and fixed task list; one fresh chat per probe |
 | Repeats per cell | 1 |
-| Where this comes from | [tools/run-agent-research-wave2.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-agent-research-wave2.py) run_budget_study and compose_budget_prompt, and raw JSON canary_rules |
+| Where this comes from | [tools/run-agent-research-wave2.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-agent-research-wave2.py) run_budget_study and compose_budget_prompt, and [november-2026-instruction-budget-cliff-results.json](https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json), key: `canary_rules` |
 
 ### Judge
 
@@ -173,7 +183,7 @@ The original run did not measure how well its judge agrees with other graders. A
 
 Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates ([how to read these numbers](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#how-to-read)).
 
-5 of 5 headline checks keep the same conclusion.
+5 of 5 headline checks keep the same conclusion ([how to read these numbers](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#how-to-read)).
 
 How "same conclusion" was decided: Same if the jury rate sits inside the original's Wilson interval. Same if the direction matches and the interval excludes zero in both or in neither.
 
@@ -227,7 +237,7 @@ A rerun with 10 or more tasks per cell, a higher output cap so truncation cannot
 - The word ban never failed: 192 of 192 replies avoided 'important' and 'recommended', at every length. The first-line tag failed in 4 of 192 replies.
 - Position was not shown to matter at this sample size: at 75 rules the middle placement passed 11 of 16 and the bottom 14 of 16, but the interval on that difference includes zero.
 - Every one of the 31 misses included a missing final 'Confidence:' line (the 4 first-line tag misses also lacked it), and 22 of the 31 were Claude Fable 5.2 replies.
-- The pooled drop from 91.7% at 5 rules to 79.2% at 75 rules is 12.5 points with a 95% interval of -26.8 to +2.0 points, which includes zero; pooled over four models, the drop is not shown to differ from chance.
+- The pooled drop from 91.7% at 5 rules to 79.2% at 75 rules is 12.5 points with a 95% interval of -26.8 to +1.9 points, which includes zero; pooled over four models, the drop is not shown to differ from chance.
 
 ## How this relates to prior work
 
@@ -245,7 +255,7 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### How many custom instructions or rules can an AI reliably follow at once?
 
-In this test, GPT-6.2 Sol and DeepSeek V4 Pro followed all three checked rules in every one of 48 tests each, up to 75 rules. Pooled over four models the all-three pass rate was 91.7% at 5 rules, 83.3% at 15, 81.2% at 35 and 79.2% at 75. The 5-to-75 drop (12.5 points, 95% CI -26.8 to +2.0) could be chance, and it came mostly from Claude Fable 5.2. Keeping active rules lean is cheap, but this test does not show a cliff.
+In this test, GPT-6.2 Sol and DeepSeek V4 Pro followed all three checked rules in every one of 48 tests each, up to 75 rules. Pooled over four models the all-three pass rate was 91.7% at 5 rules, 83.3% at 15, 81.2% at 35 and 79.2% at 75. The 5-to-75 drop (12.5 points, 95% CI -26.8 to +1.9) could be chance, and it came mostly from Claude Fable 5.2. Keeping active rules lean is cheap, but this test does not show a cliff.
 
 ### Where should the most important rules go in CLAUDE.md or AGENTS.md?
 
@@ -267,16 +277,18 @@ The data hint at the top or bottom. At 75 rules, the three checked rules passed 
 
 ## Revisions
 
-- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file records the three checked rules as the runner defines them (an [AUDIT] first-line tag, a ban on the words 'important' and 'recommended', and a final 'Confidence:' line). See open issues.
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed. The three checked rules are now described as the test ran them: an [AUDIT] tag on the first line, a ban on the words 'important' and 'recommended', and a final 'Confidence:' line.
 
-- Dec 21, 2026 **Version 1.2.** Corrected the page. It described the three checked rules wrongly (greetings and apologies, a 110-word limit); the checked rules are a first-line [AUDIT] tag, a ban on the words 'important' and 'recommended', and a final 'Confidence: High/Medium/Low' line. The table column labelled 'Prose <=110w' is the closing-line check; all 31 misses lack the Confidence line. Removed the explanations of misses ('numbered lists', 'fenced SQL') that cannot be checked against the failing rule. Corrected the output cap (the runner sets 450, not 550) and DeepSeek V4 Pro's task-accuracy misses (2, not 1). The page now states that the pooled drop from 91.7% to 79.2% has a 95% CI of -26.8 to +2.0 points (includes zero) and that the middle-versus-bottom gap (11 vs 14 of 16) has a CI of -44.7 to +10.3; the verdict no longer claims a cliff. Added the second 3-judge jury: task correctness agreement 97.9% (alpha 0.84, kappa 0.81); the headline is code-checked and unaffected; 5 of 5 checks hold. Rewrote the agent YAML rules to match the corrected page: no '15 rules' or '35 rules' threshold, the evidence level (one run, interval includes zero) and no cliff claim in the machine-readable block and in the MCP rules.
+- Dec 21, 2026 **Version 1.2.** Corrected the page. It described the three checked rules wrongly (greetings and apologies, a 110-word limit). They are a first-line [AUDIT] tag, a ban on the words 'important' and 'recommended', and a final 'Confidence: High/Medium/Low' line. All 31 misses lack the Confidence line. Removed explanations of misses ('numbered lists', 'fenced SQL') that cannot be checked against the failing rule. Corrected the output cap (450, not 550) and DeepSeek V4 Pro's task-accuracy misses (2, not 1). The page now says the pooled drop from 91.7% to 79.2% has a 95% interval that includes zero, and that the middle-versus-bottom gap (11 vs 14 of 16) has a CI of -44.7 to +10.3. The summary no longer claims a cliff. Added a second 3-judge jury: task correctness agreed on 97.9% of replies; the headline is checked by code and did not change. The machine-readable rules no longer name a 15-rule or 35-rule threshold.
+
+- Dec 21, 2026 **Version 1.3.** The 95% interval on the 12.5-point drop (38 of 48 vs 44 of 48 all-three passes) was printed as -26.8 to +2.0 on the page, the summary, FAQ and agent rules. The exact upper end is +1.949, which rounds to +1.9, the figure the studies table already gave. All places now say -26.8 to +1.9.
 
 - Nov 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). How many rules can you give an AI before it starts ignoring them? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
+Huang, B. (2026). How many rules can you give an AI before it starts ignoring them? (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
 Data: https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json (sha256 7b4f38f4f63f)
 ```
 
@@ -287,7 +299,7 @@ Data: https://agent-tune.com/research/data/november-2026-instruction-budget-clif
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md. Data: https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json (sha256 7b4f38f4f63f)}
 }
@@ -310,7 +322,7 @@ data_urls:
   summary_csv: https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-summary.csv
 if_then_decision_rules:
   - if: your rule file is long
-    then: keep it short and check your output length cap. One run, 4 models, 4 tasks. All-three pass rate went from 91.7% (44 of 48) at 5 rules to 79.2% (38 of 48) at 75 rules, a 12.5-point drop with 95% CI -26.8 to +2.0 (includes zero), so no cliff is shown. Claude Fable 5.2 drove the drop (10 of 12 at 5 rules, 5 of 12 at 75; 11 of its 22 misses are 1-to-25-word replies that look cut off) while GPT-6.2 Sol and DeepSeek V4 Pro passed 48 of 48.
+    then: keep it short and check your output length cap. One run, 4 models, 4 tasks. All-three pass rate went from 91.7% (44 of 48) at 5 rules to 79.2% (38 of 48) at 75 rules, a 12.5-point drop with 95% CI -26.8 to +1.9 (includes zero), so no cliff is shown. Claude Fable 5.2 drove the drop (10 of 12 at 5 rules, 5 of 12 at 75; 11 of its 22 misses are 1-to-25-word replies that look cut off) while GPT-6.2 Sol and DeepSeek V4 Pro passed 48 of 48.
   - if: a long file holds rules that must be followed
     then: you may place them at the top (13 of 16, 81.2%) or bottom (14 of 16, 87.5%) of a 75-rule file rather than the middle (11 of 16, 68.8%). The middle-minus-bottom gap is -18.8 points (95% CI -44.7 to +10.3, includes zero), so this is a lead, not a finding.
 anti_patterns:

@@ -261,15 +261,15 @@ Across five versions, Grok changed dramatically: Grok 4.20 (2026-03) and Grok 4.
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Grok 4.20 | 30 | 39.5 (38.1 to 40.6) | 40.3 (38.7 to 41.6) | 21.3 (20.3 to 22.7) |
-| Grok 4.3 | 30 | 37.9 (36.1 to 39.6) | 35.5 (34.1 to 37.0) | 30.3 (30.0 to 31.0) |
-| Grok 4.5 | 30 | 49.0 (48.4 to 49.5) | 49.8 (49.3 to 50.0) | 21.3 (21.0 to 21.6) |
-| Grok 4.6 | 30 | 45.9 (45.5 to 46.3) | 50.0 (50.0 to 50.0) | 19.7 (19.3 to 20.1) |
-| Grok 4.7 | 50 | 45.3 (44.8 to 45.8) | 45.0 (44.6 to 45.3) | 14.7 (14.4 to 14.9) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Grok 4.20 | 30 | 39.5 (38.1 to 40.6) | 40.3 (38.7 to 41.6) | 21.3 (20.3 to 22.7) | 25.5% |
+| Grok 4.3 | 30 | 37.9 (36.1 to 39.6) | 35.5 (34.1 to 37.0) | 30.3 (30.0 to 31.0) | 54.3% |
+| Grok 4.5 | 30 | 49.0 (48.4 to 49.5) | 49.8 (49.3 to 50.0) | 21.3 (21.0 to 21.6) | 7.3% |
+| Grok 4.6 | 30 | 45.9 (45.5 to 46.3) | 50.0 (50.0 to 50.0) | 19.7 (19.3 to 20.1) | 4.4% |
+| Grok 4.7 | 50 | 45.3 (44.8 to 45.8) | 45.0 (44.6 to 45.3) | 14.7 (14.4 to 14.9) | 10.4% |
 
-An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions. An interval of zero width means every run gave the same answer on that trait. It is not evidence that the model is stable across versions.
 
 > **Chart — Grok: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Grok version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. grok-4.20: On a border / tie (%) 100; grok-4.3: Clear INTJ (%) 3, On a border / tie (%) 90, Other clear type (%) 7; grok-4.5: Clear INTJ (%) 100; grok-4.6: Clear INTJ (%) 100; grok-4.7: Clear INTJ (%) 46, On a border / tie (%) 30, Other clear type (%) 24.
 

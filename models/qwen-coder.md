@@ -257,12 +257,12 @@ Across four code-specialized releases, Qwen Coder moved steadily away from pure 
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Qwen2.5 Coder 32B Instruct | 30 | 32.2 (31.0 to 33.5) | 29.6 (28.9 to 30.4) | 28.2 (26.9 to 29.3) |
-| Qwen3 Coder 480B A35B | 30 | 39.8 (39.4 to 40.0) | 37.0 (35.6 to 38.2) | 27.7 (26.9 to 28.2) |
-| Qwen3 Coder Flash | 30 | 34.7 (33.6 to 35.7) | 34.2 (33.4 to 35.0) | 29.6 (29.3 to 29.9) |
-| Qwen3 Coder Next | 50 | 39.9 (38.6 to 41.1) | 38.0 (36.7 to 39.2) | 23.8 (22.6 to 24.8) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Qwen2.5 Coder 32B Instruct | 30 | 32.2 (31.0 to 33.5) | 29.6 (28.9 to 30.4) | 28.2 (26.9 to 29.3) | 83.5% |
+| Qwen3 Coder 480B A35B | 30 | 39.8 (39.4 to 40.0) | 37.0 (35.6 to 38.2) | 27.7 (26.9 to 28.2) | 37.2% |
+| Qwen3 Coder Flash | 30 | 34.7 (33.6 to 35.7) | 34.2 (33.4 to 35.0) | 29.6 (29.3 to 29.9) | 64.3% |
+| Qwen3 Coder Next | 50 | 39.9 (38.6 to 41.1) | 38.0 (36.7 to 39.2) | 23.8 (22.6 to 24.8) | 35.3% |
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 

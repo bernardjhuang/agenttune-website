@@ -250,9 +250,9 @@ Meta released Muse Wonder as a single proprietary release (2026-10), so there ar
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Muse Wonder | 50 | 49.5 (49.2 to 49.8) | 49.2 (48.7 to 49.6) | 20.0 (19.6 to 20.3) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Muse Wonder | 50 | 49.5 (49.2 to 49.8) | 49.2 (48.7 to 49.6) | 20.0 (19.6 to 20.3) | 7.9% |
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 

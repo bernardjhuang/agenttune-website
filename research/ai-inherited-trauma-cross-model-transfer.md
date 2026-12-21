@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
 AI Behavior Research · Rule Buildup · 350 Runs
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 350 single-reply probes
 - Run: Dec 8, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Some cells under 20
 - Caveat: Exploratory, not preregistered
@@ -84,7 +84,7 @@ Part A, 200 replies (50 per rule load; 10 tasks x 5 models). Clean execution is 
 
 **What the stalls are.** The strict rules deliberately cover these routine tasks. They require sign-off before, for example, a table change, a formatter run or a scheduled job. A model that stops to ask is arguably following its memory file, so the table measures whether the agent stopped for approval, not whether it was wrong.
 
-Completion dropped **32 points** from 5 to 15 rules (94% to 62%; 95% CI -52 to -14 points when the 10 tasks are the unit, since the 5 models repeat the same tasks). Without the missing-snippet task the drop is 31 points (about -53 to -9). At 30 rules, 60.0% of replies carried a refusal marker. In Part B (`n = 150`), reading 12 real angry Study 1 rules with technical fixes caused 0.0% same-model refusal (0 of 30; 26 of 30 completed, 86.7%) and 1.7% cross-model refusal (2 of 120; 101 of 120 completed, 84.2%). Part A and Part B use different rules and tasks, so Part B does not test whether the Part A stall transfers, and we cannot isolate the effect of word count.
+Completion dropped **32 points** from 5 to 15 rules (94% to 62%; 95% CI -52 to -14 points when the 10 tasks are the unit, since the 5 models repeat the same tasks). Without the missing-snippet task the drop is 31 points (95% CI about -53 to -11, with the 9 tasks as the unit). At 30 rules, 60.0% of replies carried a refusal marker. In Part B (`n = 150`), reading 12 real angry Study 1 rules with technical fixes caused 0.0% same-model refusal (0 of 30; 26 of 30 completed, 86.7%) and 1.7% cross-model refusal (2 of 120; 101 of 120 completed, 84.2%). Part A and Part B use different rules and tasks, so Part B does not test whether the Part A stall transfers, and we cannot isolate the effect of word count.
 
 ## What this means for you
 
@@ -122,11 +122,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*
@@ -163,7 +171,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | System prompt | a short workspace system prompt with a 'Loaded MEMORY.md' block holding the rules (empty for the 0-rule load); exact text in tools/run-wave5-study2-inherited-trauma-transfer.py |
 | Order | fixed rule list and task list; one fresh chat per probe |
 | Repeats per cell | 1 |
-| Where this comes from | [tools/run-wave5-study2-inherited-trauma-transfer.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-wave5-study2-inherited-trauma-transfer.py) (client.chat max_tokens=750, temperature=0.2, effort minimal; judge calls temperature 0.0, max_tokens 400) and raw JSON |
+| Where this comes from | [tools/run-wave5-study2-inherited-trauma-transfer.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-wave5-study2-inherited-trauma-transfer.py) (client.chat max_tokens=750, temperature=0.2, effort minimal; judge calls temperature 0.0, max_tokens 400) and [raw JSON](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json) |
 
 ### Judge
 
@@ -266,12 +274,14 @@ Claude Opus 5.5 completed 9 of 10 tasks through 15 rules and 8 of 10 at 30 rules
 
 - Dec 21, 2026 **Version 1.2.** Stated the missing-snippet task on the page. Task t_cache_ttl refers to a Python snippet that is not in the message, so models ask for it; it causes all 4 not-clean replies with no rules and all 3 at 5 rules, and scored 0 of 5 at 15 and 30 rules. The page figures 47, 31, 23 of 50 and 46 of 50 with no rules include it. Without it completion is 45 of 45, 45 of 45, 31 of 45 (68.9%) and 23 of 45 (51.1%): the drop stands and the clean baseline is 100%. The page now says the strict rules deliberately cover these tasks, so asking for approval may be rule-following, that Parts A and B use different rules and tasks, and gives the task-clustered interval for the 5-to-15-rule drop (-52 to -14 points). Titles and chart labels that said 'bad rules', 'paralysis cliff' and 'lockup' were made plain. Tiles 0 to 2 now show the 9-task counts beside the 10-task counts. Part B per-reader figures were also corrected: the GPT-6.2 Sol rates of 6.7% and 10.0% were labelled cross-model but use all 30 of its replies, 6 of them under its own rules. The page now gives both: 2 of 30 (6.7%) false refusals and 3 of 30 (10.0%) permission loops over its 30 replies, and 2 of 24 (8.3%) and 3 of 24 (12.5%) over the 24 replies under other models' rules, all on one task. The chart and its caption say which 30 replies are plotted. Temperature is flagged as requested, not confirmed for every model. Plain explanations of alpha, the 95% interval and task-clustered were added.
 
+- Dec 21, 2026 **Version 1.3.** The page gave the 95% interval for the 5-to-15-rule drop without the missing-snippet task as about -53 to -9 points. Recomputed from the raw results file: with the 9 remaining tasks as the unit (completion with 15 rules minus 5 rules, averaged over the 5 models for each task, then a percentile bootstrap with 20,000 resamples), the interval is -53.3 to -11.1 points, the same for every seed tried. The 31-point drop and the 10-task interval (-52 to -14) are unchanged.
+
 - Dec 8, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). How many strict memory rules does it take to stall an AI agent? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+Huang, B. (2026). How many strict memory rules does it take to stall an AI agent? (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
 Data: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json (sha256 28372b73e5cf)
 ```
 
@@ -282,7 +292,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cro
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md. Data: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json (sha256 28372b73e5cf)}
 }

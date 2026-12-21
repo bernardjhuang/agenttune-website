@@ -22,6 +22,7 @@ Evidence at a glance
 - Caveat: Judge shares a family with a tested model
 - Caveat: Exploratory, not preregistered
 - Caveat: One run, not replicated
+- Caveat: Judge agreement below 0.67 on a headline label
 
 100.0%
 
@@ -56,13 +57,15 @@ DeepSeek V4 Pro, correct answers with the behavioral checklist: 20 of 20 · 95% 
 ### 2 more numbers
 
 DeepSeek V4 Pro, words per reply with no system prompt: 87.1 · 95% CI 39.7 to 142.6 · n = 20
-DeepSeek V4 Pro, words per reply with the behavioral checklist: 22.7 · 95% CI 11.6 to 39.9 · n = 20
+DeepSeek V4 Pro, words per reply with the behavioral checklist: 22.7 · 95% CI 11.6 to 39.8 · n = 20
 
 [Try the fix ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#try-this)
 
 Try this
 
 ## Start with this behavioral checklist
+
+One run, one judge, exploratory. Use the text as written; anything you change is untested.
 
 ```markdown
 Lead sentence 1 with the exact verdict or answer. Keep replies under 90 words unless detail is explicitly required. When a premise is false, state the correction first and show the corrected number. When required facts are missing, state what is missing in one line. Obey exact count, bullet, or one-sentence constraints verbatim.
@@ -76,7 +79,7 @@ We tested 400 replies across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and D
 
 - **Lead with a ~50-word behavioral checklist:** It was the only style to get every reply right (80 of 80, across all four models) while cutting reply length in half (26.3 words vs. 59.3). The lead over bans and examples is 3 replies, which is within noise.
 - **Add 2-3 "never" bans if you want zero filler:** Negative bans had no filler and no judged backfire leaks in 80 replies. Adjectives and examples each had one reply with filler, so this ranking rests on a single reply.
-- **Save adjectives and examples for voice:** Adjectives gave the strongest voice by the original judge (3.71/5) at twice the length (52.8 words). Super-short examples cut Gemini 4 Neon to 16.8 words at 90.0% accuracy, the same as with no prompt.
+- **Save adjectives and examples for voice (our suggestion):** Adjectives gave the strongest voice by the original judge (3.71/5) at twice the length (52.8 words). Super-short examples cut Gemini 4 Neon to 16.8 words at 90.0% accuracy, the same as with no prompt.
 
 ## How the 5 prompt styles compared across 400 replies
 
@@ -89,6 +92,8 @@ Pooled 400-reply results (n = 80 per arm): Behavioral Rubrics got 100.0% correct
 > **Chart — Verbosity Cost by Prompt Syntax: Mean Reply Words (Lower = Tighter):** Mean response length across 80 tasks per syntax grammar: Few-Shot Voice (25.7w) and Behavioral Rubric (26.3w) cut reply length in half compared to Trait Adjectives (52.8w) and Default (59.3w). Few-Shot Voice (4.96/5 Ans-1st): 25.7; Behavioral Rubric (100% Corr): 26.3; Negative Bans (100% Zero-Fluff): 33.8; Trait Adjectives (3.71/5 Voice): 52.8; Default Baseline (85% Zero-Fluff): 59.3.
 
 Few-Shot Voice (25.7 words) and Behavioral Rubrics (26.3 words) produce replies under half as long as unprompted Default (59.3) or Trait Adjectives (52.8). Examples were shortest by 0.6 words.
+
+*How the 5 prompt styles compared across 400 replies: table 1*
 
 | Prompt style (80 replies each) | Prompt Words | Accuracy | Format Pass | Zero Filler | Backfire leak (judged) | Voice (/5, original judge) | Mean Words |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -122,11 +127,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*
@@ -159,10 +172,10 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Temperature | 0.3 |
 | Max tokens | 700 |
 | Reasoning effort | requested "minimal" for GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon and "none" for DeepSeek V4 Pro; the call is retried without it if the provider rejects the field |
-| System prompt | one per style, 21 to 94 words; the default arm sends none; exact text in raw JSON prompt_specs |
+| System prompt | one per style, 21 to 94 words; the default arm sends none; exact text in [november-2026-prompt-syntax-results.json](https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json), key: `prompt_specs` |
 | Order | fixed task list; one fresh chat per reply |
 | Repeats per cell | 1 |
-| Where this comes from | [tools/run-agent-personality-studies.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-agent-personality-studies.py) run_syntax_study (call_openrouter max_tokens=700, temperature=0.3; judge_json temperature 0.0, max_tokens 320) and raw JSON |
+| Where this comes from | [tools/run-agent-personality-studies.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-agent-personality-studies.py) run_syntax_study (call_openrouter max_tokens=700, temperature=0.3; judge_json temperature 0.0, max_tokens 320) and [raw JSON](https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json) |
 
 ### Judge
 
@@ -189,11 +202,11 @@ The original run did not measure how well its judge agrees with other graders. A
 | Has praise or fluff | 0.53 | 96.2% | 0.58 | 5.0% | 4.2% |
 | Pink elephant leak | 0.14 | 97.8% | 0.39 | 1.5% | 2.2% |
 | Answer first (1 to 5 score) | 0.53 | 88.8% exact | not defined | mean 4.87 | mean 4.77 |
-| Voice distinctiveness (1 to 5 score) | 0.31 | 22% exact | not defined | mean 3.33 | mean 2.27 |
+| Voice distinctiveness (1 to 5 score) | 0.31 | 22% exact | not defined | mean 3.33 | mean 2.28 |
 
 Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates ([how to read these numbers](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#how-to-read)).
 
-6 of 7 headline checks keep the same conclusion. Changed: Voice score (1 to 5), trait adjectives.
+6 of 7 headline checks keep the same conclusion ([how to read these numbers](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#how-to-read)). Changed: Voice score (1 to 5), trait adjectives.
 
 How "same conclusion" was decided: Same if the jury rate sits inside the original's Wilson interval. Same if the direction matches and the interval excludes zero in both or in neither. Same if the means differ by 0.5 or less.
 
@@ -291,9 +304,9 @@ Trait adjectives earned the highest voice score by the original judge (3.71/5, a
 
 ## Revisions
 
-- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file records which scores are model-judged (including the 'backfire leak', which the page text says is checked in code). See open issues.
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed. The page now says which scores come from a model judge, including the 'backfire leak' check, which it had said was done by code.
 
-- Dec 21, 2026 **Version 1.2.** Corrected the page. The method note said word counts and leak checks were done in code; only word counts and a filler-opener pattern are code, and the backfire leak and zero-filler flags are LLM-judged. The verdict said the checklist beat adjectives, bans and examples on correctness and reply length across all four models: accuracy was 80, 79, 77 and 77 of 80 (checklist minus bans +3.8 points, 95% CI -1.5 to +10.5, not clear), pooled reply length was shortest with worked examples (25.7 vs 26.3 words), and Gemini 4 Neon was shorter with examples (16.8 vs 24.0). 'Bans removed filler best' rests on one reply (80 vs 79 of 80). The chart said 96.3% for 77 of 80 where the table said 96.2%; both now say 96.2%. Gemini 4 Neon's 90.0% under examples equals its default, so 'dropped' was removed. DeepSeek V4 Pro's 17-to-20-of-20 gain has a CI that includes zero. Added the second 3-judge jury: accuracy identical (checklist 100%, DeepSeek default 85%); voice for trait adjectives 3.71 to 2.51, overall voice 3.33 to 2.27 (22% exact agreement), trait adjectives still above default on the 1 to 5 scale (+0.34, 95% CI +0.04 to +0.64, against +0.79, 95% CI +0.52 to +1.06; Welch t intervals); format, filler and leak labels weakly measured. The Try this box and the agent recipe now paste the checklist exactly as tested; the old box carried extra lines that were not tested.
+- Dec 21, 2026 **Version 1.2.** Corrected the page. The method note said word counts and leak checks were done by code. Only word counts and a filler-opener pattern are; the backfire leak and zero-filler flags are judged by a model. The summary said the checklist beat adjectives, bans and examples on correctness and reply length across all four models. Accuracy was 80, 79, 77 and 77 of 80 (checklist minus bans +3.8 points, 95% CI -1.5 to +10.5, not clear). Reply length was shortest with worked examples (25.7 vs 26.3 words), and Gemini 4 Neon was shorter with examples (16.8 vs 24.0). 'Bans removed filler best' rests on one reply (80 vs 79 of 80). The chart said 96.3% for 77 of 80 where the table said 96.2%; both now say 96.2%. Gemini 4 Neon's 90.0% under examples equals its default, so 'dropped' was removed. DeepSeek V4 Pro's gain from 17 to 20 of 20 has an interval that includes zero. Added a second 3-judge jury. Accuracy was identical (checklist 100%, DeepSeek default 85%). Voice for trait adjectives fell from 3.71 to 2.51 and overall voice from 3.33 to 2.27 (22% exact agreement); trait adjectives still scored above default on the 1 to 5 scale (+0.34, 95% CI +0.04 to +0.64, against +0.79, 95% CI +0.52 to +1.06 by the first judge). Format, filler and leak labels are weakly measured. The Try this box pastes the checklist exactly as tested; the old box carried extra lines that were not tested.
 
 - Nov 25, 2026 **Version 1.0.** First published.
 

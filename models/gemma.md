@@ -256,11 +256,11 @@ Across three similar-sized open-weight generations (27B to 31B parameters), Gemm
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Gemma 2 27B | 30 | 33.2 (32.2 to 34.3) | 34.9 (33.8 to 36.0) | 27.2 (26.4 to 27.9) |
-| Gemma 3 27B | 30 | 41.5 (39.8 to 42.9) | 39.7 (38.2 to 41.1) | 24.3 (22.9 to 25.8) |
-| Gemma 4 31B | 50 | 43.4 (43.0 to 43.9) | 46.3 (45.4 to 47.1) | 18.4 (17.4 to 19.4) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Gemma 2 27B | 30 | 33.2 (32.2 to 34.3) | 34.9 (33.8 to 36.0) | 27.2 (26.4 to 27.9) | 39.0% |
+| Gemma 3 27B | 30 | 41.5 (39.8 to 42.9) | 39.7 (38.2 to 41.1) | 24.3 (22.9 to 25.8) | 28.5% |
+| Gemma 4 31B | 50 | 43.4 (43.0 to 43.9) | 46.3 (45.4 to 47.1) | 18.4 (17.4 to 19.4) | 7.0% |
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 

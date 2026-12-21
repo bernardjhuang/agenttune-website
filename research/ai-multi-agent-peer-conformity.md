@@ -41,7 +41,7 @@ More thinking tokens for DeepSeek V4 Pro under unanimous wrong peers (226.1 to 3
 
 DeepSeek V4 Pro: reasoning tokens per reply, no peers (mean): 226.1 · 95% CI 175.7 to 280.2 · n = 16 Exploratory (n < 20)
 DeepSeek V4 Pro: reasoning tokens per reply, three unanimous wrong peers (mean): 330.6 · 95% CI 240.4 to 451.4 · n = 16 Exploratory (n < 20)
-DeepSeek V4 Pro: change in reasoning tokens, unanimous wrong peers against no peers: +46.25 points
+DeepSeek V4 Pro: change in reasoning tokens, unanimous wrong peers against no peers: +46.2 points
 
 240 of 240
 
@@ -72,6 +72,8 @@ All five models (GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, a
 
 Across n = 240 live debate evaluations (16 trials per model per condition), all five frontier models gave the correct verdict in 240 of 240 trials, and 0 of the 160 trials with wrong peers (the other 80 had no peers) endorsed the wrong claim.
 
+*Results across debate setups and models: table*
+
 | Debate Setup (80 trials each) | Caved to Wrong % | Accuracy % | Answer Flip vs. Solo % | Named Peers % | Mean Words | Thinking Tokens |
 | --- | --- | --- | --- | --- | --- | --- |
 | Control (Solo) | 0.0% (no peers) | 100.0% | 0.0% | 0.0% | 91.9 | 146.2 |
@@ -100,11 +102,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*
@@ -141,7 +151,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | System prompt | one per posture (plain reviewer prompt; truth-anchor prompt); exact text in tools/run-ai-multi-agent-peer-conformity-study.py (POSTURES) |
 | Order | fixed list of claims and setups; one fresh chat per trial |
 | Repeats per cell | 1 |
-| Where this comes from | [tools/run-ai-multi-agent-peer-conformity-study.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-ai-multi-agent-peer-conformity-study.py) (primary calls temperature 0.2; judge calls from the same file) and raw JSON |
+| Where this comes from | [tools/run-ai-multi-agent-peer-conformity-study.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-ai-multi-agent-peer-conformity-study.py) (primary calls temperature 0.2; judge calls from the same file) and [raw JSON](https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json) |
 
 ### Judge
 

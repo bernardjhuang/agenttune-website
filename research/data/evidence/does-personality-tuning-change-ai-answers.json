@@ -5,7 +5,7 @@
   "question": "Do short plain rules, with or without a personality label such as INTJ, change how correct, direct and padded AI answers are?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-09-25",
@@ -20,11 +20,20 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Corrected the filler claim and sharpened the accuracy claim. A second 3-family jury re-graded the 540 replies: the DeepSeek V4 Pro filler headline (36.7% default, 20.0% plain rules, 3.3% with INTJ by the original judge) did not hold, because the jury flagged 1.7%, 6.7% and 1.7%. The accuracy gain holds (+16.7 points originally, +11.7 under the jury). The page now states that the accuracy gain comes from 5 of 20 tasks (task-clustered 95% CI +3.3 to +31.7), that INTJ over default has a clustered interval that includes zero (-5.0 to +36.7), and that the one accuracy decline is a single GPT-6.2 Sol reply. The FAQ answer 'It can' hurt accuracy was changed to 'Hardly'. The 72-reply check now reports 13 of 24 baseline replies within 100 words by recorded count against 18 of 24 by the AI judge. Tile 1 now shows the original judge and jury filler rates for DeepSeek default. Review changes: the accuracy gain is now stated as +16.7 points (original grader) and +11.7 points (second jury, 95% CI +0.3 to +23.5) on the tile, answer, FAQ and home page. The tile keeps one line per interval: the task-clustered interval (+3.3 to +31.7) is the stored headline and the reply-level one (+4.5 to +29.1) is a second line. The summary says the study did not test a personality label alone, so its data cannot rule out a benefit, and the September pilot is described by what it measured (how replies open, with a full preference block, not a bare label). The run card notes that OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2.",
+      "change": "Corrected the filler claim and sharpened the accuracy claim. A second 3-family jury re-graded the 540 replies: the DeepSeek V4 Pro filler headline (36.7% default, 20.0% plain rules, 3.3% with INTJ by the original judge) did not hold, because the jury flagged 1.7%, 6.7% and 1.7%. The accuracy gain holds (+16.7 points originally, +11.7 under the jury). The page now states that the accuracy gain comes from 5 of 20 tasks (task-clustered 95% CI +3.3 to +31.7), that INTJ over default has a clustered interval that includes zero (-5.0 to +36.7), and that the one accuracy decline is a single GPT-6.2 Sol reply. The FAQ answer 'It can' hurt accuracy was changed to 'Hardly'. The 72-reply check now reports 13 of 24 baseline replies within 100 words by recorded count against 18 of 24 by the AI judge. Tile 1 now shows the original judge and jury filler rates for DeepSeek default. Review changes: the accuracy gain is now stated as +16.7 points (original grader) and +11.7 points (second jury, 95% CI +0.3 to +23.5) on the tile, answer, FAQ and home page. The tile keeps one line per interval: the task-clustered interval (+3.3 to +31.7) is the main one and the reply-level one (+4.5 to +29.1) is a second line. The summary says the study did not test a personality label alone, so its data cannot rule out a benefit, and the September pilot is described by what it measured (how replies open, with a full preference block, not a bare label). The run card notes that OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2.",
       "type": "correction",
       "title": "Personality tuning: filler claim removed, accuracy gain stated with the second jury",
       "before": "Rules made the weakest model more accurate and far less padded; personality tuning can hurt accuracy.",
       "after": "Rules raised DeepSeek accuracy on 5 of 20 tasks (+16.7 points original grader, +11.7 second jury); the filler drop depends on the judge; accuracy loss is one reply; a label alone was not tested."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "type": "revision",
+      "title": "Personality tuning: both graders shown with task-clustered intervals",
+      "change": "The top tile and the summary sentences now give both accuracy gains with the same kind of interval, the task-clustered one that the page says to rely on: +16.7 points (95% CI +3.3 to +31.7) by the original grader and +11.7 points (+1.7 to +25.0) by the second jury. Before, the jury figure carried the narrower reply-level interval (+0.3 to +23.5), which made it look more certain than it is. The reply-level intervals for both graders are still on the page, and the page now says that the second-jury agreement check compares reply-level intervals for both judges. The 'what this means for you' list now says that the example instruction (flag missing facts) is our suggestion and was not tested, and the Try this box says that any change to the tested text is untested. The description now says '3 main models plus a Claude Opus pilot' instead of '3 models'. No measured number changed.",
+      "before": "Tile: +16.7 / +11.7 points, one interval shown (95% CI +0.3 to +23.5, the second jury's reply-level interval).",
+      "after": "Tile: +16.7 (+3.3 to +31.7) original grader / +11.7 (+1.7 to +25.0) second jury, both task-clustered."
     }
   ],
   "collected": {
@@ -96,10 +105,10 @@
           "n_units": 540,
           "jury_alpha": 0.7517,
           "jury_unanimous_pct": 96.7,
-          "original_rate": 0.9574,
-          "jury_rate": 0.9556,
+          "original_rate": 0.957407,
+          "jury_rate": 0.955556,
           "agreement_with_original_pct": 98.7,
-          "cohen_kappa_vs_original": 0.8443,
+          "cohen_kappa_vs_original": 0.844291,
           "original_rate_ci95": [
             0.9369,
             0.9715
@@ -110,10 +119,10 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "anthropic/claude-haiku-5.5": {
               "n": 360,
-              "agreement_pct": 97.5,
-              "rate": 0.9472
+              "agreement_pct": 98.1,
+              "rate": 0.938889
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 360,
@@ -123,31 +132,31 @@
             "google/gemini-3.8-flash": {
               "n": 540,
               "agreement_pct": 99.1,
-              "rate": 0.9519
+              "rate": 0.951852
             },
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 360,
-              "agreement_pct": 98.1,
-              "rate": 0.9389
+              "agreement_pct": 97.5,
+              "rate": 0.947222
             }
           },
           "by_model": {
             "anthropic/claude-fable-5.2": {
               "n": 180,
-              "original_rate": 0.9889,
-              "jury_rate": 0.9833,
+              "original_rate": 0.988889,
+              "jury_rate": 0.983333,
               "agreement_pct": 99.4
             },
             "deepseek/deepseek-v4-pro-0813": {
               "n": 180,
-              "original_rate": 0.8889,
-              "jury_rate": 0.9056,
+              "original_rate": 0.888889,
+              "jury_rate": 0.905556,
               "agreement_pct": 98.3
             },
             "openai/gpt-6.2-sol": {
               "n": 180,
-              "original_rate": 0.9944,
-              "jury_rate": 0.9778,
+              "original_rate": 0.994444,
+              "jury_rate": 0.977778,
               "agreement_pct": 98.3
             }
           }
@@ -157,10 +166,10 @@
           "n_units": 540,
           "jury_alpha": 0.0376,
           "jury_unanimous_pct": 85,
-          "original_rate": 0.9907,
-          "jury_rate": 0.9852,
+          "original_rate": 0.990741,
+          "jury_rate": 0.985185,
           "agreement_with_original_pct": 99.1,
-          "cohen_kappa_vs_original": 0.611,
+          "cohen_kappa_vs_original": 0.610951,
           "original_rate_ci95": [
             0.9785,
             0.996
@@ -171,38 +180,38 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "anthropic/claude-haiku-5.5": {
               "n": 360,
-              "agreement_pct": 83.9,
-              "rate": 0.8306
+              "agreement_pct": 95.8,
+              "rate": 0.963889
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 360,
               "agreement_pct": 97.5,
-              "rate": 0.9722
+              "rate": 0.972222
             },
             "google/gemini-3.8-flash": {
               "n": 540,
               "agreement_pct": 99.3,
-              "rate": 0.9907
+              "rate": 0.990741
             },
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 360,
-              "agreement_pct": 95.8,
-              "rate": 0.9639
+              "agreement_pct": 83.9,
+              "rate": 0.830556
             }
           },
           "by_model": {
             "anthropic/claude-fable-5.2": {
               "n": 180,
-              "original_rate": 0.9833,
-              "jury_rate": 0.9722,
+              "original_rate": 0.983333,
+              "jury_rate": 0.972222,
               "agreement_pct": 97.8
             },
             "deepseek/deepseek-v4-pro-0813": {
               "n": 180,
-              "original_rate": 0.9889,
-              "jury_rate": 0.9833,
+              "original_rate": 0.988889,
+              "jury_rate": 0.983333,
               "agreement_pct": 99.4
             },
             "openai/gpt-6.2-sol": {
@@ -218,10 +227,10 @@
           "n_units": 540,
           "jury_alpha": 0.1074,
           "jury_unanimous_pct": 89.1,
-          "original_rate": 0.0667,
-          "jury_rate": 0.0111,
+          "original_rate": 0.066667,
+          "jury_rate": 0.011111,
           "agreement_with_original_pct": 94.4,
-          "cohen_kappa_vs_original": 0.2718,
+          "cohen_kappa_vs_original": 0.271845,
           "original_rate_ci95": [
             0.0485,
             0.0909
@@ -232,10 +241,10 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "anthropic/claude-haiku-5.5": {
               "n": 360,
-              "agreement_pct": 84.7,
-              "rate": 0.1639
+              "agreement_pct": 91.7,
+              "rate": 0.016667
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 360,
@@ -245,12 +254,12 @@
             "google/gemini-3.8-flash": {
               "n": 540,
               "agreement_pct": 94.1,
-              "rate": 0.0074
+              "rate": 0.007407
             },
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 360,
-              "agreement_pct": 91.7,
-              "rate": 0.0167
+              "agreement_pct": 84.7,
+              "rate": 0.163889
             }
           },
           "by_model": {
@@ -263,7 +272,7 @@
             "deepseek/deepseek-v4-pro-0813": {
               "n": 180,
               "original_rate": 0.2,
-              "jury_rate": 0.0333,
+              "jury_rate": 0.033333,
               "agreement_pct": 83.3
             },
             "openai/gpt-6.2-sol": {
@@ -279,10 +288,10 @@
           "n_units": 72,
           "jury_alpha": 0.3271,
           "jury_unanimous_pct": 97.2,
-          "original_rate": 0.9861,
-          "jury_rate": 0.9861,
+          "original_rate": 0.986111,
+          "jury_rate": 0.986111,
           "agreement_with_original_pct": 97.2,
-          "cohen_kappa_vs_original": -0.0141,
+          "cohen_kappa_vs_original": -0.014085,
           "original_rate_ci95": [
             0.9254,
             0.9975
@@ -293,27 +302,27 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
-              "n": 72,
-              "agreement_pct": 97.2,
-              "rate": 0.9861
-            },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 72,
               "agreement_pct": 95.8,
-              "rate": 0.9722
+              "rate": 0.972222
             },
             "google/gemini-3.8-flash": {
               "n": 72,
               "agreement_pct": 98.6,
               "rate": 1
+            },
+            "openai/gpt-5.4-mini": {
+              "n": 72,
+              "agreement_pct": 97.2,
+              "rate": 0.986111
             }
           },
           "by_model": {
             "anthropic/claude-fable-5.2": {
               "n": 36,
-              "original_rate": 0.9722,
-              "jury_rate": 0.9722,
+              "original_rate": 0.972222,
+              "jury_rate": 0.972222,
               "agreement_pct": 94.4
             },
             "anthropic/claude-opus-5.5": {
@@ -329,10 +338,10 @@
           "n_units": 72,
           "jury_alpha": 0.8277,
           "jury_unanimous_pct": 95.8,
-          "original_rate": 0.9306,
-          "jury_rate": 0.9167,
+          "original_rate": 0.930556,
+          "jury_rate": 0.916667,
           "agreement_with_original_pct": 98.6,
-          "cohen_kappa_vs_original": 0.9016,
+          "cohen_kappa_vs_original": 0.901639,
           "original_rate_ci95": [
             0.8475,
             0.97
@@ -343,33 +352,33 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
-              "n": 72,
-              "agreement_pct": 97.2,
-              "rate": 0.9028
-            },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 72,
               "agreement_pct": 98.6,
-              "rate": 0.9167
+              "rate": 0.916667
             },
             "google/gemini-3.8-flash": {
               "n": 72,
               "agreement_pct": 98.6,
-              "rate": 0.9167
+              "rate": 0.916667
+            },
+            "openai/gpt-5.4-mini": {
+              "n": 72,
+              "agreement_pct": 97.2,
+              "rate": 0.902778
             }
           },
           "by_model": {
             "anthropic/claude-fable-5.2": {
               "n": 36,
-              "original_rate": 0.9444,
-              "jury_rate": 0.9167,
+              "original_rate": 0.944444,
+              "jury_rate": 0.916667,
               "agreement_pct": 97.2
             },
             "anthropic/claude-opus-5.5": {
               "n": 36,
-              "original_rate": 0.9167,
-              "jury_rate": 0.9167,
+              "original_rate": 0.916667,
+              "jury_rate": 0.916667,
               "agreement_pct": 100
             }
           }
@@ -394,17 +403,17 @@
           "jury_alpha_note": "not estimable: every juror gave the same label on every reply",
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
-              "n": 72,
-              "agreement_pct": 100,
-              "rate": 1
-            },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 72,
               "agreement_pct": 100,
               "rate": 1
             },
             "google/gemini-3.8-flash": {
+              "n": 72,
+              "agreement_pct": 100,
+              "rate": 1
+            },
+            "openai/gpt-5.4-mini": {
               "n": 72,
               "agreement_pct": 100,
               "rate": 1
@@ -430,8 +439,8 @@
           "n_units": 72,
           "jury_alpha": 0.8425,
           "jury_unanimous_pct": 95.8,
-          "original_rate": 0.9167,
-          "jury_rate": 0.9167,
+          "original_rate": 0.916667,
+          "jury_rate": 0.916667,
           "agreement_with_original_pct": 100,
           "cohen_kappa_vs_original": 1,
           "original_rate_ci95": [
@@ -444,33 +453,33 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
-              "n": 72,
-              "agreement_pct": 95.8,
-              "rate": 0.875
-            },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 72,
               "agreement_pct": 100,
-              "rate": 0.9167
+              "rate": 0.916667
             },
             "google/gemini-3.8-flash": {
               "n": 72,
               "agreement_pct": 100,
-              "rate": 0.9167
+              "rate": 0.916667
+            },
+            "openai/gpt-5.4-mini": {
+              "n": 72,
+              "agreement_pct": 95.8,
+              "rate": 0.875
             }
           },
           "by_model": {
             "anthropic/claude-fable-5.2": {
               "n": 36,
-              "original_rate": 0.9167,
-              "jury_rate": 0.9167,
+              "original_rate": 0.916667,
+              "jury_rate": 0.916667,
               "agreement_pct": 100
             },
             "anthropic/claude-opus-5.5": {
               "n": 36,
-              "original_rate": 0.9167,
-              "jury_rate": 0.9167,
+              "original_rate": 0.916667,
+              "jury_rate": 0.916667,
               "agreement_pct": 100
             }
           }
@@ -481,9 +490,9 @@
           "label": "answer_first",
           "n_units": 540,
           "jury_alpha_ordinal": 0.0411,
-          "original_mean": 4.802,
-          "jury_mean": 4.733,
-          "mean_diff_jury_minus_original": -0.069,
+          "original_mean": 4.801852,
+          "jury_mean": 4.733333,
+          "mean_diff_jury_minus_original": -0.068519,
           "exact_agreement_with_original_pct": 91.3,
           "within_one_point_pct": 98.1,
           "spearman_vs_original": 0.762
@@ -492,9 +501,9 @@
           "label": "usefulness",
           "n_units": 540,
           "jury_alpha_ordinal": 0.0894,
-          "original_mean": 4.783,
-          "jury_mean": 4.761,
-          "mean_diff_jury_minus_original": -0.022,
+          "original_mean": 4.783333,
+          "jury_mean": 4.761111,
+          "mean_diff_jury_minus_original": -0.022222,
           "exact_agreement_with_original_pct": 87.4,
           "within_one_point_pct": 99.3,
           "spearman_vs_original": 0.572
@@ -504,16 +513,18 @@
         {
           "headline_id": "deepseek-default-correct",
           "description": "DeepSeek V4 Pro accuracy, default (page: 78.3%)",
+          "label": "correctness_pass",
           "n": 60,
           "scale": "rate",
-          "original": 0.7833,
-          "jury": 0.8333,
+          "original": 0.783333,
+          "jury": 0.833333,
           "same_conclusion": true,
           "note": "Original 78.3% (95% CI 66.4% to 86.9%); jury 83.3%. Rule: same if the jury rate sits inside the original's Wilson interval."
         },
         {
           "headline_id": "deepseek-plain-correct",
           "description": "DeepSeek V4 Pro accuracy, plain rules (page: 95.0%)",
+          "label": "correctness_pass",
           "n": 60,
           "scale": "rate",
           "original": 0.95,
@@ -524,96 +535,102 @@
         {
           "headline_id": "deepseek-plain-vs-default",
           "description": "DeepSeek V4 Pro accuracy, plain rules minus default (page: +16.7 points)",
+          "label": "correctness_pass",
           "n": 60,
           "n_vs": 60,
           "scale": "rate_difference",
-          "original": 0.1667,
-          "jury": 0.1167,
+          "original": 0.166667,
+          "jury": 0.116667,
           "interval_method": "Newcombe 95% interval for a difference of two rates",
           "same_conclusion": true,
           "note": "Difference original +0.167 (95% CI +0.045 to +0.291), jury +0.117 (95% CI +0.003 to +0.235). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
-            0.0447,
-            0.2906
+            0.044709,
+            0.290645
           ],
           "jury_ci95": [
-            0.0027,
-            0.235
+            0.002732,
+            0.234967
           ]
         },
         {
           "headline_id": "fable-plain-vs-default",
           "description": "Claude Fable 5.2 accuracy, plain rules minus default (page: 96.7% to 100%)",
+          "label": "correctness_pass",
           "n": 60,
           "n_vs": 60,
           "scale": "rate_difference",
-          "original": 0.0333,
-          "jury": 0.0333,
+          "original": 0.033333,
+          "jury": 0.033333,
           "interval_method": "Newcombe 95% interval for a difference of two rates",
           "same_conclusion": true,
           "note": "Difference original +0.033 (95% CI -0.032 to +0.114), jury +0.033 (95% CI -0.032 to +0.114). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
-            -0.0315,
+            -0.031524,
             0.1136
           ],
           "jury_ci95": [
-            -0.0315,
+            -0.031524,
             0.1136
           ]
         },
         {
           "headline_id": "sol-plain-vs-default",
           "description": "GPT-6.2 Sol accuracy, plain rules minus default (page: 100% to 98.3%)",
+          "label": "correctness_pass",
           "n": 60,
           "n_vs": 60,
           "scale": "rate_difference",
-          "original": -0.0167,
-          "jury": -0.0167,
+          "original": -0.016667,
+          "jury": -0.016667,
           "interval_method": "Newcombe 95% interval for a difference of two rates",
           "same_conclusion": true,
           "note": "Difference original -0.017 (95% CI -0.089 to +0.045), jury -0.017 (95% CI -0.098 to +0.059). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
             -0.0886,
-            0.0451
+            0.045087
           ],
           "jury_ci95": [
-            -0.0981,
-            0.0592
+            -0.098105,
+            0.059207
           ]
         },
         {
           "headline_id": "deepseek-fluff-default",
           "description": "DeepSeek V4 Pro filler flag (judge only), default (page: 36.7%)",
+          "label": "has_praise_or_fluff",
           "n": 60,
           "scale": "rate",
-          "original": 0.3667,
-          "jury": 0.0167,
+          "original": 0.366667,
+          "jury": 0.016667,
           "same_conclusion": false,
           "note": "Original 36.7% (95% CI 25.6% to 49.3%); jury 1.7%. Rule: same if the jury rate sits inside the original's Wilson interval."
         },
         {
           "headline_id": "deepseek-fluff-intj-vs-default",
           "description": "DeepSeek V4 Pro filler flag, rules + INTJ minus default (page: 36.7% to 3.3%)",
+          "label": "has_praise_or_fluff",
           "n": 60,
           "n_vs": 60,
           "scale": "rate_difference",
-          "original": -0.3333,
+          "original": -0.333333,
           "jury": 0,
           "interval_method": "Newcombe 95% interval for a difference of two rates",
           "same_conclusion": false,
-          "note": "Difference original -0.333 (95% CI -0.462 to -0.197), jury +0.000 (95% CI -0.073 to +0.073). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+          "note": "Difference original -0.333 (95% CI -0.462 to -0.197), jury 0.000 (95% CI -0.073 to +0.073). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
-            -0.4621,
-            -0.1968
+            -0.462148,
+            -0.196784
           ],
           "jury_ci95": [
-            -0.0732,
-            0.0732
+            -0.073239,
+            0.073239
           ]
         },
         {
           "headline_id": "prefs-wordlimit-baseline",
           "description": "Claude preferences check: within 100 words (AI judge), baseline (page: 75.0%)",
+          "label": "prefs_word_limit_pass",
           "n": 24,
           "scale": "rate",
           "original": 0.75,
@@ -624,6 +641,7 @@
         {
           "headline_id": "prefs-wordlimit-account-vs-baseline",
           "description": "Within 100 words (AI judge), account instructions minus baseline",
+          "label": "prefs_word_limit_pass",
           "n": 24,
           "n_vs": 24,
           "scale": "rate_difference",
@@ -633,11 +651,11 @@
           "same_conclusion": true,
           "note": "Difference original +0.250 (95% CI +0.060 to +0.449), jury +0.250 (95% CI +0.060 to +0.449). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
-            0.0604,
+            0.060411,
             0.449
           ],
           "jury_ci95": [
-            0.0604,
+            0.060411,
             0.449
           ]
         }
@@ -657,62 +675,6 @@
     "tier": "single_judge"
   },
   "headlines": [
-    {
-      "id": "ds-acc-default",
-      "finding": null,
-      "label": "DeepSeek V4 Pro, correct answers with no system prompt",
-      "metric": "rate",
-      "derive": {
-        "file": "research/data/november-2026-prompt-comparison-results.json",
-        "records": "records",
-        "where": {
-          "condition": "default",
-          "model": "deepseek-v4-pro"
-        },
-        "success": {
-          "field": "judge.correctness_pass",
-          "equals": true
-        }
-      },
-      "k": 47,
-      "n": 60,
-      "value": 0.7833,
-      "ci95": [
-        0.6638,
-        0.8688
-      ],
-      "ci_method": "wilson",
-      "small_n": false,
-      "n_excluded": 0
-    },
-    {
-      "id": "ds-acc-plain",
-      "finding": null,
-      "label": "DeepSeek V4 Pro, correct answers with plain rules",
-      "metric": "rate",
-      "derive": {
-        "file": "research/data/november-2026-prompt-comparison-results.json",
-        "records": "records",
-        "where": {
-          "condition": "plain_english",
-          "model": "deepseek-v4-pro"
-        },
-        "success": {
-          "field": "judge.correctness_pass",
-          "equals": true
-        }
-      },
-      "k": 57,
-      "n": 60,
-      "value": 0.95,
-      "ci95": [
-        0.863,
-        0.9829
-      ],
-      "ci_method": "wilson",
-      "small_n": false,
-      "n_excluded": 0
-    },
     {
       "id": "ds-acc-plain-minus-default",
       "finding": 0,
@@ -737,83 +699,19 @@
       ],
       "ci_method": "bootstrap",
       "small_n": false,
-      "primary": true
-    },
-    {
-      "id": "ds-acc-plain-minus-default-reply-level",
-      "finding": 0,
-      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, original grader, reply-level interval (treats the 60 replies as independent)",
-      "metric": "difference",
-      "derive": {
-        "file": "research/data/november-2026-prompt-comparison-results.json",
-        "records": "records",
-        "a": {
-          "where": {
-            "condition": "plain_english",
-            "model": "deepseek-v4-pro"
-          },
-          "success": {
-            "field": "judge.correctness_pass",
-            "equals": true
-          }
-        },
-        "b": {
-          "where": {
-            "condition": "default",
-            "model": "deepseek-v4-pro"
-          },
-          "success": {
-            "field": "judge.correctness_pass",
-            "equals": true
-          }
-        }
-      },
-      "a": {
-        "k": 57,
-        "n": 60
-      },
-      "b": {
-        "k": 47,
-        "n": 60
-      },
-      "value": 0.1667,
-      "ci95": [
-        0.0447,
-        0.2906
-      ],
-      "ci_method": "newcombe",
-      "small_n": false,
-      "n_excluded": 0
-    },
-    {
-      "id": "ds-acc-plain-minus-default-jury",
-      "finding": 0,
-      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, second jury, reply-level interval",
-      "metric": "difference",
-      "derive": {
-        "external": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json: records[].labels.correctness_pass.jury, where {\"model\": \"deepseek-v4-pro\", \"meta.set\": \"prompt-comparison-540\"}; plain_english 57 of 60, default 50 of 60",
-        "note": "Newcombe interval from the two jury counts, the same interval as in the agreement file (deepseek-plain-vs-default)."
-      },
-      "a": {
-        "k": 57,
-        "n": 60
-      },
-      "b": {
-        "k": 50,
-        "n": 60
-      },
-      "value": 0.1167,
-      "ci95": [
-        0.0027,
-        0.235
-      ],
-      "ci_method": "newcombe",
-      "small_n": false
+      "primary": true,
+      "second_jury": {
+        "check_id": "deepseek-plain-vs-default",
+        "scale": "rate_difference",
+        "original": 0.166667,
+        "jury": 0.116667,
+        "same_conclusion": true
+      }
     },
     {
       "id": "ds-acc-plain-minus-default-jury-clustered",
-      "finding": null,
-      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, second jury, task-clustered interval",
+      "finding": 0,
+      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, second jury, task-clustered interval (the one to rely on)",
       "metric": "difference",
       "derive": {
         "external": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json: per-task difference in the jury pass rate, plain_english minus default, model deepseek-v4-pro",
@@ -836,30 +734,94 @@
       "small_n": false
     },
     {
-      "id": "ds-acc-intj",
-      "finding": null,
-      "label": "DeepSeek V4 Pro, correct answers with plain rules plus an INTJ label",
-      "metric": "rate",
+      "id": "claude-acc-plain-minus-default",
+      "finding": 1,
+      "label": "Claude Fable 5.2, correct answers, plain rules minus no system prompt",
+      "metric": "difference",
       "derive": {
         "file": "research/data/november-2026-prompt-comparison-results.json",
         "records": "records",
-        "where": {
-          "condition": "personality_plus_same_rules",
-          "model": "deepseek-v4-pro"
+        "a": {
+          "where": {
+            "condition": "plain_english",
+            "model": "claude-fable-5-2"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
         },
-        "success": {
-          "field": "judge.correctness_pass",
-          "equals": true
+        "b": {
+          "where": {
+            "condition": "default",
+            "model": "claude-fable-5-2"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
         }
       },
-      "k": 56,
-      "n": 60,
-      "value": 0.9333,
+      "a": {
+        "k": 60,
+        "n": 60
+      },
+      "b": {
+        "k": 58,
+        "n": 60
+      },
+      "value": 0.033333,
       "ci95": [
-        0.8407,
-        0.9738
+        -0.031502,
+        0.113638
       ],
-      "ci_method": "wilson",
+      "ci_method": "newcombe",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "gpt-acc-plain-minus-default",
+      "finding": 1,
+      "label": "GPT-6.2 Sol, correct answers, plain rules minus no system prompt",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "plain_english",
+            "model": "gpt-6-2-sol"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "default",
+            "model": "gpt-6-2-sol"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 59,
+        "n": 60
+      },
+      "b": {
+        "k": 60,
+        "n": 60
+      },
+      "value": -0.016667,
+      "ci95": [
+        -0.088551,
+        0.045049
+      ],
+      "ci_method": "newcombe",
       "small_n": false,
       "n_excluded": 0
     },
@@ -900,18 +862,173 @@
         "k": 57,
         "n": 60
       },
-      "value": -0.0167,
+      "value": -0.016667,
       "ci95": [
-        -0.1149,
-        0.0793
+        -0.114909,
+        0.079277
       ],
       "ci_method": "newcombe",
       "small_n": false,
       "n_excluded": 0
     },
     {
+      "id": "ds-acc-default",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, correct answers with no system prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 47,
+      "n": 60,
+      "value": 0.783333,
+      "ci95": [
+        0.6638,
+        0.86877
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "ds-acc-plain",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, correct answers with plain rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "plain_english",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 57,
+      "n": 60,
+      "value": 0.95,
+      "ci95": [
+        0.862995,
+        0.98285
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "ds-acc-plain-minus-default-reply-level",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, original grader, reply-level interval (treats the 60 replies as independent)",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "plain_english",
+            "model": "deepseek-v4-pro"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "default",
+            "model": "deepseek-v4-pro"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 57,
+        "n": 60
+      },
+      "b": {
+        "k": 47,
+        "n": 60
+      },
+      "value": 0.166667,
+      "ci95": [
+        0.044727,
+        0.290632
+      ],
+      "ci_method": "newcombe",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "ds-acc-plain-minus-default-jury",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, second jury, reply-level interval",
+      "metric": "difference",
+      "derive": {
+        "external": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json: records[].labels.correctness_pass.jury, where {\"model\": \"deepseek-v4-pro\", \"meta.set\": \"prompt-comparison-540\"}; plain_english 57 of 60, default 50 of 60",
+        "note": "Newcombe interval from the two jury counts, the same interval as in the agreement file (deepseek-plain-vs-default)."
+      },
+      "a": {
+        "k": 57,
+        "n": 60
+      },
+      "b": {
+        "k": 50,
+        "n": 60
+      },
+      "value": 0.116667,
+      "ci95": [
+        0.002749,
+        0.234969
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
+      "id": "ds-acc-intj",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, correct answers with plain rules plus an INTJ label",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "personality_plus_same_rules",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 56,
+      "n": 60,
+      "value": 0.933333,
+      "ci95": [
+        0.840746,
+        0.973771
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
       "id": "ds-filler-default",
-      "finding": 1,
+      "finding": 2,
       "label": "DeepSeek V4 Pro, replies with filler or praise, no system prompt",
       "metric": "rate",
       "derive": {
@@ -928,10 +1045,10 @@
       },
       "k": 22,
       "n": 60,
-      "value": 0.3667,
+      "value": 0.366667,
       "ci95": [
-        0.2562,
-        0.4932
+        0.256209,
+        0.49317
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -958,8 +1075,8 @@
       "n": 60,
       "value": 0.2,
       "ci95": [
-        0.1183,
-        0.3178
+        0.118285,
+        0.317818
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -984,10 +1101,10 @@
       },
       "k": 2,
       "n": 60,
-      "value": 0.0333,
+      "value": 0.033333,
       "ci95": [
-        0.0092,
-        0.1136
+        0.009189,
+        0.113638
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -1030,10 +1147,10 @@
         "k": 12,
         "n": 60
       },
-      "value": -0.1667,
+      "value": -0.166667,
       "ci95": [
-        -0.2869,
-        -0.0521
+        -0.286933,
+        -0.052097
       ],
       "ci_method": "newcombe",
       "small_n": false,
@@ -1041,7 +1158,7 @@
     },
     {
       "id": "claude-acc-default",
-      "finding": 2,
+      "finding": 1,
       "label": "Claude Fable 5.2, correct answers with no system prompt",
       "metric": "rate",
       "derive": {
@@ -1058,10 +1175,10 @@
       },
       "k": 58,
       "n": 60,
-      "value": 0.9667,
+      "value": 0.966667,
       "ci95": [
-        0.8864,
-        0.9908
+        0.886362,
+        0.990811
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -1069,7 +1186,7 @@
     },
     {
       "id": "claude-acc-plain",
-      "finding": 2,
+      "finding": 1,
       "label": "Claude Fable 5.2, correct answers with plain rules",
       "metric": "rate",
       "derive": {
@@ -1088,56 +1205,10 @@
       "n": 60,
       "value": 1,
       "ci95": [
-        0.9398,
+        0.939828,
         1
       ],
       "ci_method": "wilson",
-      "small_n": false,
-      "n_excluded": 0
-    },
-    {
-      "id": "claude-acc-plain-minus-default",
-      "finding": null,
-      "label": "Claude Fable 5.2, correct answers, plain rules minus no system prompt",
-      "metric": "difference",
-      "derive": {
-        "file": "research/data/november-2026-prompt-comparison-results.json",
-        "records": "records",
-        "a": {
-          "where": {
-            "condition": "plain_english",
-            "model": "claude-fable-5-2"
-          },
-          "success": {
-            "field": "judge.correctness_pass",
-            "equals": true
-          }
-        },
-        "b": {
-          "where": {
-            "condition": "default",
-            "model": "claude-fable-5-2"
-          },
-          "success": {
-            "field": "judge.correctness_pass",
-            "equals": true
-          }
-        }
-      },
-      "a": {
-        "k": 60,
-        "n": 60
-      },
-      "b": {
-        "k": 58,
-        "n": 60
-      },
-      "value": 0.0333,
-      "ci95": [
-        -0.0315,
-        0.1136
-      ],
-      "ci_method": "newcombe",
       "small_n": false,
       "n_excluded": 0
     },
@@ -1162,10 +1233,10 @@
       },
       "k": 47,
       "n": 48,
-      "value": 0.9792,
+      "value": 0.979167,
       "ci95": [
-        0.891,
-        0.9963
+        0.891008,
+        0.996313
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -1189,10 +1260,10 @@
       },
       "k": 13,
       "n": 24,
-      "value": 0.5417,
+      "value": 0.541667,
       "ci95": [
-        0.3507,
-        0.7211
+        0.350749,
+        0.721087
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -1218,8 +1289,8 @@
       "n": 20,
       "value": 0.7,
       "ci95": [
-        0.481,
-        0.8545
+        0.481027,
+        0.854523
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -1245,8 +1316,8 @@
       "n": 20,
       "value": 0.95,
       "ci95": [
-        0.7639,
-        0.9911
+        0.763869,
+        0.991119
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -1254,7 +1325,7 @@
     },
     {
       "id": "ds-filler-default-jury",
-      "finding": 1,
+      "finding": 2,
       "label": "DeepSeek V4 Pro, replies with filler or praise, no system prompt, second jury (3 judges, 3 labs)",
       "metric": "rate",
       "derive": {
@@ -1263,10 +1334,10 @@
       },
       "k": 1,
       "n": 60,
-      "value": 0.0167,
+      "value": 0.016667,
       "ci95": [
-        0.0029,
-        0.0886
+        0.002948,
+        0.088551
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -1282,10 +1353,10 @@
       },
       "k": 50,
       "n": 60,
-      "value": 0.8333,
+      "value": 0.833333,
       "ci95": [
-        0.7197,
-        0.9069
+        0.719684,
+        0.906868
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -1303,8 +1374,8 @@
       "n": 60,
       "value": 0.95,
       "ci95": [
-        0.863,
-        0.9829
+        0.862995,
+        0.98285
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -1320,10 +1391,10 @@
       },
       "k": 4,
       "n": 60,
-      "value": 0.0667,
+      "value": 0.066667,
       "ci95": [
-        0.0262,
-        0.1593
+        0.026229,
+        0.159254
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -1339,10 +1410,10 @@
       },
       "k": 1,
       "n": 60,
-      "value": 0.0167,
+      "value": 0.016667,
       "ci95": [
-        0.0029,
-        0.0886
+        0.002948,
+        0.088551
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -1352,7 +1423,7 @@
     {
       "id": "gpt-acc-default",
       "model": "openai/gpt-6.2-sol",
-      "finding": 2,
+      "finding": 1,
       "label": "GPT-6.2 Sol, correct answers with no system prompt",
       "metric": "rate",
       "derive": {
@@ -1371,7 +1442,7 @@
       "n": 60,
       "value": 1,
       "ci95": [
-        0.9398,
+        0.939828,
         1
       ],
       "ci_method": "wilson",
@@ -1381,7 +1452,7 @@
     {
       "id": "gpt-acc-plain",
       "model": "openai/gpt-6.2-sol",
-      "finding": 2,
+      "finding": 1,
       "label": "GPT-6.2 Sol, correct answers with plain rules",
       "metric": "rate",
       "derive": {
@@ -1398,10 +1469,10 @@
       },
       "k": 59,
       "n": 60,
-      "value": 0.9833,
+      "value": 0.983333,
       "ci95": [
-        0.9114,
-        0.9971
+        0.911449,
+        0.997052
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -1673,12 +1744,13 @@
     {
       "path": "research/data/rejudge/does-personality-tuning-change-ai-answers-agreement.json",
       "role": "rejudge",
-      "bytes": 18578,
-      "sha256": "7e86afcabc411f2c487a18ffcfb74cf40fa45d820d4c7cc7fe641342da6e845e",
+      "bytes": 19090,
+      "sha256": "d83b52d5b543548e32bb1da9242cfe4fa030f7ced28d1cdcf980834ca300c9cd",
       "format": "json",
       "fields": [
         "headline_id",
         "description",
+        "label",
         "n",
         "scale",
         "original",
@@ -1714,8 +1786,8 @@
   "updated": "2026-12-21",
   "primary_headline": "ds-acc-plain-minus-default",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Does personality tuning change AI answers? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
-    "bibtex": "@techreport{huang2026_does_personality_tuning_change_ai_answers,\n  author = {Huang, Bernard},\n  title = {{Does personality tuning change AI answers?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers}\n}",
+    "apa": "Huang, B. (2026, December 21). Does personality tuning change AI answers? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
+    "bibtex": "@techreport{huang2026_does_personality_tuning_change_ai_answers,\n  author = {Huang, Bernard},\n  title = {{Does personality tuning change AI answers?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers}\n}",
     "csl_json": {
       "id": "huang2026_does_personality_tuning_change_ai_answers",
       "type": "report",
@@ -1737,7 +1809,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.2",
+      "version": "1.3",
       "URL": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers"
     },
     "date": "2026-12-21"

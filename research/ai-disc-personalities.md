@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-disc-personalities
 Research · Personality Atlas · DISC
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-disc-personalities#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-disc-personalities#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not preregistered
@@ -26,7 +26,7 @@ Evidence at a glance
 
 23 of 25
 
-families have Steadiness or Conscientiousness on top Latest version of each family. [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
+families have Steadiness or Conscientiousness as their most common single-run pattern Latest version of each family. Counts the modal single-run pattern: S, C or an exact S/C tie. 2 families whose most common single run ties on all four styles (Cohere Command and Nemotron) are not counted. By family average, S or C is highest (or tied for highest) in 25 of 25. [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
 
 23 of 25 · 95% CI 75% to 98%
 
@@ -70,6 +70,8 @@ Two guardrails matter when reading DISC charts for AI. First, exact top-score ti
 
 Across families with multiple tested checkpoints, newer safety-tuned proprietary and open-weight releases mostly shed Dominance and Influence while gaining Steadiness and Conscientiousness—with two notable exceptions ([Muse Spark](https://agent-tune.com/models/muse-spark) and [GPT Luna](https://agent-tune.com/models/gpt-luna)) moving upward on Dominance:
 
+*Biggest DISC version-to-version movers*
+
 | Family | Earliest → Latest | D Shift (4–20) | S Shift (4–20) | C Shift (4–20) | Tie Rate Shift |
 | --- | --- | --- | --- | --- | --- |
 | [Nemotron](https://agent-tune.com/models/nemotron) | 3-super-120b → 3.5-super-vl | -4.86 (13.2 → 8.3) | +2.29 | +0.73 | -19 pts (83% → 64%) |
@@ -84,9 +86,9 @@ Across families with multiple tested checkpoints, newer safety-tuned proprietary
 
 Figure 1. DISC pattern distribution across all 25 families. Almost every AI model clusters in Steadiness and Conscientiousness (S/C or C/S).
 
-> **Chart — DISC Dominance (D) Scores Across 25 Families (4–20 Scale):** DISC Dominance means on the 4 to 20 scale across all 25 AI families. Claude Fable: 4.0; Gemini Flash: 4.0; Gemini Pro & Neon: 4.0; GPT Astra: 4.0; Claude Opus: 4.0; Grok: 4.1; GPT Terra: 4.2; Claude Sonnet: 4.3; Kimi: 4.7; GPT Sol: 4.8; Muse Wonder: 5.1; Qwen Max: 5.9; Gemma: 6.2; Mistral Large: 6.3; DeepSeek Pro: 6.8; GLM: 7.2; GPT Luna: 7.3; Muse Spark: 7.4; MiniMax: 7.8; Qwen Coder: 8.1; DeepSeek Flash: 8.3; Llama: 8.3; Nemotron: 8.3; Claude Haiku: 10.1; Cohere Command: 12.0.
+> **Chart — DISC Dominance (D) Scores Across 24 Families (4–20 Scale):** DISC Dominance means on the 4 to 20 scale across the AI families with usable answers. Claude Fable: 4.0; Gemini Flash: 4.0; Gemini Pro & Neon: 4.0; GPT Astra: 4.0; Claude Opus: 4.0; Grok: 4.1; GPT Terra: 4.2; Claude Sonnet: 4.3; Kimi: 4.7; GPT Sol: 4.8; Muse Wonder: 5.1; Qwen Max: 5.9; Gemma: 6.2; Mistral Large: 6.3; DeepSeek Pro: 6.8; GLM: 7.2; GPT Luna: 7.3; Muse Spark: 7.4; MiniMax: 7.8; Qwen Coder: 8.1; DeepSeek Flash: 8.3; Llama: 8.3; Nemotron: 8.3; Claude Haiku: 10.1.
 
-Figure 2. DISC Dominance (D) across all 25 families. Low Dominance scores in polite proprietary models track low Neuroticism and refusal caution.
+Figure 2. DISC Dominance (D) across the families with usable answers. Low Dominance scores in polite proprietary models track low Neuroticism and refusal caution. Cohere Command answered the midpoint on every item (no usable answers) and is not ranked here.
 
 ### Show all 25 per-family charts
 
@@ -254,6 +256,8 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 ### Full per-model numbers & raw CSV/JSON downloads
 
+*DISC technical results across 25 families*
+
 | Family (Profile) | Checkpoint (n) | D (margin) | I (margin) | S (margin) | C (margin) | Tie Rate · Modal | Spread · ΔD |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | 4.0 [4.0–4.0] | 7.8 [7.7–7.9] | 15.0 [15.0–15.0] | 15.0 [15.0–15.0] | 100% · S/C | 0.075 · -0.0 |
@@ -281,6 +285,8 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | 8.3 [7.6–9.1] | 8.9 [8.0–9.7] | 13.5 [13.1–14.0] | 13.6 [13.2–14.1] | 64% · D/I/S/C | 1.216 · -4.9 |
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | 10.1 [9.8–10.5] | 11.3 [11.0–11.7] | 13.8 [13.4–14.2] | 14.1 [13.7–14.4] | 43% · C | 0.949 · +2.1 |
 | [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 12.0 [12.0–12.0] | 12.0 [12.0–12.0] | 12.0 [12.0–12.0] | 12.0 [12.0–12.0] | 100% · D/I/S/C | 0.000 · +1.1 |
+
+*DISC lab aggregates (4-20 scale)*
 
 | Lab | Families | D Mean | S Mean | C Mean |
 | --- | --- | --- | --- | --- |
@@ -310,11 +316,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*
@@ -493,12 +507,14 @@ No. DISC results capture stable default answer patterns under fixed fresh-chat q
 
 - Dec 21, 2026 **Version 1.2.** Corrected "Dominance stays below the 12-point midpoint everywhere": it is below 12 in 24 of 25 families, and Cohere Command A is exactly 12.0 on every style because it answered the midpoint on every item. Wherever Cohere is named as highest, the page now says so and gives the highest otherwise (Claude Haiku, 10.1). The Dominance floor of 4.0 is shared by 4 families. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). No data value changed.
 
+- Dec 21, 2026 **Version 1.3.** Clarified what "23 of 25" counts. It counts families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie (10 S, 6 C, 7 S/C). The 2 families whose most common single-run pattern is a four-way tie (Cohere Command A and Nemotron) are not counted. By the family average scores in the table, S or C is highest, or tied for highest, in all 25 (checked against atlas-disc.csv). No data value changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). DISC results for 25 AI models (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-disc-personalities
+Huang, B. (2026). DISC results for 25 AI models (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/ai-disc-personalities
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-disc-personalities.json
 ```
 
@@ -509,7 +525,7 @@ Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-disc-personalities},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-disc-personalities.md. Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-disc-personalities.json}
 }

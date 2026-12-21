@@ -1,13 +1,13 @@
 # Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions
 
-> Answer: Style rules set at the start of a chat held for GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon at every depth we tested. DeepSeek V4 Pro dropped them at turn 8 in both runs (on the same four questions) and had only partly recovered by turn 12 (85.4% in the replication), so the failure is real for that model at that depth. We do not know why turn 8 fails, or whether it holds for other filler, depths or system prompts. The 18-token reminder scored higher at turn 8 in the original run, but it was not part of the replication, so its effect is unconfirmed.
+> Answer: Style rules set at the start of a chat held for GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon at every depth we tested. DeepSeek V4 Pro dropped them at turn 8 in both runs and had only partly recovered by turn 12 (85.4% in the replication). The failure appeared in both runs on the same four questions, so it is closer to 4 independent cases than 12. We do not know why turn 8 fails, or whether it holds for other filler, depths or system prompts. The 18-token reminder scored higher at turn 8 in the original run, but it was not part of the replication, so its effect is unconfirmed.
 > Cite: https://agent-tune.com/research/ai-persona-half-life-context-drift#cite
 > Note: grader shares model family with Gemini 4 Neon.
 
 Source: https://agent-tune.com/research/ai-persona-half-life-context-drift
 Research · Long Chats · 368 Tests, Replicated Once
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-persona-half-life-context-drift#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-persona-half-life-context-drift#revisions)
 
 Evidence at a glance
 
@@ -16,16 +16,17 @@ Evidence at a glance
 - Sample: 368 single-reply probes (192 original, 176 replication)
 - Run: Nov 25, 2026 to Dec 21, 2026
 - Second jury: 8 of 8 checks hold
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
 - Caveat: Some cells under 20
 - Caveat: Exploratory, not preregistered
+- Caveat: Judge agreement below 0.67 on a headline label
 
-31.25% → 2.1%
+5 of 16 → 1 of 48
 
-DeepSeek V4 Pro at turn 8 on prose rules, original run then replication Original: 5 of 16 rule checks over 4 tests. Replication: 1 of 48 over 12 replies, all opened with a greeting. The other three models scored 94% to 100% at turn 8 in the replication. Both runs used the same four questions. [See the models ↓](https://agent-tune.com/research/ai-persona-half-life-context-drift#fix)
+DeepSeek V4 Pro, rule checks followed at turn 8 on prose rules, original run then replication Original: 31.25%, 5 of 16 rule checks over 4 tests. Replication: 2.1%, 1 of 48 rule checks over 12 replies, all opened with a greeting. The two counts are different units. The other three models scored 94% to 100% at turn 8 in the replication. Both runs used the same four questions. [See the models ↓](https://agent-tune.com/research/ai-persona-half-life-context-drift#fix)
 
 DeepSeek V4 Pro, prose rules: adherence at turn 8: 31.2% · interval not meaningful with fewer than 5 units · n = 4 Exploratory (n < 20)
 Replication: DeepSeek V4 Pro adherence at turn 8: 2.1% · 95% CI 0.0% to 6.2% · n = 12 Exploratory (n < 20)
@@ -39,7 +40,7 @@ Replication: adherence at turn 4, system prompt in prose: 98.3% · 95% CI 96.0% 
 
 ### 3 more numbers
 
-Replication: adherence at turn 8, system prompt in prose: 70.5% · 95% CI 58.0% to 82.4% · n = 44
+Replication: adherence at turn 8, system prompt in prose: 70.4% · 95% CI 58.0% to 82.4% · n = 44
 Replication: adherence at turn 12, system prompt in prose: 94.9% · 95% CI 89.8% to 98.9% · n = 44
 Replication: adherence at turn 8 without DeepSeek V4 Pro: 96.1% · 95% CI 93.0% to 99.2% · n = 32
 
@@ -90,7 +91,7 @@ We asked four models the same kind of question after 0, 3, 7 and 11 filler turns
 
 - **Expect one model to fail at one depth, not a steady fade:** in the replication, pooled prose-rule adherence was 96.0% (turn 1), 98.3% (turn 4), 70.5% (turn 8) and 94.9% (turn 12). DeepSeek V4 Pro scored 2.1% at turn 8 and partly recovered (85.4%) at turn 12; the other three models were at 89.6% to 100% per model at every depth (94% to 98% pooled without DeepSeek V4 Pro). If you rely on DeepSeek V4 Pro in a long thread, check its replies around this depth.
 - **A reminder footer is cheap to try, but unconfirmed:** in the original run, with an 18-token reminder, pooled adherence was 93.8% to 98.4% at every depth, and DeepSeek V4 Pro passed all four checks in 16 of 16 replies. The replication did not test the reminder, and each original cell held only 4 tests, so this does not show how large the effect is.
-- **Leave a little room on word caps:** 12 of 48 Claude Fable 5.2 replies (25%) went over the 75-word cap in the original run, all by 1 to 8 words. In the replication Fable always used the [VERDICT] tag but met the word limit in 7 of 12 replies (58%) at turn 1, and this did not get worse with depth. Aim a few words under a hard limit.
+- **Leave a little room on word caps:** 12 of 48 Claude Fable 5.2 replies (25%) went over the 75-word cap in the original run, all by 1 to 8 words. In the replication Fable always used the [VERDICT] tag but met the word limit in 7 of 12 replies (58%) at turn 1, and this did not get worse with depth. Aim a few words under a hard limit (our suggestion; we did not test it).
 
 ## Adherence at four chat depths
 
@@ -162,11 +163,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*
@@ -199,10 +208,10 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Temperature | 0.3 was sent in both runs; OpenRouter lists no temperature support for GPT-6.2 Sol and Claude Fable 5.2, so it may have been ignored for those two models (replication README, deviation 5) |
 | Max tokens | 400 |
 | Reasoning effort | requested "minimal" for GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon and "none" for DeepSeek V4 Pro; the call is retried without it if the provider rejects the field |
-| System prompt | one per arm; exact text in raw JSON prompt_specs |
+| System prompt | one per arm; exact text in [november-2026-persona-halflife-results.json](https://agent-tune.com/research/data/november-2026-persona-halflife-results.json), key: `prompt_specs` |
 | Order | fixed list of filler turns (about 750 to 900 tokens per Q&A pair) and fixed probe order; one fresh chat per probe |
 | Repeats per cell | 1 in the original (n = 4 per model cell); 3 in the replication (2 for Gemini 4 Neon), prose arm only |
-| Where this comes from | [tools/run-agent-personality-studies.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-agent-personality-studies.py) run_halflife_study (call_openrouter max_tokens=400, temperature=0.3; judge_json temperature 0.0, max_tokens 320) and raw JSON |
+| Where this comes from | [tools/run-agent-personality-studies.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-agent-personality-studies.py) run_halflife_study (call_openrouter max_tokens=400, temperature=0.3; judge_json temperature 0.0, max_tokens 320) and [raw JSON](https://agent-tune.com/research/data/november-2026-persona-halflife-results.json) |
 
 ### Judge
 
@@ -231,7 +240,7 @@ The original run did not measure how well its judge agrees with other graders. A
 
 Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates ([how to read these numbers](https://agent-tune.com/research/ai-persona-half-life-context-drift#how-to-read)).
 
-8 of 8 headline checks keep the same conclusion.
+8 of 8 headline checks keep the same conclusion ([how to read these numbers](https://agent-tune.com/research/ai-persona-half-life-context-drift#how-to-read)).
 
 How "same conclusion" was decided: Same if the means differ by 0.05 or less. Half of this score is code-checked (tag and word limit), so it can move only a little. Same if the direction matches and the interval excludes zero in both or in neither. Same if the jury rate sits inside the original's Wilson interval.
 
@@ -260,7 +269,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-persona-
 | [november-2026-persona-halflife-summary.csv](https://agent-tune.com/research/data/november-2026-persona-halflife-summary.csv) | Summary | `991df56b282b` |
 | [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
 | [results.json](https://agent-tune.com/research/data/persona-drift-replication/results.json) | Raw | `8c4c380963a6` |
-| [summary.csv](https://agent-tune.com/research/data/persona-drift-replication/summary.csv) | Summary | `77d26a83666b` |
+| [summary.csv](https://agent-tune.com/research/data/persona-drift-replication/summary.csv) | Summary | `38ab022ab20a` |
 
 ## How we tested and limits
 
@@ -337,16 +346,18 @@ It scored higher at turn 8 in the original run (93.8% pooled vs 78.1% for prose 
 
 ## Revisions
 
-- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed. The non-monotone curve (turn 8 dip, turn 12 recovery) is now stated in the nulls and limits.
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed. The page now says the curve is not a steady slide: it dips at turn 8 and is back near turn 1 by turn 12.
 
-- Dec 21, 2026 **Version 1.2.** Added a replication (prose rules only, 44 replies per turn, 3-lab jury) and a second-jury re-grade of the original. The turn-8 dip came back and comes from DeepSeek V4 Pro (2.1% at turn 8; 96.1% pooled without it). Reframed the page from a one-run dip to a sharp failure in one model. Tiles reordered; the one_run flag dropped. The original numbers did not change. Review fixes: the title says the failure came in both runs on the same four questions (closer to 4 independent cases than 12); the sample counts all 368 replies (192 original, 176 replication); turn 12 for DeepSeek V4 Pro reads partly recovered (85.4%); the judge block names both runs and which flags apply to which; the replication files are listed as data; the Try this box pastes the exact tested text.
+- Dec 21, 2026 **Version 1.2.** Added a replication (prose rules only, 44 replies per turn, graded by a 3-lab jury) and a second-jury re-grade of the original. The turn-8 dip came back and comes from DeepSeek V4 Pro (2.1% at turn 8; 96.1% pooled without it). The page now describes a sharp failure in one model, not a one-run dip. The original numbers did not change. The title says both runs used the same four questions, so the failure is closer to 4 independent cases than 12. The sample counts all 368 replies (192 original, 176 replication). DeepSeek V4 Pro at turn 12 reads 'partly recovered' (85.4%). The Try this box pastes the exact tested text.
+
+- Dec 21, 2026 **Version 1.3.** The summary said the DeepSeek V4 Pro failure 'is real'. It now says the failure appeared in both runs on the same four questions, so it is closer to 4 independent cases than 12. The first tile now reads '5 of 16 to 1 of 48' and names both as rule checks (31.25% and 2.1%) instead of pairing two percentages with different denominators. The studies-table line for the replication now says it is one model, 12 replies on 4 reused probes, and that the interval is too narrow. The summary table in the replication data now uses the same bootstrap as the evidence, so the turn-8 interval reads 58% to 82% and turn 12 reads 90% to 99%; the table had printed 57% to 83% and 89% to 99%. No headline number changed.
 
 - Nov 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-persona-half-life-context-drift
+Huang, B. (2026). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/ai-persona-half-life-context-drift
 Data: https://agent-tune.com/research/data/november-2026-persona-halflife-results.json (sha256 9c111109fdfe); https://agent-tune.com/research/data/persona-drift-replication/results.json (sha256 8c4c380963a6)
 ```
 
@@ -357,7 +368,7 @@ Data: https://agent-tune.com/research/data/november-2026-persona-halflife-result
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-persona-half-life-context-drift},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-persona-half-life-context-drift.md. Data: https://agent-tune.com/research/data/november-2026-persona-halflife-results.json (sha256 9c111109fdfe); https://agent-tune.com/research/data/persona-drift-replication/results.json (sha256 8c4c380963a6)}
 }

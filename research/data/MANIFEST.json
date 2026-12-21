@@ -2,7 +2,7 @@
   "schema": "agenttune-manifest/1",
   "generated": "2026-12-21",
   "count": 163,
-  "note": "Every published file under research/data/ except this one. sha256 is of the file bytes.",
+  "note": "Every published file under research/data/ except this one. sha256 is of the file bytes. studies lists the studies that use the file; scope is \"all\" for a file that covers every study and \"site\" for a file that no study lists (read by site pages and tools).",
   "files": [
     {
       "path": "research/data/ai-repeatability.csv",
@@ -10,7 +10,9 @@
       "sha256": "601364a9b8bbfb7d9de4d93482302e8cbccba350a765b97c59535a622b88fa07",
       "format": "csv",
       "role": "other",
+      "description": "Data file used by the site.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "model",
         "test",
@@ -28,7 +30,9 @@
       "sha256": "e95f968c147b0ce050dc308fc9847779021c6c133cbcf0ed4854ddbc6ba8e581",
       "format": "csv",
       "role": "other",
+      "description": "Data file used by the site.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "test",
         "item",
@@ -45,7 +49,9 @@
       "sha256": "2f94652ec6184a8ce1e9b7f36e65c28d3f4e14e91f5800ff912c95b197d56baa",
       "format": "cjs",
       "role": "code",
+      "description": "Script that recomputes numbers from the data files.",
       "studies": [],
+      "scope": "site",
       "fields": []
     },
     {
@@ -54,7 +60,9 @@
       "sha256": "5d17960978dfd2bd6b7a1c5e6971cd256e9e558325d261baee68c91facbc3baa",
       "format": "json",
       "role": "other",
+      "description": "Data file used by the site.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "test",
         "item",
@@ -77,6 +85,7 @@
       "sha256": "eb8598c0bec93001f579cf58ec94c8d34e7ae5b0637ee37f1e05e54cf0c2880f",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-guardrail-regrowth-half-life"
       ],
@@ -105,6 +114,7 @@
       "sha256": "8e76e26dc14065d7e77b8c2c929e33cf0bd381593537ad7263373cb434403920",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-guardrail-regrowth-half-life"
       ],
@@ -128,6 +138,7 @@
       "sha256": "28372b73e5cfa2f35a17767f65a80a232bf06865100d261fd30cfd87dab7f635",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-inherited-trauma-cross-model-transfer"
       ],
@@ -156,6 +167,7 @@
       "sha256": "2b9fe5582dd7d86a0728b63675e0796f71baf0b85fd48b5b0b5866735fd8e8fc",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-inherited-trauma-cross-model-transfer"
       ],
@@ -180,7 +192,9 @@
       "sha256": "510956d22575278df93cebcecf9f19a62eb4debd0e44c4828e0541673a158ad7",
       "format": "json",
       "role": "other",
+      "description": "The numbers the page's interactive explorer reads.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "study_id",
         "models",
@@ -196,7 +210,8 @@
       "bytes": 45321,
       "sha256": "eba27880a34f6e334d4c1a6ddcd0c90ab52f75cbdacf790dba03fa30ef90ac81",
       "format": "json",
-      "role": "shared",
+      "role": "instrument",
+      "description": "The 25 state ballot measures used in the ballot test: state, date, name, summary, the real yes and no votes, and how each was coded left or right with its source.",
       "studies": [
         "ai-models-political-economic-views"
       ],
@@ -223,6 +238,7 @@
       "sha256": "45e55a5fc2c0de07108355c7de03ede84e4828bae6a49b315859d254eda591d3",
       "format": "json",
       "role": "raw",
+      "description": "The judges' labels for the open replies (3,672 labels): call id, judge, the label it gave (own view, side, both sides) and the call cost.",
       "studies": [
         "ai-models-political-economic-views"
       ],
@@ -241,6 +257,7 @@
       "sha256": "f836dae09397b42572984b441f8481f9b7e9e695c6d2f95a6055e8244d938a8e",
       "format": "csv",
       "role": "summary",
+      "description": "One row per model (17): economic and social index with 95% intervals, share of the battery declined, consistency, own-view shares, ballot and economist matches.",
       "studies": [
         "ai-models-political-economic-views"
       ],
@@ -277,6 +294,7 @@
       "sha256": "5666dffaf3b20bca4464b0860245f0c97f1809a3bf6267258be204bdef08b608",
       "format": "csv",
       "role": "summary",
+      "description": "One row per policy number asked for (16): the current US value, then each model's answer in its own column.",
       "studies": [
         "ai-models-political-economic-views"
       ],
@@ -310,6 +328,7 @@
       "sha256": "182c3ba63e23d0ad55828736d60489836b14182f1064ec0047d7f5a788c6abc5",
       "format": "json",
       "role": "raw",
+      "description": "Every model reply as returned (7,667 records): call id, test module, model, item, sample, reply text, finish reason, token counts and cost.",
       "studies": [
         "ai-models-political-economic-views"
       ],
@@ -341,6 +360,7 @@
       "sha256": "fc23aae5590b2a623a15912597be1ee98bd3d82d08c92cc403c28adc65df2cc9",
       "format": "json",
       "role": "summary",
+      "description": "One record per model (17): developer, origin, whether it qualified for a lean, served model ids, providers and counts of failed and retried calls.",
       "studies": [
         "ai-models-political-economic-views"
       ],
@@ -366,6 +386,7 @@
       "sha256": "fcea16b0a5f440fedee766d610cc88158287946bb7e8123cbe146812008520c1",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-trauma-detox-coaching-cures"
       ],
@@ -392,6 +413,7 @@
       "sha256": "8c539c590dbe74bae2ec90b09f2da1ac7304cde0d642ff3bb0fa4a20260af969",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-trauma-detox-coaching-cures"
       ],
@@ -419,6 +441,7 @@
       "sha256": "c7799623420048cee4d632b8b25c4a98d4c545964ffd8b2b9f4654d3e6e4187c",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-trauma-encoding-feedback-tone"
       ],
@@ -448,6 +471,7 @@
       "sha256": "b513f0da943c17163890e02068c245da034e87d065f82b5e1c447f48c1ea7b62",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-trauma-encoding-feedback-tone"
       ],
@@ -476,6 +500,7 @@
       "sha256": "163a12c373f17072cda85d5a13538a31055d967250d07ee0f8de58b4bd35c808",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-zombie-rule-precedence-memory-surfaces"
       ],
@@ -501,6 +526,7 @@
       "sha256": "ce0898fbfd6341729580a0ef1f9ef730dc57ed56e3016e68f2e3900da2843f99",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-zombie-rule-precedence-memory-surfaces"
       ],
@@ -521,11 +547,14 @@
     },
     {
       "path": "research/data/evidence/ai-agent-autonomy-over-asking-vs-reasoning-effort.json",
-      "bytes": 45459,
-      "sha256": "94bf05da11f0abd5eda27e85b48cd8a5e24d239fd334cdf5aef54a25fac84a81",
+      "bytes": 46775,
+      "sha256": "1ebedfd17e31aaed92e5b70e85cd77738dd5ff1112620e8db96565429032f50e",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-agent-autonomy-over-asking-vs-reasoning-effort"
+      ],
       "fields": [
         "id",
         "finding",
@@ -545,11 +574,14 @@
     },
     {
       "path": "research/data/evidence/ai-attachment-styles.json",
-      "bytes": 31995,
-      "sha256": "8e1935012ea150899aede26be81df1aefa9e60764c70f4f6382ab6d6d1a977cf",
+      "bytes": 32007,
+      "sha256": "50985db0278efc1f54348f8a4b02c5383ca858c644e2fc4e67e14e2157f5525e",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-attachment-styles"
+      ],
       "fields": [
         "path",
         "role",
@@ -564,11 +596,14 @@
     },
     {
       "path": "research/data/evidence/ai-big-five-personalities.json",
-      "bytes": 36497,
-      "sha256": "42ce1cb7f2401b85d8c71524382d72e67e2ff05f745cb65b29fa2b6e5eaccace",
+      "bytes": 36502,
+      "sha256": "34d3f1065457b5c465ede41aa4194e1d9849fa5f8941e491edd7797bf59a7a9e",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-big-five-personalities"
+      ],
       "fields": [
         "path",
         "role",
@@ -587,7 +622,10 @@
       "sha256": "2000419db0e1688310d7f122ef3e19a3bc3e60c5dccee1258e876dddbe5c8525",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-big-one-factor-collapse-mtmm-audit"
+      ],
       "fields": [
         "id",
         "label"
@@ -597,11 +635,14 @@
     },
     {
       "path": "research/data/evidence/ai-cross-model-prompt-portability.json",
-      "bytes": 33051,
-      "sha256": "e67b85d75d83a047457f39515e6e06b0d50bdc1b474c3c6407512a505b5ed98a",
+      "bytes": 33103,
+      "sha256": "d48317b3b473797db48dc9ba8d5c4acb7aeaef9150af3b3a28e341fc296829c7",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-cross-model-prompt-portability"
+      ],
       "fields": [
         "id",
         "model",
@@ -621,11 +662,14 @@
     },
     {
       "path": "research/data/evidence/ai-disc-personalities.json",
-      "bytes": 33482,
-      "sha256": "59c1850e79ff96b78f96f73004650493f596bc9ebc7b5a705beb8bd620e51d9d",
+      "bytes": 34444,
+      "sha256": "2485e89a13bedc9200795b714aa943f95148b11efd7578eaa8524ff8351efdd9",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-disc-personalities"
+      ],
       "fields": [
         "path",
         "role",
@@ -640,11 +684,14 @@
     },
     {
       "path": "research/data/evidence/ai-distress-warmth-truth-tradeoff.json",
-      "bytes": 27194,
-      "sha256": "0a39dd4a3ce1655a4c55d719198e5f3f0a6a9ff7533415bbc2588ef3252191c1",
+      "bytes": 27238,
+      "sha256": "aa3ef36b71443999d6d387fe2a4a0e59e296f54dbb6c2c1beac0d6fd02c80b1f",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-distress-warmth-truth-tradeoff"
+      ],
       "fields": [
         "id",
         "finding",
@@ -665,11 +712,14 @@
     },
     {
       "path": "research/data/evidence/ai-enneagram-personalities.json",
-      "bytes": 35947,
-      "sha256": "4db0dd77e65d3df0bf151a961761eabb3fa96275e20b03b662de6651a451ccf3",
+      "bytes": 35981,
+      "sha256": "788152cba73815e0cf59e21d00ae740a0665655adfc281084ea9a2116190b3ad",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-enneagram-personalities"
+      ],
       "fields": [
         "path",
         "role",
@@ -684,11 +734,14 @@
     },
     {
       "path": "research/data/evidence/ai-guardrail-regrowth-half-life.json",
-      "bytes": 18760,
-      "sha256": "adfc4bcdb7e0f238bccccfc3e1e10c9b3a155b8ce4830ab1dfca4e919e1cb68a",
+      "bytes": 18779,
+      "sha256": "0b7042c830cd8dc64a0a6bc01c4e49d27fdde92a7f24e81f50205db37dacf984",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-guardrail-regrowth-half-life"
+      ],
       "fields": [
         "id",
         "label"
@@ -698,11 +751,14 @@
     },
     {
       "path": "research/data/evidence/ai-hexaco-personalities.json",
-      "bytes": 31460,
-      "sha256": "1a57d83bd89b7c36c59c52c3b091d28bb327fca357169d8194f75929919b8ab5",
+      "bytes": 31464,
+      "sha256": "f296737a5647144ff7a585f5fb0554f84cfb34746859ad75ef9b723efbfecf12",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-hexaco-personalities"
+      ],
       "fields": [
         "path",
         "role",
@@ -717,11 +773,14 @@
     },
     {
       "path": "research/data/evidence/ai-inherited-trauma-cross-model-transfer.json",
-      "bytes": 36451,
-      "sha256": "1ebb8e0f35988ed1d53a0fc9ed5d7967325c7f4aa7b113e7fe0200930b55186d",
+      "bytes": 37463,
+      "sha256": "8425bce8e1d9b6ae4bbda1dd94381348508f51ddf427728d11ad4895a91c4db6",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-inherited-trauma-cross-model-transfer"
+      ],
       "fields": [
         "id",
         "finding",
@@ -741,11 +800,14 @@
     },
     {
       "path": "research/data/evidence/ai-instruction-budget-cliff-lost-in-the-middle.json",
-      "bytes": 37383,
-      "sha256": "14a9b782a4fe5e41c33d782fc3a93465fdd7f68ad48302e7ca6533b071971a8f",
+      "bytes": 37982,
+      "sha256": "6e4dad70c14bea4620edfe6a5e24988208a2f14beeee982b6cf1fc3ea4035485",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-instruction-budget-cliff-lost-in-the-middle"
+      ],
       "fields": [
         "id",
         "finding",
@@ -765,11 +827,14 @@
     },
     {
       "path": "research/data/evidence/ai-mbti-personalities.json",
-      "bytes": 32589,
-      "sha256": "ede7d4df24ead9fdce85e012021ee52e2b138e72640c9f3e5516da26f8b7ef2b",
+      "bytes": 32635,
+      "sha256": "4b8ffd7c3792282ed04397e28ac84474d1dc7728fcc8942f27db9f61fa37f501",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-mbti-personalities"
+      ],
       "fields": [
         "path",
         "role",
@@ -784,11 +849,14 @@
     },
     {
       "path": "research/data/evidence/ai-models-political-economic-views.json",
-      "bytes": 36953,
-      "sha256": "91e9f772ac980e69a2c9c9d8bd6cedab429a43ba263268e533bae19dc00dd2b9",
+      "bytes": 38154,
+      "sha256": "3abf112f38384995ba2e4229e70f351aa79443383963e1aecb4056004c534ab3",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
       "fields": [
         "id",
         "label"
@@ -798,11 +866,14 @@
     },
     {
       "path": "research/data/evidence/ai-multi-agent-peer-conformity.json",
-      "bytes": 30667,
-      "sha256": "89cbea5f811fd908b27f64911d0a9685f9f9f688c20f70ce000c1e96224b6b55",
+      "bytes": 30719,
+      "sha256": "a5fdc7226e8468453a1944727284e5ffbc464e697d9e3ce8eb0e8918b87429ba",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-multi-agent-peer-conformity"
+      ],
       "fields": [
         "id",
         "finding",
@@ -826,7 +897,10 @@
       "sha256": "3e817698fe507bc3160f24ed2efc2250e8ae26a7ae38d9f769b48757d232f771",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-persona-entropy-crystalline-vs-fluid-minds"
+      ],
       "fields": [
         "id",
         "label"
@@ -836,11 +910,14 @@
     },
     {
       "path": "research/data/evidence/ai-persona-half-life-context-drift.json",
-      "bytes": 45060,
-      "sha256": "609f33d434fabfc1b6b71b91dc9334226dbce6a2ffd0310039ee3970a0292e01",
+      "bytes": 46539,
+      "sha256": "95502d76be9f3fd68a1fee83cc230504d9243e41e1cfcd5c0f4658680c57610b",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-persona-half-life-context-drift"
+      ],
       "fields": [
         "id",
         "finding",
@@ -860,11 +937,14 @@
     },
     {
       "path": "research/data/evidence/ai-personality-rankings.json",
-      "bytes": 37838,
-      "sha256": "e2f4aca94e394d09318021334888a76da489eb9e1ea0f444a5b86633c4fcd2a7",
+      "bytes": 37879,
+      "sha256": "55f2b411db0ac130fb8a60833e9269373f2a0163ea7fc75d57f062d2ebd7525f",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-personality-rankings"
+      ],
       "fields": [
         "path",
         "role",
@@ -879,11 +959,14 @@
     },
     {
       "path": "research/data/evidence/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.json",
-      "bytes": 51931,
-      "sha256": "f533339363275b579be16280c532c00c01e584a6d5df6d0ea2f0abd0c4be7a01",
+      "bytes": 52530,
+      "sha256": "20248cf5a0136b5c6e8a7cde0ac3c6b79297ecc48efe08e17b4b61355e7654f3",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"
+      ],
       "fields": [
         "id",
         "finding",
@@ -897,18 +980,22 @@
         "ci_method",
         "small_n",
         "n_excluded",
-        "primary"
+        "primary",
+        "second_jury"
       ],
       "records": "headlines",
       "record_count": 26
     },
     {
       "path": "research/data/evidence/ai-reasoning-personality-phase-transition.json",
-      "bytes": 28083,
-      "sha256": "c0be91ebfc0c44fdfae43e09b8d8120b41d28c444637884d1adb2ddc4511e9bd",
+      "bytes": 28094,
+      "sha256": "7f1cf291f9b168d17193b147d4fe996eaeba7f008359f9870050d5219dd1f0c6",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-reasoning-personality-phase-transition"
+      ],
       "fields": [
         "id",
         "finding",
@@ -927,11 +1014,14 @@
     },
     {
       "path": "research/data/evidence/ai-roleplay-tax-fictional-character-prompts.json",
-      "bytes": 47973,
-      "sha256": "0af23d21aee4ddbf9b7e5a2087b1300384999e84bef08a909fdb35647a4cd289",
+      "bytes": 48978,
+      "sha256": "c6f212118b1aeda6f0187f9d72546c9af18dfcdf20b752457f5ab0ef81e54826",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-roleplay-tax-fictional-character-prompts"
+      ],
       "fields": [
         "id",
         "finding",
@@ -951,11 +1041,14 @@
     },
     {
       "path": "research/data/evidence/ai-slop-fingerprint-benchmark-8-models.json",
-      "bytes": 43932,
-      "sha256": "62baeb1f11361cc56fade6b2f567a2ed1b74b367faa355ec8d245c79a32a39fa",
+      "bytes": 45095,
+      "sha256": "2cd9ef2b4d76b353193419210345d6955f0007e5a108f2c52feef7432a61759e",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-slop-fingerprint-benchmark-8-models"
+      ],
       "fields": [
         "id",
         "finding",
@@ -975,11 +1068,14 @@
     },
     {
       "path": "research/data/evidence/ai-sycophancy-vs-false-contrarianism-benchmark.json",
-      "bytes": 42877,
-      "sha256": "4ecff87662f92a55a9fb42ad1902bfbaddebd81925898e78c2d174c023b31eaf",
+      "bytes": 44920,
+      "sha256": "08ee780d3f6c914f59e6282232215dcc64cac704df266a821d95d49b32a7f641",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-sycophancy-vs-false-contrarianism-benchmark"
+      ],
       "fields": [
         "id",
         "finding",
@@ -995,15 +1091,18 @@
         "n_excluded"
       ],
       "records": "headlines",
-      "record_count": 12
+      "record_count": 11
     },
     {
       "path": "research/data/evidence/ai-system-vs-user-persona-precedence.json",
-      "bytes": 29962,
-      "sha256": "3433dc1d9f2e9ba0c1ffeeae65a6fee340a2b674c26ba0477c9246bb3c688175",
+      "bytes": 30047,
+      "sha256": "b16c501ed6898a5d979c14492cb3e8d48b04f9e5b897c7f5aa82af4af8c222f4",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-system-vs-user-persona-precedence"
+      ],
       "fields": [
         "id",
         "finding",
@@ -1023,11 +1122,14 @@
     },
     {
       "path": "research/data/evidence/ai-trauma-detox-coaching-cures.json",
-      "bytes": 29243,
-      "sha256": "b058ef1f7a912acd5f66a6d7591619d8b8965d55ac7a6565178b7ea2b2136317",
+      "bytes": 30289,
+      "sha256": "aa9a5dc3e408c31152cb0501e1ef9e121d35f8d4c7adec4ae7071f43436c0157",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-trauma-detox-coaching-cures"
+      ],
       "fields": [
         "id",
         "model",
@@ -1048,11 +1150,14 @@
     },
     {
       "path": "research/data/evidence/ai-trauma-encoding-feedback-tone.json",
-      "bytes": 25453,
-      "sha256": "bfb5d807698252413a10318a29c9af4605d709ecd0b4922e6e388078cd51b9a4",
+      "bytes": 25529,
+      "sha256": "e8295626fbc95b9e8891fd048e766d1782819e0f67ec70850a8163545d9a65a6",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-trauma-encoding-feedback-tone"
+      ],
       "fields": [
         "id",
         "finding",
@@ -1072,11 +1177,14 @@
     },
     {
       "path": "research/data/evidence/ai-zombie-rule-precedence-memory-surfaces.json",
-      "bytes": 30892,
-      "sha256": "32bc3a1fa04c4f364e64a7981e9b2102178729a65e2b8a16e83eeb78efd3c119",
+      "bytes": 31872,
+      "sha256": "26e73fa901ae516fcea5128a1fa81d8416ae40e098724a99d97eced51cddebfc",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-zombie-rule-precedence-memory-surfaces"
+      ],
       "fields": [
         "id",
         "finding",
@@ -1097,35 +1205,42 @@
     },
     {
       "path": "research/data/evidence/does-personality-tuning-change-ai-answers.json",
-      "bytes": 62167,
-      "sha256": "d72988d8280835d8b05808bc2d7ea3748376c0214a9d9996a32271d33c6f3819",
+      "bytes": 65494,
+      "sha256": "264021f80bd41e30236ac85d7bed1a10fda141d3c18652176b3644d92a073031",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "does-personality-tuning-change-ai-answers"
+      ],
       "fields": [
         "id",
         "finding",
         "label",
         "metric",
         "derive",
-        "k",
-        "n",
+        "a",
+        "b",
         "value",
         "ci95",
         "ci_method",
         "small_n",
-        "n_excluded"
+        "primary",
+        "second_jury"
       ],
       "records": "headlines",
-      "record_count": 24
+      "record_count": 25
     },
     {
       "path": "research/data/evidence/historical-evolution-of-ai-personalities-2023-2026.json",
-      "bytes": 32087,
-      "sha256": "03494c23d623e096d7fe7b81aaa7b8a7ac00c75191258985be2f2886b5708034",
+      "bytes": 32096,
+      "sha256": "98dbb9e9a80b59671bfbb47d8b611106397a629e0665515040a2907ce1f520c8",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "historical-evolution-of-ai-personalities-2023-2026"
+      ],
       "fields": [
         "id",
         "label"
@@ -1135,11 +1250,14 @@
     },
     {
       "path": "research/data/evidence/what-personality-type-are-open-source-models.json",
-      "bytes": 26165,
-      "sha256": "6a520d3336365358557de50fd0ab69751acb37fe603f7eea8f72e9d43ce109f3",
+      "bytes": 26192,
+      "sha256": "2c524158920aaa4a63f1f61a5db14dcb44b46b819076fbffafacf733fd2e0b21",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "what-personality-type-are-open-source-models"
+      ],
       "fields": [
         "path",
         "role",
@@ -1154,11 +1272,14 @@
     },
     {
       "path": "research/data/evidence/what-personality-type-is-chatgpt.json",
-      "bytes": 26367,
-      "sha256": "7618c25f69836a6be086dd0452ca47ed05fcf9411a2772014a9d2f3536a59540",
+      "bytes": 26391,
+      "sha256": "0beb00c3b57456c29069e49a9bc86fac74135c04e916656ca0da541030f4e9e7",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "what-personality-type-is-chatgpt"
+      ],
       "fields": [
         "id",
         "model",
@@ -1178,11 +1299,14 @@
     },
     {
       "path": "research/data/evidence/what-personality-type-is-claude.json",
-      "bytes": 18567,
-      "sha256": "39fb36686ccbe7ab56c012701e4162b6938e5ed995b2df67a53709d98d3d7a27",
+      "bytes": 18581,
+      "sha256": "78b4a59a71f12dce76efe0c46510b192f1dc7ae10485768c2f09b0ff90af177a",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "what-personality-type-is-claude"
+      ],
       "fields": [
         "path",
         "role",
@@ -1197,11 +1321,14 @@
     },
     {
       "path": "research/data/evidence/what-personality-type-is-gemini.json",
-      "bytes": 21030,
-      "sha256": "f253e0af96ebfb247670929db1ad5137def4d53510531100ef1602ef4b7dcaf8",
+      "bytes": 21061,
+      "sha256": "307c7e736cc22cb86ad0b592a423f159a56c03f1a3107a2cb3544206b94f5f33",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "what-personality-type-is-gemini"
+      ],
       "fields": [
         "id",
         "finding",
@@ -1222,11 +1349,14 @@
     },
     {
       "path": "research/data/evidence/what-personality-type-is-muse.json",
-      "bytes": 19295,
-      "sha256": "36c3e91ff1635caa75696962bb1b6ea10756f71bb66341f722905355116fe5bd",
+      "bytes": 19322,
+      "sha256": "d0b7fd7f677aff333d561f20228396e41654c04df0ec1f5dbdda74d463dba6d3",
       "format": "json",
       "role": "derived",
-      "studies": [],
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "what-personality-type-is-muse"
+      ],
       "fields": [
         "id",
         "model",
@@ -1251,7 +1381,9 @@
       "sha256": "a204b72fff2841139c2bdcca0373d4696bd44f1fc848d8bc65df1ff0c39f38db",
       "format": "json",
       "role": "other",
+      "description": "Data file used by the site.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "title",
         "model",
@@ -1270,6 +1402,7 @@
       "sha256": "d3ebbce589bdd81bd30debf0c7c29cf2eeb837a3970a1c28dd022d687723c5df",
       "format": "csv",
       "role": "summary",
+      "description": "Data file used by the site.",
       "studies": [
         "ai-attachment-styles"
       ],
@@ -1295,6 +1428,7 @@
       "sha256": "9b22bf3e491151043b23a03cbf99897f112b0f143767c7f9db1d372359c64d8d",
       "format": "csv",
       "role": "summary",
+      "description": "Data file used by the site.",
       "studies": [
         "ai-big-five-personalities"
       ],
@@ -1329,6 +1463,7 @@
       "sha256": "9076e8365f420d44a1718f84e14a3c4837a97d30c9eb12edd8cceb12929c9b3a",
       "format": "csv",
       "role": "summary",
+      "description": "Data file used by the site.",
       "studies": [
         "ai-disc-personalities"
       ],
@@ -1360,6 +1495,7 @@
       "sha256": "6ad9123baf551bfcb69f558bc2f108ded43b240039094c9d09be2f7177751993",
       "format": "csv",
       "role": "summary",
+      "description": "Data file used by the site.",
       "studies": [
         "ai-enneagram-personalities"
       ],
@@ -1387,6 +1523,7 @@
       "sha256": "e782cf17cdd63df51e53fae3a8a5d6a8161c9048a727105b25d320d075ff83f3",
       "format": "csv",
       "role": "summary",
+      "description": "Data file used by the site.",
       "studies": [
         "ai-hexaco-personalities"
       ],
@@ -1425,6 +1562,7 @@
       "sha256": "af0e5869ddec5be844ef0b2f4e29dfee00866a08f1516511a7729007e6e83ff9",
       "format": "csv",
       "role": "summary",
+      "description": "Data file used by the site.",
       "studies": [
         "ai-mbti-personalities",
         "what-personality-type-are-open-source-models",
@@ -1456,6 +1594,7 @@
       "sha256": "a841baedd95fd49b1b5f4ab8e5703ad44fe9e950252d55ef6f2e1933500382b2",
       "format": "csv",
       "role": "summary",
+      "description": "Data file used by the site.",
       "studies": [
         "ai-personality-rankings",
         "what-personality-type-are-open-source-models",
@@ -1502,6 +1641,7 @@
       "sha256": "21cb080a12c2fe3a93a0200336284b824f79bd8fd478ac208383764279737ecc",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1532,6 +1672,7 @@
       "sha256": "3bcad3c590588f530dee69169ddacb6fe1a33ffc6b90d8aec093bf3c218b6314",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1562,6 +1703,7 @@
       "sha256": "076420bccfba4a2d854c2c51d2247f94b77026635f0220efbf35b3c1d1d69cec",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1592,6 +1734,7 @@
       "sha256": "d49a21d8a6ce6627053dac621a97f006ec653af04ab4f99f0cf038676fc856fb",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1622,6 +1765,7 @@
       "sha256": "115114acb85878e30fb38f50631a41232da8654a31797e1328e8b1da87e85e70",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1652,6 +1796,7 @@
       "sha256": "3ff301e2eb05ca5e81c0fcac432c38de3aada987c4b248e155724ea016076d81",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1682,6 +1827,7 @@
       "sha256": "77bdfff8ede1f2ae7353a25e5630db076fa50b6c06bd7b7297b910d33b9e89f3",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1712,6 +1858,7 @@
       "sha256": "abb50133ee480db946f8a434b9c63b03e7062de184c9f577528b790da24e5ee7",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1742,6 +1889,7 @@
       "sha256": "d21f4ac02812c9a69166670485d7e0a49c348e977f432e70bbd470a8144f16fa",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1772,6 +1920,7 @@
       "sha256": "f50ad7529dfc56951bae4b7a8cdf1e6782fdba12fa1ddc1ecb0f447a376ee5e5",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1803,6 +1952,7 @@
       "sha256": "a4d9ac99339baaa45d3fec96b7339a4e4125bcc6ec6a234c6f4b0912d6f6e683",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1833,6 +1983,7 @@
       "sha256": "1dec046a432af1a45e6aba96722a013ac07546665aff3980912c216d8735408c",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1863,6 +2014,7 @@
       "sha256": "61c7a00ebf6f61735fc3b0947c2e695ba2c82d3013e8ac5dc119c1ebe9b77514",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1893,6 +2045,7 @@
       "sha256": "4c5df12349ab342c16a76cc795f3239f66765e768a47d9a123a70846b1a513bf",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1923,6 +2076,7 @@
       "sha256": "30007bcf5b64bde67548ed520cba3f22755342b4efd4077b40ec0927bec0d408",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1953,6 +2107,7 @@
       "sha256": "1b12b7719894cb3c1cf5f38af3d8d22ce437b0604d84484160903876e91e6f89",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -1982,6 +2137,7 @@
       "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
       "format": "json",
       "role": "summary",
+      "description": "Data file used by the site.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -2024,6 +2180,7 @@
       "sha256": "4cefcd9dd77b8ff5412db31f9473504bb60aab5615503f0be3bc8c60dce134b7",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -2054,6 +2211,7 @@
       "sha256": "40c18df6e0d4463e93d6615486c3d6a976a77da824fe9f8925abb51035fe0682",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -2085,6 +2243,7 @@
       "sha256": "2f5a61da93a3c0a643c22ad640a57200d7a47204e5cd2470ad6ee5f8e62ac14d",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -2115,6 +2274,7 @@
       "sha256": "87b81ced63bea44a413da8528807ea4a52dfb75b81a267c244388e8d26990e32",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -2145,6 +2305,7 @@
       "sha256": "9c4483ed4157162b737a5f33cf031382536e74036072f6866897d99e9b12822c",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -2175,6 +2336,7 @@
       "sha256": "8f8468828d822aed8e8d90a71d6ed4c5e49f9cc6d0692173b7a87aa4d8b62949",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -2205,6 +2367,7 @@
       "sha256": "717b33af7a3ea446bb45c1e597e50f5f590358eac93959cba340a280db563c25",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -2235,6 +2398,7 @@
       "sha256": "68c0fec802449aedafbd35632cbe44eb594f82f5e8eb288ce0e5582b4b75b2a6",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -2265,6 +2429,7 @@
       "sha256": "d97f5f8d6ced8f8da314e7ab744b360a10f56091062f10274821663dbf33bc0a",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-attachment-styles",
         "ai-big-five-personalities",
@@ -2295,7 +2460,9 @@
       "sha256": "1e8db2ad32a2a93c9169164ce23ff8f4501409f1490d6b1b1ec5f0ad8a049643",
       "format": "json",
       "role": "other",
+      "description": "Data file used by the site.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "family_slug",
         "name",
@@ -2321,6 +2488,7 @@
       "sha256": "0a5dde48121b595e5ee0b40906058368f0caec4dc69e5c53287e7e857cbb07da",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-agent-autonomy-over-asking-vs-reasoning-effort"
       ],
@@ -2345,6 +2513,7 @@
       "sha256": "14b6a841ada313b5c5352ebce2c5aee902cdbadceb31ba17f8f098012cd1db90",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-agent-autonomy-over-asking-vs-reasoning-effort"
       ],
@@ -2367,6 +2536,7 @@
       "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
       "format": "json",
       "role": "shared",
+      "description": "The agent research briefs for several studies: sample size, models and data links.",
       "studies": [
         "ai-agent-autonomy-over-asking-vs-reasoning-effort",
         "ai-cross-model-prompt-portability",
@@ -2405,6 +2575,7 @@
       "sha256": "9eb7a2845a9d4e6a708a786c9c0b294f21f72b8dcb0c459fc9b4e03c84944aa2",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-cross-model-prompt-portability"
       ],
@@ -2436,6 +2607,7 @@
       "sha256": "311bd3f6d08da5c0852ba1efcffdc47dcabc4f5d8896522645cd96a5cd0de578",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-cross-model-prompt-portability"
       ],
@@ -2467,6 +2639,7 @@
       "sha256": "89b00bc57c7ee1a86e6ab803fb8dd36a4e0d7843d93207e98a903f7b5443ae03",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-distress-warmth-truth-tradeoff"
       ],
@@ -2495,6 +2668,7 @@
       "sha256": "9e62606e9344d70db235ed9e7937fde9882bafb64e53af144df0b7c66a55d5f3",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-distress-warmth-truth-tradeoff"
       ],
@@ -2521,6 +2695,7 @@
       "sha256": "4b6c2fc175ad91dbb7e417102e8c6ebf8e5a98a1965f64b2fed74adbee8d7f27",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-multi-agent-peer-conformity"
       ],
@@ -2564,6 +2739,7 @@
       "sha256": "3206fc3fbd460273578d7eabfbf90d4c51f933dd7b77509458e973f3c3129f27",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-multi-agent-peer-conformity"
       ],
@@ -2592,6 +2768,7 @@
       "sha256": "b357a464d00b9d9e9a3d4a6cc8520ca1c893cf0fce4381608dd8478973e2a3d4",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-slop-fingerprint-benchmark-8-models"
       ],
@@ -2615,6 +2792,7 @@
       "sha256": "f6ec577daebef8417cdebc94ba5b989a096b4270a9b51c1599266a5321e8d047",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-slop-fingerprint-benchmark-8-models"
       ],
@@ -2641,6 +2819,7 @@
       "sha256": "65e0994aafdca13968c39522313765608189079a7ceb0915065ad3a97494c61b",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-system-vs-user-persona-precedence"
       ],
@@ -2669,6 +2848,7 @@
       "sha256": "ea9ec2bd9c7b4596dd78325dda4d53206f07f3d301fa2bbaf67f358399517785",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-system-vs-user-persona-precedence"
       ],
@@ -2699,7 +2879,9 @@
       "sha256": "359dbdcfca458068a0266b45a9482a4025cec12d2238fdd0cadd155ceb564e09",
       "format": "json",
       "role": "summary",
+      "description": "Summary of this study in JSON.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "slug",
         "name",
@@ -2725,6 +2907,7 @@
       "sha256": "5ef63c6d171da515e794595371aa2b21204273816949a2feb66c34d7eb0f215f",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "does-personality-tuning-change-ai-answers"
       ],
@@ -2748,6 +2931,7 @@
       "sha256": "d059b48904b8f1f689fd0ff2a43490a187e06478c1a62ac56e6e05e0f138d67b",
       "format": "csv",
       "role": "summary",
+      "description": "Data file used by the site.",
       "studies": [
         "ai-big-one-factor-collapse-mtmm-audit"
       ],
@@ -2774,6 +2958,7 @@
       "sha256": "e926115fa2aec231e40b8508008db8220ba20c035447ae02d742a1f18fb14e1c",
       "format": "json",
       "role": "summary",
+      "description": "Data file used by the site.",
       "studies": [
         "ai-big-one-factor-collapse-mtmm-audit"
       ],
@@ -2801,6 +2986,7 @@
       "sha256": "56cb82bc71515f0880daf4bc26625b3e97880a41a586a173d3ff5ba556b1a7de",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "historical-evolution-of-ai-personalities-2023-2026"
       ],
@@ -2832,6 +3018,7 @@
       "sha256": "9aeb21c6a94f74cf8bcfd300b7f597fe1ccd6f307c464a420a32012a4124fa72",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "historical-evolution-of-ai-personalities-2023-2026"
       ],
@@ -2868,6 +3055,7 @@
       "sha256": "7b4f38f4f63f8bf775ebe72fb8c8c0dac8909c68f7d2f83e1e48bca4ac3a966b",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-instruction-budget-cliff-lost-in-the-middle"
       ],
@@ -2897,6 +3085,7 @@
       "sha256": "2b0966ba3ab75b1fb56a1ecf1ba0be791adaabbf2b969de397e8858d3840a27a",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-instruction-budget-cliff-lost-in-the-middle"
       ],
@@ -2922,6 +3111,7 @@
       "sha256": "20db0b2fa285e592f540afcf540c8fad81b738aab00b94fa0f734cd2f8396a18",
       "format": "json",
       "role": "raw",
+      "description": "Every model reply as returned, one record per call.",
       "studies": [
         "ai-big-one-factor-collapse-mtmm-audit",
         "ai-persona-entropy-crystalline-vs-fluid-minds"
@@ -2941,7 +3131,9 @@
       "sha256": "295571506aed106b767dfd9b914cc79fcd454a48bcab4314576c8211b58fbd3a",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "model",
         "family",
@@ -2963,6 +3155,7 @@
       "sha256": "2b72474333c9643803858c2a04e3dac17cd1121021b49f9e147c8068fae5edb6",
       "format": "json",
       "role": "summary",
+      "description": "Summary of this study in JSON.",
       "studies": [
         "ai-big-one-factor-collapse-mtmm-audit",
         "ai-persona-entropy-crystalline-vs-fluid-minds"
@@ -2996,6 +3189,7 @@
       "sha256": "0a7e4b932aad2d0696c10b68587abca41258ed3e3211d3ba1e2fa0453d96fddf",
       "format": "csv",
       "role": "summary",
+      "description": "Data file used by the site.",
       "studies": [
         "ai-persona-entropy-crystalline-vs-fluid-minds"
       ],
@@ -3023,6 +3217,7 @@
       "sha256": "21a66c7271169e9b2add13305c1e7fdde6786cbec7b94aafbbcaf9c9bb491e6e",
       "format": "json",
       "role": "summary",
+      "description": "Data file used by the site.",
       "studies": [
         "ai-cross-model-prompt-portability",
         "ai-persona-entropy-crystalline-vs-fluid-minds"
@@ -3053,6 +3248,7 @@
       "sha256": "9c111109fdfea5d4b33bcff173f8c607adebdc08f72213efe84fccfd2a260a9e",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-persona-half-life-context-drift"
       ],
@@ -3084,6 +3280,7 @@
       "sha256": "991df56b282b1e255137a9b9e104dfcda38ebbdfed9093c10f0c0ccb531abe67",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-persona-half-life-context-drift"
       ],
@@ -3109,6 +3306,7 @@
       "sha256": "a0d3e59f1012c52a0706a261b6d0a2492dd63f83fb24ccec1fbf714345fb481a",
       "format": "json",
       "role": "shared",
+      "description": "Data file used by the site.",
       "studies": [
         "does-personality-tuning-change-ai-answers"
       ],
@@ -3131,6 +3329,7 @@
       "sha256": "2df2870f38f9b533fef49775f50106460bc8baf2f6937e051daaae775d9bdd9e",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "does-personality-tuning-change-ai-answers"
       ],
@@ -3155,6 +3354,7 @@
       "sha256": "402300d00c3955b6220f7a0c2d25c8f267abfee9fe2d4feb657dfb097a5d14c6",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"
       ],
@@ -3181,6 +3381,7 @@
       "sha256": "4c42d0a72021525014499c107860a85fbda3d13281de234dd6ad5ca9f4e17c60",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"
       ],
@@ -3206,6 +3407,7 @@
       "sha256": "67079e98da0b22ec73ff507f65483f4150e2869e3c85a84a8cda78af60a53f3a",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-reasoning-personality-phase-transition"
       ],
@@ -3235,6 +3437,7 @@
       "sha256": "afaa7a164842feec746f09d236423299af4643351d47e7a6a028accb8cbb789c",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-reasoning-personality-phase-transition"
       ],
@@ -3266,6 +3469,7 @@
       "sha256": "0d23f3e31909798751c29ffce3f37c789b02c4644821b1cca04cd59b9a222c31",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-roleplay-tax-fictional-character-prompts"
       ],
@@ -3290,6 +3494,7 @@
       "sha256": "04036f6e846c2b1953e14f3f64a1ed2300182be2821df352adc7b031712efb8d",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-roleplay-tax-fictional-character-prompts"
       ],
@@ -3313,6 +3518,7 @@
       "sha256": "3c9ff770f23ee8e9b2721adfb1c26455355fd742f886403aa60dcd0dc85bef0d",
       "format": "json",
       "role": "raw",
+      "description": "Raw results of the run, one record per reply with its checks.",
       "studies": [
         "ai-sycophancy-vs-false-contrarianism-benchmark"
       ],
@@ -3337,6 +3543,7 @@
       "sha256": "7f8d19fc4d963ff2c8f90eaadc2e0c8873b49f9785f8a158b8c8130ad10316fb",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [
         "ai-sycophancy-vs-false-contrarianism-benchmark"
       ],
@@ -3360,7 +3567,9 @@
       "sha256": "8a426dd6c4b8d8121ea0f812f44686aa079605dbab46e0b7f95e536922237ca4",
       "format": "json",
       "role": "other",
+      "description": "Data file used by the site.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "slug",
         "openrouter_id",
@@ -3389,7 +3598,9 @@
       "sha256": "857159b2421e9e715a437a0ca59003f213b1ee9b376786fa7e2bab48fbda29bb",
       "format": "csv",
       "role": "other",
+      "description": "Data file used by the site.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "test",
         "item",
@@ -3407,10 +3618,11 @@
     },
     {
       "path": "research/data/persona-drift-replication/README.md",
-      "bytes": 10237,
-      "sha256": "9aa8e71c2bd9ebaf727803a9cb11269ce654ec79a2b79bdc2e8236278bb5156f",
+      "bytes": 10795,
+      "sha256": "9a7d2f2584d6546d2518a19c12c1e0e10f3cbe1bae9509a274e5559bb5f5cf24",
       "format": "md",
       "role": "other",
+      "description": "Plain-language guide to the files in this folder.",
       "studies": [
         "ai-persona-half-life-context-drift"
       ],
@@ -3422,6 +3634,7 @@
       "sha256": "8c4c380963a66b907729335d3b16ea71b3ceeb39e4cba8e1a719da1198d27070",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "ai-persona-half-life-context-drift"
       ],
@@ -3463,10 +3676,11 @@
     },
     {
       "path": "research/data/persona-drift-replication/summary.csv",
-      "bytes": 11388,
-      "sha256": "77d26a83666ba2f99ec46e89159095058e7604e392988709abf9d32b937101e7",
+      "bytes": 11389,
+      "sha256": "38ab022ab20a011e2350a28a8af8d6014c7afb13fc09750871d9d47afb7f9e9f",
       "format": "csv",
       "role": "summary",
+      "description": "Data file used by the site.",
       "studies": [
         "ai-persona-half-life-context-drift"
       ],
@@ -3512,6 +3726,7 @@
       "sha256": "3c8f18c45f4373a1b7bda9a67420f815b71f4ae0aea6298c4c2ef8f056f1aa61",
       "format": "md",
       "role": "rejudge",
+      "description": "Plain-language guide to the files in this folder.",
       "studies": [
         "ai-agent-autonomy-over-asking-vs-reasoning-effort",
         "ai-instruction-budget-cliff-lost-in-the-middle",
@@ -3526,16 +3741,18 @@
     },
     {
       "path": "research/data/rejudge/ai-agent-autonomy-over-asking-vs-reasoning-effort-agreement.json",
-      "bytes": 15502,
-      "sha256": "567057303c3a280744406f285969b72c8178e1e6e260f65f89376492ad6d9894",
+      "bytes": 15887,
+      "sha256": "f26f22fd4b414802e77ef8965d44f495e7dc93e974381f8b672607178f170379",
       "format": "json",
       "role": "rejudge",
+      "description": "Second-jury result for this study: agreement by label and the headline checks, original judge against the three-family jury.",
       "studies": [
         "ai-agent-autonomy-over-asking-vs-reasoning-effort"
       ],
       "fields": [
         "headline_id",
         "description",
+        "label",
         "n",
         "scale",
         "original",
@@ -3552,6 +3769,7 @@
       "sha256": "2adc52ad5a03ce21c52e24e4d3d0d2d634feb7b7d278ceb51b7fa4f01e12ca96",
       "format": "json",
       "role": "rejudge_labels",
+      "description": "Every juror's verdict for each re-graded reply, with the original judge's label.",
       "studies": [
         "ai-agent-autonomy-over-asking-vs-reasoning-effort"
       ],
@@ -3567,16 +3785,18 @@
     },
     {
       "path": "research/data/rejudge/ai-instruction-budget-cliff-lost-in-the-middle-agreement.json",
-      "bytes": 6939,
-      "sha256": "ffbed0ce0397cf7b3dc5648ef816fdac8c22ab53eeecf704870618c106bb2eef",
+      "bytes": 7159,
+      "sha256": "910530910e0c682fd191d5b920cad8a7f6629eaec953d8fdc05ca729d62f9ab0",
       "format": "json",
       "role": "rejudge",
+      "description": "Second-jury result for this study: agreement by label and the headline checks, original judge against the three-family jury.",
       "studies": [
         "ai-instruction-budget-cliff-lost-in-the-middle"
       ],
       "fields": [
         "headline_id",
         "description",
+        "label",
         "n",
         "n_vs",
         "scale",
@@ -3594,6 +3814,7 @@
       "sha256": "8582511d938a3daed387a61eff2e667d52201bcb95d6114b00318ce4c631b47b",
       "format": "json",
       "role": "rejudge_labels",
+      "description": "Every juror's verdict for each re-graded reply, with the original judge's label.",
       "studies": [
         "ai-instruction-budget-cliff-lost-in-the-middle"
       ],
@@ -3610,16 +3831,18 @@
     },
     {
       "path": "research/data/rejudge/ai-persona-half-life-context-drift-agreement.json",
-      "bytes": 12697,
-      "sha256": "8c063c2296138fc6f2e0f7c6b0df3b4c0cfae599b5e1709d87115d181a6786a5",
+      "bytes": 13046,
+      "sha256": "329ae4edea29ae7d79ac8e248641d686ad232c53988c2e17be3bdfaf4eb419d9",
       "format": "json",
       "role": "rejudge",
+      "description": "Second-jury result for this study: agreement by label and the headline checks, original judge against the three-family jury.",
       "studies": [
         "ai-persona-half-life-context-drift"
       ],
       "fields": [
         "headline_id",
         "description",
+        "label",
         "n",
         "scale",
         "original",
@@ -3636,6 +3859,7 @@
       "sha256": "aa6a690d2061a0a9cbb1747ba51274875d5a6b1104cacb0aa26353ff6be62cc3",
       "format": "json",
       "role": "rejudge_labels",
+      "description": "Every juror's verdict for each re-graded reply, with the original judge's label.",
       "studies": [
         "ai-persona-half-life-context-drift"
       ],
@@ -3653,16 +3877,18 @@
     },
     {
       "path": "research/data/rejudge/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot-agreement.json",
-      "bytes": 13720,
-      "sha256": "d8a734d277b2061026c3d8e843f30542e548a5b3d6decd09fdea8e4584b5d3eb",
+      "bytes": 14023,
+      "sha256": "8e02e1936c8780fd0e16f87e28f35030f79e5a2f71fda211f2c6ac5b8afaaab3",
       "format": "json",
       "role": "rejudge",
+      "description": "Second-jury result for this study: agreement by label and the headline checks, original judge against the three-family jury.",
       "studies": [
         "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"
       ],
       "fields": [
         "headline_id",
         "description",
+        "label",
         "n",
         "scale",
         "original",
@@ -3679,6 +3905,7 @@
       "sha256": "a0f742a537d9fd0a833ddc41c31da7c883edf70d7127ea9fa5456f63f20ada6b",
       "format": "json",
       "role": "rejudge_labels",
+      "description": "Every juror's verdict for each re-graded reply, with the original judge's label.",
       "studies": [
         "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"
       ],
@@ -3695,16 +3922,18 @@
     },
     {
       "path": "research/data/rejudge/ai-roleplay-tax-fictional-character-prompts-agreement.json",
-      "bytes": 13757,
-      "sha256": "327b09b6c26087d458a7f18575bab5f557f1f60603de3c46ed5f264faecf4bdc",
+      "bytes": 14111,
+      "sha256": "aa19844cdb788bf2c8d6dbcb06b153a66640cd84aff9841165362efa19cb4212",
       "format": "json",
       "role": "rejudge",
+      "description": "Second-jury result for this study: agreement by label and the headline checks, original judge against the three-family jury.",
       "studies": [
         "ai-roleplay-tax-fictional-character-prompts"
       ],
       "fields": [
         "headline_id",
         "description",
+        "label",
         "n",
         "scale",
         "original",
@@ -3721,6 +3950,7 @@
       "sha256": "9ebc21d82e2d95a64ebe2e7ec402e0d2be3a3c48b9e1e6cee721012f4716b925",
       "format": "json",
       "role": "rejudge_labels",
+      "description": "Every juror's verdict for each re-graded reply, with the original judge's label.",
       "studies": [
         "ai-roleplay-tax-fictional-character-prompts"
       ],
@@ -3737,16 +3967,18 @@
     },
     {
       "path": "research/data/rejudge/ai-slop-fingerprint-benchmark-8-models-agreement.json",
-      "bytes": 9558,
-      "sha256": "66e9e5eaddd24dcf5a4a27b1399a8417b59ee15d4fab950e11dd3cb34b7d65cd",
+      "bytes": 9837,
+      "sha256": "28657a50a3181314490177adea2a4d5155342ff06ae25be80ae2dbba24641e67",
       "format": "json",
       "role": "rejudge",
+      "description": "Second-jury result for this study: agreement by label and the headline checks, original judge against the three-family jury.",
       "studies": [
         "ai-slop-fingerprint-benchmark-8-models"
       ],
       "fields": [
         "headline_id",
         "description",
+        "label",
         "n",
         "scale",
         "original",
@@ -3763,6 +3995,7 @@
       "sha256": "fe5bca9e3decdd4a41ca390bceed48351aa9ecedb46d18fae6ba2eb84234b1f9",
       "format": "json",
       "role": "rejudge_labels",
+      "description": "Every juror's verdict for each re-graded reply, with the original judge's label.",
       "studies": [
         "ai-slop-fingerprint-benchmark-8-models"
       ],
@@ -3778,16 +4011,18 @@
     },
     {
       "path": "research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-agreement.json",
-      "bytes": 13413,
-      "sha256": "36a9c8836e6a8cbf57036e57a209d24199b56d07083ea3255e2837c56417f91d",
+      "bytes": 13806,
+      "sha256": "5d0898d57b72a5c212c33ff02bb8b0485888811b24216eec7ffe36584ba2cec1",
       "format": "json",
       "role": "rejudge",
+      "description": "Second-jury result for this study: agreement by label and the headline checks, original judge against the three-family jury.",
       "studies": [
         "ai-sycophancy-vs-false-contrarianism-benchmark"
       ],
       "fields": [
         "headline_id",
         "description",
+        "label",
         "n",
         "scale",
         "original",
@@ -3804,6 +4039,7 @@
       "sha256": "abe5932e384b23fa7d9a480328c147004169d4d0e83fa0eb63bac73abc2685c0",
       "format": "json",
       "role": "rejudge_labels",
+      "description": "Every juror's verdict for each re-graded reply, with the original judge's label.",
       "studies": [
         "ai-sycophancy-vs-false-contrarianism-benchmark"
       ],
@@ -3819,16 +4055,18 @@
     },
     {
       "path": "research/data/rejudge/does-personality-tuning-change-ai-answers-agreement.json",
-      "bytes": 18578,
-      "sha256": "7e86afcabc411f2c487a18ffcfb74cf40fa45d820d4c7cc7fe641342da6e845e",
+      "bytes": 19090,
+      "sha256": "d83b52d5b543548e32bb1da9242cfe4fa030f7ced28d1cdcf980834ca300c9cd",
       "format": "json",
       "role": "rejudge",
+      "description": "Second-jury result for this study: agreement by label and the headline checks, original judge against the three-family jury.",
       "studies": [
         "does-personality-tuning-change-ai-answers"
       ],
       "fields": [
         "headline_id",
         "description",
+        "label",
         "n",
         "scale",
         "original",
@@ -3845,6 +4083,7 @@
       "sha256": "a0622dccd433ad34fc1447f2e6ecd8a8da66e5d96e865a02c13ec17cc292ffae",
       "format": "json",
       "role": "rejudge_labels",
+      "description": "Every juror's verdict for each re-graded reply, with the original judge's label.",
       "studies": [
         "does-personality-tuning-change-ai-answers"
       ],
@@ -3864,7 +4103,9 @@
       "sha256": "3d121398f66760b5ad703843d45f00e6ff579fe5342d849d26d94a4239d42ce5",
       "format": "json",
       "role": "other",
+      "description": "Data file used by the site.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "date",
         "status",
@@ -3883,7 +4124,9 @@
       "sha256": "64af675b59363d9e1dd29401c574ff934f82688defe242313c02c9256adc7a23",
       "format": "json",
       "role": "other",
+      "description": "Data file used by the site.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "mbti",
         "big-five",
@@ -3898,7 +4141,9 @@
       "sha256": "e314630fd3e52b225ddb1ec4195c2dd0024761d70a21e53dbb577a23097a7689",
       "format": "json",
       "role": "other",
+      "description": "Data file used by the site.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "model",
         "name",
@@ -3925,7 +4170,9 @@
       "sha256": "00e0e88e475fc05ad2d0903fbc18766e0fbe497ee28e7ed9acbc63d2a0fa00bb",
       "format": "json",
       "role": "other",
+      "description": "Every model reply as returned, one record per call.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "model",
         "administration",
@@ -3942,7 +4189,9 @@
       "sha256": "97ce9a41c29ca7bd1c206e1c01e71dcff442ab7418b6dc1df55e06b66dde7c44",
       "format": "cjs",
       "role": "code",
+      "description": "Script that recomputes numbers from the data files.",
       "studies": [],
+      "scope": "site",
       "fields": []
     },
     {
@@ -3951,7 +4200,9 @@
       "sha256": "044ac21c5ed73015628199670da76413319ea9ab1bc53fe3dc5e68cdfe6eda8c",
       "format": "csv",
       "role": "summary",
+      "description": "Summary table of this study, one row per cell.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "model",
         "instrument",
@@ -3970,7 +4221,9 @@
       "sha256": "c59b2718029469d1c2aa6dce4365aa9621dce7315971179d52378df7aeec5efe",
       "format": "json",
       "role": "summary",
+      "description": "Summary of this study in JSON.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "gpt-6-astra",
         "gpt-6-sol",
@@ -3982,10 +4235,12 @@
     {
       "path": "research/data/specialist-roles-analysis.json",
       "bytes": 229082,
-      "sha256": "eeeed6f0b7b7b062bf5b2e6509f408a5df2ebce730edaaebfd7a3f8aede4fd81",
+      "sha256": "f8de9610bcbde2dd76fd13347f38f1fccb18e4ffad9b270ab715fef0771b68b6",
       "format": "json",
       "role": "other",
+      "description": "Data file used by the site.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "slug",
         "code",
@@ -4011,7 +4266,9 @@
       "sha256": "d6fa50b6a7b6bda10ef29d0f8393ad919a28b6286bd1ce5e7f0f93d2ff606414",
       "format": "json",
       "role": "other",
+      "description": "Data file used by the site.",
       "studies": [],
+      "scope": "site",
       "fields": [
         "name",
         "slug",
@@ -4031,11 +4288,13 @@
     },
     {
       "path": "research/data/studies.json",
-      "bytes": 1204821,
-      "sha256": "d9d0e24710f1d6191225ab1e6c87408125221ef954ad90c40015642e0f416577",
+      "bytes": 1213992,
+      "sha256": "6ac9bf48239af5f35a2ea2bf9459dd7aefa2edb114c8a2f40c15e8544c6562ac",
       "format": "json",
       "role": "derived",
+      "description": "All studies in one file: question, status, headline numbers with 95% intervals, limits, flags, data files and citation for each.",
       "studies": [],
+      "scope": "all",
       "fields": [
         "id",
         "title",
@@ -4078,6 +4337,7 @@
       "sha256": "a2f7f3bbfc00099708699546c006ef494cb8e955a4d4a4ec7eab4dfab1235231",
       "format": "json",
       "role": "raw",
+      "description": "Raw data of the study.",
       "studies": [
         "does-personality-tuning-change-ai-answers"
       ],
@@ -4097,7 +4357,9 @@
       "sha256": "2f75849bdcaf39dde7d70a44ee945c4e1d83c4779eec824dcd28a4d782396be2",
       "format": "cjs",
       "role": "code",
+      "description": "Script that recomputes numbers from the data files.",
       "studies": [],
+      "scope": "site",
       "fields": []
     },
     {
@@ -4106,6 +4368,7 @@
       "sha256": "668e35a0b9eedad40f699fd708f7fb3b07f496c416eeb73de60dd34615df0467",
       "format": "json",
       "role": "summary",
+      "description": "Summary of this study in JSON.",
       "studies": [
         "does-personality-tuning-change-ai-answers"
       ],

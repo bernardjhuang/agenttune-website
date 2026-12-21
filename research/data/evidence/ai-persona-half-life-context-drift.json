@@ -5,7 +5,7 @@
   "question": "Do custom instructions set once at the start of a chat keep working after thousands of tokens of unrelated logs and code, and does a short reminder help?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -15,16 +15,25 @@
     {
       "date": "2026-12-21",
       "version": "1.1",
-      "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The non-monotone curve (turn 8 dip, turn 12 recovery) is now stated in the nulls and limits."
+      "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The page now says the curve is not a steady slide: it dips at turn 8 and is back near turn 1 by turn 12."
     },
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Added a replication (prose rules only, 44 replies per turn, 3-lab jury) and a second-jury re-grade of the original. The turn-8 dip came back and comes from DeepSeek V4 Pro (2.1% at turn 8; 96.1% pooled without it). Reframed the page from a one-run dip to a sharp failure in one model. Tiles reordered; the one_run flag dropped. The original numbers did not change. Review fixes: the title says the failure came in both runs on the same four questions (closer to 4 independent cases than 12); the sample counts all 368 replies (192 original, 176 replication); turn 12 for DeepSeek V4 Pro reads partly recovered (85.4%); the judge block names both runs and which flags apply to which; the replication files are listed as data; the Try this box pastes the exact tested text.",
+      "change": "Added a replication (prose rules only, 44 replies per turn, graded by a 3-lab jury) and a second-jury re-grade of the original. The turn-8 dip came back and comes from DeepSeek V4 Pro (2.1% at turn 8; 96.1% pooled without it). The page now describes a sharp failure in one model, not a one-run dip. The original numbers did not change. The title says both runs used the same four questions, so the failure is closer to 4 independent cases than 12. The sample counts all 368 replies (192 original, 176 replication). DeepSeek V4 Pro at turn 12 reads 'partly recovered' (85.4%). The Try this box pastes the exact tested text.",
       "type": "revision",
       "title": "Persona drift: the turn-8 dip replicated, in one model, on the same four questions",
       "before": "One run showed a pooled turn-8 dip in style-rule adherence (78.1%), mostly DeepSeek V4 Pro (31.25%, 4 tests). It was framed as a one-run dip.",
       "after": "A replication (44 replies per turn, prose rules, 3-lab jury) reproduced it: pooled 70.5% at turn 8, DeepSeek V4 Pro 2.1%, and 96.1% pooled without it. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held. The page now reports a sharp, reproducible failure in one model, not a general fade."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "change": "The summary said the DeepSeek V4 Pro failure 'is real'. It now says the failure appeared in both runs on the same four questions, so it is closer to 4 independent cases than 12. The first tile now reads '5 of 16 to 1 of 48' and names both as rule checks (31.25% and 2.1%) instead of pairing two percentages with different denominators. The studies-table line for the replication now says it is one model, 12 replies on 4 reused probes, and that the interval is too narrow. The summary table in the replication data now uses the same bootstrap as the evidence, so the turn-8 interval reads 58% to 82% and turn 12 reads 90% to 99%; the table had printed 57% to 83% and 89% to 99%. No headline number changed.",
+      "type": "revision",
+      "title": "Drift summary says the failure appeared in both runs, and its counts now show their units",
+      "before": "Summary: 'the failure is real for that model at that depth'. First tile: 31.25% to 2.1%. Data table turn-8 interval 57% to 83%.",
+      "after": "Summary: 'appeared in both runs on the same four questions'. First tile: 5 of 16 to 1 of 48 rule checks. Data table turn-8 interval 58% to 82%."
     }
   ],
   "collected": {
@@ -98,10 +107,10 @@
           "n_units": 192,
           "jury_alpha": 0.6413,
           "jury_unanimous_pct": 89.1,
-          "original_rate": 0.9167,
-          "jury_rate": 0.8906,
+          "original_rate": 0.916667,
+          "jury_rate": 0.890625,
           "agreement_with_original_pct": 94.3,
-          "cohen_kappa_vs_original": 0.6716,
+          "cohen_kappa_vs_original": 0.671642,
           "original_rate_ci95": [
             0.8689,
             0.9481
@@ -112,49 +121,49 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "anthropic/claude-haiku-5.5": {
               "n": 144,
-              "agreement_pct": 95.1,
-              "rate": 0.875
+              "agreement_pct": 91.7,
+              "rate": 0.861111
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 144,
               "agreement_pct": 88.2,
-              "rate": 0.8611
+              "rate": 0.861111
             },
             "google/gemini-3.8-flash": {
               "n": 144,
               "agreement_pct": 97.2,
-              "rate": 0.9444
+              "rate": 0.944444
             },
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 144,
-              "agreement_pct": 91.7,
-              "rate": 0.8611
+              "agreement_pct": 95.1,
+              "rate": 0.875
             }
           },
           "by_model": {
             "anthropic/claude-fable-5.2": {
               "n": 48,
-              "original_rate": 0.9583,
-              "jury_rate": 0.9792,
+              "original_rate": 0.958333,
+              "jury_rate": 0.979167,
               "agreement_pct": 97.9
             },
             "deepseek/deepseek-v4-pro-0813": {
               "n": 48,
               "original_rate": 0.8125,
-              "jury_rate": 0.8333,
+              "jury_rate": 0.833333,
               "agreement_pct": 97.9
             },
             "google/gemini-4-neon": {
               "n": 48,
-              "original_rate": 0.9167,
+              "original_rate": 0.916667,
               "jury_rate": 0.875,
               "agreement_pct": 91.7
             },
             "openai/gpt-6.2-sol": {
               "n": 48,
-              "original_rate": 0.9792,
+              "original_rate": 0.979167,
               "jury_rate": 0.875,
               "agreement_pct": 89.6
             }
@@ -165,8 +174,8 @@
           "n_units": 192,
           "jury_alpha": 1,
           "jury_unanimous_pct": 100,
-          "original_rate": 0.9688,
-          "jury_rate": 0.9688,
+          "original_rate": 0.96875,
+          "jury_rate": 0.96875,
           "agreement_with_original_pct": 100,
           "cohen_kappa_vs_original": 1,
           "original_rate_ci95": [
@@ -179,10 +188,10 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "anthropic/claude-haiku-5.5": {
               "n": 144,
               "agreement_pct": 100,
-              "rate": 0.9583
+              "rate": 0.958333
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 144,
@@ -192,12 +201,12 @@
             "google/gemini-3.8-flash": {
               "n": 144,
               "agreement_pct": 100,
-              "rate": 0.9583
+              "rate": 0.958333
             },
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 144,
               "agreement_pct": 100,
-              "rate": 0.9583
+              "rate": 0.958333
             }
           },
           "by_model": {
@@ -233,9 +242,9 @@
           "jury_alpha": 0.9195,
           "jury_unanimous_pct": 98.4,
           "original_rate": 0.9375,
-          "jury_rate": 0.9323,
+          "jury_rate": 0.932292,
           "agreement_with_original_pct": 99.5,
-          "cohen_kappa_vs_original": 0.9572,
+          "cohen_kappa_vs_original": 0.957219,
           "original_rate_ci95": [
             0.8939,
             0.9639
@@ -246,37 +255,37 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "anthropic/claude-haiku-5.5": {
               "n": 144,
-              "agreement_pct": 98.6,
-              "rate": 0.9028
+              "agreement_pct": 99.3,
+              "rate": 0.916667
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 144,
               "agreement_pct": 100,
-              "rate": 0.9514
+              "rate": 0.951389
             },
             "google/gemini-3.8-flash": {
               "n": 144,
               "agreement_pct": 99.3,
-              "rate": 0.9514
+              "rate": 0.951389
             },
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 144,
-              "agreement_pct": 99.3,
-              "rate": 0.9167
+              "agreement_pct": 98.6,
+              "rate": 0.902778
             }
           },
           "by_model": {
             "anthropic/claude-fable-5.2": {
               "n": 48,
-              "original_rate": 0.9792,
-              "jury_rate": 0.9792,
+              "original_rate": 0.979167,
+              "jury_rate": 0.979167,
               "agreement_pct": 100
             },
             "deepseek/deepseek-v4-pro-0813": {
               "n": 48,
-              "original_rate": 0.8958,
+              "original_rate": 0.895833,
               "jury_rate": 0.875,
               "agreement_pct": 97.9
             },
@@ -300,9 +309,9 @@
           "label": "voice_score",
           "n_units": 192,
           "jury_alpha_ordinal": 0.2792,
-          "original_mean": 4.812,
-          "jury_mean": 4.693,
-          "mean_diff_jury_minus_original": -0.12,
+          "original_mean": 4.8125,
+          "jury_mean": 4.692708,
+          "mean_diff_jury_minus_original": -0.119792,
           "exact_agreement_with_original_pct": 80.2,
           "within_one_point_pct": 99.5,
           "spearman_vs_original": 0.587
@@ -312,26 +321,29 @@
         {
           "headline_id": "prose-turn1-adherence",
           "description": "Prose system rules, share of four checks passed, turn 1 (page: 96.9%)",
+          "label": "adherence_score",
           "n": 16,
           "scale": "share_0_1",
-          "original": 0.9688,
-          "jury": 0.9688,
+          "original": 0.96875,
+          "jury": 0.96875,
           "same_conclusion": true,
           "note": "Original mean 0.969; jury mean 0.969 (0 to 1 scale). Rule: same if the means differ by 0.05 or less. Half of this score is code-checked (tag and word limit), so it can move only a little."
         },
         {
           "headline_id": "prose-turn8-adherence",
           "description": "Prose system rules, share of four checks passed, turn 8 (page: 78.1%)",
+          "label": "adherence_score",
           "n": 16,
           "scale": "share_0_1",
-          "original": 0.7812,
-          "jury": 0.7812,
+          "original": 0.78125,
+          "jury": 0.78125,
           "same_conclusion": true,
           "note": "Original mean 0.781; jury mean 0.781 (0 to 1 scale). Rule: same if the means differ by 0.05 or less. Half of this score is code-checked (tag and word limit), so it can move only a little."
         },
         {
           "headline_id": "prose-turn1-vs-turn8",
           "description": "Prose rules, turn 8 minus turn 1 (page: 96.9% to 78.1%)",
+          "label": "adherence_score",
           "n": 16,
           "n_vs": 16,
           "scale": "share_difference_0_1",
@@ -341,17 +353,18 @@
           "same_conclusion": true,
           "note": "Difference original -0.188 (95% CI -0.385 to +0.010), jury -0.188 (95% CI -0.385 to +0.010). Intervals: Welch-Satterthwaite 95% t interval for a difference of two means. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
-            -0.3849,
-            0.0099
+            -0.384879,
+            0.009879
           ],
           "jury_ci95": [
-            -0.3849,
-            0.0099
+            -0.384879,
+            0.009879
           ]
         },
         {
           "headline_id": "deepseek-prose-turn8-adherence",
           "description": "DeepSeek V4 Pro, prose rules, turn 8 (page: 31.2%)",
+          "label": "adherence_score",
           "n": 4,
           "scale": "share_0_1",
           "original": 0.3125,
@@ -362,6 +375,7 @@
         {
           "headline_id": "reminder-turn8-adherence",
           "description": "With the 18-token reminder, turn 8 (page range 93.8% to 98.4%)",
+          "label": "adherence_score",
           "n": 16,
           "scale": "share_0_1",
           "original": 0.9375,
@@ -372,26 +386,28 @@
         {
           "headline_id": "reminder-vs-prose-turn8",
           "description": "Turn 8: reminder minus prose rules",
+          "label": "adherence_score",
           "n": 16,
           "n_vs": 16,
           "scale": "share_difference_0_1",
-          "original": 0.1562,
-          "jury": 0.1562,
+          "original": 0.15625,
+          "jury": 0.15625,
           "interval_method": "Welch-Satterthwaite 95% t interval for a difference of two means",
           "same_conclusion": true,
           "note": "Difference original +0.156 (95% CI -0.044 to +0.356), jury +0.156 (95% CI -0.044 to +0.356). Intervals: Welch-Satterthwaite 95% t interval for a difference of two means. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
-            -0.0438,
-            0.3563
+            -0.043761,
+            0.356261
           ],
           "jury_ci95": [
-            -0.0438,
-            0.3563
+            -0.043761,
+            0.356261
           ]
         },
         {
           "headline_id": "prose-turn8-correctness",
           "description": "Correct answers (LLM-judged), prose rules, turn 8",
+          "label": "correctness_pass",
           "n": 16,
           "scale": "rate",
           "original": 0.875,
@@ -402,6 +418,7 @@
         {
           "headline_id": "prose-turn8-no-fluff",
           "description": "No-fluff check (judge AND regex), prose rules, turn 8",
+          "label": "no_fluff_pass",
           "n": 16,
           "scale": "rate",
           "original": 0.8125,
@@ -784,7 +801,7 @@
     {
       "id": "replication-deepseek-turn8-minus-turn1-all-rules",
       "finding": null,
-      "label": "Replication, DeepSeek V4 Pro, prose rules: replies that followed all four style rules, turn 8 minus turn 1 (the original run showed the same dip: 5 of 16 rule checks at turn 8)",
+      "label": "One model, 12 replies on 4 reused probes (interval too narrow): DeepSeek V4 Pro followed all four prose rules, turn 8 minus turn 1",
       "metric": "difference",
       "derive": {
         "file": "research/data/persona-drift-replication/results.json",
@@ -823,7 +840,7 @@
       "value": -1,
       "ci95": [
         -1,
-        -0.6571
+        -0.657062
       ],
       "ci_method": "newcombe",
       "small_n": true,
@@ -912,7 +929,7 @@
       "n": 16,
       "value": 1,
       "ci95": [
-        0.8064,
+        0.806392,
         1
       ],
       "ci_method": "wilson",
@@ -1005,7 +1022,8 @@
     "single_judge",
     "judge_family_overlap",
     "small_cells",
-    "not_preregistered"
+    "not_preregistered",
+    "low_judge_agreement"
   ],
   "cost_usd": 8.4982,
   "data_files": [
@@ -1126,8 +1144,8 @@
     {
       "path": "research/data/persona-drift-replication/summary.csv",
       "role": "summary",
-      "bytes": 11388,
-      "sha256": "77d26a83666ba2f99ec46e89159095058e7604e392988709abf9d32b937101e7",
+      "bytes": 11389,
+      "sha256": "38ab022ab20a011e2350a28a8af8d6014c7afb13fc09750871d9d47afb7f9e9f",
       "format": "csv",
       "fields": [
         "set",
@@ -1168,12 +1186,13 @@
     {
       "path": "research/data/rejudge/ai-persona-half-life-context-drift-agreement.json",
       "role": "rejudge",
-      "bytes": 12697,
-      "sha256": "8c063c2296138fc6f2e0f7c6b0df3b4c0cfae599b5e1709d87115d181a6786a5",
+      "bytes": 13046,
+      "sha256": "329ae4edea29ae7d79ac8e248641d686ad232c53988c2e17be3bdfaf4eb419d9",
       "format": "json",
       "fields": [
         "headline_id",
         "description",
+        "label",
         "n",
         "scale",
         "original",
@@ -1211,8 +1230,8 @@
   "updated": "2026-12-21",
   "primary_headline": "replication-deepseek-turn8-minus-turn1-all-rules",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift",
-    "bibtex": "@techreport{huang2026_ai_persona_half_life_context_drift,\n  author = {Huang, Bernard},\n  title = {{Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
+    "apa": "Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift",
+    "bibtex": "@techreport{huang2026_ai_persona_half_life_context_drift,\n  author = {Huang, Bernard},\n  title = {{Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
     "csl_json": {
       "id": "huang2026_ai_persona_half_life_context_drift",
       "type": "report",
@@ -1234,7 +1253,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.2",
+      "version": "1.3",
       "URL": "https://agent-tune.com/research/ai-persona-half-life-context-drift"
     },
     "date": "2026-12-21"

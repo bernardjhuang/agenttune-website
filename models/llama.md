@@ -255,11 +255,11 @@ Across tested releases, Meta's Llama family shifted sharply in answer style: Lla
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Llama 3.1 70B Instruct | 30 | 35.0 (32.3 to 38.0) | 34.9 (31.4 to 37.8) | 26.4 (23.2 to 29.6) |
-| Llama 3.3 70B Instruct | 30 | 30.7 (30.0 to 31.7) | 32.1 (30.6 to 34.2) | 28.5 (26.9 to 29.8) |
-| Llama 4 Maverick | 50 | 40.9 (40.8 to 41.0) | 38.4 (37.4 to 39.2) | 29.4 (28.7 to 29.8) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Llama 3.1 70B Instruct | 30 | 35.0 (32.3 to 38.0) | 34.9 (31.4 to 37.8) | 26.4 (23.2 to 29.6) | 32.0% |
+| Llama 3.3 70B Instruct | 30 | 30.7 (30.0 to 31.7) | 32.1 (30.6 to 34.2) | 28.5 (26.9 to 29.8) | 89.0% |
+| Llama 4 Maverick | 50 | 40.9 (40.8 to 41.0) | 38.4 (37.4 to 39.2) | 29.4 (28.7 to 29.8) | 23.3% |
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 

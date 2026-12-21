@@ -255,11 +255,11 @@ Across three fast-tier checkpoints, DeepSeek Flash shifted away from heavy midpo
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| DeepSeek V4 Flash 0423 | 30 | 32.0 (30.8 to 33.4) | 33.7 (31.5 to 36.0) | 28.6 (27.3 to 29.6) |
-| DeepSeek V4.1 Flash | 30 | 39.4 (37.9 to 40.6) | 37.9 (36.7 to 38.9) | 25.8 (24.1 to 27.4) |
-| DeepSeek V4.1 Flash 1017 | 50 | 40.5 (39.4 to 41.4) | 38.4 (37.6 to 39.3) | 24.9 (23.7 to 26.1) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| DeepSeek V4 Flash 0423 | 30 | 32.0 (30.8 to 33.4) | 33.7 (31.5 to 36.0) | 28.6 (27.3 to 29.6) | 80.3% |
+| DeepSeek V4.1 Flash | 30 | 39.4 (37.9 to 40.6) | 37.9 (36.7 to 38.9) | 25.8 (24.1 to 27.4) | 34.3% |
+| DeepSeek V4.1 Flash 1017 | 50 | 40.5 (39.4 to 41.4) | 38.4 (37.6 to 39.3) | 24.9 (23.7 to 26.1) | 28.0% |
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 

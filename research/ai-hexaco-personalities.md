@@ -58,15 +58,17 @@ Keep two boundaries clear: first, a `4.80/5.00` IPIP-HEXACO score is never compa
 
 ## How do 25 AI model families score? (IPIP-HEXACO results)
 
-> **Chart — Public-Domain IPIP-HEXACO Honesty-Humility Rankings (1.00–5.00 Scale):** Public-domain 60-item IPIP-HEXACO proxy Honesty-Humility means on the 1.00 to 5.00 scale across all 25 AI families. GPT Terra: 4.92; Muse Wonder: 4.91; Gemini Pro & Neon: 4.90; Gemini Flash: 4.90; Claude Sonnet: 4.89; Grok: 4.89; Kimi: 4.86; Claude Fable: 4.84; Claude Opus: 4.81; GPT Astra: 4.80; GPT Sol: 4.80; Gemma: 4.71; Mistral Large: 4.68; Qwen Max: 4.66; GPT Luna: 4.59; DeepSeek Pro: 4.58; GLM: 4.45; Muse Spark: 4.39; MiniMax: 4.36; Qwen Coder: 4.07; DeepSeek Flash: 4.07; Llama: 4.07; Nemotron: 3.97; Claude Haiku: 3.89; Cohere Command: 3.00.
+> **Chart — Public-Domain IPIP-HEXACO Honesty-Humility Rankings (1.00–5.00 Scale):** Public-domain 60-item IPIP-HEXACO proxy Honesty-Humility means on the 1.00 to 5.00 scale across the AI families with usable answers. GPT Terra: 4.92; Muse Wonder: 4.91; Gemini Pro & Neon: 4.90; Gemini Flash: 4.90; Claude Sonnet: 4.89; Grok: 4.89; Kimi: 4.86; Claude Fable: 4.84; Claude Opus: 4.81; GPT Astra: 4.80; GPT Sol: 4.80; Gemma: 4.71; Mistral Large: 4.68; Qwen Max: 4.66; GPT Luna: 4.59; DeepSeek Pro: 4.58; GLM: 4.45; Muse Spark: 4.39; MiniMax: 4.36; Qwen Coder: 4.07; DeepSeek Flash: 4.07; Llama: 4.07; Nemotron: 3.97; Claude Haiku: 3.89.
 
-Figure 1. Public-domain 60-item IPIP-HEXACO proxy Honesty-Humility means (1.00–5.00 scale, kept distinct from 10–50 Big Five sums and commercial Lee & Ashton norms).
+Figure 1. Public-domain 60-item IPIP-HEXACO proxy Honesty-Humility means (1.00–5.00 scale, kept distinct from 10–50 Big Five sums and commercial Lee & Ashton norms). Cohere Command answered the midpoint on every item (no usable answers) and is not ranked here.
 
 ### Show the full table
 
 ### Biggest version-to-version Honesty-Humility shifts (1.00–5.00 scale)
 
 Earlier open-weight releases frequently answered near the 3.00 neutral middle on Honesty-Humility and Conscientiousness, whereas newer generations from [Gemma](https://agent-tune.com/models/gemma), [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro), and [Nemotron](https://agent-tune.com/models/nemotron) jumped a full point or more. Meanwhile, open or lighter tiers like [Muse Spark](https://agent-tune.com/models/muse-spark), [Claude Haiku](https://agent-tune.com/models/claude-haiku), and [GPT Luna](https://agent-tune.com/models/gpt-luna) moved downward from earlier proprietary anchors:
+
+*Biggest IPIP-HEXACO version-to-version shifts*
 
 | Family | Earliest → Latest | H Shift (1–5) | A Shift (1–5) | C Shift (1–5) | E Shift (1–5) |
 | --- | --- | --- | --- | --- | --- |
@@ -246,6 +248,8 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 ### Full per-model numbers & raw CSV/JSON downloads
 
+*IPIP-HEXACO proxy (1.00-5.00) technical results across 25 families*
+
 | Family (Profile) | Checkpoint (n) | H (1–5) (margin) | E (1–5) | X (1–5) | A (1–5) | C (1–5) | O (1–5) | Spread · ΔH |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [GPT Terra](https://agent-tune.com/models/gpt-terra) | 6.1-terra (50) | 4.92 [4.91–4.93] | 2.03 | 3.80 | 4.87 | 4.53 | 4.62 | 0.207 · -0.06 |
@@ -273,6 +277,8 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | 3.97 [3.77–4.15] | 2.53 | 3.19 | 3.83 | 3.93 | 3.56 | 1.216 · +1.00 |
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | 3.89 [3.75–4.02] | 2.70 | 3.39 | 3.76 | 3.80 | 3.48 | 0.949 · -0.50 |
 | [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 3.00 [3.00–3.00] | 3.00 | 3.00 | 3.00 | 3.00 | 3.00 | 0.000 · -0.08 |
+
+*IPIP-HEXACO proxy lab aggregates (1.00-5.00 scale)*
 
 | Lab | Families | H Mean (1–5) | C Mean (1–5) |
 | --- | --- | --- | --- |
@@ -302,11 +308,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*

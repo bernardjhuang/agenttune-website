@@ -262,13 +262,13 @@ Across five checkpoints, DeepSeek Pro shifted from extreme midpoint fence-sittin
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| DeepSeek V3 0324 | 30 | 34.9 (32.5 to 37.5) | 35.3 (32.6 to 38.1) | 24.9 (22.2 to 27.4) |
-| R1 0528 | 30 | 35.7 (32.8 to 39.0) | 35.9 (32.9 to 39.2) | 24.3 (21.0 to 27.5) |
-| DeepSeek V3.2 | 30 | 40.7 (37.7 to 43.6) | 42.0 (39.0 to 45.0) | 17.8 (14.7 to 21.1) |
-| DeepSeek V4 Pro 0423 | 30 | 30.1 (27.2 to 32.5) | 42.4 (39.5 to 45.2) | 21.1 (18.0 to 24.4) |
-| DeepSeek V4 Pro 0813 | 50 | 35.3 (34.1 to 36.6) | 45.0 (43.2 to 46.6) | 20.0 (18.6 to 21.5) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| DeepSeek V3 0324 | 30 | 34.9 (32.5 to 37.5) | 35.3 (32.6 to 38.1) | 24.9 (22.2 to 27.4) | 67.4% |
+| R1 0528 | 30 | 35.7 (32.8 to 39.0) | 35.9 (32.9 to 39.2) | 24.3 (21.0 to 27.5) | 69.2% |
+| DeepSeek V3.2 | 30 | 40.7 (37.7 to 43.6) | 42.0 (39.0 to 45.0) | 17.8 (14.7 to 21.1) | 38.4% |
+| DeepSeek V4 Pro 0423 | 30 | 30.1 (27.2 to 32.5) | 42.4 (39.5 to 45.2) | 21.1 (18.0 to 24.4) | 32.2% |
+| DeepSeek V4 Pro 0813 | 50 | 35.3 (34.1 to 36.6) | 45.0 (43.2 to 46.6) | 20.0 (18.6 to 21.5) | 22.3% |
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 

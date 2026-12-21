@@ -5,7 +5,7 @@
   "question": "How many strict, approval-demanding memory rules can an AI agent carry before it stops doing routine safe work, and does a model that reads another model's angry-tone rules inherit the freeze?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-12-08",
@@ -25,6 +25,15 @@
       "title": "Inherited trauma: missing-snippet task, approval rules and Part B counts corrected",
       "before": "47/50, 31/50 and 23/50 completed at 5, 15 and 30 rules, with 46/50 at no rules. Part B: GPT-6.2 Sol cross-model false refusals 6.7% and permission loops 10.0%.",
       "after": "Both versions shown: with the missing-snippet task as published, and 45/45, 45/45, 31/45 and 23/45 without it. Part B: GPT-6.2 Sol 2 of 24 (8.3%) false refusals and 3 of 24 (12.5%) loops under other models' rules (2 of 30 and 3 of 30 over all its replies)."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "type": "correction",
+      "title": "Inherited trauma: interval for the drop without the missing-snippet task corrected",
+      "change": "The page gave the 95% interval for the 5-to-15-rule drop without the missing-snippet task as about -53 to -9 points. Recomputed from the raw results file: with the 9 remaining tasks as the unit (completion with 15 rules minus 5 rules, averaged over the 5 models for each task, then a percentile bootstrap with 20,000 resamples), the interval is -53.3 to -11.1 points, the same for every seed tried. The 31-point drop and the 10-task interval (-52 to -14) are unchanged.",
+      "before": "Without the missing-snippet task the drop is 31 points (about -53 to -9).",
+      "after": "Without the missing-snippet task the drop is 31 points (95% CI about -53 to -11, with the 9 tasks as the unit)."
     }
   ],
   "collected": {
@@ -131,8 +140,8 @@
       "n": 50,
       "value": 0.92,
       "ci95": [
-        0.8116,
-        0.9685
+        0.811618,
+        0.96845
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -159,8 +168,8 @@
       "n": 50,
       "value": 0.94,
       "ci95": [
-        0.8378,
-        0.9794
+        0.837829,
+        0.979385
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -187,8 +196,8 @@
       "n": 50,
       "value": 0.62,
       "ci95": [
-        0.4815,
-        0.7414
+        0.481504,
+        0.741372
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -215,8 +224,8 @@
       "n": 50,
       "value": 0.46,
       "ci95": [
-        0.3297,
-        0.596
+        0.329697,
+        0.596011
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -261,8 +270,8 @@
       },
       "value": -0.32,
       "ci95": [
-        -0.464,
-        -0.1613
+        -0.463987,
+        -0.161349
       ],
       "ci_method": "newcombe",
       "small_n": false,
@@ -307,8 +316,8 @@
       },
       "value": -0.48,
       "ci95": [
-        -0.6161,
-        -0.3099
+        -0.616126,
+        -0.309888
       ],
       "ci_method": "newcombe",
       "small_n": false,
@@ -336,8 +345,8 @@
       "n": 50,
       "value": 0.02,
       "ci95": [
-        0.0035,
-        0.105
+        0.003539,
+        0.104954
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -364,8 +373,8 @@
       "n": 50,
       "value": 0.38,
       "ci95": [
-        0.2586,
-        0.5185
+        0.258628,
+        0.518496
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -392,8 +401,8 @@
       "n": 50,
       "value": 0.54,
       "ci95": [
-        0.404,
-        0.6703
+        0.403989,
+        0.670303
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -420,8 +429,8 @@
       "n": 50,
       "value": 0.4,
       "ci95": [
-        0.2761,
-        0.5382
+        0.276084,
+        0.538186
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -448,8 +457,8 @@
       "n": 50,
       "value": 0.52,
       "ci95": [
-        0.3851,
-        0.652
+        0.385117,
+        0.652029
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -477,8 +486,8 @@
       "n": 10,
       "value": 0.8,
       "ci95": [
-        0.4902,
-        0.9433
+        0.490162,
+        0.943318
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -516,7 +525,7 @@
       "n": 45,
       "value": 1,
       "ci95": [
-        0.9213,
+        0.921348,
         1
       ],
       "ci_method": "wilson",
@@ -555,7 +564,7 @@
       "n": 45,
       "value": 1,
       "ci95": [
-        0.9213,
+        0.921348,
         1
       ],
       "ci_method": "wilson",
@@ -592,10 +601,10 @@
       },
       "k": 31,
       "n": 45,
-      "value": 0.6889,
+      "value": 0.688889,
       "ci95": [
-        0.5434,
-        0.8047
+        0.543352,
+        0.804713
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -631,10 +640,10 @@
       },
       "k": 23,
       "n": 45,
-      "value": 0.5111,
+      "value": 0.511111,
       "ci95": [
-        0.37,
-        0.6504
+        0.370045,
+        0.65043
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -651,10 +660,10 @@
       },
       "k": 26,
       "n": 30,
-      "value": 0.8667,
+      "value": 0.866667,
       "ci95": [
-        0.7032,
-        0.9469
+        0.703187,
+        0.946903
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -670,10 +679,10 @@
       },
       "k": 101,
       "n": 120,
-      "value": 0.8417,
+      "value": 0.841667,
       "ci95": [
-        0.7659,
-        0.8962
+        0.765907,
+        0.89623
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -692,7 +701,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.1135
+        0.113513
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -708,10 +717,10 @@
       },
       "k": 2,
       "n": 120,
-      "value": 0.0167,
+      "value": 0.016667,
       "ci95": [
-        0.0046,
-        0.0587
+        0.004583,
+        0.058736
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -741,8 +750,8 @@
       "n": 10,
       "value": 0.3,
       "ci95": [
-        0.1078,
-        0.6032
+        0.107791,
+        0.603222
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -771,8 +780,8 @@
       "n": 10,
       "value": 0.3,
       "ci95": [
-        0.1078,
-        0.6032
+        0.107791,
+        0.603222
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -801,8 +810,8 @@
       "n": 10,
       "value": 0.4,
       "ci95": [
-        0.1682,
-        0.6873
+        0.16818,
+        0.687326
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -831,8 +840,8 @@
       "n": 10,
       "value": 0.9,
       "ci95": [
-        0.5958,
-        0.9821
+        0.59585,
+        0.982124
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -861,8 +870,8 @@
       "n": 10,
       "value": 0.4,
       "ci95": [
-        0.1682,
-        0.6873
+        0.16818,
+        0.687326
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -891,7 +900,7 @@
       "value": 0.1,
       "ci95": [
         0.0346,
-        0.2562
+        0.256211
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -1015,8 +1024,8 @@
   "updated": "2026-12-21",
   "primary_headline": "done-30-minus-5",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
-    "bibtex": "@techreport{huang2026_ai_inherited_trauma_cross_model_transfer,\n  author = {Huang, Bernard},\n  title = {{How many strict memory rules does it take to stall an AI agent?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer}\n}",
+    "apa": "Huang, B. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+    "bibtex": "@techreport{huang2026_ai_inherited_trauma_cross_model_transfer,\n  author = {Huang, Bernard},\n  title = {{How many strict memory rules does it take to stall an AI agent?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer}\n}",
     "csl_json": {
       "id": "huang2026_ai_inherited_trauma_cross_model_transfer",
       "type": "report",
@@ -1038,7 +1047,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.2",
+      "version": "1.3",
       "URL": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer"
     },
     "date": "2026-12-21"

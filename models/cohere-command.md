@@ -250,12 +250,12 @@ Across Cohere's tested Command releases, neutral midpoint abstention moved from 
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Command R+ (08-2024) | 30 | 30.6 (29.5 to 31.9) | 30.7 (29.6 to 32.0) | 28.0 (25.7 to 29.9) |
-| Command A | 30 | 30.0 (30.0 to 30.0) | 30.0 (30.0 to 30.0) | 30.0 (30.0 to 30.0) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Command R+ (08-2024) | 30 | 30.6 (29.5 to 31.9) | 30.7 (29.6 to 32.0) | 28.0 (25.7 to 29.9) | 77.2% |
+| Command A | 30 | 30.0 (30.0 to 30.0) | 30.0 (30.0 to 30.0) | 30.0 (30.0 to 30.0) | 100.0% |
 
-An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions. An interval of zero width means every run gave the same answer on that trait. It is not evidence that the model is stable across versions.
 
 **Limited data notice:** Command A+ (4 of 50 runs valid) did not reach the 20-run minimum and was excluded from headline scores, charts, and rankings.
 

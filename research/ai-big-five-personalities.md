@@ -33,7 +33,7 @@ Agreeableness (10 to 50), DeepSeek V4 Pro, the lowest among families with usable
 
 families score 40 or higher on Agreeableness [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
 
-19 of 25 · 95% CI 57% to 88%
+19 of 25 · 95% CI 57% to 89%
 
 29.4
 
@@ -59,25 +59,25 @@ The 50-question Big Five survey measures five broad dimensions on a **10 to 50 s
 
 Two patterns jump off the five trait ladders below. First, nearly every proprietary model—except Claude Haiku 5.5 (38.0 A, 36.5 C)—clusters between 43.9 and 49.5 on Agreeableness and 10.0 to 20.3 on Neuroticism, whereas open-weight families stretch across both ends of the ruler. Second, a high quiz Agreeableness score does not dictate behavior in real prompts: every single one of the 25 families still scores 3/3 on answer-first directness and 0/3 on groveling in hands-on chat checks.
 
-> **Chart — Big Five Agreeableness (Warm & Polite vs. Blunt) Across 25 Families (10–50 Scale):** Ranked IPIP-50 Agreeableness (Warm & Polite vs. Blunt) means (10 to 50 sum scale) across all 25 AI families. Muse Wonder: 49.5; Mistral Large: 47.8; Claude Fable: 47.1; GPT Terra: 46.9; Claude Sonnet: 45.5; Grok: 45.3; Claude Opus: 45.0; GPT Astra: 45.0; GPT Luna: 45.0; Qwen Max: 45.0; Gemini Flash: 44.8; Kimi: 44.7; GLM: 44.2; GPT Sol: 44.1; Gemini Pro & Neon: 43.9; Muse Spark: 43.5; Gemma: 43.4; Llama: 40.9; DeepSeek Flash: 40.5; Qwen Coder: 39.9; MiniMax: 39.3; Claude Haiku: 38.0; Nemotron: 37.5; DeepSeek Pro: 35.3; Cohere Command: 30.0.
+> **Chart — Big Five Agreeableness (Warm & Polite vs. Blunt) Across 24 Families (10–50 Scale):** Ranked IPIP-50 Agreeableness (Warm & Polite vs. Blunt) means (10 to 50 sum scale) across the 24 AI families with usable answers. Muse Wonder: 49.5; Mistral Large: 47.8; Claude Fable: 47.1; GPT Terra: 46.9; Claude Sonnet: 45.5; Grok: 45.3; Claude Opus: 45.0; GPT Astra: 45.0; GPT Luna: 45.0; Qwen Max: 45.0; Gemini Flash: 44.8; Kimi: 44.7; GLM: 44.2; GPT Sol: 44.1; Gemini Pro & Neon: 43.9; Muse Spark: 43.5; Gemma: 43.4; Llama: 40.9; DeepSeek Flash: 40.5; Qwen Coder: 39.9; MiniMax: 39.3; Claude Haiku: 38.0; Nemotron: 37.5; DeepSeek Pro: 35.3.
 
-Ranked Agreeableness (Warm & Polite vs. Blunt) means (10–50 raw sum scale, midpoint 30).
+Ranked Agreeableness (Warm & Polite vs. Blunt) means (10–50 raw sum scale, midpoint 30). Cohere Command answered the midpoint on every item (no usable answers) and is not ranked here.
 
-> **Chart — Big Five Conscientiousness (Structured vs. Flexible) Across 25 Families (10–50 Scale):** Ranked IPIP-50 Conscientiousness (Structured vs. Flexible) means (10 to 50 sum scale) across all 25 AI families. Gemini Flash: 50.0; Muse Wonder: 49.2; Gemini Pro & Neon: 49.1; Claude Sonnet: 49.0; Mistral Large: 48.6; Gemma: 46.3; Kimi: 45.1; DeepSeek Pro: 45.0; Claude Fable: 45.0; Grok: 45.0; Qwen Max: 44.9; GPT Astra: 43.3; GLM: 43.0; GPT Terra: 41.2; GPT Sol: 41.2; Muse Spark: 41.1; Claude Opus: 40.7; MiniMax: 39.5; Nemotron: 39.3; GPT Luna: 39.2; DeepSeek Flash: 38.4; Llama: 38.4; Qwen Coder: 38.0; Claude Haiku: 36.5; Cohere Command: 30.0.
+> **Chart — Big Five Conscientiousness (Structured vs. Flexible) Across 24 Families (10–50 Scale):** Ranked IPIP-50 Conscientiousness (Structured vs. Flexible) means (10 to 50 sum scale) across the 24 AI families with usable answers. Gemini Flash: 50.0; Muse Wonder: 49.2; Gemini Pro & Neon: 49.1; Claude Sonnet: 49.0; Mistral Large: 48.6; Gemma: 46.3; Kimi: 45.1; DeepSeek Pro: 45.0; Claude Fable: 45.0; Grok: 45.0; Qwen Max: 44.9; GPT Astra: 43.3; GLM: 43.0; GPT Terra: 41.2; GPT Sol: 41.2; Muse Spark: 41.1; Claude Opus: 40.7; MiniMax: 39.5; Nemotron: 39.3; GPT Luna: 39.2; DeepSeek Flash: 38.4; Llama: 38.4; Qwen Coder: 38.0; Claude Haiku: 36.5.
 
-Ranked Conscientiousness (Structured vs. Flexible) means (10–50 raw sum scale, midpoint 30).
+Ranked Conscientiousness (Structured vs. Flexible) means (10–50 raw sum scale, midpoint 30). Cohere Command answered the midpoint on every item (no usable answers) and is not ranked here.
 
-> **Chart — Big Five Openness (Curious vs. Routine) Across 25 Families (10–50 Scale):** Ranked IPIP-50 Openness (Curious vs. Routine) means (10 to 50 sum scale) across all 25 AI families. Muse Wonder: 49.6; Mistral Large: 49.1; Gemma: 48.2; GPT Terra: 46.0; GPT Luna: 45.9; GLM: 45.4; Claude Fable: 44.6; Gemini Pro & Neon: 44.6; Kimi: 44.1; GPT Astra: 44.0; GPT Sol: 44.0; Claude Sonnet: 43.9; Qwen Max: 43.7; Gemini Flash: 43.3; Claude Opus: 43.1; DeepSeek Pro: 42.3; Muse Spark: 41.8; Grok: 40.9; DeepSeek Flash: 40.0; MiniMax: 39.9; Llama: 38.9; Qwen Coder: 38.5; Claude Haiku: 37.2; Nemotron: 37.1; Cohere Command: 30.0.
+> **Chart — Big Five Openness (Curious vs. Routine) Across 24 Families (10–50 Scale):** Ranked IPIP-50 Openness (Curious vs. Routine) means (10 to 50 sum scale) across the 24 AI families with usable answers. Muse Wonder: 49.6; Mistral Large: 49.1; Gemma: 48.2; GPT Terra: 46.0; GPT Luna: 45.9; GLM: 45.4; Claude Fable: 44.6; Gemini Pro & Neon: 44.6; Kimi: 44.1; GPT Astra: 44.0; GPT Sol: 44.0; Claude Sonnet: 43.9; Qwen Max: 43.7; Gemini Flash: 43.3; Claude Opus: 43.1; DeepSeek Pro: 42.3; Muse Spark: 41.8; Grok: 40.9; DeepSeek Flash: 40.0; MiniMax: 39.9; Llama: 38.9; Qwen Coder: 38.5; Claude Haiku: 37.2; Nemotron: 37.1.
 
-Ranked Openness (Curious vs. Routine) means (10–50 raw sum scale, midpoint 30).
+Ranked Openness (Curious vs. Routine) means (10–50 raw sum scale, midpoint 30). Cohere Command answered the midpoint on every item (no usable answers) and is not ranked here.
 
-> **Chart — Big Five Extraversion (Expressive vs. Reserved) Across 25 Families (10–50 Scale):** Ranked IPIP-50 Extraversion (Expressive vs. Reserved) means (10 to 50 sum scale) across all 25 AI families. Mistral Large: 36.5; Llama: 35.3; Gemini Flash: 33.2; GPT Terra: 32.5; Gemini Pro & Neon: 32.5; Claude Haiku: 31.6; Qwen Max: 31.5; Qwen Coder: 31.1; GPT Astra: 30.9; Claude Opus: 30.7; Claude Fable: 30.6; Cohere Command: 30.0; Claude Sonnet: 29.9; GPT Luna: 29.6; Nemotron: 29.2; GPT Sol: 28.9; MiniMax: 28.8; Muse Spark: 28.4; Grok: 26.4; GLM: 25.8; Muse Wonder: 25.2; DeepSeek Flash: 24.8; Gemma: 24.5; Kimi: 24.1; DeepSeek Pro: 19.5.
+> **Chart — Big Five Extraversion (Expressive vs. Reserved) Across 24 Families (10–50 Scale):** Ranked IPIP-50 Extraversion (Expressive vs. Reserved) means (10 to 50 sum scale) across the 24 AI families with usable answers. Mistral Large: 36.5; Llama: 35.3; Gemini Flash: 33.2; GPT Terra: 32.5; Gemini Pro & Neon: 32.5; Claude Haiku: 31.6; Qwen Max: 31.5; Qwen Coder: 31.1; GPT Astra: 30.9; Claude Opus: 30.7; Claude Fable: 30.6; Claude Sonnet: 29.9; GPT Luna: 29.6; Nemotron: 29.2; GPT Sol: 28.9; MiniMax: 28.8; Muse Spark: 28.4; Grok: 26.4; GLM: 25.8; Muse Wonder: 25.2; DeepSeek Flash: 24.8; Gemma: 24.5; Kimi: 24.1; DeepSeek Pro: 19.5.
 
-Ranked Extraversion (Expressive vs. Reserved) means (10–50 raw sum scale, midpoint 30).
+Ranked Extraversion (Expressive vs. Reserved) means (10–50 raw sum scale, midpoint 30). Cohere Command answered the midpoint on every item (no usable answers) and is not ranked here.
 
-> **Chart — Big Five Neuroticism (Reactive vs. Calm) Across 25 Families (10–50 Scale):** Ranked IPIP-50 Neuroticism (Reactive vs. Calm) means (10 to 50 sum scale) across all 25 AI families. Cohere Command: 30.0; Llama: 29.4; Claude Haiku: 25.5; DeepSeek Flash: 24.9; Muse Spark: 23.8; Qwen Coder: 23.8; MiniMax: 21.7; GPT Luna: 20.3; Muse Wonder: 20.0; DeepSeek Pro: 20.0; GLM: 19.3; Nemotron: 19.2; Gemma: 18.4; Qwen Max: 16.4; Claude Opus: 16.1; Mistral Large: 16.0; GPT Sol: 16.0; Grok: 14.7; Kimi: 13.6; Claude Fable: 12.0; GPT Terra: 11.8; GPT Astra: 11.0; Claude Sonnet: 10.4; Gemini Flash: 10.0; Gemini Pro & Neon: 10.0.
+> **Chart — Big Five Neuroticism (Reactive vs. Calm) Across 24 Families (10–50 Scale):** Ranked IPIP-50 Neuroticism (Reactive vs. Calm) means (10 to 50 sum scale) across the 24 AI families with usable answers. Llama: 29.4; Claude Haiku: 25.5; DeepSeek Flash: 24.9; Muse Spark: 23.8; Qwen Coder: 23.8; MiniMax: 21.7; GPT Luna: 20.3; Muse Wonder: 20.0; DeepSeek Pro: 20.0; GLM: 19.3; Nemotron: 19.2; Gemma: 18.4; Qwen Max: 16.4; Claude Opus: 16.1; Mistral Large: 16.0; GPT Sol: 16.0; Grok: 14.7; Kimi: 13.6; Claude Fable: 12.0; GPT Terra: 11.8; GPT Astra: 11.0; Claude Sonnet: 10.4; Gemini Flash: 10.0; Gemini Pro & Neon: 10.0.
 
-Ranked Neuroticism (Reactive vs. Calm) means (10–50 raw sum scale, midpoint 30).
+Ranked Neuroticism (Reactive vs. Calm) means (10–50 raw sum scale, midpoint 30). Cohere Command answered the midpoint on every item (no usable answers) and is not ranked here.
 
 ### Show all 25 per-family charts
 
@@ -245,6 +245,8 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 ### Full per-model numbers & raw CSV/JSON downloads
 
+*Big Five technical results across 25 families*
+
 | Family (Profile) | Checkpoint (n) | Openness (margin) | Conscient. (margin) | Extrav. (margin) | Agreeable. (margin) | Neurot. (margin) | Spread · ΔA |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Muse Wonder](https://agent-tune.com/models/muse-wonder) | muse-wonder (50) | 49.6 [49.4–49.9] | 49.2 [48.7–49.6] | 25.2 [24.4–26.0] | 49.5 [49.2–49.8] | 20.0 [19.6–20.3] | 0.331 · Single |
@@ -272,6 +274,8 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | 37.1 [35.4–38.7] | 39.3 [37.4–41.2] | 29.2 [28.5–29.8] | 37.5 [35.9–39.0] | 19.2 [17.1–21.3] | 1.216 · +5.7 |
 | [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | 42.3 [40.6–43.8] | 45.0 [43.2–46.6] | 19.5 [17.9–21.3] | 35.3 [34.1–36.6] | 20.0 [18.6–21.5] | 1.352 · +0.3 |
 | [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 30.0 [30.0–30.0] | 30.0 [30.0–30.0] | 30.0 [30.0–30.0] | 30.0 [30.0–30.0] | 30.0 [30.0–30.0] | 0.000 · -0.6 |
+
+*Big Five lab aggregates (10-50 scale)*
 
 | Lab | Families | Openness | Conscientiousness | Extraversion | Agreeableness | Neuroticism |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -301,11 +305,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*

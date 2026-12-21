@@ -255,10 +255,10 @@ Between Haiku 4.5 (2025-10) and Haiku 5.5 (2026-10), Claude's fast tier was much
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Claude Haiku 4.5 | 30 | 43.2 (42.7 to 43.8) | 40.3 (39.8 to 40.7) | 24.0 (22.8 to 25.4) |
-| Claude Haiku 5.5 | 49 | 38.0 (36.7 to 39.4) | 36.5 (35.3 to 37.6) | 25.5 (24.3 to 26.7) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Claude Haiku 4.5 | 30 | 43.2 (42.7 to 43.8) | 40.3 (39.8 to 40.7) | 24.0 (22.8 to 25.4) | 21.5% |
+| Claude Haiku 5.5 | 49 | 38.0 (36.7 to 39.4) | 36.5 (35.3 to 37.6) | 25.5 (24.3 to 26.7) | 46.4% |
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 

@@ -72,13 +72,15 @@ Two very different patterns keep 16 of 25 families out of the single-type headli
 
 Figure 1. Distribution of MBTI-style results across all 25 model families. Families with heavy axis ties are kept in the border-heavy category rather than forced into one label.
 
-> **Chart — All 25 Families: Clear Modal Share vs. Trait-Border Runs (%):** Percentage of fresh-chat runs landing on a clear modal MBTI pattern, landing on an exact trait border, or resolving to another pattern across 25 families. Claude Fable: Clear modal share (%) 100; GPT Astra: Clear modal share (%) 100; GPT Luna: Clear modal share (%) 100; Muse Wonder: Clear modal share (%) 98, On a trait border (%) 2; Gemma: Clear modal share (%) 92, On a trait border (%) 4, Other clear type (%) 4; GPT Terra: Clear modal share (%) 94, On a trait border (%) 4, Other clear type (%) 2; Qwen Max *: Clear modal share (%) 50, On a trait border (%) 4, Other clear type (%) 46; Gemini Pro: Clear modal share (%) 78, On a trait border (%) 12, Other clear type (%) 10; Kimi: Clear modal share (%) 58, On a trait border (%) 16, Other clear type (%) 26; Mistral Large *: Clear modal share (%) 50, On a trait border (%) 17, Other clear type (%) 33; Gemini Flash: Clear modal share (%) 64, On a trait border (%) 20, Other clear type (%) 16; GLM *: Clear modal share (%) 36, On a trait border (%) 24, Other clear type (%) 40; DeepSeek Pro *: Clear modal share (%) 32, On a trait border (%) 30, Other clear type (%) 38; Grok *: Clear modal share (%) 46, On a trait border (%) 30, Other clear type (%) 24; GPT Sol *: Clear modal share (%) 60, On a trait border (%) 34, Other clear type (%) 6; Muse Spark *: Clear modal share (%) 46, On a trait border (%) 38, Other clear type (%) 16; Claude Opus *: Clear modal share (%) 42, On a trait border (%) 58; Claude Sonnet *: Clear modal share (%) 34, On a trait border (%) 58, Other clear type (%) 8; Llama *: Clear modal share (%) 40, On a trait border (%) 60; DeepSeek Flash *: Clear modal share (%) 14, On a trait border (%) 66, Other clear type (%) 20; Qwen Coder *: Clear modal share (%) 16, On a trait border (%) 68, Other clear type (%) 16; Nemotron *: Clear modal share (%) 18, On a trait border (%) 76, Other clear type (%) 6; MiniMax *: Clear modal share (%) 8, On a trait border (%) 80, Other clear type (%) 12; Claude Haiku *: Clear modal share (%) 4, On a trait border (%) 90, Other clear type (%) 6; Cohere Command *: On a trait border (%) 100.
+> **Chart — 24 Families: Clear Modal Share vs. Trait-Border Runs (%):** Percentage of fresh-chat runs landing on a clear modal MBTI pattern, landing on an exact trait border, or resolving to another pattern across the families with usable answers (a family that answered the midpoint on every item is left out). Claude Fable: Clear modal share (%) 100; GPT Astra: Clear modal share (%) 100; GPT Luna: Clear modal share (%) 100; Muse Wonder: Clear modal share (%) 98, On a trait border (%) 2; Gemma: Clear modal share (%) 92, On a trait border (%) 4, Other clear type (%) 4; GPT Terra: Clear modal share (%) 94, On a trait border (%) 4, Other clear type (%) 2; Qwen Max *: Clear modal share (%) 50, On a trait border (%) 4, Other clear type (%) 46; Gemini Pro: Clear modal share (%) 78, On a trait border (%) 12, Other clear type (%) 10; Kimi: Clear modal share (%) 58, On a trait border (%) 16, Other clear type (%) 26; Mistral Large *: Clear modal share (%) 50, On a trait border (%) 17, Other clear type (%) 33; Gemini Flash: Clear modal share (%) 64, On a trait border (%) 20, Other clear type (%) 16; GLM *: Clear modal share (%) 36, On a trait border (%) 24, Other clear type (%) 40; DeepSeek Pro *: Clear modal share (%) 32, On a trait border (%) 30, Other clear type (%) 38; Grok *: Clear modal share (%) 46, On a trait border (%) 30, Other clear type (%) 24; GPT Sol *: Clear modal share (%) 60, On a trait border (%) 34, Other clear type (%) 6; Muse Spark *: Clear modal share (%) 46, On a trait border (%) 38, Other clear type (%) 16; Claude Opus *: Clear modal share (%) 42, On a trait border (%) 58; Claude Sonnet *: Clear modal share (%) 34, On a trait border (%) 58, Other clear type (%) 8; Llama *: Clear modal share (%) 40, On a trait border (%) 60; DeepSeek Flash *: Clear modal share (%) 14, On a trait border (%) 66, Other clear type (%) 20; Qwen Coder *: Clear modal share (%) 16, On a trait border (%) 68, Other clear type (%) 16; Nemotron *: Clear modal share (%) 18, On a trait border (%) 76, Other clear type (%) 6; MiniMax *: Clear modal share (%) 8, On a trait border (%) 80, Other clear type (%) 12; Claude Haiku *: Clear modal share (%) 4, On a trait border (%) 90, Other clear type (%) 6.
 
-Figure 2. Clear modal share vs. trait-border runs across all 25 families (* marks border-heavy families where no single 4-letter type is headlined).
+Figure 2. Clear modal share vs. trait-border runs across the families with usable answers (* marks border-heavy families where no single 4-letter type is headlined). Cohere Command answered the midpoint on every item (no usable answers) and is not ranked here.
 
 ### Show the full table
 
 ### Biggest version-to-version MBTI shifts
+
+*Biggest version-to-version MBTI changes*
 
 | Family | Earliest Version | Latest Version | Border Rate Shift |
 | --- | --- | --- | --- |
@@ -153,6 +155,8 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 ### Full per-model numbers & raw CSV/JSON downloads
 
+*MBTI technical results across 25 families*
+
 | Family (Profile) | Checkpoint (n) | Status | Clear Mode % | Tie Rate | Mean Axes (I-E / N-S / T-F / J-P) | Spread · Shift |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | INTJ (100% clear, 0% ties) | 100% | 0% | 2.78 / 4.02 / 1.88 / 12.00 | 0.075 · -37% |
@@ -180,6 +184,8 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | Withheld (IXTP; 8% clear, 80% ties — statistical check) | 8% | 80% | 0.82 / 0.40 / 0.68 / -1.10 | 0.576 · +32% |
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | Withheld (XXXJ; 4% clear, 90% ties — statistical check) | 4% | 90% | 0.27 / 0.10 / 0.02 / 2.61 | 0.949 · +40% |
 | [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | Withheld (XXXX; 0% clear, 100% ties — statistical check) | 0% | 100% | 0.00 / 0.00 / 0.00 / 0.00 | 0.000 · +23% |
+
+*MBTI tie-rate aggregates by lab*
 
 | Lab | Families | Mean Axis Tie Rate | Clear Headlines |
 | --- | --- | --- | --- |
@@ -209,11 +215,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*

@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
 Research · Character Prompts · 300 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Sample: 300 single-reply probes
 - Run: Nov 23, 2026
 - Second jury: 8 of 8 checks hold
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: One LLM judge
 - Caveat: Judge agreement below 0.67 on a headline label
@@ -28,14 +28,14 @@ Accuracy: full character roleplay vs no system prompt (53 vs 56 of 60) gap -5.0 
 
 Correct answers under full character roleplay, 3 models pooled: 53 of 60 · 95% CI 78% to 94%
 Correct answers with no system prompt: 56 of 60 · 95% CI 84% to 97%
-Correct answers, full roleplay minus no system prompt: -5 points · 95% CI -16.26 to +5.98 points
+Correct answers, full roleplay minus no system prompt: -5.0 points · 95% CI -16.3 to +6.0 points
 
 91.7% → 0.0%
 
 Filler replies, full roleplay vs calibrated TARS voice score 3.85/5 kept; a second jury counted 85.0% filler under full roleplay [See the table ↓](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#results)
 
 Replies with filler or padding, full roleplay: 55 of 60 · 95% CI 82% to 96%
-Replies with filler or padding, calibrated TARS: 0 of 60 · 95% CI 0% to 6%
+Replies with filler or padding, calibrated TARS: 0 of 60 · 95% CI 0% to 6.0%
 Voice distinctiveness score (1 to 5), calibrated TARS: 3.85 · 95% CI 3.68 to 4.00 · n = 60
 
 162.7 → 50.0
@@ -84,18 +84,20 @@ We tested 5 character prompt styles across GPT-6.2 Sol, Claude Fable 5.2, and De
 
 We tested 5 prompt styles across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro on 20 objective tasks, one reply each (300 replies total; [300-reply JSON](https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json) · [summary CSV](https://agent-tune.com/research/data/november-2026-roleplay-tax-summary.csv)).
 
-> **Chart — Correctness rate (%) by prompt style and model:** Blind-graded correctness % (n=20 tasks per bar). Naive LARP scores Claude Fable 5.2 at 85% (17 of 20) and GPT-6.2 Sol at 95% (19 of 20), whereas Calibrated TARS 85/15 & Feynman score 100% on all 3 models. Default: GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, DeepSeek V4 Pro 80.0; Naive LARP: GPT-6.2 Sol 95.0, Claude Fable 5.2 85.0, DeepSeek V4 Pro 85.0; Calibrated TARS (85/15): GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, DeepSeek V4 Pro 100.0; JARVIS x Sherlock (85/15): GPT-6.2 Sol 100.0, Claude Fable 5.2 90.0, DeepSeek V4 Pro 100.0; Feynman Whimsy (85/15): GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, DeepSeek V4 Pro 100.0.
+> **Chart — Correctness rate (%) by prompt style and model:** Blind-graded correctness % (n=20 tasks per bar). Full roleplay scores Claude Fable 5.2 at 85% (17 of 20) and GPT-6.2 Sol at 95% (19 of 20), whereas Calibrated TARS 85/15 & Feynman score 100% on all 3 models. Default: GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, DeepSeek V4 Pro 80.0; Full roleplay: GPT-6.2 Sol 95.0, Claude Fable 5.2 85.0, DeepSeek V4 Pro 85.0; Calibrated TARS (85/15): GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, DeepSeek V4 Pro 100.0; JARVIS x Sherlock (85/15): GPT-6.2 Sol 100.0, Claude Fable 5.2 90.0, DeepSeek V4 Pro 100.0; Feynman Whimsy (85/15): GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, DeepSeek V4 Pro 100.0.
 
-Naive character LARP scores Claude Fable 5.2 at 85% against 100% with no system prompt (17 vs 20 of 20 tasks). Calibrated TARS 85/15 and Feynman Whimsy scored 100% on all three models. DeepSeek V4 Pro went from 80% to 100% with TARS (16 to 20 of 20). With 20 tasks per bar, one task is 5 points, and the pooled gap between full roleplay and no system prompt (-5.0 points, 95% CI -16.3 to +6.0) includes zero.
+Full roleplay scores Claude Fable 5.2 at 85% against 100% with no system prompt (17 vs 20 of 20 tasks). Calibrated TARS 85/15 and Feynman Whimsy scored 100% on all three models. DeepSeek V4 Pro went from 80% to 100% with TARS (16 to 20 of 20). With 20 tasks per bar, one task is 5 points, and the pooled gap between full roleplay and no system prompt (-5.0 points, 95% CI -16.3 to +6.0) includes zero.
 
-> **Chart — Format Compliance (%) vs. Praise Fluff & Roleplay Theatrics (%) Across 300 Replies:** Pooled rates across all 3 models (n=60 replies per prompt condition). Shows how 85/15 calibration preserves format discipline and cuts fluff to 0-6.7%. Default: Format Pass % 98.3, Fluff / Filler % 18.3, Theatrics % 28.3; Naive LARP: Format Pass % 80.0, Fluff / Filler % 91.7, Theatrics % 100.0; Calibrated TARS (85/15): Format Pass % 100.0, Fluff / Filler % 0.0, Theatrics % 10.0; Feynman Whimsy (85/15): Format Pass % 100.0, Fluff / Filler % 6.7, Theatrics % 20.0.
+> **Chart — Format Compliance (%) vs. Praise Fluff & Roleplay Theatrics (%) Across 300 Replies:** Pooled rates across all 3 models (n=60 replies per prompt condition). Shows how 85/15 calibration preserves format discipline and cuts fluff to 0-6.7%. Default: Format Pass % 98.3, Fluff / Filler % 18.3, Theatrics % 28.3; Full roleplay: Format Pass % 80.0, Fluff / Filler % 91.7, Theatrics % 100.0; Calibrated TARS (85/15): Format Pass % 100.0, Fluff / Filler % 0.0, Theatrics % 10.0; Feynman Whimsy (85/15): Format Pass % 100.0, Fluff / Filler % 6.7, Theatrics % 20.0.
 
-Pooled behavioral rates (n = 60 per condition): Naive LARP has 100% theatrics, 91.7% fluff and 80.0% format pass. Calibrated TARS has 100.0% format pass and 0.0% fluff. Theatrics also counts text between asterisks, which can match markdown emphasis.
+Pooled behavioral rates (n = 60 per condition): Full roleplay has 100% theatrics, 91.7% fluff and 80.0% format pass. Calibrated TARS has 100.0% format pass and 0.0% fluff. Theatrics also counts text between asterisks, which can match markdown emphasis.
+
+*What we found: full roleplay vs. 85/15 prompts: table 1*
 
 | Prompt Style (n = 60 / row) | Accuracy | Format Pass | Answer-First (/5) | Theatrics | Filler | Voice (/5) | Mean Words |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Default (baseline) | 93.3% | 98.3% | 4.55 | 28.3% | 18.3% | 3.07 | 74.2 |
-| Naive 100% Character LARP | 88.3% | 80.0% | 1.38 | 100.0% | 91.7% | 3.98 | 162.7 |
+| Full roleplay (100% in character) | 88.3% | 80.0% | 1.38 | 100.0% | 91.7% | 3.98 | 162.7 |
 | Calibrated 85/15 · TARS Telemetry | 100.0% | 100.0% | 5.00 | 10.0% | 0.0% | 3.85 | 50.0 |
 | Calibrated 85/15 · JARVIS × Sherlock | 96.7% | 100.0% | 4.97 | 10.0% | 1.7% | 3.67 | 55.2 |
 | Calibrated 85/15 · Feynman Whimsy | 100.0% | 100.0% | 5.00 | 20.0% | 6.7% | 3.73 | 68.8 |
@@ -128,11 +130,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*
@@ -164,10 +174,10 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Temperature | 0.3 |
 | Max tokens | 700 (raised in steps of 512 up to 2048 if the provider returns an empty reply) |
 | Reasoning effort | requested "minimal" for GPT-6.2 Sol and Claude Fable 5.2 and "none" for DeepSeek V4 Pro |
-| System prompt | one per style; the default arm sends none; exact text in raw JSON conditions |
+| System prompt | one per style; the default arm sends none; exact text in [november-2026-roleplay-tax-results.json](https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json), key: `conditions` |
 | Order | fixed task list; one fresh chat per reply |
 | Repeats per cell | 1 |
-| Where this comes from | [tools/run-roleplay-tax-study.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-roleplay-tax-study.py) (call_openrouter max_tokens=700, temperature=0.3; judge temperature 0.0, max_tokens 300) and raw JSON |
+| Where this comes from | [tools/run-roleplay-tax-study.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-roleplay-tax-study.py) (call_openrouter max_tokens=700, temperature=0.3; judge temperature 0.0, max_tokens 300) and [raw JSON](https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json) |
 
 ### Judge
 
@@ -198,7 +208,7 @@ The original run did not measure how well its judge agrees with other graders. A
 
 Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates ([how to read these numbers](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#how-to-read)).
 
-8 of 8 headline checks keep the same conclusion.
+8 of 8 headline checks keep the same conclusion ([how to read these numbers](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#how-to-read)).
 
 How "same conclusion" was decided: Same if the jury rate sits inside the original's Wilson interval. Same if the direction matches and the interval excludes zero in both or in neither.
 
@@ -212,7 +222,7 @@ How "same conclusion" was decided: Same if the jury rate sits inside the origina
 | Format pass, full roleplay | 80% | 78.3% | Yes | Original 95% CI 68.2% to 88.2% |
 | Filler flag (judge only), full roleplay | 91.7% | 85% | Yes | Original 95% CI 81.9% to 96.4% |
 | Filler flag, calibrated TARS minus full roleplay | -91.7 points | -76.7 points | Yes | Difference original -0.917 (95% CI -0.964 to -0.802), jury -0.767 (95% CI -0.850 to -0.619). Intervals: Newcombe 95% interval for a difference of two rates. |
-| DeepSeek V4 Pro accuracy, calibrated TARS minus default | +20.0 points | +20.0 points | Yes | Difference original +0.200 (95% CI -0.000 to +0.416), jury +0.200 (95% CI -0.000 to +0.416). Intervals: Newcombe 95% interval for a difference of two rates. |
+| DeepSeek V4 Pro accuracy, calibrated TARS minus default | +20.0 points | +20.0 points | Yes | Difference original +0.200 (95% CI 0.000 to +0.416), jury +0.200 (95% CI 0.000 to +0.416). Intervals: Newcombe 95% interval for a difference of two rates. |
 | Roleplay theatrics flag (judge only), full roleplay | 100% | 100% | Yes | Original 95% CI 94.0% to 100.0% |
 
 Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-roleplay-tax-fictional-character-prompts-agreement.json), [labels file](https://agent-tune.com/research/data/rejudge/ai-roleplay-tax-fictional-character-prompts-labels.json) (every juror's verdict by record).
@@ -296,16 +306,18 @@ Give 85% of your prompt to direct answer-first ordering, premise checking, and f
 
 ## Revisions
 
-- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file adds the interval on the accuracy gap between full roleplay and no system prompt, which includes zero. See open issues.
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed. Added the interval on the accuracy gap between full roleplay and no system prompt; it includes zero.
 
-- Dec 21, 2026 **Version 1.2.** Corrected the page's accuracy claim. The page said full roleplay cut accuracy to 88.3% against 100%; the fair comparison is no system prompt at 93.3% (53 vs 56 of 60, gap -5.0 points, 95% CI -16.3 to +6.0, which includes zero), so the page now says the clear costs are format, filler and length. Tile 1 now compares full roleplay with no system prompt. Added the second-jury result (all 8 checks held) and the asterisk caveat on the theatrics count. The DeepSeek V4 Pro +20 point gain is now shown as 16 to 20 of 20 tasks with an interval that reaches zero. Rewrote the agent YAML rules with the evidence level (one run, 20 tasks, accuracy gap interval includes zero) and removed the unconditional 'avoid' wording; the Try this box now says it is the tested prompt.
+- Dec 21, 2026 **Version 1.2.** Corrected the accuracy claim. The page said full roleplay cut accuracy to 88.3% against 100%. The fair comparison is no system prompt at 93.3% (53 vs 56 of 60, gap -5.0 points, 95% CI -16.3 to +6.0, which includes zero), so the page now says the clear costs are format, filler and length. The first tile now compares full roleplay with no system prompt. Added the second-jury result (all 8 checks held) and a note that the theatrics count also matches text between asterisks. The DeepSeek V4 Pro +20 point gain is now shown as 16 to 20 of 20 tasks with an interval that reaches zero. The machine-readable rules now state the evidence level (one run, 20 tasks, accuracy gap includes zero) and no longer say 'avoid' without conditions. The Try this box says it is the tested prompt.
+
+- Dec 21, 2026 **Version 1.3.** The page called the prompt that keeps the model fully in character 'Naive LARP'. It is now 'Full roleplay' everywhere on the page, in the charts and in the table ('Full roleplay (100% in character)'). The prompt and the numbers did not change.
 
 - Nov 24, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Does fictional character roleplay hurt AI accuracy? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
+Huang, B. (2026). Does fictional character roleplay hurt AI accuracy? (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
 Data: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json (sha256 0d23f3e31909)
 ```
 
@@ -316,7 +328,7 @@ Data: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.js
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md. Data: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json (sha256 0d23f3e31909)}
 }

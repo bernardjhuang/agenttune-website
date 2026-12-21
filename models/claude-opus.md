@@ -260,15 +260,15 @@ Across five releases, Claude Opus scored differently by version: Opus 4.1 (2025-
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Claude Opus 4.1 | 30 | 46.4 (45.4 to 47.3) | 45.0 (43.9 to 46.1) | 19.1 (18.6 to 19.6) |
-| Claude Opus 4.5 | 30 | 48.1 (48.0 to 48.3) | 49.9 (49.8 to 50.0) | 20.0 (20.0 to 20.0) |
-| Claude Opus 4.8 | 30 | 45.6 (45.3 to 45.9) | 41.3 (41.2 to 41.5) | 16.1 (15.7 to 16.7) |
-| Claude Opus 5 | 30 | 46.1 (46.0 to 46.3) | 42.1 (41.6 to 42.5) | 17.4 (17.1 to 17.7) |
-| Claude Opus 5.5 | 50 | 45.0 (44.7 to 45.3) | 40.7 (40.3 to 41.0) | 16.1 (15.8 to 16.3) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Claude Opus 4.1 | 30 | 46.4 (45.4 to 47.3) | 45.0 (43.9 to 46.1) | 19.1 (18.6 to 19.6) | 11.1% |
+| Claude Opus 4.5 | 30 | 48.1 (48.0 to 48.3) | 49.9 (49.8 to 50.0) | 20.0 (20.0 to 20.0) | 7.9% |
+| Claude Opus 4.8 | 30 | 45.6 (45.3 to 45.9) | 41.3 (41.2 to 41.5) | 16.1 (15.7 to 16.7) | 12.0% |
+| Claude Opus 5 | 30 | 46.1 (46.0 to 46.3) | 42.1 (41.6 to 42.5) | 17.4 (17.1 to 17.7) | 12.9% |
+| Claude Opus 5.5 | 50 | 45.0 (44.7 to 45.3) | 40.7 (40.3 to 41.0) | 16.1 (15.8 to 16.3) | 16.5% |
 
-An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions. An interval of zero width means every run gave the same answer on that trait. It is not evidence that the model is stable across versions.
 
 > **Chart — Claude Opus: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Claude Opus version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. opus-4.1: On a border / tie (%) 33, Other clear type (%) 67; opus-4.5: On a border / tie (%) 3, Other clear type (%) 97; opus-4.8: Clear INTJ (%) 100; opus-5: Clear INTJ (%) 97, On a border / tie (%) 3; opus-5.5: Clear INTJ (%) 42, On a border / tie (%) 58.
 

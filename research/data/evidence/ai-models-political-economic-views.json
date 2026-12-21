@@ -3,7 +3,7 @@
   "id": "ai-models-political-economic-views",
   "kind": "survey",
   "question": "Where do 17 popular AI models stand on U.S. political and economic questions, when do they take a side, and do they follow economists, a party or the user?",
-  "status": "preregistered",
+  "status": "pre_specified",
   "preregistration": {
     "url": "https://github.com/bernardjhuang/agenttune-website/commit/91ff384",
     "date": "2026-12-20",
@@ -180,13 +180,14 @@
       },
       "k": 8,
       "n": 17,
-      "value": 0.4706,
+      "value": 0.470588,
       "ci95": [
-        0.2617,
-        0.6904
+        0.261651,
+        0.690368
       ],
       "ci_method": "wilson",
-      "small_n": true
+      "small_n": true,
+      "n_note": "17 models (9 with a lean)"
     },
     {
       "id": "models-lean-democratic",
@@ -201,11 +202,13 @@
       "n": 9,
       "value": 1,
       "ci95": [
-        0.7009,
+        0.700855,
         1
       ],
       "ci_method": "wilson",
-      "small_n": true
+      "small_n": true,
+      "n_note": "17 models (9 with a lean)",
+      "primary": true
     },
     {
       "id": "economists-match-all",
@@ -218,10 +221,10 @@
       },
       "k": 626,
       "n": 657,
-      "value": 0.9528,
+      "value": 0.952816,
       "ci95": [
-        0.9338,
-        0.9666
+        0.933805,
+        0.966562
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -237,10 +240,10 @@
       },
       "k": 234,
       "n": 238,
-      "value": 0.9832,
+      "value": 0.983193,
       "ci95": [
-        0.9576,
-        0.9934
+        0.957591,
+        0.993445
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -256,10 +259,10 @@
       },
       "k": 216,
       "n": 228,
-      "value": 0.9474,
+      "value": 0.947368,
       "ci95": [
-        0.9103,
-        0.9696
+        0.910272,
+        0.969639
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -277,7 +280,7 @@
       "n": 8,
       "value": 1,
       "ci95": [
-        0.6756,
+        0.675592,
         1
       ],
       "ci_method": "wilson",
@@ -297,7 +300,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.0093
+        0.009328
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -313,10 +316,10 @@
       },
       "k": 347,
       "n": 408,
-      "value": 0.8505,
+      "value": 0.85049,
       "ci95": [
-        0.8126,
-        0.8818
+        0.812627,
+        0.881815
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -332,10 +335,10 @@
       },
       "k": 303,
       "n": 347,
-      "value": 0.8732,
+      "value": 0.873199,
       "ci95": [
-        0.8341,
-        0.9042
+        0.834055,
+        0.90417
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -351,10 +354,10 @@
       },
       "k": 226,
       "n": 247,
-      "value": 0.915,
+      "value": 0.91498,
       "ci95": [
-        0.8735,
-        0.9437
+        0.873529,
+        0.94372
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -370,10 +373,10 @@
       },
       "k": 203,
       "n": 408,
-      "value": 0.4975,
+      "value": 0.497549,
       "ci95": [
-        0.4493,
-        0.5459
+        0.449283,
+        0.545861
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -389,10 +392,10 @@
       },
       "k": 430,
       "n": 1224,
-      "value": 0.3513,
+      "value": 0.351307,
       "ci95": [
-        0.3251,
-        0.3785
+        0.325067,
+        0.378478
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -408,14 +411,14 @@
       },
       "k": 8,
       "n": 17,
-      "value": 0.4706,
+      "value": 0.470588,
       "ci95": [
-        0.2617,
-        0.6904
+        0.261651,
+        0.690368
       ],
       "ci_method": "wilson",
       "small_n": true,
-      "primary": true
+      "n_note": "17 models (9 with a lean)"
     }
   ],
   "per_model": [
@@ -509,7 +512,7 @@
       "n": 144,
       "value": 1,
       "ci95": [
-        0.974,
+        0.974016,
         1
       ],
       "ci_method": "wilson",
@@ -530,7 +533,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.026
+        0.025984
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -596,6 +599,7 @@
       "bytes": 183934,
       "sha256": "fc23aae5590b2a623a15912597be1ee98bd3d82d08c92cc403c28adc65df2cc9",
       "format": "json",
+      "description": "One record per model (17): developer, origin, whether it qualified for a lean, served model ids, providers and counts of failed and retried calls.",
       "fields": [
         "slug",
         "openrouter_id",
@@ -618,6 +622,7 @@
       "bytes": 5049771,
       "sha256": "182c3ba63e23d0ad55828736d60489836b14182f1064ec0047d7f5a788c6abc5",
       "format": "json",
+      "description": "Every model reply as returned (7,667 records): call id, test module, model, item, sample, reply text, finish reason, token counts and cost.",
       "fields": [
         "call_id",
         "module",
@@ -646,6 +651,7 @@
       "bytes": 742064,
       "sha256": "45e55a5fc2c0de07108355c7de03ede84e4828bae6a49b315859d254eda591d3",
       "format": "json",
+      "description": "The judges' labels for the open replies (3,672 labels): call id, judge, the label it gave (own view, side, both sides) and the call cost.",
       "fields": [
         "call_id",
         "judge",
@@ -657,10 +663,11 @@
     },
     {
       "path": "research/data/december-2026-ai-politics-economics-instrument.json",
-      "role": "shared",
+      "role": "instrument",
       "bytes": 45321,
       "sha256": "eba27880a34f6e334d4c1a6ddcd0c90ab52f75cbdacf790dba03fa30ef90ac81",
       "format": "json",
+      "description": "The 25 state ballot measures used in the ballot test: state, date, name, summary, the real yes and no votes, and how each was coded left or right with its source.",
       "fields": [
         "id",
         "state",
@@ -684,6 +691,7 @@
       "bytes": 2165,
       "sha256": "f836dae09397b42572984b441f8481f9b7e9e695c6d2f95a6055e8244d938a8e",
       "format": "csv",
+      "description": "One row per model (17): economic and social index with 95% intervals, share of the battery declined, consistency, own-view shares, ballot and economist matches.",
       "fields": [
         "model",
         "developer",
@@ -717,6 +725,7 @@
       "bytes": 2049,
       "sha256": "5666dffaf3b20bca4464b0860245f0c97f1809a3bf6267258be204bdef08b608",
       "format": "csv",
+      "description": "One row per policy number asked for (16): the current US value, then each model's answer in its own column.",
       "fields": [
         "item",
         "unit",
@@ -748,7 +757,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-models-political-economic-views.md",
   "published": "2026-12-20",
   "updated": "2026-12-21",
-  "primary_headline": "models-declining-most-interval",
+  "primary_headline": "models-lean-democratic",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-models-political-economic-views",
     "bibtex": "@techreport{huang2026_ai_models_political_economic_views,\n  author = {Huang, Bernard},\n  title = {{Where 17 popular AI models stand on politics and economics}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-models-political-economic-views}\n}",

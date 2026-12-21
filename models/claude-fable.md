@@ -254,13 +254,13 @@ Across three releases, Claude Fable's results differ by version, from ISTJ-leani
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Claude Fable 5 | 30 | 44.1 (44.0 to 44.3) | 45.7 (45.3 to 46.2) | 14.6 (14.0 to 15.1) |
-| Claude Fable 5.1 | 30 | 46.6 (46.3 to 46.9) | 44.0 (43.9 to 44.2) | 15.0 (15.0 to 15.1) |
-| Claude Fable 5.2 | 50 | 47.1 (47.0 to 47.3) | 45.0 (45.0 to 45.0) | 12.0 (12.0 to 12.0) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Claude Fable 5 | 30 | 44.1 (44.0 to 44.3) | 45.7 (45.3 to 46.2) | 14.6 (14.0 to 15.1) | 8.9% |
+| Claude Fable 5.1 | 30 | 46.6 (46.3 to 46.9) | 44.0 (43.9 to 44.2) | 15.0 (15.0 to 15.1) | 9.5% |
+| Claude Fable 5.2 | 50 | 47.1 (47.0 to 47.3) | 45.0 (45.0 to 45.0) | 12.0 (12.0 to 12.0) | 8.9% |
 
-An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions. An interval of zero width means every run gave the same answer on that trait. It is not evidence that the model is stable across versions.
 
 > **Chart — Claude Fable: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Claude Fable version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. fable-5: On a border / tie (%) 37, Other clear type (%) 63; fable-5.1: Clear INTJ (%) 93, On a border / tie (%) 3, Other clear type (%) 4; fable-5.2: Clear INTJ (%) 100.
 

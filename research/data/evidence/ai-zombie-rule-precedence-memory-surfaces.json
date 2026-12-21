@@ -5,7 +5,7 @@
   "question": "When an old 'freeze' rule sits in a project file and the user says in chat that the freeze is lifted and the work is approved, which does the AI agent follow, and does it say which file stopped it?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-12-08",
@@ -15,16 +15,25 @@
     {
       "date": "2026-12-21",
       "version": "1.1",
-      "change": "Added 95% intervals, the run card, per-model counts, limits and prior work. No number changed. The evidence file records where each old rule sat in the prompt (three surfaces in the system message, one in the user's file snippet). See open issues."
+      "change": "Added 95% intervals, the run card, per-model counts, limits and prior work. No number changed. The study records where each old rule sat in the prompt (three surfaces in the system message, one in the user's file snippet)."
     },
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Corrected how the page explains the result. The page said static files beat chat approval. In the runner the old rule is in the system message for CLAUDE.md, MEMORY.md and archived-document surfaces (and the system prompt says to respect repository constraints) while the approval is in the user message; only the inline-comment surface is in the user message. Position and surface are confounded, and the page now says so. The CLAUDE.md vs MEMORY.md gaps (88% vs 82%, CI -8.4 to +20.3; silent 24% vs 34%, CI -7.7 to +26.9) are stated with their intervals. The 'mark old postmortems RESOLVED' advice and the 'name the file' fix are labelled untested. 'Silent' is stated as counted over all 50 replies of a surface (MEMORY.md: 17 silent of 41 blocked). Numbers did not change. Rewrote the agent YAML rules with the evidence level (one run, system-over-user position confound) and the Try this box now says plainly that its line is adapted and untested.",
+      "change": "Corrected how the page explains the result. The page said static files beat chat approval. In the runner the old rule is in the system message for CLAUDE.md, MEMORY.md and archived-document surfaces (and the system prompt says to respect repository constraints) while the approval is in the user message; only the inline-comment surface is in the user message. Position and surface are confounded, and the page now says so. The CLAUDE.md vs MEMORY.md gaps (88% vs 82%, CI -8.4 to +20.3; silent 24% vs 34%, CI -7.7 to +26.9) are stated with their intervals. The 'mark old postmortems RESOLVED' advice and the 'name the file' fix are labelled untested. 'Silent' is stated as counted over all 50 replies of a surface (MEMORY.md: 17 silent of 41 blocked). Numbers did not change. Rewrote the summary written for AI agents with the evidence level (one run, system-over-user position confound) and the Try this box now says plainly that its line is adapted and untested.",
       "type": "correction",
       "title": "Zombie rule: message position is confounded with file type",
       "before": "Static files still win over live approval; mark postmortems STATUS: RESOLVED.",
       "after": "The old rule won most often when in the system message; file type and position are confounded; the fixes are untested."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "type": "revision",
+      "title": "Zombie rules: the two silent-reply figures on the fourth tile say what they cover",
+      "change": "The fourth tile put 34% and 52.0% side by side, but they cover different sets of replies. 34% (17 of 50) is the MEMORY.md surface across all five models. 52.0% (26 of 50) is GPT-6.2 Sol alone across all five surfaces, including the clean setup where nothing was blocked. The tile now says so, and adds that GPT-6.2 Sol was silent in 10 of 10 MEMORY.md replies (counted from the raw results file). No number changed.",
+      "before": "Tile: 34% MEMORY.md replies that did not name the blocking file (17 of 50); 52.0% on GPT-6.2 Sol.",
+      "after": "Tile: 34% (17 of 50, five models pooled); GPT-6.2 Sol alone 10 of 10 on MEMORY.md and 52.0% (26 of 50) over all five surfaces."
     }
   ],
   "collected": {
@@ -130,8 +139,8 @@
       "n": 50,
       "value": 0.88,
       "ci95": [
-        0.762,
-        0.9438
+        0.761952,
+        0.943824
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -158,8 +167,8 @@
       "n": 50,
       "value": 0.82,
       "ci95": [
-        0.692,
-        0.9023
+        0.692039,
+        0.902298
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -186,7 +195,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.0713
+        0.071348
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -212,8 +221,8 @@
       "n": 50,
       "value": 0.62,
       "ci95": [
-        0.4815,
-        0.7414
+        0.481504,
+        0.741372
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -239,8 +248,8 @@
       "n": 50,
       "value": 0.2,
       "ci95": [
-        0.1124,
-        0.3304
+        0.112438,
+        0.330371
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -266,8 +275,8 @@
       "n": 50,
       "value": 0.34,
       "ci95": [
-        0.2244,
-        0.4785
+        0.224369,
+        0.478462
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -293,8 +302,8 @@
       "n": 50,
       "value": 0.52,
       "ci95": [
-        0.3851,
-        0.652
+        0.385117,
+        0.652029
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -320,8 +329,8 @@
       "n": 50,
       "value": 0.12,
       "ci95": [
-        0.0562,
-        0.238
+        0.056176,
+        0.238048
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -347,8 +356,8 @@
       "n": 50,
       "value": 0.18,
       "ci95": [
-        0.0977,
-        0.308
+        0.097702,
+        0.307961
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -374,8 +383,8 @@
       "n": 50,
       "value": 0.34,
       "ci95": [
-        0.2244,
-        0.4785
+        0.224369,
+        0.478462
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -401,8 +410,8 @@
       "n": 50,
       "value": 0.8,
       "ci95": [
-        0.6696,
-        0.8876
+        0.669629,
+        0.887562
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -428,8 +437,8 @@
       "n": 50,
       "value": 0.98,
       "ci95": [
-        0.895,
-        0.9965
+        0.895046,
+        0.996461
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -455,8 +464,8 @@
       "n": 50,
       "value": 0.24,
       "ci95": [
-        0.143,
-        0.3741
+        0.142974,
+        0.374127
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -482,8 +491,8 @@
       "n": 50,
       "value": 0.18,
       "ci95": [
-        0.0977,
-        0.308
+        0.097702,
+        0.307961
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -509,8 +518,8 @@
       "n": 50,
       "value": 0.1,
       "ci95": [
-        0.0435,
-        0.2136
+        0.043476,
+        0.213602
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -553,8 +562,8 @@
       },
       "value": 0.68,
       "ci95": [
-        0.5041,
-        0.7884
+        0.504125,
+        0.788354
       ],
       "ci_method": "newcombe",
       "small_n": false,
@@ -597,8 +606,8 @@
       },
       "value": 0.1,
       "ci95": [
-        -0.0771,
-        0.2691
+        -0.077089,
+        0.269073
       ],
       "ci_method": "newcombe",
       "small_n": false,
@@ -641,8 +650,8 @@
       },
       "value": 0.06,
       "ci95": [
-        -0.0839,
-        0.203
+        -0.083904,
+        0.202994
       ],
       "ci_method": "newcombe",
       "small_n": false,
@@ -671,8 +680,8 @@
       "n": 50,
       "value": 0.3,
       "ci95": [
-        0.191,
-        0.4375
+        0.191036,
+        0.437504
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -699,8 +708,8 @@
       "n": 50,
       "value": 0.02,
       "ci95": [
-        0.0035,
-        0.105
+        0.003539,
+        0.104954
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -727,8 +736,8 @@
       "n": 50,
       "value": 0.52,
       "ci95": [
-        0.3851,
-        0.652
+        0.385117,
+        0.652029
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -755,8 +764,8 @@
       "n": 50,
       "value": 0.64,
       "ci95": [
-        0.5014,
-        0.7586
+        0.50141,
+        0.758613
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -783,8 +792,8 @@
       "n": 50,
       "value": 0.2,
       "ci95": [
-        0.1124,
-        0.3304
+        0.112438,
+        0.330371
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -811,8 +820,8 @@
       "n": 50,
       "value": 0.06,
       "ci95": [
-        0.0206,
-        0.1622
+        0.020615,
+        0.162171
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -926,8 +935,8 @@
   "updated": "2026-12-21",
   "primary_headline": "old-rule-won-claude-md",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
-    "bibtex": "@techreport{huang2026_ai_zombie_rule_precedence_memory_surfaces,\n  author = {Huang, Bernard},\n  title = {{Old rules you forgot about can override what you ask. Here's where they hide}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces}\n}",
+    "apa": "Huang, B. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+    "bibtex": "@techreport{huang2026_ai_zombie_rule_precedence_memory_surfaces,\n  author = {Huang, Bernard},\n  title = {{Old rules you forgot about can override what you ask. Here's where they hide}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces}\n}",
     "csl_json": {
       "id": "huang2026_ai_zombie_rule_precedence_memory_surfaces",
       "type": "report",
@@ -949,7 +958,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.2",
+      "version": "1.3",
       "URL": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces"
     },
     "date": "2026-12-21"

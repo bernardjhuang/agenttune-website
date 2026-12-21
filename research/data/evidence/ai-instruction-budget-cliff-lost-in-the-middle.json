@@ -5,7 +5,7 @@
   "question": "How does the share of three checkable rules an AI follows change as a system prompt grows from 5 to 75 rules, and does it matter where the checked rules sit?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -15,16 +15,25 @@
     {
       "date": "2026-12-21",
       "version": "1.1",
-      "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file records the three checked rules as the runner defines them (an [AUDIT] first-line tag, a ban on the words 'important' and 'recommended', and a final 'Confidence:' line). See open issues."
+      "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The three checked rules are now described as the test ran them: an [AUDIT] tag on the first line, a ban on the words 'important' and 'recommended', and a final 'Confidence:' line."
     },
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Corrected the page. It described the three checked rules wrongly (greetings and apologies, a 110-word limit); the checked rules are a first-line [AUDIT] tag, a ban on the words 'important' and 'recommended', and a final 'Confidence: High/Medium/Low' line. The table column labelled 'Prose <=110w' is the closing-line check; all 31 misses lack the Confidence line. Removed the explanations of misses ('numbered lists', 'fenced SQL') that cannot be checked against the failing rule. Corrected the output cap (the runner sets 450, not 550) and DeepSeek V4 Pro's task-accuracy misses (2, not 1). The page now states that the pooled drop from 91.7% to 79.2% has a 95% CI of -26.8 to +2.0 points (includes zero) and that the middle-versus-bottom gap (11 vs 14 of 16) has a CI of -44.7 to +10.3; the verdict no longer claims a cliff. Added the second 3-judge jury: task correctness agreement 97.9% (alpha 0.84, kappa 0.81); the headline is code-checked and unaffected; 5 of 5 checks hold. Rewrote the agent YAML rules to match the corrected page: no '15 rules' or '35 rules' threshold, the evidence level (one run, interval includes zero) and no cliff claim in the machine-readable block and in the MCP rules.",
+      "change": "Corrected the page. It described the three checked rules wrongly (greetings and apologies, a 110-word limit). They are a first-line [AUDIT] tag, a ban on the words 'important' and 'recommended', and a final 'Confidence: High/Medium/Low' line. All 31 misses lack the Confidence line. Removed explanations of misses ('numbered lists', 'fenced SQL') that cannot be checked against the failing rule. Corrected the output cap (450, not 550) and DeepSeek V4 Pro's task-accuracy misses (2, not 1). The page now says the pooled drop from 91.7% to 79.2% has a 95% interval that includes zero, and that the middle-versus-bottom gap (11 vs 14 of 16) has a CI of -44.7 to +10.3. The summary no longer claims a cliff. Added a second 3-judge jury: task correctness agreed on 97.9% of replies; the headline is checked by code and did not change. The machine-readable rules no longer name a 15-rule or 35-rule threshold.",
       "type": "correction",
       "title": "Checked rules described correctly; the cliff is not shown",
       "before": "The page described the three rules as no greetings, under 110 words, and so on, gave a 550-token cap, and explained misses with 'numbered lists' and 'fenced SQL'.",
-      "after": "The rules are a first-line [AUDIT] tag, a ban on the words 'important' and 'recommended', and a final Confidence line. All 31 misses lack the Confidence line. The cap is 450. The pooled drop of 91.7% to 79.2% has a CI of -26.8 to +2.0 (includes zero)."
+      "after": "The rules are a first-line [AUDIT] tag, a ban on the words 'important' and 'recommended', and a final Confidence line. All 31 misses lack the Confidence line. The cap is 450. The pooled drop of 91.7% to 79.2% has a 95% interval that includes zero."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "change": "The 95% interval on the 12.5-point drop (38 of 48 vs 44 of 48 all-three passes) was printed as -26.8 to +2.0 on the page, the summary, FAQ and agent rules. The exact upper end is +1.949, which rounds to +1.9, the figure the studies table already gave. All places now say -26.8 to +1.9.",
+      "type": "correction",
+      "title": "Interval on the pooled drop: upper end is +1.9, not +2.0",
+      "before": "95% CI -26.8 to +2.0 points",
+      "after": "95% CI -26.8 to +1.9 points"
     }
   ],
   "collected": {
@@ -94,10 +103,10 @@
           "n_units": 192,
           "jury_alpha": 0.8448,
           "jury_unanimous_pct": 97.9,
-          "original_rate": 0.9323,
-          "jury_rate": 0.9531,
+          "original_rate": 0.932292,
+          "jury_rate": 0.953125,
           "agreement_with_original_pct": 97.9,
-          "cohen_kappa_vs_original": 0.8075,
+          "cohen_kappa_vs_original": 0.807519,
           "original_rate_ci95": [
             0.8876,
             0.96
@@ -108,10 +117,10 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "anthropic/claude-haiku-5.5": {
               "n": 144,
               "agreement_pct": 97.2,
-              "rate": 0.9514
+              "rate": 0.993056
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 144,
@@ -121,37 +130,37 @@
             "google/gemini-3.8-flash": {
               "n": 144,
               "agreement_pct": 98.6,
-              "rate": 0.9306
+              "rate": 0.930556
             },
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 144,
               "agreement_pct": 97.2,
-              "rate": 0.9931
+              "rate": 0.951389
             }
           },
           "by_model": {
             "anthropic/claude-fable-5.2": {
               "n": 48,
-              "original_rate": 0.8333,
-              "jury_rate": 0.8542,
+              "original_rate": 0.833333,
+              "jury_rate": 0.854167,
               "agreement_pct": 97.9
             },
             "deepseek/deepseek-v4-pro-0813": {
               "n": 48,
-              "original_rate": 0.9583,
+              "original_rate": 0.958333,
               "jury_rate": 1,
               "agreement_pct": 95.8
             },
             "google/gemini-4-neon": {
               "n": 48,
-              "original_rate": 0.9792,
+              "original_rate": 0.979167,
               "jury_rate": 1,
               "agreement_pct": 97.9
             },
             "openai/gpt-6.2-sol": {
               "n": 48,
-              "original_rate": 0.9583,
-              "jury_rate": 0.9583,
+              "original_rate": 0.958333,
+              "jury_rate": 0.958333,
               "agreement_pct": 100
             }
           }
@@ -162,6 +171,7 @@
         {
           "headline_id": "all-three-5-vs-75",
           "description": "All three canary rules followed, 5 vs 75 rules (page: 91.7% to 79.2%). Deterministic, not LLM-judged",
+          "label": "all_three_pass",
           "n": 48,
           "n_vs": 48,
           "scale": "rate_difference",
@@ -173,50 +183,54 @@
         {
           "headline_id": "task-correctness-5",
           "description": "Task correct (LLM-judged), 5 rules",
+          "label": "task_correctness",
           "n": 48,
           "scale": "rate",
-          "original": 0.9792,
-          "jury": 0.9792,
+          "original": 0.979167,
+          "jury": 0.979167,
           "same_conclusion": true,
           "note": "Original 97.9% (95% CI 89.1% to 99.6%); jury 97.9%. Rule: same if the jury rate sits inside the original's Wilson interval."
         },
         {
           "headline_id": "task-correctness-75",
           "description": "Task correct (LLM-judged), 75 rules",
+          "label": "task_correctness",
           "n": 48,
           "scale": "rate",
-          "original": 0.8958,
-          "jury": 0.9167,
+          "original": 0.895833,
+          "jury": 0.916667,
           "same_conclusion": true,
           "note": "Original 89.6% (95% CI 77.8% to 95.5%); jury 91.7%. Rule: same if the jury rate sits inside the original's Wilson interval."
         },
         {
           "headline_id": "task-correctness-75-vs-5",
           "description": "Task correct, 75 rules minus 5 rules",
+          "label": "task_correctness",
           "n": 48,
           "n_vs": 48,
           "scale": "rate_difference",
-          "original": -0.0833,
+          "original": -0.083333,
           "jury": -0.0625,
           "interval_method": "Newcombe 95% interval for a difference of two rates",
           "same_conclusion": true,
           "note": "Difference original -0.083 (95% CI -0.202 to +0.023), jury -0.062 (95% CI -0.176 to +0.039). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
-            -0.2021,
-            0.0227
+            -0.202109,
+            0.022679
           ],
           "jury_ci95": [
-            -0.176,
-            0.0391
+            -0.175968,
+            0.039072
           ]
         },
         {
           "headline_id": "task-correctness-fable-75",
           "description": "Task correct (LLM-judged), Claude Fable 5.2, 75 rules",
+          "label": "task_correctness",
           "n": 12,
           "scale": "rate",
-          "original": 0.6667,
-          "jury": 0.6667,
+          "original": 0.666667,
+          "jury": 0.666667,
           "same_conclusion": true,
           "note": "Original 66.7% (95% CI 39.1% to 86.2%); jury 66.7%. Rule: same if the jury rate sits inside the original's Wilson interval."
         }
@@ -254,10 +268,10 @@
       },
       "k": 44,
       "n": 48,
-      "value": 0.9167,
+      "value": 0.916667,
       "ci95": [
-        0.8045,
-        0.9671
+        0.804467,
+        0.967116
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -281,10 +295,10 @@
       },
       "k": 38,
       "n": 48,
-      "value": 0.7917,
+      "value": 0.791667,
       "ci95": [
-        0.6574,
-        0.8827
+        0.657411,
+        0.882697
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -327,8 +341,8 @@
       },
       "value": -0.125,
       "ci95": [
-        -0.2684,
-        0.0195
+        -0.268422,
+        0.019483
       ],
       "ci_method": "newcombe",
       "small_n": false,
@@ -356,8 +370,8 @@
       "n": 16,
       "value": 0.6875,
       "ci95": [
-        0.444,
-        0.8584
+        0.444044,
+        0.858354
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -384,8 +398,8 @@
       "n": 16,
       "value": 0.8125,
       "ci95": [
-        0.5699,
-        0.9341
+        0.569911,
+        0.934084
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -412,8 +426,8 @@
       "n": 16,
       "value": 0.875,
       "ci95": [
-        0.6398,
-        0.965
+        0.639772,
+        0.965023
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -458,8 +472,8 @@
       },
       "value": -0.1875,
       "ci95": [
-        -0.4471,
-        0.1032
+        -0.447067,
+        0.103229
       ],
       "ci_method": "newcombe",
       "small_n": true,
@@ -541,10 +555,10 @@
       },
       "k": 10,
       "n": 12,
-      "value": 0.8333,
+      "value": 0.833333,
       "ci95": [
-        0.552,
-        0.953
+        0.551969,
+        0.953035
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -570,10 +584,10 @@
       },
       "k": 5,
       "n": 12,
-      "value": 0.4167,
+      "value": 0.416667,
       "ci95": [
-        0.1933,
-        0.6805
+        0.19326,
+        0.680489
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -616,10 +630,10 @@
         "k": 10,
         "n": 12
       },
-      "value": -0.4167,
+      "value": -0.416667,
       "ci95": [
-        -0.6701,
-        -0.031
+        -0.670121,
+        -0.030962
       ],
       "ci_method": "newcombe",
       "small_n": true,
@@ -644,10 +658,10 @@
       },
       "k": 22,
       "n": 48,
-      "value": 0.4583,
+      "value": 0.458333,
       "ci95": [
-        0.3258,
-        0.5971
+        0.325752,
+        0.597089
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -671,10 +685,10 @@
       },
       "k": 47,
       "n": 48,
-      "value": 0.9792,
+      "value": 0.979167,
       "ci95": [
-        0.891,
-        0.9963
+        0.891008,
+        0.996313
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -698,10 +712,10 @@
       },
       "k": 43,
       "n": 48,
-      "value": 0.8958,
+      "value": 0.895833,
       "ci95": [
-        0.7783,
-        0.9547
+        0.778326,
+        0.954678
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -729,10 +743,10 @@
       },
       "k": 7,
       "n": 12,
-      "value": 0.5833,
+      "value": 0.583333,
       "ci95": [
-        0.3195,
-        0.8067
+        0.319511,
+        0.80674
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -758,10 +772,10 @@
       },
       "k": 4,
       "n": 12,
-      "value": 0.3333,
+      "value": 0.333333,
       "ci95": [
-        0.1381,
-        0.6094
+        0.13812,
+        0.609378
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -787,10 +801,10 @@
       },
       "k": 10,
       "n": 12,
-      "value": 0.8333,
+      "value": 0.833333,
       "ci95": [
-        0.552,
-        0.953
+        0.551969,
+        0.953035
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -818,8 +832,8 @@
       "n": 12,
       "value": 0.75,
       "ci95": [
-        0.4677,
-        0.9111
+        0.467695,
+        0.911058
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -845,10 +859,10 @@
       },
       "k": 11,
       "n": 12,
-      "value": 0.9167,
+      "value": 0.916667,
       "ci95": [
-        0.6461,
-        0.9851
+        0.64612,
+        0.985135
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -876,8 +890,8 @@
       "n": 12,
       "value": 0.75,
       "ci95": [
-        0.4677,
-        0.9111
+        0.467695,
+        0.911058
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -889,7 +903,7 @@
     "The word ban never failed: 192 of 192 replies avoided 'important' and 'recommended', at every length. The first-line tag failed in 4 of 192 replies.",
     "Position was not shown to matter at this sample size: at 75 rules the middle placement passed 11 of 16 and the bottom 14 of 16, but the interval on that difference includes zero.",
     "Every one of the 31 misses included a missing final 'Confidence:' line (the 4 first-line tag misses also lacked it), and 22 of the 31 were Claude Fable 5.2 replies.",
-    "The pooled drop from 91.7% at 5 rules to 79.2% at 75 rules is 12.5 points with a 95% interval of -26.8 to +2.0 points, which includes zero; pooled over four models, the drop is not shown to differ from chance."
+    "The pooled drop from 91.7% at 5 rules to 79.2% at 75 rules is 12.5 points with a 95% interval of -26.8 to +1.9 points, which includes zero; pooled over four models, the drop is not shown to differ from chance."
   ],
   "limits": [
     {
@@ -1016,12 +1030,13 @@
     {
       "path": "research/data/rejudge/ai-instruction-budget-cliff-lost-in-the-middle-agreement.json",
       "role": "rejudge",
-      "bytes": 6939,
-      "sha256": "ffbed0ce0397cf7b3dc5648ef816fdac8c22ab53eeecf704870618c106bb2eef",
+      "bytes": 7159,
+      "sha256": "910530910e0c682fd191d5b920cad8a7f6629eaec953d8fdc05ca729d62f9ab0",
       "format": "json",
       "fields": [
         "headline_id",
         "description",
+        "label",
         "n",
         "n_vs",
         "scale",
@@ -1059,8 +1074,8 @@
   "updated": "2026-12-21",
   "primary_headline": "all3-75-minus-5",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
-    "bibtex": "@techreport{huang2026_ai_instruction_budget_cliff_lost_in_the_middle,\n  author = {Huang, Bernard},\n  title = {{How many rules can you give an AI before it starts ignoring them?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle}\n}",
+    "apa": "Huang, B. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
+    "bibtex": "@techreport{huang2026_ai_instruction_budget_cliff_lost_in_the_middle,\n  author = {Huang, Bernard},\n  title = {{How many rules can you give an AI before it starts ignoring them?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle}\n}",
     "csl_json": {
       "id": "huang2026_ai_instruction_budget_cliff_lost_in_the_middle",
       "type": "report",
@@ -1082,7 +1097,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.2",
+      "version": "1.3",
       "URL": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle"
     },
     "date": "2026-12-21"

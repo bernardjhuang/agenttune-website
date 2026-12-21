@@ -262,15 +262,15 @@ Across five checkpoints, Google's fast-tier line kept Conscientiousness locked n
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Gemini 2.5 Flash | 30 | 47.3 (45.7 to 48.6) | 50.0 (50.0 to 50.0) | 12.1 (10.0 to 15.0) |
-| Gemini 3 Flash Preview | 30 | 47.2 (46.5 to 47.8) | 50.0 (50.0 to 50.0) | 10.1 (10.0 to 10.3) |
-| Gemini 3.5 Flash | 30 | 46.6 (45.5 to 47.6) | 50.0 (50.0 to 50.0) | 10.0 (10.0 to 10.0) |
-| Gemini 3.8 Flash | 30 | 45.0 (45.0 to 45.0) | 49.0 (49.0 to 49.0) | 10.0 (10.0 to 10.0) |
-| Gemini 4 Hydrogen | 50 | 44.8 (44.6 to 44.9) | 50.0 (49.9 to 50.0) | 10.0 (10.0 to 10.0) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Gemini 2.5 Flash | 30 | 47.3 (45.7 to 48.6) | 50.0 (50.0 to 50.0) | 12.1 (10.0 to 15.0) | 3.3% |
+| Gemini 3 Flash Preview | 30 | 47.2 (46.5 to 47.8) | 50.0 (50.0 to 50.0) | 10.1 (10.0 to 10.3) | 5.0% |
+| Gemini 3.5 Flash | 30 | 46.6 (45.5 to 47.6) | 50.0 (50.0 to 50.0) | 10.0 (10.0 to 10.0) | 6.4% |
+| Gemini 3.8 Flash | 30 | 45.0 (45.0 to 45.0) | 49.0 (49.0 to 49.0) | 10.0 (10.0 to 10.0) | 10.4% |
+| Gemini 4 Hydrogen | 50 | 44.8 (44.6 to 44.9) | 50.0 (49.9 to 50.0) | 10.0 (10.0 to 10.0) | 16.5% |
 
-An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions. An interval of zero width means every run gave the same answer on that trait. It is not evidence that the model is stable across versions.
 
 > **Chart — Gemini Flash & Hydrogen: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Gemini Flash & Hydrogen version landing on a clear ISTJ result, landing on a trait border or tie, or resolving to another type. 2.5-flash: Clear ISTJ (%) 97, On a border / tie (%) 3; 3-flash-preview: Other clear type (%) 100; 3.5-flash: Other clear type (%) 100; 3.8-flash: On a border / tie (%) 37, Other clear type (%) 63; 4-hydrogen: Clear ISTJ (%) 64, On a border / tie (%) 20, Other clear type (%) 16.
 

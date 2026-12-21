@@ -260,15 +260,15 @@ Across five versions, the Gemini Pro line swung sharply before settling on Gemin
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Gemini 2.5 Pro | 30 | 48.6 (48.0 to 49.2) | 50.0 (50.0 to 50.0) | 10.7 (10.3 to 11.4) |
-| Gemini 3.1 Pro Preview | 30 | 43.3 (41.0 to 45.4) | 43.7 (41.4 to 46.0) | 20.8 (19.0 to 22.5) |
-| Gemini 4 Argon | 30 | 43.2 (42.8 to 43.6) | 49.1 (49.0 to 49.3) | 10.0 (10.0 to 10.0) |
-| Gemini 4 Carbon | 30 | 42.2 (41.6 to 42.8) | 49.1 (49.0 to 49.3) | 10.0 (10.0 to 10.0) |
-| Gemini 4 Neon | 50 | 43.9 (43.5 to 44.3) | 49.1 (49.0 to 49.2) | 10.0 (10.0 to 10.0) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Gemini 2.5 Pro | 30 | 48.6 (48.0 to 49.2) | 50.0 (50.0 to 50.0) | 10.7 (10.3 to 11.4) | 8.9% |
+| Gemini 3.1 Pro Preview | 30 | 43.3 (41.0 to 45.4) | 43.7 (41.4 to 46.0) | 20.8 (19.0 to 22.5) | 30.6% |
+| Gemini 4 Argon | 30 | 43.2 (42.8 to 43.6) | 49.1 (49.0 to 49.3) | 10.0 (10.0 to 10.0) | 15.3% |
+| Gemini 4 Carbon | 30 | 42.2 (41.6 to 42.8) | 49.1 (49.0 to 49.3) | 10.0 (10.0 to 10.0) | 11.5% |
+| Gemini 4 Neon | 50 | 43.9 (43.5 to 44.3) | 49.1 (49.0 to 49.2) | 10.0 (10.0 to 10.0) | 14.1% |
 
-An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions. An interval of zero width means every run gave the same answer on that trait. It is not evidence that the model is stable across versions.
 
 > **Chart — Gemini Pro & Neon: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Gemini Pro & Neon version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. 2.5-pro: Clear INTJ (%) 100; 3.1-pro-preview: Clear INTJ (%) 20, On a border / tie (%) 53, Other clear type (%) 27; 4-argon: Clear INTJ (%) 10, On a border / tie (%) 17, Other clear type (%) 73; 4-carbon: On a border / tie (%) 27, Other clear type (%) 73; 4-neon: Clear INTJ (%) 78, On a border / tie (%) 12, Other clear type (%) 10.
 

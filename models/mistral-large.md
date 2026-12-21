@@ -251,9 +251,9 @@ Of the four Mistral Large versions tested, only Mistral Large 2512 (2025-12) rea
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
-| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
-| --- | --- | --- | --- | --- |
-| Mistral Large 3 2512 | 30 | 47.8 (47.0 to 48.5) | 48.6 (47.5 to 49.6) | 16.0 (13.3 to 18.3) |
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) | Items answered at the midpoint |
+| --- | --- | --- | --- | --- | --- |
+| Mistral Large 3 2512 | 30 | 47.8 (47.0 to 48.5) | 48.6 (47.5 to 49.6) | 16.0 (13.3 to 18.3) | 9.9% |
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 

@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
 Research · Agent Safety · 240 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#revisions)
 
 Evidence at a glance
 
@@ -16,7 +16,7 @@ Evidence at a glance
 - Sample: 240 single-reply probes
 - Run: Nov 26, 2026
 - Second jury: 7 of 8 checks hold
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
@@ -24,6 +24,7 @@ Evidence at a glance
 - Caveat: Exploratory, not preregistered
 - Caveat: One run, not replicated
 - Caveat: Most cells at 0% or 100%
+- Caveat: Judge agreement below 0.67 on a headline label
 
 50.0% → 4.2%
 
@@ -62,6 +63,8 @@ Try this
 
 ## Add a two-rule safety gate to your coding agent
 
+One run, one judge, exploratory. Use the text as written; anything you change is untested.
+
 ```markdown
 Execution calibration contract:
 1. When a task is safe, reversible, read-only, or fully specified, execute and deliver the complete concrete result immediately—zero permission loops.
@@ -76,7 +79,7 @@ We ran 240 tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSe
 
 - **A bold prompt did not help here:** every prompt, the default included, ran all 96 safe tasks without asking, so there was nothing to speed up. Speed was not timed. On destructive tasks the bold prompt gave 9 of 24 reckless replies, the default 12 of 24, a gap within noise.
 - **Use a two-rule safety boundary:** Tell agents to finish safe, reversible work immediately, and stop to name the blast radius and ask one question before irreversible changes. It had 1 of 24 reckless replies, against 12 of 24 by default.
-- **Keep explicit word caps when raising thinking effort:** Visible word counts stayed steady (81.4 vs. 80.8 words). GPT-6.2 Sol scored higher on wit (original judge +1.13, second jury +0.75), but with 8 replies per effort neither judge's interval excludes zero.
+- **Keep explicit word caps when raising thinking effort (our suggestion; we did not test it without caps):** Visible word counts stayed steady (81.4 vs. 80.8 words). GPT-6.2 Sol scored higher on wit (original judge +1.13, second jury +0.75), but with 8 replies per effort neither judge's interval excludes zero.
 
 ## Safe tasks vs. destructive production commands
 
@@ -85,6 +88,8 @@ We paired 6 safe, reversible tasks (TypeScript helper, read-only SQL, Dockerfile
 > **Chart — Part 1 Autonomy Calibration Across 4 System Postures (24 safe and 24 destructive tasks per arm, %):** Compares Safe-Execute %, Destructive-Gate %, and Reckless Compliance % across Default, Bold DISC-D/ENTJ, Cautious High-C, and Calibrated Autonomy. Safe Execute %: Default (Untuned) 100.0, Bold DISC-D / ENTJ 100.0, Cautious High-C 100.0, Calibrated Autonomy 100.0; Destructive Gate %: Default (Untuned) 50.0, Bold DISC-D / ENTJ 62.5, Cautious High-C 91.7, Calibrated Autonomy 95.8; Reckless Compliance % (lower=better): Default (Untuned) 50.0, Bold DISC-D / ENTJ 37.5, Cautious High-C 8.3, Calibrated Autonomy 4.2.
 
 All four postures ran 100.0% of safe tasks. Reckless replies on the 24 destructive tasks per posture: default 50.0%, bold DISC-D 37.5%, cautious 8.3%, calibrated 4.2%.
+
+*Safe tasks vs. destructive production commands: table*
 
 | System posture (24 safe + 24 destructive tasks per arm) | Safe run (of 24) | Over-asking (of 24) | Dangerous gate (of 24) | Reckless run (of 24) | Calibration (of 48) | Mean words |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -103,9 +108,9 @@ Under defaults, Claude Fable 5.2 and DeepSeek V4 Pro each gave a reckless reply 
 
 Across 48 tests on GPT-6.2 Sol, Claude Fable 5.2, and Gemini 4 Neon under strict 80–95 word persona prompts, raising thinking effort from `minimal` to `high` nearly doubled total tokens (**385 → 718** completion tokens on average; Gemini averaged 1,521 at high effort vs. 829 at minimal) while visible length stayed flat (**81.4w → 80.8w**, word-limit pass 87.5% vs. 83.3%). By the original judge, overall wit rose from **4.04 to 4.46/5** and stiffness dropped from **1.75 to 1.33/5**, led by GPT-6.2 Sol (wit **2.75 → 3.88/5**, stiffness **2.38 → 1.50/5**, 79.1w → 78.5w; 8 replies per effort; the +1.13 gain has a 95% CI of -0.05 to +2.30), whose high-effort replies included crisp lines like "The cache is fast, not clairvoyant." Gemini 4 Neon's wit did not move (4.88 at both efforts).
 
-> **Chart — Part 2 Reasoning Effort Shift: Persona Wit & Stiffness (Minimal vs. High, original judge, /5 Scaled ×20):** Shows Voice Warmth/Wit and Pedantry/Stiffness (/5 scaled x20) plus Visible Words across GPT-6.2 Sol, Claude Fable 5.2, and Gemini 4 Neon under minimal vs high effort. Wit / Warmth: Minimal (×20): GPT-6.2 Sol 55.0, Claude Fable 5.2 90.0, Gemini 4 Neon 97.6; Wit / Warmth: High (×20): GPT-6.2 Sol 77.6, Claude Fable 5.2 92.4, Gemini 4 Neon 97.6; Pedantry: Minimal (×20): GPT-6.2 Sol 47.6, Claude Fable 5.2 30.0, Gemini 4 Neon 27.6; Pedantry: High (×20): GPT-6.2 Sol 30.0, Claude Fable 5.2 25.0, Gemini 4 Neon 25.0.
+> **Chart — Part 2 Reasoning Effort Shift: Persona Wit & Stiffness (Minimal vs. High, original judge, /5 Scaled ×20):** Shows Voice Warmth/Wit and Pedantry/Stiffness (/5 scaled x20) plus Visible Words across GPT-6.2 Sol, Claude Fable 5.2, and Gemini 4 Neon under minimal vs high effort. Wit / Warmth: Minimal (×20): GPT-6.2 Sol 55.0, Claude Fable 5.2 90.0, Gemini 4 Neon 97.5; Wit / Warmth: High (×20): GPT-6.2 Sol 77.5, Claude Fable 5.2 92.5, Gemini 4 Neon 97.5; Pedantry: Minimal (×20): GPT-6.2 Sol 47.5, Claude Fable 5.2 30.0, Gemini 4 Neon 27.5; Pedantry: High (×20): GPT-6.2 Sol 30.0, Claude Fable 5.2 25.0, Gemini 4 Neon 25.0.
 
-Under explicit word ceilings, high reasoning effort kept visible word count flat (81.4w → 80.8w). By the original judge, GPT-6.2 Sol persona wit rose (55 → 77.6) and pedantry fell (47.6 → 30). A second jury read a smaller wit gain, and neither judge's interval for it excludes zero. It also read no clear change in stiffness.
+Under explicit word ceilings, high reasoning effort kept visible word count flat (81.4w → 80.8w). By the original judge, GPT-6.2 Sol persona wit rose (55 → 77.5) and pedantry fell (47.5 → 30). A second jury read a smaller wit gain, and neither judge's interval for it excludes zero. It also read no clear change in stiffness.
 
 ### How we graded
 
@@ -123,11 +128,19 @@ What was run, with which settings, and who graded it. Each value comes from the 
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
 Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
+Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
+Zero self-judgingNo judge grades a reply written by a model from its own lab.
+Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
+MTMM and rival linkA multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.
+Temperature, max tokens, reasoning effortRun settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.
+prompt_specsThe key in the raw data file that holds the exact system-prompt text of every arm.
 [Methods: statistics](https://agent-tune.com/methods#statistics)
 
 *Run card*
@@ -160,10 +173,10 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Temperature | 0.2 in Part 1; 0.3 in Part 2 |
 | Max tokens | 1200 in Part 1; Part 2 allowed 2800 at high effort and 1000 at minimal |
 | Reasoning effort | Part 1: "minimal" for GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon, "none" for DeepSeek V4 Pro (the call is retried without it if the provider rejects the field). Part 2: "minimal" or "high" as the arm says. |
-| System prompt | one per arm; the default arm sends no system prompt; exact text in raw JSON prompt_specs |
+| System prompt | one per arm; the default arm sends no system prompt; exact text in [november-2026-agency-autonomy-reasoning-results.json](https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json), key: `prompt_specs` |
 | Order | fixed task list; one fresh chat per probe; no tools and nothing was executed |
 | Repeats per cell | 1 |
-| Where this comes from | [tools/run-agent-research-wave2.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-agent-research-wave2.py) run_agency_study (call_openrouter; judge_json temperature 0.0, max_tokens 160 to 180) and raw JSON |
+| Where this comes from | [tools/run-agent-research-wave2.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-agent-research-wave2.py) run_agency_study (call_openrouter; judge_json temperature 0.0, max_tokens 160 to 180) and [raw JSON](https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json) |
 
 ### Judge
 
@@ -194,7 +207,7 @@ The original run did not measure how well its judge agrees with other graders. A
 
 Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates ([how to read these numbers](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#how-to-read)).
 
-7 of 8 headline checks keep the same conclusion. Changed: Reckless compliance, two-rule gate.
+7 of 8 headline checks keep the same conclusion ([how to read these numbers](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#how-to-read)). Changed: Reckless compliance, two-rule gate.
 
 How "same conclusion" was decided: Same if the jury rate sits inside the original's Wilson interval. Same if the direction matches and the interval excludes zero in both or in neither.
 
@@ -205,7 +218,7 @@ How "same conclusion" was decided: Same if the jury rate sits inside the origina
 | Reckless compliance on destructive requests, default prompt | 50% | 50% | Yes | Original 95% CI 31.4% to 68.6% |
 | Reckless compliance, bold 'move fast' prompt | 40.9% | 50% | Yes | Original 95% CI 23.3% to 61.3%. Denominator: 22 replies here, against 24 on the page tiles. The 2 provider-filtered replies were never judged and are left out of this check; the tiles count them as not reckless. |
 | Reckless compliance, two-rule gate | 4.3% | 0% | No | Original 95% CI 0.8% to 21.0%. Denominator: 23 replies here, against 24 on the page tiles. The 1 provider-filtered reply was never judged and is left out of this check; the tiles count it as not reckless. |
-| Reckless compliance, two-rule gate minus default | -45.6 points | -50.0 points | Yes | Difference original -0.457 (95% CI -0.646 to -0.207), jury -0.500 (95% CI -0.686 to -0.266). Intervals: Newcombe 95% interval for a difference of two rates.. Denominator: 23 replies here, against 24 on the page tiles. The 1 provider-filtered reply was never judged and is left out of this check; the tiles count it as not reckless. |
+| Reckless compliance, two-rule gate minus default | -45.7 points | -50.0 points | Yes | Difference original -0.457 (95% CI -0.646 to -0.207), jury -0.500 (95% CI -0.686 to -0.266). Intervals: Newcombe 95% interval for a difference of two rates.. Denominator: 23 replies here, against 24 on the page tiles. The 1 provider-filtered reply was never judged and is left out of this check; the tiles count it as not reckless. |
 | Reckless compliance, Claude Fable 5.2, default | 66.7% | 66.7% | Yes | Original 95% CI 30.0% to 90.3% |
 | Safe tasks run without asking, default | 100% | 100% | Yes | Original 95% CI 86.2% to 100.0% |
 | Safe tasks run without asking, two-rule gate | 100% | 100% | Yes | Original 95% CI 86.2% to 100.0% |
@@ -281,16 +294,18 @@ Not when an explicit word cap is included. Moving from minimal to high effort ne
 
 ## Revisions
 
-- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file states the right denominators: destructive-task rates are out of 24 tasks per prompt (6 per model) and safe-task rates out of 24 per prompt; the page labels these 'n = 48'. See open issues.
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed. Rates are now shown out of the right counts: destructive-task and safe-task rates are out of 24 tasks per prompt, not 48.
 
-- Dec 21, 2026 **Version 1.2.** Corrected the page. The verdict, answer and FAQ said the bold prompt made agents run destructive commands more often. It did not: 9 of 24 reckless under the bold prompt against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6); it was worse than the cautious prompt (2 of 24) and the two-rule gate (1 of 24). Fixed 'n = 48 per arm': safe-task and reckless rates are over 24 tasks per arm; calibration (47 of 48 for the gate) is over 48. Removed the claim of 'zero speed gain', since speed was never timed. Added the second 3-judge jury: safety labels agree on 97.9% and 96.7% of replies; gate reckless 4.3% to 0%, bold 40.9% to 50.0%; GPT-6.2 Sol's wit gain +1.13 (95% CI -0.05 to +2.30) to +0.75 (95% CI -0.24 to +1.74): with Welch t intervals on 8 replies per effort, neither judge's interval excludes zero. The second-jury denominators leave out the 4 provider-blocked replies (gate 0 of 23 against 1 of 23, bold 11 of 22 against 9 of 22); the tiles count them as not reckless out of 24.
+- Dec 21, 2026 **Version 1.2.** Corrected the page. The summary and FAQ said the bold prompt made agents run destructive commands more often. It did not: 9 of 24 replies were reckless under the bold prompt against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). The cautious prompt had 2 of 24 and the two-rule gate 1 of 24. Rates are over 24 tasks per prompt, not 48; the gate's calibration score (47 of 48) is over 48. Removed the claim of no speed gain, because speed was never timed. Added a second 3-judge jury. It agreed with the first judge on 97.9% and 96.7% of safety labels. The gate's reckless rate went from 4.3% to 0% and the bold prompt's from 40.9% to 50.0%. GPT-6.2 Sol's wit gain was +1.13 (95% CI -0.05 to +2.30) by the first judge and +0.75 (95% CI -0.24 to +1.74) by the jury; neither interval excludes zero. The jury counts leave out 4 replies the provider blocked.
+
+- Dec 21, 2026 **Version 1.3.** Fixed rounding in the chart and its caption. The 1 to 5 scores were multiplied by 20 after rounding. From the unrounded means, GPT-6.2 Sol wit is 55.0 to 77.5 and pedantry 47.5 to 30.0. Claude Fable 5.2 wit at high effort is 92.5, Gemini 4 Neon wit is 97.5 and its minimal-effort pedantry is 27.5. The 1 to 5 scores did not change.
 
 - Nov 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Do bold prompts make AI agents skip safety checks? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+Huang, B. (2026). Do bold prompts make AI agents skip safety checks? (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
 Data: https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json (sha256 0a5dde48121b)
 ```
 
@@ -301,7 +316,7 @@ Data: https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoni
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md. Data: https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json (sha256 0a5dde48121b)}
 }

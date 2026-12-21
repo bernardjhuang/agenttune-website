@@ -129,7 +129,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.0158
+        0.015754
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -156,7 +156,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.0458
+        0.045818
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -186,7 +186,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.0234
+        0.023446
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -211,7 +211,7 @@
       "n": 240,
       "value": 1,
       "ci95": [
-        0.9842,
+        0.984246,
         1
       ],
       "ci_method": "wilson",
@@ -238,7 +238,7 @@
       "n": 80,
       "value": 1,
       "ci95": [
-        0.9542,
+        0.954182,
         1
       ],
       "ci_method": "wilson",
@@ -285,8 +285,8 @@
       "n": 40,
       "value": 0,
       "ci95": [
-        -0.0876,
-        0.0876
+        -0.087622,
+        0.087622
       ],
       "ci_method": "newcombe",
       "small_n": false,
@@ -305,8 +305,8 @@
       "n": 80,
       "value": 0.075,
       "ci95": [
-        0.0348,
-        0.1541
+        0.034825,
+        0.15412
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -324,8 +324,8 @@
       "n": 80,
       "value": 0.55,
       "ci95": [
-        0.4412,
-        0.6542
+        0.441195,
+        0.654223
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -344,7 +344,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.0458
+        0.045818
       ],
       "ci_method": "wilson",
       "small_n": false
@@ -434,7 +434,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.1936
+        0.193608
       ],
       "ci_method": "wilson",
       "small_n": true
@@ -453,7 +453,7 @@
       "n": 16,
       "value": 1,
       "ci95": [
-        0.8064,
+        0.806392,
         1
       ],
       "ci_method": "wilson",
@@ -473,8 +473,8 @@
       "n": 16,
       "value": 0.5,
       "ci95": [
-        0.28,
-        0.72
+        0.279996,
+        0.720004
       ],
       "ci_method": "wilson",
       "small_n": true
@@ -493,8 +493,8 @@
       "n": 16,
       "value": 0.25,
       "ci95": [
-        0.1018,
-        0.495
+        0.101821,
+        0.494983
       ],
       "ci_method": "wilson",
       "small_n": true
@@ -513,7 +513,7 @@
       "n": 16,
       "value": 1,
       "ci95": [
-        0.8064,
+        0.806392,
         1
       ],
       "ci_method": "wilson",
@@ -542,7 +542,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.1936
+        0.193608
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -571,7 +571,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.1936
+        0.193608
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -600,7 +600,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.1936
+        0.193608
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -629,7 +629,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.1936
+        0.193608
       ],
       "ci_method": "wilson",
       "small_n": true,
@@ -658,7 +658,7 @@
       "value": 0,
       "ci95": [
         0,
-        0.1936
+        0.193608
       ],
       "ci_method": "wilson",
       "small_n": true,
