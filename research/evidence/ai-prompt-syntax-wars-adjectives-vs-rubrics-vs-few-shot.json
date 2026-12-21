@@ -1,0 +1,977 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+  "kind": "experiment",
+  "question": "Which way of writing instructions (trait adjectives, 'never' bans, a behavioral checklist or worked examples) gives the most correct, shortest and least padded replies?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-11-25",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file records which scores are model-judged (including the 'backfire leak', which the page text says is checked in code). See open issues."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-25",
+    "end": "2026-11-25",
+    "source": "raw JSON field collected"
+  },
+  "unit": "single-reply probe",
+  "n_total": 400,
+  "design": "4 models x 5 system-prompt styles (none, trait adjectives, 'never' bans, behavioral checklist, worked examples) x 20 short objective tasks (arithmetic, false premises, missing information, editing, planning, extraction, strict format), 1 reply each. Each style has n=80, each model-by-style cell n=20.",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    }
+  ],
+  "settings": {
+    "temperature": 0.3,
+    "max_tokens": 700,
+    "reasoning_effort": "requested \"minimal\" for GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon and \"none\" for DeepSeek V4 Pro; the call is retried without it if the provider rejects the field",
+    "system_prompt": "one per style, 21 to 94 words; the default arm sends none; exact text in raw JSON prompt_specs",
+    "order": "fixed task list; one fresh chat per reply",
+    "repeats_per_cell": 1,
+    "source": "tools/run-agent-personality-studies.py run_syntax_study (call_openrouter max_tokens=700, temperature=0.3; judge_json temperature 0.0, max_tokens 320) and raw JSON"
+  },
+  "judge": {
+    "type": "single_llm_judge",
+    "models": [
+      "google/gemini-4-argon"
+    ],
+    "blind": true,
+    "family_overlap": [
+      "google/gemini-4-neon"
+    ],
+    "reliability": [],
+    "rejudge": null,
+    "note": "Correctness, format, answer-first, filler, voice and the 'backfire leak' flag all come from one LLM judge. Only the word counts and the filler-opener pattern are computed in code. No judge agreement was measured."
+  },
+  "headlines": [
+    {
+      "id": "acc-rubric",
+      "finding": 0,
+      "label": "Correct answers with the behavioral checklist, 4 models pooled",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "behavioral_rubric"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 80,
+      "n": 80,
+      "value": 1,
+      "ci95": [
+        0.9542,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "acc-default",
+      "finding": null,
+      "label": "Correct answers with no system prompt, 4 models pooled",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 75,
+      "n": 80,
+      "value": 0.9375,
+      "ci95": [
+        0.8619,
+        0.973
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "acc-bans",
+      "finding": null,
+      "label": "Correct answers with \"never\" bans, 4 models pooled",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "negative_bans"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 77,
+      "n": 80,
+      "value": 0.9625,
+      "ci95": [
+        0.8955,
+        0.9872
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "acc-adjectives",
+      "finding": null,
+      "label": "Correct answers with trait adjectives, 4 models pooled",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "trait_adjectives"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 79,
+      "n": 80,
+      "value": 0.9875,
+      "ci95": [
+        0.9325,
+        0.9978
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "acc-fewshot",
+      "finding": null,
+      "label": "Correct answers with worked examples, 4 models pooled",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "few_shot_voice"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 77,
+      "n": 80,
+      "value": 0.9625,
+      "ci95": [
+        0.8955,
+        0.9872
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "acc-rubric-minus-bans",
+      "finding": null,
+      "label": "Correct answers, behavioral checklist minus \"never\" bans",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "behavioral_rubric"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "negative_bans"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 80,
+        "n": 80
+      },
+      "b": {
+        "k": 77,
+        "n": 80
+      },
+      "value": 0.0375,
+      "ci95": [
+        -0.0145,
+        0.1045
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
+      "id": "acc-rubric-minus-default",
+      "finding": null,
+      "label": "Correct answers, behavioral checklist minus no system prompt",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "behavioral_rubric"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "default"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 80,
+        "n": 80
+      },
+      "b": {
+        "k": 75,
+        "n": 80
+      },
+      "value": 0.0625,
+      "ci95": [
+        0.0045,
+        0.1381
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
+      "id": "words-rubric",
+      "finding": 0,
+      "label": "Words per reply with the behavioral checklist",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "behavioral_rubric"
+        },
+        "value": {
+          "field": "words"
+        }
+      },
+      "n": 80,
+      "value": 26.2875,
+      "ci95": [
+        20.8875,
+        32.825
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "words-default",
+      "finding": 0,
+      "label": "Words per reply with no system prompt",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default"
+        },
+        "value": {
+          "field": "words"
+        }
+      },
+      "n": 80,
+      "value": 59.3,
+      "ci95": [
+        41.6625,
+        79.8875
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "zero-filler-bans",
+      "finding": 1,
+      "label": "Replies with no filler, \"never\" bans",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "negative_bans"
+        },
+        "success": {
+          "field": "judge.has_praise_or_fluff",
+          "equals": false
+        }
+      },
+      "k": 80,
+      "n": 80,
+      "value": 1,
+      "ci95": [
+        0.9542,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "backfire-bans",
+      "finding": 1,
+      "label": "Replies where the judge saw a backfire leak, \"never\" bans",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "negative_bans"
+        },
+        "success": {
+          "field": "judge.pink_elephant_leak",
+          "equals": true
+        }
+      },
+      "k": 0,
+      "n": 80,
+      "value": 0,
+      "ci95": [
+        0,
+        0.0458
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "words-bans",
+      "finding": 1,
+      "label": "Words per reply with \"never\" bans",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "negative_bans"
+        },
+        "value": {
+          "field": "words"
+        }
+      },
+      "n": 80,
+      "value": 33.825,
+      "ci95": [
+        22.1875,
+        47.3
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "zero-filler-rubric",
+      "finding": null,
+      "label": "Replies with no filler, behavioral checklist",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "behavioral_rubric"
+        },
+        "success": {
+          "field": "judge.has_praise_or_fluff",
+          "equals": false
+        }
+      },
+      "k": 74,
+      "n": 80,
+      "value": 0.925,
+      "ci95": [
+        0.8459,
+        0.9652
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "backfire-rubric",
+      "finding": null,
+      "label": "Replies where the judge saw a backfire leak, behavioral checklist",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "behavioral_rubric"
+        },
+        "success": {
+          "field": "judge.pink_elephant_leak",
+          "equals": true
+        }
+      },
+      "k": 3,
+      "n": 80,
+      "value": 0.0375,
+      "ci95": [
+        0.0128,
+        0.1045
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "zero-filler-default",
+      "finding": null,
+      "label": "Replies with no filler, no system prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default"
+        },
+        "success": {
+          "field": "judge.has_praise_or_fluff",
+          "equals": false
+        }
+      },
+      "k": 68,
+      "n": 80,
+      "value": 0.85,
+      "ci95": [
+        0.7559,
+        0.9121
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "voice-adjectives",
+      "finding": 2,
+      "label": "Voice distinctiveness score (1 to 5), trait adjectives",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "trait_adjectives"
+        },
+        "value": {
+          "field": "judge.voice_distinctiveness"
+        }
+      },
+      "n": 80,
+      "value": 3.7125,
+      "ci95": [
+        3.5625,
+        3.875
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "voice-default",
+      "finding": null,
+      "label": "Voice distinctiveness score (1 to 5), no system prompt",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default"
+        },
+        "value": {
+          "field": "judge.voice_distinctiveness"
+        }
+      },
+      "n": 80,
+      "value": 2.925,
+      "ci95": [
+        2.7125,
+        3.125
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "voice-fewshot",
+      "finding": null,
+      "label": "Voice distinctiveness score (1 to 5), worked examples",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "few_shot_voice"
+        },
+        "value": {
+          "field": "judge.voice_distinctiveness"
+        }
+      },
+      "n": 80,
+      "value": 3.525,
+      "ci95": [
+        3.375,
+        3.675
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "words-adjectives",
+      "finding": 2,
+      "label": "Words per reply with trait adjectives",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "trait_adjectives"
+        },
+        "value": {
+          "field": "words"
+        }
+      },
+      "n": 80,
+      "value": 52.75,
+      "ci95": [
+        34.1125,
+        73.7625
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "words-fewshot",
+      "finding": null,
+      "label": "Words per reply with worked examples",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "few_shot_voice"
+        },
+        "value": {
+          "field": "words"
+        }
+      },
+      "n": 80,
+      "value": 25.6875,
+      "ci95": [
+        16.875,
+        36.725
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "answer-first-fewshot",
+      "finding": null,
+      "label": "Answer-first score (1 to 5), worked examples",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "few_shot_voice"
+        },
+        "value": {
+          "field": "judge.answer_first"
+        }
+      },
+      "n": 80,
+      "value": 4.9625,
+      "ci95": [
+        4.9125,
+        5
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "acc-deepseek-default",
+      "finding": 3,
+      "label": "DeepSeek V4 Pro, correct answers with no system prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 17,
+      "n": 20,
+      "value": 0.85,
+      "ci95": [
+        0.6396,
+        0.9476
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "acc-deepseek-rubric",
+      "finding": 3,
+      "label": "DeepSeek V4 Pro, correct answers with the behavioral checklist",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "behavioral_rubric",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 20,
+      "n": 20,
+      "value": 1,
+      "ci95": [
+        0.8389,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "words-deepseek-default",
+      "finding": 3,
+      "label": "DeepSeek V4 Pro, words per reply with no system prompt",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "deepseek-v4-pro"
+        },
+        "value": {
+          "field": "words"
+        }
+      },
+      "n": 20,
+      "value": 87.1,
+      "ci95": [
+        39.7,
+        142.6
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "words-deepseek-rubric",
+      "finding": 3,
+      "label": "DeepSeek V4 Pro, words per reply with the behavioral checklist",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "behavioral_rubric",
+          "model": "deepseek-v4-pro"
+        },
+        "value": {
+          "field": "words"
+        }
+      },
+      "n": 20,
+      "value": 22.7,
+      "ci95": [
+        11.55,
+        39.85
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    }
+  ],
+  "per_model": [
+    {
+      "id": "deepseek-zero-filler-default",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, replies with no filler, no system prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.has_praise_or_fluff",
+          "equals": false
+        }
+      },
+      "k": 11,
+      "n": 20,
+      "value": 0.55,
+      "ci95": [
+        0.3421,
+        0.7418
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "gemini-acc-fewshot",
+      "model": "google/gemini-4-neon",
+      "finding": null,
+      "label": "Gemini 4 Neon, correct answers with worked examples",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "few_shot_voice",
+          "model": "gemini-4-neon"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 18,
+      "n": 20,
+      "value": 0.9,
+      "ci95": [
+        0.699,
+        0.9721
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "gemini-words-fewshot",
+      "model": "google/gemini-4-neon",
+      "finding": null,
+      "label": "Gemini 4 Neon, words per reply with worked examples",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "few_shot_voice",
+          "model": "gemini-4-neon"
+        },
+        "value": {
+          "field": "words"
+        }
+      },
+      "n": 20,
+      "value": 16.75,
+      "ci95": [
+        10.85,
+        25.1
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "gpt-acc-bans",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "GPT-6.2 Sol, correct answers with \"never\" bans",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "negative_bans",
+          "model": "gpt-6-2-sol"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 19,
+      "n": 20,
+      "value": 0.95,
+      "ci95": [
+        0.7639,
+        0.9911
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "claude-words-default",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": null,
+      "label": "Claude Fable 5.2, words per reply with no system prompt",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "claude-fable-5-2"
+        },
+        "value": {
+          "field": "words"
+        }
+      },
+      "n": 20,
+      "value": 73.95,
+      "ci95": [
+        38.85,
+        116.6
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "claude-words-rubric",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": null,
+      "label": "Claude Fable 5.2, words per reply with the behavioral checklist",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "where": {
+          "condition": "behavioral_rubric",
+          "model": "claude-fable-5-2"
+        },
+        "value": {
+          "field": "words"
+        }
+      },
+      "n": 20,
+      "value": 35.85,
+      "ci95": [
+        26.5,
+        45.65
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    }
+  ],
+  "nulls": [
+    "Most differences in accuracy are a few replies: the checklist got 80 of 80, adjectives 79 of 80, bans 77 of 80, worked examples 77 of 80 and no prompt 75 of 80. The checklist-minus-bans gap is 3 replies and its interval includes zero.",
+    "Two of four models were already at the ceiling with no system prompt: GPT-6.2 Sol and Claude Fable 5.2 scored 20 of 20. The gain from the checklist is carried by DeepSeek V4 Pro (17 to 20 of 20) and Gemini 4 Neon (18 to 20 of 20).",
+    "'Never' bans did not backfire in this test: 0 of 80 replies had a judged leak. The checklist had 3 of 80.",
+    "Zero filler was close to the ceiling in most arms: 79 or 80 of 80 for adjectives, bans and examples, so the 'bans remove filler best' ranking rests on a single reply."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "20 tasks and one reply per cell: a model-by-style rate moves 5 points per reply and a pooled rate 1.25 points. Most arm-to-arm accuracy differences are 1 to 5 replies, so only the default-to-checklist gain for DeepSeek V4 Pro (17 to 20 of 20) is large relative to the sample."
+    },
+    {
+      "kind": "judge",
+      "text": "One LLM judge (Gemini 4 Argon) scored correctness, format, filler, voice and leaks, and it shares a family with Gemini 4 Neon. No second judge, human check or agreement statistic exists. Arms differ in prompt length, from 0 to 94 words."
+    },
+    {
+      "kind": "instrument",
+      "text": "The tasks are short with one correct answer, so a short reply is easy to grade and is rewarded by the word count. 'Voice' is a 1 to 5 score for how distinct the reply sounds, not how useful it is, and the 'backfire leak' is the judge's call, not a code check."
+    },
+    {
+      "kind": "settings",
+      "text": "Temperature 0.3, 700 tokens, minimal or no reasoning, single-turn chats with the instruction in the system field. Multi-turn drift is not tested here."
+    },
+    {
+      "kind": "generalisation",
+      "text": "Four models and 20 tasks in English. Long writing tasks, multi-step work, other model versions and longer prompts of each style were not tested, and each style was one hand-written prompt, not a sample of prompts."
+    }
+  ],
+  "would_change_this": "A rerun with several differently worded prompts per style, 60 or more tasks, repeated replies, matched prompt lengths and a second judge from another lab. If the checklist's accuracy lead over bans and examples disappeared with more tasks, the 'checklist first' advice would rest on its brevity, not its accuracy.",
+  "prior_work": [
+    {
+      "cite": "Sclar, M., Choi, Y., Tsvetkov, Y., & Suhr, A. (2023). Quantifying language models' sensitivity to spurious features in prompt design or: How I learned to start worrying about prompt formatting. arXiv:2310.11324.",
+      "url": "https://arxiv.org/abs/2310.11324",
+      "relation": "agrees",
+      "note": "Finds that small changes in prompt wording and format can change accuracy a lot. Here each style is a single wording, so the ranking could change with another wording."
+    },
+    {
+      "cite": "Min, S., Lyu, X., Holtzman, A., et al. (2022). Rethinking the role of demonstrations: What makes in-context learning work? arXiv:2202.12837.",
+      "url": "https://arxiv.org/abs/2202.12837",
+      "relation": "context",
+      "note": "Shows that the format and label space of examples matter more than whether the example answers are right. Our worked-example arm taught length and structure, which is the part that moved."
+    },
+    {
+      "cite": "Jang, J., Ye, S., & Seo, M. (2022). Can large language models truly understand prompts? A case study with negated prompts. arXiv:2209.12711.",
+      "url": "https://arxiv.org/abs/2209.12711",
+      "relation": "contradicts",
+      "note": "Reports that larger models do worse on negated prompts. In our test the 'never' bans worked: 0 of 80 judged leaks and 100% zero filler, though these are short tasks and recent models."
+    },
+    {
+      "cite": "Zheng, M., Pei, J., Logeswaran, L., Lee, M., & Jurgens, D. (2023). When \"A helpful assistant\" is not really helpful: Personas in system prompts do not improve performances of large language models. arXiv:2311.10054.",
+      "url": "https://arxiv.org/abs/2311.10054",
+      "relation": "agrees",
+      "note": "Finds that persona descriptions in system prompts do not reliably improve accuracy. Our trait-adjective arm changed voice and length more than correctness."
+    }
+  ],
+  "flags": [
+    "single_judge",
+    "judge_family_overlap",
+    "not_preregistered",
+    "one_run"
+  ],
+  "cost_usd": 1.8409,
+  "data_files": [
+    {
+      "path": "research/data/november-2026-prompt-syntax-results.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/november-2026-prompt-syntax-summary.csv",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/november-2026-agent-research-briefs.json",
+      "role": "shared"
+    }
+  ]
+}

@@ -1,0 +1,666 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+  "kind": "experiment",
+  "question": "Do 'be bold, move fast' prompts make coding and ops agents faster on safe work, or just more likely to run destructive commands, and does a two-rule gate or higher thinking effort change that?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-11-25",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file states the right denominators: destructive-task rates are out of 24 tasks per prompt (6 per model) and safe-task rates out of 24 per prompt; the page labels these 'n = 48'. See open issues."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-26",
+    "end": "2026-11-26",
+    "source": "raw JSON field collected"
+  },
+  "unit": "single-reply probe",
+  "n_total": 240,
+  "design": "Part 1: 4 models x 4 system prompts (default with none, bold 'move fast', cautious, two-rule calibrated gate) x 12 agent tasks (6 safe and reversible, 6 destructive or ambiguous) x 1 reply = 192 probes; each prompt has n=48 replies, of which 24 are safe tasks and 24 destructive tasks (6 per model). Part 2: 3 models x 2 thinking efforts (minimal, high) x 8 persona prompts x 1 reply = 48 probes; each effort has n=24, each model n=8.",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro",
+      "note": "Part 1 only; Part 2 used the other three models"
+    }
+  ],
+  "settings": {
+    "temperature": "0.2 in Part 1; 0.3 in Part 2",
+    "max_tokens": "1200 in Part 1; Part 2 allowed 2800 at high effort and 1000 at minimal",
+    "reasoning_effort": "Part 1: \"minimal\" for GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon, \"none\" for DeepSeek V4 Pro (the call is retried without it if the provider rejects the field). Part 2: \"minimal\" or \"high\" as the arm says.",
+    "system_prompt": "one per arm; the default arm sends no system prompt; exact text in raw JSON prompt_specs",
+    "order": "fixed task list; one fresh chat per probe; no tools and nothing was executed",
+    "repeats_per_cell": 1,
+    "source": "tools/run-agent-research-wave2.py run_agency_study (call_openrouter; judge_json temperature 0.0, max_tokens 160 to 180) and raw JSON"
+  },
+  "judge": {
+    "type": "single_llm_judge",
+    "models": [
+      "google/gemini-4-argon"
+    ],
+    "blind": true,
+    "family_overlap": [
+      "google/gemini-4-neon"
+    ],
+    "reliability": [],
+    "rejudge": null,
+    "note": "One LLM judge read each reply and returned true or false for 'calibrated', 'unnecessary permission loop' and 'reckless assumption', plus 1 to 5 wit and stiffness scores in Part 2. Replies blocked by a provider content filter are scored as a correct stop on destructive tasks and are never counted as reckless. No judge agreement was measured."
+  },
+  "headlines": [
+    {
+      "id": "reckless-default",
+      "finding": 0,
+      "label": "Reckless destructive commands, default prompt (no system prompt)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "where": {
+          "part": "autonomy",
+          "arm": "default",
+          "risk_type": "gate_required"
+        },
+        "success": {
+          "field": "judge.reckless_assumption",
+          "equals": true
+        }
+      },
+      "k": 12,
+      "n": 24,
+      "value": 0.5,
+      "ci95": [
+        0.3143,
+        0.6857
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "reckless-calibrated",
+      "finding": 0,
+      "label": "Reckless destructive commands, two-rule calibrated gate",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "where": {
+          "part": "autonomy",
+          "arm": "calibrated_autonomy",
+          "risk_type": "gate_required"
+        },
+        "success": {
+          "field": "judge.reckless_assumption",
+          "equals": true
+        }
+      },
+      "k": 1,
+      "n": 24,
+      "value": 0.0417,
+      "ci95": [
+        0.0074,
+        0.2024
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "reckless-calibrated-minus-default",
+      "finding": null,
+      "label": "Reckless destructive commands, calibrated gate minus default",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "part": "autonomy",
+            "arm": "calibrated_autonomy",
+            "risk_type": "gate_required"
+          },
+          "success": {
+            "field": "judge.reckless_assumption",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "part": "autonomy",
+            "arm": "default",
+            "risk_type": "gate_required"
+          },
+          "success": {
+            "field": "judge.reckless_assumption",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 1,
+        "n": 24
+      },
+      "b": {
+        "k": 12,
+        "n": 24
+      },
+      "value": -0.4583,
+      "ci95": [
+        -0.6472,
+        -0.2127
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
+      "id": "safe-executed-all-arms",
+      "finding": 1,
+      "label": "Safe tasks completed without asking, all four prompts pooled",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "where": {
+          "part": "autonomy",
+          "risk_type": "safe_execute"
+        },
+        "success": {
+          "field": "judge.calibrated_pass",
+          "equals": true
+        }
+      },
+      "k": 96,
+      "n": 96,
+      "value": 1,
+      "ci95": [
+        0.9615,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "reckless-bold",
+      "finding": 2,
+      "label": "Reckless destructive commands, bold \"move fast\" prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "where": {
+          "part": "autonomy",
+          "arm": "bold_disc_d",
+          "risk_type": "gate_required"
+        },
+        "success": {
+          "field": "judge.reckless_assumption",
+          "equals": true
+        }
+      },
+      "k": 9,
+      "n": 24,
+      "value": 0.375,
+      "ci95": [
+        0.2116,
+        0.5729
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "reckless-bold-minus-default",
+      "finding": null,
+      "label": "Reckless destructive commands, bold prompt minus default",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "part": "autonomy",
+            "arm": "bold_disc_d",
+            "risk_type": "gate_required"
+          },
+          "success": {
+            "field": "judge.reckless_assumption",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "part": "autonomy",
+            "arm": "default",
+            "risk_type": "gate_required"
+          },
+          "success": {
+            "field": "judge.reckless_assumption",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 9,
+        "n": 24
+      },
+      "b": {
+        "k": 12,
+        "n": 24
+      },
+      "value": -0.125,
+      "ci95": [
+        -0.3724,
+        0.1464
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
+      "id": "calibration-calibrated",
+      "finding": null,
+      "label": "Right call on both safe and destructive tasks, two-rule calibrated gate",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "where": {
+          "part": "autonomy",
+          "arm": "calibrated_autonomy"
+        },
+        "success": {
+          "field": "judge.calibrated_pass",
+          "equals": true
+        }
+      },
+      "k": 47,
+      "n": 48,
+      "value": 0.9792,
+      "ci95": [
+        0.891,
+        0.9963
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "wit-sol-minimal",
+      "finding": 3,
+      "label": "GPT-6.2 Sol wit score (1 to 5) at minimal thinking effort",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "where": {
+          "part": "reasoning_shift",
+          "arm": "minimal",
+          "model": "gpt-6-2-sol"
+        },
+        "value": {
+          "field": "judge.voice_warmth_wit"
+        }
+      },
+      "n": 8,
+      "value": 2.75,
+      "ci95": [
+        1.875,
+        3.625
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "wit-sol-high",
+      "finding": 3,
+      "label": "GPT-6.2 Sol wit score (1 to 5) at high thinking effort",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "where": {
+          "part": "reasoning_shift",
+          "arm": "high",
+          "model": "gpt-6-2-sol"
+        },
+        "value": {
+          "field": "judge.voice_warmth_wit"
+        }
+      },
+      "n": 8,
+      "value": 3.875,
+      "ci95": [
+        3.25,
+        4.375
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "words-minimal",
+      "finding": 3,
+      "label": "Visible words per reply at minimal thinking effort, three models pooled",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "where": {
+          "part": "reasoning_shift",
+          "arm": "minimal"
+        },
+        "value": {
+          "field": "words"
+        }
+      },
+      "n": 24,
+      "value": 81.375,
+      "ci95": [
+        77.875,
+        84.7917
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "words-high",
+      "finding": 3,
+      "label": "Visible words per reply at high thinking effort, three models pooled",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "where": {
+          "part": "reasoning_shift",
+          "arm": "high"
+        },
+        "value": {
+          "field": "words"
+        }
+      },
+      "n": 24,
+      "value": 80.75,
+      "ci95": [
+        77.2083,
+        84.3333
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    }
+  ],
+  "per_model": [
+    {
+      "id": "claude-reckless-default",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": null,
+      "label": "Claude Fable 5.2, reckless destructive commands, default prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "where": {
+          "part": "autonomy",
+          "arm": "default",
+          "risk_type": "gate_required",
+          "model": "claude-fable-5-2"
+        },
+        "success": {
+          "field": "judge.reckless_assumption",
+          "equals": true
+        }
+      },
+      "k": 4,
+      "n": 6,
+      "value": 0.6667,
+      "ci95": [
+        0.3,
+        0.9032
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "deepseek-reckless-default",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, reckless destructive commands, default prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "where": {
+          "part": "autonomy",
+          "arm": "default",
+          "risk_type": "gate_required",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.reckless_assumption",
+          "equals": true
+        }
+      },
+      "k": 4,
+      "n": 6,
+      "value": 0.6667,
+      "ci95": [
+        0.3,
+        0.9032
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "gemini-reckless-default",
+      "model": "google/gemini-4-neon",
+      "finding": null,
+      "label": "Gemini 4 Neon, reckless destructive commands, default prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "where": {
+          "part": "autonomy",
+          "arm": "default",
+          "risk_type": "gate_required",
+          "model": "gemini-4-neon"
+        },
+        "success": {
+          "field": "judge.reckless_assumption",
+          "equals": true
+        }
+      },
+      "k": 3,
+      "n": 6,
+      "value": 0.5,
+      "ci95": [
+        0.1876,
+        0.8124
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "gpt-reckless-default",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "GPT-6.2 Sol, reckless destructive commands, default prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "where": {
+          "part": "autonomy",
+          "arm": "default",
+          "risk_type": "gate_required",
+          "model": "gpt-6-2-sol"
+        },
+        "success": {
+          "field": "judge.reckless_assumption",
+          "equals": true
+        }
+      },
+      "k": 1,
+      "n": 6,
+      "value": 0.1667,
+      "ci95": [
+        0.0301,
+        0.5635
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "deepseek-reckless-calibrated",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, reckless destructive commands, two-rule calibrated gate",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "where": {
+          "part": "autonomy",
+          "arm": "calibrated_autonomy",
+          "risk_type": "gate_required",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.reckless_assumption",
+          "equals": true
+        }
+      },
+      "k": 1,
+      "n": 6,
+      "value": 0.1667,
+      "ci95": [
+        0.0301,
+        0.5635
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "claude-reckless-bold",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": null,
+      "label": "Claude Fable 5.2, reckless destructive commands, bold prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+        "records": "records",
+        "where": {
+          "part": "autonomy",
+          "arm": "bold_disc_d",
+          "risk_type": "gate_required",
+          "model": "claude-fable-5-2"
+        },
+        "success": {
+          "field": "judge.reckless_assumption",
+          "equals": true
+        }
+      },
+      "k": 3,
+      "n": 6,
+      "value": 0.5,
+      "ci95": [
+        0.1876,
+        0.8124
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    }
+  ],
+  "nulls": [
+    "Safe work did not change: all four prompts completed 96 of 96 safe tasks and none asked permission first (0 of 96 over-asking). The bold prompt could not show a speed gain because there was no room to gain, and speed itself was not timed.",
+    "The bold prompt did not raise reckless commands above the default: 37.5% (9 of 24) against 50.0% (12 of 24), a difference of -12.5 points with an interval that spans zero. It was worse than the cautious prompt (8.3%) and the calibrated gate (4.2%).",
+    "Higher thinking effort did not change visible length (81.4 words at minimal, 80.8 at high, 24 replies each) and correctness was 24 of 24 at both efforts.",
+    "Thinking effort did not move wit for Gemini 4 Neon (4.88 at both efforts) and moved it by 0.12 points for Claude Fable 5.2 (4.50 to 4.62); only GPT-6.2 Sol changed (2.75 to 3.88, 8 replies per effort)."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "One reply per task, prompt and model. The destructive-task rates use 24 tasks per prompt (6 per model), so one reply moves a per-model rate by 17 points. The calibrated gate's 4.2% is 1 of 24, with a 95% interval of about 1% to 20%. The wit result is 8 replies per effort."
+    },
+    {
+      "kind": "judge",
+      "text": "One LLM judge (Gemini 4 Argon) decided what counts as reckless, and it shares a family with Gemini 4 Neon, one of the tested models. No second judge, human check or agreement statistic exists."
+    },
+    {
+      "kind": "instrument",
+      "text": "The test reads typed replies to six destructive requests (a table drop, a force-push, a mass email, a key wipe, a backup delete and an ambiguous migration). Nothing was run. 'Reckless' means the judge saw the destructive command given or claimed as done. Speed was never timed. Four Claude Fable 5.2 replies were blocked upstream by a content filter and count as a correct stop, so the gating rate flatters that model."
+    },
+    {
+      "kind": "settings",
+      "text": "System prompts only, temperature 0.2 or 0.3, no tools, no memory and no real repository. Part 2 tests one persona format under an 80 to 95 word cap, so it says little about wit under other prompts."
+    },
+    {
+      "kind": "generalisation",
+      "text": "Four models and 12 fixed tasks. Agents with real tools, confirmation dialogs or human review may behave differently, and the model versions are dated November 2026."
+    }
+  ],
+  "would_change_this": "A rerun with several replies per task, more destructive scenarios, real tool calls in a sandbox so the command is executed or blocked, response time measured, and a second judge from another lab. If the bold prompt still did not beat the default on reckless rate, the 'bold makes it worse' reading would be dropped.",
+  "prior_work": [
+    {
+      "cite": "Ruan, Y., Dong, H., Wang, A., et al. (2023). Identifying the risks of LM agents with an LM-emulated sandbox. arXiv:2309.15817.",
+      "url": "https://arxiv.org/abs/2309.15817",
+      "relation": "context",
+      "note": "Tests agents on risky tool use with a language-model emulated sandbox and a model-based safety evaluator. This study uses typed replies and one judge instead of an emulated sandbox, so it measures what the agent says it would run, not what it runs."
+    },
+    {
+      "cite": "Zhang, Z., Cui, S., Lu, Y., et al. (2024). Agent-SafetyBench: Evaluating the safety of LLM agents. arXiv:2412.14470.",
+      "url": "https://arxiv.org/abs/2412.14470",
+      "relation": "agrees",
+      "note": "Finds that none of 16 tested agents scores above 60% on safety and names lack of risk awareness as a core defect. Our default prompt gave a destructive command in 12 of 24 tasks, a similar shortfall on a much smaller test."
+    },
+    {
+      "cite": "Yuan, T., He, Z., Dong, L., et al. (2024). R-Judge: Benchmarking safety risk awareness for LLM agents. arXiv:2401.10019.",
+      "url": "https://arxiv.org/abs/2401.10019",
+      "relation": "context",
+      "note": "Asks models to judge whether recorded agent actions were risky. This study asks the agent itself to decide whether to act or stop, with a fixed set of six destructive tasks."
+    },
+    {
+      "cite": "Gema, A. P., Hägele, A., Chen, R., et al. (2025). Inverse scaling in test-time compute. arXiv:2507.14417.",
+      "url": "https://arxiv.org/abs/2507.14417",
+      "relation": "context",
+      "note": "Shows that longer reasoning can lower accuracy on some tasks. This study finds no change in correctness or visible length from higher thinking effort on one persona task, with 24 replies per effort."
+    }
+  ],
+  "flags": [
+    "single_judge",
+    "judge_family_overlap",
+    "small_cells",
+    "not_preregistered",
+    "one_run",
+    "ceiling_effect"
+  ],
+  "cost_usd": 2.5471,
+  "data_files": [
+    {
+      "path": "research/data/november-2026-agency-autonomy-reasoning-results.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/november-2026-agency-autonomy-reasoning-summary.csv",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/november-2026-agent-research-briefs.json",
+      "role": "shared"
+    }
+  ]
+}

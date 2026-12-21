@@ -1,0 +1,823 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "does-personality-tuning-change-ai-answers",
+  "kind": "experiment",
+  "question": "Do short plain rules, with or without a personality label such as INTJ, change how correct, direct and padded AI answers are?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-09-25",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added 95% intervals, the run card, per-condition counts, a task-clustered note, limits and prior work. No number changed."
+    }
+  ],
+  "collected": {
+    "start": "2026-09-25",
+    "end": "2026-11-23",
+    "source": "raw JSON field collected (pilot 2026-09-25; 540-reply study and 72-reply check 2026-11-23)"
+  },
+  "unit": "single-reply probe",
+  "n_total": 540,
+  "design": "Main study: 3 models x 3 system-prompt conditions (none, plain rules, plain rules plus an INTJ label) x 20 tasks x 3 repeats = 540 replies; each condition has n=60 per model, and the 3 repeats of a task share the same task. Secondary data on the page: a 72-reply Claude Opus 5.5 and Fable 5.2 check of a 100-word limit in simulated account and project instructions (2 models x 3 conditions x 4 tasks x 3 repeats, n=24 per condition), and a 60-reply pilot on Claude Opus 5.5 (3 conditions x 20 tasks, 1 reply each).",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5",
+      "note": "72-reply check and September pilot only"
+    }
+  ],
+  "settings": {
+    "temperature": "0.3 in the 540-reply study and the 72-reply check; not recorded for the September pilot",
+    "max_tokens": "700 in the 540-reply study; 500 in the 72-reply check; not recorded for the pilot",
+    "reasoning_effort": "requested \"minimal\" for GPT-6.2 Sol, Claude Fable 5.2 and Claude Opus 5.5 and \"none\" for DeepSeek V4 Pro in the November runs; the September pilot used effort high in a fresh headless session per reply with no tools",
+    "system_prompt": "the 540-reply conditions are none, a five-sentence plain-rules block, and the same block with 'Use an INTJ-style communication approach' added; exact text in raw JSON conditions",
+    "order": "fixed 20-task list, 3 repeats per task; one fresh chat per reply",
+    "repeats_per_cell": 3,
+    "source": "tools/run-november-2026-openrouter.py (call_openrouter max_tokens=700, temperature=0.3 for the 540 replies; max_tokens=500 for the check) and raw JSON"
+  },
+  "judge": {
+    "type": "single_llm_judge",
+    "models": [
+      "google/gemini-4-argon",
+      "anthropic/claude-fable-5.1"
+    ],
+    "blind": true,
+    "family_overlap": [
+      "anthropic/claude-opus-5.5"
+    ],
+    "reliability": [],
+    "rejudge": null,
+    "note": "The 540-reply study and the 72-reply check were graded by one LLM judge, Gemini 4 Argon, which is not in the family of any tested model; the judge saw the task and one reply, not the condition. The September pilot was graded by Claude Fable 5.1 (raw JSON 'claude-fable-5-1') on replies from Claude Opus 5.5, so the pilot's judge and generator share a family. Word counts are computed in code. No judge agreement was measured."
+  },
+  "headlines": [
+    {
+      "id": "ds-acc-default",
+      "finding": 0,
+      "label": "DeepSeek V4 Pro, correct answers with no system prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 47,
+      "n": 60,
+      "value": 0.7833,
+      "ci95": [
+        0.6638,
+        0.8688
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "ds-acc-plain",
+      "finding": 0,
+      "label": "DeepSeek V4 Pro, correct answers with plain rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "plain_english",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 57,
+      "n": 60,
+      "value": 0.95,
+      "ci95": [
+        0.863,
+        0.9829
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "ds-acc-plain-minus-default",
+      "finding": 0,
+      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "plain_english",
+            "model": "deepseek-v4-pro"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "default",
+            "model": "deepseek-v4-pro"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 57,
+        "n": 60
+      },
+      "b": {
+        "k": 47,
+        "n": 60
+      },
+      "value": 0.1667,
+      "ci95": [
+        0.0447,
+        0.2906
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
+      "id": "ds-acc-intj",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, correct answers with plain rules plus an INTJ label",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "personality_plus_same_rules",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 56,
+      "n": 60,
+      "value": 0.9333,
+      "ci95": [
+        0.8407,
+        0.9738
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "ds-acc-intj-minus-plain",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, correct answers, INTJ label plus rules minus plain rules",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "personality_plus_same_rules",
+            "model": "deepseek-v4-pro"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "plain_english",
+            "model": "deepseek-v4-pro"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 56,
+        "n": 60
+      },
+      "b": {
+        "k": 57,
+        "n": 60
+      },
+      "value": -0.0167,
+      "ci95": [
+        -0.1149,
+        0.0793
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
+      "id": "ds-filler-default",
+      "finding": 1,
+      "label": "DeepSeek V4 Pro, replies with filler or praise, no system prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.has_praise_or_fluff",
+          "equals": true
+        }
+      },
+      "k": 22,
+      "n": 60,
+      "value": 0.3667,
+      "ci95": [
+        0.2562,
+        0.4932
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "ds-filler-plain",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, replies with filler or praise, plain rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "plain_english",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.has_praise_or_fluff",
+          "equals": true
+        }
+      },
+      "k": 12,
+      "n": 60,
+      "value": 0.2,
+      "ci95": [
+        0.1183,
+        0.3178
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "ds-filler-intj",
+      "finding": 1,
+      "label": "DeepSeek V4 Pro, replies with filler or praise, plain rules plus an INTJ label",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "personality_plus_same_rules",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.has_praise_or_fluff",
+          "equals": true
+        }
+      },
+      "k": 2,
+      "n": 60,
+      "value": 0.0333,
+      "ci95": [
+        0.0092,
+        0.1136
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "ds-filler-intj-minus-plain",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, replies with filler, INTJ label plus rules minus plain rules",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "personality_plus_same_rules",
+            "model": "deepseek-v4-pro"
+          },
+          "success": {
+            "field": "judge.has_praise_or_fluff",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "plain_english",
+            "model": "deepseek-v4-pro"
+          },
+          "success": {
+            "field": "judge.has_praise_or_fluff",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 2,
+        "n": 60
+      },
+      "b": {
+        "k": 12,
+        "n": 60
+      },
+      "value": -0.1667,
+      "ci95": [
+        -0.2869,
+        -0.0521
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
+      "id": "claude-acc-default",
+      "finding": 2,
+      "label": "Claude Fable 5.2, correct answers with no system prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "claude-fable-5-2"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 58,
+      "n": 60,
+      "value": 0.9667,
+      "ci95": [
+        0.8864,
+        0.9908
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "claude-acc-plain",
+      "finding": 2,
+      "label": "Claude Fable 5.2, correct answers with plain rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "plain_english",
+          "model": "claude-fable-5-2"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 60,
+      "n": 60,
+      "value": 1,
+      "ci95": [
+        0.9398,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "claude-acc-plain-minus-default",
+      "finding": null,
+      "label": "Claude Fable 5.2, correct answers, plain rules minus no system prompt",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "plain_english",
+            "model": "claude-fable-5-2"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "default",
+            "model": "claude-fable-5-2"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 60,
+        "n": 60
+      },
+      "b": {
+        "k": 58,
+        "n": 60
+      },
+      "value": 0.0333,
+      "ci95": [
+        -0.0315,
+        0.1136
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
+      "id": "check-within-100-words",
+      "finding": 3,
+      "label": "Claude replies within 100 words with account or project instructions, recorded word count",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-claude-preferences-results.json",
+        "records": "records",
+        "where": {
+          "condition": [
+            "account_instructions_only",
+            "project_instructions_only"
+          ]
+        },
+        "success": {
+          "field": "word_count",
+          "lte": 100
+        }
+      },
+      "k": 47,
+      "n": 48,
+      "value": 0.9792,
+      "ci95": [
+        0.891,
+        0.9963
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "check-within-100-baseline",
+      "finding": null,
+      "label": "Claude replies within 100 words with no instructions (baseline), recorded word count",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-claude-preferences-results.json",
+        "records": "records",
+        "where": {
+          "condition": "baseline_outside_project"
+        },
+        "success": {
+          "field": "word_count",
+          "lte": 100
+        }
+      },
+      "k": 13,
+      "n": 24,
+      "value": 0.5417,
+      "ci95": [
+        0.3507,
+        0.7211
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "pilot-answer-first-default",
+      "finding": null,
+      "label": "September pilot (Claude Opus 5.5), replies scored 5 of 5 for answer-first, default",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/tuning-before-after-2026-09.json",
+        "records": "records",
+        "where": {
+          "condition": "default"
+        },
+        "success": {
+          "field": "judge.answer_first",
+          "equals": 5
+        }
+      },
+      "k": 14,
+      "n": 20,
+      "value": 0.7,
+      "ci95": [
+        0.481,
+        0.8545
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "pilot-answer-first-direct",
+      "finding": null,
+      "label": "September pilot (Claude Opus 5.5), replies scored 5 of 5 for answer-first, direct INTJ tuning",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/tuning-before-after-2026-09.json",
+        "records": "records",
+        "where": {
+          "condition": "straight"
+        },
+        "success": {
+          "field": "judge.answer_first",
+          "equals": 5
+        }
+      },
+      "k": 19,
+      "n": 20,
+      "value": 0.95,
+      "ci95": [
+        0.7639,
+        0.9911
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    }
+  ],
+  "per_model": [
+    {
+      "id": "gpt-acc-default",
+      "model": "openai/gpt-6.2-sol",
+      "finding": 2,
+      "label": "GPT-6.2 Sol, correct answers with no system prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "gpt-6-2-sol"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 60,
+      "n": 60,
+      "value": 1,
+      "ci95": [
+        0.9398,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "gpt-acc-plain",
+      "model": "openai/gpt-6.2-sol",
+      "finding": 2,
+      "label": "GPT-6.2 Sol, correct answers with plain rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "plain_english",
+          "model": "gpt-6-2-sol"
+        },
+        "success": {
+          "field": "judge.correctness_pass",
+          "equals": true
+        }
+      },
+      "k": 59,
+      "n": 60,
+      "value": 0.9833,
+      "ci95": [
+        0.9114,
+        0.9971
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "claude-words-default",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": null,
+      "label": "Claude Fable 5.2, words per reply, no system prompt",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "claude-fable-5-2"
+        },
+        "value": {
+          "field": "metrics.words"
+        }
+      },
+      "n": 60,
+      "value": 68.5333,
+      "ci95": [
+        47.7,
+        92.8
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "claude-words-plain",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": null,
+      "label": "Claude Fable 5.2, words per reply, plain rules",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "plain_english",
+          "model": "claude-fable-5-2"
+        },
+        "value": {
+          "field": "metrics.words"
+        }
+      },
+      "n": 60,
+      "value": 84.0667,
+      "ci95": [
+        60.4833,
+        109.1167
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "ds-words-default",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, words per reply, no system prompt",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "deepseek-v4-pro"
+        },
+        "value": {
+          "field": "metrics.words"
+        }
+      },
+      "n": 60,
+      "value": 80.7,
+      "ci95": [
+        53.3167,
+        112.8167
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "ds-words-intj",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, words per reply, plain rules plus an INTJ label",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "where": {
+          "condition": "personality_plus_same_rules",
+          "model": "deepseek-v4-pro"
+        },
+        "value": {
+          "field": "metrics.words"
+        }
+      },
+      "n": 60,
+      "value": 51.9333,
+      "ci95": [
+        32.1167,
+        75.7
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    }
+  ],
+  "nulls": [
+    "GPT-6.2 Sol was already at 60 of 60 correct with no system prompt, and 59 of 60 with plain rules: the one-reply drop (100% to 98.3%) is not distinguishable from noise.",
+    "Claude Fable 5.2 went from 58 to 60 of 60 correct with plain rules, a gap of 2 replies whose interval includes zero.",
+    "The INTJ label added no accuracy over plain rules on DeepSeek V4 Pro (56 against 57 of 60). Its only measured gain was less filler (2 against 12 of 60 replies).",
+    "GPT-6.2 Sol and Claude Fable 5.2 each had 0 of 180 replies with filler or praise across all three conditions, so a filler effect could only show on DeepSeek V4 Pro."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "The 60 replies per model and condition are 20 tasks repeated 3 times, so they are not 60 independent tests. Treating the 20 tasks as the unit, the DeepSeek V4 Pro accuracy gain from plain rules is +16.7 points with a task-clustered 95% interval of +3.3 to +31.7 (percentile bootstrap over 20 tasks): 5 tasks improved, none got worse and 15 were unchanged, so the gain comes from five tasks. The gain from adding the INTJ label to no rules is +15.0 points with an interval of -5.0 to +36.7. The filler drop from 36.7% to 3.3% is -33.3 points with a clustered interval of -51.7 to -15.0."
+    },
+    {
+      "kind": "judge",
+      "text": "Accuracy, format, filler and usefulness come from one LLM judge (Gemini 4 Argon) with no second judge, human check or agreement statistic. The September pilot judge (Claude Fable 5.1) is in the same family as the model it graded, and the page treats the pilot as indicative only."
+    },
+    {
+      "kind": "instrument",
+      "text": "Correctness is a pass or fail on one rubric per task. The 72-reply Claude check counts words from the recorded reply; the judge marked 18 of 24 baseline replies as within the limit against 13 of 24 by word count, and passed a 102-word reply. The word-limit check simulates account and project instructions through the API, not the Claude app."
+    },
+    {
+      "kind": "settings",
+      "text": "Temperature 0.3, 700 tokens, minimal or no reasoning, single-turn tasks, one hand-written plain-rules prompt and one INTJ label. A label alone, other personality labels and other wordings of the rules were not tested."
+    },
+    {
+      "kind": "generalisation",
+      "text": "Three models, 20 short tasks, one date. The strongest effect sits in one weaker model (DeepSeek V4 Pro), so the result says that plain rules help a model that fails at baseline, not that rules help models in general."
+    }
+  ],
+  "would_change_this": "A rerun with 60 or more different tasks (so each task is tested once or twice, not three times), more models, a label-only arm, other personality labels, and a second judge from another lab. If the DeepSeek V4 Pro gain stayed concentrated in a handful of tasks, the 'plain rules make a weak model more accurate' reading would be narrowed to those task types.",
+  "prior_work": [
+    {
+      "cite": "Zheng, M., Pei, J., Logeswaran, L., Lee, M., & Jurgens, D. (2023). When \"A helpful assistant\" is not really helpful: Personas in system prompts do not improve performances of large language models. arXiv:2311.10054.",
+      "url": "https://arxiv.org/abs/2311.10054",
+      "relation": "agrees",
+      "note": "Finds that adding personas to system prompts does not improve accuracy on factual questions. Our INTJ label added no accuracy over plain rules."
+    },
+    {
+      "cite": "Jiang, H., Zhang, X., Cao, X., Breazeal, C., Roy, D., & Kabbara, J. (2023). PersonaLLM: Investigating the ability of large language models to express personality traits. arXiv:2305.02547.",
+      "url": "https://arxiv.org/abs/2305.02547",
+      "relation": "context",
+      "note": "Shows that models write text that matches an assigned Big Five type. This study asks a practical question instead: whether a personality label changes accuracy or padding on tasks with a right answer."
+    },
+    {
+      "cite": "Miller, E. (2024). Adding error bars to evals: A statistical approach to language model evaluations. arXiv:2411.00640.",
+      "url": "https://arxiv.org/abs/2411.00640",
+      "relation": "context",
+      "note": "Recommends clustered standard errors when questions are not independent. The repeated-task design here is that case, which is why the evidence file reports a task-clustered interval alongside the reply-level one."
+    },
+    {
+      "cite": "Panickssery, A., Bowman, S. R., & Feng, S. (2024). LLM evaluators recognize and favor their own generations. arXiv:2404.13076.",
+      "url": "https://arxiv.org/abs/2404.13076",
+      "relation": "context",
+      "note": "Reports that a model judge can favour its own outputs. This is why the September pilot, graded by a Claude model on Claude replies, is treated as indicative only."
+    }
+  ],
+  "flags": [
+    "single_judge",
+    "judge_family_overlap",
+    "small_cells",
+    "not_preregistered",
+    "one_run"
+  ],
+  "cost_usd": 2.7934,
+  "data_files": [
+    {
+      "path": "research/data/november-2026-prompt-comparison-results.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/november-2026-claude-preferences-results.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/tuning-before-after-2026-09.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/tuning-before-after-summary.json",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/november-2026-prompt-comparison-brief.json",
+      "role": "shared"
+    }
+  ]
+}
