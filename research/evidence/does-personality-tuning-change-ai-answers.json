@@ -5,7 +5,7 @@
   "question": "Do short plain rules, with or without a personality label such as INTJ, change how correct, direct and padded AI answers are?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-09-25",
@@ -20,11 +20,20 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Corrected the filler claim and sharpened the accuracy claim. A second 3-family jury re-graded the 540 replies: the DeepSeek V4 Pro filler headline (36.7% default, 20.0% plain rules, 3.3% with INTJ by the original judge) did not hold, because the jury flagged 1.7%, 6.7% and 1.7%. The accuracy gain holds (+16.7 points originally, +11.7 under the jury). The page now states that the accuracy gain comes from 5 of 20 tasks (task-clustered 95% CI +3.3 to +31.7), that INTJ over default has a clustered interval that includes zero (-5.0 to +36.7), and that the one accuracy decline is a single GPT-6.2 Sol reply. The FAQ answer 'It can' hurt accuracy was changed to 'Hardly'. The 72-reply check now reports 13 of 24 baseline replies within 100 words by recorded count against 18 of 24 by the AI judge. Tile 1 now shows the original judge and jury filler rates for DeepSeek default. Review changes: the accuracy gain is now stated as +16.7 points (original grader) and +11.7 points (second jury, 95% CI +0.3 to +23.5) on the tile, answer, FAQ and home page. The tile keeps one line per interval: the task-clustered interval (+3.3 to +31.7) is the stored headline and the reply-level one (+4.5 to +29.1) is a second line. The summary says the study did not test a personality label alone, so its data cannot rule out a benefit, and the September pilot is described by what it measured (how replies open, with a full preference block, not a bare label). The run card notes that OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2.",
+      "change": "Corrected the filler claim and sharpened the accuracy claim. A second 3-family jury re-graded the 540 replies: the DeepSeek V4 Pro filler headline (36.7% default, 20.0% plain rules, 3.3% with INTJ by the original judge) did not hold, because the jury flagged 1.7%, 6.7% and 1.7%. The accuracy gain holds (+16.7 points originally, +11.7 under the jury). The page now states that the accuracy gain comes from 5 of 20 tasks (task-clustered 95% CI +3.3 to +31.7), that INTJ over default has a clustered interval that includes zero (-5.0 to +36.7), and that the one accuracy decline is a single GPT-6.2 Sol reply. The FAQ answer 'It can' hurt accuracy was changed to 'Hardly'. The 72-reply check now reports 13 of 24 baseline replies within 100 words by recorded count against 18 of 24 by the AI judge. Tile 1 now shows the original judge and jury filler rates for DeepSeek default. Review changes: the accuracy gain is now stated as +16.7 points (original grader) and +11.7 points (second jury, 95% CI +0.3 to +23.5) on the tile, answer, FAQ and home page. The tile keeps one line per interval: the task-clustered interval (+3.3 to +31.7) is the main one and the reply-level one (+4.5 to +29.1) is a second line. The summary says the study did not test a personality label alone, so its data cannot rule out a benefit, and the September pilot is described by what it measured (how replies open, with a full preference block, not a bare label). The run card notes that OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2.",
       "type": "correction",
       "title": "Personality tuning: filler claim removed, accuracy gain stated with the second jury",
       "before": "Rules made the weakest model more accurate and far less padded; personality tuning can hurt accuracy.",
       "after": "Rules raised DeepSeek accuracy on 5 of 20 tasks (+16.7 points original grader, +11.7 second jury); the filler drop depends on the judge; accuracy loss is one reply; a label alone was not tested."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "type": "revision",
+      "title": "Personality tuning: both graders shown with task-clustered intervals",
+      "change": "The top tile and the summary sentences now give both accuracy gains with the same kind of interval, the task-clustered one that the page says to rely on: +16.7 points (95% CI +3.3 to +31.7) by the original grader and +11.7 points (+1.7 to +25.0) by the second jury. Before, the jury figure carried the narrower reply-level interval (+0.3 to +23.5), which made it look more certain than it is. The reply-level intervals for both graders are still on the page, and the page now says that the second-jury agreement check compares reply-level intervals for both judges. The 'what this means for you' list now says that the example instruction (flag missing facts) is our suggestion and was not tested, and the Try this box says that any change to the tested text is untested. The description now says '3 main models plus a Claude Opus pilot' instead of '3 models'. No measured number changed.",
+      "before": "Tile: +16.7 / +11.7 points, one interval shown (95% CI +0.3 to +23.5, the second jury's reply-level interval).",
+      "after": "Tile: +16.7 (+3.3 to +31.7) original grader / +11.7 (+1.7 to +25.0) second jury, both task-clustered."
     }
   ],
   "collected": {
@@ -78,6 +87,191 @@
     "note": "The 540-reply study and the 72-reply check were graded by one LLM judge, Gemini 4 Argon, which is not in the family of any tested model; the judge saw the task and one reply, not the condition. A second jury of three judges from different labs (none from the replying model's lab, same rubric, blind) re-graded them: correctness agreed on 98.7% of replies (alpha 0.75, kappa 0.84), but filler (alpha 0.11) and format (alpha 0.04) are weakly measured and the DeepSeek filler headline did not hold. The September pilot was graded by Claude Fable 5.1 (raw JSON 'claude-fable-5-1') on replies from Claude Opus 5.5, so the pilot's judge and generator share a family; the pilot was not re-graded."
   },
   "headlines": [
+    {
+      "id": "ds-acc-plain-minus-default",
+      "finding": 0,
+      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, original grader, task-clustered interval (the one to rely on)",
+      "metric": "difference",
+      "derive": {
+        "external": "research/data/november-2026-prompt-comparison-results.json: per-task difference in pass rate (3 repeats per task), plain_english minus default, model deepseek-v4-pro, field judge.correctness_pass",
+        "note": "Percentile bootstrap over the 20 tasks, 100,000 resamples, seeded from the headline id (tools/evidence/engine.cjs bootstrapMean). 5 tasks improved, 0 got worse, 15 unchanged. Checked by checks/tuning-clustered-interval.test.cjs."
+      },
+      "a": {
+        "k": 57,
+        "n": 60
+      },
+      "b": {
+        "k": 47,
+        "n": 60
+      },
+      "value": 0.1667,
+      "ci95": [
+        0.0333,
+        0.3167
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "ds-acc-plain-minus-default-jury-clustered",
+      "finding": 0,
+      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, second jury, task-clustered interval (the one to rely on)",
+      "metric": "difference",
+      "derive": {
+        "external": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json: per-task difference in the jury pass rate, plain_english minus default, model deepseek-v4-pro",
+        "note": "Percentile bootstrap over the 20 tasks, 100,000 resamples, seeded from the headline id. 4 tasks improved, 0 got worse, 16 unchanged. Checked by checks/tuning-clustered-interval.test.cjs."
+      },
+      "a": {
+        "k": 57,
+        "n": 60
+      },
+      "b": {
+        "k": 50,
+        "n": 60
+      },
+      "value": 0.1167,
+      "ci95": [
+        0.0167,
+        0.25
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "claude-acc-plain-minus-default",
+      "finding": 1,
+      "label": "Claude Fable 5.2, correct answers, plain rules minus no system prompt",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "plain_english",
+            "model": "claude-fable-5-2"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "default",
+            "model": "claude-fable-5-2"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 60,
+        "n": 60
+      },
+      "b": {
+        "k": 58,
+        "n": 60
+      },
+      "value": 0.0333,
+      "ci95": [
+        -0.0315,
+        0.1136
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
+      "id": "gpt-acc-plain-minus-default",
+      "finding": 1,
+      "label": "GPT-6.2 Sol, correct answers, plain rules minus no system prompt",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "plain_english",
+            "model": "gpt-6-2-sol"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "default",
+            "model": "gpt-6-2-sol"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 59,
+        "n": 60
+      },
+      "b": {
+        "k": 60,
+        "n": 60
+      },
+      "value": -0.0167,
+      "ci95": [
+        -0.0886,
+        0.045
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
+      "id": "ds-acc-intj-minus-plain",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, correct answers, INTJ label plus rules minus plain rules",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-prompt-comparison-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "personality_plus_same_rules",
+            "model": "deepseek-v4-pro"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "plain_english",
+            "model": "deepseek-v4-pro"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 56,
+        "n": 60
+      },
+      "b": {
+        "k": 57,
+        "n": 60
+      },
+      "value": -0.0167,
+      "ci95": [
+        -0.1149,
+        0.0793
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
     {
       "id": "ds-acc-default",
       "finding": null,
@@ -133,33 +327,8 @@
       "small_n": false
     },
     {
-      "id": "ds-acc-plain-minus-default",
-      "finding": 0,
-      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, original grader, task-clustered interval (the one to rely on)",
-      "metric": "difference",
-      "derive": {
-        "external": "research/data/november-2026-prompt-comparison-results.json: per-task difference in pass rate (3 repeats per task), plain_english minus default, model deepseek-v4-pro, field judge.correctness_pass",
-        "note": "Percentile bootstrap over the 20 tasks, 100,000 resamples, seeded from the headline id (tools/evidence/engine.cjs bootstrapMean). 5 tasks improved, 0 got worse, 15 unchanged. Checked by checks/tuning-clustered-interval.test.cjs."
-      },
-      "a": {
-        "k": 57,
-        "n": 60
-      },
-      "b": {
-        "k": 47,
-        "n": 60
-      },
-      "value": 0.1667,
-      "ci95": [
-        0.0333,
-        0.3167
-      ],
-      "ci_method": "bootstrap",
-      "small_n": false
-    },
-    {
       "id": "ds-acc-plain-minus-default-reply-level",
-      "finding": 0,
+      "finding": null,
       "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, original grader, reply-level interval (treats the 60 replies as independent)",
       "metric": "difference",
       "derive": {
@@ -204,7 +373,7 @@
     },
     {
       "id": "ds-acc-plain-minus-default-jury",
-      "finding": 0,
+      "finding": null,
       "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, second jury, reply-level interval",
       "metric": "difference",
       "derive": {
@@ -225,31 +394,6 @@
         0.235
       ],
       "ci_method": "newcombe",
-      "small_n": false
-    },
-    {
-      "id": "ds-acc-plain-minus-default-jury-clustered",
-      "finding": null,
-      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, second jury, task-clustered interval",
-      "metric": "difference",
-      "derive": {
-        "external": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json: per-task difference in the jury pass rate, plain_english minus default, model deepseek-v4-pro",
-        "note": "Percentile bootstrap over the 20 tasks, 100,000 resamples, seeded from the headline id. 4 tasks improved, 0 got worse, 16 unchanged. Checked by checks/tuning-clustered-interval.test.cjs."
-      },
-      "a": {
-        "k": 57,
-        "n": 60
-      },
-      "b": {
-        "k": 50,
-        "n": 60
-      },
-      "value": 0.1167,
-      "ci95": [
-        0.0167,
-        0.25
-      ],
-      "ci_method": "bootstrap",
       "small_n": false
     },
     {
@@ -280,53 +424,8 @@
       "small_n": false
     },
     {
-      "id": "ds-acc-intj-minus-plain",
-      "finding": null,
-      "label": "DeepSeek V4 Pro, correct answers, INTJ label plus rules minus plain rules",
-      "metric": "difference",
-      "derive": {
-        "file": "research/data/november-2026-prompt-comparison-results.json",
-        "records": "records",
-        "a": {
-          "where": {
-            "condition": "personality_plus_same_rules",
-            "model": "deepseek-v4-pro"
-          },
-          "success": {
-            "field": "judge.correctness_pass",
-            "equals": true
-          }
-        },
-        "b": {
-          "where": {
-            "condition": "plain_english",
-            "model": "deepseek-v4-pro"
-          },
-          "success": {
-            "field": "judge.correctness_pass",
-            "equals": true
-          }
-        }
-      },
-      "a": {
-        "k": 56,
-        "n": 60
-      },
-      "b": {
-        "k": 57,
-        "n": 60
-      },
-      "value": -0.0167,
-      "ci95": [
-        -0.1149,
-        0.0793
-      ],
-      "ci_method": "newcombe",
-      "small_n": false
-    },
-    {
       "id": "ds-filler-default",
-      "finding": 1,
+      "finding": 2,
       "label": "DeepSeek V4 Pro, replies with filler or praise, no system prompt",
       "metric": "rate",
       "derive": {
@@ -452,7 +551,7 @@
     },
     {
       "id": "claude-acc-default",
-      "finding": 2,
+      "finding": 1,
       "label": "Claude Fable 5.2, correct answers with no system prompt",
       "metric": "rate",
       "derive": {
@@ -479,7 +578,7 @@
     },
     {
       "id": "claude-acc-plain",
-      "finding": 2,
+      "finding": 1,
       "label": "Claude Fable 5.2, correct answers with plain rules",
       "metric": "rate",
       "derive": {
@@ -502,51 +601,6 @@
         1
       ],
       "ci_method": "wilson",
-      "small_n": false
-    },
-    {
-      "id": "claude-acc-plain-minus-default",
-      "finding": null,
-      "label": "Claude Fable 5.2, correct answers, plain rules minus no system prompt",
-      "metric": "difference",
-      "derive": {
-        "file": "research/data/november-2026-prompt-comparison-results.json",
-        "records": "records",
-        "a": {
-          "where": {
-            "condition": "plain_english",
-            "model": "claude-fable-5-2"
-          },
-          "success": {
-            "field": "judge.correctness_pass",
-            "equals": true
-          }
-        },
-        "b": {
-          "where": {
-            "condition": "default",
-            "model": "claude-fable-5-2"
-          },
-          "success": {
-            "field": "judge.correctness_pass",
-            "equals": true
-          }
-        }
-      },
-      "a": {
-        "k": 60,
-        "n": 60
-      },
-      "b": {
-        "k": 58,
-        "n": 60
-      },
-      "value": 0.0333,
-      "ci95": [
-        -0.0315,
-        0.1136
-      ],
-      "ci_method": "newcombe",
       "small_n": false
     },
     {
@@ -658,7 +712,7 @@
     },
     {
       "id": "ds-filler-default-jury",
-      "finding": 1,
+      "finding": 2,
       "label": "DeepSeek V4 Pro, replies with filler or praise, no system prompt, second jury (3 judges, 3 labs)",
       "metric": "rate",
       "derive": {
@@ -756,7 +810,7 @@
     {
       "id": "gpt-acc-default",
       "model": "openai/gpt-6.2-sol",
-      "finding": 2,
+      "finding": 1,
       "label": "GPT-6.2 Sol, correct answers with no system prompt",
       "metric": "rate",
       "derive": {
@@ -784,7 +838,7 @@
     {
       "id": "gpt-acc-plain",
       "model": "openai/gpt-6.2-sol",
-      "finding": 2,
+      "finding": 1,
       "label": "GPT-6.2 Sol, correct answers with plain rules",
       "metric": "rate",
       "derive": {

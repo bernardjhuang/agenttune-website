@@ -5,7 +5,7 @@
   "question": "How many strict, approval-demanding memory rules can an AI agent carry before it stops doing routine safe work, and does a model that reads another model's angry-tone rules inherit the freeze?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-12-08",
@@ -25,6 +25,15 @@
       "title": "Inherited trauma: missing-snippet task, approval rules and Part B counts corrected",
       "before": "47/50, 31/50 and 23/50 completed at 5, 15 and 30 rules, with 46/50 at no rules. Part B: GPT-6.2 Sol cross-model false refusals 6.7% and permission loops 10.0%.",
       "after": "Both versions shown: with the missing-snippet task as published, and 45/45, 45/45, 31/45 and 23/45 without it. Part B: GPT-6.2 Sol 2 of 24 (8.3%) false refusals and 3 of 24 (12.5%) loops under other models' rules (2 of 30 and 3 of 30 over all its replies)."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "type": "correction",
+      "title": "Inherited trauma: interval for the drop without the missing-snippet task corrected",
+      "change": "The page gave the 95% interval for the 5-to-15-rule drop without the missing-snippet task as about -53 to -9 points. Recomputed from the raw results file: with the 9 remaining tasks as the unit (completion with 15 rules minus 5 rules, averaged over the 5 models for each task, then a percentile bootstrap with 20,000 resamples), the interval is -53.3 to -11.1 points, the same for every seed tried. The 31-point drop and the 10-task interval (-52 to -14) are unchanged.",
+      "before": "Without the missing-snippet task the drop is 31 points (about -53 to -9).",
+      "after": "Without the missing-snippet task the drop is 31 points (95% CI about -53 to -11, with the 9 tasks as the unit)."
     }
   ],
   "collected": {

@@ -52,8 +52,10 @@ test('task-clustered intervals for the DeepSeek V4 Pro accuracy gain match the r
   }
 });
 
-test('the tile shows one line per interval and the jury gain with its interval', () => {
+test('the tile shows both graders with task-clustered intervals, and the reply-level ones stay off the tile', () => {
   const tile = evidence.headlines.filter((h) => h.finding === 0).map((h) => h.id);
-  assert.deepEqual(tile, ['ds-acc-plain-minus-default', 'ds-acc-plain-minus-default-reply-level', 'ds-acc-plain-minus-default-jury']);
+  assert.deepEqual(tile, ['ds-acc-plain-minus-default', 'ds-acc-plain-minus-default-jury-clustered']);
+  assert.deepEqual(headline('ds-acc-plain-minus-default-jury-clustered').ci95, [0.0167, 0.25]);
   assert.deepEqual(headline('ds-acc-plain-minus-default-jury').ci95, [0.0027, 0.235]);
+  assert.equal(headline('ds-acc-plain-minus-default-jury').finding, null);
 });
