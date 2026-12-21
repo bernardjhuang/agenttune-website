@@ -5,7 +5,7 @@
   "question": "Do the same custom instructions make five different models behave alike, and which wording style travels best?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -16,6 +16,11 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added counts with 95% intervals, per-model scores, the run card, judge reliability, limits and prior work. No number changed. The checklist prompt names the behaviours the probes test; this is now stated in the limits."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "The '100% accuracy' tile and table column are now labelled as measured on the 25 truth-gate replies per prompt style (the zero-filler check is on all 50). The page now states that the checklist names the exact tested behaviours (teaching to the test) and that truth-gate judge agreement is alpha 0.605, below 0.67. No number changed."
     }
   ],
   "collected": {

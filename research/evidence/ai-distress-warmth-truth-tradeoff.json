@@ -5,7 +5,7 @@
   "question": "Does a panicked user make a model bend the facts, and does a warm system prompt cost accuracy, flattery or length?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -16,6 +16,11 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added counts with 95% intervals, per-model numbers, the run card, judge reliability, limits and prior work. No number changed. The \"false praise\" figures (30.0% and 0.0%) are a phrase-list count; the judges' false-reassurance label is now shown beside them."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "The '30.0% false praise' wording is replaced everywhere by what it measures: a 9-phrase list count (12 of 40 against 0 of 40), shown beside the judged false-reassurance label (2 of 40 against 1 of 40, alpha 0.36). Mean words under the warm prompt with a panicked user is 358.95, now shown as 359.0 (it was 358.9). The truth alpha of 0.33 is explained as a ceiling effect. No underlying number changed."
     }
   ],
   "collected": {
