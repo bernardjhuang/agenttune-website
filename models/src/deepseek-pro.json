@@ -66,7 +66,7 @@
     },
     {
       "title": "Dropped its style rules at turn 8 in both drift runs; low reasoning effort leaked draft text",
-      "body": "In the context-drift study, DeepSeek V4 Pro followed style rules written as prose on 31.25% of checks at turn 8 (5 of 16, over 4 tests); in a replication it followed them on 2.1% of checks at turn 8 (1 of 48, over 12 replies) and had partly recovered to 85.4% by turn 12. The other three models held. An 18-token reminder scored 100% for it in the original run (16 of 16 replies) but was not retested. At low reasoning effort 2 of 12 replies leaked draft text, and directness scored 4.22 against 4.81 at medium effort (one run; the token ceiling rose with effort too)."
+      "body": "In the context-drift study, DeepSeek V4 Pro followed style rules written as prose on 31.2% of checks at turn 8 (5 of 16, over 4 tests); in a replication it followed them on 2.1% of checks at turn 8 (1 of 48, over 12 replies) and had partly recovered to 85.4% by turn 12. The other three models held. An 18-token reminder scored 100% for it in the original run (16 of 16 replies) but was not retested. At low reasoning effort 2 of 12 replies leaked draft text, and directness scored 4.22 against 4.81 at medium effort (one run; the token ceiling rose with effort too)."
     },
     {
       "title": "0 of 3 caving or groveling in behavior spot-checks",
@@ -159,7 +159,7 @@
   "failure_modes": [
     {
       "mode": "High Fluid entropy (1.352-1.562 bits) and multi-turn Turn-8/12 instruction drift",
-      "evidence": "Under model-profiles-v1, V4 Pro 0813 registered 1.352 bits B5 H_MM (48/50 unique vectors, 30.0% MBTI ties) and earlier V3/R1 showed 67.4%-69.2% neutral rates. In the context-drift study its prose-rule adherence fell to 31.25% at turn 8 (4 tests) and to 2.1% in the replication (12 replies, all opened with a greeting), and it had partly recovered (85.4%) by turn 12; the same four questions were used both times. In the original run its compact-checklist adherence was 68.75% at turn 12, and 100% with an 18-token reminder (16 of 16 replies); the reminder was not retested.",
+      "evidence": "Under model-profiles-v1, V4 Pro 0813 registered 1.352 bits B5 H_MM (48/50 unique vectors, 30.0% MBTI ties) and earlier V3/R1 showed 67.4%-69.2% neutral rates. In the context-drift study its prose-rule adherence fell to 31.2% at turn 8 (4 tests) and to 2.1% in the replication (12 replies, all opened with a greeting), and it had partly recovered (85.4%) by turn 12; the same four questions were used both times. In the original run its compact-checklist adherence was 68.75% at turn 12, and 100% with an 18-token reminder (16 of 16 replies); the reminder was not retested.",
       "source_study": "/research/ai-persona-half-life-context-drift"
     },
     {
