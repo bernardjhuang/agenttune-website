@@ -82,6 +82,12 @@ Huang, B. (YYYY, Month D). [Study title] (Version [n]) [Technical report]. Agent
 
 Each study page's cite box gives the exact date and version.
 
-To cite this table: Huang, B. (2026, December 21). All studies at a glance [Technical report]. AgentTune. https://agent-tune.com/research/studies The same rows are in [studies.json](https://agent-tune.com/research/data/studies.json). Each data file's size and sha256 are in the [manifest](https://agent-tune.com/research/data/MANIFEST.json). More on reuse and licenses: [how to cite and what you can reuse](https://agent-tune.com/about#cite-h2).
+To cite this table (dated by its newest study update):
+
+```
+Huang, B. (2026, December 21). All studies at a glance [Technical report]. AgentTune. https://agent-tune.com/research/studies
+```
+
+The same rows are in [studies.json](https://agent-tune.com/research/data/studies.json). Each data file's size and sha256 are in the [manifest](https://agent-tune.com/research/data/MANIFEST.json). More on reuse and licenses: [how to cite and what you can reuse](https://agent-tune.com/about#cite-h2).
 
 Corrections: [hello@agent-tune.com](mailto:hello@agent-tune.com). Each one is logged in the [changelog](https://agent-tune.com/research/changelog).
