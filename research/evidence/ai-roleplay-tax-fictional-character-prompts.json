@@ -20,7 +20,7 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Corrected the page's accuracy claim. The page said full roleplay cut accuracy to 88.3% against 100%; the fair comparison is no system prompt at 93.3% (53 vs 56 of 60, gap -5.0 points, 95% CI -16.3 to +6.0, which includes zero), so the page now says the clear costs are format, filler and length. Tile 1 now compares full roleplay with no system prompt. Added the second-jury result (all 8 checks held) and the asterisk caveat on the theatrics count. The DeepSeek V4 Pro +20 point gain is now shown as 16 to 20 of 20 tasks with an interval that reaches zero.",
+      "change": "Corrected the page's accuracy claim. The page said full roleplay cut accuracy to 88.3% against 100%; the fair comparison is no system prompt at 93.3% (53 vs 56 of 60, gap -5.0 points, 95% CI -16.3 to +6.0, which includes zero), so the page now says the clear costs are format, filler and length. Tile 1 now compares full roleplay with no system prompt. Added the second-jury result (all 8 checks held) and the asterisk caveat on the theatrics count. The DeepSeek V4 Pro +20 point gain is now shown as 16 to 20 of 20 tasks with an interval that reaches zero. Rewrote the agent YAML rules with the evidence level (one run, 20 tasks, accuracy gap interval includes zero) and removed the unconditional 'avoid' wording; the Try this box now says it is the tested prompt.",
       "type": "correction",
       "title": "Roleplay: accuracy gap is not clearly a cost",
       "before": "Full character roleplay imposes a real accuracy penalty (88.3% correctness).",
