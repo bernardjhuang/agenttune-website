@@ -947,9 +947,12 @@ function digestHeadlines(all, prim) {
   if (jury) out.push(jury);
   const modelOf = (h) => String(h.label || "").split(",")[0].trim();
   const open = hs.filter((h) => !out.includes(h) && !h.model && !isVariant(h) && !sameContrast(h));
-  // Differences without a finding number are the other-model and other-arm contrasts: other models first.
-  const diffs = open.filter((h) => h.metric === "difference" && !Number.isFinite(h.finding) && h.metric === prim.metric);
-  const other = diffs.filter((h) => modelOf(h) !== modelOf(prim)).concat(diffs.filter((h) => modelOf(h) === modelOf(prim)));
+  // First the primary's own contrast on the other models, tile or not (re-check agent:N2: the tuning digest shows Claude's and
+  // GPT's near-zero results beside DeepSeek's gain). Then differences without a tile: other models first, then other arms.
+  const contrastOf = (h) => String(h.label || "").split(",").slice(1, 3).map((x) => x.trim()).join(", ");
+  const across = prim.metric !== "difference" ? [] : open.filter((h) => h.metric === "difference" && modelOf(h) !== modelOf(prim) && contrastOf(h) && contrastOf(h) === contrastOf(prim));
+  const diffs = open.filter((h) => h.metric === "difference" && !Number.isFinite(h.finding) && h.metric === prim.metric && !across.includes(h));
+  const other = across.concat(diffs.filter((h) => modelOf(h) !== modelOf(prim)), diffs.filter((h) => modelOf(h) === modelOf(prim)));
   out.push(...other.slice(0, 2));
   const seen = new Set(out.map((h) => h.finding).filter(Number.isFinite));
   for (const h of open.filter((x) => Number.isFinite(x.finding)).sort((x, y) => x.finding - y.finding)) {

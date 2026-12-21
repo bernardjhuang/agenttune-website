@@ -53,7 +53,8 @@ test('values and intervals go out at full precision, so no 4-decimal bound is ro
   assert.equal(EV.exactHeadline({ ...src, a: { k: 10, n: 48 } }).ci95[1], 0.0195, 'a stale count changes nothing');
   assert.equal(EV.headlineText({ metric: 'difference', value: -0.125, ci95: [-0.268422, 0.019483] }), '-12.5 points · 95% CI -26.8 to +1.9 points');
   // Every channel agrees: table, studies.md, findings.md and the data file.
-  for (const rel of ['research/studies.html', 'research/studies.md', 'research/findings.md']) assert.match(read(rel), /95% CI -26\.8 to \+1\.9 points/, rel);
+  // findings.md prints the MCP's headline text, which says pts.
+  for (const rel of ['research/studies.html', 'research/studies.md', 'research/findings.md']) assert.match(read(rel), /95% CI -26\.8 to \+1\.9 (points|pts)\b/, rel);
 });
 
 test('the studies table: headline has no sort key, and re-graded studies show the second jury', () => {
