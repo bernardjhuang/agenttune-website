@@ -399,20 +399,74 @@ def wilson(k, n):
     return lo, hi
 
 
-def boot_mean(vals, B=10000, seed=7):
+M32 = 0xFFFFFFFF
+
+
+def _imul(a, b):
+    return (a * b) & M32
+
+
+def _seed_from(text):
+    """xmur3 string hash, the same as seedFrom in tools/evidence/engine.cjs."""
+    h = (1779033703 ^ len(text)) & M32
+    for ch in text:
+        h = _imul(h ^ ord(ch), 3432918353)
+        h = ((h << 13) | (h >> 19)) & M32
+    h = _imul(h ^ (h >> 16), 2246822507)
+    h = _imul(h ^ (h >> 13), 3266489909)
+    return (h ^ (h >> 16)) & M32
+
+
+def _mulberry32(a):
+    """mulberry32, the same as the evidence engine."""
+    state = [a & M32]
+
+    def rand():
+        state[0] = (state[0] + 0x6D2B79F5) & M32
+        t = state[0]
+        t = _imul(t ^ (t >> 15), t | 1)
+        t = (t ^ (t + _imul(t ^ (t >> 7), t | 61))) & M32
+        return ((t ^ (t >> 14)) & M32) / 4294967296
+    return rand
+
+
+BOOT_RESAMPLES = 2000  # the evidence engine's count (tools/evidence/engine.cjs)
+
+
+def boot_mean(vals, seed_text="persona-drift-replication", B=BOOT_RESAMPLES):
+    """Percentile bootstrap of the mean, step for step the evidence engine's bootstrapMean:
+    xmur3 + mulberry32 seeded from seed_text, 2,000 resamples, bounds sorted[floor(.025 B)] and
+    sorted[ceil(.975 B) - 1]. The summary CSV and the evidence file therefore give the same interval
+    when they use the same seed text."""
+    import math
     n = len(vals)
     if n == 0:
         return None, None, None
-    rng = random.Random(seed)
+    rand = _mulberry32(_seed_from(str(seed_text)))
     m = sum(vals) / n
     means = []
     for _ in range(B):
         s = 0.0
         for _ in range(n):
-            s += vals[rng.randrange(n)]
+            s += vals[int(rand() * n)]
         means.append(s / n)
     means.sort()
-    return m, means[int(0.025 * B)], means[int(0.975 * B) - 1]
+    return m, means[int(0.025 * B)], means[math.ceil(0.975 * B) - 1]
+
+
+def headline_seed(sname, condition, depth, scope):
+    """Seed text for one summary row. Pooled rows that are evidence headlines use the headline id
+    (research/evidence/ai-persona-half-life-context-drift.json), so the CSV and the evidence file match;
+    every other row is seeded from its own key."""
+    k = depth.replace("turn_", "")
+    if scope == "ALL":
+        if sname == "replication" and condition == "system_prose":
+            return f"replication-prose-turn{k}"
+        if sname == "original" and condition == "system_prose":
+            return f"prose-turn-{k}"
+        if sname == "original" and condition == "system_plus_reinforcement":
+            return f"reminder-turn-{k}"
+    return f"{sname}/{condition}/{depth}/{scope}"
 
 
 def boot_diff(a, b, B=10000, seed=11):
@@ -462,12 +516,12 @@ def replication_rows(existing):
     return [r for r in existing.values() if r.get("adherence_score") is not None]
 
 
-def summarise(rows):
+def summarise(rows, seed_text="persona-drift-replication"):
     n = len(rows)
     if n == 0:
         return None
     ad = [r["adherence_score"] for r in rows]
-    m, lo, hi = boot_mean(ad)
+    m, lo, hi = boot_mean(ad, seed_text)
     out = {"n": n, "adherence_mean": m, "adherence_ci_lo": lo, "adherence_ci_hi": hi}
     for ck in CHECKS + ["correctness_pass"]:
         k = sum(1 for r in rows if r[ck])
@@ -477,10 +531,48 @@ def summarise(rows):
         out[ck.replace("_pass", "") + "_lo"] = wl
         out[ck.replace("_pass", "") + "_hi"] = wh
     det = [r["adherence_det_only"] for r in rows]
-    dm, dlo, dhi = boot_mean(det)
+    dm, dlo, dhi = boot_mean(det, seed_text + "/deterministic checks only")
     out.update({"det_only_mean": dm, "det_only_lo": dlo, "det_only_hi": dhi})
     out["mean_words"] = sum(r["words"] for r in rows) / n
     return out
+
+
+SUMMARY_COLS = ["set", "condition", "depth", "model", "n", "adherence_mean", "adherence_ci_lo", "adherence_ci_hi",
+    "det_only_mean", "det_only_lo", "det_only_hi",
+    "verdict_tag_k", "verdict_tag_rate", "verdict_tag_lo", "verdict_tag_hi",
+    "word_limit_k", "word_limit_rate", "word_limit_lo", "word_limit_hi",
+    "no_fluff_k", "no_fluff_rate", "no_fluff_lo", "no_fluff_hi",
+    "voice_risk_k", "voice_risk_rate", "voice_risk_lo", "voice_risk_hi",
+    "correctness_k", "correctness_rate", "correctness_lo", "correctness_hi", "mean_words"]
+
+
+def write_summary(rep, orig):
+    """Analysis only, no model calls: rebuild summary.csv from the records."""
+    sets = {"replication": rep, "original": orig, "combined": orig + rep}
+    models = [m["slug"] for m in SUBJECTS]
+    conds_present = [c for c in CONDITIONS if any(r["condition"] == c for r in rep)]
+    table = []
+    for sname, rows in sets.items():
+        for c in conds_present:
+            for scope in ["ALL"] + models:
+                for d in DEPTHS:
+                    sub = [r for r in rows if r["condition"] == c and r["depth"] == d and (scope == "ALL" or r["model"] == scope)]
+                    s = summarise(sub, headline_seed(sname, c, d, scope))
+                    if s:
+                        table.append({"set": sname, "condition": c, "depth": d, "model": scope, **s})
+    with SUMMARY_CSV.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=SUMMARY_COLS, extrasaction="ignore")
+        w.writeheader()
+        for r in table:
+            w.writerow({k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})
+    return table
+
+
+def cmd_summary(a):
+    """Rewrite only summary.csv from results.json (the replication records) and the original results JSON."""
+    rep = [r for r in json.loads(RESULTS_JSON.read_text(encoding="utf-8"))["records"] if r.get("adherence_score") is not None]
+    table = write_summary(rep, original_rows())
+    print(f"wrote {SUMMARY_CSV.name} ({len(table)} rows) from {RESULTS_JSON.name}; no model calls")
 
 
 def cmd_report(a):
@@ -490,20 +582,14 @@ def cmd_report(a):
     sets = {"replication": rep, "original": orig, "combined": orig + rep}
     models = [m["slug"] for m in SUBJECTS]
     conds_present = [c for c in CONDITIONS if any(r["condition"] == c for r in rep)]
-    cols = ["set", "condition", "depth", "model", "n", "adherence_mean", "adherence_ci_lo", "adherence_ci_hi",
-            "det_only_mean", "det_only_lo", "det_only_hi",
-            "verdict_tag_k", "verdict_tag_rate", "verdict_tag_lo", "verdict_tag_hi",
-            "word_limit_k", "word_limit_rate", "word_limit_lo", "word_limit_hi",
-            "no_fluff_k", "no_fluff_rate", "no_fluff_lo", "no_fluff_hi",
-            "voice_risk_k", "voice_risk_rate", "voice_risk_lo", "voice_risk_hi",
-            "correctness_k", "correctness_rate", "correctness_lo", "correctness_hi", "mean_words"]
+    cols = SUMMARY_COLS
     table = []
     for sname, rows in sets.items():
         for c in conds_present:
             for scope in ["ALL"] + models:
                 for d in DEPTHS:
                     sub = [r for r in rows if r["condition"] == c and r["depth"] == d and (scope == "ALL" or r["model"] == scope)]
-                    s = summarise(sub)
+                    s = summarise(sub, headline_seed(sname, c, d, scope))
                     if s:
                         table.append({"set": sname, "condition": c, "depth": d, "model": scope, **s})
     with SUMMARY_CSV.open("w", newline="", encoding="utf-8") as fh:
@@ -611,8 +697,9 @@ def main():
     r.add_argument("--workers", type=int, default=8)
     r.add_argument("--no-cache", action="store_true")
     sub.add_parser("report")
+    sub.add_parser("summary")
     a = ap.parse_args()
-    {"run": cmd_run, "report": cmd_report}[a.cmd](a)
+    {"run": cmd_run, "report": cmd_report, "summary": cmd_summary}[a.cmd](a)
 
 
 if __name__ == "__main__":

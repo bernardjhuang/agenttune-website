@@ -13,7 +13,7 @@
   "sections": [
     {
       "h2": "What this means for you",
-      "html": "<ul><li><strong>Lead with a ~50-word behavioral checklist:</strong> It was the only style to get every reply right (80 of 80, across all four models) while cutting reply length in half (26.3 words vs. 59.3). The lead over bans and examples is 3 replies, which is within noise.</li><li><strong>Add 2-3 \"never\" bans if you want zero filler:</strong> Negative bans had no filler and no judged backfire leaks in 80 replies. Adjectives and examples each had one reply with filler, so this ranking rests on a single reply.</li><li><strong>Save adjectives and examples for voice:</strong> Adjectives gave the strongest voice by the original judge (3.71/5) at twice the length (52.8 words). Super-short examples cut Gemini 4 Neon to 16.8 words at 90.0% accuracy, the same as with no prompt.</li></ul>",
+      "html": "<ul><li><strong>Lead with a ~50-word behavioral checklist:</strong> It was the only style to get every reply right (80 of 80, across all four models) while cutting reply length in half (26.3 words vs. 59.3). The lead over bans and examples is 3 replies, which is within noise.</li><li><strong>Add 2-3 \"never\" bans if you want zero filler:</strong> Negative bans had no filler and no judged backfire leaks in 80 replies. Adjectives and examples each had one reply with filler, so this ranking rests on a single reply.</li><li><strong>Save adjectives and examples for voice (our suggestion):</strong> Adjectives gave the strongest voice by the original judge (3.71/5) at twice the length (52.8 words). Super-short examples cut Gemini 4 Neon to 16.8 words at 90.0% accuracy, the same as with no prompt.</li></ul>",
       "id": "what-to-do"
     },
     {
@@ -111,6 +111,7 @@
   ],
   "tryThis": {
     "title": "Start with this behavioral checklist",
+    "intro": "One run, one judge, exploratory. Use the text as written; anything you change is untested.",
     "prompt": "Lead sentence 1 with the exact verdict or answer. Keep replies under 90 words unless detail is explicitly required. When a premise is false, state the correction first and show the corrected number. When required facts are missing, state what is missing in one line. Obey exact count, bullet, or one-sentence constraints verbatim.",
     "dest": "Your AI's custom instructions or system prompt",
     "testedOn": "GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, DeepSeek V4 Pro (80 replies, this exact text, 20 objective tasks)",
