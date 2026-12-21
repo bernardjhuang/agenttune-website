@@ -5,7 +5,7 @@
   "question": "Which way of writing instructions (trait adjectives, 'never' bans, a behavioral checklist or worked examples) gives the most correct, shortest and least padded replies?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -16,6 +16,11 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file records which scores are model-judged (including the 'backfire leak', which the page text says is checked in code). See open issues."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Corrected the page. The method note said word counts and leak checks were done in code; only word counts and a filler-opener pattern are code, and the backfire leak and zero-filler flags are LLM-judged. The verdict said the checklist beat adjectives, bans and examples on correctness and reply length across all four models: accuracy was 80, 79, 77 and 77 of 80 (checklist minus bans +3.8 points, 95% CI -1.5 to +10.5, not clear), pooled reply length was shortest with worked examples (25.7 vs 26.3 words), and Gemini 4 Neon was shorter with examples (16.8 vs 24.0). 'Bans removed filler best' rests on one reply (80 vs 79 of 80). The chart said 96.3% for 77 of 80 where the table said 96.2%; both now say 96.2%. Gemini 4 Neon's 90.0% under examples equals its default, so 'dropped' was removed. DeepSeek V4 Pro's 17-to-20-of-20 gain has a CI that includes zero. Added the second 3-judge jury: accuracy identical (checklist 100%, DeepSeek default 85%); voice for trait adjectives 3.71 to 2.51, overall voice 3.33 to 2.28 (22% exact agreement), trait adjectives still above default (+0.34 vs +0.79); format, filler and leak labels weakly measured."
     }
   ],
   "collected": {
@@ -64,7 +69,7 @@
     ],
     "reliability": [],
     "rejudge": "research/data/rejudge/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot-agreement.json",
-    "note": "Correctness, format, answer-first, filler, voice and the 'backfire leak' flag all come from one LLM judge. Only the word counts and the filler-opener pattern are computed in code. No judge agreement was measured."
+    "note": "Correctness, format, answer-first, filler, voice and the 'backfire leak' flag all come from one LLM judge. Only the word counts and the filler-opener pattern are computed in code. A second jury of three judges from different labs (none from the replying model's lab) re-graded all 400 replies with the same rubric: correctness agreement 99.5% (alpha 0.57, kappa 0.91); format adherence alpha 0.08; filler or praise alpha 0.53; backfire leak alpha 0.14 (kappa 0.39); voice alpha 0.31 with 22% exact agreement."
   },
   "headlines": [
     {
@@ -684,6 +689,51 @@
       "small_n": false
     },
     {
+      "id": "acc-deepseek-rubric-minus-default",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, correct answers, behavioral checklist minus no system prompt",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-prompt-syntax-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "behavioral_rubric",
+            "model": "deepseek-v4-pro"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "default",
+            "model": "deepseek-v4-pro"
+          },
+          "success": {
+            "field": "judge.correctness_pass",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 20,
+        "n": 20
+      },
+      "b": {
+        "k": 17,
+        "n": 20
+      },
+      "value": 0.15,
+      "ci95": [
+        -0.0384,
+        0.3604
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
       "id": "words-deepseek-default",
       "finding": 3,
       "label": "DeepSeek V4 Pro, words per reply with no system prompt",
@@ -902,7 +952,9 @@
     "Most differences in accuracy are a few replies: the checklist got 80 of 80, adjectives 79 of 80, bans 77 of 80, worked examples 77 of 80 and no prompt 75 of 80. The checklist-minus-bans gap is 3 replies and its interval includes zero.",
     "Two of four models were already at the ceiling with no system prompt: GPT-6.2 Sol and Claude Fable 5.2 scored 20 of 20. The gain from the checklist is carried by DeepSeek V4 Pro (17 to 20 of 20) and Gemini 4 Neon (18 to 20 of 20).",
     "'Never' bans did not backfire in this test: 0 of 80 replies had a judged leak. The checklist had 3 of 80.",
-    "Zero filler was close to the ceiling in most arms: 79 or 80 of 80 for adjectives, bans and examples, so the 'bans remove filler best' ranking rests on a single reply."
+    "Zero filler was close to the ceiling in most arms: 79 or 80 of 80 for adjectives, bans and examples, so the 'bans remove filler best' ranking rests on a single reply.",
+    "Reply length was not shortest with the checklist: worked examples averaged 25.7 words against the checklist's 26.3, and Gemini 4 Neon wrote 16.8 words with examples against 24.0 with the checklist.",
+    "DeepSeek V4 Pro's gain from the checklist (17 to 20 of 20 correct) is +15 points with a 95% CI of -3.8 to +36.0, which includes zero."
   ],
   "limits": [
     {
@@ -911,7 +963,7 @@
     },
     {
       "kind": "judge",
-      "text": "One LLM judge (Gemini 4 Argon) scored correctness, format, filler, voice and leaks, and it shares a family with Gemini 4 Neon. No second judge, human check or agreement statistic exists. Arms differ in prompt length, from 0 to 94 words."
+      "text": "One LLM judge (Gemini 4 Argon) scored correctness, format, filler, voice and leaks, and it shares a family with Gemini 4 Neon. A second 3-judge jury agrees on correctness (99.5%) but not on voice (trait adjectives 3.71 to 2.51) or leaks (alpha 0.14). No human check exists. Arms differ in prompt length, from 0 to 94 words."
     },
     {
       "kind": "instrument",
