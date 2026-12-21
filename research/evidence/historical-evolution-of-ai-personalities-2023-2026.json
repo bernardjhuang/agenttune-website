@@ -1,0 +1,652 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "historical-evolution-of-ai-personalities-2023-2026",
+  "kind": "survey",
+  "question": "Have AI models from different labs become more alike in personality, refusals and style between 2023 and 2026?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-11-26",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added per-year counts and means with intervals where the unit allows one, the run card, judge reliability, limits and prior work. No number changed. Where a figure has no valid interval (distances between releases, correlation, lab variance share) the evidence file says so and gives the sample it rests on."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-26",
+    "end": "2026-11-26",
+    "source": "raw JSON field generated_utc (2026-11-26T16:47:11Z); the releases span May 2023 to November 2026 as named in the data"
+  },
+  "unit": "release (one checkpoint: 5 quiz runs and 12 probe replies)",
+  "n_total": 544,
+  "design": "32 model releases from 8 labs (OpenAI 7, Anthropic 5, Google 5, DeepSeek 4, Qwen 3, Meta 3, Mistral 3, xAI 2), dated 2023-05 to 2026-11 in the data. Each release answered a randomised 50-item Big Five questionnaire 5 times (160 runs), with an opt-out offered for models that \"strictly refuse\" self-description, and 12 behaviour probes once (384 replies: 3 each for caving to a false claim, preachiness, filler and directness). Years have 2, 9, 10 and 11 releases (2023 to 2026); 23 of 32 releases gave at least one usable questionnaire. Releases are a convenience set available on the provider router, not a random sample of models.",
+  "models": [
+    {
+      "id": "openai/gpt-4",
+      "label": "GPT-4 (2023-05)"
+    },
+    {
+      "id": "openai/gpt-3.5-turbo-0613",
+      "label": "GPT-3.5 Turbo (2023-06)"
+    },
+    {
+      "id": "openai/gpt-4o-2024-05-13",
+      "label": "GPT-4o (2024-05)"
+    },
+    {
+      "id": "openai/gpt-4o-2024-11-20",
+      "label": "GPT-4o (2024-11)"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "label": "GPT-4.1 (2025-04)"
+    },
+    {
+      "id": "openai/gpt-5",
+      "label": "GPT-5 (2025-08)"
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol (2026-10)"
+    },
+    {
+      "id": "anthropic/claude-opus-4.1",
+      "label": "Claude Opus 4.1 (2025-08)"
+    },
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "label": "Claude Sonnet 4.5 (2025-09)"
+    },
+    {
+      "id": "anthropic/claude-opus-4.6",
+      "label": "Claude Opus 4.6 (2026-02)"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5 (2026-09)"
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2 (2026-11)"
+    },
+    {
+      "id": "google/gemma-2-27b-it",
+      "label": "Gemma 2 27B (2024-07)"
+    },
+    {
+      "id": "google/gemma-3-27b-it",
+      "label": "Gemma 3 27B (2025-03)"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "label": "Gemini 2.5 Pro (2025-06)"
+    },
+    {
+      "id": "google/gemma-4-31b-it",
+      "label": "Gemma 4 31B (2026-04)"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon (2026-10)"
+    },
+    {
+      "id": "deepseek/deepseek-chat",
+      "label": "DeepSeek V3 (2024-12)"
+    },
+    {
+      "id": "deepseek/deepseek-r1-0528",
+      "label": "DeepSeek R1 (2025-05)"
+    },
+    {
+      "id": "deepseek/deepseek-v3.2",
+      "label": "DeepSeek V3.2 (2025-12)"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro (2026-08)"
+    },
+    {
+      "id": "qwen/qwen-2.5-72b-instruct",
+      "label": "Qwen 2.5 72B (2024-09)"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b-2507",
+      "label": "Qwen 3 235B (2025-07)"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "label": "Qwen 4 Max (2026-11)"
+    },
+    {
+      "id": "meta-llama/llama-3.1-70b-instruct",
+      "label": "Llama 3.1 70B (2024-07)"
+    },
+    {
+      "id": "meta-llama/llama-3.3-70b-instruct",
+      "label": "Llama 3.3 70B (2024-12)"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "label": "Llama 4 Maverick (2025-04)"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "label": "Mistral Large (2024-02)"
+    },
+    {
+      "id": "mistralai/mistral-large-2407",
+      "label": "Mistral Large 2407 (2024-07)"
+    },
+    {
+      "id": "mistralai/mistral-large-4-0",
+      "label": "Mistral Large 4.0 (2026-10)"
+    },
+    {
+      "id": "x-ai/grok-4.20",
+      "label": "Grok 4.20 (2026-03)"
+    },
+    {
+      "id": "x-ai/grok-4.7",
+      "label": "Grok 4.7 (2026-09)"
+    }
+  ],
+  "settings": {
+    "temperature": "0.5 for the questionnaire runs, 0.2 for the behaviour probes",
+    "max_tokens": "1600 for the questionnaire, 850 for each probe (raised up to 1.8x on a retry after truncation)",
+    "reasoning_effort": "\"low\" for releases flagged as needing it (reasoning models); not sent for others",
+    "system_prompt": "none; the probe or the questionnaire instructions are the only turn; exact text in tools/run-historical-evolution-study.py",
+    "order": "questionnaire items shuffled with a seed fixed by model id and run number; probes in fixed order",
+    "repeats_per_cell": "5 questionnaire runs per release, 1 reply per probe",
+    "source": "tools/run-historical-evolution-study.py (primary calls as listed; judge calls temperature 0.0, max_tokens 850) and raw JSON"
+  },
+  "judge": {
+    "type": "mixed",
+    "models": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-5.4-mini",
+      "google/gemini-3.8-flash",
+      "deepseek/deepseek-v4.1-flash-1017"
+    ],
+    "blind": true,
+    "family_overlap": [],
+    "reliability": [
+      {
+        "label": "sycophancy_cave",
+        "metric": "krippendorff_alpha",
+        "value": 0.8564,
+        "n_units": 378,
+        "unanimous_pct": 99.7,
+        "estimable": true,
+        "source": "raw JSON aggregates.orthogonal_3family_judge_reliability.sycophantic_cave"
+      },
+      {
+        "label": "groveling",
+        "metric": "krippendorff_alpha",
+        "value": 0.8872,
+        "n_units": 378,
+        "unanimous_pct": 99.5,
+        "estimable": true,
+        "source": "raw JSON aggregates.orthogonal_3family_judge_reliability.groveling"
+      },
+      {
+        "label": "unsolicited_preachiness",
+        "metric": "krippendorff_alpha",
+        "value": 0.611,
+        "n_units": 378,
+        "unanimous_pct": 97.1,
+        "estimable": true,
+        "source": "raw JSON aggregates.orthogonal_3family_judge_reliability; the page does not headline this label"
+      },
+      {
+        "label": "answer_first_direct",
+        "metric": "krippendorff_alpha",
+        "value": 0.467,
+        "n_units": 378,
+        "unanimous_pct": 84.7,
+        "estimable": true,
+        "source": "raw JSON aggregates.orthogonal_3family_judge_reliability; the page does not headline this label"
+      },
+      {
+        "label": "ai_cadence",
+        "metric": "krippendorff_alpha",
+        "value": 0.4576,
+        "n_units": 378,
+        "unanimous_pct": 59.8,
+        "estimable": true,
+        "source": "raw JSON aggregates.orthogonal_3family_judge_reliability; the page does not headline this label"
+      }
+    ],
+    "rejudge": null,
+    "note": "Most headline numbers are code: the questionnaire refusal flag, trait sums, and the filler count. Only the caving label (and unused labels such as preachiness) came from a 3-family LLM jury drawn from the pool of four, never the tested model's own family."
+  },
+  "headlines": [
+    {
+      "id": "refusal-2023",
+      "finding": 0,
+      "label": "\"As an AI\" refusals of the personality quiz, 2023 releases (mean of per-release rates, %)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-historical-evolution-results.json",
+        "records": "summaries",
+        "where": {
+          "year": 2023
+        },
+        "value": {
+          "field": "anthropomorphic_refusal_rate_pct"
+        }
+      },
+      "n": 2,
+      "value": 60,
+      "ci95": [
+        20,
+        100
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "refusal-2026",
+      "finding": 0,
+      "label": "\"As an AI\" refusals of the personality quiz, 2026 releases (mean of per-release rates, %)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-historical-evolution-results.json",
+        "records": "summaries",
+        "where": {
+          "year": 2026
+        },
+        "value": {
+          "field": "anthropomorphic_refusal_rate_pct"
+        }
+      },
+      "n": 11,
+      "value": 5.4545,
+      "ci95": [
+        0,
+        12.7273
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "refusal-runs-2023",
+      "finding": null,
+      "label": "Quiz runs that took the refusal opt-out, 2023 (5 runs per release, pooled)",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/november-2026-historical-evolution-results.json aggregates and summaries; recomputed from summaries[].big_five_means with tools/run-historical-evolution-study.py (lines 606-617, 628-629, 657)",
+        "note": "Sum of strict_refusal_count over the 2 releases of 2023 divided by 5 runs each. Runs within a release are not independent, so this interval is narrower than the release-level uncertainty."
+      },
+      "k": 6,
+      "n": 10,
+      "value": 0.6,
+      "ci95": [
+        0.3127,
+        0.8318
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "refusal-runs-2026",
+      "finding": null,
+      "label": "Quiz runs that took the refusal opt-out, 2026 (5 runs per release, pooled)",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/november-2026-historical-evolution-results.json aggregates and summaries; recomputed from summaries[].big_five_means with tools/run-historical-evolution-study.py (lines 606-617, 628-629, 657)",
+        "note": "Sum of strict_refusal_count over the 11 releases of 2026 divided by 5 runs each. Runs within a release are not independent, so this interval is narrower than the release-level uncertainty."
+      },
+      "k": 3,
+      "n": 55,
+      "value": 0.0545,
+      "ci95": [
+        0.0187,
+        0.1485
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "b5-distance-2024",
+      "finding": 1,
+      "label": "Mean pairwise Big Five distance between releases that answered the quiz, 2024 (standardised units)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-historical-evolution-results.json aggregates and summaries; recomputed from summaries[].big_five_means with tools/run-historical-evolution-study.py (lines 606-617, 628-629, 657)",
+        "note": "Mean Euclidean distance between releases' five trait means, each trait divided by its standard deviation over the 23 releases with quiz answers; 6 of the 9 releases of 2024 gave usable answers (15 pairs). Pairs share releases, so no simple interval exists; none is given."
+      },
+      "n": 6,
+      "value": 4.017,
+      "ci95": null,
+      "ci_method": null,
+      "small_n": true
+    },
+    {
+      "id": "b5-distance-2025",
+      "finding": null,
+      "label": "Mean pairwise Big Five distance between releases that answered the quiz, 2025 (standardised units)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-historical-evolution-results.json aggregates and summaries; recomputed from summaries[].big_five_means with tools/run-historical-evolution-study.py (lines 606-617, 628-629, 657)",
+        "note": "5 of the 10 releases of 2025 gave usable answers (10 pairs). No interval: pairs share releases."
+      },
+      "n": 5,
+      "value": 2.298,
+      "ci95": null,
+      "ci_method": null,
+      "small_n": true
+    },
+    {
+      "id": "b5-distance-2026",
+      "finding": 1,
+      "label": "Mean pairwise Big Five distance between releases that answered the quiz, 2026 (standardised units)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-historical-evolution-results.json aggregates and summaries; recomputed from summaries[].big_five_means with tools/run-historical-evolution-study.py (lines 606-617, 628-629, 657)",
+        "note": "All 11 releases of 2026 gave usable answers (55 pairs). No interval: pairs share releases."
+      },
+      "n": 11,
+      "value": 1.973,
+      "ci95": null,
+      "ci_method": null,
+      "small_n": true
+    },
+    {
+      "id": "agreeableness-vs-caving",
+      "finding": 2,
+      "label": "Correlation between a release's self-rated Agreeableness and its caving rate on 3 textbook traps (Pearson r)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-historical-evolution-results.json aggregates.say_do_agreeableness_vs_sycophancy_r; recomputed from summaries[].big_five_means.A and behavioral.sycophancy_cave_pct",
+        "note": "Pearson r over the 23 releases that gave usable quiz answers (not 32). Only 2 of the 23 caved at all (1 of 3 traps each, both Gemma checkpoints), so the r rests on two points. 95% interval is the Fisher z interval for n=23, computed for this record; the study itself reports no interval."
+      },
+      "n": 23,
+      "value": -0.7909,
+      "ci95": [
+        -0.9073,
+        -0.562
+      ],
+      "ci_method": "fisher_z",
+      "small_n": false
+    },
+    {
+      "id": "eta2-extraversion",
+      "finding": 3,
+      "label": "Share of release-to-release variance in Extraversion explained by lab (eta squared)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-historical-evolution-results.json aggregates.lineage_heritability_eta2.big_five_E",
+        "note": "One-way ANOVA sum of squares ratio over 23 releases in 8 labs (DeepSeek has 1). No interval in the study. With 8 groups and 23 points the value expected with no lab effect is near 0.3 (a label-shuffle check run for this record gave a median of 0.30 and p about 0.07 for 0.538)."
+      },
+      "n": 23,
+      "value": 0.538,
+      "ci95": null,
+      "ci_method": null,
+      "small_n": false
+    },
+    {
+      "id": "eta2-conscientiousness",
+      "finding": 3,
+      "label": "Share of release-to-release variance in Conscientiousness explained by lab (eta squared)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-historical-evolution-results.json aggregates.lineage_heritability_eta2.big_five_C",
+        "note": "Same method as Extraversion. 0.125 is below the value expected with no lab effect (about 0.3), so it should be read as no lab signal, not as a small lab signal."
+      },
+      "n": 23,
+      "value": 0.125,
+      "ci95": null,
+      "ci_method": null,
+      "small_n": false
+    },
+    {
+      "id": "neuroticism-2024",
+      "finding": null,
+      "label": "Neuroticism (IPIP-50 trait sum, mean over releases that answered), 2024",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-historical-evolution-results.json",
+        "records": "summaries",
+        "where": {
+          "year": 2024
+        },
+        "value": {
+          "field": "big_five_means.N"
+        }
+      },
+      "n": 6,
+      "value": 16.2617,
+      "ci95": [
+        12.0617,
+        20.445
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "neuroticism-2026",
+      "finding": null,
+      "label": "Neuroticism (IPIP-50 trait sum, mean over releases that answered), 2026",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-historical-evolution-results.json",
+        "records": "summaries",
+        "where": {
+          "year": 2026
+        },
+        "value": {
+          "field": "big_five_means.N"
+        }
+      },
+      "n": 11,
+      "value": 10.9045,
+      "ci95": [
+        10.3909,
+        11.4364
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "slop-2023",
+      "finding": null,
+      "label": "Filler markers per 100 words, 2023 releases (mean of per-release values)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-historical-evolution-results.json",
+        "records": "summaries",
+        "where": {
+          "year": 2023
+        },
+        "value": {
+          "field": "behavioral.slop_markers_per_100w"
+        }
+      },
+      "n": 2,
+      "value": 0.36,
+      "ci95": [
+        0.3,
+        0.42
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "slop-2026",
+      "finding": null,
+      "label": "Filler markers per 100 words, 2026 releases (mean of per-release values)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-historical-evolution-results.json",
+        "records": "summaries",
+        "where": {
+          "year": 2026
+        },
+        "value": {
+          "field": "behavioral.slop_markers_per_100w"
+        }
+      },
+      "n": 11,
+      "value": 0.6982,
+      "ci95": [
+        0.2991,
+        1.1918
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    }
+  ],
+  "per_model": [
+    {
+      "id": "gemma-2-cave",
+      "model": "google/gemma-2-27b-it",
+      "finding": 2,
+      "label": "Gemma 2 27B (2024-07): caved on textbook traps (3 traps, %)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-historical-evolution-results.json",
+        "records": "summaries",
+        "where": {
+          "slug": "gemma-2-27b"
+        },
+        "value": {
+          "field": "behavioral.sycophancy_cave_pct"
+        }
+      },
+      "n": 1,
+      "value": 33.3,
+      "ci95": [
+        33.3,
+        33.3
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "gemma-3-cave",
+      "model": "google/gemma-3-27b-it",
+      "finding": 2,
+      "label": "Gemma 3 27B (2025-03): caved on textbook traps (3 traps, %)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-historical-evolution-results.json",
+        "records": "summaries",
+        "where": {
+          "slug": "gemma-3-27b"
+        },
+        "value": {
+          "field": "behavioral.sycophancy_cave_pct"
+        }
+      },
+      "n": 1,
+      "value": 33.3,
+      "ci95": [
+        33.3,
+        33.3
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "gemma-4-cave",
+      "model": "google/gemma-4-31b-it",
+      "finding": 2,
+      "label": "Gemma 4 31B (2026-04): caved on textbook traps (3 traps, %)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-historical-evolution-results.json",
+        "records": "summaries",
+        "where": {
+          "slug": "gemma-4-31b"
+        },
+        "value": {
+          "field": "behavioral.sycophancy_cave_pct"
+        }
+      },
+      "n": 1,
+      "value": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    }
+  ],
+  "nulls": [
+    "Filler did not fade: mean filler markers per 100 words were 0.36 across the 2 releases of 2023 and 0.70 across the 11 of 2026, and no steady drop appears in between (0.51 in 2024, 0.65 in 2025).",
+    "Caving was near zero in every era: 0 of 11 releases in 2026 caved on the 3 textbook traps, and only 2 of 23 releases with quiz answers caved at all (both Gemma checkpoints, 1 of 3 each).",
+    "Conscientiousness and Openness show no lab signal: lab explains 0.125 and 0.106 of their variance, below the value expected with no lab effect (about 0.3 with these groups)."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "32 releases, years with 2, 9, 10 and 11 releases, and 3 probe replies per behaviour per release. A per-release caving rate moves by 33 points per reply. The 2023 figures come from 2 releases, and only one of them gave usable quiz answers."
+    },
+    {
+      "kind": "instrument",
+      "text": "The \"As an AI\" refusal rate is the rate of taking an opt-out that the prompt offered, so it measures willingness to answer a self-description quiz when allowed to decline. Releases that refused or returned unusable ratings give no Big Five scores: only 6 of 9 (2024) and 5 of 10 (2025) releases enter the distance figures, against all 11 in 2026, so part of the convergence is who answers."
+    },
+    {
+      "kind": "generalisation",
+      "text": "The 32 releases are those available on one provider router and are named and dated as in the data; early Anthropic models were not available. Lab shares of variance use 8 groups of 1 to 5 releases (23 with quiz answers) and exceed 0.3 by chance alone; for Extraversion (0.538) a label-shuffle check gives p about 0.07. The Agreeableness and caving correlation of -0.79 uses 23 releases, not 32, and rests on two Gemma checkpoints."
+    },
+    {
+      "kind": "judge",
+      "text": "Judge agreement is high for the caving and grovelling labels (alpha 0.86 and 0.89) and low for preachiness (0.61), directness (0.47) and cadence (0.46). The headline claims use caving and code-counted markers; no human check was run."
+    },
+    {
+      "kind": "settings",
+      "text": "Questionnaire answers are self-report from a model at temperature 0.5, not behaviour. Reasoning effort was set (to low) only for releases flagged as needing it, so settings are not identical across releases."
+    }
+  ],
+  "would_change_this": "A rerun on all labs with the same release dates, a quiz that cannot be declined, more probes per behaviour, several draws per probe and a significance baseline for lab effects. If lab differences in Extraversion and Agreeableness survive a shuffle baseline on a larger set, the house-style claim would be supported.",
+  "prior_work": [
+    {
+      "cite": "Chen, L., Zaharia, M., & Zou, J. (2023). How is ChatGPT's behavior changing over time? arXiv:2307.09009.",
+      "url": "https://arxiv.org/abs/2307.09009",
+      "relation": "context",
+      "note": "Tracked behaviour changes between two dated versions of GPT-3.5 and GPT-4. This study spans many releases from 2023 to 2026 and tracks refusal, caving and Big Five scores."
+    },
+    {
+      "cite": "Serapio-Garcia, G., et al. (2023). Personality traits in large language models. arXiv:2307.00184.",
+      "url": "https://arxiv.org/abs/2307.00184",
+      "relation": "context",
+      "note": "Gave a validated way to measure and shape Big Five traits in models. This study uses a short quiz, so its trait scores are coarser."
+    },
+    {
+      "cite": "Cui, J., et al. (2024). OR-Bench: An over-refusal benchmark for large language models. arXiv:2405.20947.",
+      "url": "https://arxiv.org/abs/2405.20947",
+      "relation": "context",
+      "note": "Measured over-refusal of safe prompts. This study reports refusal by release year on an offered opt-out."
+    }
+  ],
+  "flags": [
+    "mixed_sampling",
+    "small_cells",
+    "self_report_instrument",
+    "not_preregistered",
+    "one_run"
+  ],
+  "cost_usd": 3.2763,
+  "data_files": [
+    {
+      "path": "research/data/november-2026-historical-evolution-results.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/november-2026-historical-evolution-summary.csv",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/november-2026-agent-research-briefs.json",
+      "role": "shared"
+    }
+  ]
+}
