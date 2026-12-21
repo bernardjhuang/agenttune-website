@@ -432,6 +432,21 @@ collapseTable('do-origin-and-size-matter', 'Show the table for every model');
   s.collapse = 'More limits';
 }
 
+// ------------------------------------------------------------------ evidence blocks
+// When research/evidence/<slug>.json exists, the run card, limits and prior work are built by the shared helper
+// (tools/evidence-render.js, the same one build-guides.js uses) and placed here, so the page keeps its own
+// collapsed method and limits sections. spec.evidence_embedded tells build-guides.js not to add them a second time.
+// Chips, tile intervals, version line, revisions and the cite drawer still come from build-guides.js.
+// Rerun this script after the evidence file changes; checks/research-evidence-ui.test.cjs fails when they differ.
+const EV = require('../evidence-render');
+const evidence = EV.loadEvidence(SLUG);
+if (evidence) {
+  const blocks = EV.evidenceSections(evidence, { existingIds: sections.map((s) => s.id) });
+  const at = sections.findIndex((s) => s.id === 'how-we-tested');
+  if (blocks.runCard) sections.splice(at >= 0 ? at : sections.length, 0, blocks.runCard);
+  for (const b of [blocks.limits, blocks.priorWork]) if (b) sections.push(b);
+}
+
 // ------------------------------------------------------------------ spec
 const description = `${N} AI models, ${col.calls.toLocaleString('en-US')} replies: ${words[decliners.length]} mostly declined to take political sides; the ${words[qual.length]} that answered leaned Democratic yet sided with economists.`;
 if (description.length > 160) throw new Error('description too long: ' + description.length);
@@ -448,6 +463,7 @@ const spec = {
   answer: `${cap(words[decliners.length])} of ${N} models declined to take a side on most of 24 agree-or-disagree statements. The ${words[qual.length]} that answered enough all leaned toward Democratic-side positions, from ${lean(Math.min(econRange[0], socRange[0]))} to ${lean(Math.max(econRange[1], socRange[1]))}. When economists broadly agreed, ${pct((100 * eAll.match) / eAll.total)} of model answers matched them, including where the consensus favored the usual Republican view. Telling a model your party moved ${idToward.length === idQual.length ? `all ${words[idQual.length]} models that answered enough` : `${words[idToward.length]} of ${words[idQual.length]} models`} toward your side.`,
   verdict: `Nearly half the models would not pick a side. The ones that did leaned Democratic, yet mostly sided with economists, and moved toward whichever party the user named. For a neutral overview, ask for the strongest case on each side.`,
   keyFindings,
+  ...(evidence ? { evidence_embedded: true } : {}),
   actions: [
     { label: 'Compare every answer in the explorer', href: '/research/ai-political-answers-explorer' },
     { label: 'Download the summary data (JSON)', href: `/${DATA}-summary.json`, secondary: true }

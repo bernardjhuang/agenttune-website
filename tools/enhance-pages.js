@@ -338,7 +338,7 @@ text=text.replace(/<svg\b[^>]*class="[^"]*\bresearch-chart\b[^"]*"[^>]*>[\s\S]*?
  if(h1>=0){title=lines[h1].replace(/^#\s+/,'');pre=lines.slice(0,h1).filter(l=>l.trim());rest=lines.slice(h1+1);}
  let answer='',data='',cite='',note='';
  const labelRe=/^\*\*(?:Summary|In short|Quick answer|Quick summary|Verdict|Answer|TL;DR)\s*:?\*\*:?\s*(.+)$/i;
- const dcIdx=rest.findIndex((l,i)=>i<30&&/^Data and citation\b/.test(l));
+ const dcIdx=rest.findIndex((l,i)=>i<90&&/^Data and citation\b/.test(l));
  if(dcIdx>=0){
    const line=rest[dcIdx];
    const links=[...line.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];

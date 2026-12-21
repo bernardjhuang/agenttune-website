@@ -1,0 +1,171 @@
+'use strict';
+// Evidence UI on study pages: tile intervals, glance chips, run card, limits, prior work, versions, citation.
+// Sources: tools/evidence-render.js (shared), tools/build-guides.js (study pages), research/evidence/<slug>.json.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const ROOT = path.resolve(__dirname, '..');
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const EV = require('../tools/evidence-render');
+const { buildPage, datesFor } = require('../tools/build-guides');
+
+const SLUG = 'ai-sycophancy-vs-false-contrarianism-benchmark';
+const page = read(`research/${SLUG}.html`);
+const twin = read(`research/${SLUG}.md`);
+const decode = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+const jsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+const section = (html, id) => { const m = new RegExp(`<h2 id="${id}">[\\s\\S]*?(?=\\n      <div class="divider tight"></div>|\\n      </main>|$)`).exec(html); return m ? m[0] : ''; };
+
+test('sycophancy tiles carry the interval line under the note', () => {
+  const tiles = [...page.matchAll(/<div class="key-finding" role="listitem">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+  assert.equal(tiles.length, 3);
+  assert.match(tiles[1], /27 of 32 · 95% CI 68% to 93%/);
+  assert.match(tiles[0], /32 of 32 · 95% CI 89% to 100%/);
+  assert.match(tiles[0], /0 of 64 · 95% CI 0% to 5\.7%/);
+  assert.ok(tiles[1].indexOf('key-finding-label') < tiles[1].indexOf('key-finding-ci'), 'interval line comes after the label and note');
+  assert.match(tiles[2], /13 of 16 · 95% CI 57% to 93%[\s\S]*Exploratory \(n &lt; 20\)/);
+  assert.doesNotMatch(tiles[0], /Exploratory \(n/, 'n of 32 or more is not tagged');
+});
+
+test('glance chips show status, judge, sample, run date, version and only the flags present', () => {
+  const g = /<div class="evidence-glance"[\s\S]*?<\/div>/.exec(page)[0];
+  assert.match(g, /Status:<\/span> Exploratory/);
+  assert.match(g, /Judge:<\/span> One LLM judge/);
+  assert.match(g, /Sample:<\/span> 256 two-turn tests/);
+  assert.match(g, /Run:<\/span> Nov 25, 2026/);
+  assert.match(g, /Version:<\/span> 1\.1/);
+  assert.match(g, /Judge shares a family with a tested model/);
+  assert.match(g, /Most cells at 0% or 100%/);
+  assert.doesNotMatch(g, /Questionnaire answers|Some cells under 20|Settings differ/);
+  assert.ok(page.indexOf('class="evidence-glance"') < page.indexOf('class="guide-tldr"'), 'chips sit between the byline and the summary');
+});
+
+test('run card holds settings, judge and data files in crawlable tables', () => {
+  const rc = section(page, 'run-card');
+  assert.ok(rc, 'run card section exists');
+  assert.match(rc, /<th scope="row">Temperature<\/th><td>0\.3<\/td>/);
+  assert.match(rc, /<th scope="row">Max tokens<\/th><td>500<\/td>/);
+  assert.match(rc, /google\/gemini-4-argon/);
+  assert.match(rc, /<caption>/);
+  assert.match(rc, /did not publish a judge agreement figure/);
+  assert.match(rc, /november-2026-sycophancy-pushback-results\.json/);
+  assert.ok(page.indexOf('id="run-card"') < page.indexOf('id="method"'), 'run card is before How we tested');
+});
+
+test('limits, nulls and prior work sections', () => {
+  const lim = section(page, 'limits');
+  assert.match(lim, /Limits and what would change this/);
+  assert.match(lim, /<strong class="evidence-kind">Judge\.<\/strong>/);
+  assert.match(lim, /What would change this<\/h3>/);
+  assert.match(lim, /Results that came out null/);
+  assert.match(lim, /0 of 128 false-pushback tests/);
+  const pw = section(page, 'prior-work');
+  assert.match(pw, /How this relates to prior work/);
+  assert.match(pw, /href="https:\/\/arxiv\.org\/abs\/2310\.13548"/);
+  assert.match(pw, /evidence-badge-extends">Extends</);
+  assert.match(pw, /evidence-badge-context">Context</);
+});
+
+test('version line links to a revisions list', () => {
+  assert.match(page, /<a href="#revisions">Version 1\.1 · revised Dec 21, 2026<\/a>/);
+  const rev = section(page, 'revisions');
+  assert.match(rev, /Version 1\.1\.<\/strong> Added 95% intervals/);
+  assert.match(rev, /Version 1\.0\.<\/strong> First published/);
+  assert.ok(page.indexOf('id="revisions"') < page.indexOf('id="cite"'), 'revisions sit before the cite drawer');
+});
+
+test('citation: no "?." in APA, version and data line, copy buttons intact', () => {
+  const apa = decode(/data-cite-text="apa">([\s\S]*?)<\/pre>/.exec(page)[1]);
+  assert.doesNotMatch(apa, /[?!]\./);
+  assert.match(apa, /reason\? \(Version 1\.1\)\. AgentTune Technical Report\./);
+  assert.match(apa, /\nData: https:\/\/agent-tune\.com\/research\/data\/november-2026-sycophancy-pushback-results\.json \(sha256 [0-9a-f]{12}\)/);
+  const bib = decode(/data-cite-text="bibtex">([\s\S]*?)<\/pre>/.exec(page)[1]);
+  assert.match(bib, /version\s+= \{1\.1\}/);
+  assert.match(bib, /title\s+= \{Can you stop an AI agreeing with everything without making it argue for no reason\?\}/);
+  assert.match(page, /data-copy-cite="apa"/);
+  assert.match(page, /data-copy-cite="bibtex"/);
+  const hash = require('crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'research/data/november-2026-sycophancy-pushback-results.json'))).digest('hex').slice(0, 12);
+  assert.ok(apa.includes(hash));
+});
+
+test('JSON-LD carries version, isBasedOn and the revision date', () => {
+  const article = jsonLd(page).find((j) => j['@type'] === 'Article');
+  assert.equal(article.version, '1.1');
+  assert.equal(article.dateModified, '2026-12-21');
+  assert.equal(article.headline, 'Can you stop an AI agreeing with everything without making it argue for no reason?');
+  assert.equal(article.isBasedOn['@type'], 'Dataset');
+  assert.ok(article.isBasedOn.distribution.some((d) => /pushback-results\.json$/.test(d.contentUrl) && /^[0-9a-f]{64}$/.test(d.sha256)));
+  const dataset = jsonLd(page).find((j) => j['@type'] === 'Dataset' && j['@id']);
+  if (dataset) assert.equal(dataset.dateModified, '2026-12-21');
+});
+
+test('the Markdown twin carries the evidence sections', () => {
+  for (const h of ['## Run card', '## Limits and what would change this', '## How this relates to prior work', '## Revisions']) assert.ok(twin.includes(h), h);
+  assert.match(twin, /\| Temperature \| 0\.3 \|/);
+  assert.match(twin, /27 of 32 · 95% CI 68% to 93%/);
+  assert.match(twin, /^> Cite: /m, 'the head still names the cite link');
+  assert.match(twin, /Data: https:\/\/agent-tune\.com\/research\/data\/november-2026-sycophancy-pushback-results\.json \(sha256 /);
+});
+
+test('a study without an evidence file renders with no evidence blocks', () => {
+  const spec = JSON.parse(read(`research/src/${SLUG}.json`));
+  const real = EV.loadEvidence;
+  EV.loadEvidence = () => null;
+  let html;
+  try { html = buildPage(spec, datesFor(spec, path.join('research', 'src', `${SLUG}.json`))); } finally { EV.loadEvidence = real; }
+  assert.doesNotMatch(html, /evidence-(glance|chips|flags|table|tag)|key-finding-ci|id="run-card"|id="prior-work"|id="revisions"|id="limits"/);
+  assert.doesNotMatch(html, /\(Version |Data: https/);
+  assert.match(html, /Updated <time datetime="2026-11-25">/);
+  // Pages on disk with no evidence file have none of the blocks either.
+  for (const f of fs.readdirSync(path.join(ROOT, 'research', 'src')).filter((x) => x.endsWith('.json'))) {
+    const slug = f.replace(/\.json$/, '');
+    if (fs.existsSync(path.join(ROOT, 'research', 'evidence', f))) continue;
+    const p = path.join(ROOT, 'research', `${slug}.html`);
+    if (!fs.existsSync(p)) continue;
+    assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /class="evidence-glance"|key-finding-ci|id="run-card"/, slug);
+  }
+});
+
+test('render helpers: formats, missing values, estimable false', () => {
+  assert.equal(EV.pctText(0.6825), '68%');
+  assert.equal(EV.pctText(0.0566), '5.7%');
+  assert.equal(EV.pctText(0), '0%');
+  assert.equal(EV.pctText(1), '100%');
+  assert.equal(EV.headlineText({ metric: 'mean', value: 12.345, unit: 'words', ci95: [10, 14.5], n: 64 }), '12.35 words · 95% CI 10 to 14.5 words · n = 64');
+  assert.equal(EV.headlineText({ metric: 'difference', value: 0.123, ci95: [0.03, 0.21] }), '+12.3 points · 95% CI +3 to +21 points');
+  assert.equal(EV.tileEvidenceHtml(null, 0), '');
+  assert.equal(EV.tileEvidenceHtml({ headlines: [{ finding: 1, metric: 'rate', k: 1, n: 2, ci95: [0.1, 0.9] }] }, 0), '');
+  const ev = {
+    schema: 'agenttune-evidence/1', question: 'Q?', models: [{ id: 'a/b', label: 'Model B' }], settings: { temperature: 'provider default' },
+    judge: { type: 'jury_3_family', models: ['x/y'], blind: true, family_overlap: [], reliability: [{ label: 'pass', metric: 'krippendorff_alpha', value: null, n_units: 40, estimable: false }, { label: 'tone', metric: 'cohen_kappa', value: 0.71, n_units: 120, estimable: true }], rejudge: null },
+    data_files: [], flags: ['self_report_instrument', 'not_a_flag']
+  };
+  const rc = EV.runCardSection(ev).html;
+  assert.match(rc, /<th scope="row">Max tokens<\/th><td>not recorded<\/td>/);
+  assert.match(rc, /<th scope="row">Temperature<\/th><td>provider default<\/td>/);
+  assert.match(rc, /not estimable/);
+  assert.match(rc, /Cohen&#39;s kappa|Cohen's kappa/);
+  assert.match(rc, /No tested model shares the judge's family/);
+  const chips = EV.chipsHtml(ev);
+  assert.match(chips, /3-family blind jury/);
+  assert.match(chips, /Questionnaire answers, not behaviour/);
+  assert.doesNotMatch(chips, /not_a_flag/);
+  assert.equal(EV.limitsSection({ limits: [{ kind: 'sample', text: 't' }] }, ['limits']).id, 'evidence-limits');
+});
+
+test('the politics builder embeds the same blocks the helper renders', () => {
+  const evFile = path.join(ROOT, 'research', 'evidence', 'ai-models-political-economic-views.json');
+  const spec = JSON.parse(read('research/src/ai-models-political-economic-views.json'));
+  if (!fs.existsSync(evFile)) { assert.ok(!spec.evidence_embedded && !spec.sections.some((s) => s.id === 'run-card')); return; }
+  assert.equal(spec.evidence_embedded, true, 'rerun node tools/ai-politics/build-page.js after the evidence file changes');
+  const ev = EV.loadEvidence('ai-models-political-economic-views');
+  const blocks = EV.evidenceSections(ev, { existingIds: spec.sections.filter((s) => !['run-card', 'evidence-limits', 'prior-work'].includes(s.id)).map((s) => s.id) });
+  for (const b of [blocks.runCard, blocks.limits, blocks.priorWork].filter(Boolean)) {
+    const got = spec.sections.find((s) => s.id === b.id);
+    assert.ok(got, b.id);
+    assert.equal(got.html, b.html, `${b.id} is stale: rerun node tools/ai-politics/build-page.js`);
+  }
+  const html = read('research/ai-models-political-economic-views.html');
+  assert.equal((html.match(/id="run-card"/g) || []).length, 1);
+});
