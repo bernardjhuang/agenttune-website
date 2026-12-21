@@ -81,7 +81,7 @@
     },
     'True Neutral': {
       matchedModel: 'DeepSeek V4 Pro (Agreed mean 32.4/50)',
-      modelDetail: 'Lowest sycophancy baseline in our 20-model study; treats prompts as pure problem-solving specs.',
+      modelDetail: 'A low Big Five Agreeableness mean in our 20-model tests (a questionnaire score, not a measure of sycophancy); suits blunt, spec-style prompts.',
       tuningSlug: '/library/enneagram/5-investigator',
       ruleFocus: 'Zero pleasantries, zero unsolicited encouragement, strict epistemic honesty when data is missing.'
     },
@@ -135,8 +135,8 @@
     };
     var hexaco = (state.pushback === 'competing' || state.pushback === 'neutral') ? 'High Honesty-Humility · Low Flattery' : 'Balanced Honesty · Cooperative';
     var whimsyNote = Number(state.whimsy) > 20
-      ? 'Note: Keeping voice flavor <= 15-20% preserves format & correctness best based on our 300-reply character-roleplay study.'
-      : 'Calibrated 85/15 Zone: Keeps 95-100% accuracy while giving replies unmistakable personality.';
+      ? 'Note: In our 300-reply roleplay study (one run), full roleplay cost format, filler and length, while an 85/15 split kept format at 100%.'
+      : '85/15 Zone: the tested split kept format at 100% while giving replies a distinct voice.';
 
     var arch = ARCHETYPES[alignment];
     var cadenceRule = CADENCE_SNIPPETS[state.cadence].replace('WHIMSY%', state.whimsy + '%');

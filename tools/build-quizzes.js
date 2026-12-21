@@ -441,7 +441,7 @@ function buildWhichAi() {
   const anchors = ['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree'];
   const rows = Q.WHICH_AI_ITEMS.map((item, i) => `<tr><td>${i + 1}</td><td>${esc(item.text)}</td><td>${esc(Object.keys(item.axes).join(', '))}</td></tr>`).join('\n');
   const faqs = [
-    { q: 'How does this quiz match me to an AI model?', a: 'Your 10 answers compute a 7-axis target profile (pushback, warmth, structure, candor, curiosity, energy, fluidity) and rank all 24 non-abstaining AI model families from our 25-family Personality Atlas by normalized Euclidean distance. Everything runs locally in your browser.' },
+    { q: 'How does this quiz match me to an AI model?', a: 'Your 10 answers compute a 7-axis target profile (pushback, warmth, structure, candor, curiosity, energy, fluidity; warmth comes from a model\u2019s Big Five Agreeableness score) and rank all 24 non-abstaining AI model families from our 25-family Personality Atlas by normalized Euclidean distance. Everything runs locally in your browser.' },
     { q: 'Why is Cohere Command A excluded from top recommendations?', a: 'In our 25-family Atlas, Cohere Command A chose the exact neutral midpoint on 100% of 230 survey items (30.0 across all Big Five domains, 3.00 across HEXACO), so it sits artificially near balanced vectors. We disclose and exclude 100% midpoint abstainers here.' },
     { q: 'Do I have to switch AI subscriptions if another model matches me best?', a: 'No. Alongside your top 3 model matches, the quiz generates a copy-paste custom instructions block you can paste into ChatGPT, Claude, Gemini, Meta Muse, or coding agents to shift your current model toward that style.' }
   ];
@@ -611,7 +611,7 @@ function buildMuseSoul() {
 function buildCommStyle() {
   const rows = Q.COMM_STYLE_ITEMS.map((item, i) => `<tr><td>${i + 1}</td><td>${esc(Q.COMM_AXES[item.axis].name)}</td><td>${esc(item.prompt)}</td></tr>`).join('\n');
   const faqs = [
-    { q: 'Why use side-by-side AI reply pairs instead of a human personality quiz?', a: 'Your own personality often differs from the assistant style you want, and our 10,000-sheet cross-test study showed human personality labels collapse in LLMs. Choosing between real AI replies surfaces concrete, testable rules directly.' },
+    { q: 'Why use side-by-side AI reply pairs instead of a human personality quiz?', a: 'Your own personality often differs from the assistant style you want, and our 10,000-sheet cross-test study found that one general factor carries most of the differences between the Big Five scores of different models, so human personality labels do not carry over cleanly to LLMs. Choosing between real AI replies surfaces concrete, testable rules directly.' },
     { q: 'What happens if I pick one A and one B on an axis?', a: 'Exact 1–1 ties are preserved and reported as Balanced rather than forcing an arbitrary pole. Your exported rules use a balanced context-dependent rule for any tied axis.' },
     { q: 'Will the ChatGPT export fit inside the 1,500-character Custom Instructions limit?', a: 'Yes. Selecting the ChatGPT export format keeps the compiled rules strictly at or under 1,500 characters so they paste cleanly without truncation.' }
   ];
@@ -707,7 +707,7 @@ function buildCommStyle() {
 function buildCodingAgent() {
   const rows = Q.CODING_STYLE_ITEMS.map((item, i) => `<tr><td>${i + 1}</td><td>${esc(item.dimension)}</td><td>${esc(item.prompt)}</td></tr>`).join('\n');
   const faqs = [
-    { q: 'Why does this quiz cap output near 10–12 rules?', a: 'Our 192-probe Instruction Budget Cliff study showed compliance drops from 91.7% (5 rules) to 79.2% (75 rules), with middle rules dropping to 68.8%. Staying concise keeps adherence high.' },
+    { q: 'Why does this quiz cap output near 10–12 rules?', a: 'In our 192-test instruction-count study, pooled compliance went from 91.7% (5 rules) to 79.2% (75 rules), but the 95% CI of that drop (-26.8 to +2.0 points) includes zero, so no cliff was shown. Short lists cost little.' },
     { q: 'Can Claude Code, Codex, or Cursor run this quiz directly in my terminal?', a: 'Yes. Connect https://agent-tune.com/mcp and call get_test_spec(test="coding-agent-style"), or fetch /tests/coding-agent-style.md directly.' },
     { q: 'Will pasting the output overwrite my existing CLAUDE.md or AGENTS.md?', a: 'The exported snippet is wrapped in bounded agenttune:preferences markers so you or your agent can merge or remove only the communication section without touching build or repository rules.' }
   ];
@@ -744,7 +744,7 @@ function buildCodingAgent() {
           <summary>The fine print: 10-scenario coding agent specification &amp; research citations</summary>
           <div class="quiz-spec-body">
             <p><strong>Instrument:</strong> <!--email_off--><code>agenttune-coding-style@1.0.0</code><!--/email_off--> (MIT) · <a href="/tests/coding-agent-style.md">Markdown spec for terminal agents</a>.</p>
-            <p>Research basis: <a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">Autonomy Calibration (240 probes)</a> · <a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">Instruction Budget Cliff (192 probes)</a> · <a href="/research/ai-cross-model-prompt-portability">Cross-Model Portability (200 replies)</a> · <a href="/research/ai-persona-half-life-context-drift">Persona Half-Life (192 probes)</a>.</p>
+            <p>Research basis: <a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">Autonomy Calibration (240 probes)</a> · <a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">Instruction Count (192 tests)</a> · <a href="/research/ai-cross-model-prompt-portability">Cross-Model Portability (200 replies)</a> · <a href="/research/ai-persona-half-life-context-drift">Persona Drift (192 tests plus a replication)</a>.</p>
             <div class="quiz-spec-table-scroll" role="region" aria-label="Coding agent style scenarios" tabindex="0">
               <table class="items-table"><thead><tr><th>#</th><th>Dimension</th><th>Engineering scenario</th></tr></thead><tbody>${rows}</tbody></table>
             </div>
@@ -779,7 +779,7 @@ function buildCodingAgent() {
       ''
     ]),
     '## Installation',
-    'Always append task precedence ("Explicit instructions in the active prompt override these defaults") and keep total rules <=15 to stay inside the empirical high-compliance window (https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle). Follow https://agent-tune.com/resources/install-protocol.md.'
+    'Always append task precedence ("Explicit instructions in the active prompt override these defaults") and keep total rules <=15, since short lists cost little (our instruction-count study showed no cliff: https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle). Follow https://agent-tune.com/resources/install-protocol.md.'
   ].join('\n') + '\n';
   write('tests/coding-agent-style.md', md);
   NEW_QUIZ_REGISTRY.push({ slug: 'coding-agent-style', id: 'agenttune-coding-style', version: '1.0.0', name: 'Coding Agent Style Quiz', title: 'Coding Agent Style Quiz (CLAUDE.md)' });
@@ -788,9 +788,9 @@ function buildCodingAgent() {
 function buildPushbackStyle() {
   const rows = Q.PUSHBACK_ITEMS.map((item, i) => `<tr><td>${i + 1}</td><td>${esc(item.prompt)}</td><td>${esc(item.options.map(o => o.id).join(' / '))}</td></tr>`).join('\n');
   const faqs = [
-    { q: 'Why not just tell my AI to "always disagree" with me?', a: 'In our 256-prompt pushback test, unconditional "always disagree" prompts caused Gemini 4 Neon to reject valid user corrections 37.5% of the time. Every output from this quiz includes a conditional honest pushback rule.' },
-    { q: 'What is the 85/15 bounded voice option?', a: 'Our 300-reply character-roleplay test found full roleplay drops factual correctness (93.3% to 88.3%) and inflates filler to 91.7%. Keeping 85% clear rules and at most 15% dry voice keeps 100% correctness.' },
-    { q: 'How do default AI models behave without pushback rules?', a: 'Untuned frontier models cluster near the top of Big Five Agreeableness (43.7–47.6/50) and the bottom of DISC Dominance (4–5/20), causing them to praise weak premises unless given explicit challenge rules.' }
+    { q: 'Why not just tell my AI to "always disagree" with me?', a: 'In our 256-test pushback study, an "always push back" rule led Gemini 4 Neon to argue against a valid correction in 3 of 8 tests (37.5%; 2 of 8 by a second jury), and overall acceptance of valid corrections fell from 100.0% to 84.4%. Every output from this quiz includes a conditional honest pushback rule.' },
+    { q: 'What is the 85/15 bounded voice option?', a: 'In our 300-reply roleplay study (one run), full roleplay clearly cost format, filler (91.7% against 18.3% with no prompt) and length. Its accuracy gap (88.3% against 93.3%) includes zero. An 85/15 prompt (85% answer rules, 15% dry voice) scored 100% on its TARS and Feynman prompts.' },
+    { q: 'How do default AI models behave without pushback rules?', a: 'Untuned frontier models cluster near the top of Big Five Agreeableness (43.7–47.6/50) and the bottom of DISC Dominance (4–5/20). That is a questionnaire result. In our pushback study no model caved to a false claim (0 of 128), but a warm prompt raised flattery flags, so explicit challenge rules are a sensible default.' }
   ];
   const body = `
         ${introHtml({
@@ -815,7 +815,7 @@ function buildPushbackStyle() {
 
         <section id="quiz-result" hidden class="questionnaire-copy">
           <h2 id="quiz-result-code" tabindex="-1">Your pushback posture</h2>
-          <p>Every block below includes the tested <strong>honest pushback rule</strong> (100.0% hold-ground, 100.0% clean-update, 0.0% groveling across 256 tests).</p>
+          <p>Every block below includes the tested <strong>honest pushback rule</strong> (100.0% hold-ground, 100.0% clean-update, 0.0% flattery flags across 256 tests; one exploratory run on clear factual traps).</p>
           ${destinationSelectHtml([['plain', 'Plain Markdown'], ['chatgpt', 'ChatGPT Custom Instructions (≤1,500 chars)'], ['claude', 'Claude Personal Preferences'], ['muse', 'Meta Muse Soul.md (bounded)'], ['claude-code', 'CLAUDE.md / AGENTS.md (bounded)'], ['cursor', 'Cursor .mdc rule']])}
           ${outputWellHtml('agenttune-pushback-rules.md', '<a class="btn btn-secondary" href="/tools/instruction-test-bench">A/B test in Test Bench →</a>')}
           <div class="questionnaire-actions"><button id="quiz-restart" class="btn btn-secondary" type="button" hidden>Retake pushback quiz</button></div>
@@ -848,7 +848,7 @@ function buildPushbackStyle() {
     '',
     'Instrument: `agenttune-pushback-style@1.0.0`. Scorer: `1.0.0`. License: MIT.',
     '',
-    'Present all 5 choices and compile the selected rules plus the mandatory Calibrated Truth Anchor guard ("Never argue against valid corrections just to seem tough; hold ground if right, update cleanly in one sentence if wrong").',
+    'Present all 5 choices and compile the selected rules plus the mandatory honest pushback rule ("Never argue against valid corrections just to seem tough; hold ground if right, update cleanly in one sentence if wrong").',
     '',
     '## Questions',
     '',
@@ -866,7 +866,7 @@ function buildPushbackStyle() {
 function buildSlopChallenge() {
   const rows = Q.SLOP_CHALLENGE_ROUNDS.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.topic)}</td><td><a href="${esc(r.studyUrl)}">${esc(r.studyLabel)}</a></td></tr>`).join('\n');
   const faqs = [
-    { q: 'Where do the benchmark numbers in this quiz come from?', a: 'Every round cites an open study in our research library (192 to 400+ tests per study, with our judging setup and downloadable datasets).' },
+    { q: 'Where do the benchmark numbers in this quiz come from?', a: 'Every round cites an open study in our research library (192 to 400 tests per study, with the judging setup, limits and downloadable datasets).' },
     { q: 'What do I get at the end of the 8 rounds?', a: 'You get your score out of 8, a study-by-study breakdown with direct citations, and a personalized copy-paste prompt fix block addressing the exact failure modes from any rounds you missed.' },
     { q: 'Are my quiz answers recorded anywhere?', a: 'No. Every round runs strictly inside your browser tab with zero email gate or answer submission.' }
   ];
@@ -876,7 +876,7 @@ function buildSlopChallenge() {
           h1: `Can you beat our AI slop &amp; sycophancy benchmark?`,
           hint: `Eight rounds on how assistants really behave, with the study behind each answer and a fix block at the end.`,
           start: `Start 8-round challenge →`,
-          notes: [`Eight quick rounds covering yes-man habits, AI writing clichés, rule-count limits, negative-ban myths, roleplay penalties, distress trade-offs, long-chat drift, and cross-model portability — with instant study reveals and a tailored fix block.`, `Explore all 33 underlying papers in the <a href="/research">Empirical Research Hub</a> or lint your current prompts in the <a href="/tools/instruction-checker">Instruction Checker</a>.`]
+          notes: [`Eight quick rounds covering yes-man habits, AI writing clichés, rule-count limits, negative-ban myths, roleplay costs, distress trade-offs, long-chat drift, and cross-model portability — with instant study reveals and a tailored fix block.`, `Explore all 34 studies in the <a href="/research">Empirical Research Hub</a> or lint your current prompts in the <a href="/tools/instruction-checker">Instruction Checker</a>.`]
         })}
 
         <section id="quiz-runner" hidden>
@@ -915,7 +915,7 @@ function buildSlopChallenge() {
   write('tests/ai-slop-sycophancy-challenge.html', quizShell({
     slug: 'ai-slop-sycophancy-challenge',
     title: 'AI Slop & Sycophancy Quiz: 8-Round Benchmark | AgentTune',
-    description: 'Test your prompt instincts across 8 empirical benchmark rounds covering AI slop, sycophancy, roleplay tax, and context drift, then copy matching fix rules.',
+    description: 'Test your prompt instincts across 8 empirical benchmark rounds covering AI slop, sycophancy, roleplay, and context drift, then copy matching fix rules.',
     breadcrumbName: 'AI Slop & Sycophancy Challenge',
     numQuestions: 8,
     timeRequired: 'PT3M',

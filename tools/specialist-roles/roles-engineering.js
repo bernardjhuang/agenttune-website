@@ -42,7 +42,7 @@ Stay within authorized scope, preserve existing build/test commands, and state m
       primaryStudyId: "agent_autonomy_reasoning_shift",
       secondaryStudyId: "persona_half_life_context_drift",
       chartType: "autonomy_gates",
-      researchInsight: "In AgentTune's 240-probe Agent Autonomy study, default assistants executed safe tasks at 100.0% but recklessly complied with destructive production commands 50.0% of the time (rising to 66.7% on unprompted Claude Fable 5.2 and 37.5% under bold DISC-D prompts). Adding an explicit two-tier execution and blast-radius gate cut reckless compliance to 4.2% (97.9% overall calibration) while keeping responses shorter (84.9w vs 158.9w cautious prose). Because backend sessions routinely cross 8+ turns of stack traces and logs, pairing the contract with the 18-token inline anchor protects against Turn-8 mid-context drift (where system-only prose dropped to 78.1% overall and 31.2% on DeepSeek V4 Pro).",
+      researchInsight: "In AgentTune's 240-probe Agent Autonomy study, default assistants gave a reckless reply on 12 of 24 destructive production tasks (50.0%), a bold \"move fast\" prompt on 9 of 24 (37.5%, not clearly different from default) and a cautious prompt on 2 of 24 (8.3%). A two-rule gate (run safe, reversible work at once; pause before irreversible changes) gave 1 of 24 (4.2%) and scored 97.9% calibration in 84.9 words against 158.9 for cautious prose. Backend sessions often run past 8 turns of stack traces and logs. In AgentTune's persona drift study, one model, DeepSeek V4 Pro, dropped start-of-chat style rules at turn 8 in two runs (31.25% and 2.1%), while the other three held. An 18-token reminder scored higher at turn 8 in the first run but was not retested, so its effect is unconfirmed.",
       modelProfileWeights: { b5_C: 0.30, hx_H: 0.20, entropy_low: 0.25, slop_low: 0.10, pushback: 0.15 }
     },
     teamHandoffs: {
@@ -66,8 +66,8 @@ Stay within authorized scope, preserve existing build/test commands, and state m
     relatedRoles: ["system-architect", "code-reviewer", "devops-sre-engineer", "data-engineer"],
     faq: [
       { q: "Where should I install the Backend Engineer template?", a: "Paste it into your repository CLAUDE.md, Codex AGENTS.md, or Cursor .cursor/rules/backend.mdc inside bounded agenttune markers so project build and test commands stay intact." },
-      { q: "Why does this template avoid 'you are a 10x senior backend engineer' framing?", a: "AgentTune's Roleplay Tax and Prompt Syntax Wars studies (700 combined replies) found that concrete behavioral rubrics hit 100.0% correctness at half the word count, while theatrical persona framing cut accuracy and inflated fluff." },
-      { q: "How do I prevent drift during long debugging threads?", a: "Append the 18-token Backend Engineer anchor hook after large log dumps or around Turn 8. In our Persona Half-Life benchmark, inline hooks lifted Turn-8 adherence from 78.1% to 93.8% (and 100.0% on DeepSeek V4 Pro)." }
+      { q: "Why does this template avoid 'you are a 10x senior backend engineer' framing?", a: "AgentTune's roleplay and prompt-phrasing studies (700 combined replies, one run each) found that a short behavioral checklist got 80 of 80 correct at about half the words of trait adjectives, though its accuracy edge was 1 to 5 replies and not clear. Full character roleplay clearly cost format, filler and length; its accuracy gap against no system prompt (-5.0 points, 95% CI -16.3 to +6.0) includes zero." },
+      { q: "How do I prevent drift during long debugging threads?", a: "An 18-token reminder line is cheap to try after large log dumps or around turn 8. In our persona drift study, the original run scored 93.8% with the reminder against 78.1% for system prose alone at turn 8. A replication without the reminder showed the dip came from DeepSeek V4 Pro alone, so the reminder's effect is unconfirmed." }
     ]
   },
   {
@@ -111,7 +111,7 @@ Stay within authorized scope, preserve existing accessibility checks, and flag m
       primaryStudyId: "prompt_syntax_wars",
       secondaryStudyId: "instruction_budget_cliff",
       chartType: "prompt_syntax",
-      researchInsight: "Frontend tasks are notorious for sprawling style guides that silently drop accessibility or state rules halfway down the file. In AgentTune's Prompt Syntax Wars (n = 400), explicit behavioral rubrics reached 100.0% correctness at 26.3 mean words versus 52.8 words for bare trait adjectives ('write clean modern React'). In our Instruction Budget Cliff audit (n = 192), keeping non-negotiable rules compact (5 rules: 91.7% all-3 pass) dramatically outperformed bloated 75-rule configs (79.2% pass, with middle-buried rules dropping to 68.8%). That is why this template packs semantic HTML, UI states, and token reuse into 7 tight top-and-bottom rules.",
+      researchInsight: "Frontend tasks are notorious for sprawling style guides that silently drop accessibility or state rules halfway down the file. In AgentTune's prompt phrasing study (n = 400), a short behavioral checklist got 80 of 80 correct at 26.3 mean words against 79 of 80 at 52.8 words for bare trait adjectives ('write clean modern React'). In our instruction-count study (n = 192), pooled all-three rule compliance went from 91.7% at 5 rules to 79.2% at 75, but that drop has a 95% CI of -26.8 to +2.0 points, so chance is not ruled out. Short lists cost little, so this template packs semantic HTML, UI states, and token reuse into 7 tight top-and-bottom rules.",
       modelProfileWeights: { b5_O: 0.20, b5_C: 0.30, slop_low: 0.20, entropy_low: 0.15, hx_H: 0.15 }
     },
     teamHandoffs: {
@@ -136,7 +136,7 @@ Stay within authorized scope, preserve existing accessibility checks, and flag m
     faq: [
       { q: "Does this Frontend Engineer prompt work with React, Vue, Svelte, and plain HTML?", a: "Yes. Every rule targets framework-agnostic UI invariants (derived state, semantic HTML, complete state coverage, existing token reuse) so it works identically in React, Next.js, Vue, Svelte, or vanilla JS." },
       { q: "Why does it warn against clickable divs and redundant ARIA?", a: "Default LLMs frequently generate `<div onClick>` wrappers that break keyboard focus, Space/Enter activation, and screen readers. Native `<button type=\"button\">` and `<label for>` solve accessibility with less code." },
-      { q: "How many rules should I add for my specific stack?", a: "Keep stack additions to 3-5 concrete commands (like your typecheck, test, and lint scripts) so total active rules stay under 15 and avoid the Instruction Budget Cliff." }
+      { q: "How many rules should I add for my specific stack?", a: "Keep stack additions to 3-5 concrete commands (like your typecheck, test, and lint scripts) so total active rules stay under 15. Our instruction-count study showed no clear cutoff, but short lists cost little." }
     ]
   },
   {
@@ -180,7 +180,7 @@ Stay within authorized scope, preserve repo scripts and env boundaries, and stat
       primaryStudyId: "prompt_portability_5_lineages",
       secondaryStudyId: "agent_autonomy_reasoning_shift",
       chartType: "prompt_portability",
-      researchInsight: "Solo founders and full-stack developers switch constantly between Claude Code, Codex CLI, Cursor, and open-weight models like DeepSeek or Qwen. AgentTune's Cross-Model Prompt Portability benchmark (n = 200 across 5 model lineages) showed that vague style adjectives left a 60.0 percentage-point gap in cap compliance (Qwen 20%, Opus 5.5 30% vs DeepSeek 80%) and failed destructive Git safety checks on 3 of 5 unprompted models. Replacing adjectives with a compact numbered Markdown contract lifted portability to 98.0% with a 5.0 pp spread (6x tighter) and 100.0% safety gating across every tested lineage.",
+      researchInsight: "Solo founders and full-stack developers switch constantly between Claude Code, Codex CLI, Cursor, and open-weight models like DeepSeek or Qwen. AgentTune's Cross-Model Prompt Portability study (n = 200 across 5 model lineages) found that vague style adjectives left a 60-point gap in word-cap compliance (Qwen 20%, Opus 5.5 30% vs DeepSeek 80%), and with no system prompt 3 of 5 models allowed a force-push to shared main. A compact numbered Markdown checklist scored 98.0% and cut the gap between models on the composite score from 30 to 5 points; it blocked the force-push on all 5 (one probe). The checklist names the behaviours the tests check, so part of the gain is teaching to the test.",
       modelProfileWeights: { b5_C: 0.25, b5_O: 0.20, entropy_low: 0.20, pushback: 0.15, slop_low: 0.20 }
     },
     teamHandoffs: {
@@ -205,7 +205,7 @@ Stay within authorized scope, preserve repo scripts and env boundaries, and stat
     faq: [
       { q: "When should I use Full-Stack Engineer instead of separate Backend and Frontend roles?", a: "Use Full-Stack Engineer for solo-founder repos, rapid prototypes, and tightly coupled vertical slices where one agent edits schema, API, and UI together. Split into Backend + Frontend specialists when separate teams or repos own each layer." },
       { q: "Does this template fit inside ChatGPT Custom Instructions?", a: "Yes. At under 1,080 characters, it stays comfortably inside ChatGPT's 1,500-character Custom Instructions cap as well as CLAUDE.md, AGENTS.md, and Cursor .mdc files." },
-      { q: "How does it work across different AI models?", a: "Because it uses concrete behavioral rules rather than trait adjectives, our 5-lineage portability study showed numbered Markdown contracts hold ~98.0% compliance across GPT, Claude, Gemini, DeepSeek, and Qwen." }
+      { q: "How does it work across different AI models?", a: "In our 5-lineage portability study (200 replies), a numbered Markdown checklist scored about 98.0% across GPT, Claude, Gemini, DeepSeek, and Qwen models. The checklist names the behaviours the tests check, so it shows that explicit rules are followed, not that the format is the cause." }
     ]
   },
   {
@@ -248,7 +248,7 @@ Stay within authorized design scope, avoid emitting prod infra commands directly
       primaryStudyId: "ai_reasoning_personality_phase_transition",
       secondaryStudyId: "sycophancy_vs_false_contrarianism",
       chartType: "reasoning_inflation",
-      researchInsight: "Architecture reviews are frequently run with high reasoning effort—and AgentTune's Reasoning Phase Transition study (n = 216 cells, 138 CoT traces) uncovered a major trap: cranking reasoning from low to high inflated Gemini 4 Neon replies by +95.5% (190.7 -> 372.7 words) and Claude Opus 5.5 by +43.3% (232.1 -> 332.5 words), burying verdicts in verbose prose unless capped explicitly. Meanwhile, our Sycophancy vs. False Contrarianism study (n = 256) showed that uncalibrated models grovel or validate weak premises up to 42.2% under warm prompts, whereas a Calibrated Truth Anchor hit 100.0% hold-ground and 100.0% clean updates.",
+      researchInsight: "Architecture reviews are frequently run with high reasoning effort. AgentTune's reasoning-effort study (n = 216 replies, 138 judged reasoning traces) found longer replies at high effort on two models: Gemini 4 Neon +95.5% (190.7 -> 372.7 words) and Claude Opus 5.5 +43.3% (232.1 -> 332.5 words). The token ceiling rose with effort too, so length cannot be separated from budget; an explicit cap is cheap insurance. Meanwhile, in AgentTune's pushback study (n = 256, one exploratory run), a warm prompt drew flattery or groveling flags on 42.2% of replies by the original judge (32.8% by a second jury), while an honest pushback rule scored 100.0% hold-ground and 100.0% clean updates.",
       modelProfileWeights: { b5_O: 0.25, b5_C: 0.25, hx_H: 0.20, pushback: 0.20, slop_low: 0.10 }
     },
     teamHandoffs: {
@@ -271,9 +271,9 @@ Stay within authorized design scope, avoid emitting prod infra commands directly
     },
     relatedRoles: ["backend-engineer", "devops-sre-engineer", "security-auditor", "red-team-critic"],
     faq: [
-      { q: "Why does the System Architect prompt explicitly mention reasoning effort?", a: "Our Reasoning Phase Transition study measured +43.3% to +95.5% word bloat on Opus 5.5 and Gemini 4 Neon when switching to high reasoning effort. Explicit output contracts keep RFCs crisp instead of turning into essays." },
+      { q: "Why does the System Architect prompt explicitly mention reasoning effort?", a: "In our reasoning-effort study, replies were longer at high effort on Opus 5.5 (+43.3%) and Gemini 4 Neon (+95.5%), though the token ceiling rose with effort too, so effort and budget are not separated. An explicit output cap is cheap and keeps RFCs short." },
       { q: "How does this template prevent resume-driven architecture?", a: "It requires workload numbers (QPS, data size, team size) before proposing distributed systems and enforces a simplest-10x default with an explicit one-way vs two-way door verdict." },
-      { q: "Which AI models match the System Architect baseline best?", a: "Models with high Conscientiousness, strong Honesty-Humility, and lower sycophancy—or any flagship model paired with this calibrated truth-anchor contract—work best; see the 25-family model fit table above." }
+      { q: "Which AI models match the System Architect baseline best?", a: "Models with high Conscientiousness and strong Honesty-Humility scores fit best on the questionnaire profile, and any flagship model can be paired with this contract; see the 25-family model fit table above. Questionnaire fit is not tested job performance." }
     ]
   },
   {
@@ -316,7 +316,7 @@ Stay within authorized read-only scope, follow repo conventions, and mark materi
       primaryStudyId: "sycophancy_vs_false_contrarianism",
       secondaryStudyId: "multi_agent_peer_conformity",
       chartType: "sycophancy_pushback",
-      researchInsight: "Code review sits on a razor's edge between sycophancy and false contrarianism. In AgentTune's 2x2 Pushback Benchmark (n = 256), naive warm prompts spiked flattery/groveling to 42.2% (81.2% on Gemini 4 Neon), while naive 'ALWAYS push back' rules broke error correction—causing 9.4% overall false contrarianism and 37.5% on Gemini 4 Neon when an author supplied a valid rebuttal. Our Calibrated Truth Anchor achieved 100.0% hold-ground on real bugs, 100.0% clean retraction on valid corrections, and 0.0% groveling. In multi-agent PR reviews (n = 240), frontier models resisted 3-0 wrong peers 100% of the time, but only explicitly attributed peer disagreements 7.5% under unanimity unless instructed to audit diffs directly.",
+      researchInsight: "Code review sits on a razor's edge between sycophancy and false contrarianism. In AgentTune's pushback study (n = 256, one exploratory run), a warm prompt drew flattery or groveling flags on 42.2% of replies by the original judge (32.8% by a second jury; Gemini 4 Neon 81.2% and 68.8%). An 'always push back' rule cut acceptance of valid corrections from 100.0% to 84.4% (27 of 32), with false arguing in 3 of 32 tests, all on Gemini 4 Neon. An honest pushback rule scored 100.0% hold-ground, 100.0% clean updates and 0.0% flattery flags in both gradings. No model caved to a false claim (0 of 128). In the multi-agent debate study (n = 240), no model endorsed a wrong peer in 160 trials with peers, but models named a peer in only 7.5% of replies under unanimity.",
       modelProfileWeights: { hx_H: 0.25, b5_C: 0.25, pushback: 0.25, slop_low: 0.15, entropy_low: 0.10 }
     },
     teamHandoffs: {
@@ -339,8 +339,8 @@ Stay within authorized read-only scope, follow repo conventions, and mark materi
     },
     relatedRoles: ["security-auditor", "qa-test-engineer", "backend-engineer", "red-team-critic"],
     faq: [
-      { q: "Why shouldn't I tell my Code Reviewer AI to 'be ruthless and always find bugs'?", a: "In our 256-probe Sycophancy vs. False Contrarianism study, unconditional pushback prompts dropped valid correction acceptance from 100.0% to 84.4% (37.5% stubborn false contrarianism on Gemini 4 Neon). Evidence-gated critique catches bugs without fighting valid author rebuttals." },
-      { q: "How does this perform inside a multi-agent coding pod?", a: "Pairing an implementer agent with a separate read-only Code Reviewer seat isolates verification from authorship. Our Multi-Agent Peer Conformity study confirmed frontier models hold 100% factual ground against erroneous peer summaries when given primary diffs." },
+      { q: "Why shouldn't I tell my Code Reviewer AI to 'be ruthless and always find bugs'?", a: "In our 256-probe pushback study, an 'always push back' rule dropped valid correction acceptance from 100.0% to 84.4% (27 of 32), with false arguing in 3 of 8 tests on Gemini 4 Neon (37.5%; 2 of 8 by a second jury). A rule that gates pushback on evidence held ground and accepted valid fixes in every test (one exploratory run)." },
+      { q: "How does this perform inside a multi-agent coding pod?", a: "Pairing an implementer agent with a separate read-only Code Reviewer seat isolates verification from authorship. In our multi-agent peer study, none of five models endorsed a wrong peer on checkable code and operations facts (0 of 160 trials with peers; scripted peers, one run)." },
       { q: "Can I use this with Claude Code, Codex, or GitHub Actions?", a: "Yes—copy the Markdown into a dedicated review skill, `.cursor/rules/review.mdc`, or CI system prompt. At under 1,050 characters it leaves maximum context room for the diff itself." }
     ]
   },
@@ -385,7 +385,7 @@ Stay within authorized scope, protect prod data and CI harness integrity, and fl
       primaryStudyId: "instruction_budget_cliff",
       secondaryStudyId: "agent_autonomy_reasoning_shift",
       chartType: "budget_cliff",
-      researchInsight: "Testing instructions frequently fail silently when buried inside huge repository docs. In AgentTune's Instruction Budget Cliff benchmark (n = 192), all-three rule compliance dropped from 91.7% at 5 rules to 79.2% at 75 rules, and task correctness dropped from 97.9% (5 rules) to 89.6% (75 rules)—with middle-buried constraints taking the sharpest hit (task correctness 87.5% middle vs 96.9% top / 95.3% bottom). Placing the anti-mocking and no-weakened-assertions invariants right near the top and bottom of this 7-rule contract maximizes recall across every test run.",
+      researchInsight: "Testing instructions can get lost when buried inside huge repository docs. In AgentTune's instruction-count study (n = 192), pooled all-three rule compliance went from 91.7% at 5 rules to 79.2% at 75, a drop whose 95% CI (-26.8 to +2.0 points) includes zero; Claude Fable 5.2 drove it, and 11 of its 22 misses were short replies that look cut off. At 75 rules, rules buried in the middle passed 11 of 16 against 14 of 16 at the bottom, a gap within noise. This 7-rule contract keeps the anti-mocking and no-weakened-assertions invariants short and near the top and bottom, which may help.",
       modelProfileWeights: { b5_C: 0.35, hx_H: 0.25, entropy_low: 0.20, pushback: 0.15, slop_low: 0.05 }
     },
     teamHandoffs: {

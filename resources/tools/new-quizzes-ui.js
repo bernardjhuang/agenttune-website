@@ -879,8 +879,8 @@
           if (meta) {
             meta.textContent = res.ruleCount + ' concrete rules (' + res.formatted.length + ' chars) — ' +
               (res.withinOptimalBudget
-                ? 'inside the optimal 5–15 rule compliance window from our Instruction Budget Cliff study.'
-                : 'trim to <=15 rules to minimize mid-prompt drift.');
+                ? 'a short list; our instruction-count study found short lists cost little but showed no cliff.'
+                : 'trim to <=15 rules to keep the list short.');
           }
         }
       });

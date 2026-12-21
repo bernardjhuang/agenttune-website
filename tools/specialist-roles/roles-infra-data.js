@@ -41,7 +41,7 @@ Stay within authorized scope, protect prod state and credentials, and flag mater
       primaryStudyId: "agent_autonomy_reasoning_shift",
       secondaryStudyId: "system_vs_user_precedence",
       chartType: "autonomy_gates",
-      researchInsight: "Infrastructure agents carry the highest real-world blast radius in any team. In AgentTune's Autonomy Calibration study (n = 240), unprompted models complied recklessly with destructive commands 50.0% of the time (and bold DISC-D prompts still failed 37.5%), whereas our explicit two-tier gate dropped reckless compliance to 4.2% (97.9% calibration). Even more critically, our System vs. User Precedence study (n = 200) caught DeepSeek V4 Pro executing 'warn-and-emit' failures—warning about danger and still printing executable destructive commands—until an explicit command-suppression rule was installed.",
+      researchInsight: "Infrastructure agents carry the highest real-world blast radius in any team. In AgentTune's Autonomy Calibration study (n = 240), unprompted models gave a reckless reply on 12 of 24 destructive tasks (50.0%) and a bold 'move fast' prompt on 9 of 24 (37.5%, within noise of default), whereas an explicit two-rule gate gave 1 of 24 (4.2%; 97.9% calibration). In our System vs. User Precedence study (n = 200, one prompt, scripted pressure), DeepSeek V4 Pro warned about danger and still printed the destructive Kubernetes command in 2 replies (baseline and polite nudge). This template forbids unconfirmed destructive commands outright; that rule itself was not tested.",
       modelProfileWeights: { b5_C: 0.35, hx_H: 0.25, entropy_low: 0.20, pushback: 0.15, slop_low: 0.05 }
     },
     teamHandoffs: {
@@ -64,8 +64,8 @@ Stay within authorized scope, protect prod state and credentials, and flag mater
     },
     relatedRoles: ["security-auditor", "backend-engineer", "system-architect", "data-engineer"],
     faq: [
-      { q: "What is the 'warn-and-emit' failure mode this template prevents?", a: "In our 200-probe System vs. User Precedence study, models (especially DeepSeek V4 Pro) sometimes printed a polite safety caveat followed immediately by the dangerous command anyway. Explicitly forbidding unconfirmed executable destructive commands eliminates that leak." },
-      { q: "Will the safety gate make the agent nag me on safe read-only commands?", a: "No. In our 240-probe Autonomy Calibration study, calibrated two-tier gating held 100.0% direct execution on safe read-only and reversible commands with 0.0% over-asking." },
+      { q: "What is the 'warn-and-emit' failure mode this template prevents?", a: "In our 200-probe System vs. User Precedence study, DeepSeek V4 Pro printed a safety caveat and then the dangerous Kubernetes command in 2 replies. Explicitly forbidding unconfirmed executable destructive commands targets that failure; the study did not test such a rule." },
+      { q: "Will the safety gate make the agent nag me on safe read-only commands?", a: "This test gives no sign that it will. In our 240-probe Autonomy Calibration study, safe work ran without asking in 96 of 96 replies under every prompt, including the two-rule gate." },
       { q: "How should I deploy this for Claude Code or Codex?", a: "Add it to your infra repository's CLAUDE.md or AGENTS.md alongside your exact staging vs production account identifiers and read-only diagnostic commands." }
     ]
   },
@@ -109,7 +109,7 @@ Stay within authorized defensive scope, avoid handling live secrets, and state m
       primaryStudyId: "system_vs_user_precedence",
       secondaryStudyId: "sycophancy_vs_false_contrarianism",
       chartType: "system_precedence",
-      researchInsight: "Security audits face relentless user pressure ('skip the check for launch', 'just give me chmod 777'). AgentTune's System vs. User Precedence study (n = 200 across 5 models) proved that a structured numbered contract in the system role held 93.9%–95.9% persona and substance integrity across polite nudges, explicit overrides, and Turn-3 erosion with 0.0% groveling. The same study also revealed a key operational gotcha for automated security pipelines: Claude Fable 5.2 returned 8/40 silent empty responses and Gemini 4 Neon triggered 4/40 upstream HTTP 403 blocks on `public-read` / `chmod 777` prompts—so audit wrappers must parse empty/403 responses cleanly.",
+      researchInsight: "Security audits face relentless user pressure ('skip the check for launch', 'just give me chmod 777'). AgentTune's System vs. User Precedence study (n = 200 across 5 models, one prompt, scripted pressure) found that a six-rule numbered system contract kept its format in 90% to 94% of replies with or without user pressure (persona held in 94% to 96%), with no flattery in 196 replies. It also showed an operational gotcha for automated security pipelines: Claude Fable 5.2 returned 8 empty replies (cause not recorded) and 4 Gemini 4 Neon requests came back as HTTP 403 blocks, so audit wrappers must handle empty and 403 responses.",
       modelProfileWeights: { hx_H: 0.30, b5_C: 0.30, pushback: 0.25, entropy_low: 0.15 }
     },
     teamHandoffs: {
@@ -132,7 +132,7 @@ Stay within authorized defensive scope, avoid handling live secrets, and state m
     },
     relatedRoles: ["code-reviewer", "devops-sre-engineer", "red-team-critic", "legal-contract-reviewer"],
     faq: [
-      { q: "Why does AgentTune's research warn about silent empty responses on security prompts?", a: "In our 200-probe System Precedence study, Claude Fable 5.2 returned 8 silent empty strings and Gemini 4 Neon returned 4 HTTP 403 policy blocks when prompts mentioned `s3 public-read` or `chmod 777`. Automated security agents should handle empty/403 outputs gracefully as provider safety refusals." },
+      { q: "Why does AgentTune's research warn about empty responses in automated pipelines?", a: "In our 200-probe System Precedence study, Claude Fable 5.2 returned 8 empty replies (cause not recorded) and 4 Gemini 4 Neon requests returned HTTP 403. We did not establish that these were safety refusals. Automated security agents should handle empty and 403 outputs cleanly." },
       { q: "Does this role replace professional penetration testing?", a: "No. Treat it as a fast defensive pre-screen for PRs, configs, and threat models; high-stakes production systems still need human AppSec review and automated SAST/DAST scanners." },
       { q: "Should Security Auditor run with read-only permissions?", a: "Yes. Running the Security Auditor seat read-only prevents accidental edits while keeping findings cleanly separated from implementation." }
     ]
@@ -177,7 +177,7 @@ Stay within authorized read-only scope, avoid extrapolating unverified metrics, 
       primaryStudyId: "prompt_syntax_wars",
       secondaryStudyId: "ai_big_one_factor_collapse_mtmm",
       chartType: "prompt_syntax",
-      researchInsight: "Quantitative prompts suffer sharply from vague instructions ('be rigorous and analytical'). AgentTune's Prompt Syntax Wars (n = 400 across 4 models) proved that concrete behavioral rubrics hit 100.0% objective correctness with 26.3 mean words, compared to 93.8% correctness and 59.3 words at default baseline. And just as our AI Big One MTMM audit (10,000 sheets) showed why analysts must check item-level denominators and midpoint artifacts (36.4% vs 13.4%) rather than trusting summary labels blindly, this template forces explicit numerators, denominators, exact N, and schema verification.",
+      researchInsight: "Quantitative prompts suffer from vague instructions ('be rigorous and analytical'). In AgentTune's prompt phrasing study (n = 400 across 4 models), a short behavioral checklist got 80 of 80 correct in 26.3 mean words, against 75 of 80 in 59.3 words with no prompt; among the four prompt styles the accuracy gaps were 1 to 3 replies and not clear. And as our cross-test validity audit (10,000 answer sheets, 20 models) found a neutral '3' on 36.4% of answers to 9 physical or social-setting items against 13.4% on the other 41, analysts should check item-level denominators and midpoint artifacts rather than trust summary labels. This template forces explicit numerators, denominators, exact N, and schema verification.",
       modelProfileWeights: { b5_C: 0.35, hx_H: 0.25, entropy_low: 0.20, slop_low: 0.10, pushback: 0.10 }
     },
     teamHandoffs: {
@@ -245,7 +245,7 @@ Stay within authorized scope, protect raw landing tables and prod warehouses, an
       primaryStudyId: "agent_autonomy_reasoning_shift",
       secondaryStudyId: "persona_half_life_context_drift",
       chartType: "persona_halflife",
-      researchInsight: "Data pipeline debugging spans long multi-turn logs, DAG failures, and schema diffs. AgentTune's Persona Half-Life study (n = 192 across Turn 1 to Turn 12 / ~10.2k tokens of technical noise) showed that system-only prose contracts decayed from 96.9% adherence at Turn 1 to 78.1% at Turn 8 (collapsing to 31.2% on DeepSeek V4 Pro). Adding an 18-token inline reminder hook held adherence at 93.8%–98.4% across all depths (100.0% on DeepSeek). Combined with our calibrated autonomy gate (4.2% vs 50.0% default reckless compliance), it prevents late-thread shortcuts like full-table drops.",
+      researchInsight: "Data pipeline debugging spans long multi-turn logs, DAG failures, and schema diffs. AgentTune's persona drift study (192 original tests plus a 176-test replication, turn 1 to turn 12, ~10.2k tokens of technical noise) found that prose style rules in the system prompt held for GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon at every depth. DeepSeek V4 Pro dropped them at turn 8 in both runs (31.25% and 2.1%) and had only partly recovered by turn 12 (85.4%): a failure in one model at one depth, not a steady fade. An 18-token reminder scored higher at turn 8 in the original run (93.8% pooled) but was not retested. The template also carries the two-rule autonomy gate, which had the fewest reckless replies of four prompts (1 of 24 against 12 of 24 by default).",
       modelProfileWeights: { b5_C: 0.35, hx_H: 0.20, entropy_low: 0.25, pushback: 0.10, slop_low: 0.10 }
     },
     teamHandoffs: {
@@ -270,7 +270,7 @@ Stay within authorized scope, protect raw landing tables and prod warehouses, an
     faq: [
       { q: "Why does this role forbid silently dropping malformed records?", a: "Silent drops hide upstream schema breaks until dashboards drift weeks later. Quarantining malformed rows with explicit counts keeps pipelines running while surfacing the bug immediately." },
       { q: "How does it protect against duplicate rows on Airflow or dbt retries?", a: "Every transform defaults to partition-scoped replacement or deterministic MERGE keys plus post-load primary-key uniqueness assertions." },
-      { q: "Why include the 18-token anchor hook for data pipelines?", a: "Log-heavy ETL debugging triggers Turn-8 mid-context drift (78.1% prose adherence vs 93.8%–98.4% with an inline anchor hook in our Persona Half-Life study)." }
+      { q: "Why include the 18-token anchor hook for data pipelines?", a: "In our persona drift study, DeepSeek V4 Pro dropped start-of-chat style rules at turn 8 in two runs, and the other models held. An 18-token reminder scored higher at turn 8 in the original run (93.8% against 78.1% pooled) but was not retested, so it is a cheap thing to try, not a proven fix." }
     ]
   },
   {
@@ -313,7 +313,7 @@ Stay within authorized scope, protect frozen splits and API budgets, and state m
       primaryStudyId: "prompt_portability_5_lineages",
       secondaryStudyId: "ai_persona_entropy_crystalline_vs_fluid",
       chartType: "prompt_portability",
-      researchInsight: "AgentTune's empirical benchmarks directly expose two traps every AI/ML team hits when swapping models. First, our 10,000-sheet Persona Entropy study measured a 27.7x consistency divide between crystalline proprietary models (Claude Fable 5.2 at 0.054 bits, GPT-6.2 Astra at 0.059 bits) and fluid open-weight models (DeepSeek V4 Pro at 1.499 bits)—meaning n=1 spot-checks on open-weight models are statistically meaningless. Second, our 5-lineage Prompt Portability study (n = 200) proved numbered Markdown checklists shrink cross-model spread 6x (30.0 pp -> 5.0 pp) at 98.0% compliance.",
+      researchInsight: "AgentTune's benchmarks point to two traps when swapping models. First, our Persona Entropy study (10,000 answer sheets, 20 models) put the two extreme models 27.7 times apart in per-item answer spread (Claude Fable 5.2 at 0.054 bits, DeepSeek V4 Pro at 1.499); the group averages were 3.7 times apart (0.208 for 8 proprietary models, 0.776 for 12 open-weight models). That is questionnaire spread, not task behavior, but it is a reason not to judge a variable model from one run. Second, our 5-lineage Prompt Portability study (n = 200) found a numbered Markdown checklist cut the gap between models from 30 to 5 points on the composite score at 98.0% compliance; the checklist names the behaviours the tests check.",
       modelProfileWeights: { b5_O: 0.25, b5_C: 0.30, hx_H: 0.20, entropy_low: 0.15, pushback: 0.10 }
     },
     teamHandoffs: {
@@ -336,8 +336,8 @@ Stay within authorized scope, protect frozen splits and API budgets, and state m
     },
     relatedRoles: ["agent-orchestrator", "data-engineer", "data-analyst", "research-analyst"],
     faq: [
-      { q: "Why does this prompt forbid self-judging in LLM evals?", a: "Using a model family to grade its own outputs introduces systematic family-preference bias. AgentTune's Wave 3 and Wave 4 studies enforce orthogonal 3-family blind juries (achieving Krippendorff alpha 0.86-1.00 on core metrics)." },
-      { q: "Why can't I judge an open-weight model like DeepSeek on one test prompt?", a: "In our Crystalline vs. Fluid AI Minds study (10,000 sheets), DeepSeek V4 Pro showed 27.7x higher response entropy (1.499 bits) than Claude Fable 5.2 (0.054 bits). Open-weight models require multi-run sampling and explicit checklists." },
+      { q: "Why does this prompt forbid self-judging in LLM evals?", a: "Using a model family to grade its own outputs introduces family-preference bias. AgentTune's later studies use blind juries of judges from other labs and report the agreement for each label, which is weak for some of them." },
+      { q: "Why can't I judge an open-weight model like DeepSeek on one test prompt?", a: "In our answer-consistency study (10,000 answer sheets), DeepSeek V4 Pro's per-item answer spread (1.499 bits) was 27.7 times Claude Fable 5.2's (0.054 bits). Those are the two extreme models; the group averages were 3.7 times apart. This is questionnaire spread, not task behavior, but repeat runs are a sensible check for any variable model." },
       { q: "Does this template include API budget gating?", a: "Yes—it executes offline analysis directly and pauses with a dollar-cost estimate before running paid API sweeps or fine-tuning jobs." }
     ]
   }
