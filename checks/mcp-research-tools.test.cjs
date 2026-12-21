@@ -33,8 +33,8 @@ test('the default get_study answer is a digest under about 3 KB for every study,
   for (const s of studies) {
     const res = (await tool('get_study', { id: s.id })).result;
     const d = res.structuredContent;
-    // About 3 KB: persona drift names two runs and their data files, so the budget is 3.5 KB (the old summary was 19.6 KB).
-    assert.ok(size(d) < 3500, `${s.id} digest is ${size(d)} bytes`);
+    // About 3 KB: persona drift names two runs and their data files, and labels are no longer cut mid-phrase, so the budget is 3.7 KB (the old summary was 19.6 KB).
+    assert.ok(size(d) < 3700, `${s.id} digest is ${size(d)} bytes`);
     for (const k of ['question', 'n_total', 'unit', 'collected', 'judge_tier', 'headlines', 'flags', 'limit_titles', 'cite', 'data_urls']) assert.ok(k in d, `${s.id} has ${k}`);
     assert.ok(d.headlines.length >= 1 && d.headlines.length <= 4, s.id);
     assert.ok(['jury', 'single_judge', 'computed'].includes(d.judge_tier), s.id);
@@ -190,7 +190,7 @@ test('compare_models rows carry n_valid, release, collected and an interval, and
   const prov = (await tool('compare_models', { models: ['deepseek', 'claude-opus'] })).result.structuredContent;
   assert.deepEqual(prov.comparisons.map((c) => c.family_slug).sort(), ['claude-opus', 'deepseek-flash', 'deepseek-pro']);
   const tooMany = (await tool('compare_models', { models: ['anthropic', 'openai', 'google'] })).result;
-  assert.equal(tooMany.isError, true); assert.match(tooMany.content[0].text, /limit is 6/);
+  assert.equal(tooMany.isError, true); assert.match(tooMany.content[0].text, /limit is 8/);
   const profile = (await tool('get_model_profile', { model: 'claude-opus' })).result.structuredContent;
   assert.notEqual(profile.collected, 'not recorded');
 });
