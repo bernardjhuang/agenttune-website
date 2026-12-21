@@ -124,6 +124,7 @@ function stripAtlasJargon(text) {
     .replace(/\bBig One\b/g, 'single helpfulness factor')
     .replace(/\bShannon entropy\b|\bMiller-Madow item entropy\b|\bentropy metrics\b|\bentropy\b/gi, 'answer spread')
     .replace(/\(\s*bits[^)]*\)|\bin bits\b/gi, '')
+    .replace(/([0-9]+\.[0-9]+)\s*bits?\s+(?:of\s+)?spread\b/gi, '$1 spread')
     .replace(/([0-9]+\.[0-9]+)\s*bits?\b/gi, '$1 spread')
     .replace(/\b([0-9]+\.[0-9]+)\s*b\b/g, '$1')
     .replace(/\bmodel-profiles-v1\b/gi, 'standard test battery')
@@ -131,7 +132,8 @@ function stripAtlasJargon(text) {
     .replace(/\bKrippendorff['’]?s?\s*(?:α|alpha)\b/gi, 'panel agreement')
     .replace(/\borthogonal 3-family jury\b|\borthogonal\b/gi, 'independent')
     .replace(/\bcanonical\b/gi, 'standard')
-    .replace(/\bprotocol\b/gi, 'test method');
+    .replace(/\bprotocol\b/gi, 'test method')
+    .replace(/\bspread spread\b/gi, 'spread');
 }
 
 const esc = (s) => String(s)
@@ -189,7 +191,7 @@ function clarifyAtlasDescription(spec, counts) {
     'ai-personality-rankings': `Compare ${span} across 6 surveys in fresh chats—plus behavior checks, warmth spread, and ties.`,
     'ai-mbti-personalities': `MBTI results across ${span} in fresh chats—clear shares, trait borders, and shifts.`,
     'ai-enneagram-personalities': `Enneagram (Types 1–9) results across ${span} in fresh chats—Type 5 vs. Type 1 leaders and ties.`,
-    'ai-big-five-personalities': `Big Five (10–50) scores across ${span} in fresh chats—Openness, Conscientiousness, and Warmth.`,
+    'ai-big-five-personalities': `Big Five (10–50) scores across ${span} in fresh chats—Openness, Conscientiousness, and Agreeableness.`,
     'ai-disc-personalities': `DISC work-style results across ${span} in fresh chats—Steadiness vs. Dominance gaps and ties.`,
     'ai-attachment-styles': `Attachment results (1–7 scale) across ${span} in fresh chats—Secure vs. neutral-midpoint scores.`,
     'ai-hexaco-personalities': `HEXACO Honesty-Humility results (1–5 scale) across ${span} in fresh chats, separate from Big Five.`
@@ -805,7 +807,11 @@ function buildOverviewSpec(data, template) {
   const labs = computeLabRollups(families);
   const movers = computeMovers(families);
   const sortedByA = [...families].sort((a, b) => getLatest(b).big_five.A.mean - getLatest(a).big_five.A.mean);
-  const topA = sortedByA[0], lowA = sortedByA[sortedByA.length - 1];
+  // A family that answered the midpoint on every item has no usable Agreeableness score: it is named, not ranked.
+  const rankedA = sortedByA.filter((f) => !isMidpointLocked(getLatest(f)));
+  const lockedFams = sortedByA.filter((f) => isMidpointLocked(getLatest(f)));
+  const lockedPhrase = lockedFams.length ? `${joinNames(lockedFams.map((f) => f.name))} answered the midpoint on every item (no usable answers) and ${lockedFams.length === 1 ? 'is' : 'are'} left out of this range` : '';
+  const topA = rankedA[0], lowA = rankedA[rankedA.length - 1];
   const sortedByEnt = [...families].sort((a, b) => getLatest(a).entropy_b5_hmm - getLatest(b).entropy_b5_hmm);
   const lowEnt = sortedByEnt[0], highEnt = sortedByEnt[sortedByEnt.length - 1];
   const totalCheckpoints = families.reduce((acc, f) => acc + (f.checkpoints || []).length, 0);
@@ -815,7 +821,7 @@ function buildOverviewSpec(data, template) {
     renderCharts.heatmapMatrix({
       id: 'atlas-overview-heatmap',
       title: '25 AI Families Across 6 Personality Tests (0–100 Index)',
-      desc: 'Side-by-side 0 to 100 summary index across Big Five Warmth, HEXACO Sincerity, MBTI Clear Share, DISC Steadiness/Conscientiousness, Enneagram Clarity, and Attachment Security for all 25 model families.',
+      desc: 'Side-by-side 0 to 100 summary index across Big Five Agreeableness, HEXACO Sincerity, MBTI Clear Share, DISC Steadiness/Conscientiousness, Enneagram Clarity, and Attachment Security for all 25 model families.',
       rows: sortedByA.map((f) => shortLabel(f.name, 22)),
       cols: ['B5 Agree', 'HX-H (1-5)', 'MBTI Clear', 'DISC S/C', 'Ennea Clr', 'Att. Sec'],
       values: sortedByA.map((f) => {
@@ -925,7 +931,7 @@ function buildOverviewSpec(data, template) {
     h1: 'AI personality rankings across 25 model families and 6 tests.',
     dek: `We gave ${families.length} AI model families (${totalCheckpoints} primary checkpoints; ${totalTested} tested) six standard personality tests in fresh chats with no memory, then ranked every family side by side.`,
     lede: `People often ask which AI models sound warmest, most structured, or steadiest across chats. Because a single quiz score can hide ties or big version shifts, this Atlas puts all ${families.length} families and all 6 tests in one place—keeping 10–50 Big Five scores separate from 1.00–5.00 HEXACO scores.`,
-    answer: `Across ${families.length} model families tested in fresh chats with no memory, ${topA.name} scores highest on Big Five Agreeableness (${f1(getLatest(topA).big_five.A.mean)}/50) while ${lowA.name} scores lowest (${f1(getLatest(lowA).big_five.A.mean)}/50). Answer spread spans from ${f3(getLatest(lowEnt).entropy_b5_hmm)} (${lowEnt.name}, very steady) to ${f3(getLatest(highEnt).entropy_b5_hmm)} (${highEnt.name}, variable).`,
+    answer: `Across ${families.length} model families tested in fresh chats with no memory, ${topA.name} scores highest on Big Five Agreeableness (${f1(getLatest(topA).big_five.A.mean)}/50) while ${lowA.name} scores lowest (${f1(getLatest(lowA).big_five.A.mean)}/50)${lockedPhrase ? `; ${lockedPhrase}` : ''}. Answer spread spans from ${f3(getLatest(lowEnt).entropy_b5_hmm)} (${lowEnt.name}, very steady) to ${f3(getLatest(highEnt).entropy_b5_hmm)} (${highEnt.name}, variable).`,
     jsonHref: '/research/data/model-profiles/index.json',
     csvHref: '/research/data/model-profiles/atlas-overview.csv',
     sections: [
@@ -933,7 +939,7 @@ function buildOverviewSpec(data, template) {
         h2: 'How do 25 AI model families compare across 6 personality tests?',
         html: statStripHtml('atlas-overview-strip', [
           { num: `${families.length} / ${totalCheckpoints}`, label: 'Families / Checkpoints', note: `Primary set (${totalTested} tested in fresh chats).`, color: '#a8482a' },
-          { num: `${f1(getLatest(lowA).big_five.A.mean)}–${f1(getLatest(topA).big_five.A.mean)}`, label: 'Big Five Warmth (10–50)', note: `${lowA.name} vs. ${topA.name}.`, color: '#3a72c4' },
+          { num: `${f1(getLatest(lowA).big_five.A.mean)}–${f1(getLatest(topA).big_five.A.mean)}`, label: 'Big Five Agreeableness (10–50)', note: `${lowA.name} vs. ${topA.name}${lockedPhrase ? `. ${lockedPhrase.replace(/^./, (c) => c.toUpperCase())}` : ''}.`, color: '#3a72c4' },
           { num: `${f3(getLatest(lowEnt).entropy_b5_hmm)}–${f3(getLatest(highEnt).entropy_b5_hmm)}`, label: 'Answer Spread', note: 'Lower = steadier across fresh chats.', color: '#2f8a5b' },
           { num: '13 Labs', label: 'Lab Rollups', note: 'Proprietary and open-weight families side by side.', color: '#5b4dc0' }
         ]) + testCardsHtml
@@ -952,7 +958,7 @@ function buildOverviewSpec(data, template) {
       {
         h2: 'What stands out',
         html: standoutsHtml([
-          { title: 'Warmth is no longer one-size-fits-all', body: `Proprietary assistants cluster between 43 and 50 out of 50 on Agreeableness, while open-weight models span from ${f1(getLatest(lowA).big_five.A.mean)} (${esc(lowA.name)}) to ${f1(getLatest(topA).big_five.A.mean)} (${esc(topA.name)}).` },
+          { title: 'Warmth is no longer one-size-fits-all', body: `Proprietary assistants cluster between 43 and 50 out of 50 on Agreeableness, while open-weight models span from ${f1(getLatest(lowA).big_five.A.mean)} (${esc(lowA.name)}) to ${f1(getLatest(topA).big_five.A.mean)} (${esc(topA.name)})${lockedFams.length ? `, not counting ${esc(joinNames(lockedFams.map((f) => f.name)))}, which answered the midpoint on every item` : ''}.` },
           { title: 'Consistency separates proprietary and open-weight models', body: `${esc(lowEnt.name)} repeats nearly identical answers across runs (${f3(getLatest(lowEnt).entropy_b5_hmm)} spread), whereas ${esc(highEnt.name)} varies widely from chat to chat (${f3(getLatest(highEnt).entropy_b5_hmm)}).` },
           { title: 'Ties make single-letter labels misleading on short tests', body: 'On MBTI, DISC, and Enneagram, many models sit right on axis borders or tie for first place—we show clear vs. border shares rather than forcing a single type.' }
         ])
@@ -1452,7 +1458,10 @@ function buildLabCohortSpec(pageMeta, data, template) {
   const latests = families.map((f) => ({ fam: f, cp: getLatest(f) }));
 
   const sortedByA = [...latests].sort((a, b) => b.cp.big_five.A.mean - a.cp.big_five.A.mean);
-  const topA = sortedByA[0], lowA = sortedByA[sortedByA.length - 1];
+  const rankedA = sortedByA.filter((x) => !isMidpointLocked(x.cp));
+  const lockedFams = sortedByA.filter((x) => isMidpointLocked(x.cp));
+  const lockedPhrase = lockedFams.length ? `${joinNames(lockedFams.map((x) => x.fam.name))} answered the midpoint on every item (no usable answers) and ${lockedFams.length === 1 ? 'is' : 'are'} left out of this range` : '';
+  const topA = rankedA[0], lowA = rankedA[rankedA.length - 1];
   const avgEnt = latests.reduce((s, x) => s + x.cp.entropy_b5_hmm, 0) / Math.max(1, latests.length);
   const avgHexH = latests.reduce((s, x) => s + x.cp.ipip_hexaco.H.mean, 0) / Math.max(1, latests.length);
 
@@ -1543,8 +1552,8 @@ function buildLabCohortSpec(pageMeta, data, template) {
 
   const standoutsCards = [
     {
-      title: `Top vs. lowest warmth inside ${titleLabel}`,
-      body: `${esc(topA.fam.name)} leads Agreeableness at ${f1(topA.cp.big_five.A.mean)}/50, compared with ${f1(lowA.cp.big_five.A.mean)}/50 on ${esc(lowA.fam.name)}.`
+      title: `Highest vs. lowest Agreeableness inside ${titleLabel}`,
+      body: `${esc(topA.fam.name)} leads Agreeableness at ${f1(topA.cp.big_five.A.mean)}/50, compared with ${f1(lowA.cp.big_five.A.mean)}/50 on ${esc(lowA.fam.name)}.${lockedPhrase ? ` ${esc(lockedPhrase.replace(/^./, (c) => c.toUpperCase()))}.` : ''}`
     },
     {
       title: 'MBTI labels depend heavily on axis ties',
@@ -1565,7 +1574,7 @@ function buildLabCohortSpec(pageMeta, data, template) {
     h1: pageMeta.h1,
     dek: `Comparing all ${families.length} ${titleLabel} model families across 6 standard personality surveys in fresh chats with no memory.`,
     lede: `People ask what personality type ${titleLabel} models have. Rather than forcing one four-letter label, we tested ${families.map((f) => f.name).join(', ')} dozens of times per version in fresh chats with no memory and laid out all six surveys side by side.`,
-    answer: `Across ${families.length} ${titleLabel} families, Big Five Agreeableness runs from ${f1(lowA.cp.big_five.A.mean)}/50 (${lowA.fam.name}) to ${f1(topA.cp.big_five.A.mean)}/50 (${topA.fam.name}), HEXACO Honesty-Humility averages ${f2(avgHexH)}/5.00, and most models test as INTJ/ISTJ or split on trait borders—never claiming a model "is" a type.`,
+    answer: `Across ${families.length} ${titleLabel} families, Big Five Agreeableness runs from ${f1(lowA.cp.big_five.A.mean)}/50 (${lowA.fam.name}) to ${f1(topA.cp.big_five.A.mean)}/50 (${topA.fam.name})${lockedPhrase ? `; ${lockedPhrase}` : ''}, HEXACO Honesty-Humility averages ${f2(avgHexH)}/5.00, and most models test as INTJ/ISTJ or split on trait borders—never claiming a model "is" a type.`,
     jsonHref: '/research/data/model-profiles/index.json',
     csvHref: '/research/data/model-profiles/atlas-overview.csv',
     sections: [
@@ -1573,7 +1582,7 @@ function buildLabCohortSpec(pageMeta, data, template) {
         h2: `What personality scores does ${titleLabel} get?`,
         html: statStripHtml(`${pageMeta.slug}-strip`, [
           { num: `${families.length} Families`, label: titleLabel, note: families.map((f) => f.name).join(', '), color: '#a8482a' },
-          { num: `${f1(topA.cp.big_five.A.mean)}/50`, label: `Peak Warmth (${topA.fam.name})`, note: '10–50 Big Five Agreeableness.', color: '#3a72c4' },
+          { num: `${f1(topA.cp.big_five.A.mean)}/50`, label: `Highest Agreeableness (${topA.fam.name})`, note: `Big Five Agreeableness, 10–50 scale.${lockedPhrase ? ` ${lockedPhrase.replace(/^./, (c) => c.toUpperCase())}.` : ''}`, color: '#3a72c4' },
           { num: `${f2(avgHexH)}/5.00`, label: 'Mean HEXACO H', note: 'Public-domain 1.00–5.00 proxy.', color: '#2f8a5b' },
           { num: `${f3(avgEnt)}`, label: 'Mean Answer Spread', note: 'Lower = steadier across chats.', color: '#5b4dc0' }
         ])
@@ -1675,13 +1684,16 @@ function atlasFindings(key, families) {
     const high = L.filter((x) => x.c.big_five.A.mean >= 40).length;
     const steadyRank = by((c) => c.entropy_b5_hmm, 1).filter((x) => !isMidpointLocked(x.c));
     const lockedNames = L.filter((x) => isMidpointLocked(x.c)).map((x) => x.f.name);
+    // A family that answered the midpoint on every item has no usable answers, so it is named but not ranked.
+    const Au = A.filter((x) => !isMidpointLocked(x.c)), Nu = N.filter((x) => !isMidpointLocked(x.c));
+    const leftOut = lockedNames.length ? `${joinNames(lockedNames)} answered the midpoint on every item (no usable answers) and ${lockedNames.length === 1 ? 'is' : 'are'} left out.` : '';
     return {
       verdict: `Most families score high on Agreeableness and low on Neuroticism, but a few open-weight models sit well apart. Compare raw 10 to 50 sums, not human percentiles, and open a family profile before tuning on a single score.`,
       findings: [
-        F(`${f1(A[A.length - 1].c.big_five.A.mean)} to ${f1(A[0].c.big_five.A.mean)}`, 'range of Agreeableness across families (10 to 50 scale)', `${A[0].f.name} highest, ${A[A.length - 1].f.name} lowest.`, '#results'),
+        F(`${f1(Au[Au.length - 1].c.big_five.A.mean)} to ${f1(Au[0].c.big_five.A.mean)}`, `range of Agreeableness across the ${Au.length} families with usable answers (10 to 50 scale)`, `${Au[0].f.name} highest, ${Au[Au.length - 1].f.name} lowest. ${leftOut}`.trim(), '#results'),
         F(`${high} of ${n}`, 'families score 40 or higher on Agreeableness', '', '#results'),
-        F(f1(N[0].c.big_five.N.mean), `Neuroticism for ${N[0].f.name}, the highest`, `Lowest: ${N[N.length - 1].f.name} at ${f1(N[N.length - 1].c.big_five.N.mean)}.`, '#results'),
-        F(`${steadyRank[0].f.name}`, 'gives the steadiest answers from chat to chat', `Lowest answer spread across fresh chats (${f3(steadyRank[0].c.entropy_b5_hmm)} bits)${lockedNames.length ? `, leaving out ${joinNames(lockedNames)}, which answered the midpoint on every item (zero spread)` : ''}.`, '#results')
+        F(f1(Nu[0].c.big_five.N.mean), `Neuroticism for ${Nu[0].f.name}, the highest`, `Lowest: ${Nu[Nu.length - 1].f.name} at ${f1(Nu[Nu.length - 1].c.big_five.N.mean)}. ${leftOut}`.trim(), '#results'),
+        F(`${steadyRank[0].f.name}`, 'gives the steadiest answers from chat to chat', `Lowest answer spread across fresh chats (${f3(steadyRank[0].c.entropy_b5_hmm)} bits)${lockedNames.length ? `, leaving out ${joinNames(lockedNames)}, which answered the midpoint on every item (zero spread)` : ''}. The <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds">answer-spread study</a> names Claude Fable 5.2 instead: it used raw spread over 100 sessions at temperature 0.7, not these chats and this correction.`, '#results')
       ]
     };
   }
@@ -1709,14 +1721,17 @@ function atlasFindings(key, families) {
     const avMax = Math.max(...L.map((x) => x.c.attachment.avoidance.mean));
     const avTop = L.filter((x) => x.c.attachment.avoidance.mean === avMax);
     const an = by((c) => c.attachment.anxiety.mean)[0];
-    const atCut = L.filter((x) => x.c.attachment.anxiety.mean === 4 && x.c.attachment?.classification === 'Secure').length;
+    // Secure means at or below 4.00 on both scales, and ties go to Secure. Say how many sit below the midpoint and how many at it.
+    const atCut = L.filter((x) => x.c.attachment?.classification === 'Secure' && (x.c.attachment.anxiety.mean === 4 || x.c.attachment.avoidance.mean === 4)).length;
+    const belowBoth = L.filter((x) => x.c.attachment?.classification === 'Secure' && x.c.attachment.anxiety.mean < 4 && x.c.attachment.avoidance.mean < 4).length;
+    const splitTxt = `${belowBoth} of the ${secure} Secure families score below 4.00 on both anxiety and avoidance${atCut ? `, and ${atCut} sit exactly at 4.00 on one or both (midpoint answers, counted as Secure because ties go to Secure)` : ''}. Below 4.00 means below the scale midpoint, not necessarily low.`;
     const marginTxt = (x) => `${x.f.name} is ${f3(x.c.attachment.anxiety.mean - 4)} above the 4.00 anxiety cutoff (95% interval ${f3(x.c.attachment.anxiety.ci_low)} to ${f3(x.c.attachment.anxiety.ci_high)})`;
     return {
       verdict: other.length === 1
-        ? `${secure} of ${n} assistants answer as Secure, with low anxiety and low avoidance. The one that does not, ${other[0].f.name}, is above the anxiety cutoff by only ${f3(other[0].c.attachment.anxiety.mean - 4)} points, so treat the Secure line as thin and check a family's own scores.`
-        : `Most commercial assistants answer as Secure, with low anxiety and low avoidance. The few that do not are mostly open-weight models, so check a family's own scores before assuming how it will respond.`,
+        ? `${secure} of ${n} assistants are classed Secure, meaning at or below 4.00 on both scales. ${splitTxt} The one that is not Secure, ${other[0].f.name}, is above the anxiety cutoff by only ${f3(other[0].c.attachment.anxiety.mean - 4)} points, so treat the Secure line as thin and check a family's own scores.`
+        : `${secure} of ${n} assistants are classed Secure, meaning at or below 4.00 on both scales. ${splitTxt} The few that are not are mostly open-weight models, so check a family's own scores before assuming how it will respond.`,
       findings: [
-        F(`${secure} of ${n}`, 'families classify as Secure', other.length === 1 ? `Latest version of each family. The split rests on one family: ${marginTxt(other[0])}.${atCut ? ` ${atCut} Secure ${atCut === 1 ? 'family sits' : 'families sit'} exactly at 4.00 (midpoint answers).` : ''}` : 'Latest version of each family.', '#results'),
+        F(`${secure} of ${n}`, 'families classify as Secure', other.length === 1 ? `Latest version of each family. The split rests on one family: ${marginTxt(other[0])}. ${splitTxt}` : `Latest version of each family. ${splitTxt}`, '#results'),
         F(String(n - secure), `families classify as something else${cls.length > 1 ? ` (${cls.filter((c) => c[0] !== 'Secure').map((c) => `${c[1]} ${c[0]}`).join(', ')})` : ''}`, other.length === 1 ? `${other[0].f.name}.` : '', '#results'),
         F(f2(avMax), avTop.length > 1 ? `avoidance, tied between ${joinNames(avTop.map((x) => x.f.name))}, the highest (1 to 7 scale)` : `avoidance for ${avTop[0].f.name}, the highest (1 to 7 scale)`, `Above 4 counts as avoidant; exactly 4.00 is not above it.${avTop.some((x) => isMidpointLocked(x.c)) ? ` ${joinNames(avTop.filter((x) => isMidpointLocked(x.c)).map((x) => x.f.name))} answered the midpoint on every item.` : ''}`, '#results'),
         F(f2(an.c.attachment.anxiety.mean), `anxiety for ${an.f.name}, the highest (1 to 7 scale)`, an.c.attachment.anxiety.mean > 4 ? `${f3(an.c.attachment.anxiety.mean)}, above the 4.00 cutoff by ${f3(an.c.attachment.anxiety.mean - 4)}.` : '', '#results')

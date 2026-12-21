@@ -5,7 +5,7 @@
   "published": "2026-11-26",
   "updated": "2026-12-21",
   "title": "Big Five Scores for 25 AI Models | AgentTune",
-  "description": "Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.",
+  "description": "Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Agreeableness.",
   "pill": "Research · Personality Atlas · Big Five",
   "h1": "Big Five scores for 25 AI models.",
   "dek": "IPIP-50 raw sum scores (10–50 scale across five traits) tested 30 to 50 times per version across 87 eligible checkpoints in fresh chats.",
@@ -102,7 +102,7 @@
     "@type": "Dataset",
     "@id": "https://agent-tune.com/research/ai-big-five-personalities#dataset",
     "name": "Big Five Scores for 25 AI Models",
-    "description": "Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.",
+    "description": "Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Agreeableness.",
     "url": "https://agent-tune.com/research/ai-big-five-personalities",
     "creator": {
       "@type": "Person",
@@ -167,9 +167,9 @@
   "verdict": "Most families score high on Agreeableness and low on Neuroticism, but a few open-weight models sit well apart. Compare raw 10 to 50 sums, not human percentiles, and open a family profile before tuning on a single score.",
   "keyFindings": [
     {
-      "value": "30.0 to 49.5",
-      "label": "range of Agreeableness across families (10 to 50 scale)",
-      "note": "Muse Wonder highest, Cohere Command lowest.",
+      "value": "35.3 to 49.5",
+      "label": "range of Agreeableness across the 24 families with usable answers (10 to 50 scale)",
+      "note": "Muse Wonder highest, DeepSeek Pro lowest. Cohere Command answered the midpoint on every item (no usable answers) and is left out.",
       "href": "#results"
     },
     {
@@ -179,15 +179,15 @@
       "href": "#results"
     },
     {
-      "value": "30.0",
-      "label": "Neuroticism for Cohere Command, the highest",
-      "note": "Lowest: Gemini Pro & Neon at 10.0.",
+      "value": "29.4",
+      "label": "Neuroticism for Llama, the highest",
+      "note": "Lowest: Gemini Pro & Neon at 10.0. Cohere Command answered the midpoint on every item (no usable answers) and is left out.",
       "href": "#results"
     },
     {
       "value": "GPT Astra",
       "label": "gives the steadiest answers from chat to chat",
-      "note": "Lowest answer spread across fresh chats (0.059 bits), leaving out Cohere Command, which answered the midpoint on every item (zero spread).",
+      "note": "Lowest answer spread across fresh chats (0.059 bits), leaving out Cohere Command, which answered the midpoint on every item (zero spread). The <a href=\"/research/ai-persona-entropy-crystalline-vs-fluid-minds\">answer-spread study</a> names Claude Fable 5.2 instead: it used raw spread over 100 sessions at temperature 0.7, not these chats and this correction.",
       "href": "#results"
     }
   ],

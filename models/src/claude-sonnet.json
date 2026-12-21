@@ -58,7 +58,7 @@
       "explanation": "Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00."
     }
   ],
-  "history_narrative": "Across four releases, Claude Sonnet became much more structured, calm, and consistent: Sonnet 4.5 (2025-09) leaned INTP (47% clear, 30% ENTP) with Conscientiousness at 41.3/50 and Neuroticism at 19.8/50. Sonnet 4.6 (2026-02) jumped to 100% clear INTJ and peaked on Openness (48.2/50) while choosing neutral midpoints on 86.5% of attachment items. Sonnet 5 (2026-06) raised Agreeableness to 44.8/50 and shifted DISC from C to S, and Sonnet 5.5 (2026-09) pushed Conscientiousness to 49.0/50, dropped Neuroticism to 10.4/50, and became very steady across runs.",
+  "history_narrative": "Across four releases, Claude Sonnet scored as more structured, calm and consistent in the later ones: Sonnet 4.5 (2025-09) leaned INTP (47% clear, 30% ENTP) with Conscientiousness at 41.3/50 and Neuroticism at 19.8/50. Sonnet 4.6 (2026-02) scored 100% clear INTJ and peaked on Openness (48.2/50) while choosing neutral midpoints on 86.5% of attachment items. Sonnet 5 (2026-06) scored 44.8/50 on Agreeableness with DISC pattern S where earlier versions had C, and Sonnet 5.5 (2026-09) scored 49.0/50 on Conscientiousness and 10.4/50 on Neuroticism, with very steady answers across runs.",
   "standouts": [
     {
       "title": "Sharp +7.6 Conscientiousness and -9.4 Neuroticism shift from 4.5 to 5.5",
