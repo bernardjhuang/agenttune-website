@@ -119,11 +119,13 @@ test('the three jury-study specs state the t-interval results and paste tested p
   const s = (slug) => json(`research/src/${slug}.json`);
   const all = (o) => JSON.stringify(o);
   const aut = all(s(STUDIES[5]));
-  assert.match(aut, /\+1\.13 by the original judge \(95% CI -0\.05 to \+2\.30\) and \+0\.75 by a second jury \(95% CI -0\.24 to \+1\.74\)/);
+  // 1.125 is an exact tie and rounds half to even: +1.12.
+  assert.match(aut, /\+1\.12 by the original judge \(95% CI -0\.05 to \+2\.30\) and \+0\.75 by a second jury \(95% CI -0\.24 to \+1\.74\)/);
   assert.doesNotMatch(aut, /-0\.15 to \+1\.65|could be noise/);
   const syn = s(STUDIES[4]);
-  assert.match(all(syn), /3\.33 to 2\.27/);
-  assert.doesNotMatch(all(syn), /3\.33 to 2\.28|2\.18/);
+  // the jury mean is exactly 2.275: half to even gives 2.28, never 2.27
+  assert.match(all(syn), /3\.33 to 2\.28/);
+  assert.doesNotMatch(all(syn), /3\.33 to 2\.27|2\.18/);
   assert.equal(syn.tryThis.prompt, json('research/data/november-2026-prompt-syntax-results.json').prompt_specs.behavioral_rubric);
   assert.ok(syn.agentYaml.includes(json('research/data/november-2026-prompt-syntax-results.json').prompt_specs.behavioral_rubric));
   const slop = s(STUDIES[6]);
