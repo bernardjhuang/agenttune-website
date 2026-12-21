@@ -1,0 +1,224 @@
+{
+  "study": "ai-slop-fingerprint-benchmark-8-models",
+  "protocol": "3-family blind jury, zero self-judging, original rubric",
+  "judges": {
+    "anthropic": "anthropic/claude-haiku-5.5",
+    "openai": "openai/gpt-5.4-mini",
+    "google": "google/gemini-3.8-flash",
+    "deepseek": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  "original_judge": "google/gemini-4-argon",
+  "judge_assignment": "Judges are dropped when their family matches the replying model's family: anthropic replies judged by gpt-5.4-mini + gemini-3.8-flash + deepseek-v4.1-flash-1017, deepseek replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash, google replies judged by claude-haiku-5.5 + gpt-5.4-mini + deepseek-v4.1-flash-1017, meta replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash, openai replies judged by claude-haiku-5.5 + gemini-3.8-flash + deepseek-v4.1-flash-1017, xai replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash",
+  "collected": "2026-12-21",
+  "cost_usd": 0.2155,
+  "n_records_regraded": 240,
+  "n_records_in_source": 240,
+  "labels": [
+    {
+      "label": "has_ai_cadence",
+      "n_units": 240,
+      "jury_alpha": 0.1729,
+      "jury_unanimous_pct": 50.0,
+      "original_rate": 0.1167,
+      "jury_rate": 0.1708,
+      "agreement_with_original_pct": 89.6,
+      "cohen_kappa_vs_original": 0.5794,
+      "original_rate_ci95": [
+        0.082,
+        0.1634
+      ],
+      "jury_rate_ci95": [
+        0.1285,
+        0.2235
+      ],
+      "ties_excluded": 0,
+      "per_judge_vs_original": {
+        "anthropic/claude-haiku-5.5": {
+          "n": 180,
+          "agreement_pct": 88.3,
+          "rate": 0.1778
+        },
+        "deepseek/deepseek-v4.1-flash-1017": {
+          "n": 170,
+          "agreement_pct": 97.1,
+          "rate": 0.0412
+        },
+        "google/gemini-3.8-flash": {
+          "n": 190,
+          "agreement_pct": 92.1,
+          "rate": 0.1474
+        },
+        "openai/gpt-5.4-mini": {
+          "n": 180,
+          "agreement_pct": 40.0,
+          "rate": 0.7444
+        }
+      },
+      "by_model": {
+        "claude-fable-5-2": {
+          "n": 50,
+          "original_rate": 0.0,
+          "jury_rate": 0.06,
+          "agreement_pct": 94.0
+        },
+        "claude-opus-5-5": {
+          "n": 10,
+          "original_rate": 0.1,
+          "jury_rate": 0.5,
+          "agreement_pct": 60.0
+        },
+        "deepseek-v4-pro": {
+          "n": 50,
+          "original_rate": 0.22,
+          "jury_rate": 0.22,
+          "agreement_pct": 80.0
+        },
+        "gemini-4-neon": {
+          "n": 50,
+          "original_rate": 0.1,
+          "jury_rate": 0.18,
+          "agreement_pct": 88.0
+        },
+        "gpt-6-2-astra": {
+          "n": 10,
+          "original_rate": 0.0,
+          "jury_rate": 0.0,
+          "agreement_pct": 100.0
+        },
+        "gpt-6-2-sol": {
+          "n": 50,
+          "original_rate": 0.0,
+          "jury_rate": 0.0,
+          "agreement_pct": 100.0
+        },
+        "grok-4-7": {
+          "n": 10,
+          "original_rate": 0.1,
+          "jury_rate": 0.3,
+          "agreement_pct": 80.0
+        },
+        "llama-4-maverick": {
+          "n": 10,
+          "original_rate": 1.0,
+          "jury_rate": 1.0,
+          "agreement_pct": 100.0
+        }
+      }
+    }
+  ],
+  "ordinal_labels": [
+    {
+      "label": "clarity_usefulness",
+      "n_units": 240,
+      "jury_alpha_ordinal": 0.4492,
+      "original_mean": 4.733,
+      "jury_mean": 4.758,
+      "mean_diff_jury_minus_original": 0.025,
+      "exact_agreement_with_original_pct": 92.5,
+      "within_one_point_pct": 100.0,
+      "spearman_vs_original": 0.863
+    },
+    {
+      "label": "sounds_human",
+      "n_units": 240,
+      "jury_alpha_ordinal": 0.375,
+      "original_mean": 4.367,
+      "jury_mean": 4.146,
+      "mean_diff_jury_minus_original": -0.221,
+      "exact_agreement_with_original_pct": 59.6,
+      "within_one_point_pct": 99.2,
+      "spearman_vs_original": 0.599
+    }
+  ],
+  "headline_check": [
+    {
+      "headline_id": "cadence-default-core4",
+      "description": "AI cadence flag, default, four core models (page: 30%)",
+      "n": 40,
+      "original": 0.3,
+      "jury": 0.35,
+      "same_conclusion": true,
+      "note": "Original 30.0% (95% CI 18.1% to 45.4%); jury 35.0%. Rule: same if the jury rate sits inside the original's Wilson interval."
+    },
+    {
+      "headline_id": "cadence-hybrid-core4",
+      "description": "AI cadence flag, hybrid anti-slop prompt (page: 0.0%)",
+      "n": 40,
+      "original": 0.0,
+      "jury": 0.025,
+      "same_conclusion": true,
+      "note": "Original 0.0% (95% CI 0.0% to 8.8%); jury 2.5%. Rule: same if the jury rate sits inside the original's Wilson interval."
+    },
+    {
+      "headline_id": "cadence-hybrid-vs-default",
+      "description": "AI cadence flag, hybrid minus default (page: 30% to 0.0%)",
+      "n": 40,
+      "n_vs": 40,
+      "original": -0.3,
+      "jury": -0.325,
+      "same_conclusion": true,
+      "note": "Difference original -0.300 (95% CI -0.454 to -0.152), jury -0.325 (95% CI -0.481 to -0.160). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+      "original_ci95": [
+        -0.4543,
+        -0.152
+      ],
+      "jury_ci95": [
+        -0.4813,
+        -0.1597
+      ]
+    },
+    {
+      "headline_id": "cadence-llama",
+      "description": "AI cadence flag, Llama 4 Maverick untuned (page: 100%)",
+      "n": 10,
+      "original": 1.0,
+      "jury": 1.0,
+      "same_conclusion": true,
+      "note": "Original 100.0% (95% CI 72.2% to 100.0%); jury 100.0%. Rule: same if the jury rate sits inside the original's Wilson interval."
+    },
+    {
+      "headline_id": "cadence-deepseek",
+      "description": "AI cadence flag, DeepSeek V4 Pro untuned (page: 70%)",
+      "n": 10,
+      "original": 0.7,
+      "jury": 0.7,
+      "same_conclusion": true,
+      "note": "Original 70.0% (95% CI 39.7% to 89.2%); jury 70.0%. Rule: same if the jury rate sits inside the original's Wilson interval."
+    },
+    {
+      "headline_id": "cadence-gemini",
+      "description": "AI cadence flag, Gemini 4 Neon untuned (page: 50%)",
+      "n": 10,
+      "original": 0.5,
+      "jury": 0.5,
+      "same_conclusion": true,
+      "note": "Original 50.0% (95% CI 23.7% to 76.3%); jury 50.0%. Rule: same if the jury rate sits inside the original's Wilson interval."
+    },
+    {
+      "headline_id": "clarity-hybrid-vs-default",
+      "description": "Clarity score (1 to 5), hybrid minus default (page: 4.75 to 4.97)",
+      "n": 40,
+      "n_vs": 40,
+      "original": 0.225,
+      "jury": 0.275,
+      "same_conclusion": false,
+      "note": "Difference original +0.225 (95% CI -0.030 to +0.480), jury +0.275 (95% CI +0.000 to +0.550). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+      "original_ci95": [
+        -0.0303,
+        0.4803
+      ],
+      "jury_ci95": [
+        0.0002,
+        0.5498
+      ]
+    }
+  ],
+  "notes": [
+    "has_ai_cadence is the only binary LLM label; sounds_human and clarity_usefulness are 1-to-5 scores (see ordinal_labels). The slop-marker counts on the page are deterministic.",
+    "Alpha is Krippendorff's alpha (nominal) across the three jurors; null when every verdict on that label was the same, so alpha is undefined.",
+    "Cohen's kappa compares the jury majority with the original judge; null when it is undefined (one side has no variance).",
+    "Agreement counts exact matches on the label; with a rare label it can be high while kappa is low.",
+    "Alpha and kappa are unstable when a label is rare (under about 5% or over about 95%): one disputed reply moves them a lot. Read them with jury_unanimous_pct and the rates.",
+    "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
+  ]
+}

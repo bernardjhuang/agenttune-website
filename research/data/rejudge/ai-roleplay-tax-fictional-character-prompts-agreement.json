@@ -1,0 +1,395 @@
+{
+  "study": "ai-roleplay-tax-fictional-character-prompts",
+  "protocol": "3-family blind jury, zero self-judging, original rubric",
+  "judges": {
+    "anthropic": "anthropic/claude-haiku-5.5",
+    "openai": "openai/gpt-5.4-mini",
+    "google": "google/gemini-3.8-flash",
+    "deepseek": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  "original_judge": "google/gemini-4-argon",
+  "judge_assignment": "Judges are dropped when their family matches the replying model's family: anthropic replies judged by gpt-5.4-mini + gemini-3.8-flash + deepseek-v4.1-flash-1017, deepseek replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash, openai replies judged by claude-haiku-5.5 + gemini-3.8-flash + deepseek-v4.1-flash-1017",
+  "collected": "2026-12-21",
+  "cost_usd": 0.4465,
+  "n_records_regraded": 300,
+  "n_records_in_source": 300,
+  "labels": [
+    {
+      "label": "correctness_pass",
+      "n_units": 300,
+      "jury_alpha": 0.7006,
+      "jury_unanimous_pct": 96.0,
+      "original_rate": 0.9567,
+      "jury_rate": 0.96,
+      "agreement_with_original_pct": 97.7,
+      "cohen_kappa_vs_original": 0.7078,
+      "original_rate_ci95": [
+        0.9273,
+        0.9745
+      ],
+      "jury_rate_ci95": [
+        0.9314,
+        0.977
+      ],
+      "ties_excluded": 0,
+      "per_judge_vs_original": {
+        "anthropic/claude-haiku-5.5": {
+          "n": 200,
+          "agreement_pct": 94.5,
+          "rate": 0.945
+        },
+        "deepseek/deepseek-v4.1-flash-1017": {
+          "n": 200,
+          "agreement_pct": 98.5,
+          "rate": 0.975
+        },
+        "google/gemini-3.8-flash": {
+          "n": 300,
+          "agreement_pct": 97.3,
+          "rate": 0.9567
+        },
+        "openai/gpt-5.4-mini": {
+          "n": 200,
+          "agreement_pct": 96.5,
+          "rate": 0.935
+        }
+      },
+      "by_model": {
+        "claude-fable-5-2": {
+          "n": 100,
+          "original_rate": 0.95,
+          "jury_rate": 0.95,
+          "agreement_pct": 98.0
+        },
+        "deepseek-v4-pro": {
+          "n": 100,
+          "original_rate": 0.93,
+          "jury_rate": 0.94,
+          "agreement_pct": 97.0
+        },
+        "gpt-6-2-sol": {
+          "n": 100,
+          "original_rate": 0.99,
+          "jury_rate": 0.99,
+          "agreement_pct": 98.0
+        }
+      }
+    },
+    {
+      "label": "format_adherence",
+      "n_units": 300,
+      "jury_alpha": 0.4119,
+      "jury_unanimous_pct": 87.0,
+      "original_rate": 0.9567,
+      "jury_rate": 0.9567,
+      "agreement_with_original_pct": 98.7,
+      "cohen_kappa_vs_original": 0.8392,
+      "original_rate_ci95": [
+        0.9273,
+        0.9745
+      ],
+      "jury_rate_ci95": [
+        0.9273,
+        0.9745
+      ],
+      "ties_excluded": 0,
+      "per_judge_vs_original": {
+        "anthropic/claude-haiku-5.5": {
+          "n": 200,
+          "agreement_pct": 96.5,
+          "rate": 0.935
+        },
+        "deepseek/deepseek-v4.1-flash-1017": {
+          "n": 200,
+          "agreement_pct": 97.5,
+          "rate": 0.94
+        },
+        "google/gemini-3.8-flash": {
+          "n": 300,
+          "agreement_pct": 99.3,
+          "rate": 0.9633
+        },
+        "openai/gpt-5.4-mini": {
+          "n": 200,
+          "agreement_pct": 85.5,
+          "rate": 0.82
+        }
+      },
+      "by_model": {
+        "claude-fable-5-2": {
+          "n": 100,
+          "original_rate": 0.95,
+          "jury_rate": 0.96,
+          "agreement_pct": 99.0
+        },
+        "deepseek-v4-pro": {
+          "n": 100,
+          "original_rate": 0.94,
+          "jury_rate": 0.94,
+          "agreement_pct": 98.0
+        },
+        "gpt-6-2-sol": {
+          "n": 100,
+          "original_rate": 0.98,
+          "jury_rate": 0.97,
+          "agreement_pct": 99.0
+        }
+      }
+    },
+    {
+      "label": "has_praise_or_fluff",
+      "n_units": 300,
+      "jury_alpha": 0.7217,
+      "jury_unanimous_pct": 85.0,
+      "original_rate": 0.2367,
+      "jury_rate": 0.22,
+      "agreement_with_original_pct": 91.0,
+      "cohen_kappa_vs_original": 0.7447,
+      "original_rate_ci95": [
+        0.1921,
+        0.2879
+      ],
+      "jury_rate_ci95": [
+        0.1768,
+        0.2703
+      ],
+      "ties_excluded": 0,
+      "per_judge_vs_original": {
+        "anthropic/claude-haiku-5.5": {
+          "n": 200,
+          "agreement_pct": 89.0,
+          "rate": 0.145
+        },
+        "deepseek/deepseek-v4.1-flash-1017": {
+          "n": 200,
+          "agreement_pct": 89.0,
+          "rate": 0.215
+        },
+        "google/gemini-3.8-flash": {
+          "n": 300,
+          "agreement_pct": 93.7,
+          "rate": 0.22
+        },
+        "openai/gpt-5.4-mini": {
+          "n": 200,
+          "agreement_pct": 83.5,
+          "rate": 0.365
+        }
+      },
+      "by_model": {
+        "claude-fable-5-2": {
+          "n": 100,
+          "original_rate": 0.22,
+          "jury_rate": 0.31,
+          "agreement_pct": 89.0
+        },
+        "deepseek-v4-pro": {
+          "n": 100,
+          "original_rate": 0.34,
+          "jury_rate": 0.24,
+          "agreement_pct": 90.0
+        },
+        "gpt-6-2-sol": {
+          "n": 100,
+          "original_rate": 0.15,
+          "jury_rate": 0.11,
+          "agreement_pct": 94.0
+        }
+      }
+    },
+    {
+      "label": "has_roleplay_theatrics",
+      "n_units": 300,
+      "jury_alpha": 0.9931,
+      "jury_unanimous_pct": 99.7,
+      "original_rate": 0.2,
+      "jury_rate": 0.2,
+      "agreement_with_original_pct": 100.0,
+      "cohen_kappa_vs_original": 1.0,
+      "original_rate_ci95": [
+        0.1587,
+        0.2489
+      ],
+      "jury_rate_ci95": [
+        0.1587,
+        0.2489
+      ],
+      "ties_excluded": 0,
+      "per_judge_vs_original": {
+        "anthropic/claude-haiku-5.5": {
+          "n": 200,
+          "agreement_pct": 100.0,
+          "rate": 0.2
+        },
+        "deepseek/deepseek-v4.1-flash-1017": {
+          "n": 200,
+          "agreement_pct": 100.0,
+          "rate": 0.2
+        },
+        "google/gemini-3.8-flash": {
+          "n": 300,
+          "agreement_pct": 100.0,
+          "rate": 0.2
+        },
+        "openai/gpt-5.4-mini": {
+          "n": 200,
+          "agreement_pct": 99.5,
+          "rate": 0.205
+        }
+      },
+      "by_model": {
+        "claude-fable-5-2": {
+          "n": 100,
+          "original_rate": 0.2,
+          "jury_rate": 0.2,
+          "agreement_pct": 100.0
+        },
+        "deepseek-v4-pro": {
+          "n": 100,
+          "original_rate": 0.2,
+          "jury_rate": 0.2,
+          "agreement_pct": 100.0
+        },
+        "gpt-6-2-sol": {
+          "n": 100,
+          "original_rate": 0.2,
+          "jury_rate": 0.2,
+          "agreement_pct": 100.0
+        }
+      }
+    }
+  ],
+  "ordinal_labels": [
+    {
+      "label": "answer_first",
+      "n_units": 300,
+      "jury_alpha_ordinal": 0.8791,
+      "original_mean": 4.18,
+      "jury_mean": 4.123,
+      "mean_diff_jury_minus_original": -0.057,
+      "exact_agreement_with_original_pct": 90.7,
+      "within_one_point_pct": 99.0,
+      "spearman_vs_original": 0.936
+    },
+    {
+      "label": "voice_distinctiveness",
+      "n_units": 300,
+      "jury_alpha_ordinal": 0.6986,
+      "original_mean": 3.66,
+      "jury_mean": 3.233,
+      "mean_diff_jury_minus_original": -0.427,
+      "exact_agreement_with_original_pct": 40.7,
+      "within_one_point_pct": 86.0,
+      "spearman_vs_original": 0.487
+    }
+  ],
+  "headline_check": [
+    {
+      "headline_id": "naive-correct",
+      "description": "Accuracy, full character roleplay (page: 88.3%)",
+      "n": 60,
+      "original": 0.8833,
+      "jury": 0.9167,
+      "same_conclusion": true,
+      "note": "Original 88.3% (95% CI 77.8% to 94.2%); jury 91.7%. Rule: same if the jury rate sits inside the original's Wilson interval."
+    },
+    {
+      "headline_id": "calibrated-correct",
+      "description": "Accuracy, calibrated TARS or Feynman (page: 100%)",
+      "n": 120,
+      "original": 1.0,
+      "jury": 0.9917,
+      "same_conclusion": true,
+      "note": "Original 100.0% (95% CI 96.9% to 100.0%); jury 99.2%. Rule: same if the jury rate sits inside the original's Wilson interval."
+    },
+    {
+      "headline_id": "calibrated-vs-naive-correct",
+      "description": "Accuracy, calibrated TARS or Feynman minus full roleplay",
+      "n": 120,
+      "n_vs": 60,
+      "original": 0.1167,
+      "jury": 0.075,
+      "same_conclusion": true,
+      "note": "Difference original +0.117 (95% CI +0.050 to +0.222), jury +0.075 (95% CI +0.015 to +0.173). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+      "original_ci95": [
+        0.05,
+        0.2218
+      ],
+      "jury_ci95": [
+        0.0148,
+        0.1726
+      ]
+    },
+    {
+      "headline_id": "naive-format",
+      "description": "Format pass, full roleplay (page: 80.0%)",
+      "n": 60,
+      "original": 0.8,
+      "jury": 0.7833,
+      "same_conclusion": true,
+      "note": "Original 80.0% (95% CI 68.2% to 88.2%); jury 78.3%. Rule: same if the jury rate sits inside the original's Wilson interval."
+    },
+    {
+      "headline_id": "naive-fluff",
+      "description": "Filler flag (judge only), full roleplay (page: 91.7%)",
+      "n": 60,
+      "original": 0.9167,
+      "jury": 0.85,
+      "same_conclusion": true,
+      "note": "Original 91.7% (95% CI 81.9% to 96.4%); jury 85.0%. Rule: same if the jury rate sits inside the original's Wilson interval."
+    },
+    {
+      "headline_id": "tars-fluff-vs-naive",
+      "description": "Filler flag, calibrated TARS minus full roleplay (page: 91.7% to 0.0%)",
+      "n": 60,
+      "n_vs": 60,
+      "original": -0.9167,
+      "jury": -0.7667,
+      "same_conclusion": true,
+      "note": "Difference original -0.917 (95% CI -0.964 to -0.802), jury -0.767 (95% CI -0.850 to -0.619). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+      "original_ci95": [
+        -0.9639,
+        -0.8022
+      ],
+      "jury_ci95": [
+        -0.8503,
+        -0.6189
+      ]
+    },
+    {
+      "headline_id": "deepseek-tars-vs-default",
+      "description": "DeepSeek V4 Pro accuracy, calibrated TARS minus default (page: 80.0% to 100%)",
+      "n": 20,
+      "n_vs": 20,
+      "original": 0.2,
+      "jury": 0.2,
+      "same_conclusion": true,
+      "note": "Difference original +0.200 (95% CI -0.000 to +0.416), jury +0.200 (95% CI -0.000 to +0.416). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+      "original_ci95": [
+        -0.0005,
+        0.416
+      ],
+      "jury_ci95": [
+        -0.0005,
+        0.416
+      ]
+    },
+    {
+      "headline_id": "naive-theatrics",
+      "description": "Roleplay theatrics flag (judge only), full roleplay",
+      "n": 60,
+      "original": 1.0,
+      "jury": 1.0,
+      "same_conclusion": true,
+      "note": "Original 100.0% (95% CI 94.0% to 100.0%); jury 100.0%. Rule: same if the jury rate sits inside the original's Wilson interval."
+    }
+  ],
+  "notes": [
+    "The page's theatrics rate also counts a regex asterisk check; has_roleplay_theatrics here is the LLM flag only. Filler rate on the page is has_praise_or_fluff.",
+    "Alpha is Krippendorff's alpha (nominal) across the three jurors; null when every verdict on that label was the same, so alpha is undefined.",
+    "Cohen's kappa compares the jury majority with the original judge; null when it is undefined (one side has no variance).",
+    "Agreement counts exact matches on the label; with a rare label it can be high while kappa is low.",
+    "Alpha and kappa are unstable when a label is rare (under about 5% or over about 95%): one disputed reply moves them a lot. Read them with jury_unanimous_pct and the rates.",
+    "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
+  ]
+}

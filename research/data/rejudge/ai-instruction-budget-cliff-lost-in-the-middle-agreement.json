@@ -1,0 +1,151 @@
+{
+  "study": "ai-instruction-budget-cliff-lost-in-the-middle",
+  "protocol": "3-family blind jury, zero self-judging, original rubric",
+  "judges": {
+    "anthropic": "anthropic/claude-haiku-5.5",
+    "openai": "openai/gpt-5.4-mini",
+    "google": "google/gemini-3.8-flash",
+    "deepseek": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  "original_judge": "google/gemini-4-argon",
+  "judge_assignment": "Judges are dropped when their family matches the replying model's family: anthropic replies judged by gpt-5.4-mini + gemini-3.8-flash + deepseek-v4.1-flash-1017, deepseek replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash, google replies judged by claude-haiku-5.5 + gpt-5.4-mini + deepseek-v4.1-flash-1017, openai replies judged by claude-haiku-5.5 + gemini-3.8-flash + deepseek-v4.1-flash-1017",
+  "collected": "2026-12-21",
+  "cost_usd": 0.2034,
+  "n_records_regraded": 192,
+  "n_records_in_source": 192,
+  "labels": [
+    {
+      "label": "task_correctness",
+      "n_units": 192,
+      "jury_alpha": 0.8448,
+      "jury_unanimous_pct": 97.9,
+      "original_rate": 0.9323,
+      "jury_rate": 0.9531,
+      "agreement_with_original_pct": 97.9,
+      "cohen_kappa_vs_original": 0.8075,
+      "original_rate_ci95": [
+        0.8876,
+        0.96
+      ],
+      "jury_rate_ci95": [
+        0.9133,
+        0.9751
+      ],
+      "ties_excluded": 0,
+      "per_judge_vs_original": {
+        "anthropic/claude-haiku-5.5": {
+          "n": 144,
+          "agreement_pct": 97.2,
+          "rate": 0.9931
+        },
+        "deepseek/deepseek-v4.1-flash-1017": {
+          "n": 144,
+          "agreement_pct": 98.6,
+          "rate": 0.9375
+        },
+        "google/gemini-3.8-flash": {
+          "n": 144,
+          "agreement_pct": 98.6,
+          "rate": 0.9306
+        },
+        "openai/gpt-5.4-mini": {
+          "n": 144,
+          "agreement_pct": 97.2,
+          "rate": 0.9514
+        }
+      },
+      "by_model": {
+        "claude-fable-5-2": {
+          "n": 48,
+          "original_rate": 0.8333,
+          "jury_rate": 0.8542,
+          "agreement_pct": 97.9
+        },
+        "deepseek-v4-pro": {
+          "n": 48,
+          "original_rate": 0.9583,
+          "jury_rate": 1.0,
+          "agreement_pct": 95.8
+        },
+        "gemini-4-neon": {
+          "n": 48,
+          "original_rate": 0.9792,
+          "jury_rate": 1.0,
+          "agreement_pct": 97.9
+        },
+        "gpt-6-2-sol": {
+          "n": 48,
+          "original_rate": 0.9583,
+          "jury_rate": 0.9583,
+          "agreement_pct": 100.0
+        }
+      }
+    }
+  ],
+  "ordinal_labels": [],
+  "headline_check": [
+    {
+      "headline_id": "all-three-5-vs-75",
+      "description": "All three canary rules followed, 5 vs 75 rules (page: 91.7% to 79.2%). Deterministic, not LLM-judged",
+      "n": 48,
+      "n_vs": 48,
+      "original": -0.125,
+      "jury": -0.125,
+      "same_conclusion": true,
+      "note": "Deterministic check, not graded by an LLM: identical under any jury."
+    },
+    {
+      "headline_id": "task-correctness-5",
+      "description": "Task correct (LLM-judged), 5 rules",
+      "n": 48,
+      "original": 0.9792,
+      "jury": 0.9792,
+      "same_conclusion": true,
+      "note": "Original 97.9% (95% CI 89.1% to 99.6%); jury 97.9%. Rule: same if the jury rate sits inside the original's Wilson interval."
+    },
+    {
+      "headline_id": "task-correctness-75",
+      "description": "Task correct (LLM-judged), 75 rules",
+      "n": 48,
+      "original": 0.8958,
+      "jury": 0.9167,
+      "same_conclusion": true,
+      "note": "Original 89.6% (95% CI 77.8% to 95.5%); jury 91.7%. Rule: same if the jury rate sits inside the original's Wilson interval."
+    },
+    {
+      "headline_id": "task-correctness-75-vs-5",
+      "description": "Task correct, 75 rules minus 5 rules",
+      "n": 48,
+      "n_vs": 48,
+      "original": -0.0833,
+      "jury": -0.0625,
+      "same_conclusion": true,
+      "note": "Difference original -0.083 (95% CI -0.202 to +0.023), jury -0.062 (95% CI -0.176 to +0.039). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+      "original_ci95": [
+        -0.2021,
+        0.0227
+      ],
+      "jury_ci95": [
+        -0.176,
+        0.0391
+      ]
+    },
+    {
+      "headline_id": "task-correctness-fable-75",
+      "description": "Task correct (LLM-judged), Claude Fable 5.2, 75 rules",
+      "n": 12,
+      "original": 0.6667,
+      "jury": 0.6667,
+      "same_conclusion": true,
+      "note": "Original 66.7% (95% CI 39.1% to 86.2%); jury 66.7%. Rule: same if the jury rate sits inside the original's Wilson interval."
+    }
+  ],
+  "notes": [
+    "Only task_correctness was LLM-judged. The headline 'all three rules followed' is deterministic (tag, ban, format regexes) and is not affected by the jury.",
+    "Alpha is Krippendorff's alpha (nominal) across the three jurors; null when every verdict on that label was the same, so alpha is undefined.",
+    "Cohen's kappa compares the jury majority with the original judge; null when it is undefined (one side has no variance).",
+    "Agreement counts exact matches on the label; with a rare label it can be high while kappa is low.",
+    "Alpha and kappa are unstable when a label is rare (under about 5% or over about 95%): one disputed reply moves them a lot. Read them with jury_unanimous_pct and the rates.",
+    "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
+  ]
+}
