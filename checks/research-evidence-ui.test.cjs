@@ -34,7 +34,7 @@ test('glance chips show status, judge, sample, run date, version and only the fl
   assert.match(g, /Judge:<\/span> One LLM judge/);
   assert.match(g, /Sample:<\/span> 256 two-turn tests/);
   assert.match(g, /Run:<\/span> Nov 25, 2026/);
-  assert.match(g, /Version:<\/span> 1\.1/);
+  assert.match(g, /Version:<\/span> 1\.2/);
   assert.match(g, /Judge shares a family with a tested model/);
   assert.match(g, /Most cells at 0% or 100%/);
   assert.doesNotMatch(g, /Questionnaire answers|Settings differ/);
@@ -68,7 +68,7 @@ test('limits, nulls and prior work sections', () => {
 });
 
 test('version line links to a revisions list', () => {
-  assert.match(page, /<a href="#revisions">Version 1\.1 · revised Dec 21, 2026<\/a>/);
+  assert.match(page, /<a href="#revisions">Version 1\.2 · revised Dec 21, 2026<\/a>/);
   const rev = section(page, 'revisions');
   assert.match(rev, /Version 1\.1\.<\/strong> Added 95% intervals/);
   assert.match(rev, /Version 1\.0\.<\/strong> First published/);
@@ -78,10 +78,10 @@ test('version line links to a revisions list', () => {
 test('citation: no "?." in APA, version and data line, copy buttons intact', () => {
   const apa = decode(/data-cite-text="apa">([\s\S]*?)<\/pre>/.exec(page)[1]);
   assert.doesNotMatch(apa, /[?!]\./);
-  assert.match(apa, /reason\? \(Version 1\.1\)\. AgentTune Technical Report\./);
+  assert.match(apa, /reason\? \(Version 1\.2\)\. AgentTune Technical Report\./);
   assert.match(apa, /\nData: https:\/\/agent-tune\.com\/research\/data\/november-2026-sycophancy-pushback-results\.json \(sha256 [0-9a-f]{12}\)/);
   const bib = decode(/data-cite-text="bibtex">([\s\S]*?)<\/pre>/.exec(page)[1]);
-  assert.match(bib, /version\s+= \{1\.1\}/);
+  assert.match(bib, /version\s+= \{1\.2\}/);
   assert.match(bib, /title\s+= \{Can you stop an AI agreeing with everything without making it argue for no reason\?\}/);
   assert.match(page, /data-copy-cite="apa"/);
   assert.match(page, /data-copy-cite="bibtex"/);
@@ -91,7 +91,7 @@ test('citation: no "?." in APA, version and data line, copy buttons intact', () 
 
 test('JSON-LD carries version, isBasedOn and the revision date', () => {
   const article = jsonLd(page).find((j) => j['@type'] === 'Article');
-  assert.equal(article.version, '1.1');
+  assert.equal(article.version, '1.2');
   assert.equal(article.dateModified, '2026-12-21');
   assert.equal(article.headline, 'Can you stop an AI agreeing with everything without making it argue for no reason?');
   assert.equal(article.isBasedOn['@type'], 'Dataset');
@@ -116,7 +116,7 @@ test('a study without an evidence file renders with no evidence blocks', () => {
   try { html = buildPage(spec, datesFor(spec, path.join('research', 'src', `${SLUG}.json`))); } finally { EV.loadEvidence = real; }
   assert.doesNotMatch(html, /evidence-(glance|chips|flags|table|tag)|key-finding-ci|id="run-card"|id="prior-work"|id="revisions"|id="limits"/);
   assert.doesNotMatch(html, /\(Version |Data: https/);
-  assert.match(html, /Updated <time datetime="2026-11-25">/);
+  assert.match(html, /Updated <time datetime="2026-12-21">/);
   // Pages on disk with no evidence file have none of the blocks either.
   for (const f of fs.readdirSync(path.join(ROOT, 'research', 'src')).filter((x) => x.endsWith('.json'))) {
     const slug = f.replace(/\.json$/, '');
