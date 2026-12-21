@@ -48,10 +48,10 @@
       "date": "2026-12-21",
       "version": "1.5",
       "type": "revision",
-      "title": "Agent rules name the full-roleplay prompt as the page does",
+      "title": "The rules for AI agents name the full-roleplay prompt as the page does",
       "change": "The rules for AI agents at the end of the page still listed the prompt that keeps the model fully in character under its raw data name, naive_character_larp. They now call it full_roleplay and give the raw data name beside it as raw_id: naive_character_larp. The raw data files and the evidence ids keep naive_character_larp. No number changed.",
-      "before": "Agent rules condition key: naive_character_larp.",
-      "after": "Agent rules condition key: full_roleplay (raw_id: naive_character_larp)."
+      "before": "Condition key in the rules for AI agents: naive_character_larp.",
+      "after": "Condition key in the rules for AI agents: full_roleplay (raw_id: naive_character_larp)."
     }
   ],
   "collected": {

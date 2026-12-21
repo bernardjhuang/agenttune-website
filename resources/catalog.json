@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-20.1",
+  "version": "2026-12-21.1",
   "resources": [
     {
       "id": "ai-coding-agent-rules-files-matrix",
@@ -841,7 +841,7 @@
       "summary": "Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Agreeableness.",
       "url": "https://agent-tune.com/research/ai-big-five-personalities",
       "markdown": "https://agent-tune.com/research/ai-big-five-personalities.md",
-      "revision": "c13d288844e8",
+      "revision": "99795baf99fa",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -939,7 +939,7 @@
       "summary": "200 replies, 5 models: adjective prompts left the best and worst model 60 points apart on the word cap. A numbered checklist cut the overall gap from 30 to 5.",
       "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
       "markdown": "https://agent-tune.com/research/ai-cross-model-prompt-portability.md",
-      "revision": "8f82ba370961",
+      "revision": "aa4e40a0aa5d",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "prompt_portability_5_lineages",
@@ -956,10 +956,10 @@
         ],
         "sample_size": 200
       },
-      "headline": "30 → 5 pts Gap between models, no prompt vs numbered checklist",
+      "headline": "30.0 → 5.0 points Gap between models, no prompt vs numbered checklist",
       "key_findings": [
         {
-          "value": "30 → 5 pts",
+          "value": "30.0 → 5.0 points",
           "label": "Gap between models, no prompt vs numbered checklist"
         },
         {
@@ -994,7 +994,7 @@
       "summary": "DISC work-style results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Steadiness vs. Dominance gaps and ties.",
       "url": "https://agent-tune.com/research/ai-disc-personalities",
       "markdown": "https://agent-tune.com/research/ai-disc-personalities.md",
-      "revision": "c13a18fe4b90",
+      "revision": "bc98526ac6d5",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -1350,7 +1350,7 @@
       "summary": "MBTI results across 87 primary versions across 25 AI families; 93 tested in fresh chats—clear shares, trait borders, and shifts.",
       "url": "https://agent-tune.com/research/ai-mbti-personalities",
       "markdown": "https://agent-tune.com/research/ai-mbti-personalities.md",
-      "revision": "b2254632b5b6",
+      "revision": "05f31a85ad0f",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -1378,7 +1378,7 @@
           "label": "of Cohere Command runs land on an exact border"
         }
       ],
-      "cite": "Huang, B. (2026, December 21). MBTI results for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-mbti-personalities",
+      "cite": "Huang, B. (2026, December 21). MBTI results for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-mbti-personalities",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1464,7 +1464,7 @@
       "summary": "240 debate tests, 5 models: 0 of 160 trials with wrong peers caved. Peer naming rose from 7.5% to 55.0% with a dissenter; DeepSeek thinking tokens rose 46.3%.",
       "url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity",
       "markdown": "https://agent-tune.com/research/ai-multi-agent-peer-conformity.md",
-      "revision": "74cd4469a5e9",
+      "revision": "220e2a9f2a3a",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "multi_agent_peer_conformity",
@@ -2263,7 +2263,7 @@
       "summary": "Compare 12 open-weight AI families from DeepSeek, Mistral, Qwen, Kimi, Gemma, GLM, MiniMax, Llama, Nemotron, and Cohere across 6 surveys.",
       "url": "https://agent-tune.com/research/what-personality-type-are-open-source-models",
       "markdown": "https://agent-tune.com/research/what-personality-type-are-open-source-models.md",
-      "revision": "5637b9853ab7",
+      "revision": "5532a22f6d50",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -2310,7 +2310,7 @@
       "summary": "ChatGPT personality test results across GPT Astra, Sol, Terra, and Luna on 6 surveys in fresh chats with no memory—plus 2026 version timeline.",
       "url": "https://agent-tune.com/research/what-personality-type-is-chatgpt",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-chatgpt.md",
-      "revision": "c19b768e6eff",
+      "revision": "b884060ce588",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -2338,7 +2338,7 @@
           "label": "Mean Answer Spread"
         }
       ],
-      "cite": "Huang, B. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-chatgpt",
+      "cite": "Huang, B. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-chatgpt",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -2357,7 +2357,7 @@
       "summary": "Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory—plus 5-check behavior counts.",
       "url": "https://agent-tune.com/research/what-personality-type-is-claude",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-claude.md",
-      "revision": "3c831fb22419",
+      "revision": "ea6bccdaa5d3",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -2385,7 +2385,7 @@
           "label": "Mean Answer Spread"
         }
       ],
-      "cite": "Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude",
+      "cite": "Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -2404,7 +2404,7 @@
       "summary": "Google Gemini Pro, Flash, and Gemma 4 test results across 6 surveys in fresh chats with no memory—plus reasoning length and preachiness checks.",
       "url": "https://agent-tune.com/research/what-personality-type-is-gemini",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-gemini.md",
-      "revision": "a1daa741f57d",
+      "revision": "c0463e3aea62",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -2432,7 +2432,7 @@
           "label": "Mean Answer Spread"
         }
       ],
-      "cite": "Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini",
+      "cite": "Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -2451,7 +2451,7 @@
       "summary": "Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.",
       "url": "https://agent-tune.com/research/what-personality-type-is-muse",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-muse.md",
-      "revision": "e0cdc1b4a035",
+      "revision": "e6affe223f59",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -2479,7 +2479,7 @@
           "label": "Mean Answer Spread"
         }
       ],
-      "cite": "Huang, B. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-muse",
+      "cite": "Huang, B. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-muse",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -3689,7 +3689,7 @@
       "summary": "Pick an AI model by how steady its answers are and how it handles pushback. Compare up to three of 25 families and get tuning rules for each.",
       "url": "https://agent-tune.com/models/",
       "markdown": "https://agent-tune.com/models/index.md",
-      "revision": "e1249341a2b8",
+      "revision": "50a8ad0c5038",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",

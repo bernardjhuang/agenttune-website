@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/what-personality-type-is-claude
 Research · Personality Atlas · Anthropic
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 (revised)](https://agent-tune.com/research/what-personality-type-is-claude#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/what-personality-type-is-claude#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 199 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 14 ranked checkpoints of these families have 499 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -280,6 +280,8 @@ Our sample is too small for that conclusion. Each current version rejected all t
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (14 checkpoints, 499 runs). The first key finding "Peak Warmth" is relabelled "Highest Agreeableness (Claude Fable)", since the number is Big Five Agreeableness. The version paragraph now lists the scores without a claim about direction, and says the runs did not all use the same settings. Opus release dates in the profile prose now come from the checkpoint release field (4.1 2025-08, 4.8 2026-05, 5 2026-07).
 
+- Dec 21, 2026 **Version 1.2.** The summary opened with the page's question followed by a colon. It now opens 'Across the 4 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed.
+
 - Dec 12, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
 - Sep 25, 2026 **Version 1.0.** First published.
@@ -287,7 +289,7 @@ Our sample is too small for that conclusion. Each current version rejected all t
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude
+Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude
 Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-is-claude.json
 ```
 
@@ -299,7 +301,7 @@ Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/d
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/what-personality-type-is-claude},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-claude.md. Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-is-claude.json}
 }

@@ -74,13 +74,13 @@ Across families with multiple tested checkpoints, newer safety-tuned proprietary
 
 | Family | Earliest → Latest | D Shift (4–20) | S Shift (4–20) | C Shift (4–20) | Tie Rate Shift |
 | --- | --- | --- | --- | --- | --- |
-| [Nemotron](https://agent-tune.com/models/nemotron) | 3-super-120b → 3.5-super-vl | -4.86 (13.2 → 8.3) | +2.29 | +0.73 | -19 pts (83% → 64%) |
-| [Gemma](https://agent-tune.com/models/gemma) | gemma-2-27b-it → gemma-4-31b-it | -4.61 (10.8 → 6.2) | +6.11 (11.1 → 17.2) | +5.33 (12.0 → 17.4) | -21 pts (57% → 36%) |
-| [Grok](https://agent-tune.com/models/grok) | grok-4.20 → grok-4.7 | -4.43 (8.5 → 4.1) | +3.08 | +2.09 | -47 pts (63% → 16%) |
+| [Nemotron](https://agent-tune.com/models/nemotron) | 3-super-120b → 3.5-super-vl | -4.86 (13.2 → 8.3) | +2.29 | +0.73 | -19 points (83% → 64%) |
+| [Gemma](https://agent-tune.com/models/gemma) | gemma-2-27b-it → gemma-4-31b-it | -4.61 (10.8 → 6.2) | +6.11 (11.1 → 17.2) | +5.33 (12.0 → 17.4) | -21 points (57% → 36%) |
+| [Grok](https://agent-tune.com/models/grok) | grok-4.20 → grok-4.7 | -4.43 (8.5 → 4.1) | +3.08 | +2.09 | -47 points (63% → 16%) |
 | [Kimi](https://agent-tune.com/models/kimi) | kimi-k2 → kimi-k3.1-pro | -3.08 (7.8 → 4.7) | +1.40 | +1.38 | -1 pt (43% → 42%) |
-| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | chat-v3-0324 → v4-pro-0813 | -3.05 (9.8 → 6.8) | +3.34 | +4.09 | -33 pts (83% → 50%) |
-| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-1.1 → muse-spark-open | +3.10 (4.3 → 7.4) | -3.31 | -1.96 | +7 pts (27% → 34%) |
-| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 5.6-luna → 6-luna | +2.49 (4.8 → 7.3) | -2.82 | -4.33 | -31 pts (37% → 6%) |
+| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | chat-v3-0324 → v4-pro-0813 | -3.05 (9.8 → 6.8) | +3.34 | +4.09 | -33 points (83% → 50%) |
+| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-1.1 → muse-spark-open | +3.10 (4.3 → 7.4) | -3.31 | -1.96 | +7 points (27% → 34%) |
+| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 5.6-luna → 6-luna | +2.49 (4.8 → 7.3) | -2.82 | -4.33 | -31 points (37% → 6%) |
 
 > **Chart — DISC Work-Style Pattern Distribution Across 25 AI Families:** Count of the 25 AI families falling into each DISC modal work-style pattern (4–20 scale). S: 10 fam; S/C or C/S Blend: 9 fam; C: 6 fam.
 
@@ -507,7 +507,7 @@ No. DISC results capture stable default answer patterns under fixed fresh-chat q
 
 - Dec 21, 2026 **Version 1.2.** Corrected "Dominance stays below the 12-point midpoint everywhere": it is below 12 in 24 of 25 families, and Cohere Command A is exactly 12.0 on every style because it answered the midpoint on every item. Wherever Cohere is named as highest, the page now says so and gives the highest otherwise (Claude Haiku, 10.1). The Dominance floor of 4.0 is shared by 4 families. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). No data value changed.
 
-- Dec 21, 2026 **Version 1.3.** Clarified what "23 of 25" counts. It counts families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie (10 S, 6 C, 7 S/C). The 2 families whose most common single-run pattern is a four-way tie (Cohere Command A and Nemotron) are not counted. By the family average scores in the table, S or C is highest, or tied for highest, in all 25 (checked against atlas-disc.csv). No data value changed. The Dominance finding now also says that the 24 other families are all below the 12-point midpoint, as version 1.2 described.
+- Dec 21, 2026 **Version 1.3.** Clarified what "23 of 25" counts. It counts families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie (10 S, 6 C, 7 S/C). The 2 families whose most common single-run pattern is a four-way tie (Cohere Command A and Nemotron) are not counted. By the family average scores in the table, S or C is highest, or tied for highest, in all 25 (checked against atlas-disc.csv). No data value changed. The Dominance finding now also says that the 24 other families are all below the 12-point midpoint, as version 1.2 described. The version-shift table says points instead of 'pts' (for example -19 points, 83% to 64%).
 
 - Nov 26, 2026 **Version 1.0.** First published.
 

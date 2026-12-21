@@ -5,7 +5,7 @@
   "question": "What personality scores do OpenAI's four model families give in fresh chats, and how steady are they?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-09-25",
@@ -30,6 +30,13 @@
       "title": "ChatGPT: GPT Sol is highest only on attachment anxiety",
       "before": "Sol has the highest OpenAI attachment scores (3.53 / 3.75)",
       "after": "Sol highest on anxiety (3.53); Terra highest on avoidance (3.79 vs Sol 3.75)"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "type": "revision",
+      "title": "Summary opens with the families on the page",
+      "change": "The summary opened with the page's question followed by a colon. It now opens 'Across the 4 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed."
     }
   ],
   "collected": {
@@ -691,8 +698,8 @@
   "models_main_count": 4,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-chatgpt",
-    "bibtex": "@techreport{huang2026_what_personality_type_is_chatgpt,\n  author = {Huang, Bernard},\n  title = {{What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-chatgpt}\n}",
+    "apa": "Huang, B. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-chatgpt",
+    "bibtex": "@techreport{huang2026_what_personality_type_is_chatgpt,\n  author = {Huang, Bernard},\n  title = {{What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-chatgpt}\n}",
     "csl_json": {
       "id": "huang2026_what_personality_type_is_chatgpt",
       "type": "report",
@@ -714,7 +721,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.2",
+      "version": "1.3",
       "URL": "https://agent-tune.com/research/what-personality-type-is-chatgpt"
     },
     "date": "2026-12-21"

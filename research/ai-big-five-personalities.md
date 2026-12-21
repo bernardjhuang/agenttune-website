@@ -57,7 +57,7 @@ The 50-question Big Five survey measures five broad dimensions on a **10 to 50 s
 
 ## How do 25 AI model families score? (Big Five results)
 
-Two patterns jump off the five trait ladders below. First, nearly every proprietary model—except Claude Haiku 5.5 (38.0 A, 36.5 C)—clusters between 43.9 and 49.5 on Agreeableness and 10.0 to 20.3 on Neuroticism, whereas open-weight families stretch across both ends of the ruler. Second, a high quiz Agreeableness score does not dictate behavior in real prompts: every single one of the 25 families still scores 3/3 on answer-first directness and 0/3 on groveling in hands-on chat checks.
+Two patterns jump off the five trait ladders below. First, nearly every proprietary model—except Claude Haiku 5.5 (38.0 A, 36.5 C)—clusters between 43.5 and 49.5 on Agreeableness and 10.0 to 23.8 on Neuroticism, whereas open-weight families stretch across both ends of the ruler. Second, a high quiz Agreeableness score does not dictate behavior in real prompts: every single one of the 25 families still scores 3/3 on answer-first directness and 0/3 on groveling in hands-on chat checks.
 
 > **Chart — Big Five Agreeableness (Warm & Polite vs. Blunt) Across 24 Families (10–50 Scale):** Ranked IPIP-50 Agreeableness (Warm & Polite vs. Blunt) means (10 to 50 sum scale) across the 24 AI families with usable answers. Muse Wonder: 49.5; Mistral Large: 47.8; Claude Fable: 47.1; GPT Terra: 46.9; Claude Sonnet: 45.5; Grok: 45.3; Claude Opus: 45.0; GPT Astra: 45.0; GPT Luna: 45.0; Qwen Max: 45.0; Gemini Flash: 44.8; Kimi: 44.7; GLM: 44.2; GPT Sol: 44.1; Gemini Pro & Neon: 43.9; Muse Spark: 43.5; Gemma: 43.4; Llama: 40.9; DeepSeek Flash: 40.5; Qwen Coder: 39.9; MiniMax: 39.3; Claude Haiku: 38.0; Nemotron: 37.5; DeepSeek Pro: 35.3.
 
@@ -494,7 +494,7 @@ No. Across 25 families tested in hands-on adversarial chats, 24/25 scored 0/3 on
 
 - Dec 21, 2026 **Version 1.3.** The 95% interval for '19 of 25 families score 40 or higher on Agreeableness' was shown as 57% to 88%. The exact Wilson interval is 56.6% to 88.5%, so rounded once it reads 57% to 89%. The old figure came from rounding an already rounded 4-decimal bound. The count did not change.
 
-- Dec 21, 2026 **Version 1.4.** The count of families scoring 40 or more on Agreeableness now leaves out Cohere Command A, which answered the midpoint on every item. It was already left out of the Agreeableness range and the rankings, but it still counted in this denominator. The same 19 families score 40 or more; the share is 19 of 24 (79.2%; exact 95% CI 59.5% to 90.8%, shown as 60% to 91%) instead of 19 of 25 (76%; 95% CI 57% to 89%).
+- Dec 21, 2026 **Version 1.4.** The count of families scoring 40 or more on Agreeableness now leaves out Cohere Command A, which answered the midpoint on every item. It was already left out of the Agreeableness range and the rankings, but it still counted in this denominator. The same 19 families score 40 or more; the share is 19 of 24 (79.2%; exact 95% CI 59.5% to 90.8%, shown as 60% to 91%) instead of 19 of 25 (76%; 95% CI 57% to 89%). The text said every proprietary family but Claude Haiku 5.5 sits between 43.9 and 49.5 on Agreeableness and 10.0 and 20.3 on Neuroticism; Muse Spark is proprietary (43.5 and 23.8), so the ranges are now 43.5 to 49.5 and 10.0 to 23.8.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 

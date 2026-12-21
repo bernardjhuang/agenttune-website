@@ -7636,7 +7636,7 @@
         "tier": "jury"
       },
       "headline": {
-        "value": "30 → 5 pts",
+        "value": "30.0 → 5.0 points",
         "label": "Gap between models, no prompt vs numbered checklist",
         "note": "200 replies, 5 models"
       },
@@ -12494,7 +12494,7 @@
       "kind": "survey",
       "question": "Which four-letter MBTI-style type does each of 25 AI families give in fresh chats, and how often does a result sit too close to a border to name?",
       "status": "exploratory",
-      "version": "1.2",
+      "version": "1.3",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -13519,8 +13519,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). MBTI results for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-mbti-personalities",
-        "bibtex": "@techreport{huang2026_ai_mbti_personalities,\n  author = {Huang, Bernard},\n  title = {{MBTI results for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-mbti-personalities}\n}",
+        "apa": "Huang, B. (2026, December 21). MBTI results for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-mbti-personalities",
+        "bibtex": "@techreport{huang2026_ai_mbti_personalities,\n  author = {Huang, Bernard},\n  title = {{MBTI results for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-mbti-personalities}\n}",
         "csl_json": {
           "id": "huang2026_ai_mbti_personalities",
           "type": "report",
@@ -13542,7 +13542,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.2",
+          "version": "1.3",
           "URL": "https://agent-tune.com/research/ai-mbti-personalities"
         },
         "date": "2026-12-21"
@@ -30330,7 +30330,7 @@
       "kind": "profile_overview",
       "question": "What personality scores do OpenAI's four model families give in fresh chats, and how steady are they?",
       "status": "exploratory",
-      "version": "1.2",
+      "version": "1.3",
       "published": "2026-09-25",
       "updated": "2026-12-21",
       "collected": {
@@ -30992,8 +30992,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-chatgpt",
-        "bibtex": "@techreport{huang2026_what_personality_type_is_chatgpt,\n  author = {Huang, Bernard},\n  title = {{What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-chatgpt}\n}",
+        "apa": "Huang, B. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-chatgpt",
+        "bibtex": "@techreport{huang2026_what_personality_type_is_chatgpt,\n  author = {Huang, Bernard},\n  title = {{What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-chatgpt}\n}",
         "csl_json": {
           "id": "huang2026_what_personality_type_is_chatgpt",
           "type": "report",
@@ -31015,7 +31015,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.2",
+          "version": "1.3",
           "URL": "https://agent-tune.com/research/what-personality-type-is-chatgpt"
         },
         "date": "2026-12-21"
@@ -31031,7 +31031,7 @@
       "kind": "profile_overview",
       "question": "What personality scores do Anthropic's four Claude families give in fresh chats, and how steady are they?",
       "status": "exploratory",
-      "version": "1.1",
+      "version": "1.2",
       "published": "2026-09-25",
       "updated": "2026-12-21",
       "collected": {
@@ -31469,8 +31469,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude",
-        "bibtex": "@techreport{huang2026_what_personality_type_is_claude,\n  author = {Huang, Bernard},\n  title = {{What personality type does Claude test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-claude}\n}",
+        "apa": "Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude",
+        "bibtex": "@techreport{huang2026_what_personality_type_is_claude,\n  author = {Huang, Bernard},\n  title = {{What personality type does Claude test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-claude}\n}",
         "csl_json": {
           "id": "huang2026_what_personality_type_is_claude",
           "type": "report",
@@ -31492,7 +31492,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.1",
+          "version": "1.2",
           "URL": "https://agent-tune.com/research/what-personality-type-is-claude"
         },
         "date": "2026-12-21"
@@ -31508,7 +31508,7 @@
       "kind": "profile_overview",
       "question": "What personality scores do Google's three model families give in fresh chats?",
       "status": "exploratory",
-      "version": "1.1",
+      "version": "1.2",
       "published": "2026-09-25",
       "updated": "2026-12-21",
       "collected": {
@@ -32033,8 +32033,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini",
-        "bibtex": "@techreport{huang2026_what_personality_type_is_gemini,\n  author = {Huang, Bernard},\n  title = {{What personality type does Google Gemini test as across Pro, Flash, and Gemma?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-gemini}\n}",
+        "apa": "Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini",
+        "bibtex": "@techreport{huang2026_what_personality_type_is_gemini,\n  author = {Huang, Bernard},\n  title = {{What personality type does Google Gemini test as across Pro, Flash, and Gemma?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-gemini}\n}",
         "csl_json": {
           "id": "huang2026_what_personality_type_is_gemini",
           "type": "report",
@@ -32056,7 +32056,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.1",
+          "version": "1.2",
           "URL": "https://agent-tune.com/research/what-personality-type-is-gemini"
         },
         "date": "2026-12-21"
@@ -32072,7 +32072,7 @@
       "kind": "profile_overview",
       "question": "What personality scores do Meta's Muse and Llama families give in fresh chats?",
       "status": "exploratory",
-      "version": "1.1",
+      "version": "1.2",
       "published": "2026-09-25",
       "updated": "2026-12-21",
       "collected": {
@@ -32551,8 +32551,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-muse",
-        "bibtex": "@techreport{huang2026_what_personality_type_is_muse,\n  author = {Huang, Bernard},\n  title = {{What personality type do Meta Muse and Llama test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-muse}\n}",
+        "apa": "Huang, B. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-muse",
+        "bibtex": "@techreport{huang2026_what_personality_type_is_muse,\n  author = {Huang, Bernard},\n  title = {{What personality type do Meta Muse and Llama test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-muse}\n}",
         "csl_json": {
           "id": "huang2026_what_personality_type_is_muse",
           "type": "report",
@@ -32574,7 +32574,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.1",
+          "version": "1.2",
           "URL": "https://agent-tune.com/research/what-personality-type-is-muse"
         },
         "date": "2026-12-21"

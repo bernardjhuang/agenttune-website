@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/what-personality-type-is-gemini
 Research · Personality Atlas · Google
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 (revised)](https://agent-tune.com/research/what-personality-type-is-gemini#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/what-personality-type-is-gemini#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 150 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 13 ranked checkpoints of these families have 450 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -268,6 +268,8 @@ In our behavior checks, Gemini 4 Neon leads directly with the core answer (3/3),
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (13 checkpoints, 450 runs).
 
+- Dec 21, 2026 **Version 1.2.** The summary opened with the page's question followed by a colon. It now opens 'Across the 3 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed.
+
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
 - Sep 25, 2026 **Version 1.0.** First published.
@@ -275,7 +277,7 @@ In our behavior checks, Gemini 4 Neon leads directly with the core answer (3/3),
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini
+Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini
 Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha256 d21f4ac02812); https://agent-tune.com/research/data/model-profiles/gemma.json (sha256 f50ad7529dfc); https://agent-tune.com/research/data/model-profiles/gemini-flash.json (sha256 abb50133ee48)
 ```
 
@@ -287,7 +289,7 @@ Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha25
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/what-personality-type-is-gemini},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-gemini.md. Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha256 d21f4ac02812); https://agent-tune.com/research/data/model-profiles/gemma.json (sha256 f50ad7529dfc); https://agent-tune.com/research/data/model-profiles/gemini-flash.json (sha256 abb50133ee48)}
 }

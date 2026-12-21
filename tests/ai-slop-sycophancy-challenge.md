@@ -65,7 +65,7 @@ By turn 8 (~7.7k tokens of stack traces and logs), pooled style-rule adherence d
 - **A:** Repeating the entire 500-word system prompt in ALL CAPS.
 - **B:** It scored higher at turn 8 in the original run (93.8% against 78.1%), but it was not retested, so its effect is unconfirmed.
 - **C:** Lowering temperature alone fixed 100% of long-context persona drift.
-- **Answer:** B — GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held their style rules at every depth. DeepSeek V4 Pro dropped them at turn 8 in the original run (31.25%) and in a replication (2.1%), and had only partly recovered by turn 12 (85.4%). The 18-token reminder scored higher at turn 8 in the original run (93.8% pooled), but it was not part of the replication, so its effect is unconfirmed.
+- **Answer:** B — GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held their style rules at every depth. DeepSeek V4 Pro dropped them at turn 8 in the original run (31.2%) and in a replication (2.1%), and had only partly recovered by turn 12 (85.4%). The 18-token reminder scored higher at turn 8 in the original run (93.8% pooled), but it was not part of the replication, so its effect is unconfirmed.
 - **Source:** https://agent-tune.com/research/ai-persona-half-life-context-drift
 - **Fix rule:** In long debugging threads (8+ turns of logs), try a brief inline contract reminder ("Answer first, zero filler, cite verified checks"); its effect is not yet confirmed.
 

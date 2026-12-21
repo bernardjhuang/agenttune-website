@@ -483,7 +483,7 @@ Start from the [25-Family × 6-Test Atlas Overview](https://agent-tune.com/resea
 ### Cite this directory
 
 ```
-Huang, B. (2026). AgentTune AI Model Personality Profiles (25 Families, 87 Primary Checkpoints). AgentTune. https://agent-tune.com/models/
+Huang, B. (2026, December 21). AgentTune AI Model Personality Profiles (25 Families, 87 Primary Checkpoints) [Data set]. AgentTune. https://agent-tune.com/models/
 ```
 
 ```
@@ -492,6 +492,7 @@ Huang, B. (2026). AgentTune AI Model Personality Profiles (25 Families, 87 Prima
   title       = {AgentTune AI Model Personality Profiles (25 Families)},
   institution = {AgentTune},
   year        = {2026},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/},
   note        = {87 primary checkpoints across 25 families (93 tested including 6 sparse checkpoints); JSON index at https://agent-tune.com/research/data/model-profiles/index.json}
 }

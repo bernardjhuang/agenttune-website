@@ -5,7 +5,7 @@
   "question": "What personality scores do Anthropic's four Claude families give in fresh chats, and how steady are they?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-09-25",
@@ -21,6 +21,13 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (14 checkpoints, 499 runs). The first key finding \"Peak Warmth\" is relabelled \"Highest Agreeableness (Claude Fable)\", since the number is Big Five Agreeableness. The version paragraph now lists the scores without a claim about direction, and says the runs did not all use the same settings. Opus release dates in the profile prose now come from the checkpoint release field (4.1 2025-08, 4.8 2026-05, 5 2026-07)."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "type": "revision",
+      "title": "Summary opens with the families on the page",
+      "change": "The summary opened with the page's question followed by a colon. It now opens 'Across the 4 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed."
     }
   ],
   "collected": {
@@ -458,8 +465,8 @@
   "models_main_count": 4,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude",
-    "bibtex": "@techreport{huang2026_what_personality_type_is_claude,\n  author = {Huang, Bernard},\n  title = {{What personality type does Claude test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-claude}\n}",
+    "apa": "Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude",
+    "bibtex": "@techreport{huang2026_what_personality_type_is_claude,\n  author = {Huang, Bernard},\n  title = {{What personality type does Claude test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-claude}\n}",
     "csl_json": {
       "id": "huang2026_what_personality_type_is_claude",
       "type": "report",
@@ -481,7 +488,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.1",
+      "version": "1.2",
       "URL": "https://agent-tune.com/research/what-personality-type-is-claude"
     },
     "date": "2026-12-21"

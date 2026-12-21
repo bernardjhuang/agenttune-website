@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-mbti-personalities
 Research · Personality Atlas · MBTI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-mbti-personalities#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-mbti-personalities#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -109,7 +109,7 @@ Qwen Max splits cleanly (4% ties) while Claude Haiku and Cohere hover at midpoin
 
 Border-heavy is not always random noise: Qwen 4 Max hits an exact axis border only 4% of the time yet splits 50% INTJ against 38% INTP. By contrast, Cohere Command A lands on neutral borders in 100% of runs (0% clear) even though it still answers 3/3 hands-on behavior checks directly first.
 
-Version updates reshape border rates by up to 100 percentage points
+Version updates reshape border rates by up to 100 points
 
 GPT Astra dropped from 100% IXTJ borders on 6-astra to 100% clear ISTJ on 6.2-astra (-100%), Grok dropped from 100% midpoints on 4.20 to 46% INTJ / 30% borders on 4.7 (-70%), and Gemma flipped from 53% INFP borders (Gemma 2) to 92% clear INTJ (Gemma 4, -49%). Going the opposite way, Claude Haiku rose +40 points in borders (50% to 90%) and Muse Spark rose +38 points (0% INTJ to 46% ISTJ / 38% borders).
 
@@ -402,12 +402,14 @@ No, and our archive cannot name a single "first" non-INTJ model. Earlier May 202
 
 - Dec 21, 2026 **Version 1.2.** Cohere Command A's consistency label in the family tables is now "Midpoint answers on every item" instead of "Very steady", because its zero spread is midpoint abstention. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). No data value changed.
 
+- Dec 21, 2026 **Version 1.3.** A finding title said version updates reshape border rates 'by up to 100 percentage points'; it now says 'by up to 100 points', the word the site uses for a difference between two percentages. No number changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). MBTI results for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-mbti-personalities
+Huang, B. (2026, December 21). MBTI results for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-mbti-personalities
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-mbti-personalities.json
 ```
 
@@ -419,7 +421,7 @@ Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-mbti-personalities},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-mbti-personalities.md. Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-mbti-personalities.json}
 }

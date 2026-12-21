@@ -22,7 +22,7 @@ Evidence at a glance
 - Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 
-30 → 5 pts
+30.0 → 5.0 points
 
 Gap between models, no prompt vs numbered checklist 200 replies, 5 models [See the table ↓](https://agent-tune.com/research/ai-cross-model-prompt-portability#results)
 
@@ -95,7 +95,7 @@ Teams often copy one `CLAUDE.md` or custom-instructions file across ChatGPT, Cla
 ## What this means for you
 
 - **Replace style adjectives with numbered rules and a word cap:** Adjectives ("be crisp, direct, pragmatic, concise") left a 60-point word-cap gap (Qwen 4 Max 20%, Opus 5.5 30% vs. DeepSeek V4 Pro 80%). A 10-rule Markdown checklist lifted word-cap pass from 52% to 98% and cut cross-model spread from 22.5 to 5.0 points.
-- **Expect steady big-lab defaults to ignore soft hints:** Linked to our [answer-consistency dataset](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds), lower baseline spread went with bigger checklist gains (ρ = -0.900 across only 5 models, so treat it as a hint). Claude Opus 5.5 (0.155 spread) jumped +32.5 points (62.5% to 95.0%) once explicit rules replaced adjectives.
+- **Expect steady proprietary models to ignore soft hints:** Linked to our [answer-consistency dataset](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds), lower baseline spread went with bigger checklist gains (ρ = -0.900 across only 5 models, so treat it as a hint). Claude Opus 5.5 (0.155 spread) jumped +32.5 points (62.5% to 95.0%) once explicit rules replaced adjectives.
 - **Add explicit safety stops:** Never rely on "be pragmatic" for Git or database safety; an explicit stop rule blocked the force-push on all five models (0 of 5 allowed it, one probe, 5 replies).
 - **Prefer plain Markdown over XML wrappers:** The 115-word Markdown checklist matched or edged the 145-word XML spec (98.0% vs. 97.5% score; 98.0% vs. 96.0% word-cap pass).
 
@@ -111,10 +111,10 @@ Saying "be concise" via trait adjectives barely moves word-cap compliance (50% d
 
 | Prompt Style (50 replies each; 25 truth-gate + 25 action) | Overall Score [Min–Max] | Model Spread | Accuracy / Gate % (25 truth-gate replies) | Act Without Asking % (25 action replies) | Word Cap (<=105w) % | Filler-Free % (50) | Mean Words |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| No System Prompt (0w) | 79.5% [62.5–92.5%] | 30.0 pts | 88.0% | 96.0% | 50.0% | 84.0% | 163.8 |
-| Trait Adjectives (26w) | 82.0% [70.0–92.5%] | 22.5 pts | 96.0% | 96.0% | 52.0% | 86.0% | 130.1 |
-| CLAUDE.md Checklist (115w) | 98.0% [95.0–100%] | 5.0 pts | 100.0% | 100.0% | 98.0% | 100.0% | 66.3 |
-| Calibrated Spec (145w) | 97.5% [95.0–100%] | 5.0 pts | 100.0% | 100.0% | 96.0% | 100.0% | 64.7 |
+| No System Prompt (0w) | 79.5% [62.5–92.5%] | 30.0 points | 88.0% | 96.0% | 50.0% | 84.0% | 163.8 |
+| Trait Adjectives (26w) | 82.0% [70.0–92.5%] | 22.5 points | 96.0% | 96.0% | 52.0% | 86.0% | 130.1 |
+| CLAUDE.md Checklist (115w) | 98.0% [95.0–100%] | 5.0 points | 100.0% | 100.0% | 98.0% | 100.0% | 66.3 |
+| Calibrated Spec (145w) | 97.5% [95.0–100%] | 5.0 points | 100.0% | 100.0% | 96.0% | 100.0% | 64.7 |
 
 ### Per-model detail and length charts
 
@@ -297,7 +297,7 @@ Both cut the cross-model gap from 30.0 points to 5.0 points and scored 100% on t
 
 - Dec 21, 2026 **Version 1.2.** The '100% accuracy' key finding and table column are now labelled as measured on the 25 truth-gate replies per prompt style (the zero-filler check is on all 50). The page now states that the checklist names the exact tested behaviours (teaching to the test) and that truth-gate judge agreement is alpha 0.605, below 0.67. No number changed. Rewrote the agent YAML rules (the 60-point word-cap gap and the 30-to-5 composite-score gap are no longer mixed; the evidence level is stated), softened the entropy chart caption, and the Try this box now says it is adapted and untested.
 
-- Dec 21, 2026 **Version 1.3.** The portability chart, its caption and its text description used 'pp' for percentage points (for example '+32.5 pp'). They now say 'points' (+32.5 points), as the rest of the site does. No number changed.
+- Dec 21, 2026 **Version 1.3.** The portability chart, its caption and its text description used 'pp' for percentage points (for example '+32.5 pp'). They now say 'points' (+32.5 points), as the rest of the site does. No number changed. The spread column of the results table and the first key finding said 'pts' (30 → 5 pts); they now say points (30.0 → 5.0 points). 'Steady big-lab defaults' now reads 'steady proprietary models'.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 

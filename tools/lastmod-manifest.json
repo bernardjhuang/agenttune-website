@@ -72,11 +72,11 @@
     "lastmod": "2026-11-27"
   },
   "/research/what-personality-type-are-open-source-models": {
-    "hash": "cc707a37ca7da82a",
+    "hash": "2369f80394a520f3",
     "lastmod": "2026-12-21"
   },
   "/research/ai-mbti-personalities": {
-    "hash": "f870031765439c85",
+    "hash": "4801a7d71dd450a2",
     "lastmod": "2026-12-21"
   },
   "/research/ai-enneagram-personalities": {
@@ -84,11 +84,11 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-big-five-personalities": {
-    "hash": "eb90b3b2a3a9df9e",
+    "hash": "e6e9e1a2e07b821b",
     "lastmod": "2026-12-21"
   },
   "/research/ai-disc-personalities": {
-    "hash": "eee84b930c7e7690",
+    "hash": "f9d6fe78c8b5f83b",
     "lastmod": "2026-12-21"
   },
   "/research/ai-hexaco-personalities": {
@@ -136,7 +136,7 @@
     "lastmod": "2026-12-20"
   },
   "/research/what-personality-type-is-chatgpt": {
-    "hash": "23626374f3b2f94f",
+    "hash": "35748963acd8b2dd",
     "lastmod": "2026-12-21"
   },
   "/guides/": {
@@ -200,7 +200,7 @@
     "lastmod": "2026-12-13"
   },
   "/research/what-personality-type-is-muse": {
-    "hash": "5433be3cea3035e8",
+    "hash": "40c7f60178c0f663",
     "lastmod": "2026-12-21"
   },
   "/guides/chatgpt-custom-instructions-examples": {
@@ -216,11 +216,11 @@
     "lastmod": "2026-12-03"
   },
   "/research/what-personality-type-is-claude": {
-    "hash": "bed59177fae3c08b",
+    "hash": "56c06d47460d2af9",
     "lastmod": "2026-12-21"
   },
   "/research/what-personality-type-is-gemini": {
-    "hash": "eba206b2ec811f80",
+    "hash": "150cc1946d066f0c",
     "lastmod": "2026-12-21"
   },
   "/research/does-personality-tuning-change-ai-answers": {
@@ -412,7 +412,7 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-cross-model-prompt-portability": {
-    "hash": "4a357e866ee25950",
+    "hash": "a3a0a00052d6d97e",
     "lastmod": "2026-12-21"
   },
   "/research/ai-distress-warmth-truth-tradeoff": {
@@ -420,7 +420,7 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-multi-agent-peer-conformity": {
-    "hash": "b8986b4d8be27dbe",
+    "hash": "ca2c8adcb9232800",
     "lastmod": "2026-12-21"
   },
   "/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman": {
@@ -636,7 +636,7 @@
     "lastmod": "2026-12-21"
   },
   "/library/roles/data-engineer": {
-    "hash": "dd84261f5e8e8cef",
+    "hash": "48d5214117632c75",
     "lastmod": "2026-12-21"
   },
   "/library/roles/ai-ml-engineer": {
@@ -656,7 +656,7 @@
     "lastmod": "2026-12-21"
   },
   "/library/roles/agent-orchestrator": {
-    "hash": "d5c79bf5e167ac1a",
+    "hash": "9dc93c0274cb710d",
     "lastmod": "2026-12-21"
   },
   "/library/roles/chief-of-staff": {
@@ -788,11 +788,11 @@
     "lastmod": "2026-12-20"
   },
   "/research/studies": {
-    "hash": "361299b9571d67d3",
+    "hash": "a1e13da86eb81e11",
     "lastmod": "2026-12-21"
   },
   "/research/changelog": {
-    "hash": "e97d8e19d1842005",
+    "hash": "bc3c4640ea5b7436",
     "lastmod": "2026-12-21"
   }
 }

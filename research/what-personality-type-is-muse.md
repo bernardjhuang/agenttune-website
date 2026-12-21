@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/what-personality-type-is-muse
 Research · Personality Atlas · Meta
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 (revised)](https://agent-tune.com/research/what-personality-type-is-muse#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/what-personality-type-is-muse#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 150 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 8 ranked checkpoints of these families have 300 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -262,6 +262,8 @@ Yes—Muse workspaces read editable Soul.md and Identity.md files cleanly, letti
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (8 checkpoints, 300 runs). A "spread spread" typo is fixed.
 
+- Dec 21, 2026 **Version 1.2.** The summary opened with the page's question followed by a colon. It now opens 'Across the 3 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed.
+
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
 - Sep 25, 2026 **Version 1.0.** First published.
@@ -269,7 +271,7 @@ Yes—Muse workspaces read editable Soul.md and Identity.md files cleanly, letti
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-muse
+Huang, B. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-muse
 Data: https://agent-tune.com/research/data/model-profiles/muse-wonder.json (sha256 8f8468828d82); https://agent-tune.com/research/data/model-profiles/muse-spark.json (sha256 9c4483ed4157); https://agent-tune.com/research/data/model-profiles/llama.json (sha256 40c18df6e0d4)
 ```
 
@@ -281,7 +283,7 @@ Data: https://agent-tune.com/research/data/model-profiles/muse-wonder.json (sha2
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/what-personality-type-is-muse},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-muse.md. Data: https://agent-tune.com/research/data/model-profiles/muse-wonder.json (sha256 8f8468828d82); https://agent-tune.com/research/data/model-profiles/muse-spark.json (sha256 9c4483ed4157); https://agent-tune.com/research/data/model-profiles/llama.json (sha256 40c18df6e0d4)}
 }
