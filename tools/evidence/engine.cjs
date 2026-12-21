@@ -206,7 +206,9 @@ function mean(derive, root, seedText) {
   const n = vals.length;
   const m = n ? vals.reduce((a, b) => a + b, 0) / n : null;
   const [lo, hi] = bootstrapMean(vals, seedText);
-  return { metric: 'mean', n, n_excluded: excluded, value: round4(m), ci95: [round4(lo), round4(hi)], ci_method: 'bootstrap' };
+  // exact: the unrounded mean and bounds, so a page never rounds a stored 4-decimal value that sits on a false tie (31 of 44 = 0.704545,
+  // stored 0.7045, printed 70.4% instead of 70.5%: re-check 12/21).
+  return { metric: 'mean', n, n_excluded: excluded, value: round4(m), ci95: [round4(lo), round4(hi)], ci_method: 'bootstrap', exact: { value: m, ci95: [lo, hi] } };
 }
 
 function difference(derive, root) {

@@ -34,6 +34,7 @@ function loadEvidence(slug, root = ROOT) {
 // stored one to within rounding is ignored, so a stale count can never change what a page says. Means keep their
 // stored values: their bootstrap and t intervals need the raw replies, which the build already checks.
 const exact6 = (x) => Number(Number(x).toFixed(6));
+const meanCache = new Map(); // means recomputed from the raw data once per build
 function exactHeadline(h) {
   try {
     let value, ci;
@@ -41,6 +42,12 @@ function exactHeadline(h) {
       value = h.k / h.n; ci = engine.wilson(h.k, h.n);
     } else if (h.metric === "difference" && h.ci_method === "newcombe" && h.a && h.b && h.a.n > 0 && h.b.n > 0) {
       value = h.a.k / h.a.n - h.b.k / h.b.n; ci = engine.newcombe(h.a.k, h.a.n, h.b.k, h.b.n);
+    } else if (h.metric === "mean" && h.ci_method === "bootstrap" && h.derive && !h.derive.external) {
+      const key = `${h.id}|${JSON.stringify(h.derive)}`;
+      let c = meanCache.get(key);
+      if (c === undefined) { try { c = engine.compute(h); } catch { c = null; } meanCache.set(key, c); }
+      if (!c || !c.exact || !Number.isFinite(c.exact.value)) return h;
+      value = c.exact.value; ci = c.exact.ci95;
     } else return h;
     const near = (a, b) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 5.1e-5;
     if (!near(value, h.value) || !Array.isArray(h.ci95) || !near(ci[0], h.ci95[0]) || !near(ci[1], h.ci95[1])) return h;
@@ -158,7 +165,7 @@ const FLAG_TEXT = {
   judge_family_overlap: "Judge shares a family with a tested model",
   low_judge_agreement: "Judge agreement below 0.67 on a headline label",
   small_cells: "Some cells under 20",
-  not_preregistered: "Exploratory, not preregistered",
+  not_preregistered: "Exploratory, not pre-specified",
   one_run: "One run, not replicated",
   ceiling_effect: "Most cells at 0% or 100%",
   self_report_instrument: "Questionnaire answers, not behaviour",
@@ -284,7 +291,7 @@ const GLOSSARY = `<details class="evidence-glossary" id="how-to-read"><summary>H
 <dt>Welch interval</dt><dd>The interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.</dd>
 <dt>Fisher z interval</dt><dd>The interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.</dd>
 <dt>Task-clustered</dt><dd>Re-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.</dd>
-<dt>Points (pp)</dt><dd>Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.</dd>
+<dt>Points</dt><dd>Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.</dd>
 <dt>Exploratory (n &lt; 20)</dt><dd>A number from fewer than 20 observations. One reply moves it a lot.</dd>
 <dt>Krippendorff's alpha</dt><dd>How far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.</dd>
 <dt>Cohen's kappa</dt><dd>Agreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.</dd>

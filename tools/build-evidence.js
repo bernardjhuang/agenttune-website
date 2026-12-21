@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const engine = require('./evidence/engine.cjs');
-const { exactHeadline, withAgreementFlag, citeApa, citeDate } = require('./evidence-render.js');
+const { exactHeadline, withAgreementFlag, citeApa, citeDate, fixedHalfEven } = require('./evidence-render.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://agent-tune.com';
@@ -124,11 +124,12 @@ function recompute(ev, slug, errors) {
 function numberForms(h) {
   const v = h.value; if (v === null || v === undefined) return [];
   const forms = new Set();
-  const addNum = x => { forms.add(x.toFixed(1)); forms.add(x.toFixed(2)); forms.add(x.toFixed(3)); forms.add(String(Number(x.toFixed(2)))); };
+  // Half to even on the stored digits, as the pages print it (toFixed decides ties on float noise: 4.525 gave 4.53).
+  const addNum = x => { for (const dp of [1, 2, 3]) forms.add(fixedHalfEven(x, dp)); forms.add(String(Number(fixedHalfEven(x, 2)))); };
   if (h.metric === 'mean') addNum(v);
-  if (h.metric !== 'mean' || (v >= 0 && v <= 1)) { // rates, differences and 0-1 scores are also written as percentages
+  if (h.metric !== 'mean' || (v >= 0 && v <= 1) || h.scale === 'percent') { // rates, differences, 0-1 scores and percent changes are also written as percentages
     const pct = Math.abs(v) * 100;
-    const one = pct.toFixed(1);
+    const one = fixedHalfEven(Math.abs(v), 1, 2);
     forms.add(one); if (one.endsWith('.0')) forms.add(String(Math.round(pct)));
     const tenths = pct * 10; // an exact tie (31.25) may be written either way
     if (Math.abs(tenths - Math.floor(tenths) - 0.5) < 1e-6) { forms.add((Math.floor(tenths) / 10).toFixed(1)); forms.add((Math.ceil(tenths) / 10).toFixed(1)); }

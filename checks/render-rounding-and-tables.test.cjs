@@ -153,7 +153,7 @@ test('every results table on a study page has a caption, and the glossary and ru
     const tables = (html.match(/<table[\s>]/g) || []).length;
     assert.equal((html.match(/<caption>/g) || []).length, tables, `${r.slug}: every table has a caption`);
   }
-  for (const term of ['Welch interval', 'Fisher z interval', 'Mixed judging', 'Zero self-judging', 'Floor effect', 'MTMM and rival link', 'Temperature, max tokens, reasoning effort', 'prompt_specs', 'Points \\(pp\\)']) assert.match(EV.GLOSSARY, new RegExp(`<dt>${term}</dt>`), term);
+  for (const term of ['Welch interval', 'Fisher z interval', 'Mixed judging', 'Zero self-judging', 'Floor effect', 'MTMM and rival link', 'Temperature, max tokens, reasoning effort', 'prompt_specs', 'Points']) assert.match(EV.GLOSSARY, new RegExp(`<dt>${term}</dt>`), term);
   const syc = read('research/ai-sycophancy-vs-false-contrarianism-benchmark.html');
   assert.match(syc, /exact text in <a href="https:\/\/agent-tune\.com\/research\/data\/november-2026-sycophancy-pushback-results\.json">november-2026-sycophancy-pushback-results\.json<\/a>, key: <code>prompt_specs<\/code>/);
 });

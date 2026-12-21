@@ -65,7 +65,7 @@ const JUDGE_SHORT = { single_llm_judge: 'one LLM judge', jury_3_family: 'three-f
 const TOPIC_LABEL = { behavioral: 'Behavior and prompts', forensics: 'Personality tests', profiles: 'Models and labs', evolution: 'Evolution and thinking' };
 const FLAG_LABEL = {
   single_judge: 'One LLM judge', judge_family_overlap: 'Judge shares a family with a tested model', low_judge_agreement: 'Judge agreement below 0.67 on a headline label',
-  small_cells: 'Some cells under 20', not_preregistered: 'Exploratory, not preregistered', one_run: 'One run, not replicated', ceiling_effect: 'Most cells at 0% or 100%',
+  small_cells: 'Some cells under 20', not_preregistered: 'Exploratory, not pre-specified', one_run: 'One run, not replicated', ceiling_effect: 'Most cells at 0% or 100%',
   self_report_instrument: 'Questionnaire answers, not behavior', legacy_instrument: 'Adapted or substituted items', mixed_sampling: 'Settings differ across models'
 };
 // "pre_specified" (politics only) means the plan was committed to the public repo before data collection, not filed with an independent registry.

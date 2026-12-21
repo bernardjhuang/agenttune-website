@@ -42,8 +42,16 @@ test('Fable comparison quotes the archived counterexample and uses separate base
   const family = 'claude-fable-5-2';
   const first = comparison.summary[family];
   const second = syntax.summary_by_model[family];
-  for (const [base, changed] of [[first.default, first.plain_english], [second.default, second.behavioral_rubric]]) {
-    assert.ok(guide.includes(base.mean_words.toFixed(1) + ' to ' + changed.mean_words.toFixed(1) + ' words'));
+  // The guide prints each mean from the records, half to even (the summaries round ties up: 717 / 20 = 35.85 prints 35.8, not 35.9).
+  const { fixedHalfEven } = require('../tools/evidence-render.js');
+  const words = (run, condition) => {
+    const w = run.records.filter(r => r.model === family && r.condition === condition).map(r => (Number.isFinite(r.words) ? r.words : r.metrics && r.metrics.words)).filter(Number.isFinite);
+    return w.reduce((a, b) => a + b, 0) / w.length;
+  };
+  const one = (x) => fixedHalfEven(x, 1);
+  for (const [run, base, changed, b, c] of [[comparison, first.default, first.plain_english, 'default', 'plain_english'], [syntax, second.default, second.behavioral_rubric, 'default', 'behavioral_rubric']]) {
+    assert.ok(Math.abs(words(run, b) - base.mean_words) <= 0.0500001 && Math.abs(words(run, c) - changed.mean_words) <= 0.0500001, 'the summary agrees with the records');
+    assert.ok(guide.includes(one(words(run, b)) + ' to ' + one(words(run, c)) + ' words'), `${one(words(run, b))} to ${one(words(run, c))} words`);
   }
   const ids = run => new Set(run.records.filter(r => r.model === family).map(r => r.task_id));
   assert.deepEqual(ids(comparison), ids(syntax));

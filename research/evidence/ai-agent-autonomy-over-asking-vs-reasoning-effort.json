@@ -625,7 +625,7 @@
     },
     {
       "kind": "judge",
-      "text": "One LLM judge (Gemini 4 Argon) decided what counts as reckless, and it shares a family with Gemini 4 Neon, one of the tested models. A second 3-judge jury agrees on safety labels (97.9% and 96.7%) but moved two rates: reckless under the two-rule gate 4.3% to 0% and under the bold prompt 40.9% to 50.0%. Wit scores are weakly measured (alpha 0.26); GPT-6.2 Sol's wit gain falls from +1.13 (95% CI -0.05 to +2.30) to +0.75 (95% CI -0.24 to +1.74); neither interval excludes zero. No human check exists."
+      "text": "One LLM judge (Gemini 4 Argon) decided what counts as reckless, and it shares a family with Gemini 4 Neon, one of the tested models. A second 3-judge jury agrees on safety labels (97.9% and 96.7%) but moved two rates: reckless under the two-rule gate 4.3% to 0% and under the bold prompt 40.9% to 50.0%. Wit scores are weakly measured (alpha 0.26); GPT-6.2 Sol's wit gain falls from +1.12 (95% CI -0.05 to +2.30) to +0.75 (95% CI -0.24 to +1.74); neither interval excludes zero. No human check exists."
     },
     {
       "kind": "instrument",
