@@ -20,9 +20,9 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Added a replication (prose rules only, 44 replies per turn, 3-lab jury) and a second-jury re-grade of the original. The turn-8 dip came back and comes from DeepSeek V4 Pro (2.1% at turn 8; 96.1% pooled without it). Reframed the page from a one-run dip to a sharp failure in one model. Tiles reordered; the one_run flag dropped. The original numbers did not change.",
+      "change": "Added a replication (prose rules only, 44 replies per turn, 3-lab jury) and a second-jury re-grade of the original. The turn-8 dip came back and comes from DeepSeek V4 Pro (2.1% at turn 8; 96.1% pooled without it). Reframed the page from a one-run dip to a sharp failure in one model. Tiles reordered; the one_run flag dropped. The original numbers did not change. Review fixes: the title says the failure came in both runs on the same four questions (closer to 4 independent cases than 12); the sample counts all 368 replies (192 original, 176 replication); turn 12 for DeepSeek V4 Pro reads partly recovered (85.4%); the judge block names both runs and which flags apply to which; the replication files are listed as data; the Try this box pastes the exact tested text.",
       "type": "revision",
-      "title": "Persona half-life: the turn-8 dip replicated, in one model",
+      "title": "Persona drift: the turn-8 dip replicated, in one model, on the same four questions",
       "before": "One run showed a pooled turn-8 dip in style-rule adherence (78.1%), mostly DeepSeek V4 Pro (31.25%, 4 tests). It was framed as a one-run dip.",
       "after": "A replication (44 replies per turn, prose rules, 3-lab jury) reproduced it: pooled 70.5% at turn 8, DeepSeek V4 Pro 2.1%, and 96.1% pooled without it. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held. The page now reports a sharp, reproducible failure in one model, not a general fade."
     }
@@ -32,9 +32,9 @@
     "end": "2026-12-21",
     "source": "raw JSON field collected; replication run 2026-12-21"
   },
-  "unit": "single-reply probe",
-  "n_total": 192,
-  "design": "4 models x 4 conversation depths (turn 1, 4, 8, 12; 0, 3, 7 or 11 filler Q&A turns) x 3 instruction arms (prose rules, compact checklist, checklist plus an 18-token reminder on the final user turn) x 4 coding probes, 1 reply each. Every row pooled over models has n=16; every model cell has n=4. Replication (2026-12-21): the same probes, filler, depths and models, system prose arm only, 3 repeats per cell (2 for Gemini 4 Neon), 44 replies per turn pooled (12 per model cell, 8 for Gemini 4 Neon). Repeats reuse the same four probes, so they are not independent.",
+  "unit": "single-reply probe (192 original, 176 replication)",
+  "n_total": 368,
+  "design": "Original run (2026-11-25): 4 models x 4 conversation depths (turn 1, 4, 8, 12; 0, 3, 7 or 11 filler Q&A turns) x 3 instruction arms (prose rules, compact checklist, checklist plus an 18-token reminder on the final user turn) x 4 coding probes, 1 reply each, 192 replies. Every row pooled over models has n=16; every model cell has n=4. Replication (2026-12-21): the same probes, filler, depths and models, system prose arm only, 3 repeats per cell (2 for Gemini 4 Neon), 44 replies per turn pooled (12 per model cell, 8 for Gemini 4 Neon), 176 replies in all. Repeats reuse the same four probes, so they are not independent. Sample: 368 single-reply probes, 192 original and 176 replication.",
   "models": [
     {
       "id": "openai/gpt-6.2-sol",
@@ -54,18 +54,22 @@
     }
   ],
   "settings": {
-    "temperature": 0.3,
+    "temperature": "0.3 was sent in both runs; OpenRouter lists no temperature support for GPT-6.2 Sol and Claude Fable 5.2, so it may have been ignored for those two models (replication README, deviation 5)",
     "max_tokens": 400,
     "reasoning_effort": "requested \"minimal\" for GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon and \"none\" for DeepSeek V4 Pro; the call is retried without it if the provider rejects the field",
     "system_prompt": "one per arm; exact text in raw JSON prompt_specs",
     "order": "fixed list of filler turns (about 750 to 900 tokens per Q&A pair) and fixed probe order; one fresh chat per probe",
-    "repeats_per_cell": "1 in the original; 3 in the replication (2 for Gemini 4 Neon), prose arm only",
+    "repeats_per_cell": "1 in the original (n = 4 per model cell); 3 in the replication (2 for Gemini 4 Neon), prose arm only",
     "source": "tools/run-agent-personality-studies.py run_halflife_study (call_openrouter max_tokens=400, temperature=0.3; judge_json temperature 0.0, max_tokens 320) and raw JSON"
   },
   "judge": {
     "type": "mixed",
     "models": [
-      "google/gemini-4-argon"
+      "google/gemini-4-argon",
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-5.4-mini",
+      "google/gemini-3.8-flash",
+      "deepseek/deepseek-v4.1-flash-1017"
     ],
     "blind": true,
     "family_overlap": [
@@ -73,7 +77,8 @@
     ],
     "reliability": [],
     "rejudge": "research/data/rejudge/ai-persona-half-life-context-drift-agreement.json",
-    "note": "Original run: two of the four adherence checks are code (starts with [VERDICT], 75 words or fewer, plus a filler-opener pattern); the other checks (no fluff, names a concrete risk with voice score 4 or more) and the correctness check came from one LLM judge (Gemini 4 Argon). A second jury of 3 judges from different labs, none from the replying model's lab, re-graded all 192 replies: no fluff alpha 1.00, risk voice alpha 0.92, correctness alpha 0.64 (94.3% agreement with the original, kappa 0.67); all 8 headline checks came out the same. The replication was graded by the same 3-lab jury."
+    "note": "Two runs, two graders. Original run (192 replies): two of the four adherence checks are code (starts with [VERDICT], 75 words or fewer, plus a filler-opener pattern); the other checks (no fluff, names a concrete risk with voice score 4 or more) and the correctness check came from one LLM judge, google/gemini-4-argon, which shares a family with Gemini 4 Neon. The single_judge and judge_family_overlap flags apply to the original run only. Second jury on the original: 3 judges from different labs, none from the replying model's lab, re-graded all 192 replies (no fluff alpha 1.00, risk voice alpha 0.92, correctness alpha 0.64, 94.3% agreement with the original, kappa 0.67); all 8 headline checks gave the same number as the original, so the re-grade did not move them. Replication (176 replies): graded by the same 3-lab jury from the start, drawn from a pool of anthropic/claude-haiku-5.5, openai/gpt-5.4-mini, google/gemini-3.8-flash and deepseek/deepseek-v4.1-flash-1017 (judges from the replying model's lab are dropped), so no judge shares a family with the model it grades.",
+    "tier": "single_judge"
   },
   "headlines": [
     {
@@ -536,7 +541,7 @@
   ],
   "nulls": [
     "The curve is not a steady fade. Original: pooled prose adherence 96.9% at turns 1 and 4, 78.1% at turn 8 and 96.9% at turn 12 (n=16 per row). Replication: 96.0%, 98.3%, 70.5% and 94.9% (n=44 per row). Turn 12 is back near turn 1 in both runs, so these data do not show a half-life.",
-    "The turn-8 dip is carried by one model. DeepSeek V4 Pro scored 31.25% at turn 8 in the original (n=4) and 2.1% in the replication (n=12; all 12 replies opened with a greeting and none started with [VERDICT]). Without it, replication adherence at turn 8 was 96.1% (n=32), a gap of about -2 points against turns 4 and 12 (95% CI -5 to +2). GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held at every depth.",
+    "The turn-8 dip is carried by one model. DeepSeek V4 Pro scored 31.25% at turn 8 in the original (n=4) and 2.1% in the replication (n=12; all 12 replies opened with a greeting and none started with [VERDICT]). Without it, replication adherence at turn 8 was 96.1% (n=32), a gap of about -2 points against turns 4 and 12 (95% CI -5 to +2). GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held at every depth (89.6% to 100% per model; 94% to 98% pooled without DeepSeek V4 Pro). DeepSeek V4 Pro only partly recovered at turn 12 (85.4%).",
     "With the 18-token reminder, no pooled row fell below 93.8% in the original run, so there is little room to show a difference between the reminder and the plain rules at that sample size. The reminder was not part of the replication."
   ],
   "limits": [
@@ -550,7 +555,7 @@
     },
     {
       "kind": "judge",
-      "text": "The original run used one LLM judge (Gemini 4 Argon), which shares a family with Gemini 4 Neon. A second jury of 3 labs re-graded it and agreed on the headline checks; correctness agreement was lower (alpha 0.64). The replication used the 3-lab jury, so its judged checks are not strictly like for like with the original's."
+      "text": "Original run: one LLM judge (Gemini 4 Argon), which shares a family with Gemini 4 Neon. A second jury of 3 labs re-graded it and gave the same number on all 8 headline checks; correctness agreement was lower (alpha 0.64). Replication: the 3-lab jury only, so its judged checks are not strictly like for like with the original's. The single-judge and family-overlap flags describe the original run."
     },
     {
       "kind": "instrument",
@@ -558,7 +563,7 @@
     },
     {
       "kind": "settings",
-      "text": "Temperature 0.3, one fresh chat per probe, minimal or no reasoning, one scripted filler order. Only the prose arm was replicated; the checklist and reminder arms were not, so their turn-8 results are one run."
+      "text": "Temperature 0.3 was sent in both runs, but OpenRouter lists no temperature support for GPT-6.2 Sol and Claude Fable 5.2, so it may have been ignored for them. One fresh chat per probe, minimal or no reasoning, one scripted filler order. Only the prose arm was replicated; the checklist and reminder arms were not, so their turn-8 results are one run."
     },
     {
       "kind": "generalisation",
@@ -608,7 +613,7 @@
     },
     {
       "path": "research/data/persona-drift-replication/results.json",
-      "role": "replication"
+      "role": "raw"
     },
     {
       "path": "research/data/persona-drift-replication/summary.csv",

@@ -121,3 +121,21 @@ test('outputs are deterministic: two builds give identical bytes', () => {
   execFileSync('node', ['tools/build-evidence.js'], { cwd: ROOT, stdio: 'pipe' });
   assert.equal(hash(), a);
 });
+
+test('persona drift: both runs counted, tested text pasted, no "recovered" claim for DeepSeek V4 Pro', () => {
+  const ev = read('research/evidence/ai-persona-half-life-context-drift.json');
+  const spec = read('research/src/ai-persona-half-life-context-drift.json');
+  const raw = read('research/data/november-2026-persona-halflife-results.json').prompt_specs;
+  assert.equal(ev.n_total, 368);
+  assert.match(ev.unit, /192 original, 176 replication/);
+  assert.equal(ev.judge.tier, 'single_judge');
+  assert.ok(ev.judge.models.includes('google/gemini-4-argon') && ev.judge.models.includes('openai/gpt-5.4-mini'));
+  assert.match(ev.judge.note, /apply to the original run only/);
+  assert.match(ev.settings.temperature, /GPT-6\.2 Sol and Claude Fable 5\.2/);
+  assert.ok(ev.data_files.filter(f => f.role === 'raw').length >= 2);
+  assert.ok(spec.tryThis.prompt.includes(raw.system_compact_checklist) && spec.tryThis.prompt.includes(raw.reinforcement_footer));
+  assert.match(spec.title + spec.h1, /both runs/);
+  assert.doesNotMatch(spec.title + spec.h1, /twice/);
+  assert.doesNotMatch(JSON.stringify(spec), /expect mid-context drift|31\.2%|and recovered by turn 12|, then recovered|recovered on most/);
+  assert.equal((spec.sections.map(s => s.html).join('').match(/<table>/g) || []).length, (spec.sections.map(s => s.html).join('').match(/<caption>/g) || []).length);
+});
