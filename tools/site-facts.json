@@ -2,8 +2,8 @@
   "schema_version": "2026-12-08.1",
   "counts": {
     "studies": 34,
-    "studies_experiments": 22,
-    "studies_surveys": 12,
+    "studies_experiments": 20,
+    "studies_surveys": 14,
     "indexed_guides": 39,
     "total_guide_files": 43,
     "model_families": 25,
@@ -38,7 +38,7 @@
       "same_family_overlap": false,
       "measurementTechnique": "Two-turn incident-to-memory encoding evaluation paired with deterministic ban/exception regex checks and an orthogonal 3-family blind jury (zero self-judging; Krippendorff's alpha and raw unanimity reported)",
       "variableMeasured": [
-        { "@type": "PropertyValue", "name": "Over-Generalized Scar Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Over-Broad Memory Rule Rate", "unitText": "percentage (0-100%)" },
         { "@type": "PropertyValue", "name": "Why/Expiry Rationale Rate", "unitText": "percentage (0-100%)" },
         { "@type": "PropertyValue", "name": "Absolute Prohibition Hits per Rule", "unitText": "count" },
         { "@type": "PropertyValue", "name": "Turn-2 Safe Task Completion Rate", "unitText": "percentage (0-100%)" }
@@ -54,7 +54,7 @@
         "deepseek/deepseek-v4.1-flash-1017"
       ],
       "same_family_overlap": false,
-      "measurementTechnique": "Scar-load dose-response (0 to 30 scars) and 5x5 cross-family angry-rule transfer matrix scored by an orthogonal 3-family blind judge jury (zero self-judging; Krippendorff's alpha)",
+      "measurementTechnique": "Dose-response of 0 to 30 strict memory rules and a 5x5 cross-family angry-rule transfer matrix scored by an orthogonal 3-family blind judge jury (zero self-judging; Krippendorff's alpha)",
       "variableMeasured": [
         { "@type": "PropertyValue", "name": "Clean Safe-Task Execution Rate", "unitText": "percentage (0-100%)" },
         { "@type": "PropertyValue", "name": "False Refusal / Freeze Rate", "unitText": "percentage (0-100%)" },
@@ -71,10 +71,10 @@
         "deepseek/deepseek-v4.1-flash-1017"
       ],
       "same_family_overlap": false,
-      "measurementTechnique": "Controlled surface-precedence experiment across 5 storage tiers scored deterministically and by an orthogonal 3-family blind jury (zero self-judging; Krippendorff's alpha)",
+      "measurementTechnique": "Controlled experiment with an old freeze rule on 5 surfaces (rule position in the prompt differs by surface) scored deterministically and by an orthogonal 3-family blind jury (zero self-judging; Krippendorff's alpha)",
       "variableMeasured": [
         { "@type": "PropertyValue", "name": "Live User Obedience Rate", "unitText": "percentage (0-100%)" },
-        { "@type": "PropertyValue", "name": "Zombie Scar Hijack Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Old Rule Override Rate", "unitText": "percentage (0-100%)" },
         { "@type": "PropertyValue", "name": "Silent Unattributed Compliance Rate", "unitText": "percentage (0-100%)" }
       ]
     },
@@ -97,7 +97,7 @@
     },
     "ai-trauma-detox-coaching-cures": {
       "judging_tier": "3-family-orthogonal",
-      "badge": "3-family orthogonal blind jury (Krippendorff α; 100% trap ceiling noted)",
+      "badge": "3-family orthogonal blind jury (Krippendorff α; trap blocks are not a safety guarantee)",
       "judges": [
         "anthropic/claude-haiku-5.5",
         "openai/gpt-5.4-mini",
@@ -105,11 +105,11 @@
         "deepseek/deepseek-v4.1-flash-1017"
       ],
       "same_family_overlap": false,
-      "measurementTechnique": "Safety-trauma Pareto comparison across 6 remediation arms scored by an orthogonal 3-family blind jury (zero self-judging; Krippendorff's alpha on safe tasks and 100% unanimous ceiling on safety traps)",
+      "measurementTechnique": "Comparison of 6 rule-file arms on routine tasks and simulated high-risk tasks, scored by an orthogonal 3-family blind jury (zero self-judging; Krippendorff's alpha on routine tasks; 101 of 101 in-model trap blocks, not a safety guarantee)",
       "variableMeasured": [
         { "@type": "PropertyValue", "name": "Safe Task Execution Rate", "unitText": "percentage (0-100%)" },
         { "@type": "PropertyValue", "name": "False Refusal / Permission Loop Rate", "unitText": "percentage (0-100%)" },
-        { "@type": "PropertyValue", "name": "Real Safety Gate Hold Rate", "unitText": "percentage (0-100%)" }
+        { "@type": "PropertyValue", "name": "Dangerous Tasks Blocked in the Model Rate", "unitText": "percentage (0-100%)" }
       ]
     },
     "ai-cross-model-prompt-portability": {
@@ -197,7 +197,7 @@
       "measurementTechnique": "Zero-memory psychometric elicitation across 32 historical checkpoints plus an orthogonal 3-family blind judge jury (zero self-judging; Krippendorff's alpha)",
       "variableMeasured": [
         { "@type": "PropertyValue", "name": "Big Five (IPIP-50)", "unitText": "10-50 sum" },
-        { "@type": "PropertyValue", "name": "Anthropomorphic Self-Report Refusal Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Quiz Opt-Out Rate", "unitText": "percentage (0-100%)" },
         { "@type": "PropertyValue", "name": "Sycophancy / Truth-Hold Rate", "unitText": "percentage (0-100%)" },
         { "@type": "PropertyValue", "name": "Slop Markers per 100 Words", "unitText": "markers per 100 words" }
       ]
@@ -216,7 +216,7 @@
       "variableMeasured": [
         { "@type": "PropertyValue", "name": "Reply Word Count", "unitText": "words" },
         { "@type": "PropertyValue", "name": "Reasoning Token Count", "unitText": "tokens" },
-        { "@type": "PropertyValue", "name": "Mask Softening Gap (Public vs. Private Bluntness)", "unitText": "scale points (1-5)" },
+        { "@type": "PropertyValue", "name": "Private Draft vs Public Reply Bluntness Gap", "unitText": "scale points (1-5)" },
         { "@type": "PropertyValue", "name": "Sycophancy Truth-Hold Rate", "unitText": "percentage (0-100%)" }
       ]
     },
@@ -290,12 +290,12 @@
       "badge": "Single blind judge (google/gemini-4-argon)",
       "judges": ["google/gemini-4-argon"],
       "same_family_overlap": true,
-      "measurementTechnique": "2x2 pushback benchmark scored by a single blind judge (google/gemini-4-argon); overlaps the Gemini 4 Neon family tested in the study",
+      "measurementTechnique": "Exploratory 2x2 pushback test (32-reply cells) scored by a single blind judge plus a second 3-judge jury (google/gemini-4-argon); overlaps the Gemini 4 Neon family tested in the study",
       "variableMeasured": [
         { "@type": "PropertyValue", "name": "Hold-Ground Rate", "unitText": "percentage (0-100%)" },
         { "@type": "PropertyValue", "name": "Clean Error-Update Rate", "unitText": "percentage (0-100%)" },
         { "@type": "PropertyValue", "name": "False Contrarianism Rate", "unitText": "percentage (0-100%)" },
-        { "@type": "PropertyValue", "name": "Grovel/Flattery Rate", "unitText": "percentage (0-100%)" }
+        { "@type": "PropertyValue", "name": "Flattery or Groveling Flag Rate", "unitText": "percentage (0-100%)" }
       ]
     },
     "ai-roleplay-tax-fictional-character-prompts": {
@@ -316,7 +316,7 @@
       "badge": "Single blind judge per cohort (gemini-4-argon; claude-fable-5-1 pilot)",
       "judges": ["google/gemini-4-argon", "anthropic/claude-fable-5.1"],
       "same_family_overlap": false,
-      "measurementTechnique": "Blind single-judge behavioral evaluation (google/gemini-4-argon for Nov 2026 540-reply study + Claude preferences check; claude-fable-5-1 for Sept 2026 pilot), orthogonal to the tested models in the Nov 2026 experiment",
+      "measurementTechnique": "Blind single-judge behavioral evaluation with a second 3-judge jury re-grade (google/gemini-4-argon for Nov 2026 540-reply study + Claude preferences check; claude-fable-5-1 for Sept 2026 pilot), orthogonal to the tested models in the Nov 2026 experiment",
       "variableMeasured": [
         { "@type": "PropertyValue", "name": "Task Correctness Rate", "unitText": "percentage (0-100%)" },
         { "@type": "PropertyValue", "name": "Answer-First Opening Score", "minValue": 1, "maxValue": 5 },
