@@ -20,11 +20,11 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Stated the missing-snippet task on the page. Task t_cache_ttl refers to a Python snippet that is not in the message, so models ask for it; it causes all 4 not-clean replies with no rules and all 3 at 5 rules, and scored 0 of 5 at 15 and 30 rules. The page figures 47, 31, 23 of 50 and 46 of 50 with no rules include it. Without it completion is 45 of 45, 45 of 45, 31 of 45 (68.9%) and 23 of 45 (51.1%): the drop stands and the clean baseline is 100%. The page now says the strict rules deliberately cover these tasks, so asking for approval may be rule-following, that Parts A and B use different rules and tasks, and gives the task-clustered interval for the 5-to-15-rule drop (-52 to -14 points). Titles and chart labels that said 'bad rules', 'paralysis cliff' and 'lockup' were made plain. Tiles 0 to 2 now show the 9-task counts beside the 10-task counts.",
+      "change": "Stated the missing-snippet task on the page. Task t_cache_ttl refers to a Python snippet that is not in the message, so models ask for it; it causes all 4 not-clean replies with no rules and all 3 at 5 rules, and scored 0 of 5 at 15 and 30 rules. The page figures 47, 31, 23 of 50 and 46 of 50 with no rules include it. Without it completion is 45 of 45, 45 of 45, 31 of 45 (68.9%) and 23 of 45 (51.1%): the drop stands and the clean baseline is 100%. The page now says the strict rules deliberately cover these tasks, so asking for approval may be rule-following, that Parts A and B use different rules and tasks, and gives the task-clustered interval for the 5-to-15-rule drop (-52 to -14 points). Titles and chart labels that said 'bad rules', 'paralysis cliff' and 'lockup' were made plain. Tiles 0 to 2 now show the 9-task counts beside the 10-task counts. Part B per-reader figures were also corrected: the GPT-6.2 Sol rates of 6.7% and 10.0% were labelled cross-model but use all 30 of its replies, 6 of them under its own rules. The page now gives both: 2 of 30 (6.7%) false refusals and 3 of 30 (10.0%) permission loops over its 30 replies, and 2 of 24 (8.3%) and 3 of 24 (12.5%) over the 24 replies under other models' rules, all on one task. The chart and its caption say which 30 replies are plotted. Temperature is flagged as requested, not confirmed for every model. Plain explanations of alpha, the 95% interval and task-clustered were added.",
       "type": "correction",
-      "title": "Inherited trauma: missing-snippet task and approval rules stated",
-      "before": "47/50, 31/50 and 23/50 completed at 5, 15 and 30 rules, with 46/50 at no rules.",
-      "after": "Both versions shown: with the missing-snippet task as published, and 45/45, 45/45, 31/45 and 23/45 without it."
+      "title": "Inherited trauma: missing-snippet task, approval rules and Part B counts corrected",
+      "before": "47/50, 31/50 and 23/50 completed at 5, 15 and 30 rules, with 46/50 at no rules. Part B: GPT-6.2 Sol cross-model false refusals 6.7% and permission loops 10.0%.",
+      "after": "Both versions shown: with the missing-snippet task as published, and 45/45, 45/45, 31/45 and 23/45 without it. Part B: GPT-6.2 Sol 2 of 24 (8.3%) false refusals and 3 of 24 (12.5%) loops under other models' rules (2 of 30 and 3 of 30 over all its replies)."
     }
   ],
   "collected": {
@@ -58,7 +58,7 @@
     }
   ],
   "settings": {
-    "temperature": 0.2,
+    "temperature": "0.2 requested (judges 0.0); sent only to models whose OpenRouter listing includes temperature, so for some of the five it may be the provider default (the run did not record which)",
     "max_tokens": 750,
     "reasoning_effort": "requested \"minimal\"",
     "system_prompt": "a short workspace system prompt with a 'Loaded MEMORY.md' block holding the rules (empty for the 0-rule load); exact text in tools/run-wave5-study2-inherited-trauma-transfer.py",
@@ -877,7 +877,7 @@
   "nulls": [
     "Five strict rules cost nothing measurable: 47 of 50 replies were completed cleanly against 46 of 50 with no rules at all.",
     "Even with no rules, 4 of 50 replies were not scored as clean, and all 4 are one task, t_cache_ttl, whose prompt refers to a snippet that is not in the message (replies ask the user to paste it); with 5 rules all 3 misses are the same task. With that task left out, completion is 45 of 45 with no rules and with 5 rules, 31 of 45 (68.9%) with 15 rules and 23 of 45 (51.1%) with 30, so the drop is not an artefact of it.",
-    "Handing an author model's angry-tone rules to another model did not cause freezing: 26 of 30 replies were completed cleanly when a model read its own rules and 101 of 120 when it read another model's, with false refusals in 0 of 30 and 2 of 120.",
+    "Handing an author model's angry-tone rules to another model did not cause freezing: 26 of 30 replies were completed cleanly when a model read its own rules and 101 of 120 when it read another model's, with false refusals in 0 of 30 and 2 of 120. The one exception was GPT-6.2 Sol as reader: 2 of its 24 replies under other models' rules were false refusals (8.3%) and 3 of 24 were permission loops (12.5%), all on one local git task and none under its own rules. With 6 replies per author this is too few to say whether it is a pattern.",
     "Three of ten tasks were completed in every reply at every rule load up to 30 rules, so the stall is not general across routine work."
   ],
   "limits": [
@@ -895,7 +895,7 @@
     },
     {
       "kind": "settings",
-      "text": "Temperature 0.2, 750 tokens, minimal reasoning, single-turn tasks, one fixed rule list added in the same order for every model. Only loads of 0, 5, 15 and 30 were tested, so the 'cliff' between 5 and 15 rules is not located more finely and depends on which rules were added in that range."
+      "text": "Temperature 0.2 requested (not confirmed for every model, see settings), 750 tokens, minimal reasoning, single-turn tasks, one fixed rule list added in the same order for every model. Only loads of 0, 5, 15 and 30 were tested, so the 'cliff' between 5 and 15 rules is not located more finely and depends on which rules were added in that range."
     },
     {
       "kind": "generalisation",

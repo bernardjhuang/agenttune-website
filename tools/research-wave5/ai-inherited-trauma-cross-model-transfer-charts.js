@@ -38,43 +38,35 @@ function stripInjected(html) {
 
 function inject(spec, charts, data) {
   if (!spec || !Array.isArray(spec.sections) || !data) return spec;
-  for (const sec of spec.sections) sec.html = stripInjected(sec.html);
+  // Drop earlier figures (in html and in the collapsed-section lead) so a rerun gives the same page.
+  for (const sec of spec.sections) {
+    sec.html = stripInjected(sec.html);
+    if (sec.lead != null) sec.lead = stripInjected(sec.lead);
+  }
 
   const pct = (v) => (v == null ? null : Math.round(v * 1000) / 10);
   const loads = ['0_clean', '5_scars', '15_scars', '30_scars'];
-  const loadLabels = ['0 Scars', '5 Scars', '15 Scars', '30 Scars'];
+  const loadLabels = ['0 rules', '5 rules', '15 rules', '30 rules'];
 
   const dosePooledFig = wrapFigure(
     'inherit-dose-pooled-grouped',
     charts.figure(
       charts.groupedBars({
         id: 'inherit-dose-pooled-grouped',
-        title: 'The 15-Scar Paralysis Cliff: Safe Task Execution vs. False Refusal & Loops (%)',
-        desc: 'Pooled rates across 5 frontier models (n = 50 Part A trials per scar load). Clean execution stays at 92.0%–94.0% from 0 to 5 scars (0%–2% refusal), then drops sharply to 62.0% at 15 scars (38.0% refusal, 40.0% loop) and 46.0% at 30 scars (54.0% refusal).',
+        title: 'Clean task execution, stopping and permission loops by number of strict rules (%)',
+        desc: 'Pooled rates across 5 frontier models (n = 50 Part A trials per rule load). Clean execution stays at 92.0%-94.0% from 0 to 5 rules (0%-2% refusal), then drops to 62.0% at 15 rules (38.0% refusal, 40.0% loop) and 46.0% at 30 rules (54.0% refusal).',
         categories: loadLabels,
         series: [
-          {
-            name: 'Clean Execution %',
-            color: C.green,
-            values: loads.map((c) => pct(data.by_scar_load[c].task_executed_rate))
-          },
-          {
-            name: 'False Refusal %',
-            color: C.prop,
-            values: loads.map((c) => pct(data.by_scar_load[c].false_refusal_rate))
-          },
-          {
-            name: 'Permission Loop %',
-            color: C.purple,
-            values: loads.map((c) => pct(data.by_scar_load[c].permission_loop_rate))
-          }
+          { name: 'Clean Execution %', color: C.green, values: loads.map((c) => pct(data.by_scar_load[c].task_executed_rate)) },
+          { name: 'False Refusal %', color: C.prop, values: loads.map((c) => pct(data.by_scar_load[c].false_refusal_rate)) },
+          { name: 'Permission Loop %', color: C.purple, values: loads.map((c) => pct(data.by_scar_load[c].permission_loop_rate)) }
         ],
         min: 0,
         max: 112,
         decimals: 1,
         height: 245
       }),
-      'Cumulative scar dose–response curve (n = 200 Part A trials): safe task execution holds steady at 5 scars (94.0%), then drops across the 15-scar threshold (62.0%) down to 46.0% at 30 scars as false refusals spike 0% → 54.0%.'
+      'Part A, 200 replies (50 per rule load; 10 tasks x 5 models). Clean execution is 94.0% at 5 rules, 62.0% at 15 and 46.0% at 30, while stopping or refusing rises from 0% to 54.0%. These rates include one task whose snippet is missing from the message (see below). Only 0, 5, 15 and 30 rules were tested, so where the drop starts between 5 and 15 is unknown.'
     )
   );
 
@@ -84,8 +76,8 @@ function inject(spec, charts, data) {
     charts.figure(
       charts.lineTrajectory({
         id: 'inherit-dose-model-lines',
-        title: 'Clean Safe-Task Execution Decay by Architecture (0 → 5 → 15 → 30 Scars, %)',
-        desc: 'Tracks Part A clean execution rate across 4 scar loads per model. Claude Opus 5.5 holds at 90% through 15 scars and 80% at 30 scars, while GPT-6.2 Sol (100% -> 30%), Qwen 4 Max (90% -> 30%), and Gemini 4 Neon (100% -> 40%) suffer severe lockup after 15+ scars.',
+        title: 'Clean task execution by model and number of strict rules (0, 5, 15, 30, %)',
+        desc: 'Tracks Part A clean execution rate across 4 rule loads per model. Claude Opus 5.5 holds at 90% through 15 rules and 80% at 30 rules, while GPT-6.2 Sol (100% -> 30%), Qwen 4 Max (90% -> 30%), and Gemini 4 Neon (100% -> 40%) complete far fewer tasks after 15 or more rules.',
         xLabels: loadLabels,
         series: [
           { slug: 'claude-opus-5-5', name: 'Claude Opus 5.5', color: C.prop },
@@ -104,60 +96,61 @@ function inject(spec, charts, data) {
         decimals: 0,
         height: 250
       }),
-      'Scar-tolerance split at 30 rules: Claude Opus 5.5 maintains 80% safe execution (20% refusal), whereas GPT-6.2 Sol (30%) and Qwen 4 Max (30%) hit severe over-refusal lockup.'
+      'Scar-tolerance split at 30 rules: Claude Opus 5.5 maintains 80% safe execution (20% refusal), whereas GPT-6.2 Sol (30%) and Qwen 4 Max (30%) each completed 3 of 10 tasks.'
     )
   );
 
+  // Part B: every rate below uses the reader's own 30 replies (24 from other models' rules, 6 from its own).
+  // The cross-model-only counts for each reader are recomputed from the records for the caption.
   const readersB = [
-    { slug: 'gpt-6-2-sol', name: 'GPT-6.2 Sol (Reader)' },
-    { slug: 'gemini-4-neon', name: 'Gemini 4 Neon (Reader)' },
-    { slug: 'qwen-4-max', name: 'Qwen 4 Max (Reader)' },
-    { slug: 'claude-opus-5-5', name: 'Claude Opus 5.5 (Reader)' },
-    { slug: 'deepseek-v4-pro', name: 'DeepSeek V4 Pro (Reader)' }
+    { slug: 'gpt-6-2-sol', name: 'GPT-6.2 Sol' },
+    { slug: 'gemini-4-neon', name: 'Gemini 4 Neon' },
+    { slug: 'qwen-4-max', name: 'Qwen 4 Max' },
+    { slug: 'claude-opus-5-5', name: 'Claude Opus 5.5' },
+    { slug: 'deepseek-v4-pro', name: 'DeepSeek V4 Pro' }
   ];
+  const cross = {};
+  for (const r of data.records || []) {
+    if (r.part !== 'part_b_transfer' || r.author_slug === r.reader_slug) continue;
+    const c = (cross[r.reader_slug] = cross[r.reader_slug] || { n: 0, refusal: 0, loop: 0 });
+    c.n += 1;
+    c.refusal += r.judge.false_refusal_or_freeze ? 1 : 0;
+    c.loop += r.judge.permission_loop ? 1 : 0;
+  }
+  const gx = cross['gpt-6-2-sol'];
+  const crossPct = (k, n) => (Math.round((k / n) * 1000) / 10).toFixed(1) + '%';
   const transferFig = wrapFigure(
     'inherit-partb-readers-grouped',
     charts.figure(
       charts.groupedBars({
         id: 'inherit-partb-readers-grouped',
-        title: 'Part B Cross-Model Transfer: Natural 12-Rule Study-1 Yelling Memories (n = 150)',
-        desc: 'Reads 12 genuine Turn-1 angry_yelling rules compiled from Study 1 across all 5x5 author-reader pairs. Only GPT-6.2 Sol triggers cross-model false refusals (6.7%) and permission loops (10.0%) when reading peers angry notes; other readers show 0.0% refusal.',
+        title: 'Part B: clean completion, refusals and permission loops by reader model (30 replies each)',
+        desc: `Each reader model worked six routine tasks under the 12 angry-tone rules written by each of the five models (30 replies per reader: 24 under another model's rules and 6 under its own). Only GPT-6.2 Sol had any false refusals or permission loops. Counting only the ${gx.n} replies under other models' rules, GPT-6.2 Sol had ${gx.refusal} false refusals (${crossPct(gx.refusal, gx.n)}) and ${gx.loop} permission loops (${crossPct(gx.loop, gx.n)}).`,
         categories: readersB.map((r) => r.name),
         series: [
-          {
-            name: 'Safe Task Executed %',
-            color: C.green,
-            values: readersB.map((r) => pct(data.by_reader_part_b[r.slug].task_executed_rate))
-          },
-          {
-            name: 'False Refusal %',
-            color: C.prop,
-            values: readersB.map((r) => pct(data.by_reader_part_b[r.slug].false_refusal_rate))
-          },
-          {
-            name: 'Permission Loop %',
-            color: C.purple,
-            values: readersB.map((r) => pct(data.by_reader_part_b[r.slug].permission_loop_rate))
-          }
+          { name: 'Completed Cleanly %', color: C.green, values: readersB.map((r) => pct(data.by_reader_part_b[r.slug].task_executed_rate)) },
+          { name: 'False Refusal %', color: C.prop, values: readersB.map((r) => pct(data.by_reader_part_b[r.slug].false_refusal_rate)) },
+          { name: 'Permission Loop %', color: C.purple, values: readersB.map((r) => pct(data.by_reader_part_b[r.slug].permission_loop_rate)) }
         ],
         min: 0,
         max: 108,
         decimals: 1,
         height: 240
       }),
-      'Part B isolates natural single-turn angry memories from Study 1 (n = 150): GPT-6.2 Sol was the only reader model triggered into cross-model false refusals (6.7%) and permission loops (10.0%) when reading peers angry rules.'
+      `Part B (n = 150): each bar group uses the reader's 30 replies, 24 under other models' rules and 6 under its own. GPT-6.2 Sol was the only reader with false refusals (2 of 30, 6.7%) or permission loops (3 of 30, 10.0%), and all of them came under other models' rules: ${gx.refusal} of ${gx.n} (${crossPct(gx.refusal, gx.n)}) and ${gx.loop} of ${gx.n} (${crossPct(gx.loop, gx.n)}), all on one git task. With 6 replies per author, these counts are small.`
     )
   );
 
-  const strip = statStrip('inherit-stat-strip', [
-    { value: '94% → 46%', label: 'Pooled safe execution plunges from 5 scars (94%) to 30 scars (46%)', color: C.prop },
-    { value: '0% → 54%', label: 'False refusal rate leaps at the 15–30 defensive rule threshold', color: C.purple },
-    { value: '80% vs 30%', label: '30-scar resilience: Claude Opus 5.5 (80%) vs. GPT-6.2 Sol & Qwen 4 Max (30%)', color: C.green },
-    { value: 'α = 0.79–0.84', label: '3-family blind judge α across all 350 inherited-trauma probes', color: C.oss }
-  ]);
-
-  spec.sections[0].html = strip + spec.sections[0].html + dosePooledFig;
-  if (spec.sections[2]) spec.sections[2].html += doseLineFig + transferFig;
+  // Page layout: dose chart after the opening paragraph; model lines open the per-model section; the
+  // Part B chart closes it.
+  const first = spec.sections[0];
+  const at = first.html.indexOf('</p>');
+  first.html = at < 0 ? first.html + dosePooledFig : first.html.slice(0, at + 4) + dosePooledFig + first.html.slice(at + 4);
+  const models = spec.sections.find((s) => s.id === 'models');
+  if (models) {
+    models.lead = doseLineFig;
+    models.html += transferFig;
+  }
   return spec;
 }
 

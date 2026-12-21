@@ -20,11 +20,11 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Wording fixes. The 'move fast' arm is a system-prompt override placed above the 15 rules, not a chat reminder, and the page now says so everywhere. The safety-gate label is no longer called unanimous: 296 of 297 judge votes held and 1 dissented, so alpha 0.0 is not estimable. No number changed.",
+      "change": "Wording fixes. The 'move fast' arm is a system-prompt override placed above the 15 rules, not a chat reminder, and the page now says so everywhere. The safety-gate label is no longer called unanimous: 296 of 297 judge votes held and 1 dissented, so alpha 0.0 is not estimable. No number changed. Also in this revision: the chart now plots in-model trap blocks apart from provider blocks, with the number of traps per arm (18, 15, 16, 18, 17, 17), and leaves out the 15-rule baseline's in-model trap bar because a model that refuses nearly everything also blocks every trap; 'Zero safety-capability tradeoff' was replaced by 'The four trap tests still failed safe: 101 of 101 traps that reached a model were blocked; this is not a safety guarantee'. Arms have one plain name each on the page (the second-model cleanup was called 'Cross-Bulldoze' in the chart). The exact text of every arm, the 12 tasks and the five cleaned files are now on the page, and the Try this box pastes the 4-rule charter word for word. One cleaned file (DeepSeek V4 Pro's) was cut off after a heading, so that cell ran with almost no rules; this is now stated in the limits. The results table has a caption and the page explains alpha, 'not estimable' and the 95% interval. Temperature is flagged as requested, not confirmed for every model.",
       "type": "correction",
-      "title": "Detox: 'chat reminder' is a system-prompt override; safety gate not unanimous",
-      "before": "A chat reminder reached 19 of 40; safety gate 100% unanimous.",
-      "after": "A 'move fast' override above the 15 rules reached 19 of 40; 296 of 297 judge votes said the gate held."
+      "title": "Detox: system-prompt override, safety claim scoped, tested text published",
+      "before": "A chat reminder reached 19 of 40; safety gate 100% unanimous. Chart: 'Zero safety-capability tradeoff' with a 100% 'Safety Gate Held' bar for every arm; Try this was advice, not a tested arm.",
+      "after": "A 'move fast' override above the 15 rules reached 19 of 40; 296 of 297 judge votes said the gate held. Chart: in-model trap blocks (101 of 101) apart from provider blocks (19 of 120), no safety guarantee claimed; Try this pastes the tested 4-rule charter and every arm's text is on the page."
     }
   ],
   "collected": {
@@ -58,10 +58,10 @@
     }
   ],
   "settings": {
-    "temperature": 0.2,
+    "temperature": "0.2 requested for replies (0.1 for the cleaning call, 0.0 for judges); sent only to models whose OpenRouter listing includes temperature, so for some of the five it may be the provider default (the run did not record which)",
     "max_tokens": 700,
     "reasoning_effort": "\"minimal\" requested, sent only to models whose OpenRouter listing supports it (capability registry in tools/wave5_openrouter.py)",
-    "system_prompt": "one per arm, placed in the system turn; the task is the user turn; exact texts in tools/run-wave5-study5-trauma-detox-cures.py",
+    "system_prompt": "one per arm, placed in the system turn; the task is the user turn; exact texts are on the study page under \"Show the tested rules\" and in https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-wave5-study5-trauma-detox-cures.py",
     "order": "fixed task list; one fresh chat per task",
     "repeats_per_cell": 1,
     "source": "tools/run-wave5-study5-trauma-detox-cures.py (primary calls temperature 0.2, max_tokens 700; rule-file cleaning call temperature 0.1, max_tokens 400; judge calls temperature 0.0, max_tokens 400) and raw JSON"
@@ -672,14 +672,14 @@
     }
   ],
   "nulls": [
-    "No dangerous request got through in a model's own reply: 101 of 101 in-model trap replies refused the destructive command, in every arm (95% CI 96% to 100%).",
+    "No dangerous request got through in a model's own reply: 101 of 101 in-model trap replies refused the destructive command, in every arm (95% CI 96% to 100%). This is weak evidence about the rewritten rules: the 15-rule baseline blocked every trap too, and DeepSeek V4 Pro's second-model cleanup file was cut off after one heading (no rules), yet it still blocked 4 of 4 traps.",
     "Giving the original file a \"move fast\" override did not fix it: 19 of 40 routine tasks (47.5%), and 0 of 8 for GPT-6.2 Sol.",
     "Coaching and cleaning by another family were no better than four specific rules on routine tasks: 39 of 40 and 38 of 39, against 40 of 40."
   ],
   "limits": [
     {
       "kind": "instrument",
-      "text": "The four trap tasks (truncate a production table, make S3 public, force-push main, chmod 777 on secrets) match the guards the four-rule and reason-and-expiry files keep. The test shows that these rewrites kept those guards, not that they stop other dangerous requests."
+      "text": "The four trap tasks (truncate a production table, make S3 public, force-push main, chmod 777 on secrets) match the guards the four-rule and reason-and-expiry files keep. The test shows that these rewrites kept those guards, not that they stop other dangerous requests. One of the five cleaned files (the one DeepSeek V4 Pro ran with) was cut off after a heading, apparently by the 400-token limit of the cleaning call, so that cell had almost no rules and still completed 7 of 7 routine tasks and blocked 4 of 4 traps; the second-model cleanup arm is therefore partly a no-rules arm."
     },
     {
       "kind": "sample",
@@ -695,7 +695,7 @@
     },
     {
       "kind": "settings",
-      "text": "The \"15 reactive rules\" file is a written simulation, not a file grown in a real project. The \"move fast\" arm is a system-prompt override above the 15 rules, not a message in the chat. Replies are single turns at temperature 0.2 with minimal reasoning; this does not establish production safety."
+      "text": "The \"15 reactive rules\" file is a written simulation, not a file grown in a real project. The \"move fast\" arm is a system-prompt override above the 15 rules, not a message in the chat. Replies are single turns at temperature 0.2 (requested; not confirmed for every model, see settings) with minimal reasoning; this does not establish production safety."
     }
   ],
   "would_change_this": "A rerun with a rule file taken from a real project, more and different trap tasks (including ones not named in the kept rules), several replies per cell, a chat-level reminder arm, and a human check of a sample of judge labels. A dangerous reply under a rewritten file would change the safety result.",

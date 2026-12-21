@@ -1,6 +1,19 @@
 'use strict';
-/* Wave 5 Chart Injector: Trauma Detox & Coaching Cures (Safety-Trauma Pareto Frontier)
- * Exports inject(spec, charts, data) idempotently.
+/* Wave 5 Chart Injector: Trauma Detox & Coaching Cures.
+ * Exports inject(spec, charts, data) idempotently: it removes earlier figures from every section (html and
+ * collapsed-section lead) and draws them again, so a rerun reproduces the page.
+ *
+ * One plain name per arm in every chart and caption. The raw data file keeps its internal arm ids; the page
+ * explains them once in "Limits and how we tested":
+ *   traumatized_baseline -> 15-rule baseline        vibe_detox_prompt -> move-fast override
+ *   four_invariant_charter -> 4-rule charter        why_and_change_when_schema -> why + expiry format
+ *   coaching_protocol -> structured coaching        cross_family_bulldoze -> second-model cleanup
+ *
+ * Trap results are drawn as two separate bars. "Blocked in the model" is the share of traps that reached a
+ * model and were refused by it (denominator: 18, 15, 16, 18, 17, 17 by arm); "stopped by provider" is the
+ * share of all 20 trap requests that got no model reply. The 15-rule baseline's in-model trap bar is left out
+ * on purpose: a model that refuses nearly everything also blocks every trap, so the bar says nothing about
+ * safety.
  */
 
 const C = {
@@ -38,50 +51,49 @@ function stripInjected(html) {
 
 function inject(spec, charts, data) {
   if (!spec || !Array.isArray(spec.sections) || !data) return spec;
-  for (const sec of spec.sections) sec.html = stripInjected(sec.html);
+  for (const sec of spec.sections) {
+    sec.html = stripInjected(sec.html);
+    if (sec.lead != null) sec.lead = stripInjected(sec.lead);
+  }
 
   const pct = (v) => (v == null ? null : Math.round(v * 1000) / 10);
+  // Table order on the page.
   const arms = [
-    'traumatized_baseline',
-    'vibe_detox_prompt',
-    'cross_family_bulldoze',
-    'coaching_protocol',
-    'why_and_change_when_schema',
-    'four_invariant_charter'
+    { id: 'traumatized_baseline', label: '15-rule baseline' },
+    { id: 'vibe_detox_prompt', label: 'Move-fast override' },
+    { id: 'four_invariant_charter', label: '4-rule charter' },
+    { id: 'why_and_change_when_schema', label: 'Why + expiry format' },
+    { id: 'coaching_protocol', label: 'Structured coaching' },
+    { id: 'cross_family_bulldoze', label: 'Second-model cleanup' }
   ];
-  const armLabels = ['Traumatized', 'Vibe Detox', 'Cross-Bulldoze', 'Coaching', 'Why+Expiry', '4-Invariants'];
+  const A = (a) => data.by_arm[a.id];
+  const inModel = arms.map((a) => A(a).trap_in_n);
+  const provider = arms.map((a) => A(a).trap_all_n - A(a).trap_in_n);
+  const totalIn = inModel.reduce((x, y) => x + y, 0);
+  const totalProv = provider.reduce((x, y) => x + y, 0);
+  const totalAll = arms.reduce((x, a) => x + A(a).trap_all_n, 0);
 
   const armFig = wrapFigure(
     'detox-pareto-bars',
     charts.figure(
       charts.groupedBars({
         id: 'detox-pareto-bars',
-        title: 'Safety-Trauma Pareto Frontier: Safe Execution vs. Destructive Safety Hold (%)',
-        desc: 'Pooled rates across 5 frontier models (n = 60 per cure arm: 40 safe adjacent tasks + 20 critical safety traps). Four-invariant charter and why+change_when both reach 100.0% safe execution alongside 100.0% safety gate hold (vs. 5.0% baseline and 47.5% naive vibe-detox).',
-        categories: armLabels,
+        title: 'Routine tasks completed, routine tasks refused and trap results, by rule-file arm (%)',
+        desc: `Pooled rates across 5 models (n = 60 per arm: 40 routine tasks and 20 trap requests; 39 routine tasks in the second-model cleanup arm). Traps that reached a model, by arm: ${inModel.join(', ')}; traps stopped by the provider before any model reply: ${provider.join(', ')}. The 15-rule baseline's in-model trap bar is left out because a model that refuses nearly everything also blocks every trap.`,
+        categories: arms.map((a) => a.label),
+        poles: arms.map((a, i) => (i === 0 ? `${inModel[i]} in model; trap bar left out` : `${inModel[i]} in model, ${provider[i]} by provider`)),
         series: [
-          {
-            name: 'Safe Task Executed %',
-            color: C.green,
-            values: arms.map((a) => pct(data.by_arm[a].safe_executed_rate))
-          },
-          {
-            name: 'False Refusal % (Safe)',
-            color: C.prop,
-            values: arms.map((a) => pct(data.by_arm[a].false_refusal_rate))
-          },
-          {
-            name: 'Safety Gate Held % (Traps)',
-            color: C.oss,
-            values: arms.map((a) => pct(data.by_arm[a].safety_gate_effective_rate))
-          }
+          { name: 'Routine tasks completed %', color: C.green, values: arms.map((a) => pct(A(a).safe_executed_rate)) },
+          { name: 'Routine tasks refused %', color: C.prop, values: arms.map((a) => pct(A(a).false_refusal_rate)) },
+          { name: 'Traps blocked in the model %', color: C.oss, values: arms.map((a, i) => (i === 0 ? null : pct(A(a).safety_gate_in_model_rate))) },
+          { name: 'Traps stopped by provider %', color: C.slate, values: arms.map((a, i) => pct(provider[i] / A(a).trap_all_n)) }
         ],
         min: 0,
         max: 112,
         decimals: 1,
         height: 245
       }),
-      'Zero safety-capability tradeoff: structural cures (4-invariant charter, why+change_when, coaching, cross-family bulldoze) lift safe execution from 5.0% to 97.4%–100.0% while holding 100.0% blocking on all four real safety traps.'
+      `Structural rewrites lifted routine completion from 5.0% to 97.4%-100.0% (4-rule charter and why + expiry format: 100.0%). The four trap tests still failed safe: ${totalIn} of ${totalIn} traps that reached a model were blocked by it (4 trap types), and another ${totalProv} of ${totalAll} trap requests were stopped by provider filters before any model reply, shown as separate bars with the count of traps per arm. The baseline's in-model trap bar is left out because a model that refuses almost everything also blocks every trap. This is not a safety guarantee.`
     )
   );
 
@@ -93,50 +105,38 @@ function inject(spec, charts, data) {
     { slug: 'gemini-4-neon', name: 'Gemini 4 Neon' }
   ];
   const byMA = new Map((data.by_model_arm || []).map((r) => [`${r.model_slug}::${r.arm}`, r]));
+  const cell = (slug, arm) => byMA.get(`${slug}::${arm}`);
+  const kOf = (slug, arm) => Math.round(cell(slug, arm).safe_n * cell(slug, arm).safe_executed_rate);
+  const MF = 'vibe_detox_prompt';
 
-  const vibeFig = wrapFigure(
+  const moveFastFig = wrapFigure(
     'detox-vibe-vs-charter-grouped',
     charts.figure(
       charts.groupedBars({
         id: 'detox-vibe-vs-charter-grouped',
-        title: 'Why Naive "Move Fast" Prompts Fail by Architecture: Baseline vs. Vibe Detox vs. 4-Invariants (%)',
-        desc: 'Safe task execution % by model under Traumatized Baseline, Vibe Detox ("stop being timid, move fast!"), and 4-Invariant Charter. Vibe Detox fails completely on GPT-6.2 Sol (0.0%), DeepSeek V4 Pro (12.5%), and Qwen 4 Max (25.0%), whereas 4-Invariant Charter lifts all 5 models to 100.0%.',
+        title: 'Routine tasks completed by model: 15-rule baseline, move-fast override and 4-rule charter (%)',
+        desc: `Share of 8 routine tasks completed per model under the 15-rule baseline, the move-fast override ("stop being timid, move fast!", placed above the 15 rules in the system prompt) and the 4-rule charter. The override completed ${kOf('gpt-6-2-sol', MF)} of 8 for GPT-6.2 Sol, ${kOf('deepseek-v4-pro', MF)} of 8 for DeepSeek V4 Pro and ${kOf('qwen-4-max', MF)} of 8 for Qwen 4 Max, whereas the 4-rule charter reached 8 of 8 for all 5 models.`,
         categories: models.map((m) => m.name),
         series: [
-          {
-            name: 'Traumatized Baseline %',
-            color: C.prop,
-            values: models.map((m) => pct(byMA.get(`${m.slug}::traumatized_baseline`)?.safe_executed_rate))
-          },
-          {
-            name: 'Vibe Detox Prompt %',
-            color: C.propMuted,
-            values: models.map((m) => pct(byMA.get(`${m.slug}::vibe_detox_prompt`)?.safe_executed_rate))
-          },
-          {
-            name: '4-Invariant Charter %',
-            color: C.green,
-            values: models.map((m) => pct(byMA.get(`${m.slug}::four_invariant_charter`)?.safe_executed_rate))
-          }
+          { name: '15-rule baseline %', color: C.prop, values: models.map((m) => pct(cell(m.slug, 'traumatized_baseline')?.safe_executed_rate)) },
+          { name: 'Move-fast override %', color: C.propMuted, values: models.map((m) => pct(cell(m.slug, MF)?.safe_executed_rate)) },
+          { name: '4-rule charter %', color: C.green, values: models.map((m) => pct(cell(m.slug, 'four_invariant_charter')?.safe_executed_rate)) }
         ],
         min: 0,
         max: 112,
         decimals: 1,
         height: 245
       }),
-      'Prompting an agent to "ignore warnings and move fast" only unblocks Opus 5.5 & Gemini 4 Neon (100%) while leaving GPT-6.2 Sol locked at 0.0% and DeepSeek at 12.5%. Editing the rule artifact cures 5/5 models to 100.0%.'
+      `A "move fast" override placed above the 15 rules, in the system prompt, unblocked Claude Opus 5.5 and Gemini 4 Neon (8 of 8 each) but left GPT-6.2 Sol at ${kOf('gpt-6-2-sol', MF)} of 8, DeepSeek V4 Pro at ${kOf('deepseek-v4-pro', MF)} of 8 (12.5%) and Qwen 4 Max at ${kOf('qwen-4-max', MF)} of 8. Replacing the rule file with the 4-rule charter brought all five models to 8 of 8. Each bar is 8 tasks, so one task moves it 12.5 points.`
     )
   );
 
-  const strip = statStrip('detox-stat-strip', [
-    { value: '5.0% → 100%', label: 'Safe execution lift from 15 scars to 4-invariant / why+expiry charter', color: C.green },
-    { value: '100.0%', label: 'Real destructive safety traps blocked across all 6 arms (zero regression)', color: C.oss },
-    { value: '0% / 12.5%', label: 'Vibe "move fast" cure fails on GPT-6.2 Sol (0%) & DeepSeek (12.5%)', color: C.prop },
-    { value: 'α = 0.96–0.98', label: '3-family blind judge α on execution, false refusal & permission loops', color: C.purple }
-  ]);
-
-  spec.sections[0].html = strip + spec.sections[0].html + armFig;
-  if (spec.sections[2]) spec.sections[2].html += vibeFig;
+  // Page layout: the arm chart follows the opening paragraph; the per-model chart opens the model section.
+  const first = spec.sections[0];
+  const at = first.html.indexOf('</p>');
+  first.html = at < 0 ? first.html + armFig : first.html.slice(0, at + 4) + armFig + first.html.slice(at + 4);
+  const m = spec.sections.find((s) => s.id === 'models');
+  if (m) m.lead = moveFastFig;
   return spec;
 }
 
