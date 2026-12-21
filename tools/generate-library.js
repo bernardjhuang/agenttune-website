@@ -1496,6 +1496,8 @@ const STATIC_PAGES = [
   { route: "/research/ai-attachment-styles", file: "research/ai-attachment-styles.html", changefreq: "monthly", priority: "0.9" },
   { route: "/", file: "index.html", changefreq: "weekly", priority: "1.0", comment: "Landing" },
   { route: "/research", file: "research.html", changefreq: "weekly", priority: "0.9", comment: "Research synthesis" },
+  { route: "/research/studies", file: "research/studies.html", changefreq: "weekly", priority: "0.8", comment: "All studies table" },
+  { route: "/research/changelog", file: "research/changelog.html", changefreq: "weekly", priority: "0.7" },
   { route: "/tests/", file: "tests/index.html", changefreq: "weekly", priority: "0.9", comment: "Tests catalog" },
   { route: "/tests/mbti", file: "tests/mbti.html", changefreq: "monthly", priority: "0.8", comment: "Individual test pages" },
   { route: "/tests/enneagram", file: "tests/enneagram.html", changefreq: "monthly", priority: "0.8" },

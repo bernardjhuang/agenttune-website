@@ -67,4 +67,5 @@ for (const [key, markup] of Object.entries(legacy)) {
   h = h.replace(pattern, () => '<!-- ' + marker + '_START -->' + markup + '<!-- ' + marker + '_END -->');
 }
 fs.writeFileSync(hp,h);
+require('./build-research-index').build(ROOT);
 console.log('Built five-model research article, dataset summaries and research hub.');

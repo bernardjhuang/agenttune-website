@@ -76,7 +76,9 @@ test("zero fake-journal framing (AI Psychology Press / Monographs) or Free HEXAC
 
 test("every study Dataset JSON-LD matches tools/site-facts.json judging tier and variables", () => {
   const labs = new Set(require('../tools/lab-registry').filter(e => e.section === 'research').map(e => e.slug + '.html'));
-  const studyFiles = fs.readdirSync(path.join(DIST, "research")).filter((f) => f.endsWith(".html") && f !== "index.html" && !labs.has(f));
+  // studies.html and changelog.html are index pages built by tools/build-research-index.js, not studies.
+  const indexPages = new Set(["studies.html", "changelog.html"]);
+  const studyFiles = fs.readdirSync(path.join(DIST, "research")).filter((f) => f.endsWith(".html") && f !== "index.html" && !labs.has(f) && !indexPages.has(f));
   assert.equal(studyFiles.length, facts.counts.studies);
 
   for (const f of studyFiles) {

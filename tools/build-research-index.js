@@ -1,0 +1,667 @@
+#!/usr/bin/env node
+'use strict';
+/* Research index pages: /research/studies and /research/changelog.
+ *
+ * Writes (all generated, never hand-edited):
+ *   research/studies.html + .md      "All studies at a glance": one sortable, filterable table
+ *   research/changelog.html + .md    what changed and when, newest first, filter by type
+ *   research/changelog.json          the same entries for machines
+ *   research/changelog.xml           Atom feed of the same entries
+ *
+ * Study facts come from, in order of preference:
+ *   1. research/data/studies.json (written by the evidence build, when present)
+ *   2. research/evidence/<slug>.json (the hand-curated evidence file, when present)
+ *   3. the study spec in research/src, tools/site-facts.json, the agent research briefs and
+ *      the model-profile index. Anything those cannot supply is shown as "not recorded".
+ *
+ * Changelog entries come from research/changelog-src.json (hand entries), a "Published" entry
+ * for every spec, and a "Revised" entry for every evidence revisions[] item after version 1.0.
+ *
+ * Called from tools/build-research.js; also exports the loaders so the research hub can show
+ * the same numbers on its cards. Run alone with: node tools/build-research-index.js
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.resolve(__dirname, '..');
+const SITE = 'https://agent-tune.com';
+const NOT_RECORDED = 'not recorded';
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escAttr = (s) => esc(s).replace(/"/g, '&quot;');
+const strip = (s) => { let t = String(s).replace(/<[^>]*>/g, ''); while (/&amp;/.test(t)) t = t.replace(/&amp;/g, '&'); return t.replace(/&ldquo;|&rdquo;/g, '"').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); };
+const slugify = (s) => strip(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDate = (iso, year = true) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+  if (!m) return NOT_RECORDED;
+  return `${MONTHS[+m[2] - 1]} ${+m[3]}${year ? ', ' + m[1] : ''}`;
+};
+const fmtRange = (c) => {
+  if (!c || !c.start) return NOT_RECORDED;
+  if (!c.end || c.end === c.start) return fmtDate(c.start);
+  return c.start.slice(0, 4) === c.end.slice(0, 4) ? `${fmtDate(c.start, false)} to ${fmtDate(c.end)}` : `${fmtDate(c.start)} to ${fmtDate(c.end)}`;
+};
+const num = (n) => Number(n).toLocaleString('en-US');
+// "256" + "two-turn test" -> "256 two-turn tests". Units already in the plural are left alone.
+const pluralUnit = (unit, n) => (n === 1 || /s$/.test(unit) ? unit : /[^aeiou]y$/.test(unit) ? unit.slice(0, -1) + 'ies' : unit + 's');
+
+const KIND_LABEL = { experiment: 'Experiment', survey: 'Questionnaire survey', profile_overview: 'Profile overview', audit: 'Method audit' };
+const KIND_PLURAL = { experiment: 'experiments', audit: 'method audits', survey: 'questionnaire surveys', profile_overview: 'profile overviews' };
+const KIND_ORDER = ['experiment', 'audit', 'survey', 'profile_overview'];
+const JUDGE_LABEL = { single_llm_judge: 'One LLM judge', jury_3_family: 'Three-family jury', deterministic: 'Deterministic checks', self_report: 'Self-report questionnaire', mixed: 'Mixed' };
+const JUDGE_SHORT = { single_llm_judge: 'one LLM judge', jury_3_family: 'three-family jury', deterministic: 'deterministic checks', self_report: 'self-report', mixed: 'mixed judging' };
+const TOPIC_LABEL = { behavioral: 'Behavior and prompts', forensics: 'Personality tests', profiles: 'Models and labs', evolution: 'Evolution and thinking' };
+const FLAG_LABEL = {
+  single_judge: 'One LLM judge', judge_family_overlap: 'Judge shares a family with a tested model', low_judge_agreement: 'Judge agreement below 0.67 on a headline label',
+  small_cells: 'Some cells under 20', not_preregistered: 'Exploratory, not preregistered', one_run: 'One run, not replicated', ceiling_effect: 'Most cells at 0% or 100%',
+  self_report_instrument: 'Questionnaire answers, not behavior', legacy_instrument: 'Adapted or substituted items', mixed_sampling: 'Settings differ across models'
+};
+const STATUS_LABEL = { exploratory: 'Exploratory', preregistered: 'Preregistered', replication: 'Replication' };
+const TIER_JUDGE = { '3-family-orthogonal': 'jury_3_family', 'single-judge': 'single_llm_judge', 'deterministic-self-report': 'self_report' };
+const CHANGE_TYPES = {
+  new_study: 'New study', revision: 'Revision', correction: 'Correction', data: 'Data', method: 'Method', site: 'Site'
+};
+const TYPE_ORDER = ['correction', 'revision', 'new_study', 'data', 'method', 'site'];
+
+function readJson(root, rel, fallback = null) {
+  const p = path.join(root, rel);
+  return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : fallback;
+}
+
+// ---------- study facts ----------
+const isAtlas = (slug) => /^(ai-(mbti|enneagram|big-five|disc|attachment|hexaco)|ai-personality-rankings|what-personality-type)/.test(slug) && !/^ai-big-one/.test(slug);
+const atlasKind = (slug) => (/^ai-(mbti|enneagram|big-five|disc|attachment|hexaco)/.test(slug) ? 'survey' : 'profile_overview');
+const ATLAS_CSV = { 'ai-mbti-personalities': 'atlas-mbti.csv', 'ai-enneagram-personalities': 'atlas-enneagram.csv', 'ai-big-five-personalities': 'atlas-big-five.csv', 'ai-disc-personalities': 'atlas-disc.csv', 'ai-hexaco-personalities': 'atlas-hexaco.csv', 'ai-personality-rankings': 'atlas-overview.csv' };
+const ATLAS_FILTER = {
+  'what-personality-type-is-claude': (f) => f.provider === 'Anthropic',
+  'what-personality-type-is-chatgpt': (f) => f.provider === 'OpenAI',
+  'what-personality-type-is-gemini': (f) => f.provider === 'Google',
+  'what-personality-type-is-muse': (f) => f.provider === 'Meta',
+  'what-personality-type-are-open-source-models': (f) => f.tier === 'Open-weight'
+};
+
+function formatPct(x) {
+  const p = x * 100;
+  const dec = (p > 0 && p < 10) || (p > 99 && p < 100) ? 1 : 0;
+  return `${p.toFixed(dec)}%`;
+}
+function formatHeadline(h) {
+  if (!h) return null;
+  const ci = Array.isArray(h.ci95) ? h.ci95 : null;
+  let value;
+  let ciText = null;
+  if (h.metric === 'mean') {
+    value = Number(h.value).toFixed(2);
+    if (ci) ciText = `95% CI ${Number(ci[0]).toFixed(2)} to ${Number(ci[1]).toFixed(2)}`;
+  } else if (h.metric === 'difference') {
+    const sign = h.value > 0 ? '+' : '';
+    value = `${sign}${(h.value * 100).toFixed(1)} points`;
+    if (ci) ciText = `95% CI ${(ci[0] * 100).toFixed(1)} to ${(ci[1] * 100).toFixed(1)} points`;
+  } else {
+    value = formatPct(h.value);
+    if (ci) ciText = `95% CI ${formatPct(ci[0])} to ${formatPct(ci[1])}`;
+  }
+  const kn = h.k != null && h.n != null && h.metric !== 'mean' && h.metric !== 'difference' ? `${num(h.k)} of ${num(h.n)}` : null;
+  return { label: h.label || '', value, detail: [kn, ciText || (ci ? null : '95% CI not recorded')].filter(Boolean).join('; '), small: Boolean(h.small_n), ciText };
+}
+
+function evidenceToRow(e) {
+  const hl = e.headline || (e.headlines || []).find((h) => h.finding === 0) || (e.headlines || [])[0];
+  const models = (e.models || []).map((m) => (typeof m === 'string' ? { id: m, label: m } : { id: m.id, label: m.label || m.id }));
+  const judgeType = (e.judge && e.judge.type) || e.judge_type || null;
+  return {
+    kind: e.kind || null,
+    question: e.question || null,
+    status: e.status || null,
+    version: e.version || null,
+    collected: e.collected && e.collected.start ? { start: e.collected.start, end: e.collected.end || e.collected.start } : null,
+    unit: e.unit || null,
+    n: e.n_total != null ? e.n_total : e.n != null ? e.n : null,
+    models: models.length ? models : null,
+    modelCount: e.model_count != null ? e.model_count : models.length || null,
+    judgeType,
+    flags: Array.isArray(e.flags) ? e.flags : null,
+    headline: hl ? formatHeadline(hl) : null,
+    dataFiles: (e.data_files || e.data || []).map((d) => (typeof d === 'string' ? { path: d, role: 'data' } : d)),
+    cost: e.cost_usd != null ? e.cost_usd : null,
+    revisions: Array.isArray(e.revisions) ? e.revisions : [],
+    source: 'evidence'
+  };
+}
+
+const loaded = new Map();
+function loadStudies(root = ROOT) {
+  if (loaded.has(root)) return loaded.get(root);
+  const { CARD_COPY } = require('./research-hub');
+  const src = path.join(root, 'research/src');
+  const specs = fs.readdirSync(src).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(src, f), 'utf8')));
+  const facts = readJson(root, 'tools/site-facts.json', { study_methods: {} });
+  const briefs = readJson(root, 'research/data/november-2026-agent-research-briefs.json', { studies: [] }).studies;
+  const briefBySlug = new Map(briefs.map((b) => [b.url.split('/').pop(), b]));
+  const idx = readJson(root, 'research/data/model-profiles/index.json', { families: [] });
+  const sj = readJson(root, 'research/data/studies.json', null);
+  const sjList = !sj ? [] : Array.isArray(sj) ? sj : Array.isArray(sj.studies) ? sj.studies : Object.values(sj.studies || sj);
+  const sjBySlug = new Map(sjList.filter((s) => s && (s.slug || s.id)).map((s) => [s.slug || s.id, s]));
+  const exists = (rel) => fs.existsSync(path.join(root, rel));
+  const num0 = (meta) => { const m = String(meta).match(/(\d[\d,]*)/); return m ? Number(m[1].replace(/,/g, '')) : null; };
+
+  const rows = specs.map((sp) => {
+    const copy = CARD_COPY[sp.slug];
+    if (!copy) throw new Error('research index: no card copy for ' + sp.slug);
+    const method = (facts.study_methods || {})[sp.slug] || {};
+    const brief = briefBySlug.get(sp.slug);
+    const atlas = isAtlas(sp.slug);
+    const topics = copy.tags.split(/\s+/).filter((t) => TOPIC_LABEL[t]);
+    // Fallback facts from the spec and the files around it.
+    const pillNum = /([\d,]+)\s+([A-Za-z]+)\s*$/.exec(sp.pill || '') || /([\d,]+)\s+([A-Za-z]+)\b/.exec(sp.pill || '');
+    let n = null;
+    let unit = null;
+    let models = null;
+    let modelCount = null;
+    let collected = null;
+    const dataFiles = [];
+    if (atlas) {
+      const pick = ATLAS_FILTER[sp.slug];
+      const fams = (idx.families || []).filter(pick || (() => true));
+      const cps = fams.flatMap((f) => f.checkpoints || []);
+      n = cps.reduce((a, c) => a + (c.n_valid || 0), 0) || null;
+      unit = 'questionnaire runs';
+      models = cps.map((c) => ({ id: c.checkpoint_id, label: c.pretty_name || c.checkpoint_id }));
+      dataFiles.push({ path: 'research/data/model-profiles/index.json', role: 'raw' });
+      if (ATLAS_CSV[sp.slug]) dataFiles.push({ path: 'research/data/model-profiles/' + ATLAS_CSV[sp.slug], role: 'summary' });
+    } else {
+      n = brief ? brief.sample_size : num0(copy.meta);
+      const pn = pillNum ? Number(pillNum[1].replace(/,/g, '')) : null;
+      const metaNum = num0(copy.meta);
+      const unitWord = /([\d,]+)\s+([A-Za-z]+)/.exec(sp.pill || '');
+      if (unitWord && Number(unitWord[1].replace(/,/g, '')) === n) unit = unitWord[2].toLowerCase();
+      else if (pn === n && pillNum) unit = pillNum[2].toLowerCase();
+      else if (metaNum === n) { const mu = /[\d,]+\s+([A-Za-z]+)/.exec(copy.meta); if (mu) unit = mu[1].toLowerCase(); }
+      if (brief) {
+        models = (brief.models || []).map((m) => ({ id: m, label: m }));
+        // A brief that gives one descriptive string ("20 ... models") is a count, not a list of names.
+        const lead = models.length === 1 ? /^(\d+)\s/.exec(models[0].id) : null;
+        if (lead) { modelCount = Number(lead[1]); models = null; }
+        for (const [key, role] of [['raw_json_url', 'raw'], ['summary_csv_url', 'summary']]) {
+          if (brief[key]) dataFiles.push({ path: brief[key].replace(SITE + '/', ''), role });
+        }
+        const raw = brief.raw_json_url ? readJson(root, brief.raw_json_url.replace(SITE + '/', ''), null) : null;
+        const d = raw && (raw.collected ? String(raw.collected).slice(0, 10) : raw.generated_utc ? String(raw.generated_utc).slice(0, 10) : null);
+        if (d) collected = { start: d, end: d };
+      }
+    }
+    const judgeType = TIER_JUDGE[method.judging_tier] || null;
+    const fallback = {
+      kind: atlas ? atlasKind(sp.slug) : /^ai-(big-one|persona-entropy)/.test(sp.slug) ? 'audit' : 'experiment',
+      question: strip(copy.title),
+      status: null,
+      version: null,
+      collected,
+      unit,
+      n,
+      models: models && models.length ? models : null,
+      modelCount: models && models.length ? models.length : modelCount,
+      judgeType,
+      flags: null,
+      headline: (sp.keyFindings || [])[0] ? { label: strip(sp.keyFindings[0].label || ''), value: strip(sp.keyFindings[0].value), detail: '95% CI not recorded', small: false, ciText: null } : null,
+      dataFiles,
+      cost: null,
+      revisions: [],
+      source: 'spec'
+    };
+    // Layer evidence on top: the evidence file, then the compiled studies.json.
+    const ev = readJson(root, `research/evidence/${sp.slug}.json`, null);
+    let row = { ...fallback };
+    for (const layer of [ev && evidenceToRow(ev), sjBySlug.has(sp.slug) && evidenceToRow(sjBySlug.get(sp.slug))]) {
+      if (!layer) continue;
+      for (const [k, v] of Object.entries(layer)) {
+        if (v != null && !(Array.isArray(v) && !v.length && k !== 'revisions')) row[k] = v;
+      }
+      row.source = 'evidence';
+    }
+    if (!row.revisions.length && ev && Array.isArray(ev.revisions)) row.revisions = ev.revisions;
+    row.dataFiles = row.dataFiles.filter((d) => d.path && exists(d.path));
+    return {
+      slug: sp.slug, route: sp.route, title: strip(copy.title), h1: strip(sp.h1).replace(/\.$/, ''), description: strip(sp.description || ''),
+      published: sp.published, updated: sp.updated || sp.published, topics, atlas, meta: copy.meta, ...row
+    };
+  }).sort((a, b) => (b.collected ? b.collected.start : b.published).localeCompare(a.collected ? a.collected.start : a.published) || (b.n || 0) - (a.n || 0) || a.slug.localeCompare(b.slug));
+  loaded.set(root, rows);
+  return rows;
+}
+
+// ---------- shared page shell ----------
+const CSS = `
+  .rx-wrap { max-width: var(--content-max, 77.5rem); }
+  .rx-intro { max-width: 46rem; }
+  .rx-intro p, .rx-intro li { font-size: 16.5px; line-height: 1.62; }
+  .rx-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; }
+  .rx-links a { color: var(--accent-text); text-underline-offset: 3px; }
+  .rx-filters { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; margin: 22px 0 8px; padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .rx-filters label { display: block; font: 600 11px/1.2 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .rx-filters select { font: 400 14.5px/1.3 var(--font-sans); padding: 8px 10px; min-height: 40px; border: 1px solid var(--ink); border-radius: 2px; background: var(--surface); color: var(--ink); }
+  .rx-filters .rx-check { display: flex; align-items: center; gap: 8px; min-height: 40px; font: 500 14.5px/1.3 var(--font-sans); text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0; }
+  .rx-filters .rx-check input { width: 18px; height: 18px; }
+  .rx-filters button { font: 500 14.5px/1.3 var(--font-sans); min-height: 40px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 2px; background: transparent; color: var(--ink); cursor: pointer; }
+  .rx-filters button:hover { background: var(--surface); }
+  .rx-status { font-size: 14px; color: var(--muted); margin: 8px 0 0; min-height: 1.4em; }
+  .rx-tablewrap { overflow-x: auto; margin: 12px 0 24px; }
+  .rx-tablewrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rx-table { width: 100%; min-width: 1080px; border-collapse: collapse; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); font: 400 13.5px/1.45 var(--font-sans); font-variant-numeric: tabular-nums lining-nums; background: transparent; }
+  .rx-table caption { text-align: left; font-size: 14px; color: var(--muted); padding: 0 0 8px; caption-side: top; }
+  .rx-table th, .rx-table td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--border-soft); }
+  .rx-table thead th { font: 600 11px/1.3 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--ink); background: var(--bg); vertical-align: bottom; position: sticky; top: 0; }
+  .rx-table thead th button { all: unset; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; display: inline-flex; gap: 4px; align-items: center; min-height: 24px; }
+  .rx-table thead th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rx-table thead th[aria-sort="ascending"] button::after { content: " \\2191"; }
+  .rx-table thead th[aria-sort="descending"] button::after { content: " \\2193"; }
+  .rx-table tbody th { font-weight: 600; background: var(--bg); min-width: 15rem; max-width: 19rem; }
+  .rx-table tbody th a { color: var(--ink); text-underline-offset: 3px; }
+  .rx-table tbody tr:last-child th, .rx-table tbody tr:last-child td { border-bottom: none; }
+  .rx-table .rx-hl-label { color: var(--text); }
+  .rx-table .rx-hl-val { font-size: 15px; }
+  .rx-table .rx-hl-ci { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .rx-table .rx-exp { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); border-radius: 2px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+  .rx-table .rx-missing { color: var(--muted); }
+  .rx-table details summary { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .rx-table details p { margin: 6px 0 0; font-size: 12.5px; max-width: 16rem; line-height: 1.4; }
+  .rx-cite pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 13.5px/1.55 var(--font-mono); margin: 0 0 14px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 2px; }
+  .cl-types { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; padding: 0; list-style: none; }
+  .cl-types button { font: 500 14px/1.2 var(--font-sans); min-height: 40px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 2px; background: transparent; color: var(--ink); cursor: pointer; }
+  .cl-types button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .cl-list { list-style: none; margin: 18px 0 0; padding: 0; max-width: 46rem; }
+  .cl-item { padding: 18px 0; border-top: 1px solid var(--border); }
+  .cl-item:first-child { border-top: 1.5px solid var(--ink); }
+  .cl-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; font: 400 13px/1.4 var(--font-sans); color: var(--muted); }
+  .cl-type { font: 600 11px/1 var(--font-sans); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--ink); border-radius: 2px; padding: 3px 6px; }
+  .cl-item h3 { font: 400 20px/1.25 var(--font-serif); margin: 8px 0 6px; letter-spacing: -0.01em; }
+  .cl-item h3 a { color: inherit; text-decoration: none; }
+  .cl-item h3 a:hover { text-decoration: underline; }
+  .cl-item p { margin: 0 0 8px; font-size: 15.5px; line-height: 1.55; }
+  .cl-ba { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0; font-size: 14.5px; }
+  .cl-ba dt { font-weight: 600; } .cl-ba dd { margin: 0; }
+  .cl-studies { font-size: 13.5px; color: var(--muted); }
+  .cl-studies a { color: var(--accent-text); }
+  @media (max-width: 680px) { .rx-filters > div, .rx-filters select { width: 100%; } }`;
+
+function shell({ route, title, description, eyebrow, h1, dateline, tldr, ogAlt, body, headExtra = '', ld = [], crumb }) {
+  const url = SITE + route;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(title)} | AgentTune Research</title>
+  <meta name="description" content="${escAttr(description)}" />
+
+  <meta property="og:title" content="${escAttr(title)}" />
+  <meta property="og:description" content="${escAttr(description)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="${url}" />
+  <meta property="og:site_name" content="AgentTune" />
+  <meta property="og:image" content="${SITE}/og/hubs/research.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${escAttr(ogAlt || title)}" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escAttr(title)}" />
+  <meta name="twitter:description" content="${escAttr(description)}" />
+  <meta name="twitter:site" content="@bernardjhuang" />
+  <meta name="twitter:image" content="${SITE}/og/hubs/research.png" />
+
+  <link rel="canonical" href="${url}" />
+${headExtra}
+${ld.map((o) => `  <script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
+
+  <script defer src="/consent.js" fetchpriority="low"></script>
+  <link rel="stylesheet" href="/resources/fonts/fonts.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>${CSS}
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+</head>
+<body class="research-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <nav class="nav" aria-label="Primary"></nav>
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a href="/research">Research</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb-current" aria-current="page">${esc(crumb)}</span>
+    </nav>
+
+    <main class="article-wrap rx-wrap" id="main" tabindex="-1">
+      <section class="hero guide-prose" style="padding-bottom: 4px;">
+        <p class="page-eyebrow">${esc(eyebrow)}</p>
+        <h1 class="h-hero h-research-hero">${esc(h1)}</h1>
+        <p class="guide-dateline">${dateline}</p>
+        <div class="guide-tldr" role="note" aria-label="Summary">${tldr}</div>
+      </section>
+${body}
+    </main>
+
+    <footer class="footer">
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+    </footer>
+  </div>
+</body>
+</html>
+`;
+}
+
+const breadcrumbLd = (name, route) => ({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Research', item: SITE + '/research' },
+    { '@type': 'ListItem', position: 3, name, item: SITE + route }
+  ]
+});
+
+// ---------- /research/studies ----------
+const missing = (t = NOT_RECORDED) => `<span class="rx-missing">${esc(t)}</span>`;
+
+function studiesRow(r) {
+  const kind = r.kind || 'experiment';
+  const hl = r.headline;
+  const hlCell = hl
+    ? `<strong class="rx-hl-val">${esc(hl.value)}</strong> <span class="rx-hl-label">${esc(hl.label)}</span> <span class="rx-hl-ci">(${esc(hl.detail)})</span>${hl.small ? ' <span class="rx-exp">exploratory, n under 20</span>' : ''}`
+    : missing();
+  const nCell = r.n != null ? `${num(r.n)} ${r.unit ? esc(pluralUnit(r.unit, r.n)) : missing('unit not recorded')}` : missing();
+  const modelsCell = r.modelCount
+    ? (r.models && r.models.length
+      ? `<details><summary title="${escAttr(r.models.map((m) => m.label).join(', '))}">${r.modelCount} models<span class="sr-only">: </span></summary><p>${esc(r.models.map((m) => m.label).join(', '))}</p></details>`
+      : `${r.modelCount} models`)
+    : missing();
+  const runCell = r.collected ? esc(fmtRange(r.collected)) : missing();
+  const judgeCell = r.judgeType ? esc(JUDGE_LABEL[r.judgeType] || r.judgeType) : missing();
+  const statusCell = r.status ? esc(STATUS_LABEL[r.status] || r.status) : missing();
+  const flagsCell = r.flags ? `<span title="${escAttr(r.flags.map((f) => FLAG_LABEL[f] || f).join('; ') || 'No flags')}">${r.flags.length}</span>` : missing();
+  const data = r.dataFiles.length
+    ? r.dataFiles.map((d) => `<a href="/${escAttr(d.path)}">${esc(d.role === 'raw' ? 'Raw data' : d.role === 'summary' ? 'Summary' : d.role === 'shared' ? 'Shared data' : 'Data')}</a>`).join('<br>')
+    : missing();
+  return `<tr data-kind="${kind}" data-judge="${r.judgeType || 'unknown'}" data-topics="${r.topics.join(' ')}" data-experiment="${kind === 'experiment' ? 1 : 0}">
+<th scope="row" data-sort="${escAttr(r.h1)}"><a href="${r.route}">${esc(r.h1)}</a></th>
+<td data-sort="${KIND_ORDER.indexOf(kind)}">${esc(KIND_LABEL[kind] || kind)}</td>
+<td>${esc(r.question || NOT_RECORDED)}</td>
+<td>${hlCell}</td>
+<td data-sort="${r.n != null ? r.n : -1}">${nCell}</td>
+<td data-sort="${r.modelCount || 0}">${modelsCell}</td>
+<td data-sort="${r.collected ? r.collected.start : ''}">${runCell}</td>
+<td data-sort="${esc(r.judgeType || '')}">${judgeCell}</td>
+<td data-sort="${esc(r.status || '')}">${statusCell}</td>
+<td data-sort="${r.flags ? r.flags.length : -1}">${flagsCell}</td>
+<td>${data}</td>
+</tr>`;
+}
+
+const TABLE_SCRIPT = `
+(function(){
+  var table=document.getElementById('studies-table'); if(!table) return;
+  var body=table.tBodies[0], rows=[].slice.call(body.rows), form=document.getElementById('studies-filters');
+  var status=document.getElementById('studies-status'), only=document.getElementById('f-experiments');
+  var sel={kind:document.getElementById('f-kind'),judge:document.getElementById('f-judge'),topic:document.getElementById('f-topic')};
+  form.hidden=false;
+  function show(){
+    var shown=0;
+    rows.forEach(function(r){
+      var ok=(!only.checked||r.dataset.experiment==='1')&&(!sel.kind.value||r.dataset.kind===sel.kind.value)&&(!sel.judge.value||r.dataset.judge===sel.judge.value)&&(!sel.topic.value||(' '+r.dataset.topics+' ').indexOf(' '+sel.topic.value+' ')>-1);
+      r.hidden=!ok; if(ok) shown++;
+    });
+    status.textContent='Showing '+shown+' of '+rows.length+' studies.';
+  }
+  form.addEventListener('change',show);
+  form.addEventListener('reset',function(){setTimeout(show,0);});
+  form.addEventListener('submit',function(e){e.preventDefault();});
+  [].slice.call(table.tHead.rows[0].cells).forEach(function(th,i){
+    var b=document.createElement('button'); b.type='button'; b.textContent=th.textContent; th.textContent=''; th.appendChild(b); th.setAttribute('aria-sort','none');
+    b.addEventListener('click',function(){
+      var dir=th.getAttribute('aria-sort')==='ascending'?'descending':'ascending';
+      [].slice.call(table.tHead.rows[0].cells).forEach(function(o){o.setAttribute('aria-sort','none');});
+      th.setAttribute('aria-sort',dir);
+      var numeric=rows.every(function(r){var c=r.cells[i]; var v=c.getAttribute('data-sort'); return v===null||v===''||!isNaN(+v);});
+      function key(r){var c=r.cells[i],v=c.getAttribute('data-sort'); if(v===null) v=c.textContent.trim(); return numeric?(v===''?-1:+v):String(v).toLowerCase();}
+      rows.sort(function(a,c){var x=key(a),y=key(c),d=x<y?-1:x>y?1:0; return dir==='ascending'?d:-d;});
+      rows.forEach(function(r){body.appendChild(r);});
+      status.textContent='Sorted by '+th.textContent.toLowerCase()+', '+dir+'.';
+    });
+  });
+  show();
+})();`;
+
+function buildStudiesPage(rows, root = ROOT) {
+  const total = rows.length;
+  const byKind = (k) => rows.filter((r) => r.kind === k).length;
+  const atlasN = rows.filter((r) => r.atlas).length;
+  const nonAtlas = total - atlasN;
+  const withEvidence = rows.filter((r) => r.source === 'evidence').length;
+  const judgeOptions = Object.keys(JUDGE_LABEL).filter((k) => rows.some((r) => r.judgeType === k));
+  const kindOptions = KIND_ORDER.filter((k) => rows.some((r) => r.kind === k));
+  const newest = rows.reduce((a, r) => (r.updated > a ? r.updated : a), '');
+  const kindText = KIND_ORDER.filter((k) => byKind(k)).map((k) => `${byKind(k)} ${KIND_PLURAL[k]}`).join(', ');
+  const select = (id, label, opts) => `<div><label for="${id}">${label}</label><select id="${id}"><option value="">All</option>${opts.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></div>`;
+  const heads = ['Study', 'Kind', 'Question', 'Headline number and 95% CI', 'n and unit', 'Models', 'Run date', 'Judge type', 'Status', 'Flags', 'Data'];
+  const body = `
+      <section class="rx-intro guide-prose" aria-labelledby="what-counts">
+        <h2 id="what-counts">What counts as a study here</h2>
+        <p>A study is a page with a stated question, a stated sample, a method and data you can download. There are ${total}. ${nonAtlas} are experiments or method audits that ask what changes an AI model's replies. ${atlasN} are Personality Atlas pages: they report how model checkpoints answered standard questionnaires, and they do not test an intervention. By kind: ${kindText}.</p>
+        <p>Questionnaire scores describe how a model answered under one protocol. They are not traits or inner states. <a href="/methods#what-we-measure">Methods and validity</a> explains why.</p>
+        <h3 id="how-to-read-ci">How to read the interval</h3>
+        <p>A 95% interval (95% CI) is the range of true values that the sample cannot rule out. Rates use Wilson intervals, means use a bootstrap, and differences use Newcombe's method. A wide interval means the sample is small, even when the percentage looks exact. Cells with fewer than 20 observations are marked exploratory.</p>
+        <p>The interval covers sampling noise in the replies we drew. It does not cover the choice of prompts, judge or models, and repeats of one task are not independent, so intervals on those designs are too narrow. We apply no multiple-comparison correction across the ${total} studies. Where a study page has not yet been given its interval, the table says "95% CI not recorded" rather than guessing.</p>
+        ${withEvidence < total ? `<p>${withEvidence} of ${total} studies ${withEvidence === 1 ? 'has' : 'have'} a full evidence file so far. For the rest, this table shows what the study page and its data already state; every field that is missing says "not recorded".</p>` : ''}
+        <ul class="rx-links">
+          <li><a href="/research/changelog">Changelog</a></li>
+          <li><a href="/methods">Methods and validity</a></li>
+          <li><a href="/research/data/studies.json">This table as JSON</a></li>
+          <li><a href="/research/data/MANIFEST.json">Data manifest</a></li>
+          <li><a href="#how-to-cite">How to cite</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="table-heading">
+        <h2 class="sr-only" id="table-heading">All ${total} studies</h2>
+        <form class="rx-filters" id="studies-filters" data-research-filter aria-label="Filter the studies table" hidden>
+          ${select('f-kind', 'Kind', kindOptions.map((k) => [k, KIND_LABEL[k]]))}
+          ${select('f-judge', 'Judge type', judgeOptions.map((k) => [k, JUDGE_LABEL[k]]))}
+          ${select('f-topic', 'Topic', Object.entries(TOPIC_LABEL))}
+          <div><label class="rx-check"><input type="checkbox" id="f-experiments" /> Show only experiments</label></div>
+          <div><button type="reset">Clear filters</button></div>
+        </form>
+        <p class="rx-status" id="studies-status" role="status" aria-live="polite"></p>
+        <div class="rx-tablewrap" role="region" aria-label="All studies table, scrolls sideways on narrow screens" tabindex="0">
+          <table class="rx-table" id="studies-table">
+            <caption>All ${total} studies, newest run first. Select a column heading to sort when scripts are on.</caption>
+            <thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+            <tbody>
+${rows.map(studiesRow).join('\n')}
+            </tbody>
+          </table>
+        </div>
+        <p class="rx-status">Run date is when the replies were collected, as recorded in the raw data or the evidence file. Judge type is who graded the replies. Flags count the caveats listed on the study page.</p>
+      </section>
+
+      <section class="rx-cite guide-prose" id="how-to-cite" aria-labelledby="cite-heading">
+        <h2 id="cite-heading">How to cite</h2>
+        <p>Cite the study page and its version, and name the model versions and the number of replies behind the number you quote.</p>
+        <pre>Huang, B. (2026). [Study title]. AgentTune. https://agent-tune.com/research/[study-slug] (accessed [date])</pre>
+        <p>To cite this table: AgentTune (2026). All studies at a glance. https://agent-tune.com/research/studies${newest ? ` (data as of ${fmtDate(newest)})` : ''}. The same rows are in <a href="/research/data/studies.json">studies.json</a>. Each data file's size and sha256 are in the <a href="/research/data/MANIFEST.json">manifest</a>. More on reuse and licenses: <a href="/about#cite-h2">how to cite and what you can reuse</a>.</p>
+        <p>Corrections: <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->. Each one is logged in the <a href="/research/changelog">changelog</a>.</p>
+      </section>
+      <script>${TABLE_SCRIPT}
+      </script>`;
+  const ld = [
+    breadcrumbLd('All studies at a glance', '/research/studies'),
+    {
+      '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'All studies at a glance', url: SITE + '/research/studies',
+      description: `One table of all ${total} AgentTune studies with kind, headline number and 95% interval, sample, models, run date, judge type, status and data links.`,
+      isPartOf: { '@type': 'WebSite', name: 'AgentTune', url: SITE + '/' },
+      author: { '@type': 'Person', name: 'Bernard Huang', url: SITE + '/about/bernard-huang' },
+      mainEntity: { '@type': 'ItemList', numberOfItems: total, itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.h1, url: SITE + r.route })) }
+    }
+  ];
+  return shell({
+    route: '/research/studies', crumb: 'All studies',
+    title: 'All studies at a glance',
+    description: `All ${total} AgentTune studies in one table: question, headline number with 95% interval, sample size, models, run date, judge type, status and data. Sort and filter.`,
+    eyebrow: 'Research', h1: 'All studies at a glance.',
+    dateline: `${total} studies${newest ? ` · Updated <time datetime="${newest}">${fmtDate(newest)}</time>` : ''}`,
+    tldr: `<strong>One table, every study.</strong> Each row gives the question, the headline number with its 95% interval, how many tests and of what, which models, when the replies were collected, who graded them and where the data is. Missing facts say "not recorded".`,
+    body, ld, ogAlt: 'All AgentTune studies at a glance'
+  });
+}
+
+// ---------- /research/changelog ----------
+function loadChangelog(root = ROOT, rows = loadStudies(root)) {
+  const src = readJson(root, 'research/changelog-src.json', { entries: [] });
+  const entries = [];
+  const used = new Set();
+  const anchor = (date, type, key) => {
+    let id = `${date}-${type}-${slugify(key)}`.replace(/-+$/, '');
+    let n = 2;
+    const base = id;
+    while (used.has(id)) id = `${base}-${n++}`;
+    used.add(id);
+    return id;
+  };
+  for (const e of src.entries || []) {
+    if (!e.date || !CHANGE_TYPES[e.type] || !e.title) throw new Error('changelog-src.json: every entry needs date, a known type and title: ' + JSON.stringify(e).slice(0, 120));
+    entries.push({ date: e.date, type: e.type, studies: e.studies || [], title: e.title, detail: e.detail || '', before: e.before || null, after: e.after || null, origin: 'hand', id: anchor(e.date, e.type, e.title) });
+  }
+  const byslug = new Map(rows.map((r) => [r.slug, r]));
+  for (const r of rows) {
+    entries.push({ date: r.published, type: 'new_study', studies: [r.slug], title: `Published: ${r.h1}`, detail: r.description, before: null, after: null, origin: 'spec', id: anchor(r.published, 'new_study', r.slug) });
+    for (const rev of r.revisions || []) {
+      if (!rev.date || (String(rev.version) === '1.0' && /first published/i.test(rev.change || ''))) continue;
+      entries.push({ date: rev.date, type: /correct/i.test(rev.type || '') ? 'correction' : 'revision', studies: [r.slug], title: `Revised${rev.version ? ' to version ' + rev.version : ''}: ${r.h1}`, detail: rev.change || '', before: rev.before || null, after: rev.after || null, origin: 'evidence', id: anchor(rev.date, 'revision', r.slug + (rev.version || '')) });
+    }
+  }
+  const order = (t) => TYPE_ORDER.indexOf(t);
+  entries.sort((a, b) => b.date.localeCompare(a.date) || (a.origin === 'hand' ? -1 : 0) - (b.origin === 'hand' ? -1 : 0) || order(a.type) - order(b.type) || a.title.localeCompare(b.title));
+  for (const e of entries) for (const s of e.studies) if (!byslug.has(s)) throw new Error(`changelog entry "${e.title}" names unknown study ${s}`);
+  return entries;
+}
+
+const CL_SCRIPT = `
+(function(){
+  var list=document.getElementById('changelog-list'); if(!list) return;
+  var bar=document.getElementById('changelog-types'), status=document.getElementById('changelog-status');
+  var items=[].slice.call(list.children);
+  bar.hidden=false;
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    [].slice.call(bar.querySelectorAll('button')).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    var t=b.dataset.type, n=0;
+    items.forEach(function(li){var ok=!t||li.dataset.type===t; li.hidden=!ok; if(ok) n++;});
+    status.textContent='Showing '+n+' of '+items.length+' entries'+(t?' of type '+b.textContent.replace(/ \\(\\d+\\)$/,'')+'.':'.');
+  });
+})();`;
+
+function buildChangelogPage(entries, rows) {
+  const bySlug = new Map(rows.map((r) => [r.slug, r]));
+  const counts = Object.fromEntries(TYPE_ORDER.map((t) => [t, entries.filter((e) => e.type === t).length]));
+  const newest = entries.length ? entries[0].date : '';
+  const typeBtns = [`<li><button type="button" data-type="" aria-pressed="true">All (${entries.length})</button></li>`]
+    .concat(TYPE_ORDER.filter((t) => counts[t]).map((t) => `<li><button type="button" data-type="${t}" aria-pressed="false">${CHANGE_TYPES[t]} (${counts[t]})</button></li>`)).join('\n          ');
+  const item = (e) => `<li class="cl-item" id="${e.id}" data-type="${e.type}">
+<div class="cl-meta"><span class="cl-type">${CHANGE_TYPES[e.type]}</span><time datetime="${e.date}">${fmtDate(e.date)}</time></div>
+<h3><a href="#${e.id}">${esc(e.title)}</a></h3>
+${e.detail ? `<p>${esc(e.detail)}</p>` : ''}${e.before || e.after ? `<dl class="cl-ba">${e.before ? `<dt>Before</dt><dd>${esc(e.before)}</dd>` : ''}${e.after ? `<dt>After</dt><dd>${esc(e.after)}</dd>` : ''}</dl>` : ''}
+${e.studies.length ? `<p class="cl-studies">${e.studies.length > 1 ? 'Studies' : 'Study'}: ${e.studies.map((s) => `<a href="/research/${s}">${esc(bySlug.get(s).title)}</a>`).join(', ')}</p>` : ''}
+</li>`;
+  const body = `
+      <section class="rx-intro guide-prose" aria-labelledby="cl-intro">
+        <h2 id="cl-intro">What this page records</h2>
+        <p>Every new study, revision, correction, data change, method change and site change to the research pages, newest first. A revision says what changed and, when a number moved, what it was before and after. Entries marked "Published" and "Revised" are built from each study's own dates and evidence file. The rest are written by hand.</p>
+        <ul class="rx-links">
+          <li><a href="/research/changelog.xml">Atom feed</a></li>
+          <li><a href="/research/changelog.json">JSON</a></li>
+          <li><a href="/research/studies">All studies at a glance</a></li>
+          <li><a href="/methods#disclosures">Corrections policy</a></li>
+        </ul>
+        <ul class="cl-types" id="changelog-types" aria-label="Filter by type" hidden>
+          ${typeBtns}
+        </ul>
+        <p class="rx-status" id="changelog-status" role="status" aria-live="polite"></p>
+      </section>
+      <ol class="cl-list" id="changelog-list" aria-label="Changelog entries, newest first">
+${entries.map(item).join('\n')}
+      </ol>
+      <script>${CL_SCRIPT}
+      </script>`;
+  const ld = [breadcrumbLd('Changelog', '/research/changelog')];
+  const alt = `  <link rel="alternate" type="application/atom+xml" title="AgentTune research changelog (Atom)" href="${SITE}/research/changelog.xml" />\n  <link rel="alternate" type="application/json" title="AgentTune research changelog (JSON)" href="${SITE}/research/changelog.json" />`;
+  return shell({
+    route: '/research/changelog', crumb: 'Changelog', title: 'Research changelog',
+    description: 'What changed on AgentTune research pages and when: new studies, revisions, corrections, data, method and site changes, newest first.',
+    eyebrow: 'Research', h1: 'Research changelog.',
+    dateline: `${entries.length} entries${newest ? ` · Latest <time datetime="${newest}">${fmtDate(newest)}</time>` : ''}`,
+    tldr: '<strong>Nothing changes quietly.</strong> When a number, a method or a claim on a study page changes, it is logged here with the date. Corrections go to <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->.',
+    body, headExtra: alt, ld, ogAlt: 'AgentTune research changelog'
+  });
+}
+
+function buildChangelogJson(entries) {
+  return JSON.stringify({
+    schema: 'agenttune-changelog/1',
+    url: SITE + '/research/changelog',
+    types: CHANGE_TYPES,
+    entries: entries.map((e) => ({ id: e.id, url: `${SITE}/research/changelog#${e.id}`, date: e.date, type: e.type, type_label: CHANGE_TYPES[e.type], studies: e.studies, title: e.title, detail: e.detail, before: e.before, after: e.after }))
+  }, null, 2) + '\n';
+}
+
+function buildChangelogAtom(entries) {
+  const xml = (s) => esc(s).replace(/"/g, '&quot;');
+  const updated = entries.length ? `${entries[0].date}T12:00:00Z` : '2026-12-21T12:00:00Z';
+  return `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>AgentTune research changelog</title>
+  <subtitle>New studies, revisions, corrections, data, method and site changes on AgentTune research pages.</subtitle>
+  <link href="${SITE}/research/changelog.xml" rel="self" type="application/atom+xml"/>
+  <link href="${SITE}/research/changelog" rel="alternate" type="text/html"/>
+  <id>${SITE}/research/changelog</id>
+  <updated>${updated}</updated>
+  <author>
+    <name>Bernard Huang</name>
+    <uri>${SITE}/about/bernard-huang</uri>
+  </author>
+${entries.map((e) => `  <entry>
+    <title>${xml(CHANGE_TYPES[e.type] + ': ' + e.title)}</title>
+    <link href="${SITE}/research/changelog#${e.id}" rel="alternate" type="text/html"/>
+    <id>${SITE}/research/changelog#${e.id}</id>
+    <published>${e.date}T12:00:00Z</published>
+    <updated>${e.date}T12:00:00Z</updated>
+    <category term="${e.type}" label="${xml(CHANGE_TYPES[e.type])}"/>
+    <summary>${xml([e.detail, e.before ? 'Before: ' + e.before : '', e.after ? 'After: ' + e.after : ''].filter(Boolean).join(' '))}</summary>
+  </entry>`).join('\n')}
+</feed>
+`;
+}
+
+// ---------- write ----------
+function build(root = ROOT) {
+  const { enhance, markdown } = require('./enhance-pages');
+  const rows = loadStudies(root);
+  const entries = loadChangelog(root, rows);
+  const out = (rel, text) => fs.writeFileSync(path.join(root, rel), text);
+  for (const [slug, html] of [['studies', buildStudiesPage(rows, root)], ['changelog', buildChangelogPage(entries, rows)]]) {
+    out(`research/${slug}.html`, html);
+    out(`research/${slug}.md`, markdown(enhance(html, `research/${slug}.html`), `${SITE}/research/${slug}`));
+  }
+  out('research/changelog.json', buildChangelogJson(entries));
+  out('research/changelog.xml', buildChangelogAtom(entries));
+  console.log(`Research index: studies table (${rows.length} rows), changelog (${entries.length} entries).`);
+}
+
+module.exports = { pluralUnit, num, evidenceToRow, formatHeadline, loadStudies, loadChangelog, build, fmtDate, fmtRange, KIND_LABEL, JUDGE_LABEL, JUDGE_SHORT, TOPIC_LABEL, CHANGE_TYPES, buildStudiesPage, buildChangelogPage };
+
+if (require.main === module) build();

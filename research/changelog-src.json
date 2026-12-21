@@ -1,0 +1,20 @@
+{
+  "schema": "agenttune-changelog-src/1",
+  "note": "Hand entries for /research/changelog. Append one object per change, any order. date: YYYY-MM-DD. type: new_study | revision | correction | data | method | site. studies: study slugs (research/src/<slug>.json), or [] for the whole site. before and after are optional and only for a number or claim that moved. 'Published' and 'Revised' entries are generated from each spec's published date and from research/evidence/*.json revisions[], so do not repeat those here.",
+  "entries": [
+    {
+      "date": "2026-12-21",
+      "type": "site",
+      "studies": [],
+      "title": "Research pages now show 95% intervals, a run card, limits and prior work",
+      "detail": "Each study page now states how many tests it ran and of what, a 95% interval for its headline numbers, the models and sampling settings, who graded the replies, what the study does not show and related published work. A table of all studies, this changelog and a methods and validity page were added."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "method",
+      "studies": [],
+      "title": "Methods page rewritten as a researcher-grade methods and validity page",
+      "detail": "The methods page now covers what the scores do and do not measure, the protocol and sampling settings counted from the model-profile data, the three judging tiers, the statistics used, adapted and substituted items, reproducibility, and disclosures and corrections. The earlier anchors for sampling, judging, scales and provenance still work."
+    }
+  ]
+}

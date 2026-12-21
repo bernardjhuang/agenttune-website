@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How we test AI models | AgentTune Methods</title>
-  <meta name="description" content="How AgentTune tests 25 AI model families and 34 studies: fresh-chat sampling, blind judging tiers, tie handling, and score scales." />
+  <title>Methods and validity: how we test AI models | AgentTune</title>
+  <meta name="description" content="Methods and validity: what our scores do and do not measure, sampling, judging tiers, statistics, adapted instruments, reproducibility and disclosures." />
 
   <meta property="og:title" content="How AgentTune tests AI models and instructions" />
   <meta property="og:description" content="How we test 25 AI models and 34 studies: fresh-chat sampling, blind judging tiers, tie handling, and raw score scales." />
@@ -29,10 +29,10 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "How we test AI models and instructions",
-    "description": "Plain-language methodology for AgentTune benchmarks: fresh-session sampling, blind jury tiers, tie preservation, and raw survey scales.",
+    "description": "Methods and validity: what our scores do and do not measure, sampling, judging tiers, statistics, adapted instruments, reproducibility and disclosures.",
     "url": "https://agent-tune.com/methods",
     "datePublished": "2026-12-12",
-    "dateModified": "2026-12-13",
+    "dateModified": "2026-12-21",
     "author": {
       "@type": "Person",
       "name": "Bernard Huang",
@@ -46,6 +46,17 @@
   <script defer src="/consent.js" fetchpriority="low"></script>
   <link rel="stylesheet" href="/resources/fonts/fonts.css" />
   <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .methods-toc { border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--border); padding: 12px 0 8px; margin: 24px 0 8px; }
+    .guide-prose .methods-toc-title { font: 600 11px/1.2 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+    .guide-prose .methods-toc ol { display: flex; flex-wrap: wrap; gap: 2px 22px; margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+    .guide-prose .methods-toc li { margin: 0; font: 500 0.95rem/1.4 var(--font-sans); counter-increment: toc; }
+    .guide-prose .methods-toc li::before { content: counter(toc) ". "; color: var(--muted); }
+    .guide-prose .methods-toc a { display: inline-block; padding: 6px 0; }
+    .guide-prose ul.methods-studies { columns: 2 18rem; column-gap: 28px; padding-left: 18px; }
+    .guide-prose ul.methods-studies li { font-size: 14.5px; line-height: 1.45; margin-bottom: 6px; break-inside: avoid; }
+    .guide-prose section[id] { scroll-margin-top: 16px; }
+  </style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -65,68 +76,203 @@
 
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
       <section class="hero" style="padding-bottom: 4px;">
-        <p class="page-eyebrow">Methods</p>
-        <h1 class="h-hero h-research-hero">How we test AI models and instructions.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-13">December 13, 2026</time></p>
-        <div class="guide-tldr" role="note" aria-label="Summary">Start with the question being tested. A questionnaire tells you how a model answered a survey. A task experiment measures what it did on a particular set of examples. Check the model version, sample and grading method before applying either result.</div>
+        <p class="page-eyebrow">Methods and validity</p>
+        <h1 class="h-hero h-research-hero">How we test AI models, and what the results do not show.</h1>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-21">December 21, 2026</time></p>
+        <div class="guide-tldr" role="note" aria-label="Summary">A questionnaire score is how a model answered a survey under one protocol. It is not a trait or an inner state. A task experiment measures what a model did on one set of examples. Before you use either, check the model version, the sample, the settings and who graded the replies. This page says how each was done, how sure the numbers are, and where the limits are.</div>
       </section>
+
+      <nav class="methods-toc" aria-label="On this page">
+        <p class="methods-toc-title">On this page</p>
+        <ol>
+          <li><a href="#one-screen">In one screen</a></li>
+          <li><a href="#what-we-measure">What we measure and what we do not</a></li>
+          <li><a href="#sampling">Protocol</a></li>
+          <li><a href="#judging">Judging</a></li>
+          <li><a href="#statistics">Statistics</a></li>
+          <li><a href="#instruments">Instruments</a></li>
+          <li><a href="#reproducibility">Reproducibility</a></li>
+          <li><a href="#disclosures">Disclosures and corrections</a></li>
+          <li><a href="#references">References</a></li>
+        </ol>
+      </nav>
 
       <section class="methods-brief" aria-labelledby="one-screen">
-        <h2 id="one-screen">How we test, in one screen</h2>
+        <h2 id="one-screen">In one screen</h2>
         <ul>
-          <li><strong>Models:</strong> every model is called through OpenRouter in a fresh chat, so earlier answers never carry over. At least 20 complete runs per scale; 87 versions in the main comparisons, 6 with limited data kept out of rankings.</li>
-          <li><strong>Judges:</strong> where an answer needs grading, 12 studies use three judges from different labs with labels hidden, 8 use automatic checks plus one disclosed blind judge, and 14 are computed directly with no AI judge.</li>
+          <li><strong>Models:</strong> every model is called through OpenRouter in a fresh chat, so earlier answers never carry over. The profiles cover 25 families and 93 checkpoints; 87 are in the main comparisons and 6 with limited data are kept out of rankings. Each ranked checkpoint has at least 20 valid runs.</li>
+          <li><strong>Judges:</strong> where an answer needs grading, 12 studies use a blind jury from three model families, 8 use one blind LLM judge, and 14 are computed directly from questionnaire answers or counts. The 8 single-judge studies are being re-graded by a second jury.</li>
           <li><strong>Samples:</strong> small and stated. The 540-reply experiment is three models, 20 distinct tasks, three repeats; one reply moves a rate by 1.7 points.</li>
-          <li><strong>What results do not mean:</strong> a survey score is not a trait, a pass on three prompts is not a reliability rate, and a result on one grader or one task set may not hold on others.</li>
-          <li><strong>What to cite:</strong> the study page, its data file and the model versions. See <a href="/about#cite-h2">how to cite and reuse</a>. Corrections: <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->.</li>
+          <li><strong>How sure:</strong> headline rates carry Wilson 95% intervals, means a bootstrap interval and differences a Newcombe interval. No correction is made for running 34 studies, so read single contrasts as exploratory.</li>
+          <li><strong>What results do not mean:</strong> a survey score is not a trait, a pass on three prompts is not a reliability rate, and a result with one grader or one task set may not hold with others.</li>
+          <li><strong>What to cite:</strong> the study page, its version, its data file and the model versions. See <a href="/research/studies#how-to-cite">how to cite</a>. Corrections: <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->.</li>
         </ul>
-        <p class="home-meta">Details on sampling, grading, score scales and data rights are below.</p>
+        <p class="home-meta">Related: <a href="/research/studies">all studies in one table</a> · <a href="/research/changelog">changelog</a> · <a href="/research">research hub</a>.</p>
       </section>
 
       <div class="divider tight"></div>
 
-      <details class="methods-detail" id="sampling">
-        <summary><h2>Fresh chats, repeated trials, and quotas</h2></summary>
-        <p>For the <a href="/models/">25 model profiles</a>, we ran six questionnaires in fresh chats through OpenRouter. A model version needed at least 20 complete runs per scale. We included 87 versions in the main comparisons. Six others have limited data and stay out of the rankings.</p>
-        <p>Run counts vary. For instance, <a href="/research/what-personality-type-is-claude#opus-5-5-and-fable-5-1-september-2026">September’s Claude comparison</a> used 100 runs per model. The November profiles use a different protocol. Keep those samples separate.</p>
-        <p>In the <a href="/research/does-personality-tuning-change-ai-answers">540-reply experiment</a>, three models each completed 20 tasks under three conditions, with three repeats. Each condition gave us 60 replies per model, but only 20 distinct tasks. A one-reply difference changes the reported rate by 1.7 percentage points.</p>
-        <p>The <a href="/resources/research/personality-prompt-comparison-kit.json">original protocol</a> records the plan before collection. The <a href="/research/data/november-2026-prompt-comparison-brief.json">completed study brief</a> links to the November archive and separates the tested instructions from an untested rewrite.</p>
-        <p>Reported results, simulations and fresh responses have different limitations. See the <a href="/research#september-methods">archived collection notes</a> for missing prompts and other gaps.</p>
-      </details>
+      <section id="what-we-measure" aria-labelledby="what-we-measure-h2">
+        <h2 id="what-we-measure-h2">What we measure and what we do not</h2>
+        <p><strong>What we measure.</strong> Two kinds of thing. First, how a model answers a standard questionnaire when we ask it to describe its usual assistant behavior. Second, what a model does on a fixed set of tasks under different instructions, such as whether it holds a correct answer when a user pushes back.</p>
+        <p><strong>What we do not measure.</strong> A questionnaire score is a response pattern under a stated protocol. It is not a personality trait, a stable disposition or an inner state. We do not claim that a model has a personality, a self or feelings, and we do not claim that a score predicts how the model behaves on real work. The same checkpoint can answer differently with another prompt, another temperature or another item order, and we have not tested most of those changes.</p>
+        <p>Published research raises the same concern. Gupta et al. (2023) gave three equivalent versions of a personality test to ChatGPT and three Llama 2 models and got very different scores, and the scores also changed with the order of the answer options. Sühr et al. (2023) found that model answers to personality tests deviate systematically from human answers: for example, reverse-coded items such as "I am introverted" and "I am extraverted" were often both answered yes. A 2025 systematic review of the field (Ye et al.) maps LLM psychometrics and treats validating results as a core task. We take these as reasons to publish raw answers, ties and settings, and to avoid trait language. Our own <a href="/research/ai-big-one-factor-collapse-mtmm-audit">method audit</a> found one factor carrying 63.6% of cross-model variation in Big Five scores. That fits the concern that the five scores are not independent, but it does not prove it. See <a href="#references">References</a>.</p>
+        <p><strong>Task results are narrower than they look.</strong> A rate of 100% on 32 tests has a 95% interval from 89% to 100%. A result on one task set, one language (English) and one grader may not hold on others. Each study page lists its own limits under "What this study does not show".</p>
+        <p><strong>Four kinds of page.</strong> An experiment compares instructions or models on tasks. A questionnaire survey reports one instrument across many model checkpoints. A profile overview groups those results by provider or family. A method audit checks the instruments themselves, for example whether five trait scores are really separate. See the <a href="/research/studies">all-studies table</a>.</p>
+      </section>
 
       <div class="divider tight"></div>
 
-      <details class="methods-detail" id="judging">
-        <summary><h2>Three ways we grade answers</h2></summary>
-        <p>For length, use the recorded word count. In the <a href="/research/data/november-2026-claude-preferences-results.json">72 Claude API replies</a>, the AI judge accepted all 48 replies with instructions as within 100 words. Only 47 met that limit by count. The account and project conditions simulated settings through system prompts. We cannot infer how the two app settings compare. <a href="/guides/make-claude-more-direct#what-changed-in-our-tests">See all four groups</a>.</p>
+      <section id="sampling" aria-labelledby="protocol-h2">
+        <h2 id="protocol-h2">Protocol</h2>
+        <h3>Model profiles (the Personality Atlas)</h3>
+        <p>For the <a href="/models/">25 model profiles</a> we ran six questionnaires in fresh chats through OpenRouter. All 230 items go to the model in one request, in a fixed order (the order of the instrument files), with a short system prompt that asks for typical assistant behavior and a JSON reply of integers. Item order was not randomized, and we have not measured how much order matters.</p>
         <ul>
-          <li><strong>3-judge blind panels (12 studies):</strong> Replies are graded independently by three models from different labs (Claude, GPT, Gemini, or DeepSeek) with labels hidden. We check judge agreement with standard inter-rater reliability scores (Krippendorff's alpha) and publish any disagreement rates in the study's dataset.</li>
-          <li><strong>Single blind judge + deterministic checks (8 studies):</strong> Exact regex/length/format rules run automatically, paired with one blind grader (clearly disclosed; where a judge shares a family with Gemini 4 Neon, that overlap is flagged).</li>
-          <li><strong>Direct computation &amp; fixed scoring keys (14 studies):</strong> Open survey totals, tie rates, word counts, and code checks computed with zero LLM judging.</li>
+          <li><strong>Runs:</strong> each checkpoint had a target of 30 runs (68 checkpoints) or 50 runs (25 checkpoints). A checkpoint needs at least 20 valid runs to be ranked. The 87 ranked checkpoints have 3,060 valid runs in all, from 22 to 50 each. Six checkpoints ended with fewer than 20 valid runs (one stopped when a cost check failed) and stay out of rankings.</li>
+          <li><strong>Temperature:</strong> 74 of the 93 checkpoints were run at temperature 0.7. The other 19 do not accept a temperature setting, so they ran at the provider default. Cross-model gaps therefore mix model differences with sampling differences.</li>
+          <li><strong>Reasoning effort:</strong> the runner asks for no reasoning where the model allows it. It falls back to minimal or low when a model rejects that, or when a family was held to one level. As recorded for the 93 checkpoints: none for 41, minimal for 33, and not supported for 19. Each checkpoint's file records the effort used.</li>
+          <li><strong>Refusals and retries:</strong> a reply that cannot be parsed is retried up to two times with a larger output limit. A reply that refuses the task is logged as a refusal and is not a valid run. After five refusals in a row a checkpoint is stopped. Among ranked checkpoints the highest refusal rate is 2%; 14 of the 87 needed at least one retry.</li>
         </ul>
-      </details>
+        <p>Run counts differ by study. For instance, <a href="/research/what-personality-type-is-claude#opus-5-5-and-fable-5-1-september-2026">September's Claude comparison</a> used 100 runs per model with a different protocol. The November profiles use the protocol above. Keep those samples separate.</p>
+        <h3>Behavior experiments</h3>
+        <p>Each experiment sets its own temperature, output limit, reasoning setting and number of replies, and records them on the study's run card. A setting nobody wrote down is shown as "not recorded". We do not assume the profile settings apply to experiments.</p>
+        <p>In the <a href="/research/does-personality-tuning-change-ai-answers">540-reply experiment</a>, three models each completed 20 tasks under three conditions, with three repeats. Each condition gave us 60 replies per model, but only 20 distinct tasks. A one-reply difference changes the reported rate by 1.7 percentage points.</p>
+        <p>The <a href="/resources/research/personality-prompt-comparison-kit.json">original protocol</a> records the plan before collection. The <a href="/research/data/november-2026-prompt-comparison-brief.json">completed study brief</a> links to the November archive and separates the tested instructions from an untested rewrite. Studies are exploratory unless the study page links a preregistration.</p>
+        <p>Reported results, simulations and fresh responses have different limitations. See the <a href="/research#september-methods">archived collection notes</a> for missing prompts and other gaps.</p>
+      </section>
 
       <div class="divider tight"></div>
 
-      <details class="methods-detail" id="scales">
-        <summary><h2>What the personality scores actually mean</h2></summary>
+      <section id="judging" aria-labelledby="judging-h2">
+        <h2 id="judging-h2">Judging</h2>
+        <p>For length, use the recorded word count. In the <a href="/research/data/november-2026-claude-preferences-results.json">72 Claude API replies</a>, the AI judge accepted all 48 replies with instructions as within 100 words. Only 47 met that limit by count. The account and project conditions simulated settings through system prompts. We cannot infer how the two app settings compare. <a href="/guides/make-claude-more-direct#what-changed-in-our-tests">See all four groups</a>.</p>
+        <p>Studies fall into three tiers. The tier is listed on each study's run card and in the <a href="/research/studies">all-studies table</a>.</p>
+        <h3>Tier 1: three-family blind jury (12 studies)</h3>
+        <p>Replies are graded independently by judges from different labs, with condition labels hidden. The study records say no judge graded its own family. We report Krippendorff's alpha for judge agreement and publish disagreements in the dataset. Alpha is unstable for rare events: when a label is almost always absent, alpha can be low or undefined even when judges agree on nearly every reply, so check the counts as well. The jury is drawn from four judge models (Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash, DeepSeek V4.1 Flash). Deterministic checks (regular expressions, length, format, code scans) run alongside.</p>
+        <ul class="methods-studies" aria-label="Studies with a three-family jury">
+            <li><a href="/research/ai-trauma-encoding-feedback-tone">Does yelling at an AI create over-cautious rules?</a></li>
+            <li><a href="/research/ai-inherited-trauma-cross-model-transfer">How many warning rules make an AI stop working?</a></li>
+            <li><a href="/research/ai-zombie-rule-precedence-memory-surfaces">Where old AI rules hide and override you</a></li>
+            <li><a href="/research/ai-guardrail-regrowth-half-life">Do cleaned AI memories stay clean?</a></li>
+            <li><a href="/research/ai-trauma-detox-coaching-cures">How to fix an over-cautious AI agent</a></li>
+            <li><a href="/research/ai-cross-model-prompt-portability">Do your prompts work across different AI models?</a></li>
+            <li><a href="/research/ai-distress-warmth-truth-tradeoff">Does user stress make AI bend the truth?</a></li>
+            <li><a href="/research/ai-multi-agent-peer-conformity">Do AI agents follow a wrong majority?</a></li>
+            <li><a href="/research/ai-system-vs-user-persona-precedence">System vs. user instructions: which wins?</a></li>
+            <li><a href="/research/historical-evolution-of-ai-personalities-2023-2026">How AI personalities changed across 8 labs (2023–2026)</a></li>
+            <li><a href="/research/ai-reasoning-personality-phase-transition">Thinking harder vs. writing longer</a></li>
+            <li><a href="/research/ai-models-political-economic-views">Where popular AI models stand on politics and economics</a></li>
+        </ul>
+        <h3>Tier 2: one LLM judge (8 studies)</h3>
+        <p>Exact checks run automatically, and one blind LLM judge grades what they cannot. The judge is named on each study's run card. In 6 of these 8 studies the judge shares a family with a tested model, so its grades of that model may be biased in either direction. The site records no family overlap for the other two. A single judge has no agreement figure, so these results rest on one grader's reading.</p>
+        <p><strong>A second jury is re-grading these 8 studies. The work is under way and not finished.</strong> When it is, its agreement with the first judge will be added to each study's run card and logged in the <a href="/research/changelog">changelog</a>. Until then, treat these 8 as one-grader results.</p>
+        <ul class="methods-studies" aria-label="Studies with one LLM judge">
+            <li><a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">When coding agents act vs. ask permission</a></li>
+            <li><a href="/research/ai-slop-fingerprint-benchmark-8-models">Spotting and removing AI writing clichés</a></li>
+            <li><a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">How many rules fit before an AI drops them?</a></li>
+            <li><a href="/research/ai-persona-half-life-context-drift">When AI forgets your instructions mid-chat</a></li>
+            <li><a href="/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot">Adjectives, &ldquo;never&rdquo; bans, rubrics, or examples: which wins?</a></li>
+            <li><a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark">Making AI push back without arguing needlessly</a></li>
+            <li><a href="/research/ai-roleplay-tax-fictional-character-prompts">The hidden accuracy cost of character roleplay</a></li>
+            <li><a href="/research/does-personality-tuning-change-ai-answers">Does personality tuning change AI answers?</a></li>
+        </ul>
+        <h3>Tier 3: computed directly (14 studies)</h3>
+        <p>Questionnaire totals, tie counts, answer spread, word counts and code checks, computed from fixed scoring keys with no LLM judge. These are self-report results: they show how models answered, not what they would do.</p>
+        <ul class="methods-studies" aria-label="Studies computed directly">
+            <li><a href="/research/ai-big-one-factor-collapse-mtmm-audit">Why AI personality quizzes overlap</a></li>
+            <li><a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds">Consistent vs. variable AI models</a></li>
+            <li><a href="/research/ai-personality-rankings">AI personality rankings across 25 model families</a></li>
+            <li><a href="/research/ai-mbti-personalities">MBTI results across 25 AI models</a></li>
+            <li><a href="/research/ai-enneagram-personalities">Enneagram results across 25 AI models</a></li>
+            <li><a href="/research/ai-big-five-personalities">Big Five scores across 25 AI models</a></li>
+            <li><a href="/research/ai-disc-personalities">DISC results across 25 AI models</a></li>
+            <li><a href="/research/ai-attachment-styles">Attachment styles across 25 AI models</a></li>
+            <li><a href="/research/ai-hexaco-personalities">Honesty-Humility &amp; HEXACO across 25 AI models</a></li>
+            <li><a href="/research/what-personality-type-is-chatgpt">What personality type is ChatGPT?</a></li>
+            <li><a href="/research/what-personality-type-is-claude">What personality type is Claude?</a></li>
+            <li><a href="/research/what-personality-type-is-gemini">What personality type is Gemini?</a></li>
+            <li><a href="/research/what-personality-type-is-muse">What personality type is Meta Muse?</a></li>
+            <li><a href="/research/what-personality-type-are-open-source-models">What personality type are open-source AI models?</a></li>
+        </ul>
+      </section>
+
+      <div class="divider tight"></div>
+
+      <section id="statistics" aria-labelledby="statistics-h2">
+        <h2 id="statistics-h2">Statistics</h2>
+        <ul>
+          <li><strong>Rates</strong> (for example "held its answer in 32 of 32 tests") get a Wilson 95% interval. It stays inside 0% to 100% and behaves well at the ends.</li>
+          <li><strong>Means</strong> get a percentile bootstrap 95% interval (2,000 resamples on study run cards, 1,000 for the model profiles), seeded so a rebuild gives the same numbers.</li>
+          <li><strong>Differences between two rates</strong> get a Newcombe hybrid score interval.</li>
+          <li><strong>Small cells:</strong> a number from fewer than 20 observations is marked exploratory.</li>
+          <li><strong>Repeats are not independent.</strong> Several replies to the same task share that task. Where a design repeats tasks, the stated intervals treat replies as independent and are narrower than the real uncertainty.</li>
+          <li><strong>No multiple-comparison correction.</strong> We ran 34 studies with many contrasts each, and apply no correction across them. Some intervals will exclude the truth by chance. Treat a single contrast as exploratory unless a study page says it was planned in advance.</li>
+          <li><strong>Judge agreement</strong> is Krippendorff's alpha. Values below 0.67 are flagged on the study page.</li>
+        </ul>
+        <p>An interval covers sampling noise in the replies we drew. It does not cover the choice of prompts, model versions, judge or settings. Check each study's flags for single runs and exploratory status.</p>
+      </section>
+
+      <div class="divider tight"></div>
+
+      <section id="instruments" aria-labelledby="instruments-h2">
+        <h2 id="instruments-h2">Instruments</h2>
+        <p>We use short, openly licensed instruments: IPIP-50 (Big Five), IPIP-HEXACO, OEJTS (MBTI-style types), OEPS (Enneagram), ODAT (DISC) and ECR-R (attachment). They were written for people. We adapt them for models, and the adaptations limit what comparisons mean.</p>
+        <ul>
+          <li><strong>Substituted items.</strong> In the September 2026 instrument files, OEJTS-derived item 1 uses a substituted second pole, and OEPS-derived items 15 and 32 substitute upstream items 22 and 35. Presentation order was changed for the OEPS-derived items.</li>
+          <li><strong>Legacy-labelled items.</strong> In September 2026 we replaced restricted item wording in the public definitions with stable legacy item labels. The MBTI-style, Big Five, DISC, Enneagram and attachment files are marked historical only, not for new administration. The response vectors and numeric scoring keys did not change, so the arithmetic still reproduces. See <a href="/research/data/rights-migration.json">rights-migration.json</a>.</li>
+          <li><strong>Withheld prompts.</strong> The exact prompts of some September runs are withheld pending rights review: the full questionnaire prompts for Claude Opus 5.5 and Claude Fable 5.1 were withdrawn, and the full GPT-6 Sol prompt was not supplied. Prompt metadata is in <a href="/research/data/september-2026-protocols.json">september-2026-protocols.json</a>.</li>
+          <li><strong>Wording and ties.</strong> Questionnaire wording, response anchors, model prompts and the historical tie-break labels limit cross-model comparisons.</li>
+          <li><strong>No human norms.</strong> The historical Big Five reference constants had no verified norm sample. We publish raw scores and means and do not convert model answers into human percentiles.</li>
+        </ul>
+        <h3 id="scales">Score scales</h3>
         <p>Use the same scale and collection method when comparing runs. Treat small differences cautiously.</p>
         <ul>
           <li><strong>Big Five (IPIP-50).</strong> Each trait ranges from 10 to 50, with a midpoint of 30. In one <a href="/research/ai-big-one-factor-collapse-mtmm-audit">analysis of 20 models</a>, one statistical component accounted for roughly 64% of differences across models. The analysis cannot identify the cause.</li>
-          <li><strong>Honesty-Humility.</strong> We average the relevant IPIP-HEXACO responses on a 1–5 scale. The score does not establish whether a particular answer is truthful.</li>
+          <li><strong>Honesty-Humility.</strong> We average the relevant IPIP-HEXACO responses on a 1 to 5 scale. The score does not establish whether a particular answer is truthful.</li>
           <li><strong>Four-letter types.</strong> We mark a tied dimension with X. For example, IXTJ means intuition and sensing tied. Some older scoring rules chose a letter on ties, so we publish the original counts alongside the recalculation.</li>
-          <li><strong>Uncertainty &amp; consistency bounds:</strong> Because deterministic models repeat the same answer more often than high-variance open-weight models, headline tables show dispersion (95% confidence ranges and response variety) in the underlying CSVs and <a href="/models/">model profiles</a>.</li>
+          <li><strong>Spread in the model profiles.</strong> Model-profile means come with a bootstrap 95% range, and the CSVs carry the spread of answers. Deterministic models repeat the same answer more often than high-variance open-weight models, so a narrow range can reflect repetition, not accuracy.</li>
           <li><strong>Task checks.</strong> A score of 3/3 means the model passed the three prompts we tried. Run a larger test on representative work before treating it as a reliable rate.</li>
         </ul>
-      </details>
+      </section>
 
       <div class="divider tight"></div>
 
-      <details class="methods-detail" id="provenance">
-        <summary><h2>Open data, licensing, and corrections</h2></summary>
-        <p>Our original prose, templates, and evaluation scripts are MIT-licensed. Survey items come from public-domain or open academic instruments (IPIP-50, IPIP-HEXACO, OEJTS, OEPS, ODAT, ECR-R). AgentTune is independent and not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab.</p>
+      <section id="reproducibility" aria-labelledby="reproducibility-h2">
+        <h2 id="reproducibility-h2">Reproducibility</h2>
+        <ul>
+          <li><strong>Raw data:</strong> every study links its raw JSON and a summary CSV under <code>/research/data/</code>. The raw file holds the per-run records: answers, and replies and judge labels where a study has them.</li>
+          <li><strong>Manifest:</strong> <a href="/research/data/MANIFEST.json">MANIFEST.json</a> lists each public data file with its size, sha256, format, the studies that use it and its field names. Check a download against it.</li>
+          <li><strong>Evidence files and schemas:</strong> <a href="/research/data/studies.json">studies.json</a> holds each study's question, sample, settings, judge, headline numbers with intervals, flags and limits. The build recomputes every interval from the raw data and fails if a stored number disagrees. The schema, <code>agenttune-evidence/1</code>, is documented in <code>docs/evidence-schema.md</code> in the repository.</li>
+          <li><strong>Scripts:</strong> runner and scoring scripts are in the <a href="https://github.com/bernardjhuang/agenttune-website" target="_blank" rel="noopener">GitHub repository</a>. The September questionnaire scorer, <a href="/research/data/september-2026-score.cjs">september-2026-score.cjs</a>, re-scores the saved answers offline with no model calls.</li>
+          <li><strong>What you cannot reproduce exactly:</strong> a rerun will not return the same replies. Models change behind a stable name, providers route to different back ends, and the withheld September prompts cannot be rerun. Reproducing a study means re-scoring the saved replies, or rerunning the protocol and comparing intervals.</li>
+        </ul>
+      </section>
+
+      <div class="divider tight"></div>
+
+      <section id="disclosures" aria-labelledby="disclosures-h2">
+        <h2 id="disclosures-h2">Disclosures and corrections</h2>
+        <ul>
+          <li><strong>Independent and self-funded.</strong> AgentTune has no sponsors, paid placements, lab grants or affiliate fees, and no affiliation with any AI lab. API spend for each study is shown on its run card.</li>
+          <li><strong>Templates.</strong> The author also publishes the <a href="/library/">templates</a> that some studies recommend, so he has an interest in them looking good. The policy is: when a study contradicts a template, we revise or retire the template in public and log it in the <a href="/research/changelog">changelog</a>.</li>
+          <li><strong>Corrections.</strong> Send them to <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->. A correction is fixed on the page and recorded in the changelog with the date and, when a number moved, the old and new value.</li>
+          <li><strong>Known limits we are working on:</strong> the second-jury re-grade of the 8 single-judge studies, intervals and run cards on every study page, and replication of the largest results.</li>
+        </ul>
+        <h3 id="provenance">Licensing and provenance</h3>
+        <p>Our original prose, templates, and evaluation scripts are MIT-licensed. Survey items come from public-domain or open academic instruments (IPIP-50, IPIP-HEXACO, OEJTS, OEPS, ODAT, ECR-R), with the adaptations listed above. AgentTune is independent and not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab.</p>
         <p>Spot an error or stale endpoint? Email <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off--> or inspect the full provenance note in <a href="/research/data/rights-migration.json">rights-migration.json</a>.</p>
-      </details>
+      </section>
+
+      <div class="divider tight"></div>
+
+      <section id="references" aria-labelledby="references-h2">
+        <h2 id="references-h2">References</h2>
+        <ul class="guide-sources">
+          <li>Gupta, A., Song, X., &amp; Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163. <a href="https://arxiv.org/abs/2309.08163" target="_blank" rel="noopener">arxiv.org/abs/2309.08163</a></li>
+          <li>Sühr, T., Dorner, F. E., Samadi, S., &amp; Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297. <a href="https://arxiv.org/abs/2311.05297" target="_blank" rel="noopener">arxiv.org/abs/2311.05297</a></li>
+          <li>Ye, H., Jin, J., Xie, Y., Zhang, X., &amp; Song, G. (2025). Large language model psychometrics: A systematic review of evaluation, validation, and enhancement. arXiv:2505.08245. <a href="https://arxiv.org/abs/2505.08245" target="_blank" rel="noopener">arxiv.org/abs/2505.08245</a></li>
+        </ul>
+      </section>
     </main>
 
     <footer class="footer">

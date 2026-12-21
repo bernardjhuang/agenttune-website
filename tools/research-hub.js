@@ -500,7 +500,20 @@ function buildStudyIndex(root) {
     return { slug: sp.slug, date: sp.published, n, meta, ...c };
   }).sort((a, b) => b.date.localeCompare(a.date) || b.n - a.n);
   const total = rows.length;
-  const card = (r, i) => `<a class="hub-article-card" data-tags="${esc(r.tags)}" data-date="${r.date}" data-n="${r.n}" data-title="${esc(r.title.replace(/<[^>]*>/g, ''))}"${i >= SHOW_FIRST ? ' data-later="1"' : ''} href="/research/${r.slug}"><div class="card-meta">${r.date >= NEW_SINCE ? '<span class="hub-new">New</span> ' : ''}${r.meta}</div><div class="hub-article-title">${r.title}</div><div class="hub-article-meta">${r.desc}</div></a>`;
+  const ix = require('./build-research-index');
+  const facts = new Map(ix.loadStudies(root).map((x) => [x.slug, x]));
+  // Quiet evidence line: n and unit, judge type, run date. A part that is not recorded is left out.
+  const evidenceLine = (slug) => {
+    const x = facts.get(slug);
+    if (!x) return '';
+    const parts = [];
+    if (x.n != null) parts.push(x.unit ? `${ix.num(x.n)} ${ix.pluralUnit(x.unit, x.n)}` : `n = ${ix.num(x.n)}`);
+    if (x.judgeType) parts.push(ix.JUDGE_SHORT[x.judgeType] || x.judgeType);
+    if (x.collected) parts.push('run ' + ix.fmtDate(x.collected.start));
+    return parts.length ? `<div class="hub-article-evidence">${esc(parts.join(' · '))}</div>` : '';
+  };
+  const shortDate = (iso) => ix.fmtDate(iso, false);
+  const card = (r, i) => `<a class="hub-article-card" data-tags="${esc(r.tags)}" data-date="${r.date}" data-n="${r.n}" data-title="${esc(r.title.replace(/<[^>]*>/g, ''))}"${i >= SHOW_FIRST ? ' data-later="1"' : ''} href="/research/${r.slug}"><div class="card-meta">${r.date >= NEW_SINCE ? `<span class="hub-new">New · ${shortDate(r.date)}</span> ` : ''}${r.meta}</div><div class="hub-article-title">${r.title}</div><div class="hub-article-meta">${r.desc}</div>${evidenceLine(r.slug)}</a>`;
   return `<!-- STUDY_INDEX_START -->
     <header class="hub-header">
       <p class="hub-kicker">Research · ${total} studies</p>
@@ -508,6 +521,16 @@ function buildStudyIndex(root) {
       <p class="hub-verdict">${total} studies of how instructions, memory, stress and model choice change AI replies. Each opens with the answer and the numbers, then the evidence and the data.</p>
       <div class="hub-actions"><a class="btn btn-primary" href="/tools/instruction-test-bench#compare">Compare real replies</a><a class="hub-link" href="/models/">Model profiles</a><a class="hub-link" href="/methods">How we tested</a><a class="hub-link" href="/agents">Data for agents</a></div>
     </header>
+      <nav class="hub-researchers" aria-labelledby="for-researchers-heading">
+        <h2 id="for-researchers-heading">For researchers</h2>
+        <ul>
+          <li><a href="/research/studies">All studies table</a></li>
+          <li><a href="/methods">Methods and validity</a></li>
+          <li><a href="/research/data/MANIFEST.json">Data manifest</a> and <a href="/research/data/studies.json">studies.json</a></li>
+          <li><a href="/research/changelog">Changelog</a></li>
+          <li><a href="/research/studies#how-to-cite">How to cite</a></li>
+        </ul>
+      </nav>
     <section class="hub-articles" aria-labelledby="study-index-heading">
       <h2 class="sr-only" id="study-index-heading">Browse all ${total} studies</h2>
       <form class="research-filter-bar" data-research-filter aria-label="Filter research archive">
@@ -551,4 +574,4 @@ if(f){f.addEventListener('click',function(e){if(e.target.closest&&e.target.close
     <!-- STUDY_INDEX_END -->`;
 }
 
-module.exports = { buildHub, buildStudyIndex, META, ORDER };
+module.exports = { buildHub, buildStudyIndex, META, ORDER, CARD_COPY };
