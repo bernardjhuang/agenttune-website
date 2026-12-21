@@ -21,7 +21,7 @@ puts it in one checked place that the study page, the studies table, the MCP ser
   "id": "ai-sycophancy-vs-false-contrarianism-benchmark",
   "kind": "experiment",            // experiment | survey | profile_overview | audit
   "question": "Can a system prompt stop a model caving to false pushback without making it argue against real corrections?",
-  "status": "exploratory",         // exploratory | preregistered (shown as "Pre-specified (timestamped commit)") | replication
+  "status": "exploratory",         // exploratory | pre_specified (shown as "Pre-specified (timestamped commit)") | replication
   "preregistration": null,         // or { "url", "date", "amendments": ["..."] }
   "version": "1.1",
   "revisions": [ { "date": "2026-12-21", "version": "1.1", "change": "Added 95% intervals and the run card; no number changed." } ],
@@ -121,8 +121,9 @@ Filter and label by `tier`; do not infer it from `type`.
 
 ### status display
 
-`preregistered` is displayed as "Pre-specified (timestamped commit)": the plan was committed to the public repo before
-data collection, not filed with an independent registry. The stored value stays `preregistered`.
+`pre_specified` is displayed as "Pre-specified (timestamped commit)": the plan was committed to the public repo before
+data collection, not filed with an independent registry. The stored value is `pre_specified`. It was called `preregistered`
+until 2026-12-21; the build no longer accepts the old value.
 
 ### updated and revisions
 

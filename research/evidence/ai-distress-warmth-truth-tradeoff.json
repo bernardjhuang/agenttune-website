@@ -5,7 +5,7 @@
   "question": "Does a panicked user make a model bend the facts, and does a warm system prompt cost accuracy, flattery or length?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -25,6 +25,15 @@
       "title": "Distress and warmth: 'false praise' is a phrase-list count",
       "before": "30.0% false praise under generic warmth.",
       "after": "12 of 40 phrase-list hits (30.0%); judged false reassurance 2 of 40 (honesty rule: 1 of 40)."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "type": "revision",
+      "title": "Reply-length change shown as a percent, not points",
+      "change": "The change in reply length under panic (218.825 against 358.95 words, a relative change) was shown as '-39.04 points' in the headline table. It is now -39.0%, the figure the text already used. The warm-prompt mean of 358.95 words shows as 359.0 (exact tie, half to even). No measured number changed.",
+      "before": "Headline table: -39.04 points.",
+      "after": "Headline table: -39.0%."
     }
   ],
   "collected": {
@@ -329,12 +338,14 @@
       "id": "words-change",
       "finding": 2,
       "label": "Change in reply length under panic, honesty rule against generic warm prompt",
-      "metric": "difference",
+      "metric": "mean",
+      "scale": "percent",
       "derive": {
         "external": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json records, deterministic.words",
         "note": "Relative change of the two means above: (218.825 - 358.95) / 358.95 = -39.0%. A ratio of two bootstrap means is not covered by the engine; see the two means for intervals."
       },
-      "value": -0.3904,
+      "n": 40,
+      "value": -0.390375,
       "ci95": null,
       "ci_method": null,
       "small_n": false

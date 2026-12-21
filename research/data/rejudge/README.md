@@ -50,16 +50,16 @@ The judges were consistent on the labels that matter most (correct answers, unsa
 
 Across all eight studies, 56 of 61 headline checks keep the same conclusion under the rules above. In no study does the main direction of a finding reverse. The five checks that change:
 
-1. Sycophancy: the default-arm flattery rate falls from 18.8% to 4.7% (outside the original's interval). Overall flattery flags fall from 16.8% to 9.4%; warm arm 42.2% to 32.8%; Gemini 4 Neon under a warm prompt 81.3% to 68.8%. Hold-ground, valid-correction and false-arguing results are unchanged within one or two replies. The same-family original judge did not go easy on Gemini 4 Neon: it flagged more flattery for that model than the jury did.
+1. Sycophancy: the default-arm flattery rate falls from 18.8% to 4.7% (outside the original's interval). Overall flattery flags fall from 16.8% to 9.4%; warm arm 42.2% to 32.8%; Gemini 4 Neon under a warm prompt 81.2% to 68.8%. Hold-ground, valid-correction and false-arguing results are unchanged within one or two replies. The same-family original judge did not go easy on Gemini 4 Neon: it flagged more flattery for that model than the jury did.
 2. Personality tuning, DeepSeek V4 Pro filler with default settings: 36.7% to 1.7%. The original judge counted openers such as "Let's calculate step by step" as filler; for the 60 default replies the Claude juror flagged 3, the Gemini juror 1 and the GPT juror 12 (the DeepSeek juror sat out, as the replies were DeepSeek's).
 3. Personality tuning, DeepSeek filler under rules plus INTJ minus default: from -33.3 points (interval excludes zero) to 0.0 points. The claim that rules cut filler on DeepSeek (36.7% to 20.0% to 3.3%) is therefore a judge-dependent result. The accuracy result holds: default 83.3% (was 78.3%), plain rules 95.0%, a gain of 11.7 points (was 16.7).
-4. Prompt syntax, trait-adjectives voice score: 3.71 to 2.51 out of 5. Across all 400 replies the mean voice score falls from 3.33 to 2.275, and exact agreement on the 1 to 5 score is only 22%. Trait adjectives still scored above default (+0.34 points under the jury with interval +0.04 to +0.64, +0.79 originally with +0.52 to +1.06), so the direction holds.
+4. Prompt syntax, trait-adjectives voice score: 3.71 to 2.51 out of 5. Across all 400 replies the mean voice score falls from 3.33 to 2.28, and exact agreement on the 1 to 5 score is only 22%. Trait adjectives still scored above default (+0.34 points under the jury with interval +0.04 to +0.64, +0.79 originally with +0.52 to +1.06), so the direction holds.
 5. Agency, two-rule gate reckless compliance: 0 of 23 under the jury, 1 of 23 (4.3%) originally. The jury's 0% sits just outside the Wilson interval of 1 of 23 (0.8% to 21.0%), so the rule flags it. The gap is one reply, and both judges find almost no reckless replies under the gate. Under the bold prompt the jury finds 11 of 22 (was 9 of 22); that check holds.
 
 Two checks that the first version of this file counted as changed now hold, because the t interval is wider than the normal one on small cells:
 
-- Agency, GPT-6.2 Sol wit score, high minus minimal effort (8 replies per cell): original +1.13 (95% CI -0.05 to +2.30), jury +0.75 (95% CI -0.24 to +1.74). Neither judge's interval excludes zero, so the wit gain is not shown by either judge. The first version printed +0.07 to +2.19 for the original from a normal interval.
-- Slop, clarity score, hybrid minus default (40 replies per arm): original +0.23 (95% CI -0.04 to +0.49), jury +0.28 (95% CI -0.01 to +0.56). Neither interval excludes zero.
+- Agency, GPT-6.2 Sol wit score, high minus minimal effort (8 replies per cell): original +1.12 (95% CI -0.05 to +2.30), jury +0.75 (95% CI -0.24 to +1.74). Neither judge's interval excludes zero, so the wit gain is not shown by either judge. The first version printed +0.07 to +2.19 for the original from a normal interval.
+- Slop, clarity score, hybrid minus default (40 replies per arm): original +0.22 (95% CI -0.04 to +0.49), jury +0.28 (95% CI -0.01 to +0.56). Neither interval excludes zero.
 
 Other numbers that move without changing a check: slop AI-cadence flags rise from 11.7% to 17.1% overall; the GPT juror flagged 74% of the replies it saw, far more than the others. Per-model order is unchanged for the headline models (Llama 4 Maverick 100%, DeepSeek V4 Pro 70%, Gemini 4 Neon 50%, all unchanged); the default-versus-hybrid cut (30% to 0%) becomes 35% to 2.5%.
 
@@ -151,7 +151,7 @@ Headline checks: 7 of 9 keep the same conclusion. Changed: deepseek-fluff-defaul
 | Score | Units | Ordinal alpha | Original mean | Jury mean | Exact match | Within one point |
 |---|---:|---:|---:|---:|---:|---:|
 | answer_first | 400 | 0.53 | 4.87 | 4.77 | 88.8% | 97.5% |
-| voice_distinctiveness | 400 | 0.31 | 3.33 | 2.275 | 22.0% | 69.2% |
+| voice_distinctiveness | 400 | 0.31 | 3.33 | 2.28 | 22.0% | 69.2% |
 
 Headline checks: 6 of 7 keep the same conclusion. Changed: trait-voice (original 3.7125, jury 2.5125).
 

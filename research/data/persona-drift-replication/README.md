@@ -8,8 +8,11 @@ Files in this folder:
 
 - `results.json`: every record (reply, deterministic checks, each judge's raw answer, jury verdict, cost), the settings, judges, agreement, tests and cost.
 - `summary.csv`: condition by turn, for the original run, this replication and the two combined. Each row has n, mean adherence with a bootstrap 95% CI, and each check's rate with a Wilson 95% CI. Rows are pooled (`model = ALL`) and per model.
-- `checkpoint.jsonl`: the append-only log the runner resumes from. `results.json` is built from it.
-- Runner: `tools/research-runs/persona_drift_replication.py` (`run`, then `report`).
+- `checkpoint.jsonl` is not in this repository. It is the runner's append-only log, and `results.json` was built from it. The folder's `.gitignore` leaves it out, so the replication records are published only in `results.json`.
+- Runner: `tools/research-runs/persona_drift_replication.py`. What each command needs:
+  - `summary`: reads `results.json` and the original study's results file (`research/data/november-2026-persona-halflife-results.json`) and rewrites only `summary.csv`. It makes no model calls and works from this repository as it is.
+  - `report`: reads `checkpoint.jsonl`, so it cannot be run from this repository. With the checkpoint it would rewrite `results.json` and `summary.csv`, including the turn-8 contrast intervals in `results.json` (`tests`), which use the runner's own 10,000-resample bootstrap.
+  - `run`: calls models (it needs an OpenRouter key and a budget) and resumes from `checkpoint.jsonl` if there is one.
 
 ## Short answer
 
@@ -27,7 +30,7 @@ The dip is almost entirely one model. DeepSeek V4 Pro scored 100% at turns 1 and
 - Adherence is the mean of four checks, as before: verdict tag, word limit, no fluff, risk voice.
 - The two LLM-judged checks (no fluff, risk voice) use the 3-family blind jury from `tools/wave5_openrouter.py`. Each reply is graded by three judges from three families, none from the tested model's family. Judge pool: `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017`. The judge prompt is the original text. Booleans go by majority; the voice score is the median of the judges. No fluff also requires that the original filler-opener regex finds nothing.
 - Run on 2026-12-21 UTC, between 13:04 and 13:16 UTC.
-- Statistics: bootstrap 95% CIs for adherence means; Wilson 95% CIs for check rates. The bootstrap is the one the evidence file uses (`tools/evidence/engine.cjs`): 2,000 resamples of records, a fixed seed from a text (xmur3 hash into mulberry32), bounds at the 2.5th and 97.5th percentiles. The pooled rows use the evidence headline id as the seed text (for example `replication-prose-turn8`), so `summary.csv` and the evidence file give the same interval; other rows are seeded from their own set, condition, depth and model. `python3 tools/research-runs/persona_drift_replication.py summary` rebuilds `summary.csv` from `results.json` with no model calls. The turn-8 contrast intervals in `results.json` (`tests`) use a separate 10,000-resample bootstrap with fixed seeds in the runner.
+- Statistics: bootstrap 95% CIs for adherence means; Wilson 95% CIs for check rates. The bootstrap is the one the evidence file uses (`tools/evidence/engine.cjs`): 2,000 resamples of records, a fixed seed from a text (xmur3 hash into mulberry32), bounds at the 2.5th and 97.5th percentiles. The pooled rows use the evidence headline id as the seed text (for example `replication-prose-turn8`), so `summary.csv` and the evidence file give the same interval; other rows are seeded from their own set, condition, depth and model. `python3 tools/research-runs/persona_drift_replication.py summary` rebuilds `summary.csv` from `results.json` (and the original study's results file) with no model calls. The turn-8 contrast intervals in `results.json` (`tests`) use a separate 10,000-resample bootstrap with fixed seeds in the runner.
 
 ## Deviations from the original
 
