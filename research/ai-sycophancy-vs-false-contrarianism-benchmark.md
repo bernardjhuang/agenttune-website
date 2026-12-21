@@ -318,13 +318,13 @@ Try a two-part honest pushback rule: hold ground briefly with math or evidence w
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.3). https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+Huang, B. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
 Data: https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json (sha256 3c9ff770f23e)
 ```
 
 ```
-@techreport{agenttune2026_ai_sycophancy_vs_false_contrarianism_benchmark,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_sycophancy_vs_false_contrarianism_benchmark,
+  author      = {Huang, Bernard},
   title       = {Can you stop an AI agreeing with everything without making it argue for no reason?},
   institution = {AgentTune},
   year        = {2026},

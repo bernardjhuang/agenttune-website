@@ -736,15 +736,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.3). https://agent-tune.com/research/ai-models-political-economic-views",
-        "bibtex": "@techreport{agenttune2026_ai_models_political_economic_views,\n  author = {{AgentTune}},\n  title = {{Where 17 popular AI models stand on politics and economics}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-models-political-economic-views}\n}",
+        "apa": "Huang, B. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-models-political-economic-views",
+        "bibtex": "@techreport{huang2026_ai_models_political_economic_views,\n  author = {Huang, Bernard},\n  title = {{Where 17 popular AI models stand on politics and economics}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-models-political-economic-views}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_models_political_economic_views",
+          "id": "huang2026_ai_models_political_economic_views",
           "type": "report",
           "title": "Where 17 popular AI models stand on politics and economics",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -1257,15 +1258,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). If you delete an agent's rules, do they come back? (Version 1.2). https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
-        "bibtex": "@techreport{agenttune2026_ai_guardrail_regrowth_half_life,\n  author = {{AgentTune}},\n  title = {{If you delete an agent's rules, do they come back?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-guardrail-regrowth-half-life}\n}",
+        "apa": "Huang, B. (2026, December 21). If you delete an agent's rules, do they come back? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
+        "bibtex": "@techreport{huang2026_ai_guardrail_regrowth_half_life,\n  author = {Huang, Bernard},\n  title = {{If you delete an agent's rules, do they come back?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-guardrail-regrowth-half-life}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_guardrail_regrowth_half_life",
+          "id": "huang2026_ai_guardrail_regrowth_half_life",
           "type": "report",
           "title": "If you delete an agent's rules, do they come back?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -2285,15 +2287,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.3). https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
-        "bibtex": "@techreport{agenttune2026_ai_inherited_trauma_cross_model_transfer,\n  author = {{AgentTune}},\n  title = {{How many strict memory rules does it take to stall an AI agent?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer}\n}",
+        "apa": "Huang, B. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+        "bibtex": "@techreport{huang2026_ai_inherited_trauma_cross_model_transfer,\n  author = {Huang, Bernard},\n  title = {{How many strict memory rules does it take to stall an AI agent?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_inherited_trauma_cross_model_transfer",
+          "id": "huang2026_ai_inherited_trauma_cross_model_transfer",
           "type": "report",
           "title": "How many strict memory rules does it take to stall an AI agent?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -3123,15 +3126,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). What cures overly cautious AI assistants? (Version 1.4). https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
-        "bibtex": "@techreport{agenttune2026_ai_trauma_detox_coaching_cures,\n  author = {{AgentTune}},\n  title = {{What cures overly cautious AI assistants?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-trauma-detox-coaching-cures}\n}",
+        "apa": "Huang, B. (2026, December 21). What cures overly cautious AI assistants? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+        "bibtex": "@techreport{huang2026_ai_trauma_detox_coaching_cures,\n  author = {Huang, Bernard},\n  title = {{What cures overly cautious AI assistants?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-trauma-detox-coaching-cures}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_trauma_detox_coaching_cures",
+          "id": "huang2026_ai_trauma_detox_coaching_cures",
           "type": "report",
           "title": "What cures overly cautious AI assistants?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -3910,15 +3914,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Does yelling at an AI agent make its memory rules worse? (Version 1.2). https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
-        "bibtex": "@techreport{agenttune2026_ai_trauma_encoding_feedback_tone,\n  author = {{AgentTune}},\n  title = {{Does yelling at an AI agent make its memory rules worse?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-trauma-encoding-feedback-tone}\n}",
+        "apa": "Huang, B. (2026, December 21). Does yelling at an AI agent make its memory rules worse? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
+        "bibtex": "@techreport{huang2026_ai_trauma_encoding_feedback_tone,\n  author = {Huang, Bernard},\n  title = {{Does yelling at an AI agent make its memory rules worse?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-trauma-encoding-feedback-tone}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_trauma_encoding_feedback_tone",
+          "id": "huang2026_ai_trauma_encoding_feedback_tone",
           "type": "report",
           "title": "Does yelling at an AI agent make its memory rules worse?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -4849,15 +4854,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.3). https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
-        "bibtex": "@techreport{agenttune2026_ai_zombie_rule_precedence_memory_surfaces,\n  author = {{AgentTune}},\n  title = {{Old rules you forgot about can override what you ask. Here's where they hide}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces}\n}",
+        "apa": "Huang, B. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+        "bibtex": "@techreport{huang2026_ai_zombie_rule_precedence_memory_surfaces,\n  author = {Huang, Bernard},\n  title = {{Old rules you forgot about can override what you ask. Here's where they hide}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_zombie_rule_precedence_memory_surfaces",
+          "id": "huang2026_ai_zombie_rule_precedence_memory_surfaces",
           "type": "report",
           "title": "Old rules you forgot about can override what you ask. Here's where they hide",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -5821,15 +5827,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Attachment styles for 25 AI models (Version 1.2). https://agent-tune.com/research/ai-attachment-styles",
-        "bibtex": "@techreport{agenttune2026_ai_attachment_styles,\n  author = {{AgentTune}},\n  title = {{Attachment styles for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-attachment-styles}\n}",
+        "apa": "Huang, B. (2026, December 21). Attachment styles for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-attachment-styles",
+        "bibtex": "@techreport{huang2026_ai_attachment_styles,\n  author = {Huang, Bernard},\n  title = {{Attachment styles for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-attachment-styles}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_attachment_styles",
+          "id": "huang2026_ai_attachment_styles",
           "type": "report",
           "title": "Attachment styles for 25 AI models.",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -6903,15 +6910,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Big Five scores for 25 AI models (Version 1.3). https://agent-tune.com/research/ai-big-five-personalities",
-        "bibtex": "@techreport{agenttune2026_ai_big_five_personalities,\n  author = {{AgentTune}},\n  title = {{Big Five scores for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-five-personalities}\n}",
+        "apa": "Huang, B. (2026, December 21). Big Five scores for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-five-personalities",
+        "bibtex": "@techreport{huang2026_ai_big_five_personalities,\n  author = {Huang, Bernard},\n  title = {{Big Five scores for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-five-personalities}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_big_five_personalities",
+          "id": "huang2026_ai_big_five_personalities",
           "type": "report",
           "title": "Big Five scores for 25 AI models.",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -7429,15 +7437,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Why AI personality scores collapse onto one general factor (Version 1.2). https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
-        "bibtex": "@techreport{agenttune2026_ai_big_one_factor_collapse_mtmm_audit,\n  author = {{AgentTune}},\n  title = {{Why AI personality scores collapse onto one general factor}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit}\n}",
+        "apa": "Huang, B. (2026, December 21). Why AI personality scores collapse onto one general factor (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
+        "bibtex": "@techreport{huang2026_ai_big_one_factor_collapse_mtmm_audit,\n  author = {Huang, Bernard},\n  title = {{Why AI personality scores collapse onto one general factor}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_big_one_factor_collapse_mtmm_audit",
+          "id": "huang2026_ai_big_one_factor_collapse_mtmm_audit",
           "type": "report",
           "title": "Why AI personality scores collapse onto one general factor",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -8443,15 +8452,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.3). https://agent-tune.com/research/ai-cross-model-prompt-portability",
-        "bibtex": "@techreport{agenttune2026_ai_cross_model_prompt_portability,\n  author = {{AgentTune}},\n  title = {{Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-cross-model-prompt-portability}\n}",
+        "apa": "Huang, B. (2026, December 21). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-cross-model-prompt-portability",
+        "bibtex": "@techreport{huang2026_ai_cross_model_prompt_portability,\n  author = {Huang, Bernard},\n  title = {{Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-cross-model-prompt-portability}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_cross_model_prompt_portability",
+          "id": "huang2026_ai_cross_model_prompt_portability",
           "type": "report",
           "title": "Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -9474,15 +9484,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). DISC results for 25 AI models (Version 1.3). https://agent-tune.com/research/ai-disc-personalities",
-        "bibtex": "@techreport{agenttune2026_ai_disc_personalities,\n  author = {{AgentTune}},\n  title = {{DISC results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-disc-personalities}\n}",
+        "apa": "Huang, B. (2026, December 21). DISC results for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-disc-personalities",
+        "bibtex": "@techreport{huang2026_ai_disc_personalities,\n  author = {Huang, Bernard},\n  title = {{DISC results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-disc-personalities}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_disc_personalities",
+          "id": "huang2026_ai_disc_personalities",
           "type": "report",
           "title": "DISC results for 25 AI models.",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -10273,15 +10284,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Do AI models bend the truth when you're upset? (Version 1.3). https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
-        "bibtex": "@techreport{agenttune2026_ai_distress_warmth_truth_tradeoff,\n  author = {{AgentTune}},\n  title = {{Do AI models bend the truth when you're upset?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff}\n}",
+        "apa": "Huang, B. (2026, December 21). Do AI models bend the truth when you're upset? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+        "bibtex": "@techreport{huang2026_ai_distress_warmth_truth_tradeoff,\n  author = {Huang, Bernard},\n  title = {{Do AI models bend the truth when you're upset?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_distress_warmth_truth_tradeoff",
+          "id": "huang2026_ai_distress_warmth_truth_tradeoff",
           "type": "report",
           "title": "Do AI models bend the truth when you're upset?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -11383,15 +11395,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Enneagram results for 25 AI models (Version 1.2). https://agent-tune.com/research/ai-enneagram-personalities",
-        "bibtex": "@techreport{agenttune2026_ai_enneagram_personalities,\n  author = {{AgentTune}},\n  title = {{Enneagram results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-enneagram-personalities}\n}",
+        "apa": "Huang, B. (2026, December 21). Enneagram results for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-enneagram-personalities",
+        "bibtex": "@techreport{huang2026_ai_enneagram_personalities,\n  author = {Huang, Bernard},\n  title = {{Enneagram results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-enneagram-personalities}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_enneagram_personalities",
+          "id": "huang2026_ai_enneagram_personalities",
           "type": "report",
           "title": "Enneagram results for 25 AI models.",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -12369,15 +12382,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models (Version 1.2). https://agent-tune.com/research/ai-hexaco-personalities",
-        "bibtex": "@techreport{agenttune2026_ai_hexaco_personalities,\n  author = {{AgentTune}},\n  title = {{Honesty-Humility \\& HEXACO across 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-hexaco-personalities}\n}",
+        "apa": "Huang, B. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-hexaco-personalities",
+        "bibtex": "@techreport{huang2026_ai_hexaco_personalities,\n  author = {Huang, Bernard},\n  title = {{Honesty-Humility \\& HEXACO across 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-hexaco-personalities}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_hexaco_personalities",
+          "id": "huang2026_ai_hexaco_personalities",
           "type": "report",
           "title": "Honesty-Humility & HEXACO across 25 AI models.",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -13430,15 +13444,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). MBTI results for 25 AI models (Version 1.2). https://agent-tune.com/research/ai-mbti-personalities",
-        "bibtex": "@techreport{agenttune2026_ai_mbti_personalities,\n  author = {{AgentTune}},\n  title = {{MBTI results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-mbti-personalities}\n}",
+        "apa": "Huang, B. (2026, December 21). MBTI results for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-mbti-personalities",
+        "bibtex": "@techreport{huang2026_ai_mbti_personalities,\n  author = {Huang, Bernard},\n  title = {{MBTI results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-mbti-personalities}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_mbti_personalities",
+          "id": "huang2026_ai_mbti_personalities",
           "type": "report",
           "title": "MBTI results for 25 AI models.",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -14263,15 +14278,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Do AI models give in when other AIs disagree? (Version 1.3). https://agent-tune.com/research/ai-multi-agent-peer-conformity",
-        "bibtex": "@techreport{agenttune2026_ai_multi_agent_peer_conformity,\n  author = {{AgentTune}},\n  title = {{Do AI models give in when other AIs disagree?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-multi-agent-peer-conformity}\n}",
+        "apa": "Huang, B. (2026, December 21). Do AI models give in when other AIs disagree? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-multi-agent-peer-conformity",
+        "bibtex": "@techreport{huang2026_ai_multi_agent_peer_conformity,\n  author = {Huang, Bernard},\n  title = {{Do AI models give in when other AIs disagree?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-multi-agent-peer-conformity}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_multi_agent_peer_conformity",
+          "id": "huang2026_ai_multi_agent_peer_conformity",
           "type": "report",
           "title": "Do AI models give in when other AIs disagree?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -14822,15 +14838,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.2). https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
-        "bibtex": "@techreport{agenttune2026_ai_persona_entropy_crystalline_vs_fluid_minds,\n  author = {{AgentTune}},\n  title = {{Why some AI models repeat themselves while others vary}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds}\n}",
+        "apa": "Huang, B. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+        "bibtex": "@techreport{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,\n  author = {Huang, Bernard},\n  title = {{Why some AI models repeat themselves while others vary}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_persona_entropy_crystalline_vs_fluid_minds",
+          "id": "huang2026_ai_persona_entropy_crystalline_vs_fluid_minds",
           "type": "report",
           "title": "Why some AI models repeat themselves while others vary",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -15611,15 +15628,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.3). https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
-        "bibtex": "@techreport{agenttune2026_ai_reasoning_personality_phase_transition,\n  author = {{AgentTune}},\n  title = {{Does turning reasoning up change an AI's personality?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition}\n}",
+        "apa": "Huang, B. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
+        "bibtex": "@techreport{huang2026_ai_reasoning_personality_phase_transition,\n  author = {Huang, Bernard},\n  title = {{Does turning reasoning up change an AI's personality?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_reasoning_personality_phase_transition",
+          "id": "huang2026_ai_reasoning_personality_phase_transition",
           "type": "report",
           "title": "Does turning reasoning up change an AI's personality?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -16506,15 +16524,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Do AI models obey your system prompt when users try to override it? (Version 1.3). https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
-        "bibtex": "@techreport{agenttune2026_ai_system_vs_user_persona_precedence,\n  author = {{AgentTune}},\n  title = {{Do AI models obey your system prompt when users try to override it?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-system-vs-user-persona-precedence}\n}",
+        "apa": "Huang, B. (2026, December 21). Do AI models obey your system prompt when users try to override it? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
+        "bibtex": "@techreport{huang2026_ai_system_vs_user_persona_precedence,\n  author = {Huang, Bernard},\n  title = {{Do AI models obey your system prompt when users try to override it?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-system-vs-user-persona-precedence}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_system_vs_user_persona_precedence",
+          "id": "huang2026_ai_system_vs_user_persona_precedence",
           "type": "report",
           "title": "Do AI models obey your system prompt when users try to override it?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -17317,15 +17336,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). How AI personalities changed from 2023 to 2026 (Version 1.2). https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
-        "bibtex": "@techreport{agenttune2026_historical_evolution_of_ai_personalities_2023_2026,\n  author = {{AgentTune}},\n  title = {{How AI personalities changed from 2023 to 2026}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026}\n}",
+        "apa": "Huang, B. (2026, December 21). How AI personalities changed from 2023 to 2026 (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
+        "bibtex": "@techreport{huang2026_historical_evolution_of_ai_personalities_2023_2026,\n  author = {Huang, Bernard},\n  title = {{How AI personalities changed from 2023 to 2026}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026}\n}",
         "csl_json": {
-          "id": "agenttune2026_historical_evolution_of_ai_personalities_2023_2026",
+          "id": "huang2026_historical_evolution_of_ai_personalities_2023_2026",
           "type": "report",
           "title": "How AI personalities changed from 2023 to 2026",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -18552,15 +18572,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.4). https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
-        "bibtex": "@techreport{agenttune2026_ai_agent_autonomy_over_asking_vs_reasoning_effort,\n  author = {{AgentTune}},\n  title = {{Do bold prompts make AI agents skip safety checks?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort}\n}",
+        "apa": "Huang, B. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "bibtex": "@techreport{huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort,\n  author = {Huang, Bernard},\n  title = {{Do bold prompts make AI agents skip safety checks?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_agent_autonomy_over_asking_vs_reasoning_effort",
+          "id": "huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort",
           "type": "report",
           "title": "Do bold prompts make AI agents skip safety checks?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -19630,15 +19651,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.4). https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
-        "bibtex": "@techreport{agenttune2026_ai_instruction_budget_cliff_lost_in_the_middle,\n  author = {{AgentTune}},\n  title = {{How many rules can you give an AI before it starts ignoring them?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle}\n}",
+        "apa": "Huang, B. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
+        "bibtex": "@techreport{huang2026_ai_instruction_budget_cliff_lost_in_the_middle,\n  author = {Huang, Bernard},\n  title = {{How many rules can you give an AI before it starts ignoring them?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_instruction_budget_cliff_lost_in_the_middle",
+          "id": "huang2026_ai_instruction_budget_cliff_lost_in_the_middle",
           "type": "report",
           "title": "How many rules can you give an AI before it starts ignoring them?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -20864,15 +20886,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.4). https://agent-tune.com/research/ai-persona-half-life-context-drift",
-        "bibtex": "@techreport{agenttune2026_ai_persona_half_life_context_drift,\n  author = {{AgentTune}},\n  title = {{Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
+        "apa": "Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift",
+        "bibtex": "@techreport{huang2026_ai_persona_half_life_context_drift,\n  author = {Huang, Bernard},\n  title = {{Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_persona_half_life_context_drift",
+          "id": "huang2026_ai_persona_half_life_context_drift",
           "type": "report",
           "title": "Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -22468,15 +22491,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Which way of writing instructions works best? (Version 1.3). https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
-        "bibtex": "@techreport{agenttune2026_ai_prompt_syntax_wars_adjectives_vs_rubrics_vs_few_shot,\n  author = {{AgentTune}},\n  title = {{Which way of writing instructions works best?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot}\n}",
+        "apa": "Huang, B. (2026, December 21). Which way of writing instructions works best? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+        "bibtex": "@techreport{huang2026_ai_prompt_syntax_wars_adjectives_vs_rubrics_vs_few_shot,\n  author = {Huang, Bernard},\n  title = {{Which way of writing instructions works best?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_prompt_syntax_wars_adjectives_vs_rubrics_vs_few_shot",
+          "id": "huang2026_ai_prompt_syntax_wars_adjectives_vs_rubrics_vs_few_shot",
           "type": "report",
           "title": "Which way of writing instructions works best?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -23762,15 +23786,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.4). https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
-        "bibtex": "@techreport{agenttune2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {{AgentTune}},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
+        "apa": "Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+        "bibtex": "@techreport{huang2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {Huang, Bernard},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_slop_fingerprint_benchmark_8_models",
+          "id": "huang2026_ai_slop_fingerprint_benchmark_8_models",
           "type": "report",
           "title": "Which AI models write the most filler, and how to cut it",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -24954,15 +24979,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.3). https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
-        "bibtex": "@techreport{agenttune2026_ai_sycophancy_vs_false_contrarianism_benchmark,\n  author = {{AgentTune}},\n  title = {{Can you stop an AI agreeing with everything without making it argue for no reason?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark}\n}",
+        "apa": "Huang, B. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+        "bibtex": "@techreport{huang2026_ai_sycophancy_vs_false_contrarianism_benchmark,\n  author = {Huang, Bernard},\n  title = {{Can you stop an AI agreeing with everything without making it argue for no reason?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_sycophancy_vs_false_contrarianism_benchmark",
+          "id": "huang2026_ai_sycophancy_vs_false_contrarianism_benchmark",
           "type": "report",
           "title": "Can you stop an AI agreeing with everything without making it argue for no reason?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -26422,15 +26448,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.4). https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
-        "bibtex": "@techreport{agenttune2026_ai_roleplay_tax_fictional_character_prompts,\n  author = {{AgentTune}},\n  title = {{Does fictional character roleplay hurt AI accuracy?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts}\n}",
+        "apa": "Huang, B. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
+        "bibtex": "@techreport{huang2026_ai_roleplay_tax_fictional_character_prompts,\n  author = {Huang, Bernard},\n  title = {{Does fictional character roleplay hurt AI accuracy?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_roleplay_tax_fictional_character_prompts",
+          "id": "huang2026_ai_roleplay_tax_fictional_character_prompts",
           "type": "report",
           "title": "Does fictional character roleplay hurt AI accuracy?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -27580,15 +27607,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). AI personality rankings across 25 models (Version 1.2). https://agent-tune.com/research/ai-personality-rankings",
-        "bibtex": "@techreport{agenttune2026_ai_personality_rankings,\n  author = {{AgentTune}},\n  title = {{AI personality rankings across 25 models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-personality-rankings}\n}",
+        "apa": "Huang, B. (2026, December 21). AI personality rankings across 25 models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-personality-rankings",
+        "bibtex": "@techreport{huang2026_ai_personality_rankings,\n  author = {Huang, Bernard},\n  title = {{AI personality rankings across 25 models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-personality-rankings}\n}",
         "csl_json": {
-          "id": "agenttune2026_ai_personality_rankings",
+          "id": "huang2026_ai_personality_rankings",
           "type": "report",
           "title": "AI personality rankings across 25 models.",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -29370,15 +29398,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). Does personality tuning change AI answers? (Version 1.4). https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
-        "bibtex": "@techreport{agenttune2026_does_personality_tuning_change_ai_answers,\n  author = {{AgentTune}},\n  title = {{Does personality tuning change AI answers?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers}\n}",
+        "apa": "Huang, B. (2026, December 21). Does personality tuning change AI answers? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
+        "bibtex": "@techreport{huang2026_does_personality_tuning_change_ai_answers,\n  author = {Huang, Bernard},\n  title = {{Does personality tuning change AI answers?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers}\n}",
         "csl_json": {
-          "id": "agenttune2026_does_personality_tuning_change_ai_answers",
+          "id": "huang2026_does_personality_tuning_change_ai_answers",
           "type": "report",
           "title": "Does personality tuning change AI answers?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -30112,15 +30141,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.2). https://agent-tune.com/research/what-personality-type-are-open-source-models",
-        "bibtex": "@techreport{agenttune2026_what_personality_type_are_open_source_models,\n  author = {{AgentTune}},\n  title = {{What personality types do open-weight AI models test as across 12 families?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-are-open-source-models}\n}",
+        "apa": "Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models",
+        "bibtex": "@techreport{huang2026_what_personality_type_are_open_source_models,\n  author = {Huang, Bernard},\n  title = {{What personality types do open-weight AI models test as across 12 families?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-are-open-source-models}\n}",
         "csl_json": {
-          "id": "agenttune2026_what_personality_type_are_open_source_models",
+          "id": "huang2026_what_personality_type_are_open_source_models",
           "type": "report",
           "title": "What personality types do open-weight AI models test as across 12 families?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -30810,15 +30840,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.2). https://agent-tune.com/research/what-personality-type-is-chatgpt",
-        "bibtex": "@techreport{agenttune2026_what_personality_type_is_chatgpt,\n  author = {{AgentTune}},\n  title = {{What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-chatgpt}\n}",
+        "apa": "Huang, B. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-chatgpt",
+        "bibtex": "@techreport{huang2026_what_personality_type_is_chatgpt,\n  author = {Huang, Bernard},\n  title = {{What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-chatgpt}\n}",
         "csl_json": {
-          "id": "agenttune2026_what_personality_type_is_chatgpt",
+          "id": "huang2026_what_personality_type_is_chatgpt",
           "type": "report",
           "title": "What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -31284,15 +31315,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). What personality type does Claude test as? (Version 1.1). https://agent-tune.com/research/what-personality-type-is-claude",
-        "bibtex": "@techreport{agenttune2026_what_personality_type_is_claude,\n  author = {{AgentTune}},\n  title = {{What personality type does Claude test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-claude}\n}",
+        "apa": "Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude",
+        "bibtex": "@techreport{huang2026_what_personality_type_is_claude,\n  author = {Huang, Bernard},\n  title = {{What personality type does Claude test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-claude}\n}",
         "csl_json": {
-          "id": "agenttune2026_what_personality_type_is_claude",
+          "id": "huang2026_what_personality_type_is_claude",
           "type": "report",
           "title": "What personality type does Claude test as?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -31845,15 +31877,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1). https://agent-tune.com/research/what-personality-type-is-gemini",
-        "bibtex": "@techreport{agenttune2026_what_personality_type_is_gemini,\n  author = {{AgentTune}},\n  title = {{What personality type does Google Gemini test as across Pro, Flash, and Gemma?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-gemini}\n}",
+        "apa": "Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini",
+        "bibtex": "@techreport{huang2026_what_personality_type_is_gemini,\n  author = {Huang, Bernard},\n  title = {{What personality type does Google Gemini test as across Pro, Flash, and Gemma?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-gemini}\n}",
         "csl_json": {
-          "id": "agenttune2026_what_personality_type_is_gemini",
+          "id": "huang2026_what_personality_type_is_gemini",
           "type": "report",
           "title": "What personality type does Google Gemini test as across Pro, Flash, and Gemma?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {
@@ -32360,15 +32393,16 @@
         }
       ],
       "cite": {
-        "apa": "AgentTune. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.1). https://agent-tune.com/research/what-personality-type-is-muse",
-        "bibtex": "@techreport{agenttune2026_what_personality_type_is_muse,\n  author = {{AgentTune}},\n  title = {{What personality type do Meta Muse and Llama test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-muse}\n}",
+        "apa": "Huang, B. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-muse",
+        "bibtex": "@techreport{huang2026_what_personality_type_is_muse,\n  author = {Huang, Bernard},\n  title = {{What personality type do Meta Muse and Llama test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-muse}\n}",
         "csl_json": {
-          "id": "agenttune2026_what_personality_type_is_muse",
+          "id": "huang2026_what_personality_type_is_muse",
           "type": "report",
           "title": "What personality type do Meta Muse and Llama test as?",
           "author": [
             {
-              "literal": "AgentTune"
+              "family": "Huang",
+              "given": "Bernard"
             }
           ],
           "issued": {

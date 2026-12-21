@@ -485,13 +485,13 @@ Every arm's system message, the 12 task prompts and the cleaned files are publis
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). What cures overly cautious AI assistants? (Version 1.4). https://agent-tune.com/research/ai-trauma-detox-coaching-cures
+Huang, B. (2026, December 21). What cures overly cautious AI assistants? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-detox-coaching-cures
 Data: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json (sha256 fcea16b0a5f4)
 ```
 
 ```
-@techreport{agenttune2026_ai_trauma_detox_coaching_cures,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_trauma_detox_coaching_cures,
+  author      = {Huang, Bernard},
   title       = {What cures overly cautious AI assistants?},
   institution = {AgentTune},
   year        = {2026},

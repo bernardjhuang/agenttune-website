@@ -275,13 +275,13 @@ In our behavior checks, Gemini 4 Neon leads directly with the core answer (3/3),
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1). https://agent-tune.com/research/what-personality-type-is-gemini
+Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini
 Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha256 d21f4ac02812); https://agent-tune.com/research/data/model-profiles/gemma.json (sha256 f50ad7529dfc); https://agent-tune.com/research/data/model-profiles/gemini-flash.json (sha256 abb50133ee48)
 ```
 
 ```
-@techreport{agenttune2026_what_personality_type_is_gemini,
-  author      = {{AgentTune}},
+@techreport{huang2026_what_personality_type_is_gemini,
+  author      = {Huang, Bernard},
   title       = {What personality type does Google Gemini test as across Pro, Flash, and Gemma?},
   institution = {AgentTune},
   year        = {2026},

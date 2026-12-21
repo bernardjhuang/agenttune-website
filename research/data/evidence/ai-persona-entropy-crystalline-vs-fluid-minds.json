@@ -545,15 +545,16 @@
   "updated": "2026-12-21",
   "primary_headline": "ratio",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.2). https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
-    "bibtex": "@techreport{agenttune2026_ai_persona_entropy_crystalline_vs_fluid_minds,\n  author = {{AgentTune}},\n  title = {{Why some AI models repeat themselves while others vary}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds}\n}",
+    "apa": "Huang, B. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+    "bibtex": "@techreport{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,\n  author = {Huang, Bernard},\n  title = {{Why some AI models repeat themselves while others vary}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds}\n}",
     "csl_json": {
-      "id": "agenttune2026_ai_persona_entropy_crystalline_vs_fluid_minds",
+      "id": "huang2026_ai_persona_entropy_crystalline_vs_fluid_minds",
       "type": "report",
       "title": "Why some AI models repeat themselves while others vary",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

@@ -456,15 +456,16 @@
   "updated": "2026-12-21",
   "primary_headline": "fable-intj",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). What personality type does Claude test as? (Version 1.1). https://agent-tune.com/research/what-personality-type-is-claude",
-    "bibtex": "@techreport{agenttune2026_what_personality_type_is_claude,\n  author = {{AgentTune}},\n  title = {{What personality type does Claude test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-claude}\n}",
+    "apa": "Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude",
+    "bibtex": "@techreport{huang2026_what_personality_type_is_claude,\n  author = {Huang, Bernard},\n  title = {{What personality type does Claude test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-claude}\n}",
     "csl_json": {
-      "id": "agenttune2026_what_personality_type_is_claude",
+      "id": "huang2026_what_personality_type_is_claude",
       "type": "report",
       "title": "What personality type does Claude test as?",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

@@ -290,13 +290,13 @@ The data hint at the top or bottom. At 75 rules, the three checked rules passed 
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.4). https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
+Huang, B. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
 Data: https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json (sha256 7b4f38f4f63f)
 ```
 
 ```
-@techreport{agenttune2026_ai_instruction_budget_cliff_lost_in_the_middle,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_instruction_budget_cliff_lost_in_the_middle,
+  author      = {Huang, Bernard},
   title       = {How many rules can you give an AI before it starts ignoring them?},
   institution = {AgentTune},
   year        = {2026},

@@ -843,15 +843,16 @@
   "updated": "2026-12-21",
   "primary_headline": "charter-vs-baseline",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). What cures overly cautious AI assistants? (Version 1.4). https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
-    "bibtex": "@techreport{agenttune2026_ai_trauma_detox_coaching_cures,\n  author = {{AgentTune}},\n  title = {{What cures overly cautious AI assistants?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-trauma-detox-coaching-cures}\n}",
+    "apa": "Huang, B. (2026, December 21). What cures overly cautious AI assistants? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+    "bibtex": "@techreport{huang2026_ai_trauma_detox_coaching_cures,\n  author = {Huang, Bernard},\n  title = {{What cures overly cautious AI assistants?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-trauma-detox-coaching-cures}\n}",
     "csl_json": {
-      "id": "agenttune2026_ai_trauma_detox_coaching_cures",
+      "id": "huang2026_ai_trauma_detox_coaching_cures",
       "type": "report",
       "title": "What cures overly cautious AI assistants?",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

@@ -1795,15 +1795,16 @@
   "updated": "2026-12-21",
   "primary_headline": "ds-acc-plain-minus-default",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). Does personality tuning change AI answers? (Version 1.4). https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
-    "bibtex": "@techreport{agenttune2026_does_personality_tuning_change_ai_answers,\n  author = {{AgentTune}},\n  title = {{Does personality tuning change AI answers?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers}\n}",
+    "apa": "Huang, B. (2026, December 21). Does personality tuning change AI answers? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
+    "bibtex": "@techreport{huang2026_does_personality_tuning_change_ai_answers,\n  author = {Huang, Bernard},\n  title = {{Does personality tuning change AI answers?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers}\n}",
     "csl_json": {
-      "id": "agenttune2026_does_personality_tuning_change_ai_answers",
+      "id": "huang2026_does_personality_tuning_change_ai_answers",
       "type": "report",
       "title": "Does personality tuning change AI answers?",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

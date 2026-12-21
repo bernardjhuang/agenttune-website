@@ -360,13 +360,13 @@ On DeepSeek V4 Pro, plain rules alone increased accuracy by 16.7 points by the o
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Does personality tuning change AI answers? (Version 1.4). https://agent-tune.com/research/does-personality-tuning-change-ai-answers
+Huang, B. (2026, December 21). Does personality tuning change AI answers? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/does-personality-tuning-change-ai-answers
 Data: https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json (sha256 2df2870f38f9); https://agent-tune.com/research/data/november-2026-claude-preferences-results.json (sha256 5ef63c6d171d); https://agent-tune.com/research/data/tuning-before-after-2026-09.json (sha256 a2f7f3bbfc00)
 ```
 
 ```
-@techreport{agenttune2026_does_personality_tuning_change_ai_answers,
-  author      = {{AgentTune}},
+@techreport{huang2026_does_personality_tuning_change_ai_answers,
+  author      = {Huang, Bernard},
   title       = {Does personality tuning change AI answers?},
   institution = {AgentTune},
   year        = {2026},

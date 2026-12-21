@@ -1072,15 +1072,16 @@
   "updated": "2026-12-21",
   "primary_headline": "a-muse-wonder",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). Big Five scores for 25 AI models (Version 1.3). https://agent-tune.com/research/ai-big-five-personalities",
-    "bibtex": "@techreport{agenttune2026_ai_big_five_personalities,\n  author = {{AgentTune}},\n  title = {{Big Five scores for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-five-personalities}\n}",
+    "apa": "Huang, B. (2026, December 21). Big Five scores for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-five-personalities",
+    "bibtex": "@techreport{huang2026_ai_big_five_personalities,\n  author = {Huang, Bernard},\n  title = {{Big Five scores for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-five-personalities}\n}",
     "csl_json": {
-      "id": "agenttune2026_ai_big_five_personalities",
+      "id": "huang2026_ai_big_five_personalities",
       "type": "report",
       "title": "Big Five scores for 25 AI models.",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

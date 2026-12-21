@@ -689,15 +689,16 @@
   "updated": "2026-12-21",
   "primary_headline": "clear-type",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.2). https://agent-tune.com/research/what-personality-type-is-chatgpt",
-    "bibtex": "@techreport{agenttune2026_what_personality_type_is_chatgpt,\n  author = {{AgentTune}},\n  title = {{What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-chatgpt}\n}",
+    "apa": "Huang, B. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-chatgpt",
+    "bibtex": "@techreport{huang2026_what_personality_type_is_chatgpt,\n  author = {Huang, Bernard},\n  title = {{What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-chatgpt}\n}",
     "csl_json": {
-      "id": "agenttune2026_what_personality_type_is_chatgpt",
+      "id": "huang2026_what_personality_type_is_chatgpt",
       "type": "report",
       "title": "What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

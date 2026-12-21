@@ -359,13 +359,13 @@ It scored higher at turn 8 in the original run (93.8% pooled vs 78.1% for prose 
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.4). https://agent-tune.com/research/ai-persona-half-life-context-drift
+Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift
 Data: https://agent-tune.com/research/data/november-2026-persona-halflife-results.json (sha256 9c111109fdfe); https://agent-tune.com/research/data/persona-drift-replication/results.json (sha256 8c4c380963a6)
 ```
 
 ```
-@techreport{agenttune2026_ai_persona_half_life_context_drift,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_persona_half_life_context_drift,
+  author      = {Huang, Bernard},
   title       = {Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions},
   institution = {AgentTune},
   year        = {2026},

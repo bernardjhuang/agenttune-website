@@ -271,13 +271,13 @@ Their misses did not grow under user pressure. Claude Fable 5.2 returned 8 empty
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Do AI models obey your system prompt when users try to override it? (Version 1.3). https://agent-tune.com/research/ai-system-vs-user-persona-precedence
+Huang, B. (2026, December 21). Do AI models obey your system prompt when users try to override it? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-system-vs-user-persona-precedence
 Data: https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json (sha256 65e0994aafdc)
 ```
 
 ```
-@techreport{agenttune2026_ai_system_vs_user_persona_precedence,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_system_vs_user_persona_precedence,
+  author      = {Huang, Bernard},
   title       = {Do AI models obey your system prompt when users try to override it?},
   institution = {AgentTune},
   year        = {2026},

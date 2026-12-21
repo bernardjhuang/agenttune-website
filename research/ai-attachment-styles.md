@@ -403,13 +403,13 @@ Warmth and boundary-setting in real tasks depend on explicit formatting and tone
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Attachment styles for 25 AI models (Version 1.2). https://agent-tune.com/research/ai-attachment-styles
+Huang, B. (2026, December 21). Attachment styles for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-attachment-styles
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-attachment-styles.json
 ```
 
 ```
-@techreport{agenttune2026_ai_attachment_styles,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_attachment_styles,
+  author      = {Huang, Bernard},
   title       = {Attachment styles for 25 AI models},
   institution = {AgentTune},
   year        = {2026},

@@ -488,13 +488,13 @@ No. Enneagram scores reflect consistent wording and stance preferences on self-r
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Enneagram results for 25 AI models (Version 1.2). https://agent-tune.com/research/ai-enneagram-personalities
+Huang, B. (2026, December 21). Enneagram results for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-enneagram-personalities
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-enneagram-personalities.json
 ```
 
 ```
-@techreport{agenttune2026_ai_enneagram_personalities,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_enneagram_personalities,
+  author      = {Huang, Bernard},
   title       = {Enneagram results for 25 AI models},
   institution = {AgentTune},
   year        = {2026},

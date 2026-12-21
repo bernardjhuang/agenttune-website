@@ -351,13 +351,13 @@ Cohere Command A consistently chooses the exact neutral midpoint on self-rating 
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.2). https://agent-tune.com/research/what-personality-type-are-open-source-models
+Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models
 Data: 12 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-are-open-source-models.json
 ```
 
 ```
-@techreport{agenttune2026_what_personality_type_are_open_source_models,
-  author      = {{AgentTune}},
+@techreport{huang2026_what_personality_type_are_open_source_models,
+  author      = {Huang, Bernard},
   title       = {What personality types do open-weight AI models test as across 12 families?},
   institution = {AgentTune},
   year        = {2026},

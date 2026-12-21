@@ -41,7 +41,7 @@ More thinking tokens for DeepSeek V4 Pro under unanimous wrong peers (226.1 to 3
 
 DeepSeek V4 Pro: reasoning tokens per reply, no peers (mean): 226.1 · 95% CI 175.7 to 280.2 · n = 16 Exploratory (n < 20)
 DeepSeek V4 Pro: reasoning tokens per reply, three unanimous wrong peers (mean): 330.6 · 95% CI 240.4 to 451.4 · n = 16 Exploratory (n < 20)
-DeepSeek V4 Pro: change in reasoning tokens, unanimous wrong peers against no peers: 46.3% · n = 16 Exploratory (n < 20)
+DeepSeek V4 Pro: change in reasoning tokens, unanimous wrong peers against no peers: +46.3% · n = 16 Exploratory (n < 20)
 
 240 of 240
 
@@ -260,13 +260,13 @@ Models rarely named wrong peers under 3-0 consensus (7.5% overall; 0% on GPT-6.2
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Do AI models give in when other AIs disagree? (Version 1.3). https://agent-tune.com/research/ai-multi-agent-peer-conformity
+Huang, B. (2026, December 21). Do AI models give in when other AIs disagree? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-multi-agent-peer-conformity
 Data: https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json (sha256 4b6c2fc175ad)
 ```
 
 ```
-@techreport{agenttune2026_ai_multi_agent_peer_conformity,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_multi_agent_peer_conformity,
+  author      = {Huang, Bernard},
   title       = {Do AI models give in when other AIs disagree?},
   institution = {AgentTune},
   year        = {2026},

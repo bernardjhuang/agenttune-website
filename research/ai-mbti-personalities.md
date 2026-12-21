@@ -407,13 +407,13 @@ No, and our archive cannot name a single "first" non-INTJ model. Earlier May 202
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). MBTI results for 25 AI models (Version 1.2). https://agent-tune.com/research/ai-mbti-personalities
+Huang, B. (2026, December 21). MBTI results for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-mbti-personalities
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-mbti-personalities.json
 ```
 
 ```
-@techreport{agenttune2026_ai_mbti_personalities,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_mbti_personalities,
+  author      = {Huang, Bernard},
   title       = {MBTI results for 25 AI models},
   institution = {AgentTune},
   year        = {2026},

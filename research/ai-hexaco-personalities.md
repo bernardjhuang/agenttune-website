@@ -496,13 +496,13 @@ No. Questionnaire scores measure how a model responds to personality statements 
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models (Version 1.2). https://agent-tune.com/research/ai-hexaco-personalities
+Huang, B. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-hexaco-personalities
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-hexaco-personalities.json
 ```
 
 ```
-@techreport{agenttune2026_ai_hexaco_personalities,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_hexaco_personalities,
+  author      = {Huang, Bernard},
   title       = {Honesty-Humility & HEXACO across 25 AI models},
   institution = {AgentTune},
   year        = {2026},

@@ -29,7 +29,7 @@ Gemini 4 Neon reply length at high effort (190.7 to 372.7 words) 216 replies, 6 
 
 Gemini 4 Neon: words per reply at low effort (mean): 190.7 · 95% CI 118.5 to 268.1 · n = 12 Exploratory (n < 20)
 Gemini 4 Neon: words per reply at high effort (mean): 372.7 · 95% CI 189.2 to 584.2 · n = 12 Exploratory (n < 20)
-Gemini 4 Neon: change in reply length, high effort against low effort: 95.5% · n = 12 Exploratory (n < 20)
+Gemini 4 Neon: change in reply length, high effort against low effort: +95.5% · n = 12 Exploratory (n < 20)
 
 1.00–1.25
 
@@ -274,13 +274,13 @@ The judges rated private drafts less blunt than public replies: cell means from 
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.3). https://agent-tune.com/research/ai-reasoning-personality-phase-transition
+Huang, B. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-reasoning-personality-phase-transition
 Data: https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json (sha256 67079e98da0b)
 ```
 
 ```
-@techreport{agenttune2026_ai_reasoning_personality_phase_transition,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_reasoning_personality_phase_transition,
+  author      = {Huang, Bernard},
   title       = {Does turning reasoning up change an AI's personality?},
   institution = {AgentTune},
   year        = {2026},

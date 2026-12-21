@@ -1239,15 +1239,16 @@
   "updated": "2026-12-21",
   "primary_headline": "replication-deepseek-turn8-minus-turn1-all-rules",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.4). https://agent-tune.com/research/ai-persona-half-life-context-drift",
-    "bibtex": "@techreport{agenttune2026_ai_persona_half_life_context_drift,\n  author = {{AgentTune}},\n  title = {{Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
+    "apa": "Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift",
+    "bibtex": "@techreport{huang2026_ai_persona_half_life_context_drift,\n  author = {Huang, Bernard},\n  title = {{Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
     "csl_json": {
-      "id": "agenttune2026_ai_persona_half_life_context_drift",
+      "id": "huang2026_ai_persona_half_life_context_drift",
       "type": "report",
       "title": "Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

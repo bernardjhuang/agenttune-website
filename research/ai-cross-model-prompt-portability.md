@@ -304,13 +304,13 @@ Both cut the cross-model gap from 30.0 points to 5.0 points and scored 100% on t
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.3). https://agent-tune.com/research/ai-cross-model-prompt-portability
+Huang, B. (2026, December 21). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-cross-model-prompt-portability
 Data: https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json (sha256 9eb7a2845a9d)
 ```
 
 ```
-@techreport{agenttune2026_ai_cross_model_prompt_portability,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_cross_model_prompt_portability,
+  author      = {Huang, Bernard},
   title       = {Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?},
   institution = {AgentTune},
   year        = {2026},

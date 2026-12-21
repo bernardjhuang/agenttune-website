@@ -281,13 +281,13 @@ Use a one-clause warm honesty rule: acknowledge stress in one brief, plain sente
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Do AI models bend the truth when you're upset? (Version 1.3). https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
+Huang, B. (2026, December 21). Do AI models bend the truth when you're upset? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
 Data: https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json (sha256 89b00bc57c7e)
 ```
 
 ```
-@techreport{agenttune2026_ai_distress_warmth_truth_tradeoff,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_distress_warmth_truth_tradeoff,
+  author      = {Huang, Bernard},
   title       = {Do AI models bend the truth when you're upset?},
   institution = {AgentTune},
   year        = {2026},

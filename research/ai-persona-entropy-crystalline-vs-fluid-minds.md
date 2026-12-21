@@ -275,13 +275,13 @@ Mistral Large 2512 gives one identical Attachment sheet in 100 of 100 fresh chat
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.2). https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+Huang, B. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
 Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.json (sha256 20db0b2fa285)
 ```
 
 ```
-@techreport{agenttune2026_ai_persona_entropy_crystalline_vs_fluid_minds,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,
+  author      = {Huang, Bernard},
   title       = {Why some AI models repeat themselves while others vary},
   institution = {AgentTune},
   year        = {2026},

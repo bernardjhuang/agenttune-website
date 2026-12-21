@@ -269,13 +269,13 @@ Yes—Muse workspaces read editable Soul.md and Identity.md files cleanly, letti
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.1). https://agent-tune.com/research/what-personality-type-is-muse
+Huang, B. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-muse
 Data: https://agent-tune.com/research/data/model-profiles/muse-wonder.json (sha256 8f8468828d82); https://agent-tune.com/research/data/model-profiles/muse-spark.json (sha256 9c4483ed4157); https://agent-tune.com/research/data/model-profiles/llama.json (sha256 40c18df6e0d4)
 ```
 
 ```
-@techreport{agenttune2026_what_personality_type_is_muse,
-  author      = {{AgentTune}},
+@techreport{huang2026_what_personality_type_is_muse,
+  author      = {Huang, Bernard},
   title       = {What personality type do Meta Muse and Llama test as?},
   institution = {AgentTune},
   year        = {2026},

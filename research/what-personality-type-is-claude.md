@@ -287,13 +287,13 @@ Our sample is too small for that conclusion. Each current version rejected all t
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). What personality type does Claude test as? (Version 1.1). https://agent-tune.com/research/what-personality-type-is-claude
+Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude
 Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-is-claude.json
 ```
 
 ```
-@techreport{agenttune2026_what_personality_type_is_claude,
-  author      = {{AgentTune}},
+@techreport{huang2026_what_personality_type_is_claude,
+  author      = {Huang, Bernard},
   title       = {What personality type does Claude test as?},
   institution = {AgentTune},
   year        = {2026},

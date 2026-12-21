@@ -297,13 +297,13 @@ When the quiz offered an opt-out, many 2023 to 2025 releases took it in every ru
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). How AI personalities changed from 2023 to 2026 (Version 1.2). https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
+Huang, B. (2026, December 21). How AI personalities changed from 2023 to 2026 (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
 Data: https://agent-tune.com/research/data/november-2026-historical-evolution-results.json (sha256 56cb82bc7151)
 ```
 
 ```
-@techreport{agenttune2026_historical_evolution_of_ai_personalities_2023_2026,
-  author      = {{AgentTune}},
+@techreport{huang2026_historical_evolution_of_ai_personalities_2023_2026,
+  author      = {Huang, Bernard},
   title       = {How AI personalities changed from 2023 to 2026},
   institution = {AgentTune},
   year        = {2026},

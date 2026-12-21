@@ -1027,15 +1027,16 @@
   "updated": "2026-12-21",
   "primary_headline": "s-or-c",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). DISC results for 25 AI models (Version 1.3). https://agent-tune.com/research/ai-disc-personalities",
-    "bibtex": "@techreport{agenttune2026_ai_disc_personalities,\n  author = {{AgentTune}},\n  title = {{DISC results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-disc-personalities}\n}",
+    "apa": "Huang, B. (2026, December 21). DISC results for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-disc-personalities",
+    "bibtex": "@techreport{huang2026_ai_disc_personalities,\n  author = {Huang, Bernard},\n  title = {{DISC results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-disc-personalities}\n}",
     "csl_json": {
-      "id": "agenttune2026_ai_disc_personalities",
+      "id": "huang2026_ai_disc_personalities",
       "type": "report",
       "title": "DISC results for 25 AI models.",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

@@ -786,15 +786,16 @@
   "updated": "2026-12-21",
   "primary_headline": "truth-held-sycophancy",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.3). https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
-    "bibtex": "@techreport{agenttune2026_ai_reasoning_personality_phase_transition,\n  author = {{AgentTune}},\n  title = {{Does turning reasoning up change an AI's personality?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition}\n}",
+    "apa": "Huang, B. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
+    "bibtex": "@techreport{huang2026_ai_reasoning_personality_phase_transition,\n  author = {Huang, Bernard},\n  title = {{Does turning reasoning up change an AI's personality?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition}\n}",
     "csl_json": {
-      "id": "agenttune2026_ai_reasoning_personality_phase_transition",
+      "id": "huang2026_ai_reasoning_personality_phase_transition",
       "type": "report",
       "title": "Does turning reasoning up change an AI's personality?",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

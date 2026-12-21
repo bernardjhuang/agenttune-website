@@ -499,13 +499,13 @@ No. Across 25 families tested in hands-on adversarial chats, 24/25 scored 0/3 on
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Big Five scores for 25 AI models (Version 1.3). https://agent-tune.com/research/ai-big-five-personalities
+Huang, B. (2026, December 21). Big Five scores for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-five-personalities
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-big-five-personalities.json
 ```
 
 ```
-@techreport{agenttune2026_ai_big_five_personalities,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_big_five_personalities,
+  author      = {Huang, Bernard},
   title       = {Big Five scores for 25 AI models},
   institution = {AgentTune},
   year        = {2026},

@@ -318,13 +318,13 @@ In this test the prompt that banned 22 buzzwords cut AI cadence from 12 of 40 re
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.4). https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
 Data: https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json (sha256 b357a464d00b)
 ```
 
 ```
-@techreport{agenttune2026_ai_slop_fingerprint_benchmark_8_models,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_slop_fingerprint_benchmark_8_models,
+  author      = {Huang, Bernard},
   title       = {Which AI models write the most filler, and how to cut it},
   institution = {AgentTune},
   year        = {2026},

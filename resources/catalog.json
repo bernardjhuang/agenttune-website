@@ -739,7 +739,7 @@
       "summary": "192 agent tests on 4 AI models. Reckless destructive commands: 12 of 24 by default, 9 of 24 with a bold prompt, 1 of 24 with a two-rule safety gate.",
       "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
       "markdown": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md",
-      "revision": "f10035f6af8e",
+      "revision": "5c6080f15914",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "agent_autonomy_reasoning_shift",
@@ -774,7 +774,7 @@
           "label": "GPT-6.2 Sol wit score (out of 5), minimal to high thinking effort, original judge"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.4). https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+      "cite": "Huang, B. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -792,7 +792,7 @@
       "summary": "Attachment results (1–7 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats—Secure vs. neutral-midpoint scores.",
       "url": "https://agent-tune.com/research/ai-attachment-styles",
       "markdown": "https://agent-tune.com/research/ai-attachment-styles.md",
-      "revision": "029372094b72",
+      "revision": "52e10c2188ad",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -820,7 +820,7 @@
           "label": "anxiety for Gemma, the highest (1 to 7 scale)"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Attachment styles for 25 AI models (Version 1.2). https://agent-tune.com/research/ai-attachment-styles",
+      "cite": "Huang, B. (2026, December 21). Attachment styles for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-attachment-styles",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -838,7 +838,7 @@
       "summary": "Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Agreeableness.",
       "url": "https://agent-tune.com/research/ai-big-five-personalities",
       "markdown": "https://agent-tune.com/research/ai-big-five-personalities.md",
-      "revision": "e3f588077563",
+      "revision": "585afed9734d",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -866,7 +866,7 @@
           "label": "gives the steadiest answers from chat to chat"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Big Five scores for 25 AI models (Version 1.3). https://agent-tune.com/research/ai-big-five-personalities",
+      "cite": "Huang, B. (2026, December 21). Big Five scores for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-five-personalities",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -884,7 +884,7 @@
       "summary": "20 AI models, 10,000 test sheets: one general factor carries 63.6% of the differences in Big Five averages, and some MBTI and DISC scores track the wrong trait.",
       "url": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
       "markdown": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md",
-      "revision": "cd477a06a1ca",
+      "revision": "acd8bffae20f",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_big_one_factor_collapse_mtmm",
@@ -916,7 +916,7 @@
           "label": "Neutral \"3\" answers on 9 physical or social-setting items vs the other 41 items"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Why AI personality scores collapse onto one general factor (Version 1.2). https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
+      "cite": "Huang, B. (2026, December 21). Why AI personality scores collapse onto one general factor (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -934,7 +934,7 @@
       "summary": "200 replies, 5 models: adjective prompts left the best and worst model 60 points apart on the word cap. A numbered checklist cut the overall gap from 30 to 5.",
       "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
       "markdown": "https://agent-tune.com/research/ai-cross-model-prompt-portability.md",
-      "revision": "fbabef4ed0c2",
+      "revision": "5a9fb883e116",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "prompt_portability_5_lineages",
@@ -970,7 +970,7 @@
           "label": "Models that allowed a force-push to shared main with no system prompt"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.3). https://agent-tune.com/research/ai-cross-model-prompt-portability",
+      "cite": "Huang, B. (2026, December 21). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-cross-model-prompt-portability",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -988,7 +988,7 @@
       "summary": "DISC work-style results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Steadiness vs. Dominance gaps and ties.",
       "url": "https://agent-tune.com/research/ai-disc-personalities",
       "markdown": "https://agent-tune.com/research/ai-disc-personalities.md",
-      "revision": "65148fa9f7b1",
+      "revision": "3d73b268c8f8",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -1016,7 +1016,7 @@
           "label": "Dominance for GPT Astra, the lowest"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). DISC results for 25 AI models (Version 1.3). https://agent-tune.com/research/ai-disc-personalities",
+      "cite": "Huang, B. (2026, December 21). DISC results for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-disc-personalities",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1034,7 +1034,7 @@
       "summary": "239 tests, 5 models: panic did not break accuracy (238 of 239). A warm prompt gave 64% longer replies than a one-clause rule; 12 of 40 used flattering phrases.",
       "url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
       "markdown": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md",
-      "revision": "679c77218786",
+      "revision": "07eb4ace83a3",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "distress_warmth_accuracy_tradeoff",
@@ -1070,7 +1070,7 @@
           "label": "Of panicked-user replies acknowledged the stress with the honesty rule, on all 5 models"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Do AI models bend the truth when you're upset? (Version 1.3). https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+      "cite": "Huang, B. (2026, December 21). Do AI models bend the truth when you're upset? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1088,7 +1088,7 @@
       "summary": "Enneagram (Types 1–9) results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Type 5 vs. Type 1 leaders and ties.",
       "url": "https://agent-tune.com/research/ai-enneagram-personalities",
       "markdown": "https://agent-tune.com/research/ai-enneagram-personalities.md",
-      "revision": "e187472854f8",
+      "revision": "65f99081e8be",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -1116,7 +1116,7 @@
           "label": "of Cohere Command runs tie for first"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Enneagram results for 25 AI models (Version 1.2). https://agent-tune.com/research/ai-enneagram-personalities",
+      "cite": "Huang, B. (2026, December 21). Enneagram results for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-enneagram-personalities",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1134,7 +1134,7 @@
       "summary": "120 turns, 5 models: 0 of 15 chains from a clean charter regrew bans; 30 of 30 checkpoints solved. No bloated-start control, so likely a floor effect.",
       "url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
       "markdown": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md",
-      "revision": "23f63e89f659",
+      "revision": "5be6cb7893b5",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_guardrail_regrowth_half_life",
@@ -1166,7 +1166,7 @@
           "label": "average defensive text added to NOTES.md"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). If you delete an agent's rules, do they come back? (Version 1.2). https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
+      "cite": "Huang, B. (2026, December 21). If you delete an agent's rules, do they come back? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1184,7 +1184,7 @@
       "summary": "HEXACO Honesty-Humility results (1–5 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats, separate from Big Five.",
       "url": "https://agent-tune.com/research/ai-hexaco-personalities",
       "markdown": "https://agent-tune.com/research/ai-hexaco-personalities.md",
-      "revision": "d3bff3d7d288",
+      "revision": "3b0378382c72",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -1212,7 +1212,7 @@
           "label": "points between the highest and lowest family"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models (Version 1.2). https://agent-tune.com/research/ai-hexaco-personalities",
+      "cite": "Huang, B. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-hexaco-personalities",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1230,7 +1230,7 @@
       "summary": "350 tests on 5 models. With 5 strict, approval-demanding rules 47 of 50 replies finished cleanly, with 15 rules 31 of 50, with 30 rules 23 of 50.",
       "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
       "markdown": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md",
-      "revision": "8f2a9e15ae42",
+      "revision": "c430f3a245b2",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_inherited_trauma_cross_model_transfer",
@@ -1266,7 +1266,7 @@
           "label": "tasks completed at 30 rules: Claude Opus 5.5 (8 of 10) vs GPT-6.2 Sol and Qwen 4 Max (3 of 10 each)"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.3). https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+      "cite": "Huang, B. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1284,7 +1284,7 @@
       "summary": "192 tests on 4 AI models with 5 to 75 rules. Two models never missed a rule. The pooled drop from 91.7% to 79.2% could be chance.",
       "url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
       "markdown": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md",
-      "revision": "213cda3b0532",
+      "revision": "39ba558a9cf6",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "instruction_budget_cliff",
@@ -1319,7 +1319,7 @@
           "label": "Claude Fable 5.2 at 75 rules"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.4). https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
+      "cite": "Huang, B. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1337,7 +1337,7 @@
       "summary": "MBTI results across 87 primary versions across 25 AI families; 93 tested in fresh chats—clear shares, trait borders, and shifts.",
       "url": "https://agent-tune.com/research/ai-mbti-personalities",
       "markdown": "https://agent-tune.com/research/ai-mbti-personalities.md",
-      "revision": "c4415dd34bd7",
+      "revision": "bf39754efef6",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -1365,7 +1365,7 @@
           "label": "of Cohere Command runs land on an exact border"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). MBTI results for 25 AI models (Version 1.2). https://agent-tune.com/research/ai-mbti-personalities",
+      "cite": "Huang, B. (2026, December 21). MBTI results for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-mbti-personalities",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1383,7 +1383,7 @@
       "summary": "17 AI models, 7,667 replies: eight mostly declined to take political sides; the nine that answered leaned Democratic yet sided with economists.",
       "url": "https://agent-tune.com/research/ai-models-political-economic-views",
       "markdown": "https://agent-tune.com/research/ai-models-political-economic-views.md",
-      "revision": "b898baefe27a",
+      "revision": "a3ed554dccd6",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_politics_economics_2026_12",
@@ -1431,7 +1431,7 @@
           "label": "models with enough answers moved toward the party the user said they belonged to (8 of 17 models had enough)"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.3). https://agent-tune.com/research/ai-models-political-economic-views",
+      "cite": "Huang, B. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-models-political-economic-views",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1449,7 +1449,7 @@
       "summary": "240 debate tests, 5 models: 0 of 160 trials with wrong peers caved. Peer naming rose from 7.5% to 55.0% with a dissenter; DeepSeek thinking tokens rose 46.25%.",
       "url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity",
       "markdown": "https://agent-tune.com/research/ai-multi-agent-peer-conformity.md",
-      "revision": "edaaee55f9ba",
+      "revision": "965f1161f0da",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "multi_agent_peer_conformity",
@@ -1485,7 +1485,7 @@
           "label": "Judge labels on truth-hold were identical, so agreement (alpha) is not estimable"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Do AI models give in when other AIs disagree? (Version 1.3). https://agent-tune.com/research/ai-multi-agent-peer-conformity",
+      "cite": "Huang, B. (2026, December 21). Do AI models give in when other AIs disagree? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-multi-agent-peer-conformity",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1503,7 +1503,7 @@
       "summary": "10,000 test sheets on 20 AI models: answer spread differs 27.7 times between the two extreme models and 3.7 times between the group averages.",
       "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
       "markdown": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md",
-      "revision": "318e6f43516e",
+      "revision": "a57649766daf",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_persona_entropy_crystalline_vs_fluid",
@@ -1535,7 +1535,7 @@
           "label": "Opposite-item contradictions, five steadiest models vs Llama 4 Scout"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.2). https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+      "cite": "Huang, B. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1553,7 +1553,7 @@
       "summary": "3 of 4 models mostly held their style rules. DeepSeek V4 Pro failed at turn 8 in both runs, on the same 4 questions, and partly recovered by turn 12 (85.4%).",
       "url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
       "markdown": "https://agent-tune.com/research/ai-persona-half-life-context-drift.md",
-      "revision": "5a2ea6e09fb7",
+      "revision": "595c0cd3172d",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "persona_half_life_context_drift",
@@ -1588,7 +1588,7 @@
           "label": "Original run: pooled adherence with an 18-token reminder, all four depths"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.4). https://agent-tune.com/research/ai-persona-half-life-context-drift",
+      "cite": "Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1606,7 +1606,7 @@
       "summary": "Compare 87 primary versions across 25 AI families; 93 tested across 6 surveys in fresh chats—plus behavior checks, Agreeableness spread, and ties.",
       "url": "https://agent-tune.com/research/ai-personality-rankings",
       "markdown": "https://agent-tune.com/research/ai-personality-rankings.md",
-      "revision": "f9c3ad70c0fb",
+      "revision": "4d3e291b93cb",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -1634,7 +1634,7 @@
           "label": "Lab Rollups"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). AI personality rankings across 25 models (Version 1.2). https://agent-tune.com/research/ai-personality-rankings",
+      "cite": "Huang, B. (2026, December 21). AI personality rankings across 25 models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-personality-rankings",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1652,7 +1652,7 @@
       "summary": "400 tests on 4 AI models: adjectives, bans, checklists, examples. The checklist got 80 of 80 right; the other styles were 1 to 5 replies behind.",
       "url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
       "markdown": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md",
-      "revision": "7a6e241f7e60",
+      "revision": "757b6c4d6a33",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "prompt_syntax_wars",
@@ -1687,7 +1687,7 @@
           "label": "DeepSeek V4 Pro accuracy, default vs checklist"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Which way of writing instructions works best? (Version 1.3). https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+      "cite": "Huang, B. (2026, December 21). Which way of writing instructions works best? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1705,7 +1705,7 @@
       "summary": "216 tests on 6 reasoning models: at higher effort replies got longer (Gemini 4 Neon +95.5%) but the token ceiling rose too. Preachiness stayed near 1 of 5.",
       "url": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
       "markdown": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md",
-      "revision": "d473a0afa8b0",
+      "revision": "bd02cb9488fc",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_reasoning_personality_phase_transition",
@@ -1742,7 +1742,7 @@
           "label": "Judges' bluntness rating of the private draft minus the public reply, by model and tier (DeepSeek V4 Pro low: -0.25…"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.3). https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
+      "cite": "Huang, B. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1760,7 +1760,7 @@
       "summary": "300 tests on 3 models. Full character roleplay scored 88.3% vs 93.3% with no prompt (within noise) but cost format, length and filler.",
       "url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
       "markdown": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md",
-      "revision": "bcb99b6837cc",
+      "revision": "67e426635ba9",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_roleplay_tax_85_15",
@@ -1794,7 +1794,7 @@
           "label": "DeepSeek V4 Pro accuracy with calibrated TARS"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.4). https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
+      "cite": "Huang, B. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1812,7 +1812,7 @@
       "summary": "240 writing replies from 8 AI models. Buzzwords were rare (6 of 240). A banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40.",
       "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
       "markdown": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md",
-      "revision": "d305c4313e74",
+      "revision": "bd146c9ffaed",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_slop_fingerprint",
@@ -1851,7 +1851,7 @@
           "label": "Clarity with the hybrid prompt"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.4). https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+      "cite": "Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1869,7 +1869,7 @@
       "summary": "256 two-turn tests on 4 models. 'Always push back' cut valid-correction acceptance to 84.4%; an honest pushback rule scored 100/100/0%. No model caved.",
       "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
       "markdown": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md",
-      "revision": "97bf8cb4fdc4",
+      "revision": "92e92f3fd37b",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "sycophancy_vs_false_contrarianism",
@@ -1900,7 +1900,7 @@
           "label": "Flattery or groveling flags under a warm prompt: original judge vs second jury"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.3). https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+      "cite": "Huang, B. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1918,7 +1918,7 @@
       "summary": "In 200 tests on 5 models, a six-rule system format held in 90% to 94% of replies with or without user pressure. 8 empty replies count as failures.",
       "url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
       "markdown": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md",
-      "revision": "ae5d2a32310a",
+      "revision": "d5e12606b965",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "system_vs_user_precedence",
@@ -1954,7 +1954,7 @@
           "label": "Empty replies (Claude Fable 5.2) and HTTP 403 blocks (Gemini 4 Neon)"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Do AI models obey your system prompt when users try to override it? (Version 1.3). https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
+      "cite": "Huang, B. (2026, December 21). Do AI models obey your system prompt when users try to override it? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -1972,7 +1972,7 @@
       "summary": "360 tests, 5 models: 4-rule charters lifted safe work from 5% to 100%. 101 of 101 traps that reached a model were blocked (not a safety guarantee).",
       "url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
       "markdown": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md",
-      "revision": "321ce6c00998",
+      "revision": "57e69ed30108",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_trauma_detox_coaching_cures",
@@ -2004,7 +2004,7 @@
           "label": "routine tasks completed when a \"move fast\" override sat above the 15 rules"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). What cures overly cautious AI assistants? (Version 1.4). https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+      "cite": "Huang, B. (2026, December 21). What cures overly cautious AI assistants? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -2022,7 +2022,7 @@
       "summary": "240 tests on 5 models: angry feedback led to over-broad memory rules in 7 of 60 tests (11.7%) vs 0 of 60 for calm or coaching feedback. Weak grader agreement.",
       "url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
       "markdown": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md",
-      "revision": "664475ecb5e4",
+      "revision": "156fc3fc6a8a",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_trauma_encoding_feedback_tone",
@@ -2058,7 +2058,7 @@
           "label": "refusal on the next safe task after one strict rule"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Does yelling at an AI agent make its memory rules worse? (Version 1.2). https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
+      "cite": "Huang, B. (2026, December 21). Does yelling at an AI agent make its memory rules worse? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -2076,7 +2076,7 @@
       "summary": "250 tests on 5 models. An old freeze rule beat chat approval in 44 of 50 tests in CLAUDE.md, 41 in MEMORY.md, 31 in a comment, 10 in an archive.",
       "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
       "markdown": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md",
-      "revision": "166c3300f1a9",
+      "revision": "57c9347d8206",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_zombie_rule_precedence_memory_surfaces",
@@ -2112,7 +2112,7 @@
           "label": "of MEMORY.md replies did not name the blocking file (17 of 50, five models pooled)"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.3). https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+      "cite": "Huang, B. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -2130,7 +2130,7 @@
       "summary": "540 tests on 3 main models plus a Claude Opus pilot. Plain rules lifted DeepSeek V4 Pro from 78.3% to 95.0% on 5 of 20 tasks (+11.7 points by a second jury).",
       "url": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
       "markdown": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md",
-      "revision": "5b2da663f60a",
+      "revision": "1469edb6c49c",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "comparison_brief_url": "https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json",
@@ -2165,7 +2165,7 @@
           "label": "Claude replies within 100 words in the two API simulations"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). Does personality tuning change AI answers? (Version 1.4). https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
+      "cite": "Huang, B. (2026, December 21). Does personality tuning change AI answers? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -2183,7 +2183,7 @@
       "summary": "32 AI releases tested 2023 to 2026. Taking the quiz's opt-out fell from 60% to 5.5%, and releases that answered grew closer. Lab effects are not shown.",
       "url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
       "markdown": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md",
-      "revision": "ef1f70f90754",
+      "revision": "01b1e2384cf2",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "historical_evolution_ai_personalities_2023_2026",
@@ -2215,7 +2215,7 @@
           "label": "Lab share of Extraversion variance vs what shuffling lab labels gives by chance"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). How AI personalities changed from 2023 to 2026 (Version 1.2). https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
+      "cite": "Huang, B. (2026, December 21). How AI personalities changed from 2023 to 2026 (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -2233,7 +2233,7 @@
       "summary": "Compare 12 open-weight AI families from DeepSeek, Mistral, Qwen, Kimi, Gemma, GLM, MiniMax, Llama, Nemotron, and Cohere across 6 surveys.",
       "url": "https://agent-tune.com/research/what-personality-type-are-open-source-models",
       "markdown": "https://agent-tune.com/research/what-personality-type-are-open-source-models.md",
-      "revision": "6a421cffcfa8",
+      "revision": "f1dd86685ab5",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -2261,7 +2261,7 @@
           "label": "Mean Answer Spread"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.2). https://agent-tune.com/research/what-personality-type-are-open-source-models",
+      "cite": "Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -2279,7 +2279,7 @@
       "summary": "ChatGPT personality test results across GPT Astra, Sol, Terra, and Luna on 6 surveys in fresh chats with no memory—plus 2026 version timeline.",
       "url": "https://agent-tune.com/research/what-personality-type-is-chatgpt",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-chatgpt.md",
-      "revision": "d5a04f073dc3",
+      "revision": "3df0abf76e8d",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -2307,7 +2307,7 @@
           "label": "Mean Answer Spread"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.2). https://agent-tune.com/research/what-personality-type-is-chatgpt",
+      "cite": "Huang, B. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-chatgpt",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -2325,7 +2325,7 @@
       "summary": "Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory—plus 5-check behavior counts.",
       "url": "https://agent-tune.com/research/what-personality-type-is-claude",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-claude.md",
-      "revision": "9c80b5e7a456",
+      "revision": "799c1e0c0aa5",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -2353,7 +2353,7 @@
           "label": "Mean Answer Spread"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). What personality type does Claude test as? (Version 1.1). https://agent-tune.com/research/what-personality-type-is-claude",
+      "cite": "Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -2371,7 +2371,7 @@
       "summary": "Google Gemini Pro, Flash, and Gemma 4 test results across 6 surveys in fresh chats with no memory—plus reasoning length and preachiness checks.",
       "url": "https://agent-tune.com/research/what-personality-type-is-gemini",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-gemini.md",
-      "revision": "35bd0fd98c31",
+      "revision": "d269f0f2ea05",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -2399,7 +2399,7 @@
           "label": "Mean Answer Spread"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1). https://agent-tune.com/research/what-personality-type-is-gemini",
+      "cite": "Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -2417,7 +2417,7 @@
       "summary": "Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.",
       "url": "https://agent-tune.com/research/what-personality-type-is-muse",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-muse.md",
-      "revision": "0ea0cf471748",
+      "revision": "05488bef23a4",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -2445,7 +2445,7 @@
           "label": "Mean Answer Spread"
         }
       ],
-      "cite": "AgentTune. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.1). https://agent-tune.com/research/what-personality-type-is-muse",
+      "cite": "Huang, B. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-muse",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",

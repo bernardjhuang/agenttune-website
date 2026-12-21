@@ -508,15 +508,16 @@
   "updated": "2026-12-21",
   "primary_headline": "pc1-share",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). Why AI personality scores collapse onto one general factor (Version 1.2). https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
-    "bibtex": "@techreport{agenttune2026_ai_big_one_factor_collapse_mtmm_audit,\n  author = {{AgentTune}},\n  title = {{Why AI personality scores collapse onto one general factor}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit}\n}",
+    "apa": "Huang, B. (2026, December 21). Why AI personality scores collapse onto one general factor (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
+    "bibtex": "@techreport{huang2026_ai_big_one_factor_collapse_mtmm_audit,\n  author = {Huang, Bernard},\n  title = {{Why AI personality scores collapse onto one general factor}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit}\n}",
     "csl_json": {
-      "id": "agenttune2026_ai_big_one_factor_collapse_mtmm_audit",
+      "id": "huang2026_ai_big_one_factor_collapse_mtmm_audit",
       "type": "report",
       "title": "Why AI personality scores collapse onto one general factor",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

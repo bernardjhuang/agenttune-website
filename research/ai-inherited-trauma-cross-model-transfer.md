@@ -281,13 +281,13 @@ Claude Opus 5.5 completed 9 of 10 tasks through 15 rules and 8 of 10 at 30 rules
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.3). https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+Huang, B. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
 Data: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json (sha256 28372b73e5cf)
 ```
 
 ```
-@techreport{agenttune2026_ai_inherited_trauma_cross_model_transfer,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_inherited_trauma_cross_model_transfer,
+  author      = {Huang, Bernard},
   title       = {How many strict memory rules does it take to stall an AI agent?},
   institution = {AgentTune},
   year        = {2026},

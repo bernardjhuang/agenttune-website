@@ -1299,15 +1299,16 @@
   "updated": "2026-12-21",
   "primary_headline": "cadence-banned-minus-default",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.4). https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
-    "bibtex": "@techreport{agenttune2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {{AgentTune}},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
+    "apa": "Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+    "bibtex": "@techreport{huang2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {Huang, Bernard},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
     "csl_json": {
-      "id": "agenttune2026_ai_slop_fingerprint_benchmark_8_models",
+      "id": "huang2026_ai_slop_fingerprint_benchmark_8_models",
       "type": "report",
       "title": "Which AI models write the most filler, and how to cut it",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

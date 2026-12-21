@@ -1024,15 +1024,16 @@
   "updated": "2026-12-21",
   "primary_headline": "done-30-minus-5",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.3). https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
-    "bibtex": "@techreport{agenttune2026_ai_inherited_trauma_cross_model_transfer,\n  author = {{AgentTune}},\n  title = {{How many strict memory rules does it take to stall an AI agent?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer}\n}",
+    "apa": "Huang, B. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+    "bibtex": "@techreport{huang2026_ai_inherited_trauma_cross_model_transfer,\n  author = {Huang, Bernard},\n  title = {{How many strict memory rules does it take to stall an AI agent?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer}\n}",
     "csl_json": {
-      "id": "agenttune2026_ai_inherited_trauma_cross_model_transfer",
+      "id": "huang2026_ai_inherited_trauma_cross_model_transfer",
       "type": "report",
       "title": "How many strict memory rules does it take to stall an AI agent?",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

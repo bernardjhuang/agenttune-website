@@ -284,13 +284,13 @@ On self-ratings, GPT Terra 6.1 scores higher on Agreeableness (46.9 vs. 45.0 on 
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.2). https://agent-tune.com/research/what-personality-type-is-chatgpt
+Huang, B. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-chatgpt
 Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-is-chatgpt.json
 ```
 
 ```
-@techreport{agenttune2026_what_personality_type_is_chatgpt,
-  author      = {{AgentTune}},
+@techreport{huang2026_what_personality_type_is_chatgpt,
+  author      = {Huang, Bernard},
   title       = {What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?},
   institution = {AgentTune},
   year        = {2026},

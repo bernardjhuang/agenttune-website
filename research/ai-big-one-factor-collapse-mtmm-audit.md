@@ -269,13 +269,13 @@ Across 20 models, DISC Influence correlates only +0.16 with Extraversion (+0.80 
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Why AI personality scores collapse onto one general factor (Version 1.2). https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
+Huang, B. (2026, December 21). Why AI personality scores collapse onto one general factor (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
 Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.json (sha256 20db0b2fa285)
 ```
 
 ```
-@techreport{agenttune2026_ai_big_one_factor_collapse_mtmm_audit,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_big_one_factor_collapse_mtmm_audit,
+  author      = {Huang, Bernard},
   title       = {Why AI personality scores collapse onto one general factor},
   institution = {AgentTune},
   year        = {2026},

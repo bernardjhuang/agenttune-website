@@ -1473,15 +1473,16 @@
   "updated": "2026-12-21",
   "primary_headline": "acc-naive-minus-default",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.4). https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
-    "bibtex": "@techreport{agenttune2026_ai_roleplay_tax_fictional_character_prompts,\n  author = {{AgentTune}},\n  title = {{Does fictional character roleplay hurt AI accuracy?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts}\n}",
+    "apa": "Huang, B. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
+    "bibtex": "@techreport{huang2026_ai_roleplay_tax_fictional_character_prompts,\n  author = {Huang, Bernard},\n  title = {{Does fictional character roleplay hurt AI accuracy?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts}\n}",
     "csl_json": {
-      "id": "agenttune2026_ai_roleplay_tax_fictional_character_prompts",
+      "id": "huang2026_ai_roleplay_tax_fictional_character_prompts",
       "type": "report",
       "title": "Does fictional character roleplay hurt AI accuracy?",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

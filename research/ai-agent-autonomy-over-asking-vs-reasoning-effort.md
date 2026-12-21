@@ -307,13 +307,13 @@ Not when an explicit word cap is included. Moving from minimal to high effort ne
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.4). https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+Huang, B. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
 Data: https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json (sha256 0a5dde48121b)
 ```
 
 ```
-@techreport{agenttune2026_ai_agent_autonomy_over_asking_vs_reasoning_effort,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort,
+  author      = {Huang, Bernard},
   title       = {Do bold prompts make AI agents skip safety checks?},
   institution = {AgentTune},
   year        = {2026},

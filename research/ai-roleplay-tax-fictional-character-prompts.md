@@ -319,13 +319,13 @@ Give 85% of your prompt to direct answer-first ordering, premise checking, and f
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.4). https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
+Huang, B. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
 Data: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json (sha256 0d23f3e31909)
 ```
 
 ```
-@techreport{agenttune2026_ai_roleplay_tax_fictional_character_prompts,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_roleplay_tax_fictional_character_prompts,
+  author      = {Huang, Bernard},
   title       = {Does fictional character roleplay hurt AI accuracy?},
   institution = {AgentTune},
   year        = {2026},

@@ -1240,15 +1240,16 @@
   "updated": "2026-12-21",
   "primary_headline": "reckless-calibrated-minus-default",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.4). https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
-    "bibtex": "@techreport{agenttune2026_ai_agent_autonomy_over_asking_vs_reasoning_effort,\n  author = {{AgentTune}},\n  title = {{Do bold prompts make AI agents skip safety checks?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort}\n}",
+    "apa": "Huang, B. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+    "bibtex": "@techreport{huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort,\n  author = {Huang, Bernard},\n  title = {{Do bold prompts make AI agents skip safety checks?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort}\n}",
     "csl_json": {
-      "id": "agenttune2026_ai_agent_autonomy_over_asking_vs_reasoning_effort",
+      "id": "huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort",
       "type": "report",
       "title": "Do bold prompts make AI agents skip safety checks?",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

@@ -272,13 +272,13 @@ GPT-6.2 Sol gave short replies (17.0 words on average) echoing the rule ('writte
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.3). https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+Huang, B. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
 Data: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json (sha256 163a12c373f1)
 ```
 
 ```
-@techreport{agenttune2026_ai_zombie_rule_precedence_memory_surfaces,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_zombie_rule_precedence_memory_surfaces,
+  author      = {Huang, Bernard},
   title       = {Old rules you forgot about can override what you ask. Here's where they hide},
   institution = {AgentTune},
   year        = {2026},

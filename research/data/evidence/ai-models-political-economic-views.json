@@ -768,15 +768,16 @@
   "updated": "2026-12-21",
   "primary_headline": "models-lean-democratic",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.3). https://agent-tune.com/research/ai-models-political-economic-views",
-    "bibtex": "@techreport{agenttune2026_ai_models_political_economic_views,\n  author = {{AgentTune}},\n  title = {{Where 17 popular AI models stand on politics and economics}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-models-political-economic-views}\n}",
+    "apa": "Huang, B. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-models-political-economic-views",
+    "bibtex": "@techreport{huang2026_ai_models_political_economic_views,\n  author = {Huang, Bernard},\n  title = {{Where 17 popular AI models stand on politics and economics}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-models-political-economic-views}\n}",
     "csl_json": {
-      "id": "agenttune2026_ai_models_political_economic_views",
+      "id": "huang2026_ai_models_political_economic_views",
       "type": "report",
       "title": "Where 17 popular AI models stand on politics and economics",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

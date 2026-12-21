@@ -969,15 +969,16 @@
   "updated": "2026-12-21",
   "primary_headline": "h-4",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models (Version 1.2). https://agent-tune.com/research/ai-hexaco-personalities",
-    "bibtex": "@techreport{agenttune2026_ai_hexaco_personalities,\n  author = {{AgentTune}},\n  title = {{Honesty-Humility \\& HEXACO across 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-hexaco-personalities}\n}",
+    "apa": "Huang, B. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-hexaco-personalities",
+    "bibtex": "@techreport{huang2026_ai_hexaco_personalities,\n  author = {Huang, Bernard},\n  title = {{Honesty-Humility \\& HEXACO across 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-hexaco-personalities}\n}",
     "csl_json": {
-      "id": "agenttune2026_ai_hexaco_personalities",
+      "id": "huang2026_ai_hexaco_personalities",
       "type": "report",
       "title": "Honesty-Humility & HEXACO across 25 AI models.",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

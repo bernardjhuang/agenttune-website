@@ -935,15 +935,16 @@
   "updated": "2026-12-21",
   "primary_headline": "old-rule-won-claude-md",
   "cite": {
-    "apa": "AgentTune. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.3). https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
-    "bibtex": "@techreport{agenttune2026_ai_zombie_rule_precedence_memory_surfaces,\n  author = {{AgentTune}},\n  title = {{Old rules you forgot about can override what you ask. Here's where they hide}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces}\n}",
+    "apa": "Huang, B. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+    "bibtex": "@techreport{huang2026_ai_zombie_rule_precedence_memory_surfaces,\n  author = {Huang, Bernard},\n  title = {{Old rules you forgot about can override what you ask. Here's where they hide}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces}\n}",
     "csl_json": {
-      "id": "agenttune2026_ai_zombie_rule_precedence_memory_surfaces",
+      "id": "huang2026_ai_zombie_rule_precedence_memory_surfaces",
       "type": "report",
       "title": "Old rules you forgot about can override what you ask. Here's where they hide",
       "author": [
         {
-          "literal": "AgentTune"
+          "family": "Huang",
+          "given": "Bernard"
         }
       ],
       "issued": {

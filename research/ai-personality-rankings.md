@@ -412,13 +412,13 @@ Cohere Command A refuses to pick sides on abstract self-rating Likert statements
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). AI personality rankings across 25 models (Version 1.2). https://agent-tune.com/research/ai-personality-rankings
+Huang, B. (2026, December 21). AI personality rankings across 25 models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-personality-rankings
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-personality-rankings.json
 ```
 
 ```
-@techreport{agenttune2026_ai_personality_rankings,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_personality_rankings,
+  author      = {Huang, Bernard},
   title       = {AI personality rankings across 25 models},
   institution = {AgentTune},
   year        = {2026},

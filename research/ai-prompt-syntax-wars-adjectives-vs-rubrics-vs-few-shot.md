@@ -315,13 +315,13 @@ Trait adjectives earned the highest voice score by the original judge (3.71/5, a
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Which way of writing instructions works best? (Version 1.3). https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
+Huang, B. (2026, December 21). Which way of writing instructions works best? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
 Data: https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json (sha256 402300d00c39)
 ```
 
 ```
-@techreport{agenttune2026_ai_prompt_syntax_wars_adjectives_vs_rubrics_vs_few_shot,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_prompt_syntax_wars_adjectives_vs_rubrics_vs_few_shot,
+  author      = {Huang, Bernard},
   title       = {Which way of writing instructions works best?},
   institution = {AgentTune},
   year        = {2026},

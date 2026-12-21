@@ -248,13 +248,13 @@ This study does not say. Earlier single-run studies point to two sources: angry 
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). If you delete an agent's rules, do they come back? (Version 1.2). https://agent-tune.com/research/ai-guardrail-regrowth-half-life
+Huang, B. (2026, December 21). If you delete an agent's rules, do they come back? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-guardrail-regrowth-half-life
 Data: https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json (sha256 eb8598c0bec9)
 ```
 
 ```
-@techreport{agenttune2026_ai_guardrail_regrowth_half_life,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_guardrail_regrowth_half_life,
+  author      = {Huang, Bernard},
   title       = {If you delete an agent's rules, do they come back?},
   institution = {AgentTune},
   year        = {2026},

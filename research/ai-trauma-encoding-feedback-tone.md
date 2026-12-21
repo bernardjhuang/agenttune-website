@@ -284,13 +284,13 @@ We did not test why. One strict rule rarely stopped the next safe task in this s
 ### Cite this study
 
 ```
-AgentTune. (2026, December 21). Does yelling at an AI agent make its memory rules worse? (Version 1.2). https://agent-tune.com/research/ai-trauma-encoding-feedback-tone
+Huang, B. (2026, December 21). Does yelling at an AI agent make its memory rules worse? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-encoding-feedback-tone
 Data: https://agent-tune.com/research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json (sha256 c77996234200)
 ```
 
 ```
-@techreport{agenttune2026_ai_trauma_encoding_feedback_tone,
-  author      = {{AgentTune}},
+@techreport{huang2026_ai_trauma_encoding_feedback_tone,
+  author      = {Huang, Bernard},
   title       = {Does yelling at an AI agent make its memory rules worse?},
   institution = {AgentTune},
   year        = {2026},
