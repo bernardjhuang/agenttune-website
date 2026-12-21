@@ -100,8 +100,8 @@
     },
     {
       "value": "34%",
-      "label": "MEMORY.md replies that did not name the blocking file (17 of 50); 52.0% on GPT-6.2 Sol",
-      "note": "Counted over all 50 replies, not only the 41 blocked ones",
+      "label": "of MEMORY.md replies did not name the blocking file (17 of 50, five models pooled)",
+      "note": "GPT-6.2 Sol alone: 10 of 10 on MEMORY.md, and 52.0% (26 of 50) over all five surfaces, including the clean setup where nothing was blocked. Counted over all 50 replies, not only the 41 blocked ones",
       "href": "#models",
       "hrefLabel": "See each model"
     }
