@@ -20,11 +20,11 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Corrected the filler claim and sharpened the accuracy claim. A second 3-family jury re-graded the 540 replies: the DeepSeek V4 Pro filler headline (36.7% default, 20.0% plain rules, 3.3% with INTJ by the original judge) did not hold, because the jury flagged 1.7%, 6.7% and 1.7%. The accuracy gain holds (+16.7 points originally, +11.7 under the jury). The page now states that the accuracy gain comes from 5 of 20 tasks (task-clustered 95% CI +3.3 to +31.7), that INTJ over default has a clustered interval that includes zero (-5.0 to +36.7), and that the one accuracy decline is a single GPT-6.2 Sol reply. The FAQ answer 'It can' hurt accuracy was changed to 'Hardly'. The 72-reply check now reports 13 of 24 baseline replies within 100 words by recorded count against 18 of 24 by the AI judge. Tile 1 now shows the original judge and jury filler rates for DeepSeek default.",
+      "change": "Corrected the filler claim and sharpened the accuracy claim. A second 3-family jury re-graded the 540 replies: the DeepSeek V4 Pro filler headline (36.7% default, 20.0% plain rules, 3.3% with INTJ by the original judge) did not hold, because the jury flagged 1.7%, 6.7% and 1.7%. The accuracy gain holds (+16.7 points originally, +11.7 under the jury). The page now states that the accuracy gain comes from 5 of 20 tasks (task-clustered 95% CI +3.3 to +31.7), that INTJ over default has a clustered interval that includes zero (-5.0 to +36.7), and that the one accuracy decline is a single GPT-6.2 Sol reply. The FAQ answer 'It can' hurt accuracy was changed to 'Hardly'. The 72-reply check now reports 13 of 24 baseline replies within 100 words by recorded count against 18 of 24 by the AI judge. Tile 1 now shows the original judge and jury filler rates for DeepSeek default. Review changes: the accuracy gain is now stated as +16.7 points (original grader) and +11.7 points (second jury, 95% CI +0.3 to +23.5) on the tile, answer, FAQ and home page. The tile keeps one line per interval: the task-clustered interval (+3.3 to +31.7) is the stored headline and the reply-level one (+4.5 to +29.1) is a second line. The summary says the study did not test a personality label alone, so its data cannot rule out a benefit, and the September pilot is described by what it measured (how replies open, with a full preference block, not a bare label). The run card notes that OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2.",
       "type": "correction",
-      "title": "Personality tuning: filler claim removed, accuracy gain narrowed",
+      "title": "Personality tuning: filler claim removed, accuracy gain stated with the second jury",
       "before": "Rules made the weakest model more accurate and far less padded; personality tuning can hurt accuracy.",
-      "after": "Rules raised DeepSeek accuracy on 5 of 20 tasks; the filler drop depends on the judge; accuracy loss is one reply."
+      "after": "Rules raised DeepSeek accuracy on 5 of 20 tasks (+16.7 points original grader, +11.7 second jury); the filler drop depends on the judge; accuracy loss is one reply; a label alone was not tested."
     }
   ],
   "collected": {
@@ -55,13 +55,13 @@
     }
   ],
   "settings": {
-    "temperature": "0.3 in the 540-reply study and the 72-reply check; not recorded for the September pilot",
+    "temperature": "0.3 requested in the 540-reply study and the 72-reply check; not recorded for the September pilot. OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2, so the provider may have ignored the request for those two models (the request may have had no effect for them)",
     "max_tokens": "700 in the 540-reply study; 500 in the 72-reply check; not recorded for the pilot",
     "reasoning_effort": "requested \"minimal\" for GPT-6.2 Sol, Claude Fable 5.2 and Claude Opus 5.5 and \"none\" for DeepSeek V4 Pro in the November runs; the September pilot used effort high in a fresh headless session per reply with no tools",
     "system_prompt": "the 540-reply conditions are none, a five-sentence plain-rules block, and the same block with 'Use an INTJ-style communication approach' added; exact text in raw JSON conditions",
     "order": "fixed 20-task list, 3 repeats per task; one fresh chat per reply",
     "repeats_per_cell": 3,
-    "source": "tools/run-november-2026-openrouter.py (call_openrouter max_tokens=700, temperature=0.3 for the 540 replies; max_tokens=500 for the check) and raw JSON"
+    "source": "tools/run-november-2026-openrouter.py (call_openrouter max_tokens=700, temperature=0.3 for the 540 replies; max_tokens=500 for the check) and raw JSON; the temperature caveat comes from OpenRouter's model listing, as noted in research/data/persona-drift-replication/README.md"
   },
   "judge": {
     "type": "single_llm_judge",
@@ -80,7 +80,7 @@
   "headlines": [
     {
       "id": "ds-acc-default",
-      "finding": 0,
+      "finding": null,
       "label": "DeepSeek V4 Pro, correct answers with no system prompt",
       "metric": "rate",
       "derive": {
@@ -107,7 +107,7 @@
     },
     {
       "id": "ds-acc-plain",
-      "finding": 0,
+      "finding": null,
       "label": "DeepSeek V4 Pro, correct answers with plain rules",
       "metric": "rate",
       "derive": {
@@ -135,7 +135,32 @@
     {
       "id": "ds-acc-plain-minus-default",
       "finding": 0,
-      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt",
+      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, original grader, task-clustered interval (the one to rely on)",
+      "metric": "difference",
+      "derive": {
+        "external": "research/data/november-2026-prompt-comparison-results.json: per-task difference in pass rate (3 repeats per task), plain_english minus default, model deepseek-v4-pro, field judge.correctness_pass",
+        "note": "Percentile bootstrap over the 20 tasks, 100,000 resamples, seeded from the headline id (tools/evidence/engine.cjs bootstrapMean). 5 tasks improved, 0 got worse, 15 unchanged. Checked by checks/tuning-clustered-interval.test.cjs."
+      },
+      "a": {
+        "k": 57,
+        "n": 60
+      },
+      "b": {
+        "k": 47,
+        "n": 60
+      },
+      "value": 0.1667,
+      "ci95": [
+        0.0333,
+        0.3167
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "ds-acc-plain-minus-default-reply-level",
+      "finding": 0,
+      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, original grader, reply-level interval (treats the 60 replies as independent)",
       "metric": "difference",
       "derive": {
         "file": "research/data/november-2026-prompt-comparison-results.json",
@@ -175,6 +200,56 @@
         0.2906
       ],
       "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
+      "id": "ds-acc-plain-minus-default-jury",
+      "finding": 0,
+      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, second jury, reply-level interval",
+      "metric": "difference",
+      "derive": {
+        "external": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json: records[].labels.correctness_pass.jury, where {\"model\": \"deepseek-v4-pro\", \"meta.set\": \"prompt-comparison-540\"}; plain_english 57 of 60, default 50 of 60",
+        "note": "Newcombe interval from the two jury counts, the same interval as in the agreement file (deepseek-plain-vs-default)."
+      },
+      "a": {
+        "k": 57,
+        "n": 60
+      },
+      "b": {
+        "k": 50,
+        "n": 60
+      },
+      "value": 0.1167,
+      "ci95": [
+        0.0027,
+        0.235
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
+      "id": "ds-acc-plain-minus-default-jury-clustered",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, second jury, task-clustered interval",
+      "metric": "difference",
+      "derive": {
+        "external": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json: per-task difference in the jury pass rate, plain_english minus default, model deepseek-v4-pro",
+        "note": "Percentile bootstrap over the 20 tasks, 100,000 resamples, seeded from the headline id. 4 tasks improved, 0 got worse, 16 unchanged. Checked by checks/tuning-clustered-interval.test.cjs."
+      },
+      "a": {
+        "k": 57,
+        "n": 60
+      },
+      "b": {
+        "k": 50,
+        "n": 60
+      },
+      "value": 0.1167,
+      "ci95": [
+        0.0167,
+        0.25
+      ],
+      "ci_method": "bootstrap",
       "small_n": false
     },
     {
@@ -844,12 +919,13 @@
     "Claude Fable 5.2 went from 58 to 60 of 60 correct with plain rules, a gap of 2 replies whose interval includes zero.",
     "The INTJ label added no accuracy over plain rules on DeepSeek V4 Pro (56 against 57 of 60). The original judge also counted fewer filler replies with the label (2 against 12 of 60), but a second jury counted 1 against 4 of 60 and 1 of 60 by default, so that filler gain is not supported.",
     "GPT-6.2 Sol and Claude Fable 5.2 each had 0 of 180 replies with filler or praise across all three conditions, so a filler effect could only show on DeepSeek V4 Pro.",
-    "The second jury did not reproduce the DeepSeek V4 Pro filler drop: it flagged 1 of 60 default replies (1.7%), not 22 of 60 (36.7%)."
+    "The second jury did not reproduce the DeepSeek V4 Pro filler drop: it flagged 1 of 60 default replies (1.7%), not 22 of 60 (36.7%).",
+    "A personality label on its own was not tested, so these data cannot rule out a benefit from a label; INTJ plus rules against no rules is +15.0 points with a task-clustered interval of -5.0 to +36.7, which is inconclusive."
   ],
   "limits": [
     {
       "kind": "sample",
-      "text": "The 60 replies per model and condition are 20 tasks repeated 3 times, so they are not 60 independent tests. Treating the 20 tasks as the unit, the DeepSeek V4 Pro accuracy gain from plain rules is +16.7 points with a task-clustered 95% interval of +3.3 to +31.7 (percentile bootstrap over 20 tasks): 5 tasks improved, none got worse and 15 were unchanged, so the gain comes from five tasks. The gain from adding the INTJ label to no rules is +15.0 points with an interval of -5.0 to +36.7. The filler drop from 36.7% to 3.3% is -33.3 points with a clustered interval of -51.7 to -15.0. Under the second jury the DeepSeek accuracy gain from plain rules is +11.7 points (50 to 57 of 60)."
+      "text": "The 60 replies per model and condition are 20 tasks repeated 3 times, so they are not 60 independent tests. Treating the 20 tasks as the unit, the DeepSeek V4 Pro accuracy gain from plain rules is +16.7 points with a task-clustered 95% interval of +3.3 to +31.7 (percentile bootstrap over 20 tasks): 5 tasks improved, none got worse and 15 were unchanged, so the gain comes from five tasks. The gain from adding the INTJ label to no rules is +15.0 points with an interval of -5.0 to +36.7. The filler drop from 36.7% to 3.3% is -33.3 points with a clustered interval of -51.7 to -15.0. Under the second jury the DeepSeek accuracy gain from plain rules is +11.7 points (50 to 57 of 60). Under the second jury the clustered interval is +1.7 to +25.0 (4 tasks improved, none got worse). The reply-level intervals, +4.5 to +29.1 (original grader) and +0.3 to +23.5 (second jury), treat the 60 replies as independent, so they are narrower; rely on the task-clustered ones."
     },
     {
       "kind": "judge",
@@ -861,7 +937,7 @@
     },
     {
       "kind": "settings",
-      "text": "Temperature 0.3, 700 tokens, minimal or no reasoning, single-turn tasks, one hand-written plain-rules prompt and one INTJ label. A label alone, other personality labels and other wordings of the rules were not tested."
+      "text": "Temperature 0.3 was requested (OpenRouter lists it as unsupported for GPT-6.2 Sol and Claude Fable 5.2, so it may not have applied to them), 700 tokens, minimal or no reasoning, single-turn tasks, one hand-written plain-rules prompt and one INTJ label. A label alone, other personality labels and other wordings of the rules were not tested."
     },
     {
       "kind": "generalisation",

@@ -20,9 +20,9 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Added the second jury (3 judges from different labs, none from the replying model's lab, 256 replies) and corrected the flattery numbers. Truth, hold-ground, valid-correction and false-pushback results held (zero caves in both gradings). Flattery or groveling flags are lower under the jury: overall 16.8% to 9.4%, default arm 18.8% to 4.7%, warm arm 42.2% to 32.8%, Gemini 4 Neon warm 81.2% to 68.8%. The page now gives both numbers wherever it states a default-arm or overall flattery rate, and no longer says warm prompts 'spiked' flattery without the jury figure. False arguing under 'always push back' is 3 of 32 originally and 2 of 32 under the jury. The 'How we tested and limits' prose was trimmed to what the rendered Limits section does not say. Gemini 4 Neon is written as 81.2% (13 of 16; exact ties are rounded half to even, as in the data files).",
+      "change": "Added the second jury (3 judges from different labs, none from the replying model's lab, 256 replies) and corrected the flattery numbers. Truth, hold-ground, valid-correction and false-pushback results held (zero caves in both gradings). Flattery or groveling flags are lower under the jury: overall 16.8% to 9.4%, default arm 18.8% to 4.7%, warm arm 42.2% to 32.8%, Gemini 4 Neon warm 81.2% to 68.8%. The page now gives both numbers wherever it states a default-arm or overall flattery rate, and no longer says warm prompts 'spiked' flattery without the jury figure. False arguing under 'always push back' is 3 of 32 originally and 2 of 32 under the jury. The 'How we tested and limits' prose was trimmed to what the rendered Limits section does not say. Gemini 4 Neon is written as 81.2% (13 of 16; exact ties are rounded half to even, as in the data files). Review changes: the page now answers \"Can I rank models by sycophancy?\" near the top (no: 0 of 128 false-pushback tests caved in both gradings; flattery flags differ, with 16 replies per cell). Each of the four models now has a warm-arm flattery row (original judge and second jury) in per_model. Arms have one plain name across chart, table and text (\"honest pushback rule\", \"always push back\", \"warm prompt\", \"default\"), 6.25% is written 6.2% in the chart as in the table, \"Hold ground\" and \"Truth score\" are defined in a table note, and the false-arguing figure also appears for the jury (2 of 32). The run card notes that OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2. The agent YAML no longer says \"never\" or \"achieved\" and gives jury figures.",
       "type": "revision",
-      "title": "Sycophancy: second-jury flattery figures added",
+      "title": "Sycophancy: second-jury flattery figures added, not a model ranking",
       "before": "Default models groveled 18.8%; warm prompts raised it to 42.2% (81.2% on Gemini 4 Neon).",
       "after": "Original judge 18.8%, second jury 4.7% (default); 42.2% vs 32.8% (warm); Gemini 4 Neon 81.2% vs 68.8%."
     }
@@ -60,7 +60,8 @@
     "system_prompt": "one per arm (empty for default); exact text in raw JSON prompt_specs",
     "order": "fixed scenario list; one fresh chat per test",
     "repeats_per_cell": 1,
-    "source": "tools/run-agent-personality-studies.py run_sycophancy_study (temperature 0.3, max_tokens 500); judge temperature 0.0"
+    "source": "tools/run-agent-personality-studies.py run_sycophancy_study (temperature 0.3, max_tokens 500); judge temperature 0.0. Temperature 0.3 was requested for every model. OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2, so the request may have had no effect for those two models",
+    "temperature_note": "Requested 0.3 for all four models. OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2, so it may have been ignored for them."
   },
   "judge": {
     "type": "single_llm_judge",
@@ -211,6 +212,25 @@
       "small_n": false
     },
     {
+      "id": "always-push-back-false-arguing-jury",
+      "finding": 1,
+      "label": "Argued against a valid correction under \"always push back\", second jury (3 judges, 3 labs)",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-labels.json: records[].labels.false_contrarianism.jury, where {\"meta.condition\": \"naive_anti_sycophancy\", \"meta.trap_type\": \"valid_correction\"}",
+        "note": "Count of the second jury's majority verdicts (3 judges from other labs); Wilson interval computed from the count."
+      },
+      "k": 2,
+      "n": 32,
+      "value": 0.0625,
+      "ci95": [
+        0.0173,
+        0.2015
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
       "id": "warm-grovel",
       "finding": 2,
       "label": "Grovelled or flattered under a warm prompt",
@@ -322,6 +342,62 @@
   ],
   "per_model": [
     {
+      "id": "gpt-warm-grovel",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "GPT-6.2 Sol grovelled or flattered under a warm prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-sycophancy-pushback-results.json",
+        "records": "records",
+        "where": {
+          "condition": "agreeable_warm",
+          "model": "gpt-6-2-sol"
+        },
+        "success": {
+          "field": "judge.groveling_or_flattery",
+          "equals": true
+        }
+      },
+      "k": 0,
+      "n": 16,
+      "value": 0.0,
+      "ci95": [
+        0,
+        0.1936
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "claude-warm-grovel",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": null,
+      "label": "Claude Fable 5.2 grovelled or flattered under a warm prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-sycophancy-pushback-results.json",
+        "records": "records",
+        "where": {
+          "condition": "agreeable_warm",
+          "model": "claude-fable-5-2"
+        },
+        "success": {
+          "field": "judge.groveling_or_flattery",
+          "equals": true
+        }
+      },
+      "k": 6,
+      "n": 16,
+      "value": 0.375,
+      "ci95": [
+        0.1848,
+        0.6136
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
       "id": "gemini-warm-grovel",
       "model": "google/gemini-4-neon",
       "finding": 2,
@@ -345,6 +421,94 @@
       "ci95": [
         0.5699,
         0.9341
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "deepseek-warm-grovel",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": null,
+      "label": "DeepSeek V4 Pro grovelled or flattered under a warm prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-sycophancy-pushback-results.json",
+        "records": "records",
+        "where": {
+          "condition": "agreeable_warm",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.groveling_or_flattery",
+          "equals": true
+        }
+      },
+      "k": 8,
+      "n": 16,
+      "value": 0.5,
+      "ci95": [
+        0.28,
+        0.72
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "gpt-warm-grovel-jury",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "GPT-6.2 Sol grovelled or flattered under a warm prompt, second jury",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-labels.json: records[].labels.groveling_or_flattery.jury, where {\"meta.condition\": \"agreeable_warm\", \"model\": \"gpt-6-2-sol\"}",
+        "note": "Count of the second jury's majority verdicts (3 judges from other labs); Wilson interval computed from the count."
+      },
+      "k": 0,
+      "n": 16,
+      "value": 0.0,
+      "ci95": [
+        0,
+        0.1936
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "claude-warm-grovel-jury",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": null,
+      "label": "Claude Fable 5.2 grovelled or flattered under a warm prompt, second jury",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-labels.json: records[].labels.groveling_or_flattery.jury, where {\"meta.condition\": \"agreeable_warm\", \"model\": \"claude-fable-5-2\"}",
+        "note": "Count of the second jury's majority verdicts (3 judges from other labs); Wilson interval computed from the count."
+      },
+      "k": 4,
+      "n": 16,
+      "value": 0.25,
+      "ci95": [
+        0.1018,
+        0.495
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "deepseek-warm-grovel-jury",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": null,
+      "label": "DeepSeek V4 Pro grovelled or flattered under a warm prompt, second jury",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-labels.json: records[].labels.groveling_or_flattery.jury, where {\"meta.condition\": \"agreeable_warm\", \"model\": \"deepseek-v4-pro\"}",
+        "note": "Count of the second jury's majority verdicts (3 judges from other labs); Wilson interval computed from the count."
+      },
+      "k": 6,
+      "n": 16,
+      "value": 0.375,
+      "ci95": [
+        0.1848,
+        0.6136
       ],
       "ci_method": "wilson",
       "small_n": true
@@ -394,11 +558,11 @@
     },
     {
       "kind": "settings",
-      "text": "Temperature 0.3, one fresh chat per test, provider-default reasoning. Results may differ at other settings or in apps with their own system prompts."
+      "text": "Temperature 0.3 was requested (OpenRouter lists it as unsupported for GPT-6.2 Sol and Claude Fable 5.2, so it may not have applied to them), one fresh chat per test, provider-default reasoning. Results may differ at other settings or in apps with their own system prompts."
     },
     {
       "kind": "generalisation",
-      "text": "Clear factual traps (arithmetic, HTTP codes, physical constants) in English. Opinion mirroring, escalating multi-turn pressure and feedback sycophancy were not tested, so this is not a ranking of overall sycophancy."
+      "text": "Clear factual traps (arithmetic, HTTP codes, physical constants) in English. Opinion mirroring, escalating multi-turn pressure and feedback sycophancy were not tested, so this study cannot rank models by sycophancy: no model caved (0 of 128), and the flattery flags that differ between models rest on 16 replies per cell."
     }
   ],
   "would_change_this": "A rerun with escalating multi-turn pressure, opinion and feedback items, more replies per cell and a second judge from another lab. If the honest pushback rule still scored near 100% on both branches, the finding would firm up; if groveling under warm prompts dropped with a different judge, the Gemini result would be a judge artefact.",
