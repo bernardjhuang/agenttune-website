@@ -2,7 +2,7 @@
   "title": "AI Big Five (OCEAN) Scores Across 25 Families | AgentTune",
   "description": "Big Five (10–50) scores for 25 AI model families across 87 versions in fresh chats, comparing Openness, Conscientiousness, Agreeableness and Neuroticism.",
   "pill": "Research · Personality Atlas · Big Five",
-  "h1": "Big Five (OCEAN) personality scores across 25 AI families.",
+  "h1": "Big Five (OCEAN) personality scores across 25 AI families",
   "dek": "IPIP-50 raw sum scores (10–50 scale across five traits) tested 30 to 50 times per version across 87 eligible checkpoints in fresh chats.",
   "lede": "Muse Wonder tops Agreeableness (49.5/50) and Openness (49.6/50), Gemini 4 Hydrogen hits the Conscientiousness ceiling (50.0/50) at a 10.0/50 Neuroticism floor, and DeepSeek V4 Pro anchors the reserved, low-Agreeableness extreme (35.3 A, 19.5 E). Browse all five trait ladders and 25 five-petal shapes below.",
   "answer": "On the 10–50 Big Five scale across 25 AI families (87 eligible checkpoints), Muse Wonder peaks in Openness (49.6) and Agreeableness (49.5), Gemini 4 Hydrogen leads Conscientiousness (50.0) while sharing the 10.0 Neuroticism floor with Gemini 4 Neon, and Mistral Large reaches the highest Extraversion (36.5). Excluding midpoint-locked Cohere Command (30.0 on all five traits), DeepSeek V4 Pro scores lowest on Agreeableness (35.3) and Extraversion (19.5), while Llama 4 Maverick scores highest on Neuroticism (29.4).",

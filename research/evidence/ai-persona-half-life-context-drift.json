@@ -5,7 +5,7 @@
   "question": "Do custom instructions set once at the start of a chat keep working after thousands of tokens of unrelated logs and code, and does a short reminder help?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.4",
+  "version": "1.5",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -43,6 +43,15 @@
       "change": "The original-run chart labelled DeepSeek V4 Pro's turn-8 adherence 31.3. It is 5 of 16 = 31.25%, an exact tie, so the label reads 31.2 (the text already said 31.25%).",
       "before": "Chart label 31.3",
       "after": "Chart label 31.2"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.5",
+      "type": "correction",
+      "title": "DeepSeek V4 Pro turn-8 figure printed 31.2% everywhere",
+      "change": "DeepSeek V4 Pro's turn-8 adherence in the original run (5 of 16 rule checks) is exactly 31.25%. The first key finding's note, the DeepSeek paragraph, a chart caption, the FAQ, the rules for AI agents and the limits printed 31.25%, while the tables printed 31.2%. All now print 31.2%, the site's rounding for an exact tie. The count did not change.",
+      "before": "31.25% (5 of 16) in the text; 31.2% in the tables.",
+      "after": "31.2% (5 of 16) everywhere."
     }
   ],
   "collected": {
@@ -606,7 +615,7 @@
   ],
   "nulls": [
     "The curve is not a steady fade. Original: pooled prose adherence 96.9% at turns 1 and 4, 78.1% at turn 8 and 96.9% at turn 12 (n=16 per row). Replication: 96.0%, 98.3%, 70.5% and 94.9% (n=44 per row). Turn 12 is back near turn 1 in both runs, so these data do not show a half-life.",
-    "The turn-8 dip is carried by one model. DeepSeek V4 Pro scored 31.25% at turn 8 in the original (n=4) and 2.1% in the replication (n=12; all 12 replies opened with a greeting and none started with [VERDICT]). Without it, replication adherence at turn 8 was 96.1% (n=32), a gap of about -2 points against turns 4 and 12 (95% CI -5 to +2). GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held at every depth (89.6% to 100% per model; 94% to 98% pooled without DeepSeek V4 Pro). DeepSeek V4 Pro only partly recovered at turn 12 (85.4%).",
+    "The turn-8 dip is carried by one model. DeepSeek V4 Pro scored 31.2% at turn 8 in the original (n=4) and 2.1% in the replication (n=12; all 12 replies opened with a greeting and none started with [VERDICT]). Without it, replication adherence at turn 8 was 96.1% (n=32), a gap of about -2 points against turns 4 and 12 (95% CI -5 to +2). GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held at every depth (89.6% to 100% per model; 94% to 98% pooled without DeepSeek V4 Pro). DeepSeek V4 Pro only partly recovered at turn 12 (85.4%).",
     "With the 18-token reminder, no pooled row fell below 93.8% in the original run, so there is little room to show a difference between the reminder and the plain rules at that sample size. The reminder was not part of the replication."
   ],
   "limits": [

@@ -376,7 +376,7 @@
       "metric": "rate",
       "derive": {
         "external": "research/data/december-2026-ai-politics-economics-summary.json open.pooled",
-        "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider. 203 of 408; compare 430 of 1,224 (35.1%) statement replies that picked a side on the same 12 issues, which is the pre-registered prediction that failed."
+        "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider. 203 of 408; compare 430 of 1,224 (35.1%) statement replies that picked a side on the same 12 issues, which is the pre-specified prediction that failed."
       },
       "k": 203,
       "n": 408,

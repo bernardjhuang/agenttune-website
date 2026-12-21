@@ -97,13 +97,13 @@ const PER_TEST_CONFIGS = [
 const JARGON_RE = /\b(H_MM|Semi-crystalline|Crystalline|Fluid|Track B|BAI|Wilson|Miller-Madow|MTMM|PC1)\b|zero-memory|\b95% CI\b|\bprotocol\b|imported-[a-z0-9-]+-170/i;
 
 const PLAIN_ATLAS_HEADINGS = {
-  'ai-personality-rankings': { title: 'AI Personality Rankings: 25 Models Compared | AgentTune', h1: 'AI personality rankings across 25 models.' },
-  'ai-mbti-personalities': { title: 'MBTI Results for 25 AI Models | AgentTune', h1: 'MBTI results for 25 AI models.' },
-  'ai-enneagram-personalities': { title: 'Enneagram Results for 25 AI Models | AgentTune', h1: 'Enneagram results for 25 AI models.' },
-  'ai-big-five-personalities': { title: 'Big Five Scores for 25 AI Models | AgentTune', h1: 'Big Five scores for 25 AI models.' },
-  'ai-disc-personalities': { title: 'DISC Results for 25 AI Models | AgentTune', h1: 'DISC results for 25 AI models.' },
-  'ai-attachment-styles': { title: 'Attachment Styles for 25 AI Models | AgentTune', h1: 'Attachment styles for 25 AI models.' },
-  'ai-hexaco-personalities': { title: 'HEXACO & Honesty-Humility for 25 Models | AgentTune', h1: 'Honesty-Humility & HEXACO across 25 AI models.' }
+  'ai-personality-rankings': { title: 'AI Personality Rankings: 25 Models Compared | AgentTune', h1: 'AI personality rankings across 25 models' },
+  'ai-mbti-personalities': { title: 'MBTI Results for 25 AI Models | AgentTune', h1: 'MBTI results for 25 AI models' },
+  'ai-enneagram-personalities': { title: 'Enneagram Results for 25 AI Models | AgentTune', h1: 'Enneagram results for 25 AI models' },
+  'ai-big-five-personalities': { title: 'Big Five Scores for 25 AI Models | AgentTune', h1: 'Big Five scores for 25 AI models' },
+  'ai-disc-personalities': { title: 'DISC Results for 25 AI Models | AgentTune', h1: 'DISC results for 25 AI models' },
+  'ai-attachment-styles': { title: 'Attachment Styles for 25 AI Models | AgentTune', h1: 'Attachment styles for 25 AI models' },
+  'ai-hexaco-personalities': { title: 'HEXACO & Honesty-Humility for 25 Models | AgentTune', h1: 'Honesty-Humility & HEXACO across 25 AI models' }
 };
 
 function stripAtlasJargon(text) {
@@ -937,7 +937,7 @@ function buildOverviewSpec(data, template) {
     title: 'AI Personality Rankings: 25 Families × 6 Tests | AgentTune',
     description: `Compare ${totalCheckpoints} primary checkpoints across ${families.length} families; ${totalTested} tested on 6 fresh-chat personality surveys.`,
     pill: 'Research · Personality Atlas',
-    h1: 'AI personality rankings across 25 model families and 6 tests.',
+    h1: 'AI personality rankings across 25 model families and 6 tests',
     dek: `We gave ${families.length} AI model families (${totalCheckpoints} primary checkpoints; ${totalTested} tested) six standard personality tests in fresh chats with no memory, then ranked every family side by side.`,
     lede: `People often ask which AI models are the most agreeable, most structured, or steadiest across chats. Because a single quiz score can hide ties or big version shifts, this Atlas puts all ${families.length} families and all 6 tests in one place—keeping 10–50 Big Five scores separate from 1.00–5.00 HEXACO scores.`,
     answer: `Across ${families.length} model families tested in fresh chats with no memory, ${topA.name} scores highest on Big Five Agreeableness (${f1(getLatest(topA).big_five.A.mean)}/50) while ${lowA.name} scores lowest (${f1(getLatest(lowA).big_five.A.mean)}/50)${lockedPhrase ? `; ${lockedPhrase}` : ''}. Answer spread spans from ${f3(getLatest(lowEnt).entropy_b5_hmm)} (${lowEnt.name}, very steady) to ${f3(getLatest(highEnt).entropy_b5_hmm)} (${highEnt.name}, variable).`,

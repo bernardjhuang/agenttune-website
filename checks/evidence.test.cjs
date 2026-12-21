@@ -136,6 +136,6 @@ test('persona drift: both runs counted, tested text pasted, no "recovered" claim
   assert.ok(spec.tryThis.prompt.includes(raw.system_compact_checklist) && spec.tryThis.prompt.includes(raw.reinforcement_footer));
   assert.match(spec.title + spec.h1, /both runs/);
   assert.doesNotMatch(spec.title + spec.h1, /twice/);
-  assert.doesNotMatch(JSON.stringify(spec), /expect mid-context drift|31\.2%|and recovered by turn 12|, then recovered|recovered on most/);
+  assert.doesNotMatch(JSON.stringify(spec), /expect mid-context drift|and recovered by turn 12|, then recovered|recovered on most/);
   assert.equal((spec.sections.map(s => s.html).join('').match(/<table>/g) || []).length, (spec.sections.map(s => s.html).join('').match(/<caption>/g) || []).length);
 });
