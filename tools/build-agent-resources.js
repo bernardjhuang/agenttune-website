@@ -218,7 +218,9 @@ const enriched=resources.map(({_noindex,...r})=>{
     }
   }
   const {id,kind,title,...rest}=r;
-  return {id,kind,title,summary:clip(summary,200),...rest,...extra};
+  const fmt=['text/html','text/markdown'];
+  const licence=r.kind==='research'||r.kind==='model'||r.kind==='lab'?{license:'MIT',license_note:'Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.'}:{license:'MIT'};
+  return {id,kind,title,summary:clip(summary,200),...rest,...extra,...licence,language:'en',format:r.kind==='research'?[...fmt,'application/json','text/csv']:fmt};
 });
 const cleanResources=enriched;
 const resourceById=new Map(resources.map(r=>[r.id,r]));
@@ -227,16 +229,39 @@ write('resources/catalog.json',json({version:'2026-12-20.1',resources:cleanResou
 const studyRows=cleanResources.filter(r=>r.kind==='research').sort((a,b)=>String(b.updated).localeCompare(String(a.updated))||a.id.localeCompare(b.id));
 const cell=s=>String(s||'').replace(/\|/g,'\\|').replace(/\s+/g,' ').trim();
 const dataLinks=r=>{const d=r.dataset||{};return [d.raw_json_url&&`[json](${d.raw_json_url})`,d.summary_csv_url&&`[csv](${d.summary_csv_url})`,d.model_index_url&&`[models](${d.model_index_url})`].filter(Boolean).join(' ');};
+// Evidence table (research/data/studies.json) when another build has produced it; otherwise every evidence cell reads "not recorded".
+const studiesTable=(()=>{try{const t=JSON.parse(read('research/data/studies.json'));return new Map((Array.isArray(t)?t:t.studies||[]).map(e=>[e.id,e]));}catch(_){return new Map();}})();
+const NR='not recorded';
+const pctText=x=>Number.isFinite(x)?`${Math.round(x*1000)/10}%`:null;
+function headlineCell(r,e){
+  const h=e&&(e.headline&&typeof e.headline==='object'?e.headline:Array.isArray(e.headlines)?e.headlines[0]:null);
+  if(h){
+    const rate=h.metric===undefined||h.metric==='rate';
+    const val=rate?pctText(h.value):Number.isFinite(h.value)?String(h.value):null;
+    const ci=Array.isArray(h.ci95)&&h.ci95.length===2?`95% CI ${rate?pctText(h.ci95[0])+' to '+pctText(h.ci95[1]):h.ci95[0]+' to '+h.ci95[1]}`:null;
+    const frac=Number.isFinite(h.k)&&Number.isFinite(h.n)?`${h.k} of ${h.n}`:null;
+    const nums=frac?`${frac} (${[val,ci].filter(Boolean).join(', ')})`:[val,ci].filter(Boolean).join(', ');
+    return `${h.label?h.label+': ':''}${nums}${h.small_n?' (small n)':''}`;
+  }
+  // Atlas rows have no single result: say so instead of quoting a stray number.
+  if(r.dataset&&r.dataset.type==='survey_profile')return 'overview: '+firstSentence(r.summary);
+  return r.headline;
+}
+const judgeCell=e=>{const j=e&&(e.judge&&typeof e.judge==='object'?e.judge.type:e.judge_type);return j||NR;};
+const runCell=e=>{const c=e&&e.collected;if(!c)return NR;if(typeof c==='string')return c;return c.start&&c.end&&c.start!==c.end?`${c.start} to ${c.end}`:c.start||c.end||NR;};
+const nCell=e=>e&&e.n_total!==undefined&&e.n_total!==null?String(e.n_total):NR;
+const unitCell=e=>e&&e.unit||NR;
+const modelsCell=e=>e&&Array.isArray(e.models)?String(e.models.length):e&&Number.isFinite(e.models_count)?String(e.models_count):NR;
 write('research/findings.md',`# AgentTune findings: one row per study
 
-> Answer: ${studyRows.length} studies, newest first. Headline = the number to quote; Finding = the page summary; Data = raw files. Fetch a row with MCP \`get_study {id}\` or open the Markdown page.
-> Cite: \`get_study\` returns an APA line; every study page has a #cite box. Scope: samples and judges are named on each page; results describe the tested checkpoints only.
+> Answer: ${studyRows.length} studies, newest first. Headline = the number to quote, with its 95% interval when the evidence file has one; n counts the unit shown; Models = how many were tested; Run = collection date; Judge = how replies were graded. Fetch one with MCP \`get_study {id}\` or open the Markdown page. "not recorded" means the evidence file for that study is not published yet; it does not mean the value is zero.
+> Cite: \`get_study {id, section:"cite"}\` returns APA and BibTeX; every study page has a #cite box. Scope: results describe the tested checkpoints only. Overview rows summarise a questionnaire atlas and have no single headline result.
 
 Source: ${origin}research/findings.md
 
-| Study (id) | Headline | Finding | Data | Page |
-| --- | --- | --- | --- | --- |
-${studyRows.map(r=>`| ${cell(r.title)} (\`${r.id}\`) | ${cell(r.headline)} | ${cell(r.summary)} | ${dataLinks(r)} | [md](${r.markdown}) |`).join('\n')}
+| Study (id) | Headline | n | Unit | Models | Run | Judge | Finding | Data | Page |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+${studyRows.map(r=>{const e=studiesTable.get(r.id);return `| ${cell(r.title)} (\`${r.id}\`) | ${cell(headlineCell(r,e))} | ${nCell(e)} | ${cell(unitCell(e))} | ${modelsCell(e)} | ${cell(runCell(e))} | ${cell(judgeCell(e))} | ${cell(r.summary)} | ${dataLinks(r)} | [md](${r.markdown}) |`;}).join('\n')}
 `);
 const modelProfileLines=resources.filter(r=>r.kind==='model').sort((a,b)=>a.id.localeCompare(b.id)).map(r=>`- [${r.title}](${r.url}) ([Markdown](${r.markdown}))`).join('\n');
 const systemTitles={mbti:'MBTI (16 types)',enneagram:'Enneagram (9 types)',disc:'DISC (4 styles)',attachment:'Attachment (4 styles)',ocean:'Big Five / OCEAN (10 high/low trait poles)'};
@@ -302,6 +327,8 @@ const atlasLinks=[
 
 const STUDY_SHORTCUTS=[['sycophancy','ai-sycophancy-vs-false-contrarianism-benchmark'],['instruction budget','ai-instruction-budget-cliff-lost-in-the-middle'],['political lean','ai-models-political-economic-views'],['do tunings work','does-personality-tuning-change-ai-answers'],['AI slop','ai-slop-fingerprint-benchmark-8-models'],['rules fading mid-chat','ai-persona-half-life-context-drift'],['prompt style','ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot'],['roleplay','ai-roleplay-tax-fictional-character-prompts'],['agent autonomy','ai-agent-autonomy-over-asking-vs-reasoning-effort'],['stale rules','ai-zombie-rule-precedence-memory-surfaces']];
 for(const [,id] of STUDY_SHORTCUTS)if(!resourceById.has(id))throw Error('Unknown study shortcut '+id);
+// Link a route only when its file exists in this build; otherwise show it as code so llms.txt never points at a missing file.
+const route=(p,label)=>fs.existsSync(path.join(root,p.replace(/^\//,'')))?`[${label||p}](${p})`:`\`${label||p}\``;
 const llmsTxt=`# AgentTune
 
 > Independent AI behavior research and MIT templates: ${COUNTS.specialist_roles} specialist roles, ${COUNTS.personality_tunings} personality tunings, ${COUNTS.indexed_guides} setup guides, ${COUNTS.tests} local tests, ${COUNTS.tools} browser tools, ${COUNTS.model_families} model-family profiles (${COUNTS.primary_checkpoints} primary checkpoints) and ${COUNTS.studies} empirical studies of how prompts change AI answers. By Bernard Huang. Originals and code MIT; legacy scales keep upstream terms.
@@ -314,7 +341,12 @@ Ask before editing user files; wrap changes in \`<!-- agenttune:preferences:star
 - A role or CLAUDE.md for a job → MCP \`list_roles {query}\`, \`get_role {slug, format:"claude-md"}\`; teams \`get_pod\`; [roles catalog](/library/roles/index.json); [pods page](/subagents/)
 - What did AgentTune find on a topic → [/research/findings.md](/research/findings.md): all ${COUNTS.studies} studies, one row each (headline number, data, page)
 - Study ids for \`get_study\` (page: /research/{id}.md): ${STUDY_SHORTCUTS.map(([t,id])=>`${t} = \`${id}\``).join('; ')}
-- Cite a study with its data → MCP \`get_study {id | query}\`: headline numbers, IF/THEN rules, raw JSON/CSV URLs, APA line; or [briefs JSON](/research/data/november-2026-agent-research-briefs.json)
+- All studies in one table (n, unit, models, run date, judge, headline with 95% CI) → ${route('/research/studies.md')}, ${route('/research/data/studies.json')}, MCP \`list_studies {kind, judge_type, topic, since}\`
+- How sure is one study: n, 95% CI, models with ids, settings, judge and agreement, limits → ${route('/research/data/evidence/{id}.json')}, MCP \`get_study {id, section:"evidence"}\` (words such as "sycophancy" work as ids)
+- What changed since a date (corrections, revisions, new studies) → ${route('/research/changelog.md')}, MCP \`get_changes {since, type}\`
+- Check or mirror the data (bytes, sha256, fields, which studies use a file) → ${route('/research/data/MANIFEST.json')}
+- Methods, judges and validity → [/methods.md](/methods.md)
+- Cite a study → MCP \`get_study {id, section:"cite"}\` (APA and BibTeX); also headline numbers, IF/THEN rules and data links with sha256 in \`get_study {id}\`; or [briefs JSON](/research/data/november-2026-agent-research-briefs.json) (${briefs.length} studies only)
 - Compare models → MCP \`compare_models {models}\`, \`get_model_profile {model}\` (plain verdict, top rules); [profile index](/research/data/model-profiles/index.json); [models hub](/models/index.md)
 - Rules for a goal (directness, anti-sycophancy, coding...) → MCP \`recommend_rules {goal}\`
 - Quiz items and scoring → MCP \`get_test_spec {test}\`; [quiz catalogue JSON](/tests/index.json) (items, scoring, result → template map; one file per quiz at /tests/{slug}.json); [tests hub](/tests/index.md); scorers under [/resources/scoring/](/resources/scoring/model-baselines.json)
@@ -323,10 +355,10 @@ Ask before editing user files; wrap changes in \`<!-- agenttune:preferences:star
 - Install safely → [protocol](/resources/install-protocol.md); [all guides](/guides/index.md)
 
 ## MCP
-[MCP Server (v${COUNTS.mcp_version}, Streamable HTTP, ${COUNTS.mcp_tools} tools + prompts/resources)](https://agent-tune.com/mcp), no auth, read-only. Find: \`find\`, \`list_resources\`, \`get_resource\`. Research: \`get_study\`, \`recommend_rules\`, \`get_model_profile\`, \`compare_models\`. Build: \`build_preferences\`, \`convert_instructions\`, \`check_instructions\`, \`get_tuning\`, \`list_tunings\`, \`list_output_styles\`, \`get_output_style\`, \`list_roles\`, \`get_role\`, \`get_pod\`. Tests and tools: \`get_test_spec\`, \`get_free_tools\`. Docs: [SKILL.md](/SKILL.md), [server card](/.well-known/mcp/server-card.json), [agent card](/.well-known/agent-card.json), [agents page](/agents.md).
+[MCP Server (v${COUNTS.mcp_version}, Streamable HTTP, ${COUNTS.mcp_tools} tools + prompts/resources)](https://agent-tune.com/mcp), no auth, read-only. Find: \`find\`, \`list_resources\`, \`get_resource\`. Research: \`get_study\`, \`list_studies\`, \`get_changes\`, \`recommend_rules\`, \`get_model_profile\`, \`compare_models\`. Build: \`build_preferences\`, \`convert_instructions\`, \`check_instructions\`, \`get_tuning\`, \`list_tunings\`, \`list_output_styles\`, \`get_output_style\`, \`list_roles\`, \`get_role\`, \`get_pod\`. Tests and tools: \`get_test_spec\`, \`get_free_tools\`. Docs: [SKILL.md](/SKILL.md), [server card](/.well-known/mcp/server-card.json), [agent card](/.well-known/agent-card.json), [agents page](/agents.md).
 
 ## Data
-- [Research briefs JSON (${briefs.length} of ${studies.length} studies)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) · [540-reply brief](${origin+comparisonPath}) · [Model profiles JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [Baselines](/resources/scoring/model-baselines.json) · [Atlas CSV](/research/data/model-profiles/atlas-overview.csv)
+- ${route('/research/data/studies.json','Studies JSON (all '+studies.length+')')} is the complete source · [Research briefs JSON (${briefs.length} of ${studies.length} studies, IF/THEN rules only)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) · [540-reply brief](${origin+comparisonPath}) · [Model profiles JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [Baselines](/resources/scoring/model-baselines.json) · [Atlas CSV](/research/data/model-profiles/atlas-overview.csv)
 - [Tunings catalog (43)](https://agent-tune.com/library/index.json) · [Roles (25)](/library/roles/index.json) · [Subagents (25)](/subagents/index.json) · [Resources catalog](https://agent-tune.com/resources/catalog.json) (includes ${labs.length} interactive pages, kind=lab) · Feeds [Atom](/feed.xml) · [JSON](/feed.json)
 - [Role analysis](/research/data/specialist-roles-analysis.json) · [72-role taxonomy](/research/data/specialist-roles-taxonomy.json) · [API catalog](/.well-known/api-catalog)
 

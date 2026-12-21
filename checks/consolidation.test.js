@@ -280,7 +280,7 @@ test('feeds, well-known discovery, subagents pack, self-hosted fonts, clean Mark
   const apiCat = JSON.parse(read(path.join(DIST, '.well-known/api-catalog')));
   assert.ok(Array.isArray(apiCat.linkset) && apiCat.linkset.length >= 2);
   const agentCard = JSON.parse(read(path.join(DIST, '.well-known/agent-card.json')));
-  assert.equal(agentCard.version, '1.8.0');
+  assert.equal(agentCard.version, require('../tools/site-facts.json').counts.mcp_version);
   const subagents = JSON.parse(read(path.join(DIST, 'subagents/index.json')));
   assert.equal(subagents.count, 25);
   for (const s of subagents.subagents) {
