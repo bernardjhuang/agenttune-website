@@ -79,7 +79,7 @@
       "type": "site",
       "studies": [],
       "title": "Agent files point to the evidence",
-      "detail": "llms.txt routes questions to the studies table, per-study evidence, the changelog, the data manifest, the methods page and citations, marks files over 500 KB with their size and lists common questions no study answers. research/findings.md shows each study's primary headline with its 95% interval, n, unit, models, run date and judge tier. A missing .md or .json address at the site root returns a short plain 404 instead of the HTML error page, and /models.md redirects to the models index."
+      "detail": "llms.txt routes questions to the studies table, per-study evidence, the changelog, the data manifest, the methods page and citations, marks files over 500 KB with their size and lists common questions no study answers. research/findings.md shows each study's primary headline with its 95% interval, n, unit, models, run date and judge tier. A missing .md or .json address at the site root returns a short plain 404 instead of the HTML error page (a missing file under /research/, /models/, /library/ or /guides/ still gets the HTML not-found page, with status 404), and /models.md redirects to the models index."
     },
     {
       "date": "2026-12-21",
@@ -234,7 +234,7 @@
         "does-personality-tuning-change-ai-answers"
       ],
       "title": "Personality tuning: the gain shown with the second jury, and what was not tested",
-      "detail": "The DeepSeek V4 Pro accuracy gain from plain rules is stated as +16.7 points by the original grader and +11.7 points by a second jury (95% CI +0.3 to +23.5), on the page and the home page. The interval that treats each task as one unit (+3.3 to +31.7) is the one to rely on, and the page says why it is wider than the reply-level one. The page now says the study did not test a personality label on its own, so it cannot rule out a benefit, and describes the September pilot by what it measured.",
+      "detail": "The DeepSeek V4 Pro accuracy gain from plain rules is stated as +16.7 points by the original grader and +11.7 points by a second jury (95% CI +0.3 to +23.5), on the page and the home page. The interval that treats each task as one unit (+3.3 to +31.7) is the one to rely on, and the page says why it is wider than the reply-level one. The page now says the study did not test a personality label on its own, so it cannot rule out a benefit, and describes the September pilot by what it measured. Later the same day the jury figure was replaced by its task-clustered interval (+1.7 to +25.0): see 'Personality tuning: both graders shown with task-clustered intervals'.",
       "before": "The accuracy gain was given by one grader only, with no note that a label alone was untested.",
       "after": "+16.7 points by the original grader, +11.7 points by a second jury (95% CI +0.3 to +23.5); a label alone was not tested.",
       "date": "2026-12-21"
@@ -341,9 +341,9 @@
         "ai-persona-half-life-context-drift"
       ],
       "title": "One rounding rule on every page: an exact tie goes to the even digit",
-      "detail": "An exact tie in the last digit shown now rounds to the even digit everywhere (study pages, the studies table, findings.md and the MCP server), decided on the exact value from the counts or the raw data. Before, some places rounded such values up, others down, and some rounded a value already cut to four decimals. Numbers that changed: GPT-6.2 Sol's wit gain in the autonomy study (exactly +1.125) is +1.12, and the original judge's difference in reckless replies in its second-jury table (1 of 23 minus 12 of 24 = -45.65 points) is -45.7; the prompt-syntax jury mean 2.275 is 2.28, its checklist gain of +6.25 points is +6.2, and Claude Fable 5.2's checklist mean of 35.85 words is 35.8 (also in the 'Make Claude more direct' guide); the slop study's hybrid clarity 4.975 is 4.98, rhythm 4.525 is 4.52 and their difference +0.225 is +0.22; the multi-agent mean of 330.625 tokens is 330.62; 3 of 48 (6.25%) is 6.2%; 13 of 16 and 39 of 48 (81.25%) are 81.2%; 5 of 16 (31.25%) is 31.2%. The persona-drift replication's turn-8 adherence (exactly 70.45%) now reads 70.5% in the table, as in the text.",
-      "before": "+1.13; -45.6; 2.27; +6.3; 35.9 words; 4.97; 4.53; +0.23; 330.63; 6.3%; 81.3; 31.3; 70.4%",
-      "after": "+1.12; -45.7; 2.28; +6.2; 35.8 words; 4.98; 4.52; +0.22; 330.62; 6.2%; 81.2; 31.2; 70.5%"
+      "detail": "An exact tie in the last digit shown now rounds to the even digit everywhere (study pages, the studies table, findings.md and the MCP server), decided on the exact value from the counts or the raw data. Before, some places rounded such values up, others down, and some rounded a value already cut to four decimals. Numbers that changed: GPT-6.2 Sol's wit gain in the autonomy study (exactly +1.125) is +1.12, and the original judge's difference in reckless replies in its second-jury table (1 of 23 minus 12 of 24 = -45.65 points) is -45.7; the prompt-syntax jury mean 2.275 is 2.28, its checklist gain of +6.25 points is +6.2, and Claude Fable 5.2's checklist mean of 35.85 words is 35.8 (also in the 'Make Claude more direct' guide); the slop study's hybrid clarity 4.975 is 4.98, rhythm 4.525 is 4.52 and their difference +0.225 is +0.22; the multi-agent mean of 330.625 tokens is 330.62; 3 of 48 (6.25%) is 6.2%; 13 of 16 and 39 of 48 (81.25%) are 81.2%; 5 of 16 (31.25%) is 31.2%, in the chart label and the text.",
+      "before": "+1.13; -45.6; 2.27; +6.3; 35.9 words; 4.97; 4.53; +0.23; 330.63; 6.3%; 81.3; 31.3",
+      "after": "+1.12; -45.7; 2.28; +6.2; 35.8 words; 4.98; 4.52; +0.22; 330.62; 6.2%; 81.2; 31.2"
     },
     {
       "date": "2026-12-21",
@@ -351,13 +351,14 @@
       "studies": [
         "ai-big-five-personalities",
         "ai-instruction-budget-cliff-lost-in-the-middle",
-        "ai-trauma-detox-coaching-cures",
-        "ai-system-vs-user-persona-precedence"
+        "ai-persona-half-life-context-drift",
+        "ai-system-vs-user-persona-precedence",
+        "ai-trauma-detox-coaching-cures"
       ],
-      "title": "Interval bounds are no longer rounded twice",
-      "detail": "A few 95% interval bounds were rounded from a value already cut to four decimals, which put them on a false tie. They are now worked out from the counts. Big Five: 19 of 25 reaches 88.50%, shown as 89%. Instruction budget: 14 of 16 reaches 96.50%, shown as 97%, and the upper end of the pooled drop's interval (38 of 48 against 44 of 48) is +1.95 points before rounding, so +1.9, not +2.0, on the study page, summary, FAQ, agent rules, hub card, role guides and quizzes. Detox: 2 of 40 reaches 16.50% (17%) and 19 of 40 reaches 62.50% (63%). System prompt vs user: the intervals for 45 and 46 of 49 span about 81% to 98%, not 82% to 98%. Every interval still says what it said before about zero.",
-      "before": "88%; 96%; -26.8 to +2.0 points; 16% and 62%; 82% to 98%",
-      "after": "89%; 97%; -26.8 to +1.9 points; 17% and 63%; 81% to 98%"
+      "title": "Interval bounds and one mean are no longer rounded twice",
+      "detail": "A few 95% interval bounds, and one mean, were rounded from a value already cut to four decimals, which put them on a false tie. They are now worked out from the counts or the raw data. Big Five: 19 of 25 reaches 88.50%, shown as 89%. Instruction budget: 14 of 16 reaches 96.50%, shown as 97%, and the exact upper end of the pooled drop's interval (38 of 48 against 44 of 48) is +1.948 points, which rounds to +1.9, not +2.0: on the study page, summary, FAQ, agent rules, hub card, role guides, quizzes and the agent research briefs data file. Detox: 2 of 40 reaches 16.50% (17%) and 19 of 40 reaches 62.50% (63%). System prompt vs user: the intervals for 45 and 46 of 49 span about 81% to 98%, not 82% to 98%. Every interval still says what it said before about zero. Persona drift: the replication's turn-8 adherence is 31 of 44 = 70.45...%, which the table showed as 70.4% from a stored 0.7045; it now reads 70.5%, as in the text.",
+      "before": "88%; 96%; -26.8 to +2.0 points; 16% and 62%; 82% to 98%; 70.4%",
+      "after": "89%; 97%; -26.8 to +1.9 points; 17% and 63%; 81% to 98%; 70.5%"
     },
     {
       "date": "2026-12-21",
