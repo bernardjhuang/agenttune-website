@@ -193,7 +193,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | --- | --- | --- |
 | [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `a841baedd95f` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `1c892b9af32e` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `5b4faea97a92` |
 | [gemini-pro.json](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) | Raw | `d21f4ac02812` |
 | [gemma.json](https://agent-tune.com/research/data/model-profiles/gemma.json) | Raw | `f50ad7529dfc` |
 | [gemini-flash.json](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) | Raw | `abb50133ee48` |

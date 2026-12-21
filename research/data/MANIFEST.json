@@ -3508,8 +3508,8 @@
     },
     {
       "path": "research/data/rejudge/README.md",
-      "bytes": 17719,
-      "sha256": "6a2e661419370c8655a46dba4dab2e5d56c5d1d79a5e431aa7851cb928da758d",
+      "bytes": 17721,
+      "sha256": "3c8f18c45f4373a1b7bda9a67420f815b71f4ae0aea6298c4c2ef8f056f1aa61",
       "format": "md",
       "role": "rejudge",
       "studies": [

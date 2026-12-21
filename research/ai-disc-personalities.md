@@ -399,7 +399,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-disc.csv](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv) | Summary | `9076e8365f42` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `1c892b9af32e` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `5b4faea97a92` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |

@@ -181,7 +181,7 @@
         "does-personality-tuning-change-ai-answers"
       ],
       "title": "Second jury shown on study pages and methods",
-      "detail": "The run card of each of the 8 single-judge studies now shows the second-jury re-grade: who graded, label agreement tables and headline checks (54 of 61 keep the same conclusion). The methods page reports the result and the persona-drift replication, and the MCP get_study tool returns the same data with a one-line summary. No study number changed in this edit."
+      "detail": "The run card of each of the 8 single-judge studies now shows the second-jury re-grade: who graded, label agreement tables and headline checks (56 of 61 keep the same conclusion). The methods page reports the result and the persona-drift replication, and the MCP get_study tool returns the same data with a one-line summary. No study number changed in this edit."
     },
     {
       "type": "correction",

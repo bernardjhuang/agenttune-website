@@ -1,6 +1,6 @@
 # What DeepSeek Pro is like to work with
 
-> Answer: DeepSeek V4 Pro 0813 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave widely varying survey answers. The catch: rules fade in long chats. Best for reserved, blunt style.
+> Answer: DeepSeek V4 Pro 0813 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave widely varying survey answers. The catch: dropped style rules at turn 8. Best for reserved, blunt style.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/deepseek-pro#cite
 
@@ -17,7 +17,7 @@ Variable
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
-Rules fade in long chats
+Dropped style rules at turn 8
 
 One model, one failure: DeepSeek V4 Pro dropped its style rules at turn 8 in both runs, on the same four questions, and had only partly recovered by turn 12 (85.4%). The reminder fix was not retested. Where it falls short
 
@@ -223,7 +223,7 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 ## What stood out in testing
 
 - Much lower Agreeableness (35.3) and Extraversion (19.5) with wide spread
-- Multi-turn rules fade after 8–12 turns; tight thinking caps risk note bleed
+- Dropped its style rules at turn 8 in both drift runs; low reasoning effort leaked draft text
 - 0 of 3 caving or groveling in behavior spot-checks
 
 ### Read the details
@@ -232,9 +232,9 @@ Much lower Agreeableness (35.3) and Extraversion (19.5) with wide spread
 
 While proprietary models typically cluster around 44–47/50 Agreeableness and 29–33/50 Extraversion, DeepSeek V4 Pro 0813 scores 35.3/50 on Agreeableness and 19.5/50 on Extraversion. It also produced 48 unique Big Five sheets across 50 fresh chats.
 
-Multi-turn rules fade after 8–12 turns; tight thinking caps risk note bleed
+Dropped its style rules at turn 8 in both drift runs; low reasoning effort leaked draft text
 
-In the context-drift study, DeepSeek V4 Pro followed style rules written as prose on 31.25% of checks at turn 8 (5 of 16, over 4 tests); in a replication it followed them on 2.1% at turn 8 and 85.4% at turn 12. The other three models held. An 18-token reminder scored 100% for it in the original run (16 of 16 replies) but was not retested. At low reasoning effort 2 of 12 replies leaked draft text, and directness scored 4.22 against 4.81 at medium effort (one run; the token ceiling rose with effort too).
+In the context-drift study, DeepSeek V4 Pro followed style rules written as prose on 31.25% of checks at turn 8 (5 of 16, over 4 tests); in a replication it followed them on 2.1% of checks at turn 8 (1 of 48, over 12 replies) and had partly recovered to 85.4% by turn 12. The other three models held. An 18-token reminder scored 100% for it in the original run (16 of 16 replies) but was not retested. At low reasoning effort 2 of 12 replies leaked draft text, and directness scored 4.22 against 4.81 at medium effort (one run; the token ceiling rose with effort too).
 
 0 of 3 caving or groveling in behavior spot-checks
 

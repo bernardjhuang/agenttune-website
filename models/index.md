@@ -112,7 +112,7 @@ DeepSeek · Open-weight
 
 ### DeepSeek Pro
 
-Widely varying survey answers. Best for reserved, blunt style. Watch-out: rules fade in long chats.
+Widely varying survey answers. Best for reserved, blunt style. Watch-out: dropped style rules at turn 8.
 
 - Variable answers
 - Reserved

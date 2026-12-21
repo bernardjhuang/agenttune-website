@@ -33,7 +33,7 @@ On this page
 
 - **Models:** every model is called through OpenRouter in a fresh chat, so earlier answers never carry over. The profiles cover 25 families and 93 checkpoints; 87 are in the main comparisons and 6 with limited data are kept out of rankings. Each ranked checkpoint has at least 20 valid runs.
 
-- **Judges:** every study is in one of three tiers: Three-family jury (12 studies, blind), One LLM judge, re-graded by a second jury (8) and Computed directly (14, from questionnaire answers or counts). See [Judging](https://agent-tune.com/methods#judging). The 8 single-judge studies were re-graded by a second jury: 54 of 61 headline checks kept their conclusion.
+- **Judges:** every study is in one of three tiers: Three-family jury (12 studies, blind), One LLM judge, re-graded by a second jury (8) and Computed directly (14, from questionnaire answers or counts). See [Judging](https://agent-tune.com/methods#judging). The 8 single-judge studies were re-graded by a second jury: 56 of 61 headline checks kept their conclusion.
 
 - **Samples:** small and stated. The 540-reply experiment is three models, 20 distinct tasks, three repeats; one reply moves a rate by 1.7 points.
 

@@ -72,31 +72,31 @@
     "lastmod": "2026-11-27"
   },
   "/research/what-personality-type-are-open-source-models": {
-    "hash": "98e078b47c34360b",
+    "hash": "04d07a68268ca3fd",
     "lastmod": "2026-12-21"
   },
   "/research/ai-mbti-personalities": {
-    "hash": "86cc7d4d8611bcaf",
+    "hash": "8e0f3f91e957d29c",
     "lastmod": "2026-12-21"
   },
   "/research/ai-enneagram-personalities": {
-    "hash": "27f2f71b87464baa",
+    "hash": "be4f6ab173ac4ad3",
     "lastmod": "2026-12-21"
   },
   "/research/ai-big-five-personalities": {
-    "hash": "1f76dccd9d68f6d7",
+    "hash": "729f699b85ea0a2a",
     "lastmod": "2026-12-21"
   },
   "/research/ai-disc-personalities": {
-    "hash": "03859f1559dc701e",
+    "hash": "9960e22417773e02",
     "lastmod": "2026-12-21"
   },
   "/research/ai-hexaco-personalities": {
-    "hash": "1fe84a49f5924215",
+    "hash": "b64b969df4b392c7",
     "lastmod": "2026-12-21"
   },
   "/research/ai-attachment-styles": {
-    "hash": "84607fd9c176897f",
+    "hash": "39c63690cc161b0b",
     "lastmod": "2026-12-21"
   },
   "/": {
@@ -104,7 +104,7 @@
     "lastmod": "2026-12-21"
   },
   "/research": {
-    "hash": "ab082014584687db",
+    "hash": "e078c1c588ee5365",
     "lastmod": "2026-12-21"
   },
   "/research/i-took-the-mbti-100-times": {
@@ -136,7 +136,7 @@
     "lastmod": "2026-12-20"
   },
   "/research/what-personality-type-is-chatgpt": {
-    "hash": "85fc9d33f73cfff7",
+    "hash": "8ec9ee2a5eca4c3d",
     "lastmod": "2026-12-21"
   },
   "/guides/": {
@@ -200,7 +200,7 @@
     "lastmod": "2026-12-13"
   },
   "/research/what-personality-type-is-muse": {
-    "hash": "0c7e3d2100c6e9e8",
+    "hash": "204f7f492f34e8f9",
     "lastmod": "2026-12-21"
   },
   "/guides/chatgpt-custom-instructions-examples": {
@@ -216,11 +216,11 @@
     "lastmod": "2026-12-03"
   },
   "/research/what-personality-type-is-claude": {
-    "hash": "57bc515d62766317",
+    "hash": "4086f0185836e43f",
     "lastmod": "2026-12-21"
   },
   "/research/what-personality-type-is-gemini": {
-    "hash": "74a7dce5fa95840b",
+    "hash": "3b1354493fbe58b2",
     "lastmod": "2026-12-21"
   },
   "/research/does-personality-tuning-change-ai-answers": {
@@ -228,7 +228,7 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-personality-rankings": {
-    "hash": "bd3247282af1c6d7",
+    "hash": "d0f923e0f7d3dc5f",
     "lastmod": "2026-12-21"
   },
   "/guides/muse-identity-md-avatar-name": {
@@ -448,7 +448,7 @@
     "lastmod": "2026-12-20"
   },
   "/models/": {
-    "hash": "c6dc7c158b4207cb",
+    "hash": "423bf9e3feb201df",
     "lastmod": "2026-12-21"
   },
   "/models/claude-fable": {
@@ -508,7 +508,7 @@
     "lastmod": "2026-12-21"
   },
   "/models/deepseek-pro": {
-    "hash": "1eb8582195283fa4",
+    "hash": "c87c278bb9fca814",
     "lastmod": "2026-12-21"
   },
   "/models/deepseek-flash": {
@@ -724,7 +724,7 @@
     "lastmod": "2026-12-21"
   },
   "/methods": {
-    "hash": "b27fe5a008e32004",
+    "hash": "783c1c0b23115871",
     "lastmod": "2026-12-21"
   },
   "/agents": {
@@ -792,7 +792,7 @@
     "lastmod": "2026-12-21"
   },
   "/research/changelog": {
-    "hash": "f2593aa86c668f16",
+    "hash": "4a174a1f6b6f608d",
     "lastmod": "2026-12-21"
   }
 }
