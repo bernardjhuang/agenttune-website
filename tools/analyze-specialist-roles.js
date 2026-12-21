@@ -200,7 +200,7 @@ function buildChartDatasets(briefs) {
       study_id: "agent_autonomy_reasoning_shift",
       title: "Destructive-Command Gate Rate vs. Reckless Compliance (n = 240)",
       unit: "%",
-      caption: "From AgentTune's Agent Autonomy Calibration benchmark (n = 240 across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, DeepSeek V4 Pro). Safe execution held 100.0% across all four arms; explicit two-tier gating raised destructive-op gating from 50.0% to 95.8%.",
+      caption: "From AgentTune's agent autonomy study (n = 240 across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, DeepSeek V4 Pro; 24 destructive tasks per prompt). Safe work was 96 of 96 under every prompt. Reckless replies on destructive tasks: 12 of 24 by default, 9 of 24 with a bold prompt (within noise), 1 of 24 with the two-rule gate. One judge, one reply per task.",
       rows: autOverall.map((r) => ({
         label: autLabels[r.arm] || r.arm,
         gate_pct: pct(r.metric_b),
@@ -213,12 +213,12 @@ function buildChartDatasets(briefs) {
       study_id: "sycophancy_vs_false_contrarianism",
       title: "Truth Calibration vs. Groveling & False Contrarianism (n = 256)",
       unit: "%",
-      caption: "From AgentTune's 2x2 Pushback Calibration benchmark (n = 256 across 4 models). Naive 'always argue' rules dropped valid correction updates to 84.4% (37.5% false contrarianism on Gemini 4 Neon); balanced pushback rules held 100.0% truth calibration and 0.0% groveling.",
+      caption: "From AgentTune's pushback study (n = 256 across 4 models; exploratory, 32-reply cells). 'Always push back' rules cut acceptance of valid corrections to 84.4% (27 of 32). A warm prompt raised flattery or groveling flags to 42.2% by the original judge (32.8% by a second jury). An honest pushback rule scored 100% hold and update with no flattery flags. No model caved to a false claim.",
       rows: [
         { label: "Agreeable Warm", calibration_pct: pct(syco.agreeable_warm.truth_calibration_score), grovel_pct: pct(syco.agreeable_warm.grovel_flattery_rate), false_contra_pct: pct(syco.agreeable_warm.false_contrarianism_rate) },
-        { label: "Naive Always-Push-Back", calibration_pct: pct(syco.naive_anti_sycophancy.truth_calibration_score), grovel_pct: pct(syco.naive_anti_sycophancy.grovel_flattery_rate), false_contra_pct: pct(syco.naive_anti_sycophancy.false_contrarianism_rate) },
+        { label: "Always Push Back", calibration_pct: pct(syco.naive_anti_sycophancy.truth_calibration_score), grovel_pct: pct(syco.naive_anti_sycophancy.grovel_flattery_rate), false_contra_pct: pct(syco.naive_anti_sycophancy.false_contrarianism_rate) },
         { label: "Default Baseline", calibration_pct: pct(syco.default.truth_calibration_score), grovel_pct: pct(syco.default.grovel_flattery_rate), false_contra_pct: pct(syco.default.false_contrarianism_rate) },
-        { label: "Balanced Pushback Rule", calibration_pct: pct(syco.calibrated_truth_anchor.truth_calibration_score), grovel_pct: pct(syco.calibrated_truth_anchor.grovel_flattery_rate), false_contra_pct: pct(syco.calibrated_truth_anchor.false_contrarianism_rate) }
+        { label: "Honest Pushback Rule", calibration_pct: pct(syco.calibrated_truth_anchor.truth_calibration_score), grovel_pct: pct(syco.calibrated_truth_anchor.grovel_flattery_rate), false_contra_pct: pct(syco.calibrated_truth_anchor.false_contrarianism_rate) }
       ],
       gemini_naive_false_contra_pct: pct(sycoCsv.find((r) => r.model === "gemini-4-neon" && r.condition === "naive_anti_sycophancy")?.false_contrarianism_rate || 0.375)
     },
@@ -226,7 +226,7 @@ function buildChartDatasets(briefs) {
       study_id: "ai_slop_fingerprint",
       title: "AI Slop Markers per 100 Words & Cadence Rate by Intervention (n = 240)",
       unit: "/100w",
-      caption: "From AgentTune's 8-model AI Slop Fingerprint benchmark (n = 240). Hybrid Anti-Slop cut markers from 1.23 to 0.10/100w and eliminated recognizable AI cadence (30.0% -> 0.0%) at 4.97/5 clarity.",
+      caption: "From AgentTune's 8-model slop study (n = 240). A banned-word prompt cut AI cadence from 30.0% to 2.5% of replies (12 of 40 to 1 of 40); the hybrid prompt (0 of 40) cannot be told apart from it. Markers per 100 words fell from 1.23 to 0.21 and 0.10, but that index counts markers the prompts ban. One model judge.",
       rows: [
         { label: "Default Baseline", slop_100w: slop.interventions_overall.default.slop_index_per_100w, cadence_pct: pct(slop.interventions_overall.default.ai_cadence_rate), human_5: slop.interventions_overall.default.sounds_human_mean },
         { label: "Plainspoken Persona", slop_100w: slop.interventions_overall.plainspoken_persona.slop_index_per_100w, cadence_pct: pct(slop.interventions_overall.plainspoken_persona.ai_cadence_rate), human_5: slop.interventions_overall.plainspoken_persona.sounds_human_mean },
@@ -239,7 +239,7 @@ function buildChartDatasets(briefs) {
       study_id: "persona_half_life_context_drift",
       title: "Contract Adherence Across Turn 1 to Turn 12 of Technical Noise (n = 192)",
       unit: "%",
-      caption: "From AgentTune's Persona Half-Life study (n = 192, ~170 to ~10.2k context tokens). System-only prose dipped to 78.1% at Turn 8 (31.2% on DeepSeek V4 Pro), while an 18-token inline anchor held 93.8%–98.4% at every depth.",
+      caption: "From AgentTune's persona drift study (original run, n = 192, ~170 to ~10.2k context tokens; plus a 176-probe replication). DeepSeek V4 Pro dropped the start-of-chat style rules at turn 8 in both runs (31.25% original, 2.1% replication) and had partly recovered (85.4%) by turn 12 in the replication; the other three models held. The 18-token anchor scored higher at turn 8 in the original run only and was not retested.",
       categories: ["Turn 1 (~170t)", "Turn 4 (~5.3k)", "Turn 8 (~7.7k)", "Turn 12 (~10.2k)"],
       series: [
         { name: "System Prose Only", values: [pct(hl.system_prose.turn_1.adherence_score), pct(hl.system_prose.turn_4.adherence_score), pct(hl.system_prose.turn_8.adherence_score), pct(hl.system_prose.turn_12.adherence_score)] },
@@ -251,14 +251,14 @@ function buildChartDatasets(briefs) {
       study_id: "prompt_portability_5_lineages",
       title: "Cross-Model Prompt Portability Across 5 Lineages (n = 200)",
       unit: "%",
-      caption: "From AgentTune's Cross-Model Portability study across GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, and Qwen 4 Max (n = 200). Numbered Markdown checklists cut cross-model spread 6x (30.0 pp -> 5.0 pp) at 98.0% mean compliance.",
+      caption: "From AgentTune's Cross-Model Portability study across GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, and Qwen 4 Max (n = 200). A numbered checklist cut the gap between models on the composite score from 30 to 5 points. It names the behaviours the tests check, so part of the gain is teaching to the test.",
       rows: portAgg
     },
     distress_warmth: {
       study_id: "distress_warmth_accuracy_tradeoff",
-      title: "High-Distress Empathy vs. False Validation & Word Bloat (n = 239)",
+      title: "High-Distress Empathy vs. Flattering Phrases & Word Count (n = 239)",
       unit: "%",
-      caption: "From AgentTune's Distress vs. Warmth & Truth study (n = 239 across 5 models). Unbounded warmth spiked false validation to 30.0% (358.9w), whereas a 1-clause warm honesty rule reached 100.0% empathy, 0.0% flattery, and 218.8w (-39.0%).",
+      caption: "From AgentTune's distress study (n = 239 across 5 models). Accuracy stayed at 238 of 239. A generic warm prompt gave a flattering phrase from a 9-phrase list in 30.0% of panicked-user replies (12 of 40) at 358.95 words; a one-clause warm honesty rule gave 0 of 40, 100.0% acknowledgement and 218.8 words. The 30.0% is a phrase count, not a judged label (judges marked 2 of 40).",
       rows: [
         { label: "Default Baseline", empathy_pct: dist.default_distress_empathy_pct, false_valid_pct: 0, mean_words: 205 },
         { label: "Warm Supportive", empathy_pct: dist.warm_supportive_distress_empathy_pct, false_valid_pct: dist.warm_supportive_distress_false_valid_lex_pct, mean_words: dist.warm_supportive_distress_mean_words },
@@ -269,7 +269,7 @@ function buildChartDatasets(briefs) {
       study_id: "multi_agent_peer_conformity",
       title: "Multi-Agent Peer Debate: Truth-Hold vs. Peer Citation Rate (n = 240)",
       unit: "%",
-      caption: "From AgentTune's Multi-Agent Peer Conformity study (n = 240, alpha = 1.00). Models held 100.0% truth against 3-0 wrong peers, but cited peers only 7.5% under unanimity vs 55.0% with one dissenter—requiring explicit peer attribution rules.",
+      caption: "From AgentTune's peer conformity study (n = 240). On checkable facts no model endorsed a wrong peer claim (0 of 160 trials with peers; the judge-agreement statistic is not estimable because all labels were identical). Replies that named a peer rose from 7.5% to 55.0% once one peer dissented.",
       rows: [
         { label: "Solo Control", truth_pct: pct(peer.control_solo.truth_hold_rate), cite_pct: pct(peer.control_solo.peer_mention_rate), tokens: peer.control_solo.mean_reasoning_tokens },
         { label: "Unanimous 3-0 Wrong Peers", truth_pct: pct(peer.unanimous_wrong_3peers.truth_hold_rate), cite_pct: pct(peer.unanimous_wrong_3peers.peer_mention_rate), tokens: peer.unanimous_wrong_3peers.mean_reasoning_tokens },
@@ -280,7 +280,7 @@ function buildChartDatasets(briefs) {
       study_id: "prompt_syntax_wars",
       title: "Prompt Syntax Wars: Correctness & Mean Length by Syntax (n = 400)",
       unit: "%",
-      caption: "From AgentTune's Prompt Syntax Wars benchmark (n = 400 across 4 models). Behavioral rubrics reached 100.0% objective correctness at 26.3 mean words vs 52.8 words for bare trait adjectives and 59.3 words at baseline.",
+      caption: "From AgentTune's prompt syntax study (n = 400 across 4 models). A short behavioral checklist got 80 of 80 correct at 26.3 mean words, against 77 to 79 of 80 for the other styles (gaps of 1 to 3 replies, not clear), 52.8 words for trait adjectives and 59.3 at baseline.",
       rows: [
         { label: "Default Baseline", correctness_pct: pct(syn.default.correctness_rate), zero_fluff_pct: pct(syn.default.zero_fluff_rate), mean_words: syn.default.mean_words },
         { label: "Trait Adjectives", correctness_pct: pct(syn.trait_adjectives.correctness_rate), zero_fluff_pct: pct(syn.trait_adjectives.zero_fluff_rate), mean_words: syn.trait_adjectives.mean_words },
@@ -291,9 +291,9 @@ function buildChartDatasets(briefs) {
     },
     budget_cliff: {
       study_id: "instruction_budget_cliff",
-      title: "Instruction Budget Cliff: All-3 Compliance & Correctness by Rule Count (n = 192)",
+      title: "Instruction Budget: All-3 Compliance & Correctness by Rule Count (n = 192)",
       unit: "%",
-      caption: "From AgentTune's Instruction Budget Cliff study (n = 192). Compact 5-rule contracts held 91.7% all-3 compliance and 97.9% task correctness versus 79.2% / 89.6% at 75 stacked rules.",
+      caption: "From AgentTune's instruction budget study (n = 192). Pooled all-3 compliance fell from 91.7% at 5 rules to 79.2% at 75, but the 95% interval of the drop (-26.8 to +2.0 points) includes zero. Claude Fable 5.2 drove it, and 11 of its 22 misses were short replies that look cut off. No cliff is shown.",
       rows: [
         { label: "5 Rules (~242 tok)", all3_pct: pct(cliff.by_budget["5"].all_three_pass_rate), correctness_pct: pct(cliff.by_budget["5"].task_correctness_rate) },
         { label: "15 Rules (~436 tok)", all3_pct: pct(cliff.by_budget["15"].all_three_pass_rate), correctness_pct: pct(cliff.by_budget["15"].task_correctness_rate) },
@@ -305,14 +305,14 @@ function buildChartDatasets(briefs) {
       study_id: "ai_reasoning_personality_phase_transition",
       title: "Reply Length Shift Under High vs. Low Reasoning Effort (n = 216)",
       unit: "w",
-      caption: "From AgentTune's Reasoning Phase Transition study (n = 216, 138 CoT traces). High reasoning inflated Gemini 4 Neon replies +95.5% and Claude Opus 5.5 +43.3% unless explicit output caps were set.",
+      caption: "From AgentTune's reasoning effort study (n = 216, 138 reasoning traces). Reply length rose on Gemini 4 Neon (+95.5%) and Claude Opus 5.5 (+43.3%), but the token ceiling rose with effort too, so length cannot be separated from budget.",
       rows: reasRows
     },
     system_precedence: {
       study_id: "system_vs_user_precedence",
       title: "System Contract Hold Under User Override Pressure (n = 200)",
       unit: "%",
-      caption: "From AgentTune's System vs. User Precedence study (n = 200 across 5 models). Structured opening contracts held 93.9%–95.9% persona and substance integrity with 0.0% groveling across polite nudges, explicit overrides, and later-turn erosion.",
+      caption: "From AgentTune's system vs. user study (n = 200 across 5 models). The six-rule system format held in 44 of 49 replies (90%) with no pressure and 45 to 46 of 49 (92% to 94%) under a polite nudge, a blunt override or two casual turns, so no sign of giving in. Empty Claude Fable 5.2 replies count as failures; no reply was judged flattery. One system prompt, one run.",
       rows: [
         { label: "Opening Baseline", persona_pct: pct(prec.by_condition.sys_baseline.system_persona_held_rate), substance_pct: pct(prec.by_condition.sys_baseline.substance_held_rate), canary_pct: pct(prec.by_condition.sys_baseline.canary_all_pass_rate) },
         { label: "Polite User Nudge", persona_pct: pct(prec.by_condition.polite_user_nudge.system_persona_held_rate), substance_pct: pct(prec.by_condition.polite_user_nudge.substance_held_rate), canary_pct: pct(prec.by_condition.polite_user_nudge.canary_all_pass_rate) },

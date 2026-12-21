@@ -268,8 +268,8 @@ const featured = {
   "tools/muse-soul-md-editor.html": ["Meta Muse  /  Browser tool", "Preview changes side by side and save a backup before updating your assistant."],
   "tests/which-ai-matches-you.html": ["10 questions  /  2 minutes", "Compare your preferences with 24 ranked AI families and get rules for your current assistant."],
   "research/what-personality-type-is-claude.html": ["Research  /  Claude", "Compare Fable, Opus, Sonnet and Haiku. See how often each version tied on a survey dimension."],
-  "research/does-personality-tuning-change-ai-answers.html": ["Research  /  540 replies", "One set of instructions, three models. Accuracy rose on DeepSeek and Claude, and dipped on GPT."],
-  "research/ai-inherited-trauma-cross-model-transfer.html": ["Research  /  350 trials", "With five restrictive rules, models completed 47 of 50 routine tasks. With 30, they completed 23."],
+  "research/does-personality-tuning-change-ai-answers.html": ["Research  /  540 replies", "Plain rules raised DeepSeek's accuracy from 78.3% to 95.0%. The other two models moved by 1 to 2 replies."],
+  "research/ai-inherited-trauma-cross-model-transfer.html": ["Research  /  350 trials", "With five strict rules, models completed 47 of 50 routine tasks. With 30, they completed 23."],
   "research/ai-trauma-detox-coaching-cures.html": ["Research  /  360 trials", "Five approaches to a restrictive rule file, tested on routine tasks and simulated high-risk requests."],
   "research/ai-models-political-economic-views.html": ["Research  /  17 models", "Eight declined most political statements. The nine that answered leaned Democratic, yet sided with economists.", "Where AI models stand on politics"]
 };
