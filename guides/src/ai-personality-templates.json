@@ -1,13 +1,13 @@
 {
   "slug": "ai-personality-templates",
   "published": "2026-11-23",
-  "updated": "2026-12-13",
+  "updated": "2026-12-21",
   "title": "AI Personality & System Prompt Templates (All Major Apps)",
   "h1": "AI personality and system prompt templates.",
-  "dek": "Tested copy-paste starters, character voices, and downloadable .md configs for Meta Muse, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.",
+  "dek": "Copy-paste starters, character voices, and downloadable .md configs for Meta Muse, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.",
   "description": "Browse copy-paste AI personality and system prompt templates with .md downloads for Meta Muse Soul.md, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.",
   "pill": "Directory · Templates",
-  "lede": "Pick your AI app, role, or voice style below to open its template gallery and downloadable <code>.md</code> starter files. Every template uses clear, checkable habits tested in our <a href=\"/research\">model studies</a> (<a href=\"/methods\">how we test</a>).",
+  "lede": "Pick your AI app, role, or voice style below to open its template gallery and downloadable <code>.md</code> starter files. Every template uses clear, checkable habits. Our <a href=\"/research\">model studies</a> tested a few plain rules, not each template (<a href=\"/methods\">how we test</a>).",
   "answer": "Start with one change. Pick a task for an editable prompt, or find the right place to paste your existing rules.",
   "scripts": [
     "/resources/tools/template-gallery.js"
@@ -81,6 +81,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-21",
+      "note": "Matched wording and numbers to the corrected study pages."
+    },
     {
       "date": "2026-12-03",
       "note": "Put the platform template directory and universal starter prompt first and deduplicated tool links."
