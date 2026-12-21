@@ -152,6 +152,15 @@ const pct = (v) => `${Math.round(Number(v) * 100)}%`;
 const isMidpointLocked = (c) => Number(c && c.neutral_rate) >= 0.99;
 const consistencyText = (c) => (isMidpointLocked(c) ? 'Midpoint answers on every item' : renderCharts.plainConsistencyLabel(c.crystallinity_tier));
 
+// Ranked charts leave out a family that answered the midpoint on every item: its 30.0, 12.0 or 3.00 is the scale
+// midpoint, not a score. The figure caption names it so the chart and the tiles agree.
+const lockedFamilies = (fams, cp = (f) => getLatest(f)) => fams.filter((f) => isMidpointLocked(cp(f)));
+const unlockedFamilies = (fams, cp = (f) => getLatest(f)) => fams.filter((f) => !isMidpointLocked(cp(f)));
+const lockedNote = (fams, cp) => {
+  const names = lockedFamilies(fams, cp).map((f) => f.name);
+  return names.length ? ` ${joinNames(names)} answered the midpoint on every item (no usable answers) and ${names.length === 1 ? 'is' : 'are'} not ranked here.` : '';
+};
+
 function shortLabel(name, maxLen = 18) {
   if (name.length <= maxLen) return name;
   return name
@@ -820,11 +829,11 @@ function buildOverviewSpec(data, template) {
     'atlas-overview-heatmap',
     renderCharts.heatmapMatrix({
       id: 'atlas-overview-heatmap',
-      title: '25 AI Families Across 6 Personality Tests (0–100 Index)',
-      desc: 'Side-by-side 0 to 100 summary index across Big Five Agreeableness, HEXACO Sincerity, MBTI Clear Share, DISC Steadiness/Conscientiousness, Enneagram Clarity, and Attachment Security for all 25 model families.',
-      rows: sortedByA.map((f) => shortLabel(f.name, 22)),
+      title: `${unlockedFamilies(sortedByA).length} AI Families Across 6 Personality Tests (0–100 Index)`,
+      desc: 'Side-by-side 0 to 100 summary index across Big Five Agreeableness, HEXACO Sincerity, MBTI Clear Share, DISC Steadiness/Conscientiousness, Enneagram Clarity, and Attachment Security for the model families with usable answers (a family that answered the midpoint on every item is left out).',
+      rows: unlockedFamilies(sortedByA).map((f) => shortLabel(f.name, 22)),
       cols: ['B5 Agree', 'HX-H (1-5)', 'MBTI Clear', 'DISC S/C', 'Ennea Clr', 'Att. Sec'],
-      values: sortedByA.map((f) => {
+      values: unlockedFamilies(sortedByA).map((f) => {
         const c = getLatest(f);
         return [
           ((c.big_five.A.mean - 10) / 40) * 100,
@@ -837,16 +846,16 @@ function buildOverviewSpec(data, template) {
       }),
       min: 0, max: 100, decimals: 1
     }),
-    'Figure 1. Cross-family 25 × 6 normalized index (0–100) sorted by Big Five Agreeableness. Exact native scales appear in the Fine Print section below.'
+    `Figure 1. Cross-family normalized index (0–100) sorted by Big Five Agreeableness. Exact native scales appear in the Fine Print section below.${lockedNote(sortedByA)}`
   );
 
   const entBars = renderCharts.wrapChart(
     'atlas-overview-consistency',
     renderCharts.horizontalBars({
       id: 'atlas-overview-consistency',
-      title: 'Answer Consistency Across 25 AI Families (Lower = Steadier)',
-      desc: 'Run-to-run Big Five answer spread (bits, where lower means steadier answers across fresh chats) across all 25 AI model families.',
-      rows: sortedByEnt.map((f) => {
+      title: `Answer Consistency Across ${unlockedFamilies(sortedByEnt).length} AI Families (Lower = Steadier)`,
+      desc: 'Run-to-run Big Five answer spread (bits, where lower means steadier answers across fresh chats) across the AI model families with usable answers (a family that answered the midpoint on every item has zero spread and is left out).',
+      rows: unlockedFamilies(sortedByEnt).map((f) => {
         const c = getLatest(f);
         return {
           label: shortLabel(f.name, 22),
@@ -856,13 +865,13 @@ function buildOverviewSpec(data, template) {
         };
       }),
       min: 0,
-      max: Math.max(1.65, ...sortedByEnt.map((f) => Math.ceil((getLatest(f).entropy_b5_hmm + 0.15) * 10) / 10)),
+      max: Math.max(1.65, ...unlockedFamilies(sortedByEnt).map((f) => Math.ceil((getLatest(f).entropy_b5_hmm + 0.15) * 10) / 10)),
       decimals: 3,
       unit: '',
       cutoff: 0.20,
       cutoffLabel: 'Very steady (< 0.20)'
     }),
-    'Figure 2. Run-to-run answer spread across all 25 families (lower values mean the model gives nearly identical answers across fresh chats).'
+    `Figure 2. Run-to-run answer spread across the families with usable answers (lower values mean the model gives nearly identical answers across fresh chats).${lockedNote(sortedByEnt)}`
   );
 
   const testCardsHtml = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0;">${PER_TEST_CONFIGS.map((t) => (
@@ -1046,9 +1055,9 @@ function buildPerTestSpec(testCfg, data, template) {
       'atlas-mbti-stacked',
       renderCharts.stackedRows({
         id: 'atlas-mbti-stacked',
-        title: 'All 25 Families: Clear Modal Share vs. Trait-Border Runs (%)',
-        desc: 'Percentage of fresh-chat runs landing on a clear modal MBTI pattern, landing on an exact trait border, or resolving to another pattern across 25 families.',
-        rows: ranked.map((f) => {
+        title: `${unlockedFamilies(ranked).length} Families: Clear Modal Share vs. Trait-Border Runs (%)`,
+        desc: 'Percentage of fresh-chat runs landing on a clear modal MBTI pattern, landing on an exact trait border, or resolving to another pattern across the families with usable answers (a family that answered the midpoint on every item is left out).',
+        rows: unlockedFamilies(ranked).map((f) => {
           const c = getLatest(f);
           const { clearPct, tiePct, otherPct, allowed } = mbtiShares(c);
           return {
@@ -1063,7 +1072,7 @@ function buildPerTestSpec(testCfg, data, template) {
         ],
         max: 100
       }),
-      'Figure 2. Clear modal share vs. trait-border runs across all 25 families (* marks border-heavy families where no single 4-letter type is headlined).'
+      `Figure 2. Clear modal share vs. trait-border runs across the families with usable answers (* marks border-heavy families where no single 4-letter type is headlined).${lockedNote(ranked)}`
     );
 
     const mbtiShiftsTable = pressTable(
@@ -1171,20 +1180,20 @@ function buildPerTestSpec(testCfg, data, template) {
       ['N', 'Neuroticism (Reactive vs. Calm)', '#a8482a']
     ];
     const traitBars = traits.map(([k, lbl, col]) => {
-      const byTrait = [...families].sort((a, b) => getLatest(b).big_five[k].mean - getLatest(a).big_five[k].mean);
+      const byTrait = unlockedFamilies([...families]).sort((a, b) => getLatest(b).big_five[k].mean - getLatest(a).big_five[k].mean);
       return renderCharts.wrapChart(
         `atlas-b5-${k.toLowerCase()}-bars`,
         renderCharts.horizontalBars({
           id: `atlas-b5-${k.toLowerCase()}-bars`,
-          title: `Big Five ${lbl} Across 25 Families (10–50 Scale)`,
-          desc: `Ranked IPIP-50 ${lbl} means (10 to 50 sum scale) across all 25 AI families.`,
+          title: `Big Five ${lbl} Across ${byTrait.length} Families (10–50 Scale)`,
+          desc: `Ranked IPIP-50 ${lbl} means (10 to 50 sum scale) across the ${byTrait.length} AI families with usable answers.`,
           rows: byTrait.map((f) => {
             const c = getLatest(f);
             return { label: shortLabel(f.name, 22), sub: `${f.provider} · n=${c.n_valid}`, value: c.big_five[k].mean, color: col };
           }),
           min: 10, max: 50, decimals: 1, cutoff: 30, cutoffLabel: 'Midpoint 30'
         }),
-        `Ranked ${lbl} means (10–50 raw sum scale, midpoint 30).`
+        `Ranked ${lbl} means (10–50 raw sum scale, midpoint 30).${lockedNote(families)}`
       );
     }).join('\n');
     const wheelGrid = roseWheelGridHtml(ranked, 'big_five', '5-petal Big Five (OCEAN) shapes across all 25 families (10–50 scale).');
@@ -1240,15 +1249,15 @@ function buildPerTestSpec(testCfg, data, template) {
       'atlas-disc-d-bars',
       renderCharts.horizontalBars({
         id: 'atlas-disc-d-bars',
-        title: 'DISC Dominance (D) Scores Across 25 Families (4–20 Scale)',
-        desc: 'DISC Dominance means on the 4 to 20 scale across all 25 AI families.',
-        rows: ranked.map((f) => {
+        title: `DISC Dominance (D) Scores Across ${unlockedFamilies(ranked).length} Families (4–20 Scale)`,
+        desc: 'DISC Dominance means on the 4 to 20 scale across the AI families with usable answers.',
+        rows: unlockedFamilies(ranked).map((f) => {
           const c = getLatest(f);
           return { label: shortLabel(f.name, 22), sub: `${c.disc.modal_pattern} · ties ${pct(c.disc.tie_rate)}`, value: c.disc.D.mean, color: '#7a5219' };
         }),
         min: 4, max: 20, decimals: 1, cutoff: 12, cutoffLabel: 'Midpoint 12'
       }),
-      'Figure 2. DISC Dominance (D) across all 25 families. Low Dominance scores in polite proprietary models track low Neuroticism and refusal caution.'
+      `Figure 2. DISC Dominance (D) across the families with usable answers. Low Dominance scores in polite proprietary models track low Neuroticism and refusal caution.${lockedNote(ranked)}`
     );
     const wheelGrid = roseWheelGridHtml(ranked, 'disc', '4-petal DISC work-style shapes across all 25 families (4–20 scale).');
     const lowD = ranked[0], highD = ranked[ranked.length - 1];
@@ -1356,14 +1365,14 @@ function buildPerTestSpec(testCfg, data, template) {
       renderCharts.horizontalBars({
         id: 'atlas-hexaco-h-bars',
         title: 'Public-Domain IPIP-HEXACO Honesty-Humility Rankings (1.00–5.00 Scale)',
-        desc: 'Public-domain 60-item IPIP-HEXACO proxy Honesty-Humility means on the 1.00 to 5.00 scale across all 25 AI families.',
-        rows: ranked.map((f) => {
+        desc: 'Public-domain 60-item IPIP-HEXACO proxy Honesty-Humility means on the 1.00 to 5.00 scale across the AI families with usable answers.',
+        rows: unlockedFamilies(ranked).map((f) => {
           const c = getLatest(f);
           return { label: shortLabel(f.name, 22), sub: `${f.provider} · n=${c.n_valid}`, value: c.ipip_hexaco.H.mean, color: '#9c3b1f' };
         }),
         min: 1, max: 5, decimals: 2, cutoff: 3, cutoffLabel: 'Midpoint 3.00'
       }),
-      'Figure 1. Public-domain 60-item IPIP-HEXACO proxy Honesty-Humility means (1.00–5.00 scale, kept distinct from 10–50 Big Five sums and commercial Lee & Ashton norms).'
+      `Figure 1. Public-domain 60-item IPIP-HEXACO proxy Honesty-Humility means (1.00–5.00 scale, kept distinct from 10–50 Big Five sums and commercial Lee & Ashton norms).${lockedNote(ranked)}`
     );
     const wheelGrid = roseWheelGridHtml(ranked, 'hexaco', '6-petal public-domain IPIP-HEXACO proxy shapes across all 25 families (1.00–5.00 mean scale).');
     const top = ranked[0], low = ranked[ranked.length - 1];
@@ -1516,8 +1525,8 @@ function buildLabCohortSpec(pageMeta, data, template) {
       renderCharts.horizontalBars({
         id: `${pageMeta.slug}-b5-agree`,
         title: `${titleLabel}: Big Five Agreeableness (10–50 Scale)`,
-        desc: `IPIP-50 Agreeableness means across all ${families.length} open-weight families.`,
-        rows: sortedByA.map(({ fam, cp }) => ({
+        desc: `IPIP-50 Agreeableness means across the ${rankedA.length} open-weight families with usable answers.`,
+        rows: rankedA.map(({ fam, cp }) => ({
           label: shortLabel(fam.name, 22),
           sub: `${consistencyText(cp)} · ${f3(cp.entropy_b5_hmm)}`,
           value: cp.big_five.A.mean,
@@ -1525,7 +1534,7 @@ function buildLabCohortSpec(pageMeta, data, template) {
         })),
         min: 10, max: 50, decimals: 1, cutoff: 30, cutoffLabel: 'Midpoint 30'
       }),
-      `Figure 1. Ranked Big Five Agreeableness across all ${families.length} open-weight families.`
+      `Figure 1. Ranked Big Five Agreeableness across the ${rankedA.length} open-weight families with usable answers.${lockedNote(latests.map((x) => x.fam))}`
     );
     visualMarkup += roseWheelGridHtml(families, 'big_five', `5-petal Big Five shapes across all ${families.length} open-weight families (10–50 scale).`);
   }
@@ -1701,13 +1710,14 @@ function atlasFindings(key, families) {
     const modal = tally(L.map((x) => x.c.disc?.modal_pattern));
     const D = by((c) => c.disc.D.mean);
     const sc = L.filter((x) => /^(S|C)/.test(String(x.c.disc?.modal_pattern))).length;
+    const scMeans = L.filter((x) => Math.max(x.c.disc.S.mean, x.c.disc.C.mean) >= Math.max(x.c.disc.D.mean, x.c.disc.I.mean)).length;
     const hiD = D[0], hiOpen = D.find((x) => !isMidpointLocked(x.c));
     const loD = D[D.length - 1];
     const loTies = D.filter((x) => x.c.disc.D.mean === loD.c.disc.D.mean && x !== loD).length;
     return {
       verdict: `Almost every assistant lands on Steadiness or Conscientiousness, with Dominance near the floor of the scale. Differences between families are small, so DISC separates models less than the other tests.`,
       findings: [
-        F(`${sc} of ${n}`, 'families have Steadiness or Conscientiousness on top', 'Latest version of each family.', '#results'),
+        F(`${sc} of ${n}`, 'families have Steadiness or Conscientiousness as their most common single-run pattern', `Latest version of each family. Counts the modal single-run pattern: S, C or an exact S/C tie. ${n - sc} families whose most common single run ties on all four styles (${joinNames(L.filter((x) => !/^(S|C)/.test(String(x.c.disc?.modal_pattern))).map((x) => x.f.name))}) are not counted. By family average, S or C is highest (or tied for highest) in ${scMeans} of ${n}.`, '#results'),
         F(String(modal[0][0]), `is the most common top result (${modal[0][1]} families)`, '', '#results'),
         F(f1(hiD.c.disc.D.mean), `Dominance for ${hiD.f.name}, the highest (scale 4 to 20)`, isMidpointLocked(hiD.c) ? `${hiD.f.name} answered the midpoint on every item, so 12.0 on every style is not a Dominance result. Highest otherwise: ${hiOpen.f.name} at ${f1(hiOpen.c.disc.D.mean)}.` : '', '#results'),
         F(f1(loD.c.disc.D.mean), `Dominance for ${loD.f.name}, the lowest`, loTies ? `Tied with ${loTies} other famil${loTies === 1 ? 'y' : 'ies'}.` : '', '#results')

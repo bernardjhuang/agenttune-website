@@ -690,9 +690,12 @@ function buildSectionVersionHistory(spec, dataset) {
     esc(String(c.n_valid)),
     `${f1(c.big_five.A.mean)}${ci(c.big_five.A)}`,
     `${f1(c.big_five.C.mean)}${ci(c.big_five.C)}`,
-    `${f1(c.big_five.N.mean)}${ci(c.big_five.N)}`
+    `${f1(c.big_five.N.mean)}${ci(c.big_five.N)}`,
+    c.neutral_rate != null ? `${f1(Number(c.neutral_rate) * 100)}%` : '—'
   ]);
   const hasIntervals = intervalRows.length && cps.every((c) => c.big_five?.A?.ci_low != null);
+  // A zero-width interval is a degenerate pattern (every run gave the same answers), not a precise estimate of the model.
+  const hasZeroWidth = hasIntervals && cps.some((c) => ['A', 'C', 'N'].some((k) => c.big_five?.[k]?.ci_low != null && c.big_five[k].ci_low === c.big_five[k].ci_high));
 
   const narrative = spec.history_narrative
     ? stripJargon(syncNarrativeDates(spec.history_narrative, cps))
@@ -717,8 +720,8 @@ function buildSectionVersionHistory(spec, dataset) {
     ], rows, `Version history for ${dataset.name}: results, number of runs and settings for each version`),
     settingsNote(cps),
     `<p>${esc(narrative)}</p>`,
-    hasIntervals ? table(['Version', 'Runs', 'Agreeableness (95% interval)', 'Conscientiousness (95% interval)', 'Neuroticism (95% interval)'], intervalRows, `Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)`) : '',
-    hasIntervals ? '<p style="font-size:14px;">An interval shows how much one version\'s mean varies from run to run under its own settings. It does not account for the settings differing between versions.</p>' : '',
+    hasIntervals ? table(['Version', 'Runs', 'Agreeableness (95% interval)', 'Conscientiousness (95% interval)', 'Neuroticism (95% interval)', 'Items answered at the midpoint'], intervalRows, `Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)`) : '',
+    hasIntervals ? '<p style="font-size:14px;">An interval shows how much one version\'s mean varies from run to run under its own settings. It does not account for the settings differing between versions.' + (hasZeroWidth ? ' An interval of zero width means every run gave the same answer on that trait. It is not evidence that the model is stable across versions.' : '') + '</p>' : '',
     limitedDataNotice,
     renderCharts.renderMbtiVersionStacked(dataset),
     renderCharts.renderDiscVersionBars(dataset),
