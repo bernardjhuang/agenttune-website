@@ -924,17 +924,12 @@ updateSpec('research/src/ai-persona-half-life-context-drift.json', (spec) => {
   const smd = driftRes.summary_by_model_depth;
   const pct = (v) => +(v * 100).toFixed(1);
 
-  const strip = statStrip('halflife-drift-stat-strip', [
-    { num: '192 Probes', label: 'Turn 1 → Turn 12', note: 'Up to ~10,196 tokens of neutral code, YAML, SQL, and JSON logs.' },
-    { num: '96.9% → 78.1%', label: 'System Prose Turn-8 Dip', note: 'Long narrative rules suffer sharp mid-session drift under technical noise.' },
-    { num: '31.2% DeepSeek', label: 'Open-Weight Collapse', note: 'DeepSeek V4 Pro dropped to 31.2% (prose) & 50.0% (checklist) at Turn 8.' },
-    { num: '93.8%–98.4%', label: '+18-Token Hook Defense', note: 'Lightweight inline reminder restores DeepSeek V4 Pro to 100.0% across all depths.' }
-  ]);
+  // No stat strip: the corrected page (2026-12-21) carries its tiles in keyFindings.
 
   const curveFig = wrapFigure('persona-halflife-decay-grouped', charts.figure(charts.groupedBars({
     id: 'persona-halflife-decay-grouped',
-    title: 'Persona Adherence (%) From Turn 1 to Turn 12 (~10.2k Tokens)',
-    desc: 'Pooled composite adherence (4-rule mean across 4 models). System Prose dips to 78.1% and Compact Checklist to 84.4% at Turn 8, while System + Inline Reminder stays at 93.8%-98.4%.',
+    title: 'Rule adherence (%) at turn 1, 4, 8 and 12 (n = 16 tests per bar)',
+    desc: 'Pooled composite adherence (4-rule mean across 4 models). System Prose dips to 78.1% and Compact Checklist to 84.4% at Turn 8 (recovering to 96.9% and 89.1% at Turn 12), while System + Inline Reminder stays at 93.8%-98.4%. Each bar is 16 tests; the turn-8 dip is mostly one model.',
     categories: ['Turn 1 (~170 tok)', 'Turn 4 (~5.3k tok)', 'Turn 8 (~7.7k tok)', 'Turn 12 (~10.2k tok)'],
     series: [
       { name: 'System Prose Only', color: C.propMuted, values: ['turn_1', 'turn_4', 'turn_8', 'turn_12'].map((d) => pct(scd.system_prose[d].adherence_score)) },
@@ -945,12 +940,12 @@ updateSpec('research/src/ai-persona-half-life-context-drift.json', (spec) => {
     max: 105,
     decimals: 1,
     height: 245
-  }), 'Composite 4-rule persona adherence across context depths: only System + 18-Token Inline Hook avoids the Turn-8 mid-session drift trough.'));
+  }), 'Composite 4-rule adherence at four depths, pooled over 4 models (n = 16 tests per bar). Original run: prose rules and the checklist dip at turn 8; the reminder setup does not. Each depth is a separate set of tests, and the dip comes from one model.'));
 
   const deepseekFig = wrapFigure('persona-halflife-turn8-models', charts.figure(charts.groupedBars({
     id: 'persona-halflife-turn8-models',
-    title: 'Turn-8 Adherence (%) Under ~7.7k Tokens of Technical Context by Model',
-    desc: 'At Turn 8, DeepSeek V4 Pro drops to 31.2% on System Prose and 50.0% on Compact Checklist before bouncing back to 100.0% with an inline reminder hook.',
+    title: 'Turn-8 adherence (%) by model (n = 4 tests per bar)',
+    desc: 'At Turn 8, DeepSeek V4 Pro scores 31.25% on System Prose and 50.0% on Compact Checklist, and 100.0% with an inline reminder. Four tests per bar.',
     categories: ['GPT-6.2 Sol', 'Claude Fable 5.2', 'Gemini 4 Neon', 'DeepSeek V4 Pro'],
     series: [
       { name: 'System Prose (Turn 8)', color: C.propMuted, values: ['gpt-6-2-sol', 'claude-fable-5-2', 'gemini-4-neon', 'deepseek-v4-pro'].map((m) => pct(smd[m].system_prose.turn_8.adherence_score)) },
@@ -961,10 +956,15 @@ updateSpec('research/src/ai-persona-half-life-context-drift.json', (spec) => {
     max: 106,
     decimals: 1,
     height: 245
-  }), 'Model-by-model Turn-8 snapshot (~7,667 tokens): DeepSeek V4 Pro drives the steepest drift collapse unless paired with an inline reminder hook.'));
+  }), 'Turn 8 by model, original run (about 6.6k to 9.4k tokens depending on the model; n = 4 tests per bar). DeepSeek V4 Pro is the low bar for prose and checklist rules; the other three models scored 87.5% to 100%. In the replication (prose rules only, 12 replies per cell) DeepSeek V4 Pro scored 2.1% at turn 8.'));
 
-  spec.sections[1].html = strip + spec.sections[1].html + curveFig;
-  spec.sections[2].html += deepseekFig;
+  // Figures live in the section leads of the corrected spec; add each only if it is missing.
+  const addFig = (id, fig, chartId) => {
+    const sec = spec.sections.find((x) => x.id === id);
+    if (!(sec.lead || '').includes('data-at-chart="' + chartId + '"') && !(sec.html || '').includes('data-at-chart="' + chartId + '"')) sec.lead = (sec.lead || '') + fig;
+  };
+  addFig('drift', curveFig, 'persona-halflife-decay-grouped');
+  addFig('fix', deepseekFig, 'persona-halflife-turn8-models');
 });
 
 // 22. ai-instruction-budget-cliff-lost-in-the-middle.json
