@@ -45,7 +45,16 @@ const fmtRange = (c) => {
 };
 const num = (n) => Number(n).toLocaleString('en-US');
 // "256" + "two-turn test" -> "256 two-turn tests". Units already in the plural are left alone.
-const pluralUnit = (unit, n) => (n === 1 || /s$/.test(unit) ? unit : /[^aeiou]y$/.test(unit) ? unit.slice(0, -1) + 'ies' : unit + 's');
+// The plural goes on the head noun, before any "(...)" or "; ..." gloss: "battery (230 items)" -> "batteries (230 items)".
+const pluralUnit = (unit, n) => {
+  if (n === 1) return unit;
+  const m = /^([^(;]*?)(\s*[(;].*)$/.exec(unit);
+  const head = (m ? m[1] : unit).trimEnd();
+  const tail = m ? m[2] : '';
+  if (/s$/.test(head)) return unit;
+  const pl = /[^aeiou]y$/.test(head) ? head.slice(0, -1) + 'ies' : /(ch|sh|x|ss)$/.test(head) ? head + 'es' : head + 's';
+  return pl + tail;
+};
 
 const KIND_LABEL = { experiment: 'Experiment', survey: 'Questionnaire survey', profile_overview: 'Profile overview', audit: 'Method audit' };
 const KIND_PLURAL = { experiment: 'experiments', audit: 'method audits', survey: 'questionnaire surveys', profile_overview: 'profile overviews' };
@@ -93,8 +102,9 @@ function formatHeadline(h) {
   let value;
   let ciText = null;
   if (h.metric === 'mean') {
-    value = Number(h.value).toFixed(2);
-    if (ci) ciText = `95% CI ${Number(ci[0]).toFixed(2)} to ${Number(ci[1]).toFixed(2)}`;
+    const dp = Math.abs(Number(h.value)) >= 10 ? 1 : 2;
+    value = Number(h.value).toFixed(dp);
+    if (ci) ciText = `95% CI ${Number(ci[0]).toFixed(dp)} to ${Number(ci[1]).toFixed(dp)}`;
   } else if (h.metric === 'difference') {
     const sign = h.value > 0 ? '+' : '';
     value = `${sign}${(h.value * 100).toFixed(1)} points`;
@@ -387,7 +397,8 @@ function studiesRow(r) {
   const statusCell = r.status ? esc(STATUS_LABEL[r.status] || r.status) : missing();
   const flagsCell = r.flags ? `<span title="${escAttr(r.flags.map((f) => FLAG_LABEL[f] || f).join('; ') || 'No flags')}">${r.flags.length}</span>` : missing();
   const data = r.dataFiles.length
-    ? r.dataFiles.map((d) => `<a href="/${escAttr(d.path)}">${esc(d.role === 'raw' ? 'Raw data' : d.role === 'summary' ? 'Summary' : d.role === 'shared' ? 'Shared data' : 'Data')}</a>`).join('<br>')
+    ? r.dataFiles.slice(0, 3).map((d) => `<a href="/${escAttr(d.path)}">${esc(d.role === 'raw' ? 'Raw data' : d.role === 'summary' ? 'Summary' : d.role === 'shared' ? 'Shared data' : d.role === 'rejudge' ? 'Second jury' : d.role === 'replication' ? 'Replication' : 'Data')}</a>`).join('<br>')
+      + (r.dataFiles.length > 3 ? `<br><a href="/research/${escAttr(r.slug)}#run-card">${r.dataFiles.length - 3} more files</a>` : '')
     : missing();
   return `<tr data-kind="${kind}" data-judge="${r.judgeType || 'unknown'}" data-topics="${r.topics.join(' ')}" data-experiment="${kind === 'experiment' ? 1 : 0}">
 <th scope="row" data-sort="${escAttr(r.h1)}"><a href="${r.route}">${esc(r.h1)}</a></th>
