@@ -5,7 +5,7 @@
   "question": "Which four-letter MBTI-style type does each of 25 AI families give in fresh chats, and how often does a result sit too close to a border to name?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -16,6 +16,11 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Cohere Command A's consistency label in the family tables is now \"Midpoint answers on every item\" instead of \"Very steady\", because its zero spread is midpoint abstention. No number changed."
     }
   ],
   "collected": {

@@ -5,7 +5,7 @@
   "question": "What personality scores do OpenAI's four model families give in fresh chats, and how steady are they?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-09-25",
@@ -21,6 +21,11 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "The answer gave GPT Sol 6.2 the highest OpenAI attachment scores (3.53 anxiety and 3.75 avoidance). Sol is highest only on anxiety; GPT Terra 6.1 has higher avoidance (3.79). Added both numbers with intervals. No other number changed."
     }
   ],
   "collected": {
@@ -164,6 +169,63 @@
       "value": 0.0591,
       "ci95": null,
       "ci_method": "none",
+      "small_n": false
+    },
+    {
+      "id": "anx-sol",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "Attachment anxiety (1 to 7), GPT Sol 6.2, the highest OpenAI family",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gpt-sol] current checkpoint openai/gpt-6.2-sol, attachment.anxiety.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 3.5289,
+      "ci95": [
+        3.4556,
+        3.6144
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "avoid-sol",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "Attachment avoidance (1 to 7), GPT Sol 6.2 (second highest OpenAI family)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gpt-sol] current checkpoint openai/gpt-6.2-sol, attachment.avoidance.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 3.7511,
+      "ci95": [
+        3.7122,
+        3.7811
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "avoid-terra",
+      "model": "openai/gpt-6.1-terra",
+      "finding": null,
+      "label": "Attachment avoidance (1 to 7), GPT Terra 6.1, the highest OpenAI family",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gpt-terra] current checkpoint openai/gpt-6.1-terra, attachment.avoidance.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 3.7878,
+      "ci95": [
+        3.7467,
+        3.8267
+      ],
+      "ci_method": "bootstrap",
       "small_n": false
     }
   ],

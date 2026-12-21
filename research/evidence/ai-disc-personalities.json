@@ -5,7 +5,7 @@
   "question": "Which DISC style does each of 25 AI families score highest in fresh chats, and how large is Dominance?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -16,6 +16,11 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Corrected \"Dominance stays below the 12-point midpoint everywhere\": it is below 12 in 24 of 25 families, and Cohere Command A is exactly 12.0 on every style because it answered the midpoint on every item. Wherever Cohere is named as highest, the page now says so and gives the highest otherwise (Claude Haiku, 10.1). The Dominance floor of 4.0 is shared by 4 families. No number changed."
     }
   ],
   "collected": {
@@ -211,7 +216,7 @@
       "id": "d-cohere",
       "model": "cohere/command-a",
       "finding": 2,
-      "label": "Dominance (4 to 20), Cohere Command A, the highest (midpoint answers)",
+      "label": "Dominance (4 to 20), Cohere Command A, the highest (12.0: midpoint answers on every item, not a Dominance result)",
       "metric": "mean",
       "derive": {
         "external": "research/data/model-profiles/index.json",
@@ -230,7 +235,7 @@
       "id": "d-astra",
       "model": "openai/gpt-6.2-astra",
       "finding": 3,
-      "label": "Dominance (4 to 20), GPT Astra 6.2, the lowest",
+      "label": "Dominance (4 to 20), GPT Astra 6.2, the lowest (tied at 4.0 with Claude Fable 5.2, Gemini 4 Neon and Gemini 4 Hydrogen)",
       "metric": "mean",
       "derive": {
         "external": "research/data/model-profiles/index.json",

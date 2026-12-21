@@ -12,6 +12,7 @@ import csv
 import json
 import math
 import random
+import zlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -407,7 +408,7 @@ def main():
             alpha = cronbach_alpha(keyed_matrix)
             trait_alphas[d] = round(alpha, 3) if alpha is not None else None
             totals_d = [sum(r) for r in keyed_matrix]
-            trait_cis[d] = bootstrap_ci(totals_d, n_boot=1000, seed=42 + hash(s + d) % 10000)
+            trait_cis[d] = bootstrap_ci(totals_d, n_boot=1000, seed=42 + zlib.crc32((s + d).encode("utf-8")) % 10000)  # stable across runs; Python's hash() of a str is salted per process
 
             p_idx = dim_pos_idx[d]
             r_idx = dim_rev_idx[d]
