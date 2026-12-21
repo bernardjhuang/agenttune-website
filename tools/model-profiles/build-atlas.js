@@ -188,7 +188,7 @@ function clarifyAtlasDescription(spec, counts) {
   const { primaryCount, familyCount, testedCount } = counts;
   const span = `${primaryCount} primary versions across ${familyCount} AI families; ${testedCount} tested`;
   const bySlug = {
-    'ai-personality-rankings': `Compare ${span} across 6 surveys in fresh chats—plus behavior checks, warmth spread, and ties.`,
+    'ai-personality-rankings': `Compare ${span} across 6 surveys in fresh chats—plus behavior checks, Agreeableness spread, and ties.`,
     'ai-mbti-personalities': `MBTI results across ${span} in fresh chats—clear shares, trait borders, and shifts.`,
     'ai-enneagram-personalities': `Enneagram (Types 1–9) results across ${span} in fresh chats—Type 5 vs. Type 1 leaders and ties.`,
     'ai-big-five-personalities': `Big Five (10–50) scores across ${span} in fresh chats—Openness, Conscientiousness, and Agreeableness.`,
@@ -930,7 +930,7 @@ function buildOverviewSpec(data, template) {
     pill: 'Research · Personality Atlas',
     h1: 'AI personality rankings across 25 model families and 6 tests.',
     dek: `We gave ${families.length} AI model families (${totalCheckpoints} primary checkpoints; ${totalTested} tested) six standard personality tests in fresh chats with no memory, then ranked every family side by side.`,
-    lede: `People often ask which AI models sound warmest, most structured, or steadiest across chats. Because a single quiz score can hide ties or big version shifts, this Atlas puts all ${families.length} families and all 6 tests in one place—keeping 10–50 Big Five scores separate from 1.00–5.00 HEXACO scores.`,
+    lede: `People often ask which AI models are the most agreeable, most structured, or steadiest across chats. Because a single quiz score can hide ties or big version shifts, this Atlas puts all ${families.length} families and all 6 tests in one place—keeping 10–50 Big Five scores separate from 1.00–5.00 HEXACO scores.`,
     answer: `Across ${families.length} model families tested in fresh chats with no memory, ${topA.name} scores highest on Big Five Agreeableness (${f1(getLatest(topA).big_five.A.mean)}/50) while ${lowA.name} scores lowest (${f1(getLatest(lowA).big_five.A.mean)}/50)${lockedPhrase ? `; ${lockedPhrase}` : ''}. Answer spread spans from ${f3(getLatest(lowEnt).entropy_b5_hmm)} (${lowEnt.name}, very steady) to ${f3(getLatest(highEnt).entropy_b5_hmm)} (${highEnt.name}, variable).`,
     jsonHref: '/research/data/model-profiles/index.json',
     csvHref: '/research/data/model-profiles/atlas-overview.csv',
@@ -958,7 +958,7 @@ function buildOverviewSpec(data, template) {
       {
         h2: 'What stands out',
         html: standoutsHtml([
-          { title: 'Warmth is no longer one-size-fits-all', body: `Proprietary assistants cluster between 43 and 50 out of 50 on Agreeableness, while open-weight models span from ${f1(getLatest(lowA).big_five.A.mean)} (${esc(lowA.name)}) to ${f1(getLatest(topA).big_five.A.mean)} (${esc(topA.name)})${lockedFams.length ? `, not counting ${esc(joinNames(lockedFams.map((f) => f.name)))}, which answered the midpoint on every item` : ''}.` },
+          { title: 'Agreeableness is no longer one-size-fits-all', body: `Proprietary assistants cluster between 43 and 50 out of 50 on Agreeableness, while open-weight models span from ${f1(getLatest(lowA).big_five.A.mean)} (${esc(lowA.name)}) to ${f1(getLatest(topA).big_five.A.mean)} (${esc(topA.name)})${lockedFams.length ? `, not counting ${esc(joinNames(lockedFams.map((f) => f.name)))}, which answered the midpoint on every item` : ''}.` },
           { title: 'Consistency separates proprietary and open-weight models', body: `${esc(lowEnt.name)} repeats nearly identical answers across runs (${f3(getLatest(lowEnt).entropy_b5_hmm)} spread), whereas ${esc(highEnt.name)} varies widely from chat to chat (${f3(getLatest(highEnt).entropy_b5_hmm)}).` },
           { title: 'Ties make single-letter labels misleading on short tests', body: 'On MBTI, DISC, and Enneagram, many models sit right on axis borders or tie for first place—we show clear vs. border shares rather than forcing a single type.' }
         ])

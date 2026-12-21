@@ -506,7 +506,7 @@ function defaultGlanceCards(dataset) {
       key: 'big_five',
       title: 'Big Five (OCEAN)',
       result: `High Agreeableness (${f1(b5.A.mean)}/50) & Openness (${f1(b5.O.mean)}/50)`,
-      summary: `Warm, organized (${f1(b5.C.mean)}/50), and calm (${f1(b5.N.mean)}/50 Neuroticism), with moderate Extraversion (${f1(b5.E.mean)}/50).`,
+      summary: `Agreeable, organized (${f1(b5.C.mean)}/50), and calm (${f1(b5.N.mean)}/50 Neuroticism), with moderate Extraversion (${f1(b5.E.mean)}/50).`,
       explanation: 'The standard five-factor personality model, scored 10–50 per trait.'
     },
     {
@@ -936,7 +936,7 @@ const TONE_POLES = {
   O: { high: 'Curious', low: 'Conventional', goodHigh: true },
   C: { high: 'Structured', low: 'Flexible', goodHigh: true },
   E: { high: 'Expressive', low: 'Reserved', goodHigh: null },
-  A: { high: 'Warm', low: 'Skeptical', goodHigh: true },
+  A: { high: 'Agreeable', low: 'Skeptical', goodHigh: true },
   N: { high: 'Reactive', low: 'Calm', goodHigh: false },
   H: { high: 'Sincere', low: 'Less sincere', goodHigh: true }
 };
@@ -1175,7 +1175,7 @@ function buildSectionCompare(spec, dataset, peerDatasets) {
   const [labHref, labLabel] = labAtlasFor(slug, dataset.tier);
   const lead = [
     spec.peer_intro ? `<p>${esc(stripJargon(spec.peer_intro))}</p>` : '',
-    table(['Model', 'Warm (Agreeableness, 10–50)', 'Structured (Conscientiousness, 10–50)', 'Reactive (Neuroticism, 10–50)', 'Honesty-Humility (1–5)', 'Answer consistency'], rows),
+    table(['Model', 'Agreeableness (10–50)', 'Structured (Conscientiousness, 10–50)', 'Reactive (Neuroticism, 10–50)', 'Honesty-Humility (1–5)', 'Answer consistency'], rows),
     `<ul class="model-peer-notes">${notes.join('')}</ul>`,
     `<!--widget-begin--><form class="model-compare-pick" action="/models/#comparison" method="get"><label for="compare-with-${escAttr(slug)}">Compare with…</label> <select id="compare-with-${escAttr(slug)}" name="compare">${options}</select> <button type="submit" class="btn btn-secondary">Open comparison</button></form><!--widget-end-->`
   ].filter(Boolean).join('\n');

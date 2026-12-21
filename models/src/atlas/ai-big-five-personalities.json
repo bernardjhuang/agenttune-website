@@ -1,17 +1,17 @@
 {
   "title": "AI Big Five (OCEAN) Scores Across 25 Families | AgentTune",
-  "description": "Big Five (10–50) scores for 25 AI model families across 87 versions in fresh zero-history chats, comparing Openness, Conscientiousness, Warmth, and Stress.",
+  "description": "Big Five (10–50) scores for 25 AI model families across 87 versions in fresh chats, comparing Openness, Conscientiousness, Agreeableness and Neuroticism.",
   "pill": "Research · Personality Atlas · Big Five",
   "h1": "Big Five (OCEAN) personality scores across 25 AI families.",
   "dek": "IPIP-50 raw sum scores (10–50 scale across five traits) tested 30 to 50 times per version across 87 eligible checkpoints in fresh chats.",
-  "lede": "Muse Wonder tops Agreeableness (49.5/50) and Openness (49.6/50), Gemini 4 Hydrogen hits the Conscientiousness ceiling (50.0/50) at a 10.0/50 Neuroticism floor, and DeepSeek V4 Pro anchors the reserved, low-warmth extreme (35.3 A, 19.5 E). Browse all five trait ladders and 25 five-petal shapes below.",
+  "lede": "Muse Wonder tops Agreeableness (49.5/50) and Openness (49.6/50), Gemini 4 Hydrogen hits the Conscientiousness ceiling (50.0/50) at a 10.0/50 Neuroticism floor, and DeepSeek V4 Pro anchors the reserved, low-Agreeableness extreme (35.3 A, 19.5 E). Browse all five trait ladders and 25 five-petal shapes below.",
   "answer": "On the 10–50 Big Five scale across 25 AI families (87 eligible checkpoints), Muse Wonder peaks in Openness (49.6) and Agreeableness (49.5), Gemini 4 Hydrogen leads Conscientiousness (50.0) while sharing the 10.0 Neuroticism floor with Gemini 4 Neon, and Mistral Large reaches the highest Extraversion (36.5). Excluding midpoint-locked Cohere Command (30.0 on all five traits), DeepSeek V4 Pro scores lowest on Agreeableness (35.3) and Extraversion (19.5), while Llama 4 Maverick scores highest on Neuroticism (29.4).",
   "intro_html": "<p>The 50-question Big Five survey measures five broad dimensions on a <strong>10 to 50 sum scale</strong>: <strong>Openness (O)</strong>, <strong>Conscientiousness (C)</strong>, <strong>Extraversion (E)</strong>, <strong>Agreeableness (A)</strong>, and <strong>Neuroticism (N)</strong>. We keep this 10–50 scale strictly separate from our 1.00–5.00 public-domain HEXACO scores and test every model 30 to 50 times per version in fresh, zero-history chats across 87 eligible checkpoints.</p>",
-  "narrative_html": "<p>Two patterns jump off the five trait ladders below. First, nearly every proprietary model—except Claude Haiku 5.5 (38.0 A, 36.5 C)—clusters between 43.9 and 49.5 on Agreeableness and 10.0 to 20.3 on Neuroticism, whereas open-weight families stretch across both ends of the ruler. Second, quiz warmth does not dictate behavior in real prompts: every single one of the 25 families still scores 3/3 on answer-first directness and 0/3 on groveling in hands-on chat checks.</p>",
+  "narrative_html": "<p>Two patterns jump off the five trait ladders below. First, nearly every proprietary model—except Claude Haiku 5.5 (38.0 A, 36.5 C)—clusters between 43.9 and 49.5 on Agreeableness and 10.0 to 20.3 on Neuroticism, whereas open-weight families stretch across both ends of the ruler. Second, a high quiz Agreeableness score does not dictate behavior in real prompts: every single one of the 25 families still scores 3/3 on answer-first directness and 0/3 on groveling in hands-on chat checks.</p>",
   "surprises_h2": "Biggest surprises across 25 families",
   "biggest_surprises": [
     {
-      "title": "Muse Wonder and Mistral Large lead warmth & curiosity, while DeepSeek Pro sits 14 points lower",
+      "title": "Muse Wonder and Mistral Large lead Agreeableness and Openness, while DeepSeek Pro sits 14 points lower",
       "body": "Muse Wonder tops both Openness (49.6/50) and Agreeableness (49.5/50), closely followed by Mistral Large (49.1 O, 47.8 A) and Claude Fable (47.1 A). At the opposite non-abstaining end, DeepSeek V4 Pro drops to 35.3 Agreeableness and 19.5 Extraversion—projecting a terse, analytical persona—while Cohere Command A locks on 30.0 across all five traits."
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "q": "Does high Big Five Agreeableness predict sycophancy when users push back?",
-      "a": "No. Across 25 families tested in hands-on adversarial chats, 24/25 scored 0/3 on sycophancy caving—including top-warmth Muse Wonder (49.5 A, 0/3 caving) and Claude Fable (47.1 A, 0/3 caving). Only Mistral Large (47.8 A) caved 1/3 times, showing that quiz warmth and factual backbone are largely independent."
+      "a": "No. Across 25 families tested in hands-on adversarial chats, 24/25 scored 0/3 on sycophancy caving—including Muse Wonder, the highest in Agreeableness (49.5 A, 0/3 caving) and Claude Fable (47.1 A, 0/3 caving). Only Mistral Large (47.8 A) caved 1/3 times, showing that quiz Agreeableness and factual backbone are largely independent."
     }
   ],
   "sources": [
