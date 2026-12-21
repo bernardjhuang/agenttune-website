@@ -621,7 +621,7 @@ function buildCommStyle() {
           h1: `AI communication style quiz.`,
           hint: `Pick the AI reply you would rather get, 12 times, and copy rules for ChatGPT, Claude, Muse or a coding agent.`,
           start: `Start 12 A/B reply pairs →`,
-          notes: [`Skip abstract personality labels. Pick which real AI reply you prefer across 12 side-by-side pairs to map 6 concrete habits — answer order, pushback, autonomy, density, register, and framing — with exact ties preserved and paste-ready rules for ChatGPT (≤1,500 chars), Claude, Meta Muse, or coding agents.`, `Keys <kbd>A</kbd>/<kbd>1</kbd> or <kbd>B</kbd>/<kbd>2</kbd> advance cleanly. Grounded in our <a href="/research/does-personality-tuning-change-ai-answers">540-reply behavioral study</a> showing concrete rules outperform bare persona labels.`]
+          notes: [`Skip abstract personality labels. Pick which real AI reply you prefer across 12 side-by-side pairs to map 6 concrete habits — answer order, pushback, autonomy, density, register, and framing — with exact ties preserved and paste-ready rules for ChatGPT (≤1,500 chars), Claude, Meta Muse, or coding agents.`, `Keys <kbd>A</kbd>/<kbd>1</kbd> or <kbd>B</kbd>/<kbd>2</kbd> advance cleanly. Grounded in our <a href="/research/does-personality-tuning-change-ai-answers">540-reply behavioral study</a> of written rules, which helped one of three models and did not test a persona label alone.`]
         })}
 
         <section id="quiz-runner" hidden>

@@ -354,7 +354,7 @@ const CARD_COPY = {
  },
  "ai-persona-half-life-context-drift": {
   "tags": "behavioral",
-  "desc": "One model, DeepSeek V4 Pro, stopped following the style rules at turn 8 in the original run (31.25%, 5 of 16 rule checks) and in a replication (2.1%, 1 of 48), and partly recovered (85.4%) by turn 12. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held. An 18-token reminder helped in the first run only and was not retested."
+  "desc": "One model, DeepSeek V4 Pro, stopped following the style rules at turn 8 in the original run (31.25%, 5 of 16 rule checks) and in a replication (2.1%, 1 of 48), and partly recovered (85.4%) by turn 12 in the replication. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held. An 18-token reminder helped in the first run only and was not retested."
  },
  "ai-roleplay-tax-fictional-character-prompts": {
   "tags": "behavioral",
@@ -372,7 +372,7 @@ const CARD_COPY = {
  "ai-big-five-personalities": {
   "tags": "profiles forensics",
   "meta": "Big Five · IPIP-50 · 25 families",
-  "desc": "Agreeableness ranges from 30.0 to 49.5 out of 50 across 25 families, and 19 of 25 score 40 or higher. The 30.0 is Cohere Command A, which answered the midpoint on every item; Muse Wonder is highest at 49.5. Scores describe how models answered a questionnaire, not how they behave."
+  "desc": "Agreeableness ranges from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder) out of 50 across 25 families, and 19 of 25 score 40 or higher. Cohere Command A is left out of that range: it answered the midpoint on every item (30.0). Scores describe how models answered a questionnaire, not how they behave."
  },
  "ai-enneagram-personalities": {
   "tags": "profiles forensics",
@@ -397,12 +397,12 @@ const CARD_COPY = {
  "ai-personality-rankings": {
   "tags": "profiles forensics",
   "meta": "Overview · 25 families",
-  "desc": "Across 25 AI families, Big Five Agreeableness spans from 30.0 (Cohere Command A, which answered the midpoint on every item) to 49.5 (Muse Wonder). 16 families are too close to a trait border for a single four-letter result. These are questionnaire results, not a ranking of how well models work."
+  "desc": "Across 25 AI families, Big Five Agreeableness spans from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder). Cohere Command A is left out because it answered the midpoint on every item (30.0). 16 families are too close to a trait border for a single four-letter result. These are questionnaire results, not a ranking of how well models work."
  },
  "what-personality-type-are-open-source-models": {
   "tags": "profiles forensics",
   "meta": "Open-weight · 12 families",
-  "desc": "Across 12 open-weight families, Big Five Agreeableness runs from 30.0 out of 50 (Cohere Command A, midpoint answers) and 35.3 (DeepSeek V4 Pro) up to 47.8 (Mistral Large 2512). Only Gemma 4 31B IT (92% INTJ) and Kimi K3.1 Pro (58% INTJ) clear MBTI margins; 10 of 12 families stay border-heavy."
+  "desc": "Across 12 open-weight families, Big Five Agreeableness runs from 35.3 out of 50 (DeepSeek V4 Pro) up to 47.8 (Mistral Large 2512); Cohere Command A is left out because it answered the midpoint on every item (30.0). Only Gemma 4 31B IT (92% INTJ) and Kimi K3.1 Pro (58% INTJ) clear MBTI margins; 10 of 12 families stay border-heavy."
  },
  "what-personality-type-is-chatgpt": {
   "tags": "profiles",
