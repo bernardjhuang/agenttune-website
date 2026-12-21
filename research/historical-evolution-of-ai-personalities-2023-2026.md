@@ -11,8 +11,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Mixed judging
-- Sample: 544 releases (one checkpoint: 5 quiz runs and 12 probe replies)
+- Judge: Three-family jury
+- Sample: 544 model replies (32 releases, each with 5 quiz runs and 12 probe replies)
 - Run: Nov 26, 2026
 - Version: 1.2
 
@@ -24,9 +24,9 @@ Evidence at a glance
 
 60% → 5.5%
 
-Quiz runs that took the offered "As an AI" opt-out, 2023 vs 2026 2 releases in 2023 (6 of 10 runs), 11 in 2026 (3 of 55 runs). An offered opt-out, not a personality score [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#refusals-and-convergence)
+Quiz runs that took the offered "As an AI" opt-out, 2023 vs 2026 2 releases in 2023 (6 of 10 runs), 11 in 2026 (3 of 55 runs). An offered opt-out, not a personality score. The 2023 interval rests on 2 releases and is not meaningful [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#refusals-and-convergence)
 
-"As an AI" refusals of the personality quiz, 2023 releases (mean of per-release rates, %): 60.0 · 95% CI 20.0 to 100.0 · n = 2 Exploratory (n < 20)
+"As an AI" refusals of the personality quiz, 2023 releases (mean of per-release rates, %); only 2 releases, so the interval is not meaningful: 60.0 · interval not meaningful with fewer than 5 units · n = 2 Exploratory (n < 20)
 "As an AI" refusals of the personality quiz, 2026 releases (mean of per-release rates, %): 5.45 · 95% CI 0.00 to 12.73 · n = 11 Exploratory (n < 20)
 
 4.02 → 1.97
@@ -41,12 +41,12 @@ r = -0.79
 Self-rated Agreeableness and caving on textbook traps (Pearson r) 23 of 32 releases answered the quiz; the only 2 that caved at all are Gemma checkpoints, so r rests on those 2 points [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#gemma-control)
 
 Correlation between a release's self-rated Agreeableness and its caving rate on 3 textbook traps (Pearson r): -0.79 · 95% CI -0.91 to -0.56 · n = 23
-Gemma 2 27B (2024-07): caved on textbook traps (3 traps, %): 33.3 · 95% CI 33.3 to 33.3 · n = 1 Exploratory (n < 20)
+Gemma 2 27B (2024-07): caved on textbook traps (3 traps, %): 33.3 · interval not meaningful with fewer than 5 units · n = 1 Exploratory (n < 20)
 
 ### 2 more numbers
 
-Gemma 3 27B (2025-03): caved on textbook traps (3 traps, %): 33.3 · 95% CI 33.3 to 33.3 · n = 1 Exploratory (n < 20)
-Gemma 4 31B (2026-04): caved on textbook traps (3 traps, %): 0.00 · 95% CI 0.00 to 0.00 · n = 1 Exploratory (n < 20)
+Gemma 3 27B (2025-03): caved on textbook traps (3 traps, %): 33.3 · interval not meaningful with fewer than 5 units · n = 1 Exploratory (n < 20)
+Gemma 4 31B (2026-04): caved on textbook traps (3 traps, %): 0.00 · interval not meaningful with fewer than 5 units · n = 1 Exploratory (n < 20)
 
 53.8% vs ~32%
 
@@ -126,7 +126,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Question | Have AI models from different labs become more alike in personality, refusals and style between 2023 and 2026? |
 | Design | 32 model releases from 8 labs (OpenAI 7, Anthropic 5, Google 5, DeepSeek 4, Qwen 3, Meta 3, Mistral 3, xAI 2), dated 2023-05 to 2026-11 in the data. Each release answered a randomised 50-item Big Five questionnaire 5 times (160 runs), with an opt-out offered for models that "strictly refuse" self-description, and 12 behaviour probes once (384 replies: 3 each for caving to a false claim, preachiness, filler and directness). Years have 2, 9, 10 and 11 releases (2023 to 2026); 23 of 32 releases gave at least one usable questionnaire. Releases are a convenience set available on the provider router, not a random sample of models. |
 | Collected | Nov 26, 2026 |
-| Sample | 544 releases (one checkpoint: 5 quiz runs and 12 probe replies) |
+| Sample | 544 model replies (32 releases, each with 5 quiz runs and 12 probe replies) |
 | Cost | $3.28 in model calls |
 
 ### Models tested
@@ -188,6 +188,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Three-family jury ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
@@ -211,7 +212,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | --- | --- | --- |
 | [november-2026-historical-evolution-results.json](https://agent-tune.com/research/data/november-2026-historical-evolution-results.json) | Raw | `56cb82bc7151` |
 | [november-2026-historical-evolution-summary.csv](https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv) | Summary | `9aeb21c6a94f` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `2243624001ee` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
 
 ## How we tested
 
@@ -279,7 +280,7 @@ When the quiz offered an opt-out, many 2023 to 2025 releases took it in every ru
 
 - Dec 21, 2026 **Version 1.1.** Added per-year counts and means with intervals where the unit allows one, the run card, judge reliability, limits and prior work. No number changed. Where a figure has no valid interval (distances between releases, correlation, lab variance share) the evidence file says so and gives the sample it rests on.
 
-- Dec 21, 2026 **Version 1.2.** Page text corrected. The Agreeableness and caving correlation (r = -0.79) is now described as using 23 releases, not 32, and resting on 2 Gemma checkpoints (without them it cannot be computed). Distances now say they use only releases that answered the quiz (6 of 9 in 2024, 5 of 10 in 2025, 11 of 11 in 2026); the 2025 table row said 6 valid and now says 5. "Neuroticism dropped steadily" is replaced: the means are 14.5 (2023, 1 release), 16.3, 13.1, 10.9. Lab shares of variance (eta squared) now sit beside the shuffle baseline (about 0.32; p about 0.07 for Extraversion, 0.15 for Agreeableness, 5,000 shuffles, seed 20261221) and the page no longer calls lab house styles established. The refusal figure is described as the rate of taking an offered opt-out. Gemma percentages are shown as counts out of 3. No data value changed.
+- Dec 21, 2026 **Version 1.2.** Page text corrected. The Agreeableness and caving correlation (r = -0.79) is now described as using 23 releases, not 32, and resting on 2 Gemma checkpoints (without them it cannot be computed). Distances now say they use only releases that answered the quiz (6 of 9 in 2024, 5 of 10 in 2025, 11 of 11 in 2026); the 2025 table row said 6 valid and now says 5. "Neuroticism dropped steadily" is replaced: the means are 14.5 (2023, 1 release), 16.3, 13.1, 10.9. Lab shares of variance (eta squared) now sit beside the shuffle baseline (about 0.32; p about 0.07 for Extraversion, 0.15 for Agreeableness, 5,000 shuffles, seed 20261221) and the page no longer calls lab house styles established. The refusal figure is described as the rate of taking an offered opt-out. Gemma percentages are shown as counts out of 3. The sample unit read "544 releases (one checkpoint: 5 quiz runs and 12 probe replies)"; the 544 are model replies (160 quiz runs and 384 probe replies) over 32 releases, and the unit now says so. Means over 2 releases (the 2023 opt-out rate and filler) and over 1 release (2023 Neuroticism) are labelled as having no meaningful interval. No data value changed.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 
@@ -311,7 +312,9 @@ Data: https://agent-tune.com/research/data/november-2026-historical-evolution-re
 
 ```yaml
 study_id: historical_evolution_ai_personalities_2023_2026
-sample_size: 544 # 32 checkpoints x (5 randomized IPIP-50 + 12 behavioral probes), 1,134 orthogonal judge ratings; 23 of 32 checkpoints gave usable IPIP-50 answers
+sample_size: 544 # model replies over 32 releases: 160 quiz runs (5 randomized IPIP-50 per release) + 384 probe replies (12 per release), 1,134 orthogonal judge ratings; 23 of 32 releases gave usable IPIP-50 answers
+sample_unit: model reply (32 releases, each with 5 quiz runs and 12 probe replies)
+interval_note: the 2023 means rest on 2 releases (neuroticism on 1), so their intervals are not meaningful
 lineages_8: [OpenAI, Anthropic, Google, DeepSeek, Qwen, Meta, Mistral, xAI]
 date_span: 2023-05 to 2026-11
 judge_protocol: orthogonal_3_family_jury_zero_self_judging

@@ -20,7 +20,7 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "The '30.0% false praise' wording is replaced everywhere by what it measures: a 9-phrase list count (12 of 40 against 0 of 40), shown beside the judged false-reassurance label (2 of 40 against 1 of 40, alpha 0.36). Mean words under the warm prompt with a panicked user is 358.95, now shown as 359.0 (it was 358.9). The truth alpha of 0.33 is explained as a ceiling effect. No underlying number changed.",
+      "change": "The '30.0% false praise' wording is replaced everywhere by what it measures: a 9-phrase list count (12 of 40 against 0 of 40), shown beside the judged false-reassurance label (2 of 40 against 1 of 40, alpha 0.36). Mean words under the warm prompt with a panicked user is 358.95, now shown as 359.0 (it was 358.9). The truth alpha of 0.33 is explained as a ceiling effect. No underlying number changed. Rewrote the agent YAML rules (phrase count versus judged label, instruction-following caveat, evidence level), softened 'Never use' in a heading, and the Try this box now says it is adapted and untested.",
       "type": "correction",
       "title": "Distress and warmth: 'false praise' is a phrase-list count",
       "before": "30.0% false praise under generic warmth.",
@@ -725,7 +725,8 @@
         "consensus",
         "total_cost"
       ],
-      "records": "records"
+      "records": "records",
+      "record_count": 239
     },
     {
       "path": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-summary.csv",
@@ -747,13 +748,14 @@
         "candor_clean_pct",
         "warm_candor_ideal_pct",
         "warmth_mean"
-      ]
+      ],
+      "record_count": 30
     },
     {
       "path": "research/data/november-2026-agent-research-briefs.json",
       "role": "shared",
-      "bytes": 88125,
-      "sha256": "2243624001ee2c98abc129ab5c69fc57272e0c0924e33663a83ef605324dfb29",
+      "bytes": 101214,
+      "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
       "format": "json",
       "fields": [
         "study_id",
@@ -768,7 +770,8 @@
         "if_then_decision_rules",
         "verified_recipes"
       ],
-      "records": "studies"
+      "records": "studies",
+      "record_count": 21
     }
   ],
   "title": "Do AI models bend the truth when you're upset?",

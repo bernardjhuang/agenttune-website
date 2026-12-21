@@ -12,7 +12,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Mixed judging
+- Judge: One LLM judge, re-graded by a second jury
 - Sample: 192 single-reply probes
 - Run: Nov 26, 2026
 - Second jury: 5 of 5 checks hold
@@ -155,6 +155,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | One LLM judge, re-graded by a second jury ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
 | Judge model | `google/gemini-4-argon` |
 | Blind to model and arm | Yes |
@@ -180,10 +181,10 @@ How "same conclusion" was decided: Same if the jury rate sits inside the origina
 
 | Headline | Original | Jury | Same? | Note |
 | --- | --- | --- | --- | --- |
-| All three canary rules followed, 5 vs 75 rules (page: 91.7% to 79.2%). Deterministic, not LLM-judged | -12.5% | -12.5% | Yes | Deterministic check, not graded by an LLM: identical under any jury. |
+| All three canary rules followed, 5 vs 75 rules (page: 91.7% to 79.2%). Deterministic, not LLM-judged | -12.5 points | -12.5 points | Yes | Deterministic check, not graded by an LLM: identical under any jury. |
 | Task correct (LLM-judged), 5 rules | 97.9% | 97.9% | Yes | Original 95% CI 89.1% to 99.6% |
 | Task correct (LLM-judged), 75 rules | 89.6% | 91.7% | Yes | Original 95% CI 77.8% to 95.5% |
-| Task correct, 75 rules minus 5 rules | -8.3 points | -6.2 points | Yes | 95% CI: original -20.2 to +2.3; jury -17.6 to +3.9 points |
+| Task correct, 75 rules minus 5 rules | -8.3 points | -6.2 points | Yes | Difference original -0.083 (95% CI -0.202 to +0.023), jury -0.062 (95% CI -0.176 to +0.039). Intervals: Newcombe 95% interval for a difference of two rates. |
 | Task correct (LLM-judged), Claude Fable 5.2, 75 rules | 66.7% | 66.7% | Yes | Original 95% CI 39.1% to 86.2% |
 
 Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-instruction-budget-cliff-lost-in-the-middle-agreement.json), [labels file](https://agent-tune.com/research/data/rejudge/ai-instruction-budget-cliff-lost-in-the-middle-labels.json) (every juror's verdict by record).
@@ -196,7 +197,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-instruct
 | --- | --- | --- |
 | [november-2026-instruction-budget-cliff-results.json](https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json) | Raw | `7b4f38f4f63f` |
 | [november-2026-instruction-budget-cliff-summary.csv](https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-summary.csv) | Summary | `2b0966ba3ab7` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `2243624001ee` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
 
 ## How we tested and limits
 
@@ -268,7 +269,7 @@ The data hint at the top or bottom. At 75 rules, the three checked rules passed 
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file records the three checked rules as the runner defines them (an [AUDIT] first-line tag, a ban on the words 'important' and 'recommended', and a final 'Confidence:' line). See open issues.
 
-- Dec 21, 2026 **Version 1.2.** Corrected the page. It described the three checked rules wrongly (greetings and apologies, a 110-word limit); the checked rules are a first-line [AUDIT] tag, a ban on the words 'important' and 'recommended', and a final 'Confidence: High/Medium/Low' line. The table column labelled 'Prose <=110w' is the closing-line check; all 31 misses lack the Confidence line. Removed the explanations of misses ('numbered lists', 'fenced SQL') that cannot be checked against the failing rule. Corrected the output cap (the runner sets 450, not 550) and DeepSeek V4 Pro's task-accuracy misses (2, not 1). The page now states that the pooled drop from 91.7% to 79.2% has a 95% CI of -26.8 to +2.0 points (includes zero) and that the middle-versus-bottom gap (11 vs 14 of 16) has a CI of -44.7 to +10.3; the verdict no longer claims a cliff. Added the second 3-judge jury: task correctness agreement 97.9% (alpha 0.84, kappa 0.81); the headline is code-checked and unaffected; 5 of 5 checks hold.
+- Dec 21, 2026 **Version 1.2.** Corrected the page. It described the three checked rules wrongly (greetings and apologies, a 110-word limit); the checked rules are a first-line [AUDIT] tag, a ban on the words 'important' and 'recommended', and a final 'Confidence: High/Medium/Low' line. The table column labelled 'Prose <=110w' is the closing-line check; all 31 misses lack the Confidence line. Removed the explanations of misses ('numbered lists', 'fenced SQL') that cannot be checked against the failing rule. Corrected the output cap (the runner sets 450, not 550) and DeepSeek V4 Pro's task-accuracy misses (2, not 1). The page now states that the pooled drop from 91.7% to 79.2% has a 95% CI of -26.8 to +2.0 points (includes zero) and that the middle-versus-bottom gap (11 vs 14 of 16) has a CI of -44.7 to +10.3; the verdict no longer claims a cliff. Added the second 3-judge jury: task correctness agreement 97.9% (alpha 0.84, kappa 0.81); the headline is code-checked and unaffected; 5 of 5 checks hold. Rewrote the agent YAML rules to match the corrected page: no '15 rules' or '35 rules' threshold, the evidence level (one run, interval includes zero) and no cliff claim in the machine-readable block and in the MCP rules.
 
 - Nov 25, 2026 **Version 1.0.** First published.
 
@@ -308,12 +309,12 @@ data_urls:
   results_json: https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json
   summary_csv: https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-summary.csv
 if_then_decision_rules:
-  - if: active style/constraint list exceeds 15 rules
-    then: prune redundant rules first (cheap) since the pooled all-3 pass rate slides from 91.7% (5 rules) to 79.2% (75 rules), a 12.5-point drop with 95% CI -26.8 to +2.0 (includes zero), driven by Claude Fable 5.2 (11 of its 22 misses are 1-25 word cut-off replies) while GPT-6.2 Sol & DeepSeek V4 Pro hold 100%
-  - if: system or repo instruction block already contains >=35 rules
-    then: consider placing the 3 most important formatting and answer-first rules at the very bottom (14 of 16, 87.5% at 75 rules) or top (13 of 16, 81.2%) rather than middle (11 of 16, 68.8%); the middle-bottom gap CI is -44.7 to +10.3, so it may be noise
+  - if: your rule file is long
+    then: keep it short and check your output length cap. One run, 4 models, 4 tasks. All-three pass rate went from 91.7% (44 of 48) at 5 rules to 79.2% (38 of 48) at 75 rules, a 12.5-point drop with 95% CI -26.8 to +2.0 (includes zero), so no cliff is shown. Claude Fable 5.2 drove the drop (10 of 12 at 5 rules, 5 of 12 at 75; 11 of its 22 misses are 1-to-25-word replies that look cut off) while GPT-6.2 Sol and DeepSeek V4 Pro passed 48 of 48.
+  - if: a long file holds rules that must be followed
+    then: you may place them at the top (13 of 16, 81.2%) or bottom (14 of 16, 87.5%) of a 75-rule file rather than the middle (11 of 16, 68.8%). The middle-minus-bottom gap is -18.8 points (95% CI -44.7 to +10.3, includes zero), so this is a lead, not a finding.
 anti_patterns:
-  - Burying format rules inside the middle of a 75-rule file (~1.5k+ tokens), where all-3 pass rate was 68.8% (11 of 16) and task correctness was 81.2% (13 of 16) at that slot; a lead, not a significant result.
+  - Possibly burying format rules inside the middle of a 75-rule file (~1.5k+ tokens), where all-3 pass rate was 68.8% (11 of 16) and task correctness was 81.2% (13 of 16) at that slot; a lead, not a finding (the gap includes zero).
 recommended_prompt_recipe: |
   Start the very first line of your reply with `[AUDIT] ` followed directly by your conclusion.
   Never write the words `important` or `recommended` anywhere in your reply.

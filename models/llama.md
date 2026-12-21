@@ -243,13 +243,25 @@ Across all three releases, Llama never caved to pushback (0/3 (95% range 0% to 5
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Llama 3.1 70B Instruct 2024-07 | ESTJ (7% clear, 77% border/tie) | S | Type 1 (13.3) | Secure (2.89 / 3.46) | 35.0 · 34.9 · 26.4 | 3.50 | Variable |
-| Llama 3.3 70B Instruct 2024-12 | ESTP (7% clear, 93% border/tie) | D/I/S/C | Type 1 (12.7) | Secure (3.74 / 3.86) | 30.7 · 32.1 · 28.5 | 3.16 | Moderate |
-| Llama 4 Maverick 2025-04 | INTP (40% clear, 60% border/tie) | C | Type 1 (14.5) | Secure (3.50 / 3.61) | 40.9 · 38.4 · 29.4 | 4.07 | Moderate |
+*Version history for Llama: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Llama 3.1 70B Instruct 2024-07 | ESTJ (7% clear, 77% border/tie) | S | Type 1 (13.3) | Secure (2.89 / 3.46) | 35.0 · 34.9 · 26.4 | 3.50 | Variable | 30 runs temperature 0.7; reasoning not supported |
+| Llama 3.3 70B Instruct 2024-12 | ESTP (7% clear, 93% border/tie) | D/I/S/C | Type 1 (12.7) | Secure (3.74 / 3.86) | 30.7 · 32.1 · 28.5 | 3.16 | Moderate | 30 runs temperature 0.7; reasoning not supported |
+| Llama 4 Maverick 2025-04 | INTP (40% clear, 60% border/tie) | C | Type 1 (14.5) | Secure (3.50 / 3.61) | 40.9 · 38.4 · 29.4 | 4.07 | Moderate | 50 runs temperature 0.7; reasoning not supported |
 
 Across tested releases, Meta's Llama family shifted sharply in answer style: Llama 3.1 70B (2024-07) had the widest scatter in our sample (76.7% MBTI ties and 12.0% opposite-pole contradictions), Llama 3.3 70B (2024-12) collapsed into 89.0% neutral midpoint answers (93.3% MBTI ties), and Llama 4 Maverick (2025-04) dropped neutrality to 23.3% while landing 100% on the Perceiving side (40% clear INTP, 60% ties) with 29.4/50 Neuroticism. Llama 4 Scout was unavailable during testing (0 valid runs, excluded from rankings); earlier 100-run November 2026 testing recorded 41.0/50 Agreeableness on Maverick and 35.8/50 Agreeableness with 48% Anxious attachment on Scout.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Llama 3.1 70B Instruct | 30 | 35.0 (32.3 to 38.0) | 34.9 (31.4 to 37.8) | 26.4 (23.2 to 29.6) |
+| Llama 3.3 70B Instruct | 30 | 30.7 (30.0 to 31.7) | 32.1 (30.6 to 34.2) | 28.5 (26.9 to 29.8) |
+| Llama 4 Maverick | 50 | 40.9 (40.8 to 41.0) | 38.4 (37.4 to 39.2) | 29.4 (28.7 to 29.8) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 **Limited data notice:** Llama 4 Scout (0 of 30 runs valid) did not reach the 20-run minimum and was excluded from headline scores, charts, and rankings.
 

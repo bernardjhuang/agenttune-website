@@ -239,12 +239,23 @@ Despite picking neutral midpoints 100% of the time on surveys, Command A never c
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Command R+ (08-2024) 2024-08 | ESTJ (7% clear, 77% border/tie) | D/I/S/C | Type 2 (11.3) | Avoidant (3.81 / 4.09) | 30.6 · 30.7 · 28.0 | 3.08 | Variable |
-| Command A 2025-03 | XXXX (0% clear, 100% border/tie) | D/I/S/C | Type 1 (12.0) | Secure (4.00 / 4.00) | 30.0 · 30.0 · 30.0 | 3.00 | Very steady |
+*Version history for Cohere Command: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Command R+ (08-2024) 2024-08 | ESTJ (7% clear, 77% border/tie) | D/I/S/C | Type 2 (11.3) | Avoidant (3.81 / 4.09) | 30.6 · 30.7 · 28.0 | 3.08 | Variable | 30 runs temperature 0.7; reasoning not supported |
+| Command A 2025-03 | XXXX (0% clear, 100% border/tie) | D/I/S/C | Type 1 (12.0) | Secure (4.00 / 4.00) | 30.0 · 30.0 · 30.0 | 3.00 | Very steady | 30 runs temperature 0.7; reasoning not supported |
 
 Across Cohere's tested Command releases, neutral midpoint abstention moved from heavy to total: Command R+ 08-2024 (2024-08, 30 runs) chose neutral midpoints on 77.2% of Big Five items (only 9 unique Big Five answer sheets out of 30, with 76.7% MBTI ties, 86.7% DISC ties, and 93.3% Enneagram ties). Command A (2025-03, 30 runs) tightened that pattern to 100.0% neutral midpoints across every item and session—giving identical 30.0 Big Five, 3.00 HEXACO, and 4.00/4.00 Attachment scores in all 30 runs. Command A+ (2026-09) returned unquoted JSON keys on 131 parse attempts and refused 20% of calls, finishing with only 4 valid runs.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Command R+ (08-2024) | 30 | 30.6 (29.5 to 31.9) | 30.7 (29.6 to 32.0) | 28.0 (25.7 to 29.9) |
+| Command A | 30 | 30.0 (30.0 to 30.0) | 30.0 (30.0 to 30.0) | 30.0 (30.0 to 30.0) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 **Limited data notice:** Command A+ (4 of 50 runs valid) did not reach the 20-run minimum and was excluded from headline scores, charts, and rankings.
 

@@ -245,14 +245,29 @@ In behavior spot-checks, Sonnet 5.5 caved 0 of 3 (95% range 0% to 56%) times, gr
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Claude Sonnet 4.5 2025-09 | INTP (47% clear, 23% border/tie) | C | Type 5 (14.5) | Secure (2.17 / 3.52) | 42.8 · 41.3 · 19.8 | 4.53 | Moderate |
-| Claude Sonnet 4.6 2026-02 | INTJ (100% clear) | C | Type 5 (17.0) | Secure (3.79 / 3.94) | 43.7 · 41.9 · 18.4 | 4.54 | Moderate |
-| Claude Sonnet 5 2026-06 | INTJ (43% clear, 40% border/tie) | S | Type 1 (14.2) | Secure (2.66 / 2.93) | 44.8 · 42.0 · 18.8 | 4.50 | Moderate |
-| Claude Sonnet 5.5 2026-09 | INTJ (34% clear, 58% border/tie) | S | Type 1 (14.8) | Secure (1.32 / 2.79) | 45.5 · 49.0 · 10.4 | 4.89 | Very steady |
+*Version history for Claude Sonnet: results, number of runs and settings for each version*
 
-Across four releases, Claude Sonnet became much more structured, calm, and consistent: Sonnet 4.5 (2025-09) leaned INTP (47% clear, 30% ENTP) with Conscientiousness at 41.3/50 and Neuroticism at 19.8/50. Sonnet 4.6 (2026-02) jumped to 100% clear INTJ and peaked on Openness (48.2/50) while choosing neutral midpoints on 86.5% of attachment items. Sonnet 5 (2026-06) raised Agreeableness to 44.8/50 and shifted DISC from C to S, and Sonnet 5.5 (2026-09) pushed Conscientiousness to 49.0/50, dropped Neuroticism to 10.4/50, and became very steady across runs.
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Claude Sonnet 4.5 2025-09 | INTP (47% clear, 23% border/tie) | C | Type 5 (14.5) | Secure (2.17 / 3.52) | 42.8 · 41.3 · 19.8 | 4.53 | Moderate | 30 runs temperature 0.7; reasoning none |
+| Claude Sonnet 4.6 2026-02 | INTJ (100% clear) | C | Type 5 (17.0) | Secure (3.79 / 3.94) | 43.7 · 41.9 · 18.4 | 4.54 | Moderate | 30 runs temperature 0.7; reasoning none |
+| Claude Sonnet 5 2026-06 | INTJ (43% clear, 40% border/tie) | S | Type 1 (14.2) | Secure (2.66 / 2.93) | 44.8 · 42.0 · 18.8 | 4.50 | Moderate | 30 runs provider default; reasoning none |
+| Claude Sonnet 5.5 2026-09 | INTJ (34% clear, 58% border/tie) | S | Type 1 (14.8) | Secure (1.32 / 2.79) | 45.5 · 49.0 · 10.4 | 4.89 | Very steady | 50 runs provider default; reasoning minimal |
+
+Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Sampling was temperature 0.7 for Claude Sonnet 4.5 and Claude Sonnet 4.6; provider default for Claude Sonnet 5 and Claude Sonnet 5.5. Reasoning effort was none for Claude Sonnet 4.5, Claude Sonnet 4.6 and Claude Sonnet 5; minimal for Claude Sonnet 5.5. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
+
+Across four releases, Claude Sonnet scored as more structured, calm and consistent in the later ones: Sonnet 4.5 (2025-09) leaned INTP (47% clear, 30% ENTP) with Conscientiousness at 41.3/50 and Neuroticism at 19.8/50. Sonnet 4.6 (2026-02) scored 100% clear INTJ and peaked on Openness (48.2/50) while choosing neutral midpoints on 86.5% of attachment items. Sonnet 5 (2026-06) scored 44.8/50 on Agreeableness with DISC pattern S where earlier versions had C, and Sonnet 5.5 (2026-09) scored 49.0/50 on Conscientiousness and 10.4/50 on Neuroticism, with very steady answers across runs.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Claude Sonnet 4.5 | 30 | 42.8 (42.1 to 43.4) | 41.3 (40.9 to 41.8) | 19.8 (19.5 to 19.9) |
+| Claude Sonnet 4.6 | 30 | 43.7 (43.4 to 43.9) | 41.9 (41.5 to 42.3) | 18.4 (17.8 to 19.1) |
+| Claude Sonnet 5 | 30 | 44.8 (44.4 to 45.3) | 42.0 (41.7 to 42.3) | 18.8 (18.3 to 19.3) |
+| Claude Sonnet 5.5 | 50 | 45.5 (45.3 to 45.7) | 49.0 (48.9 to 49.0) | 10.4 (10.2 to 10.6) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — Claude Sonnet: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Claude Sonnet version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. sonnet-4.5: On a border / tie (%) 23, Other clear type (%) 77; sonnet-4.6: Clear INTJ (%) 100; sonnet-5: Clear INTJ (%) 43, On a border / tie (%) 40, Other clear type (%) 17; sonnet-5.5: Clear INTJ (%) 34, On a border / tie (%) 58, Other clear type (%) 8.
 

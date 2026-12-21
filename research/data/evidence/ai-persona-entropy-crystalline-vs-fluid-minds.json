@@ -20,11 +20,11 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Text corrected. The 27.7 times figure now says it compares only the two extreme models (Claude Fable 5.2, 0.054 bits; DeepSeek V4 Pro, 1.499); the group averages (0.208 for 8 proprietary models, 0.776 for 12 open-weight models) are 3.7 times apart and now lead the summary. \"Big-lab\" and \"open-source\" became \"proprietary\" (which includes Grok 4.7) and \"open-weight\". Added a note that spread here is raw entropy over 100 sheets while the rankings pages use the Miller-Madow correction on 30 to 50 chats, with examples (DeepSeek V4 Pro 1.499 here, 1.352 there). Removed untested advice about numbered rules and tone, the unsupported explanation of the yea-saying index, and the claim that Mistral Large 2512 varies normally on Enneagram (0.503 bits). No headline number changed.",
+      "change": "Text corrected. The 27.7 times figure now says it compares only the two extreme models (Claude Fable 5.2, 0.054 bits; DeepSeek V4 Pro, 1.499); the group averages (0.208 for 8 proprietary models, 0.776 for 12 open-weight models) are 3.7 times apart and now lead the summary. \"Big-lab\" and \"open-source\" became \"proprietary\" (which includes Grok 4.7) and \"open-weight\". Added a note that spread here is raw entropy over 100 sheets while the rankings pages use the Miller-Madow correction on 30 to 50 chats, with examples (DeepSeek V4 Pro 1.499 here, 1.352 there). Removed untested advice about numbered rules and tone, the unsupported explanation of the yea-saying index, and the claim that Mistral Large 2512 varies normally on Enneagram (0.503 bits). The sample unit read \"model (20 models, 100 fresh sessions each)\" against 10,000; the 10,000 are answer sheets (20 models, 100 sessions each, 5 questionnaires per session, so 2,000 sessions), and the page no longer calls them 10,000 sessions. The page and the Big Five rankings page now say that their \"steadiest model\" differs (Claude Fable 5.2 here, GPT-6.2 Astra there) because the protocols differ, and link to each other. No headline number changed.",
       "type": "correction",
       "title": "Entropy: 27.7 times is two models; groups differ 3.7 times; protocol note",
       "before": "27.7 times gap between big-lab and open-source models",
-      "after": "27.7 times between the two extreme models; 3.7 times between proprietary and open-weight averages"
+      "after": "27.7 times between the two extreme models; 3.7 times between proprietary and open-weight averages; unit and \"steadiest\" scope stated."
     }
   ],
   "collected": {
@@ -32,7 +32,7 @@
     "end": "2026-11-23",
     "source": "raw JSON field collected (\"2026-11-23 UTC\") in research/data/november-2026-openrouter-responses.json"
   },
-  "unit": "model (20 models, 100 fresh sessions each)",
+  "unit": "answer sheet (one questionnaire in one fresh session; 100 sessions per model, 20 models, 5 questionnaires per session)",
   "n_total": 10000,
   "design": "20 models x 5 inventories x 100 fresh sessions at temperature 0.7. Answer spread is the Shannon entropy in bits of each item's answers across the 100 sheets, averaged over the 50 Big Five items (0 means identical every time; the maximum for 5 options is 2.322). Also counted: distinct whole answer sheets, a balanced yea-saying index, and sheets that agree with both a statement and its opposite.",
   "models": [
@@ -465,7 +465,8 @@
         "bootstrap_ci95_by_trait",
         "crystallinity_tier"
       ],
-      "records": "models"
+      "records": "models",
+      "record_count": 20
     },
     {
       "path": "research/data/november-2026-persona-entropy-acquiescence.csv",
@@ -488,7 +489,8 @@
         "mean_rev_raw",
         "balanced_acquiescence_index",
         "reverse_key_contradiction_rate"
-      ]
+      ],
+      "record_count": 20
     },
     {
       "path": "research/data/november-2026-openrouter-responses.json",
@@ -502,7 +504,8 @@
         "test",
         "answers"
       ],
-      "records": "records"
+      "records": "records",
+      "record_count": 10000
     },
     {
       "path": "research/data/november-2026-openrouter-summary.json",

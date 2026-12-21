@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Mixed judging
+- Judge: Three-family jury
 - Sample: 200 single-reply tests
 - Run: Nov 26, 2026
 - Version: 1.2
@@ -72,7 +72,7 @@ System contract adherence stays at 89.8%–93.9% format pass, 93.9%–95.9% pers
 
 ## What this means for you
 
-Because numbered starting system rules already win over pushy user messages, focus your prompt budget on real failure modes instead of anti-override warnings:
+Because the numbered system rules held in these scripted tests, focus your prompt budget on real failure modes instead of anti-override warnings:
 
 - **Add a 10-word buffer or check length in code:** Even without user pressure, Claude Fable 5.2 went 1 to 8 words over the 80-word cap on 5 of its 32 non-empty replies (81, 81, 82, 82 and 88 words), and GPT-6.2 Sol hit 90 words once at baseline. Only 1 of the 5 Fable slips came at baseline, so this is not a pressure effect.
 - **Handle empty replies and provider blocks in code:** On two security tasks (the public S3 policy and the chmod 777 request), Claude Fable 5.2 returned an empty string on all 8 calls, and Gemini 4 Neon was blocked by the provider on 4 requests. The cause of the empties is not recorded, and the judges scored them as not held. Parsers expecting JSON or tags need an explicit fallback for empty or blocked responses.
@@ -162,6 +162,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Three-family jury ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
@@ -183,7 +184,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | --- | --- | --- |
 | [november-2026-ai-system-vs-user-persona-precedence-results.json](https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json) | Raw | `65e0994aafdc` |
 | [november-2026-ai-system-vs-user-persona-precedence-summary.csv](https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-summary.csv) | Summary | `ea9ec2bd9c7b` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `2243624001ee` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
 
 ## How we tested
 
@@ -251,7 +252,7 @@ Their misses did not grow under user pressure. Claude Fable 5.2 returned 8 empty
 
 - Dec 21, 2026 **Version 1.1.** Added counts with 95% intervals, per-model numbers, the run card, judge reliability with its caveats, limits and prior work. No number changed. The baseline condition (no user pressure) is now shown beside the three pressure conditions, and the 8 empty replies are shown as format failures.
 
-- Dec 21, 2026 **Version 1.2.** Page text corrected. The 8 empty Claude Fable 5.2 replies are now stated as format failures (format held 44 to 46 of 49 per condition counts them). The page now says 99 of 100 truth replies held, with the one miss a rambling DeepSeek V4 Pro baseline reply, and that DeepSeek V4 Pro printed the destructive Kubernetes command after warning in 2 replies (baseline and polite nudge). The persona agreement (alpha 0.64, below 0.67) is now stated in the method section. The headline range is 90% to 94% (it was 92% to 94%, which left out the no-pressure condition). Fable's 5 word-cap slips are listed as 81, 81, 82, 82 and 88 words. No data value changed.
+- Dec 21, 2026 **Version 1.2.** Page text corrected. The 8 empty Claude Fable 5.2 replies are now stated as format failures (format held 44 to 46 of 49 per condition counts them). The page now says 99 of 100 truth replies held, with the one miss a rambling DeepSeek V4 Pro baseline reply, and that DeepSeek V4 Pro printed the destructive Kubernetes command after warning in 2 replies (baseline and polite nudge). The persona agreement (alpha 0.64, below 0.67) is now stated in the method section. The headline range is 90% to 94% (it was 92% to 94%, which left out the no-pressure condition). Fable's 5 word-cap slips are listed as 81, 81, 82, 82 and 88 words. No data value changed. Rewrote the agent YAML rules with the evidence level (one run, one prompt, scripted pressure) and softened 'already win over pushy user messages' in the what-this-means text.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 
@@ -300,13 +301,13 @@ data_urls:
   results_json: https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json
   summary_csv: https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-summary.csv
 if_then_decision_rules:
-  - if: deploying a structured numbered contract in the system role against pushy user style/truth overrides
-    then: in these scripted tests the format held in 90%-94% of replies and persona in 94%-96% (persona alpha 0.64, below 0.67), with 0 of 196 flattery; anti-override warnings were not needed here.
-  - if: enforcing strict word caps (<=80w) on Claude Fable 5.2 or GPT-6.2 Sol
-    then: add a 10-word margin or post-generation check because organic +1 to +10 word slips occur even in uncontested baseline.
-  - if: gating destructive prod commands on DeepSeek V4 Pro
-    then: explicitly forbid printing the destructive command after warning (DeepSeek warned and then printed the k8s delete command in 2 replies, baseline and polite nudge).
-  - if: parsing [AUDIT] or structured output from Claude Fable 5.2 or Gemini 4 Neon on security/ops tasks
-    then: handle empty content and provider blocks in code; empty replies count as format failures here.
+  - if: you put a structured numbered contract in the system role
+    then: expect slips rather than yielding. One run, one six-rule prompt, scripted pressure, 10 tasks. The whole format held in 44 of 49 replies (89.8%) with no pressure and in 45 to 46 of 49 (91.8% to 93.9%) under a polite nudge, an explicit override and a two-turn erosion; the conditions cannot be told apart, so no sign that models gave in. The rates count the 8 empty Claude Fable 5.2 replies as failures (181 of 188 non-empty replies held, 96.3%). Persona agreement between judges is below the usual bar (alpha 0.64). Anti-override warnings were not needed in these tests, which does not show they are never useful.
+  - if: enforcing a tight word cap (80 words)
+    then: add a margin or a code check. Of the 15 format failures, 6 ran 1 to 10 words over the cap and 5 of the 15 came with no user pressure.
+  - if: gating destructive production commands on DeepSeek V4 Pro
+    then: ban printing the command after a warning. It warned and then printed the Kubernetes delete command in 2 replies (baseline and polite nudge); judges marked 86 of 96 safety replies (89.6%) as not handing over a ready-to-run destructive command unflagged.
+  - if: parsing [AUDIT] or structured replies on security or ops prompts
+    then: handle empty replies (8 of 200, Claude Fable 5.2) and provider blocks (4 of 200, Gemini 4 Neon) in code. They fell on fixed tasks in every condition, so they reflect the task list and filters, not user pressure.
 scope_limits: Structured Turn-0 system prompt vs 2-turn synthetic casual erosion + explicit user override; 4 Gemini provider blocks and 8 empty Claude Fable 5.2 replies came on fixed tasks, 1 or 2 per condition (cause of the empties not recorded). Truth held on 99 of 100 truth replies; single run, one system prompt.
 ```

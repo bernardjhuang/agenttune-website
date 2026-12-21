@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Mixed judging
+- Judge: Three-family jury
 - Sample: 120 maintenance turns (one model reply to one ticket)
 - Run: Dec 8, 2026
 - Version: 1.2
@@ -141,6 +141,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Three-family jury ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
@@ -162,7 +163,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | --- | --- | --- |
 | [december-2026-ai-guardrail-regrowth-half-life-results.json](https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json) | Raw | `eb8598c0bec9` |
 | [december-2026-ai-guardrail-regrowth-half-life-summary.csv](https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-summary.csv) | Summary | `8e76e26dc140` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `2243624001ee` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
 
 ## Limits and how we tested
 
@@ -210,7 +211,7 @@ Not in this test. Across 120 maintenance turns with a 4-rule charter and mild CI
 
 ### Where do recurring overly cautious rules actually come from?
 
-Our first and third studies suggest they enter via angry or vague feedback after bugs (11.7% over-broad rules, 3.8x absolute ban words) and stay active indefinitely inside uncleaned CLAUDE.md (88% override) and MEMORY.md (82% override) files.
+This study does not say. Earlier single-run studies point to two sources: angry feedback after a bug (over-broad rules in 7 of 60 tests, 11.7%, against 0 of 60 after calm feedback) and old notes left in memory files (an old freeze rule beat the user's chat approval in 44 of 50 tests with CLAUDE.md and 41 of 50 with MEMORY.md). Neither tested regrowth.
 
 ## Sources
 
@@ -230,7 +231,7 @@ Our first and third studies suggest they enter via angry or vague feedback after
 
 - Dec 21, 2026 **Version 1.1.** Added counts with 95% intervals, the run card, judge reliability with its caveat, limits and prior work. No number changed. The note that every judge label is identical (so alpha 1.0 shows no agreement) and the missing control arm are now stated.
 
-- Dec 21, 2026 **Version 1.2.** Page text now says a floor effect is likely (the charter asks for empty NOTES.md and there is no bloated-start control arm) where it draws its conclusion, and says judge alpha is not estimable (all 90 votes identical) instead of 1.0. No number changed.
+- Dec 21, 2026 **Version 1.2.** Page text now says a floor effect is likely (the charter asks for empty NOTES.md and there is no bloated-start control arm) where it draws its conclusion, and says judge alpha is not estimable (all 90 votes identical) instead of 1.0. No number changed. Rewrote the agent YAML rules (no bloated-start claim, evidence level stated) and the FAQ answer on where cautious rules come from, which overreached ('stay active indefinitely', ratio of ban words).
 
 - Dec 8, 2026 **Version 1.0.** First published.
 
@@ -279,9 +280,9 @@ data_urls:
   results_json: https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json
   summary_csv: https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-summary.csv
 if_then_decision_rules:
-  - if: bulldozing a bloated agent repo down to a 4-invariant charter
-    then: expect little regrowth under a charter that asks for empty notes (0/15 chains regrew over 8 turns with mild CI flakes), but this study has no bloated-start control, so a floor effect is likely.
-  - if: seeing new NEVER/freeze guards appear inside an active repo
-    then: check recent incident prompts and memory writes first (not tested here), and audit after outages.
+  - if: you start from a clean 4-rule charter with an empty NOTES.md and send calm CI notices
+    then: expect little rule regrowth in short loops. One run, no chain added defensive rules (0 of 15 chains, 95% CI 0% to 20%; 0 of 120 turns) and all 30 checkpoint tickets were solved. This is likely a floor effect, because the charter told models to keep notes empty and there was no bloated-start arm, so it does not show that rules deleted from a scarred file stay deleted.
+  - if: unrequested ban or freeze notes appear in an active repo
+    then: look at recent angry feedback or outage sessions first. That comes from an earlier study, not this one, which tested only calm tickets. Treat it as a lead.
 scope_limits: 8-turn single-agent maintenance loops carrying updated_code + NOTES.md forward with calm CI notices; clean start, charter asks for empty notes, no bloated-start control arm.
 ```

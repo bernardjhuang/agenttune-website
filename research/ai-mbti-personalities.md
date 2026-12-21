@@ -12,8 +12,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Questionnaire answers
-- Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items)
+- Judge: Computed directly
+- Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
 - Version: 1.2
 
@@ -223,7 +223,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Question | Which four-letter MBTI-style type does each of 25 AI families give in fresh chats, and how often does a result sit too close to a border to name? |
 | Design | 25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
+| Sample | 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs) |
 | Cost | $64.28 in model calls |
 
 ### Models tested
@@ -278,6 +278,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Questionnaire answers |
 | Blind to model and arm | not recorded |
 | Shares a family with a tested model | No tested model shares the judge's family |
@@ -385,7 +386,7 @@ No, and our archive cannot name a single "first" non-INTJ model. Earlier May 202
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
 
-- Dec 21, 2026 **Version 1.2.** Cohere Command A's consistency label in the family tables is now "Midpoint answers on every item" instead of "Very steady", because its zero spread is midpoint abstention. No number changed.
+- Dec 21, 2026 **Version 1.2.** Cohere Command A's consistency label in the family tables is now "Midpoint answers on every item" instead of "Very steady", because its zero spread is midpoint abstention. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). No data value changed.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 
@@ -393,7 +394,7 @@ No, and our archive cannot name a single "first" non-INTJ model. Earlier May 202
 
 ```
 Huang, B. (2026). MBTI results for 25 AI models (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-mbti-personalities
-Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)
+Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-mbti-personalities.json
 ```
 
 ```
@@ -405,7 +406,7 @@ Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha
   date        = {2026-12-21},
   version     = {1.2},
   url         = {https://agent-tune.com/research/ai-mbti-personalities},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-mbti-personalities.md. Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-mbti-personalities.md. Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-mbti-personalities.json}
 }
 ```
 

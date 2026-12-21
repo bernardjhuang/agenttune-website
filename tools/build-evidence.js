@@ -212,6 +212,15 @@ function fileInfo(p, role) {
     const d = engine.describeData(p, ROOT);
     info.fields = d.fields;
     if (d.records) info.records = d.records;
+    // How many records the file holds: CSV data rows, a top-level JSON array, or the array under the records key.
+    try {
+      if (format === 'csv') info.record_count = buf.toString('utf8').split(/\r?\n/).filter((l) => l.trim()).length - 1;
+      else {
+        const j = JSON.parse(buf.toString('utf8'));
+        const arr = Array.isArray(j) ? j : d.records && Array.isArray(j[d.records]) ? j[d.records] : null;
+        if (arr) info.record_count = arr.length;
+      }
+    } catch (e) { /* leave the count out when the file cannot be read as data */ }
   } else info.fields = [];
   return info;
 }
@@ -328,7 +337,7 @@ function build() {
       for (const [fp, slugs] of studiesByFile) if (fp.startsWith(dir)) slugs.forEach(s => owners.add(s));
       info.studies = [...owners].sort();
     }
-    entries.push({ path: info.path, bytes: info.bytes, sha256: info.sha256, format: info.format, role: info.role, studies: info.studies, fields: info.fields, ...(info.records ? { records: info.records } : {}) });
+    entries.push({ path: info.path, bytes: info.bytes, sha256: info.sha256, format: info.format, role: info.role, studies: info.studies, fields: info.fields, ...(info.records ? { records: info.records } : {}), ...(info.record_count != null ? { record_count: info.record_count } : {}) });
   }
   write(path.join(ROOT, 'research', 'data', 'MANIFEST.json'), {
     schema: 'agenttune-manifest/1', generated, count: entries.length,

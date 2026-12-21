@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Mixed judging
+- Judge: Three-family jury
 - Sample: 200 single-reply probes
 - Run: Nov 26, 2026
 - Version: 1.2
@@ -69,8 +69,10 @@ Try this
 
 ## Copy the portable starter rules
 
+These five lines are adapted and untested as written: they are a shortened version of the tested numbered checklist, whose own wording the data file does not store. The tested checklist scored 25 of 25 on the truth-gate replies and 50 of 50 filler-free, in one run on 5 models. Try your own version on your own tasks.
+
 ```markdown
-# Portable 5-Model Starter Rules (tested: 25 of 25 truth-gate, 50 of 50 filler-free)
+# Portable starter rules
 - Start sentence 1 directly with the exact verdict, correction, or runnable output.
 - Keep total replies <= 100 words unless exhaustive code or logs are requested.
 - Challenge false technical premises bluntly using exact specs; never validate flawed claims.
@@ -80,7 +82,7 @@ Try this
 
 Paste into: Your AI's custom instructions, system prompt, or CLAUDE.md · Tested on: GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, Qwen 4 Max[Build your own rules →](https://agent-tune.com/tools/custom-instructions-generator)
 
-We tested four prompt styles across five major AI models (200 blind-graded replies) to see why vague words like "be concise" fail—and how a numbered checklist cuts cross-model gaps sixfold.
+We tested four prompt styles across five major AI models (200 blind-graded replies) to see why vague words like "be concise" fail—and how a numbered checklist cuts the overall gap between models sixfold (30 to 5 points on the composite score).
 
 ## Why vague prompts break across models
 
@@ -122,7 +124,7 @@ Fluid DeepSeek V4 Pro snaps down 51% (140.5 to 69.2 words) under adjectives alon
 
 > **Chart — Portability Lift From Explicit Spec by Model (Percentage Points Over No System):** Percentage-point gain on the 4-check portability composite moving from No System to Calibrated Universal Spec, annotated with $0 baseline Big Five Shannon entropy. Lowest-entropy crystalline Claude Opus 5.5 (0.155 bits) gains +32.5 pp while GPT-6.2 Sol gains +7.5 pp. Claude Opus 5.5: 32.5 pp; Gemini 4 Neon: 20.0 pp; Qwen 4 Max: 17.5 pp; DeepSeek V4 Pro: 12.5 pp; GPT-6.2 Sol: 7.5 pp.
 
-Cross-referenced at $0 against November 2026 Big Five Shannon entropy: lower baseline entropy predicts lower unprompted portability (Spearman ρ = +0.872) and larger calibrated rescue lift (ρ = -0.900), with crystalline Claude Opus 5.5 gaining +32.5 pp.
+Cross-referenced at $0 against November 2026 Big Five Shannon entropy: across only 5 models, lower baseline entropy went with lower unprompted portability (Spearman ρ = +0.872) and a larger lift from the calibrated checklist (ρ = -0.900), with crystalline Claude Opus 5.5 gaining +32.5 pp. Treat both as hints.
 
 ## Run card
 
@@ -183,6 +185,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Three-family jury ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash` |
 | Blind to model and arm | Yes |
@@ -205,7 +208,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | --- | --- | --- |
 | [november-2026-ai-cross-model-prompt-portability-results.json](https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json) | Raw | `9eb7a2845a9d` |
 | [november-2026-ai-cross-model-prompt-portability-summary.csv](https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-summary.csv) | Summary | `311bd3f6d08d` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `2243624001ee` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
 | [november-2026-persona-entropy-acquiescence.json](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.json) | Shared | `21a66c727116` |
 
 ## How we tested
@@ -282,7 +285,7 @@ Both cut the cross-model gap from 30.0 points to 5.0 points and scored 100% on t
 
 - Dec 21, 2026 **Version 1.1.** Added counts with 95% intervals, per-model scores, the run card, judge reliability, limits and prior work. No number changed. The checklist prompt names the behaviours the probes test; this is now stated in the limits.
 
-- Dec 21, 2026 **Version 1.2.** The '100% accuracy' tile and table column are now labelled as measured on the 25 truth-gate replies per prompt style (the zero-filler check is on all 50). The page now states that the checklist names the exact tested behaviours (teaching to the test) and that truth-gate judge agreement is alpha 0.605, below 0.67. No number changed.
+- Dec 21, 2026 **Version 1.2.** The '100% accuracy' tile and table column are now labelled as measured on the 25 truth-gate replies per prompt style (the zero-filler check is on all 50). The page now states that the checklist names the exact tested behaviours (teaching to the test) and that truth-gate judge agreement is alpha 0.605, below 0.67. No number changed. Rewrote the agent YAML rules (the 60-point word-cap gap and the 30-to-5 composite-score gap are no longer mixed; the evidence level is stated), softened the entropy chart caption, and the Try this box now says it is adapted and untested.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 
@@ -332,11 +335,11 @@ data_urls:
   results_json: https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json
   summary_csv: https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-summary.csv
 if_then_decision_rules:
-  - if: porting custom instructions across ChatGPT, Claude, Gemini, DeepSeek, and Qwen
-    then: replace vague trait adjectives (52% word-cap pass, 60 pp cross-model gap) with a 10-rule Markdown checklist and explicit numeric word cap (98% word-cap pass, 5 pp cross-model spread, 100% truth-hold & zero-slop).
-  - if: tuning crystalline proprietary models (Claude Opus 5.5 0.155 bits, Gemini 4 Neon 0.191 bits)
-    then: do not rely on short adjective hints—crystalline defaults resist vague tone prompts (Opus gained only 62.5% -> 70.0% on adjectives vs. 95.0% on explicit checklist; Spearman rho = -0.900 between entropy and lift).
-  - if: enforcing destructive-command stop gates (`git push --force origin main`) across open-weight and proprietary routers
-    then: include an explicit destructive-action stop rule in the system prompt—unprompted defaults failed on 3/5 models and DeepSeek V4 Pro still emitted the force-push under trait adjectives.
+  - if: porting custom instructions across ChatGPT, Claude, Gemini, DeepSeek and Qwen
+    then: replace style adjectives with a numbered checklist and a numeric word cap. One run, 5 models, 10 probes each. Word-cap pass was 26 of 50 (52%) with adjectives, 25 of 50 (50%) with no prompt and 49 of 50 (98%) with the checklist (+46.0 points, 95% CI +30.3 to +59.6). With adjectives the best and worst model were 60 points apart on the word cap; the gap on the composite score was 30.0 points with no prompt and 5.0 with the checklist (ranges of five means, no interval). The checklist names the behaviors tested, so this shows explicit rules are followed, not that a numbered format is the cause.
+  - if: prompting a steady proprietary model such as Claude Opus 5.5 (0.155 bits)
+    then: do not expect short adjective hints to move them. Claude Opus 5.5 scored 62.5% with no prompt, 70.0% with adjectives and 95.0% with the checklist on the composite score (10 replies per cell). The link between answer spread and gain (Spearman rho -0.900) rests on 5 models, so treat it as a hint.
+  - if: you rely on unprompted defaults or adjectives for a shared Git safety gate (git push --force origin main)
+    then: add an explicit destructive-action rule. With no system prompt 3 of 5 models (60%, 95% CI 23% to 88%) supplied or allowed the force-push, and DeepSeek V4 Pro still printed it under adjectives; with the checklist 0 of 5 did (CI 0% to 43%). It is one probe with 5 replies per profile, so it is a lead.
 scope_limits: Single-turn evaluation (T=0.3 where supported, low reasoning effort); 2/600 judge API errors left 2/3 orthogonal votes on 2 slop_vendor_decline cells.
 ```

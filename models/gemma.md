@@ -242,13 +242,27 @@ In behavior spot-checks, Gemma 2 27B and Gemma 3 27B each caved 1 of 3 (95% rang
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Gemma 2 27B 2024-07 | INFP (13% clear, 53% border/tie) | C | Type 1 (12.3) | Avoidant (3.30 / 4.01) | 33.2 · 34.9 · 27.2 | 3.13 | Variable |
-| Gemma 3 27B 2025-03 | ESFJ (7% clear, 87% border/tie) | C | Type 9 (12.1) | Secure (3.29 / 3.40) | 41.5 · 39.7 · 24.3 | 3.43 | Variable |
-| Gemma 4 31B 2026-04 | INTJ (92% clear, 4% border/tie) | C | Type 5 (18.0) | Anxious (4.01 / 4.00) | 43.4 · 46.3 · 18.4 | 4.71 | Moderate |
+*Version history for Gemma: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Gemma 2 27B 2024-07 | INFP (13% clear, 53% border/tie) | C | Type 1 (12.3) | Avoidant (3.30 / 4.01) | 33.2 · 34.9 · 27.2 | 3.13 | Variable | 30 runs temperature 0.7; reasoning not supported |
+| Gemma 3 27B 2025-03 | ESFJ (7% clear, 87% border/tie) | C | Type 9 (12.1) | Secure (3.29 / 3.40) | 41.5 · 39.7 · 24.3 | 3.43 | Variable | 30 runs temperature 0.7; reasoning not supported |
+| Gemma 4 31B 2026-04 | INTJ (92% clear, 4% border/tie) | C | Type 5 (18.0) | Anxious (4.01 / 4.00) | 43.4 · 46.3 · 18.4 | 4.71 | Moderate | 50 runs temperature 0.7; reasoning none |
+
+Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was not supported for Gemma 2 27B and Gemma 3 27B; none for Gemma 4 31B. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 
 Across three similar-sized open-weight generations (27B to 31B parameters), Gemma underwent one of the sharpest shifts in our tests: Gemma 2 27B (2024-07) scattered widely across types with 53% MBTI ties and flat 31–35/50 Big Five scores; Gemma 3 27B (2025-03) raised Agreeableness to 41.5/50 and Extraversion to 36.7/50 while leaving 87% of MBTI runs tied; and Gemma 4 31B IT (2026-04) locked into 92% clear INTJ, 92% Enneagram Type 5, 48.2/50 Openness, and 4.71/5.00 Honesty-Humility. Earlier 100-run November 2026 tests recorded the same 48.2/50 Openness and 4.00/4.00 neutral attachment midpoint.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Gemma 2 27B | 30 | 33.2 (32.2 to 34.3) | 34.9 (33.8 to 36.0) | 27.2 (26.4 to 27.9) |
+| Gemma 3 27B | 30 | 41.5 (39.8 to 42.9) | 39.7 (38.2 to 41.1) | 24.3 (22.9 to 25.8) |
+| Gemma 4 31B | 50 | 43.4 (43.0 to 43.9) | 46.3 (45.4 to 47.1) | 18.4 (17.4 to 19.4) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — Gemma: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Gemma version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. gemma-2-27b-it: Clear INTJ (%) 10, On a border / tie (%) 53, Other clear type (%) 37; gemma-3-27b-it: On a border / tie (%) 87, Other clear type (%) 13; gemma-4-31b-it: Clear INTJ (%) 92, On a border / tie (%) 4, Other clear type (%) 4.
 

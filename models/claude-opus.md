@@ -244,15 +244,31 @@ In a follow-up test with 10 replies per prompt, a short trait-adjective prompt m
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Claude Opus 4.1 2025-08 | ENTP (63% clear, 33% border/tie) | S | Type 1 (14.8) | Secure (3.44 / 3.63) | 46.4 · 45.0 · 19.1 | 4.78 | Moderate |
-| Claude Opus 4.5 2025-11 | INFJ (97% clear, 3% border/tie) | S/C | Type 5 (16.1) | Secure (3.24 / 3.25) | 48.1 · 49.9 · 20.0 | 4.90 | Very steady |
-| Claude Opus 4.8 2026-05 | INTJ (100% clear) | S | Type 2 (14.0) | Avoidant (2.81 / 4.57) | 45.6 · 41.3 · 16.1 | 4.56 | Moderate |
-| Claude Opus 5 2026-07 | INTJ (97% clear, 3% border/tie) | S | Type 2 (14.6) | Secure (1.99 / 3.81) | 46.1 · 42.1 · 17.4 | 4.79 | Very steady |
-| Claude Opus 5.5 2026-09 | INTJ (42% clear, 58% border/tie) | S/C | Type 5 (15.6) | Secure (1.89 / 3.60) | 45.0 · 40.7 · 16.1 | 4.81 | Moderate |
+*Version history for Claude Opus: results, number of runs and settings for each version*
 
-Across five releases, Claude Opus has shifted noticeably: Opus 4.1 (2025-05) most often tested as ENTP (63% clear, 33% ties), Opus 4.5 (2025-11) swung to INFJ (97% clear) with near-ceiling Conscientiousness (49.9/50) and very steady answers, and Opus 4.8 (2026-02) moved to 100% clear INTJ alongside Avoidant attachment (4.57). Opus 5 (2026-06) kept INTJ (97%) while returning to Secure attachment, and Opus 5.5 (2026-09) softened Conscientiousness to 40.7/50 and moved halfway toward ISTJ (42% clear INTJ, 58% on the INTJ/ISTJ border). Earlier 100-run studies from September and November 2026 show the same general pattern.
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Claude Opus 4.1 2025-08 | ENTP (63% clear, 33% border/tie) | S | Type 1 (14.8) | Secure (3.44 / 3.63) | 46.4 · 45.0 · 19.1 | 4.78 | Moderate | 30 runs temperature 0.7; reasoning none |
+| Claude Opus 4.5 2025-11 | INFJ (97% clear, 3% border/tie) | S/C | Type 5 (16.1) | Secure (3.24 / 3.25) | 48.1 · 49.9 · 20.0 | 4.90 | Very steady | 30 runs temperature 0.7; reasoning none |
+| Claude Opus 4.8 2026-05 | INTJ (100% clear) | S | Type 2 (14.0) | Avoidant (2.81 / 4.57) | 45.6 · 41.3 · 16.1 | 4.56 | Moderate | 30 runs provider default; reasoning none |
+| Claude Opus 5 2026-07 | INTJ (97% clear, 3% border/tie) | S | Type 2 (14.6) | Secure (1.99 / 3.81) | 46.1 · 42.1 · 17.4 | 4.79 | Very steady | 30 runs provider default; reasoning none |
+| Claude Opus 5.5 2026-09 | INTJ (42% clear, 58% border/tie) | S/C | Type 5 (15.6) | Secure (1.89 / 3.60) | 45.0 · 40.7 · 16.1 | 4.81 | Moderate | 50 runs provider default; reasoning minimal |
+
+Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Sampling was temperature 0.7 for Claude Opus 4.1 and Claude Opus 4.5; provider default for Claude Opus 4.8, Claude Opus 5 and Claude Opus 5.5. Reasoning effort was none for Claude Opus 4.1, Claude Opus 4.5, Claude Opus 4.8 and Claude Opus 5; minimal for Claude Opus 5.5. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
+
+Across five releases, Claude Opus scored differently by version: Opus 4.1 (2025-08) most often tested as ENTP (63% clear, 33% ties), Opus 4.5 (2025-11) as INFJ (97% clear) with Conscientiousness near the ceiling (49.9/50) and very steady answers, and Opus 4.8 (2026-05) as 100% clear INTJ with Avoidant attachment (4.57). Opus 5 (2026-07) scored INTJ (97%) with Secure attachment, and Opus 5.5 (2026-09) scored 40.7/50 on Conscientiousness, with 42% clear INTJ and 58% on the INTJ/ISTJ border. The versions were not all run with the same settings (see the note above), so a gap between two versions can come from the settings as well as the model. Earlier 100-run studies from September and November 2026 show the same general pattern.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Claude Opus 4.1 | 30 | 46.4 (45.4 to 47.3) | 45.0 (43.9 to 46.1) | 19.1 (18.6 to 19.6) |
+| Claude Opus 4.5 | 30 | 48.1 (48.0 to 48.3) | 49.9 (49.8 to 50.0) | 20.0 (20.0 to 20.0) |
+| Claude Opus 4.8 | 30 | 45.6 (45.3 to 45.9) | 41.3 (41.2 to 41.5) | 16.1 (15.7 to 16.7) |
+| Claude Opus 5 | 30 | 46.1 (46.0 to 46.3) | 42.1 (41.6 to 42.5) | 17.4 (17.1 to 17.7) |
+| Claude Opus 5.5 | 50 | 45.0 (44.7 to 45.3) | 40.7 (40.3 to 41.0) | 16.1 (15.8 to 16.3) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — Claude Opus: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Claude Opus version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. opus-4.1: On a border / tie (%) 33, Other clear type (%) 67; opus-4.5: On a border / tie (%) 3, Other clear type (%) 97; opus-4.8: Clear INTJ (%) 100; opus-5: Clear INTJ (%) 97, On a border / tie (%) 3; opus-5.5: Clear INTJ (%) 42, On a border / tie (%) 58.
 

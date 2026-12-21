@@ -11,8 +11,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Deterministic checks
-- Sample: 10,000 model mean over 100 fresh sessions (20 models); 10,000 stored answer sheets
+- Judge: Computed directly
+- Sample: 10,000 answer sheets (one questionnaire in one fresh session; 100 sessions per model, 20 models, 5 questionnaires per session)
 - Run: Nov 23, 2026
 - Version: 1.2
 
@@ -115,7 +115,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Question | Do the Big Five traits, and the other quizzes, separate AI models as independent signals, or is most of the difference one general factor? |
 | Design | 20 models (8 proprietary, 12 open-weight) x 5 inventories x 100 fresh sessions, all five inventories in one prompt per session. Correlations and principal components are computed across the 20 model means, with a pooled 2,000-sheet check for the Big Five, plus a multitrait-multimethod comparison of 18 trait scores across tests and an item audit of the 50 IPIP items. |
 | Collected | Nov 23, 2026 |
-| Sample | 10,000 model mean over 100 fresh sessions (20 models); 10,000 stored answer sheets |
+| Sample | 10,000 answer sheets (one questionnaire in one fresh session; 100 sessions per model, 20 models, 5 questionnaires per session) |
 
 ### Models tested
 
@@ -164,6 +164,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Deterministic checks |
 | Blind to model and arm | not recorded |
 | Shares a family with a tested model | No tested model shares the judge's family |
@@ -251,7 +252,7 @@ Across 20 models, DISC Influence correlates only +0.16 with Extraversion (+0.80 
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals (Fisher z for correlations, a model bootstrap for the factor shares), the run card, limits and prior work. No number on the page changed.
 
-- Dec 21, 2026 **Version 1.2.** Text corrected against the data. Fixed three table values (J-P rival link -0.80, not -0.78; attachment anxiety rival link Agreeableness -0.51, not Conscientiousness -0.57; N-S rival link Conscientiousness +0.50, which is larger than the +0.46 convergent link). Fixed the example gap on "Leave my belongings around" (2 points, not 4: scored 5 vs 3). Stated that the 9 physical or social items are tagged by keyword and range from 3% to 66% neutral. Described the first factor as a reading, not a tested cause, and gave its 95% interval over models (54% to 76%) beside the 63.6% figure. Removed untested causal wording (RLHF, post-training). No headline number changed.
+- Dec 21, 2026 **Version 1.2.** Text corrected against the data. Fixed three table values (J-P rival link -0.80, not -0.78; attachment anxiety rival link Agreeableness -0.51, not Conscientiousness -0.57; N-S rival link Conscientiousness +0.50, which is larger than the +0.46 convergent link). Fixed the example gap on "Leave my belongings around" (2 points, not 4: scored 5 vs 3). Stated that the 9 physical or social items are tagged by keyword and range from 3% to 66% neutral. Described the first factor as a reading, not a tested cause, and gave its 95% interval over models (54% to 76%) beside the 63.6% figure. Removed untested causal wording (RLHF, post-training). The sample unit read "model mean over 100 fresh sessions (20 models); 10,000 stored answer sheets"; the 10,000 are answer sheets (one questionnaire in one session), and the unit now says so. The statistics still use 20 model means. No headline number changed.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 
@@ -283,7 +284,7 @@ Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.js
 
 ```yaml
 study_id: ai_big_one_factor_collapse_mtmm
-sample_size: 10000 # 20 models x 5 instruments x n=100 fresh OpenRouter sessions
+sample_size: 10000 # answer sheets: 20 models x 100 fresh OpenRouter sessions x 5 questionnaires per session (2,000 sessions); the factor analysis uses the 20 model means
 api_cost_usd: 0.0
 data_urls:
   briefs_json: https://agent-tune.com/research/data/november-2026-agent-research-briefs.json

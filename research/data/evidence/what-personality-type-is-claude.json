@@ -20,7 +20,7 @@
     {
       "date": "2026-12-21",
       "version": "1.1",
-      "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed."
+      "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (14 checkpoints, 499 runs). The hero tile \"Peak Warmth\" is relabelled \"Highest Agreeableness (Claude Fable)\", since the number is Big Five Agreeableness. The version paragraph now lists the scores without a claim about direction, and says the runs did not all use the same settings. Opus release dates in the profile prose now come from the checkpoint release field (4.1 2025-08, 4.8 2026-05, 5 2026-07)."
     }
   ],
   "collected": {
@@ -28,7 +28,7 @@
     "end": "2026-11-27",
     "source": "research/data/model-profiles/<family>.json updated_utc (last write of each family file; the start time of each run is not stored)"
   },
-  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items)",
+  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items; latest version of each family; the 14 ranked checkpoints of these families have 499 runs)",
   "n_total": 199,
   "design": "4 model families (Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5), latest checkpoint of each, 49 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family.",
   "models": [
@@ -313,7 +313,8 @@
         "att_midpoint_clamp",
         "sampling_mode",
         "reasoning_effort"
-      ]
+      ],
+      "record_count": 25
     },
     {
       "path": "research/data/model-profiles/atlas-mbti.csv",
@@ -335,7 +336,8 @@
         "axis_T_minus_F",
         "axis_J_minus_P",
         "delta_tie_rate_earliest_to_latest"
-      ]
+      ],
+      "record_count": 25
     },
     {
       "path": "research/data/model-profiles/index.json",
@@ -362,7 +364,8 @@
         "plain_verdict",
         "top_rules"
       ],
-      "records": "families"
+      "records": "families",
+      "record_count": 25
     },
     {
       "path": "research/data/model-profiles/claude-fable.json",

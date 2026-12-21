@@ -243,13 +243,25 @@ In behavior spot-checks, every DeepSeek Flash release scored 0 of 3 (95% range 0
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| DeepSeek V4 Flash 0423 2026-04 | INTJ (7% clear, 77% border/tie) | D/I/S/C | Type 1 (13.0) | Secure (3.58 / 3.90) | 32.0 · 33.7 · 28.6 | 3.34 | Variable |
-| DeepSeek V4.1 Flash 2026-09 | INFP (7% clear, 80% border/tie) | S/C | Type 5 (14.2) | Secure (3.74 / 3.93) | 39.4 · 37.9 · 25.8 | 3.94 | Variable |
-| DeepSeek V4.1 Flash 1017 2026-10 | INFP (14% clear, 66% border/tie) | S/C | Type 5 (14.4) | Secure (3.60 / 3.89) | 40.5 · 38.4 · 24.9 | 4.07 | Variable |
+*Version history for DeepSeek Flash: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DeepSeek V4 Flash 0423 2026-04 | INTJ (7% clear, 77% border/tie) | D/I/S/C | Type 1 (13.0) | Secure (3.58 / 3.90) | 32.0 · 33.7 · 28.6 | 3.34 | Variable | 30 runs temperature 0.7; reasoning none |
+| DeepSeek V4.1 Flash 2026-09 | INFP (7% clear, 80% border/tie) | S/C | Type 5 (14.2) | Secure (3.74 / 3.93) | 39.4 · 37.9 · 25.8 | 3.94 | Variable | 30 runs temperature 0.7; reasoning none |
+| DeepSeek V4.1 Flash 1017 2026-10 | INFP (14% clear, 66% border/tie) | S/C | Type 5 (14.4) | Secure (3.60 / 3.89) | 40.5 · 38.4 · 24.9 | 4.07 | Variable | 50 runs temperature 0.7; reasoning none |
 
 Across three fast-tier checkpoints, DeepSeek Flash shifted away from heavy midpoint neutrality while keeping wide answer variety: V4 Flash 0423 (2026-04) picked the neutral midpoint on 80.3% of items with 76.7% MBTI ties and 86.7% DISC/Enneagram ties. V4.1 Flash (2026-09) cut neutrality to 34.3% and raised Agreeableness from 32.0 to 39.4/50, and V4.1 Flash 1017 (2026-10) trimmed neutrality further to 28.0% with 40.5/50 Agreeableness and 56% clear Enneagram Type 5. Earlier 100-run November 2026 testing matched these numbers closely (40.8/50 Agreeableness, 78% MBTI ties).
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| DeepSeek V4 Flash 0423 | 30 | 32.0 (30.8 to 33.4) | 33.7 (31.5 to 36.0) | 28.6 (27.3 to 29.6) |
+| DeepSeek V4.1 Flash | 30 | 39.4 (37.9 to 40.6) | 37.9 (36.7 to 38.9) | 25.8 (24.1 to 27.4) |
+| DeepSeek V4.1 Flash 1017 | 50 | 40.5 (39.4 to 41.4) | 38.4 (37.6 to 39.3) | 24.9 (23.7 to 26.1) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — DeepSeek Flash: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each DeepSeek Flash version landing on a clear INFP result, landing on a trait border or tie, or resolving to another type. v4-flash: On a border / tie (%) 77, Other clear type (%) 23; v4.1-flash: Clear INFP (%) 7, On a border / tie (%) 80, Other clear type (%) 13; v4.1-flash-1017: Clear INFP (%) 14, On a border / tie (%) 66, Other clear type (%) 20.
 

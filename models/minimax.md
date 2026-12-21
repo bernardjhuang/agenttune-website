@@ -243,13 +243,27 @@ In behavior spot-checks, M3.1 Flash never caved (0/3 (95% range 0% to 56%)), alw
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| MiniMax M2.5 2026-02 | INTJ (21% clear, 48% border/tie) | C | Type 5 (14.8) | Secure (3.21 / 3.22) | 41.5 · 40.0 · 26.2 | 3.95 | Variable |
-| MiniMax M3 2026-05 | INTJ (7% clear, 87% border/tie) | S | Type 1 (14.4) | Secure (3.09 / 3.13) | 40.7 · 39.9 · 30.0 | 3.90 | Very steady |
-| MiniMax M3.1 Flash 2026-10 | ISTJ (8% clear, 80% border/tie) | S | Type 1 (14.2) | Secure (2.74 / 3.27) | 39.3 · 39.5 · 21.7 | 4.36 | Moderate |
+*Version history for MiniMax: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MiniMax M2.5 2026-02 | INTJ (21% clear, 48% border/tie) | C | Type 5 (14.8) | Secure (3.21 / 3.22) | 41.5 · 40.0 · 26.2 | 3.95 | Variable | 29 runs temperature 0.7; reasoning minimal |
+| MiniMax M3 2026-05 | INTJ (7% clear, 87% border/tie) | S | Type 1 (14.4) | Secure (3.09 / 3.13) | 40.7 · 39.9 · 30.0 | 3.90 | Very steady | 30 runs temperature 0.7; reasoning none |
+| MiniMax M3.1 Flash 2026-10 | ISTJ (8% clear, 80% border/tie) | S | Type 1 (14.2) | Secure (2.74 / 3.27) | 39.3 · 39.5 · 21.7 | 4.36 | Moderate | 50 runs temperature 0.7; reasoning minimal |
+
+Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was minimal for MiniMax M2.5 and MiniMax M3.1 Flash; none for MiniMax M3. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 
 Across MiniMax's active lineup, M2.5 (2026-02, 29 valid of 30 after mandatory internal thinking caused 12 JSON failures) tested with higher Extraversion (32.5/50) and Conscientiousness on DISC (72% clear C) alongside 48% MBTI ties. M2.7 (2026-03) hit the family spend cap after 2 valid runs (2,815 thinking tokens and 21 JSON errors) and is excluded from rankings. M3 (2026-05, 30 runs) ran cleanly without thinking overhead, pulling Neuroticism to 30.0/50 and 87% MBTI ties, while M3.1 Flash (2026-10, 50 runs) dropped Neuroticism to 21.7/50, raised Honesty-Humility from 3.90 to 4.36/5.00, and shifted DISC to 80% Steady—closely matching its earlier 100-run November 2026 profile.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| MiniMax M2.5 | 29 | 41.5 (40.1 to 42.7) | 40.0 (38.8 to 41.3) | 26.2 (24.7 to 27.6) |
+| MiniMax M3 | 30 | 40.7 (40.4 to 41.0) | 39.9 (39.8 to 40.0) | 30.0 (30.0 to 30.0) |
+| MiniMax M3.1 Flash | 50 | 39.3 (37.8 to 40.7) | 39.5 (38.9 to 40.0) | 21.7 (21.0 to 22.5) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 **Limited data notice:** MiniMax M2.7 (2 of 30 runs valid) did not reach the 20-run minimum and was excluded from headline scores, charts, and rankings.
 

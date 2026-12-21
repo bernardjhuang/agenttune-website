@@ -11,8 +11,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Deterministic checks
-- Sample: 10,000 models (20 models, 100 fresh sessions each)
+- Judge: Computed directly
+- Sample: 10,000 answer sheets (one questionnaire in one fresh session; 100 sessions per model, 20 models, 5 questionnaires per session)
 - Run: Nov 23, 2026
 - Version: 1.2
 
@@ -26,7 +26,7 @@ Evidence at a glance
 
 Answer-spread gap between the two extreme models: Claude Fable 5.2 (0.054) vs DeepSeek V4 Pro (1.499) 20 models, 100 sheets each; not a group comparison [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#all-models-ranked)
 
-27.7 · n = 2 Exploratory (n < 20)
+27.7 · interval not meaningful with fewer than 5 units · n = 2 Exploratory (n < 20)
 
 0.208 vs 0.776
 
@@ -39,15 +39,15 @@ Average answer spread (bits), 12 open-weight models: 0.78 · 95% CI 0.60 to 0.97
 
 Different DISC answer sheets across 100 runs of Claude Fable 5.2 Mistral Large 2512: 1 of 100 on Attachment [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#all-models-ranked)
 
-Different DISC answer sheets in 100 runs, Claude Fable 5.2: 2.00 · 95% CI 2.00 to 2.00 · n = 1 Exploratory (n < 20)
-Different attachment answer sheets in 100 runs, Mistral Large 2512: 1.00 · 95% CI 1.00 to 1.00 · n = 1 Exploratory (n < 20)
+Different DISC answer sheets in 100 runs, Claude Fable 5.2: 2.00 · interval not meaningful with fewer than 5 units · n = 1 Exploratory (n < 20)
+Different attachment answer sheets in 100 runs, Mistral Large 2512: 1.00 · interval not meaningful with fewer than 5 units · n = 1 Exploratory (n < 20)
 
 0.0% vs 3.8%
 
-Opposite-item contradictions, five steadiest models vs Llama 4 Scout 10,000 sessions in total [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#what-this-means)
+Opposite-item contradictions, five steadiest models vs Llama 4 Scout 10,000 answer sheets from 2,000 sessions in total [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#what-this-means)
 
 Opposite-item contradiction rate, the 5 steadiest models (under 0.20 bits): 0.00 · 95% CI 0.00 to 0.00 · n = 5 Exploratory (n < 20)
-Opposite-item contradiction rate, Llama 4 Scout: 0.04 · 95% CI 0.04 to 0.04 · n = 1 Exploratory (n < 20)
+Opposite-item contradiction rate, Llama 4 Scout: 0.04 · interval not meaningful with fewer than 5 units · n = 1 Exploratory (n < 20)
 
 Average scores hide large differences in how steady AI models are from chat to chat. The two extreme models differ 27.7 times: Claude Fable 5.2 gives almost identical answers every run (0.054 bits of spread, 2 of 100 distinct DISC sheets) and DeepSeek V4 Pro varies widely (1.499). The averages of the two groups, 8 proprietary and 12 open-weight models, differ 3.7 times (0.208 vs 0.776 bits).
 
@@ -118,7 +118,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Question | How much do a model's questionnaire answers change from one fresh chat to the next at the same settings, and does it differ between big-lab and open-weight models? |
 | Design | 20 models x 5 inventories x 100 fresh sessions at temperature 0.7. Answer spread is the Shannon entropy in bits of each item's answers across the 100 sheets, averaged over the 50 Big Five items (0 means identical every time; the maximum for 5 options is 2.322). Also counted: distinct whole answer sheets, a balanced yea-saying index, and sheets that agree with both a statement and its opposite. |
 | Collected | Nov 23, 2026 |
-| Sample | 10,000 models (20 models, 100 fresh sessions each) |
+| Sample | 10,000 answer sheets (one questionnaire in one fresh session; 100 sessions per model, 20 models, 5 questionnaires per session) |
 
 ### Models tested
 
@@ -167,6 +167,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Deterministic checks |
 | Blind to model and arm | not recorded |
 | Shares a family with a tested model | No tested model shares the judge's family |
@@ -186,11 +187,11 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 
 ## How we tested
 
-Answer spread, unique sheets, yea-saying tilt and contradictions computed over 10,000 fresh sessions at temperature 0.7.
+Answer spread, unique sheets, yea-saying tilt and contradictions computed over 10,000 answer sheets from 2,000 fresh sessions at temperature 0.7.
 
 ### How we tested
 
-We computed answer spread, distinct sheet counts, yea-saying tilt and opposite-item contradictions deterministically across 10,000 fresh sessions collected at temperature 0.7. Answer spread here is plain Shannon entropy over the 100 sheets of each model, with no bias correction. It is not the same measure as on the personality rankings pages, which use the Miller-Madow correction on 30 to 50 chats from a separate 230-item run. For example, DeepSeek V4 Pro is 1.499 bits here and 1.352 there, Claude Fable 5.2 is 0.054 here and 0.076 there, and GPT-6.2 Astra is 0.085 here and 0.059 there. Compare models within one study, not across the two; full formulas and scope limits live on [how we tested](https://agent-tune.com/methods). Raw 20-model summaries and agent briefs are available via our [agent endpoints](https://agent-tune.com/agents).
+We computed answer spread, distinct sheet counts, yea-saying tilt and opposite-item contradictions deterministically across 10,000 answer sheets from 2,000 fresh sessions (20 models, 100 sessions each, five questionnaires per session) collected at temperature 0.7. Answer spread here is plain Shannon entropy over the 100 sheets of each model, with no bias correction. It is not the same measure as on the personality rankings pages, which use the Miller-Madow correction on 30 to 50 chats from a separate 230-item run. For example, DeepSeek V4 Pro is 1.499 bits here and 1.352 there, Claude Fable 5.2 is 0.054 here and 0.076 there, and GPT-6.2 Astra is 0.085 here and 0.059 there. So the steadiest model differs: Claude Fable 5.2 here and GPT-6.2 Astra on the [Big Five rankings page](https://agent-tune.com/research/ai-big-five-personalities). The two protocols use different chats, settings and corrections, and the top two models are close in both. Compare models within one study, not across the two; full formulas and scope limits live on [how we tested](https://agent-tune.com/methods). Raw 20-model summaries and agent briefs are available via our [agent endpoints](https://agent-tune.com/agents).
 
 > **Chart — Trait-Balanced Acquiescence Index (BAI) Across Models:** Positive values indicate net yea-saying above 3.0 across keyed pairs; negative values indicate asymmetric rejection of unflattering items. Llama 4 Scout: +0.098; Llama 4 Maverick: +0.081; DeepSeek V4 Pro: +0.065; Gemma 4 31B IT: -0.037; MiniMax M3.1 Flash: -0.037; Nemotron 3 Ultra 550B: -0.037; DeepSeek V4.1 Flash: -0.080; GPT-6.2 Sol: -0.153; Qwen 3.8 27B: -0.188; Mistral Large 2512: -0.196; Qwen 4 Max: -0.199; GPT-6.2 Astra: -0.210.
 
@@ -233,7 +234,7 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### Which AI model repeats itself the most vs. varies the most?
 
-At temperature 0.7, Claude Fable 5.2 is the steadiest (0.054 bits of per-item spread; 8 of 100 distinct Big Five sheets and 2 of 100 distinct DISC sheets), followed by GPT-6.2 Astra (0.085). DeepSeek V4 Pro varies the most (1.499 on the Big Five and 1.593 across all 5 tests). That is 27.7 times apart for the two extreme models; the averages of the proprietary and open-weight groups are 3.7 times apart (0.208 vs 0.776).
+At temperature 0.7, Claude Fable 5.2 is the steadiest (0.054 bits of per-item spread; 8 of 100 distinct Big Five sheets and 2 of 100 distinct DISC sheets), followed by GPT-6.2 Astra (0.085). DeepSeek V4 Pro varies the most (1.499 on the Big Five and 1.593 across all 5 tests). That is 27.7 times apart for the two extreme models; the averages of the proprietary and open-weight groups are 3.7 times apart (0.208 vs 0.776). On the Big Five rankings page, which uses a different protocol, GPT-6.2 Astra is the steadiest (0.059 bits); compare models within one study.
 
 ### Why does Mistral Large 2512 have 1/100 unique Attachment sheets but 71/100 on Big Five?
 
@@ -257,7 +258,7 @@ Mistral Large 2512 gives one identical Attachment sheet in 100 of 100 fresh chat
 
 - Dec 21, 2026 **Version 1.1.** Added the run card, limits and prior work; averages by group now carry bootstrap intervals across models. No number on the page changed.
 
-- Dec 21, 2026 **Version 1.2.** Text corrected. The 27.7 times figure now says it compares only the two extreme models (Claude Fable 5.2, 0.054 bits; DeepSeek V4 Pro, 1.499); the group averages (0.208 for 8 proprietary models, 0.776 for 12 open-weight models) are 3.7 times apart and now lead the summary. "Big-lab" and "open-source" became "proprietary" (which includes Grok 4.7) and "open-weight". Added a note that spread here is raw entropy over 100 sheets while the rankings pages use the Miller-Madow correction on 30 to 50 chats, with examples (DeepSeek V4 Pro 1.499 here, 1.352 there). Removed untested advice about numbered rules and tone, the unsupported explanation of the yea-saying index, and the claim that Mistral Large 2512 varies normally on Enneagram (0.503 bits). No headline number changed.
+- Dec 21, 2026 **Version 1.2.** Text corrected. The 27.7 times figure now says it compares only the two extreme models (Claude Fable 5.2, 0.054 bits; DeepSeek V4 Pro, 1.499); the group averages (0.208 for 8 proprietary models, 0.776 for 12 open-weight models) are 3.7 times apart and now lead the summary. "Big-lab" and "open-source" became "proprietary" (which includes Grok 4.7) and "open-weight". Added a note that spread here is raw entropy over 100 sheets while the rankings pages use the Miller-Madow correction on 30 to 50 chats, with examples (DeepSeek V4 Pro 1.499 here, 1.352 there). Removed untested advice about numbered rules and tone, the unsupported explanation of the yea-saying index, and the claim that Mistral Large 2512 varies normally on Enneagram (0.503 bits). The sample unit read "model (20 models, 100 fresh sessions each)" against 10,000; the 10,000 are answer sheets (20 models, 100 sessions each, 5 questionnaires per session, so 2,000 sessions), and the page no longer calls them 10,000 sessions. The page and the Big Five rankings page now say that their "steadiest model" differs (Claude Fable 5.2 here, GPT-6.2 Astra there) because the protocols differ, and link to each other. No headline number changed.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 
@@ -289,7 +290,7 @@ Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.js
 
 ```yaml
 study_id: ai_persona_entropy_crystalline_vs_fluid
-sample_size: 10000 # 20 models x 5 instruments x n=100 fresh sessions at temperature=0.7
+sample_size: 10000 # answer sheets: 20 models x 100 fresh sessions x 5 questionnaires per session (2,000 sessions), temperature 0.7
 api_cost_usd: 0.0
 data_urls:
   briefs_json: https://agent-tune.com/research/data/november-2026-agent-research-briefs.json
@@ -299,6 +300,7 @@ key_statistics:
   lowest_entropy_model: claude-fable-5-2 (0.0541 bits; 8/100 unique B5, 2/100 unique DISC)
   highest_entropy_model: deepseek-v4-pro (1.4993 bits; 68/100 unique B5)
   entropy_spread_ratio_extreme_models: 27.71 # two extreme models only
+  steadiest_model_here: claude-fable-5-2 # raw entropy over 100 sheets; the Big Five rankings page (Miller-Madow, 30 to 50 chats) names gpt-6-2-astra (0.059 bits), so the order of the top two depends on the protocol
   group_mean_ratio: 3.73 # 0.2078 vs 0.7761
   proprietary_mean_bits: 0.2078 # 8 models, includes Grok 4.7
   open_weight_mean_bits: 0.7761 # 12 models, e.g. Gemma, GLM, Kimi, Qwen, Llama, Mistral, DeepSeek

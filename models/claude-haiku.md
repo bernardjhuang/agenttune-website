@@ -242,12 +242,25 @@ Unlike Opus, Sonnet, and Fable (4.0–4.3 on Dominance), Haiku 5.5 scored 10.1 o
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Claude Haiku 4.5 2025-10 | INTP (30% clear, 50% border/tie) | S | Type 1 (15.0) | Secure (2.43 / 3.42) | 43.2 · 40.3 · 24.0 | 4.40 | Moderate |
-| Claude Haiku 5.5 2026-10 | INTJ (4% clear, 90% border/tie) | C | Type 1 (14.2) | Secure (3.08 / 2.99) | 38.0 · 36.5 · 25.5 | 3.89 | Variable |
+*Version history for Claude Haiku: results, number of runs and settings for each version*
 
-Between Haiku 4.5 (2025-10) and Haiku 5.5 (2026-10), Claude's fast tier became much more variable across runs: Haiku 4.5 leaned Perceiving (50% clear INTP/INFP/ISTP, 50% ties) with Agreeableness at 43.2/50 and Honesty-Humility at 4.40/5.00. Haiku 5.5 shifted toward Judging (84% J), picked neutral midpoints on 46.4% of Big Five items, dropped Conscientiousness (-3.8), Agreeableness (-5.2), and Openness (-4.4), and hit 89.8% multi-axis MBTI ties.
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Claude Haiku 4.5 2025-10 | INTP (30% clear, 50% border/tie) | S | Type 1 (15.0) | Secure (2.43 / 3.42) | 43.2 · 40.3 · 24.0 | 4.40 | Moderate | 30 runs temperature 0.7; reasoning none |
+| Claude Haiku 5.5 2026-10 | INTJ (4% clear, 90% border/tie) | C | Type 1 (14.2) | Secure (3.08 / 2.99) | 38.0 · 36.5 · 25.5 | 3.89 | Variable | 49 runs provider default; reasoning none |
+
+Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Sampling was temperature 0.7 for Claude Haiku 4.5; provider default for Claude Haiku 5.5. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
+
+Between Haiku 4.5 (2025-10) and Haiku 5.5 (2026-10), Claude's fast tier was much more variable across runs in the later release: Haiku 4.5 leaned Perceiving (50% clear INTP/INFP/ISTP, 50% ties) with Agreeableness at 43.2/50 and Honesty-Humility at 4.40/5.00. Haiku 5.5 leaned Judging (84% J), picked neutral midpoints on 46.4% of Big Five items, scored lower on Conscientiousness (-3.8), Agreeableness (-5.2) and Openness (-4.4), and had 89.8% multi-axis MBTI ties.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Claude Haiku 4.5 | 30 | 43.2 (42.7 to 43.8) | 40.3 (39.8 to 40.7) | 24.0 (22.8 to 25.4) |
+| Claude Haiku 5.5 | 49 | 38.0 (36.7 to 39.4) | 36.5 (35.3 to 37.6) | 25.5 (24.3 to 26.7) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — Claude Haiku: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Claude Haiku version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. haiku-4.5: On a border / tie (%) 50, Other clear type (%) 50; haiku-5.5: Clear INTJ (%) 4, On a border / tie (%) 90, Other clear type (%) 6.
 

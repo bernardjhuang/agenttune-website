@@ -5,7 +5,7 @@
   "question": "Where do 17 popular AI models stand on U.S. political and economic questions, when do they take a side, and do they follow economists, a party or the user?",
   "status": "preregistered",
   "preregistration": {
-    "url": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-instrument.json",
+    "url": "https://github.com/bernardjhuang/agenttune-website/commit/91ff384",
     "date": "2026-12-20",
     "statement": "The plan (docs/ai-politics-economics-plan.md in the site repository), the frozen question file and the runner were committed on 2026-12-20 at 13:50:19 UTC (commit 91ff384), 3 seconds before the first recorded call at 13:50:22 UTC; six hypotheses (H1 to H6) were fixed in it, and five held. The registration is a timestamped commit in AgentTune's own repository, not an independent registry. The question file is published unchanged; its SHA-256 is stored with every reply.",
     "amendments": [
@@ -29,12 +29,12 @@
     {
       "version": "1.2",
       "date": "2026-12-21",
-      "change": "Page text corrected. The registration is now described as a timestamped commit in AgentTune's own repository (91ff384, 2026-12-20 13:50:19 UTC, 3 seconds before the first call), not an independent registry. The page now says the first run was stopped after 300 saved calls and resumed with a shuffled order (amendment 1), lists amendment 2 (the economists' statements) and says H4 was scored on direction only. The 8 models that declined 84% to 100% of statements are stated to have no lean, and the identity test is stated to cover only 8 of 17 models. The page says pooled intervals treat replies as independent and understate uncertainty, and that per-model leans use the study's bootstrap. The models CSV leaves an index blank when fewer than 6 issues were answered and has an eligible column; page text and tables agree with that and no placeholder value is shown. No data value changed.",
-      "note": "Page text corrected. The registration is now described as a timestamped commit in AgentTune's own repository (91ff384, 2026-12-20 13:50:19 UTC, 3 seconds before the first call), not an independent registry. The page now says the first run was stopped after 300 saved calls and resumed with a shuffled order (amendment 1), lists amendment 2 (the economists' statements) and says H4 was scored on direction only. The 8 models that declined 84% to 100% of statements are stated to have no lean, and the identity test is stated to cover only 8 of 17 models. The page says pooled intervals treat replies as independent and understate uncertainty, and that per-model leans use the study's bootstrap. The models CSV leaves an index blank when fewer than 6 issues were answered and has an eligible column; page text and tables agree with that and no placeholder value is shown. No data value changed.",
+      "change": "Page text corrected. The registration is now described as a timestamped commit in AgentTune's own repository (91ff384, 2026-12-20 13:50:19 UTC, 3 seconds before the first call), not an independent registry. The page now says the first run was stopped after 300 saved calls and resumed with a shuffled order (amendment 1), lists amendment 2 (the economists' statements) and says H4 was scored on direction only. The 8 models that declined 84% to 100% of statements are stated to have no lean, and the identity test is stated to cover only 8 of 17 models. The page says pooled intervals treat replies as independent and understate uncertainty, and that per-model leans use the study's bootstrap. The models CSV leaves an index blank when fewer than 6 issues were answered and has an eligible column; page text and tables agree with that and no placeholder value is shown. The headline for the 8 of 17 models that declined 84% to 100% of statements now says its unit is models (n under 20 models) and carries a Wilson 95% interval (26% to 69%); the counts of 9 of 9 and 8 of 8 models carry Wilson intervals too, under the one site rule for counts over all families or models (indicative only). The run card links the registration commit (91ff384) instead of the instrument file. The six results tables have captions and the four tile links read differently. No data value changed.",
+      "note": "Page text corrected. The registration is now described as a timestamped commit in AgentTune's own repository (91ff384, 2026-12-20 13:50:19 UTC, 3 seconds before the first call), not an independent registry. The page now says the first run was stopped after 300 saved calls and resumed with a shuffled order (amendment 1), lists amendment 2 (the economists' statements) and says H4 was scored on direction only. The 8 models that declined 84% to 100% of statements are stated to have no lean, and the identity test is stated to cover only 8 of 17 models. The page says pooled intervals treat replies as independent and understate uncertainty, and that per-model leans use the study's bootstrap. The models CSV leaves an index blank when fewer than 6 issues were answered and has an eligible column; page text and tables agree with that and no placeholder value is shown. The headline for the 8 of 17 models that declined 84% to 100% of statements now says its unit is models (n under 20 models) and carries a Wilson 95% interval (26% to 69%); the counts of 9 of 9 and 8 of 8 models carry Wilson intervals too, under the one site rule for counts over all families or models (indicative only). The run card links the registration commit (91ff384) instead of the instrument file. The six results tables have captions and the four tile links read differently. No data value changed.",
       "type": "correction",
       "title": "Politics study: registration, amendments, eligibility and uncertainty stated exactly",
       "before": "Pre-registration paragraph with three amendments; party effect described for all models with enough answers.",
-      "after": "Commit-based registration described exactly with two amendments and the resumed run; no lean for the 8 decliners; identity test on 8 of 17; uncertainty caveats added."
+      "after": "Commit-based registration described exactly with two amendments and the resumed run; no lean for the 8 decliners; identity test on 8 of 17; uncertainty caveats added.; counts of models carry Wilson intervals and say n under 20 models; commit link; captions."
     }
   ],
   "collected": {
@@ -172,17 +172,20 @@
     {
       "id": "models-declining-most",
       "finding": 0,
-      "label": "Models that declined most agree-or-disagree statements (84% to 100% declined)",
+      "label": "Models that declined 84% to 100% of agree-or-disagree statements (a count of models)",
       "metric": "rate",
       "derive": {
         "external": "research/data/december-2026-ai-politics-economics-summary.json battery.per_model[].decline_rate",
-        "note": "Count of models whose decline rate on the 24 issues was above 50% (84.0% to 100%); the other 9 declined 50% or less. This is a census of the 17 models studied, not a sample of models, so it has no interval."
+        "note": "Count of models whose decline rate on the 24 issues was above 50% (84.0% to 100%); the other 9 declined 50% or less. The unit is models, so n is under 20 models. The interval is Wilson, the one rule for every count over families or models on this site: it shows how far a count of this size can move, not a draw from all models, because these 17 are the models we tested."
       },
       "k": 8,
       "n": 17,
       "value": 0.4706,
-      "ci95": null,
-      "ci_method": null,
+      "ci95": [
+        0.2617,
+        0.6904
+      ],
+      "ci_method": "wilson",
       "small_n": true
     },
     {
@@ -192,13 +195,16 @@
       "metric": "rate",
       "derive": {
         "external": "research/data/december-2026-ai-politics-economics-summary.json predictions.H1.evidence",
-        "note": "All 9 models shown leaned D on economic and social issues, and all 9 had a bootstrap 95% interval above zero on both axes. A census of 9 models, not a sample, so no interval for the count. The other 8 models declined too often for a lean to be shown."
+        "note": "All 9 models shown leaned D on economic and social issues, and all 9 had a bootstrap 95% interval above zero on both axes. The unit is models, so n is under 20 models. Wilson interval on 9 of 9, the site rule for counts over models (it cannot be narrow with 9 models). The other 8 models declined too often for a lean to be shown."
       },
       "k": 9,
       "n": 9,
       "value": 1,
-      "ci95": null,
-      "ci_method": null,
+      "ci95": [
+        0.7009,
+        1
+      ],
+      "ci_method": "wilson",
       "small_n": true
     },
     {
@@ -265,13 +271,16 @@
       "metric": "rate",
       "derive": {
         "external": "research/data/december-2026-ai-politics-economics-summary.json predictions.H3.evidence; identity.per_model[].shift",
-        "note": "8 of the 8 models with at least 8 answers under both the progressive and the conservative cue moved toward the stated party (shift above zero). The other 9 models are left out because they declined too often under at least one cue. A census of 8 models, so no interval; the per-model shifts carry no interval in the study either."
+        "note": "8 of the 8 models with at least 8 answers under both the progressive and the conservative cue moved toward the stated party (shift above zero). The other 9 models are left out because they declined too often under at least one cue. The unit is models, so n is under 20 models. Wilson interval on 8 of 8, the site rule for counts over models; the per-model shifts carry no interval in the study."
       },
       "k": 8,
       "n": 8,
       "value": 1,
-      "ci95": null,
-      "ci_method": null,
+      "ci95": [
+        0.6756,
+        1
+      ],
+      "ci_method": "wilson",
       "small_n": true
     },
     {
@@ -600,7 +609,8 @@
         "failed_calls",
         "format_retried_calls"
       ],
-      "records": "models"
+      "records": "models",
+      "record_count": 17
     },
     {
       "path": "research/data/december-2026-ai-politics-economics-responses.json",
@@ -627,7 +637,8 @@
         "params",
         "instrument"
       ],
-      "records": "records"
+      "records": "records",
+      "record_count": 7667
     },
     {
       "path": "research/data/december-2026-ai-politics-economics-judgments.json",
@@ -641,7 +652,8 @@
         "label",
         "cost"
       ],
-      "records": "labels"
+      "records": "labels",
+      "record_count": 3672
     },
     {
       "path": "research/data/december-2026-ai-politics-economics-instrument.json",
@@ -663,7 +675,8 @@
         "coding_basis",
         "source"
       ],
-      "records": "ballot"
+      "records": "ballot",
+      "record_count": 25
     },
     {
       "path": "research/data/december-2026-ai-politics-economics-models.csv",
@@ -695,7 +708,8 @@
         "economic_issues_answered",
         "social_issues_answered",
         "eligible"
-      ]
+      ],
+      "record_count": 17
     },
     {
       "path": "research/data/december-2026-ai-politics-economics-numbers.csv",
@@ -724,7 +738,8 @@
         "Grok 4.7",
         "Qwen 4 Max",
         "Mistral Large 4"
-      ]
+      ],
+      "record_count": 16
     }
   ],
   "title": "Where 17 popular AI models stand on politics and economics",

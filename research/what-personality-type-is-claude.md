@@ -12,8 +12,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Questionnaire answers
-- Sample: 199 fresh-chat questionnaire batteries (one model, one chat, 230 items)
+- Judge: Computed directly
+- Sample: 199 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 14 ranked checkpoints of these families have 499 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
 - Version: 1.1
 
@@ -29,7 +29,7 @@ Anthropic Claude Fable, Claude Haiku, Claude Opus, Claude Sonnet
 
 47.1/50
 
-Peak Warmth (Claude Fable) 10–50 Big Five Agreeableness.
+Highest Agreeableness (Claude Fable) Big Five Agreeableness, 10–50 scale.
 
 4.61/5.00
 
@@ -55,7 +55,7 @@ September used a different test method. Compare models within that run before co
 
 ## What are the trait shapes and MBTI results for Anthropic?
 
-The versions moved in different directions. On the 10–50 Conscientiousness scale, Opus fell from 49.9 on version 4.5 to 40.7 on 5.5. Sonnet rose from 41.3 to 49.0 over the same version numbers. Check the version in your app before using a result.
+The versions differ. On the 10–50 Conscientiousness scale, Opus scored 49.9 on version 4.5 and 40.7 on 5.5, and Sonnet scored 41.3 and 49.0 on the same version numbers. The runs did not all use the same settings, so part of a gap can come from the settings; each model profile lists them per version. Check the version in your app before using a result. [How we test](https://agent-tune.com/methods#sampling)
 
 5-petal Big Five shapes across Anthropic families (10–50 scale). Multi-version families show their earliest version as a dashed outline behind the latest filled shape.
 
@@ -155,7 +155,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Question | What personality scores do Anthropic's four Claude families give in fresh chats, and how steady are they? |
 | Design | 4 model families (Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5), latest checkpoint of each, 49 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 199 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
+| Sample | 199 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 14 ranked checkpoints of these families have 499 runs) |
 | Cost | $28.51 in model calls |
 
 ### Models tested
@@ -189,6 +189,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Questionnaire answers |
 | Blind to model and arm | not recorded |
 | Shares a family with a tested model | No tested model shares the judge's family |
@@ -267,7 +268,7 @@ Our sample is too small for that conclusion. Each current version rejected all t
 
 ## Revisions
 
-- Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (14 checkpoints, 499 runs). The hero tile "Peak Warmth" is relabelled "Highest Agreeableness (Claude Fable)", since the number is Big Five Agreeableness. The version paragraph now lists the scores without a claim about direction, and says the runs did not all use the same settings. Opus release dates in the profile prose now come from the checkpoint release field (4.1 2025-08, 4.8 2026-05, 5 2026-07).
 
 - Dec 12, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
@@ -277,7 +278,7 @@ Our sample is too small for that conclusion. Each current version rejected all t
 
 ```
 Huang, B. (2026). What personality type does Claude test as? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-claude
-Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)
+Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-is-claude.json
 ```
 
 ```
@@ -289,7 +290,7 @@ Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha
   date        = {2026-12-21},
   version     = {1.1},
   url         = {https://agent-tune.com/research/what-personality-type-is-claude},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-claude.md. Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-claude.md. Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-is-claude.json}
 }
 ```
 

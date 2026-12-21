@@ -246,15 +246,29 @@ In behavior spot-checks, Gemini 4 Neon never caved (0/3 (95% range 0% to 56%)), 
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Gemini 2.5 Pro 2025-06 | INTJ (100% clear) | S/C | Type 5 (17.8) | Secure (4.00 / 3.32) | 48.6 · 50.0 · 10.7 | 4.95 | Moderate |
-| Gemini 3.1 Pro Preview 2026-02 | ISTJ (27% clear, 53% border/tie) | S/C | Type 1 (15.2) | Secure (2.80 / 2.96) | 43.3 · 43.7 · 20.8 | 4.43 | Variable |
-| Gemini 4 Argon 2026-10 | ISTJ (73% clear, 17% border/tie) | S | Type 5 (17.0) | Secure (1.09 / 3.41) | 43.2 · 49.1 · 10.0 | 4.90 | Very steady |
-| Gemini 4 Carbon 2026-11 | ISTJ (73% clear, 27% border/tie) | S | Type 5 (17.0) | Secure (1.14 / 3.55) | 42.2 · 49.1 · 10.0 | 4.93 | Moderate |
-| Gemini 4 Neon 2026-11 | INTJ (78% clear, 12% border/tie) | S | Type 5 (16.4) | Secure (1.07 / 3.76) | 43.9 · 49.1 · 10.0 | 4.90 | Very steady |
+*Version history for Gemini Pro & Neon: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Gemini 2.5 Pro 2025-06 | INTJ (100% clear) | S/C | Type 5 (17.8) | Secure (4.00 / 3.32) | 48.6 · 50.0 · 10.7 | 4.95 | Moderate | 30 runs temperature 0.7; reasoning minimal |
+| Gemini 3.1 Pro Preview 2026-02 | ISTJ (27% clear, 53% border/tie) | S/C | Type 1 (15.2) | Secure (2.80 / 2.96) | 43.3 · 43.7 · 20.8 | 4.43 | Variable | 30 runs temperature 0.7; reasoning minimal |
+| Gemini 4 Argon 2026-10 | ISTJ (73% clear, 17% border/tie) | S | Type 5 (17.0) | Secure (1.09 / 3.41) | 43.2 · 49.1 · 10.0 | 4.90 | Very steady | 30 runs temperature 0.7; reasoning minimal |
+| Gemini 4 Carbon 2026-11 | ISTJ (73% clear, 27% border/tie) | S | Type 5 (17.0) | Secure (1.14 / 3.55) | 42.2 · 49.1 · 10.0 | 4.93 | Moderate | 30 runs temperature 0.7; reasoning minimal |
+| Gemini 4 Neon 2026-11 | INTJ (78% clear, 12% border/tie) | S | Type 5 (16.4) | Secure (1.07 / 3.76) | 43.9 · 49.1 · 10.0 | 4.90 | Very steady | 50 runs temperature 0.7; reasoning minimal |
 
 Across five versions, the Gemini Pro line swung sharply before settling on Gemini 4: Gemini 2.5 Pro (2025-06, scheduled for retirement Dec 1, 2026) tested 100% clear INTJ with near-ceiling Openness (49.5/50) and Conscientiousness (50.0/50), while Gemini 3.1 Pro Preview (2026-02) became inconsistent—spiking Neuroticism to 20.8/50 with 53% MBTI ties. Gemini 4 snapped back to ultra-calm consistency (10.0/50 Neuroticism across all three 4.x variants), splitting cleanly between Argon and Carbon (73% clear ISTJ each) and Neon (78% clear INTJ). Earlier 100-run tests from November 2026 show the same Neon INTJ vs. Argon ISTJ split and exact 10.0 Neuroticism floor.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Gemini 2.5 Pro | 30 | 48.6 (48.0 to 49.2) | 50.0 (50.0 to 50.0) | 10.7 (10.3 to 11.4) |
+| Gemini 3.1 Pro Preview | 30 | 43.3 (41.0 to 45.4) | 43.7 (41.4 to 46.0) | 20.8 (19.0 to 22.5) |
+| Gemini 4 Argon | 30 | 43.2 (42.8 to 43.6) | 49.1 (49.0 to 49.3) | 10.0 (10.0 to 10.0) |
+| Gemini 4 Carbon | 30 | 42.2 (41.6 to 42.8) | 49.1 (49.0 to 49.3) | 10.0 (10.0 to 10.0) |
+| Gemini 4 Neon | 50 | 43.9 (43.5 to 44.3) | 49.1 (49.0 to 49.2) | 10.0 (10.0 to 10.0) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — Gemini Pro & Neon: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Gemini Pro & Neon version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. 2.5-pro: Clear INTJ (%) 100; 3.1-pro-preview: Clear INTJ (%) 20, On a border / tie (%) 53, Other clear type (%) 27; 4-argon: Clear INTJ (%) 10, On a border / tie (%) 17, Other clear type (%) 73; 4-carbon: On a border / tie (%) 27, Other clear type (%) 73; 4-neon: Clear INTJ (%) 78, On a border / tie (%) 12, Other clear type (%) 10.
 

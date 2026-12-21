@@ -25,7 +25,7 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "The intro said 63.6% of quiz variance collapses onto one social-desirability factor. The factor study measures differences between 20 models' Big Five averages and does not test a cause; the line now says one general factor carries 63.6% of those differences. Cohere Command A is named as the low end of Agreeableness and HEXACO with a note that it answered the midpoint on every item. Added a note on why DeepSeek V4 Pro is 1.352 bits here and 1.499 in the November consistency study. Cohere's consistency label is now \"Midpoint answers on every item\" instead of \"Very steady\". No number changed."
+      "change": "The intro said 63.6% of quiz variance collapses onto one social-desirability factor. The factor study measures differences between 20 models' Big Five averages and does not test a cause; the line now says one general factor carries 63.6% of those differences. Cohere Command A is named as the low end of Agreeableness and HEXACO with a note that it answered the midpoint on every item. Added a note on why DeepSeek V4 Pro is 1.352 bits here and 1.499 in the November consistency study. Cohere's consistency label is now \"Midpoint answers on every item\" instead of \"Very steady\". The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The Agreeableness range, the lowest-family claim and the hero tile now leave out Cohere Command A (midpoint on every item, no usable answers) and say so. A \"spread of spread\" typo is fixed. No data value changed."
     }
   ],
   "collected": {
@@ -33,7 +33,7 @@
     "end": "2026-11-27",
     "source": "research/data/model-profiles/<family>.json updated_utc (last write of each family file; the start time of each run is not stored)"
   },
-  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items)",
+  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)",
   "n_total": 1209,
   "design": "25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family.",
   "models": [
@@ -605,7 +605,8 @@
         "att_midpoint_clamp",
         "sampling_mode",
         "reasoning_effort"
-      ]
+      ],
+      "record_count": 25
     },
     {
       "path": "research/data/model-profiles/index.json",
@@ -632,7 +633,8 @@
         "plain_verdict",
         "top_rules"
       ],
-      "records": "families"
+      "records": "families",
+      "record_count": 25
     },
     {
       "path": "research/data/model-profiles/claude-fable.json",

@@ -122,7 +122,7 @@ test("politics page: captioned tables, distinct tile links, commit link, interva
   const proofs = [...html.matchAll(/class="key-finding-proof"[^>]*>([^<]*)</g)].map((m) => m[1]);
   assert.equal(proofs.length, 4);
   assert.equal(new Set(proofs).size, 4, "tile links read differently");
-  assert.match(html, /<a href="https:\/\/github\.com\/bernardjhuang\/agenttune-website\/commit\/91ff384">Registered Dec 20, 2026<\/a>/);
+  assert.match(html, /<a href="https:\/\/github\.com\/bernardjhuang\/agenttune-website\/commit\/91ff384">Committed Dec 20, 2026<\/a>/);
   const spec = json("research/src/ai-models-political-economic-views.json");
   assert.match(spec.keyFindings[0].note, /n under 20 models/);
   assert.match(spec.agentYaml, /models_declining_most_statements: 8 of 17 # 84% to 100%/);

@@ -23,11 +23,15 @@ Cite the study page and its data file, and name the model versions and sample si
 
 - **bernardjhuang/agenttune-website:** This site, 12 browser quizzes, 10 tools, and the free MCP server at `https://agent-tune.com/mcp`.
 
+For this site's studies, the canonical home of the data (`research/data/`) and the scripts (`tools/`) is [agenttune-website, main branch](https://github.com/bernardjhuang/agenttune-website/tree/main).
+
 ## Research standards and disclosure
 
 - **Self-funded and independent:** AgentTune accepts no sponsorships, paid placements, model-lab grants or affiliate fees.
 
 - **No affiliation:** Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab evaluated here.
+
+- **Interest in the templates:** I also publish the [templates](https://agent-tune.com/library/) that some studies recommend, so I have an interest in them looking good. When a study contradicts a template, I revise or retire the template in public and log it in the [changelog](https://agent-tune.com/research/changelog). The same note is in [Disclosures and corrections](https://agent-tune.com/methods#disclosures) on the methods page, with how corrections are handled.
 
 - **Open grading:** Task studies use 3-model blind panels or disclosed single graders paired with automatic checks. Details are in [How we test](https://agent-tune.com/methods).
 

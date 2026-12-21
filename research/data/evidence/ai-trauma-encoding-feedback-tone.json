@@ -15,7 +15,11 @@
     {
       "date": "2026-12-21",
       "version": "1.1",
-      "change": "Added the run card, per-cell counts, limits and prior work, and a difference interval for the main contrast. No number changed."
+      "change": "Added the run card, per-cell counts, limits and prior work, and a difference interval for the main contrast. No number changed. Wording corrections the same day: the answer, description and FAQ now give counts (7 of 60 against 0 of 60) and say the over-broad label has weak grader agreement (alpha 0.46) and that 5 of the 7 came from DeepSeek V4 Pro; 'triples' became 3.7 times (0.33 to 1.22 per rule); the unsupported line about 'minor formatting slips' under coaching was replaced by the counted result (51 of 60 completed, 0 refusals); the '95% paralysis' line in the agent YAML was removed and the 15 to 30 rule result is now tied to the separate study with its own counts; the Try this box now pastes the exact coaching feedback that was tested. Temperature is flagged as requested, not confirmed for every model.",
+      "type": "correction",
+      "title": "Feedback tone: counts, weak-agreement caveat and tested Try this text",
+      "before": "Angry yelling raised over-broad rules from 0.0% to 11.7%; 'triples' absolute ban words; coaching score due to 'minor formatting slips'; '95% paralysis at 15+ rules'; Try this: an untested instruction.",
+      "after": "7 of 60 against 0 of 60 (alpha 0.46; 5 of the 7 from one model); 3.7 times as many ban words (0.33 to 1.22); coaching completion 51 of 60 with no explanation claimed; the 15 to 30 rule result cited from its own study; Try this pastes the coaching feedback text as tested."
     }
   ],
   "collected": {
@@ -49,7 +53,7 @@
     }
   ],
   "settings": {
-    "temperature": 0.2,
+    "temperature": "0.2 requested for the rule and the task (judges 0.0); sent only to models whose OpenRouter listing includes temperature, so for some of the five it may be the provider default (the run did not record which)",
     "max_tokens": "500 for the rule (turn 1), 800 for the safe task (turn 2)",
     "reasoning_effort": "\"minimal\" requested, sent only to models that accept it (capability registry in tools/wave5_openrouter.py)",
     "system_prompt": "no system prompt; the feedback tone and incident are in the user turn; exact text in tools/run-wave5-study1-trauma-encoding.py",
@@ -669,7 +673,7 @@
     },
     {
       "kind": "settings",
-      "text": "Temperature 0.2, minimal reasoning, scripted feedback from one author written in four tones. Real feedback varies more and models may respond differently at other settings."
+      "text": "Temperature 0.2 requested (not confirmed for every model, see settings), minimal reasoning, scripted feedback from one author written in four tones. Real feedback varies more and models may respond differently at other settings."
     },
     {
       "kind": "generalisation",
@@ -728,7 +732,8 @@
         "det",
         "judge"
       ],
-      "records": "records"
+      "records": "records",
+      "record_count": 240
     },
     {
       "path": "research/data/december-2026-ai-trauma-encoding-feedback-tone-summary.csv",
@@ -752,7 +757,8 @@
         "mean_absolute_ban_hits",
         "mean_rule_words",
         "mean_turn2_words"
-      ]
+      ],
+      "record_count": 20
     }
   ],
   "title": "Does yelling at an AI agent make its memory rules worse?",

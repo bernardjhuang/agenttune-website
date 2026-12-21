@@ -93,11 +93,11 @@ The evidence · 540 replies
 
 ## Do written rules improve accuracy?
 
-It depended on the model. DeepSeek V4 Pro gained the most on our 20 tasks. GPT started at 100% and missed one answer with the added rules.
+It depended on the model. DeepSeek V4 Pro gained the most: +16.7 points by the original grader and +11.7 points by a second jury (95% CI +0.3 to +23.5), and the gain came from 5 of our 20 tasks. GPT started at 100% and missed one answer with the added rules.
 
 [Read the study and see the data →](https://agent-tune.com/research/does-personality-tuning-change-ai-answers) [How we test](https://agent-tune.com/methods)
 
-*Answers graded correct*
+*Answers graded correct by the original grader*
 
 | Model | Default | Plain rules |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ It depended on the model. DeepSeek V4 Pro gained the most on our 20 tasks. GPT s
 | Claude Fable 5.2 | 96.7% | 100% |
 | GPT-6.2 Sol | 100% | 98.3% |
 
-One AI grader scored 60 replies per model in each condition. The full study also tested rules with a personality label. Other tasks and graders may give different results.
+One AI grader scored 60 replies per model in each condition; a second jury of three judges from other labs re-graded them (DeepSeek V4 Pro: 83.3% by default, 95.0% with plain rules). The study tested rules with and without an INTJ label, not a label alone. Other tasks and graders may give different results.
 
 ## Try it on a real task
 

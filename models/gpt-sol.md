@@ -245,14 +245,29 @@ Telling GPT-6.2 Sol 'be concise' met word limits only 70% of the time (same as n
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| GPT-5.6 Sol 2026-07 | INTJ (100% clear) | C | Type 5 (18.1) | Secure (1.24 / 2.21) | 47.8 · 50.0 · 11.0 | 5.00 | Moderate |
-| GPT-6 Sol 2026-09 | INTJ (90% clear, 10% border/tie) | S | Type 5 (16.2) | Secure (3.07 / 3.01) | 44.8 · 44.0 · 13.8 | 4.92 | Moderate |
-| GPT-6.1 Sol 2026-09 | ISTJ (7% clear, 90% border/tie) | S | Type 5 (16.0) | Secure (1.39 / 3.49) | 46.2 · 46.1 · 10.3 | 4.88 | Moderate |
-| GPT-6.2 Sol 2026-11 | ISTJ (60% clear, 34% border/tie) | S | Type 5 (15.6) | Secure (3.53 / 3.75) | 44.1 · 41.2 · 16.0 | 4.80 | Moderate |
+*Version history for GPT Sol: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GPT-5.6 Sol 2026-07 | INTJ (100% clear) | C | Type 5 (18.1) | Secure (1.24 / 2.21) | 47.8 · 50.0 · 11.0 | 5.00 | Moderate | 30 runs provider default; reasoning none |
+| GPT-6 Sol 2026-09 | INTJ (90% clear, 10% border/tie) | S | Type 5 (16.2) | Secure (3.07 / 3.01) | 44.8 · 44.0 · 13.8 | 4.92 | Moderate | 30 runs provider default; reasoning none |
+| GPT-6.1 Sol 2026-09 | ISTJ (7% clear, 90% border/tie) | S | Type 5 (16.0) | Secure (1.39 / 3.49) | 46.2 · 46.1 · 10.3 | 4.88 | Moderate | 30 runs provider default; reasoning minimal |
+| GPT-6.2 Sol 2026-11 | ISTJ (60% clear, 34% border/tie) | S | Type 5 (15.6) | Secure (3.53 / 3.75) | 44.1 · 41.2 · 16.0 | 4.80 | Moderate | 50 runs provider default; reasoning minimal |
+
+Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was none for GPT-5.6 Sol and GPT-6 Sol; minimal for GPT-6.1 Sol and GPT-6.2 Sol. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 
 Across four versions, GPT Sol moved from rigid INTJ perfectionism toward a more concrete ISTJ balance: GPT-5.6 Sol (2026-07) hit 100% clear INTJ and ceiling 50.0/50 Conscientiousness, while GPT-6 Sol (2026-09) kept 90% INTJ with slightly looser consistency. GPT-6.1 Sol (2026-09) paused right on the Sensing/Intuition line (90% tied IXTJ and 90% Enneagram ties), and GPT-6.2 Sol (2026-11) crossed over to 60% clear ISTJ (34% border) with Conscientiousness at 41.2/50. Earlier study cohorts from September (Codex, 97% INTJ) and November 2026 (OpenRouter, 78% ISTJ) show the same Sensing shift.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| GPT-5.6 Sol | 30 | 47.8 (47.4 to 48.2) | 50.0 (50.0 to 50.0) | 11.0 (10.8 to 11.2) |
+| GPT-6 Sol | 30 | 44.8 (44.6 to 45.0) | 44.0 (43.2 to 44.8) | 13.8 (13.0 to 14.8) |
+| GPT-6.1 Sol | 30 | 46.2 (45.7 to 46.6) | 46.1 (45.6 to 46.7) | 10.3 (10.0 to 10.7) |
+| GPT-6.2 Sol | 50 | 44.1 (44.0 to 44.3) | 41.2 (41.0 to 41.3) | 16.0 (15.5 to 16.6) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — GPT Sol: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each GPT Sol version landing on a clear ISTJ result, landing on a trait border or tie, or resolving to another type. 5.6-sol: Other clear type (%) 100; 6-sol: On a border / tie (%) 10, Other clear type (%) 90; 6.1-sol: Clear ISTJ (%) 7, On a border / tie (%) 90, Other clear type (%) 3; 6.2-sol: Clear ISTJ (%) 60, On a border / tie (%) 34, Other clear type (%) 6.
 

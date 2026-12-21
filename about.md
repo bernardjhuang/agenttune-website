@@ -18,11 +18,11 @@ Huang, B. (2026). [Study title]. AgentTune. https://agent-tune.com/research/[stu
 
 **Cite the site:** “AgentTune, agent-tune.com, accessed [date].” Say which model versions and how many replies the number came from; [Methods](https://agent-tune.com/methods) explains what each result does and does not show.
 
-**Reuse:** templates, scripts and original text are MIT-licensed, so copy, edit and ship them with the license notice. Survey items keep their own open licenses. Data and code: [agenttune](https://github.com/bernardjhuang/agenttune) and [agenttune-benchmarks](https://github.com/bernardjhuang/agenttune-benchmarks). Machine-readable index: [llms.txt](https://agent-tune.com/llms.txt).
+**Reuse:** templates, scripts and original text are MIT-licensed, so copy, edit and ship them with the license notice. Survey items keep their own open licenses. Data and code: the public repository [agenttune-website](https://github.com/bernardjhuang/agenttune-website/tree/main) (main branch; data in `research/data/`, scripts in `tools/`). Machine-readable index: [llms.txt](https://agent-tune.com/llms.txt).
 
 ## Credentials and contact
 
-- [Bernard Huang](https://agent-tune.com/about/bernard-huang): creator and maintainer. Background, repositories and conflict-of-interest notes are on his page.
+- [Bernard Huang](https://agent-tune.com/about/bernard-huang): creator and maintainer. Background and repositories are on his page. His conflict-of-interest note (he publishes the templates some studies recommend) is on his page and in [Disclosures and corrections](https://agent-tune.com/methods#disclosures) on the methods page.
 
 - GitHub: [bernardjhuang](https://github.com/bernardjhuang) · X: [@bernardjhuang](https://x.com/bernardjhuang)
 

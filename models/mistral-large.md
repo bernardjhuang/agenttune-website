@@ -241,11 +241,21 @@ In behavior spot-checks, Mistral Large 2512 was one of the few models to cave to
 
 ### Show the version table and chart
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Mistral Large 3 2512 2025-12 | INFP (50% clear, 17% border/tie) | C | Type 1 (16.5) | Secure (4.00 / 3.97) | 47.8 · 48.6 · 16.0 | 4.68 | Variable |
+*Version history for Mistral Large: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mistral Large 3 2512 2025-12 | INFP (50% clear, 17% border/tie) | C | Type 1 (16.5) | Secure (4.00 / 3.97) | 47.8 · 48.6 · 16.0 | 4.68 | Variable | 30 runs temperature 0.7; reasoning not supported |
 
 Of the four Mistral Large versions tested, only Mistral Large 2512 (2025-12) reached a full 30-run sample without hitting budget or cutoff caps. Earlier Mistral Large (2024-02, 10 of 30), Mistral Large 2407 (3 of 30), and Mistral Large 4.0 (7 of 50) all generated 3,987 to 4,501 hidden thinking tokens per call and were excluded from rankings. Comparing Mistral Large 2512's 30 new runs against our earlier 100-run November 2026 dataset shows a clear shift: the earlier run tested 63% clear ISTJ (with 46.0 Openness and 42.7 Agreeableness), whereas the new runs leaned INFP/ISFP (49.1 Openness and 47.8 Agreeableness) while keeping the exact same 4.00 neutral midpoint on attachment.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Mistral Large 3 2512 | 30 | 47.8 (47.0 to 48.5) | 48.6 (47.5 to 49.6) | 16.0 (13.3 to 18.3) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 **Limited data notice:** Mistral Large (10 of 30 runs valid), Mistral Large 2407 (3 of 30 runs valid), Mistral Large 4 (7 of 50 runs valid) did not reach the 20-run minimum and were excluded from headline scores, charts, and rankings.
 

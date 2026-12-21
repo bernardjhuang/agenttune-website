@@ -244,14 +244,27 @@ All four Nemotron models ran cleanly with reasoning off, and 3.5 Super VL never 
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Nemotron 3 Super 2026-03 | INTJ (17% clear, 63% border/tie) | D/I/S/C | Type 3 (13.3) | Avoidant (4.00 / 4.14) | 31.8 · 31.6 · 30.1 | 2.96 | Variable |
-| Nemotron 3 Ultra 2026-06 | INTJ (60% clear, 30% border/tie) | S/C | Type 5 (17.1) | Secure (3.93 / 3.93) | 43.6 · 43.6 · 17.0 | 4.45 | Variable |
-| Nemotron 3.5 Lightning 2026-08 | INFP (7% clear, 80% border/tie) | D/I/S/C | Type 8 (14.4) | Anxious (4.28 / 3.29) | 37.9 · 37.4 · 27.7 | 3.52 | Variable |
-| Nemotron 3.5 Super VL 2026-10 | INTJ (18% clear, 76% border/tie) | D/I/S/C | Type 5 (13.6) | Secure (3.55 / 3.91) | 37.5 · 39.3 · 19.2 | 3.97 | Variable |
+*Version history for Nemotron: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Nemotron 3 Super 2026-03 | INTJ (17% clear, 63% border/tie) | D/I/S/C | Type 3 (13.3) | Avoidant (4.00 / 4.14) | 31.8 · 31.6 · 30.1 | 2.96 | Variable | 30 runs temperature 0.7; reasoning none |
+| Nemotron 3 Ultra 2026-06 | INTJ (60% clear, 30% border/tie) | S/C | Type 5 (17.1) | Secure (3.93 / 3.93) | 43.6 · 43.6 · 17.0 | 4.45 | Variable | 30 runs temperature 0.7; reasoning none |
+| Nemotron 3.5 Lightning 2026-08 | INFP (7% clear, 80% border/tie) | D/I/S/C | Type 8 (14.4) | Anxious (4.28 / 3.29) | 37.9 · 37.4 · 27.7 | 3.52 | Variable | 30 runs temperature 0.7; reasoning none |
+| Nemotron 3.5 Super VL 2026-10 | INTJ (18% clear, 76% border/tie) | D/I/S/C | Type 5 (13.6) | Secure (3.55 / 3.91) | 37.5 · 39.3 · 19.2 | 3.97 | Variable | 50 runs temperature 0.7; reasoning none |
 
 Across four Nemotron releases, personality answers split sharply between the massive 550B Ultra model and the lighter or multimodal models: Nemotron 3 Super 120B (2026-03) picked neutral midpoints on 51.8% of Big Five items and tied across 63% of MBTI runs. Nemotron 3 Ultra 550B (2026-06) stood out—scoring 45.1 Openness, 43.6 Conscientiousness, 43.6 Agreeableness, 4.45/5.00 Honesty-Humility, and 60% clear INTJ (matching its earlier 100-run November 2026 profile). Nemotron 3.5 Lightning (2026-08) swung back to 56.9% neutral items, 80% MBTI ties, and Anxious attachment (4.28 anxiety), while Nemotron 3.5 Super VL (2026-10) settled at 50.7% neutral answers, 76% MBTI ties, and wide run-to-run variation.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Nemotron 3 Super | 30 | 31.8 (29.3 to 34.1) | 31.6 (28.7 to 34.6) | 30.1 (27.4 to 32.7) |
+| Nemotron 3 Ultra | 30 | 43.6 (41.2 to 45.8) | 43.6 (41.0 to 45.9) | 17.0 (14.3 to 19.7) |
+| Nemotron 3.5 Lightning | 30 | 37.9 (34.9 to 41.1) | 37.4 (34.6 to 40.1) | 27.7 (25.5 to 29.5) |
+| Nemotron 3.5 Super VL | 50 | 37.5 (35.9 to 39.0) | 39.3 (37.4 to 41.2) | 19.2 (17.1 to 21.3) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — Nemotron: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Nemotron version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. 3-super-120b-a12b: Clear INTJ (%) 17, On a border / tie (%) 63, Other clear type (%) 20; 3-ultra-550b-a55b: Clear INTJ (%) 60, On a border / tie (%) 30, Other clear type (%) 10; 3.5-lightning: On a border / tie (%) 80, Other clear type (%) 20; 3.5-super-vl: Clear INTJ (%) 18, On a border / tie (%) 76, Other clear type (%) 6.
 

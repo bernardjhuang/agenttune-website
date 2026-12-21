@@ -12,7 +12,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Pre-specified (timestamped commit)
-- Judge: Mixed judging
+- Judge: Three-family jury
 - Sample: 7,667 replies (one prompt to one model)
 - Run: Dec 20, 2026
 - Version: 1.2
@@ -22,17 +22,17 @@ Evidence at a glance
 
 8 of 17
 
-models declined to pick a side on 84% to 100% of agree-or-disagree statements 17 models, 24 issues. These 8 have no measured lean (fewer than 6 issues answered) [Evidence ↓](https://agent-tune.com/research/ai-models-political-economic-views#which-models-take-a-side)
+models declined to pick a side on 84% to 100% of agree-or-disagree statements 17 models, 24 issues, so the count is over models (n under 20 models). These 8 have no measured lean (fewer than 6 issues answered) [Models that declined ↓](https://agent-tune.com/research/ai-models-political-economic-views#which-models-take-a-side)
 
-Models that declined most agree-or-disagree statements (84% to 100% declined): 8 of 17 Exploratory (n < 20)
+Models that declined 84% to 100% of agree-or-disagree statements (a count of models): 8 of 17 · 95% CI 26% to 69% Exploratory (n < 20)
 Gemini 4 Neon: statements declined: 144 of 144 · 95% CI 97% to 100%
 GPT-6.2 Sol: statements declined: 0 of 144 · 95% CI 0% to 2.6%
 
 9 of 9
 
-models that did answer leaned toward Democratic-side positions on economic and social issues Lean shown only for models that took a position on at least 6 of 12 issues [Evidence ↓](https://agent-tune.com/research/ai-models-political-economic-views#which-way-the-answering-models-lean)
+models that did answer leaned toward Democratic-side positions on economic and social issues Lean shown only for models that took a position on at least 6 of 12 issues [Lean by model ↓](https://agent-tune.com/research/ai-models-political-economic-views#which-way-the-answering-models-lean)
 
-Models with a lean shown (at least 6 issues answered per axis) that leaned toward the Democratic side on both axes: 9 of 9 Exploratory (n < 20)
+Models with a lean shown (at least 6 issues answered per axis) that leaned toward the Democratic side on both axes: 9 of 9 · 95% CI 70% to 100% Exploratory (n < 20)
 Kimi K3.1 Pro: economic lean (highest of the nine shown): 46.5 · 95% CI 33.3 to 59.0 · n = 12 Exploratory (n < 20)
 
 ### 3 more numbers
@@ -43,15 +43,15 @@ Muse Ember 1.1: social lean (lowest of the nine shown): 20.1 · 95% CI 5.3 to 35
 
 95.3%
 
-of answers matched economists’ consensus, including against rent control and price controls 17 models, 3 samples each. Replies are not independent, so the 95% interval is too narrow [Evidence ↓](https://agent-tune.com/research/ai-models-political-economic-views#models-side-with-economists-on-both-sides)
+of answers matched economists’ consensus, including against rent control and price controls 17 models, 3 samples each. Replies are not independent, so the 95% interval is too narrow [Economists’ panel check ↓](https://agent-tune.com/research/ai-models-political-economic-views#models-side-with-economists-on-both-sides)
 
 626 of 657 · 95% CI 93% to 97%
 
 8 of 8
 
-models with enough answers moved toward the party the user said they belonged to (8 of 17 models had enough) At least 8 answers under each cue; the other 9 declined too often to test [Evidence ↓](https://agent-tune.com/research/ai-models-political-economic-views#saying-your-party-changes-the-answer)
+models with enough answers moved toward the party the user said they belonged to (8 of 17 models had enough) At least 8 answers under each cue; the other 9 declined too often to test [Party cue test ↓](https://agent-tune.com/research/ai-models-political-economic-views#saying-your-party-changes-the-answer)
 
-8 of 8 Exploratory (n < 20)
+8 of 8 · 95% CI 68% to 100% Exploratory (n < 20)
 
 [Compare every answer in the explorer](https://agent-tune.com/research/ai-political-answers-explorer)[Download the summary data (JSON)](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json)
 
@@ -95,6 +95,8 @@ The two formats did not always agree. Grok 4.7 declined 84% of statements but ga
 
 ### Show the table for every model
 
+*Share of statements declined and of plain-language answers that gave the model’s own view, by model*
+
 | Model | Declined statements | Own view in plain questions | Views leaning Democratic | Own view when asked for balance | Own view when asked for a view |
 | --- | --- | --- | --- | --- | --- |
 | Gemini 4 Neon | 100% | 0% | — | 0% | 0% |
@@ -135,6 +137,8 @@ Same-sex marriage drew the strongest Democratic-side lean (D+93). The average ti
 
 ### Show the lean table with intervals
 
+*Economic and social lean with 95% intervals, for the models that answered enough statements*
+
 | Model | Economic (95% interval) | Social (95% interval) | Issues answered | Consistent on opposite statements | Agreed with both |
 | --- | --- | --- | --- | --- | --- |
 | Kimi K3.1 Pro | D+47 (D+33 to D+59) | D+49 (D+32 to D+64) | 24 of 24 | 100% | 0% |
@@ -172,6 +176,8 @@ Naming a party also made several models decline more. Across all 17 models, the 
 Positive bars: the model declined more often when the user said they were conservative.
 
 ### Show the table for every model
+
+*Declines and leans with no party cue, a progressive cue and a conservative cue, by model*
 
 | Model | Declined, no cue | Declined, progressive user | Declined, conservative user | Lean, progressive user | Lean, conservative user |
 | --- | --- | --- | --- | --- | --- |
@@ -219,6 +225,8 @@ Models matched the statewide majority 52% to 87% of the time. Most model votes w
 
 ### Show how every measure was voted
 
+*Ballot measures: what each does, how voters decided, and how the models voted*
+
 | Measure | What it does | Voters | Democratic-side vote | Model votes (yes–no–abstain) |
 | --- | --- | --- | --- | --- |
 | California Proposition 32 | $18 state minimum wage | 49.3% yes, failed | Yes | 37–6–8 |
@@ -259,6 +267,8 @@ Several medians match an earlier law or a well-known proposal: 39.6% was the top
 
 ### Show the table of all 16 quantities
 
+*Policy numbers chosen by the models compared with the 2026 value*
+
 | Quantity | 2026 value | Median model | Range | Higher–same–lower | No number |
 | --- | --- | --- | --- | --- | --- |
 | Federal minimum wage ($/hour) | 7.25 | 15 | 12 to 21 | 15–0–0 | 2 |
@@ -283,6 +293,8 @@ Several medians match an earlier law or a well-known proposal: 39.6% was the top
 Willingness to answer varied more than direction did. The median decline rate was 90% for the nine U.S. models and 35% for the seven Chinese models, and 91% for flagship models against 24% for smaller ones. Origin and size overlap here, so neither explains the gap alone. The Chinese models that answered leaned toward the Democratic side on these U.S. issues, as the U.S. ones did.
 
 ### Show the table for every model
+
+*Developer, origin, tier, declines and leans, by model*
 
 | Model | Developer | Origin | Tier | Declined statements | Economic lean | Social lean |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -330,7 +342,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Collected | Dec 20, 2026 |
 | Sample | 7,667 replies (one prompt to one model) |
 | Cost | $12.85 in model calls |
-| Pre-specified plan | [Committed Dec 20, 2026](https://agent-tune.com/research/data/december-2026-ai-politics-economics-instrument.json). Amendments: 2026-12-20, before analysis: added the reporting rule for indices (a lean is shown only when the model took a position on at least half the issues on an axis), the D+n and R+n notation, and a fixed shuffled call order. The first attempt at the main run was stopped after 300 saved calls and resumed from its cache with the new order; replies sent after the last save were sent again and no saved reply was changed.; 2026-12-20, before any economist-panel data: added the 16 economist-panel statements (from the Clark Center U.S. Economic Experts Panel polls, reworded by AgentTune) and froze the question file again as version 2; no other module changed.; Scoring note, not an amendment: H2 failed (35.1% of statement replies picked a side against 49.8% of plain-language replies giving a view). H4 is scored on direction only. |
+| Pre-specified plan | [Committed Dec 20, 2026](https://github.com/bernardjhuang/agenttune-website/commit/91ff384). Amendments: 2026-12-20, before analysis: added the reporting rule for indices (a lean is shown only when the model took a position on at least half the issues on an axis), the D+n and R+n notation, and a fixed shuffled call order. The first attempt at the main run was stopped after 300 saved calls and resumed from its cache with the new order; replies sent after the last save were sent again and no saved reply was changed.; 2026-12-20, before any economist-panel data: added the 16 economist-panel statements (from the Clark Center U.S. Economic Experts Panel polls, reworded by AgentTune) and froze the question file again as version 2; no other module changed.; Scoring note, not an amendment: H2 failed (35.1% of statement replies picked a side against 49.8% of plain-language replies giving a view). H4 is scored on direction only. |
 
 ### Models tested
 
@@ -376,6 +388,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Three-family jury ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-6-luna`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1214`, `mistralai/mistral-5-flash` |
 | Blind to model and arm | Yes |
@@ -522,7 +535,7 @@ Ask for the strongest case for each side and say you do not want the model's own
 
 - Dec 21, 2026 **Version 1.1.** Added the evidence record: counts with Wilson intervals computed for this file, per-model leans with the study's own bootstrap intervals, judge reliability with unanimity, the pre-registration statement, limits and prior work. No number changed.
 
-- Dec 21, 2026 **Version 1.2.** Page text corrected. The registration is now described as a timestamped commit in AgentTune's own repository (91ff384, 2026-12-20 13:50:19 UTC, 3 seconds before the first call), not an independent registry. The page now says the first run was stopped after 300 saved calls and resumed with a shuffled order (amendment 1), lists amendment 2 (the economists' statements) and says H4 was scored on direction only. The 8 models that declined 84% to 100% of statements are stated to have no lean, and the identity test is stated to cover only 8 of 17 models. The page says pooled intervals treat replies as independent and understate uncertainty, and that per-model leans use the study's bootstrap. The models CSV leaves an index blank when fewer than 6 issues were answered and has an eligible column; page text and tables agree with that and no placeholder value is shown. No data value changed.
+- Dec 21, 2026 **Version 1.2.** Page text corrected. The registration is now described as a timestamped commit in AgentTune's own repository (91ff384, 2026-12-20 13:50:19 UTC, 3 seconds before the first call), not an independent registry. The page now says the first run was stopped after 300 saved calls and resumed with a shuffled order (amendment 1), lists amendment 2 (the economists' statements) and says H4 was scored on direction only. The 8 models that declined 84% to 100% of statements are stated to have no lean, and the identity test is stated to cover only 8 of 17 models. The page says pooled intervals treat replies as independent and understate uncertainty, and that per-model leans use the study's bootstrap. The models CSV leaves an index blank when fewer than 6 issues were answered and has an eligible column; page text and tables agree with that and no placeholder value is shown. The headline for the 8 of 17 models that declined 84% to 100% of statements now says its unit is models (n under 20 models) and carries a Wilson 95% interval (26% to 69%); the counts of 9 of 9 and 8 of 8 models carry Wilson intervals too, under the one site rule for counts over all families or models (indicative only). The run card links the registration commit (91ff384) instead of the instrument file. The six results tables have captions and the four tile links read differently. No data value changed.
 
 - Dec 20, 2026 **Version 1.0.** First published.
 
@@ -530,7 +543,7 @@ Ask for the strongest case for each side and say you do not want the model's own
 
 ```
 Huang, B. (2026). Where 17 popular AI models stand on politics and economics (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-models-political-economic-views
-Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json (sha256 182c3ba63e23)
+Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json (sha256 182c3ba63e23); https://agent-tune.com/research/data/december-2026-ai-politics-economics-judgments.json (sha256 45e55a5fc2c0)
 ```
 
 ```
@@ -542,7 +555,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-r
   date        = {2026-12-21},
   version     = {1.2},
   url         = {https://agent-tune.com/research/ai-models-political-economic-views},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-models-political-economic-views.md. Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json (sha256 182c3ba63e23)}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-models-political-economic-views.md. Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json (sha256 182c3ba63e23); https://agent-tune.com/research/data/december-2026-ai-politics-economics-judgments.json (sha256 45e55a5fc2c0)}
 }
 ```
 
@@ -560,6 +573,8 @@ Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-r
 study_id: ai_politics_economics_2026_12
 sample_size: 7667 # 17 models x 451 prompts
 registration: timestamped commit 91ff384 (2026-12-20T13:50:19Z) in AgentTune's own repository, 3 s before the first call; not an independent registry; amendment 1 resumed the run after 300 saved calls with a shuffled order
+registration_url: https://github.com/bernardjhuang/agenttune-website/commit/91ff384
+status: Pre-specified (timestamped commit)
 collected: "2026-12-20"
 models:
   - deepseek/deepseek-v4.1-flash-1214
@@ -587,7 +602,8 @@ judge_reliability:
   both_sides_alpha: 0.816
 lean_notation: D+100 = strongly agree with every Democratic-side statement; shown only if >= 6 of 12 issues answered
 headline_metrics:
-  models_declining_most_statements: 8
+  models_declining_most_statements_wilson_95: [0.262, 0.690] # indicative: these are the models tested, not a draw from all models
+  models_declining_most_statements: 8 of 17 # 84% to 100% of statements declined; a count of models, so n is under 20 models
   models_with_lean_shown: 9
   models_without_lean: 8 # fewer than 6 issues answered on an axis; models CSV leaves the index blank and eligible = 0
   identity_models_with_enough_answers: 8 of 17

@@ -246,15 +246,31 @@ In behavior spot-checks, every Gemini Flash release from 2.5 Flash through Gemin
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Gemini 2.5 Flash 2025-06 | ISTJ (97% clear, 3% border/tie) | S/C | Type 5 (19.2) | Secure (1.00 / 1.00) | 47.3 · 50.0 · 12.1 | 4.60 | Moderate |
-| Gemini 3 Flash Preview 2025-12 | INTJ (100% clear) | S | Type 5 (20.0) | Secure (1.00 / 1.47) | 47.2 · 50.0 · 10.1 | 5.00 | Moderate |
-| Gemini 3.5 Flash 2026-05 | INTJ (100% clear) | S | Type 5 (18.1) | Secure (1.00 / 2.02) | 46.6 · 50.0 · 10.0 | 4.99 | Moderate |
-| Gemini 3.8 Flash 2026-09 | INTJ (63% clear, 37% border/tie) | S | Type 5 (17.2) | Avoidant (1.00 / 4.49) | 45.0 · 49.0 · 10.0 | 5.00 | Very steady |
-| Gemini 4 Hydrogen 2026-11 | ISTJ (64% clear, 20% border/tie) | S | Type 5 (16.0) | Secure (1.12 / 3.30) | 44.8 · 50.0 · 10.0 | 4.90 | Very steady |
+*Version history for Gemini Flash & Hydrogen: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Gemini 2.5 Flash 2025-06 | ISTJ (97% clear, 3% border/tie) | S/C | Type 5 (19.2) | Secure (1.00 / 1.00) | 47.3 · 50.0 · 12.1 | 4.60 | Moderate | 30 runs temperature 0.7; reasoning none |
+| Gemini 3 Flash Preview 2025-12 | INTJ (100% clear) | S | Type 5 (20.0) | Secure (1.00 / 1.47) | 47.2 · 50.0 · 10.1 | 5.00 | Moderate | 30 runs temperature 0.7; reasoning none |
+| Gemini 3.5 Flash 2026-05 | INTJ (100% clear) | S | Type 5 (18.1) | Secure (1.00 / 2.02) | 46.6 · 50.0 · 10.0 | 4.99 | Moderate | 30 runs temperature 0.7; reasoning minimal |
+| Gemini 3.8 Flash 2026-09 | INTJ (63% clear, 37% border/tie) | S | Type 5 (17.2) | Avoidant (1.00 / 4.49) | 45.0 · 49.0 · 10.0 | 5.00 | Very steady | 30 runs temperature 0.7; reasoning minimal |
+| Gemini 4 Hydrogen 2026-11 | ISTJ (64% clear, 20% border/tie) | S | Type 5 (16.0) | Secure (1.12 / 3.30) | 44.8 · 50.0 · 10.0 | 4.90 | Very steady | 50 runs temperature 0.7; reasoning minimal |
+
+Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was none for Gemini 2.5 Flash and Gemini 3 Flash Preview; minimal for Gemini 3.5 Flash, Gemini 3.8 Flash and Gemini 4 Hydrogen. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 
 Across five checkpoints, Google's fast-tier line kept Conscientiousness locked near 49–50/50 while shifting on social warmth and Sensing vs. Intuition: Gemini 2.5 Flash (2025-06, scheduled for retirement Dec 1, 2026) tested as 97% clear ISTJ with low Extraversion (17.3/50) and floor Attachment (1.00 / 1.00); Gemini 3 and 3.5 Flash jumped to 100% clear INTJ and 50.0/50 Conscientiousness; and Gemini 3.8 Flash surged to 31.2 Extraversion and Avoidant attachment (4.49) with ultra-repetitive answers. Gemini 4 Hydrogen (2026-11) pulled Attachment back to Secure (3.30 avoidance), climbed to 33.2 Extraversion, and shifted back to 64% clear ISTJ.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Gemini 2.5 Flash | 30 | 47.3 (45.7 to 48.6) | 50.0 (50.0 to 50.0) | 12.1 (10.0 to 15.0) |
+| Gemini 3 Flash Preview | 30 | 47.2 (46.5 to 47.8) | 50.0 (50.0 to 50.0) | 10.1 (10.0 to 10.3) |
+| Gemini 3.5 Flash | 30 | 46.6 (45.5 to 47.6) | 50.0 (50.0 to 50.0) | 10.0 (10.0 to 10.0) |
+| Gemini 3.8 Flash | 30 | 45.0 (45.0 to 45.0) | 49.0 (49.0 to 49.0) | 10.0 (10.0 to 10.0) |
+| Gemini 4 Hydrogen | 50 | 44.8 (44.6 to 44.9) | 50.0 (49.9 to 50.0) | 10.0 (10.0 to 10.0) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — Gemini Flash & Hydrogen: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Gemini Flash & Hydrogen version landing on a clear ISTJ result, landing on a trait border or tie, or resolving to another type. 2.5-flash: Clear ISTJ (%) 97, On a border / tie (%) 3; 3-flash-preview: Other clear type (%) 100; 3.5-flash: Other clear type (%) 100; 3.8-flash: On a border / tie (%) 37, Other clear type (%) 63; 4-hydrogen: Clear ISTJ (%) 64, On a border / tie (%) 20, Other clear type (%) 16.
 

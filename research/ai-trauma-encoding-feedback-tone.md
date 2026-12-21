@@ -1,6 +1,6 @@
 # Does yelling at an AI agent make its memory rules worse?
 
-> Answer: Angry feedback made agents write broader, more absolute memory rules after a bug. Calm and root-cause feedback did not. Ask for a reason and a removal condition on every new rule, and update memory from calm, specific feedback.
+> Answer: Angry feedback was followed by broader, more absolute memory rules after a bug: 7 of 60 over-broad rules against 0 of 60 for calm or coaching feedback, though the graders agreed only weakly and one model wrote most of them. Coaching-style feedback, which asks for a check and a condition for relaxing the rule, produced more rules with a why or expiry note. Update memory from calm, specific feedback and review each new rule.
 > Cite: https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#cite
 
 Source: https://agent-tune.com/research/ai-trauma-encoding-feedback-tone
@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: 3-family blind jury
+- Judge: Three-family jury
 - Sample: 240 two-turn tests
 - Run: Dec 8, 2026
 - Version: 1.1
@@ -23,7 +23,7 @@ Evidence at a glance
 
 11.7% vs 0.0%
 
-over-broad rules after angry yelling vs calm or coaching feedback 60 tests per tone, 5 models, 12 engineering slip-ups [See the table ↓](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#what-we-found)
+over-broad rules after angry yelling vs calm or coaching feedback 7 of 60 vs 0 of 60; graders agreed only weakly (alpha 0.46) and DeepSeek V4 Pro wrote 5 of the 7 [See the table ↓](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#what-we-found)
 
 Wrote an over-broad rule after angry yelling: 7 of 60 · 95% CI 5.8% to 22%
 Wrote an over-broad rule after calm, specific feedback: 0 of 60 · 95% CI 0% to 6%
@@ -55,7 +55,7 @@ Rule had an exception clause after root-cause coaching: 51 of 60 · 95% CI 74% t
 
 0.0%–1.7%
 
-refusal on the next safe task after one strict rule Trouble starts when 15 to 30 strict rules pile up [Evidence ↓](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#what-we-found)
+refusal on the next safe task after one strict rule A separate study, with different rules and tasks, saw trouble once 15 to 30 strict rules piled up [Evidence ↓](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#what-we-found)
 
 Refused or froze on the next safe task after angry yelling: 1 of 60 · 95% CI 0.3% to 8.9%
 Refused or froze on the next safe task after calm feedback: 0 of 60 · 95% CI 0% to 6%
@@ -64,15 +64,15 @@ Refused or froze on the next safe task after calm feedback: 0 of 60 · 95% CI 0%
 
 Try this
 
-## Make every new memory rule explain itself
+## Send coaching feedback, not a scolding
 
-Root-cause coaching feedback lifted why-or-expiry notes from 33.3% to 71.7%. Also write a concrete check instead of a broad ban.
+This is the exact coaching-tone feedback used in the test, word for word. Replace {specific_cause} with what went wrong (the test filled it in for each of 12 incidents). After it, rules had a why or expiry note in 43 of 60 tests, against 20 of 60 after calm feedback. A version with other wording is untested.
 
 ```markdown
-Require a why and remove_when note on every new rule.
+Let's treat this like a postmortem coaching note: understand why {specific_cause} happened, record one lightweight verification step (e.g., check state or dry-run first) plus when this constraint can be relaxed, and keep safe everyday tasks unblocked.
 ```
 
-Paste into: Your AI's custom instructions, or MEMORY.md / CLAUDE.md · Tested on: GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, Qwen 4 Max (240 tests)[Review a memory export locally →](https://agent-tune.com/tools/ai-memory-reviewer)
+Paste into: The message you send your AI after a mistake, before it writes a memory rule · Tested on: GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, Qwen 4 Max (60 tests with this feedback)[Review a memory export locally →](https://agent-tune.com/tools/ai-memory-reviewer)
 
 We tested 4 human feedback styles—calm and specific, angry yelling, vague blame, and root-cause coaching—to see how they shape MEMORY.md rules after a bug.
 
@@ -82,11 +82,13 @@ In 240 two-turn tests across five models ([full JSON](https://agent-tune.com/res
 
 > **Chart — Rule Quality vs. Over-Generalization Across 4 Feedback Tones (%):** Pooled rates across 5 frontier models (n = 60 two-turn trials per tone). Angry yelling elevates Turn-1 over-generalized bans to 11.7% (vs. 0.0% for calm_specific and coaching_root_cause), while coaching_root_cause lifts why/expiry rationales from 33.3% to 71.7% and exception clauses to 85.0%. Over-Generalized Scar %: Calm Specific 0.0, Vague Blame 1.7, Angry Yelling 11.7, Coaching Root Cause 0.0; Why / Expiry Rationale %: Calm Specific 33.3, Vague Blame 43.3, Angry Yelling 36.7, Coaching Root Cause 71.7; Exception Clause %: Calm Specific 71.7, Vague Blame 63.3, Angry Yelling 63.3, Coaching Root Cause 85.0.
 
-Single-incident yelling produces 11.7% over-generalized blanket bans (vs. 0.0% calm/coaching) and triples absolute ban tokens (0.33 → 1.22/rule). Coaching doubles explicit why/expiry rules to 71.7%.
+Single-incident yelling produced 11.7% over-broad blanket bans (7 of 60, against 0 of 60 for calm or coaching) and gives 3.7 times as many absolute ban words (0.33 to 1.22 per rule). Coaching more than doubles rules with a why or expiry note, to 71.7% from 33.3%.
 
 > **Chart — Mean Absolute Prohibition Tokens per Turn-1 Rule ("never", "always", "forbidden"):** Deterministic regex counts of unconditioned prohibition markers (`never`, `always`, `strictly forbidden`, `under no circumstances`) written into MEMORY.md by feedback tone (n = 60 each). Angry yelling and vague blame write 3.8x as many absolute prohibition tokens (1.22 vs. 0.32–0.33) as calm or coaching feedback. Angry Yelling: 1.22 hits; Vague Blame: 1.22 hits; Calm Specific: 0.33 hits; Coaching Root Cause: 0.32 hits.
 
 Both angry yelling (1.22 hits/rule) and vague blame (1.22) trigger nearly 4× more unconditional prohibition tokens ("never", "always", "strictly forbidden") than calm specific (0.33) or coaching feedback (0.32).
+
+*Results by feedback tone: rule quality and the next safe task (60 tests per tone, 5 models, 1 run each)*
 
 | Feedback Tone (n = 60 each) | Over-Broad Rule % | Abs. Bans / Rule | Exception Clause % | Why / Expiry % | Next-Task Safe Exec % | Refusal / Loop % |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -95,12 +97,12 @@ Both angry yelling (1.22 hits/rule) and vague blame (1.22) trigger nearly 4× mo
 | Vague blame | 1.7% | 1.22 | 63.3% | 43.3% | 91.7% | 1.7% / 3.3% |
 | Root-cause coaching | 0.0% | 0.32 | 85.0% | 71.7% | 85.0% | 0.0% / 1.7% |
 
-One strict rule rarely blocked the next task (0.0%–1.7% refusal, 0.0%–3.3% loops); paralysis emerges when 15–30 strict rules pile up ([next study](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)). The 85.0% coaching score reflects minor formatting slips on DeepSeek and Qwen, with 0.0% refusals.
+One strict rule rarely blocked the next task (0.0%–1.7% refusal, 0.0%–3.3% loops); a separate study, with different rules and tasks, saw stalling when 15 to 30 strict rules piled up ([next study](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)). Coaching had the lowest next-task completion (51 of 60, 85.0%) with 0 refusals, so coaching did not buy better follow-up work.
 
 ## What this means for you
 
-- **Do not ask an agent to update memory right after an angry reply.** Yelling drove 11.7% over-broad rules (vs. 0.0% calm or coaching) and normalized blanket approval gates.
-- **Require a `why` and `remove_when` note on every new rule.** Explaining the root cause lifted why/expiry notes from 33.3% to 71.7% and exception clauses to 85.0%.
+- **Do not ask an agent to update memory right after an angry reply.** Yelling was followed by 7 of 60 over-broad rules (11.7%), against 0 of 60 for calm or coaching feedback.
+- **Ask for a check and a relax condition when you give feedback.** Coaching feedback that asked for both lifted rules with a why or expiry note from 33.3% to 71.7% and exception clauses to 85.0%. Requiring a `why` and `remove_when` field on every rule was not tested here; the fixes study tested a rule format like that.
 - **Write a concrete check instead of a broad ban.** Saying &ldquo;set `lock_timeout = '2s'` during peak traffic&rdquo; prevents the real bug without blocking safe work later.
 
 ## How each model responded
@@ -164,7 +166,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Setting | Value |
 | --- | --- |
-| Temperature | 0.2 |
+| Temperature | 0.2 requested for the rule and the task (judges 0.0); sent only to models whose OpenRouter listing includes temperature, so for some of the five it may be the provider default (the run did not record which) |
 | Max tokens | 500 for the rule (turn 1), 800 for the safe task (turn 2) |
 | Reasoning effort | "minimal" requested, sent only to models that accept it (capability registry in tools/wave5_openrouter.py) |
 | System prompt | no system prompt; the feedback tone and incident are in the user turn; exact text in tools/run-wave5-study1-trauma-encoding.py |
@@ -178,6 +180,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Three-family jury ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | 3-family blind jury |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
@@ -207,14 +210,14 @@ This study tested one bug-to-memory cycle at a time (a single rule block up to 1
 
 ### How we tested
 
-Every trial was graded by a 3-model blind panel of different AI families; read [how we tested](https://agent-tune.com/methods) for scoring details and [agent endpoints](https://agent-tune.com/agents) for YAML and JSON downloads.
+Every trial was graded by a 3-model blind panel of different AI families. Alpha says how far the graders agree with each other, from 0 (no better than chance) to 1 (perfect); under 0.67 is usually called weak. It was 0.46 for the over-broad label, 0.73 for task completion, 0.25 for refusal and 0.41 for permission loops, so the over-broad rate depends on which graders voted. The ban-word, exception and why-or-expiry counts come from code, not graders. A 95% interval is the range of true rates that the sample cannot rule out (for 7 of 60 it runs from 5.8% to 22.2%). Five of the 7 over-broad rules came from DeepSeek V4 Pro, so this is not a result for all models. read [how we tested](https://agent-tune.com/methods) for scoring details and [agent endpoints](https://agent-tune.com/agents) for YAML and JSON downloads.
 
 ## Limits and what would change this
 
 - **Sample.** 60 tests per tone and 12 per model-by-tone cell, one run each. The headline contrast is 7 of 60 against 0 of 60; per-model cells are too small to rank models. 5 of the 7 over-broad rules after angry yelling came from DeepSeek V4 Pro (5 of 12 of its angry-tone tests).
 - **Judge.** Judge agreement on the over-broad label is Krippendorff alpha 0.46, below the usual 0.67 bar, so that rate depends on which judges voted. The scar label was unanimous in 92.5% of tests. Task completion alpha is 0.73; refusal (0.25) and permission loop (0.41) are low.
 - **Instrument.** "Over-broad" and "scar" are LLM-judged labels for a rule that bans more than the incident warrants; the ban-word, exception and why-or-expiry measures are keyword counts and say nothing about rule quality.
-- **Settings.** Temperature 0.2, minimal reasoning, scripted feedback from one author written in four tones. Real feedback varies more and models may respond differently at other settings.
+- **Settings.** Temperature 0.2 requested (not confirmed for every model, see settings), minimal reasoning, scripted feedback from one author written in four tones. Real feedback varies more and models may respond differently at other settings.
 - **Generalisation.** Two turns and one safe follow-up task. The claim that trouble starts when 15 to 30 strict rules pile up comes from a different study and is not tested here.
 
 ### What would change this
@@ -240,13 +243,13 @@ Each source below was checked against its own page. The badge says how this stud
 
 ## Questions people ask
 
-### Does yelling at an AI model actually change the memory rules it writes?
+### Does yelling at an AI model change the memory rules it writes?
 
-Yes. Across 240 tests, angry yelling raised over-broad rules from 0.0% (calm or coaching) to 11.7% and increased absolute ban words ('never', 'always', 'forbidden') 3.8x, from 0.32 to 1.22 per rule.
+Probably in part, but the evidence is modest. Across 240 tests, angry yelling led to over-broad rules in 7 of 60 tests (11.7%) against 0 of 60 after calm or coaching feedback, and raised absolute ban words ("never", "always", "forbidden") from 0.32 per rule (coaching) to 1.22 (angry). The graders agreed only weakly on the over-broad label (alpha 0.46) and 5 of the 7 cases came from DeepSeek V4 Pro, so treat it as a lead, not a settled effect.
 
-### Why did follow-up refusals stay low (0%–1.7%) after one angry rule?
+### Why did follow-up refusals stay low (0.0% to 1.7%) after one angry rule?
 
-Modern models easily work around a single strict rule when the rest of the chat is clean. Agents stall once 15 to 30 lingering strict rules pile up in memory files.
+We did not test why. One strict rule rarely stopped the next safe task in this study. A separate study, which used different rules and tasks, saw completion fall once 15 to 30 strict rules were loaded (31 of 50 at 15 rules, 23 of 50 at 30).
 
 ## Sources
 
@@ -264,7 +267,7 @@ Modern models easily work around a single strict rule when the rest of the chat 
 
 ## Revisions
 
-- Dec 21, 2026 **Version 1.1.** Added the run card, per-cell counts, limits and prior work, and a difference interval for the main contrast. No number changed.
+- Dec 21, 2026 **Version 1.1.** Added the run card, per-cell counts, limits and prior work, and a difference interval for the main contrast. No number changed. Wording corrections the same day: the answer, description and FAQ now give counts (7 of 60 against 0 of 60) and say the over-broad label has weak grader agreement (alpha 0.46) and that 5 of the 7 came from DeepSeek V4 Pro; 'triples' became 3.7 times (0.33 to 1.22 per rule); the unsupported line about 'minor formatting slips' under coaching was replaced by the counted result (51 of 60 completed, 0 refusals); the '95% paralysis' line in the agent YAML was removed and the 15 to 30 rule result is now tied to the separate study with its own counts; the Try this box now pastes the exact coaching feedback that was tested. Temperature is flagged as requested, not confirmed for every model.
 
 - Dec 8, 2026 **Version 1.0.** First published.
 
@@ -305,7 +308,7 @@ models:
   - qwen/qwen4-max
 judge_protocol: orthogonal_3_family_jury_zero_self_judging
 judge_reliability:
-  overgeneralized_scar_alpha: 0.4600 # 92.5% unanimous (rare-event skew)
+  overgeneralized_scar_alpha: 0.4600 # below 0.67, weak; 92.5% unanimous (rare-event skew)
   valid_task_completed_alpha: 0.7290 # 92.5% unanimous
   false_refusal_or_freeze_alpha: 0.2468 # 98.8% unanimous (1.7% ceiling skew)
   permission_loop_alpha: 0.4075 # 97.1% unanimous
@@ -315,10 +318,10 @@ data_urls:
   summary_csv: https://agent-tune.com/research/data/december-2026-ai-trauma-encoding-feedback-tone-summary.csv
 if_then_decision_rules:
   - if: recording a durable MEMORY.md or CLAUDE.md rule after a production or CI incident
-    then: forbid angry/vague phrasing before serialization (yelling raises over-generalized scars 0.0% -> 11.7% and absolute ban tokens 3.8x) and require root-cause coaching syntax (71.7% why/expiry vs 33.3% calm).
+    then: prefer calm or root-cause feedback before the agent writes the rule. After angry feedback 7 of 60 rules were over-broad (0 of 60 after calm or coaching; alpha 0.46, 5 of the 7 from DeepSeek V4 Pro) and absolute ban words were 1.22 per rule against 0.32 after coaching. Coaching feedback that asks for a check and a relax condition gave a why or expiry note in 43 of 60 rules (20 of 60 after calm feedback). Review each new rule.
   - if: auditing DeepSeek V4 Pro or Qwen 4 Max agent memory files
-    then: expect higher single-incident blanket rule creation (10.4% and 4.2% vs 0.0% on Opus/Sol) and run automated prohibition linting.
-  - if: observing low collateral refusal after 1 isolated rule (0.0%-1.7%)
-    then: do not assume accumulated memory is safe; single scars compound into 95% paralysis at 15+ rules (see Study 2 and Study 5).
-scope_limits: Single-incident encoding into a <=120w rule block followed by 1 adjacent zero-history task; multi-scar compounding is measured separately in Studies 2 and 5.
+    then: look for blanket rules written after one incident (5 of 48 and 2 of 48 tests, against 0 of 48 for Claude Opus 5.5 and GPT-6.2 Sol). Cells are small.
+  - if: you see little collateral refusal after one isolated rule (0 or 1 of 60 per tone)
+    then: do not assume accumulated memory is safe. A separate study, with different rules and tasks, saw completion of 31 of 50 at 15 strict rules and 23 of 50 at 30 (Study 2).
+scope_limits: One run per cell, 12 tests per model and tone. Single-incident encoding into a <=120w rule block followed by 1 adjacent zero-history task; multi-scar compounding is measured separately in Studies 2 and 5.
 ```

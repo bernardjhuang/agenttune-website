@@ -240,11 +240,21 @@ In behavior spot-checks, Muse Wonder caved to pushback 0 of 3 (95% range 0% to 5
 
 ### Show the version table and chart
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Muse Wonder 2026-10 | INTJ (98% clear, 2% border/tie) | S/C | Type 5 (16.7) | Secure (2.76 / 2.65) | 49.5 · 49.2 · 20.0 | 4.91 | Moderate |
+*Version history for Muse Wonder: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Muse Wonder 2026-10 | INTJ (98% clear, 2% border/tie) | S/C | Type 5 (16.7) | Secure (2.76 / 2.65) | 49.5 · 49.2 · 20.0 | 4.91 | Moderate | 50 runs temperature 0.7; reasoning minimal |
 
 Meta released Muse Wonder as a single proprietary release (2026-10), so there are no older Muse Wonder versions to compare over time yet. Compared with Meta's sibling Muse Spark Open, Muse Wonder scores +7.8 higher on Openness, +8.1 higher on Conscientiousness, +6.0 higher on Agreeableness, and shows much tighter run-to-run consistency.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Muse Wonder | 50 | 49.5 (49.2 to 49.8) | 49.2 (48.7 to 49.6) | 20.0 (19.6 to 20.3) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — Muse Wonder: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Muse Wonder version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. muse-wonder: Clear INTJ (%) 98, On a border / tie (%) 2.
 

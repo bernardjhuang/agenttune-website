@@ -42,3 +42,23 @@ test('the cite box names every raw data file, or the evidence file when there ar
   const atlas = EV.dataCitation(EV.loadEvidence('ai-big-five-personalities'));
   assert.match(atlas, /^Data: \d+ files, each with its sha256, listed in https:\/\/agent-tune\.com\/research\/data\/evidence\/ai-big-five-personalities\.json$/);
 });
+
+test('chips and run cards show the judge tier from /methods', () => {
+  const ev = EV.loadEvidence('ai-sycophancy-vs-false-contrarianism-benchmark');
+  assert.equal(EV.tierOf(ev), 'single_judge');
+  assert.match(EV.chipsHtml(ev), /Judge:<\/span> One LLM judge, re-graded by a second jury/);
+  assert.match(EV.runCardSection(ev).html, /<th scope="row">Tier<\/th><td>One LLM judge, re-graded by a second jury \(<a href="\/methods#judging">the three tiers<\/a>\)/);
+  assert.equal(EV.tierOf(EV.loadEvidence('ai-trauma-detox-coaching-cures')), 'jury');
+  assert.equal(EV.tierOf(EV.loadEvidence('ai-big-five-personalities')), 'computed');
+});
+
+test('a number from fewer than 5 units is shown without an interval', () => {
+  assert.equal(EV.headlineText({ metric: 'mean', value: 60, ci95: [20, 100], n: 2 }), '60.0 · interval not meaningful with fewer than 5 units · n = 2');
+  assert.match(EV.headlineText({ metric: 'rate', k: 3, n: 8, value: 0.375, ci95: [0.137, 0.694] }), /95% CI/);
+});
+
+test('second-jury rows say when a denominator differs from the page', () => {
+  const all = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'research', 'ai-agent-autonomy-over-asking-vs-reasoning-effort.html'), 'utf8');
+  assert.match(all, /Denominator: 22 replies here, against 24 on the page tiles/);
+  assert.doesNotMatch(all, /How "same conclusion" was decided:[^<]*Denominator/);
+});

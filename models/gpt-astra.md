@@ -240,12 +240,23 @@ While GPT-6.2 Astra and GPT-6.2 Sol share nearly identical Agreeableness and Ope
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| GPT-6 Astra 2026-09 | IXTJ (0% clear, 100% border/tie) | S | Type 1 (16.2) | Secure (1.23 / 3.36) | 46.6 · 45.4 · 10.8 | 4.85 | Moderate |
-| GPT-6.2 Astra 2026-11 | ISTJ (100% clear) | S | Type 1 (16.1) | Secure (1.22 / 2.83) | 45.0 · 43.3 · 11.0 | 4.80 | Very steady |
+*Version history for GPT Astra: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GPT-6 Astra 2026-09 | IXTJ (0% clear, 100% border/tie) | S | Type 1 (16.2) | Secure (1.23 / 3.36) | 46.6 · 45.4 · 10.8 | 4.85 | Moderate | 30 runs provider default; reasoning minimal |
+| GPT-6.2 Astra 2026-11 | ISTJ (100% clear) | S | Type 1 (16.1) | Secure (1.22 / 2.83) | 45.0 · 43.3 · 11.0 | 4.80 | Very steady | 50 runs provider default; reasoning minimal |
 
 Between GPT-6 Astra and GPT-6.2 Astra, the biggest shift was consistency and Sensing resolution: GPT-6 Astra (2026-09) tied on Sensing vs. Intuition in 30 of 30 runs (100% border) with 28 unique Big Five answer sets, whereas GPT-6.2 Astra (2026-11) locked onto 100% clear ISTJ (50 of 50) with only 12 unique Big Five answer sets. Earlier tests from September (6-astra Codex, 19.1 Neuroticism) and November 2026 (6.2-astra, 11.1 Neuroticism) show the same drop in Neuroticism.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| GPT-6 Astra | 30 | 46.6 (46.2 to 46.9) | 45.4 (45.0 to 45.8) | 10.8 (10.4 to 11.4) |
+| GPT-6.2 Astra | 50 | 45.0 (45.0 to 45.0) | 43.3 (43.1 to 43.4) | 11.0 (10.9 to 11.0) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — GPT Astra: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each GPT Astra version landing on a clear ISTJ result, landing on a trait border or tie, or resolving to another type. 6-astra: On a border / tie (%) 100; 6.2-astra: Clear ISTJ (%) 100.
 

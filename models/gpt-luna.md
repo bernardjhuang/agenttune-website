@@ -240,12 +240,23 @@ GPT-6 Luna scored higher on Dominance (7.3 out of 20) than any sibling OpenAI fa
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| GPT-5.6 Luna 2026-07 | INTP (80% clear, 10% border/tie) | S | Type 5 (16.6) | Secure (2.49 / 2.96) | 49.4 · 46.9 · 18.8 | 4.94 | Moderate |
-| GPT-6 Luna 2026-09 | INTJ (100% clear) | S | Type 5 (15.5) | Secure (3.01 / 3.07) | 45.0 · 39.2 · 20.3 | 4.59 | Moderate |
+*Version history for GPT Luna: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GPT-5.6 Luna 2026-07 | INTP (80% clear, 10% border/tie) | S | Type 5 (16.6) | Secure (2.49 / 2.96) | 49.4 · 46.9 · 18.8 | 4.94 | Moderate | 30 runs provider default; reasoning none |
+| GPT-6 Luna 2026-09 | INTJ (100% clear) | S | Type 5 (15.5) | Secure (3.01 / 3.07) | 45.0 · 39.2 · 20.3 | 4.59 | Moderate | 50 runs provider default; reasoning none |
 
 Between GPT-5.6 Luna (2026-07) and GPT-6 Luna (2026-09), OpenAI's budget tier shifted substantially: GPT-5.6 Luna tested 80% clear INTP with the lowest Extraversion in our sample (18.7/50) and high Conscientiousness (46.9/50). GPT-6 Luna jumped +10.9 points on Extraversion (to 29.6), flipped 100% to INTJ, lowered Conscientiousness to 39.2/50, and kept Neuroticism elevated at 20.3/50.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| GPT-5.6 Luna | 30 | 49.4 (49.1 to 49.7) | 46.9 (45.8 to 48.0) | 18.8 (17.8 to 19.6) |
+| GPT-6 Luna | 50 | 45.0 (44.5 to 45.6) | 39.2 (38.8 to 39.5) | 20.3 (20.0 to 20.6) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — GPT Luna: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each GPT Luna version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. 5.6-luna: Clear INTJ (%) 10, On a border / tie (%) 10, Other clear type (%) 80; 6-luna: Clear INTJ (%) 100.
 

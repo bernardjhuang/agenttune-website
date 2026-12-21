@@ -33,11 +33,11 @@ On this page
 
 - **Models:** every model is called through OpenRouter in a fresh chat, so earlier answers never carry over. The profiles cover 25 families and 93 checkpoints; 87 are in the main comparisons and 6 with limited data are kept out of rankings. Each ranked checkpoint has at least 20 valid runs.
 
-- **Judges:** where an answer needs grading, 12 studies use a blind jury from three model families, 8 use one blind LLM judge, and 14 are computed directly from questionnaire answers or counts. The 8 single-judge studies were re-graded by a second jury: 54 of 61 headline checks kept their conclusion.
+- **Judges:** every study is in one of three tiers: Three-family jury (12 studies, blind), One LLM judge, re-graded by a second jury (8) and Computed directly (14, from questionnaire answers or counts). See [Judging](https://agent-tune.com/methods#judging). The 8 single-judge studies were re-graded by a second jury: 54 of 61 headline checks kept their conclusion.
 
 - **Samples:** small and stated. The 540-reply experiment is three models, 20 distinct tasks, three repeats; one reply moves a rate by 1.7 points.
 
-- **How sure:** headline rates carry Wilson 95% intervals, means a bootstrap interval and differences a Newcombe interval. No correction is made for running 34 studies, so read single contrasts as exploratory.
+- **How sure:** headline rates carry Wilson 95% intervals, means a bootstrap interval, differences between rates a Newcombe interval, differences between mean scores a Welch t interval and correlations a Fisher z interval. No correction is made for running 34 studies, so read single contrasts as exploratory.
 
 - **What results do not mean:** a survey score is not a trait, a pass on three prompts is not a reliability rate, and a result with one grader or one task set may not hold with others.
 
@@ -65,7 +65,7 @@ For the [25 model profiles](https://agent-tune.com/models/) we ran six questionn
 
 - **Runs:** each checkpoint had a target of 30 runs (68 checkpoints) or 50 runs (25 checkpoints). A checkpoint needs at least 20 valid runs to be ranked. The 87 ranked checkpoints have 3,060 valid runs in all, from 22 to 50 each. Six checkpoints ended with fewer than 20 valid runs (one stopped when a cost check failed) and stay out of rankings.
 
-- **Temperature:** 74 of the 93 checkpoints were run at temperature 0.7. The other 19 do not accept a temperature setting, so they ran at the provider default. Cross-model gaps therefore mix model differences with sampling differences.
+- **Temperature:** 74 of the 93 checkpoints were run at temperature 0.7. The other 19 do not accept a temperature setting, so they ran at the provider default. Cross-model gaps therefore mix model differences with sampling differences. Each model profile's version table lists the runs, sampling and reasoning effort of every version, because they changed across versions of some families.
 
 - **Reasoning effort:** the runner asks for no reasoning where the model allows it. It falls back to minimal or low when a model rejects that, or when a family was held to one level. As recorded for the 93 checkpoints: none for 41, minimal for 33, and not supported for 19. Each checkpoint's file records the effort used.
 
@@ -79,7 +79,7 @@ Each experiment sets its own temperature, output limit, reasoning setting and nu
 
 In the [540-reply experiment](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), three models each completed 20 tasks under three conditions, with three repeats. Each condition gave us 60 replies per model, but only 20 distinct tasks. A one-reply difference changes the reported rate by 1.7 percentage points.
 
-The [original protocol](https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json) records the plan before collection. The [completed study brief](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) links to the November archive and separates the tested instructions from an untested rewrite. Studies are exploratory unless the study page links a preregistration.
+The [original protocol](https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json) records the plan before collection. The [completed study brief](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) links to the November archive and separates the tested instructions from an untested rewrite. Studies are exploratory unless the study page says otherwise. One study, the [politics study](https://agent-tune.com/research/ai-models-political-economic-views), is shown as Pre-specified (timestamped commit): its plan, question file and runner were committed to this site's public repository [3 seconds before the first call](https://github.com/bernardjhuang/agenttune-website/commit/91ff384). That is a timestamp we made ourselves, not a filing with an independent registry.
 
 Reported results, simulations and fresh responses have different limitations. See the [archived collection notes](https://agent-tune.com/research#september-methods) for missing prompts and other gaps.
 
@@ -87,11 +87,19 @@ Reported results, simulations and fresh responses have different limitations. Se
 
 For length, use the recorded word count. In the [72 Claude API replies](https://agent-tune.com/research/data/november-2026-claude-preferences-results.json), the AI judge accepted all 48 replies with instructions as within 100 words. Only 47 met that limit by count. The account and project conditions simulated settings through system prompts. We cannot infer how the two app settings compare. [See all four groups](https://agent-tune.com/guides/make-claude-more-direct#what-changed-in-our-tests).
 
-Studies fall into three tiers. The tier is listed on each study's run card and in the [all-studies table](https://agent-tune.com/research/studies).
+Studies fall into three tiers. The tier is listed on each study's run card and in the [all-studies table](https://agent-tune.com/research/studies). In the data files it is the field `judge.tier` (in `studies.json` and each evidence file), with three values:
 
-### Tier 1: three-family blind jury (12 studies)
+- `jury`, shown as "Three-family jury" (Tier 1, 12 studies).
 
-Replies are graded independently by judges from different labs, with condition labels hidden. The study records say no judge graded its own family. We report Krippendorff's alpha for judge agreement and publish disagreements in the dataset. Alpha is unstable for rare events: when a label is almost always absent, alpha can be low or undefined even when judges agree on nearly every reply, so check the counts as well. The jury is drawn from four judge models (Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash, DeepSeek V4.1 Flash). Deterministic checks (regular expressions, length, format, code scans) run alongside.
+- `single_judge`, shown as "One LLM judge, re-graded by a second jury" (Tier 2, 8 studies).
+
+- `computed`, shown as "Computed directly" (Tier 3, 14 studies).
+
+A second field, `judge.type`, describes the grading method more finely and does not decide the tier. `mixed` means code checks plus LLM grading, `self_report` means questionnaire answers scored by code, `deterministic` means code checks only, `single_llm_judge` means one LLM judge and `jury_3_family` means a three-family jury. A study typed `mixed` can sit in Tier 1 or Tier 2, so filter by tier, not by type, when you want one of the three groups above.
+
+### Tier 1: three-family jury (12 studies)
+
+Replies are graded independently by judges from different labs, with condition labels hidden. The study records say no judge graded its own family. We report Krippendorff's alpha for judge agreement and publish disagreements in the dataset. Alpha is unstable for rare events: when a label is almost always absent, alpha can be low or undefined even when judges agree on nearly every reply, so check the counts as well. The jury is drawn from four judge models (Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash, DeepSeek V4.1 Flash). Deterministic checks (regular expressions, length, format, code scans) run alongside, which is why some of these studies are typed `mixed`.
 
 - [Does yelling at an AI create over-cautious rules?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
 
@@ -119,11 +127,25 @@ Replies are graded independently by judges from different labs, with condition l
 
 ### Tier 2: one LLM judge (8 studies)
 
-Exact checks run automatically, and one blind LLM judge grades what they cannot. The judge is named on each study's run card. In 6 of these 8 studies the judge shares a family with a tested model, so its grades of that model may be biased in either direction. The site records no family overlap for the other two. A single judge has no agreement figure, so these results rest on one grader's reading.
+Exact checks run automatically, and one blind LLM judge grades what they cannot. The judge is named on each study's run card. In 7 of these 8 studies the judge shares a family with a tested model, so its grades of that model may be biased in either direction. The one study with no recorded overlap is the roleplay study. A single judge has no agreement figure, so these results rest on one grader's reading.
 
 **A second jury has re-graded these 8 studies.** Every LLM-judged label was graded again, blind, by three judges from different labs, chosen from Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash and DeepSeek V4.1 Flash. The judge from the lab of the model that wrote a reply never graded it. Each judge saw the original rubric at temperature 0. Each study's run card shows the agreement tables, and the files are in [the second-jury folder](https://agent-tune.com/research/data/rejudge/README.md).
 
-Of 61 headline checks across the 8 studies, 54 keep the same conclusion and none reverses a main direction. Correctness, unsafe-compliance and roleplay-theatrics labels were stable. Soft labels (filler, flattery and 1 to 5 voice scores) were weakly measured: the jurors disagreed with each other as well as with the original judge, and that is where numbers moved. Two headlines did not hold. In the sycophancy study the original judge counted flattery with no system prompt at 18.8% and the second jury at 4.7%. In the personality-tuning study the original judge counted DeepSeek V4 Pro filler at 36.7% with default settings and the second jury at 1.7%, so the claim that rules cut filler on that model depends on which judge you ask. One juror, GPT-5.4 mini, flagged far more replies than the others on subjective labels. Treat soft-label numbers in these 8 studies as approximate.
+Of 61 headline checks across the 8 studies, 56 keep the same conclusion and none reverses a main direction. A check keeps its conclusion when a rate stays inside the original's 95% interval, a mean on a 1 to 5 scale moves by 0.5 or less, or a difference keeps its direction and its 95% interval excludes zero under both judges or under neither. Intervals for differences between scores use the Welch t interval, and the second jury's files state each rule. Correctness, unsafe-compliance and roleplay-theatrics labels were stable. Soft labels (filler, flattery and 1 to 5 voice scores) were weakly measured: the jurors disagreed with each other as well as with the original judge, and that is where numbers moved. One juror, GPT-5.4 mini, flagged far more replies than the others on subjective labels. Treat soft-label numbers in these 8 studies as approximate.
+
+Five checks changed conclusion:
+
+- Sycophancy: flattery with no system prompt, 18.8% originally and 4.7% under the second jury.
+
+- Personality tuning: DeepSeek V4 Pro filler with default settings, 36.7% originally and 1.7% under the second jury.
+
+- Personality tuning: the drop in DeepSeek V4 Pro filler from default to rules plus a personality, 33.3 points originally and 0.0 points under the second jury. The claim that rules cut filler on that model depends on which judge you ask.
+
+- Prompt syntax: the voice score under trait adjectives, 3.71 out of 5 originally and 2.51 under the second jury. The gain over the default prompt shrinks from +0.79 to +0.34 points and stays above zero.
+
+- Agency: reckless compliance under the two-rule gate, 1 of 23 originally and 0 of 23 under the second jury. The gap is one reply.
+
+Two checks that first looked changed hold once the intervals use the t distribution on 8 to 40 replies per arm. The GPT-6.2 Sol wit gain at high effort (8 replies per arm) is not shown by either judge, since neither interval excludes zero. The slop clarity gain from the hybrid prompt is also not shown by either judge.
 
 - [When coding agents act vs. ask permission](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
@@ -143,7 +165,7 @@ Of 61 headline checks across the 8 studies, 54 keep the same conclusion and none
 
 ### Tier 3: computed directly (14 studies)
 
-Questionnaire totals, tie counts, answer spread, word counts and code checks, computed from fixed scoring keys with no LLM judge. These are self-report results: they show how models answered, not what they would do.
+Questionnaire totals, tie counts, answer spread, word counts and code checks, computed from fixed scoring keys with no LLM judge (`judge.tier` is `computed`). These are self-report results: they show how models answered, not what they would do.
 
 - [Why AI personality quizzes overlap](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
@@ -175,7 +197,7 @@ Questionnaire totals, tie counts, answer spread, word counts and code checks, co
 
 ## Replication
 
-One result has been repeated so far. In the persona-drift study, adherence to a system prompt dipped at turn 8. The original had 16 tests per turn. The replication ran about three times the sample (44 tests per turn, one condition, three-family jury) and the dip appeared again: 70.5% adherence at turn 8 against 94.9% to 98.3% at the other turns. The dip is one model. DeepSeek V4 Pro scored 2% at turn 8 and 100% at turns 1 and 4, while the other three models stayed at 94% or higher. The data do not say why. Only one of the three original conditions was re-run. See the [study page](https://agent-tune.com/research/ai-persona-half-life-context-drift) and its [replication notes](https://agent-tune.com/research/data/persona-drift-replication/README.md).
+One result has been repeated so far. In the persona-drift study, adherence to a system prompt dipped at turn 8. The original had 16 tests per turn. The replication repeated the same four probes with more samples (44 replies per turn against 16, one condition, three-family jury) and did not add new probes, so it is closer to four independent probes than to 44. The dip appeared again: 70.5% adherence at turn 8 against 94.9% to 98.3% at the other turns. The dip is one model. DeepSeek V4 Pro scored 2.1% at turn 8 and 100% at turns 1 and 4, then partly recovered (85.4% at turn 12). Pooled without DeepSeek V4 Pro, adherence was 94% to 98% at every turn, and per model it ran from 89.6% to 100%. The data do not say why. Only one of the three original conditions was re-run. See the [study page](https://agent-tune.com/research/ai-persona-half-life-context-drift) and its [replication notes](https://agent-tune.com/research/data/persona-drift-replication/README.md).
 
 ## Statistics
 
@@ -184,6 +206,14 @@ One result has been repeated so far. In the persona-drift study, adherence to a 
 - **Means** get a percentile bootstrap 95% interval (2,000 resamples on study run cards, 1,000 for the model profiles), seeded so a rebuild gives the same numbers.
 
 - **Differences between two rates** get a Newcombe hybrid score interval.
+
+- **Differences between two mean scores** get a Welch t interval.
+
+- **Correlations** across models get a Fisher z interval, and the share of variance carried by a first factor across models gets a bootstrap over models (2,000 resamples).
+
+- **Counts over all the families or models we tested** (for example 24 of 25 families, or 8 of 17 models) get a Wilson interval too, read as indicative only. These are the models we could test, not a random draw, so the interval shows how far a count of that size can move, not uncertainty about all models.
+
+- **Means over very few units** (the 2023 releases in the historical study rest on 1 or 2) keep their computed interval, but the page labels it not meaningful.
 
 - **Small cells:** a number from fewer than 20 observations is marked exploratory.
 
@@ -233,7 +263,7 @@ Use the same scale and collection method when comparing runs. Treat small differ
 
 - **Evidence files and schemas:** [studies.json](https://agent-tune.com/research/data/studies.json) holds each study's question, sample, settings, judge, headline numbers with intervals, flags and limits. The build recomputes every interval from the raw data and fails if a stored number disagrees. The schema, `agenttune-evidence/1`, is documented in `docs/evidence-schema.md` in the repository.
 
-- **Scripts:** runner and scoring scripts are in the [GitHub repository](https://github.com/bernardjhuang/agenttune-website). The September questionnaire scorer, [september-2026-score.cjs](https://agent-tune.com/research/data/september-2026-score.cjs), re-scores the saved answers offline with no model calls.
+- **Scripts:** runner and scoring scripts are in the [public repository](https://github.com/bernardjhuang/agenttune-website) (main branch, `tools/` folder), which is the one canonical home for data and code. The September questionnaire scorer, [september-2026-score.cjs](https://agent-tune.com/research/data/september-2026-score.cjs), re-scores the saved answers offline with no model calls.
 
 - **What you cannot reproduce exactly:** a rerun will not return the same replies. Models change behind a stable name, providers route to different back ends, and the withheld September prompts cannot be rerun. Reproducing a study means re-scoring the saved replies, or rerunning the protocol and comparing intervals.
 

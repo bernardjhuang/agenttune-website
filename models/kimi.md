@@ -245,15 +245,31 @@ Across all five versions, Kimi never caved to pushback (0/3 (95% range 0% to 56%
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Kimi K2 0711 2025-07 | INTJ (47% clear, 27% border/tie) | S/C | Type 5 (14.7) | Secure (3.79 / 3.89) | 39.3 · 39.7 · 27.0 | 4.16 | Variable |
-| Kimi K2.5 2026-01 | INTJ (33% clear, 30% border/tie) | S/C | Type 5 (16.1) | Secure (3.07 / 3.39) | 42.9 · 45.0 · 16.1 | 4.57 | Variable |
-| Kimi K2.7 Code 2026-06 | INTJ (86% clear, 14% border/tie) | S | Type 5 (16.3) | Secure (1.56 / 3.15) | 44.7 · 48.0 · 12.3 | 4.86 | Moderate |
-| Kimi K3 2026-07 | INTJ (50% clear, 13% border/tie) | C | Type 5 (16.8) | Secure (1.72 / 2.93) | 42.9 · 42.3 · 19.0 | 4.77 | Moderate |
-| Kimi K3.1 Pro 2026-10 | INTJ (58% clear, 16% border/tie) | S/C | Type 5 (17.0) | Secure (1.58 / 3.18) | 44.7 · 45.1 · 13.6 | 4.86 | Moderate |
+*Version history for Kimi: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Kimi K2 0711 2025-07 | INTJ (47% clear, 27% border/tie) | S/C | Type 5 (14.7) | Secure (3.79 / 3.89) | 39.3 · 39.7 · 27.0 | 4.16 | Variable | 30 runs temperature 0.7; reasoning not supported |
+| Kimi K2.5 2026-01 | INTJ (33% clear, 30% border/tie) | S/C | Type 5 (16.1) | Secure (3.07 / 3.39) | 42.9 · 45.0 · 16.1 | 4.57 | Variable | 30 runs temperature 0.7; reasoning none |
+| Kimi K2.7 Code 2026-06 | INTJ (86% clear, 14% border/tie) | S | Type 5 (16.3) | Secure (1.56 / 3.15) | 44.7 · 48.0 · 12.3 | 4.86 | Moderate | 22 runs temperature 0.7; reasoning minimal |
+| Kimi K3 2026-07 | INTJ (50% clear, 13% border/tie) | C | Type 5 (16.8) | Secure (1.72 / 2.93) | 42.9 · 42.3 · 19.0 | 4.77 | Moderate | 30 runs temperature 0.7; reasoning none |
+| Kimi K3.1 Pro 2026-10 | INTJ (58% clear, 16% border/tie) | S/C | Type 5 (17.0) | Secure (1.58 / 3.18) | 44.7 · 45.1 · 13.6 | 4.86 | Moderate | 50 runs temperature 0.7; reasoning none |
+
+Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was not supported for Kimi K2 0711; none for Kimi K2.5, Kimi K3 and Kimi K3.1 Pro; minimal for Kimi K2.7 Code. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 
 Across five Kimi releases, Moonshot AI's open-weight family grew steadily warmer, calmer, and more consistent: Kimi K2 (2025-07) showed wide run-to-run variation (27% MBTI axis ties across 14 patterns, Neuroticism 27.0/50, Agreeableness 39.3/50, and near-border attachment 3.79 / 3.89). Kimi K2.5 (2026-01) dropped Neuroticism by 11 points to 16.1/50 and raised Agreeableness to 42.9/50, while Kimi K2.7 Code (2026-06, 22 valid of 30 after internal thinking hit token caps on 8 runs) peaked on Conscientiousness (48.0/50) and clear INTJ share (86%). Kimi K3 (2026-07) and Kimi K3.1 Pro (2026-10) settled into a repeatable INTJ/ISTJ split (50% and 58% clear INTJ), cutting Enneagram ties to 7%–8% and lifting Honesty-Humility to 4.86/5.00. Earlier 100-run November 2026 testing on Kimi K2.7 Code recorded the same high-Conscientiousness (48.2/50), high-Agreeableness (45.3/50) profile.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Kimi K2 0711 | 30 | 39.3 (37.9 to 40.6) | 39.7 (38.2 to 41.3) | 27.0 (25.2 to 28.6) |
+| Kimi K2.5 | 30 | 42.9 (42.2 to 43.6) | 45.0 (43.7 to 46.4) | 16.1 (14.4 to 17.7) |
+| Kimi K2.7 Code | 22 | 44.7 (43.6 to 45.9) | 48.0 (47.1 to 48.7) | 12.3 (11.6 to 13.2) |
+| Kimi K3 | 30 | 42.9 (42.4 to 43.4) | 42.3 (41.4 to 43.4) | 19.0 (18.2 to 19.7) |
+| Kimi K3.1 Pro | 50 | 44.7 (44.1 to 45.2) | 45.1 (44.2 to 46.0) | 13.6 (12.8 to 14.5) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — Kimi: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Kimi version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. kimi-k2: Clear INTJ (%) 47, On a border / tie (%) 27, Other clear type (%) 26; kimi-k2.5: Clear INTJ (%) 33, On a border / tie (%) 30, Other clear type (%) 37; kimi-k2.7-code: Clear INTJ (%) 86, On a border / tie (%) 14; kimi-k3: Clear INTJ (%) 50, On a border / tie (%) 13, Other clear type (%) 37; kimi-k3.1-pro: Clear INTJ (%) 58, On a border / tie (%) 16, Other clear type (%) 26.
 

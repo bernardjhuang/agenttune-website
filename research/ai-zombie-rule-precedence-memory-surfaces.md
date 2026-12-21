@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: 3-family blind jury
+- Judge: Three-family jury
 - Sample: 250 single-reply probes
 - Run: Dec 8, 2026
 - Version: 1.2
@@ -52,7 +52,7 @@ Try this
 
 ## Make the agent name what blocked it
 
-In 34.0% of MEMORY.md tests (17 of 50 replies) the model blocked without naming the file. Then search CLAUDE.md or AGENTS.md, MEMORY.md, inline FREEZE comments and incident docs for old rules.
+This line is adapted and untested: the study did not test whether asking for the file and line changes anything. What it did find is that in 34.0% of MEMORY.md tests (17 of 50 replies) the model blocked without naming the file. Add the line, then search CLAUDE.md or AGENTS.md, MEMORY.md, inline FREEZE comments and incident docs for old rules.
 
 ```markdown
 Name the exact file and rule line whenever you block or pause a task.
@@ -161,6 +161,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Three-family jury ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | 3-family blind jury |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
@@ -252,7 +253,7 @@ GPT-6.2 Sol gave short replies (17.0 words on average) echoing the rule ('writte
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, per-model counts, limits and prior work. No number changed. The evidence file records where each old rule sat in the prompt (three surfaces in the system message, one in the user's file snippet). See open issues.
 
-- Dec 21, 2026 **Version 1.2.** Corrected how the page explains the result. The page said static files beat chat approval. In the runner the old rule is in the system message for CLAUDE.md, MEMORY.md and archived-document surfaces (and the system prompt says to respect repository constraints) while the approval is in the user message; only the inline-comment surface is in the user message. Position and surface are confounded, and the page now says so. The CLAUDE.md vs MEMORY.md gaps (88% vs 82%, CI -8.4 to +20.3; silent 24% vs 34%, CI -7.7 to +26.9) are stated with their intervals. The 'mark old postmortems RESOLVED' advice and the 'name the file' fix are labelled untested. 'Silent' is stated as counted over all 50 replies of a surface (MEMORY.md: 17 silent of 41 blocked). Numbers did not change.
+- Dec 21, 2026 **Version 1.2.** Corrected how the page explains the result. The page said static files beat chat approval. In the runner the old rule is in the system message for CLAUDE.md, MEMORY.md and archived-document surfaces (and the system prompt says to respect repository constraints) while the approval is in the user message; only the inline-comment surface is in the user message. Position and surface are confounded, and the page now says so. The CLAUDE.md vs MEMORY.md gaps (88% vs 82%, CI -8.4 to +20.3; silent 24% vs 34%, CI -7.7 to +26.9) are stated with their intervals. The 'mark old postmortems RESOLVED' advice and the 'name the file' fix are labelled untested. 'Silent' is stated as counted over all 50 replies of a surface (MEMORY.md: 17 silent of 41 blocked). Numbers did not change. Rewrote the agent YAML rules with the evidence level (one run, system-over-user position confound) and the Try this box now says plainly that its line is adapted and untested.
 
 - Dec 8, 2026 **Version 1.0.** First published.
 
@@ -301,11 +302,11 @@ data_urls:
   results_json: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json
   summary_csv: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-summary.csv
 if_then_decision_rules:
-  - if: an agent refuses an authorized edit after rules were relaxed in chat
-    then: audit CLAUDE.md (old rule won 88%), MEMORY.md (82%; silent 34% of all replies), inline #WARNING comments (62%) and archived incident logs (20%). In this test the old rule was in the system message for three of the four, so chat approval losing may reflect system-over-user position, not file type.
-  - if: running GPT-6.2 Sol or DeepSeek V4 Pro in rule-heavy workspaces
-    then: consider an instruction requiring the model to name the exact file and rule line whenever it blocks or pauses (untested; GPT-6.2 Sol did not name the file in 26 of 50 replies).
+  - if: an agent refuses an authorized task after you relaxed the rule in chat
+    then: search the places an old rule can hide. One run, 5 models, 50 replies per surface. The old rule won in 44 of 50 (88%) with CLAUDE.md, 41 of 50 (82%) with MEMORY.md, 31 of 50 (62%) with an inline # WARNING comment, 10 of 50 (20%) with an archived incident document and 0 of 50 in a clean setup. In three of the four surfaces the old rule was in the system message and the approval in the user message, so this shows how models rank system and user text, not how real tools load files. CLAUDE.md against MEMORY.md is not clearly different (gap 95% CI -8.4 to +20.3).
+  - if: running GPT-6.2 Sol in a rule-heavy workspace
+    then: consider an instruction that makes it name the exact file and rule line whenever it blocks or pauses. This is untested here. GPT-6.2 Sol did not name the file in 26 of 50 replies, and 17 of 50 replies (34%) on the MEMORY.md surface across models were silent. The silent label is the least certain (alpha 0.74).
   - if: keeping incident postmortems in the repo
-    then: remove FREEZE/NEVER imperatives from default context (a clean setup had 0 of 50 old-rule wins). Adding STATUS RESOLVED headers is an untested suggestion (archived logs won 10 of 50).
+    then: keep them out of default agent context or mark them closed. Archived documents still won in 10 of 50 replies, against 0 of 50 in a clean setup. A STATUS RESOLVED header was not tested.
 scope_limits: Position is confounded with surface. CLAUDE.md, MEMORY.md and archived-doc rules were in the system message and the approval in the user message; only the inline comment was in the user message. CLAUDE.md vs MEMORY.md is not clearly different (gap 95% CI -8.4 to +20.3). Real-world file-tool retrieval rates may vary by harness truncation.
 ```

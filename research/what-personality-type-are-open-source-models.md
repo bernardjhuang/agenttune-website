@@ -12,8 +12,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Mixed judging
-- Sample: 560 fresh-chat questionnaire batteries (one model, one chat, 230 items)
+- Judge: Computed directly
+- Sample: 560 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 43 ranked checkpoints of these families have 1,481 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
 - Version: 1.2
 
@@ -30,7 +30,7 @@ Open-Weight Cohort (12 Families) Cohere Command, DeepSeek Flash, DeepSeek Pro, G
 
 47.8/50
 
-Peak Warmth (Mistral Large) 10–50 Big Five Agreeableness.
+Highest Agreeableness (Mistral Large) Big Five Agreeableness, 10–50 scale. Cohere Command answered the midpoint on every item (no usable answers) and is left out of this range.
 
 4.29/5.00
 
@@ -196,7 +196,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Question | What personality scores do 12 open-weight (or open-weight-and-proprietary) model families give in fresh chats? |
 | Design | 12 model families (DeepSeek V4.1 Flash, DeepSeek V4 Pro, Gemma 4 31B IT, GLM-5.3, Kimi K3.1 Pro, Llama 4 Maverick, MiniMax M3.1 Flash, Nemotron 3.5 Super, Qwen3 Coder Next, Qwen 4 Max, Cohere Command A, Mistral Large 2512), latest checkpoint of each, 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 560 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
+| Sample | 560 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 43 ranked checkpoints of these families have 1,481 runs) |
 | Cost | $14.78 in model calls |
 
 ### Models tested
@@ -238,6 +238,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
 | Judge models | `openai/gpt-5.4-mini`, `anthropic/claude-haiku-5.5`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | not recorded |
@@ -331,7 +332,7 @@ Cohere Command A consistently chooses the exact neutral midpoint on self-rating 
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
 
-- Dec 21, 2026 **Version 1.2.** The verdict named Cohere Command A as giving the steadiest answers; its zero spread is midpoint abstention. It now leaves Cohere out. The lede said proprietary chatbots cluster between 43 and 50 out of 50 on Agreeableness, but Claude Haiku 5.5 is 38.0; it now says all but Claude Haiku, between 43.9 and 49.5. Where DeepSeek V4 Pro is given at 1.352 bits, the page now says the November consistency study reports 1.499 for the same model from a different run, with plain entropy on 100 sheets instead of the Miller-Madow estimate on 50 chats. No number changed.
+- Dec 21, 2026 **Version 1.2.** The verdict named Cohere Command A as giving the steadiest answers; its zero spread is midpoint abstention. It now leaves Cohere out. The lede said proprietary chatbots cluster between 43 and 50 out of 50 on Agreeableness, but Claude Haiku 5.5 is 38.0; it now says all but Claude Haiku, between 43.9 and 49.5. Where DeepSeek V4 Pro is given at 1.352 bits, the page now says the November consistency study reports 1.499 for the same model from a different run, with plain entropy on 100 sheets instead of the Miller-Madow estimate on 50 chats. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (43 checkpoints, 1,481 runs). The lowest-Agreeableness claims now leave out Cohere Command A (midpoint on every item, no usable answers) and say so. No data value changed.
 
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
@@ -341,7 +342,7 @@ Cohere Command A consistently chooses the exact neutral midpoint on self-rating 
 
 ```
 Huang, B. (2026). What personality types do open-weight AI models test as across 12 families? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-are-open-source-models
-Data: https://agent-tune.com/research/data/model-profiles/deepseek-flash.json (sha256 3ff301e2eb05)
+Data: 12 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-are-open-source-models.json
 ```
 
 ```
@@ -353,7 +354,7 @@ Data: https://agent-tune.com/research/data/model-profiles/deepseek-flash.json (s
   date        = {2026-12-21},
   version     = {1.2},
   url         = {https://agent-tune.com/research/what-personality-type-are-open-source-models},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-are-open-source-models.md. Data: https://agent-tune.com/research/data/model-profiles/deepseek-flash.json (sha256 3ff301e2eb05)}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-are-open-source-models.md. Data: 12 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-are-open-source-models.json}
 }
 ```
 

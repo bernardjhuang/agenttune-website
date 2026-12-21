@@ -12,8 +12,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Questionnaire answers
-- Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items)
+- Judge: Computed directly
+- Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
 - Version: 1.2
 
@@ -22,12 +22,12 @@ Evidence at a glance
 - Caveat: One run, not replicated
 - Caveat: Settings differ across models
 
-30.0 to 49.5
+35.3 to 49.5
 
-range of Agreeableness across families (10 to 50 scale) Muse Wonder highest, Cohere Command lowest. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
+range of Agreeableness across the 24 families with usable answers (10 to 50 scale) Muse Wonder highest, DeepSeek Pro lowest. Cohere Command answered the midpoint on every item (no usable answers) and is left out. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
 
 Agreeableness (10 to 50), Muse Wonder, the highest: 49.5 · 95% CI 49.2 to 49.8 · n = 50
-Agreeableness (10 to 50), Cohere Command A, the lowest: 30.0 · 95% CI 30.0 to 30.0 · n = 30
+Agreeableness (10 to 50), DeepSeek V4 Pro, the lowest among families with usable answers: 35.3 · 95% CI 34.1 to 36.6 · n = 50
 
 19 of 25
 
@@ -35,15 +35,15 @@ families score 40 or higher on Agreeableness [Evidence ↓](https://agent-tune.c
 
 19 of 25 · 95% CI 57% to 88%
 
-30.0
+29.4
 
-Neuroticism for Cohere Command, the highest Lowest: Gemini Pro & Neon at 10.0. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
+Neuroticism for Llama, the highest Lowest: Gemini Pro & Neon at 10.0. Cohere Command answered the midpoint on every item (no usable answers) and is left out. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
 
-30.0 · 95% CI 30.0 to 30.0 · n = 30
+29.4 · 95% CI 28.7 to 29.8 · n = 50
 
 GPT Astra
 
-gives the steadiest answers from chat to chat Lowest answer spread across fresh chats (0.059 bits), leaving out Cohere Command, which answered the midpoint on every item (zero spread). [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
+gives the steadiest answers from chat to chat Lowest answer spread across fresh chats (0.059 bits), leaving out Cohere Command, which answered the midpoint on every item (zero spread). The [answer-spread study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) names Claude Fable 5.2 instead: it used raw spread over 100 sessions at temperature 0.7, not these chats and this correction. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
 
 0.06 · n = 50
 
@@ -315,7 +315,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Question | How do 25 AI model families score on the 50-item Big Five (IPIP-50, 10 to 50 per trait) in fresh chats? |
 | Design | 25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
+| Sample | 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs) |
 | Cost | $64.28 in model calls |
 
 ### Models tested
@@ -370,6 +370,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Questionnaire answers |
 | Blind to model and arm | not recorded |
 | Shares a family with a tested model | No tested model shares the judge's family |
@@ -477,7 +478,7 @@ No. Across 25 families tested in hands-on adversarial chats, 24/25 scored 0/3 on
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
 
-- Dec 21, 2026 **Version 1.2.** The tile and the open-weight verdict named Cohere Command A as giving the steadiest answers; its zero spread is midpoint abstention (all five traits exactly 30.0). The tile now names GPT Astra 6.2 (0.059 bits) and says Cohere is left out. Tables that tagged Cohere "Very steady" now say "Midpoint answers on every item". No number changed.
+- Dec 21, 2026 **Version 1.2.** The tile and the open-weight verdict named Cohere Command A as giving the steadiest answers; its zero spread is midpoint abstention (all five traits exactly 30.0). The tile now names GPT Astra 6.2 (0.059 bits) and says Cohere is left out. Tables that tagged Cohere "Very steady" now say "Midpoint answers on every item". The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The Agreeableness range and the Neuroticism "highest" tile counted Cohere Command A, which answered the midpoint on every item and so has no usable answers. They now leave it out and say so: Agreeableness runs from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder) across the 24 other families, and the highest Neuroticism is Llama 4 Maverick (29.4). The steadiest-answers tile now links to the answer-spread study, which names a different model because it uses a different protocol. No data value changed.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 
@@ -485,7 +486,7 @@ No. Across 25 families tested in hands-on adversarial chats, 24/25 scored 0/3 on
 
 ```
 Huang, B. (2026). Big Five scores for 25 AI models (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-big-five-personalities
-Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)
+Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-big-five-personalities.json
 ```
 
 ```
@@ -497,7 +498,7 @@ Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha
   date        = {2026-12-21},
   version     = {1.2},
   url         = {https://agent-tune.com/research/ai-big-five-personalities},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-big-five-personalities.md. Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-big-five-personalities.md. Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-big-five-personalities.json}
 }
 ```
 

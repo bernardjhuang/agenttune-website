@@ -20,7 +20,7 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Text corrected against the data. Fixed three table values (J-P rival link -0.80, not -0.78; attachment anxiety rival link Agreeableness -0.51, not Conscientiousness -0.57; N-S rival link Conscientiousness +0.50, which is larger than the +0.46 convergent link). Fixed the example gap on \"Leave my belongings around\" (2 points, not 4: scored 5 vs 3). Stated that the 9 physical or social items are tagged by keyword and range from 3% to 66% neutral. Described the first factor as a reading, not a tested cause, and gave its 95% interval over models (54% to 76%) beside the 63.6% figure. Removed untested causal wording (RLHF, post-training). No headline number changed."
+      "change": "Text corrected against the data. Fixed three table values (J-P rival link -0.80, not -0.78; attachment anxiety rival link Agreeableness -0.51, not Conscientiousness -0.57; N-S rival link Conscientiousness +0.50, which is larger than the +0.46 convergent link). Fixed the example gap on \"Leave my belongings around\" (2 points, not 4: scored 5 vs 3). Stated that the 9 physical or social items are tagged by keyword and range from 3% to 66% neutral. Described the first factor as a reading, not a tested cause, and gave its 95% interval over models (54% to 76%) beside the 63.6% figure. Removed untested causal wording (RLHF, post-training). The sample unit read \"model mean over 100 fresh sessions (20 models); 10,000 stored answer sheets\"; the 10,000 are answer sheets (one questionnaire in one session), and the unit now says so. The statistics still use 20 model means. No headline number changed."
     }
   ],
   "collected": {
@@ -28,7 +28,7 @@
     "end": "2026-11-23",
     "source": "raw JSON field collected (\"2026-11-23 UTC\") in research/data/november-2026-openrouter-responses.json"
   },
-  "unit": "model mean over 100 fresh sessions (20 models); 10,000 stored answer sheets",
+  "unit": "answer sheet (one questionnaire in one fresh session; 100 sessions per model, 20 models, 5 questionnaires per session)",
   "n_total": 10000,
   "design": "20 models (8 proprietary, 12 open-weight) x 5 inventories x 100 fresh sessions, all five inventories in one prompt per session. Correlations and principal components are computed across the 20 model means, with a pooled 2,000-sheet check for the Big Five, plus a multitrait-multimethod comparison of 18 trait scores across tests and an item audit of the 50 IPIP items.",
   "models": [
@@ -429,7 +429,8 @@
         "pct_midpoint_3",
         "pct_extreme_1_or_5"
       ],
-      "records": "ipip50_item_audit_by_discrimination"
+      "records": "ipip50_item_audit_by_discrimination",
+      "record_count": 50
     },
     {
       "path": "research/data/november-2026-factor-collapse-mtmm.csv",
@@ -451,7 +452,8 @@
         "min_model",
         "max_model",
         "text"
-      ]
+      ],
+      "record_count": 50
     },
     {
       "path": "research/data/november-2026-openrouter-responses.json",
@@ -465,7 +467,8 @@
         "test",
         "answers"
       ],
-      "records": "records"
+      "records": "records",
+      "record_count": 10000
     },
     {
       "path": "research/data/november-2026-openrouter-summary.json",

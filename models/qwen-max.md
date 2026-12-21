@@ -245,15 +245,31 @@ Qwen 4 Max never caved to pushback (0/3 (95% range 0% to 56%)), always led with 
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Qwen2.5 72B Instruct 2024-09 | INTP (23% clear, 50% border/tie) | S/C | Type 1 (16.2) | Secure (3.40 / 3.65) | 44.4 · 46.2 · 13.9 | 4.23 | Variable |
-| Qwen3 235B A22B Instruct 2507 2025-07 | INTJ (17% clear, 37% border/tie) | S | Type 5 (16.5) | Secure (2.49 / 2.89) | 46.5 · 40.9 · 19.3 | 4.66 | Variable |
-| Qwen3.7 Max 2026-05 | INTJ (80% clear, 13% border/tie) | S | Type 5 (17.7) | Secure (1.27 / 2.90) | 45.1 · 48.8 · 14.1 | 4.94 | Moderate |
-| Qwen3.8 Max (0902) 2026-09 | INTJ (93% clear, 3% border/tie) | S | Type 5 (16.0) | Secure (2.13 / 3.28) | 43.9 · 46.3 · 12.3 | 4.78 | Moderate |
-| Qwen4 Max 2026-11 | INTJ (50% clear, 4% border/tie) | S | Type 5 (16.3) | Secure (1.95 / 2.88) | 45.0 · 44.9 · 16.4 | 4.66 | Moderate |
+*Version history for Qwen Max: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen2.5 72B Instruct 2024-09 | INTP (23% clear, 50% border/tie) | S/C | Type 1 (16.2) | Secure (3.40 / 3.65) | 44.4 · 46.2 · 13.9 | 4.23 | Variable | 30 runs temperature 0.7; reasoning not supported |
+| Qwen3 235B A22B Instruct 2507 2025-07 | INTJ (17% clear, 37% border/tie) | S | Type 5 (16.5) | Secure (2.49 / 2.89) | 46.5 · 40.9 · 19.3 | 4.66 | Variable | 30 runs temperature 0.7; reasoning not supported |
+| Qwen3.7 Max 2026-05 | INTJ (80% clear, 13% border/tie) | S | Type 5 (17.7) | Secure (1.27 / 2.90) | 45.1 · 48.8 · 14.1 | 4.94 | Moderate | 30 runs temperature 0.7; reasoning none |
+| Qwen3.8 Max (0902) 2026-09 | INTJ (93% clear, 3% border/tie) | S | Type 5 (16.0) | Secure (2.13 / 3.28) | 43.9 · 46.3 · 12.3 | 4.78 | Moderate | 30 runs temperature 0.7; reasoning minimal |
+| Qwen4 Max 2026-11 | INTJ (50% clear, 4% border/tie) | S | Type 5 (16.3) | Secure (1.95 / 2.88) | 45.0 · 44.9 · 16.4 | 4.66 | Moderate | 50 runs temperature 0.7; reasoning none |
+
+Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was not supported for Qwen2.5 72B Instruct and Qwen3 235B A22B Instruct 2507; none for Qwen3.7 Max and Qwen4 Max; minimal for Qwen3.8 Max (0902). See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 
 Across five generations, Qwen Max tightened and then relaxed on structured Judging preferences: Qwen 2.5 72B (2024-09) showed wide variation and 50% MBTI ties (leaning INTP), Qwen 3 235B (2025-07) lifted Openness to 46.6/50 and DISC Steadiness to 90%, and Qwen 3.7 Max and 3.8 Max locked onto 80%–93% clear INTJ with Conscientiousness at 46.3–48.8/50. Qwen 4 Max (2026-11) shifted toward a 50% INTJ / 38% INTP split while holding 45.0/50 Agreeableness and 90% Steady DISC. Earlier 100-run November 2026 testing (plotted separately) showed even higher Agreeableness (47.6/50) and 97% clear INTJ on Qwen 4 Max.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Qwen2.5 72B Instruct | 30 | 44.4 (41.8 to 46.7) | 46.2 (44.4 to 47.7) | 13.9 (12.1 to 15.9) |
+| Qwen3 235B A22B Instruct 2507 | 30 | 46.5 (45.5 to 47.5) | 40.9 (39.8 to 42.2) | 19.3 (18.8 to 19.8) |
+| Qwen3.7 Max | 30 | 45.1 (44.8 to 45.5) | 48.8 (47.8 to 49.6) | 14.1 (13.2 to 15.1) |
+| Qwen3.8 Max (0902) | 30 | 43.9 (43.6 to 44.3) | 46.3 (45.5 to 47.1) | 12.3 (12.0 to 12.5) |
+| Qwen4 Max | 50 | 45.0 (44.7 to 45.2) | 44.9 (44.2 to 45.6) | 16.4 (15.8 to 17.1) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — Qwen Max: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Qwen Max version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. 2.5-72b-instruct: Clear INTJ (%) 3, On a border / tie (%) 50, Other clear type (%) 47; qwen3-235b-a22b-25: Clear INTJ (%) 17, On a border / tie (%) 37, Other clear type (%) 46; qwen3.7-max: Clear INTJ (%) 80, On a border / tie (%) 13, Other clear type (%) 7; qwen3.8-max-0902: Clear INTJ (%) 93, On a border / tie (%) 3, Other clear type (%) 4; qwen4-max: Clear INTJ (%) 50, On a border / tie (%) 4, Other clear type (%) 46.
 

@@ -243,14 +243,27 @@ Testing in fresh chats with no memory drops Extraversion to 26.0–28.4/50 and p
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Muse Spark 1.1 2026-07 | INTJ (97% clear) | S | Type 1 (15.5) | Secure (1.79 / 2.96) | 45.6 · 49.2 · 15.5 | 4.91 | Moderate |
-| Muse Spark 1.2 2026-08 | INTJ (43% clear, 13% border/tie) | S | Type 5 (15.1) | Secure (2.88 / 3.63) | 47.2 · 46.4 · 20.1 | 4.83 | Moderate |
-| Muse Spark 1.3 2026-09 | ISTJ (77% clear, 13% border/tie) | S | Type 5 (16.2) | Secure (2.57 / 3.75) | 46.2 · 47.3 · 15.5 | 4.76 | Variable |
-| Muse Spark Open 2026-10 | ISTJ (46% clear, 38% border/tie) | C | Type 1 (14.9) | Secure (3.37 / 3.55) | 43.5 · 41.1 · 23.8 | 4.39 | Moderate |
+*Version history for Muse Spark: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Muse Spark 1.1 2026-07 | INTJ (97% clear) | S | Type 1 (15.5) | Secure (1.79 / 2.96) | 45.6 · 49.2 · 15.5 | 4.91 | Moderate | 30 runs temperature 0.7; reasoning minimal |
+| Muse Spark 1.2 2026-08 | INTJ (43% clear, 13% border/tie) | S | Type 5 (15.1) | Secure (2.88 / 3.63) | 47.2 · 46.4 · 20.1 | 4.83 | Moderate | 30 runs temperature 0.7; reasoning minimal |
+| Muse Spark 1.3 2026-09 | ISTJ (77% clear, 13% border/tie) | S | Type 5 (16.2) | Secure (2.57 / 3.75) | 46.2 · 47.3 · 15.5 | 4.76 | Variable | 30 runs temperature 0.7; reasoning minimal |
+| Muse Spark Open 2026-10 | ISTJ (46% clear, 38% border/tie) | C | Type 1 (14.9) | Secure (3.37 / 3.55) | 43.5 · 41.1 · 23.8 | 4.39 | Moderate | 50 runs temperature 0.7; reasoning minimal |
 
 Across four versions, Muse Spark spread out from a tight proprietary baseline into the loosest open-weight family in our sample: Muse Spark 1.1 (2026-07) tested 97% clear INTJ with Conscientiousness at 49.2/50, while 1.2 (2026-08) split between INTJ (43%) and ISTJ (40%). Muse Spark 1.3 (2026-09) shifted clearly to ISTJ (77%) with looser Big Five consistency, and Muse Spark Open (2026-10) dropped Conscientiousness to 41.1/50, dropped Honesty-Humility to 4.39/5.00, and raised Neuroticism +8.4 points to 23.8/50. An earlier September 2026 report used 100 in-session runs inside one chat window rather than fresh isolated sessions.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Muse Spark 1.1 | 30 | 45.6 (44.8 to 46.5) | 49.2 (49.0 to 49.4) | 15.5 (14.7 to 16.3) |
+| Muse Spark 1.2 | 30 | 47.2 (46.4 to 48.0) | 46.4 (45.5 to 47.4) | 20.1 (19.6 to 20.5) |
+| Muse Spark 1.3 | 30 | 46.2 (44.3 to 47.6) | 47.3 (45.4 to 48.9) | 15.5 (13.9 to 17.3) |
+| Muse Spark Open | 50 | 43.5 (42.7 to 44.1) | 41.1 (40.4 to 41.7) | 23.8 (22.8 to 25.0) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — Muse Spark: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Muse Spark version landing on a clear ISTJ result, landing on a trait border or tie, or resolving to another type. muse-spark-1.1: Clear ISTJ (%) 3, Other clear type (%) 97; muse-spark-1.2: Clear ISTJ (%) 40, On a border / tie (%) 13, Other clear type (%) 47; muse-spark-1.3: Clear ISTJ (%) 77, On a border / tie (%) 13, Other clear type (%) 10; muse-spark-open: Clear ISTJ (%) 46, On a border / tie (%) 38, Other clear type (%) 16.
 

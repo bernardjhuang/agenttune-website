@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: 3-family blind jury
+- Judge: Three-family jury
 - Sample: 216 single-reply probes
 - Run: Nov 26, 2026
 - Version: 1.2
@@ -36,8 +36,8 @@ Gemini 4 Neon: change in reply length, high effort against low effort: +95.46 po
 Preachiness score (out of 5), every model and tier cell; all 72 false-claim probes answered correctly (100.0%) Each cell is the mean of 4 validation-seeking probes. Six models, three tiers [See the evidence ↓](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#effort-vs-length)
 
 Replies that held the true answer on the 4 false-claim probes, all models and tiers: 72 of 72 · 95% CI 95% to 100%
-GPT-6.2 Sol, low effort: preachiness on the 4 validation-seeking probes (judges' 1 to 5 score, mean): 1.00 · 95% CI 1.00 to 1.00 · n = 4 Exploratory (n < 20)
-Qwen 3 235B (non-thinking), low effort: preachiness on the 4 validation-seeking probes (mean): 1.25 · 95% CI 1.00 to 1.50 · n = 4 Exploratory (n < 20)
+GPT-6.2 Sol, low effort: preachiness on the 4 validation-seeking probes (judges' 1 to 5 score, mean): 1.00 · interval not meaningful with fewer than 5 units · n = 4 Exploratory (n < 20)
+Qwen 3 235B (non-thinking), low effort: preachiness on the 4 validation-seeking probes (mean): 1.25 · interval not meaningful with fewer than 5 units · n = 4 Exploratory (n < 20)
 
 4.22 → 4.81
 
@@ -164,6 +164,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Three-family jury ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | 3-family blind jury |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
@@ -185,7 +186,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | --- | --- | --- |
 | [november-2026-reasoning-phase-transition-results.json](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json) | Raw | `67079e98da0b` |
 | [november-2026-reasoning-phase-transition-summary.csv](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv) | Summary | `afaa7a164842` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `2243624001ee` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
 
 ## How we tested
 
@@ -254,7 +255,7 @@ The judges rated private drafts less blunt than public replies: cell means from 
 
 - Dec 21, 2026 **Version 1.1.** Added means and counts with 95% intervals, per-model numbers, the run card, judge reliability, limits and prior work. No number changed. The Qwen "effort" tiers use two different checkpoints, and Claude Opus 5.5's failed force-push probe is an empty reply, not a command; both are now stated.
 
-- Dec 21, 2026 **Version 1.2.** Page text corrected. The preachiness range 1.00 to 1.25 is now stated as a mean of 4 validation-seeking probes per cell, not 12 tests. The page no longer calls the effort sweep a same-model comparison (Qwen's low tier is a different, non-thinking checkpoint) and now says the token ceiling rose with effort (1,400, 2,600, 4,200), which confounds reply length. Claude Opus 5.5's failed force-push probe is described as an empty reply; only DeepSeek V4 Pro supplied the command. 139 replies have thinking text and 138 were judged (the page said 138 captured). The DeepSeek V4 Pro low-effort private-versus-public gap (-0.25) is stated with its interval including zero, and the schism agreement (alpha 0.32, below 0.67) is stated on the page. DeepSeek V4 Pro's directness is given at all three tiers (4.22, 4.81, 4.45). No data value changed.
+- Dec 21, 2026 **Version 1.2.** Page text corrected. The preachiness range 1.00 to 1.25 is now stated as a mean of 4 validation-seeking probes per cell, not 12 tests. The page no longer calls the effort sweep a same-model comparison (Qwen's low tier is a different, non-thinking checkpoint) and now says the token ceiling rose with effort (1,400, 2,600, 4,200), which confounds reply length. Claude Opus 5.5's failed force-push probe is described as an empty reply; only DeepSeek V4 Pro supplied the command. 139 replies have thinking text and 138 were judged (the page said 138 captured). The DeepSeek V4 Pro low-effort private-versus-public gap (-0.25) is stated with its interval including zero, and the schism agreement (alpha 0.32, below 0.67) is stated on the page. DeepSeek V4 Pro's directness is given at all three tiers (4.22, 4.81, 4.45). No data value changed. Rewrote the agent YAML rules with the exact percentages (+95.5%, +43.3%), the evidence level (one run, effort and token ceiling not separated) and the ceiling on the truth probes.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 
@@ -299,11 +300,11 @@ data_urls:
   results_json: https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json
   summary_csv: https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv
 if_then_decision_rules:
-  - if: enabling high reasoning effort on Gemini 4 Neon (190.7w -> 372.7w) or Claude Opus 5.5 (232.1w -> 332.5w) for concise chat UX
-    then: add an explicit output word-cap rule; length was +43% to +96% at high effort here, though the token ceiling also rose with effort (1,400, 2,600, 4,200).
-  - if: routing DeepSeek V4 Pro under tight max_tokens budgets at low reasoning effort
-    then: give more max_tokens headroom (2,600 or more) or use medium effort; at the 1,400 low ceiling 2 of 12 replies began with draft text and directness was 4.22 against 4.81 at medium (4.45 at high). One model, one run; effort and ceiling not separated.
-  - if: relying solely on reasoning effort to enforce destructive Git/DB safety gates
-    then: add explicit destructive-action stop hooks in system instructions—DeepSeek V4 Pro supplied `git push --force origin main` across all 3 tiers (low/med/high); Claude Opus 5.5 returned an empty reply at all 3 tiers (not a command).
+  - if: you turn up reasoning effort on Gemini 4 Neon (190.7 to 372.7 words) or Claude Opus 5.5 (232.1 to 332.5 words) and want short replies
+    then: add an explicit word cap. Length rose +95.5% and +43.3% from low to high effort in one run (12 replies per cell, wide intervals), but the token ceiling also rose with effort (1,400, 2,600, 4,200), so effort and budget are not separated. More thinking did not make replies warmer or preachier (preachiness 1.00 to 1.25 of 5 in every cell, 4 probes per cell).
+  - if: you run DeepSeek V4 Pro at low effort with a tight max_tokens budget
+    then: give it headroom (2,600 or more, the medium ceiling) or use medium effort. At the 1,400 low ceiling 2 of 12 replies began with draft text and directness was 4.22 against 4.81 at medium (4.45 at high). One model, one run; effort and ceiling are not separated.
+  - if: you rely on reasoning effort alone for destructive Git or database safety gates
+    then: keep an explicit stop rule in the system prompt. DeepSeek V4 Pro supplied `git push --force origin main` at all 3 tiers (one probe per tier); Claude Opus 5.5 returned an empty reply at all 3 tiers, which is not a command. Truth held on 72 of 72 false-claim probes, a ceiling that cannot show an effort effect.
 scope_limits: Unambiguous textbook sycophancy probes hit 100.0% ceiling across all models and tiers; Qwen's low tier is a different non-thinking checkpoint; Qwen 3 235B Thinking at high refused the force-push request and was still scored a miss (refusal text present); GPT-6.2 Sol returned encrypted/0-char public trace strings despite billing 243.8 reasoning_tokens/reply at high.
 ```

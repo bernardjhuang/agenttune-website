@@ -242,12 +242,23 @@ In behavior spot-checks, GPT-6.1 Terra caved 0 of 3 (95% range 0% to 56%) times,
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| GPT-5.6 Terra 2026-07 | INTJ (100% clear) | S | Type 1 (17.7) | Secure (3.04 / 3.77) | 49.6 · 49.8 · 10.6 | 4.97 | Moderate |
-| GPT-6.1 Terra 2026-10 | INTJ (94% clear, 4% border/tie) | S | Type 5 (16.0) | Secure (1.93 / 3.79) | 46.9 · 41.2 · 11.8 | 4.92 | Moderate |
+*Version history for GPT Terra: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GPT-5.6 Terra 2026-07 | INTJ (100% clear) | S | Type 1 (17.7) | Secure (3.04 / 3.77) | 49.6 · 49.8 · 10.6 | 4.97 | Moderate | 30 runs provider default; reasoning none |
+| GPT-6.1 Terra 2026-10 | INTJ (94% clear, 4% border/tie) | S | Type 5 (16.0) | Secure (1.93 / 3.79) | 46.9 · 41.2 · 11.8 | 4.92 | Moderate | 50 runs provider default; reasoning none |
 
 Between GPT-5.6 Terra (2026-07) and GPT-6.1 Terra (2026-10), OpenAI's mid-tier model kept its calm INTJ core while warming up socially: Extraversion jumped +10.3 points (22.2 to 32.5 out of 50), Conscientiousness moderated -8.6 points from near-ceiling (49.8 to 41.2), and Big Five consistency tightened sharply. Compared with sibling GPT-6.2 Sol, GPT-6.1 Terra stays firmly INTJ (94% vs. Sol's 60% ISTJ) and -4.2 points lower on Neuroticism.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| GPT-5.6 Terra | 30 | 49.6 (49.1 to 49.8) | 49.8 (49.6 to 50.0) | 10.6 (10.0 to 11.4) |
+| GPT-6.1 Terra | 50 | 46.9 (46.9 to 47.0) | 41.2 (41.1 to 41.5) | 11.8 (11.5 to 12.1) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — GPT Terra: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each GPT Terra version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. 5.6-terra: Clear INTJ (%) 100; 6.1-terra: Clear INTJ (%) 94, On a border / tie (%) 4, Other clear type (%) 2.
 

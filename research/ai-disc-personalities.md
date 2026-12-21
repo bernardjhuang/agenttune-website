@@ -12,8 +12,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Mixed judging
-- Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items)
+- Judge: Computed directly
+- Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
 - Version: 1.2
 
@@ -324,7 +324,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Question | Which DISC style does each of 25 AI families score highest in fresh chats, and how large is Dominance? |
 | Design | 25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
+| Sample | 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs) |
 | Cost | $64.28 in model calls |
 
 ### Models tested
@@ -379,6 +379,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
 | Judge models | `openai/gpt-5.4-mini`, `anthropic/claude-haiku-5.5`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | not recorded |
@@ -490,7 +491,7 @@ No. DISC results capture stable default answer patterns under fixed fresh-chat q
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
 
-- Dec 21, 2026 **Version 1.2.** Corrected "Dominance stays below the 12-point midpoint everywhere": it is below 12 in 24 of 25 families, and Cohere Command A is exactly 12.0 on every style because it answered the midpoint on every item. Wherever Cohere is named as highest, the page now says so and gives the highest otherwise (Claude Haiku, 10.1). The Dominance floor of 4.0 is shared by 4 families. No number changed.
+- Dec 21, 2026 **Version 1.2.** Corrected "Dominance stays below the 12-point midpoint everywhere": it is below 12 in 24 of 25 families, and Cohere Command A is exactly 12.0 on every style because it answered the midpoint on every item. Wherever Cohere is named as highest, the page now says so and gives the highest otherwise (Claude Haiku, 10.1). The Dominance floor of 4.0 is shared by 4 families. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). No data value changed.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 
@@ -498,7 +499,7 @@ No. DISC results capture stable default answer patterns under fixed fresh-chat q
 
 ```
 Huang, B. (2026). DISC results for 25 AI models (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-disc-personalities
-Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)
+Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-disc-personalities.json
 ```
 
 ```
@@ -510,7 +511,7 @@ Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha
   date        = {2026-12-21},
   version     = {1.2},
   url         = {https://agent-tune.com/research/ai-disc-personalities},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-disc-personalities.md. Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-disc-personalities.md. Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-disc-personalities.json}
 }
 ```
 

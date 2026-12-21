@@ -12,8 +12,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Mixed judging
-- Sample: 200 fresh-chat questionnaire batteries (one model, one chat, 230 items)
+- Judge: Computed directly
+- Sample: 200 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 10 ranked checkpoints of these families have 380 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
 - Version: 1.2
 
@@ -30,7 +30,7 @@ OpenAI GPT Astra, GPT Luna, GPT Sol, GPT Terra
 
 46.9/50
 
-Peak Warmth (GPT Terra) 10–50 Big Five Agreeableness.
+Highest Agreeableness (GPT Terra) Big Five Agreeableness, 10–50 scale.
 
 4.78/5.00
 
@@ -146,7 +146,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Question | What personality scores do OpenAI's four model families give in fresh chats, and how steady are they? |
 | Design | 4 model families (GPT Astra 6.2, GPT Luna 6, GPT Sol 6.2, GPT Terra 6.1), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 200 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
+| Sample | 200 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 10 ranked checkpoints of these families have 380 runs) |
 | Cost | $7.68 in model calls |
 
 ### Models tested
@@ -180,6 +180,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
 | Judge models | `openai/gpt-5.4-mini`, `anthropic/claude-haiku-5.5`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | not recorded |
@@ -264,7 +265,7 @@ On self-ratings, GPT Terra 6.1 scores higher on Agreeableness (46.9 vs. 45.0 on 
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
 
-- Dec 21, 2026 **Version 1.2.** The answer gave GPT Sol 6.2 the highest OpenAI attachment scores (3.53 anxiety and 3.75 avoidance). Sol is highest only on anxiety; GPT Terra 6.1 has higher avoidance (3.79). Added both numbers with intervals. No other number changed.
+- Dec 21, 2026 **Version 1.2.** The answer gave GPT Sol 6.2 the highest OpenAI attachment scores (3.53 anxiety and 3.75 avoidance). Sol is highest only on anxiety; GPT Terra 6.1 has higher avoidance (3.79). Added both numbers with intervals. No other number changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (10 checkpoints, 380 runs). A "spread spread" typo is fixed.
 
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
@@ -274,7 +275,7 @@ On self-ratings, GPT Terra 6.1 scores higher on Agreeableness (46.9 vs. 45.0 on 
 
 ```
 Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-chatgpt
-Data: https://agent-tune.com/research/data/model-profiles/gpt-astra.json (sha256 1dec046a432a)
+Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-is-chatgpt.json
 ```
 
 ```
@@ -286,7 +287,7 @@ Data: https://agent-tune.com/research/data/model-profiles/gpt-astra.json (sha256
   date        = {2026-12-21},
   version     = {1.2},
   url         = {https://agent-tune.com/research/what-personality-type-is-chatgpt},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-chatgpt.md. Data: https://agent-tune.com/research/data/model-profiles/gpt-astra.json (sha256 1dec046a432a)}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-chatgpt.md. Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-is-chatgpt.json}
 }
 ```
 

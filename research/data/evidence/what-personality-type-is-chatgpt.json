@@ -25,7 +25,7 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "The answer gave GPT Sol 6.2 the highest OpenAI attachment scores (3.53 anxiety and 3.75 avoidance). Sol is highest only on anxiety; GPT Terra 6.1 has higher avoidance (3.79). Added both numbers with intervals. No other number changed.",
+      "change": "The answer gave GPT Sol 6.2 the highest OpenAI attachment scores (3.53 anxiety and 3.75 avoidance). Sol is highest only on anxiety; GPT Terra 6.1 has higher avoidance (3.79). Added both numbers with intervals. No other number changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (10 checkpoints, 380 runs). A \"spread spread\" typo is fixed.",
       "type": "correction",
       "title": "ChatGPT: GPT Sol is highest only on attachment anxiety",
       "before": "Sol has the highest OpenAI attachment scores (3.53 / 3.75)",
@@ -37,7 +37,7 @@
     "end": "2026-11-27",
     "source": "research/data/model-profiles/<family>.json updated_utc (last write of each family file; the start time of each run is not stored)"
   },
-  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items)",
+  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items; latest version of each family; the 10 ranked checkpoints of these families have 380 runs)",
   "n_total": 200,
   "design": "4 model families (GPT Astra 6.2, GPT Luna 6, GPT Sol 6.2, GPT Terra 6.1), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family.",
   "models": [
@@ -546,7 +546,8 @@
         "att_midpoint_clamp",
         "sampling_mode",
         "reasoning_effort"
-      ]
+      ],
+      "record_count": 25
     },
     {
       "path": "research/data/model-profiles/atlas-mbti.csv",
@@ -568,7 +569,8 @@
         "axis_T_minus_F",
         "axis_J_minus_P",
         "delta_tie_rate_earliest_to_latest"
-      ]
+      ],
+      "record_count": 25
     },
     {
       "path": "research/data/model-profiles/index.json",
@@ -595,7 +597,8 @@
         "plain_verdict",
         "top_rules"
       ],
-      "records": "families"
+      "records": "families",
+      "record_count": 25
     },
     {
       "path": "research/data/model-profiles/gpt-astra.json",

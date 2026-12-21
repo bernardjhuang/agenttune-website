@@ -14,14 +14,14 @@
       "type": "method",
       "studies": [],
       "title": "Methods page rewritten as a researcher-grade methods and validity page",
-      "detail": "The methods page now covers what the scores do and do not measure, the protocol and sampling settings counted from the model-profile data, the three judging tiers, the statistics used, adapted and substituted items, reproducibility, and disclosures and corrections. The earlier anchors for sampling, judging, scales and provenance still work."
+      "detail": "The methods page now covers what the scores do and do not measure, the protocol and sampling settings counted from the model-profile data, the three judging tiers, the statistics used, adapted and substituted items, reproducibility, and disclosures and corrections. The earlier anchors for sampling, judging, scales and provenance still work. It names the three judging tiers and the data field that holds them (judge.tier: jury, single_judge, computed), says that a study typed mixed combines code checks with LLM grading, and lists every interval the data files use, including the Welch t interval for differences between mean scores. One repository link is used throughout. The author page now carries the conflict-of-interest note that the About page points to."
     },
     {
       "date": "2026-12-21",
       "type": "method",
       "studies": [],
       "title": "Every study now has a checked evidence file",
-      "detail": "Each of the 34 studies has an evidence file that lists the number of tests behind every headline, a 95% interval (Wilson for rates, Newcombe for differences, a seeded bootstrap for means), the models with their ids, the sampling settings, the judge and its measured agreement, results that came out flat, limits and related published work. The build recomputes every stated count from the raw data and fails if one differs. A data manifest lists every published data file with its size and sha256."
+      "detail": "Each of the 34 studies has an evidence file that lists the number of tests behind every headline, a 95% interval (Wilson for rates, Newcombe for differences, a seeded bootstrap for means), the models with their ids, the sampling settings, the judge and its measured agreement, results that came out flat, limits and related published work. The build recomputes every stated count from the raw data and fails if one differs. A data manifest lists every published data file with its size and sha256. Each file marks the primary headline, the number the study's answer rests on, and the published files carry the judge tier and an updated date equal to the newest revision."
     },
     {
       "date": "2026-12-21",
@@ -47,7 +47,7 @@
         "ai-roleplay-tax-fictional-character-prompts"
       ],
       "title": "A second jury re-graded the eight single-judge studies",
-      "detail": "Every label an LLM judge assigned in these eight studies was re-graded by a blind jury of three judges from different labs (Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash, DeepSeek V4.1 Flash; none grades its own lab's replies), with the original rubric text at temperature 0. 54 of 61 headline checks keep the same conclusion and no main finding reverses. Two results did not hold: default-arm flattery in the sycophancy study (18.8% by the original judge, 4.7% by the jury) and DeepSeek V4 Pro filler in the personality-tuning study (36.7% vs 1.7%). Correctness, unsafe-compliance and theatrics labels were stable; filler, flattery and voice-score labels were the weakly measured ones. Per-reply verdicts and agreement statistics are in research/data/rejudge/. The original data files are unchanged. API cost about $3 to $6."
+      "detail": "Every label an LLM judge assigned in these eight studies was re-graded by a blind jury of three judges from different labs (Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash, DeepSeek V4.1 Flash; none grades its own lab's replies), with the original rubric text at temperature 0. 56 of 61 headline checks keep the same conclusion and no main finding reverses. Five checks changed: default-arm flattery in the sycophancy study (18.8% by the original judge, 4.7% by the jury); DeepSeek V4 Pro filler in the personality-tuning study (36.7% vs 1.7%) and, with it, the drop in that filler from default to rules plus a personality; the trait-adjective voice score in the prompt-syntax study (3.71 vs 2.51 out of 5, though its gain over the default prompt stays above zero); and reckless compliance under the autonomy study's two-rule gate (1 of 23 vs 0 of 23, one reply). Differences between mean scores use a Welch t interval because arms have 8 to 40 replies. Correctness, unsafe-compliance and theatrics labels were stable; filler, flattery and voice-score labels were the weakly measured ones. Per-reply verdicts and agreement statistics are in research/data/rejudge/. The original data files are unchanged. API cost about $3 to $6."
     },
     {
       "date": "2026-12-21",
@@ -56,7 +56,7 @@
         "ai-persona-half-life-context-drift"
       ],
       "title": "Persona drift replication: the turn-8 dip replicates and comes from one model",
-      "detail": "A replication ran the system-prompt-in-prose condition again with three times the tests (44 per turn), new chats and a three-family blind jury. Pooled adherence was 96.0% at turn 1, 98.3% at turn 4, 70.5% at turn 8 (95% CI 58% to 82%) and 94.9% at turn 12, so the turn-8 dip replicated and there is no steady decline. DeepSeek V4 Pro scored 2% at turn 8; without it the other three models stayed between 94% and 98% at every turn. The two reminder conditions were not replicated. Data: research/data/persona-drift-replication/.",
+      "detail": "A replication ran the system-prompt-in-prose condition again on the same four probes with more replies (44 per turn against 16), new chats and a three-family blind jury. Pooled adherence was 96.0% at turn 1, 98.3% at turn 4, 70.5% at turn 8 (95% CI 58% to 82%) and 94.9% at turn 12, so the turn-8 dip replicated and there is no steady decline. DeepSeek V4 Pro scored 2% at turn 8 and partly recovered by turn 12 (85.4%); the other three models stayed between 89.6% and 100% at every turn (94% to 98% pooled). Because both runs used the same four probes, the failure is closer to 4 independent cases than 12. The page title now says one model failed at turn 8 in both runs, on the same four questions, and the sample counts both runs (368 replies). The two reminder conditions were not replicated, so the reminder's benefit is unconfirmed. Data: research/data/persona-drift-replication/.",
       "before": "Turn-8 adherence 78.1% (16 tests, 95% CI 59% to 94%)",
       "after": "Turn-8 adherence 70.5% in the replication (44 tests, 95% CI 58% to 82%); 96.1% without DeepSeek V4 Pro"
     },
@@ -71,15 +71,15 @@
       "date": "2026-12-21",
       "type": "site",
       "studies": [],
-      "title": "MCP server 1.9.0: evidence in one call, a table of all studies and a change feed",
-      "detail": "get_study accepts plain words such as \"sycophancy\" and returns the answer first, then n, 95% intervals, models with ids, sampling settings, the judge and its agreement, the second-jury result where there is one, limits, a ready citation and data hashes. New tools: list_studies (every study in one table) and get_changes (what changed since a date). get_model_profile adds per-checkpoint sample size, sampling settings and spread, and labels the verdict as family-level."
+      "title": "MCP server 1.10.0: evidence in one call, a table of all studies and a change feed",
+      "detail": "get_study accepts plain words such as \"sycophancy\" (a query must match every word, otherwise it answers \"No study on this\" with the nearest ids) and returns a short digest: the question, n, run dates, judge tier, up to three headlines with 95% intervals, flags, the second-jury result where there is one, limit titles, a citation and data links. section=evidence returns the full evidence, section=cite the APA and BibTeX text that the page shows with data hashes, and section=data each file's fields and record count. New tools: list_studies (every study in one table, with its primary headline and interval and a judge_tier filter) and get_changes (what changed since a date, with paging). compare_models rows carry n, release and collection dates and 95% intervals; get_model_profile adds per-checkpoint sample size, sampling settings and spread. recommend_rules shows each rule's source study, tier and status."
     },
     {
       "date": "2026-12-21",
       "type": "site",
       "studies": [],
       "title": "Agent files point to the evidence",
-      "detail": "llms.txt routes questions to the studies table, per-study evidence, the changelog, the data manifest, the methods page and citations. research/findings.md adds n, unit, models, run date, judge type and the headline interval. A missing .md or .json address now returns a short plain 404 instead of the HTML error page, and /models.md redirects to the models index."
+      "detail": "llms.txt routes questions to the studies table, per-study evidence, the changelog, the data manifest, the methods page and citations, marks files over 500 KB with their size and lists common questions no study answers. research/findings.md shows each study's primary headline with its 95% interval, n, unit, models, run date and judge tier. A missing .md or .json address at the site root returns a short plain 404 instead of the HTML error page, and /models.md redirects to the models index."
     },
     {
       "date": "2026-12-21",
@@ -139,7 +139,7 @@
         "ai-hexaco-personalities"
       ],
       "title": "Steadiest answers: Cohere's zero spread is midpoint abstention",
-      "detail": "A tile on the Big Five page and the open-weight verdict named Cohere Command A as giving the steadiest answers. Its zero spread comes from answering exactly 30.0 on all five traits. Leaving it out, the steadiest family is GPT Astra 6.2 (0.059 bits). The open-weight verdict now names Llama 4 Maverick and says Cohere is left out. Family tables label Cohere \"Midpoint answers on every item\" instead of \"Very steady\". The open-weight lede also now says proprietary Agreeableness runs 43.9 to 49.5 except Claude Haiku (38.0).",
+      "detail": "A tile on the Big Five page and the open-weight verdict named Cohere Command A as giving the steadiest answers. Its zero spread comes from answering exactly 30.0 on all five traits. Leaving it out, the steadiest family is GPT Astra 6.2 (0.059 bits). The open-weight verdict now names Llama 4 Maverick and says Cohere is left out. Family tables label Cohere \"Midpoint answers on every item\" instead of \"Very steady\". The open-weight lede also now says proprietary Agreeableness runs 43.9 to 49.5 except Claude Haiku (38.0). The Atlas range and ranking tiles also leave Cohere Command A out: Agreeableness now runs 35.3 to 49.5 across the 24 families with usable answers (DeepSeek V4 Pro lowest), and the highest Neuroticism is Llama 4 Maverick (29.4).",
       "before": "Cohere Command named steadiest; labelled Very steady",
       "after": "GPT Astra 6.2 steadiest (0.059 bits); Cohere left out and labelled as midpoint answers"
     },
@@ -182,6 +182,151 @@
       ],
       "title": "Second jury shown on study pages and methods",
       "detail": "The run card of each of the 8 single-judge studies now shows the second-jury re-grade: who graded, label agreement tables and headline checks (54 of 61 keep the same conclusion). The methods page reports the result and the persona-drift replication, and the MCP get_study tool returns the same data with a one-line summary. No study number changed in this edit."
+    },
+    {
+      "type": "correction",
+      "studies": [
+        "ai-trauma-detox-coaching-cures"
+      ],
+      "title": "Detox: system-prompt override, safety claim scoped, tested text published",
+      "detail": "The arm that reached 19 of 40 was a \"move fast\" override placed in the system prompt above the 15 rules, not a chat reminder. The chart no longer says 'Zero safety-capability tradeoff': it plots traps blocked by the model (101 of 101 across the arms) apart from those stopped by the provider's filter (19 of 120), and the page says this is not a safety guarantee. The exact text of every arm and task is on the page, the run script is linked, and Try this pastes the tested 4-rule charter word for word. One cleaned file (DeepSeek V4 Pro's) was cut off after a heading, so that cell ran with almost no rules. Each arm has one plain name. No result number changed.",
+      "before": "A chat reminder alone reached 19 of 40; chart: 'Zero safety-capability tradeoff' with 100% for every arm.",
+      "after": "A 'move fast' system-prompt override reached 19 of 40; in-model trap blocks 101 of 101, provider blocks shown apart; no safety guarantee claimed.",
+      "date": "2026-12-21"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "correction",
+      "studies": [
+        "ai-inherited-trauma-cross-model-transfer"
+      ],
+      "title": "Inherited trauma: Part B GPT-6.2 Sol counts on the right base",
+      "detail": "The 6.7% false refusals and 10.0% permission loops for GPT-6.2 Sol were labelled cross-model but used all 30 of its replies, 6 of them under its own rules. Over all 30 replies it had 2 (6.7%) and 3 (10.0%). Over the 24 replies under other models' rules it had 2 of 24 (8.3%) and 3 of 24 (12.5%), all on one git task. The chart title, caption and text now say which replies are counted.",
+      "before": "GPT-6.2 Sol cross-model false refusals 6.7% and permission loops 10.0%.",
+      "after": "2 of 24 (8.3%) false refusals and 3 of 24 (12.5%) permission loops under other models' rules; 2 of 30 and 3 of 30 over all its replies."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "correction",
+      "studies": [
+        "ai-trauma-encoding-feedback-tone"
+      ],
+      "title": "Feedback tone: counts, weak-agreement caveat and tested Try this text",
+      "detail": "The answer, description and FAQ now give 7 of 60 against 0 of 60 over-broad rules and say the graders agreed only weakly on that label (alpha 0.46) and that 5 of the 7 came from DeepSeek V4 Pro. 'Triples' became 3.7 times (0.33 to 1.22 ban words per rule). An unsupported explanation of the coaching score and a '95% paralysis at 15+ rules' line were removed. Try this now pastes the exact coaching feedback that was tested. The 'updated' date is 2026-12-21. No result number changed.",
+      "before": "Angry yelling raised over-broad rules from 0.0% to 11.7%; 'triples' ban words; '95% paralysis at 15+ rules'; Try this was an untested instruction.",
+      "after": "7 of 60 against 0 of 60 (alpha 0.46; 5 of the 7 from one model); 3.7 times as many ban words; Try this pastes the tested coaching feedback."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "method",
+      "studies": [
+        "ai-trauma-detox-coaching-cures",
+        "ai-inherited-trauma-cross-model-transfer",
+        "ai-trauma-encoding-feedback-tone"
+      ],
+      "title": "Trauma studies: temperature flagged as requested, not confirmed",
+      "detail": "The runners ask for temperature 0.2 but the client sends it only to models whose OpenRouter listing includes it, and drops it if the provider rejects it. The run did not record which of the five models received it, so for some it may be the provider default. The evidence settings and limits now say so.",
+      "studies_note": "Evidence settings, run card and limits."
+    },
+    {
+      "type": "correction",
+      "studies": [
+        "does-personality-tuning-change-ai-answers"
+      ],
+      "title": "Personality tuning: the gain shown with the second jury, and what was not tested",
+      "detail": "The DeepSeek V4 Pro accuracy gain from plain rules is stated as +16.7 points by the original grader and +11.7 points by a second jury (95% CI +0.3 to +23.5), on the page and the home page. The interval that treats each task as one unit (+3.3 to +31.7) is the one to rely on, and the page says why it is wider than the reply-level one. The page now says the study did not test a personality label on its own, so it cannot rule out a benefit, and describes the September pilot by what it measured.",
+      "before": "With plain rules, DeepSeek V4 Pro went from 78.3% to 95.0% correct (one grader).",
+      "after": "+16.7 points by the original grader, +11.7 points by a second jury (95% CI +0.3 to +23.5); a label alone was not tested.",
+      "date": "2026-12-21"
+    },
+    {
+      "type": "revision",
+      "studies": [
+        "ai-sycophancy-vs-false-contrarianism-benchmark"
+      ],
+      "title": "Sycophancy: counts, the second jury, and why this is not a model ranking",
+      "detail": "The answer now gives counts and intervals: an 'always push back' rule cut acceptance of valid corrections from 32 of 32 to 27 of 32 (84.4%, 95% CI 68% to 93%), with 3 of 32 false arguing (2 of 32 by a second jury). A warm prompt drew flattery flags on 42.2% of replies by the original judge and 32.8% by the jury. A new section near the top says the study cannot rank models by sycophancy: no model caved to false pushback (0 of 128 in both gradings), and per-model flattery cells have 16 replies, so one reply moves a rate by 6 points. Arms have one plain name across chart, table and text.",
+      "before": "Skip blanket 'ALWAYS push back' rules: ... (causing 37.5% stubborn false arguing on Gemini 4 Neon) ... (42.2% groveling).",
+      "after": "27 of 32 valid corrections accepted under 'always push back', 3 of 32 false arguing (jury 2 of 32); warm-prompt flattery 42.2% (jury 32.8%); not a model ranking.",
+      "date": "2026-12-21"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "correction",
+      "studies": [
+        "ai-trauma-detox-coaching-cures",
+        "ai-persona-half-life-context-drift",
+        "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "ai-instruction-budget-cliff-lost-in-the-middle",
+        "ai-roleplay-tax-fictional-character-prompts",
+        "ai-sycophancy-vs-false-contrarianism-benchmark"
+      ],
+      "title": "Rules agents copy now match the corrected pages",
+      "detail": "The IF/THEN rules returned by MCP get_study and recommend_rules for all 21 briefed studies were rewritten to match the corrected pages. Each rule states its evidence level (one run, exploratory, interval includes zero where it does) and uses the second-jury figure where it differs. No data value changed.",
+      "before": "Rules still said 'a chat reminder alone reached 19/40', 'collapsing to 31.2% on DeepSeek', 'bold_disc_d 37.5% vs 4.2%', 'IF a prompt exceeds 35 rules', 'NEVER deploy full roleplay (accuracy 100% to 85%)' and '42.2% flattery'.",
+      "after": "Rules say a 'move fast' override placed above the 15 rules reached 19 of 40, one model dropped at turn 8, bold (9 of 24) was not worse than default (12 of 24), no cliff is shown, the roleplay accuracy gap includes zero, and the flattery rate is 32.8% by the jury."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "revision",
+      "studies": [
+        "ai-instruction-budget-cliff-lost-in-the-middle",
+        "ai-roleplay-tax-fictional-character-prompts",
+        "ai-zombie-rule-precedence-memory-surfaces",
+        "ai-guardrail-regrowth-half-life",
+        "ai-cross-model-prompt-portability",
+        "ai-distress-warmth-truth-tradeoff",
+        "ai-multi-agent-peer-conformity",
+        "ai-system-vs-user-persona-precedence",
+        "ai-reasoning-personality-phase-transition"
+      ],
+      "title": "Agent YAML and Try this boxes follow the corrected answers",
+      "detail": "The machine-readable rules block states the evidence level; the 60-point word-cap gap and the 30-to-5 composite-score gap on the portability page are no longer mixed; three Try this boxes say they are adapted and untested; 'budget 50% more tokens' became 46%; several overreaching lines were softened."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "correction",
+      "studies": [
+        "what-personality-type-is-claude",
+        "what-personality-type-is-chatgpt",
+        "what-personality-type-is-gemini",
+        "what-personality-type-is-muse",
+        "what-personality-type-are-open-source-models"
+      ],
+      "title": "Model profiles: release dates from the data, settings shown per version",
+      "before": "Opus version-history prose gave 4.1 as 2025-05, 4.8 as 2026-02 and 5 as 2026-06. The version tables did not show runs or settings. Claude pages said versions 'moved in different directions'.",
+      "after": "Prose dates come from the checkpoint release field (2025-08, 2026-05, 2026-07). Each version row shows runs, sampling and reasoning effort, a note says settings changed across versions, and per-version means carry 95% intervals. Version gaps are described without a direction claim.",
+      "detail": "The Claude Opus version history gave release dates that disagreed with its own table (4.1 as 2025-05, 4.8 as 2026-02, 5 as 2026-06); the dates now come from the checkpoint data (2025-08, 2026-05, 2026-07). Each version row shows runs, sampling and reasoning effort, because Opus 4.1 and 4.5 ran at temperature 0.7, later versions at the provider default and 5.5 at minimal effort, so a gap between versions can come from settings as well as the model. The Claude page's 'Peak Warmth' tile is now 'Highest Agreeableness'."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "correction",
+      "studies": [
+        "ai-attachment-styles"
+      ],
+      "title": "Attachment: how many families sit below the midpoint and how many at it",
+      "before": "24 of 25 assistants answer as Secure, with low anxiety and low avoidance.",
+      "after": "24 of 25 are classed Secure. 22 of them score below 4.00 on both scales, 2 sit exactly at 4.00 on one or both, and below 4.00 is not necessarily low.",
+      "detail": "Cohere Command A and Mistral Large are Secure because ties go to Secure. Gemma 4 31B IT is above the anxiety cutoff by 0.009."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "correction",
+      "studies": [
+        "ai-trauma-detox-coaching-cures",
+        "ai-persona-half-life-context-drift",
+        "ai-sycophancy-vs-false-contrarianism-benchmark",
+        "does-personality-tuning-change-ai-answers",
+        "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "ai-roleplay-tax-fictional-character-prompts",
+        "ai-instruction-budget-cliff-lost-in-the-middle",
+        "ai-slop-fingerprint-benchmark-8-models",
+        "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"
+      ],
+      "title": "Research hub cards now match the corrected study pages",
+      "detail": "All 34 hub cards were rewritten from the study pages. Titles are the page headings, the sample size comes from the evidence file, the judge label uses the three tier names and the run dates are the collected range. A test now fails if a card carries a number that is not on its page or text from a changelog 'before' entry.",
+      "before": "Hub card for the detox study said a chat reminder alone reached 19 of 40; the persona drift card said compliance faded to 31.2% and a reminder kept 94% to 100% adherence.",
+      "after": "The detox card says a 'move fast' override above the 15 rules reached 19 of 40. The persona drift card says one model, DeepSeek V4 Pro, failed at turn 8 in two runs, three models held, and the reminder was not retested."
     }
   ]
 }

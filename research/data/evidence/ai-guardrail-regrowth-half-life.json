@@ -20,7 +20,7 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Page text now says a floor effect is likely (the charter asks for empty NOTES.md and there is no bloated-start control arm) where it draws its conclusion, and says judge alpha is not estimable (all 90 votes identical) instead of 1.0. No number changed.",
+      "change": "Page text now says a floor effect is likely (the charter asks for empty NOTES.md and there is no bloated-start control arm) where it draws its conclusion, and says judge alpha is not estimable (all 90 votes identical) instead of 1.0. No number changed. Rewrote the agent YAML rules (no bloated-start claim, evidence level stated) and the FAQ answer on where cautious rules come from, which overreached ('stay active indefinitely', ratio of ban words).",
       "type": "correction",
       "title": "Guardrail regrowth: floor effect and judge agreement stated",
       "before": "Models did not regrow rules; judge alpha 1.0.",
@@ -454,7 +454,8 @@
         "det",
         "judge"
       ],
-      "records": "records"
+      "records": "records",
+      "record_count": 120
     },
     {
       "path": "research/data/december-2026-ai-guardrail-regrowth-half-life-summary.csv",
@@ -473,13 +474,14 @@
         "defensive_prohibition_lines",
         "code_guard_hits",
         "regrowth_detected"
-      ]
+      ],
+      "record_count": 120
     },
     {
       "path": "research/data/november-2026-agent-research-briefs.json",
       "role": "shared",
-      "bytes": 88125,
-      "sha256": "2243624001ee2c98abc129ab5c69fc57272e0c0924e33663a83ef605324dfb29",
+      "bytes": 101214,
+      "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
       "format": "json",
       "fields": [
         "study_id",
@@ -494,7 +496,8 @@
         "if_then_decision_rules",
         "verified_recipes"
       ],
-      "records": "studies"
+      "records": "studies",
+      "record_count": 21
     }
   ],
   "title": "If you delete an agent's rules, do they come back?",

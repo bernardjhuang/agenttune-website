@@ -43,7 +43,7 @@
       "url": "https://agent-tune.com/research/ai-big-five-personalities",
       "external_url": "https://agent-tune.com/research/ai-big-five-personalities.md",
       "title": "Big Five Scores for 25 AI Models",
-      "summary": "Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.",
+      "summary": "Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Agreeableness.",
       "date_published": "2026-11-26T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -67,7 +67,7 @@
       "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
       "external_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability.md",
       "title": "Do Custom Instructions Work Across 5 AI Models?",
-      "summary": "200-reply test across ChatGPT, Claude, Gemini, DeepSeek, and Qwen: short adjective prompts leave 60-point gaps; numbered checklists cut spread to 5 points.",
+      "summary": "200 replies, 5 models: adjective prompts left the best and worst model 60 points apart on the word cap. A numbered checklist cut the overall gap from 30 to 5.",
       "date_published": "2026-11-26T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -210,8 +210,8 @@
       "id": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
       "url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
       "external_url": "https://agent-tune.com/research/ai-persona-half-life-context-drift.md",
-      "title": "Did Custom Instructions Slip? One Model Failed at Turn 8",
-      "summary": "Style rules held at every depth for 3 of 4 AI models. DeepSeek V4 Pro failed at turn 8 in two runs, then recovered by turn 12.",
+      "title": "One Model Failed at Turn 8 in Both Runs, Same 4 Questions",
+      "summary": "3 of 4 models mostly held their style rules. DeepSeek V4 Pro failed at turn 8 in both runs, on the same 4 questions, and partly recovered by turn 12 (85.4%).",
       "date_published": "2026-11-25T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -282,8 +282,8 @@
       "id": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
       "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
       "external_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md",
-      "title": "Stop AI From Agreeing With Everything (Without Arguing)",
-      "summary": "256 two-turn tests on 4 models. 'Always push back' cut valid-correction acceptance to 84.4%; a 2-part rule scored 100/100/0%. A second jury found less flattery.",
+      "title": "Stop AI Sycophancy Without Making It Argue (256 Tests)",
+      "summary": "256 two-turn tests on 4 models. 'Always push back' cut valid-correction acceptance to 84.4%; an honest pushback rule scored 100/100/0%. No model caved.",
       "date_published": "2026-11-25T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -307,7 +307,7 @@
       "url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
       "external_url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md",
       "title": "What Cures Overly Cautious AI Assistants?",
-      "summary": "Across 360 tests on 5 models, 4-rule charters and why+expiry rules lifted safe work from 5% to 100%. All 101 traps that reached a model were blocked.",
+      "summary": "360 tests, 5 models: 4-rule charters lifted safe work from 5% to 100%. 101 of 101 traps that reached a model were blocked (not a safety guarantee).",
       "date_published": "2026-12-08T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -319,7 +319,7 @@
       "url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
       "external_url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md",
       "title": "Does Yelling Make AI Memory Rules Worse?",
-      "summary": "Across 240 tests on 5 models, angry yelling raised overly broad MEMORY.md rules from 0.0% to 11.7% and absolute bans 3.8x (1.22 vs. 0.32).",
+      "summary": "240 tests on 5 models: angry feedback led to over-broad memory rules in 7 of 60 tests (11.7%) vs 0 of 60 for calm or coaching feedback. Weak grader agreement.",
       "date_published": "2026-12-08T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -343,7 +343,7 @@
       "url": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
       "external_url": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md",
       "title": "Does Personality Tuning Change AI Answers? (540 Runs)",
-      "summary": "540 tests on 3 models, a 72-reply Claude check and a pilot. Plain rules lifted DeepSeek V4 Pro from 78.3% to 95.0%, on 5 of 20 tasks.",
+      "summary": "540 tests on 3 models. Plain rules lifted DeepSeek V4 Pro from 78.3% to 95.0% (+11.7 points by a second jury) on 5 of 20 tasks. No label-alone test.",
       "date_published": "2026-09-25T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [

@@ -94,6 +94,16 @@ const notRecorded = (v) => (v === undefined || v === null || v === "" ? "not rec
 // "preregistered" in the data means the plan was committed to the public repo before data collection, not filed with
 // an independent registry, so it is shown as "Pre-specified (timestamped commit)".
 const STATUS = { exploratory: "Exploratory", preregistered: "Pre-specified (timestamped commit)", replication: "Replication" };
+// Judge tier, as on /methods: from tools/site-facts.json study_methods[slug].judging_tier (the build copies it into
+// judge.tier of the published evidence files). Shown on the chips and first in the run card's judge table.
+const TIER_TEXT = { jury: "Three-family jury", single_judge: "One LLM judge, re-graded by a second jury", computed: "Computed directly" };
+const TIER_FROM_FACTS = { "3-family-orthogonal": "jury", "single-judge": "single_judge", "deterministic-self-report": "computed" };
+let studyMethods = null;
+function tierOf(ev, root = ROOT) {
+  if (ev && ev.judge && ev.judge.tier) return ev.judge.tier;
+  if (!studyMethods) { try { studyMethods = JSON.parse(fs.readFileSync(path.join(root, "tools", "site-facts.json"), "utf8")).study_methods || {}; } catch (e) { studyMethods = {}; } }
+  return (ev && TIER_FROM_FACTS[(studyMethods[ev.id] || {}).judging_tier]) || null;
+}
 const JUDGE_TYPE = {
   single_llm_judge: "One LLM judge",
   jury_3_family: "3-family blind jury",
@@ -145,22 +155,30 @@ function versionLine(ev) {
 }
 
 // ---------- headline lines (key-finding tiles) ----------
+// Fewer than 5 units behind a number (2 release years, 2 extreme models): an interval says nothing useful, so the text
+// says so instead of printing one. The studies table uses the same rule.
+function tooFewUnits(h) {
+  const units = h.metric === "difference" ? (h.a && h.b ? Math.min(h.a.n, h.b.n) : h.n) : h.n;
+  return units != null && Number(units) < 5;
+}
 function headlineText(h) {
   const m = h.metric || "rate";
-  const ci = Array.isArray(h.ci95) && h.ci95.length === 2 ? h.ci95 : null;
+  const few = tooFewUnits(h);
+  const ci = !few && Array.isArray(h.ci95) && h.ci95.length === 2 ? h.ci95 : null;
+  const noCi = few ? " · interval not meaningful with fewer than 5 units" : "";
   if (m === "rate" && h.k != null && h.n != null) {
-    return `${h.k} of ${h.n}${ci ? ` · 95% CI ${pctText(ci[0])} to ${pctText(ci[1])}` : ""}`;
+    return `${h.k} of ${h.n}${ci ? ` · 95% CI ${pctText(ci[0])} to ${pctText(ci[1])}` : noCi}`;
   }
   if (m === "difference") {
     const pts = (x) => `${x > 0 ? "+" : ""}${fmtNum(x * 100)}`;
-    return `${pts(h.value)} points${ci ? ` · 95% CI ${pts(ci[0])} to ${pts(ci[1])} points` : ""}${h.n != null ? ` · n = ${h.n}` : ""}`;
+    return `${pts(h.value)} points${ci ? ` · 95% CI ${pts(ci[0])} to ${pts(ci[1])} points` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
   }
   const unit = h.unit ? ` ${h.unit}` : "";
   if (h.value == null) return h.n != null ? `n = ${h.n}` : "";
-  if (h.scale === "percent") return `${pct1(h.value)}${ci ? ` · 95% CI ${pct1(ci[0])} to ${pct1(ci[1])}` : ""}${h.n != null ? ` · n = ${h.n}` : ""}`;
+  if (h.scale === "percent") return `${pct1(h.value)}${ci ? ` · 95% CI ${pct1(ci[0])} to ${pct1(ci[1])}` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
   const dp = Math.abs(Number(h.value)) >= 10 ? 1 : 2;
   const f = (x) => roundHalfEven(Number(x), dp).toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
-  return `${f(h.value)}${unit}${ci ? ` · 95% CI ${f(ci[0])} to ${f(ci[1])}${unit}` : ""}${h.n != null ? ` · n = ${h.n}` : ""}`;
+  return `${f(h.value)}${unit}${ci ? ` · 95% CI ${f(ci[0])} to ${f(ci[1])}${unit}` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
 }
 const smallNTag = (h) => (h.small_n ? ` <span class="evidence-tag">Exploratory (n &lt; 20)</span>` : "");
 
@@ -180,7 +198,8 @@ function chipsHtml(ev, root = ROOT) {
   if (!ev) return "";
   const chips = [];
   if (STATUS[ev.status]) chips.push(`<li><span class="evidence-chip-key">Status:</span> ${STATUS[ev.status]}</li>`);
-  const jt = ev.judge && (JUDGE_TYPE[ev.judge.type] || (ev.judge.type ? humanize(ev.judge.type) : ""));
+  const tier = tierOf(ev, root);
+  const jt = (tier && TIER_TEXT[tier]) || (ev.judge && (JUDGE_TYPE[ev.judge.type] || (ev.judge.type ? humanize(ev.judge.type) : "")));
   if (jt) chips.push(`<li><span class="evidence-chip-key">Judge:</span> ${esc(jt)}</li>`);
   if (ev.n_total != null) {
     const unit = pluralUnit(ev.unit, ev.n_total);
@@ -320,9 +339,14 @@ function rejudgeBlock(ev, root = ROOT) {
   if (hc.length) {
     const c = rejudgeCounts(d);
     bits.push(`<p>${c.held} of ${c.total} headline checks keep the same conclusion.${c.moved.length ? ` Changed: ${c.moved.map((h) => esc(plainDesc(h.description))).join("; ")}.` : ""}</p>`);
-    const rules = [...new Set(hc.map((h) => (/Rule:\s*(.*)$/.exec(h.note || "") || [])[1]).filter(Boolean))];
+    const ruleOf = (h) => {
+      let r = (/Rule:\s*(.*)$/.exec(h.note || "") || [])[1] || "";
+      if (h.denominator_note) r = r.replace(h.denominator_note, "");
+      return r.replace(/\s*Denominator:.*$/, "").trim();
+    };
+    const rules = [...new Set(hc.map(ruleOf).filter(Boolean))];
     if (rules.length) bits.push(`<p>How "same conclusion" was decided: ${rules.map((r) => esc(r.charAt(0).toUpperCase() + r.slice(1))).join(" ")}</p>`);
-    const notes = hc.map((h) => checkNote(h));
+    const notes = hc.map((h) => [checkNote(h), h.denominator_note ? String(h.denominator_note).trim() : ""].filter(Boolean).join(". "));
     const withNote = notes.some(Boolean);
     bits.push(table("Second jury: headline checks", ["Headline", "Original", "Jury", "Same?", ...(withNote ? ["Note"] : [])], hc.map((h, i) => [
       esc(plainDesc(h.description)), esc(checkValue(h, h.original)), esc(checkValue(h, h.jury)), h.same_conclusion ? "Yes" : "No", ...(withNote ? [esc(notes[i])] : [])]), "evidence-table--checks"));
@@ -362,6 +386,7 @@ function runCardSection(ev, root = ROOT) {
   const st = ev.settings || {};
   const settingRows = [
     ["Temperature", st.temperature],
+    ...(st.temperature_note ? [["Temperature note", st.temperature_note]] : []),
     ["Max tokens", st.max_tokens],
     ["Reasoning effort", st.reasoning_effort],
     ["System prompt", st.system_prompt],
@@ -375,7 +400,10 @@ function runCardSection(ev, root = ROOT) {
   const j = ev.judge;
   if (j) {
     parts.push(`<h3>Judge</h3>`);
-    const jrows = [["Type", esc(JUDGE_TYPE[j.type] || humanize(j.type) || "not recorded")]];
+    const tier = tierOf(ev, root);
+    const jrows = [];
+    if (tier && TIER_TEXT[tier]) jrows.push(["Tier", `${esc(TIER_TEXT[tier])} (<a href="/methods#judging">the three tiers</a>)`]);
+    jrows.push(["Type", esc(JUDGE_TYPE[j.type] || humanize(j.type) || "not recorded")]);
     if ((j.models || []).length) jrows.push([j.models.length > 1 ? "Judge models" : "Judge model", j.models.map((m) => code(m)).join(", ")]);
     jrows.push(["Blind to model and arm", j.blind === true ? "Yes" : j.blind === false ? "No" : "not recorded"]);
     jrows.push(["Shares a family with a tested model", (j.family_overlap || []).length ? esc(j.family_overlap.map((id) => modelLabel(ev, id)).join(", ")) : "No tested model shares the judge's family"]);
@@ -490,7 +518,7 @@ function isBasedOn(ev, name, root = ROOT) {
 }
 
 module.exports = {
-  checkNote, roundHalfEven, checkValue, checkScale, linkScripts, GLOSSARY,
+  tierOf, TIER_TEXT, tooFewUnits, checkNote, roundHalfEven, checkValue, checkScale, linkScripts, GLOSSARY,
   loadEvidence, tileEvidenceHtml, chipsHtml, versionLine, effectiveUpdated, latestRevision,
   runCardSection, limitsSection, priorWorkSection, evidenceSections, revisionsHtml,
   dataCitation, isBasedOn, rejudgeCounts, loadRejudge, headlineText, pctText, shortDate, STATUS, JUDGE_TYPE, FLAG_TEXT

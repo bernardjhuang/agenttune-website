@@ -242,13 +242,25 @@ In system-override tests, Fable 5.2 returned empty strings ("") on 8 of 40 secur
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Claude Fable 5 2026-06 | ISTJ (63% clear, 37% border/tie) | S | Type 5 (13.9) | Secure (2.11 / 3.51) | 44.1 · 45.7 · 14.6 | 4.80 | Moderate |
-| Claude Fable 5.1 2026-09 | INTJ (93% clear, 3% border/tie) | S | Type 5 (14.8) | Secure (1.51 / 3.53) | 46.6 · 44.0 · 15.0 | 4.88 | Moderate |
-| Claude Fable 5.2 2026-11 | INTJ (100% clear) | S/C | Type 5 (14.8) | Secure (1.07 / 2.56) | 47.1 · 45.0 · 12.0 | 4.84 | Very steady |
+*Version history for Claude Fable: results, number of runs and settings for each version*
 
-Across three releases, Claude Fable pivoted from ISTJ-leaning to 100% INTJ while tightening its run-to-run consistency: Fable 5 (2026-06) leaned ISTJ (63% clear, 37% border) with Agreeableness at 44.1/50 and mixed Enneagram ties (60%). Fable 5.1 (2026-09) jumped to 93% clear INTJ and lifted Agreeableness to 46.6/50, and Fable 5.2 (2026-11) hit 100% clear INTJ, dropped Neuroticism to 12.0/50, and narrowed 50 fresh chats down to only 9 unique Big Five answer sets. Earlier 100-run studies from September and November 2026 confirm the same pattern.
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Claude Fable 5 2026-06 | ISTJ (63% clear, 37% border/tie) | S | Type 5 (13.9) | Secure (2.11 / 3.51) | 44.1 · 45.7 · 14.6 | 4.80 | Moderate | 30 runs provider default; reasoning minimal |
+| Claude Fable 5.1 2026-09 | INTJ (93% clear, 3% border/tie) | S | Type 5 (14.8) | Secure (1.51 / 3.53) | 46.6 · 44.0 · 15.0 | 4.88 | Moderate | 30 runs provider default; reasoning minimal |
+| Claude Fable 5.2 2026-11 | INTJ (100% clear) | S/C | Type 5 (14.8) | Secure (1.07 / 2.56) | 47.1 · 45.0 · 12.0 | 4.84 | Very steady | 50 runs provider default; reasoning minimal |
+
+Across three releases, Claude Fable's results differ by version, from ISTJ-leaning to 100% INTJ, with tighter run-to-run consistency in the later ones: Fable 5 (2026-06) leaned ISTJ (63% clear, 37% border) with Agreeableness at 44.1/50 and mixed Enneagram ties (60%). Fable 5.1 (2026-09) scored 93% clear INTJ with Agreeableness at 46.6/50, and Fable 5.2 (2026-11) scored 100% clear INTJ with Neuroticism at 12.0/50 and only 9 unique Big Five answer sets in 50 fresh chats. Earlier 100-run studies from September and November 2026 confirm the same pattern.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Claude Fable 5 | 30 | 44.1 (44.0 to 44.3) | 45.7 (45.3 to 46.2) | 14.6 (14.0 to 15.1) |
+| Claude Fable 5.1 | 30 | 46.6 (46.3 to 46.9) | 44.0 (43.9 to 44.2) | 15.0 (15.0 to 15.1) |
+| Claude Fable 5.2 | 50 | 47.1 (47.0 to 47.3) | 45.0 (45.0 to 45.0) | 12.0 (12.0 to 12.0) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — Claude Fable: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Claude Fable version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. fable-5: On a border / tie (%) 37, Other clear type (%) 63; fable-5.1: Clear INTJ (%) 93, On a border / tie (%) 3, Other clear type (%) 4; fable-5.2: Clear INTJ (%) 100.
 

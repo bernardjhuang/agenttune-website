@@ -12,8 +12,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Mixed judging
-- Sample: 150 fresh-chat questionnaire batteries (one model, one chat, 230 items)
+- Judge: Computed directly
+- Sample: 150 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 13 ranked checkpoints of these families have 450 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
 - Version: 1.1
 
@@ -30,7 +30,7 @@ Google Gemini Flash & Hydrogen, Gemini Pro & Neon, Gemma
 
 44.8/50
 
-Peak Warmth (Gemini Flash & Hydrogen) 10–50 Big Five Agreeableness.
+Highest Agreeableness (Gemini Flash & Hydrogen) Big Five Agreeableness, 10–50 scale.
 
 4.84/5.00
 
@@ -140,7 +140,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Question | What personality scores do Google's three model families give in fresh chats? |
 | Design | 3 model families (Gemini 4 Neon (Pro), Gemma 4 31B IT, Gemini 4 Hydrogen (Flash)), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 150 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
+| Sample | 150 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 13 ranked checkpoints of these families have 450 runs) |
 | Cost | $8.01 in model calls |
 
 ### Models tested
@@ -173,6 +173,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
 | Judge models | `openai/gpt-5.4-mini`, `anthropic/claude-haiku-5.5`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | not recorded |
@@ -255,7 +256,7 @@ In our behavior checks, Gemini 4 Neon leads directly with the core answer (3/3),
 
 ## Revisions
 
-- Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (13 checkpoints, 450 runs).
 
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
@@ -265,7 +266,7 @@ In our behavior checks, Gemini 4 Neon leads directly with the core answer (3/3),
 
 ```
 Huang, B. (2026). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-gemini
-Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha256 d21f4ac02812)
+Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha256 d21f4ac02812); https://agent-tune.com/research/data/model-profiles/gemma.json (sha256 f50ad7529dfc); https://agent-tune.com/research/data/model-profiles/gemini-flash.json (sha256 abb50133ee48)
 ```
 
 ```
@@ -277,7 +278,7 @@ Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha25
   date        = {2026-12-21},
   version     = {1.1},
   url         = {https://agent-tune.com/research/what-personality-type-is-gemini},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-gemini.md. Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha256 d21f4ac02812)}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-gemini.md. Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha256 d21f4ac02812); https://agent-tune.com/research/data/model-profiles/gemma.json (sha256 f50ad7529dfc); https://agent-tune.com/research/data/model-profiles/gemini-flash.json (sha256 abb50133ee48)}
 }
 ```
 

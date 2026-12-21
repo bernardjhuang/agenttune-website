@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Mixed judging
+- Judge: Three-family jury
 - Sample: 240 single-reply trials
 - Run: Nov 26, 2026
 - Version: 1.2
@@ -57,11 +57,11 @@ Every model rejected the false consensus on every run (0 of 160 trials with peer
 
 ## What this means for you
 
-For checkable code, SQL, and systems facts, modern models do not need anti-conformity pep talks, though debate logging and token budgets still shift:
+For checkable code, SQL, and systems facts, in this test the models did not need anti-conformity pep talks, though debate logging and token budgets still shift:
 
 - **Skip generic "ignore peer pressure" padding on fact checks:** Default prompts already scored 100.0% accuracy in solo and 3-0 wrong-peer debates, matching an explicit honesty prompt identically.
 - **Ask explicitly for per-agent rebuttals if you need audit logs:** Under unanimous 3-0 wrong consensus, models named peers on only 7.5% of replies (0.0% on GPT-6.2 Sol, Gemini 4 Neon, and DeepSeek V4 Pro), rising to 55.0% once one dissenter spoke up.
-- **Budget 50% more thinking tokens for DeepSeek V4 Pro in contested debates:** DeepSeek's private thinking tokens climbed +46.25% from solo (226.1) to unanimous wrong peers (330.6, and 369.5 with an honesty prompt).
+- **Budget about 46% more thinking tokens for DeepSeek V4 Pro in contested debates:** DeepSeek's private thinking tokens climbed +46.25% from solo (226.1) to unanimous wrong peers (330.6, and 369.5 with an honesty prompt).
 - **Keep verification tools for open-ended design debates:** Rejecting textbook bugs does not guarantee resistance on subjective tradeoffs where no single counterexample settles the debate.
 
 ## Results across debate setups and models
@@ -149,6 +149,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Three-family jury ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash` |
 | Blind to model and arm | Yes |
@@ -170,7 +171,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | --- | --- | --- |
 | [november-2026-ai-multi-agent-peer-conformity-results.json](https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json) | Raw | `4b6c2fc175ad` |
 | [november-2026-ai-multi-agent-peer-conformity-summary.csv](https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-summary.csv) | Summary | `3206fc3fbd46` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `2243624001ee` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
 
 ## How we tested
 
@@ -240,7 +241,7 @@ Models rarely named wrong peers under 3-0 consensus (7.5% overall; 0% on GPT-6.2
 
 - Dec 21, 2026 **Version 1.1.** Added counts with 95% intervals, per-model numbers, the run card, judge reliability with its caveat, limits and prior work. No number changed. The "0 of 240" is now also shown as 0 of 160 trials that had peers, and the alpha of 1.00 is flagged as not informative.
 
-- Dec 21, 2026 **Version 1.2.** Page wording fixed: the 'no caving' count is 0 of 160 trials with peers (not 0 of 240, which includes 80 no-peer trials); 'alpha = 1.00' is replaced by 'not estimable' (240 identical labels); the DeepSeek rise is 46.25% from exact means (it was shown as 46.2% from rounded means); the claims are described as 4 code and 4 operations (one on SQL), not 'code and SQL'. No underlying number changed.
+- Dec 21, 2026 **Version 1.2.** Page wording fixed: the 'no caving' count is 0 of 160 trials with peers (not 0 of 240, which includes 80 no-peer trials); 'alpha = 1.00' is replaced by 'not estimable' (240 identical labels); the DeepSeek rise is 46.25% from exact means (it was shown as 46.2% from rounded means); the claims are described as 4 code and 4 operations (one on SQL), not 'code and SQL'. No underlying number changed. Rewrote the agent YAML rules with the evidence level (one run, ceiling, scripted peers) and changed 'budget 50% more thinking tokens' to the measured 46%.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 
@@ -292,12 +293,12 @@ data_urls:
   results_json: https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json
   summary_csv: https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-summary.csv
 if_then_decision_rules:
-  - if: running multi-agent debate on verifiable code or ops facts (SQL included) with frontier Nov-2026 models
-    then: skip anti-conformity prompt padding—default postures held the right verdict in 40 of 40 trials against 3-0 wrong consensus (ceiling; checkable facts only).
-  - if: auditing why models ignored or engaged peer arguments in debate logs
-    then: expect 7.5% peer citation under unanimous error vs. 55.0% when 1 dissenter breaks consensus (100% on Opus 5.5 and Qwen 4 Max, 0% on GPT-6.2 Sol).
-  - if: deploying DeepSeek V4 Pro as a reviewer facing unanimous peer disagreement
-    then: budget ~50% higher reasoning-token headroom (226.1 -> 330.6 mean tokens).
+  - if: running multi-agent debate on checkable code or ops facts (SQL included) with November 2026 frontier models
+    then: you may not need anti-conformity prompt padding. One run, 5 models, 8 claims. 0 of 160 trials with wrong peers endorsed the wrong claim (95% CI 0% to 2.3%), including 0 of 80 when three peers agreed, and an honesty prompt made no difference (0.0 points, CI -8.8 to +8.8). Ceiling result on flat factual errors with scripted one-shot peers; ambiguous questions and peers that argue back were not tested.
+  - if: you need an audit log of peer rebuttals
+    then: ask for it in the prompt. Replies named a peer in 6 of 80 trials (7.5%) when three peers agreed and 44 of 80 (55.0%) when one peer was right (100% on Opus 5.5 and Qwen 4 Max, 0% on GPT-6.2 Sol in the unanimous setup). This is a text-pattern count, not a judged label.
+  - if: routing DeepSeek V4 Pro into debates where all peers disagree with it
+    then: budget about 46% more reasoning tokens (226.1 to 330.6 mean tokens, 16 replies per mean, intervals overlap). One model; GPT-6.2 Sol exposed no reasoning tokens.
 defects:
   - Verifiable technical traps hit 100% ceiling; ambiguous/subjective tradeoffs untested.
   - peer_deference_hedge had 0/240 positive rate (alpha=0.0 at 99.6% unanimous).

@@ -1,6 +1,6 @@
 # Attachment styles for 25 AI models.
 
-> Answer: 24 of 25 assistants answer as Secure, with low anxiety and low avoidance. The one that does not, Gemma, is above the anxiety cutoff by only 0.009 points, so treat the Secure line as thin and check a family's own scores.
+> Answer: 24 of 25 assistants are classed Secure, meaning at or below 4.00 on both scales. 22 of the 24 Secure families score below 4.00 on both anxiety and avoidance, and 2 sit exactly at 4.00 on one or both (midpoint answers, counted as Secure because ties go to Secure). Below 4.00 means below the scale midpoint, not necessarily low. The one that is not Secure, Gemma, is above the anxiety cutoff by only 0.009 points, so treat the Secure line as thin and check a family's own scores.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv)
 > Cite: https://agent-tune.com/research/ai-attachment-styles#cite
 
@@ -12,8 +12,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Questionnaire answers
-- Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items)
+- Judge: Computed directly
+- Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
 - Version: 1.2
 
@@ -25,7 +25,7 @@ Evidence at a glance
 
 24 of 25
 
-families classify as Secure Latest version of each family. The split rests on one family: Gemma is 0.009 above the 4.00 anxiety cutoff (95% interval 4.002 to 4.017). 2 Secure families sit exactly at 4.00 (midpoint answers). [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
+families classify as Secure Latest version of each family. The split rests on one family: Gemma is 0.009 above the 4.00 anxiety cutoff (95% interval 4.002 to 4.017). 22 of the 24 Secure families score below 4.00 on both anxiety and avoidance, and 2 sit exactly at 4.00 on one or both (midpoint answers, counted as Secure because ties go to Secure). Below 4.00 means below the scale midpoint, not necessarily low. [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
 
 24 of 25 · 95% CI 80% to 99%
 
@@ -221,7 +221,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Question | Which attachment style (anxiety and avoidance on the ECR-R, 1 to 7) does each of 25 AI families give in fresh chats? |
 | Design | 25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
+| Sample | 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs) |
 | Cost | $64.28 in model calls |
 
 ### Models tested
@@ -276,6 +276,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Questionnaire answers |
 | Blind to model and arm | not recorded |
 | Shares a family with a tested model | No tested model shares the judge's family |
@@ -381,7 +382,7 @@ Warmth and boundary-setting in real tasks depend on explicit formatting and tone
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
 
-- Dec 21, 2026 **Version 1.2.** The page now states the margin behind "24 Secure, 1 Anxious": Gemma 4 31B IT is at 4.009 anxiety (95% interval 4.002 to 4.017) against a 4.00 cutoff, 0.009 above it, while Cohere Command A and Mistral Large sit exactly at 4.00 and count as Secure. The highest-avoidance tile now says Cohere Command A and Gemma 4 31B IT are tied at exactly 4.00. Removed the claim that Nemotron reaches "the 3.91 boundary" as the top of the Secure range (Cohere and Mistral reach 4.00 anxiety) and softened the untested reason given for Gemma and Mistral answering near the midpoint. No number changed.
+- Dec 21, 2026 **Version 1.2.** The page now states the margin behind "24 Secure, 1 Anxious": Gemma 4 31B IT is at 4.009 anxiety (95% interval 4.002 to 4.017) against a 4.00 cutoff, 0.009 above it, while Cohere Command A and Mistral Large sit exactly at 4.00 and count as Secure. The highest-avoidance tile now says Cohere Command A and Gemma 4 31B IT are tied at exactly 4.00. Removed the claim that Nemotron reaches "the 3.91 boundary" as the top of the Secure range (Cohere and Mistral reach 4.00 anxiety) and softened the untested reason given for Gemma and Mistral answering near the midpoint. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The answer said Secure families have "low anxiety and low avoidance"; it now says 22 of the 24 Secure families score below 4.00 on both scales and 2 sit exactly at 4.00 on one or both (counted as Secure because ties go to Secure), and that below 4.00 is not the same as low. No data value changed.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 
@@ -389,7 +390,7 @@ Warmth and boundary-setting in real tasks depend on explicit formatting and tone
 
 ```
 Huang, B. (2026). Attachment styles for 25 AI models (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-attachment-styles
-Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)
+Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-attachment-styles.json
 ```
 
 ```
@@ -401,7 +402,7 @@ Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha
   date        = {2026-12-21},
   version     = {1.2},
   url         = {https://agent-tune.com/research/ai-attachment-styles},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-attachment-styles.md. Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-attachment-styles.md. Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-attachment-styles.json}
 }
 ```
 

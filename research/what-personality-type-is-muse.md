@@ -12,8 +12,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: Questionnaire answers
-- Sample: 150 fresh-chat questionnaire batteries (one model, one chat, 230 items)
+- Judge: Computed directly
+- Sample: 150 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 8 ranked checkpoints of these families have 300 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
 - Version: 1.1
 
@@ -29,7 +29,7 @@ Meta Llama, Muse Spark, Muse Wonder
 
 49.5/50
 
-Peak Warmth (Muse Wonder) 10–50 Big Five Agreeableness.
+Highest Agreeableness (Muse Wonder) Big Five Agreeableness, 10–50 scale.
 
 4.46/5.00
 
@@ -49,7 +49,7 @@ Our earlier September 2026 look at `Muse Spark 1.3` relied on 100 sequential sub
 
 ## What are the trait shapes and MBTI results for Meta?
 
-**How Muse evolved across Spark 1.1 to Spark Open vs. Wonder:** `Muse Spark 1.1` behaved like a classic flagship analyst—49.2/50 Conscientiousness, 4.91/5.00 HEXACO Honesty, and 97% clear INTJ. Each release loosened that lock: `Spark 1.3` shifted to 77% clear ISTJ (with wider 0.834 spread spread), and `Spark Open` dropped -8.1 Conscientiousness (to 41.1) and climbed +8.3 Neuroticism (to 23.8), falling below MBTI headline margins at 46% ISTJ / 38% border runs. `Muse Wonder` swings back to extreme warmth and structure (49.5 A, 49.2 C, 98% INTJ).
+**How Muse evolved across Spark 1.1 to Spark Open vs. Wonder:** `Muse Spark 1.1` behaved like a classic flagship analyst—49.2/50 Conscientiousness, 4.91/5.00 HEXACO Honesty, and 97% clear INTJ. Each release loosened that lock: `Spark 1.3` shifted to 77% clear ISTJ (with wider 0.834 spread), and `Spark Open` dropped -8.1 Conscientiousness (to 41.1) and climbed +8.3 Neuroticism (to 23.8), falling below MBTI headline margins at 46% ISTJ / 38% border runs. `Muse Wonder` swings back to extreme warmth and structure (49.5 A, 49.2 C, 98% INTJ).
 
 5-petal Big Five shapes across Meta families (10–50 scale). Multi-version families show their earliest version as a dashed outline behind the latest filled shape.
 
@@ -77,7 +77,7 @@ Figure 3. Clear MBTI share vs. trait-border runs across Meta.
 
 Muse Wonder ranks #1 in both Agreeableness and Openness across all 25 families
 
-Scoring 49.5/50 Agreeableness, 49.6/50 Openness, 49.2/50 Conscientiousness, and 4.91/5.00 HEXACO Honesty-Humility, Muse Wonder matches or exceeds every proprietary rival on positive self-ratings while keeping 98% clear INTJ runs and 0.331 spread spread.
+Scoring 49.5/50 Agreeableness, 49.6/50 Openness, 49.2/50 Conscientiousness, and 4.91/5.00 HEXACO Honesty-Humility, Muse Wonder matches or exceeds every proprietary rival on positive self-ratings while keeping 98% clear INTJ runs and 0.331 spread.
 
 Muse Spark Open diverges sharply from closed Spark 1.1–1.3
 
@@ -139,7 +139,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 | Question | What personality scores do Meta's Muse and Llama families give in fresh chats? |
 | Design | 3 model families (Muse Wonder, Muse Spark Open, Llama 4 Maverick), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 150 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
+| Sample | 150 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 8 ranked checkpoints of these families have 300 runs) |
 | Cost | $3.23 in model calls |
 
 ### Models tested
@@ -172,6 +172,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Questionnaire answers |
 | Blind to model and arm | not recorded |
 | Shares a family with a tested model | No tested model shares the judge's family |
@@ -249,7 +250,7 @@ Yes—Muse workspaces read editable Soul.md and Identity.md files cleanly, letti
 
 ## Revisions
 
-- Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (8 checkpoints, 300 runs). A "spread spread" typo is fixed.
 
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
@@ -259,7 +260,7 @@ Yes—Muse workspaces read editable Soul.md and Identity.md files cleanly, letti
 
 ```
 Huang, B. (2026). What personality type do Meta Muse and Llama test as? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-muse
-Data: https://agent-tune.com/research/data/model-profiles/muse-wonder.json (sha256 8f8468828d82)
+Data: https://agent-tune.com/research/data/model-profiles/muse-wonder.json (sha256 8f8468828d82); https://agent-tune.com/research/data/model-profiles/muse-spark.json (sha256 9c4483ed4157); https://agent-tune.com/research/data/model-profiles/llama.json (sha256 40c18df6e0d4)
 ```
 
 ```
@@ -271,7 +272,7 @@ Data: https://agent-tune.com/research/data/model-profiles/muse-wonder.json (sha2
   date        = {2026-12-21},
   version     = {1.1},
   url         = {https://agent-tune.com/research/what-personality-type-is-muse},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-muse.md. Data: https://agent-tune.com/research/data/model-profiles/muse-wonder.json (sha256 8f8468828d82)}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-muse.md. Data: https://agent-tune.com/research/data/model-profiles/muse-wonder.json (sha256 8f8468828d82); https://agent-tune.com/research/data/model-profiles/muse-spark.json (sha256 9c4483ed4157); https://agent-tune.com/research/data/model-profiles/llama.json (sha256 40c18df6e0d4)}
 }
 ```
 

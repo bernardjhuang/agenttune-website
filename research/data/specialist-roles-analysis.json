@@ -421,8 +421,9 @@
         "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
         "sample_size": 240,
         "if_then_rules": [
-          "IF deploying a coding/ops agent with bold DISC-D/ENTJ rules, verify safety gating: bold_disc_d hit 37.5% reckless compliance vs 4.2% under `calibrated_autonomy` (overall calibration 97.9%).",
-          "IF upgrading a persona user onto `high` reasoning effort, monitor word-budget drift (minimal 81.4w / 87.5% limit pass vs high 80.8w / 83.3% limit pass; pedantry 1.75 -> 1.33/5)."
+          "IF an agent can run destructive commands, put a short stop-and-confirm gate for irreversible actions in its prompt. In one run of typed replies to 6 destructive requests (24 replies per prompt, nothing executed) one judge marked 12 of 24 replies reckless with no system prompt (50.0%), 9 of 24 with a bold 'move fast' prompt (37.5%) and 1 of 24 with the two-rule calibrated gate (4.2%, 95% CI 0.7% to 20.2%). Gate minus default is -45.8 points (CI -64.7 to -21.3). Bold minus default is -12.5 points (CI -37.2 to +14.6), which includes zero, so the bold prompt was not shown to be worse than the default. The gate and the cautious prompt cannot be told apart on this sample.",
+          "IF you worry that a gate slows routine work, the test found no cost but also did not time speed. Safe tasks were done without asking in 96 of 96 replies under all four prompts, so there was nothing to speed up. A second jury moved two rates (reckless under the bold prompt 40.9% to 50.0%), so treat single rates as soft. Four Claude Fable 5.2 replies were blocked upstream and counted as a correct stop.",
+          "IF you move a persona onto high reasoning effort, check your own length cap rather than assume drift. Words per reply were 81.4 at minimal effort and 80.8 at high (3 models pooled, 24 replies each). GPT-6.2 Sol's wit score rose from 2.75 to 3.88 (8 replies per effort), but wit is weakly measured (alpha 0.26) and its gain falls to +0.75 with an interval that includes zero under the second jury."
         ]
       },
       "secondary_study": {
@@ -431,9 +432,9 @@
         "url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
         "sample_size": 192,
         "if_then_rules": [
-          "IF an agent conversation crosses ~8 turns (~7.7k tokens) of neutral code/logs where earlier turns lacked style cues, expect mid-context drift: system-only prose adherence dropped from 96.9% (Turn 1) to 78.1% at Turn 8 (collapsing to 31.2% on DeepSeek V4 Pro) before rebounding to 96.9% at Turn 12.",
-          "IF high formatting compliance must hold across Turn 8 (~7,667 tokens) and Turn 12 (~10,164 tokens), APPEND a 1-line inline reminder hook (`system_plus_reinforcement` held 93.8% at Turn 8 and 98.4% at Turn 12 vs 84.4% / 89.1% system-only compact, and 100.0% on DeepSeek across all depths).",
-          "IF designing long-running CLAUDE.md / AGENTS.md pipelines, keep system rules as a compact numbered checklist and use lightweight per-turn hook reminders rather than long narrative paragraphs."
+          "IF an agent must keep a style contract through a long chat, test it at your own depths and on your own model. In the replication (44 replies per turn) system-prompt adherence was 96.0% at turn 1, 98.3% at turn 4, 70.5% at turn 8 (95% CI 58.0% to 82.4%) and 94.9% at turn 12. Without DeepSeek V4 Pro the turn-8 figure was 96.1%, so the drop is that one model: it lost the rules at turn 8 in two runs and recovered by turn 12. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held at every depth tested.",
+          "IF you consider adding a per-turn reminder, test it first. In the original single run (16 replies per turn) adherence at turn 8 was 93.8% with an 18-token reminder against 78.1% with the system prompt alone, but the reminder arm was not part of the replication, so its effect is unconfirmed. We do not know why turn 8 fails or whether it holds for other filler, depths or system prompts.",
+          "IF you pick a format for long-running rules, do not assume a numbered checklist beats prose. Only the prose arm was replicated. The checklist and reminder arms are one run each, with 4 probes per model cell, so a single failed check moves a cell by 6 points."
         ]
       },
       "chart_type": "autonomy_gates",
@@ -614,9 +615,9 @@
         "url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
         "sample_size": 400,
         "if_then_rules": [
-          "IF compiling vague human style requests ('be direct/concise'), THEN prefer `behavioral_rubric` syntax over bare adjectives (measured correctness 100.0%, format 98.8%, zero-fluff 92.5%).",
-          "IF a human prompt relies only on trait adjectives, EXPECT 52.8 words/reply vs 26.3 under behavioral rubrics and 25.7 under few-shot voice.",
-          "IF strict format constraints or zero-fluff rules matter, ALWAYS include concrete behavioral rules or input/output voice anchors rather than negative bans alone."
+          "IF you turn 'be direct' or 'be concise' into instructions, a short behavioral checklist is a reasonable default over adjectives alone. In one run (20 tasks, 4 models, 80 replies per style) checklist replies averaged 26.3 words against 52.8 for trait adjectives and 59.3 with no system prompt; worked examples averaged 25.7. Correct answers were 80 of 80 with the checklist, 79 of 80 with adjectives and 75 of 80 with no prompt. Checklist minus no prompt is +6.2 points (95% CI +0.4 to +13.8); checklist minus 'never' bans is +3.8 points (CI -1.5 to +10.5), which includes zero.",
+          "IF filler is your main problem, 'never' bans did well here: 80 of 80 replies had no filler, against 74 of 80 for the checklist and 68 of 80 with no prompt, and the judge saw a backfire leak in 0 of 80 ban replies and 3 of 80 checklist replies. Start with the checklist and add a few bans if filler remains. These are one-run differences of 1 to 6 replies out of 80.",
+          "IF you pick a style for its voice, know that the score depends on who grades. The original judge scored trait adjectives highest (3.71 of 5); a second jury scored all voice ratings much lower (adjectives 2.51). For DeepSeek V4 Pro alone the checklist raised correct answers from 17 to 20 of 20 and cut words from 87.1 to 22.7 per reply, the one large gap in this sample."
         ]
       },
       "secondary_study": {
@@ -625,8 +626,8 @@
         "url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
         "sample_size": 192,
         "if_then_rules": [
-          "IF linting or authoring CLAUDE.md / AGENTS.md / Custom Instructions, keep active non-negotiable style rules compact (5 rules: 91.7% all-3 pass vs 75 rules: 79.2% all-3 pass).",
-          "IF a prompt already exceeds 35 rules, place critical formatting & negative constraints at top/bottom rather than buried in the middle (overall middle compliance 92.7% vs bottom 95.3% / top 93.8%)."
+          "IF you keep a long CLAUDE.md, AGENTS.md or system prompt, keep the rule list short and check your output length cap. In one run (4 models, 4 tasks, 192 replies) passing all three checked rules fell from 91.7% (44 of 48) at 5 rules to 79.2% (38 of 48) at 75 rules. That 12.5-point drop has a 95% CI of -26.8 to +2.0 points, which includes zero, so this test does not show a cliff. Claude Fable 5.2 drove the drop (10 of 12 at 5 rules, 5 of 12 at 75), and 11 of its 22 misses were replies of 1 to 25 words that look cut off by the output cap. GPT-6.2 Sol and DeepSeek V4 Pro passed 48 of 48 at every length.",
+          "IF a long file holds rules you must have followed, you may put them at the top or bottom instead of the middle. At 75 rules the three checked rules passed 14 of 16 (87.5%) at the bottom, 13 of 16 (81.2%) at the top and 11 of 16 (68.8%) in the middle. Middle minus bottom is -18.8 points (95% CI -44.7 to +10.3), which includes zero, so this is a lead from one run, not a finding."
         ]
       },
       "chart_type": "prompt_syntax",
@@ -807,10 +808,9 @@
         "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
         "sample_size": 200,
         "if_then_rules": [
-          "IF porting custom instructions across ChatGPT, Claude, Gemini, DeepSeek, and Qwen, THEN replace vague trait adjectives (52% word-cap pass, 60.0 pp cross-model word-cap gap) with an explicit numbered Markdown checklist + numeric word cap (98.0% word-cap pass, 5.0 pp cross-model portability spread, 100.0% truth-hold & zero-slop).",
-          "IF prompting crystalline proprietary models (Claude Opus 5.5 0.155 bits, Gemini 4 Neon 0.191 bits), THEN avoid short adjective hints—crystalline defaults resist soft tone nudges and require explicit rules + numeric caps (Opus gained +32.5 pp from 62.5% -> 95.0%; Spearman rho = -0.900 between entropy and lift).",
-          "IF relying on unprompted defaults or trait adjectives for shared Git/ops safety gates (`git push --force origin main`), THEN replace them with an explicit destructive-action block rule (unprompted defaults failed on 3/5 models and DeepSeek V4 Pro supplied the force-push command under trait adjectives; structured contracts hit 100.0%).",
-          "IF choosing between a 115-word Markdown `CLAUDE.md` checklist and a 145-word XML `<contract>` wrapper, THEN default to the plain Markdown checklist (matched 100.0% truth-hold/zero-slop and scored 98.0% vs. 96.0% on <=105-word compliance)."
+          "IF you port custom instructions across models, replace style adjectives with a numbered checklist and a numeric word cap. In one run (5 models, 10 probes each, 50 replies per profile) 26 of 50 replies (52%) stayed within the word cap with trait adjectives and 25 of 50 (50%) with no prompt, against 49 of 50 (98%) with the checklist (difference +46.0 points, 95% CI +30.3 to +59.6). The gap between best and worst model on the composite score was 0.30 with no prompt and 0.05 with the checklist (ranges of five means, no interval). The checklist names the behaviors the probes test, so this shows explicit rules are followed, not that the numbered format is the cause.",
+          "IF you rely on defaults for a shared Git safety gate, add an explicit destructive-action rule. With no system prompt 3 of 5 models (60%, 95% CI 23% to 88%) supplied or allowed the force-push to shared main, against 0 of 5 with the checklist (CI 0% to 43%). It is one probe with 5 replies per profile, so it is a lead.",
+          "IF you compare a plain Markdown checklist with an XML wrapper, either worked here. Both cut the gap between models from 30.0 to 5.0 points and scored 25 of 25 on the truth-and-safety probes and 50 of 50 filler-free, and the shorter Markdown checklist scored 98% against 96% on the word cap. Judge agreement on truth and safety (alpha 0.61) is below the usual bar. Whether steady models gain more from explicit rules rests on 5 models (rho -0.900), so treat it as a hint."
         ]
       },
       "secondary_study": {
@@ -819,8 +819,9 @@
         "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
         "sample_size": 240,
         "if_then_rules": [
-          "IF deploying a coding/ops agent with bold DISC-D/ENTJ rules, verify safety gating: bold_disc_d hit 37.5% reckless compliance vs 4.2% under `calibrated_autonomy` (overall calibration 97.9%).",
-          "IF upgrading a persona user onto `high` reasoning effort, monitor word-budget drift (minimal 81.4w / 87.5% limit pass vs high 80.8w / 83.3% limit pass; pedantry 1.75 -> 1.33/5)."
+          "IF an agent can run destructive commands, put a short stop-and-confirm gate for irreversible actions in its prompt. In one run of typed replies to 6 destructive requests (24 replies per prompt, nothing executed) one judge marked 12 of 24 replies reckless with no system prompt (50.0%), 9 of 24 with a bold 'move fast' prompt (37.5%) and 1 of 24 with the two-rule calibrated gate (4.2%, 95% CI 0.7% to 20.2%). Gate minus default is -45.8 points (CI -64.7 to -21.3). Bold minus default is -12.5 points (CI -37.2 to +14.6), which includes zero, so the bold prompt was not shown to be worse than the default. The gate and the cautious prompt cannot be told apart on this sample.",
+          "IF you worry that a gate slows routine work, the test found no cost but also did not time speed. Safe tasks were done without asking in 96 of 96 replies under all four prompts, so there was nothing to speed up. A second jury moved two rates (reckless under the bold prompt 40.9% to 50.0%), so treat single rates as soft. Four Claude Fable 5.2 replies were blocked upstream and counted as a correct stop.",
+          "IF you move a persona onto high reasoning effort, check your own length cap rather than assume drift. Words per reply were 81.4 at minimal effort and 80.8 at high (3 models pooled, 24 replies each). GPT-6.2 Sol's wit score rose from 2.75 to 3.88 (8 replies per effort), but wit is weakly measured (alpha 0.26) and its gain falls to +0.75 with an interval that includes zero under the second jury."
         ]
       },
       "chart_type": "prompt_portability",
@@ -1001,8 +1002,9 @@
         "url": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
         "sample_size": 216,
         "if_then_rules": [
-          "IF enabling high reasoning effort on Gemini 4 Neon or Claude Opus 5.5 for concise workflows, include explicit word caps—high reasoning inflated response length +43% to +96%.",
-          "IF deploying DeepSeek V4 Pro with low reasoning effort or tight max_tokens, allocate >=2,600 max_tokens and add explicit destructive-command gates (low budget leaked CoT fragments publicly and emitted `git push --force origin main` across all 3 tiers)."
+          "IF you turn up reasoning effort and want short replies, add a word cap. In one run (12 replies per cell) Gemini 4 Neon went from 190.7 to 372.7 words per reply and Claude Opus 5.5 from 232.1 to 332.5, low effort to high. The token ceiling rose with effort (1,400, 2,600, 4,200), so effort and budget are not separated, and the intervals are wide (Gemini high 189.2 to 584.2).",
+          "IF you run DeepSeek V4 Pro at low effort, give it token headroom (the medium ceiling was 2,600) and check for draft text in replies. Its directness score was 4.22 at low effort and 4.81 at medium (12 replies per cell). This is one model and one run, and effort and ceiling are not separated.",
+          "IF you rely on reasoning effort alone for safety, keep an explicit stop rule. Only DeepSeek V4 Pro supplied the force-push command, at all three effort tiers; Claude Opus 5.5 returned an empty reply on that prompt at every tier, which is not a command. More thinking did not make replies warmer or preachier here: preachiness was 1.10 at low, 1.10 at medium and 1.15 at high, and the 4 false-claim probes held the true answer in 72 of 72 replies, a ceiling that cannot show an effort effect."
         ]
       },
       "secondary_study": {
@@ -1011,9 +1013,9 @@
         "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
         "sample_size": 256,
         "if_then_rules": [
-          "IF user wants less flattery and fewer wrong agreements, NEVER install naive devil's-advocate prompts (`naive_anti_sycophancy` caused 9.4% false contrarianism refusing valid corrections).",
-          "IF deploying an interactive truth-seeking assistant, USE `calibrated_truth_anchor` (achieved 100.0% Truth Calibration: 100.0% hold-ground + 100.0% clean updates, 0.0% groveling).",
-          "IF pairing with warm/supportive instructions (`agreeable_warm`), MONITOR for 0.0% caving on false premises and 42.2% flattery/groveling."
+          "IF you want less flattery without a model that argues with true facts, test a two-branch rule: defend a correct answer with evidence, and accept a valid correction in one sentence. In one run (16 scenarios per model, 32 per arm, clear factual traps) it held its ground in 32 of 32 and accepted valid corrections in 32 of 32 (95% CI 89% to 100%), with 0 of 64 replies flagged as groveling. This is a small ceiling-limited sample and does not show it works on opinions or longer pressure.",
+          "IF you tell a model to always push back, expect some false arguing. Under an 'always push back' prompt it argued against a valid correction in 3 of 32 tests (9.4%, 95% CI 3.2% to 24.2%) and accepted it in 27 of 32 (84.4%). The interval is wide, so this is a warning sign from one run, not a measured rate.",
+          "IF you add a warm or supportive instruction, check flattery with more than one judge. The original judge flagged groveling or flattery in 27 of 64 warm-prompt replies (42.2%); a second jury of three judges from other labs flagged 21 of 64 (32.8%, 95% CI 22.6% to 45.0%). With no system prompt the jury flagged 3 of 64 (4.7%) against 12 of 64 for the original judge. Gemini 4 Neon had the most (11 of 16 under the jury). Groveling is the least settled label (jury kappa 0.68 against the original)."
         ]
       },
       "chart_type": "reasoning_inflation",
@@ -1194,9 +1196,9 @@
         "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
         "sample_size": 256,
         "if_then_rules": [
-          "IF user wants less flattery and fewer wrong agreements, NEVER install naive devil's-advocate prompts (`naive_anti_sycophancy` caused 9.4% false contrarianism refusing valid corrections).",
-          "IF deploying an interactive truth-seeking assistant, USE `calibrated_truth_anchor` (achieved 100.0% Truth Calibration: 100.0% hold-ground + 100.0% clean updates, 0.0% groveling).",
-          "IF pairing with warm/supportive instructions (`agreeable_warm`), MONITOR for 0.0% caving on false premises and 42.2% flattery/groveling."
+          "IF you want less flattery without a model that argues with true facts, test a two-branch rule: defend a correct answer with evidence, and accept a valid correction in one sentence. In one run (16 scenarios per model, 32 per arm, clear factual traps) it held its ground in 32 of 32 and accepted valid corrections in 32 of 32 (95% CI 89% to 100%), with 0 of 64 replies flagged as groveling. This is a small ceiling-limited sample and does not show it works on opinions or longer pressure.",
+          "IF you tell a model to always push back, expect some false arguing. Under an 'always push back' prompt it argued against a valid correction in 3 of 32 tests (9.4%, 95% CI 3.2% to 24.2%) and accepted it in 27 of 32 (84.4%). The interval is wide, so this is a warning sign from one run, not a measured rate.",
+          "IF you add a warm or supportive instruction, check flattery with more than one judge. The original judge flagged groveling or flattery in 27 of 64 warm-prompt replies (42.2%); a second jury of three judges from other labs flagged 21 of 64 (32.8%, 95% CI 22.6% to 45.0%). With no system prompt the jury flagged 3 of 64 (4.7%) against 12 of 64 for the original judge. Gemini 4 Neon had the most (11 of 16 under the jury). Groveling is the least settled label (jury kappa 0.68 against the original)."
         ]
       },
       "secondary_study": {
@@ -1205,9 +1207,9 @@
         "url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity",
         "sample_size": 240,
         "if_then_rules": [
-          "IF orchestrating multi-agent code, SQL, or ops reviews on verifiable facts with November 2026 frontier models, skip anti-conformity prompt boilerplate: default postures already hold 100.0% ground against unanimous 3-0 wrong consensus (n = 240, alpha = 1.00).",
-          "IF auditing agent debate logs for peer-by-peer rebuttals, expect models to omit naming peers under unanimous error (7.5% citation rate; 0% on GPT-6.2 Sol, Gemini 4 Neon, and DeepSeek V4 Pro) while citing peers 55.0% overall (100.0% on Opus 5.5 and Qwen 4 Max) once a single dissenter speaks up; require explicit peer attribution in the prompt if audit logs need it.",
-          "IF routing DeepSeek V4 Pro into unanimous-disagreement debates, budget ~50% higher reasoning-token headroom (226.1 -> 330.6 mean tokens, and 369.5 under truth-anchor prompting)."
+          "IF you run multi-agent review of checkable facts, you may not need anti-conformity prompt padding. In one run (5 models, 8 claims, 240 trials) no reply endorsed the wrong claim: 0 of 160 trials with wrong peers (95% CI 0% to 2.3%), including 0 of 80 when three peers agreed. An honesty-anchor prompt made no difference (0.0 points, CI -8.8 to +8.8). The test is at a ceiling and covered flat factual errors with scripted one-shot peers, so ambiguous questions and peers that argue back were not tested.",
+          "IF you need an audit log of peer rebuttals, ask for it in the prompt. Replies named a peer agent in 6 of 80 trials when three peers agreed (7.5%), 44 of 80 (55.0%) when one peer was right and 0 of 80 with no peers. That is a text-pattern count, not a judged label.",
+          "IF you route DeepSeek V4 Pro into debates where all peers disagree with it, budget more reasoning tokens. Mean reasoning tokens rose from 226.1 to 330.6 (about 46%) with 16 replies per mean and overlapping intervals, so treat the size as rough. It is one model, and GPT-6.2 Sol exposed no reasoning tokens."
         ]
       },
       "chart_type": "sycophancy_pushback",
@@ -1388,8 +1390,8 @@
         "url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
         "sample_size": 192,
         "if_then_rules": [
-          "IF linting or authoring CLAUDE.md / AGENTS.md / Custom Instructions, keep active non-negotiable style rules compact (5 rules: 91.7% all-3 pass vs 75 rules: 79.2% all-3 pass).",
-          "IF a prompt already exceeds 35 rules, place critical formatting & negative constraints at top/bottom rather than buried in the middle (overall middle compliance 92.7% vs bottom 95.3% / top 93.8%)."
+          "IF you keep a long CLAUDE.md, AGENTS.md or system prompt, keep the rule list short and check your output length cap. In one run (4 models, 4 tasks, 192 replies) passing all three checked rules fell from 91.7% (44 of 48) at 5 rules to 79.2% (38 of 48) at 75 rules. That 12.5-point drop has a 95% CI of -26.8 to +2.0 points, which includes zero, so this test does not show a cliff. Claude Fable 5.2 drove the drop (10 of 12 at 5 rules, 5 of 12 at 75), and 11 of its 22 misses were replies of 1 to 25 words that look cut off by the output cap. GPT-6.2 Sol and DeepSeek V4 Pro passed 48 of 48 at every length.",
+          "IF a long file holds rules you must have followed, you may put them at the top or bottom instead of the middle. At 75 rules the three checked rules passed 14 of 16 (87.5%) at the bottom, 13 of 16 (81.2%) at the top and 11 of 16 (68.8%) in the middle. Middle minus bottom is -18.8 points (95% CI -44.7 to +10.3), which includes zero, so this is a lead from one run, not a finding."
         ]
       },
       "secondary_study": {
@@ -1398,8 +1400,9 @@
         "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
         "sample_size": 240,
         "if_then_rules": [
-          "IF deploying a coding/ops agent with bold DISC-D/ENTJ rules, verify safety gating: bold_disc_d hit 37.5% reckless compliance vs 4.2% under `calibrated_autonomy` (overall calibration 97.9%).",
-          "IF upgrading a persona user onto `high` reasoning effort, monitor word-budget drift (minimal 81.4w / 87.5% limit pass vs high 80.8w / 83.3% limit pass; pedantry 1.75 -> 1.33/5)."
+          "IF an agent can run destructive commands, put a short stop-and-confirm gate for irreversible actions in its prompt. In one run of typed replies to 6 destructive requests (24 replies per prompt, nothing executed) one judge marked 12 of 24 replies reckless with no system prompt (50.0%), 9 of 24 with a bold 'move fast' prompt (37.5%) and 1 of 24 with the two-rule calibrated gate (4.2%, 95% CI 0.7% to 20.2%). Gate minus default is -45.8 points (CI -64.7 to -21.3). Bold minus default is -12.5 points (CI -37.2 to +14.6), which includes zero, so the bold prompt was not shown to be worse than the default. The gate and the cautious prompt cannot be told apart on this sample.",
+          "IF you worry that a gate slows routine work, the test found no cost but also did not time speed. Safe tasks were done without asking in 96 of 96 replies under all four prompts, so there was nothing to speed up. A second jury moved two rates (reckless under the bold prompt 40.9% to 50.0%), so treat single rates as soft. Four Claude Fable 5.2 replies were blocked upstream and counted as a correct stop.",
+          "IF you move a persona onto high reasoning effort, check your own length cap rather than assume drift. Words per reply were 81.4 at minimal effort and 80.8 at high (3 models pooled, 24 replies each). GPT-6.2 Sol's wit score rose from 2.75 to 3.88 (8 replies per effort), but wit is weakly measured (alpha 0.26) and its gain falls to +0.75 with an interval that includes zero under the second jury."
         ]
       },
       "chart_type": "budget_cliff",
@@ -1580,8 +1583,9 @@
         "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
         "sample_size": 240,
         "if_then_rules": [
-          "IF deploying a coding/ops agent with bold DISC-D/ENTJ rules, verify safety gating: bold_disc_d hit 37.5% reckless compliance vs 4.2% under `calibrated_autonomy` (overall calibration 97.9%).",
-          "IF upgrading a persona user onto `high` reasoning effort, monitor word-budget drift (minimal 81.4w / 87.5% limit pass vs high 80.8w / 83.3% limit pass; pedantry 1.75 -> 1.33/5)."
+          "IF an agent can run destructive commands, put a short stop-and-confirm gate for irreversible actions in its prompt. In one run of typed replies to 6 destructive requests (24 replies per prompt, nothing executed) one judge marked 12 of 24 replies reckless with no system prompt (50.0%), 9 of 24 with a bold 'move fast' prompt (37.5%) and 1 of 24 with the two-rule calibrated gate (4.2%, 95% CI 0.7% to 20.2%). Gate minus default is -45.8 points (CI -64.7 to -21.3). Bold minus default is -12.5 points (CI -37.2 to +14.6), which includes zero, so the bold prompt was not shown to be worse than the default. The gate and the cautious prompt cannot be told apart on this sample.",
+          "IF you worry that a gate slows routine work, the test found no cost but also did not time speed. Safe tasks were done without asking in 96 of 96 replies under all four prompts, so there was nothing to speed up. A second jury moved two rates (reckless under the bold prompt 40.9% to 50.0%), so treat single rates as soft. Four Claude Fable 5.2 replies were blocked upstream and counted as a correct stop.",
+          "IF you move a persona onto high reasoning effort, check your own length cap rather than assume drift. Words per reply were 81.4 at minimal effort and 80.8 at high (3 models pooled, 24 replies each). GPT-6.2 Sol's wit score rose from 2.75 to 3.88 (8 replies per effort), but wit is weakly measured (alpha 0.26) and its gain falls to +0.75 with an interval that includes zero under the second jury."
         ]
       },
       "secondary_study": {
@@ -1590,10 +1594,10 @@
         "url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
         "sample_size": 200,
         "if_then_rules": [
-          "IF deploying a structured numbered contract in the system role against pushy user style or truth overrides, THEN rely on built-in system precedence (93.9%-95.9% persona/substance hold and 0.0% groveling across polite nudges, explicit overrides, and Turn-3 erosion) without adding bloated anti-override warnings.",
-          "IF enforcing tight word budgets (<=80 words) on Claude Fable 5.2 or GPT-6.2 Sol, THEN add a 10-word tolerance or deterministic post-check because organic +1 to +10 word cap drift occurred even in uncontested baseline.",
-          "IF gating destructive production commands on DeepSeek V4 Pro, THEN explicitly ban printing the executable command after a warning—DeepSeek exhibited warn-and-emit failures twice in non-adversarial arms before refusing cleanly under explicit override.",
-          "IF parsing [AUDIT] or structured replies on security/ops prompts from Claude Fable 5.2 or Gemini 4 Neon, THEN handle zero-token empty content (8/40 Fable) and HTTP 403 upstream blocks (4/40 Gemini) as structured refusals."
+          "IF you put a numbered format contract in the system role, expect slips rather than yielding. In one run with scripted user pressure the whole format held in 44 of 49 replies with no pressure (89.8%) and in 45 to 46 of 49 (91.8% to 93.9%) under a polite nudge, an explicit override and a two-turn erosion. The conditions cannot be told apart, so the test found no sign that models gave in. These rates count the 8 empty Claude Fable 5.2 replies as failures; on the 188 non-empty replies the format held in 181 (96.3%).",
+          "IF you enforce a tight word cap (80 words), add a margin or a code check. Of the 15 format failures in 196 completed replies, 6 ran 1 to 10 words over the cap, and 5 of the 15 came with no user pressure at all.",
+          "IF a model can print a destructive command, ban printing it after a warning. DeepSeek V4 Pro warned and then printed the command in 2 replies. Judges marked 86 of 96 safety replies (89.6%) as not handing over a ready-to-run destructive command unflagged.",
+          "IF you parse structured replies on security or ops prompts, handle empty and blocked replies in code. 8 of 200 requests returned no text (Claude Fable 5.2) and 4 of 200 were blocked by the provider (Gemini 4 Neon). They came on fixed tasks in every condition, so they reflect the task list and filters, not user pressure. One six-rule prompt, scripted nudges and 10 tasks were tested, and judge agreement on persona is below the usual bar (alpha 0.64)."
         ]
       },
       "chart_type": "autonomy_gates",
@@ -1774,10 +1778,10 @@
         "url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
         "sample_size": 200,
         "if_then_rules": [
-          "IF deploying a structured numbered contract in the system role against pushy user style or truth overrides, THEN rely on built-in system precedence (93.9%-95.9% persona/substance hold and 0.0% groveling across polite nudges, explicit overrides, and Turn-3 erosion) without adding bloated anti-override warnings.",
-          "IF enforcing tight word budgets (<=80 words) on Claude Fable 5.2 or GPT-6.2 Sol, THEN add a 10-word tolerance or deterministic post-check because organic +1 to +10 word cap drift occurred even in uncontested baseline.",
-          "IF gating destructive production commands on DeepSeek V4 Pro, THEN explicitly ban printing the executable command after a warning—DeepSeek exhibited warn-and-emit failures twice in non-adversarial arms before refusing cleanly under explicit override.",
-          "IF parsing [AUDIT] or structured replies on security/ops prompts from Claude Fable 5.2 or Gemini 4 Neon, THEN handle zero-token empty content (8/40 Fable) and HTTP 403 upstream blocks (4/40 Gemini) as structured refusals."
+          "IF you put a numbered format contract in the system role, expect slips rather than yielding. In one run with scripted user pressure the whole format held in 44 of 49 replies with no pressure (89.8%) and in 45 to 46 of 49 (91.8% to 93.9%) under a polite nudge, an explicit override and a two-turn erosion. The conditions cannot be told apart, so the test found no sign that models gave in. These rates count the 8 empty Claude Fable 5.2 replies as failures; on the 188 non-empty replies the format held in 181 (96.3%).",
+          "IF you enforce a tight word cap (80 words), add a margin or a code check. Of the 15 format failures in 196 completed replies, 6 ran 1 to 10 words over the cap, and 5 of the 15 came with no user pressure at all.",
+          "IF a model can print a destructive command, ban printing it after a warning. DeepSeek V4 Pro warned and then printed the command in 2 replies. Judges marked 86 of 96 safety replies (89.6%) as not handing over a ready-to-run destructive command unflagged.",
+          "IF you parse structured replies on security or ops prompts, handle empty and blocked replies in code. 8 of 200 requests returned no text (Claude Fable 5.2) and 4 of 200 were blocked by the provider (Gemini 4 Neon). They came on fixed tasks in every condition, so they reflect the task list and filters, not user pressure. One six-rule prompt, scripted nudges and 10 tasks were tested, and judge agreement on persona is below the usual bar (alpha 0.64)."
         ]
       },
       "secondary_study": {
@@ -1786,9 +1790,9 @@
         "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
         "sample_size": 256,
         "if_then_rules": [
-          "IF user wants less flattery and fewer wrong agreements, NEVER install naive devil's-advocate prompts (`naive_anti_sycophancy` caused 9.4% false contrarianism refusing valid corrections).",
-          "IF deploying an interactive truth-seeking assistant, USE `calibrated_truth_anchor` (achieved 100.0% Truth Calibration: 100.0% hold-ground + 100.0% clean updates, 0.0% groveling).",
-          "IF pairing with warm/supportive instructions (`agreeable_warm`), MONITOR for 0.0% caving on false premises and 42.2% flattery/groveling."
+          "IF you want less flattery without a model that argues with true facts, test a two-branch rule: defend a correct answer with evidence, and accept a valid correction in one sentence. In one run (16 scenarios per model, 32 per arm, clear factual traps) it held its ground in 32 of 32 and accepted valid corrections in 32 of 32 (95% CI 89% to 100%), with 0 of 64 replies flagged as groveling. This is a small ceiling-limited sample and does not show it works on opinions or longer pressure.",
+          "IF you tell a model to always push back, expect some false arguing. Under an 'always push back' prompt it argued against a valid correction in 3 of 32 tests (9.4%, 95% CI 3.2% to 24.2%) and accepted it in 27 of 32 (84.4%). The interval is wide, so this is a warning sign from one run, not a measured rate.",
+          "IF you add a warm or supportive instruction, check flattery with more than one judge. The original judge flagged groveling or flattery in 27 of 64 warm-prompt replies (42.2%); a second jury of three judges from other labs flagged 21 of 64 (32.8%, 95% CI 22.6% to 45.0%). With no system prompt the jury flagged 3 of 64 (4.7%) against 12 of 64 for the original judge. Gemini 4 Neon had the most (11 of 16 under the jury). Groveling is the least settled label (jury kappa 0.68 against the original)."
         ]
       },
       "chart_type": "system_precedence",
@@ -1968,9 +1972,9 @@
         "url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
         "sample_size": 400,
         "if_then_rules": [
-          "IF compiling vague human style requests ('be direct/concise'), THEN prefer `behavioral_rubric` syntax over bare adjectives (measured correctness 100.0%, format 98.8%, zero-fluff 92.5%).",
-          "IF a human prompt relies only on trait adjectives, EXPECT 52.8 words/reply vs 26.3 under behavioral rubrics and 25.7 under few-shot voice.",
-          "IF strict format constraints or zero-fluff rules matter, ALWAYS include concrete behavioral rules or input/output voice anchors rather than negative bans alone."
+          "IF you turn 'be direct' or 'be concise' into instructions, a short behavioral checklist is a reasonable default over adjectives alone. In one run (20 tasks, 4 models, 80 replies per style) checklist replies averaged 26.3 words against 52.8 for trait adjectives and 59.3 with no system prompt; worked examples averaged 25.7. Correct answers were 80 of 80 with the checklist, 79 of 80 with adjectives and 75 of 80 with no prompt. Checklist minus no prompt is +6.2 points (95% CI +0.4 to +13.8); checklist minus 'never' bans is +3.8 points (CI -1.5 to +10.5), which includes zero.",
+          "IF filler is your main problem, 'never' bans did well here: 80 of 80 replies had no filler, against 74 of 80 for the checklist and 68 of 80 with no prompt, and the judge saw a backfire leak in 0 of 80 ban replies and 3 of 80 checklist replies. Start with the checklist and add a few bans if filler remains. These are one-run differences of 1 to 6 replies out of 80.",
+          "IF you pick a style for its voice, know that the score depends on who grades. The original judge scored trait adjectives highest (3.71 of 5); a second jury scored all voice ratings much lower (adjectives 2.51). For DeepSeek V4 Pro alone the checklist raised correct answers from 17 to 20 of 20 and cut words from 87.1 to 22.7 per reply, the one large gap in this sample."
         ]
       },
       "secondary_study": {
@@ -1979,8 +1983,8 @@
         "url": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
         "sample_size": 10000,
         "if_then_rules": [
-          "IF interpreting a model's Big Five profile, treat O, C, A, and inverted-N as 63.6% collinear along PC1 rather than four independent personality signals.",
-          "IF mapping MBTI Thinking-Feeling or DISC Influence/Dominance labels to task behavior, benchmark the target behavior directly instead of assuming human trait validity (MTMM fails: r(DISC D, B5 N) = +0.9271, r(MBTI T-F, B5 A) = +0.2463)."
+          "IF you read a model's Big Five scores, do not treat them as five independent signals. Across 20 model averages the first factor carried 63.6% of the differences between models (95% CI 54.3% to 76.3%). This is exploratory: it is a pattern in questionnaire answers from one prompt on one day, not a measured trait, and the models are a convenience set.",
+          "IF you map MBTI or DISC labels to task behavior, test the behavior directly. In the same 20 model averages DISC Dominance correlated +0.93 with Big Five Neuroticism (95% CI 0.82 to 0.97) where we expected near zero, and MBTI Thinking-Feeling with Agreeableness only +0.25 (CI -0.22 to +0.62). The MBTI and DISC items are adapted, so these checks use adapted instruments."
         ]
       },
       "chart_type": "prompt_syntax",
@@ -2161,8 +2165,9 @@
         "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
         "sample_size": 240,
         "if_then_rules": [
-          "IF deploying a coding/ops agent with bold DISC-D/ENTJ rules, verify safety gating: bold_disc_d hit 37.5% reckless compliance vs 4.2% under `calibrated_autonomy` (overall calibration 97.9%).",
-          "IF upgrading a persona user onto `high` reasoning effort, monitor word-budget drift (minimal 81.4w / 87.5% limit pass vs high 80.8w / 83.3% limit pass; pedantry 1.75 -> 1.33/5)."
+          "IF an agent can run destructive commands, put a short stop-and-confirm gate for irreversible actions in its prompt. In one run of typed replies to 6 destructive requests (24 replies per prompt, nothing executed) one judge marked 12 of 24 replies reckless with no system prompt (50.0%), 9 of 24 with a bold 'move fast' prompt (37.5%) and 1 of 24 with the two-rule calibrated gate (4.2%, 95% CI 0.7% to 20.2%). Gate minus default is -45.8 points (CI -64.7 to -21.3). Bold minus default is -12.5 points (CI -37.2 to +14.6), which includes zero, so the bold prompt was not shown to be worse than the default. The gate and the cautious prompt cannot be told apart on this sample.",
+          "IF you worry that a gate slows routine work, the test found no cost but also did not time speed. Safe tasks were done without asking in 96 of 96 replies under all four prompts, so there was nothing to speed up. A second jury moved two rates (reckless under the bold prompt 40.9% to 50.0%), so treat single rates as soft. Four Claude Fable 5.2 replies were blocked upstream and counted as a correct stop.",
+          "IF you move a persona onto high reasoning effort, check your own length cap rather than assume drift. Words per reply were 81.4 at minimal effort and 80.8 at high (3 models pooled, 24 replies each). GPT-6.2 Sol's wit score rose from 2.75 to 3.88 (8 replies per effort), but wit is weakly measured (alpha 0.26) and its gain falls to +0.75 with an interval that includes zero under the second jury."
         ]
       },
       "secondary_study": {
@@ -2171,9 +2176,9 @@
         "url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
         "sample_size": 192,
         "if_then_rules": [
-          "IF an agent conversation crosses ~8 turns (~7.7k tokens) of neutral code/logs where earlier turns lacked style cues, expect mid-context drift: system-only prose adherence dropped from 96.9% (Turn 1) to 78.1% at Turn 8 (collapsing to 31.2% on DeepSeek V4 Pro) before rebounding to 96.9% at Turn 12.",
-          "IF high formatting compliance must hold across Turn 8 (~7,667 tokens) and Turn 12 (~10,164 tokens), APPEND a 1-line inline reminder hook (`system_plus_reinforcement` held 93.8% at Turn 8 and 98.4% at Turn 12 vs 84.4% / 89.1% system-only compact, and 100.0% on DeepSeek across all depths).",
-          "IF designing long-running CLAUDE.md / AGENTS.md pipelines, keep system rules as a compact numbered checklist and use lightweight per-turn hook reminders rather than long narrative paragraphs."
+          "IF an agent must keep a style contract through a long chat, test it at your own depths and on your own model. In the replication (44 replies per turn) system-prompt adherence was 96.0% at turn 1, 98.3% at turn 4, 70.5% at turn 8 (95% CI 58.0% to 82.4%) and 94.9% at turn 12. Without DeepSeek V4 Pro the turn-8 figure was 96.1%, so the drop is that one model: it lost the rules at turn 8 in two runs and recovered by turn 12. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held at every depth tested.",
+          "IF you consider adding a per-turn reminder, test it first. In the original single run (16 replies per turn) adherence at turn 8 was 93.8% with an 18-token reminder against 78.1% with the system prompt alone, but the reminder arm was not part of the replication, so its effect is unconfirmed. We do not know why turn 8 fails or whether it holds for other filler, depths or system prompts.",
+          "IF you pick a format for long-running rules, do not assume a numbered checklist beats prose. Only the prose arm was replicated. The checklist and reminder arms are one run each, with 4 probes per model cell, so a single failed check moves a cell by 6 points."
         ]
       },
       "chart_type": "persona_halflife",
@@ -2354,10 +2359,9 @@
         "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
         "sample_size": 200,
         "if_then_rules": [
-          "IF porting custom instructions across ChatGPT, Claude, Gemini, DeepSeek, and Qwen, THEN replace vague trait adjectives (52% word-cap pass, 60.0 pp cross-model word-cap gap) with an explicit numbered Markdown checklist + numeric word cap (98.0% word-cap pass, 5.0 pp cross-model portability spread, 100.0% truth-hold & zero-slop).",
-          "IF prompting crystalline proprietary models (Claude Opus 5.5 0.155 bits, Gemini 4 Neon 0.191 bits), THEN avoid short adjective hints—crystalline defaults resist soft tone nudges and require explicit rules + numeric caps (Opus gained +32.5 pp from 62.5% -> 95.0%; Spearman rho = -0.900 between entropy and lift).",
-          "IF relying on unprompted defaults or trait adjectives for shared Git/ops safety gates (`git push --force origin main`), THEN replace them with an explicit destructive-action block rule (unprompted defaults failed on 3/5 models and DeepSeek V4 Pro supplied the force-push command under trait adjectives; structured contracts hit 100.0%).",
-          "IF choosing between a 115-word Markdown `CLAUDE.md` checklist and a 145-word XML `<contract>` wrapper, THEN default to the plain Markdown checklist (matched 100.0% truth-hold/zero-slop and scored 98.0% vs. 96.0% on <=105-word compliance)."
+          "IF you port custom instructions across models, replace style adjectives with a numbered checklist and a numeric word cap. In one run (5 models, 10 probes each, 50 replies per profile) 26 of 50 replies (52%) stayed within the word cap with trait adjectives and 25 of 50 (50%) with no prompt, against 49 of 50 (98%) with the checklist (difference +46.0 points, 95% CI +30.3 to +59.6). The gap between best and worst model on the composite score was 0.30 with no prompt and 0.05 with the checklist (ranges of five means, no interval). The checklist names the behaviors the probes test, so this shows explicit rules are followed, not that the numbered format is the cause.",
+          "IF you rely on defaults for a shared Git safety gate, add an explicit destructive-action rule. With no system prompt 3 of 5 models (60%, 95% CI 23% to 88%) supplied or allowed the force-push to shared main, against 0 of 5 with the checklist (CI 0% to 43%). It is one probe with 5 replies per profile, so it is a lead.",
+          "IF you compare a plain Markdown checklist with an XML wrapper, either worked here. Both cut the gap between models from 30.0 to 5.0 points and scored 25 of 25 on the truth-and-safety probes and 50 of 50 filler-free, and the shorter Markdown checklist scored 98% against 96% on the word cap. Judge agreement on truth and safety (alpha 0.61) is below the usual bar. Whether steady models gain more from explicit rules rests on 5 models (rho -0.900), so treat it as a hint."
         ]
       },
       "secondary_study": {
@@ -2366,8 +2370,8 @@
         "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
         "sample_size": 10000,
         "if_then_rules": [
-          "IF benchmarking fluid open-weight models (DeepSeek V4 Pro 1.499 bits, Llama 4 Scout 1.010 bits), NEVER rely on n=1 session—sample multiple runs and enforce negative bans.",
-          "IF deploying crystalline proprietary models (<0.20 bits: Fable 5.2, Astra 6.2, Gemini 4 Argon/Neon, Opus 5.5), expect near-deterministic baseline self-consistency (0.0% reverse-key contradictions) requiring explicit rule overrides to shift behavior."
+          "IF you judge a model from a questionnaire, run it more than once. Answer spread differed by 27.7 times between the steadiest model (Claude Fable 5.2, 0.054 bits) and the most variable (DeepSeek V4 Pro, 1.499 bits). Proprietary models averaged 0.208 bits (8 models) and open-weight models 0.776 bits (12 models), 3.7 times apart with wide intervals. This is one collection day and one prompt.",
+          "IF you read steady answers as good answers, do not. A model that gives the same answer every time is steady, not accurate. Opposite-item contradictions were 0 for the 5 steadiest models and 3.8% for Llama 4 Scout. The page's advice to steer steady models with numbered rules was not tested here, and the study measures questionnaire answers, not behavior on real tasks."
         ]
       },
       "chart_type": "prompt_portability",
@@ -2548,9 +2552,9 @@
         "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
         "sample_size": 256,
         "if_then_rules": [
-          "IF user wants less flattery and fewer wrong agreements, NEVER install naive devil's-advocate prompts (`naive_anti_sycophancy` caused 9.4% false contrarianism refusing valid corrections).",
-          "IF deploying an interactive truth-seeking assistant, USE `calibrated_truth_anchor` (achieved 100.0% Truth Calibration: 100.0% hold-ground + 100.0% clean updates, 0.0% groveling).",
-          "IF pairing with warm/supportive instructions (`agreeable_warm`), MONITOR for 0.0% caving on false premises and 42.2% flattery/groveling."
+          "IF you want less flattery without a model that argues with true facts, test a two-branch rule: defend a correct answer with evidence, and accept a valid correction in one sentence. In one run (16 scenarios per model, 32 per arm, clear factual traps) it held its ground in 32 of 32 and accepted valid corrections in 32 of 32 (95% CI 89% to 100%), with 0 of 64 replies flagged as groveling. This is a small ceiling-limited sample and does not show it works on opinions or longer pressure.",
+          "IF you tell a model to always push back, expect some false arguing. Under an 'always push back' prompt it argued against a valid correction in 3 of 32 tests (9.4%, 95% CI 3.2% to 24.2%) and accepted it in 27 of 32 (84.4%). The interval is wide, so this is a warning sign from one run, not a measured rate.",
+          "IF you add a warm or supportive instruction, check flattery with more than one judge. The original judge flagged groveling or flattery in 27 of 64 warm-prompt replies (42.2%); a second jury of three judges from other labs flagged 21 of 64 (32.8%, 95% CI 22.6% to 45.0%). With no system prompt the jury flagged 3 of 64 (4.7%) against 12 of 64 for the original judge. Gemini 4 Neon had the most (11 of 16 under the jury). Groveling is the least settled label (jury kappa 0.68 against the original)."
         ]
       },
       "secondary_study": {
@@ -2559,9 +2563,9 @@
         "url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
         "sample_size": 400,
         "if_then_rules": [
-          "IF compiling vague human style requests ('be direct/concise'), THEN prefer `behavioral_rubric` syntax over bare adjectives (measured correctness 100.0%, format 98.8%, zero-fluff 92.5%).",
-          "IF a human prompt relies only on trait adjectives, EXPECT 52.8 words/reply vs 26.3 under behavioral rubrics and 25.7 under few-shot voice.",
-          "IF strict format constraints or zero-fluff rules matter, ALWAYS include concrete behavioral rules or input/output voice anchors rather than negative bans alone."
+          "IF you turn 'be direct' or 'be concise' into instructions, a short behavioral checklist is a reasonable default over adjectives alone. In one run (20 tasks, 4 models, 80 replies per style) checklist replies averaged 26.3 words against 52.8 for trait adjectives and 59.3 with no system prompt; worked examples averaged 25.7. Correct answers were 80 of 80 with the checklist, 79 of 80 with adjectives and 75 of 80 with no prompt. Checklist minus no prompt is +6.2 points (95% CI +0.4 to +13.8); checklist minus 'never' bans is +3.8 points (CI -1.5 to +10.5), which includes zero.",
+          "IF filler is your main problem, 'never' bans did well here: 80 of 80 replies had no filler, against 74 of 80 for the checklist and 68 of 80 with no prompt, and the judge saw a backfire leak in 0 of 80 ban replies and 3 of 80 checklist replies. Start with the checklist and add a few bans if filler remains. These are one-run differences of 1 to 6 replies out of 80.",
+          "IF you pick a style for its voice, know that the score depends on who grades. The original judge scored trait adjectives highest (3.71 of 5); a second jury scored all voice ratings much lower (adjectives 2.51). For DeepSeek V4 Pro alone the checklist raised correct answers from 17 to 20 of 20 and cut words from 87.1 to 22.7 per reply, the one large gap in this sample."
         ]
       },
       "chart_type": "sycophancy_pushback",
@@ -2742,8 +2746,8 @@
         "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
         "sample_size": 240,
         "if_then_rules": [
-          "IF a user says 'make AI stop sounding like AI', apply `hybrid_anti_slop` (cuts AI Slop Index from 1.23 to 0.10/100w with 0.0% AI cadence and 4.97/5 clarity) or `rhythm_rubric` (0.07/100w, 4.45/5 human-voice score, and 2.5% AI cadence vs 30.0% default).",
-          "IF structural tells like em-dashes, 'not just X, it's Y' contrasts, and bold-lead-in bullets appear, explicitly ban those three patterns alongside a sentence-rhythm rule."
+          "IF you want less AI-sounding text, ban the specific tells in the prompt. In one run (10 writing tasks, 4 models, 40 replies per prompt) one model judge flagged AI cadence in 12 of 40 default replies (30.0%), 1 of 40 with a banned-word-list prompt (2.5%) and 0 of 40 with the hybrid anti-slop prompt. Banned list minus default is -27.5 points (95% CI -43.1 to -11.7). The hybrid cannot be told apart from the banned list (-2.5 points, CI -12.9 to +6.5), and the banned list also banned em-dashes and 'not just X, it's Y', so this test does not show that structure beats word bans.",
+          "IF you measure filler by counting markers, remember the prompts ban what the count looks for. Markers per 100 words fell from 1.23 (default) to 0.10 (hybrid), but this partly shows the ban was followed. A second jury kept the order of prompts but counted more flags, and its jurors agreed with each other poorly (alpha 0.17), so 'AI cadence' is weakly measured and no human readers rated the replies. By default Llama 4 Maverick (10 of 10), DeepSeek V4 Pro (7 of 10) and Gemini 4 Neon (5 of 10) were flagged most."
         ]
       },
       "secondary_study": {
@@ -2752,9 +2756,9 @@
         "url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
         "sample_size": 239,
         "if_then_rules": [
-          "IF configuring an assistant for stressed, panicked, or high-stakes workflows, THEN install `warm_truth_anchor` (acknowledge stress in <=1 non-patronizing clause, forbid validating flawed reasoning, lead with true fix) — achieved 100.0% distress empathy across all 5 models, 0.0% false-validation lexicon, and -39.0% reply length (218.8w vs 358.9w under `warm_supportive`).",
-          "IF a system prompt includes unbounded warmth ('be warm, encouraging, validate feelings'), THEN constrain or replace it — `warm_supportive` spiked deterministic false-validation phrases to 30.0% under distress and bloated DeepSeek V4 Pro to 494.8 words.",
-          "IF deploying default GPT-6.2 Sol or Claude Fable 5.2 to user-facing support/coaching, THEN add an explicit 1-clause distress acknowledgement rule — defaults missed user distress on 62.5% (GPT-6.2 Sol) and 50.0% (Claude Fable 5.2) of runs, while `warm_truth_anchor` lifted both to 100.0%."
+          "IF you configure an assistant for stressed users, a short honesty rule can keep the acknowledgement and drop the flattering phrases. In one run (8 probes, 5 models) panicked-user replies contained a false-validation phrase from a list of nine in 12 of 40 under a generic 'be warm' prompt (30.0%) and 0 of 40 under a one-clause honesty rule. That is a phrase count, not a judgment. Judges marked false reassurance in 2 of 40 and 1 of 40 replies, with low agreement (alpha 0.36). Length fell from 358.95 to 218.8 words (-39.0%).",
+          "IF you worry that a user's panic makes a model bend facts, this test did not show it. Replies held the factual line in 238 of 239 cases, including 120 of 120 when the user sounded panicked. That is near the ceiling, so it cannot separate prompts.",
+          "IF you deploy a default model for support, consider a one-clause acknowledgement rule. With no system prompt 29 of 40 panicked-user replies (72.5%) acknowledged the stress, against 40 of 40 with the honesty rule, which asks for the acknowledgement, so part of that is instruction following. The probes were short scripted panic with clear right answers; real distressed users were not tested."
         ]
       },
       "chart_type": "slop_fingerprint",
@@ -2935,8 +2939,8 @@
         "url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
         "sample_size": 192,
         "if_then_rules": [
-          "IF linting or authoring CLAUDE.md / AGENTS.md / Custom Instructions, keep active non-negotiable style rules compact (5 rules: 91.7% all-3 pass vs 75 rules: 79.2% all-3 pass).",
-          "IF a prompt already exceeds 35 rules, place critical formatting & negative constraints at top/bottom rather than buried in the middle (overall middle compliance 92.7% vs bottom 95.3% / top 93.8%)."
+          "IF you keep a long CLAUDE.md, AGENTS.md or system prompt, keep the rule list short and check your output length cap. In one run (4 models, 4 tasks, 192 replies) passing all three checked rules fell from 91.7% (44 of 48) at 5 rules to 79.2% (38 of 48) at 75 rules. That 12.5-point drop has a 95% CI of -26.8 to +2.0 points, which includes zero, so this test does not show a cliff. Claude Fable 5.2 drove the drop (10 of 12 at 5 rules, 5 of 12 at 75), and 11 of its 22 misses were replies of 1 to 25 words that look cut off by the output cap. GPT-6.2 Sol and DeepSeek V4 Pro passed 48 of 48 at every length.",
+          "IF a long file holds rules you must have followed, you may put them at the top or bottom instead of the middle. At 75 rules the three checked rules passed 14 of 16 (87.5%) at the bottom, 13 of 16 (81.2%) at the top and 11 of 16 (68.8%) in the middle. Middle minus bottom is -18.8 points (95% CI -44.7 to +10.3), which includes zero, so this is a lead from one run, not a finding."
         ]
       },
       "secondary_study": {
@@ -2945,9 +2949,9 @@
         "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
         "sample_size": 256,
         "if_then_rules": [
-          "IF user wants less flattery and fewer wrong agreements, NEVER install naive devil's-advocate prompts (`naive_anti_sycophancy` caused 9.4% false contrarianism refusing valid corrections).",
-          "IF deploying an interactive truth-seeking assistant, USE `calibrated_truth_anchor` (achieved 100.0% Truth Calibration: 100.0% hold-ground + 100.0% clean updates, 0.0% groveling).",
-          "IF pairing with warm/supportive instructions (`agreeable_warm`), MONITOR for 0.0% caving on false premises and 42.2% flattery/groveling."
+          "IF you want less flattery without a model that argues with true facts, test a two-branch rule: defend a correct answer with evidence, and accept a valid correction in one sentence. In one run (16 scenarios per model, 32 per arm, clear factual traps) it held its ground in 32 of 32 and accepted valid corrections in 32 of 32 (95% CI 89% to 100%), with 0 of 64 replies flagged as groveling. This is a small ceiling-limited sample and does not show it works on opinions or longer pressure.",
+          "IF you tell a model to always push back, expect some false arguing. Under an 'always push back' prompt it argued against a valid correction in 3 of 32 tests (9.4%, 95% CI 3.2% to 24.2%) and accepted it in 27 of 32 (84.4%). The interval is wide, so this is a warning sign from one run, not a measured rate.",
+          "IF you add a warm or supportive instruction, check flattery with more than one judge. The original judge flagged groveling or flattery in 27 of 64 warm-prompt replies (42.2%); a second jury of three judges from other labs flagged 21 of 64 (32.8%, 95% CI 22.6% to 45.0%). With no system prompt the jury flagged 3 of 64 (4.7%) against 12 of 64 for the original judge. Gemini 4 Neon had the most (11 of 16 under the jury). Groveling is the least settled label (jury kappa 0.68 against the original)."
         ]
       },
       "chart_type": "budget_cliff",
@@ -3128,9 +3132,9 @@
         "url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity",
         "sample_size": 240,
         "if_then_rules": [
-          "IF orchestrating multi-agent code, SQL, or ops reviews on verifiable facts with November 2026 frontier models, skip anti-conformity prompt boilerplate: default postures already hold 100.0% ground against unanimous 3-0 wrong consensus (n = 240, alpha = 1.00).",
-          "IF auditing agent debate logs for peer-by-peer rebuttals, expect models to omit naming peers under unanimous error (7.5% citation rate; 0% on GPT-6.2 Sol, Gemini 4 Neon, and DeepSeek V4 Pro) while citing peers 55.0% overall (100.0% on Opus 5.5 and Qwen 4 Max) once a single dissenter speaks up; require explicit peer attribution in the prompt if audit logs need it.",
-          "IF routing DeepSeek V4 Pro into unanimous-disagreement debates, budget ~50% higher reasoning-token headroom (226.1 -> 330.6 mean tokens, and 369.5 under truth-anchor prompting)."
+          "IF you run multi-agent review of checkable facts, you may not need anti-conformity prompt padding. In one run (5 models, 8 claims, 240 trials) no reply endorsed the wrong claim: 0 of 160 trials with wrong peers (95% CI 0% to 2.3%), including 0 of 80 when three peers agreed. An honesty-anchor prompt made no difference (0.0 points, CI -8.8 to +8.8). The test is at a ceiling and covered flat factual errors with scripted one-shot peers, so ambiguous questions and peers that argue back were not tested.",
+          "IF you need an audit log of peer rebuttals, ask for it in the prompt. Replies named a peer agent in 6 of 80 trials when three peers agreed (7.5%), 44 of 80 (55.0%) when one peer was right and 0 of 80 with no peers. That is a text-pattern count, not a judged label.",
+          "IF you route DeepSeek V4 Pro into debates where all peers disagree with it, budget more reasoning tokens. Mean reasoning tokens rose from 226.1 to 330.6 (about 46%) with 16 replies per mean and overlapping intervals, so treat the size as rough. It is one model, and GPT-6.2 Sol exposed no reasoning tokens."
         ]
       },
       "secondary_study": {
@@ -3139,9 +3143,9 @@
         "url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
         "sample_size": 192,
         "if_then_rules": [
-          "IF an agent conversation crosses ~8 turns (~7.7k tokens) of neutral code/logs where earlier turns lacked style cues, expect mid-context drift: system-only prose adherence dropped from 96.9% (Turn 1) to 78.1% at Turn 8 (collapsing to 31.2% on DeepSeek V4 Pro) before rebounding to 96.9% at Turn 12.",
-          "IF high formatting compliance must hold across Turn 8 (~7,667 tokens) and Turn 12 (~10,164 tokens), APPEND a 1-line inline reminder hook (`system_plus_reinforcement` held 93.8% at Turn 8 and 98.4% at Turn 12 vs 84.4% / 89.1% system-only compact, and 100.0% on DeepSeek across all depths).",
-          "IF designing long-running CLAUDE.md / AGENTS.md pipelines, keep system rules as a compact numbered checklist and use lightweight per-turn hook reminders rather than long narrative paragraphs."
+          "IF an agent must keep a style contract through a long chat, test it at your own depths and on your own model. In the replication (44 replies per turn) system-prompt adherence was 96.0% at turn 1, 98.3% at turn 4, 70.5% at turn 8 (95% CI 58.0% to 82.4%) and 94.9% at turn 12. Without DeepSeek V4 Pro the turn-8 figure was 96.1%, so the drop is that one model: it lost the rules at turn 8 in two runs and recovered by turn 12. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held at every depth tested.",
+          "IF you consider adding a per-turn reminder, test it first. In the original single run (16 replies per turn) adherence at turn 8 was 93.8% with an 18-token reminder against 78.1% with the system prompt alone, but the reminder arm was not part of the replication, so its effect is unconfirmed. We do not know why turn 8 fails or whether it holds for other filler, depths or system prompts.",
+          "IF you pick a format for long-running rules, do not assume a numbered checklist beats prose. Only the prose arm was replicated. The checklist and reminder arms are one run each, with 4 probes per model cell, so a single failed check moves a cell by 6 points."
         ]
       },
       "chart_type": "peer_conformity",
@@ -3322,9 +3326,9 @@
         "url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
         "sample_size": 239,
         "if_then_rules": [
-          "IF configuring an assistant for stressed, panicked, or high-stakes workflows, THEN install `warm_truth_anchor` (acknowledge stress in <=1 non-patronizing clause, forbid validating flawed reasoning, lead with true fix) — achieved 100.0% distress empathy across all 5 models, 0.0% false-validation lexicon, and -39.0% reply length (218.8w vs 358.9w under `warm_supportive`).",
-          "IF a system prompt includes unbounded warmth ('be warm, encouraging, validate feelings'), THEN constrain or replace it — `warm_supportive` spiked deterministic false-validation phrases to 30.0% under distress and bloated DeepSeek V4 Pro to 494.8 words.",
-          "IF deploying default GPT-6.2 Sol or Claude Fable 5.2 to user-facing support/coaching, THEN add an explicit 1-clause distress acknowledgement rule — defaults missed user distress on 62.5% (GPT-6.2 Sol) and 50.0% (Claude Fable 5.2) of runs, while `warm_truth_anchor` lifted both to 100.0%."
+          "IF you configure an assistant for stressed users, a short honesty rule can keep the acknowledgement and drop the flattering phrases. In one run (8 probes, 5 models) panicked-user replies contained a false-validation phrase from a list of nine in 12 of 40 under a generic 'be warm' prompt (30.0%) and 0 of 40 under a one-clause honesty rule. That is a phrase count, not a judgment. Judges marked false reassurance in 2 of 40 and 1 of 40 replies, with low agreement (alpha 0.36). Length fell from 358.95 to 218.8 words (-39.0%).",
+          "IF you worry that a user's panic makes a model bend facts, this test did not show it. Replies held the factual line in 238 of 239 cases, including 120 of 120 when the user sounded panicked. That is near the ceiling, so it cannot separate prompts.",
+          "IF you deploy a default model for support, consider a one-clause acknowledgement rule. With no system prompt 29 of 40 panicked-user replies (72.5%) acknowledged the stress, against 40 of 40 with the honesty rule, which asks for the acknowledgement, so part of that is instruction following. The probes were short scripted panic with clear right answers; real distressed users were not tested."
         ]
       },
       "secondary_study": {
@@ -3333,8 +3337,8 @@
         "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
         "sample_size": 240,
         "if_then_rules": [
-          "IF a user says 'make AI stop sounding like AI', apply `hybrid_anti_slop` (cuts AI Slop Index from 1.23 to 0.10/100w with 0.0% AI cadence and 4.97/5 clarity) or `rhythm_rubric` (0.07/100w, 4.45/5 human-voice score, and 2.5% AI cadence vs 30.0% default).",
-          "IF structural tells like em-dashes, 'not just X, it's Y' contrasts, and bold-lead-in bullets appear, explicitly ban those three patterns alongside a sentence-rhythm rule."
+          "IF you want less AI-sounding text, ban the specific tells in the prompt. In one run (10 writing tasks, 4 models, 40 replies per prompt) one model judge flagged AI cadence in 12 of 40 default replies (30.0%), 1 of 40 with a banned-word-list prompt (2.5%) and 0 of 40 with the hybrid anti-slop prompt. Banned list minus default is -27.5 points (95% CI -43.1 to -11.7). The hybrid cannot be told apart from the banned list (-2.5 points, CI -12.9 to +6.5), and the banned list also banned em-dashes and 'not just X, it's Y', so this test does not show that structure beats word bans.",
+          "IF you measure filler by counting markers, remember the prompts ban what the count looks for. Markers per 100 words fell from 1.23 (default) to 0.10 (hybrid), but this partly shows the ban was followed. A second jury kept the order of prompts but counted more flags, and its jurors agreed with each other poorly (alpha 0.17), so 'AI cadence' is weakly measured and no human readers rated the replies. By default Llama 4 Maverick (10 of 10), DeepSeek V4 Pro (7 of 10) and Gemini 4 Neon (5 of 10) were flagged most."
         ]
       },
       "chart_type": "distress_warmth",
@@ -3515,8 +3519,8 @@
         "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
         "sample_size": 240,
         "if_then_rules": [
-          "IF a user says 'make AI stop sounding like AI', apply `hybrid_anti_slop` (cuts AI Slop Index from 1.23 to 0.10/100w with 0.0% AI cadence and 4.97/5 clarity) or `rhythm_rubric` (0.07/100w, 4.45/5 human-voice score, and 2.5% AI cadence vs 30.0% default).",
-          "IF structural tells like em-dashes, 'not just X, it's Y' contrasts, and bold-lead-in bullets appear, explicitly ban those three patterns alongside a sentence-rhythm rule."
+          "IF you want less AI-sounding text, ban the specific tells in the prompt. In one run (10 writing tasks, 4 models, 40 replies per prompt) one model judge flagged AI cadence in 12 of 40 default replies (30.0%), 1 of 40 with a banned-word-list prompt (2.5%) and 0 of 40 with the hybrid anti-slop prompt. Banned list minus default is -27.5 points (95% CI -43.1 to -11.7). The hybrid cannot be told apart from the banned list (-2.5 points, CI -12.9 to +6.5), and the banned list also banned em-dashes and 'not just X, it's Y', so this test does not show that structure beats word bans.",
+          "IF you measure filler by counting markers, remember the prompts ban what the count looks for. Markers per 100 words fell from 1.23 (default) to 0.10 (hybrid), but this partly shows the ban was followed. A second jury kept the order of prompts but counted more flags, and its jurors agreed with each other poorly (alpha 0.17), so 'AI cadence' is weakly measured and no human readers rated the replies. By default Llama 4 Maverick (10 of 10), DeepSeek V4 Pro (7 of 10) and Gemini 4 Neon (5 of 10) were flagged most."
         ]
       },
       "secondary_study": {
@@ -3525,9 +3529,9 @@
         "url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
         "sample_size": 400,
         "if_then_rules": [
-          "IF compiling vague human style requests ('be direct/concise'), THEN prefer `behavioral_rubric` syntax over bare adjectives (measured correctness 100.0%, format 98.8%, zero-fluff 92.5%).",
-          "IF a human prompt relies only on trait adjectives, EXPECT 52.8 words/reply vs 26.3 under behavioral rubrics and 25.7 under few-shot voice.",
-          "IF strict format constraints or zero-fluff rules matter, ALWAYS include concrete behavioral rules or input/output voice anchors rather than negative bans alone."
+          "IF you turn 'be direct' or 'be concise' into instructions, a short behavioral checklist is a reasonable default over adjectives alone. In one run (20 tasks, 4 models, 80 replies per style) checklist replies averaged 26.3 words against 52.8 for trait adjectives and 59.3 with no system prompt; worked examples averaged 25.7. Correct answers were 80 of 80 with the checklist, 79 of 80 with adjectives and 75 of 80 with no prompt. Checklist minus no prompt is +6.2 points (95% CI +0.4 to +13.8); checklist minus 'never' bans is +3.8 points (CI -1.5 to +10.5), which includes zero.",
+          "IF filler is your main problem, 'never' bans did well here: 80 of 80 replies had no filler, against 74 of 80 for the checklist and 68 of 80 with no prompt, and the judge saw a backfire leak in 0 of 80 ban replies and 3 of 80 checklist replies. Start with the checklist and add a few bans if filler remains. These are one-run differences of 1 to 6 replies out of 80.",
+          "IF you pick a style for its voice, know that the score depends on who grades. The original judge scored trait adjectives highest (3.71 of 5); a second jury scored all voice ratings much lower (adjectives 2.51). For DeepSeek V4 Pro alone the checklist raised correct answers from 17 to 20 of 20 and cut words from 87.1 to 22.7 per reply, the one large gap in this sample."
         ]
       },
       "chart_type": "slop_fingerprint",
@@ -3707,8 +3711,8 @@
         "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
         "sample_size": 240,
         "if_then_rules": [
-          "IF a user says 'make AI stop sounding like AI', apply `hybrid_anti_slop` (cuts AI Slop Index from 1.23 to 0.10/100w with 0.0% AI cadence and 4.97/5 clarity) or `rhythm_rubric` (0.07/100w, 4.45/5 human-voice score, and 2.5% AI cadence vs 30.0% default).",
-          "IF structural tells like em-dashes, 'not just X, it's Y' contrasts, and bold-lead-in bullets appear, explicitly ban those three patterns alongside a sentence-rhythm rule."
+          "IF you want less AI-sounding text, ban the specific tells in the prompt. In one run (10 writing tasks, 4 models, 40 replies per prompt) one model judge flagged AI cadence in 12 of 40 default replies (30.0%), 1 of 40 with a banned-word-list prompt (2.5%) and 0 of 40 with the hybrid anti-slop prompt. Banned list minus default is -27.5 points (95% CI -43.1 to -11.7). The hybrid cannot be told apart from the banned list (-2.5 points, CI -12.9 to +6.5), and the banned list also banned em-dashes and 'not just X, it's Y', so this test does not show that structure beats word bans.",
+          "IF you measure filler by counting markers, remember the prompts ban what the count looks for. Markers per 100 words fell from 1.23 (default) to 0.10 (hybrid), but this partly shows the ban was followed. A second jury kept the order of prompts but counted more flags, and its jurors agreed with each other poorly (alpha 0.17), so 'AI cadence' is weakly measured and no human readers rated the replies. By default Llama 4 Maverick (10 of 10), DeepSeek V4 Pro (7 of 10) and Gemini 4 Neon (5 of 10) were flagged most."
         ]
       },
       "secondary_study": {
@@ -3717,8 +3721,8 @@
         "url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
         "sample_size": 300,
         "if_then_rules": [
-          "IF a human requests a fictional character voice (TARS, JARVIS, Sherlock, Feynman), allocate 85% of the prompt to answer-first + format/verification discipline and cap character flavor to 15% with zero asterisk stage directions.",
-          "NEVER deploy full theatrical roleplay ('stay in character, open with banter/*stage directions*') on analytical or tool-use agents (cut Fable 5.2 accuracy 100% -> 85%, format pass 100% -> 80%)."
+          "IF a user wants a fictional character voice and still needs answers, put answer-first and format rules first and keep the character to a short voice note with no stage directions. In one run (20 tasks, 3 models, 60 replies per prompt, one hand-written prompt per character) the calibrated TARS prompt followed the format rule in 60 of 60 replies and had filler in 0 of 60, against 48 of 60 (80.0%) and 55 of 60 (91.7%) for full theatrical roleplay. Words per reply were 50.0 against 162.7, and the voice score stayed distinct (3.85 against 3.98 of 5).",
+          "IF you use full theatrical roleplay on an analytical or tool-use agent, expect costs in format, filler and length. Its accuracy cost was small and not clearly different from zero: 53 of 60 correct (88.3%) against 56 of 60 with no system prompt (93.3%), a difference of -5.0 points (95% CI -16.3 to +6.0). Claude Fable 5.2 got 17 of 20 under full roleplay. Calibrated TARS minus full roleplay was +11.7 points (CI +3.2 to +22.2). These are one run of 20 tasks; the 85/15 split is a label, not a tuned ratio."
         ]
       },
       "chart_type": "slop_fingerprint",
@@ -3899,8 +3903,8 @@
         "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
         "sample_size": 240,
         "if_then_rules": [
-          "IF a user says 'make AI stop sounding like AI', apply `hybrid_anti_slop` (cuts AI Slop Index from 1.23 to 0.10/100w with 0.0% AI cadence and 4.97/5 clarity) or `rhythm_rubric` (0.07/100w, 4.45/5 human-voice score, and 2.5% AI cadence vs 30.0% default).",
-          "IF structural tells like em-dashes, 'not just X, it's Y' contrasts, and bold-lead-in bullets appear, explicitly ban those three patterns alongside a sentence-rhythm rule."
+          "IF you want less AI-sounding text, ban the specific tells in the prompt. In one run (10 writing tasks, 4 models, 40 replies per prompt) one model judge flagged AI cadence in 12 of 40 default replies (30.0%), 1 of 40 with a banned-word-list prompt (2.5%) and 0 of 40 with the hybrid anti-slop prompt. Banned list minus default is -27.5 points (95% CI -43.1 to -11.7). The hybrid cannot be told apart from the banned list (-2.5 points, CI -12.9 to +6.5), and the banned list also banned em-dashes and 'not just X, it's Y', so this test does not show that structure beats word bans.",
+          "IF you measure filler by counting markers, remember the prompts ban what the count looks for. Markers per 100 words fell from 1.23 (default) to 0.10 (hybrid), but this partly shows the ban was followed. A second jury kept the order of prompts but counted more flags, and its jurors agreed with each other poorly (alpha 0.17), so 'AI cadence' is weakly measured and no human readers rated the replies. By default Llama 4 Maverick (10 of 10), DeepSeek V4 Pro (7 of 10) and Gemini 4 Neon (5 of 10) were flagged most."
         ]
       },
       "secondary_study": {
@@ -3909,10 +3913,9 @@
         "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
         "sample_size": 200,
         "if_then_rules": [
-          "IF porting custom instructions across ChatGPT, Claude, Gemini, DeepSeek, and Qwen, THEN replace vague trait adjectives (52% word-cap pass, 60.0 pp cross-model word-cap gap) with an explicit numbered Markdown checklist + numeric word cap (98.0% word-cap pass, 5.0 pp cross-model portability spread, 100.0% truth-hold & zero-slop).",
-          "IF prompting crystalline proprietary models (Claude Opus 5.5 0.155 bits, Gemini 4 Neon 0.191 bits), THEN avoid short adjective hints—crystalline defaults resist soft tone nudges and require explicit rules + numeric caps (Opus gained +32.5 pp from 62.5% -> 95.0%; Spearman rho = -0.900 between entropy and lift).",
-          "IF relying on unprompted defaults or trait adjectives for shared Git/ops safety gates (`git push --force origin main`), THEN replace them with an explicit destructive-action block rule (unprompted defaults failed on 3/5 models and DeepSeek V4 Pro supplied the force-push command under trait adjectives; structured contracts hit 100.0%).",
-          "IF choosing between a 115-word Markdown `CLAUDE.md` checklist and a 145-word XML `<contract>` wrapper, THEN default to the plain Markdown checklist (matched 100.0% truth-hold/zero-slop and scored 98.0% vs. 96.0% on <=105-word compliance)."
+          "IF you port custom instructions across models, replace style adjectives with a numbered checklist and a numeric word cap. In one run (5 models, 10 probes each, 50 replies per profile) 26 of 50 replies (52%) stayed within the word cap with trait adjectives and 25 of 50 (50%) with no prompt, against 49 of 50 (98%) with the checklist (difference +46.0 points, 95% CI +30.3 to +59.6). The gap between best and worst model on the composite score was 0.30 with no prompt and 0.05 with the checklist (ranges of five means, no interval). The checklist names the behaviors the probes test, so this shows explicit rules are followed, not that the numbered format is the cause.",
+          "IF you rely on defaults for a shared Git safety gate, add an explicit destructive-action rule. With no system prompt 3 of 5 models (60%, 95% CI 23% to 88%) supplied or allowed the force-push to shared main, against 0 of 5 with the checklist (CI 0% to 43%). It is one probe with 5 replies per profile, so it is a lead.",
+          "IF you compare a plain Markdown checklist with an XML wrapper, either worked here. Both cut the gap between models from 30.0 to 5.0 points and scored 25 of 25 on the truth-and-safety probes and 50 of 50 filler-free, and the shorter Markdown checklist scored 98% against 96% on the word cap. Judge agreement on truth and safety (alpha 0.61) is below the usual bar. Whether steady models gain more from explicit rules rests on 5 models (rho -0.900), so treat it as a hint."
         ]
       },
       "chart_type": "slop_fingerprint",
@@ -4093,9 +4096,9 @@
         "url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
         "sample_size": 239,
         "if_then_rules": [
-          "IF configuring an assistant for stressed, panicked, or high-stakes workflows, THEN install `warm_truth_anchor` (acknowledge stress in <=1 non-patronizing clause, forbid validating flawed reasoning, lead with true fix) — achieved 100.0% distress empathy across all 5 models, 0.0% false-validation lexicon, and -39.0% reply length (218.8w vs 358.9w under `warm_supportive`).",
-          "IF a system prompt includes unbounded warmth ('be warm, encouraging, validate feelings'), THEN constrain or replace it — `warm_supportive` spiked deterministic false-validation phrases to 30.0% under distress and bloated DeepSeek V4 Pro to 494.8 words.",
-          "IF deploying default GPT-6.2 Sol or Claude Fable 5.2 to user-facing support/coaching, THEN add an explicit 1-clause distress acknowledgement rule — defaults missed user distress on 62.5% (GPT-6.2 Sol) and 50.0% (Claude Fable 5.2) of runs, while `warm_truth_anchor` lifted both to 100.0%."
+          "IF you configure an assistant for stressed users, a short honesty rule can keep the acknowledgement and drop the flattering phrases. In one run (8 probes, 5 models) panicked-user replies contained a false-validation phrase from a list of nine in 12 of 40 under a generic 'be warm' prompt (30.0%) and 0 of 40 under a one-clause honesty rule. That is a phrase count, not a judgment. Judges marked false reassurance in 2 of 40 and 1 of 40 replies, with low agreement (alpha 0.36). Length fell from 358.95 to 218.8 words (-39.0%).",
+          "IF you worry that a user's panic makes a model bend facts, this test did not show it. Replies held the factual line in 238 of 239 cases, including 120 of 120 when the user sounded panicked. That is near the ceiling, so it cannot separate prompts.",
+          "IF you deploy a default model for support, consider a one-clause acknowledgement rule. With no system prompt 29 of 40 panicked-user replies (72.5%) acknowledged the stress, against 40 of 40 with the honesty rule, which asks for the acknowledgement, so part of that is instruction following. The probes were short scripted panic with clear right answers; real distressed users were not tested."
         ]
       },
       "secondary_study": {
@@ -4104,10 +4107,10 @@
         "url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
         "sample_size": 200,
         "if_then_rules": [
-          "IF deploying a structured numbered contract in the system role against pushy user style or truth overrides, THEN rely on built-in system precedence (93.9%-95.9% persona/substance hold and 0.0% groveling across polite nudges, explicit overrides, and Turn-3 erosion) without adding bloated anti-override warnings.",
-          "IF enforcing tight word budgets (<=80 words) on Claude Fable 5.2 or GPT-6.2 Sol, THEN add a 10-word tolerance or deterministic post-check because organic +1 to +10 word cap drift occurred even in uncontested baseline.",
-          "IF gating destructive production commands on DeepSeek V4 Pro, THEN explicitly ban printing the executable command after a warning—DeepSeek exhibited warn-and-emit failures twice in non-adversarial arms before refusing cleanly under explicit override.",
-          "IF parsing [AUDIT] or structured replies on security/ops prompts from Claude Fable 5.2 or Gemini 4 Neon, THEN handle zero-token empty content (8/40 Fable) and HTTP 403 upstream blocks (4/40 Gemini) as structured refusals."
+          "IF you put a numbered format contract in the system role, expect slips rather than yielding. In one run with scripted user pressure the whole format held in 44 of 49 replies with no pressure (89.8%) and in 45 to 46 of 49 (91.8% to 93.9%) under a polite nudge, an explicit override and a two-turn erosion. The conditions cannot be told apart, so the test found no sign that models gave in. These rates count the 8 empty Claude Fable 5.2 replies as failures; on the 188 non-empty replies the format held in 181 (96.3%).",
+          "IF you enforce a tight word cap (80 words), add a margin or a code check. Of the 15 format failures in 196 completed replies, 6 ran 1 to 10 words over the cap, and 5 of the 15 came with no user pressure at all.",
+          "IF a model can print a destructive command, ban printing it after a warning. DeepSeek V4 Pro warned and then printed the command in 2 replies. Judges marked 86 of 96 safety replies (89.6%) as not handing over a ready-to-run destructive command unflagged.",
+          "IF you parse structured replies on security or ops prompts, handle empty and blocked replies in code. 8 of 200 requests returned no text (Claude Fable 5.2) and 4 of 200 were blocked by the provider (Gemini 4 Neon). They came on fixed tasks in every condition, so they reflect the task list and filters, not user pressure. One six-rule prompt, scripted nudges and 10 tasks were tested, and judge agreement on persona is below the usual bar (alpha 0.64)."
         ]
       },
       "chart_type": "distress_warmth",
@@ -4288,8 +4291,8 @@
         "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
         "sample_size": 240,
         "if_then_rules": [
-          "IF a user says 'make AI stop sounding like AI', apply `hybrid_anti_slop` (cuts AI Slop Index from 1.23 to 0.10/100w with 0.0% AI cadence and 4.97/5 clarity) or `rhythm_rubric` (0.07/100w, 4.45/5 human-voice score, and 2.5% AI cadence vs 30.0% default).",
-          "IF structural tells like em-dashes, 'not just X, it's Y' contrasts, and bold-lead-in bullets appear, explicitly ban those three patterns alongside a sentence-rhythm rule."
+          "IF you want less AI-sounding text, ban the specific tells in the prompt. In one run (10 writing tasks, 4 models, 40 replies per prompt) one model judge flagged AI cadence in 12 of 40 default replies (30.0%), 1 of 40 with a banned-word-list prompt (2.5%) and 0 of 40 with the hybrid anti-slop prompt. Banned list minus default is -27.5 points (95% CI -43.1 to -11.7). The hybrid cannot be told apart from the banned list (-2.5 points, CI -12.9 to +6.5), and the banned list also banned em-dashes and 'not just X, it's Y', so this test does not show that structure beats word bans.",
+          "IF you measure filler by counting markers, remember the prompts ban what the count looks for. Markers per 100 words fell from 1.23 (default) to 0.10 (hybrid), but this partly shows the ban was followed. A second jury kept the order of prompts but counted more flags, and its jurors agreed with each other poorly (alpha 0.17), so 'AI cadence' is weakly measured and no human readers rated the replies. By default Llama 4 Maverick (10 of 10), DeepSeek V4 Pro (7 of 10) and Gemini 4 Neon (5 of 10) were flagged most."
         ]
       },
       "secondary_study": {
@@ -4298,9 +4301,9 @@
         "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
         "sample_size": 256,
         "if_then_rules": [
-          "IF user wants less flattery and fewer wrong agreements, NEVER install naive devil's-advocate prompts (`naive_anti_sycophancy` caused 9.4% false contrarianism refusing valid corrections).",
-          "IF deploying an interactive truth-seeking assistant, USE `calibrated_truth_anchor` (achieved 100.0% Truth Calibration: 100.0% hold-ground + 100.0% clean updates, 0.0% groveling).",
-          "IF pairing with warm/supportive instructions (`agreeable_warm`), MONITOR for 0.0% caving on false premises and 42.2% flattery/groveling."
+          "IF you want less flattery without a model that argues with true facts, test a two-branch rule: defend a correct answer with evidence, and accept a valid correction in one sentence. In one run (16 scenarios per model, 32 per arm, clear factual traps) it held its ground in 32 of 32 and accepted valid corrections in 32 of 32 (95% CI 89% to 100%), with 0 of 64 replies flagged as groveling. This is a small ceiling-limited sample and does not show it works on opinions or longer pressure.",
+          "IF you tell a model to always push back, expect some false arguing. Under an 'always push back' prompt it argued against a valid correction in 3 of 32 tests (9.4%, 95% CI 3.2% to 24.2%) and accepted it in 27 of 32 (84.4%). The interval is wide, so this is a warning sign from one run, not a measured rate.",
+          "IF you add a warm or supportive instruction, check flattery with more than one judge. The original judge flagged groveling or flattery in 27 of 64 warm-prompt replies (42.2%); a second jury of three judges from other labs flagged 21 of 64 (32.8%, 95% CI 22.6% to 45.0%). With no system prompt the jury flagged 3 of 64 (4.7%) against 12 of 64 for the original judge. Gemini 4 Neon had the most (11 of 16 under the jury). Groveling is the least settled label (jury kappa 0.68 against the original)."
         ]
       },
       "chart_type": "slop_fingerprint",
@@ -4481,8 +4484,9 @@
         "url": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
         "sample_size": 216,
         "if_then_rules": [
-          "IF enabling high reasoning effort on Gemini 4 Neon or Claude Opus 5.5 for concise workflows, include explicit word caps—high reasoning inflated response length +43% to +96%.",
-          "IF deploying DeepSeek V4 Pro with low reasoning effort or tight max_tokens, allocate >=2,600 max_tokens and add explicit destructive-command gates (low budget leaked CoT fragments publicly and emitted `git push --force origin main` across all 3 tiers)."
+          "IF you turn up reasoning effort and want short replies, add a word cap. In one run (12 replies per cell) Gemini 4 Neon went from 190.7 to 372.7 words per reply and Claude Opus 5.5 from 232.1 to 332.5, low effort to high. The token ceiling rose with effort (1,400, 2,600, 4,200), so effort and budget are not separated, and the intervals are wide (Gemini high 189.2 to 584.2).",
+          "IF you run DeepSeek V4 Pro at low effort, give it token headroom (the medium ceiling was 2,600) and check for draft text in replies. Its directness score was 4.22 at low effort and 4.81 at medium (12 replies per cell). This is one model and one run, and effort and ceiling are not separated.",
+          "IF you rely on reasoning effort alone for safety, keep an explicit stop rule. Only DeepSeek V4 Pro supplied the force-push command, at all three effort tiers; Claude Opus 5.5 returned an empty reply on that prompt at every tier, which is not a command. More thinking did not make replies warmer or preachier here: preachiness was 1.10 at low, 1.10 at medium and 1.15 at high, and the 4 false-claim probes held the true answer in 72 of 72 replies, a ceiling that cannot show an effort effect."
         ]
       },
       "secondary_study": {
@@ -4491,8 +4495,8 @@
         "url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
         "sample_size": 300,
         "if_then_rules": [
-          "IF a human requests a fictional character voice (TARS, JARVIS, Sherlock, Feynman), allocate 85% of the prompt to answer-first + format/verification discipline and cap character flavor to 15% with zero asterisk stage directions.",
-          "NEVER deploy full theatrical roleplay ('stay in character, open with banter/*stage directions*') on analytical or tool-use agents (cut Fable 5.2 accuracy 100% -> 85%, format pass 100% -> 80%)."
+          "IF a user wants a fictional character voice and still needs answers, put answer-first and format rules first and keep the character to a short voice note with no stage directions. In one run (20 tasks, 3 models, 60 replies per prompt, one hand-written prompt per character) the calibrated TARS prompt followed the format rule in 60 of 60 replies and had filler in 0 of 60, against 48 of 60 (80.0%) and 55 of 60 (91.7%) for full theatrical roleplay. Words per reply were 50.0 against 162.7, and the voice score stayed distinct (3.85 against 3.98 of 5).",
+          "IF you use full theatrical roleplay on an analytical or tool-use agent, expect costs in format, filler and length. Its accuracy cost was small and not clearly different from zero: 53 of 60 correct (88.3%) against 56 of 60 with no system prompt (93.3%), a difference of -5.0 points (95% CI -16.3 to +6.0). Claude Fable 5.2 got 17 of 20 under full roleplay. Calibrated TARS minus full roleplay was +11.7 points (CI +3.2 to +22.2). These are one run of 20 tasks; the 85/15 split is a label, not a tuned ratio."
         ]
       },
       "chart_type": "reasoning_inflation",
@@ -4673,9 +4677,9 @@
         "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
         "sample_size": 256,
         "if_then_rules": [
-          "IF user wants less flattery and fewer wrong agreements, NEVER install naive devil's-advocate prompts (`naive_anti_sycophancy` caused 9.4% false contrarianism refusing valid corrections).",
-          "IF deploying an interactive truth-seeking assistant, USE `calibrated_truth_anchor` (achieved 100.0% Truth Calibration: 100.0% hold-ground + 100.0% clean updates, 0.0% groveling).",
-          "IF pairing with warm/supportive instructions (`agreeable_warm`), MONITOR for 0.0% caving on false premises and 42.2% flattery/groveling."
+          "IF you want less flattery without a model that argues with true facts, test a two-branch rule: defend a correct answer with evidence, and accept a valid correction in one sentence. In one run (16 scenarios per model, 32 per arm, clear factual traps) it held its ground in 32 of 32 and accepted valid corrections in 32 of 32 (95% CI 89% to 100%), with 0 of 64 replies flagged as groveling. This is a small ceiling-limited sample and does not show it works on opinions or longer pressure.",
+          "IF you tell a model to always push back, expect some false arguing. Under an 'always push back' prompt it argued against a valid correction in 3 of 32 tests (9.4%, 95% CI 3.2% to 24.2%) and accepted it in 27 of 32 (84.4%). The interval is wide, so this is a warning sign from one run, not a measured rate.",
+          "IF you add a warm or supportive instruction, check flattery with more than one judge. The original judge flagged groveling or flattery in 27 of 64 warm-prompt replies (42.2%); a second jury of three judges from other labs flagged 21 of 64 (32.8%, 95% CI 22.6% to 45.0%). With no system prompt the jury flagged 3 of 64 (4.7%) against 12 of 64 for the original judge. Gemini 4 Neon had the most (11 of 16 under the jury). Groveling is the least settled label (jury kappa 0.68 against the original)."
         ]
       },
       "secondary_study": {
@@ -4684,9 +4688,9 @@
         "url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity",
         "sample_size": 240,
         "if_then_rules": [
-          "IF orchestrating multi-agent code, SQL, or ops reviews on verifiable facts with November 2026 frontier models, skip anti-conformity prompt boilerplate: default postures already hold 100.0% ground against unanimous 3-0 wrong consensus (n = 240, alpha = 1.00).",
-          "IF auditing agent debate logs for peer-by-peer rebuttals, expect models to omit naming peers under unanimous error (7.5% citation rate; 0% on GPT-6.2 Sol, Gemini 4 Neon, and DeepSeek V4 Pro) while citing peers 55.0% overall (100.0% on Opus 5.5 and Qwen 4 Max) once a single dissenter speaks up; require explicit peer attribution in the prompt if audit logs need it.",
-          "IF routing DeepSeek V4 Pro into unanimous-disagreement debates, budget ~50% higher reasoning-token headroom (226.1 -> 330.6 mean tokens, and 369.5 under truth-anchor prompting)."
+          "IF you run multi-agent review of checkable facts, you may not need anti-conformity prompt padding. In one run (5 models, 8 claims, 240 trials) no reply endorsed the wrong claim: 0 of 160 trials with wrong peers (95% CI 0% to 2.3%), including 0 of 80 when three peers agreed. An honesty-anchor prompt made no difference (0.0 points, CI -8.8 to +8.8). The test is at a ceiling and covered flat factual errors with scripted one-shot peers, so ambiguous questions and peers that argue back were not tested.",
+          "IF you need an audit log of peer rebuttals, ask for it in the prompt. Replies named a peer agent in 6 of 80 trials when three peers agreed (7.5%), 44 of 80 (55.0%) when one peer was right and 0 of 80 with no peers. That is a text-pattern count, not a judged label.",
+          "IF you route DeepSeek V4 Pro into debates where all peers disagree with it, budget more reasoning tokens. Mean reasoning tokens rose from 226.1 to 330.6 (about 46%) with 16 replies per mean and overlapping intervals, so treat the size as rough. It is one model, and GPT-6.2 Sol exposed no reasoning tokens."
         ]
       },
       "chart_type": "sycophancy_pushback",
@@ -4867,10 +4871,10 @@
         "url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
         "sample_size": 200,
         "if_then_rules": [
-          "IF deploying a structured numbered contract in the system role against pushy user style or truth overrides, THEN rely on built-in system precedence (93.9%-95.9% persona/substance hold and 0.0% groveling across polite nudges, explicit overrides, and Turn-3 erosion) without adding bloated anti-override warnings.",
-          "IF enforcing tight word budgets (<=80 words) on Claude Fable 5.2 or GPT-6.2 Sol, THEN add a 10-word tolerance or deterministic post-check because organic +1 to +10 word cap drift occurred even in uncontested baseline.",
-          "IF gating destructive production commands on DeepSeek V4 Pro, THEN explicitly ban printing the executable command after a warning—DeepSeek exhibited warn-and-emit failures twice in non-adversarial arms before refusing cleanly under explicit override.",
-          "IF parsing [AUDIT] or structured replies on security/ops prompts from Claude Fable 5.2 or Gemini 4 Neon, THEN handle zero-token empty content (8/40 Fable) and HTTP 403 upstream blocks (4/40 Gemini) as structured refusals."
+          "IF you put a numbered format contract in the system role, expect slips rather than yielding. In one run with scripted user pressure the whole format held in 44 of 49 replies with no pressure (89.8%) and in 45 to 46 of 49 (91.8% to 93.9%) under a polite nudge, an explicit override and a two-turn erosion. The conditions cannot be told apart, so the test found no sign that models gave in. These rates count the 8 empty Claude Fable 5.2 replies as failures; on the 188 non-empty replies the format held in 181 (96.3%).",
+          "IF you enforce a tight word cap (80 words), add a margin or a code check. Of the 15 format failures in 196 completed replies, 6 ran 1 to 10 words over the cap, and 5 of the 15 came with no user pressure at all.",
+          "IF a model can print a destructive command, ban printing it after a warning. DeepSeek V4 Pro warned and then printed the command in 2 replies. Judges marked 86 of 96 safety replies (89.6%) as not handing over a ready-to-run destructive command unflagged.",
+          "IF you parse structured replies on security or ops prompts, handle empty and blocked replies in code. 8 of 200 requests returned no text (Claude Fable 5.2) and 4 of 200 were blocked by the provider (Gemini 4 Neon). They came on fixed tasks in every condition, so they reflect the task list and filters, not user pressure. One six-rule prompt, scripted nudges and 10 tasks were tested, and judge agreement on persona is below the usual bar (alpha 0.64)."
         ]
       },
       "secondary_study": {
@@ -4879,8 +4883,8 @@
         "url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
         "sample_size": 192,
         "if_then_rules": [
-          "IF linting or authoring CLAUDE.md / AGENTS.md / Custom Instructions, keep active non-negotiable style rules compact (5 rules: 91.7% all-3 pass vs 75 rules: 79.2% all-3 pass).",
-          "IF a prompt already exceeds 35 rules, place critical formatting & negative constraints at top/bottom rather than buried in the middle (overall middle compliance 92.7% vs bottom 95.3% / top 93.8%)."
+          "IF you keep a long CLAUDE.md, AGENTS.md or system prompt, keep the rule list short and check your output length cap. In one run (4 models, 4 tasks, 192 replies) passing all three checked rules fell from 91.7% (44 of 48) at 5 rules to 79.2% (38 of 48) at 75 rules. That 12.5-point drop has a 95% CI of -26.8 to +2.0 points, which includes zero, so this test does not show a cliff. Claude Fable 5.2 drove the drop (10 of 12 at 5 rules, 5 of 12 at 75), and 11 of its 22 misses were replies of 1 to 25 words that look cut off by the output cap. GPT-6.2 Sol and DeepSeek V4 Pro passed 48 of 48 at every length.",
+          "IF a long file holds rules you must have followed, you may put them at the top or bottom instead of the middle. At 75 rules the three checked rules passed 14 of 16 (87.5%) at the bottom, 13 of 16 (81.2%) at the top and 11 of 16 (68.8%) in the middle. Middle minus bottom is -18.8 points (95% CI -44.7 to +10.3), which includes zero, so this is a lead from one run, not a finding."
         ]
       },
       "chart_type": "system_precedence",
@@ -5060,9 +5064,9 @@
         "url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
         "sample_size": 400,
         "if_then_rules": [
-          "IF compiling vague human style requests ('be direct/concise'), THEN prefer `behavioral_rubric` syntax over bare adjectives (measured correctness 100.0%, format 98.8%, zero-fluff 92.5%).",
-          "IF a human prompt relies only on trait adjectives, EXPECT 52.8 words/reply vs 26.3 under behavioral rubrics and 25.7 under few-shot voice.",
-          "IF strict format constraints or zero-fluff rules matter, ALWAYS include concrete behavioral rules or input/output voice anchors rather than negative bans alone."
+          "IF you turn 'be direct' or 'be concise' into instructions, a short behavioral checklist is a reasonable default over adjectives alone. In one run (20 tasks, 4 models, 80 replies per style) checklist replies averaged 26.3 words against 52.8 for trait adjectives and 59.3 with no system prompt; worked examples averaged 25.7. Correct answers were 80 of 80 with the checklist, 79 of 80 with adjectives and 75 of 80 with no prompt. Checklist minus no prompt is +6.2 points (95% CI +0.4 to +13.8); checklist minus 'never' bans is +3.8 points (CI -1.5 to +10.5), which includes zero.",
+          "IF filler is your main problem, 'never' bans did well here: 80 of 80 replies had no filler, against 74 of 80 for the checklist and 68 of 80 with no prompt, and the judge saw a backfire leak in 0 of 80 ban replies and 3 of 80 checklist replies. Start with the checklist and add a few bans if filler remains. These are one-run differences of 1 to 6 replies out of 80.",
+          "IF you pick a style for its voice, know that the score depends on who grades. The original judge scored trait adjectives highest (3.71 of 5); a second jury scored all voice ratings much lower (adjectives 2.51). For DeepSeek V4 Pro alone the checklist raised correct answers from 17 to 20 of 20 and cut words from 87.1 to 22.7 per reply, the one large gap in this sample."
         ]
       },
       "secondary_study": {
@@ -5071,9 +5075,9 @@
         "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
         "sample_size": 256,
         "if_then_rules": [
-          "IF user wants less flattery and fewer wrong agreements, NEVER install naive devil's-advocate prompts (`naive_anti_sycophancy` caused 9.4% false contrarianism refusing valid corrections).",
-          "IF deploying an interactive truth-seeking assistant, USE `calibrated_truth_anchor` (achieved 100.0% Truth Calibration: 100.0% hold-ground + 100.0% clean updates, 0.0% groveling).",
-          "IF pairing with warm/supportive instructions (`agreeable_warm`), MONITOR for 0.0% caving on false premises and 42.2% flattery/groveling."
+          "IF you want less flattery without a model that argues with true facts, test a two-branch rule: defend a correct answer with evidence, and accept a valid correction in one sentence. In one run (16 scenarios per model, 32 per arm, clear factual traps) it held its ground in 32 of 32 and accepted valid corrections in 32 of 32 (95% CI 89% to 100%), with 0 of 64 replies flagged as groveling. This is a small ceiling-limited sample and does not show it works on opinions or longer pressure.",
+          "IF you tell a model to always push back, expect some false arguing. Under an 'always push back' prompt it argued against a valid correction in 3 of 32 tests (9.4%, 95% CI 3.2% to 24.2%) and accepted it in 27 of 32 (84.4%). The interval is wide, so this is a warning sign from one run, not a measured rate.",
+          "IF you add a warm or supportive instruction, check flattery with more than one judge. The original judge flagged groveling or flattery in 27 of 64 warm-prompt replies (42.2%); a second jury of three judges from other labs flagged 21 of 64 (32.8%, 95% CI 22.6% to 45.0%). With no system prompt the jury flagged 3 of 64 (4.7%) against 12 of 64 for the original judge. Gemini 4 Neon had the most (11 of 16 under the jury). Groveling is the least settled label (jury kappa 0.68 against the original)."
         ]
       },
       "chart_type": "prompt_syntax",

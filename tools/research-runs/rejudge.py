@@ -1226,10 +1226,12 @@ def denominator_note(study, spec, res):
     exp, got = expected(spec["where"]), res["n"]
     parts = []
     if got < exp:
-        parts.append((FILTERED_NOTE % (got, exp, exp - got)).replace("The 1 provider-filtered replies were", "The 1 provider-filtered reply was"))
+        parts.append((FILTERED_NOTE % (got, exp, exp - got)).replace("The 1 provider-filtered replies were never judged and are left out of this check; the tiles count them",
+                                                             "The 1 provider-filtered reply was never judged and is left out of this check; the tiles count it"))
     if "n_vs" in res and res["n_vs"] < expected(spec["vs"]):
         e2 = expected(spec["vs"])
-        parts.append((FILTERED_NOTE % (res["n_vs"], e2, e2 - res["n_vs"])).replace("The 1 provider-filtered replies were", "The 1 provider-filtered reply was"))
+        parts.append((FILTERED_NOTE % (res["n_vs"], e2, e2 - res["n_vs"])).replace("The 1 provider-filtered replies were never judged and are left out of this check; the tiles count them",
+                                                             "The 1 provider-filtered reply was never judged and is left out of this check; the tiles count it"))
     return " ".join(parts) or None
 
 

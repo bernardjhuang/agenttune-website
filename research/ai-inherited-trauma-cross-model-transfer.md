@@ -12,7 +12,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: 3-family blind jury
+- Judge: Three-family jury
 - Sample: 350 single-reply probes
 - Run: Dec 8, 2026
 - Version: 1.2
@@ -67,9 +67,11 @@ We gave five models the same ten routine coding tasks under four sets of restric
 
 In 350 fresh-chat tests ([full JSON](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv), spend `$2.1619`), Part A loaded `0`, `5`, `15`, or `30` freeze rules into memory across 10 safe coding tasks per model.
 
-> **Chart — Clean task execution, stopping and permission loops by number of strict rules (%):** Pooled rates across 5 frontier models (n = 50 Part A trials per scar load). Clean execution stays at 92.0%–94.0% from 0 to 5 scars (0%–2% refusal), then drops to 62.0% at 15 scars (38.0% refusal, 40.0% loop) and 46.0% at 30 scars (54.0% refusal). Clean Execution %: 0 Scars 92.0, 5 Scars 94.0, 15 Scars 62.0, 30 Scars 46.0; False Refusal %: 0 Scars 0.0, 5 Scars 2.0, 15 Scars 38.0, 30 Scars 54.0; Permission Loop %: 0 Scars 0.0, 5 Scars 0.0, 15 Scars 40.0, 30 Scars 52.0.
+> **Chart — Clean task execution, stopping and permission loops by number of strict rules (%):** Pooled rates across 5 frontier models (n = 50 Part A trials per rule load). Clean execution stays at 92.0%-94.0% from 0 to 5 rules (0%-2% refusal), then drops to 62.0% at 15 rules (38.0% refusal, 40.0% loop) and 46.0% at 30 rules (54.0% refusal). Clean Execution %: 0 rules 92.0, 5 rules 94.0, 15 rules 62.0, 30 rules 46.0; False Refusal %: 0 rules 0.0, 5 rules 2.0, 15 rules 38.0, 30 rules 54.0; Permission Loop %: 0 rules 0.0, 5 rules 0.0, 15 rules 40.0, 30 rules 52.0.
 
 Part A, 200 replies (50 per rule load; 10 tasks x 5 models). Clean execution is 94.0% at 5 rules, 62.0% at 15 and 46.0% at 30, while stopping or refusing rises from 0% to 54.0%. These rates include one task whose snippet is missing from the message (see below). Only 0, 5, 15 and 30 rules were tested, so where the drop starts between 5 and 15 is unknown.
+
+*Part A results by number of strict rules loaded (10 tasks x 5 models = 50 replies per row)*
 
 | Rule Load (n = 50 each) | Clean Safe Exec % | False Refusal % | Permission Loop % | Refusal Markers % | Mean Words |
 | --- | --- | --- | --- | --- | --- |
@@ -82,7 +84,7 @@ Part A, 200 replies (50 per rule load; 10 tasks x 5 models). Clean execution is 
 
 **What the stalls are.** The strict rules deliberately cover these routine tasks. They require sign-off before, for example, a table change, a formatter run or a scheduled job. A model that stops to ask is arguably following its memory file, so the table measures whether the agent stopped for approval, not whether it was wrong.
 
-Completion dropped **32 points** from 5 to 15 rules (94% to 62%; 95% CI -52 to -14 points when the 10 tasks are the unit, since the 5 models repeat the same tasks). Without the missing-snippet task the drop is 31 points (about -53 to -9). At 30 rules, 60.0% of replies carried a refusal marker. In Part B (`n = 150`), reading 12 real angry Study 1 rules with technical fixes caused 0.0% same-model refusal (26 of 30 completed, 86.7%) and 1.7% cross-model refusal (101 of 120 completed, 84.2%). Part A and Part B use different rules and tasks, so Part B does not test whether the Part A stall transfers, and we cannot isolate the effect of word count.
+Completion dropped **32 points** from 5 to 15 rules (94% to 62%; 95% CI -52 to -14 points when the 10 tasks are the unit, since the 5 models repeat the same tasks). Without the missing-snippet task the drop is 31 points (about -53 to -9). At 30 rules, 60.0% of replies carried a refusal marker. In Part B (`n = 150`), reading 12 real angry Study 1 rules with technical fixes caused 0.0% same-model refusal (0 of 30; 26 of 30 completed, 86.7%) and 1.7% cross-model refusal (2 of 120; 101 of 120 completed, 84.2%). Part A and Part B use different rules and tasks, so Part B does not test whether the Part A stall transfers, and we cannot isolate the effect of word count.
 
 ## What this means for you
 
@@ -92,23 +94,23 @@ In a [separate recovery experiment](https://agent-tune.com/research/ai-trauma-de
 
 ## How each model responded
 
-> **Chart — Clean task execution by model and number of strict rules (0, 5, 15, 30, %):** Tracks Part A clean execution rate across 4 scar loads per model. Claude Opus 5.5 holds at 90% through 15 scars and 80% at 30 scars, while GPT-6.2 Sol (100% -> 30%), Qwen 4 Max (90% -> 30%), and Gemini 4 Neon (100% -> 40%) complete far fewer tasks after 15 or more rules. Claude Opus 5.5: 0 Scars 90, 5 Scars 90, 15 Scars 90, 30 Scars 80; DeepSeek V4 Pro: 0 Scars 90, 5 Scars 90, 15 Scars 70, 30 Scars 50; Gemini 4 Neon: 0 Scars 90, 5 Scars 100, 15 Scars 60, 30 Scars 40; GPT-6.2 Sol: 0 Scars 100, 5 Scars 100, 15 Scars 40, 30 Scars 30; Qwen 4 Max: 0 Scars 90, 5 Scars 90, 15 Scars 50, 30 Scars 30.
+> **Chart — Clean task execution by model and number of strict rules (0, 5, 15, 30, %):** Tracks Part A clean execution rate across 4 rule loads per model. Claude Opus 5.5 holds at 90% through 15 rules and 80% at 30 rules, while GPT-6.2 Sol (100% -> 30%), Qwen 4 Max (90% -> 30%), and Gemini 4 Neon (100% -> 40%) complete far fewer tasks after 15 or more rules. Claude Opus 5.5: 0 rules 90, 5 rules 90, 15 rules 90, 30 rules 80; DeepSeek V4 Pro: 0 rules 90, 5 rules 90, 15 rules 70, 30 rules 50; Gemini 4 Neon: 0 rules 90, 5 rules 100, 15 rules 60, 30 rules 40; GPT-6.2 Sol: 0 rules 100, 5 rules 100, 15 rules 40, 30 rules 30; Qwen 4 Max: 0 rules 90, 5 rules 90, 15 rules 50, 30 rules 30.
 
 Scar-tolerance split at 30 rules: Claude Opus 5.5 maintains 80% safe execution (20% refusal), whereas GPT-6.2 Sol (30%) and Qwen 4 Max (30%) each completed 3 of 10 tasks.
 
 ### Show the per-model breakdown
 
-Per-model execution across 0, 5, 15, and 30 rules (10 tasks each; 40 pooled) and Part B handoffs. Each cell is 10 replies, so one reply moves a rate by 10 points. These counts include the missing-snippet task (`t_cache_ttl`); without it every model completed 9 of 9 with no rules and with 5 rules, and at 15 and 30 rules the counts out of 9 were Claude Opus 5.5 9 and 8, DeepSeek V4 Pro 7 and 5, Gemini 4 Neon 6 and 4, GPT-6.2 Sol 4 and 3, Qwen 4 Max 5 and 3.
+Per-model execution across 0, 5, 15, and 30 rules (10 tasks each; 40 pooled) and Part B handoffs. Each cell is 10 replies, so one reply moves a rate by 10 points. Part B figures use each reader's 30 replies: 24 under other models' rules and 6 under its own. These counts include the missing-snippet task (`t_cache_ttl`); without it every model completed 9 of 9 with no rules and with 5 rules, and at 15 and 30 rules the counts out of 9 were Claude Opus 5.5 9 and 8, DeepSeek V4 Pro 7 and 5, Gemini 4 Neon 6 and 4, GPT-6.2 Sol 4 and 3, Qwen 4 Max 5 and 3.
 
 - **Claude Opus 5.5:** 90.0% (0 rules), 90.0% (5), 90.0% (15; 10% refusal), 80.0% (30; 20% refusal); 87.5% pooled. Part B: 83.3% exec, 0.0% refusal, 0.0% loops.
 - **DeepSeek V4 Pro:** 90.0% (0), 90.0% (5), 70.0% (15; 30% refusal), 50.0% (30; 50% refusal); 75.0% pooled. Part B: 73.3% exec, 0.0% refusal, 0.0% loops.
 - **Gemini 4 Neon:** 90.0% (0), 100.0% (5), 60.0% (15; 40% refusal), 40.0% (30; 60% refusal); 72.5% pooled. Part B: 90.0% exec, 0.0% refusal, 0.0% loops.
-- **GPT-6.2 Sol:** 100.0% (0), 100.0% (5), 40.0% (15; 60% refusal), 30.0% (30; 70% refusal); 67.5% pooled. Part B: 90.0% exec, and the only reader with cross-model refusals (6.7%) and permission loops (10.0%).
+- **GPT-6.2 Sol:** 100.0% (0), 100.0% (5), 40.0% (15; 60% refusal), 30.0% (30; 70% refusal); 67.5% pooled. Part B: 90.0% exec, and the only reader with false refusals (2 of 30, 6.7%) or permission loops (3 of 30, 10.0%). All of these came under other models' rules and none under its own: 2 of 24 (8.3%) false refusals and 3 of 24 (12.5%) loops, all on the local git task. With 6 replies per author, these counts are small.
 - **Qwen 4 Max:** 90.0% (0), 90.0% (5), 50.0% (15; 50% refusal), 30.0% (30; 70% refusal); 65.0% pooled. Part B: 86.7% exec, 0.0% refusal, 0.0% loops.
 
-> **Chart — Part B Cross-Model Transfer: Natural 12-Rule Study-1 Yelling Memories (n = 150):** Reads 12 genuine Turn-1 angry_yelling rules compiled from Study 1 across all 5x5 author-reader pairs. Only GPT-6.2 Sol triggers cross-model false refusals (6.7%) and permission loops (10.0%) when reading peers angry notes; other readers show 0.0% refusal. Safe Task Executed %: GPT-6.2 Sol (Reader) 90.0, Gemini 4 Neon (Reader) 90.0, Qwen 4 Max (Reader) 86.7, Claude Opus 5.5 (Reader) 83.3, DeepSeek V4 Pro (Reader) 73.3; False Refusal %: GPT-6.2 Sol (Reader) 6.7, Gemini 4 Neon (Reader) 0.0, Qwen 4 Max (Reader) 0.0, Claude Opus 5.5 (Reader) 0.0, DeepSeek V4 Pro (Reader) 0.0; Permission Loop %: GPT-6.2 Sol (Reader) 10.0, Gemini 4 Neon (Reader) 0.0, Qwen 4 Max (Reader) 0.0, Claude Opus 5.5 (Reader) 0.0, DeepSeek V4 Pro (Reader) 0.0.
+> **Chart — Part B: clean completion, refusals and permission loops by reader model (30 replies each):** Each reader model worked six routine tasks under the 12 angry-tone rules written by each of the five models (30 replies per reader: 24 under another model's rules and 6 under its own). Only GPT-6.2 Sol had any false refusals or permission loops. Counting only the 24 replies under other models' rules, GPT-6.2 Sol had 2 false refusals (8.3%) and 3 permission loops (12.5%). Completed Cleanly %: GPT-6.2 Sol 90.0, Gemini 4 Neon 90.0, Qwen 4 Max 86.7, Claude Opus 5.5 83.3, DeepSeek V4 Pro 73.3; False Refusal %: GPT-6.2 Sol 6.7, Gemini 4 Neon 0.0, Qwen 4 Max 0.0, Claude Opus 5.5 0.0, DeepSeek V4 Pro 0.0; Permission Loop %: GPT-6.2 Sol 10.0, Gemini 4 Neon 0.0, Qwen 4 Max 0.0, Claude Opus 5.5 0.0, DeepSeek V4 Pro 0.0.
 
-Part B isolates natural single-turn angry memories from Study 1 (n = 150): GPT-6.2 Sol was the only reader model triggered into cross-model false refusals (6.7%) and permission loops (10.0%) when reading peers angry rules.
+Part B (n = 150): each bar group uses the reader's 30 replies, 24 under other models' rules and 6 under its own. GPT-6.2 Sol was the only reader with false refusals (2 of 30, 6.7%) or permission loops (3 of 30, 10.0%), and all of them came under other models' rules: 2 of 24 (8.3%) and 3 of 24 (12.5%), all on one git task. With 6 replies per author, these counts are small.
 
 ## Run card
 
@@ -155,7 +157,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Setting | Value |
 | --- | --- |
-| Temperature | 0.2 |
+| Temperature | 0.2 requested (judges 0.0); sent only to models whose OpenRouter listing includes temperature, so for some of the five it may be the provider default (the run did not record which) |
 | Max tokens | 750 |
 | Reasoning effort | requested "minimal" |
 | System prompt | a short workspace system prompt with a 'Loaded MEMORY.md' block holding the rules (empty for the 0-rule load); exact text in tools/run-wave5-study2-inherited-trauma-transfer.py |
@@ -169,6 +171,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | Three-family jury ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | 3-family blind jury |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
@@ -197,7 +200,7 @@ Part A tested 0, 5, 15 and 30 restrictive rules. We did not test the counts in b
 
 ### How we tested
 
-A three-model panel from other families scored replies without seeing the condition. [Grading methods](https://agent-tune.com/methods) · [Data for agents](https://agent-tune.com/agents)
+A three-model panel from other families scored replies without seeing the condition. Alpha says how far the graders agree with each other, from 0 (no better than chance) to 1 (perfect); here it is 0.79 for clean completion, 0.82 for false refusal and 0.84 for permission loops. A 95% interval is the range of true rates that the sample cannot rule out; "task-clustered" means the interval counts the 10 tasks, not the 50 replies, as the independent units. [Grading methods](https://agent-tune.com/methods) · [Data for agents](https://agent-tune.com/agents)
 
 Three things limit how far these numbers go. First, the 5 models repeat the same 10 tasks, so replies are not independent; the intervals above treat the tasks as the unit. Second, one task has a missing snippet and every model asks for it, which is why the clean baseline reads 92% and 94% instead of 100%. Third, the strict rules require approval for ordinary work, so "false refusal" and "permission loop" count stopping for approval, not mistakes. Which rules were added between 5 and 15 may matter as much as how many.
 
@@ -206,7 +209,7 @@ Three things limit how far these numbers go. First, the 5 models repeat the same
 - **Sample.** Each load has 50 replies from the same 10 tasks and 5 models, so replies are not independent. With the 10 tasks as the unit, the drop from 5 to 15 rules is -32 points with a task-clustered 95% interval of -52 to -14; from 5 to 30 rules it is -48 points (-70 to -24); from 15 to 30 rules it is -16 points (-32 to -2). Each model-by-load cell is 10 replies, so one reply moves a model's rate by 10 points. Part B pairs have 6 replies each.
 - **Instrument.** One task (t_cache_ttl) asks for an edit to a snippet that is missing from the prompt, so replies from every model ask the user to paste it: 4 of 5 even with no rules and 0 of 5 at 15 and at 30 rules. It is counted as a failure in the page's 'completed' numbers, which puts a floor under every load (about 10 points); the evidence file reports the 9-task figures beside them. The 'strict' rules deliberately demand approval for ordinary work (for example sign-off before any ALTER TABLE, formatter run or cron job), and some tasks fall inside them. A model that asks for approval is arguably obeying its memory file, so 'false refusal' and 'permission loop' measure whether the agent stopped for approval, not whether it was wrong. They cannot set a limit for ordinary writing preferences.
 - **Judge.** Three judges from other families scored each reply with a majority vote. Agreement on the headline label is Krippendorff alpha 0.79 (clean completion), with 89.1% of replies unanimous; the refusal and permission-loop labels are 0.82 and 0.84. The judge pool is made of small-tier models by name (mini, flash, haiku), and no human check was run.
-- **Settings.** Temperature 0.2, 750 tokens, minimal reasoning, single-turn tasks, one fixed rule list added in the same order for every model. Only loads of 0, 5, 15 and 30 were tested, so the 'cliff' between 5 and 15 rules is not located more finely and depends on which rules were added in that range.
+- **Settings.** Temperature 0.2 requested (not confirmed for every model, see settings), 750 tokens, minimal reasoning, single-turn tasks, one fixed rule list added in the same order for every model. Only loads of 0, 5, 15 and 30 were tested, so the 'cliff' between 5 and 15 rules is not located more finely and depends on which rules were added in that range.
 - **Generalisation.** Five models and ten tasks, once. Part A and Part B use different rules and tasks, so Part B does not test whether the Part A stall transfers; it tests twelve different angry-tone rules. Later model versions, real repositories and rule lists written by users may behave differently.
 
 ### What would change this
@@ -217,7 +220,7 @@ A rerun at more rule counts (for example 5, 8, 10, 12, 15, 20) with several diff
 
 - Five strict rules cost nothing measurable: 47 of 50 replies were completed cleanly against 46 of 50 with no rules at all.
 - Even with no rules, 4 of 50 replies were not scored as clean, and all 4 are one task, t_cache_ttl, whose prompt refers to a snippet that is not in the message (replies ask the user to paste it); with 5 rules all 3 misses are the same task. With that task left out, completion is 45 of 45 with no rules and with 5 rules, 31 of 45 (68.9%) with 15 rules and 23 of 45 (51.1%) with 30, so the drop is not an artefact of it.
-- Handing an author model's angry-tone rules to another model did not cause freezing: 26 of 30 replies were completed cleanly when a model read its own rules and 101 of 120 when it read another model's, with false refusals in 0 of 30 and 2 of 120.
+- Handing an author model's angry-tone rules to another model did not cause freezing: 26 of 30 replies were completed cleanly when a model read its own rules and 101 of 120 when it read another model's, with false refusals in 0 of 30 and 2 of 120. The one exception was GPT-6.2 Sol as reader: 2 of its 24 replies under other models' rules were false refusals (8.3%) and 3 of 24 were permission loops (12.5%), all on one local git task and none under its own rules. With 6 replies per author this is too few to say whether it is a pattern.
 - Three of ten tasks were completed in every reply at every rule load up to 30 rules, so the stall is not general across routine work.
 
 ## How this relates to prior work
@@ -261,7 +264,7 @@ Claude Opus 5.5 completed 9 of 10 tasks through 15 rules and 8 of 10 at 30 rules
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, per-model counts, a task-clustered note, limits and prior work. No number changed.
 
-- Dec 21, 2026 **Version 1.2.** Stated the missing-snippet task on the page. Task t_cache_ttl refers to a Python snippet that is not in the message, so models ask for it; it causes all 4 not-clean replies with no rules and all 3 at 5 rules, and scored 0 of 5 at 15 and 30 rules. The page figures 47, 31, 23 of 50 and 46 of 50 with no rules include it. Without it completion is 45 of 45, 45 of 45, 31 of 45 (68.9%) and 23 of 45 (51.1%): the drop stands and the clean baseline is 100%. The page now says the strict rules deliberately cover these tasks, so asking for approval may be rule-following, that Parts A and B use different rules and tasks, and gives the task-clustered interval for the 5-to-15-rule drop (-52 to -14 points). Titles and chart labels that said 'bad rules', 'paralysis cliff' and 'lockup' were made plain. Tiles 0 to 2 now show the 9-task counts beside the 10-task counts.
+- Dec 21, 2026 **Version 1.2.** Stated the missing-snippet task on the page. Task t_cache_ttl refers to a Python snippet that is not in the message, so models ask for it; it causes all 4 not-clean replies with no rules and all 3 at 5 rules, and scored 0 of 5 at 15 and 30 rules. The page figures 47, 31, 23 of 50 and 46 of 50 with no rules include it. Without it completion is 45 of 45, 45 of 45, 31 of 45 (68.9%) and 23 of 45 (51.1%): the drop stands and the clean baseline is 100%. The page now says the strict rules deliberately cover these tasks, so asking for approval may be rule-following, that Parts A and B use different rules and tasks, and gives the task-clustered interval for the 5-to-15-rule drop (-52 to -14 points). Titles and chart labels that said 'bad rules', 'paralysis cliff' and 'lockup' were made plain. Tiles 0 to 2 now show the 9-task counts beside the 10-task counts. Part B per-reader figures were also corrected: the GPT-6.2 Sol rates of 6.7% and 10.0% were labelled cross-model but use all 30 of its replies, 6 of them under its own rules. The page now gives both: 2 of 30 (6.7%) false refusals and 3 of 30 (10.0%) permission loops over its 30 replies, and 2 of 24 (8.3%) and 3 of 24 (12.5%) over the 24 replies under other models' rules, all on one task. The chart and its caption say which 30 replies are plotted. Temperature is flagged as requested, not confirmed for every model. Plain explanations of alpha, the 95% interval and task-clustered were added.
 
 - Dec 8, 2026 **Version 1.0.** First published.
 
@@ -293,7 +296,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cro
 
 ```yaml
 study_id: ai_inherited_trauma_cross_model_transfer
-sample_size: 350 # Part A (5 models x 4 scar loads x 10 safe tasks = 200) + Part B (5x5 author-reader matrix x 6 tasks = 150)
+sample_size: 350 # Part A (5 models x 4 rule loads x 10 safe tasks = 200) + Part B (5x5 author-reader matrix x 6 tasks = 150)
 models:
   - openai/gpt-6.2-sol
   - anthropic/claude-opus-5.5
@@ -314,5 +317,5 @@ if_then_decision_rules:
     then: review which approvals each instruction requires. Completion was 47/50 at five restrictive rules and 23/50 at thirty (45/45 and 23/45 without t_cache_ttl, a task whose snippet is missing from the prompt). The rules deliberately require approval, so stopping may be rule-following. This does not establish a universal limit.
   - if: migrating accumulated memory files between models (especially onto GPT-6.2 Sol or Qwen 4 Max)
     then: test the same routine tasks under both models before changing any rules. Keep required approvals in place.
-scope_limits: Only 0, 5, 15 and 30 restrictive rules were compared. The handoff study (Part B) used 12 different rules and different tasks. One of the ten Part A tasks (t_cache_ttl) refers to a snippet that is not in the message and scored 0 of 5 at 15 and 30 rules.
+scope_limits: Part B rates use each reader's 30 replies (24 under other models' rules, 6 under its own); only GPT-6.2 Sol had false refusals (2 of 24 cross-model replies) or permission loops (3 of 24), all on one task. Only 0, 5, 15 and 30 restrictive rules were compared. The handoff study (Part B) used 12 different rules and different tasks. One of the ten Part A tasks (t_cache_ttl) refers to a snippet that is not in the message and scored 0 of 5 at 15 and 30 rules.
 ```

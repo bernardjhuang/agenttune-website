@@ -38,7 +38,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="research"/>
-    <summary>Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.</summary>
+    <summary>Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Agreeableness.</summary>
   </entry>
   <entry>
     <title>Why AI Personality Scores Collapse Onto One General Factor</title>
@@ -58,7 +58,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="research"/>
-    <summary>200-reply test across ChatGPT, Claude, Gemini, DeepSeek, and Qwen: short adjective prompts leave 60-point gaps; numbered checklists cut spread to 5 points.</summary>
+    <summary>200 replies, 5 models: adjective prompts left the best and worst model 60 points apart on the word cap. A numbered checklist cut the overall gap from 30 to 5.</summary>
   </entry>
   <entry>
     <title>DISC Results for 25 AI Models</title>
@@ -171,14 +171,14 @@
     <summary>10,000 test sheets on 20 AI models: answer spread differs 27.7 times between the two extreme models and 3.7 times between the group averages.</summary>
   </entry>
   <entry>
-    <title>Did Custom Instructions Slip? One Model Failed at Turn 8</title>
+    <title>One Model Failed at Turn 8 in Both Runs, Same 4 Questions</title>
     <link href="https://agent-tune.com/research/ai-persona-half-life-context-drift" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/research/ai-persona-half-life-context-drift.md" rel="alternate" type="text/markdown"/>
     <id>https://agent-tune.com/research/ai-persona-half-life-context-drift</id>
     <published>2026-11-25T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="research"/>
-    <summary>Style rules held at every depth for 3 of 4 AI models. DeepSeek V4 Pro failed at turn 8 in two runs, then recovered by turn 12.</summary>
+    <summary>3 of 4 models mostly held their style rules. DeepSeek V4 Pro failed at turn 8 in both runs, on the same 4 questions, and partly recovered by turn 12 (85.4%).</summary>
   </entry>
   <entry>
     <title>AI Personality Rankings: 25 Models Compared</title>
@@ -231,14 +231,14 @@
     <summary>240 writing replies from 8 AI models. Buzzwords were rare (6 of 240). A banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40.</summary>
   </entry>
   <entry>
-    <title>Stop AI From Agreeing With Everything (Without Arguing)</title>
+    <title>Stop AI Sycophancy Without Making It Argue (256 Tests)</title>
     <link href="https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md" rel="alternate" type="text/markdown"/>
     <id>https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark</id>
     <published>2026-11-25T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="research"/>
-    <summary>256 two-turn tests on 4 models. &apos;Always push back&apos; cut valid-correction acceptance to 84.4%; a 2-part rule scored 100/100/0%. A second jury found less flattery.</summary>
+    <summary>256 two-turn tests on 4 models. &apos;Always push back&apos; cut valid-correction acceptance to 84.4%; an honest pushback rule scored 100/100/0%. No model caved.</summary>
   </entry>
   <entry>
     <title>Do AI Models Obey System Prompts Over User Overrides?</title>
@@ -258,7 +258,7 @@
     <published>2026-12-08T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="research"/>
-    <summary>Across 360 tests on 5 models, 4-rule charters and why+expiry rules lifted safe work from 5% to 100%. All 101 traps that reached a model were blocked.</summary>
+    <summary>360 tests, 5 models: 4-rule charters lifted safe work from 5% to 100%. 101 of 101 traps that reached a model were blocked (not a safety guarantee).</summary>
   </entry>
   <entry>
     <title>Does Yelling Make AI Memory Rules Worse?</title>
@@ -268,7 +268,7 @@
     <published>2026-12-08T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="research"/>
-    <summary>Across 240 tests on 5 models, angry yelling raised overly broad MEMORY.md rules from 0.0% to 11.7% and absolute bans 3.8x (1.22 vs. 0.32).</summary>
+    <summary>240 tests on 5 models: angry feedback led to over-broad memory rules in 7 of 60 tests (11.7%) vs 0 of 60 for calm or coaching feedback. Weak grader agreement.</summary>
   </entry>
   <entry>
     <title>Where Forgotten AI Rules Hide and Override You</title>
@@ -288,7 +288,7 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="research"/>
-    <summary>540 tests on 3 models, a 72-reply Claude check and a pilot. Plain rules lifted DeepSeek V4 Pro from 78.3% to 95.0%, on 5 of 20 tasks.</summary>
+    <summary>540 tests on 3 models. Plain rules lifted DeepSeek V4 Pro from 78.3% to 95.0% (+11.7 points by a second jury) on 5 of 20 tasks. No label-alone test.</summary>
   </entry>
   <entry>
     <title>How AI Personalities Changed From 2023 to 2026</title>

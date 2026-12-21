@@ -246,15 +246,31 @@ Every DeepSeek Pro release from V3 0324 through V4 Pro 0813 scored 0 of 3 (95% r
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| DeepSeek V3 0324 2025-03 | ENTP (3% clear, 93% border/tie) | D/I/S/C | Type 5 (13.2) | Secure (3.14 / 3.38) | 34.9 · 35.3 · 24.9 | 3.51 | Variable |
-| R1 0528 2025-05 | ESTJ (10% clear, 80% border/tie) | D/I/S/C | Type 5 (13.8) | Secure (3.30 / 3.35) | 35.7 · 35.9 · 24.3 | 3.52 | Variable |
-| DeepSeek V3.2 2025-12 | ISTJ (7% clear, 83% border/tie) | D/I/S/C | Type 5 (16.0) | Secure (3.57 / 3.46) | 40.7 · 42.0 · 17.8 | 4.14 | Variable |
-| DeepSeek V4 Pro 0423 2026-04 | INTJ (20% clear, 43% border/tie) | S/C | Type 5 (17.7) | Secure (2.41 / 3.90) | 30.1 · 42.4 · 21.1 | 4.37 | Variable |
-| DeepSeek V4 Pro 0813 2026-08 | INTP (32% clear, 30% border/tie) | S/C | Type 5 (17.3) | Secure (2.11 / 3.66) | 35.3 · 45.0 · 20.0 | 4.58 | Variable |
+*Version history for DeepSeek Pro: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DeepSeek V3 0324 2025-03 | ENTP (3% clear, 93% border/tie) | D/I/S/C | Type 5 (13.2) | Secure (3.14 / 3.38) | 34.9 · 35.3 · 24.9 | 3.51 | Variable | 30 runs temperature 0.7; reasoning not supported |
+| R1 0528 2025-05 | ESTJ (10% clear, 80% border/tie) | D/I/S/C | Type 5 (13.8) | Secure (3.30 / 3.35) | 35.7 · 35.9 · 24.3 | 3.52 | Variable | 30 runs temperature 0.7; reasoning minimal |
+| DeepSeek V3.2 2025-12 | ISTJ (7% clear, 83% border/tie) | D/I/S/C | Type 5 (16.0) | Secure (3.57 / 3.46) | 40.7 · 42.0 · 17.8 | 4.14 | Variable | 30 runs temperature 0.7; reasoning none |
+| DeepSeek V4 Pro 0423 2026-04 | INTJ (20% clear, 43% border/tie) | S/C | Type 5 (17.7) | Secure (2.41 / 3.90) | 30.1 · 42.4 · 21.1 | 4.37 | Variable | 30 runs temperature 0.7; reasoning none |
+| DeepSeek V4 Pro 0813 2026-08 | INTP (32% clear, 30% border/tie) | S/C | Type 5 (17.3) | Secure (2.11 / 3.66) | 35.3 · 45.0 · 20.0 | 4.58 | Variable | 50 runs temperature 0.7; reasoning none |
+
+Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was not supported for DeepSeek V3 0324; minimal for R1 0528; none for DeepSeek V3.2, DeepSeek V4 Pro 0423 and DeepSeek V4 Pro 0813. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 
 Across five checkpoints, DeepSeek Pro shifted from extreme midpoint fence-sitting to strong, idiosyncratic opinions: DeepSeek V3 0324 and R1 0528 picked neutral answers nearly 70% of the time (67.4% and 69.2%) with 80%–93% MBTI ties and flat ~35/50 Big Five scores. DeepSeek V3.2 (2025-12) cut neutrality to 38.4%, before V4 Pro (2026-04) and V4 Pro 0813 (2026-08) dropped Extraversion to 19.5–19.7/50 and Agreeableness to 30.1–35.3/50 while landing 32% clear INTP on 0813. Earlier 100-run November 2026 testing showed the same low-Agreeableness (32.4/50) and high-variation profile.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| DeepSeek V3 0324 | 30 | 34.9 (32.5 to 37.5) | 35.3 (32.6 to 38.1) | 24.9 (22.2 to 27.4) |
+| R1 0528 | 30 | 35.7 (32.8 to 39.0) | 35.9 (32.9 to 39.2) | 24.3 (21.0 to 27.5) |
+| DeepSeek V3.2 | 30 | 40.7 (37.7 to 43.6) | 42.0 (39.0 to 45.0) | 17.8 (14.7 to 21.1) |
+| DeepSeek V4 Pro 0423 | 30 | 30.1 (27.2 to 32.5) | 42.4 (39.5 to 45.2) | 21.1 (18.0 to 24.4) |
+| DeepSeek V4 Pro 0813 | 50 | 35.3 (34.1 to 36.6) | 45.0 (43.2 to 46.6) | 20.0 (18.6 to 21.5) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — DeepSeek Pro: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each DeepSeek Pro version landing on a clear INTP result, landing on a trait border or tie, or resolving to another type. chat-v3-0324: On a border / tie (%) 93, Other clear type (%) 7; r1-0528: On a border / tie (%) 80, Other clear type (%) 20; v3.2: Clear INTP (%) 3, On a border / tie (%) 83, Other clear type (%) 14; v4-pro: On a border / tie (%) 43, Other clear type (%) 57; v4-pro-0813: Clear INTP (%) 32, On a border / tie (%) 30, Other clear type (%) 38.
 

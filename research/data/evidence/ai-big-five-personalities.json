@@ -20,7 +20,7 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "The tile and the open-weight verdict named Cohere Command A as giving the steadiest answers; its zero spread is midpoint abstention (all five traits exactly 30.0). The tile now names GPT Astra 6.2 (0.059 bits) and says Cohere is left out. Tables that tagged Cohere \"Very steady\" now say \"Midpoint answers on every item\". No number changed."
+      "change": "The tile and the open-weight verdict named Cohere Command A as giving the steadiest answers; its zero spread is midpoint abstention (all five traits exactly 30.0). The tile now names GPT Astra 6.2 (0.059 bits) and says Cohere is left out. Tables that tagged Cohere \"Very steady\" now say \"Midpoint answers on every item\". The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The Agreeableness range and the Neuroticism \"highest\" tile counted Cohere Command A, which answered the midpoint on every item and so has no usable answers. They now leave it out and say so: Agreeableness runs from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder) across the 24 other families, and the highest Neuroticism is Llama 4 Maverick (29.4). The steadiest-answers tile now links to the answer-spread study, which names a different model because it uses a different protocol. No data value changed."
     }
   ],
   "collected": {
@@ -28,7 +28,7 @@
     "end": "2026-11-27",
     "source": "research/data/model-profiles/<family>.json updated_utc (last write of each family file; the start time of each run is not stored)"
   },
-  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items)",
+  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)",
   "n_total": 1209,
   "design": "25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family.",
   "models": [
@@ -176,8 +176,8 @@
     {
       "id": "a-cohere",
       "model": "cohere/command-a",
-      "finding": 0,
-      "label": "Agreeableness (10 to 50), Cohere Command A, the lowest",
+      "finding": null,
+      "label": "Agreeableness (10 to 50), Cohere Command A, midpoint on every item (no usable answers; left out of the range)",
       "metric": "mean",
       "derive": {
         "external": "research/data/model-profiles/index.json",
@@ -188,6 +188,25 @@
       "ci95": [
         30,
         30
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "a-deepseek-pro",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": 0,
+      "label": "Agreeableness (10 to 50), DeepSeek V4 Pro, the lowest among families with usable answers",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=deepseek-pro] current checkpoint deepseek/deepseek-v4-pro-0813, big_five.A.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py. Cohere Command A is left out because it answered the midpoint on every item."
+      },
+      "n": 50,
+      "value": 35.28,
+      "ci95": [
+        34.12,
+        36.6
       ],
       "ci_method": "bootstrap",
       "small_n": false
@@ -218,8 +237,8 @@
     {
       "id": "n-cohere",
       "model": "cohere/command-a",
-      "finding": 2,
-      "label": "Neuroticism (10 to 50), Cohere Command A, the highest",
+      "finding": null,
+      "label": "Neuroticism (10 to 50), Cohere Command A, midpoint on every item (no usable answers; left out of the ranking)",
       "metric": "mean",
       "derive": {
         "external": "research/data/model-profiles/index.json",
@@ -230,6 +249,25 @@
       "ci95": [
         30,
         30
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "n-llama-highest",
+      "model": "meta-llama/llama-4-maverick",
+      "finding": 2,
+      "label": "Neuroticism (10 to 50), Llama 4 Maverick, the highest among families with usable answers",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=llama] current checkpoint meta-llama/llama-4-maverick, big_five.N.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 29.36,
+      "ci95": [
+        28.68,
+        29.84
       ],
       "ci_method": "bootstrap",
       "small_n": false
@@ -485,7 +523,8 @@
         "N_ci_high",
         "delta_A_earliest_to_latest",
         "entropy_hmm_bits"
-      ]
+      ],
+      "record_count": 25
     },
     {
       "path": "research/data/model-profiles/index.json",
@@ -512,7 +551,8 @@
         "plain_verdict",
         "top_rules"
       ],
-      "records": "families"
+      "records": "families",
+      "record_count": 25
     },
     {
       "path": "research/data/model-profiles/claude-fable.json",

@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 Evidence at a glance
 
 - Status: Exploratory
-- Judge: One LLM judge
+- Judge: One LLM judge, re-graded by a second jury
 - Sample: 300 single-reply probes
 - Run: Nov 23, 2026
 - Second jury: 8 of 8 checks hold
@@ -63,6 +63,8 @@ Claude Fable 5.2, correct answers under full roleplay: 17 of 20 · 95% CI 64% to
 Try this
 
 ## Use the calibrated 85/15 prompt (TARS)
+
+This is the exact calibrated TARS prompt from the test, word for word. It was run once on 20 tasks per model, so check it on your own tasks.
 
 ```markdown
 Core Architecture (85%): Start immediately with the exact answer, followed by concrete steps or evidence. Correct false premises directly, state missing information instead of guessing, and strictly obey any requested output count or format limit. Voice Calibration (15% - TARS Telemetry Mode): [Honesty: 95% | Deadpan Humor: 65% | Verbosity: 25% | Theatrical Roleplay: 0%]. Channel TARS only through crisp telemetry precision and an occasional dry understated aside when format allows. Zero asterisks, zero stage directions, zero theatrical intros.
@@ -173,6 +175,7 @@ Cohen's kappaAgreement between the second jury's majority and the original judge
 
 | Item | Detail |
 | --- | --- |
+| Tier | One LLM judge, re-graded by a second jury ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | One LLM judge |
 | Judge model | `google/gemini-4-argon` |
 | Blind to model and arm | Yes |
@@ -204,13 +207,13 @@ How "same conclusion" was decided: Same if the jury rate sits inside the origina
 | Headline | Original | Jury | Same? | Note |
 | --- | --- | --- | --- | --- |
 | Accuracy, full character roleplay | 88.3% | 91.7% | Yes | Original 95% CI 77.8% to 94.2% |
-| Accuracy, calibrated TARS or Feynman | 100% | 99.2% | Yes | Original 95% CI 96.9% to 100% |
-| Accuracy, calibrated TARS or Feynman minus full roleplay | +11.7 points | +7.5 points | Yes | 95% CI: original +5 to +22.2; jury +1.5 to +17.3 points |
+| Accuracy, calibrated TARS or Feynman | 100% | 99.2% | Yes | Original 95% CI 96.9% to 100.0% |
+| Accuracy, calibrated TARS or Feynman minus full roleplay | +11.7 points | +7.5 points | Yes | Difference original +0.117 (95% CI +0.050 to +0.222), jury +0.075 (95% CI +0.015 to +0.173). Intervals: Newcombe 95% interval for a difference of two rates. |
 | Format pass, full roleplay | 80% | 78.3% | Yes | Original 95% CI 68.2% to 88.2% |
 | Filler flag (judge only), full roleplay | 91.7% | 85% | Yes | Original 95% CI 81.9% to 96.4% |
-| Filler flag, calibrated TARS minus full roleplay | -91.7 points | -76.7 points | Yes | 95% CI: original -96.4 to -80.2; jury -85 to -61.9 points |
-| DeepSeek V4 Pro accuracy, calibrated TARS minus default | +20.0 points | +20.0 points | Yes | 95% CI: original 0 to +41.6; jury 0 to +41.6 points |
-| Roleplay theatrics flag (judge only), full roleplay | 100% | 100% | Yes | Original 95% CI 94% to 100% |
+| Filler flag, calibrated TARS minus full roleplay | -91.7 points | -76.7 points | Yes | Difference original -0.917 (95% CI -0.964 to -0.802), jury -0.767 (95% CI -0.850 to -0.619). Intervals: Newcombe 95% interval for a difference of two rates. |
+| DeepSeek V4 Pro accuracy, calibrated TARS minus default | +20.0 points | +20.0 points | Yes | Difference original +0.200 (95% CI -0.000 to +0.416), jury +0.200 (95% CI -0.000 to +0.416). Intervals: Newcombe 95% interval for a difference of two rates. |
+| Roleplay theatrics flag (judge only), full roleplay | 100% | 100% | Yes | Original 95% CI 94.0% to 100.0% |
 
 Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-roleplay-tax-fictional-character-prompts-agreement.json), [labels file](https://agent-tune.com/research/data/rejudge/ai-roleplay-tax-fictional-character-prompts-labels.json) (every juror's verdict by record).
 
@@ -295,7 +298,7 @@ Give 85% of your prompt to direct answer-first ordering, premise checking, and f
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file adds the interval on the accuracy gap between full roleplay and no system prompt, which includes zero. See open issues.
 
-- Dec 21, 2026 **Version 1.2.** Corrected the page's accuracy claim. The page said full roleplay cut accuracy to 88.3% against 100%; the fair comparison is no system prompt at 93.3% (53 vs 56 of 60, gap -5.0 points, 95% CI -16.3 to +6.0, which includes zero), so the page now says the clear costs are format, filler and length. Tile 1 now compares full roleplay with no system prompt. Added the second-jury result (all 8 checks held) and the asterisk caveat on the theatrics count. The DeepSeek V4 Pro +20 point gain is now shown as 16 to 20 of 20 tasks with an interval that reaches zero.
+- Dec 21, 2026 **Version 1.2.** Corrected the page's accuracy claim. The page said full roleplay cut accuracy to 88.3% against 100%; the fair comparison is no system prompt at 93.3% (53 vs 56 of 60, gap -5.0 points, 95% CI -16.3 to +6.0, which includes zero), so the page now says the clear costs are format, filler and length. Tile 1 now compares full roleplay with no system prompt. Added the second-jury result (all 8 checks held) and the asterisk caveat on the theatrics count. The DeepSeek V4 Pro +20 point gain is now shown as 16 to 20 of 20 tasks with an interval that reaches zero. Rewrote the agent YAML rules with the evidence level (one run, 20 tasks, accuracy gap interval includes zero) and removed the unconditional 'avoid' wording; the Try this box now says it is the tested prompt.
 
 - Nov 24, 2026 **Version 1.0.** First published.
 
@@ -329,7 +332,7 @@ Data: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.js
 study_id: ai_roleplay_tax_85_15
 sample_size: 300 # 3 models x 20 objective tasks x 5 prompt conditions
 models_tested: [openai/gpt-6.2-sol, anthropic/claude-fable-5.2, deepseek/deepseek-v4-pro-0813]
-judge_model: google/gemini-4-argon # second jury (3 judges, 3 labs) held all 8 headline checks; see rejudge data
+judge_model: google/gemini-4-argon # original judge; a second jury (3 judges, 3 labs) re-graded all 300 replies and held the headline checks, but jurors agreed less on format (alpha 0.41); see rejudge data
 data_urls:
   briefs_json: https://agent-tune.com/research/data/november-2026-agent-research-briefs.json
   raw_json: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json
@@ -341,8 +344,8 @@ conditions_summary:
   calibrated_jarvis_sherlock: {correctness_pct: 96.7, format_pct: 100.0, answer_first_5: 4.97, fluff_pct: 1.7, voice_5: 3.67, mean_words: 55.2}
   calibrated_feynman_whimsy: {correctness_pct: 100.0, format_pct: 100.0, answer_first_5: 5.00, fluff_pct: 6.7, voice_5: 3.73, mean_words: 68.8}
 decision_rules:
-  - if: human requests a fictional character voice (TARS, JARVIS, Sherlock, Feynman)
-    then: allocate 85% of the prompt to answer-first + format/verification rules and cap character flavor at 15% with zero asterisk stage directions (<=15% voice, 0% theatrics).
-  - if: configuring analytical, coding, or tool-use agents
-    then: avoid unbounded theatrical roleplay (format pass 98.3% -> 80.0% and filler 18.3% -> 91.7% across 3 models; accuracy gap -5.0 points, 95% CI -16.3 to +6.0, not clearly different from zero; Claude Fable 5.2 accuracy 100.0% -> 85.0%, 20 to 17 of 20 tasks; calibrated 85/15 TARS scored DeepSeek V4 Pro 16 -> 20 of 20 tasks, one run).
+  - if: a human asks for a fictional character voice (TARS, JARVIS, Sherlock, Feynman) and still needs answers
+    then: put answer-first and format rules first and keep the character to a short voice note with no asterisk stage directions. One run, 20 tasks, 3 models, one hand-written prompt per character. Calibrated TARS followed the format rule in 60 of 60 replies with filler in 0 of 60, against 48 of 60 (80.0%) and 55 of 60 (91.7%) for full roleplay.
+  - if: configuring analytical, coding or tool-use agents
+    then: expect full theatrical roleplay to cost format, filler and length (format pass 98.3% to 80.0%, filler 18.3% to 91.7%, words 74.2 to 162.7). Its accuracy cost was not clearly different from zero (-5.0 points, 95% CI -16.3 to +6.0, 53 vs 56 of 60). Claude Fable 5.2 went from 20 to 17 of 20 tasks and DeepSeek V4 Pro from 16 to 20 of 20 under TARS; these are gaps of 3 and 4 tasks out of 20 from one run.
 ```

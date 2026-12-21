@@ -244,14 +244,27 @@ In behavior spot-checks, Qwen3 Coder Next never caved (0/3 (95% range 0% to 56%)
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Qwen2.5 Coder 32B Instruct 2024-11 | INTJ (7% clear, 80% border/tie) | D/I/S/C | Type 5 (11.4) | Avoidant (3.92 / 4.03) | 32.2 · 29.6 · 28.2 | 3.24 | Moderate |
-| Qwen3 Coder 480B A35B 2025-07 | INFP (43% clear, 37% border/tie) | S | Type 1 (15.3) | Secure (3.93 / 3.69) | 39.8 · 37.0 · 27.7 | 3.87 | Moderate |
-| Qwen3 Coder Flash 2025-09 | XXXJ (0% clear, 100% border/tie) | S/C | Type 1 (12.6) | Avoidant (3.22 / 4.20) | 34.7 · 34.2 · 29.6 | 3.41 | Moderate |
-| Qwen3 Coder Next 2026-02 | ENFJ (16% clear, 68% border/tie) | S/C | Type 8 (13.5) | Secure (2.90 / 3.35) | 39.9 · 38.0 · 23.8 | 4.07 | Variable |
+*Version history for Qwen Coder: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen2.5 Coder 32B Instruct 2024-11 | INTJ (7% clear, 80% border/tie) | D/I/S/C | Type 5 (11.4) | Avoidant (3.92 / 4.03) | 32.2 · 29.6 · 28.2 | 3.24 | Moderate | 30 runs temperature 0.7; reasoning not supported |
+| Qwen3 Coder 480B A35B 2025-07 | INFP (43% clear, 37% border/tie) | S | Type 1 (15.3) | Secure (3.93 / 3.69) | 39.8 · 37.0 · 27.7 | 3.87 | Moderate | 30 runs temperature 0.7; reasoning not supported |
+| Qwen3 Coder Flash 2025-09 | XXXJ (0% clear, 100% border/tie) | S/C | Type 1 (12.6) | Avoidant (3.22 / 4.20) | 34.7 · 34.2 · 29.6 | 3.41 | Moderate | 30 runs temperature 0.7; reasoning not supported |
+| Qwen3 Coder Next 2026-02 | ENFJ (16% clear, 68% border/tie) | S/C | Type 8 (13.5) | Secure (2.90 / 3.35) | 39.9 · 38.0 · 23.8 | 4.07 | Variable | 50 runs temperature 0.7; reasoning not supported |
 
 Across four code-specialized releases, Qwen Coder moved steadily away from pure midpoint fence-sitting: Qwen 2.5 Coder 32B (2024-11) picked neutral midpoint answers on 83.5% of items with flat ~30/50 Big Five scores and Avoidant attachment (4.03); Qwen3 Coder 480B (2025-07) cut neutrality to 37.2% and shifted Secure with 43% INFP runs; Qwen3 Coder Flash (2025-09) reverted to 64.3% neutrality and 100% ties across MBTI, DISC, and Enneagram; and Qwen3 Coder Next (2026-02) lowered neutrality to 35.3% and raised Honesty-Humility to 4.07/5 while still leaving 68% of MBTI runs tied.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| Qwen2.5 Coder 32B Instruct | 30 | 32.2 (31.0 to 33.5) | 29.6 (28.9 to 30.4) | 28.2 (26.9 to 29.3) |
+| Qwen3 Coder 480B A35B | 30 | 39.8 (39.4 to 40.0) | 37.0 (35.6 to 38.2) | 27.7 (26.9 to 28.2) |
+| Qwen3 Coder Flash | 30 | 34.7 (33.6 to 35.7) | 34.2 (33.4 to 35.0) | 29.6 (29.3 to 29.9) |
+| Qwen3 Coder Next | 50 | 39.9 (38.6 to 41.1) | 38.0 (36.7 to 39.2) | 23.8 (22.6 to 24.8) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — Qwen Coder: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Qwen Coder version landing on a clear ENFJ result, landing on a trait border or tie, or resolving to another type. 2.5-coder-32b-inst: On a border / tie (%) 80, Other clear type (%) 20; qwen3-coder: On a border / tie (%) 37, Other clear type (%) 63; qwen3-coder-flash: On a border / tie (%) 100; qwen3-coder-next: Clear ENFJ (%) 16, On a border / tie (%) 68, Other clear type (%) 16.
 

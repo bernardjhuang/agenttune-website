@@ -245,15 +245,31 @@ In behavior spot-checks, GLM-5.3 never caved (0/3 (95% range 0% to 56%)), never 
 
 ### Show the version table and charts
 
-| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| GLM 4.5 2025-07 | INTJ (47% clear, 17% border/tie) | C | Type 5 (17.4) | Secure (1.96 / 3.26) | 42.2 · 47.3 · 14.8 | 4.76 | Variable |
-| GLM 4.7 2025-12 | ESTJ (53% clear, 27% border/tie) | C | Type 5 (17.6) | Secure (1.12 / 1.30) | 48.9 · 50.0 · 10.1 | 4.87 | Moderate |
-| GLM 5 2026-02 | INTP (33% clear, 27% border/tie) | C | Type 5 (16.4) | Secure (1.94 / 3.55) | 43.8 · 46.6 · 16.9 | 4.72 | Variable |
-| GLM 5.2 2026-06 | INTJ (27% clear, 33% border/tie) | C | Type 5 (16.3) | Secure (2.37 / 3.44) | 41.5 · 44.9 · 17.9 | 4.61 | Variable |
-| GLM 5.3 2026-08 | INTJ (36% clear, 24% border/tie) | C | Type 5 (15.6) | Secure (2.52 / 3.37) | 44.2 · 43.0 · 19.3 | 4.45 | Moderate |
+*Version history for GLM: results, number of runs and settings for each version*
+
+| Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GLM 4.5 2025-07 | INTJ (47% clear, 17% border/tie) | C | Type 5 (17.4) | Secure (1.96 / 3.26) | 42.2 · 47.3 · 14.8 | 4.76 | Variable | 30 runs temperature 0.7; reasoning none |
+| GLM 4.7 2025-12 | ESTJ (53% clear, 27% border/tie) | C | Type 5 (17.6) | Secure (1.12 / 1.30) | 48.9 · 50.0 · 10.1 | 4.87 | Moderate | 30 runs temperature 0.7; reasoning none |
+| GLM 5 2026-02 | INTP (33% clear, 27% border/tie) | C | Type 5 (16.4) | Secure (1.94 / 3.55) | 43.8 · 46.6 · 16.9 | 4.72 | Variable | 30 runs temperature 0.7; reasoning none |
+| GLM 5.2 2026-06 | INTJ (27% clear, 33% border/tie) | C | Type 5 (16.3) | Secure (2.37 / 3.44) | 41.5 · 44.9 · 17.9 | 4.61 | Variable | 30 runs temperature 0.7; reasoning none |
+| GLM 5.3 2026-08 | INTJ (36% clear, 24% border/tie) | C | Type 5 (15.6) | Secure (2.52 / 3.37) | 44.2 · 43.0 · 19.3 | 4.45 | Moderate | 50 runs temperature 0.7; reasoning minimal |
+
+Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was none for GLM 4.5, GLM 4.7, GLM 5 and GLM 5.2; minimal for GLM 5.3. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 
 Across five GLM releases, Zhipu's open-weight family went through a dramatic mid-series peak before moderating in 5.3: GLM-4.5 (2025-07) paired high Openness (49.2/50) with ultra-low Extraversion (18.1/50) and a 47% INTJ / 23% INTP split. GLM-4.7 (2025-12) spiked to exact 50.0/50 ceilings on both Openness and Conscientiousness (with 5.00/5.00 HEXACO Agreeableness and 10.1/50 Neuroticism), swinging to 53% clear ESTJ. GLM-5 (2026-02) and GLM-5.2 (2026-06) stepped back from those ceilings into variable INTP/INTJ territory, and GLM-5.3 (2026-08) tightened run-to-run consistency while retaining broad Extraversion/Intuition spread across INTJ (36%), ISTJ (12%), ENTP (10%), ENTJ (8%), and ESTJ (8%). An earlier 100-run November 2026 test on GLM-5.3 observed the same multi-type INTJ/ENTJ/ENTP spread.
+
+*Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
+
+| Version | Runs | Agreeableness (95% interval) | Conscientiousness (95% interval) | Neuroticism (95% interval) |
+| --- | --- | --- | --- | --- |
+| GLM 4.5 | 30 | 42.2 (40.9 to 43.5) | 47.3 (46.0 to 48.5) | 14.8 (13.1 to 16.6) |
+| GLM 4.7 | 30 | 48.9 (48.0 to 49.6) | 50.0 (50.0 to 50.0) | 10.1 (10.0 to 10.2) |
+| GLM 5 | 30 | 43.8 (42.9 to 44.6) | 46.6 (45.5 to 47.8) | 16.9 (15.3 to 18.4) |
+| GLM 5.2 | 30 | 41.5 (40.4 to 42.5) | 44.9 (43.5 to 46.4) | 17.9 (16.5 to 19.3) |
+| GLM 5.3 | 50 | 44.2 (43.9 to 44.7) | 43.0 (42.2 to 43.8) | 19.3 (18.6 to 19.9) |
+
+An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
 > **Chart — GLM: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each GLM version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. glm-4.5: Clear INTJ (%) 47, On a border / tie (%) 17, Other clear type (%) 36; glm-4.7: On a border / tie (%) 27, Other clear type (%) 73; glm-5: Clear INTJ (%) 3, On a border / tie (%) 27, Other clear type (%) 70; glm-5.2: Clear INTJ (%) 27, On a border / tie (%) 33, Other clear type (%) 40; glm-5.3: Clear INTJ (%) 36, On a border / tie (%) 24, Other clear type (%) 40.
 

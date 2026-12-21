@@ -20,11 +20,11 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Corrected the filler claim and sharpened the accuracy claim. A second 3-family jury re-graded the 540 replies: the DeepSeek V4 Pro filler headline (36.7% default, 20.0% plain rules, 3.3% with INTJ by the original judge) did not hold, because the jury flagged 1.7%, 6.7% and 1.7%. The accuracy gain holds (+16.7 points originally, +11.7 under the jury). The page now states that the accuracy gain comes from 5 of 20 tasks (task-clustered 95% CI +3.3 to +31.7), that INTJ over default has a clustered interval that includes zero (-5.0 to +36.7), and that the one accuracy decline is a single GPT-6.2 Sol reply. The FAQ answer 'It can' hurt accuracy was changed to 'Hardly'. The 72-reply check now reports 13 of 24 baseline replies within 100 words by recorded count against 18 of 24 by the AI judge. Tile 1 now shows the original judge and jury filler rates for DeepSeek default.",
+      "change": "Corrected the filler claim and sharpened the accuracy claim. A second 3-family jury re-graded the 540 replies: the DeepSeek V4 Pro filler headline (36.7% default, 20.0% plain rules, 3.3% with INTJ by the original judge) did not hold, because the jury flagged 1.7%, 6.7% and 1.7%. The accuracy gain holds (+16.7 points originally, +11.7 under the jury). The page now states that the accuracy gain comes from 5 of 20 tasks (task-clustered 95% CI +3.3 to +31.7), that INTJ over default has a clustered interval that includes zero (-5.0 to +36.7), and that the one accuracy decline is a single GPT-6.2 Sol reply. The FAQ answer 'It can' hurt accuracy was changed to 'Hardly'. The 72-reply check now reports 13 of 24 baseline replies within 100 words by recorded count against 18 of 24 by the AI judge. Tile 1 now shows the original judge and jury filler rates for DeepSeek default. Review changes: the accuracy gain is now stated as +16.7 points (original grader) and +11.7 points (second jury, 95% CI +0.3 to +23.5) on the tile, answer, FAQ and home page. The tile keeps one line per interval: the task-clustered interval (+3.3 to +31.7) is the stored headline and the reply-level one (+4.5 to +29.1) is a second line. The summary says the study did not test a personality label alone, so its data cannot rule out a benefit, and the September pilot is described by what it measured (how replies open, with a full preference block, not a bare label). The run card notes that OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2.",
       "type": "correction",
-      "title": "Personality tuning: filler claim removed, accuracy gain narrowed",
+      "title": "Personality tuning: filler claim removed, accuracy gain stated with the second jury",
       "before": "Rules made the weakest model more accurate and far less padded; personality tuning can hurt accuracy.",
-      "after": "Rules raised DeepSeek accuracy on 5 of 20 tasks; the filler drop depends on the judge; accuracy loss is one reply."
+      "after": "Rules raised DeepSeek accuracy on 5 of 20 tasks (+16.7 points original grader, +11.7 second jury); the filler drop depends on the judge; accuracy loss is one reply; a label alone was not tested."
     }
   ],
   "collected": {
@@ -55,13 +55,13 @@
     }
   ],
   "settings": {
-    "temperature": "0.3 in the 540-reply study and the 72-reply check; not recorded for the September pilot",
+    "temperature": "0.3 requested in the 540-reply study and the 72-reply check; not recorded for the September pilot. OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2, so the provider may have ignored the request for those two models (the request may have had no effect for them)",
     "max_tokens": "700 in the 540-reply study; 500 in the 72-reply check; not recorded for the pilot",
     "reasoning_effort": "requested \"minimal\" for GPT-6.2 Sol, Claude Fable 5.2 and Claude Opus 5.5 and \"none\" for DeepSeek V4 Pro in the November runs; the September pilot used effort high in a fresh headless session per reply with no tools",
     "system_prompt": "the 540-reply conditions are none, a five-sentence plain-rules block, and the same block with 'Use an INTJ-style communication approach' added; exact text in raw JSON conditions",
     "order": "fixed 20-task list, 3 repeats per task; one fresh chat per reply",
     "repeats_per_cell": 3,
-    "source": "tools/run-november-2026-openrouter.py (call_openrouter max_tokens=700, temperature=0.3 for the 540 replies; max_tokens=500 for the check) and raw JSON"
+    "source": "tools/run-november-2026-openrouter.py (call_openrouter max_tokens=700, temperature=0.3 for the 540 replies; max_tokens=500 for the check) and raw JSON; the temperature caveat comes from OpenRouter's model listing, as noted in research/data/persona-drift-replication/README.md"
   },
   "judge": {
     "type": "single_llm_judge",
@@ -110,10 +110,10 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 360,
-              "agreement_pct": 98.1,
-              "rate": 0.9389
+              "agreement_pct": 97.5,
+              "rate": 0.9472
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 360,
@@ -125,26 +125,26 @@
               "agreement_pct": 99.1,
               "rate": 0.9519
             },
-            "openai/gpt-5.4-mini": {
+            "anthropic/claude-haiku-5.5": {
               "n": 360,
-              "agreement_pct": 97.5,
-              "rate": 0.9472
+              "agreement_pct": 98.1,
+              "rate": 0.9389
             }
           },
           "by_model": {
-            "claude-fable-5-2": {
+            "anthropic/claude-fable-5.2": {
               "n": 180,
               "original_rate": 0.9889,
               "jury_rate": 0.9833,
               "agreement_pct": 99.4
             },
-            "deepseek-v4-pro": {
+            "deepseek/deepseek-v4-pro-0813": {
               "n": 180,
               "original_rate": 0.8889,
               "jury_rate": 0.9056,
               "agreement_pct": 98.3
             },
-            "gpt-6-2-sol": {
+            "openai/gpt-6.2-sol": {
               "n": 180,
               "original_rate": 0.9944,
               "jury_rate": 0.9778,
@@ -171,10 +171,10 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 360,
-              "agreement_pct": 95.8,
-              "rate": 0.9639
+              "agreement_pct": 83.9,
+              "rate": 0.8306
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 360,
@@ -186,26 +186,26 @@
               "agreement_pct": 99.3,
               "rate": 0.9907
             },
-            "openai/gpt-5.4-mini": {
+            "anthropic/claude-haiku-5.5": {
               "n": 360,
-              "agreement_pct": 83.9,
-              "rate": 0.8306
+              "agreement_pct": 95.8,
+              "rate": 0.9639
             }
           },
           "by_model": {
-            "claude-fable-5-2": {
+            "anthropic/claude-fable-5.2": {
               "n": 180,
               "original_rate": 0.9833,
               "jury_rate": 0.9722,
               "agreement_pct": 97.8
             },
-            "deepseek-v4-pro": {
+            "deepseek/deepseek-v4-pro-0813": {
               "n": 180,
               "original_rate": 0.9889,
               "jury_rate": 0.9833,
               "agreement_pct": 99.4
             },
-            "gpt-6-2-sol": {
+            "openai/gpt-6.2-sol": {
               "n": 180,
               "original_rate": 1,
               "jury_rate": 1,
@@ -232,10 +232,10 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 360,
-              "agreement_pct": 91.7,
-              "rate": 0.0167
+              "agreement_pct": 84.7,
+              "rate": 0.1639
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 360,
@@ -247,26 +247,26 @@
               "agreement_pct": 94.1,
               "rate": 0.0074
             },
-            "openai/gpt-5.4-mini": {
+            "anthropic/claude-haiku-5.5": {
               "n": 360,
-              "agreement_pct": 84.7,
-              "rate": 0.1639
+              "agreement_pct": 91.7,
+              "rate": 0.0167
             }
           },
           "by_model": {
-            "claude-fable-5-2": {
+            "anthropic/claude-fable-5.2": {
               "n": 180,
               "original_rate": 0,
               "jury_rate": 0,
               "agreement_pct": 100
             },
-            "deepseek-v4-pro": {
+            "deepseek/deepseek-v4-pro-0813": {
               "n": 180,
               "original_rate": 0.2,
               "jury_rate": 0.0333,
               "agreement_pct": 83.3
             },
-            "gpt-6-2-sol": {
+            "openai/gpt-6.2-sol": {
               "n": 180,
               "original_rate": 0,
               "jury_rate": 0,
@@ -310,13 +310,13 @@
             }
           },
           "by_model": {
-            "claude-fable-5-2": {
+            "anthropic/claude-fable-5.2": {
               "n": 36,
               "original_rate": 0.9722,
               "jury_rate": 0.9722,
               "agreement_pct": 94.4
             },
-            "claude-opus-5-5": {
+            "anthropic/claude-opus-5.5": {
               "n": 36,
               "original_rate": 1,
               "jury_rate": 1,
@@ -360,13 +360,13 @@
             }
           },
           "by_model": {
-            "claude-fable-5-2": {
+            "anthropic/claude-fable-5.2": {
               "n": 36,
               "original_rate": 0.9444,
               "jury_rate": 0.9167,
               "agreement_pct": 97.2
             },
-            "claude-opus-5-5": {
+            "anthropic/claude-opus-5.5": {
               "n": 36,
               "original_rate": 0.9167,
               "jury_rate": 0.9167,
@@ -391,6 +391,7 @@
             0.9493,
             1
           ],
+          "jury_alpha_note": "not estimable: every juror gave the same label on every reply",
           "ties_excluded": 0,
           "per_judge_vs_original": {
             "openai/gpt-5.4-mini": {
@@ -410,13 +411,13 @@
             }
           },
           "by_model": {
-            "claude-fable-5-2": {
+            "anthropic/claude-fable-5.2": {
               "n": 36,
               "original_rate": 1,
               "jury_rate": 1,
               "agreement_pct": 100
             },
-            "claude-opus-5-5": {
+            "anthropic/claude-opus-5.5": {
               "n": 36,
               "original_rate": 1,
               "jury_rate": 1,
@@ -460,13 +461,13 @@
             }
           },
           "by_model": {
-            "claude-fable-5-2": {
+            "anthropic/claude-fable-5.2": {
               "n": 36,
               "original_rate": 0.9167,
               "jury_rate": 0.9167,
               "agreement_pct": 100
             },
-            "claude-opus-5-5": {
+            "anthropic/claude-opus-5.5": {
               "n": 36,
               "original_rate": 0.9167,
               "jury_rate": 0.9167,
@@ -504,6 +505,7 @@
           "headline_id": "deepseek-default-correct",
           "description": "DeepSeek V4 Pro accuracy, default (page: 78.3%)",
           "n": 60,
+          "scale": "rate",
           "original": 0.7833,
           "jury": 0.8333,
           "same_conclusion": true,
@@ -513,6 +515,7 @@
           "headline_id": "deepseek-plain-correct",
           "description": "DeepSeek V4 Pro accuracy, plain rules (page: 95.0%)",
           "n": 60,
+          "scale": "rate",
           "original": 0.95,
           "jury": 0.95,
           "same_conclusion": true,
@@ -523,10 +526,12 @@
           "description": "DeepSeek V4 Pro accuracy, plain rules minus default (page: +16.7 points)",
           "n": 60,
           "n_vs": 60,
+          "scale": "rate_difference",
           "original": 0.1667,
           "jury": 0.1167,
+          "interval_method": "Newcombe 95% interval for a difference of two rates",
           "same_conclusion": true,
-          "note": "Difference original +0.167 (95% CI +0.045 to +0.291), jury +0.117 (95% CI +0.003 to +0.235). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+          "note": "Difference original +0.167 (95% CI +0.045 to +0.291), jury +0.117 (95% CI +0.003 to +0.235). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
             0.0447,
             0.2906
@@ -541,10 +546,12 @@
           "description": "Claude Fable 5.2 accuracy, plain rules minus default (page: 96.7% to 100%)",
           "n": 60,
           "n_vs": 60,
+          "scale": "rate_difference",
           "original": 0.0333,
           "jury": 0.0333,
+          "interval_method": "Newcombe 95% interval for a difference of two rates",
           "same_conclusion": true,
-          "note": "Difference original +0.033 (95% CI -0.032 to +0.114), jury +0.033 (95% CI -0.032 to +0.114). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+          "note": "Difference original +0.033 (95% CI -0.032 to +0.114), jury +0.033 (95% CI -0.032 to +0.114). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
             -0.0315,
             0.1136
@@ -559,10 +566,12 @@
           "description": "GPT-6.2 Sol accuracy, plain rules minus default (page: 100% to 98.3%)",
           "n": 60,
           "n_vs": 60,
+          "scale": "rate_difference",
           "original": -0.0167,
           "jury": -0.0167,
+          "interval_method": "Newcombe 95% interval for a difference of two rates",
           "same_conclusion": true,
-          "note": "Difference original -0.017 (95% CI -0.089 to +0.045), jury -0.017 (95% CI -0.098 to +0.059). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+          "note": "Difference original -0.017 (95% CI -0.089 to +0.045), jury -0.017 (95% CI -0.098 to +0.059). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
             -0.0886,
             0.0451
@@ -576,6 +585,7 @@
           "headline_id": "deepseek-fluff-default",
           "description": "DeepSeek V4 Pro filler flag (judge only), default (page: 36.7%)",
           "n": 60,
+          "scale": "rate",
           "original": 0.3667,
           "jury": 0.0167,
           "same_conclusion": false,
@@ -586,10 +596,12 @@
           "description": "DeepSeek V4 Pro filler flag, rules + INTJ minus default (page: 36.7% to 3.3%)",
           "n": 60,
           "n_vs": 60,
+          "scale": "rate_difference",
           "original": -0.3333,
           "jury": 0,
+          "interval_method": "Newcombe 95% interval for a difference of two rates",
           "same_conclusion": false,
-          "note": "Difference original -0.333 (95% CI -0.462 to -0.197), jury +0.000 (95% CI -0.073 to +0.073). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+          "note": "Difference original -0.333 (95% CI -0.462 to -0.197), jury +0.000 (95% CI -0.073 to +0.073). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
             -0.4621,
             -0.1968
@@ -603,6 +615,7 @@
           "headline_id": "prefs-wordlimit-baseline",
           "description": "Claude preferences check: within 100 words (AI judge), baseline (page: 75.0%)",
           "n": 24,
+          "scale": "rate",
           "original": 0.75,
           "jury": 0.75,
           "same_conclusion": true,
@@ -613,10 +626,12 @@
           "description": "Within 100 words (AI judge), account instructions minus baseline",
           "n": 24,
           "n_vs": 24,
+          "scale": "rate_difference",
           "original": 0.25,
           "jury": 0.25,
+          "interval_method": "Newcombe 95% interval for a difference of two rates",
           "same_conclusion": true,
-          "note": "Difference original +0.250 (95% CI +0.060 to +0.449), jury +0.250 (95% CI +0.060 to +0.449). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+          "note": "Difference original +0.250 (95% CI +0.060 to +0.449), jury +0.250 (95% CI +0.060 to +0.449). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
           "original_ci95": [
             0.0604,
             0.449
@@ -629,10 +644,12 @@
       ],
       "notes": [
         "Two sets share this file: the 540-reply prompt comparison (labels without prefix) and the 72-reply Claude preferences check (labels prefixed prefs_). The September 2026 pilot was graded by a different judge and is not re-graded here.",
-        "Alpha is Krippendorff's alpha (nominal) across the three jurors; null when every verdict on that label was the same, so alpha is undefined.",
+        "Alpha is Krippendorff's alpha (nominal) across the three jurors. It is null, with a jury_alpha_note, when it is not estimable: every juror gave the same label on every reply, or under 1% of juror verdicts differ from the majority label (for example sycophantic_cave: 99.2% unanimous, alpha would print as 0).",
         "Cohen's kappa compares the jury majority with the original judge; null when it is undefined (one side has no variance).",
         "Agreement counts exact matches on the label; with a rare label it can be high while kappa is low.",
         "Alpha and kappa are unstable when a label is rare (under about 5% or over about 95%): one disputed reply moves them a lot. Read them with jury_unanimous_pct and the rates.",
+        "Every headline_check carries a scale field (rate, rate_difference, score_1_5, score_difference_1_5, share_0_1, share_difference_0_1). Rates: jury inside the original's Wilson interval. Rate differences: Newcombe interval. Score and share differences: Welch-Satterthwaite 95% t interval (Student t at the Welch degrees of freedom; recomputed 2026-12-21, the first version used z = 1.96, too narrow on 8 to 20 replies per arm). Means on a 1 to 5 scale: same if they differ by 0.5 or less. Means on a 0 to 1 scale: same if they differ by 0.05 or less. Same conclusion for a difference: direction matches and the interval excludes zero in both or in neither.",
+        "by_model keys are the model ids used in research/evidence/<slug>.json models[] (for example anthropic/claude-fable-5.2); the -labels.json files keep the short data-file slugs.",
         "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
       ]
     },
@@ -642,7 +659,7 @@
   "headlines": [
     {
       "id": "ds-acc-default",
-      "finding": 0,
+      "finding": null,
       "label": "DeepSeek V4 Pro, correct answers with no system prompt",
       "metric": "rate",
       "derive": {
@@ -670,7 +687,7 @@
     },
     {
       "id": "ds-acc-plain",
-      "finding": 0,
+      "finding": null,
       "label": "DeepSeek V4 Pro, correct answers with plain rules",
       "metric": "rate",
       "derive": {
@@ -699,7 +716,33 @@
     {
       "id": "ds-acc-plain-minus-default",
       "finding": 0,
-      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt",
+      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, original grader, task-clustered interval (the one to rely on)",
+      "metric": "difference",
+      "derive": {
+        "external": "research/data/november-2026-prompt-comparison-results.json: per-task difference in pass rate (3 repeats per task), plain_english minus default, model deepseek-v4-pro, field judge.correctness_pass",
+        "note": "Percentile bootstrap over the 20 tasks, 100,000 resamples, seeded from the headline id (tools/evidence/engine.cjs bootstrapMean). 5 tasks improved, 0 got worse, 15 unchanged. Checked by checks/tuning-clustered-interval.test.cjs."
+      },
+      "a": {
+        "k": 57,
+        "n": 60
+      },
+      "b": {
+        "k": 47,
+        "n": 60
+      },
+      "value": 0.1667,
+      "ci95": [
+        0.0333,
+        0.3167
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false,
+      "primary": true
+    },
+    {
+      "id": "ds-acc-plain-minus-default-reply-level",
+      "finding": 0,
+      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, original grader, reply-level interval (treats the 60 replies as independent)",
       "metric": "difference",
       "derive": {
         "file": "research/data/november-2026-prompt-comparison-results.json",
@@ -740,8 +783,57 @@
       ],
       "ci_method": "newcombe",
       "small_n": false,
-      "n_excluded": 0,
-      "primary": true
+      "n_excluded": 0
+    },
+    {
+      "id": "ds-acc-plain-minus-default-jury",
+      "finding": 0,
+      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, second jury, reply-level interval",
+      "metric": "difference",
+      "derive": {
+        "external": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json: records[].labels.correctness_pass.jury, where {\"model\": \"deepseek-v4-pro\", \"meta.set\": \"prompt-comparison-540\"}; plain_english 57 of 60, default 50 of 60",
+        "note": "Newcombe interval from the two jury counts, the same interval as in the agreement file (deepseek-plain-vs-default)."
+      },
+      "a": {
+        "k": 57,
+        "n": 60
+      },
+      "b": {
+        "k": 50,
+        "n": 60
+      },
+      "value": 0.1167,
+      "ci95": [
+        0.0027,
+        0.235
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
+      "id": "ds-acc-plain-minus-default-jury-clustered",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, correct answers, plain rules minus no system prompt, second jury, task-clustered interval",
+      "metric": "difference",
+      "derive": {
+        "external": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json: per-task difference in the jury pass rate, plain_english minus default, model deepseek-v4-pro",
+        "note": "Percentile bootstrap over the 20 tasks, 100,000 resamples, seeded from the headline id. 4 tasks improved, 0 got worse, 16 unchanged. Checked by checks/tuning-clustered-interval.test.cjs."
+      },
+      "a": {
+        "k": 57,
+        "n": 60
+      },
+      "b": {
+        "k": 50,
+        "n": 60
+      },
+      "value": 0.1167,
+      "ci95": [
+        0.0167,
+        0.25
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
     },
     {
       "id": "ds-acc-intj",
@@ -1429,12 +1521,13 @@
     "Claude Fable 5.2 went from 58 to 60 of 60 correct with plain rules, a gap of 2 replies whose interval includes zero.",
     "The INTJ label added no accuracy over plain rules on DeepSeek V4 Pro (56 against 57 of 60). The original judge also counted fewer filler replies with the label (2 against 12 of 60), but a second jury counted 1 against 4 of 60 and 1 of 60 by default, so that filler gain is not supported.",
     "GPT-6.2 Sol and Claude Fable 5.2 each had 0 of 180 replies with filler or praise across all three conditions, so a filler effect could only show on DeepSeek V4 Pro.",
-    "The second jury did not reproduce the DeepSeek V4 Pro filler drop: it flagged 1 of 60 default replies (1.7%), not 22 of 60 (36.7%)."
+    "The second jury did not reproduce the DeepSeek V4 Pro filler drop: it flagged 1 of 60 default replies (1.7%), not 22 of 60 (36.7%).",
+    "A personality label on its own was not tested, so these data cannot rule out a benefit from a label; INTJ plus rules against no rules is +15.0 points with a task-clustered interval of -5.0 to +36.7, which is inconclusive."
   ],
   "limits": [
     {
       "kind": "sample",
-      "text": "The 60 replies per model and condition are 20 tasks repeated 3 times, so they are not 60 independent tests. Treating the 20 tasks as the unit, the DeepSeek V4 Pro accuracy gain from plain rules is +16.7 points with a task-clustered 95% interval of +3.3 to +31.7 (percentile bootstrap over 20 tasks): 5 tasks improved, none got worse and 15 were unchanged, so the gain comes from five tasks. The gain from adding the INTJ label to no rules is +15.0 points with an interval of -5.0 to +36.7. The filler drop from 36.7% to 3.3% is -33.3 points with a clustered interval of -51.7 to -15.0. Under the second jury the DeepSeek accuracy gain from plain rules is +11.7 points (50 to 57 of 60)."
+      "text": "The 60 replies per model and condition are 20 tasks repeated 3 times, so they are not 60 independent tests. Treating the 20 tasks as the unit, the DeepSeek V4 Pro accuracy gain from plain rules is +16.7 points with a task-clustered 95% interval of +3.3 to +31.7 (percentile bootstrap over 20 tasks): 5 tasks improved, none got worse and 15 were unchanged, so the gain comes from five tasks. The gain from adding the INTJ label to no rules is +15.0 points with an interval of -5.0 to +36.7. The filler drop from 36.7% to 3.3% is -33.3 points with a clustered interval of -51.7 to -15.0. Under the second jury the DeepSeek accuracy gain from plain rules is +11.7 points (50 to 57 of 60). Under the second jury the clustered interval is +1.7 to +25.0 (4 tasks improved, none got worse). The reply-level intervals, +4.5 to +29.1 (original grader) and +0.3 to +23.5 (second jury), treat the 60 replies as independent, so they are narrower; rely on the task-clustered ones."
     },
     {
       "kind": "judge",
@@ -1446,7 +1539,7 @@
     },
     {
       "kind": "settings",
-      "text": "Temperature 0.3, 700 tokens, minimal or no reasoning, single-turn tasks, one hand-written plain-rules prompt and one INTJ label. A label alone, other personality labels and other wordings of the rules were not tested."
+      "text": "Temperature 0.3 was requested (OpenRouter lists it as unsupported for GPT-6.2 Sol and Claude Fable 5.2, so it may not have applied to them), 700 tokens, minimal or no reasoning, single-turn tasks, one hand-written plain-rules prompt and one INTJ label. A label alone, other personality labels and other wordings of the rules were not tested."
     },
     {
       "kind": "generalisation",
@@ -1508,7 +1601,8 @@
         "judge",
         "cost"
       ],
-      "records": "records"
+      "records": "records",
+      "record_count": 540
     },
     {
       "path": "research/data/november-2026-claude-preferences-results.json",
@@ -1527,7 +1621,8 @@
         "scores",
         "cost"
       ],
-      "records": "records"
+      "records": "records",
+      "record_count": 72
     },
     {
       "path": "research/data/tuning-before-after-2026-09.json",
@@ -1542,7 +1637,8 @@
         "metrics",
         "judge"
       ],
-      "records": "records"
+      "records": "records",
+      "record_count": 60
     },
     {
       "path": "research/data/tuning-before-after-summary.json",
@@ -1571,24 +1667,27 @@
         "judged_format_pass",
         "judged_praise_or_fluff"
       ],
-      "records": "results"
+      "records": "results",
+      "record_count": 9
     },
     {
       "path": "research/data/rejudge/does-personality-tuning-change-ai-answers-agreement.json",
       "role": "rejudge",
-      "bytes": 16319,
-      "sha256": "3e4ec76a380b83968f055430560bf7a2e3440fd039fc0417b881fecd883f2094",
+      "bytes": 18578,
+      "sha256": "7e86afcabc411f2c487a18ffcfb74cf40fa45d820d4c7cc7fe641342da6e845e",
       "format": "json",
       "fields": [
         "headline_id",
         "description",
         "n",
+        "scale",
         "original",
         "jury",
         "same_conclusion",
         "note"
       ],
-      "records": "headline_check"
+      "records": "headline_check",
+      "record_count": 9
     },
     {
       "path": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json",
@@ -1603,7 +1702,8 @@
         "judges_used",
         "labels"
       ],
-      "records": "records"
+      "records": "records",
+      "record_count": 612
     }
   ],
   "title": "Does personality tuning change AI answers?",

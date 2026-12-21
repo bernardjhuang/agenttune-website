@@ -99,7 +99,8 @@ async function tool(name, args) {
 }
 
 test('MCP get_study and recommend_rules return the corrected rules', async () => {
-  const study = await tool('get_study', { id: 'ai-sycophancy-vs-false-contrarianism-benchmark' });
+  // The default summary is a digest; the IF/THEN rules come with section=all.
+  const study = await tool('get_study', { id: 'ai-sycophancy-vs-false-contrarianism-benchmark', section: 'all' });
   const rules = study.structuredContent.if_then_rules.join('\n');
   assert.match(rules, /32\.8%/);
   assert.doesNotMatch(rules, /NEVER|achieved 100/);

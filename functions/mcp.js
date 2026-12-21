@@ -895,7 +895,8 @@ function dataFilesFor(evidence, dataUrls, manifest) {
 // Replication files sit beside the original run: list them with the other data URLs.
 function replicationUrls(evidence) {
   const out = {};
-  const files = evidence && Array.isArray(evidence.data_files) ? evidence.data_files.filter((f) => f.role === "replication") : [];
+  // A replication's files carry role "replication", or sit in a folder named for the replication.
+  const files = evidence && Array.isArray(evidence.data_files) ? evidence.data_files.filter((f) => f.role === "replication" || /replication\//.test(String(f.path || f.url || ""))) : [];
   files.forEach((f, i) => {
     const url = f.url || (f.path ? `${SITE}/${String(f.path).replace(/^\//, "")}` : "");
     if (!url) return;
@@ -913,14 +914,19 @@ function buildCite({ slug, title, version, updated, url, files }) {
   const year = String(updated || "2026").slice(0, 4);
   const titleEnd = /[?!]$/.test(headline) ? "" : ".";
   const raw = (files || []).filter((f) => f.role === "raw");
-  const f0 = (raw.length ? raw : files || [])[0];
-  const data = f0 && f0.url ? `Data: ${f0.url}${f0.sha256 ? ` (sha256 ${String(f0.sha256).slice(0, 12)})` : ""}` : "";
+  const cited = (raw.length ? raw : files || []).filter((f) => f && f.url);
+  const f0 = cited[0];
+  // Same rule as the page: up to three raw files one by one; past three, the evidence file that lists them all.
+  const data = !cited.length ? ""
+    : cited.length > 3 ? `Data: ${cited.length} files, each with its sha256, listed in ${SITE}/research/data/evidence/${slug}.json`
+    : "Data: " + cited.map((f) => `${f.url}${f.sha256 ? ` (sha256 ${String(f.sha256).slice(0, 12)})` : ""}`).join("; ");
   const key = `huang${year}_${String(slug).replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
   const apa = version
     ? `Huang, B. (${year}). ${headline} (Version ${version}). AgentTune Technical Report. ${url}${data ? `\n${data}` : ""}`
     : `Huang, B. (${year}). ${headline}${titleEnd} AgentTune Technical Report. ${url}`;
   const bibtex = `@techreport{${key},\n  author      = {Huang, Bernard},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},\n  date        = {${updated}},${version ? `\n  version     = {${version}},` : ""}\n  url         = {${url}},\n  note        = {Open dataset and Markdown mirror at ${url}.md${data ? `. ${data}` : ""}}\n}`;
-  return { apa, bibtex, data: data || null, data_url: f0 && f0.url ? f0.url : null, data_sha256: f0 && f0.sha256 ? f0.sha256 : null };
+  return { apa, bibtex, data: data || null, data_url: f0 && f0.url ? f0.url : null, data_sha256: f0 && f0.sha256 ? f0.sha256 : null,
+    data_files: cited.map((f) => ({ url: f.url, sha256: f.sha256 || null })) };
 }
 const firstSentence = (s, n = 110) => clipText(String(s || "").split(/(?<=[.!?])\s/)[0], n);
 const limitTitle = (l) => (l && typeof l === "object" ? (l.title ? String(l.title) : `${l.kind ? l.kind + ": " : ""}${firstSentence(l.text)}`) : firstSentence(l));
@@ -1004,7 +1010,7 @@ async function getStudy(env, request, args) {
   else if (section === "summary") {
     // A digest: what the answer rests on, how sure it is, and where the rest is. The full second-jury data stays in section=evidence.
     const rest = (src ? src.headlines || [] : []).filter((h) => h && h.id && h !== prim && !h.model && Number.isFinite(h.finding)).sort((a, b) => a.finding - b.finding);
-    const pick = [prim, ...rest].filter(Boolean).slice(0, 3).map((h) => { const x = compactHeadline(h); return { id: x.id, label: clipText(x.label, 95), metric: x.metric, ...(x.scale ? { scale: x.scale } : {}), k: x.k, n: x.n, value: x.value, ci95: x.ci95, ...(x.a ? { a: x.a, b: x.b } : {}) }; });
+    const pick = [prim, ...rest].filter(Boolean).slice(0, 3).map((h) => { const x = compactHeadline(h); return { id: x.id, label: clipText(x.label, 85), metric: x.metric, ...(x.scale ? { scale: x.scale } : {}), k: x.k, n: x.n, value: x.value, ci95: x.ci95, ...(x.a ? { a: x.a, b: x.b } : {}) }; });
     data = {
       id: row.id, brief_id: identity.brief_id, title: h1, url: c.url, markdown_url: c.markdown, section, evidence_available: Boolean(src), summary: base.summary,
       question: evidenceFields.question, kind: evidenceFields.kind, status: evidenceFields.status, status_text: evidenceFields.status_text, version: evidenceFields.version, updated,
@@ -1013,9 +1019,10 @@ async function getStudy(env, request, args) {
       judge: judge ? { type: judge.type, tier: judge.tier, models: judge.models, family_overlap: judge.family_overlap, ...(judge.blind !== undefined ? { blind: judge.blind } : {}) } : null,
       headlines: pick, flags,
       ...(judge && judge.rejudge_summary ? { second_jury: judge.rejudge_summary } : {}),
-      limit_titles: evidenceFields.limits.map((l) => clipText(limitTitle(l), 70)),
+      limit_titles: evidenceFields.limits.map((l) => clipText(limitTitle(l), 64)),
       if_then_rules_total: rules.length,
-      cite: { apa: cite.apa, data: cite.data },
+      // The APA line already carries the data line when the study has a version; the full cite is in section=cite.
+      cite: { apa: cite.apa, data: cite.data && String(cite.apa || "").includes(cite.data) ? undefined : cite.data },
       data_urls: dataUrls, ...(others.length ? { other_matches: others } : {})
     };
   } else data = { ...identity, ...base, ...evidenceFields, flag_text: flags.map((f) => FLAG_TEXT[f] || f), data_urls: dataUrls, data_files: dataFiles, cite, ...(others.length ? { other_matches: others } : {}) };
@@ -1049,7 +1056,7 @@ async function getStudy(env, request, args) {
   if (section === "cite") {
     lines.push(`Cite (APA): ${cite.apa}`);
     if (cite.bibtex) lines.push(`Cite (BibTeX):\n${cite.bibtex}`);
-    if (cite.data_url) lines.push(`Data: ${cite.data_url} (sha256 ${cite.data_sha256 || "not recorded"})`);
+    for (const f of (cite.data_files && cite.data_files.length ? cite.data_files : cite.data_url ? [{ url: cite.data_url, sha256: cite.data_sha256 }] : [])) lines.push(`Data: ${f.url} (sha256 ${f.sha256 || "not recorded"})`);
   } else lines.push(`Cite: ${cite.apa.split("\n")[0]} (BibTeX and data hash: get_study {id:"${row.id}", section:"cite"})`);
   if (section === "data" || section === "all") lines.push(`Data:\n${dataFiles.filter((f) => f.role !== "shared").slice(0, section === "data" ? 12 : 3).map((f) => `- ${f.url}${section === "data" ? ` (${f.role}; ${f.description}; ${f.fields.length} fields${f.records_key ? `; records key "${f.records_key}"` : ""}${f.record_count !== null ? `; ${f.record_count} records` : ""})` : ""}`).join("\n")}`);
   lines.push(`Page: ${c.url}${others.length && args.query ? `\nAlso matched: ${others.map((o) => o.id).join(", ")}` : ""}`);
