@@ -68,7 +68,7 @@
       "kind": "overview",
       "route": "/research/ai-personality-rankings",
       "title": "AI Personality Rankings: 25 Families × 6 Tests | AgentTune",
-      "h1": "AI personality rankings across 25 model families and 6 tests.",
+      "h1": "AI personality rankings across 25 model families and 6 tests",
       "csv": "atlas-overview.csv"
     },
     {
@@ -77,7 +77,7 @@
       "test": "big-five",
       "route": "/research/ai-big-five-personalities",
       "title": "AI Big Five Personalities (25 Families) | AgentTune",
-      "h1": "Big Five (OCEAN) personality test results across 25 AI families.",
+      "h1": "Big Five (OCEAN) personality test results across 25 AI families",
       "csv": "atlas-big-five.csv"
     },
     {
@@ -86,7 +86,7 @@
       "test": "ipip-hexaco",
       "route": "/research/ai-hexaco-personalities",
       "title": "AI HEXACO Personalities (1–5 Proxy, 25 Fams) | AgentTune",
-      "h1": "HEXACO personality test results across 25 AI families (1–5 scale).",
+      "h1": "HEXACO personality test results across 25 AI families (1–5 scale)",
       "csv": "atlas-hexaco.csv"
     },
     {
@@ -95,7 +95,7 @@
       "test": "mbti",
       "route": "/research/ai-mbti-personalities",
       "title": "AI MBTI Personalities: 25 Families Tested | AgentTune",
-      "h1": "MBTI-style personality test results across 25 AI families.",
+      "h1": "MBTI-style personality test results across 25 AI families",
       "csv": "atlas-mbti.csv"
     },
     {
@@ -104,7 +104,7 @@
       "test": "disc",
       "route": "/research/ai-disc-personalities",
       "title": "AI DISC Personalities: 25 Families Tested | AgentTune",
-      "h1": "DISC work-style test results across 25 AI families.",
+      "h1": "DISC work-style test results across 25 AI families",
       "csv": "atlas-disc.csv"
     },
     {
@@ -113,7 +113,7 @@
       "test": "enneagram",
       "route": "/research/ai-enneagram-personalities",
       "title": "AI Enneagram Personalities (25 Families) | AgentTune",
-      "h1": "Enneagram personality test results across 25 AI families.",
+      "h1": "Enneagram personality test results across 25 AI families",
       "csv": "atlas-enneagram.csv"
     },
     {
@@ -122,7 +122,7 @@
       "test": "attachment",
       "route": "/research/ai-attachment-styles",
       "title": "AI Attachment Styles: 25 Families Tested | AgentTune",
-      "h1": "Attachment style test results across 25 AI families.",
+      "h1": "Attachment style test results across 25 AI families",
       "csv": "atlas-attachment.csv"
     },
     {
@@ -132,7 +132,7 @@
       "families": ["claude-fable", "claude-opus", "claude-sonnet", "claude-haiku"],
       "route": "/research/what-personality-type-is-claude",
       "title": "What Personality Type Does Claude Test As? | AgentTune",
-      "h1": "Claude personality test results across Fable, Opus, Sonnet, and Haiku.",
+      "h1": "Claude personality test results across Fable, Opus, Sonnet, and Haiku",
       "csv": "atlas-lab-anthropic.csv"
     },
     {
@@ -142,7 +142,7 @@
       "families": ["gpt-astra", "gpt-sol", "gpt-terra", "gpt-luna"],
       "route": "/research/what-personality-type-is-chatgpt",
       "title": "What Personality Type Does ChatGPT Test As? | AgentTune",
-      "h1": "ChatGPT personality test results across Astra, Sol, Terra, and Luna.",
+      "h1": "ChatGPT personality test results across Astra, Sol, Terra, and Luna",
       "csv": "atlas-lab-openai.csv"
     },
     {
@@ -152,7 +152,7 @@
       "families": ["gemini-pro", "gemini-flash", "gemma"],
       "route": "/research/what-personality-type-is-gemini",
       "title": "What Personality Type Does Gemini Test As? | AgentTune",
-      "h1": "Google AI personality test results across Gemini Pro, Flash, and Gemma.",
+      "h1": "Google AI personality test results across Gemini Pro, Flash, and Gemma",
       "csv": "atlas-lab-google.csv"
     },
     {
@@ -162,7 +162,7 @@
       "families": ["muse-spark", "muse-wonder", "llama"],
       "route": "/research/what-personality-type-is-muse",
       "title": "What Personality Type Do Meta Models Test As? | AgentTune",
-      "h1": "Meta AI personality test results across Muse Spark, Muse Wonder, and Llama.",
+      "h1": "Meta AI personality test results across Muse Spark, Muse Wonder, and Llama",
       "csv": "atlas-lab-meta.csv"
     },
     {
@@ -172,7 +172,7 @@
       "families": ["llama", "deepseek-pro", "deepseek-flash", "qwen-max", "qwen-coder", "kimi", "glm", "minimax", "mistral-large", "gemma", "nemotron", "cohere-command"],
       "route": "/research/what-personality-type-are-open-source-models",
       "title": "Open-Source AI Personality Test Results (12) | AgentTune",
-      "h1": "Open-weight AI personality test results across 12 model families.",
+      "h1": "Open-weight AI personality test results across 12 model families",
       "csv": "atlas-cohort-open-weight.csv"
     }
   ]

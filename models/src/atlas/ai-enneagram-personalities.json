@@ -2,7 +2,7 @@
   "title": "AI Enneagram Test Results: 25 Model Families | AgentTune",
   "description": "Enneagram (Types 1–9) test results across 25 AI families (87 versions) in fresh chats, ranking Type 5 vs. Type 1 leaders, exact tie rates, and 9-petal shapes.",
   "pill": "Research · Personality Atlas · Enneagram",
-  "h1": "Enneagram personality test results across 25 AI families.",
+  "h1": "Enneagram personality test results across 25 AI families",
   "dek": "Nine motivational patterns (4–20 sum per type across 36 items) tested 30 to 50 times per version across 87 eligible checkpoints in fresh chats.",
   "lede": "Type 5 and Type 1 have the highest average score in 23 of 25 families (16 and 7). Qwen3 Coder leans to Type 8 by 0.08 points, and Cohere Command A is tied across all nine types because it answered the midpoint on every item. Exact ties at the top range from 6% (Gemma 4) to 90% (GPT Astra) and 100% (Cohere Command A). Inspect all 25 nine-petal shapes below or click into any family profile.",
   "answer": "Across 25 AI families on the 4–20 Enneagram scale (87 eligible checkpoints), Type 5 (Investigator) has the highest average in 16 families, peaking at 17.96/20 for Gemma 4, 17.30 for DeepSeek V4 Pro and 17.00 for Kimi K3.1 Pro. Type 1 (Perfectionist) has the highest average in 7 families (up to 16.50 for Mistral Large and 16.06 for GPT Astra). Qwen3 Coder leans marginally to Type 8 (13.46 vs. 13.38 for Type 5, 60% ties), and Cohere Command A is tied across all nine types at 12.0 because it answered the midpoint on every item. Here \"leads\" means the highest average over 30 to 50 chats; the first tile shows the count by single-chat top type. Only 9 of 25 families tie rarely enough (6%–32%) to headline a single type.",

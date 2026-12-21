@@ -255,7 +255,7 @@
         }
       },
       "if_then_decision_rules": [
-        "IF you keep a long CLAUDE.md, AGENTS.md or system prompt, keep the rule list short and check your output length cap. In one run (4 models, 4 tasks, 192 replies) passing all three checked rules fell from 91.7% (44 of 48) at 5 rules to 79.2% (38 of 48) at 75 rules. That 12.5-point drop has a 95% CI of -26.8 to +2.0 points, which includes zero, so this test does not show a cliff. Claude Fable 5.2 drove the drop (10 of 12 at 5 rules, 5 of 12 at 75), and 11 of its 22 misses were replies of 1 to 25 words that look cut off by the output cap. GPT-6.2 Sol and DeepSeek V4 Pro passed 48 of 48 at every length.",
+        "IF you keep a long CLAUDE.md, AGENTS.md or system prompt, keep the rule list short and check your output length cap. In one run (4 models, 4 tasks, 192 replies) passing all three checked rules fell from 91.7% (44 of 48) at 5 rules to 79.2% (38 of 48) at 75 rules. That 12.5-point drop has a 95% CI of -26.8 to +1.9 points, which includes zero, so this test does not show a cliff. Claude Fable 5.2 drove the drop (10 of 12 at 5 rules, 5 of 12 at 75), and 11 of its 22 misses were replies of 1 to 25 words that look cut off by the output cap. GPT-6.2 Sol and DeepSeek V4 Pro passed 48 of 48 at every length.",
         "IF a long file holds rules you must have followed, you may put them at the top or bottom instead of the middle. At 75 rules the three checked rules passed 14 of 16 (87.5%) at the bottom, 13 of 16 (81.2%) at the top and 11 of 16 (68.8%) in the middle. Middle minus bottom is -18.8 points (95% CI -44.7 to +10.3), which includes zero, so this is a lead from one run, not a finding."
       ],
       "verified_recipes": {

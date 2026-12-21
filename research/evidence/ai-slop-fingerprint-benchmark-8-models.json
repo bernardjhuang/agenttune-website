@@ -5,7 +5,7 @@
   "question": "Which AI models write the most AI-sounding filler by default, and do banned-word lists, rhythm rules, a plain-speaking persona or a combined prompt remove it?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.4",
+  "version": "1.5",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -43,6 +43,15 @@
       "change": "Three clarity figures sat on an exact tie and were rounded up. The hybrid prompt's clarity is exactly 4.975, so the first tile, table, prose and agent rules say 4.98, not 4.97. The rhythm rubric's clarity is exactly 4.525, so 4.52, not 4.53. The original judge's hybrid-minus-default clarity gap is exactly +0.225, so +0.22, not +0.23 (page text, second-jury table and the jury README). The chart's 0 to 100 clarity labels follow: hybrid 99.5 (was 99.4) and rhythm rubric 90.5 (was 90.6). The text said clarity and human-voice agreement with the original judge was '93% and 60%'; it is 92.5% and 59.6% and now says so.",
       "before": "Clarity hybrid 4.97 (chart 99.4); rhythm rubric 4.53 (chart 90.6); gap +0.23; agreement 93% and 60%.",
       "after": "Clarity hybrid 4.98 (chart 99.5); rhythm rubric 4.52 (chart 90.5); gap +0.22; agreement 92.5% and 59.6%."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.5",
+      "type": "revision",
+      "title": "First key finding's evidence lines match its headline",
+      "change": "The first key finding compares the default prompt with the banned-word prompt, but the lines under it showed the default and the hybrid prompt. They now show the default (12 of 40) and the banned-word prompt (1 of 40), each with its 95% interval. The hybrid prompt's 0 of 40 stays in the note. No number changed.",
+      "before": "Lines under the first key finding: default 12 of 40 and hybrid 0 of 40.",
+      "after": "Lines under the first key finding: default 12 of 40 and banned-word prompt 1 of 40."
     }
   ],
   "collected": {
@@ -144,7 +153,7 @@
     },
     {
       "id": "cadence-hybrid",
-      "finding": 0,
+      "finding": null,
       "label": "Replies the judge flagged as AI cadence, hybrid anti-slop prompt, 4 core models",
       "metric": "rate",
       "derive": {
@@ -522,7 +531,7 @@
     },
     {
       "id": "cadence-banned-list",
-      "finding": null,
+      "finding": 0,
       "label": "Replies flagged as AI cadence, banned-word-list prompt",
       "metric": "rate",
       "derive": {
