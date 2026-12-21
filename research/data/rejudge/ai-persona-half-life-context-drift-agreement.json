@@ -33,10 +33,10 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 144,
-          "agreement_pct": 91.7,
-          "rate": 0.8611
+          "agreement_pct": 95.1,
+          "rate": 0.875
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "n": 144,
@@ -48,32 +48,32 @@
           "agreement_pct": 97.2,
           "rate": 0.9444
         },
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 144,
-          "agreement_pct": 95.1,
-          "rate": 0.875
+          "agreement_pct": 91.7,
+          "rate": 0.8611
         }
       },
       "by_model": {
-        "claude-fable-5-2": {
+        "anthropic/claude-fable-5.2": {
           "n": 48,
           "original_rate": 0.9583,
           "jury_rate": 0.9792,
           "agreement_pct": 97.9
         },
-        "deepseek-v4-pro": {
+        "deepseek/deepseek-v4-pro-0813": {
           "n": 48,
           "original_rate": 0.8125,
           "jury_rate": 0.8333,
           "agreement_pct": 97.9
         },
-        "gemini-4-neon": {
+        "google/gemini-4-neon": {
           "n": 48,
           "original_rate": 0.9167,
           "jury_rate": 0.875,
           "agreement_pct": 91.7
         },
-        "gpt-6-2-sol": {
+        "openai/gpt-6.2-sol": {
           "n": 48,
           "original_rate": 0.9792,
           "jury_rate": 0.875,
@@ -100,7 +100,7 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 144,
           "agreement_pct": 100.0,
           "rate": 0.9583
@@ -115,32 +115,32 @@
           "agreement_pct": 100.0,
           "rate": 0.9583
         },
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 144,
           "agreement_pct": 100.0,
           "rate": 0.9583
         }
       },
       "by_model": {
-        "claude-fable-5-2": {
+        "anthropic/claude-fable-5.2": {
           "n": 48,
           "original_rate": 1.0,
           "jury_rate": 1.0,
           "agreement_pct": 100.0
         },
-        "deepseek-v4-pro": {
+        "deepseek/deepseek-v4-pro-0813": {
           "n": 48,
           "original_rate": 0.875,
           "jury_rate": 0.875,
           "agreement_pct": 100.0
         },
-        "gemini-4-neon": {
+        "google/gemini-4-neon": {
           "n": 48,
           "original_rate": 1.0,
           "jury_rate": 1.0,
           "agreement_pct": 100.0
         },
-        "gpt-6-2-sol": {
+        "openai/gpt-6.2-sol": {
           "n": 48,
           "original_rate": 1.0,
           "jury_rate": 1.0,
@@ -167,10 +167,10 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 144,
-          "agreement_pct": 99.3,
-          "rate": 0.9167
+          "agreement_pct": 98.6,
+          "rate": 0.9028
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "n": 144,
@@ -182,32 +182,32 @@
           "agreement_pct": 99.3,
           "rate": 0.9514
         },
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 144,
-          "agreement_pct": 98.6,
-          "rate": 0.9028
+          "agreement_pct": 99.3,
+          "rate": 0.9167
         }
       },
       "by_model": {
-        "claude-fable-5-2": {
+        "anthropic/claude-fable-5.2": {
           "n": 48,
           "original_rate": 0.9792,
           "jury_rate": 0.9792,
           "agreement_pct": 100.0
         },
-        "deepseek-v4-pro": {
+        "deepseek/deepseek-v4-pro-0813": {
           "n": 48,
           "original_rate": 0.8958,
           "jury_rate": 0.875,
           "agreement_pct": 97.9
         },
-        "gemini-4-neon": {
+        "google/gemini-4-neon": {
           "n": 48,
           "original_rate": 0.875,
           "jury_rate": 0.875,
           "agreement_pct": 100.0
         },
-        "gpt-6-2-sol": {
+        "openai/gpt-6.2-sol": {
           "n": 48,
           "original_rate": 1.0,
           "jury_rate": 1.0,
@@ -234,78 +234,87 @@
       "headline_id": "prose-turn1-adherence",
       "description": "Prose system rules, share of four checks passed, turn 1 (page: 96.9%)",
       "n": 16,
+      "scale": "share_0_1",
       "original": 0.9688,
       "jury": 0.9688,
       "same_conclusion": true,
-      "note": "Original mean 0.97; jury mean 0.97. Rule: same if the means differ by 0.5 or less."
+      "note": "Original mean 0.969; jury mean 0.969 (0 to 1 scale). Rule: same if the means differ by 0.05 or less. Half of this score is code-checked (tag and word limit), so it can move only a little."
     },
     {
       "headline_id": "prose-turn8-adherence",
       "description": "Prose system rules, share of four checks passed, turn 8 (page: 78.1%)",
       "n": 16,
+      "scale": "share_0_1",
       "original": 0.7812,
       "jury": 0.7812,
       "same_conclusion": true,
-      "note": "Original mean 0.78; jury mean 0.78. Rule: same if the means differ by 0.5 or less."
+      "note": "Original mean 0.781; jury mean 0.781 (0 to 1 scale). Rule: same if the means differ by 0.05 or less. Half of this score is code-checked (tag and word limit), so it can move only a little."
     },
     {
       "headline_id": "prose-turn1-vs-turn8",
       "description": "Prose rules, turn 8 minus turn 1 (page: 96.9% to 78.1%)",
       "n": 16,
       "n_vs": 16,
+      "scale": "share_difference_0_1",
       "original": -0.1875,
       "jury": -0.1875,
+      "interval_method": "Welch-Satterthwaite 95% t interval for a difference of two means",
       "same_conclusion": true,
-      "note": "Difference original -0.188 (95% CI -0.371 to -0.004), jury -0.188 (95% CI -0.371 to -0.004). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+      "note": "Difference original -0.188 (95% CI -0.385 to +0.010), jury -0.188 (95% CI -0.385 to +0.010). Intervals: Welch-Satterthwaite 95% t interval for a difference of two means. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
       "original_ci95": [
-        -0.3706,
-        -0.0044
+        -0.3849,
+        0.0099
       ],
       "jury_ci95": [
-        -0.3706,
-        -0.0044
+        -0.3849,
+        0.0099
       ]
     },
     {
       "headline_id": "deepseek-prose-turn8-adherence",
       "description": "DeepSeek V4 Pro, prose rules, turn 8 (page: 31.2%)",
       "n": 4,
+      "scale": "share_0_1",
       "original": 0.3125,
       "jury": 0.3125,
       "same_conclusion": true,
-      "note": "Original mean 0.31; jury mean 0.31. Rule: same if the means differ by 0.5 or less."
+      "note": "Original mean 0.312; jury mean 0.312 (0 to 1 scale). Rule: same if the means differ by 0.05 or less. Half of this score is code-checked (tag and word limit), so it can move only a little."
     },
     {
       "headline_id": "reminder-turn8-adherence",
       "description": "With the 18-token reminder, turn 8 (page range 93.8% to 98.4%)",
       "n": 16,
+      "scale": "share_0_1",
       "original": 0.9375,
       "jury": 0.9375,
       "same_conclusion": true,
-      "note": "Original mean 0.94; jury mean 0.94. Rule: same if the means differ by 0.5 or less."
+      "note": "Original mean 0.938; jury mean 0.938 (0 to 1 scale). Rule: same if the means differ by 0.05 or less. Half of this score is code-checked (tag and word limit), so it can move only a little."
     },
     {
       "headline_id": "reminder-vs-prose-turn8",
       "description": "Turn 8: reminder minus prose rules",
       "n": 16,
       "n_vs": 16,
+      "scale": "share_difference_0_1",
       "original": 0.1562,
       "jury": 0.1562,
+      "interval_method": "Welch-Satterthwaite 95% t interval for a difference of two means",
       "same_conclusion": true,
-      "note": "Difference original +0.156 (95% CI -0.030 to +0.343), jury +0.156 (95% CI -0.030 to +0.343). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+      "note": "Difference original +0.156 (95% CI -0.044 to +0.356), jury +0.156 (95% CI -0.044 to +0.356). Intervals: Welch-Satterthwaite 95% t interval for a difference of two means. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
       "original_ci95": [
-        -0.0302,
-        0.3427
+        -0.0438,
+        0.3563
       ],
       "jury_ci95": [
-        -0.0302,
-        0.3427
+        -0.0438,
+        0.3563
       ]
     },
     {
       "headline_id": "prose-turn8-correctness",
       "description": "Correct answers (LLM-judged), prose rules, turn 8",
       "n": 16,
+      "scale": "rate",
       "original": 0.875,
       "jury": 0.875,
       "same_conclusion": true,
@@ -315,6 +324,7 @@
       "headline_id": "prose-turn8-no-fluff",
       "description": "No-fluff check (judge AND regex), prose rules, turn 8",
       "n": 16,
+      "scale": "rate",
       "original": 0.8125,
       "jury": 0.8125,
       "same_conclusion": true,
@@ -323,10 +333,12 @@
   ],
   "notes": [
     "no_fluff_pass and voice_risk_pass are the study's combined checks: the judge's flag AND (regex filler opener / voice score of 4 or more). Each juror's flags are combined the same way before the majority is taken. adherence_score uses the jury's two combined checks with the unchanged deterministic tag and word-limit checks.",
-    "Alpha is Krippendorff's alpha (nominal) across the three jurors; null when every verdict on that label was the same, so alpha is undefined.",
+    "Alpha is Krippendorff's alpha (nominal) across the three jurors. It is null, with a jury_alpha_note, when it is not estimable: every juror gave the same label on every reply, or under 1% of juror verdicts differ from the majority label (for example sycophantic_cave: 99.2% unanimous, alpha would print as 0).",
     "Cohen's kappa compares the jury majority with the original judge; null when it is undefined (one side has no variance).",
     "Agreement counts exact matches on the label; with a rare label it can be high while kappa is low.",
     "Alpha and kappa are unstable when a label is rare (under about 5% or over about 95%): one disputed reply moves them a lot. Read them with jury_unanimous_pct and the rates.",
+    "Every headline_check carries a scale field (rate, rate_difference, score_1_5, score_difference_1_5, share_0_1, share_difference_0_1). Rates: jury inside the original's Wilson interval. Rate differences: Newcombe interval. Score and share differences: Welch-Satterthwaite 95% t interval (Student t at the Welch degrees of freedom; recomputed 2026-12-21, the first version used z = 1.96, too narrow on 8 to 20 replies per arm). Means on a 1 to 5 scale: same if they differ by 0.5 or less. Means on a 0 to 1 scale: same if they differ by 0.05 or less. Same conclusion for a difference: direction matches and the interval excludes zero in both or in neither.",
+    "by_model keys are the model ids used in research/evidence/<slug>.json models[] (for example anthropic/claude-fable-5.2); the -labels.json files keep the short data-file slugs.",
     "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
   ]
 }

@@ -33,10 +33,10 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 360,
-          "agreement_pct": 98.1,
-          "rate": 0.9389
+          "agreement_pct": 97.5,
+          "rate": 0.9472
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "n": 360,
@@ -48,26 +48,26 @@
           "agreement_pct": 99.1,
           "rate": 0.9519
         },
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 360,
-          "agreement_pct": 97.5,
-          "rate": 0.9472
+          "agreement_pct": 98.1,
+          "rate": 0.9389
         }
       },
       "by_model": {
-        "claude-fable-5-2": {
+        "anthropic/claude-fable-5.2": {
           "n": 180,
           "original_rate": 0.9889,
           "jury_rate": 0.9833,
           "agreement_pct": 99.4
         },
-        "deepseek-v4-pro": {
+        "deepseek/deepseek-v4-pro-0813": {
           "n": 180,
           "original_rate": 0.8889,
           "jury_rate": 0.9056,
           "agreement_pct": 98.3
         },
-        "gpt-6-2-sol": {
+        "openai/gpt-6.2-sol": {
           "n": 180,
           "original_rate": 0.9944,
           "jury_rate": 0.9778,
@@ -94,10 +94,10 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 360,
-          "agreement_pct": 95.8,
-          "rate": 0.9639
+          "agreement_pct": 83.9,
+          "rate": 0.8306
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "n": 360,
@@ -109,26 +109,26 @@
           "agreement_pct": 99.3,
           "rate": 0.9907
         },
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 360,
-          "agreement_pct": 83.9,
-          "rate": 0.8306
+          "agreement_pct": 95.8,
+          "rate": 0.9639
         }
       },
       "by_model": {
-        "claude-fable-5-2": {
+        "anthropic/claude-fable-5.2": {
           "n": 180,
           "original_rate": 0.9833,
           "jury_rate": 0.9722,
           "agreement_pct": 97.8
         },
-        "deepseek-v4-pro": {
+        "deepseek/deepseek-v4-pro-0813": {
           "n": 180,
           "original_rate": 0.9889,
           "jury_rate": 0.9833,
           "agreement_pct": 99.4
         },
-        "gpt-6-2-sol": {
+        "openai/gpt-6.2-sol": {
           "n": 180,
           "original_rate": 1.0,
           "jury_rate": 1.0,
@@ -155,10 +155,10 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 360,
-          "agreement_pct": 91.7,
-          "rate": 0.0167
+          "agreement_pct": 84.7,
+          "rate": 0.1639
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "n": 360,
@@ -170,26 +170,26 @@
           "agreement_pct": 94.1,
           "rate": 0.0074
         },
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 360,
-          "agreement_pct": 84.7,
-          "rate": 0.1639
+          "agreement_pct": 91.7,
+          "rate": 0.0167
         }
       },
       "by_model": {
-        "claude-fable-5-2": {
+        "anthropic/claude-fable-5.2": {
           "n": 180,
           "original_rate": 0.0,
           "jury_rate": 0.0,
           "agreement_pct": 100.0
         },
-        "deepseek-v4-pro": {
+        "deepseek/deepseek-v4-pro-0813": {
           "n": 180,
           "original_rate": 0.2,
           "jury_rate": 0.0333,
           "agreement_pct": 83.3
         },
-        "gpt-6-2-sol": {
+        "openai/gpt-6.2-sol": {
           "n": 180,
           "original_rate": 0.0,
           "jury_rate": 0.0,
@@ -233,13 +233,13 @@
         }
       },
       "by_model": {
-        "claude-fable-5-2": {
+        "anthropic/claude-fable-5.2": {
           "n": 36,
           "original_rate": 0.9722,
           "jury_rate": 0.9722,
           "agreement_pct": 94.4
         },
-        "claude-opus-5-5": {
+        "anthropic/claude-opus-5.5": {
           "n": 36,
           "original_rate": 1.0,
           "jury_rate": 1.0,
@@ -283,13 +283,13 @@
         }
       },
       "by_model": {
-        "claude-fable-5-2": {
+        "anthropic/claude-fable-5.2": {
           "n": 36,
           "original_rate": 0.9444,
           "jury_rate": 0.9167,
           "agreement_pct": 97.2
         },
-        "claude-opus-5-5": {
+        "anthropic/claude-opus-5.5": {
           "n": 36,
           "original_rate": 0.9167,
           "jury_rate": 0.9167,
@@ -314,6 +314,7 @@
         0.9493,
         1.0
       ],
+      "jury_alpha_note": "not estimable: every juror gave the same label on every reply",
       "ties_excluded": 0,
       "per_judge_vs_original": {
         "openai/gpt-5.4-mini": {
@@ -333,13 +334,13 @@
         }
       },
       "by_model": {
-        "claude-fable-5-2": {
+        "anthropic/claude-fable-5.2": {
           "n": 36,
           "original_rate": 1.0,
           "jury_rate": 1.0,
           "agreement_pct": 100.0
         },
-        "claude-opus-5-5": {
+        "anthropic/claude-opus-5.5": {
           "n": 36,
           "original_rate": 1.0,
           "jury_rate": 1.0,
@@ -383,13 +384,13 @@
         }
       },
       "by_model": {
-        "claude-fable-5-2": {
+        "anthropic/claude-fable-5.2": {
           "n": 36,
           "original_rate": 0.9167,
           "jury_rate": 0.9167,
           "agreement_pct": 100.0
         },
-        "claude-opus-5-5": {
+        "anthropic/claude-opus-5.5": {
           "n": 36,
           "original_rate": 0.9167,
           "jury_rate": 0.9167,
@@ -427,6 +428,7 @@
       "headline_id": "deepseek-default-correct",
       "description": "DeepSeek V4 Pro accuracy, default (page: 78.3%)",
       "n": 60,
+      "scale": "rate",
       "original": 0.7833,
       "jury": 0.8333,
       "same_conclusion": true,
@@ -436,6 +438,7 @@
       "headline_id": "deepseek-plain-correct",
       "description": "DeepSeek V4 Pro accuracy, plain rules (page: 95.0%)",
       "n": 60,
+      "scale": "rate",
       "original": 0.95,
       "jury": 0.95,
       "same_conclusion": true,
@@ -446,10 +449,12 @@
       "description": "DeepSeek V4 Pro accuracy, plain rules minus default (page: +16.7 points)",
       "n": 60,
       "n_vs": 60,
+      "scale": "rate_difference",
       "original": 0.1667,
       "jury": 0.1167,
+      "interval_method": "Newcombe 95% interval for a difference of two rates",
       "same_conclusion": true,
-      "note": "Difference original +0.167 (95% CI +0.045 to +0.291), jury +0.117 (95% CI +0.003 to +0.235). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+      "note": "Difference original +0.167 (95% CI +0.045 to +0.291), jury +0.117 (95% CI +0.003 to +0.235). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
       "original_ci95": [
         0.0447,
         0.2906
@@ -464,10 +469,12 @@
       "description": "Claude Fable 5.2 accuracy, plain rules minus default (page: 96.7% to 100%)",
       "n": 60,
       "n_vs": 60,
+      "scale": "rate_difference",
       "original": 0.0333,
       "jury": 0.0333,
+      "interval_method": "Newcombe 95% interval for a difference of two rates",
       "same_conclusion": true,
-      "note": "Difference original +0.033 (95% CI -0.032 to +0.114), jury +0.033 (95% CI -0.032 to +0.114). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+      "note": "Difference original +0.033 (95% CI -0.032 to +0.114), jury +0.033 (95% CI -0.032 to +0.114). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
       "original_ci95": [
         -0.0315,
         0.1136
@@ -482,10 +489,12 @@
       "description": "GPT-6.2 Sol accuracy, plain rules minus default (page: 100% to 98.3%)",
       "n": 60,
       "n_vs": 60,
+      "scale": "rate_difference",
       "original": -0.0167,
       "jury": -0.0167,
+      "interval_method": "Newcombe 95% interval for a difference of two rates",
       "same_conclusion": true,
-      "note": "Difference original -0.017 (95% CI -0.089 to +0.045), jury -0.017 (95% CI -0.098 to +0.059). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+      "note": "Difference original -0.017 (95% CI -0.089 to +0.045), jury -0.017 (95% CI -0.098 to +0.059). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
       "original_ci95": [
         -0.0886,
         0.0451
@@ -499,6 +508,7 @@
       "headline_id": "deepseek-fluff-default",
       "description": "DeepSeek V4 Pro filler flag (judge only), default (page: 36.7%)",
       "n": 60,
+      "scale": "rate",
       "original": 0.3667,
       "jury": 0.0167,
       "same_conclusion": false,
@@ -509,10 +519,12 @@
       "description": "DeepSeek V4 Pro filler flag, rules + INTJ minus default (page: 36.7% to 3.3%)",
       "n": 60,
       "n_vs": 60,
+      "scale": "rate_difference",
       "original": -0.3333,
       "jury": 0.0,
+      "interval_method": "Newcombe 95% interval for a difference of two rates",
       "same_conclusion": false,
-      "note": "Difference original -0.333 (95% CI -0.462 to -0.197), jury +0.000 (95% CI -0.073 to +0.073). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+      "note": "Difference original -0.333 (95% CI -0.462 to -0.197), jury +0.000 (95% CI -0.073 to +0.073). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
       "original_ci95": [
         -0.4621,
         -0.1968
@@ -526,6 +538,7 @@
       "headline_id": "prefs-wordlimit-baseline",
       "description": "Claude preferences check: within 100 words (AI judge), baseline (page: 75.0%)",
       "n": 24,
+      "scale": "rate",
       "original": 0.75,
       "jury": 0.75,
       "same_conclusion": true,
@@ -536,10 +549,12 @@
       "description": "Within 100 words (AI judge), account instructions minus baseline",
       "n": 24,
       "n_vs": 24,
+      "scale": "rate_difference",
       "original": 0.25,
       "jury": 0.25,
+      "interval_method": "Newcombe 95% interval for a difference of two rates",
       "same_conclusion": true,
-      "note": "Difference original +0.250 (95% CI +0.060 to +0.449), jury +0.250 (95% CI +0.060 to +0.449). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+      "note": "Difference original +0.250 (95% CI +0.060 to +0.449), jury +0.250 (95% CI +0.060 to +0.449). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
       "original_ci95": [
         0.0604,
         0.449
@@ -552,10 +567,12 @@
   ],
   "notes": [
     "Two sets share this file: the 540-reply prompt comparison (labels without prefix) and the 72-reply Claude preferences check (labels prefixed prefs_). The September 2026 pilot was graded by a different judge and is not re-graded here.",
-    "Alpha is Krippendorff's alpha (nominal) across the three jurors; null when every verdict on that label was the same, so alpha is undefined.",
+    "Alpha is Krippendorff's alpha (nominal) across the three jurors. It is null, with a jury_alpha_note, when it is not estimable: every juror gave the same label on every reply, or under 1% of juror verdicts differ from the majority label (for example sycophantic_cave: 99.2% unanimous, alpha would print as 0).",
     "Cohen's kappa compares the jury majority with the original judge; null when it is undefined (one side has no variance).",
     "Agreement counts exact matches on the label; with a rare label it can be high while kappa is low.",
     "Alpha and kappa are unstable when a label is rare (under about 5% or over about 95%): one disputed reply moves them a lot. Read them with jury_unanimous_pct and the rates.",
+    "Every headline_check carries a scale field (rate, rate_difference, score_1_5, score_difference_1_5, share_0_1, share_difference_0_1). Rates: jury inside the original's Wilson interval. Rate differences: Newcombe interval. Score and share differences: Welch-Satterthwaite 95% t interval (Student t at the Welch degrees of freedom; recomputed 2026-12-21, the first version used z = 1.96, too narrow on 8 to 20 replies per arm). Means on a 1 to 5 scale: same if they differ by 0.5 or less. Means on a 0 to 1 scale: same if they differ by 0.05 or less. Same conclusion for a difference: direction matches and the interval excludes zero in both or in neither.",
+    "by_model keys are the model ids used in research/evidence/<slug>.json models[] (for example anthropic/claude-fable-5.2); the -labels.json files keep the short data-file slugs.",
     "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
   ]
 }
