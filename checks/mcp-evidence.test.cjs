@@ -15,7 +15,7 @@ const evidence = {
   ...ref,
   title: 'Sycophancy vs. false contrarianism',
   data_files: ref.data_files.map((f, i) => ({ url: 'https://agent-tune.com/' + f.path, role: f.role, bytes: 1000 + i, sha256: String(i).repeat(64), format: f.path.endsWith('.csv') ? 'csv' : 'json', fields: [] })),
-  cite: { apa: 'AgentTune. (2026, December 21). Sycophancy vs. false contrarianism (Version 1.3). https://agent-tune.com/research/' + SLUG, bibtex: '@techreport{huang2026sycophancy, title={Sycophancy vs. false contrarianism}}', csl: { type: 'report' } }
+  cite: { apa: 'Huang, B. (2026, December 21). Sycophancy vs. false contrarianism (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/' + SLUG, bibtex: '@techreport{huang2026sycophancy, title={Sycophancy vs. false contrarianism}}', csl: { type: 'report' } }
 };
 const studiesJson = { schema: 'agenttune-studies/1', studies: [{ ...ref, title: evidence.title, headline: ref.headlines[0], judge: ref.judge }] };
 const changelog = { entries: [
@@ -78,7 +78,7 @@ test('get_study returns the evidence fields in structuredContent and keeps the t
   assert.ok(Array.isArray(d.flags) && d.flags.includes('single_judge'));
   assert.equal(d.judge.tier, 'single_judge'); assert.equal(d.judge.tier_text, 'One LLM judge, re-graded by a second jury');
   assert.equal('evidence_status' in d, false);
-  assert.match(d.cite.apa, /^AgentTune\. \(/); assert.match(d.cite.bibtex, /^@techreport/);
+  assert.match(d.cite.apa, /^Huang, B\. \(/); assert.match(d.cite.bibtex, /^@techreport/);
   assert.ok(d.data_files.every(f => f.url && f.role && f.bytes && /^\d{64}$/.test(f.sha256)));
   assert.equal(d.data_files.find(f => f.url.includes('agent-research-briefs')).role, 'shared');
   assert.equal('briefs_json' in d.data_urls, false);
@@ -91,7 +91,7 @@ test('get_study returns the evidence fields in structuredContent and keeps the t
 test('get_study sections shape the payload; all returns the long text', async () => {
   const cite = (await tool('get_study', { id: SLUG, section: 'cite' })).result;
   assert.ok(cite.structuredContent.cite.bibtex); assert.equal('limits' in cite.structuredContent, false);
-  assert.match(cite.content[0].text, /Cite \(APA\): AgentTune/);
+  assert.match(cite.content[0].text, /Cite \(APA\): Huang, B\. \(/);
   const data = (await tool('get_study', { id: SLUG, section: 'data' })).result.structuredContent;
   assert.ok(data.data_files.length === 3); assert.equal('limits' in data, false);
   const ev = (await tool('get_study', { id: SLUG, section: 'evidence' })).result.structuredContent;

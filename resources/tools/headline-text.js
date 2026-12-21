@@ -64,7 +64,8 @@ function headlineText(h) {
   } else {
     if (Number.isFinite(h.k) && Number.isFinite(h.n)) bits = `${h.k} of ${h.n}`;
     else if (few && Number.isFinite(h.n)) bits = `n = ${h.n}`;
-    v = asPct ? pct(h.value) : Number.isFinite(h.value) ? num2(h.value) : null;
+    const signed = h.metric === "mean" && h.scale === "percent" && /\bchange in\b/i.test(h.label || "") && Number(h.value) > 0;
+    v = asPct ? (signed ? "+" : "") + pct(h.value) : Number.isFinite(h.value) ? num2(h.value) : null;
     ci = hasCi ? (asPct ? `95% CI ${pct(h.ci95[0])} to ${pct(h.ci95[1])}` : `95% CI ${num2(h.ci95[0])} to ${num2(h.ci95[1])}`) : null;
   }
   if (few) ci = NOT_MEANINGFUL;

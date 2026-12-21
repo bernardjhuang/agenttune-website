@@ -81,7 +81,7 @@ test('version line links to a revisions list', () => {
 test('citation: no "?." in APA, version and data line, copy buttons intact', () => {
   const apa = decode(/data-cite-text="apa">([\s\S]*?)<\/pre>/.exec(page)[1]);
   assert.doesNotMatch(apa, /[?!]\./);
-  assert.match(apa, /^AgentTune\. \(2026, December 21\)\. Can you stop .* for no reason\? \(Version 1\.3\)\. https:\/\/agent-tune\.com\/research\/ai-sycophancy-vs-false-contrarianism-ben/);
+  assert.match(apa, /^Huang, B\. \(2026, December 21\)\. Can you stop .* for no reason\? \(Version 1\.3\) \[Technical report\]\. AgentTune\. https:\/\/agent-tune\.com\/research\/ai-sycophancy-vs-false-contrarianism-ben/);
   assert.match(apa, /\nData: https:\/\/agent-tune\.com\/research\/data\/november-2026-sycophancy-pushback-results\.json \(sha256 [0-9a-f]{12}\)/);
   const bib = decode(/data-cite-text="bibtex">([\s\S]*?)<\/pre>/.exec(page)[1]);
   assert.match(bib, /version\s+= \{1\.3\}/);

@@ -224,7 +224,7 @@ function headlineText(h) {
   }
   const unit = h.unit ? ` ${h.unit}` : "";
   if (h.value == null) return h.n != null ? `n = ${h.n}` : "";
-  if (h.scale === "percent") return `${pct1(h.value)}${ci ? ` · 95% CI ${pct1(ci[0])} to ${pct1(ci[1])}` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
+  if (h.scale === "percent") return `${h.metric === "mean" && /\bchange in\b/i.test(h.label || "") && Number(h.value) > 0 ? "+" : ""}${pct1(h.value)}${ci ? ` · 95% CI ${pct1(ci[0])} to ${pct1(ci[1])}` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
   const dp = Math.abs(Number(h.value)) >= 10 ? 1 : 2;
   const f = (x) => Number(fixedHalfEven(x, dp)).toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
   return `${f(h.value)}${unit}${ci ? ` · 95% CI ${f(ci[0])} to ${f(ci[1])}${unit}` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
@@ -620,13 +620,12 @@ function citeDate(ev, fallback) {
   const own = revs.find((r) => String(r.version) === String(ev && ev.version));
   return own ? own.date : revs.map((r) => r.date).sort().pop() || fallback || "";
 }
-// AgentTune. (2026, December 21). Title (Version 1.2). https://agent-tune.com/research/<slug>
+// Huang, B. (2026, December 21). Title (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/<slug>
 function citeApa({ title, version, date, url }) {
   const t = String(title || "").trim().replace(/\.$/, "");
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date || "");
   const when = m ? `${m[1]}, ${CITE_MONTHS[Number(m[2]) - 1]} ${Number(m[3])}` : String(date || "n.d.").slice(0, 4) || "n.d.";
-  const end = version ? ` (Version ${version}).` : /[?!]$/.test(t) ? "" : ".";
-  return `AgentTune. (${when}). ${t}${end} ${url}`;
+  return `Huang, B. (${when}). ${t}${version ? ` (Version ${version})` : ""} [Technical report]. AgentTune. ${url}`;
 }
 
 module.exports = {

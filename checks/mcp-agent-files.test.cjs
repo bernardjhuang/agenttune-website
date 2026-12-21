@@ -85,11 +85,11 @@ test('one APA 7 citation with the full date and version on the page, in the evid
     const rev = ev.revisions.find((x) => x.version === ev.version);
     const [y, m, d] = rev.date.split('-').map(Number);
     const month = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1];
-    const head = `AgentTune. (${y}, ${month} ${d}). `;
-    const tail = ` (Version ${ev.version}). https://agent-tune.com/research/${s.id}`;
+    const head = `Huang, B. (${y}, ${month} ${d}). `;
+    const tail = ` (Version ${ev.version}) [Technical report]. AgentTune. https://agent-tune.com/research/${s.id}`;
     const apa = ev.cite.apa;
     assert.ok(apa.startsWith(head) && apa.endsWith(tail), `${s.id}: ${apa}`);
-    assert.doesNotMatch(apa, /[?!]\.|\.\.|Huang|Technical report/, s.id);
+    assert.doesNotMatch(apa, /[?!]\.|\.\.|\. \(Version/, s.id);
     const mcp = (await tool('get_study', { id: s.id, section: 'cite' })).structuredContent;
     assert.equal(mcp.cite.apa, apa, s.id);
     assert.match(mcp.cite.bibtex, new RegExp(`year\\s+= \\{${y}\\},\\s+month\\s+= \\{${month.slice(0, 3).toLowerCase()}\\},\\s+day\\s+= \\{${d}\\},\\s+version\\s+= \\{${ev.version.replace('.', '\\.')}\\}`), s.id);

@@ -169,10 +169,10 @@ function buildCite(ev, spec, url) {
   const date = parseDate(citeDate(ev)) || parseDate(spec.updated) || parseDate(spec.published);
   const title = spec.h1;
   const apa = citeApa({ title, version: ev.version, date: `${date.y}-${String(date.m).padStart(2, '0')}-${String(date.d).padStart(2, '0')}`, url });
-  const key = `agenttune${date.y}_${ev.id.replace(/-/g, '_')}`;
+  const key = `huang${date.y}_${ev.id.replace(/-/g, '_')}`;
   const pad = n => String(n).padStart(2, '0');
   const bibtex = [`@techreport{${key},`,
-    `  author = {{AgentTune}},`,
+    `  author = {Huang, Bernard},`,
     `  title = {{${bibEsc(title)}}},`,
     `  institution = {AgentTune},`,
     `  type = {Technical report},`,
@@ -183,7 +183,7 @@ function buildCite(ev, spec, url) {
     `  url = {${url}}`,
     `}`].join('\n');
   const csl = {
-    id: key, type: 'report', title, author: [{ literal: 'AgentTune' }],
+    id: key, type: 'report', title, author: [{ family: 'Huang', given: 'Bernard' }],
     issued: { 'date-parts': [[date.y, date.m, date.d]] }, publisher: 'AgentTune', genre: 'Technical report', version: ev.version, URL: url,
   };
   return { apa, bibtex, csl_json: csl, date: `${date.y}-${pad(date.m)}-${pad(date.d)}` };

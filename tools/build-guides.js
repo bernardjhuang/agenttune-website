@@ -190,15 +190,15 @@ function buildResearchCiteAndTrail(spec, dates, url, ev = null) {
   const citeIso = (ev && EV.citeDate(ev)) || dates.updated || dates.published || "2026-01-01";
   const [citeY, citeM, citeD] = citeIso.split("-").map(Number);
   const year = String(citeY);
-  const citeKey = `agenttune${year}_${spec.slug.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
+  const citeKey = `huang${year}_${spec.slug.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
   const summaryLine = stripTags(spec.answer || spec.lede || spec.description);
   const apa = EV.citeApa({ title: headline, version, date: citeIso, url }) + (version && dataLine ? `\n${dataLine}` : "");
-  const bibtex = `@techreport{${citeKey},\n  author      = {{AgentTune}},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},\n  month       = {${["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"][citeM - 1]}},\n  day         = {${citeD}},${version ? `\n  version     = {${version}},` : ""}\n  url         = {${url}},\n  note        = {Open dataset and Markdown mirror at ${url}.md${dataLine ? `. ${dataLine}` : ""}}\n}`;
+  const bibtex = `@techreport{${citeKey},\n  author      = {Huang, Bernard},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},\n  month       = {${["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"][citeM - 1]}},\n  day         = {${citeD}},${version ? `\n  version     = {${version}},` : ""}\n  url         = {${url}},\n  note        = {Open dataset and Markdown mirror at ${url}.md${dataLine ? `. ${dataLine}` : ""}}\n}`;
   const csl = JSON.stringify({
     id: citeKey,
     type: "report",
     title: headline,
-    author: [{ literal: "AgentTune" }],
+    author: [{ family: "Huang", given: "Bernard" }],
     publisher: "AgentTune",
     ...(version ? { version } : {}),
     issued: { "date-parts": [[citeY, citeM, citeD]] },

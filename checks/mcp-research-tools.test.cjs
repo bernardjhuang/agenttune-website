@@ -38,7 +38,7 @@ test('the default get_study answer is a digest under about 3 KB for every study,
     for (const k of ['question', 'n_total', 'unit', 'collected', 'judge_tier', 'headlines', 'flags', 'limit_titles', 'cite', 'data_urls']) assert.ok(k in d, `${s.id} has ${k}`);
     assert.ok(d.headlines.length >= 1 && d.headlines.length <= 4, s.id);
     assert.ok(['jury', 'single_judge', 'computed'].includes(d.judge_tier), s.id);
-    assert.ok(d.cite.apa.startsWith('AgentTune. ('), s.id);
+    assert.ok(d.cite.apa.startsWith('Huang, B. ('), s.id);
     assert.equal('rejudge' in (d.judge || {}), false, 'full second-jury data stays in section=evidence');
   }
   const res = (await tool('get_study', { id: SYC })).result;
@@ -118,7 +118,7 @@ test('section=cite returns APA, BibTeX and the data line in the text, from one g
     const r = (await tool('get_study', { id: s.id, section: 'cite' })).result;
     const d = r.structuredContent;
     assert.equal(d.citation, d.cite.apa, s.id);
-    assert.match(r.content[0].text, /Cite \(APA\): AgentTune\. \(2026, [A-Z][a-z]+ \d+\)\. /); assert.match(r.content[0].text, /@techreport\{/);
+    assert.match(r.content[0].text, /Cite \(APA\): Huang, B\. \(2026, [A-Z][a-z]+ \d+\)\. /); assert.match(r.content[0].text, /@techreport\{/);
     // One to three raw files are listed one by one; more are cited through the study's evidence file, as on the page.
     assert.match(d.cite.data || '', /^Data: (https:\/\/agent-tune\.com\/research\/data\/\S+ \(sha256 [0-9a-f]{12}\)(; |$))+$|^Data: \d+ files, each with its sha256, listed in https:\/\/agent-tune\.com\/research\/data\/evidence\/\S+\.json$/, s.id);
     assert.match(r.content[0].text, /Data: \S+ \(sha256 [0-9a-f]{64}\)/, s.id);

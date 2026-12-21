@@ -955,15 +955,14 @@ function citeDate(ev, fallback) {
   return own ? own.date : revs.map((r) => r.date).sort().pop() || fallback || "";
 }
 const CITE_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-// One citation generator for get_study and get_resource, the same text as the page cite box and the evidence file (APA 7, group
-// author, full date of the cited version): AgentTune. (2026, December 21). Title (Version 1.2). URL
+// One citation generator for get_study and get_resource, the same text as the page cite box and the evidence file (APA 7, full
+// date of the cited version): Huang, B. (2026, December 21). Title (Version 1.2) [Technical report]. AgentTune. URL
 // The BibTeX carries the same year, month, day and version; the data line is in its own field (never inside the apa string).
 function buildCite({ slug, title, version, updated, url, files }) {
   const headline = String(title || "").replace(/\.$/, "");
   const dm = /^(\d{4})-(\d{2})-(\d{2})/.exec(updated || "");
   const year = dm ? dm[1] : "2026";
   const when = dm ? `${dm[1]}, ${CITE_MONTHS[Number(dm[2]) - 1]} ${Number(dm[3])}` : year;
-  const titleEnd = version ? ` (Version ${version}).` : /[?!]$/.test(headline) ? "" : ".";
   const raw = (files || []).filter((f) => f.role === "raw");
   const cited = (raw.length ? raw : files || []).filter((f) => f && f.url);
   const f0 = cited[0];
@@ -971,9 +970,9 @@ function buildCite({ slug, title, version, updated, url, files }) {
   const data = !cited.length ? ""
     : cited.length > 3 ? `Data: ${cited.length} files, each with its sha256, listed in ${SITE}/research/data/evidence/${slug}.json`
     : "Data: " + cited.map((f) => `${f.url}${f.sha256 ? ` (sha256 ${String(f.sha256).slice(0, 12)})` : ""}`).join("; ");
-  const key = `agenttune${year}_${String(slug).replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
-  const apa = `AgentTune. (${when}). ${headline}${titleEnd} ${url}`;
-  const bibtex = `@techreport{${key},\n  author      = {{AgentTune}},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},${dm ? `\n  month       = {${CITE_MONTHS[Number(dm[2]) - 1].slice(0, 3).toLowerCase()}},\n  day         = {${Number(dm[3])}},` : ""}${version ? `\n  version     = {${version}},` : ""}\n  url         = {${url}},\n  note        = {Open dataset and Markdown mirror at ${url}.md${data ? `. ${data}` : ""}}\n}`;
+  const key = `huang${year}_${String(slug).replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
+  const apa = `Huang, B. (${when}). ${headline}${version ? ` (Version ${version})` : ""} [Technical report]. AgentTune. ${url}`;
+  const bibtex = `@techreport{${key},\n  author      = {Huang, Bernard},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},${dm ? `\n  month       = {${CITE_MONTHS[Number(dm[2]) - 1].slice(0, 3).toLowerCase()}},\n  day         = {${Number(dm[3])}},` : ""}${version ? `\n  version     = {${version}},` : ""}\n  url         = {${url}},\n  note        = {Open dataset and Markdown mirror at ${url}.md${data ? `. ${data}` : ""}}\n}`;
   return { apa, bibtex, data: data || null, data_url: f0 && f0.url ? f0.url : null, data_sha256: f0 && f0.sha256 ? f0.sha256 : null,
     data_files: cited.map((f) => ({ url: f.url, sha256: f.sha256 || null })) };
 }

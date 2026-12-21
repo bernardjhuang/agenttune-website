@@ -113,7 +113,7 @@ function formatHeadline(h) {
   let sort = Number(h.value);
   if (h.metric === 'mean' && h.scale === 'percent') {
     const p1 = (x) => `${pctFixed(x, 1)}%`;
-    value = p1(h.value);
+    value = (/\bchange in\b/i.test(h.label || '') && Number(h.value) > 0 ? '+' : '') + p1(h.value);
     sort = Number(h.value) * 100;
     if (ci) ciText = `95% CI ${p1(ci[0])} to ${p1(ci[1])}`;
   } else if (h.metric === 'mean') {
