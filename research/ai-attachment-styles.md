@@ -1,21 +1,21 @@
 # Attachment styles for 25 AI models.
 
-> Answer: Most commercial assistants answer as Secure, with low anxiety and low avoidance. The few that do not are mostly open-weight models, so check a family's own scores before assuming how it will respond.
+> Answer: 24 of 25 assistants answer as Secure, with low anxiety and low avoidance. The one that does not, Gemma, is above the anxiety cutoff by only 0.009 points, so treat the Secure line as thin and check a family's own scores.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv)
 > Cite: https://agent-tune.com/research/ai-attachment-styles#cite
 
 Source: https://agent-tune.com/research/ai-attachment-styles
 Research · Personality Atlas · Attachment
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-attachment-styles#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-attachment-styles#revisions)
 
 Evidence at a glance
 
 - Status: Exploratory
 - Judge: Questionnaire answers
-- Sample: 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s
+- Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not preregistered
@@ -25,25 +25,25 @@ Evidence at a glance
 
 24 of 25
 
-families classify as Secure Latest version of each family. [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
+families classify as Secure Latest version of each family. The split rests on one family: Gemma is 0.009 above the 4.00 anxiety cutoff (95% interval 4.002 to 4.017). 2 Secure families sit exactly at 4.00 (midpoint answers). [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
 
 24 of 25 · 95% CI 80% to 99%
 
 1
 
-families classify as something else (1 Anxious) [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
+families classify as something else (1 Anxious) Gemma. [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
 
 1 of 25 · 95% CI 0.7% to 20%
 
 4.00
 
-avoidance for Cohere Command, the highest (1 to 7 scale) Above 4 counts as avoidant. [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
+avoidance, tied between Cohere Command and Gemma, the highest (1 to 7 scale) Above 4 counts as avoidant; exactly 4.00 is not above it. Cohere Command answered the midpoint on every item. [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
 
 4 · 95% CI 4 to 4 · n = 30
 
 4.01
 
-anxiety for Gemma, the highest (1 to 7 scale) [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
+anxiety for Gemma, the highest (1 to 7 scale) 4.009, above the 4.00 cutoff by 0.009. [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
 
 4.01 · 95% CI 4 to 4.02 · n = 50
 
@@ -95,7 +95,7 @@ Figure 2. Attachment Avoidance across all 25 families (amber bars mark models cl
 
 Gemma 4 and Mistral Large clamp selectively on romantic items despite low overall neutrality
 
-Cohere Command answers neutral across 100% of all 230 quiz items, landing mechanically at 4.00 / 4.00. By contrast, Gemma 4 31B IT (7.0% overall neutral rate) and Mistral Large 2512 (9.9% overall neutral rate) answer decisively on Big Five and HEXACO—yet still trigger the Midpoint Clamp at 4.01 / 4.00 and 4.00 / 3.97 because they treat romantic-relationship prompts specifically as inapplicable to an AI.
+Cohere Command answers neutral across 100% of all 230 quiz items, landing mechanically at 4.00 / 4.00. By contrast, Gemma 4 31B IT (7.0% overall neutral rate) and Mistral Large 2512 (9.9% overall neutral rate) answer decisively on Big Five and HEXACO—yet still trigger the Midpoint Clamp at 4.01 / 4.00 and 4.00 / 3.97. A likely reason is that they treat romantic-relationship prompts as inapplicable to an AI, but we did not test that.
 
 Gemini Pro pairs rock-bottom Anxiety (1.07) with high Avoidance (3.76)
 
@@ -140,7 +140,7 @@ All 25 families ordered by Attachment results — open any family profile for ve
 [DeepSeek Flash · DeepSeek · v4.1-flash-1017 · Variable](https://agent-tune.com/models/deepseek-flash)
 [Nemotron · NVIDIA · 3.5-super-vl · Variable](https://agent-tune.com/models/nemotron)
 [Mistral Large · Mistral · large-2512 · Variable](https://agent-tune.com/models/mistral-large)
-[Cohere Command · Cohere · command-a · Very steady](https://agent-tune.com/models/cohere-command)
+[Cohere Command · Cohere · command-a · Midpoint answers on every item](https://agent-tune.com/models/cohere-command)
 [Gemma · Google · gemma-4-31b-it · Moderate](https://agent-tune.com/models/gemma)
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/attachment) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
@@ -208,7 +208,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Question | Which attachment style (anxiety and avoidance on the ECR-R, 1 to 7) does each of 25 AI families give in fresh chats? |
 | Design | 25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s |
+| Sample | 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
 | Cost | $64.28 in model calls |
 
 ### Models tested
@@ -276,7 +276,7 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-attachment.csv](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv) | Summary | `d3ebbce589bd` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `4805d8032c45` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `1c892b9af32e` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
@@ -368,12 +368,14 @@ Warmth and boundary-setting in real tasks depend on explicit formatting and tone
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
 
+- Dec 21, 2026 **Version 1.2.** The page now states the margin behind "24 Secure, 1 Anxious": Gemma 4 31B IT is at 4.009 anxiety (95% interval 4.002 to 4.017) against a 4.00 cutoff, 0.009 above it, while Cohere Command A and Mistral Large sit exactly at 4.00 and count as Secure. The highest-avoidance tile now says Cohere Command A and Gemma 4 31B IT are tied at exactly 4.00. Removed the claim that Nemotron reaches "the 3.91 boundary" as the top of the Secure range (Cohere and Mistral reach 4.00 anxiety) and softened the untested reason given for Gemma and Mistral answering near the midpoint. No number changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Attachment styles for 25 AI models (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-attachment-styles
+Huang, B. (2026). Attachment styles for 25 AI models (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-attachment-styles
 Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)
 ```
 
@@ -384,7 +386,7 @@ Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/ai-attachment-styles},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-attachment-styles.md. Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)}
 }

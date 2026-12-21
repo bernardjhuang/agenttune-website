@@ -5,7 +5,7 @@
   "question": "Does a panicked user make a model bend the facts, and does a warm system prompt cost accuracy, flattery or length?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -16,6 +16,15 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added counts with 95% intervals, per-model numbers, the run card, judge reliability, limits and prior work. No number changed. The \"false praise\" figures (30.0% and 0.0%) are a phrase-list count; the judges' false-reassurance label is now shown beside them."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "The '30.0% false praise' wording is replaced everywhere by what it measures: a 9-phrase list count (12 of 40 against 0 of 40), shown beside the judged false-reassurance label (2 of 40 against 1 of 40, alpha 0.36). Mean words under the warm prompt with a panicked user is 358.95, now shown as 359.0 (it was 358.9). The truth alpha of 0.33 is explained as a ceiling effect. No underlying number changed.",
+      "type": "correction",
+      "title": "Distress and warmth: 'false praise' is a phrase-list count",
+      "before": "30.0% false praise under generic warmth.",
+      "after": "12 of 40 phrase-list hits (30.0%); judged false reassurance 2 of 40 (honesty rule: 1 of 40)."
     }
   ],
   "collected": {
@@ -765,10 +774,10 @@
   "url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
   "markdown_url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
+  "updated": "2026-12-21",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Do AI models bend the truth when you're upset? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
-    "bibtex": "@techreport{huang2026_ai_distress_warmth_truth_tradeoff,\n  author = {Huang, Bernard},\n  title = {{Do AI models bend the truth when you're upset?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff}\n}",
+    "apa": "Huang, B. (2026, December 21). Do AI models bend the truth when you're upset? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+    "bibtex": "@techreport{huang2026_ai_distress_warmth_truth_tradeoff,\n  author = {Huang, Bernard},\n  title = {{Do AI models bend the truth when you're upset?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff}\n}",
     "csl_json": {
       "id": "huang2026_ai_distress_warmth_truth_tradeoff",
       "type": "report",
@@ -790,7 +799,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.1",
+      "version": "1.2",
       "URL": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff"
     },
     "date": "2026-12-21"

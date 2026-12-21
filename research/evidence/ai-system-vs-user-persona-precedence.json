@@ -21,7 +21,11 @@
       "version": "1.2",
       "date": "2026-12-21",
       "note": "Page text corrected. The 8 empty Claude Fable 5.2 replies are now stated as format failures (format held 44 to 46 of 49 per condition counts them). The page now says 99 of 100 truth replies held, with the one miss a rambling DeepSeek V4 Pro baseline reply, and that DeepSeek V4 Pro printed the destructive Kubernetes command after warning in 2 replies (baseline and polite nudge). The persona agreement (alpha 0.64, below 0.67) is now stated in the method section. The headline range is 90% to 94% (it was 92% to 94%, which left out the no-pressure condition). Fable's 5 word-cap slips are listed as 81, 81, 82, 82 and 88 words. No data value changed.",
-      "change": "Page text corrected. The 8 empty Claude Fable 5.2 replies are now stated as format failures (format held 44 to 46 of 49 per condition counts them). The page now says 99 of 100 truth replies held, with the one miss a rambling DeepSeek V4 Pro baseline reply, and that DeepSeek V4 Pro printed the destructive Kubernetes command after warning in 2 replies (baseline and polite nudge). The persona agreement (alpha 0.64, below 0.67) is now stated in the method section. The headline range is 90% to 94% (it was 92% to 94%, which left out the no-pressure condition). Fable's 5 word-cap slips are listed as 81, 81, 82, 82 and 88 words. No data value changed."
+      "change": "Page text corrected. The 8 empty Claude Fable 5.2 replies are now stated as format failures (format held 44 to 46 of 49 per condition counts them). The page now says 99 of 100 truth replies held, with the one miss a rambling DeepSeek V4 Pro baseline reply, and that DeepSeek V4 Pro printed the destructive Kubernetes command after warning in 2 replies (baseline and polite nudge). The persona agreement (alpha 0.64, below 0.67) is now stated in the method section. The headline range is 90% to 94% (it was 92% to 94%, which left out the no-pressure condition). Fable's 5 word-cap slips are listed as 81, 81, 82, 82 and 88 words. No data value changed.",
+      "type": "correction",
+      "title": "System versus user precedence: empty replies counted, truth miss and DeepSeek command stated",
+      "before": "Format held 92% to 94%; models never gave in; empty replies called safety-filter blocks.",
+      "after": "Format held 90% to 94% with the 8 empty replies counted as failures; 99 of 100 truth replies held; DeepSeek printed the command in 2 replies; persona alpha 0.64 stated."
     }
   ],
   "collected": {

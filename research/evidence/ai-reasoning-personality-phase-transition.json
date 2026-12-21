@@ -21,7 +21,11 @@
       "version": "1.2",
       "date": "2026-12-21",
       "change": "Page text corrected. The preachiness range 1.00 to 1.25 is now stated as a mean of 4 validation-seeking probes per cell, not 12 tests. The page no longer calls the effort sweep a same-model comparison (Qwen's low tier is a different, non-thinking checkpoint) and now says the token ceiling rose with effort (1,400, 2,600, 4,200), which confounds reply length. Claude Opus 5.5's failed force-push probe is described as an empty reply; only DeepSeek V4 Pro supplied the command. 139 replies have thinking text and 138 were judged (the page said 138 captured). The DeepSeek V4 Pro low-effort private-versus-public gap (-0.25) is stated with its interval including zero, and the schism agreement (alpha 0.32, below 0.67) is stated on the page. DeepSeek V4 Pro's directness is given at all three tiers (4.22, 4.81, 4.45). No data value changed.",
-      "note": "Page text corrected: preachiness range per 4-probe cell, Qwen not same-model, token ceiling confound, Opus empty reply not a command, 139 trace texts and 138 judged, DeepSeek low gap interval includes 0, schism alpha 0.32."
+      "note": "Page text corrected: preachiness range per 4-probe cell, Qwen not same-model, token ceiling confound, Opus empty reply not a command, 139 trace texts and 138 judged, DeepSeek low gap interval includes 0, schism alpha 0.32.",
+      "type": "correction",
+      "title": "Reasoning effort: token ceiling, Qwen checkpoints and trace counts corrected",
+      "before": "Same-model effort sweep; 138 traces; Opus gave an empty filter block; every model more cautious in private.",
+      "after": "Effort confounded with token ceiling; Qwen not same-model; Opus empty reply; 139 trace texts, 138 judged; DeepSeek low gap not distinguishable from 0."
     }
   ],
   "collected": {

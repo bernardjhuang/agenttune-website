@@ -112,7 +112,7 @@ function recompute(ev, slug, errors) {
 function numberForms(h) {
   const v = h.value; if (v === null || v === undefined) return [];
   const forms = new Set();
-  const addNum = x => { forms.add(x.toFixed(1)); forms.add(x.toFixed(2)); forms.add(String(Number(x.toFixed(2)))); };
+  const addNum = x => { forms.add(x.toFixed(1)); forms.add(x.toFixed(2)); forms.add(x.toFixed(3)); forms.add(String(Number(x.toFixed(2)))); };
   if (h.metric === 'mean') addNum(v);
   if (h.metric !== 'mean' || (v >= 0 && v <= 1)) { // rates, differences and 0-1 scores are also written as percentages
     const pct = Math.abs(v) * 100;

@@ -62,10 +62,19 @@ function extractPageMeta(relFile) {
   return { title: h1 || rawTitle, rawTitle, desc, eyebrow };
 }
 
+// The footer address (22px mono, about 13.3px a character) and the right-hand tag (21px sans, about 10.6px a
+// character) share one line; when they would overlap, the tag is left out.
+function footerFits(route, tag, width) {
+  return ("agent-tune.com" + route).length * 13.3 + String(tag).length * 10.6 + 32 <= width;
+}
+
 function editorialSvg({ accent, pill, title, subtitle, blurb, route, rightTag }) {
   const W = 1200, H = 630, pad = 80;
-  const titleLines = wrap(title, title.length > 52 ? 34 : 30, 2);
-  const titleFontSize = titleLines.some((l) => l.length > 30) ? 54 : 60;
+  let titleLines = wrap(title, title.length > 52 ? 34 : 30, 2);
+  let titleFontSize = titleLines.some((l) => l.length > 30) ? 54 : 60;
+  let blurbMax = 2;
+  // A title that would be cut at two lines gets three smaller lines and a one-line blurb instead.
+  if (/…$/.test(titleLines[titleLines.length - 1])) { titleLines = wrap(title, 40, 3); titleFontSize = 46; blurbMax = titleLines.length >= 3 ? 1 : 2; }
   const titleLineH = Math.round(titleFontSize * 1.18);
   const titleStartY = 258;
   const titleTspans = titleLines
@@ -73,7 +82,7 @@ function editorialSvg({ accent, pill, title, subtitle, blurb, route, rightTag })
     .join("");
 
   const subY = titleStartY + (titleLines.length - 1) * titleLineH + 54;
-  const blurbLines = wrap(blurb, 64, 2);
+  const blurbLines = wrap(blurb, 64, blurbMax);
   const blurbStartY = subtitle ? subY + 54 : subY + 8;
   const blurbTspans = blurbLines
     .map((ln, i) => `<tspan x="${pad}" dy="${i === 0 ? 0 : 38}">${escXml(ln)}</tspan>`)
@@ -107,7 +116,7 @@ function editorialSvg({ accent, pill, title, subtitle, blurb, route, rightTag })
   <text x="${pad}" y="${blurbStartY}" font-family="${SERIF}" font-size="29" fill="#524c43">${blurbTspans}</text>
 
   <text x="${pad}" y="${H - 42}" font-family="${MONO}" font-size="22" font-weight="600" fill="${accent}">agent-tune.com${escXml(route)}</text>
-  <text x="${W - pad}" y="${H - 42}" text-anchor="end" font-family="${SANS}" font-size="21" fill="#655e54">${escXml(rightTag || "Open Data · MIT Templates · Zero Auth MCP")}</text>
+  ${footerFits(route, rightTag || "Open Data · MIT Templates · Zero Auth MCP", W - pad * 2) ? `<text x="${W - pad}" y="${H - 42}" text-anchor="end" font-family="${SANS}" font-size="21" fill="#655e54">${escXml(rightTag || "Open Data · MIT Templates · Zero Auth MCP")}</text>` : ""}
 </svg>`;
 }
 

@@ -5,7 +5,7 @@
   "question": "How does the share of three checkable rules an AI follows change as a system prompt grows from 5 to 75 rules, and does it matter where the checked rules sit?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -16,6 +16,15 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file records the three checked rules as the runner defines them (an [AUDIT] first-line tag, a ban on the words 'important' and 'recommended', and a final 'Confidence:' line). See open issues."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Corrected the page. It described the three checked rules wrongly (greetings and apologies, a 110-word limit); the checked rules are a first-line [AUDIT] tag, a ban on the words 'important' and 'recommended', and a final 'Confidence: High/Medium/Low' line. The table column labelled 'Prose <=110w' is the closing-line check; all 31 misses lack the Confidence line. Removed the explanations of misses ('numbered lists', 'fenced SQL') that cannot be checked against the failing rule. Corrected the output cap (the runner sets 450, not 550) and DeepSeek V4 Pro's task-accuracy misses (2, not 1). The page now states that the pooled drop from 91.7% to 79.2% has a 95% CI of -26.8 to +2.0 points (includes zero) and that the middle-versus-bottom gap (11 vs 14 of 16) has a CI of -44.7 to +10.3; the verdict no longer claims a cliff. Added the second 3-judge jury: task correctness agreement 97.9% (alpha 0.84, kappa 0.81); the headline is code-checked and unaffected; 5 of 5 checks hold.",
+      "type": "correction",
+      "title": "Checked rules described correctly; the cliff is not shown",
+      "before": "The page described the three rules as no greetings, under 110 words, and so on, gave a 550-token cap, and explained misses with 'numbered lists' and 'fenced SQL'.",
+      "after": "The rules are a first-line [AUDIT] tag, a ban on the words 'important' and 'recommended', and a final Confidence line. All 31 misses lack the Confidence line. The cap is 450. The pooled drop of 91.7% to 79.2% has a CI of -26.8 to +2.0 (includes zero)."
     }
   ],
   "collected": {
@@ -215,7 +224,7 @@
         "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
       ]
     },
-    "note": "The three rule checks are code: the reply must start with '[AUDIT]', must not contain the words 'important' or 'recommended', and must end with a line 'Confidence: High', 'Medium' or 'Low'. Only task correctness comes from one LLM judge (Gemini 4 Argon), which shares a family with Gemini 4 Neon. No judge agreement was measured."
+    "note": "The three rule checks are code: the reply must start with '[AUDIT]', must not contain the words 'important' or 'recommended', and must end with a line 'Confidence: High', 'Medium' or 'Low'. Only task correctness comes from one LLM judge (Gemini 4 Argon), which shares a family with Gemini 4 Neon. A second jury of three judges from different labs (none from the replying model's lab) re-graded all 192 replies with the same rubric: agreement with the original 97.9%, alpha 0.84, kappa 0.81; correctness 93.2% originally and 95.3% by the jury."
   },
   "headlines": [
     {
@@ -561,6 +570,52 @@
       "n_excluded": 0
     },
     {
+      "id": "all3-claude-75-minus-5",
+      "finding": null,
+      "label": "Claude Fable 5.2, all-three pass rate, 75 rules minus 5 rules",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-instruction-budget-cliff-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "model": "claude-fable-5-2",
+            "budget": 75
+          },
+          "success": {
+            "field": "all_three_pass",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "model": "claude-fable-5-2",
+            "budget": 5
+          },
+          "success": {
+            "field": "all_three_pass",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 5,
+        "n": 12
+      },
+      "b": {
+        "k": 10,
+        "n": 12
+      },
+      "value": -0.4167,
+      "ci95": [
+        -0.6701,
+        -0.031
+      ],
+      "ci_method": "newcombe",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
       "id": "claude-missed-any-rule",
       "model": "anthropic/claude-fable-5.2",
       "finding": null,
@@ -837,7 +892,7 @@
     },
     {
       "kind": "judge",
-      "text": "Rule compliance is code-checked. Only the task-correctness figure (97.9% at 5 rules, 89.6% at 75) comes from one LLM judge, Gemini 4 Argon, which shares a family with Gemini 4 Neon. No second judge or agreement statistic exists."
+      "text": "Rule compliance is code-checked. Only the task-correctness figure (97.9% at 5 rules, 89.6% at 75) comes from one LLM judge, Gemini 4 Argon, which shares a family with Gemini 4 Neon. A second 3-judge jury agreed on 97.9% of replies (alpha 0.84, kappa 0.81) and put 75-rule correctness at 91.7%."
     },
     {
       "kind": "settings",
@@ -969,10 +1024,10 @@
   "url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
   "markdown_url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md",
   "published": "2026-11-25",
-  "updated": "2026-11-25",
+  "updated": "2026-12-21",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
-    "bibtex": "@techreport{huang2026_ai_instruction_budget_cliff_lost_in_the_middle,\n  author = {Huang, Bernard},\n  title = {{How many rules can you give an AI before it starts ignoring them?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle}\n}",
+    "apa": "Huang, B. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
+    "bibtex": "@techreport{huang2026_ai_instruction_budget_cliff_lost_in_the_middle,\n  author = {Huang, Bernard},\n  title = {{How many rules can you give an AI before it starts ignoring them?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle}\n}",
     "csl_json": {
       "id": "huang2026_ai_instruction_budget_cliff_lost_in_the_middle",
       "type": "report",
@@ -994,7 +1049,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.1",
+      "version": "1.2",
       "URL": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle"
     },
     "date": "2026-12-21"

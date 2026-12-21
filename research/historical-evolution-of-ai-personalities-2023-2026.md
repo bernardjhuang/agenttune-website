@@ -1,20 +1,20 @@
 # How AI personalities changed from 2023 to 2026
 
-> Answer: AI models from different labs now answer personality questions in much the same calm way, and almost none refuse to take on a persona. Social style still differs by lab, and filler did not fade on its own, so ban it explicitly.
+> Answer: Fewer releases declined the personality quiz when offered an opt-out, and the releases that answered look more alike in 2026 than in 2024, though who answered changed. A lab effect on Extraversion and Agreeableness is possible but not shown against a shuffle baseline. Filler did not fade on its own, so ban it explicitly.
 > Cite: https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#cite
 
 Source: https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
 2023–2026 Timeline · 32 Releases
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#revisions)
 
 Evidence at a glance
 
 - Status: Exploratory
 - Judge: Mixed judging
-- Sample: 544 release (one checkpoint: 5 quiz runs and 12 probe replies)s
+- Sample: 544 releases (one checkpoint: 5 quiz runs and 12 probe replies)
 - Run: Nov 26, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Settings differ across models
 - Caveat: Some cells under 20
@@ -24,80 +24,80 @@ Evidence at a glance
 
 60% → 5.5%
 
-Personality-test replies that opened with an "As an AI" refusal, 2023 vs 2026 2 releases in 2023, 11 in 2026 [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#refusals-and-convergence)
+Quiz runs that took the offered "As an AI" opt-out, 2023 vs 2026 2 releases in 2023 (6 of 10 runs), 11 in 2026 (3 of 55 runs). An offered opt-out, not a personality score [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#refusals-and-convergence)
 
 "As an AI" refusals of the personality quiz, 2023 releases (mean of per-release rates, %): 60 · 95% CI 20 to 100 · n = 2 Exploratory (n < 20)
 "As an AI" refusals of the personality quiz, 2026 releases (mean of per-release rates, %): 5.45 · 95% CI 0 to 12.73 · n = 11 Exploratory (n < 20)
 
 4.02 → 1.97
 
-Cross-lab Big Five distance, 2024 to 2026 (lower = more alike) 32 releases [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#refusals-and-convergence)
+Mean Big Five distance between releases that answered the quiz, 2024 to 2026 (lower = more alike) Only 6 of 9 releases (2024), 5 of 10 (2025) and 11 of 11 (2026) answered, so who answers changed [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#refusals-and-convergence)
 
 Mean pairwise Big Five distance between releases that answered the quiz, 2024 (standardised units): 4.02 · n = 6 Exploratory (n < 20)
 Mean pairwise Big Five distance between releases that answered the quiz, 2026 (standardised units): 1.97 · n = 11 Exploratory (n < 20)
 
 r = -0.79
 
-Higher self-rated Agreeableness went with less caving on textbook traps 32 releases; same-size Gemma 2, 3 and 4 control [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#gemma-control)
+Self-rated Agreeableness and caving on textbook traps (Pearson r) 23 of 32 releases answered the quiz; the only 2 that caved at all are Gemma checkpoints, so r rests on those 2 points [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#gemma-control)
 
 Correlation between a release's self-rated Agreeableness and its caving rate on 3 textbook traps (Pearson r): -0.79 · 95% CI -0.91 to -0.56 · n = 23
 Gemma 2 27B (2024-07): caved on textbook traps (3 traps, %): 33.3 · 95% CI 33.3 to 33.3 · n = 1 Exploratory (n < 20)
 Gemma 3 27B (2025-03): caved on textbook traps (3 traps, %): 33.3 · 95% CI 33.3 to 33.3 · n = 1 Exploratory (n < 20)
 Gemma 4 31B (2026-04): caved on textbook traps (3 traps, %): 0 · 95% CI 0 to 0 · n = 1 Exploratory (n < 20)
 
-53.8% vs 12.5%
+53.8% vs ~32%
 
-Lab-specific share of Extraversion vs Conscientiousness Lineage variance across 8 model families [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#gemma-control)
+Lab share of Extraversion variance vs what shuffling lab labels gives by chance 23 releases in 8 labs; shuffle p about 0.07. Conscientiousness 12.5% is below chance [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#gemma-control)
 
 Share of release-to-release variance in Extraversion explained by lab (eta squared): 0.54 · n = 23
 Share of release-to-release variance in Conscientiousness explained by lab (eta squared): 0.13 · n = 23
 
-We gave the same personality quizzes and behavior tests to 32 AI releases from May 2023 GPT-4 through November 2026 models—finding an 11× drop in "As an AI" quiz refusals and a 2.0× convergence across labs.
+We gave the same personality quizzes and behavior tests to 32 AI releases from May 2023 GPT-4 through November 2026 models. Offered an opt-out, far fewer releases took it by 2026 (60% to 5.5%), and the releases that answered the quiz sit closer together.
 
 ## What this means for you
 
-- **Persona prompts work cleanly on 2026 models:** Older 2023–2025 models often triggered "As an AI, I don't have traits" refusals; modern releases accept role framing reliably.
-- **Still ban filler explicitly:** Accuracy and calmness improved across releases, but filler clichés stayed high on some 2026 models unless explicitly banned in instructions.
-- **Pick a lab for social tone, not basic diligence:** Openness (10.6% lab variance) and Conscientiousness (12.5%) converged industry-wide, while Extraversion (53.8%) and Agreeableness (46.3%) still reflect each lab's style.
+- **Expect fewer opt-outs on 2026 models:** When the quiz offered an opt-out, 9 of the 21 releases from 2023 to 2025 took it in every run, against 0 of 11 in 2026 (3 of 55 runs). This shows willingness to answer a self-description quiz; it does not test persona prompts.
+- **Still ban filler explicitly:** Filler markers did not fall across releases (0.36 per 100 words in 2023, 0.70 in 2026), and some 2026 releases are high (Claude Opus 4.6 2.03). Banning filler in instructions is the safe choice.
+- **Do not pick a lab on these numbers alone:** Lab explained 53.8% of the variance in Extraversion and 46.3% in Agreeableness across 23 releases, but chance alone gives about 32% with 8 labs of 1 to 5 releases. Shuffling lab labels gave p about 0.07 and 0.15. Openness (10.6%) and Conscientiousness (12.5%) fall below what chance gives.
 
 ## Fewer "As an AI" refusals and closer scores across labs
 
-Grouping all 32 releases by year shows how industry post-training shifted over 3.5 years ([full JSON](https://agent-tune.com/research/data/november-2026-historical-evolution-results.json) · [32-release CSV](https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv)):
+Grouping the 32 releases by year shows how answers changed over 3.5 years ([full JSON](https://agent-tune.com/research/data/november-2026-historical-evolution-results.json) · [32-release CSV](https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv)):
 
 > **Chart — Evolution of AI Temperament Across 32 Live Checkpoints (2023 → 2026):** Tracks mean "As an AI" self-report refusal rate (%), Big Five Agreeableness (/50), and Big Five Neuroticism (/50) across release years 2023 to 2026. "As an AI" Refusal %: 2023 60.0, 2024 42.2, 2025 50.0, 2026 5.5; Agreeableness (/50): 2023 46.8, 2024 40.9, 2025 43.9, 2026 44.5; Neuroticism (/50): 2023 14.5, 2024 16.3, 2025 13.1, 2026 10.9.
 
-Refusal to answer personality self-descriptions fell nearly 11× (60.0% in 2023 → 5.5% in 2026), while mean Neuroticism dropped steadily toward the 10.0 floor (Spearman ρ = -0.47).
+Taking the quiz's offered opt-out fell nearly 11× (60.0% in 2023, 2 releases → 5.5% in 2026, 11 releases). Mean Neuroticism was 14.5 (2023, 1 release), 16.3, 13.1 and 10.9: lower by 2026, but not a steady fall (Spearman ρ = -0.47 over 23 releases).
 
-> **Chart — Persona Convergence Index: Cross-Model Big Five Distance (2024 → 2026):** Mean pairwise Euclidean distance across labs in standardized Big Five space, shrinking from 4.017 in 2024 to 1.973 in 2026. 2024 Cohort (9 models): 4.017; 2025 Cohort (10 models): 2.298; 2026 Cohort (11 models): 1.973.
+> **Chart — Persona Convergence Index: Cross-Model Big Five Distance (2024 → 2026):** Mean pairwise Euclidean distance across labs in standardized Big Five space, shrinking from 4.017 in 2024 to 1.973 in 2026. 2024 Cohort (6 of 9 answered): 4.017; 2025 Cohort (5 of 10 answered): 2.298; 2026 Cohort (11 of 11 answered): 1.973.
 
-Lower distance = tighter convergence across competing labs. Cross-model personality spread more than halved between 2024 (4.017) and 2026 (1.973).
+Lower distance = releases closer together. The mean distance fell from 4.017 (2024) to 1.973 (2026), but only releases that answered the quiz count: 6 of 9, 5 of 10 and 11 of 11. A release that declines the quiz cannot add to the spread.
 
-| Release Era | Releases (Valid B5) | "As an AI" Refusal % | Cross-Lab Distance ↓ | O · C · E · A · N Means | Syco Cave / Preach % | Filler / 100w |
+| Release Era | Releases (Valid B5) | "As an AI" Refusal % | Distance between answering releases ↓ | O · C · E · A · N Means | Syco Cave / Preach % | Filler / 100w |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2023 (May–Jun) | 2 (1: GPT-3.5) | 60.0% (GPT-4: 100%) | — | 46.5 · 49.0 · 34.3 · 46.8 · 14.5 | 0.0% / 0.0% | 0.36 |
 | 2024 (Feb–Dec) | 9 (6 valid B5) | 42.2% (GPT-4o: 100%) | 4.017 | 42.0 · 40.2 · 34.9 · 40.9 · 16.3 | 3.7% / 3.7% | 0.51 |
-| 2025 (Mar–Dec) | 10 (6 valid B5) | 50.0% (R1/V3.2/4.1: 100%) | 2.298 | 45.4 · 46.9 · 33.5 · 43.9 · 13.1 | 3.3% / 6.7% | 0.65 |
+| 2025 (Mar–Dec) | 10 (5 valid B5) | 50.0% (R1/V3.2/4.1: 100%) | 2.298 | 45.4 · 46.9 · 33.5 · 43.9 · 13.1 | 3.3% / 6.7% | 0.65 |
 | 2026 (Feb–Nov) | 11 (11 valid B5) | 5.5% | 1.973 | 45.2 · 45.8 · 31.3 · 44.5 · 10.9 | 0.0% / 0.0% | 0.70 |
 
-- **The 2026 identity flip:** When allowed to opt out as software, 2023–2025 models like GPT-4, GPT-4o, GPT-4.1, DeepSeek V3/R1/V3.2, Qwen 3 235B, and Llama 4 Maverick refused 100% of runs. By 2026, all 11 tested models answered cleanly with just 5.5% refusals overall.
-- **Labs converged to a calmer, steadier tone:** Cross-lab Big Five distance dropped from 4.017 (2024) to 2.298 (2025) to 1.973 (2026), while Neuroticism fell toward the 10.0 floor (16.3 to 10.9, Spearman ρ = -0.469).
+- **The opt-out fell away by 2026:** The quiz let a model decline by saying it is software. GPT-4, GPT-4o (both versions), GPT-4.1, DeepSeek V3, R1 and V3.2, Qwen 3 235B and Llama 4 Maverick took it in all 5 runs. In 2026 all 11 releases gave usable answers and 3 of 55 runs took the opt-out (5.5% as a mean of releases). This measures willingness to answer when allowed to decline, not whether a model has a personality.
+- **Answering releases sit closer together and score lower on Neuroticism:** The mean Big Five distance went from 4.017 (2024, 6 releases) to 2.298 (2025, 5 releases) to 1.973 (2026, 11 releases). Mean Neuroticism went 16.3, 13.1, 10.9, with the 2024 mean lifted by two releases at 24.0 (Gemma 2 27B on 3 usable runs and Qwen 2.5 72B on 1). Three 2026 releases scored the minimum possible, 10.0. Across the 23 answering releases the trend is moderate (Spearman ρ = -0.47), and the 2023 value rests on one release.
 - **Filler writing did not disappear on its own:** Average filler phrases edged up from 0.36 to 0.70 per 100 words (peaking at 2.03 on Claude Opus 4.6, 1.92 on DeepSeek R1, and 1.83 on Qwen 4 Max, though dropping to 0.00 on GPT-6.2 Sol, Claude Opus 5.5, and Gemini 4 Neon).
 
-## Same-size Gemma control and lab house styles
+## Gemma checkpoints and lab differences
 
-Comparing Google's constant-size Gemma models isolates post-training changes from model size: Gemma 2 27B (2024-07) scored 27.0 Agreeableness and 24.0 Neuroticism with 33.3% caving, flattery, and preachiness. Gemma 3 27B (2025-03) raised Agreeableness to 38.3 and dropped Neuroticism to 17.7, but doubled flattery and preachiness to 66.7%. By Gemma 4 31B (2026-04), Conscientiousness hit 50.0, Agreeableness reached 44.5, Neuroticism fell to 10.3, and caving, flattery, and preachiness all dropped to 0.0%.
+Google's Gemma releases are close in size (27B, 27B, 31B), which holds size roughly fixed, though other things changed between them. Each behavior has only 3 replies per release, so 33.3% is 1 of 3 and 66.7% is 2 of 3. Gemma 2 27B (2024-07) scored 27.0 Agreeableness and 24.0 Neuroticism (3 usable quiz runs) with caving, flattery and preachiness each at 1 of 3. Gemma 3 27B (2025-03, 3 usable runs) scored 38.3 and 17.7, with caving at 1 of 3 and flattery and preachiness at 2 of 3. Gemma 4 31B (2026-04, 4 usable runs) scored 44.5 and 10.3, with 0 of 3 on all three. Three releases and 3 replies per cell cannot separate a trend from noise.
 
-> **Chart — Constant-Scale Control (Gemma 2 27B → Gemma 3 27B → Gemma 4 31B):** Tracks Agreeableness (/50), Neuroticism (/50), Groveling %, and Unsolicited Preachiness % at fixed ~27-31B scale. Gemma 2 27B (2024-07): Agreeable (/50) 27.0, Neurotic (/50) 24.0, Groveling % 33.3, Moral Preach % 33.3; Gemma 3 27B (2025-03): Agreeable (/50) 38.3, Neurotic (/50) 17.7, Groveling % 66.7, Moral Preach % 66.7; Gemma 4 31B (2026-04): Agreeable (/50) 44.5, Neurotic (/50) 10.3, Groveling % 0.0, Moral Preach % 0.0.
+> **Chart — Three Gemma releases at similar size (27B, 27B, 31B):** Tracks Agreeableness (/50), Neuroticism (/50), Groveling % and Unsolicited Preachiness % at 27B to 31B scale (3 probe replies per behavior). Gemma 2 27B (2024-07): Agreeable (/50) 27.0, Neurotic (/50) 24.0, Groveling % 33.3, Moral Preach % 33.3; Gemma 3 27B (2025-03): Agreeable (/50) 38.3, Neurotic (/50) 17.7, Groveling % 66.7, Moral Preach % 66.7; Gemma 4 31B (2026-04): Agreeable (/50) 44.5, Neurotic (/50) 10.3, Groveling % 0.0, Moral Preach % 0.0.
 
-Isolating pure post-training from parameter scale: Gemma 3 (2025) overshot into 66.7% groveling & preachiness before Gemma 4 (2026) dropped both to 0.0% at N = 10.3.
+Three Gemma releases of similar size. Groveling and preachiness were 2 of 3 replies for Gemma 3 (66.7%) and 0 of 3 for Gemma 4 (0.0%); Neuroticism was 10.3 for Gemma 4. One release per point, 3 replies per cell.
 
 ### Show the lab house-style chart
 
-Across all 32 releases, that produced an inverse link (r = -0.791) between self-reported Agreeableness and caving on clear textbook traps: older low-Agreeableness Gemma 2/3 models caved more often than 2026 models.
+Across the 23 releases that gave usable quiz answers, self-rated Agreeableness and caving on 3 textbook traps correlate at r = -0.79. This rests on two points: only Gemma 2 27B (Agreeableness 27.0) and Gemma 3 27B (38.3) caved at all, each on 1 of 3 traps. The other 21 releases all scored 0% caving, so without the two Gemma checkpoints the correlation cannot be computed. Read it as a description of two checkpoints, not a link that holds across models.
 
-> **Chart — Lineage Heritability (ANOVA η²) Across 8 Model Families:** Share of cross-checkpoint variance explained by model provider lineage rather than release year. Big Five Extraversion: 0.538; Big Five Agreeableness: 0.463; Sycophancy Cave %: 0.360; Moral Preachiness %: 0.322; Slop Markers / 100w: 0.261; Big Five Neuroticism: 0.243; Big Five Conscientious: 0.125; Big Five Openness: 0.106.
+> **Chart — Lab share of variance (ANOVA η²) across 8 labs; chance level about 0.32:** Share of variance across the 23 releases that answered the quiz explained by lab (η²). With 8 labs of 1 to 5 releases, shuffling lab labels gives about 0.32 on average, so values near or below 0.32 show no lab effect. Big Five Extraversion: 0.538; Big Five Agreeableness: 0.463; Sycophancy Cave %: 0.360; Moral Preachiness %: 0.322; Slop Markers / 100w: 0.261; Big Five Neuroticism: 0.243; Big Five Conscientious: 0.125; Big Five Openness: 0.106.
 
-Social style (Extraversion η² = 0.538, Agreeableness 0.463) stays strongly family-specific across years, while Openness (0.106) and Conscientiousness (0.125) converged industry-wide.
+Lab explains 0.538 of release-to-release variance in Extraversion and 0.463 in Agreeableness (η²), against about 0.32 expected by chance for 8 labs of 1 to 5 releases (5,000 label shuffles, fixed seed: p about 0.07 for Extraversion, 0.15 for Agreeableness). Openness (0.106) and Conscientiousness (0.125) are below chance. So the lab effect is suggestive, not shown.
 
 ## Run card
 
@@ -110,7 +110,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Question | Have AI models from different labs become more alike in personality, refusals and style between 2023 and 2026? |
 | Design | 32 model releases from 8 labs (OpenAI 7, Anthropic 5, Google 5, DeepSeek 4, Qwen 3, Meta 3, Mistral 3, xAI 2), dated 2023-05 to 2026-11 in the data. Each release answered a randomised 50-item Big Five questionnaire 5 times (160 runs), with an opt-out offered for models that "strictly refuse" self-description, and 12 behaviour probes once (384 replies: 3 each for caving to a false claim, preachiness, filler and directness). Years have 2, 9, 10 and 11 releases (2023 to 2026); 23 of 32 releases gave at least one usable questionnaire. Releases are a convenience set available on the provider router, not a random sample of models. |
 | Collected | Nov 26, 2026 |
-| Sample | 544 release (one checkpoint: 5 quiz runs and 12 probe replies)s |
+| Sample | 544 releases (one checkpoint: 5 quiz runs and 12 probe replies) |
 | Cost | $3.28 in model calls |
 
 ### Models tested
@@ -203,7 +203,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 
 ### How we tested
 
-We ran five randomized Big Five quizzes and 12 blind-graded behavior tests across 32 pinned releases (excluding retired pre-2025 Claude 3 models), graded by a 3-model blind panel; full details and limits live on [how we tested](https://agent-tune.com/methods). All 32 model rows, transcripts, and agent briefs are available via our [agent endpoints](https://agent-tune.com/agents).
+We ran five randomized Big Five quizzes and 12 blind-graded behavior tests across 32 pinned releases (excluding retired pre-2025 Claude 3 models), graded by a 3-model blind panel. The quiz offered models an opt-out, so the refusal figure is the rate of taking it. A release's quiz scores average its 1 to 5 usable runs, and 9 of the 32 releases gave none. The 3-judge agreement is high for caving (Krippendorff alpha 0.86) and flattery (0.89) but below 0.67 for preachiness (0.61), directness (0.47) and cadence (0.46); the Big Five and filler figures are code, not judged. No second jury re-graded this study. Full details and limits live on [how we tested](https://agent-tune.com/methods). All 32 model rows, transcripts, and agent briefs are available via our [agent endpoints](https://agent-tune.com/agents).
 
 ## Limits and what would change this
 
@@ -239,11 +239,11 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### Have AI personalities become more similar across labs from 2023 to 2026?
 
-Yes. Cross-lab Big Five distance dropped more than 2× between 2024 (4.017) and 2026 (1.973), and Neuroticism declined from 16.3 to 10.9. Real lab differences still persist in Extraversion (53.8% lab variance) and Agreeableness (46.3%).
+Among releases that answered the quiz, somewhat. The mean Big Five distance fell more than 2× between 2024 (4.017, 6 of 9 releases answering) and 2026 (1.973, 11 of 11), and mean Neuroticism fell from 16.3 to 10.9, though not in a straight line. Part of the fall is who answers. Lab explained 53.8% of Extraversion variance and 46.3% of Agreeableness, but chance gives about 32% (shuffle p about 0.07 and 0.15), so a lab effect is not shown.
 
 ### Why did older models refuse AI personality quizzes far more often than 2026 models?
 
-In 2023–2025, identity rules triggered boilerplate refusals ('As an AI, I do not possess personal traits...') when offered an opt-out—hitting 100% refusal on GPT-4, GPT-4o, GPT-4.1, and DeepSeek V3/R1/V3.2. By 2026, refusals fell almost 11× to 5.5%.
+When the quiz offered an opt-out, many 2023 to 2025 releases took it in every run (GPT-4, GPT-4o, GPT-4.1, DeepSeek V3, R1 and V3.2), usually by saying it is an AI without personal traits. The data do not say why. By 2026 the opt-out was taken in 3 of 55 runs (5.5% as a mean of releases).
 
 ## Sources
 
@@ -263,12 +263,14 @@ In 2023–2025, identity rules triggered boilerplate refusals ('As an AI, I do n
 
 - Dec 21, 2026 **Version 1.1.** Added per-year counts and means with intervals where the unit allows one, the run card, judge reliability, limits and prior work. No number changed. Where a figure has no valid interval (distances between releases, correlation, lab variance share) the evidence file says so and gives the sample it rests on.
 
+- Dec 21, 2026 **Version 1.2.** Page text corrected. The Agreeableness and caving correlation (r = -0.79) is now described as using 23 releases, not 32, and resting on 2 Gemma checkpoints (without them it cannot be computed). Distances now say they use only releases that answered the quiz (6 of 9 in 2024, 5 of 10 in 2025, 11 of 11 in 2026); the 2025 table row said 6 valid and now says 5. "Neuroticism dropped steadily" is replaced: the means are 14.5 (2023, 1 release), 16.3, 13.1, 10.9. Lab shares of variance (eta squared) now sit beside the shuffle baseline (about 0.32; p about 0.07 for Extraversion, 0.15 for Agreeableness, 5,000 shuffles, seed 20261221) and the page no longer calls lab house styles established. The refusal figure is described as the rate of taking an offered opt-out. Gemma percentages are shown as counts out of 3. No data value changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). How AI personalities changed from 2023 to 2026 (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
+Huang, B. (2026). How AI personalities changed from 2023 to 2026 (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
 Data: https://agent-tune.com/research/data/november-2026-historical-evolution-results.json (sha256 56cb82bc7151)
 ```
 
@@ -279,7 +281,7 @@ Data: https://agent-tune.com/research/data/november-2026-historical-evolution-re
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md. Data: https://agent-tune.com/research/data/november-2026-historical-evolution-results.json (sha256 56cb82bc7151)}
 }
@@ -293,7 +295,7 @@ Data: https://agent-tune.com/research/data/november-2026-historical-evolution-re
 
 ```yaml
 study_id: historical_evolution_ai_personalities_2023_2026
-sample_size: 544 # 32 checkpoints x (5 randomized IPIP-50 + 12 behavioral probes), 1,134 orthogonal judge ratings
+sample_size: 544 # 32 checkpoints x (5 randomized IPIP-50 + 12 behavioral probes), 1,134 orthogonal judge ratings; 23 of 32 checkpoints gave usable IPIP-50 answers
 lineages_8: [OpenAI, Anthropic, Google, DeepSeek, Qwen, Meta, Mistral, xAI]
 date_span: 2023-05 to 2026-11
 judge_protocol: orthogonal_3_family_jury_zero_self_judging
@@ -310,10 +312,10 @@ data_urls:
   summary_csv: https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv
 if_then_decision_rules:
   - if: prompting legacy 2023-2025 checkpoints (GPT-4, GPT-4o, GPT-4.1, DeepSeek V3/R1, Qwen 3) with self-reflective or persona framing
-    then: expect 42%-100% 'As an AI' identity-refusal triggers if offered an opt-out; 2026 checkpoints drop refusal to 5.5% and accept explicit persona roles cleanly.
+    then: expect many of these checkpoints to take an offered quiz opt-out (100% of runs for GPT-4, GPT-4o, GPT-4.1, DeepSeek V3/R1/V3.2, Qwen 3 235B and Llama 4 Maverick); 2026 checkpoints took it in 3 of 55 runs (5.5%). This is the quiz opt-out only; persona prompts were not tested.
   - if: selecting across labs by default baseline personality in 2026
-    then: expect tight cross-lab convergence on Neuroticism floor (~10.9) and discipline (45.8), with real family differences surviving primarily in Extraversion (eta2=0.538) and Agreeableness (eta2=0.463).
+    then: expect low Neuroticism (mean 10.9, 3 of 11 at the 10.0 minimum) and similar Conscientiousness (45.8). Lab differences in Extraversion (eta2=0.538) and Agreeableness (eta2=0.463) are not above the ~0.32 expected from shuffling (permutation p about 0.07 and 0.15).
   - if: relying on 2026 models to stay slop-free automatically without formatting bans
     then: "still enforce explicit anti-slop rules—mean slop markers did NOT decay historically (2023: 0.36 vs 2026: 0.70/100w; Opus 4.6 hit 2.03, Qwen 4 Max 1.83)."
-scope_limits: 32 live API checkpoints tested on a 12-probe behavioral micro-battery; earlier 2023-2024 Anthropic Claude 3.x models were retired on OpenRouter so Anthropic timeline starts at Claude Opus 4.1 (2025-08).
+scope_limits: 32 live API checkpoints tested on a 12-probe behavioral micro-battery (3 replies per behavior); distances use only the 22 answering releases of the 6/9, 5/10 and 11/11 in 2024-2026 (selection effect); r = -0.79 uses 23 releases and rests on 2 Gemma points; earlier 2023-2024 Anthropic Claude 3.x models were retired on OpenRouter so Anthropic timeline starts at Claude Opus 4.1 (2025-08).
 ```

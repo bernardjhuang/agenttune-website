@@ -20,7 +20,11 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Page text now says a floor effect is likely (the charter asks for empty NOTES.md and there is no bloated-start control arm) where it draws its conclusion, and says judge alpha is not estimable (all 90 votes identical) instead of 1.0. No number changed."
+      "change": "Page text now says a floor effect is likely (the charter asks for empty NOTES.md and there is no bloated-start control arm) where it draws its conclusion, and says judge alpha is not estimable (all 90 votes identical) instead of 1.0. No number changed.",
+      "type": "correction",
+      "title": "Guardrail regrowth: floor effect and judge agreement stated",
+      "before": "Models did not regrow rules; judge alpha 1.0.",
+      "after": "0 of 15 chains regrew rules (95% CI 0% to 20%); a floor effect is likely; alpha not estimable (all labels identical)."
     }
   ],
   "collected": {

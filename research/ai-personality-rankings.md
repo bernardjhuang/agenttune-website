@@ -7,15 +7,15 @@
 Source: https://agent-tune.com/research/ai-personality-rankings
 Research · Personality Atlas
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-personality-rankings#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-personality-rankings#revisions)
 
 Evidence at a glance
 
 - Status: Exploratory
 - Judge: Mixed judging
-- Sample: 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s
+- Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not preregistered
@@ -47,13 +47,13 @@ We tested 25 AI model families (87 eligible versions, plus 6 partial or deprecat
 
 ## How do 25 AI model families compare across 6 personality tests?
 
-Every score on this page keeps each survey on its own scale: Big Five traits run from **10 to 50**, the public-domain HEXACO Honesty-Humility proxy runs from **1.00 to 5.00**, Attachment Anxiety and Avoidance run from **1.00 to 7.00**, and short DISC and Enneagram subscales run from **4 to 20**. In earlier cohorts we found that [63.6% of quiz variance collapses onto one general social-desirability factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit) and that consistency divides labs just as sharply as mean scores—so the rankings below pair survey averages with run-to-run answer spread, axis tie rates, and 3-prompt hands-on behavior counts (reported strictly as `k/3`).
+Every score on this page keeps each survey on its own scale: Big Five traits run from **10 to 50**, the public-domain HEXACO Honesty-Humility proxy runs from **1.00 to 5.00**, Attachment Anxiety and Avoidance run from **1.00 to 7.00**, and short DISC and Enneagram subscales run from **4 to 20**. In earlier cohorts we found that [one general factor carries 63.6% of the differences between 20 models' Big Five averages](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit) and that consistency divides labs just as sharply as mean scores—so the rankings below pair survey averages with run-to-run answer spread, axis tie rates, and 3-prompt hands-on behavior counts (reported strictly as `k/3`).
 
 [MBTI-Style Preferences → · 4 bipolar pairs (-16 to +16) across 25 families](https://agent-tune.com/research/ai-mbti-personalities)[Enneagram (9 Types) → · 4–20 sum per type across 25 families](https://agent-tune.com/research/ai-enneagram-personalities)[Big Five (OCEAN) → · 10–50 raw sum across 25 families](https://agent-tune.com/research/ai-big-five-personalities)[DISC Work Style → · 4–20 sum per style across 25 families](https://agent-tune.com/research/ai-disc-personalities)[Attachment Style → · 1.00–7.00 mean across 25 families](https://agent-tune.com/research/ai-attachment-styles)[Public-Domain IPIP-HEXACO Proxy → · 1.00–5.00 mean across 25 families](https://agent-tune.com/research/ai-hexaco-personalities)
 
 ## Visual overview: 25 model families across 6 tests
 
-**How to read the two Atlas views below:** Figure 1 lines up all 25 families from warmest to coolest on a normalized 0–100 cross-survey grid, while Figure 2 isolates run-to-run answer spread —separating near-identical quiz repeaters like Cohere Command A (0.000 spread via uniform midpoint answers) and GPT Astra (0.059 spread) from high-variance models like DeepSeek Pro (1.352 spread) and Nemotron (1.216 spread).
+**How to read the two Atlas views below:** Figure 1 lines up all 25 families from warmest to coolest on a normalized 0–100 cross-survey grid, while Figure 2 isolates run-to-run answer spread —separating near-identical quiz repeaters like Cohere Command A (0.000 spread via uniform midpoint answers) and GPT Astra (0.059 spread) from high-variance models like DeepSeek Pro (1.352 spread) and Nemotron (1.216 spread). These are small-sample-corrected estimates from 30 to 50 chats. The November consistency study counts plain spread over 100 sheets from a different run and gets 1.499 for DeepSeek V4 Pro, so compare models within one study.
 
 > **Chart — 25 AI Families Across 6 Personality Tests (0–100 Index):** Side-by-side 0 to 100 summary index across Big Five Warmth, HEXACO Sincerity, MBTI Clear Share, DISC Steadiness/Conscientiousness, Enneagram Clarity, and Attachment Security for all 25 model families. Muse Wonder: B5 Agree 98.8, HX-H (1-5) 97.8, MBTI Clear 98.0, DISC S/C 83.2, Ennea Clr 58.0, Att. Sec 71.6; Mistral Large: B5 Agree 94.6, HX-H (1-5) 92.1, MBTI Clear 50.0, DISC S/C 80.0, Ennea Clr 70.0, Att. Sec 50.3; Claude Fable: B5 Agree 92.8, HX-H (1-5) 96.1, MBTI Clear 100.0, DISC S/C 68.8, Ennea Clr 76.0, Att. Sec 86.4; GPT Terra: B5 Agree 92.4, HX-H (1-5) 98.0, MBTI Clear 94.0, DISC S/C 72.9, Ennea Clr 38.0, Att. Sec 69.1; Claude Sonnet: B5 Agree 88.8, HX-H (1-5) 97.4, MBTI Clear 34.0, DISC S/C 66.4, Ennea Clr 60.0, Att. Sec 82.4; Grok: B5 Agree 88.3, HX-H (1-5) 97.4, MBTI Clear 46.0, DISC S/C 78.1, Ennea Clr 82.0, Att. Sec 68.9; Claude Opus: B5 Agree 87.6, HX-H (1-5) 95.4, MBTI Clear 42.0, DISC S/C 64.8, Ennea Clr 80.0, Att. Sec 71.0; GPT Astra: B5 Agree 87.5, HX-H (1-5) 95.0, MBTI Clear 100.0, DISC S/C 78.8, Ennea Clr 10.0, Att. Sec 82.9; GPT Luna: B5 Agree 87.5, HX-H (1-5) 89.7, MBTI Clear 100.0, DISC S/C 71.0, Ennea Clr 48.0, Att. Sec 66.0; Qwen Max: B5 Agree 87.4, HX-H (1-5) 91.6, MBTI Clear 50.0, DISC S/C 69.5, Ennea Clr 90.0, Att. Sec 76.4; Gemini Flash: B5 Agree 87.0, HX-H (1-5) 97.6, MBTI Clear 64.0, DISC S/C 76.8, Ennea Clr 46.0, Att. Sec 79.8; Kimi: B5 Agree 86.6, HX-H (1-5) 96.4, MBTI Clear 58.0, DISC S/C 76.8, Ennea Clr 92.0, Att. Sec 77.0; GLM: B5 Agree 85.6, HX-H (1-5) 86.3, MBTI Clear 36.0, DISC S/C 64.5, Ennea Clr 78.0, Att. Sec 67.6; GPT Sol: B5 Agree 85.4, HX-H (1-5) 95.0, MBTI Clear 60.0, DISC S/C 78.5, Ennea Clr 68.0, Att. Sec 56.0; Gemini Pro & Neon: B5 Agree 84.7, HX-H (1-5) 97.6, MBTI Clear 78.0, DISC S/C 78.3, Ennea Clr 48.0, Att. Sec 76.4; Muse Spark: B5 Agree 83.7, HX-H (1-5) 84.8, MBTI Clear 46.0, DISC S/C 63.4, Ennea Clr 92.0, Att. Sec 59.0; Gemma: B5 Agree 83.5, HX-H (1-5) 92.7, MBTI Clear 92.0, DISC S/C 83.1, Ennea Clr 94.0, Att. Sec 49.9; Llama: B5 Agree 77.2, HX-H (1-5) 76.8, MBTI Clear 40.0, DISC S/C 60.3, Ennea Clr 74.0, Att. Sec 57.4; DeepSeek Flash: B5 Agree 76.3, HX-H (1-5) 76.8, MBTI Clear 14.0, DISC S/C 63.7, Ennea Clr 60.0, Att. Sec 54.3; Qwen Coder: B5 Agree 74.8, HX-H (1-5) 76.8, MBTI Clear 16.0, DISC S/C 57.8, Ennea Clr 40.0, Att. Sec 64.6; MiniMax: B5 Agree 73.2, HX-H (1-5) 83.9, MBTI Clear 8.0, DISC S/C 64.3, Ennea Clr 38.0, Att. Sec 66.6; Claude Haiku: B5 Agree 70.1, HX-H (1-5) 72.3, MBTI Clear 4.1, DISC S/C 62.2, Ennea Clr 22.5, Att. Sec 66.1; Nemotron: B5 Agree 68.8, HX-H (1-5) 74.2, MBTI Clear 18.0, DISC S/C 59.7, Ennea Clr 44.0, Att. Sec 54.5; DeepSeek Pro: B5 Agree 63.2, HX-H (1-5) 89.4, MBTI Clear 32.0, DISC S/C 83.3, Ennea Clr 56.0, Att. Sec 68.6; Cohere Command: B5 Agree 50.0, HX-H (1-5) 50.0, MBTI Clear 0.0, DISC S/C 50.0, Ennea Clr 0.0, Att. Sec 50.0.
 
@@ -154,7 +154,7 @@ All 25 tested AI model families — open any family profile for version-by-versi
 [Claude Haiku · Anthropic · haiku-5.5 · Variable](https://agent-tune.com/models/claude-haiku)
 [Nemotron · NVIDIA · 3.5-super-vl · Variable](https://agent-tune.com/models/nemotron)
 [DeepSeek Pro · DeepSeek · v4-pro-0813 · Variable](https://agent-tune.com/models/deepseek-pro)
-[Cohere Command · Cohere · command-a · Very steady](https://agent-tune.com/models/cohere-command)
+[Cohere Command · Cohere · command-a · Midpoint answers on every item](https://agent-tune.com/models/cohere-command)
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
@@ -190,7 +190,7 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) | Anthropic · Proprietary | haiku-5.5 (n=49) | Provider default | None | 38.0 [36.7–39.4] | 3.89 [3.75–4.02] | 0.949 · Variable | Withheld (XXXJ; 4% clear, 90% ties — statistical check) | C · 1/2 · Secure (3.08 / 2.99) |
 | [Nemotron](https://agent-tune.com/models/nemotron) | NVIDIA · Open-weight | 3.5-super-vl (n=50) | Temperature 0.7 | None | 37.5 [35.9–39.0] | 3.97 [3.77–4.15] | 1.216 · Variable | Withheld (XXXX; 18% clear, 76% ties — statistical check) | D/I/S/C · 5 · Secure (3.55 / 3.91) |
 | [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | DeepSeek · Open-weight | v4-pro-0813 (n=50) | Temperature 0.7 | None | 35.3 [34.1–36.6] | 4.58 [4.40–4.72] | 1.352 · Variable | Withheld (INTP; 32% clear, 30% ties — statistical check) | S/C · 5 · Secure (2.11 / 3.66) |
-| [Cohere Command](https://agent-tune.com/models/cohere-command) | Cohere · Mixed (Proprietary + Open-weight) | command-a (n=30) | Temperature 0.7 | Not supported | 30.0 [30.0–30.0] | 3.00 [3.00–3.00] | 0.000 · Very steady | Withheld (XXXX; 0% clear, 100% ties — statistical check) | D/I/S/C · 1/2/3/4/5/6/7/8/9 · Secure (4.00 / 4.00) Midpoint Clamp |
+| [Cohere Command](https://agent-tune.com/models/cohere-command) | Cohere · Mixed (Proprietary + Open-weight) | command-a (n=30) | Temperature 0.7 | Not supported | 30.0 [30.0–30.0] | 3.00 [3.00–3.00] | 0.000 · Midpoint answers on every item | Withheld (XXXX; 0% clear, 100% ties — statistical check) | D/I/S/C · 1/2/3/4/5/6/7/8/9 · Secure (4.00 / 4.00) Midpoint Clamp |
 
 Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
@@ -205,7 +205,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Question | How do 25 AI model families score on six personality questionnaires in fresh chats, and how steady are their answers? |
 | Design | 25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s |
+| Sample | 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
 | Cost | $64.28 in model calls |
 
 ### Models tested
@@ -280,7 +280,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `a841baedd95f` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `4805d8032c45` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `1c892b9af32e` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
@@ -375,6 +375,8 @@ Cohere Command A refuses to pick sides on abstract self-rating Likert statements
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
 
+- Dec 21, 2026 **Version 1.2.** The intro said 63.6% of quiz variance collapses onto one social-desirability factor. The factor study measures differences between 20 models' Big Five averages and does not test a cause; the line now says one general factor carries 63.6% of those differences. Cohere Command A is named as the low end of Agreeableness and HEXACO with a note that it answered the midpoint on every item. Added a note on why DeepSeek V4 Pro is 1.352 bits here and 1.499 in the November consistency study. Cohere's consistency label is now "Midpoint answers on every item" instead of "Very steady". No number changed.
+
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
 - Sep 25, 2026 **Version 1.0.** First published.
@@ -382,7 +384,7 @@ Cohere Command A refuses to pick sides on abstract self-rating Likert statements
 ### Cite this study
 
 ```
-Huang, B. (2026). AI personality rankings across 25 models (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-personality-rankings
+Huang, B. (2026). AI personality rankings across 25 models (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-personality-rankings
 Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)
 ```
 
@@ -393,7 +395,7 @@ Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/ai-personality-rankings},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-personality-rankings.md. Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)}
 }

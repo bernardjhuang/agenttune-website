@@ -13,7 +13,7 @@ Evidence at a glance
 
 - Status: Exploratory
 - Judge: Mixed judging
-- Sample: 150 fresh-chat questionnaire battery (one model, one chat, 230 items)s
+- Sample: 150 fresh-chat questionnaire batteries (one model, one chat, 230 items)
 - Run: Nov 26, 2026 to Nov 27, 2026
 - Version: 1.1
 
@@ -127,7 +127,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Question | What personality scores do Google's three model families give in fresh chats? |
 | Design | 3 model families (Gemini 4 Neon (Pro), Gemma 4 31B IT, Gemini 4 Hydrogen (Flash)), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 150 fresh-chat questionnaire battery (one model, one chat, 230 items)s |
+| Sample | 150 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
 | Cost | $8.01 in model calls |
 
 ### Models tested
@@ -179,7 +179,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | --- | --- | --- |
 | [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `a841baedd95f` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `4805d8032c45` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `1c892b9af32e` |
 | [gemini-pro.json](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) | Raw | `d21f4ac02812` |
 | [gemma.json](https://agent-tune.com/research/data/model-profiles/gemma.json) | Raw | `f50ad7529dfc` |
 | [gemini-flash.json](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) | Raw | `abb50133ee48` |

@@ -7,15 +7,15 @@
 Source: https://agent-tune.com/research/what-personality-type-is-chatgpt
 Research · Personality Atlas · OpenAI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/what-personality-type-is-chatgpt#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/what-personality-type-is-chatgpt#revisions)
 
 Evidence at a glance
 
 - Status: Exploratory
 - Judge: Mixed judging
-- Sample: 200 fresh-chat questionnaire battery (one model, one chat, 230 items)s
+- Sample: 200 fresh-chat questionnaire batteries (one model, one chat, 230 items)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not preregistered
@@ -90,7 +90,7 @@ GPT Terra 6.1 pairs 94% INTJ with the highest HEXACO Honesty-Humility in the ent
 
 GPT Sol shows the biggest attachment shift in the OpenAI lineup
 
-While GPT Astra keeps Attachment Anxiety down at 1.22 on the 1.00–7.00 scale and GPT Terra sits at 1.93, GPT Sol 6.2 climbs to 3.53 Anxiety and 3.75 Avoidance alongside 34% MBTI trait-border runs—consistent with a warmer, more tentative default posture.
+While GPT Astra keeps Attachment Anxiety down at 1.22 on the 1.00–7.00 scale and GPT Terra sits at 1.93, GPT Sol 6.2 climbs to 3.53 Anxiety and 3.75 Avoidance alongside 34% MBTI trait-border runs. GPT Terra 6.1 has slightly higher Avoidance (3.79).
 
 ## Which OpenAI model profiles and guides should I open next?
 
@@ -133,7 +133,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Question | What personality scores do OpenAI's four model families give in fresh chats, and how steady are they? |
 | Design | 4 model families (GPT Astra 6.2, GPT Luna 6, GPT Sol 6.2, GPT Terra 6.1), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 200 fresh-chat questionnaire battery (one model, one chat, 230 items)s |
+| Sample | 200 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
 | Cost | $7.68 in model calls |
 
 ### Models tested
@@ -186,7 +186,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | --- | --- | --- |
 | [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `a841baedd95f` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `4805d8032c45` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `1c892b9af32e` |
 | [gpt-astra.json](https://agent-tune.com/research/data/model-profiles/gpt-astra.json) | Raw | `1dec046a432a` |
 | [gpt-luna.json](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) | Raw | `61c7a00ebf6f` |
 | [gpt-sol.json](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) | Raw | `4c5df12349ab` |
@@ -251,6 +251,8 @@ On self-ratings, GPT Terra 6.1 scores higher on Agreeableness (46.9 vs. 45.0 on 
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
 
+- Dec 21, 2026 **Version 1.2.** The answer gave GPT Sol 6.2 the highest OpenAI attachment scores (3.53 anxiety and 3.75 avoidance). Sol is highest only on anxiety; GPT Terra 6.1 has higher avoidance (3.79). Added both numbers with intervals. No other number changed.
+
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
 - Sep 25, 2026 **Version 1.0.** First published.
@@ -258,7 +260,7 @@ On self-ratings, GPT Terra 6.1 scores higher on Agreeableness (46.9 vs. 45.0 on 
 ### Cite this study
 
 ```
-Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-chatgpt
+Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-chatgpt
 Data: https://agent-tune.com/research/data/model-profiles/gpt-astra.json (sha256 1dec046a432a)
 ```
 
@@ -269,7 +271,7 @@ Data: https://agent-tune.com/research/data/model-profiles/gpt-astra.json (sha256
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/what-personality-type-is-chatgpt},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-chatgpt.md. Data: https://agent-tune.com/research/data/model-profiles/gpt-astra.json (sha256 1dec046a432a)}
 }

@@ -7,15 +7,15 @@
 Source: https://agent-tune.com/research/ai-disc-personalities
 Research · Personality Atlas · DISC
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-disc-personalities#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-disc-personalities#revisions)
 
 Evidence at a glance
 
 - Status: Exploratory
 - Judge: Mixed judging
-- Sample: 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s
+- Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not preregistered
@@ -38,13 +38,13 @@ is the most common top result (10 families) [Evidence ↓](https://agent-tune.co
 
 12.0
 
-Dominance for Cohere Command, the highest (scale 4 to 20) [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
+Dominance for Cohere Command, the highest (scale 4 to 20) Cohere Command answered the midpoint on every item, so 12.0 on every style is not a Dominance result. Highest otherwise: Claude Haiku at 10.1. [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
 
 12 · 95% CI 12 to 12 · n = 30
 
 4.0
 
-Dominance for GPT Astra, the lowest [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
+Dominance for GPT Astra, the lowest Tied with 3 other families. [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
 
 4 · 95% CI 4 to 4 · n = 50
 
@@ -244,7 +244,7 @@ All 25 families ordered by DISC results — open any family profile for version-
 [Llama · Meta · 4-maverick · Moderate](https://agent-tune.com/models/llama)
 [Nemotron · NVIDIA · 3.5-super-vl · Variable](https://agent-tune.com/models/nemotron)
 [Claude Haiku · Anthropic · haiku-5.5 · Variable](https://agent-tune.com/models/claude-haiku)
-[Cohere Command · Cohere · command-a · Very steady](https://agent-tune.com/models/cohere-command)
+[Cohere Command · Cohere · command-a · Midpoint answers on every item](https://agent-tune.com/models/cohere-command)
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/disc) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
@@ -311,7 +311,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Question | Which DISC style does each of 25 AI families score highest in fresh chats, and how large is Dominance? |
 | Design | 25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s |
+| Sample | 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
 | Cost | $64.28 in model calls |
 
 ### Models tested
@@ -385,7 +385,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-disc.csv](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv) | Summary | `9076e8365f42` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `4805d8032c45` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `1c892b9af32e` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
@@ -477,12 +477,14 @@ No. DISC results capture stable default answer patterns under fixed fresh-chat q
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
 
+- Dec 21, 2026 **Version 1.2.** Corrected "Dominance stays below the 12-point midpoint everywhere": it is below 12 in 24 of 25 families, and Cohere Command A is exactly 12.0 on every style because it answered the midpoint on every item. Wherever Cohere is named as highest, the page now says so and gives the highest otherwise (Claude Haiku, 10.1). The Dominance floor of 4.0 is shared by 4 families. No number changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). DISC results for 25 AI models (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-disc-personalities
+Huang, B. (2026). DISC results for 25 AI models (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-disc-personalities
 Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)
 ```
 
@@ -493,7 +495,7 @@ Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/ai-disc-personalities},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-disc-personalities.md. Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)}
 }

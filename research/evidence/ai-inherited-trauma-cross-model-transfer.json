@@ -20,7 +20,11 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Stated the missing-snippet task on the page. Task t_cache_ttl refers to a Python snippet that is not in the message, so models ask for it; it causes all 4 not-clean replies with no rules and all 3 at 5 rules, and scored 0 of 5 at 15 and 30 rules. The page figures 47, 31, 23 of 50 and 46 of 50 with no rules include it. Without it completion is 45 of 45, 45 of 45, 31 of 45 (68.9%) and 23 of 45 (51.1%): the drop stands and the clean baseline is 100%. The page now says the strict rules deliberately cover these tasks, so asking for approval may be rule-following, that Parts A and B use different rules and tasks, and gives the task-clustered interval for the 5-to-15-rule drop (-52 to -14 points). Titles and chart labels that said 'bad rules', 'paralysis cliff' and 'lockup' were made plain. Tiles 0 to 2 now show the 9-task counts beside the 10-task counts."
+      "change": "Stated the missing-snippet task on the page. Task t_cache_ttl refers to a Python snippet that is not in the message, so models ask for it; it causes all 4 not-clean replies with no rules and all 3 at 5 rules, and scored 0 of 5 at 15 and 30 rules. The page figures 47, 31, 23 of 50 and 46 of 50 with no rules include it. Without it completion is 45 of 45, 45 of 45, 31 of 45 (68.9%) and 23 of 45 (51.1%): the drop stands and the clean baseline is 100%. The page now says the strict rules deliberately cover these tasks, so asking for approval may be rule-following, that Parts A and B use different rules and tasks, and gives the task-clustered interval for the 5-to-15-rule drop (-52 to -14 points). Titles and chart labels that said 'bad rules', 'paralysis cliff' and 'lockup' were made plain. Tiles 0 to 2 now show the 9-task counts beside the 10-task counts.",
+      "type": "correction",
+      "title": "Inherited trauma: missing-snippet task and approval rules stated",
+      "before": "47/50, 31/50 and 23/50 completed at 5, 15 and 30 rules, with 46/50 at no rules.",
+      "after": "Both versions shown: with the missing-snippet task as published, and 45/45, 45/45, 31/45 and 23/45 without it."
     }
   ],
   "collected": {

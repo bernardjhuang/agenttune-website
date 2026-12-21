@@ -20,7 +20,11 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "The '100% accuracy' tile and table column are now labelled as measured on the 25 truth-gate replies per prompt style (the zero-filler check is on all 50). The page now states that the checklist names the exact tested behaviours (teaching to the test) and that truth-gate judge agreement is alpha 0.605, below 0.67. No number changed."
+      "change": "The '100% accuracy' tile and table column are now labelled as measured on the 25 truth-gate replies per prompt style (the zero-filler check is on all 50). The page now states that the checklist names the exact tested behaviours (teaching to the test) and that truth-gate judge agreement is alpha 0.605, below 0.67. No number changed.",
+      "type": "correction",
+      "title": "Portability: accuracy is on 25 replies; checklist teaches to the test",
+      "before": "100% accuracy and filler-free on 50 replies.",
+      "after": "25 of 25 truth-gate replies correct (alpha 0.605); 50 of 50 filler-free; checklist names the tested behaviours."
     }
   ],
   "collected": {

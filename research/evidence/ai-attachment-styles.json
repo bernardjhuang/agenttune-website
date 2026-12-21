@@ -20,7 +20,11 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "The page now states the margin behind \"24 Secure, 1 Anxious\": Gemma 4 31B IT is at 4.009 anxiety (95% interval 4.002 to 4.017) against a 4.00 cutoff, 0.009 above it, while Cohere Command A and Mistral Large sit exactly at 4.00 and count as Secure. The highest-avoidance tile now says Cohere Command A and Gemma 4 31B IT are tied at exactly 4.00. Removed the claim that Nemotron reaches \"the 3.91 boundary\" as the top of the Secure range (Cohere and Mistral reach 4.00 anxiety) and softened the untested reason given for Gemma and Mistral answering near the midpoint. No number changed."
+      "change": "The page now states the margin behind \"24 Secure, 1 Anxious\": Gemma 4 31B IT is at 4.009 anxiety (95% interval 4.002 to 4.017) against a 4.00 cutoff, 0.009 above it, while Cohere Command A and Mistral Large sit exactly at 4.00 and count as Secure. The highest-avoidance tile now says Cohere Command A and Gemma 4 31B IT are tied at exactly 4.00. Removed the claim that Nemotron reaches \"the 3.91 boundary\" as the top of the Secure range (Cohere and Mistral reach 4.00 anxiety) and softened the untested reason given for Gemma and Mistral answering near the midpoint. No number changed.",
+      "type": "revision",
+      "title": "Attachment: the margin behind 24 Secure and 1 Anxious",
+      "before": "Gemma crosses by one hundredth into Anxious; Cohere named highest avoidance at 4.00",
+      "after": "Gemma 0.009 above the cutoff, interval stated; Cohere and Gemma tied at 4.00"
     }
   ],
   "collected": {

@@ -5,7 +5,7 @@
   "question": "Do short plain rules, with or without a personality label such as INTJ, change how correct, direct and padded AI answers are?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-09-25",
@@ -16,6 +16,15 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, the run card, per-condition counts, a task-clustered note, limits and prior work. No number changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Corrected the filler claim and sharpened the accuracy claim. A second 3-family jury re-graded the 540 replies: the DeepSeek V4 Pro filler headline (36.7% default, 20.0% plain rules, 3.3% with INTJ by the original judge) did not hold, because the jury flagged 1.7%, 6.7% and 1.7%. The accuracy gain holds (+16.7 points originally, +11.7 under the jury). The page now states that the accuracy gain comes from 5 of 20 tasks (task-clustered 95% CI +3.3 to +31.7), that INTJ over default has a clustered interval that includes zero (-5.0 to +36.7), and that the one accuracy decline is a single GPT-6.2 Sol reply. The FAQ answer 'It can' hurt accuracy was changed to 'Hardly'. The 72-reply check now reports 13 of 24 baseline replies within 100 words by recorded count against 18 of 24 by the AI judge. Tile 1 now shows the original judge and jury filler rates for DeepSeek default.",
+      "type": "correction",
+      "title": "Personality tuning: filler claim removed, accuracy gain narrowed",
+      "before": "Rules made the weakest model more accurate and far less padded; personality tuning can hurt accuracy.",
+      "after": "Rules raised DeepSeek accuracy on 5 of 20 tasks; the filler drop depends on the judge; accuracy loss is one reply."
     }
   ],
   "collected": {
@@ -627,7 +636,7 @@
         "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
       ]
     },
-    "note": "The 540-reply study and the 72-reply check were graded by one LLM judge, Gemini 4 Argon, which is not in the family of any tested model; the judge saw the task and one reply, not the condition. The September pilot was graded by Claude Fable 5.1 (raw JSON 'claude-fable-5-1') on replies from Claude Opus 5.5, so the pilot's judge and generator share a family. Word counts are computed in code. No judge agreement was measured."
+    "note": "The 540-reply study and the 72-reply check were graded by one LLM judge, Gemini 4 Argon, which is not in the family of any tested model; the judge saw the task and one reply, not the condition. A second jury of three judges from different labs (none from the replying model's lab, same rubric, blind) re-graded them: correctness agreed on 98.7% of replies (alpha 0.75, kappa 0.84), but filler (alpha 0.11) and format (alpha 0.04) are weakly measured and the DeepSeek filler headline did not hold. The September pilot was graded by Claude Fable 5.1 (raw JSON 'claude-fable-5-1') on replies from Claude Opus 5.5, so the pilot's judge and generator share a family; the pilot was not re-graded."
   },
   "headlines": [
     {
@@ -864,7 +873,7 @@
     },
     {
       "id": "ds-filler-intj",
-      "finding": 1,
+      "finding": null,
       "label": "DeepSeek V4 Pro, replies with filler or praise, plain rules plus an INTJ label",
       "metric": "rate",
       "derive": {
@@ -1148,6 +1157,101 @@
       "ci_method": "wilson",
       "small_n": false,
       "n_excluded": 0
+    },
+    {
+      "id": "ds-filler-default-jury",
+      "finding": 1,
+      "label": "DeepSeek V4 Pro, replies with filler or praise, no system prompt, second jury (3 judges, 3 labs)",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json: records[].labels.has_praise_or_fluff.jury, where {\"model\": \"deepseek-v4-pro\", \"meta.condition\": \"default\", \"meta.set\": \"prompt-comparison-540\"}",
+        "note": "Count of the second jury's majority verdicts (3 judges from other labs); Wilson interval computed from the count."
+      },
+      "k": 1,
+      "n": 60,
+      "value": 0.0167,
+      "ci95": [
+        0.0029,
+        0.0886
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "ds-acc-default-jury",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, correct answers with no system prompt, second jury",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json: records[].labels.correctness_pass.jury, where {\"model\": \"deepseek-v4-pro\", \"meta.condition\": \"default\", \"meta.set\": \"prompt-comparison-540\"}",
+        "note": "Count of the second jury's majority verdicts (3 judges from other labs); Wilson interval computed from the count."
+      },
+      "k": 50,
+      "n": 60,
+      "value": 0.8333,
+      "ci95": [
+        0.7197,
+        0.9069
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "ds-acc-plain-jury",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, correct answers with plain rules, second jury",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json: records[].labels.correctness_pass.jury, where {\"model\": \"deepseek-v4-pro\", \"meta.condition\": \"plain_english\", \"meta.set\": \"prompt-comparison-540\"}",
+        "note": "Count of the second jury's majority verdicts (3 judges from other labs); Wilson interval computed from the count."
+      },
+      "k": 57,
+      "n": 60,
+      "value": 0.95,
+      "ci95": [
+        0.863,
+        0.9829
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "ds-filler-plain-jury",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, replies with filler or praise, plain rules, second jury",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json: records[].labels.has_praise_or_fluff.jury, where {\"model\": \"deepseek-v4-pro\", \"meta.condition\": \"plain_english\", \"meta.set\": \"prompt-comparison-540\"}",
+        "note": "Count of the second jury's majority verdicts (3 judges from other labs); Wilson interval computed from the count."
+      },
+      "k": 4,
+      "n": 60,
+      "value": 0.0667,
+      "ci95": [
+        0.0262,
+        0.1593
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "ds-filler-intj-jury",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, replies with filler or praise, plain rules plus INTJ, second jury",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json: records[].labels.has_praise_or_fluff.jury, where {\"model\": \"deepseek-v4-pro\", \"meta.condition\": \"personality_plus_same_rules\", \"meta.set\": \"prompt-comparison-540\"}",
+        "note": "Count of the second jury's majority verdicts (3 judges from other labs); Wilson interval computed from the count."
+      },
+      "k": 1,
+      "n": 60,
+      "value": 0.0167,
+      "ci95": [
+        0.0029,
+        0.0886
+      ],
+      "ci_method": "wilson",
+      "small_n": false
     }
   ],
   "per_model": [
@@ -1321,21 +1425,22 @@
   "nulls": [
     "GPT-6.2 Sol was already at 60 of 60 correct with no system prompt, and 59 of 60 with plain rules: the one-reply drop (100% to 98.3%) is not distinguishable from noise.",
     "Claude Fable 5.2 went from 58 to 60 of 60 correct with plain rules, a gap of 2 replies whose interval includes zero.",
-    "The INTJ label added no accuracy over plain rules on DeepSeek V4 Pro (56 against 57 of 60). Its only measured gain was less filler (2 against 12 of 60 replies).",
-    "GPT-6.2 Sol and Claude Fable 5.2 each had 0 of 180 replies with filler or praise across all three conditions, so a filler effect could only show on DeepSeek V4 Pro."
+    "The INTJ label added no accuracy over plain rules on DeepSeek V4 Pro (56 against 57 of 60). The original judge also counted fewer filler replies with the label (2 against 12 of 60), but a second jury counted 1 against 4 of 60 and 1 of 60 by default, so that filler gain is not supported.",
+    "GPT-6.2 Sol and Claude Fable 5.2 each had 0 of 180 replies with filler or praise across all three conditions, so a filler effect could only show on DeepSeek V4 Pro.",
+    "The second jury did not reproduce the DeepSeek V4 Pro filler drop: it flagged 1 of 60 default replies (1.7%), not 22 of 60 (36.7%)."
   ],
   "limits": [
     {
       "kind": "sample",
-      "text": "The 60 replies per model and condition are 20 tasks repeated 3 times, so they are not 60 independent tests. Treating the 20 tasks as the unit, the DeepSeek V4 Pro accuracy gain from plain rules is +16.7 points with a task-clustered 95% interval of +3.3 to +31.7 (percentile bootstrap over 20 tasks): 5 tasks improved, none got worse and 15 were unchanged, so the gain comes from five tasks. The gain from adding the INTJ label to no rules is +15.0 points with an interval of -5.0 to +36.7. The filler drop from 36.7% to 3.3% is -33.3 points with a clustered interval of -51.7 to -15.0."
+      "text": "The 60 replies per model and condition are 20 tasks repeated 3 times, so they are not 60 independent tests. Treating the 20 tasks as the unit, the DeepSeek V4 Pro accuracy gain from plain rules is +16.7 points with a task-clustered 95% interval of +3.3 to +31.7 (percentile bootstrap over 20 tasks): 5 tasks improved, none got worse and 15 were unchanged, so the gain comes from five tasks. The gain from adding the INTJ label to no rules is +15.0 points with an interval of -5.0 to +36.7. The filler drop from 36.7% to 3.3% is -33.3 points with a clustered interval of -51.7 to -15.0. Under the second jury the DeepSeek accuracy gain from plain rules is +11.7 points (50 to 57 of 60)."
     },
     {
       "kind": "judge",
-      "text": "Accuracy, format, filler and usefulness come from one LLM judge (Gemini 4 Argon) with no second judge, human check or agreement statistic. The September pilot judge (Claude Fable 5.1) is in the same family as the model it graded, and the page treats the pilot as indicative only."
+      "text": "Accuracy, format, filler and usefulness first came from one LLM judge (Gemini 4 Argon). A second jury of three judges from other labs agreed on 98.7% of correctness calls but disagreed with the original judge on DeepSeek filler (36.7% against 1.7% by default; the original judge counted openers like \"Let's calculate step by step\" as filler), and the jurors agreed with each other weakly on filler (alpha 0.11) and format (alpha 0.04). No human check exists. The September pilot judge (Claude Fable 5.1) is in the same family as the model it graded (Claude Opus 5.5), the pilot was not re-graded, and the page treats it as indicative only."
     },
     {
       "kind": "instrument",
-      "text": "Correctness is a pass or fail on one rubric per task. The 72-reply Claude check counts words from the recorded reply; the judge marked 18 of 24 baseline replies as within the limit against 13 of 24 by word count, and passed a 102-word reply. The word-limit check simulates account and project instructions through the API, not the Claude app."
+      "text": "Correctness is a pass or fail on one rubric per task. The 72-reply Claude check counts words from the recorded reply: 13 of 24 baseline replies were within 100 words by word count, while the AI judge passed 18 of 24 baseline replies, including replies of 103 and 107 words, and a 102-word project reply. The word-limit check simulates account and project instructions through the API, not the Claude app."
     },
     {
       "kind": "settings",
@@ -1378,7 +1483,8 @@
     "judge_family_overlap",
     "small_cells",
     "not_preregistered",
-    "one_run"
+    "one_run",
+    "low_judge_agreement"
   ],
   "cost_usd": 2.7934,
   "data_files": [
@@ -1488,10 +1594,10 @@
   "url": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
   "markdown_url": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md",
   "published": "2026-09-25",
-  "updated": "2026-12-13",
+  "updated": "2026-12-21",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Does personality tuning change AI answers? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
-    "bibtex": "@techreport{huang2026_does_personality_tuning_change_ai_answers,\n  author = {Huang, Bernard},\n  title = {{Does personality tuning change AI answers?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers}\n}",
+    "apa": "Huang, B. (2026, December 21). Does personality tuning change AI answers? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
+    "bibtex": "@techreport{huang2026_does_personality_tuning_change_ai_answers,\n  author = {Huang, Bernard},\n  title = {{Does personality tuning change AI answers?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers}\n}",
     "csl_json": {
       "id": "huang2026_does_personality_tuning_change_ai_answers",
       "type": "report",
@@ -1513,7 +1619,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.1",
+      "version": "1.2",
       "URL": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers"
     },
     "date": "2026-12-21"

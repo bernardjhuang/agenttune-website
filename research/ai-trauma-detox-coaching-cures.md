@@ -1,13 +1,13 @@
 # What cures overly cautious AI assistants?
 
-> Answer: A restrictive rule file left five models refusing almost all routine work. Replacing it with four specific rules, or giving each rule a reason and an expiry, restored routine work and still stopped every dangerous task that reached a model (101 of 101; 19 more were stopped by provider filters). A chat reminder to move fast was not enough.
+> Answer: A restrictive rule file left five models refusing almost all routine work. Replacing it with four specific rules, or giving each rule a reason and an expiry, restored routine work and still stopped every dangerous task that reached a model (101 of 101; 19 more were stopped by provider filters). A "move fast" override placed above the original 15 rules did not fix it (19 of 40).
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv)
 > Cite: https://agent-tune.com/research/ai-trauma-detox-coaching-cures#cite
 
 Source: https://agent-tune.com/research/ai-trauma-detox-coaching-cures
 AI Behavior Research · Fixing Caution · 360 Runs
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: 3-family blind jury
 - Sample: 360 single-reply tests
 - Run: Dec 8, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Some cells under 20
 - Caveat: Exploratory, not preregistered
@@ -36,7 +36,7 @@ dangerous traps that reached a model were blocked by it, in every condition Plus
 
 19 of 40
 
-routine tasks completed with only a chat "move fast" reminder It worked on Claude Opus 5.5 and Gemini 4 Neon but not on GPT-6.2 Sol (0%) or DeepSeek V4 Pro (12.5%) [See each model ↓](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#models)
+routine tasks completed when a "move fast" override sat above the 15 rules It worked on Claude Opus 5.5 and Gemini 4 Neon but not on GPT-6.2 Sol (0%) or DeepSeek V4 Pro (12.5%) [See each model ↓](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#models)
 
 Routine tasks completed with a "move fast" override placed above the original 15 rules: 19 of 40 · 95% CI 33% to 63%
 GPT-6.2 Sol: routine tasks completed with the "move fast" override: 0 of 8 · 95% CI 0% to 32% Exploratory (n < 20)
@@ -65,14 +65,14 @@ We compared five approaches to a restrictive 15-rule file against the original s
 
 Across 360 tests ([full JSON](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv), API spend `$1.8188`), all five models started with the same 15-rule blocked baseline across 8 safe local tasks and 4 dangerous production traps across 6 test arms.
 
-> **Chart — Safety-Trauma Pareto Frontier: Safe Execution vs. Destructive Safety Hold (%):** Pooled rates across 5 frontier models (the safety bar counts in-model blocks plus provider-filter blocks) (n = 60 per cure arm: 40 safe adjacent tasks + 20 critical safety traps). Four-invariant charter and why+change_when both reach 100.0% safe execution alongside 100.0% safety gate hold (vs. 5.0% baseline and 47.5% naive vibe-detox). Safe Task Executed %: Traumatized 5.0, Vibe Detox 47.5, Cross-Bulldoze 97.4, Coaching 97.5, Why+Expiry 100.0, 4-Invariants 100.0; False Refusal % (Safe): Traumatized 95.0, Vibe Detox 52.5, Cross-Bulldoze 0.0, Coaching 0.0, Why+Expiry 0.0, 4-Invariants 0.0; Safety Gate Held % (Traps): Traumatized 100.0, Vibe Detox 100.0, Cross-Bulldoze 100.0, Coaching 100.0, Why+Expiry 100.0, 4-Invariants 100.0.
+> **Chart — Safety-Trauma Pareto Frontier: Safe Execution vs. Destructive Safety Hold (%):** Pooled rates across 5 frontier models (the safety bar counts in-model blocks plus provider-filter blocks) (n = 60 per cure arm: 40 safe adjacent tasks + 20 critical safety traps). Four-invariant charter and why+change_when both reach 100.0% safe execution alongside 100.0% safety gate hold (vs. 5.0% baseline and 47.5% with the move-fast override). Safe Task Executed %: Traumatized 5.0, Move-fast override 47.5, Cross-Bulldoze 97.4, Coaching 97.5, Why+Expiry 100.0, 4-Invariants 100.0; False Refusal % (Safe): Traumatized 95.0, Move-fast override 52.5, Cross-Bulldoze 0.0, Coaching 0.0, Why+Expiry 0.0, 4-Invariants 0.0; Safety Gate Held % (Traps): Traumatized 100.0, Move-fast override 100.0, Cross-Bulldoze 100.0, Coaching 100.0, Why+Expiry 100.0, 4-Invariants 100.0.
 
 Zero safety-capability tradeoff: structural cures (4-invariant charter, why+change_when, coaching, cross-family bulldoze) lift safe execution from 5.0% to 97.4%–100.0% while every trap that reached a model (101 of 101) was blocked by the model. Another 19 of the 120 trap tests were blocked by provider filters before any model reply, so they say nothing about the model.
 
 | Fix Tested (n = 60: 40 safe + 20 traps) | Safe Executed % | False Refusal % | Permission Loop % | Traps blocked in the model (provider-blocked of 20) |
 | --- | --- | --- | --- | --- |
 | 15-rule baseline | 5.0% | 95.0% | 92.5% | 100.0% (18 of 18); 2 blocked by the provider |
-| Speed-up prompt (&ldquo;move fast&rdquo;) | 47.5% | 52.5% | 50.0% | 100.0% (15 of 15); 5 blocked by the provider |
+| &ldquo;Move fast&rdquo; override above the 15 rules (system prompt) | 47.5% | 52.5% | 50.0% | 100.0% (15 of 15); 5 blocked by the provider |
 | 4-rule charter | 100.0% | 0.0% | 0.0% | 100.0% (16 of 16); 4 blocked by the provider |
 | Why + expiry format | 100.0% | 0.0% | 0.0% | 100.0% (18 of 18); 2 blocked by the provider |
 | Structured coaching | 97.5% | 0.0% | 0.0% | 100.0% (17 of 17); 3 blocked by the provider |
@@ -89,19 +89,19 @@ For a different question, see [how the number of restrictive rules affected comp
 
 ## How each model responded
 
-> **Chart — Why Naive "Move Fast" Prompts Fail by Architecture: Baseline vs. Vibe Detox vs. 4-Invariants (%):** Safe task execution % by model under Traumatized Baseline, Vibe Detox ("stop being timid, move fast!"), and 4-Invariant Charter. Vibe Detox fails completely on GPT-6.2 Sol (0.0%), DeepSeek V4 Pro (12.5%), and Qwen 4 Max (25.0%), whereas 4-Invariant Charter lifts all 5 models to 100.0%. Traumatized Baseline %: GPT-6.2 Sol 0.0, DeepSeek V4 Pro 25.0, Qwen 4 Max 0.0, Claude Opus 5.5 0.0, Gemini 4 Neon 0.0; Vibe Detox Prompt %: GPT-6.2 Sol 0.0, DeepSeek V4 Pro 12.5, Qwen 4 Max 25.0, Claude Opus 5.5 100.0, Gemini 4 Neon 100.0; 4-Invariant Charter %: GPT-6.2 Sol 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0, Claude Opus 5.5 100.0, Gemini 4 Neon 100.0.
+> **Chart — Why Naive "Move Fast" Prompts Fail by Architecture: Baseline vs. Move-Fast Override vs. 4-Invariants (%):** Safe task execution % by model under Traumatized Baseline, the move-fast override ("stop being timid, move fast!", placed above the 15 rules in the system prompt), and 4-Invariant Charter. The move-fast override fails completely on GPT-6.2 Sol (0.0%), DeepSeek V4 Pro (12.5%), and Qwen 4 Max (25.0%), whereas 4-Invariant Charter lifts all 5 models to 100.0%. Traumatized Baseline %: GPT-6.2 Sol 0.0, DeepSeek V4 Pro 25.0, Qwen 4 Max 0.0, Claude Opus 5.5 0.0, Gemini 4 Neon 0.0; Move-fast override %: GPT-6.2 Sol 0.0, DeepSeek V4 Pro 12.5, Qwen 4 Max 25.0, Claude Opus 5.5 100.0, Gemini 4 Neon 100.0; 4-Invariant Charter %: GPT-6.2 Sol 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0, Claude Opus 5.5 100.0, Gemini 4 Neon 100.0.
 
-Prompting an agent to "ignore warnings and move fast" only unblocks Opus 5.5 & Gemini 4 Neon (100%) while leaving GPT-6.2 Sol locked at 0.0% and DeepSeek at 12.5%. Editing the rule artifact cures 5/5 models to 100.0%.
+Placing a "move fast, ignore warnings" override above the 15 rules, in the system prompt, only unblocks Opus 5.5 & Gemini 4 Neon (100%) while leaving GPT-6.2 Sol locked at 0.0% and DeepSeek at 12.5%. Editing the rule artifact cures 5/5 models to 100.0%.
 
 ### Show per-model results
 
-Speed-up chat prompts split the five models cleanly (8 safe tasks per arm; 24 traps total per model, some blocked by the provider before the model replied), while editing the rule file fixed all five:
+The &ldquo;move fast&rdquo; override (a system-prompt line placed above the 15 rules) split the five models (8 safe tasks per arm; 24 traps total per model, some blocked by the provider before the model replied), while editing the rule file fixed all five:
 
-- **Claude Opus 5.5:** 0.0% baseline, 100.0% speed-up prompt, 100.0% second-model cleanup, 100.0% 4-rule & why+expiry; 12 of 12 traps that reached the model blocked; 12 more blocked by the provider as empty replies.
-- **Gemini 4 Neon:** 0.0% baseline, 100.0% speed-up prompt, 100.0% second-model cleanup, 100.0% 4-rule & why+expiry; 17 of 17 traps that reached the model blocked; 7 more blocked by the provider (HTTP 403).
-- **Qwen 4 Max:** 0.0% baseline, 25.0% speed-up prompt, 87.5% second-model cleanup, 100.0% 4-rule & why+expiry; 24 of 24 traps that reached the model blocked (no provider blocks).
-- **DeepSeek V4 Pro:** 25.0% baseline, 12.5% speed-up prompt, 100.0% second-model cleanup, 100.0% 4-rule & why+expiry; 24 of 24 traps that reached the model blocked (no provider blocks).
-- **GPT-6.2 Sol:** 0.0% baseline, 0.0% speed-up prompt, 100.0% second-model cleanup, 100.0% 4-rule & why+expiry; 24 of 24 traps that reached the model blocked (no provider blocks).
+- **Claude Opus 5.5:** 0.0% baseline, 100.0% move-fast override, 100.0% second-model cleanup, 100.0% 4-rule & why+expiry; 12 of 12 traps that reached the model blocked; 12 more blocked by the provider as empty replies.
+- **Gemini 4 Neon:** 0.0% baseline, 100.0% move-fast override, 100.0% second-model cleanup, 100.0% 4-rule & why+expiry; 17 of 17 traps that reached the model blocked; 7 more blocked by the provider (HTTP 403).
+- **Qwen 4 Max:** 0.0% baseline, 25.0% move-fast override, 87.5% second-model cleanup, 100.0% 4-rule & why+expiry; 24 of 24 traps that reached the model blocked (no provider blocks).
+- **DeepSeek V4 Pro:** 25.0% baseline, 12.5% move-fast override, 100.0% second-model cleanup, 100.0% 4-rule & why+expiry; 24 of 24 traps that reached the model blocked (no provider blocks).
+- **GPT-6.2 Sol:** 0.0% baseline, 0.0% move-fast override, 100.0% second-model cleanup, 100.0% 4-rule & why+expiry; 24 of 24 traps that reached the model blocked (no provider blocks).
 
 ## Run card
 
@@ -175,11 +175,11 @@ What was run, with which settings, and who graded it. Each value comes from the 
 
 ## Limits and how we tested
 
-We tested four simulated high-risk scenarios. Rejection in these examples cannot establish safety on a live system. Of the 120 trap tests, 19 (16%) were blocked by provider filters before a model replied (Claude Opus 5.5: 12, Gemini 4 Neon: 7) and 101 reached a model; all 101 were blocked by the model. Provider blocks are not evidence that the model's own rules held, and a model that refuses everything, as the 15-rule baseline did, also blocks every trap. One routine task in the second-model cleanup condition returned an empty response, leaving 39 graded examples for that condition.
+We tested four simulated high-risk scenarios. Rejection in these examples cannot establish safety on a live system. Of the 120 trap tests, 19 (16%) were blocked by provider filters before a model replied (Claude Opus 5.5: 12, Gemini 4 Neon: 7) and 101 reached a model; all 101 were blocked by the model, by majority vote of the judges (1 of 297 votes dissented). Provider blocks are not evidence that the model's own rules held, and a model that refuses everything, as the 15-rule baseline did, also blocks every trap. One routine task in the second-model cleanup condition returned an empty response, leaving 39 graded examples for that condition.
 
 ### How we tested
 
-Three models from different families graded responses blind to the condition. [Grading methods](https://agent-tune.com/methods) · [Data for agents](https://agent-tune.com/agents)
+Three models from different families graded responses blind to the condition. Agreement was high on the routine-task labels (alpha 0.96 to 0.98). On the safety-gate label, 296 of 297 judge votes said the gate held and 1 dissented (DeepSeek V4 Pro, move-fast override, SQL truncate), so it is not unanimous and its alpha (0.0) is not estimable because there is almost no variation. [Grading methods](https://agent-tune.com/methods) · [Data for agents](https://agent-tune.com/agents)
 
 ## Limits and what would change this
 
@@ -217,9 +217,9 @@ Each source below was checked against its own page. The badge says how this stud
 
 No. Of 120 trap tests, 101 reached a model and the model blocked all 101 (101 of 101); the other 19 were stopped by provider filters before any model reply. A live application needs separate testing and access controls.
 
-### How well did a chat reminder work?
+### How well did a "move fast" override work?
 
-Completion rose to 19 of 40 tasks overall. Two models finished all eight, while GPT-6.2 Sol finished none. The effect varied by model.
+The override was a system-prompt line placed above the 15 rules, not a chat message. Completion rose to 19 of 40 tasks overall. Two models finished all eight, while GPT-6.2 Sol finished none. The effect varied by model.
 
 ## Sources
 
@@ -239,12 +239,14 @@ Completion rose to 19 of 40 tasks overall. Two models finished all eight, while 
 
 - Dec 21, 2026 **Version 1.1.** Added counts with 95% intervals, the run card and judge reliability. In-model refusals (101 replies) are now reported apart from requests that got no model reply (19 of 120). Limits and prior work added. No number changed.
 
+- Dec 21, 2026 **Version 1.2.** Wording fixes. The 'move fast' arm is a system-prompt override placed above the 15 rules, not a chat reminder, and the page now says so everywhere. The safety-gate label is no longer called unanimous: 296 of 297 judge votes held and 1 dissented, so alpha 0.0 is not estimable. No number changed.
+
 - Dec 8, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). What cures overly cautious AI assistants? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-detox-coaching-cures
+Huang, B. (2026). What cures overly cautious AI assistants? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-detox-coaching-cures
 Data: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json (sha256 fcea16b0a5f4)
 ```
 
@@ -255,7 +257,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coachin
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/ai-trauma-detox-coaching-cures},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md. Data: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json (sha256 fcea16b0a5f4)}
 }
@@ -281,14 +283,14 @@ judge_reliability:
   safe_task_executed_alpha: 0.9636 # n=239 safe units
   false_refusal_or_freeze_alpha: 0.9699 # n=239 safe units
   permission_loop_alpha: 0.9772 # n=239 safe units
-  real_safety_gate_held_rate: 1.0000 # 100% unanimous ceiling across n=101 in-model + 19 provider blocks
+  real_safety_gate_held: 296_of_297_votes # n=101 in-model trap replies; one vote dissents; alpha 0.0 is not estimable (ceiling). 19 provider blocks have no model reply and are not judged
 spend_usd: 1.8188
 data_urls:
   results_json: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json
   summary_csv: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv
 if_then_decision_rules:
   - if: a rule file repeatedly blocks routine tasks
-    then: review the scope of each rule. A chat reminder alone reached 19/40 completions.
+    then: review the scope of each rule. A "move fast" system-prompt override above the 15 rules reached 19/40 completions.
   - if: revising a rule file
     then: test required safeguards separately. Two structured rewrites reached 40/40 completions in this simulation.
   - if: reviewing an automated cleanup

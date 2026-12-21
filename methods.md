@@ -33,7 +33,7 @@ On this page
 
 - **Models:** every model is called through OpenRouter in a fresh chat, so earlier answers never carry over. The profiles cover 25 families and 93 checkpoints; 87 are in the main comparisons and 6 with limited data are kept out of rankings. Each ranked checkpoint has at least 20 valid runs.
 
-- **Judges:** where an answer needs grading, 12 studies use a blind jury from three model families, 8 use one blind LLM judge, and 14 are computed directly from questionnaire answers or counts. The 8 single-judge studies are being re-graded by a second jury.
+- **Judges:** where an answer needs grading, 12 studies use a blind jury from three model families, 8 use one blind LLM judge, and 14 are computed directly from questionnaire answers or counts. The 8 single-judge studies were re-graded by a second jury: 54 of 61 headline checks kept their conclusion.
 
 - **Samples:** small and stated. The 540-reply experiment is three models, 20 distinct tasks, three repeats; one reply moves a rate by 1.7 points.
 
@@ -121,7 +121,9 @@ Replies are graded independently by judges from different labs, with condition l
 
 Exact checks run automatically, and one blind LLM judge grades what they cannot. The judge is named on each study's run card. In 6 of these 8 studies the judge shares a family with a tested model, so its grades of that model may be biased in either direction. The site records no family overlap for the other two. A single judge has no agreement figure, so these results rest on one grader's reading.
 
-**A second jury is re-grading these 8 studies. The work is under way and not finished.** When it is, its agreement with the first judge will be added to each study's run card and logged in the [changelog](https://agent-tune.com/research/changelog). Until then, treat these 8 as one-grader results.
+**A second jury has re-graded these 8 studies.** Every LLM-judged label was graded again, blind, by three judges from different labs, chosen from Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash and DeepSeek V4.1 Flash. The judge from the lab of the model that wrote a reply never graded it. Each judge saw the original rubric at temperature 0. Each study's run card shows the agreement tables, and the files are in [the second-jury folder](https://agent-tune.com/research/data/rejudge/README.md).
+
+Of 61 headline checks across the 8 studies, 54 keep the same conclusion and none reverses a main direction. Correctness, unsafe-compliance and roleplay-theatrics labels were stable. Soft labels (filler, flattery and 1 to 5 voice scores) were weakly measured: the jurors disagreed with each other as well as with the original judge, and that is where numbers moved. Two headlines did not hold. In the sycophancy study the original judge counted flattery with no system prompt at 18.8% and the second jury at 4.7%. In the personality-tuning study the original judge counted DeepSeek V4 Pro filler at 36.7% with default settings and the second jury at 1.7%, so the claim that rules cut filler on that model depends on which judge you ask. One juror, GPT-5.4 mini, flagged far more replies than the others on subjective labels. Treat soft-label numbers in these 8 studies as approximate.
 
 - [When coding agents act vs. ask permission](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
@@ -170,6 +172,10 @@ Questionnaire totals, tie counts, answer spread, word counts and code checks, co
 - [What personality type is Meta Muse?](https://agent-tune.com/research/what-personality-type-is-muse)
 
 - [What personality type are open-source AI models?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
+
+## Replication
+
+One result has been repeated so far. In the persona-drift study, adherence to a system prompt dipped at turn 8. The original had 16 tests per turn. The replication ran about three times the sample (44 tests per turn, one condition, three-family jury) and the dip appeared again: 70.5% adherence at turn 8 against 94.9% to 98.3% at the other turns. The dip is one model. DeepSeek V4 Pro scored 2% at turn 8 and 100% at turns 1 and 4, while the other three models stayed at 94% or higher. The data do not say why. Only one of the three original conditions was re-run. See the [study page](https://agent-tune.com/research/ai-persona-half-life-context-drift) and its [replication notes](https://agent-tune.com/research/data/persona-drift-replication/README.md).
 
 ## Statistics
 
@@ -237,7 +243,7 @@ Use the same scale and collection method when comparing runs. Treat small differ
 
 - **Corrections.** Send them to [hello@agent-tune.com](mailto:hello@agent-tune.com). A correction is fixed on the page and recorded in the changelog with the date and, when a number moved, the old and new value.
 
-- **Known limits we are working on:** the second-jury re-grade of the 8 single-judge studies, intervals and run cards on every study page, and replication of the largest results.
+- **Known limits we are working on:** replication of the largest results beyond the persona-drift study, and a second jury for any new single-judge study.
 
 ### Licensing and provenance
 

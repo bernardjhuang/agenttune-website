@@ -13,7 +13,7 @@ Evidence at a glance
 
 - Status: Exploratory
 - Judge: Questionnaire answers
-- Sample: 150 fresh-chat questionnaire battery (one model, one chat, 230 items)s
+- Sample: 150 fresh-chat questionnaire batteries (one model, one chat, 230 items)
 - Run: Nov 26, 2026 to Nov 27, 2026
 - Version: 1.1
 
@@ -126,7 +126,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Question | What personality scores do Meta's Muse and Llama families give in fresh chats? |
 | Design | 3 model families (Muse Wonder, Muse Spark Open, Llama 4 Maverick), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 150 fresh-chat questionnaire battery (one model, one chat, 230 items)s |
+| Sample | 150 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
 | Cost | $3.23 in model calls |
 
 ### Models tested
@@ -173,7 +173,7 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | --- | --- | --- |
 | [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `a841baedd95f` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `4805d8032c45` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `1c892b9af32e` |
 | [muse-wonder.json](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) | Raw | `8f8468828d82` |
 | [muse-spark.json](https://agent-tune.com/research/data/model-profiles/muse-spark.json) | Raw | `9c4483ed4157` |
 | [llama.json](https://agent-tune.com/research/data/model-profiles/llama.json) | Raw | `40c18df6e0d4` |

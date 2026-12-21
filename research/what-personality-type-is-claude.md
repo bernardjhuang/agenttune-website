@@ -13,7 +13,7 @@ Evidence at a glance
 
 - Status: Exploratory
 - Judge: Questionnaire answers
-- Sample: 199 fresh-chat questionnaire battery (one model, one chat, 230 items)s
+- Sample: 199 fresh-chat questionnaire batteries (one model, one chat, 230 items)
 - Run: Nov 26, 2026 to Nov 27, 2026
 - Version: 1.1
 
@@ -142,7 +142,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Question | What personality scores do Anthropic's four Claude families give in fresh chats, and how steady are they? |
 | Design | 4 model families (Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5), latest checkpoint of each, 49 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 199 fresh-chat questionnaire battery (one model, one chat, 230 items)s |
+| Sample | 199 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
 | Cost | $28.51 in model calls |
 
 ### Models tested
@@ -190,7 +190,7 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | --- | --- | --- |
 | [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `a841baedd95f` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `4805d8032c45` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `1c892b9af32e` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |

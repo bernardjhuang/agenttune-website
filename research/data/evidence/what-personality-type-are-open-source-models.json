@@ -5,7 +5,7 @@
   "question": "What personality scores do 12 open-weight (or open-weight-and-proprietary) model families give in fresh chats?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-09-25",
@@ -21,6 +21,11 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "The verdict named Cohere Command A as giving the steadiest answers; its zero spread is midpoint abstention. It now leaves Cohere out. The lede said proprietary chatbots cluster between 43 and 50 out of 50 on Agreeableness, but Claude Haiku 5.5 is 38.0; it now says all but Claude Haiku, between 43.9 and 49.5. Where DeepSeek V4 Pro is given at 1.352 bits, the page now says the November consistency study reports 1.499 for the same model from a different run, with plain entropy on 100 sheets instead of the Miller-Madow estimate on 50 chats. No number changed."
     }
   ],
   "collected": {
@@ -716,10 +721,10 @@
   "url": "https://agent-tune.com/research/what-personality-type-are-open-source-models",
   "markdown_url": "https://agent-tune.com/research/what-personality-type-are-open-source-models.md",
   "published": "2026-09-25",
-  "updated": "2026-11-26",
+  "updated": "2026-12-21",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models",
-    "bibtex": "@techreport{huang2026_what_personality_type_are_open_source_models,\n  author = {Huang, Bernard},\n  title = {{What personality types do open-weight AI models test as across 12 families?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/what-personality-type-are-open-source-models}\n}",
+    "apa": "Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models",
+    "bibtex": "@techreport{huang2026_what_personality_type_are_open_source_models,\n  author = {Huang, Bernard},\n  title = {{What personality types do open-weight AI models test as across 12 families?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/what-personality-type-are-open-source-models}\n}",
     "csl_json": {
       "id": "huang2026_what_personality_type_are_open_source_models",
       "type": "report",
@@ -741,7 +746,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.1",
+      "version": "1.2",
       "URL": "https://agent-tune.com/research/what-personality-type-are-open-source-models"
     },
     "date": "2026-12-21"

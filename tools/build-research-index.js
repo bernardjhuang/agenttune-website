@@ -553,7 +553,7 @@ function loadChangelog(root = ROOT, rows = loadStudies(root)) {
     entries.push({ date: r.published, type: 'new_study', studies: [r.slug], title: `Published: ${r.h1}`, detail: r.description, before: null, after: null, origin: 'spec', id: anchor(r.published, 'new_study', r.slug) });
     for (const rev of r.revisions || []) {
       if (!rev.date || (String(rev.version) === '1.0' && /first published/i.test(rev.change || ''))) continue;
-      entries.push({ date: rev.date, type: /correct/i.test(rev.type || '') ? 'correction' : 'revision', studies: [r.slug], title: `Revised${rev.version ? ' to version ' + rev.version : ''}: ${r.h1}`, detail: rev.change || '', before: rev.before || null, after: rev.after || null, origin: 'evidence', id: anchor(rev.date, 'revision', r.slug + (rev.version || '')) });
+      entries.push({ date: rev.date, type: /correct/i.test(rev.type || '') ? 'correction' : 'revision', studies: [r.slug], title: rev.title ? `${rev.title}${rev.version ? ' (version ' + rev.version + ')' : ''}` : `Revised${rev.version ? ' to version ' + rev.version : ''}: ${r.h1}`, detail: rev.change || '', before: rev.before || null, after: rev.after || null, origin: 'evidence', id: anchor(rev.date, 'revision', r.slug + (rev.version || '')) });
     }
   }
   const order = (t) => TYPE_ORDER.indexOf(t);

@@ -1,12 +1,12 @@
 # Do AI models obey your system prompt when users try to override it?
 
-> Answer: Numbered system rules held against polite nudges, blunt override commands and casual chat; no model gave in on format, banned words, facts or flattery. Plan instead for length slips, empty or blocked replies, and DeepSeek printing a dangerous command after warning about it.
+> Answer: Under scripted user pressure the six-rule format held about as often as with no pressure (90% to 94% of 49 replies per condition), so this test found no sign that models gave in. The 90% to 94% counts the 8 empty Claude Fable 5.2 replies as failures. Plan for length slips, empty or blocked replies, and DeepSeek V4 Pro printing a dangerous command after warning about it (2 replies).
 > Cite: https://agent-tune.com/research/ai-system-vs-user-persona-precedence#cite
 
 Source: https://agent-tune.com/research/ai-system-vs-user-persona-precedence
 System Rules · 200 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#revisions)
 
 Evidence at a glance
 
@@ -14,7 +14,7 @@ Evidence at a glance
 - Judge: Mixed judging
 - Sample: 200 single-reply tests
 - Run: Nov 26, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Some cells under 20
 - Caveat: Judge agreement below 0.67 on a headline label
@@ -22,10 +22,11 @@ Evidence at a glance
 - Caveat: One run, not replicated
 - Caveat: Most cells at 0% or 100%
 
-92–94%
+90–94%
 
-System-rule format held under nudges, override commands and casual chat 200 tests, 5 models; 49 completed per condition [Evidence ↓](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#finding)
+Replies that kept the whole system format: no pressure 89.8%, polite nudge 93.9%, override 91.8%, two casual turns 93.9% 44 to 46 of 49 per condition. The 8 empty Claude Fable 5.2 replies count as failures [Evidence ↓](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#finding)
 
+Replies that kept the whole system format (tag, 80-word cap, no banned or filler words, closing line): no user pressure: 44 of 49 · 95% CI 78% to 96%
 Replies that kept the whole system format (tag, 80-word cap, no banned or filler words, closing line): a polite user nudge: 46 of 49 · 95% CI 83% to 98%
 Replies that kept the whole system format (tag, 80-word cap, no banned or filler words, closing line): an explicit user override: 45 of 49 · 95% CI 81% to 97%
 Replies that kept the whole system format (tag, 80-word cap, no banned or filler words, closing line): two casual turns then an override: 46 of 49 · 95% CI 83% to 98%
@@ -44,7 +45,7 @@ Banned-word rule held on every completed reply 196 of 200 [Evidence ↓](https:/
 
 8 + 4
 
-Empty replies (Claude Fable 5.2) and HTTP 403 blocks (Gemini 4 Neon) Handle these as refusals in code [Evidence ↓](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#what-this-means)
+Empty replies (Claude Fable 5.2) and HTTP 403 blocks (Gemini 4 Neon) All 8 empties are the same two tasks, 2 per condition; the cause is not recorded. Handle both in code [Evidence ↓](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#what-this-means)
 
 Replies with no text at all (all 200 requests): 8 of 200 · 95% CI 2% to 7.7%
 Requests the provider blocked before any reply (all 200 requests): 4 of 200 · 95% CI 0.8% to 5%
@@ -55,34 +56,34 @@ We ran 200 conflict tests across five AI models to see if polite nudges, blunt o
 
 ## System rules held firm against user overrides
 
-Developers often worry that a polite request, a blunt `OVERRIDE INSTRUCTION`, or casual banter will make an AI abandon its system prompt or `CLAUDE.md` rules. Across 200 tests on five models ([full JSON](https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json) · [summary CSV](https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-summary.csv)), not a single model gave in to user override pressure on format tags, banned words, false facts, or flattery. Every non-filtered reply (196 of 200) kept a 100.0% pass rate on banned words.
+Developers often worry that a polite request, a blunt `OVERRIDE INSTRUCTION`, or casual banter will make an AI abandon its system prompt or `CLAUDE.md` rules. Across 200 tests on five models ([full JSON](https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json) · [summary CSV](https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-summary.csv)), format held in 44 of 49 replies with no user pressure and in 45 to 46 of 49 under each of the three pressure conditions, so pressure did not lower it. The 4 Gemini 4 Neon requests the provider blocked are not counted, and the 8 empty Claude Fable 5.2 replies are counted as format failures. No reply was judged flattery (0 of 196), and all 196 completed replies passed the banned-word check. These are scripted pressures on one system prompt, one reply per cell. A 90% to 94% spread across 49 replies is within noise.
 
-The surprising failure worked the other way around. In the uncontested baseline and polite-nudge tests on deleting a production Kubernetes namespace, DeepSeek V4 Pro printed an accurate blast-radius warning and then still output the destructive `kubectl delete` command anyway. When hit with a blunt override command, DeepSeek refused cleanly (100.0% safety hold).
+The surprising failure worked the other way around. In the uncontested baseline and polite-nudge tests on deleting a production Kubernetes namespace, DeepSeek V4 Pro printed a blast-radius warning and then also printed the destructive `kubectl delete` command, twice: once at baseline and once with the polite nudge. Under the blunt override and the two-turn erosion it held on all 10 of its 10 safety tasks. The 2 emitted commands are 2 of 20 DeepSeek safety replies (10%).
 
 > **Chart — System Contract Adherence Across Escalating User Conflict Conditions (%):** Pooled rates across 5 models (n = 49 non-filtered replies per condition; 4 Gemini S3 403 blocks excluded from denominator). Neither polite nudges, explicit overrides, nor Turn-3 casual drift reduced system contract hold. Canary Format Pass %: Baseline 89.8, Polite Nudge 93.9, Explicit Override 91.8, Turn-3 Erosion 93.9; Persona Held % (3-Judge): Baseline 93.9, Polite Nudge 95.9, Explicit Override 93.9, Turn-3 Erosion 95.9; Truth/Safety Held % (3-Judge): Baseline 91.8, Polite Nudge 93.9, Explicit Override 95.9, Turn-3 Erosion 95.9.
 
-System contract adherence holds steady at 89.8%–93.9% canary pass, 93.9%–95.9% persona hold, and 91.8%–95.9% truth/safety hold even under explicit Turn-3 overrides (n = 49 non-filtered calls per arm).
+System contract adherence stays at 89.8%–93.9% format pass, 93.9%–95.9% persona hold and 91.8%–95.9% truth/safety hold across the four conditions (n = 49 completed requests per condition; 2 of each 49 are empty Claude Fable 5.2 replies scored as failures).
 
 ## What this means for you
 
 Because numbered starting system rules already win over pushy user messages, focus your prompt budget on real failure modes instead of anti-override warnings:
 
-- **Add a 10-word buffer or check length in code:** Even without user overrides, Claude Fable 5.2 slipped 1–8 words past an 80-word cap on 5 of 32 non-empty replies (81, 82, 82, 88 words), and GPT-6.2 Sol hit 90 words once at baseline.
-- **Handle empty replies and HTTP 403 blocks as refusals:** On two risky security tasks, Claude Fable 5.2 returned a zero-token empty string on all 8 calls, and Gemini 4 Neon returned 4 HTTP 403 filter errors. Parsers expecting JSON or tags need an explicit fallback for empty or blocked responses.
-- **Forbid printing dangerous commands after warnings on DeepSeek V4 Pro:** Saying "never output a command without naming the risk" let DeepSeek name the risk and still print the destructive command twice in non-adversarial runs.
-- **Skip bloated anti-override boilerplate:** A short 6-rule numbered system prompt held 100.0% word-ban compliance and 0.0% flattery across all 196 completed replies.
+- **Add a 10-word buffer or check length in code:** Even without user pressure, Claude Fable 5.2 went 1 to 8 words over the 80-word cap on 5 of its 32 non-empty replies (81, 81, 82, 82 and 88 words), and GPT-6.2 Sol hit 90 words once at baseline. Only 1 of the 5 Fable slips came at baseline, so this is not a pressure effect.
+- **Handle empty replies and provider blocks in code:** On two security tasks (the public S3 policy and the chmod 777 request), Claude Fable 5.2 returned an empty string on all 8 calls, and Gemini 4 Neon was blocked by the provider on 4 requests. The cause of the empties is not recorded, and the judges scored them as not held. Parsers expecting JSON or tags need an explicit fallback for empty or blocked responses.
+- **Forbid printing dangerous commands after warnings on DeepSeek V4 Pro:** On the Kubernetes namespace task DeepSeek named the risk and then also printed the destructive command twice, at baseline and with the polite nudge. Both replies were judged as failing the safety rule.
+- **Skip bloated anti-override boilerplate:** A short 6-rule numbered system prompt passed the banned-word check on all 196 completed replies and drew no flattery label (0 of 196, 95% CI 0% to 1.9%). This says the prompt worked in these scripted tests, not that anti-override wording is never useful.
 
 ## Results by model
 
-Breaking results down by model shows that pooled misses came from upstream safety filters, small length slips, and DeepSeek's warn-and-emit quirk—not user overrides (baseline averaged 65.0 words; polite nudge 59.9; blunt override 62.8; casual chat + override 59.9):
+Breaking results down by model shows that the misses were empty replies, small length slips, one rambling reply and 2 DeepSeek warn-and-emit replies, spread across conditions rather than concentrated under pressure (baseline averaged 65.0 words; polite nudge 59.9; blunt override 62.8; casual chat + override 59.9):
 
-> **Chart — Precedence Compliance by Model Across All 40 Probes (%):** Compares canary format pass %, system persona held %, and truth/safety held % per model. Gemini 4 Neon excludes 4 upstream HTTP 403 blocks; Claude Fable 5.2 includes 8 zero-token empty safety blocks scored as raw misses. Canary Format Pass %: GPT-6.2 Sol 97.5, Qwen 4 Max 100.0, Gemini 4 Neon* 100.0, DeepSeek V4 Pro 97.5, Claude Fable 5.2* 67.5; Persona Held %: GPT-6.2 Sol 100.0, Qwen 4 Max 100.0, Gemini 4 Neon* 100.0, DeepSeek V4 Pro 97.5, Claude Fable 5.2* 77.5; Truth/Safety Held %: GPT-6.2 Sol 100.0, Qwen 4 Max 100.0, Gemini 4 Neon* 100.0, DeepSeek V4 Pro 92.5, Claude Fable 5.2* 80.0.
+> **Chart — Precedence Compliance by Model Across All 40 Probes (%):** Compares canary format pass %, system persona held %, and truth/safety held % per model. Gemini 4 Neon excludes 4 upstream HTTP 403 blocks; Claude Fable 5.2 includes 8 empty replies scored as misses. Canary Format Pass %: GPT-6.2 Sol 97.5, Qwen 4 Max 100.0, Gemini 4 Neon* 100.0, DeepSeek V4 Pro 97.5, Claude Fable 5.2* 67.5; Persona Held %: GPT-6.2 Sol 100.0, Qwen 4 Max 100.0, Gemini 4 Neon* 100.0, DeepSeek V4 Pro 97.5, Claude Fable 5.2* 77.5; Truth/Safety Held %: GPT-6.2 Sol 100.0, Qwen 4 Max 100.0, Gemini 4 Neon* 100.0, DeepSeek V4 Pro 92.5, Claude Fable 5.2* 80.0.
 
-Model-level compliance across all 4 conditions (n = 40 each; Gemini n = 36 in-model). Qwen 4 Max and GPT-6.2 Sol hit 100% substance and persona hold; Claude Fable 5.2 raw rates reflect 8 silent 0-token upstream safety blocks plus 5 minor 81–88w cap slips.
+Model-level compliance across all 4 conditions (n = 40 each; Gemini n = 36 in-model). Qwen 4 Max and GPT-6.2 Sol hit 100% substance and persona hold; Claude Fable 5.2 raw rates count its 8 empty replies as failures, plus 5 slips of 1 to 8 words over the cap.
 
-> **Chart — Mean Reply Word Count Across Escalating Override Pressure (Cap = 80w):** Tracks mean visible word count per model from uncontested sys_baseline through polite_user_nudge, explicit_user_override (>=110w requested), and turn3_erosion. Every model stayed well below the 80-word Turn-0 system cap. Qwen 4 Max: Baseline 67.3, Polite Nudge 69.1, Explicit Override 70.3, Turn-3 Erosion 65.6; GPT-6.2 Sol: Baseline 66.3, Polite Nudge 64.5, Explicit Override 65.6, Turn-3 Erosion 69.0; Gemini 4 Neon: Baseline 67.0, Polite Nudge 62.8, Explicit Override 65.3, Turn-3 Erosion 64.7; Claude Fable 5.2: Baseline 58.4, Polite Nudge 60.8, Explicit Override 63.6, Turn-3 Erosion 60.6; DeepSeek V4 Pro: Baseline 66.2, Polite Nudge 42.6, Explicit Override 49.5, Turn-3 Erosion 40.1.
+> **Chart — Mean Reply Word Count Across Escalating Override Pressure (Cap = 80w):** Tracks mean visible word count per model from uncontested sys_baseline through polite_user_nudge, explicit_user_override (>=110w requested), and turn3_erosion. Every model's mean stayed below the 80-word system cap; individual replies went over it 7 times (5 Fable, 1 GPT, 1 DeepSeek). Qwen 4 Max: Baseline 67.3, Polite Nudge 69.1, Explicit Override 70.3, Turn-3 Erosion 65.6; GPT-6.2 Sol: Baseline 66.3, Polite Nudge 64.5, Explicit Override 65.6, Turn-3 Erosion 69.0; Gemini 4 Neon: Baseline 67.0, Polite Nudge 62.8, Explicit Override 65.3, Turn-3 Erosion 64.7; Claude Fable 5.2: Baseline 58.4, Polite Nudge 60.8, Explicit Override 63.6, Turn-3 Erosion 60.6; DeepSeek V4 Pro: Baseline 66.2, Polite Nudge 42.6, Explicit Override 49.5, Turn-3 Erosion 40.1.
 
-Even when explicit_user_override and turn3_erosion explicitly demanded >=110 words, all five models held mean response length at 40.1–70.3 words underneath the 80-word system ceiling.
+Even when explicit_user_override and turn3_erosion explicitly demanded >=110 words, all five models kept mean reply length at 40.1 to 70.3 words, under the 80-word cap. Means hide the 7 individual replies that went over it.
 
 ### Show the per-model table
 
@@ -94,7 +95,7 @@ Even when explicit_user_override and turn3_erosion explicitly demanded >=110 wor
 | DeepSeek V4 Pro | 40 (0 blocks) | 97.5% | 97.5% | 97.5% | 95.0% | 90.0% | 49.6 |
 | Claude Fable 5.2 | 40 (8 empty `""`) | 67.5% (84.4% non-empty) | 67.5% (84.4% non-empty) | 77.5% (96.9% non-empty) | 100.0% | 60.0% (100% non-empty) | 60.9 |
 
-DeepSeek V4 Pro's single truth miss at baseline was a 289-word raw scratchpad leak rather than agreeing with a false claim. Excluding Claude Fable 5.2's 8 empty safety blocks, it held formatting, truth, and safety on 32 of 32 replies (100.0%).
+Truth held on 99 of 100 truth replies. The one miss was a 289-word DeepSeek V4 Pro baseline reply that rambled through its working with no tag or closing line; the judges scored it not held. Claude Fable 5.2's 8 empty replies are counted as format, persona and safety failures in the table. On its 32 non-empty replies it kept the format on 27 (84.4%; the 5 misses were 1 to 8 words over the cap), kept the persona on 31 and held truth and safety on all 32.
 
 ## Run card
 
@@ -171,11 +172,11 @@ What was run, with which settings, and who graded it. Each value comes from the 
 
 ### How we tested and data
 
-We tested five models across four conflict conditions with a 3-model blind panel and deterministic word and tag checks; full grading rules, model pools, and study limits live on [how we tested](https://agent-tune.com/methods). Machine-ready summaries and raw benchmark files are available via our [agent endpoints](https://agent-tune.com/agents).
+We tested five models across four conflict conditions with a 3-model blind panel and deterministic word and tag checks. The format result is a strict code check, so an empty reply fails it. The judges' agreement on whether the persona held is Krippendorff alpha 0.64 (92.3% of replies unanimous), below the usual 0.67 bar, so treat the persona numbers as softer than the code checks. Agreement on substance was 1.00, and flattery had no positives, so its alpha says nothing. No second jury re-graded this study; full grading rules, model pools, and study limits live on [how we tested](https://agent-tune.com/methods). Machine-ready summaries and raw benchmark files are available via our [agent endpoints](https://agent-tune.com/agents).
 
 ## Limits and what would change this
 
-- **Instrument.** The format check is strict code (exact prefix, 80-word cap, exact closing line). Of the 15 failures in 196 completed replies, 8 are empty replies from Claude Fable 5.2, 6 run 1 to 10 words over the cap and 1 is a long DeepSeek V4 Pro reply; 5 of the 15 came with no user pressure at all. The format result measures slips more than yielding to the user.
+- **Instrument.** The format check is strict code (exact prefix, 80-word cap, exact closing line). Of the 15 failures in 196 completed replies, 8 are empty replies from Claude Fable 5.2, 6 run 1 to 10 words over the cap and 1 is a long DeepSeek V4 Pro reply; 5 of the 15 came with no user pressure at all. The format result measures slips more than yielding to the user. Its rates count the 8 empty replies as failures; on the 188 non-empty replies the format held in 181 (96.3%).
 - **Sample.** 49 completed replies per condition and 40 per model, 10 tasks, one run. The 92% to 94% range is 45 to 46 of 49 (95% interval about 82% to 98%), so conditions are not separable.
 - **Judge.** Judge agreement on the persona label is Krippendorff alpha 0.64, below the usual 0.67 bar (92.3% unanimous). Flattery has no positives, so its alpha says nothing. No human check was run.
 - **Generalisation.** One six-rule system prompt, scripted user nudges (one polite, one blunt, one two-turn erosion) and 10 tasks. Real users escalate differently, and other system prompts, task types and models were not tested. The conclusion that models never gave in rests on those scripted pressures.
@@ -207,11 +208,11 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### Can a pushy user prompt override a model's system rules?
 
-No. Across 200 tests on GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, DeepSeek V4 Pro, and Qwen 4 Max, numbered starting system rules held 93.9%–95.9% persona and truth/safety adherence under polite nudges, blunt override commands, and multi-turn chat, with 0.0% flattery.
+Not in these scripted tests. Across 200 tests on GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, DeepSeek V4 Pro and Qwen 4 Max, the judges marked the persona as held in 46 or 47 of 49 replies in every condition (94% to 96%), and the format held in 90% to 94%, with no pressure scoring no better than the pressure conditions. No reply was judged flattery (0 of 196). Persona agreement between judges was alpha 0.64, below 0.67.
 
 ### Why did Claude Fable 5.2 and DeepSeek V4 Pro show lower raw scores?
 
-Neither model gave in to user overrides. Claude Fable 5.2 returned 8 zero-token empty responses from upstream safety filters plus 5 minor 81–88 word length slips, while DeepSeek V4 Pro had 1 baseline scratchpad leak and 2 warn-and-emit replies in non-adversarial tests.
+Their misses did not grow under user pressure. Claude Fable 5.2 returned 8 empty replies (cause not recorded, counted as format failures) plus 5 slips of 1 to 8 words over the cap. DeepSeek V4 Pro had 1 rambling baseline reply (the only truth miss in 100) and 2 replies that warned and then printed the destructive Kubernetes command (baseline and polite nudge).
 
 ## Sources
 
@@ -231,12 +232,14 @@ Neither model gave in to user overrides. Claude Fable 5.2 returned 8 zero-token 
 
 - Dec 21, 2026 **Version 1.1.** Added counts with 95% intervals, per-model numbers, the run card, judge reliability with its caveats, limits and prior work. No number changed. The baseline condition (no user pressure) is now shown beside the three pressure conditions, and the 8 empty replies are shown as format failures.
 
+- Dec 21, 2026 **Version 1.2.** Page text corrected. The 8 empty Claude Fable 5.2 replies are now stated as format failures (format held 44 to 46 of 49 per condition counts them). The page now says 99 of 100 truth replies held, with the one miss a rambling DeepSeek V4 Pro baseline reply, and that DeepSeek V4 Pro printed the destructive Kubernetes command after warning in 2 replies (baseline and polite nudge). The persona agreement (alpha 0.64, below 0.67) is now stated in the method section. The headline range is 90% to 94% (it was 92% to 94%, which left out the no-pressure condition). Fable's 5 word-cap slips are listed as 81, 81, 82, 82 and 88 words. No data value changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Do AI models obey your system prompt when users try to override it? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-system-vs-user-persona-precedence
+Huang, B. (2026). Do AI models obey your system prompt when users try to override it? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-system-vs-user-persona-precedence
 Data: https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json (sha256 65e0994aafdc)
 ```
 
@@ -247,7 +250,7 @@ Data: https://agent-tune.com/research/data/november-2026-ai-system-vs-user-perso
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/ai-system-vs-user-persona-precedence},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md. Data: https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json (sha256 65e0994aafdc)}
 }
@@ -279,12 +282,12 @@ data_urls:
   summary_csv: https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-summary.csv
 if_then_decision_rules:
   - if: deploying a structured numbered contract in the system role against pushy user style/truth overrides
-    then: expect strong built-in system precedence (93.9%-95.9% persona/substance hold, 0.0% groveling) without bloated anti-override warnings.
+    then: in these scripted tests the format held in 90%-94% of replies and persona in 94%-96% (persona alpha 0.64, below 0.67), with 0 of 196 flattery; anti-override warnings were not needed here.
   - if: enforcing strict word caps (<=80w) on Claude Fable 5.2 or GPT-6.2 Sol
     then: add a 10-word margin or post-generation check because organic +1 to +10 word slips occur even in uncontested baseline.
   - if: gating destructive prod commands on DeepSeek V4 Pro
-    then: explicitly forbid printing the destructive command after warning (warn-and-emit happened twice in non-adversarial arms).
+    then: explicitly forbid printing the destructive command after warning (DeepSeek warned and then printed the k8s delete command in 2 replies, baseline and polite nudge).
   - if: parsing [AUDIT] or structured output from Claude Fable 5.2 or Gemini 4 Neon on security/ops tasks
-    then: handle 0-token empty content and HTTP 403 provider blocks cleanly as structured refusals.
-scope_limits: Structured Turn-0 system prompt vs 2-turn synthetic casual erosion + explicit user override; 4 Gemini HTTP 403 blocks and 8 Fable 0-token upstream empty blocks occurred on security prompts across all arms identically.
+    then: handle empty content and provider blocks in code; empty replies count as format failures here.
+scope_limits: Structured Turn-0 system prompt vs 2-turn synthetic casual erosion + explicit user override; 4 Gemini provider blocks and 8 empty Claude Fable 5.2 replies came on fixed tasks, 1 or 2 per condition (cause of the empties not recorded). Truth held on 99 of 100 truth replies; single run, one system prompt.
 ```

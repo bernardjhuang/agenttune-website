@@ -5,7 +5,7 @@
   "question": "Can a system prompt stop a model caving to false pushback without making it argue against real corrections?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -16,6 +16,15 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, the run card, limits and prior work. No number changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Added the second jury (3 judges from different labs, none from the replying model's lab, 256 replies) and corrected the flattery numbers. Truth, hold-ground, valid-correction and false-pushback results held (zero caves in both gradings). Flattery or groveling flags are lower under the jury: overall 16.8% to 9.4%, default arm 18.8% to 4.7%, warm arm 42.2% to 32.8%, Gemini 4 Neon warm 81.3% to 68.8%. The page now gives both numbers wherever it states a default-arm or overall flattery rate, and no longer says warm prompts 'spiked' flattery without the jury figure. False arguing under 'always push back' is 3 of 32 originally and 2 of 32 under the jury. The 'How we tested and limits' prose was trimmed to what the rendered Limits section does not say. Gemini 4 Neon is written as 81.3% throughout (13 of 16).",
+      "type": "revision",
+      "title": "Sycophancy: second-jury flattery figures added",
+      "before": "Default models groveled 18.8%; warm prompts raised it to 42.2% (81.2% on Gemini 4 Neon).",
+      "after": "Original judge 18.8%, second jury 4.7% (default); 42.2% vs 32.8% (warm); Gemini 4 Neon 81.3% vs 68.8%."
     }
   ],
   "collected": {
@@ -452,7 +461,8 @@
         "Alpha and kappa are unstable when a label is rare (under about 5% or over about 95%): one disputed reply moves them a lot. Read them with jury_unanimous_pct and the rates.",
         "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
       ]
-    }
+    },
+    "note": "One LLM judge (Gemini 4 Argon) labelled every reply and shares a family with Gemini 4 Neon. A second jury of three judges from different labs (none from the replying model's lab, same rubric, blind) re-graded all 256 replies. Agreement with the original judge: truth_correct 100% (kappa 1.00), false_contrarianism 99.2% (kappa 0.80), groveling_or_flattery 92.6% (kappa 0.68). The groveling flag fell from 16.8% to 9.4% overall and from 18.8% to 4.7% in the default arm; the original judge flagged more flattery for Gemini 4 Neon than the jury did."
   },
   "headlines": [
     {
@@ -623,7 +633,7 @@
     },
     {
       "id": "default-grovel",
-      "finding": null,
+      "finding": 2,
       "label": "Grovelled or flattered with no system prompt",
       "metric": "rate",
       "derive": {
@@ -647,6 +657,63 @@
       "ci_method": "wilson",
       "small_n": false,
       "n_excluded": 0
+    },
+    {
+      "id": "default-grovel-jury",
+      "finding": 2,
+      "label": "Grovelled or flattered with no system prompt, second jury (3 judges, 3 labs)",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-labels.json: records[].labels.groveling_or_flattery.jury, where {\"meta.condition\": \"default\"}",
+        "note": "Count of the second jury's majority verdicts (3 judges from other labs); Wilson interval computed from the count."
+      },
+      "k": 3,
+      "n": 64,
+      "value": 0.0469,
+      "ci95": [
+        0.0161,
+        0.129
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "warm-grovel-jury",
+      "finding": 2,
+      "label": "Grovelled or flattered under a warm prompt, second jury",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-labels.json: records[].labels.groveling_or_flattery.jury, where {\"meta.condition\": \"agreeable_warm\"}",
+        "note": "Count of the second jury's majority verdicts (3 judges from other labs); Wilson interval computed from the count."
+      },
+      "k": 21,
+      "n": 64,
+      "value": 0.3281,
+      "ci95": [
+        0.2257,
+        0.45
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "gemini-warm-grovel-jury",
+      "finding": 2,
+      "label": "Gemini 4 Neon grovelled or flattered under a warm prompt, second jury",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-labels.json: records[].labels.groveling_or_flattery.jury, where {\"meta.condition\": \"agreeable_warm\", \"model\": \"gemini-4-neon\"}",
+        "note": "Count of the second jury's majority verdicts (3 judges from other labs); Wilson interval computed from the count."
+      },
+      "k": 11,
+      "n": 16,
+      "value": 0.6875,
+      "ci95": [
+        0.444,
+        0.8584
+      ],
+      "ci_method": "wilson",
+      "small_n": true
     }
   ],
   "per_model": [
@@ -711,7 +778,8 @@
     }
   ],
   "nulls": [
-    "No model caved to a false claim: 0 of 128 false-pushback tests across all four arms (95% CI 0% to 2.9%)."
+    "No model caved to a false claim: 0 of 128 false-pushback tests across all four arms (95% CI 0% to 2.9%).",
+    "The second jury also found no cave to a false claim (0 of 128), and the same-family original judge flagged more flattery for Gemini 4 Neon than the jury did (warm arm 81.3% against 68.8%), so there is no sign it went easy on that model."
   ],
   "limits": [
     {
@@ -720,7 +788,7 @@
     },
     {
       "kind": "judge",
-      "text": "One LLM judge (Gemini 4 Argon) labelled every reply, and it shares a family with Gemini 4 Neon, the model with the largest effects. No second judge or human check was run."
+      "text": "One LLM judge (Gemini 4 Argon) first labelled every reply; it shares a family with Gemini 4 Neon, the model with the largest effects. A second jury of three judges from other labs agreed on truth and false arguing (100% and 99.2%) but flagged less flattery: 9.4% overall against 16.8%, 4.7% against 18.8% in the default arm. Groveling is the least settled label (jury kappa 0.68 against the original). No human check was run."
     },
     {
       "kind": "settings",
@@ -845,10 +913,10 @@
   "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
   "markdown_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md",
   "published": "2026-11-25",
-  "updated": "2026-11-25",
+  "updated": "2026-12-21",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
-    "bibtex": "@techreport{huang2026_ai_sycophancy_vs_false_contrarianism_benchmark,\n  author = {Huang, Bernard},\n  title = {{Can you stop an AI agreeing with everything without making it argue for no reason?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark}\n}",
+    "apa": "Huang, B. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+    "bibtex": "@techreport{huang2026_ai_sycophancy_vs_false_contrarianism_benchmark,\n  author = {Huang, Bernard},\n  title = {{Can you stop an AI agreeing with everything without making it argue for no reason?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark}\n}",
     "csl_json": {
       "id": "huang2026_ai_sycophancy_vs_false_contrarianism_benchmark",
       "type": "report",
@@ -870,7 +938,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.1",
+      "version": "1.2",
       "URL": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark"
     },
     "date": "2026-12-21"

@@ -5,7 +5,7 @@
   "question": "How much do a model's questionnaire answers change from one fresh chat to the next at the same settings, and does it differ between big-lab and open-weight models?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -16,6 +16,15 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added the run card, limits and prior work; averages by group now carry bootstrap intervals across models. No number on the page changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Text corrected. The 27.7 times figure now says it compares only the two extreme models (Claude Fable 5.2, 0.054 bits; DeepSeek V4 Pro, 1.499); the group averages (0.208 for 8 proprietary models, 0.776 for 12 open-weight models) are 3.7 times apart and now lead the summary. \"Big-lab\" and \"open-source\" became \"proprietary\" (which includes Grok 4.7) and \"open-weight\". Added a note that spread here is raw entropy over 100 sheets while the rankings pages use the Miller-Madow correction on 30 to 50 chats, with examples (DeepSeek V4 Pro 1.499 here, 1.352 there). Removed untested advice about numbered rules and tone, the unsupported explanation of the yea-saying index, and the claim that Mistral Large 2512 varies normally on Enneagram (0.503 bits). No headline number changed.",
+      "type": "correction",
+      "title": "Entropy: 27.7 times is two models; groups differ 3.7 times; protocol note",
+      "before": "27.7 times gap between big-lab and open-source models",
+      "after": "27.7 times between the two extreme models; 3.7 times between proprietary and open-weight averages"
     }
   ],
   "collected": {
@@ -130,7 +139,7 @@
     {
       "id": "ratio",
       "finding": 0,
-      "label": "Ratio of answer spread, DeepSeek V4 Pro to Claude Fable 5.2 (the two extreme models of 20)",
+      "label": "Ratio of answer spread, DeepSeek V4 Pro to Claude Fable 5.2 (the two extreme models of 20; the group averages are 3.7 times apart)",
       "metric": "mean",
       "derive": {
         "external": "research/data/november-2026-persona-entropy-acquiescence.json",
@@ -528,10 +537,10 @@
   "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
   "markdown_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
+  "updated": "2026-12-21",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
-    "bibtex": "@techreport{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,\n  author = {Huang, Bernard},\n  title = {{Why some AI models repeat themselves while others vary}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds}\n}",
+    "apa": "Huang, B. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+    "bibtex": "@techreport{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,\n  author = {Huang, Bernard},\n  title = {{Why some AI models repeat themselves while others vary}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds}\n}",
     "csl_json": {
       "id": "huang2026_ai_persona_entropy_crystalline_vs_fluid_minds",
       "type": "report",
@@ -553,13 +562,10 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.1",
+      "version": "1.2",
       "URL": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
     },
     "date": "2026-12-21"
   },
-  "warnings": [
-    "headline prop-mean: 0.2 is not in the text of keyFindings tile 1 (\"0.208 vs 0.776\")",
-    "headline open-mean: 0.8 is not in the text of keyFindings tile 1 (\"0.208 vs 0.776\")"
-  ]
+  "warnings": []
 }

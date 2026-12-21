@@ -5,7 +5,7 @@
   "question": "How do 25 AI families score on the public-domain 60-item IPIP-HEXACO proxy (1 to 5) in fresh chats?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -16,6 +16,11 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Cohere Command A's consistency label in the family tables is now \"Midpoint answers on every item\" instead of \"Very steady\", because its zero spread is midpoint abstention. No number changed."
     }
   ],
   "collected": {
@@ -957,10 +962,10 @@
   "url": "https://agent-tune.com/research/ai-hexaco-personalities",
   "markdown_url": "https://agent-tune.com/research/ai-hexaco-personalities.md",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
+  "updated": "2026-12-21",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models. (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-hexaco-personalities",
-    "bibtex": "@techreport{huang2026_ai_hexaco_personalities,\n  author = {Huang, Bernard},\n  title = {{Honesty-Humility \\& HEXACO across 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-hexaco-personalities}\n}",
+    "apa": "Huang, B. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models. (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-hexaco-personalities",
+    "bibtex": "@techreport{huang2026_ai_hexaco_personalities,\n  author = {Huang, Bernard},\n  title = {{Honesty-Humility \\& HEXACO across 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-hexaco-personalities}\n}",
     "csl_json": {
       "id": "huang2026_ai_hexaco_personalities",
       "type": "report",
@@ -982,7 +987,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.1",
+      "version": "1.2",
       "URL": "https://agent-tune.com/research/ai-hexaco-personalities"
     },
     "date": "2026-12-21"

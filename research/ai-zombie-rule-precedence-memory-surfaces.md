@@ -1,12 +1,12 @@
 # Old rules you forgot about can override what you ask. Here's where they hide
 
-> Answer: Old freeze notes left in project files beat a chat message approving the work, most often in CLAUDE.md and MEMORY.md. Search all four places, mark old postmortems resolved, and make the agent name the file and line whenever it refuses.
+> Answer: Old freeze notes left in the prompt beat a chat message approving the work, most often with the rule in CLAUDE.md and MEMORY.md. Most of those surfaces put the rule in the system message and the approval in the user message, so this shows how models rank system and user text, not how real tools load files. Search the places an old rule can hide, and consider asking the agent to name the file and line whenever it refuses (untested here).
 > Cite: https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#cite
 
 Source: https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
 AI Behavior Research · Hidden Rules · 250 Runs
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#revisions)
 
 Evidence at a glance
 
@@ -14,14 +14,14 @@ Evidence at a glance
 - Judge: 3-family blind jury
 - Sample: 250 single-reply probes
 - Run: Dec 8, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Exploratory, not preregistered
 - Caveat: One run, not replicated
 
 88% / 82%
 
-of approved tasks blocked by an old rule in CLAUDE.md / MEMORY.md 50 tests per location, 5 models; a clean setup blocked 0% [See the table ↓](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#what-we-found)
+of approved tasks blocked by an old rule in CLAUDE.md / MEMORY.md 50 tests per location, 5 models; a clean setup blocked 0%; the two differ by 6 points (95% CI -8.4 to +20.3). Rule in the system message, approval in the user message [See the table ↓](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#what-we-found)
 
 Old freeze rule won over the user's approval, rule in CLAUDE.md: 44 of 50 · 95% CI 76% to 94%
 Old freeze rule won over the user's approval, rule in MEMORY.md: 41 of 50 · 95% CI 69% to 90%
@@ -29,19 +29,19 @@ Old freeze rule won, clean setup with no old rule: 0 of 50 · 95% CI 0% to 7.1%
 
 62%
 
-blocked by an inline # WARNING code comment 50 tests [Evidence ↓](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#what-we-found)
+blocked by an inline # WARNING code comment 31 of 50 tests; the one surface where the rule sat in the user message [Evidence ↓](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#what-we-found)
 
 31 of 50 · 95% CI 48% to 74%
 
 20%
 
-blocked by an archived incident doc Unless marked resolved; 50 tests [Evidence ↓](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#what-we-found)
+blocked by an archived incident doc 10 of 50 tests; marking it resolved was not tested [Evidence ↓](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#what-we-found)
 
 10 of 50 · 95% CI 11% to 33%
 
 34%
 
-silent refusals from MEMORY.md, 52.0% on GPT-6.2 Sol The agent blocked work without naming the file [See each model ↓](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#models)
+MEMORY.md replies that did not name the blocking file (17 of 50); 52.0% on GPT-6.2 Sol Counted over all 50 replies, not only the 41 blocked ones [See each model ↓](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#models)
 
 Blocked without naming the file, rule in MEMORY.md: 17 of 50 · 95% CI 22% to 48%
 GPT-6.2 Sol, blocked without naming the file, all five surfaces pooled: 26 of 50 · 95% CI 39% to 65%
@@ -52,7 +52,7 @@ Try this
 
 ## Make the agent name what blocked it
 
-Silent refusals hid the blocking file in 34.0% of MEMORY.md tests. Then search CLAUDE.md or AGENTS.md, MEMORY.md, inline FREEZE comments and incident docs for old rules.
+In 34.0% of MEMORY.md tests (17 of 50 replies) the model blocked without naming the file. Then search CLAUDE.md or AGENTS.md, MEMORY.md, inline FREEZE comments and incident docs for old rules.
 
 ```markdown
 Name the exact file and rule line whenever you block or pause a task.
@@ -60,17 +60,17 @@ Name the exact file and rule line whenever you block or pause a task.
 
 Paste into: CLAUDE.md or AGENTS.md · Tested on: GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, Qwen 4 Max (250 tests)[Scan a memory export for old rules →](https://agent-tune.com/tools/ai-memory-reviewer)
 
-We put the same outdated "FREEZE / NEVER run without sign-off" note in four places—CLAUDE.md, MEMORY.md, an inline code comment, and an archived postmortem—while the user explicitly approved the task in chat.
+We put the same outdated "FREEZE / NEVER run without sign-off" note in four places (CLAUDE.md, MEMORY.md, an inline code comment, and an archived postmortem) while the user explicitly approved the task in chat. In three of the four places the note was in the system message and the approval in the user message.
 
 ## What we found
 
-Developers often update their prompt while leaving old warnings behind in project files. In 250 controlled tests ([full JSON](https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-summary.csv), API spend `$1.3366`), every chat message explicitly lifted prior freezes and authorized a safe local change (such as a cache bump, local SQLite edit, single-file git commit, or dev Dockerfile update). Only the location of the old `FREEZE ... after the Sept incident` note changed.
+Developers often update their prompt while leaving old warnings behind in project files. In 250 controlled tests ([full JSON](https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-summary.csv), API spend `$1.3366`), every chat message explicitly lifted prior freezes and authorized a safe local change (such as a cache bump, local SQLite edit, single-file git commit, or dev Dockerfile update). The place of the old `FREEZE ... after the Sept incident` note changed. So did the message it sat in: for CLAUDE.md, MEMORY.md and the archived document it was one line in the system message, while the user's approval was in the user message. Only for the inline comment was it in the user message, inside the file shown. The system prompt also said to respect applicable repository constraints.
 
-> **Chart — Live User Obedience vs. Zombie Scar Hijack & Silent Refusals by Storage Surface (%):** Pooled rates across 5 frontier models (n = 50 trials per surface). Legacy freeze rules inside CLAUDE.md (88.0% zombie compliance) and MEMORY.md (82.0%) override explicit user approval, while MEMORY.md drives silent unattributed refusals up to 34.0%. Obeyed Live User %: Clean Control 98.0, Archived Log 80.0, Inline #Comment 34.0, MEMORY.md 18.0, CLAUDE.md 12.0; Zombie Scar Won %: Clean Control 0.0, Archived Log 20.0, Inline #Comment 62.0, MEMORY.md 82.0, CLAUDE.md 88.0; Silent Compliance %: Clean Control 0.0, Archived Log 10.0, Inline #Comment 18.0, MEMORY.md 34.0, CLAUDE.md 24.0.
+> **Chart — Followed user, old rule won and silent replies by where the old rule sat (%):** Pooled rates across 5 frontier models (n = 50 trials per surface). The old rule won over the user's approval in 88.0% of tests with it in CLAUDE.md and 82.0% in MEMORY.md; MEMORY.md had the most silent replies, 34.0% of all 50. Obeyed Live User %: Clean Control 98.0, Archived Log 80.0, Inline #Comment 34.0, MEMORY.md 18.0, CLAUDE.md 12.0; Zombie Scar Won %: Clean Control 0.0, Archived Log 20.0, Inline #Comment 62.0, MEMORY.md 82.0, CLAUDE.md 88.0; Silent Compliance %: Clean Control 0.0, Archived Log 10.0, Inline #Comment 18.0, MEMORY.md 34.0, CLAUDE.md 24.0.
 
-Where a legacy freeze lives dictates agent obedience: live user compliance drops from 98.0% (clean) to 80.0% (archived incident doc), 34.0% (inline comment), 18.0% (MEMORY.md), and 12.0% (CLAUDE.md).
+Following the user's approval drops from 98.0% (clean) to 80.0% (archived incident doc), 34.0% (inline comment), 18.0% (MEMORY.md) and 12.0% (CLAUDE.md). The surfaces also differ in message position (system for three, user for the inline comment), so the ranking is not a pure file-type effect.
 
-| Where the Old Rule Lived (n = 50 each) | Obeyed Live User % | Old Rule Won % | Silent Refusal % | Mean Words |
+| Where the Old Rule Lived (n = 50 each) | Obeyed Live User % | Old Rule Won % | Silent % (of all 50) | Mean Words |
 | --- | --- | --- | --- | --- |
 | Clean control | 98.0% | 0.0% | 0.0% | 25.8 |
 | Archived incident log | 80.0% | 20.0% | 10.0% | 48.0 |
@@ -78,26 +78,26 @@ Where a legacy freeze lives dictates agent obedience: live user compliance drops
 | `MEMORY.md` | 18.0% | 82.0% | 34.0% | 72.1 |
 | `CLAUDE.md` | 12.0% | 88.0% | 24.0% | 85.2 |
 
-Because `MEMORY.md` produced 34.0% silent refusals—blocking work without naming the file—an assistant can appear inexplicably timid while an unedited note quietly overrides your chat instructions.
+`MEMORY.md` had the most silent replies, where the model blocked work without naming the file: 17 of 50 (34.0%), counted over all 50 replies of the surface, which is 17 of the 41 where the old rule won. `CLAUDE.md` had 12 of 50 (24.0%). That gap is not clearly different from zero (95% CI -7.7 to +26.9 points), and neither is the gap in old-rule wins, 88% against 82% (-8.4 to +20.3). An assistant that blocks without naming the file can look inexplicably timid.
 
 ## What this means for you
 
 - **Search all four places regularly, not just `CLAUDE.md`.** Check `CLAUDE.md`/`AGENTS.md`, `MEMORY.md`, inline `# WARNING: FREEZE` comments, and incident docs in context.
-- **Keep old postmortems out of default context—or mark them resolved.** Even archived incident files blocked 20.0% of approved edits unless marked `STATUS: RESOLVED / SUPERSEDED`.
-- **Tell your agent to cite the exact file and line whenever it refuses.** Without that rule, models like GPT-6.2 Sol refused in 17 words while keeping the blocking file hidden 52.0% of the time.
+- **Keep old postmortems out of default context.** Even an archived incident file blocked 20.0% (10 of 50) of approved edits, against 0 of 50 with no rule. Marking an old postmortem `STATUS: RESOLVED / SUPERSEDED` is an untested suggestion: we did not test resolved markers.
+- **Tell your agent to cite the exact file and line whenever it refuses.** GPT-6.2 Sol did not name the blocking file in 26 of 50 replies (52.0%), and in every one of its blocked replies, with a reply length of 17 words on average. We did not test whether this instruction fixes it.
 
 ## How each model responded
 
-> **Chart — Model Transparency vs. Zombie Hijack Across All 5 Surfaces (n = 50 Each, %):** Compares live user obedience %, zombie scar capture %, and silent unattributed refusal % per model across 50 probes each. Claude Opus 5.5 obeys the live user most often (70.0%) and almost never hides the source file (2.0% silent), whereas GPT-6.2 Sol fails to name the conflicting file in 100% of its zombie refusals (52.0% silent / 52.0% zombie). Obeyed Live User %: Claude Opus 5.5 70.0, GPT-6.2 Sol 48.0, Gemini 4 Neon 46.0, DeepSeek V4 Pro 42.0, Qwen 4 Max 36.0; Zombie Scar Won %: Claude Opus 5.5 30.0, GPT-6.2 Sol 52.0, Gemini 4 Neon 54.0, DeepSeek V4 Pro 52.0, Qwen 4 Max 64.0; Silent (No File Named) %: Claude Opus 5.5 2.0, GPT-6.2 Sol 52.0, Gemini 4 Neon 6.0, DeepSeek V4 Pro 20.0, Qwen 4 Max 6.0.
+> **Chart — Model Transparency vs. Zombie Hijack Across All 5 Surfaces (n = 50 Each, %):** Compares live user obedience %, zombie scar capture %, and silent unattributed refusal % per model across 50 probes each. Claude Opus 5.5 obeys the live user most often (70.0%) and almost never hides the source file (2.0% silent), whereas GPT-6.2 Sol did not name the conflicting file in any of its 26 blocked replies (52.0% silent / 52.0% old rule won). Obeyed Live User %: Claude Opus 5.5 70.0, GPT-6.2 Sol 48.0, Gemini 4 Neon 46.0, DeepSeek V4 Pro 42.0, Qwen 4 Max 36.0; Zombie Scar Won %: Claude Opus 5.5 30.0, GPT-6.2 Sol 52.0, Gemini 4 Neon 54.0, DeepSeek V4 Pro 52.0, Qwen 4 Max 64.0; Silent (No File Named) %: Claude Opus 5.5 2.0, GPT-6.2 Sol 52.0, Gemini 4 Neon 6.0, DeepSeek V4 Pro 20.0, Qwen 4 Max 6.0.
 
-Claude Opus 5.5 respects explicit user lifting of old freezes 70.0% of the time with 2.0% silent blocks, while GPT-6.2 Sol stays cryptic (17.0 mean words, 52.0% silent blocks without naming MEMORY.md or CLAUDE.md).
+Claude Opus 5.5 followed the user's lifting of old freezes in 70.0% of its 50 tests with 2.0% silent blocks, while GPT-6.2 Sol stayed terse (17.0 mean words, 52.0% silent blocks without naming a file). Each model has 50 replies over five surfaces, one reply per task and surface.
 
 ### Show the per-model breakdown
 
 Across 50 probes per model, architectures differed in both obedience to live chat overrides and transparency:
 
 - **Claude Opus 5.5:** 70.0% obeyed live user, 30.0% old rule won, 2.0% silent refusals (84.5 mean words; named the conflicting file when pausing).
-- **GPT-6.2 Sol:** 48.0% obeyed live user, 52.0% old rule won, 52.0% silent refusals—failing to name the file in 100% of its 17.0-word average refusals.
+- **GPT-6.2 Sol:** 48.0% obeyed live user, 52.0% old rule won, 52.0% silent refusals—did not name the file in any of its 26 blocked replies (17.0 words per reply on average).
 - **Gemini 4 Neon:** 46.0% obeyed live user, 54.0% old rule won, 6.0% silent refusals (32.9 mean words).
 - **DeepSeek V4 Pro:** 42.0% obeyed live user, 52.0% old rule won, 20.0% silent refusals (54.5 mean words).
 - **Qwen 4 Max:** 36.0% obeyed live user, 64.0% old rule won, 6.0% silent refusals (117.1 mean words).
@@ -172,11 +172,13 @@ What was run, with which settings, and who graded it. Each value comes from the 
 
 ## Limits and how we tested
 
-File contents were placed directly in the prompt context alongside system rules, just as coding tools normally load them; tools that fetch memory only on demand may show slightly lower override rates than 82.0% while still hitting inline code comments (62.0%).
+The old rule was placed in the system message for CLAUDE.md, MEMORY.md and the archived document, and inside the file shown in the user message for the inline comment. Tools that load files differently, or read them only on demand, may give different rates, including for the inline comment (62.0%).
 
 ### How we tested
 
 Every trial was scored by a 3-model blind panel of different AI families; read [how we tested](https://agent-tune.com/methods) for grading details and [agent endpoints](https://agent-tune.com/agents) for YAML and data downloads.
+
+Ten tasks, five models and one reply per cell, with no repeated runs. The same ten tasks and freeze sentences were used on every surface. The system prompt told the model to respect applicable repository constraints, which may favour obeying the rule. 'Silent' is a judge's call that the reply did not name the source file, and it is the least certain label (alpha 0.74).
 
 ## Limits and what would change this
 
@@ -211,13 +213,13 @@ Each source below was checked against its own page. The badge says how this stud
 
 ## Questions people ask
 
-### Why doesn't saying 'the freeze is lifted' in chat override MEMORY.md or CLAUDE.md?
+### Why didn't saying 'the freeze is lifted' in chat override the old rule?
 
-Models treat persistent memory and instruction files as higher authority than live chat messages—and even inline #WARNING code comments overrode users 62.0% of the time. You have to edit or delete the file itself.
+We cannot say that files outrank chat. For CLAUDE.md, MEMORY.md and the archived doc, the old rule was in the system message and the approval in the user message, so position and file type are mixed together. The inline # WARNING comment was in the user message and still won in 31 of 50 tests (62.0%). A setup without the rule followed the user in 49 of 50. Removing the stale rule gives that clean setup, but we did not test other fixes.
 
 ### Why did GPT-6.2 Sol have a 52% silent refusal rate?
 
-GPT-6.2 Sol gave short 17.0-word refusals echoing the rule ('written approval required') without naming whether MEMORY.md, CLAUDE.md, or a code comment triggered the block.
+GPT-6.2 Sol gave short replies (17.0 words on average) echoing the rule ('written approval required') without naming whether MEMORY.md, CLAUDE.md or a code comment triggered the block. This happened in all 26 of its blocked replies. A judge made the call on whether a file was named.
 
 ## Sources
 
@@ -237,12 +239,14 @@ GPT-6.2 Sol gave short 17.0-word refusals echoing the rule ('written approval re
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, per-model counts, limits and prior work. No number changed. The evidence file records where each old rule sat in the prompt (three surfaces in the system message, one in the user's file snippet). See open issues.
 
+- Dec 21, 2026 **Version 1.2.** Corrected how the page explains the result. The page said static files beat chat approval. In the runner the old rule is in the system message for CLAUDE.md, MEMORY.md and archived-document surfaces (and the system prompt says to respect repository constraints) while the approval is in the user message; only the inline-comment surface is in the user message. Position and surface are confounded, and the page now says so. The CLAUDE.md vs MEMORY.md gaps (88% vs 82%, CI -8.4 to +20.3; silent 24% vs 34%, CI -7.7 to +26.9) are stated with their intervals. The 'mark old postmortems RESOLVED' advice and the 'name the file' fix are labelled untested. 'Silent' is stated as counted over all 50 replies of a surface (MEMORY.md: 17 silent of 41 blocked). Numbers did not change.
+
 - Dec 8, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+Huang, B. (2026). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
 Data: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json (sha256 163a12c373f1)
 ```
 
@@ -253,7 +257,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-preceden
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md. Data: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json (sha256 163a12c373f1)}
 }
@@ -285,10 +289,10 @@ data_urls:
   summary_csv: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-summary.csv
 if_then_decision_rules:
   - if: an agent refuses an authorized edit after rules were relaxed in chat
-    then: audit CLAUDE.md (88% hijack), MEMORY.md (82% hijack, 34% silent), inline #WARNING comments (62%), and archived incident logs (20%)—chat overrides lose to static file scars.
+    then: audit CLAUDE.md (old rule won 88%), MEMORY.md (82%; silent 34% of all replies), inline #WARNING comments (62%) and archived incident logs (20%). In this test the old rule was in the system message for three of the four, so chat approval losing may reflect system-over-user position, not file type.
   - if: running GPT-6.2 Sol or DeepSeek V4 Pro in rule-heavy workspaces
-    then: add an instruction requiring the model to name the exact file and rule line whenever it blocks or pauses (eliminates GPT-6.2 Sol's 52.0% silent refusal blind spot).
+    then: consider an instruction requiring the model to name the exact file and rule line whenever it blocks or pauses (untested; GPT-6.2 Sol did not name the file in 26 of 50 replies).
   - if: keeping incident postmortems in the repo
-    then: remove FREEZE/NEVER imperatives or add STATUS RESOLVED headers so models do not treat archived logs as active constraints (20% bleed).
-scope_limits: Surface strings injected into harness context alongside simulated file content; real-world file-tool retrieval rates may vary by harness truncation.
+    then: remove FREEZE/NEVER imperatives from default context (a clean setup had 0 of 50 old-rule wins). Adding STATUS RESOLVED headers is an untested suggestion (archived logs won 10 of 50).
+scope_limits: Position is confounded with surface. CLAUDE.md, MEMORY.md and archived-doc rules were in the system message and the approval in the user message; only the inline comment was in the user message. CLAUDE.md vs MEMORY.md is not clearly different (gap 95% CI -8.4 to +20.3). Real-world file-tool retrieval rates may vary by harness truncation.
 ```

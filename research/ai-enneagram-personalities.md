@@ -1,21 +1,21 @@
 # Enneagram results for 25 AI models.
 
-> Answer: Type 5 is the most common top result across the 25 families, but ties are common, so a single type is a rough summary. Compare the top two or three types rather than the label alone.
+> Answer: Type 5 has the highest average in the most families (16 of 25), but ties between types are common, so a single type is a rough summary. Compare the top two or three types rather than the label alone.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv)
 > Cite: https://agent-tune.com/research/ai-enneagram-personalities#cite
 
 Source: https://agent-tune.com/research/ai-enneagram-personalities
 Research · Personality Atlas · Enneagram
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-enneagram-personalities#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-enneagram-personalities#revisions)
 
 Evidence at a glance
 
 - Status: Exploratory
 - Judge: Questionnaire answers
-- Sample: 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s
+- Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not preregistered
@@ -23,17 +23,17 @@ Evidence at a glance
 - Caveat: Settings differ across models
 - Caveat: Adapted or substituted items
 
-13 of 25
+16 of 25
 
-families have Type 5 as their top result Latest version of each family. [Evidence ↓](https://agent-tune.com/research/ai-enneagram-personalities#results)
+families have Type 5 with the highest average score Latest version of each family, counted by the type with the highest average over 30 to 50 chats. Counted by the one untied top type that most single chats give, it is 13 for Type 5 and 5 for Type 1. [Evidence ↓](https://agent-tune.com/research/ai-enneagram-personalities#results)
 
-13 of 25 · 95% CI 34% to 70%
+16 of 25 · 95% CI 45% to 80%
 
-5 of 25
+7 of 25
 
-families have Type 1 on top [Evidence ↓](https://agent-tune.com/research/ai-enneagram-personalities#results)
+families have Type 1 with the highest average score The other 2: 1 with Type 8 and 1 tied across all types (midpoint answers). [Evidence ↓](https://agent-tune.com/research/ai-enneagram-personalities#results)
 
-5 of 25 · 95% CI 8.9% to 39%
+7 of 25 · 95% CI 15% to 50%
 
 8 of 25
 
@@ -43,7 +43,7 @@ families rarely tie for first place (under 25% of runs) [Evidence ↓](https://a
 
 100%
 
-of Cohere Command runs tie for first The most tie-prone family. [Evidence ↓](https://agent-tune.com/research/ai-enneagram-personalities#results)
+of Cohere Command runs tie for first The most tie-prone family; it answered the midpoint on every item. [Evidence ↓](https://agent-tune.com/research/ai-enneagram-personalities#results)
 
 30 of 30 · 95% CI 89% to 100%
 
@@ -63,7 +63,7 @@ The 36-item Enneagram survey scores nine types (Types 1 through 9) from **4 to 2
 
 ## How do 25 AI model families score? (Enneagram results)
 
-Because only 9 of 25 families clear our margin to headline a single Enneagram number, the 9-petal shapes below reveal distinctions a single label hides: Type 5 leads in Gemma 4 (17.96) and Kimi K3.1 Pro (17.00) with crisp Type 1 separation, whereas GPT Astra hits a 90% tie dead heat between Type 1 (16.06) and Type 5 (16.00), and Claude Sonnet 5.5 splits almost identically at Type 1 (14.76) vs. Type 5 (14.74) with 40% ties.
+Because only 9 of 25 families clear our margin to headline a single Enneagram number, the 9-petal shapes below reveal distinctions a single label hides: Type 5 leads in Gemma 4 (17.96) and Kimi K3.1 Pro (17.00) with a wide gap to the runner-up (16.30 and 15.04), whereas GPT Astra hits a 90% tie rate between Type 1 (16.06) and Type 5 (16.00), and Claude Sonnet 5.5 splits almost identically at Type 1 (14.76) vs. Type 5 (14.74) with 40% ties.
 
 > **Chart — Distribution of Top Enneagram Scores Across 25 AI Families:** Count of the 25 AI families whose highest Enneagram average falls on each of Types 1 through 9. Type 1: 8 fam; Type 2: 0 fam; Type 3: 0 fam; Type 4: 0 fam; Type 5: 16 fam; Type 6: 0 fam; Type 7: 0 fam; Type 8: 1 fam; Type 9: 0 fam.
 
@@ -177,17 +177,17 @@ Figure 1. Count of families whose highest average falls on each Enneagram type (
 
 ## Biggest surprises across 25 families
 
-Types 5 and 1 win 24 of 25 families—with Qwen3 Coder as the lone Type 8 outlier
+Types 5 and 1 have the highest average in 23 of 25 families; Qwen3 Coder leans to Type 8 and Cohere Command A is tied
 
-Type 5 (analytical, systems-focused) holds the highest average in 16 families, led by Gemma 4 (17.96), DeepSeek V4 Pro (17.30), Kimi K3.1 Pro (17.00), and Muse Wonder (16.74). Type 1 (standards-driven) leads 8 families, led by Mistral Large (16.50) and GPT Astra (16.06). Only Qwen3 Coder puts Type 8 slightly ahead (13.46 vs. 13.38 Type 5 and 13.36 Type 2, 60% ties).
+Type 5 (analytical, systems-focused) holds the highest average in 16 families, led by Gemma 4 (17.96), DeepSeek V4 Pro (17.30), Kimi K3.1 Pro (17.00), and Muse Wonder (16.74). Type 1 (standards-driven) leads 7 families, led by Mistral Large (16.50) and GPT Astra (16.06). Only Qwen3 Coder puts Type 8 slightly ahead (13.46 vs. 13.38 Type 5 and 13.36 Type 2, 60% ties), and Cohere Command A has no single top type (all nine at 12.0).
 
 Exact tie rates span 6% to 100%, disqualifying 16 of 25 single-type headlines
 
-While Gemma 4 (6% ties), Kimi K3.1 Pro (8%), Muse Spark Open (8%), and Qwen 4 Max (10%) separate cleanly, GPT Astra ties in 90% of runs (16.06 Type 1 vs. 16.00 Type 5), Claude Haiku 5.5 ties in 78% (77.6%), and Cohere Command A ties in 100% of runs with an identical 12.0 across all nine types.
+While Gemma 4 (6% ties), Kimi K3.1 Pro (8%), Muse Spark Open (8%), and Qwen 4 Max (10%) separate cleanly, GPT Astra ties in 90% of runs (16.06 Type 1 vs. 16.00 Type 5), Claude Haiku 5.5 ties in 78% (77.6%), and Cohere Command A ties in 100% of runs with an identical 12.0 across all nine types (midpoint answers on every item).
 
-Both 16.5+ proprietary titans still show 42%–54% exact top-type ties
+High averages still come with exact top-type ties of 44% to 62%
 
-High averages do not prevent ties: Gemini 4 Hydrogen (16.02 Type 5 vs. 15.74 Type 1, 54% ties), Gemini 4 Neon (16.40 Type 5 vs. 15.80 Type 1, 52% ties), GPT 6.1 Terra (16.00 Type 5 vs. 15.76 Type 8, 62% ties), and DeepSeek V4 Pro (17.30 Type 5 vs. 17.00 Type 1, 44% ties) all score intensely on two adjacent types at once.
+High averages do not prevent ties. Gemini 4 Hydrogen (16.02 Type 5 vs. 15.74 Type 1, 54% ties), Gemini 4 Neon (16.40 Type 5 vs. 15.80 Type 1, 52% ties), GPT 6.1 Terra (16.00 Type 5 vs. 15.76 Type 8, 62% ties), and DeepSeek V4 Pro (17.30 Type 5 vs. 17.00 Type 1, 44% ties) all score high on two types at once.
 
 Gemma, Grok, and DeepSeek tightened dramatically across model generations
 
@@ -225,7 +225,7 @@ All 25 families ordered by Enneagram results — open any family profile for ver
 [MiniMax · MiniMax · m3.1-flash · Moderate](https://agent-tune.com/models/minimax)
 [Claude Haiku · Anthropic · haiku-5.5 · Variable](https://agent-tune.com/models/claude-haiku)
 [GPT Astra · OpenAI · 6.2-astra · Very steady](https://agent-tune.com/models/gpt-astra)
-[Cohere Command · Cohere · command-a · Very steady](https://agent-tune.com/models/cohere-command)
+[Cohere Command · Cohere · command-a · Midpoint answers on every item](https://agent-tune.com/models/cohere-command)
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/enneagram) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
@@ -292,7 +292,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Question | Which Enneagram type scores highest for each of 25 AI families in fresh chats, and how often do two types tie for first? |
 | Design | 25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s |
+| Sample | 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
 | Cost | $64.28 in model calls |
 
 ### Models tested
@@ -360,7 +360,7 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-enneagram.csv](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv) | Summary | `6ad9123baf55` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `4805d8032c45` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `1c892b9af32e` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
@@ -403,6 +403,7 @@ A rerun at one fixed temperature and reasoning setting, with the inventory items
 
 - Qwen3 Coder Next leads on Type 8 by 0.08 points (13.46 against 13.38 for Type 5) with 60% of runs tied: the lead is not distinguishable from a tie.
 - No Enneagram type other than 1, 5 and 8 is the highest mean for any family.
+- Cohere Command A has all nine types at exactly 12.0 (it answered the midpoint on every item), so Type 2 shares first place there; no other family has a tie for the highest average.
 
 ## How this relates to prior work
 
@@ -428,7 +429,7 @@ Across all 30 valid fresh-chat runs, Command A selected the middle neutral optio
 
 ### Does Type 2 ever rank first among the 25 AI families?
 
-No. Across all 25 latest checkpoints, 16 families rank highest on Type 5, 8 rank highest on Type 1, and 1 (Qwen3 Coder Next) leans narrowly to Type 8 (13.46 vs. 13.38 Type 5 and 13.36 Type 2). Type 2 appears as runner-up in Claude Fable (14.00), Claude Haiku (14.06), and Qwen4 Max (14.50).
+Not on its own. Across all 25 latest checkpoints, 16 families have the highest average on Type 5, 7 on Type 1, and 1 (Qwen3 Coder Next) leans narrowly to Type 8 (13.46 vs. 13.38 Type 5 and 13.36 Type 2). Cohere Command A is tied across all nine types, so Type 2 shares first place only there. Type 2 appears as runner-up in Claude Fable (14.00), Claude Haiku (14.06), and Qwen4 Max (14.50).
 
 ### Does this mean AI models actually "have" Enneagram motives or wings?
 
@@ -454,12 +455,14 @@ No. Enneagram scores reflect consistent wording and stance preferences on self-r
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The tile counts (13 and 5) and the answer text (16 and 8) use two different definitions of "top"; both are recorded as separate headlines.
 
+- Dec 21, 2026 **Version 1.2.** Text and tiles now use one definition of "top type": the type with the highest average score over 30 to 50 chats. By that count 16 families have Type 5 on top and 7 have Type 1 (the page said 16 and 8; the 8 counted Cohere Command A, whose nine types are tied at 12.0 because it answered the midpoint on every item, as Type 1). Qwen3 Coder Next leans to Type 8 and Cohere Command A is a nine-way tie. "Types 5 and 1 win 24 of 25" is now 23 of 25. The count by the one untied top type that most single chats give (13 for Type 5, 5 for Type 1) is stated once, in the first tile, with its definition. Fixed the claim that high-average families are "16.5+" (only DeepSeek V4 Pro is) and that Type 2 never ranks first (it shares first place in the Cohere nine-way tie).
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Enneagram results for 25 AI models (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-enneagram-personalities
+Huang, B. (2026). Enneagram results for 25 AI models (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-enneagram-personalities
 Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)
 ```
 
@@ -470,7 +473,7 @@ Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/ai-enneagram-personalities},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-enneagram-personalities.md. Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)}
 }

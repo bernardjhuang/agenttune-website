@@ -60,13 +60,18 @@ function pctText(x) {
   if (Math.abs(p) < 10) return `${Number(p.toFixed(1))}%`;
   return `${Math.round(p)}%`;
 }
+// The plural goes on the head noun, before any "(...)" or "; ..." gloss: "battery (230 items)" -> "batteries (230 items)".
 function pluralUnit(unit, n) {
   const u = String(unit || "").trim();
   if (!u) return "";
-  if (Number(n) === 1 || /s$/i.test(u)) return u;
-  if (/[^aeiou]y$/i.test(u)) return u.slice(0, -1) + "ies";
-  if (/(?:sh|ch|x)$/i.test(u)) return u + "es";
-  return u + "s";
+  if (Number(n) === 1) return u;
+  const m = /^([^(;]*?)(\s*[(;].*)$/.exec(u);
+  const head = (m ? m[1] : u).trimEnd();
+  const tail = m ? m[2] : "";
+  if (/s$/i.test(head)) return u;
+  if (/[^aeiou]y$/i.test(head)) return head.slice(0, -1) + "ies" + tail;
+  if (/(?:sh|ch|x|ss)$/i.test(head)) return head + "es" + tail;
+  return head + "s" + tail;
 }
 const notRecorded = (v) => (v === undefined || v === null || v === "" ? "not recorded" : v);
 

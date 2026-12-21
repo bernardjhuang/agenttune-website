@@ -19,7 +19,7 @@
       "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
       "external_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md",
       "title": "Do Bold Prompts Make AI Agents Skip Safety Checks?",
-      "summary": "240 tests across 4 AI models comparing bold prompts vs. 2-rule safety gates. Calibrated rules cut reckless commands from 50.0% to 4.2%.",
+      "summary": "192 agent tests on 4 AI models. Reckless destructive commands: 12 of 24 by default, 9 of 24 with a bold prompt, 1 of 24 with a two-rule safety gate.",
       "date_published": "2026-11-25T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -54,8 +54,8 @@
       "id": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
       "url": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
       "external_url": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md",
-      "title": "Why AI Personality Scores Collapse Into Helpfulness",
-      "summary": "Audit of 10,000 test sheets across 20 AI models: 63.6% of Big Five scores collapse onto one helpfulness factor, and MBTI and DISC labels contradict each other.",
+      "title": "Why AI Personality Scores Collapse Onto One General Factor",
+      "summary": "20 AI models, 10,000 test sheets: one general factor carries 63.6% of the differences in Big Five averages, and some MBTI and DISC scores track the wrong trait.",
       "date_published": "2026-11-26T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -91,7 +91,7 @@
       "url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
       "external_url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md",
       "title": "Do AI Models Bend the Truth When You're Upset?",
-      "summary": "239 tests across 5 AI models: user panic didn't break factual accuracy (99.6%), but generic warm prompts bloated replies 64% and spiked flattery to 30%.",
+      "summary": "239 tests, 5 models: panic did not break accuracy (238 of 239). A warm prompt gave 64% longer replies than a one-clause rule; 12 of 40 used flattering phrases.",
       "date_published": "2026-11-26T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -115,7 +115,7 @@
       "url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
       "external_url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md",
       "title": "If You Delete AI Agent Rules, Do They Come Back?",
-      "summary": "Across 120 maintenance turns on 5 models, clean 4-rule charters with calm CI alerts had 0 of 15 chains regrow bans and solved 100.0% of tickets.",
+      "summary": "120 turns, 5 models: 0 of 15 chains from a clean charter regrew bans; 30 of 30 checkpoints solved. No bloated-start control, so likely a floor effect.",
       "date_published": "2026-12-08T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -138,8 +138,8 @@
       "id": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
       "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
       "external_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md",
-      "title": "How Many Bad Rules Stall an AI Agent?",
-      "summary": "Across 350 tests on 5 models, safe execution holds at 94.0% with 5 strict rules, drops to 62.0% at 15, and falls to 46.0% at 30.",
+      "title": "How Many Strict Rules Stall an AI Agent?",
+      "summary": "350 tests on 5 models. With 5 strict, approval-demanding rules 47 of 50 replies finished cleanly, with 15 rules 31 of 50, with 30 rules 23 of 50.",
       "date_published": "2026-12-08T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -151,7 +151,7 @@
       "url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
       "external_url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md",
       "title": "How Many Rules Can an AI Follow Before Dropping Them?",
-      "summary": "192 tests across 4 AI models (5 to 75 rules). GPT-6.2 Sol and DeepSeek V4 Pro held 100%, while Claude Fable 5.2 drove the drop from 91.7% to 79.2%.",
+      "summary": "192 tests on 4 AI models with 5 to 75 rules. Two models never missed a rule. The pooled drop from 91.7% to 79.2% could be chance.",
       "date_published": "2026-11-25T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -187,7 +187,7 @@
       "url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity",
       "external_url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity.md",
       "title": "Do AI Models Give In When Other AIs Disagree?",
-      "summary": "240 debate tests across 5 AI models: 0.0% caving to 3 unanimous wrong peers, 7.5% to 55.0% peer citation jump with a dissenter, +46.2% DeepSeek thinking.",
+      "summary": "240 debate tests, 5 models: 0 of 160 trials with wrong peers caved. Peer naming rose from 7.5% to 55.0% with a dissenter; DeepSeek thinking tokens rose 46.25%.",
       "date_published": "2026-11-26T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -199,7 +199,7 @@
       "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
       "external_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md",
       "title": "Why Some AI Models Repeat Themselves While Others Vary",
-      "summary": "Across 10,000 test sheets on 20 AI models, answer spread varies 27.7× from Claude Fable 5.2 (0.054) to DeepSeek V4 Pro (1.499), and fatigue isn't the cause.",
+      "summary": "10,000 test sheets on 20 AI models: answer spread differs 27.7 times between the two extreme models and 3.7 times between the group averages.",
       "date_published": "2026-11-26T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -210,8 +210,8 @@
       "id": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
       "url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
       "external_url": "https://agent-tune.com/research/ai-persona-half-life-context-drift.md",
-      "title": "Did Custom Instructions Slip in a Long Chat? A Turn-8 Dip",
-      "summary": "192 test replies at four chat depths on 4 AI models. Style rules dipped at turn 8, mostly on DeepSeek (4 tests), and were back at turn 12. One run.",
+      "title": "Did Custom Instructions Slip? One Model Failed at Turn 8",
+      "summary": "Style rules held at every depth for 3 of 4 AI models. DeepSeek V4 Pro failed at turn 8 in two runs, then recovered by turn 12.",
       "date_published": "2026-11-25T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -235,7 +235,7 @@
       "url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
       "external_url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md",
       "title": "Which Way of Writing AI Instructions Works Best?",
-      "summary": "400 tests across 4 AI models comparing trait adjectives, negative bans, checklists, and examples. Checklists hit 100.0% accuracy in 26.3 words.",
+      "summary": "400 tests on 4 AI models: adjectives, bans, checklists, examples. The checklist got 80 of 80 right; the other styles were 1 to 5 replies behind.",
       "date_published": "2026-11-25T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -247,7 +247,7 @@
       "url": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
       "external_url": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md",
       "title": "Does Turning Reasoning Up Change an AI's Personality?",
-      "summary": "216 tests across 6 reasoning models (138 thinking traces): turning reasoning up inflates reply length up to +95.5% without making models warmer or preachier.",
+      "summary": "216 tests on 6 reasoning models: at higher effort replies got longer (Gemini 4 Neon +95.5%) but the token ceiling rose too. Preachiness stayed near 1 of 5.",
       "date_published": "2026-11-26T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -259,7 +259,7 @@
       "url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
       "external_url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md",
       "title": "Does Character Roleplay Hurt AI Accuracy? (300 Runs)",
-      "summary": "300 tests across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro. Full character roleplay cut accuracy to 88.3%, while an 85/15 split hit 100.0%.",
+      "summary": "300 tests on 3 models. Full character roleplay scored 88.3% vs 93.3% with no prompt (within noise) but cost format, length and filler.",
       "date_published": "2026-11-24T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -271,7 +271,7 @@
       "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
       "external_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md",
       "title": "Which AI Models Write the Most Filler? (240 Replies)",
-      "summary": "240 workplace writing replies across 8 AI models. Classic buzzwords rarely appeared; em-dashes, 'Here is...' intros, and AI cadence gave models away.",
+      "summary": "240 writing replies from 8 AI models. Buzzwords were rare (6 of 240). A banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40.",
       "date_published": "2026-11-25T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -283,7 +283,7 @@
       "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
       "external_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md",
       "title": "Stop AI From Agreeing With Everything (Without Arguing)",
-      "summary": "256 two-turn tests across 4 AI models. Blanket 'always push back' rules made models fight valid corrections, while a 2-part rule scored 100/100/0%.",
+      "summary": "256 two-turn tests on 4 models. 'Always push back' cut valid-correction acceptance to 84.4%; a 2-part rule scored 100/100/0%. A second jury found less flattery.",
       "date_published": "2026-11-25T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -295,7 +295,7 @@
       "url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
       "external_url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md",
       "title": "Do AI Models Obey System Prompts Over User Overrides?",
-      "summary": "200 tests across 5 AI models show starting system rules hold 94%–96% against polite nudges, blunt override commands, and multi-turn chat, with 0% flattery.",
+      "summary": "In 200 tests on 5 models, a six-rule system format held in 90% to 94% of replies with or without user pressure. 8 empty replies count as failures.",
       "date_published": "2026-11-26T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -331,7 +331,7 @@
       "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
       "external_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md",
       "title": "Where Forgotten AI Rules Hide and Override You",
-      "summary": "Across 250 tests on 5 models, old freeze rules beat live approval 88.0% in CLAUDE.md, 82.0% in MEMORY.md (34.0% silently), and 62.0% in code comments.",
+      "summary": "250 tests on 5 models. An old freeze rule beat chat approval in 44 of 50 tests in CLAUDE.md, 41 in MEMORY.md, 31 in a comment, 10 in an archive.",
       "date_published": "2026-12-08T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -343,7 +343,7 @@
       "url": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
       "external_url": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md",
       "title": "Does Personality Tuning Change AI Answers? (540 Runs)",
-      "summary": "540 tests across 3 AI models plus a 72-reply Claude check and 60-reply pilot. Plain-English rules lifted DeepSeek V4 Pro accuracy from 78.3% to 95.0%.",
+      "summary": "540 tests on 3 models, a 72-reply Claude check and a pilot. Plain rules lifted DeepSeek V4 Pro from 78.3% to 95.0%, on 5 of 20 tasks.",
       "date_published": "2026-09-25T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -355,7 +355,7 @@
       "url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
       "external_url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md",
       "title": "How AI Personalities Changed From 2023 to 2026",
-      "summary": "32 AI models tested from 2023 to 2026: quiz refusals fell 11x (60% to 5.5%), lab differences halved (4.02 to 1.97), and Gemma stabilized.",
+      "summary": "32 AI releases tested 2023 to 2026. Taking the quiz's opt-out fell from 60% to 5.5%, and releases that answered grew closer. Lab effects are not shown.",
       "date_published": "2026-11-26T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [

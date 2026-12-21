@@ -20,7 +20,11 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Corrected \"Dominance stays below the 12-point midpoint everywhere\": it is below 12 in 24 of 25 families, and Cohere Command A is exactly 12.0 on every style because it answered the midpoint on every item. Wherever Cohere is named as highest, the page now says so and gives the highest otherwise (Claude Haiku, 10.1). The Dominance floor of 4.0 is shared by 4 families. No number changed."
+      "change": "Corrected \"Dominance stays below the 12-point midpoint everywhere\": it is below 12 in 24 of 25 families, and Cohere Command A is exactly 12.0 on every style because it answered the midpoint on every item. Wherever Cohere is named as highest, the page now says so and gives the highest otherwise (Claude Haiku, 10.1). The Dominance floor of 4.0 is shared by 4 families. No number changed.",
+      "type": "correction",
+      "title": "DISC: Dominance below 12 in 24 of 25 families; Cohere is midpoint answers",
+      "before": "Dominance below 12 everywhere; Cohere named highest at 12.0",
+      "after": "Below 12 in 24 of 25; Cohere 12.0 is midpoint abstention; highest otherwise Claude Haiku 10.1"
     }
   ],
   "collected": {

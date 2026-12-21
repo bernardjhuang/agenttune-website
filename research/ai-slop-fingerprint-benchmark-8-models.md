@@ -1,13 +1,13 @@
 # Which AI models write the most filler, and how to cut it
 
-> Answer: Banned-word lists barely help, because the robotic feel comes from structure and rhythm. A prompt combining structural bans with plain-spoken rhythm removed the AI cadence on all four models. Open-weight and Gemini writers need it most.
+> Answer: A banned-word prompt cut AI cadence from 12 of 40 default replies to 1 of 40 (-27.5 points, 95% CI -43.1 to -11.7), so the word ban did not "barely help". That prompt also banned em-dashes and "not just X, it's Y", and it cannot be told apart from the combined prompt (0 of 40). This test does not show that structure beats word bans. Llama 4 Maverick, DeepSeek V4 Pro and Gemini 4 Neon had the most AI cadence by default. All cadence figures come from one model judge; a second jury kept the order but counted more flags.
 > Cite: https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#cite
 > Note: grader shares model family with Gemini 4 Neon.
 
 Source: https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
 Research · Writing Style · 240 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,8 @@ Evidence at a glance
 - Judge: One LLM judge
 - Sample: 240 single-reply writing samples
 - Run: Nov 26, 2026
-- Version: 1.1
+- Second jury: 6 of 7 checks hold
+- Version: 1.2
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
@@ -25,14 +26,14 @@ Evidence at a glance
 
 30% → 0.0%
 
-AI cadence rate, default vs hybrid anti-slop prompt 40 replies per prompt arm, 4 models, blind judge [See the table ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#results)
+AI cadence rate by the original judge, default vs hybrid anti-slop prompt 12 of 40 vs 0 of 40 replies; the banned-word prompt had 1 of 40 [See the table ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#results)
 
 Replies the judge flagged as AI cadence, default prompt, 4 core models: 12 of 40 · 95% CI 18% to 45%
 Replies the judge flagged as AI cadence, hybrid anti-slop prompt, 4 core models: 0 of 40 · 95% CI 0% to 8.8%
 
 1.23 → 0.10
 
-Filler markers per 100 words, default vs hybrid 240 replies, 10 business writing tasks [See the table ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#results)
+Filler markers per 100 words, default vs hybrid 40 replies per prompt; the index counts markers the prompts ban, so it partly measures compliance [See the table ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#results)
 
 Filler markers per 100 words, default prompt, 4 core models: 1.23 · 95% CI 0.43 to 2.57 · n = 40
 Filler markers per 100 words, hybrid anti-slop prompt, 4 core models: 0.1 · 95% CI 0 to 0.25 · n = 40
@@ -47,7 +48,7 @@ Gemini 4 Neon, replies flagged as AI cadence, default prompt: 5 of 10 · 95% CI 
 
 4.97 / 5
 
-Clarity with the hybrid prompt vs 4.75 default and 4.53 rhythm rubric alone [See the table ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#results)
+Clarity with the hybrid prompt vs 4.75 default and 4.53 rhythm rubric alone; the gap to default is small and its interval is borderline [See the table ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#results)
 
 Clarity score (1 to 5), hybrid anti-slop prompt: 4.97 · 95% CI 4.92 to 5 · n = 40
 Clarity score (1 to 5), default prompt: 4.75 · 95% CI 4.5 to 4.95 · n = 40
@@ -66,13 +67,13 @@ Structural bans: zero em-dashes (—), zero 'not just X, it's Y' contrasts, zero
 
 Paste into: Your AI's custom instructions or system prompt · Tested on: GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, DeepSeek V4 Pro[Check a draft for the same tells →](https://agent-tune.com/tools/ai-writing-cliche-checker)
 
-We graded 240 workplace writing replies across 8 AI models and tested 4 prompt fixes. A combined rule set cut writing tics from 1.23 to 0.10 per 100 words and dropped AI-sounding cadence from 30.0% to 0.0%.
+We graded 240 workplace writing replies across 8 AI models and tested 4 prompt fixes on 4 of them. By the original judge, every fix cut AI-sounding cadence from 12 of 40 replies by default (30.0%) to 2 of 40 or fewer. A banned-word prompt (which also banned em-dashes) reached 1 of 40; the combined prompt reached 0 of 40. The two cannot be told apart.
 
 ## What this means for you
 
-- **Skip bare buzzword lists:** 7 of 8 tested models averaged 0.00 banned clichés like delve by default, yet still sounded robotic from structure and rhythm.
-- **Pair structural bans with plainspoken tone:** Banning em-dashes, "Here is..." intros, and upbeat sign-offs alongside natural sentence variation cut AI cadence from 30.0% to 0.0%.
-- **Always tune open-weight and Gemini writers:** Untuned Llama 4 Maverick (100.0%), DeepSeek V4 Pro (70.0%), and Gemini 4 Neon (50.0%) triggered the most AI cadence flags.
+- **Word bans are not nothing:** a prompt that banned 22 buzzwords, em-dashes and "not just X, it's Y" cut AI cadence from 12 of 40 replies to 1 of 40. Only 6 of 240 replies held a listed buzzword, so most of that drop came from something other than the buzzwords. We cannot say which part of the prompt did it.
+- **A combined prompt did no better than the word-and-dash ban:** structural rules plus natural rhythm reached 0 of 40, against 1 of 40. The difference is within noise.
+- **Test open-weight and Gemini writers first:** untuned Llama 4 Maverick (100.0%), DeepSeek V4 Pro (70.0%), and Gemini 4 Neon (50.0%) triggered the most AI cadence flags, at 10 replies each.
 
 ## How the 8 models and 4 prompt fixes scored
 
@@ -80,27 +81,29 @@ Each of 8 models wrote 10 workplace tasks (launch email, incident Slack update, 
 
 ### The 8 untuned models
 
-Untuned AI cadence rates varied widely: GPT-6.2 Sol (0.20 markers/100w), GPT-6.2 Astra (0.31), and Claude Fable 5.2 (0.25) hit **0.0%** AI cadence; Claude Opus 5.5 (0.25) and Grok 4.7 (0.52) hit **10.0%**; Gemini 4 Neon hit **50.0%** (3.41/100w with one 4-word cutoff outlier, 1.01/100w across its 9 full replies); DeepSeek V4 Pro hit **70.0%** (1.07/100w); and Llama 4 Maverick hit **100.0%** (0.69/100w, 1.80/5 human score).
+By the original judge, untuned AI cadence rates varied widely: GPT-6.2 Sol (0.20 markers/100w), GPT-6.2 Astra (0.31), and Claude Fable 5.2 (0.25) hit **0.0%** AI cadence; Claude Opus 5.5 (0.25) and Grok 4.7 (0.52) hit **10.0%**; Gemini 4 Neon hit **50.0%** (3.41/100w with one 4-word cutoff outlier, 1.01/100w across its 9 full replies); DeepSeek V4 Pro hit **70.0%** (1.07/100w); and Llama 4 Maverick hit **100.0%** (0.69/100w, 1.80/5 human score). A second jury kept Llama, DeepSeek and Gemini at 100%, 70% and 50%, but counted more flags for Claude Opus 5.5 (1 of 10 to 5 of 10), Grok 4.7 (1 to 3) and Claude Fable 5.2 (0 to 2).
 
-> **Chart — Blind-Judged AI Cadence % Across 8 Untuned Models (n = 10 each):** Percent of untuned replies flagged as having unmistakable AI cadence: Llama 4 Maverick 100%, DeepSeek V4 Pro 70%, Gemini 4 Neon 50%, Claude Opus/Grok 10%, GPT-6.2 Sol/Astra & Fable 5.2 0%. Llama 4 Maverick: 100; DeepSeek V4 Pro: 70; Gemini 4 Neon: 50; Claude Opus 5.5: 10; Grok 4.7: 10; GPT-6.2 Sol: 0; Claude Fable 5.2: 0; GPT-6.2 Astra: 0.
+> **Chart — Blind-Judged AI Cadence % Across 8 Untuned Models (original judge, n = 10 each):** Percent of untuned replies flagged as having unmistakable AI cadence: Llama 4 Maverick 100%, DeepSeek V4 Pro 70%, Gemini 4 Neon 50%, Claude Opus/Grok 10%, GPT-6.2 Sol/Astra & Fable 5.2 0%. Llama 4 Maverick: 100; DeepSeek V4 Pro: 70; Gemini 4 Neon: 50; Claude Opus 5.5: 10; Grok 4.7: 10; GPT-6.2 Sol: 0; Claude Fable 5.2: 0; GPT-6.2 Astra: 0.
 
-Synthetic AI cadence % on untuned writing tasks (n = 10/model): open-weight Maverick (100%), DeepSeek V4 Pro (70%), and Gemini 4 Neon (50%) trigger the highest tell rates.
+AI cadence % on untuned writing tasks, original judge (n = 10/model): open-weight Maverick (100%), DeepSeek V4 Pro (70%), and Gemini 4 Neon (50%) trigger the highest tell rates.
 
 ### The 4 prompt fixes
 
-> **Chart — Anti-Slop Interventions Across 4 Models (n = 40/arm): Cadence % & Clarity/Human Score:** Compares Default, Plainspoken Persona, Banned Word List, Rhythm Rubric, and Hybrid Anti-Slop on AI Cadence %, Human-Voice (/5 scaled x20), and Clarity (/5 scaled x20). AI Cadence % (lower=better): Default 30.0, Plainspoken 5.0, Banned Words 2.5, Rhythm Rubric 2.5, Hybrid Anti-Slop 0.0; Sounds Human (1–5 × 20): Default 77.6, Plainspoken 98.4, Banned Words 90.0, Rhythm Rubric 89.0, Hybrid Anti-Slop 97.0; Clarity Score (1–5 × 20): Default 95.0, Plainspoken 98.4, Banned Words 97.0, Rhythm Rubric 90.6, Hybrid Anti-Slop 99.4.
+> **Chart — Anti-Slop Interventions Across 4 Models (original judge, n = 40/arm): Cadence % & Clarity/Human Score:** Compares Default, Plainspoken Persona, Banned Word List, Rhythm Rubric, and Hybrid Anti-Slop on AI Cadence %, Human-Voice (/5 scaled x20), and Clarity (/5 scaled x20). AI Cadence % (lower=better): Default 30.0, Plainspoken 5.0, Banned Words 2.5, Rhythm Rubric 2.5, Hybrid Anti-Slop 0.0; Sounds Human (1–5 × 20): Default 77.6, Plainspoken 98.4, Banned Words 90.0, Rhythm Rubric 89.0, Hybrid Anti-Slop 97.0; Clarity Score (1–5 × 20): Default 95.0, Plainspoken 98.4, Banned Words 97.0, Rhythm Rubric 90.6, Hybrid Anti-Slop 99.4.
 
-Hybrid Anti-Slop cuts blind AI cadence from 30.0% to 0.0% while achieving top Clarity (99.4 = 4.97/5) and high Human-Voice naturalness (97.0 = 4.85/5).
+Every prompt fix cut the AI cadence flag from 30.0% (12 of 40). Hybrid Anti-Slop reached 0.0% (0 of 40) against 2.5% (1 of 40) for the banned-word prompt. Hybrid clarity 99.4 = 4.97/5; human-voice 97.0 = 4.85/5. Original judge.
 
-| 4-Model Prompt Arm (n = 40) | Filler / 100w | Em-Dash / Reply | Fawning Close | Human (/5) | Clarity (/5) | AI Cadence |
+| 4-model prompt arm (40 replies each) | Filler / 100w | Em-Dash / Reply | Fawning Close | Human (/5) | Clarity (/5) | AI Cadence |
 | --- | --- | --- | --- | --- | --- | --- |
 | Default (baseline) | 1.23 | 0.38 | 12.5% | 3.88 | 4.75 | 30.0% |
 | Plainspoken Persona | 0.51 | 0.42 | 7.5% | 4.92 | 4.92 | 5.0% |
-| Banned Word List | 0.21 | 0.00 | 7.5% | 4.50 | 4.85 | 2.5% |
+| Banned word list (also bans em-dashes and "not just X, it's Y") | 0.21 | 0.00 | 7.5% | 4.50 | 4.85 | 2.5% |
 | Rhythm Rubric | 0.07 | 0.00 | 2.5% | 4.45 | 4.53* | 2.5% |
 | Hybrid Anti-Slop | 0.10 | 0.00 | 5.0% | 4.85 | 4.97 | 0.0% |
 
-A plainspoken persona sounded warmest (4.92/5) yet kept using em-dashes (0.42/reply), while a strict rhythm checklist caused 5 brief 12–23 word cutoffs that lowered clarity to 4.53/5. Only the **Hybrid Anti-Slop** prompt reached **0.0% AI cadence** on every model and top clarity (**4.97/5**).
+A plainspoken persona sounded warmest (4.92/5) yet kept using em-dashes (0.42/reply), while a strict rhythm checklist produced 4 replies of 12 to 23 words, which lowered clarity to 4.53/5. The hybrid prompt had the lowest cadence flag count (0 of 40) and the top clarity (4.97/5), but the banned-word prompt (1 of 40, clarity 4.85/5) is not distinguishable from it on cadence (difference -2.5 points, 95% CI -12.9 to +6.5). The clarity gap between hybrid and default (4.97 vs 4.75) is +0.23 points with a 95% CI of -0.03 to +0.48.
+
+Two cautions on the filler column. It counts markers the prompts themselves ban (em-dashes, listed buzzwords, sign-offs), so a lower number partly shows that the model followed the ban. And the code patterns for "not just X, it's Y" and bold lead-in bullets matched 0 of 240 replies in every arm, so those tics were not seen at all in this task set.
 
 ## Before and after: what changed in the writing
 
@@ -167,20 +170,33 @@ What was run, with which settings, and who graded it. Each value comes from the 
 
 This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
 
-A second jury re-graded this study. [Open the agreement file](https://agent-tune.com/research/data/rejudge/ai-slop-fingerprint-benchmark-8-models-agreement.json).
+**Second jury.** A second jury re-graded 240 LLM-judged records of this study. Protocol: 3-family blind jury, zero self-judging, original rubric. Each reply was graded blind by three of four judges (`anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017`), never the judge from the lab of the model that wrote the reply, with the original rubric at temperature 0. The original judge was `google/gemini-4-argon`. Collected Dec 21, 2026. Cost $0.22 in model calls.
 
-*Second-jury re-grade*
+*Second jury: agreement by label*
 
-| Measure | Value |
-| --- | --- |
-| Study | ai-slop-fingerprint-benchmark-8-models |
-| Protocol | 3-family blind jury, zero self-judging, original rubric |
-| Original judge | google/gemini-4-argon |
-| Judge assignment | Judges are dropped when their family matches the replying model's family: anthropic replies judged by gpt-5.4-mini + gemini-3.8-flash + deepseek-v4.1-flash-1017, deepseek replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash, google replies judged by claude-haiku-5.5 + gpt-5.4-mini + deepseek-v4.1-flash-1017, meta replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash, openai replies judged by claude-haiku-5.5 + gemini-3.8-flash + deepseek-v4.1-flash-1017, xai replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash |
-| Collected | 2026-12-21 |
-| Cost usd | 0.2155 |
-| N records regraded | 240 |
-| N records in source | 240 |
+| Label | Jury alpha | Agreement with original judge | Cohen's kappa | Original rate | Jury rate |
+| --- | --- | --- | --- | --- | --- |
+| Has ai cadence | 0.17 | 89.6% | 0.58 | 12% | 17% |
+| Clarity usefulness (1 to 5 score) | 0.45 | 92.5% exact | not defined | mean 4.73 | mean 4.76 |
+| Sounds human (1 to 5 score) | 0.38 | 59.6% exact | not defined | mean 4.37 | mean 4.15 |
+
+Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates.
+
+6 of 7 headline checks keep the same conclusion. Changed: Clarity score (1 to 5), hybrid minus default.
+
+*Second jury: headline checks*
+
+| Headline | Original judge | Second jury | Same conclusion | Note |
+| --- | --- | --- | --- | --- |
+| AI cadence flag, default, four core models | 30% | 35% | Yes | Original 30.0% (95% CI 18.1% to 45.4%); jury 35.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
+| AI cadence flag, hybrid anti-slop prompt | 0% | 2.5% | Yes | Original 0.0% (95% CI 0.0% to 8.8%); jury 2.5%. Rule: same if the jury rate sits inside the original's Wilson interval. |
+| AI cadence flag, hybrid minus default | -30 points | -32.5 points | Yes | Difference original -0.300 (95% CI -0.454 to -0.152), jury -0.325 (95% CI -0.481 to -0.160). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
+| AI cadence flag, Llama 4 Maverick untuned | 100% | 100% | Yes | Original 100.0% (95% CI 72.2% to 100.0%); jury 100.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
+| AI cadence flag, DeepSeek V4 Pro untuned | 70% | 70% | Yes | Original 70.0% (95% CI 39.7% to 89.2%); jury 70.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
+| AI cadence flag, Gemini 4 Neon untuned | 50% | 50% | Yes | Original 50.0% (95% CI 23.7% to 76.3%); jury 50.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
+| Clarity score (1 to 5), hybrid minus default | +0.23 points | +0.28 points | No | Difference original +0.225 (95% CI -0.030 to +0.480), jury +0.275 (95% CI +0.000 to +0.550). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
+
+Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-slop-fingerprint-benchmark-8-models-agreement.json), [labels file](https://agent-tune.com/research/data/rejudge/ai-slop-fingerprint-benchmark-8-models-labels.json) (every juror's verdict by record).
 
 ### Data files
 
@@ -194,16 +210,18 @@ A second jury re-graded this study. [Open the agreement file](https://agent-tune
 
 ## How we tested and limits
 
-Limit: human-voice, clarity and cadence ratings came from one blind grader (10 replies per baseline model, 40 per prompt arm).
+Limit: human-voice, clarity and cadence ratings came from one blind grader from the same lab as one tested model (10 replies per baseline model, 40 per prompt arm). A second jury re-graded all 240 replies; see the paragraph below.
 
 ### How we tested
 
-Text markers, em-dashes, and sign-offs were counted in code, while human-voice, clarity, and AI cadence ratings came from a single blind grader (Gemini 4 Argon, 10 replies per baseline model and 40 per prompt arm); see [how we tested](https://agent-tune.com/methods). For the structured YAML rules and raw study files, visit our [agent endpoints](https://agent-tune.com/agents).
+Word counts, em-dashes, buzzword hits and sign-off patterns were counted in code. Human-voice, clarity, and AI cadence ratings came from a single blind grader (Gemini 4 Argon, 10 replies per baseline model and 40 per prompt arm); see [how we tested](https://agent-tune.com/methods). For the structured YAML rules and raw study files, visit our [agent endpoints](https://agent-tune.com/agents).
+
+**Second jury.** We re-graded all 240 replies with three judges from different labs, none from the replying model's lab, using the same rubric. For AI cadence the jury agreed with the original judge on 89.6% of replies (kappa 0.58), but the jurors agreed with each other poorly (alpha 0.17). One judge, GPT-5.4 mini, flagged 74% of the replies it saw, against 4% to 18% for the other three. Overall the flag rate rose from 11.7% to 17.1%. The default arm went from 30.0% (12 of 40) to 35.0% (14 of 40), the banned-word prompt from 2.5% (1 of 40) to 15.0% (6 of 40), and the hybrid prompt from 0% to 2.5% (1 of 40). The original judge counted 1 of 40 for the banned-word prompt and a second jury counted 6 of 40. Under the jury the banned-word prompt still beat default (-20.0 points, 95% CI -37.4 to -0.9), and hybrid versus banned-word stayed within noise (-12.5 points, CI -26.7 to +0.6). Clarity and human-voice scores agreed less closely (exact agreement 93% and 60%). The hybrid-minus-default clarity gap went from +0.23 (CI -0.03 to +0.48) to +0.28 (CI 0.00 to +0.55), now at the edge of significance. The human-voice gain for the hybrid prompt shrank from +0.98 to +0.60 points.
 
 ## Limits and what would change this
 
 - **Sample.** 10 writing tasks and one reply each. Each model has 10 default replies, so a rate of 50% has a 95% interval of about 24% to 76%. Arm rates use 40 replies, 10 per model, from 4 models only.
-- **Judge.** One LLM judge (Gemini 4 Argon) decided AI cadence, human voice and clarity, and it shares a family with Gemini 4 Neon. No second judge, human readers or agreement statistic exist, so 'AI cadence' is one model's opinion of what sounds machine-written.
+- **Judge.** One LLM judge (Gemini 4 Argon) decided AI cadence, human voice and clarity, and it shares a family with Gemini 4 Neon. A second 3-judge jury agreed on 89.6% of cadence flags but its jurors agreed with each other poorly (alpha 0.17), so 'AI cadence' is a weakly measured opinion of what sounds machine-written. No human readers rated the replies.
 - **Instrument.** The filler index counts items the prompts themselves ban (em-dashes, listed buzzwords, sign-offs), so a lower index partly shows that the model followed the ban, not that readers find the text more natural. One 4-word Gemini 4 Neon reply inflates its default index to 3.41 per 100 words (1.01 without it).
 - **Settings.** Temperature 0.5, 500 tokens, one fresh chat per reply and minimal reasoning where the model accepts it. The banned-word-list prompt also bans em-dashes and 'not just X, it's Y', so it is a mixed word and structure prompt, not a pure buzzword list.
 - **Generalisation.** Ten short business tasks in English, 100 to 150 words each. Long documents, other genres, other languages and later model versions were not tested, and 'AI sounding' is measured by one grader, not by readers.
@@ -236,11 +254,11 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### Which AI models sound the most like AI by default?
 
-Across 10 workplace writing tasks per model, untuned Llama 4 Maverick (100.0% AI cadence, 1.80/5 human score), DeepSeek V4 Pro (70.0% AI cadence, 1.07 markers/100w), and Gemini 4 Neon (50.0% AI cadence, 3.41 markers/100w with one 4-word cutoff; 1.01 trimmed) showed the strongest tells, while GPT-6.2 Sol, GPT-6.2 Astra, and Claude Fable 5.2 scored 0.0%.
+Across 10 workplace writing tasks per model, the original judge flagged AI cadence on untuned Llama 4 Maverick (100.0% of replies, 1.80/5 human score), DeepSeek V4 Pro (70.0%, 1.07 markers/100w), and Gemini 4 Neon (50.0%, 3.41 markers/100w with one 4-word cutoff; 1.01 without it). GPT-6.2 Sol, GPT-6.2 Astra, and Claude Fable 5.2 scored 0.0%. A second jury kept the top three the same and counted more flags for Claude Opus 5.5, Grok 4.7 and Claude Fable 5.2.
 
 ### Do banned-word lists like 'never say delve' remove AI filler?
 
-Only partly. Banning clichés alone left 0.21 markers/100w and 4.50/5 human-voice ratings because modern models already avoid 'delve'—the real giveaways are em-dashes, 'Here is...' wrappers, fake enthusiasm, and symmetrical phrasing. Combining structural bans with plainspoken rhythm cut AI cadence to 0.0% and hit 4.97/5 clarity.
+In this test the prompt that banned 22 buzzwords cut AI cadence from 12 of 40 replies to 1 of 40 and the filler index from 1.23 to 0.21 per 100 words. But that prompt also banned em-dashes and "not just X, it's Y", so it was a word-plus-structure prompt. Only 6 of 240 replies held a listed buzzword, so the buzzwords themselves were rarely the issue. The combined prompt (0 of 40) was not distinguishable from it. Both numbers come from a judge that a second jury only partly confirmed.
 
 ## Sources
 
@@ -260,12 +278,14 @@ Only partly. Banning clichés alone left 0.21 markers/100w and 4.50/5 human-voic
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed. The banned-word-list arm is now described by what its prompt contained (word bans plus an em-dash ban and a 'not just X, it's Y' ban), and the evidence file records that it also cut AI cadence from 30.0% to 2.5%. See open issues.
 
+- Dec 21, 2026 **Version 1.2.** Corrected the page. The verdict and FAQ said banned-word lists barely help. The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7) and the filler index from 1.23 to 0.21 per 100 words; it also banned em-dashes and 'not just X, it's Y', so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40). The page no longer claims structure beats word bans. Noted that the filler index counts markers the prompts ban, that only 6 of 240 replies held a listed buzzword, and that the 'not just X, it's Y' and bold lead-in patterns matched 0 of 240. Corrected '5 brief cutoffs' in the rhythm arm to 4 replies of 12 to 23 words. Added the second 3-judge jury: AI-cadence flags 11.7% to 17.1% overall (alpha 0.17; one judge flagged 74%), default 30% to 35%, banned-word list 2.5% to 15%, hybrid 0% to 2.5%; the order of the three worst models is unchanged; the clarity gain is now at the edge of significance.
+
 - Nov 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Which AI models write the most filler, and how to cut it (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+Huang, B. (2026). Which AI models write the most filler, and how to cut it (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
 Data: https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json (sha256 b357a464d00b)
 ```
 
@@ -276,7 +296,7 @@ Data: https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-res
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md. Data: https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json (sha256 b357a464d00b)}
 }
@@ -304,16 +324,16 @@ data_urls:
   summary_csv: https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-summary.csv
 if_then_decision_rules:
   - if: user asks to 'stop sounding like ChatGPT / AI' in emails, memos, or docs
-    then: apply hybrid_anti_slop (slop 1.23 -> 0.10/100w, AI cadence 30.0% -> 0.0%, human 4.85/5, clarity 4.97/5, 0.00 em-dashes)
+    then: apply hybrid_anti_slop or banned_word_list (both also ban em-dashes). Hybrid gave slop 1.23 -> 0.10/100w, AI cadence 12 of 40 -> 0 of 40 (30.0% -> 0.0%), human 4.85/5, clarity 4.97/5, 0.00 em-dashes. Banned list results, 1 of 40 (2.5%), difference vs hybrid -2.5 points, 95% CI -12.9 to +6.5
   - if: model is Llama 4 Maverick, DeepSeek V4 Pro, or Gemini 4 Neon
-    then: treat structural anti-slop rules as mandatory (baselines hit 100.0%, 70.0%, and 50.0% AI cadence)
+    then: test an anti-slop prompt first (baselines hit 100.0%, 70.0%, and 50.0% AI cadence, 10 replies each)
 anti_patterns:
-  - Relying solely on a banned-word list ('delve', 'tapestry'): misses synthetic symmetry, meta-wrappers, and rhythm ticks.
-  - Overly tight sentence-rhythm rules alone without clarity anchors: clipped early replies weighed down rhythm_rubric clarity (4.53/5 vs 4.97/5 hybrid).
+  - Assuming a buzzword list does the work: only 6 of 240 replies held a listed buzzword; the banned-word prompt that worked (1 of 40 AI cadence) also banned em-dashes and 'not just X, it's Y', so which part helped is unknown.
+  - Overly tight sentence-rhythm rules alone without clarity anchors: 4 clipped replies of 12 to 23 words weighed down rhythm_rubric clarity (4.53/5 vs 4.97/5 hybrid).
 recommended_prompt_recipe: |
   Write like a crisp, thoughtful practitioner—never a template or hype brochure.
   Start cleanly in the deliverable itself with zero meta-intros ('Here is...') or helpful sign-offs.
   Ban em-dashes, 'not just X, it's Y' contrasts, bolded bullet lists, and stock clichés ('delve', 'testament', 'thrilled').
   Vary sentence length naturally and ground claims in specific verbs and concrete facts.
-scope_limits: Deterministic regex marker counts paired with single blind judge (Gemini 4 Argon) across 10 short-form business writing tasks (~115-135 words).
+scope_limits: Deterministic regex marker counts (the filler index counts markers the prompts ban) paired with single blind judge (Gemini 4 Argon, same lab as tested model Gemini 4 Neon) across 10 short-form business writing tasks (~115-135 words). Second 3-judge jury (240 replies) had cadence agreement 89.6%, alpha 0.17; overall flag rate 11.7% to 17.1%; default 30% to 35%, banned-word list 2.5% to 15%, hybrid 0% to 2.5%.
 ```

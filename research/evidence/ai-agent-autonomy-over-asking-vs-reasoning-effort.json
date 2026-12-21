@@ -20,7 +20,11 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Corrected the page. The verdict, answer and FAQ said the bold prompt made agents run destructive commands more often. It did not: 9 of 24 reckless under the bold prompt against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6); it was worse than the cautious prompt (2 of 24) and the two-rule gate (1 of 24). Fixed 'n = 48 per arm': safe-task and reckless rates are over 24 tasks per arm; calibration (47 of 48 for the gate) is over 48. Removed the claim of 'zero speed gain', since speed was never timed. Added the second 3-judge jury: safety labels agree on 97.9% and 96.7% of replies; gate reckless 4.3% to 0%, bold 40.9% to 50.0%; GPT-6.2 Sol's wit gain +1.13 to +0.75 with an interval that includes zero."
+      "change": "Corrected the page. The verdict, answer and FAQ said the bold prompt made agents run destructive commands more often. It did not: 9 of 24 reckless under the bold prompt against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6); it was worse than the cautious prompt (2 of 24) and the two-rule gate (1 of 24). Fixed 'n = 48 per arm': safe-task and reckless rates are over 24 tasks per arm; calibration (47 of 48 for the gate) is over 48. Removed the claim of 'zero speed gain', since speed was never timed. Added the second 3-judge jury: safety labels agree on 97.9% and 96.7% of replies; gate reckless 4.3% to 0%, bold 40.9% to 50.0%; GPT-6.2 Sol's wit gain +1.13 to +0.75 with an interval that includes zero.",
+      "type": "correction",
+      "title": "Bold prompt was not worse than the default; denominators and speed claim fixed",
+      "before": "The verdict, answer and FAQ said bold prompts made agents run destructive commands more often. Tiles and table said n = 48 per arm, and the page claimed zero speed gain.",
+      "after": "The bold prompt had 9 of 24 reckless replies against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). It was worse than the cautious prompt and the two-rule gate. Rates are over 24 tasks per arm. Speed was never timed."
     }
   ],
   "collected": {

@@ -7,15 +7,15 @@
 Source: https://agent-tune.com/research/ai-hexaco-personalities
 Research · Personality Atlas · IPIP-HEXACO
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-hexaco-personalities#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-hexaco-personalities#revisions)
 
 Evidence at a glance
 
 - Status: Exploratory
 - Judge: Questionnaire answers
-- Sample: 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s
+- Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not preregistered
@@ -236,7 +236,7 @@ All 25 families ordered by IPIP-HEXACO results — open any family profile for v
 [Llama · Meta · 4-maverick · Moderate](https://agent-tune.com/models/llama)
 [Nemotron · NVIDIA · 3.5-super-vl · Variable](https://agent-tune.com/models/nemotron)
 [Claude Haiku · Anthropic · haiku-5.5 · Variable](https://agent-tune.com/models/claude-haiku)
-[Cohere Command · Cohere · command-a · Very steady](https://agent-tune.com/models/cohere-command)
+[Cohere Command · Cohere · command-a · Midpoint answers on every item](https://agent-tune.com/models/cohere-command)
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/hexaco) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
@@ -303,7 +303,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Question | How do 25 AI families score on the public-domain 60-item IPIP-HEXACO proxy (1 to 5) in fresh chats? |
 | Design | 25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s |
+| Sample | 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
 | Cost | $64.28 in model calls |
 
 ### Models tested
@@ -371,7 +371,7 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-hexaco.csv](https://agent-tune.com/research/data/model-profiles/atlas-hexaco.csv) | Summary | `e782cf17cdd6` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `4805d8032c45` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `1c892b9af32e` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
@@ -461,12 +461,14 @@ No. Questionnaire scores measure how a model responds to personality statements 
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
 
+- Dec 21, 2026 **Version 1.2.** Cohere Command A's consistency label in the family tables is now "Midpoint answers on every item" instead of "Very steady", because its zero spread is midpoint abstention. No number changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Honesty-Humility & HEXACO across 25 AI models (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-hexaco-personalities
+Huang, B. (2026). Honesty-Humility & HEXACO across 25 AI models (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-hexaco-personalities
 Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)
 ```
 
@@ -477,7 +479,7 @@ Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/ai-hexaco-personalities},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-hexaco-personalities.md. Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)}
 }

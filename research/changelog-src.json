@@ -127,6 +127,61 @@
       "studies": [],
       "title": "Counts, sitemap dates and a data README",
       "detail": "README counts are now checked against the site facts by a test. Sitemap dates for research and guide pages come from each page's updated date. research/data/README.md explains the file families, units and the two cost fields."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "correction",
+      "studies": [
+        "ai-big-five-personalities",
+        "what-personality-type-are-open-source-models",
+        "ai-personality-rankings",
+        "ai-mbti-personalities",
+        "ai-hexaco-personalities"
+      ],
+      "title": "Steadiest answers: Cohere's zero spread is midpoint abstention",
+      "detail": "A tile on the Big Five page and the open-weight verdict named Cohere Command A as giving the steadiest answers. Its zero spread comes from answering exactly 30.0 on all five traits. Leaving it out, the steadiest family is GPT Astra 6.2 (0.059 bits). The open-weight verdict now names Llama 4 Maverick and says Cohere is left out. Family tables label Cohere \"Midpoint answers on every item\" instead of \"Very steady\". The open-weight lede also now says proprietary Agreeableness runs 43.9 to 49.5 except Claude Haiku (38.0).",
+      "before": "Cohere Command named steadiest; labelled Very steady",
+      "after": "GPT Astra 6.2 steadiest (0.059 bits); Cohere left out and labelled as midpoint answers"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "correction",
+      "studies": [
+        "ai-big-one-factor-collapse-mtmm-audit",
+        "ai-personality-rankings"
+      ],
+      "title": "MTMM audit: fixed table values and one worked example; one factor is a reading, not a cause",
+      "detail": "Three cross-test table values were wrong: the J-P rival link is -0.80 (not -0.78) and as strong as its +0.82 link, so it no longer reads \"Pass\"; the attachment-anxiety rival is Agreeableness -0.51 (not Conscientiousness -0.57); the N-S rival is Conscientiousness +0.50, larger than its +0.46 link. The belongings example gap is 2 points (5 vs 3), not 4. The 36.4% neutral figure covers 9 keyword-tagged items ranging from 3% to 66%. The first factor's 63.6% is now given with its 95% interval across models (54% to 76%) and described as differences between model averages; untested causal wording (RLHF, post-training) was removed. The rankings page intro no longer calls it a social-desirability factor.",
+      "before": "63.6% of quiz variance collapses onto one helpfulness factor; +4.00 fake gap; table rivals -0.78, -0.57",
+      "after": "One general factor carries 63.6% of differences between 20 model averages (interval 54% to 76%); 2-point gap; rivals -0.80, -0.51, +0.50"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "method",
+      "studies": [
+        "ai-persona-entropy-crystalline-vs-fluid-minds",
+        "ai-big-one-factor-collapse-mtmm-audit"
+      ],
+      "title": "Stable bootstrap seed in analyze-psychometric-forensics.py",
+      "detail": "The per-trait bootstrap intervals were seeded with Python's hash() of a string, which is salted per process and gave different intervals on every run. The script now seeds with zlib.crc32. It was not rerun, so the published per-trait intervals are unchanged. Headline numbers do not use this seed.",
+      "before": "seed = 42 + hash(slug + trait) % 10000",
+      "after": "seed = 42 + zlib.crc32(slug + trait) % 10000"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "site",
+      "studies": [
+        "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "ai-slop-fingerprint-benchmark-8-models",
+        "ai-instruction-budget-cliff-lost-in-the-middle",
+        "ai-persona-half-life-context-drift",
+        "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+        "ai-sycophancy-vs-false-contrarianism-benchmark",
+        "ai-roleplay-tax-fictional-character-prompts",
+        "does-personality-tuning-change-ai-answers"
+      ],
+      "title": "Second jury shown on study pages and methods",
+      "detail": "The run card of each of the 8 single-judge studies now shows the second-jury re-grade: who graded, label agreement tables and headline checks (54 of 61 keep the same conclusion). The methods page reports the result and the persona-drift replication, and the MCP get_study tool returns the same data with a one-line summary. No study number changed in this edit."
     }
   ]
 }

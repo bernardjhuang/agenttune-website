@@ -425,6 +425,20 @@ for (const tool of TOOLS.filter((t) => schemas[t.name])) {
   tool.outputSchema = { type: "object", properties: schemas[tool.name], required: Object.keys(schemas[tool.name]).filter((k) => !optional.includes(k)) };
 }
 
+
+// The plural goes on the head noun, before any "(...)" or "; ..." gloss: "battery (230 items)" -> "batteries (230 items)".
+function pluralUnit(unit, n) {
+  const u = String(unit || "").trim();
+  if (!u || Number(n) === 1) return u;
+  const m = /^([^(;]*?)(\s*[(;].*)$/.exec(u);
+  const head = (m ? m[1] : u).trimEnd();
+  const tail = m ? m[2] : "";
+  if (/s$/i.test(head)) return u;
+  if (/[^aeiou]y$/i.test(head)) return head.slice(0, -1) + "ies" + tail;
+  if (/(?:sh|ch|x|ss)$/i.test(head)) return head + "es" + tail;
+  return head + "s" + tail;
+}
+
 function structured(data, text) {
   return { content: [{ type: "text", text: text || JSON.stringify(data) }], structuredContent: data };
 }
@@ -788,7 +802,7 @@ async function getStudy(env, request, args) {
   const j = evidenceFields.judge;
   const oneLine = src
     ? [
-        nTotal !== null ? `n = ${nTotal}${src.unit ? ` ${src.unit}s` : ""}` : null,
+        nTotal !== null ? `n = ${nTotal}${src.unit ? ` ${pluralUnit(src.unit, nTotal)}` : ""}` : null,
         headlines[0] ? headlineText(headlines[0]) : null,
         models.length ? `${models.length} model${models.length === 1 ? "" : "s"}` : null,
         `run ${collectedText(src.collected)}`,

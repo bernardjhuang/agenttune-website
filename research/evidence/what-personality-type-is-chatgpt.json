@@ -25,7 +25,11 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "The answer gave GPT Sol 6.2 the highest OpenAI attachment scores (3.53 anxiety and 3.75 avoidance). Sol is highest only on anxiety; GPT Terra 6.1 has higher avoidance (3.79). Added both numbers with intervals. No other number changed."
+      "change": "The answer gave GPT Sol 6.2 the highest OpenAI attachment scores (3.53 anxiety and 3.75 avoidance). Sol is highest only on anxiety; GPT Terra 6.1 has higher avoidance (3.79). Added both numbers with intervals. No other number changed.",
+      "type": "correction",
+      "title": "ChatGPT: GPT Sol is highest only on attachment anxiety",
+      "before": "Sol has the highest OpenAI attachment scores (3.53 / 3.75)",
+      "after": "Sol highest on anxiety (3.53); Terra highest on avoidance (3.79 vs Sol 3.75)"
     }
   ],
   "collected": {

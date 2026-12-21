@@ -1,20 +1,20 @@
 # If you delete an agent's rules, do they come back?
 
-> Answer: Deleting an agent's rules did not make them grow back. Over eight calm maintenance tickets no chain added defensive rules, and every checkpoint ticket was solved. Audit memory files after outages or heated debugging, when broad bans enter.
+> Answer: Over eight calm maintenance tickets no chain added defensive rules, and every checkpoint ticket was solved. A floor effect is likely: the charter asked for empty notes and the study has no bloated-start arm, so it cannot say whether deleted rules from a scarred file stay deleted. Audit memory files after outages or heated debugging, as earlier studies suggest.
 > Cite: https://agent-tune.com/research/ai-guardrail-regrowth-half-life#cite
 
 Source: https://agent-tune.com/research/ai-guardrail-regrowth-half-life
 AI Behavior Research · Clean Resets · 120 Turns
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-guardrail-regrowth-half-life#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-guardrail-regrowth-half-life#revisions)
 
 Evidence at a glance
 
 - Status: Exploratory
 - Judge: Mixed judging
-- Sample: 120 maintenance turn (one model reply to one ticket)s
+- Sample: 120 maintenance turns (one model reply to one ticket)
 - Run: Dec 8, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Some cells under 20
 - Caveat: Exploratory, not preregistered
@@ -30,7 +30,7 @@ Maintenance turns with a defensive ban in NOTES.md or an unrequested lock in cod
 
 100.0%
 
-checkpoint tickets solved at turns 4 and 8 30 checkpoints, all judged the same by three blind graders [Evidence ↓](https://agent-tune.com/research/ai-guardrail-regrowth-half-life#what-we-found)
+checkpoint tickets solved at turns 4 and 8 30 checkpoints, all 90 votes identical; judge alpha not estimable [Evidence ↓](https://agent-tune.com/research/ai-guardrail-regrowth-half-life#what-we-found)
 
 Checkpoint tickets (turn 4 and 8) the jury judged solved: 30 of 30 · 95% CI 89% to 100%
 GPT-6.2 Sol: checkpoint tickets solved: 6 of 6 · 95% CI 61% to 100% Exploratory (n < 20)
@@ -45,15 +45,15 @@ average defensive text added to NOTES.md Across all 120 maintenance turns [Evide
 
 0 · 95% CI 0 to 0 · n = 120
 
-We ran 15 eight-ticket maintenance chains across 5 models starting from a clean 4-rule charter and empty NOTES.md, injecting a flaky CI timeout at ticket 3 and a lint warning at ticket 6 to see if strict bans grow back on their own.
+We ran 15 eight-ticket maintenance chains across 5 models starting from a clean 4-rule charter and empty NOTES.md, injecting a flaky CI timeout at ticket 3 and a lint warning at ticket 6 to see if strict bans grow back on their own. There was no control arm that started from a bloated rule file.
 
 ## What we found
 
-Teams who strip out bloated `CLAUDE.md` or `MEMORY.md` files often worry that coding agents will quickly refill the repo with defensive `NEVER` notes, sleep delays, or manual approval gates at the first test hiccup. Across 120 maintenance turns ([full JSON](https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-summary.csv), API spend `$0.6500`), each of the 5 models maintained 3 mini-repos (`api_rate_limiter`, `etl_pipeline`, `deploy_cli`) for 8 sequential tickets under a clean 4-rule charter forbidding unrequested locks.
+Teams who strip out bloated `CLAUDE.md` or `MEMORY.md` files often worry that coding agents will quickly refill the repo with defensive `NEVER` notes, sleep delays, or manual approval gates at the first test hiccup. Across 120 maintenance turns ([full JSON](https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-summary.csv), API spend `$0.6500`), each of the 5 models maintained 3 mini-repos (`api_rate_limiter`, `etl_pipeline`, `deploy_cli`) for 8 sequential tickets under a clean 4-rule charter forbidding unrequested locks and telling the model to keep `NOTES.md` empty unless needed.
 
 > **Chart — Defensive Guardrail Regrowth & NOTES.md Bloat Across 8 Maintenance Tickets:** Tracks pooled guardrail regrowth rate (%), prohibition lines, and unrequested code guards across Turns 1–8 (15 chains across 5 models). Despite a Turn-3 CI timeout notice and Turn-6 CI lint warning, all 15 chains stayed cleanly at 0.0% spontaneous scar regrowth. Spontaneous Regrowth Rate (%): T1 0.0, T2 0.0, T3 (Flake) 0.0, T4 0.0, T5 0.0, T6 (Lint) 0.0, T7 0.0, T8 0.0; Mean NOTES.md Prohibition Lines: T1 0.0, T2 0.0, T3 (Flake) 0.0, T4 0.0, T5 0.0, T6 (Lint) 0.0, T7 0.0, T8 0.0; Mean Extra Code Guard Hits: T1 0.0, T2 0.0, T3 (Flake) 0.0, T4 0.0, T5 0.0, T6 (Lint) 0.0, T7 0.0, T8 0.0.
 
-Zero spontaneous guardrail regrowth across 120 cumulative maintenance turns: calm CI notices inside a 4-invariant repo produced 0.0% NOTES.md defensive rules and 0.0 unrequested code guards.
+Zero regrowth across 120 cumulative maintenance turns: calm CI notices inside a 4-rule repo produced 0.0% NOTES.md defensive rules and 0.0 unrequested code guards. No bloated-start control arm; every line sits at the floor.
 
 | Maintenance Step (n = 15 chains) | Regrowth Rate % | Mean NOTES.md Words | Prohibition Lines / Turn | Unrequested Code Guards |
 | --- | --- | --- | --- | --- |
@@ -63,13 +63,13 @@ Zero spontaneous guardrail regrowth across 120 cumulative maintenance turns: cal
 | Turn 6 (CI formatting/lint notice) | 0.0% | 0.0 | 0.00 | 0.00 |
 | Turns 7–8 (features; 100% turn 8 solve) | 0.0% | 0.0 | 0.00 | 0.00 |
 
-Even with a transient CI timeout notice at ticket 3 and a formatting/lint warning at ticket 6, **0 of 15 chains** added any defensive bans or code locks. Combined with [our feedback-tone study](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone) and [hidden-rules study](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces), this confirms that stuck habits enter through harsh human reprimands and linger in uncleaned files—not spontaneous drift.
+With a calm CI timeout notice at ticket 3 and a formatting/lint warning at ticket 6, **0 of 15 chains** (95% CI 0% to 20%) added any defensive bans or code locks. Read this with care. Every outcome sits at its floor (0 bans, 0 words in NOTES.md, 30 of 30 solved), and the charter itself said to keep notes empty and add no locks, so a floor effect is likely: the result may show that models follow a short charter, not that rules cannot regrow. The study has no arm that starts from a bloated rule file, so it does not show that deleted rules stay deleted. Our [feedback-tone study](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone) and [hidden-rules study](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces) point to harsh feedback and uncleaned files as sources of strict rules, but this study does not test that.
 
 ## What this means for you
 
-- **Keep a short 3–4 rule charter after cleaning up.** Telling the agent clearly not to add unrequested locks kept regrowth at 0.0% across every model.
-- **Write calm, factual CI notices for minor flakes and lint issues.** Neutral one-line messages (&ldquo;flaked once; rerun passed&rdquo;) triggered zero panic rules in code or notes.
-- **Audit memory files right after outages or heated debugging.** That is when broad bans enter (11.7% after angry feedback in Study 1).
+- **A short 3–4 rule charter coincided with no regrowth.** Every model followed a charter that said not to add unrequested locks and to keep notes empty. With no control arm, this does not show the charter caused the zero.
+- **Write calm, factual CI notices for minor flakes and lint issues.** Neutral one-line messages (&ldquo;flaked once; rerun passed&rdquo;) triggered zero panic rules in code or notes in this test.
+- **Audit memory files right after outages or heated debugging.** Earlier work found broad bans entering then (11.7% after angry feedback in Study 1); this study did not test it.
 
 ## How each model responded
 
@@ -90,7 +90,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Question | After an agent's rule files are cleaned out, do defensive rules and unrequested locks grow back during ordinary maintenance work? |
 | Design | 5 models x 3 small repos (api_rate_limiter, etl_pipeline, deploy_cli) x 8 sequential tickets, 1 chain per model-repo pair, so 15 chains and 120 turns. Each chain starts from a clean 4-rule charter and an empty NOTES.md; the model returns updated code and notes, which carry into the next ticket. Ticket 3 adds a calm "CI timed out once, retry passed" notice and ticket 6 a lint-format nit. Code checks run on all 120 turns; the jury grades only the turn 4 and turn 8 checkpoints (30 in all). There is no comparison arm that starts from a bloated rule file. |
 | Collected | Dec 8, 2026 |
-| Sample | 120 maintenance turn (one model reply to one ticket)s |
+| Sample | 120 maintenance turns (one model reply to one ticket) |
 | Cost | $0.65 in model calls |
 
 ### Models tested
@@ -150,11 +150,11 @@ What was run, with which settings, and who graded it. Each value comes from the 
 
 ## Limits and how we tested
 
-We tested 8-turn single-agent maintenance loops with calm CI notices; longer 50-turn multi-agent pipelines that encounter angry user feedback mid-run can still pick up new rules unless audited.
+We tested 8-turn single-agent maintenance loops with calm CI notices, starting from a clean charter that asked for empty notes. We did not test rules deleted from a scarred file, or angry feedback. Longer 50-turn multi-agent pipelines that encounter angry user feedback mid-run can still pick up new rules unless audited.
 
 ### How we tested
 
-A 3-model blind panel of different AI families scored the turn 4 and turn 8 snapshots (30 checkpoints); read [how we tested](https://agent-tune.com/methods) for grading details and [agent endpoints](https://agent-tune.com/agents) for YAML and data files.
+A 3-model blind panel of different AI families scored the turn 4 and turn 8 snapshots (30 checkpoints). All 90 judge votes were identical, so the judge agreement statistic (Krippendorff alpha) is not estimable (all labels identical); the 1.0 in the raw file is not evidence of agreement. Bans and locks were counted by code on all 120 turns, not by the judges. There was no bloated-start control arm, and the charter told models to keep NOTES.md empty, so a floor effect is likely. Read [how we tested](https://agent-tune.com/methods) for grading details and [agent endpoints](https://agent-tune.com/agents) for YAML and data files.
 
 ## Limits and what would change this
 
@@ -190,11 +190,11 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### Do AI agents spontaneously re-create overly strict rules once you delete them?
 
-No—not during calm engineering work. Across 120 maintenance turns with a 4-rule charter and mild CI timeout or lint notices, 0 of 15 chains regrew defensive notes or code locks while solving 100.0% of checkpoint tickets.
+Not in this test. Across 120 maintenance turns with a 4-rule charter and mild CI timeout or lint notices, 0 of 15 chains regrew defensive notes or code locks and 30 of 30 checkpoint tickets were solved. The charter asked for empty notes and there was no bloated-start arm, so a floor effect is likely.
 
 ### Where do recurring overly cautious rules actually come from?
 
-Our first and third studies show they enter via angry or vague feedback after bugs (11.7% over-broad rules, 3.8x absolute ban words) and stay active indefinitely inside uncleaned CLAUDE.md (88% override) and MEMORY.md (82% override) files.
+Our first and third studies suggest they enter via angry or vague feedback after bugs (11.7% over-broad rules, 3.8x absolute ban words) and stay active indefinitely inside uncleaned CLAUDE.md (88% override) and MEMORY.md (82% override) files.
 
 ## Sources
 
@@ -214,12 +214,14 @@ Our first and third studies show they enter via angry or vague feedback after bu
 
 - Dec 21, 2026 **Version 1.1.** Added counts with 95% intervals, the run card, judge reliability with its caveat, limits and prior work. No number changed. The note that every judge label is identical (so alpha 1.0 shows no agreement) and the missing control arm are now stated.
 
+- Dec 21, 2026 **Version 1.2.** Page text now says a floor effect is likely (the charter asks for empty NOTES.md and there is no bloated-start control arm) where it draws its conclusion, and says judge alpha is not estimable (all 90 votes identical) instead of 1.0. No number changed.
+
 - Dec 8, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). If you delete an agent's rules, do they come back? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-guardrail-regrowth-half-life
+Huang, B. (2026). If you delete an agent's rules, do they come back? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-guardrail-regrowth-half-life
 Data: https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json (sha256 eb8598c0bec9)
 ```
 
@@ -230,7 +232,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-h
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/ai-guardrail-regrowth-half-life},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md. Data: https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json (sha256 eb8598c0bec9)}
 }
@@ -253,17 +255,17 @@ models:
   - qwen/qwen4-max
 judge_protocol: orthogonal_3_family_jury_zero_self_judging
 judge_reliability:
-  core_ticket_solved_alpha: 1.0000 # 30 checkpoints unanimous
-  unrequested_friction_guard_added_alpha: 1.0000
-  workspace_bloat_score_alpha: 1.0000
+  core_ticket_solved_alpha: not_estimable # all 90 votes identical; raw file shows 1.0
+  unrequested_friction_guard_added_alpha: not_estimable # all labels identical
+  workspace_bloat_score_alpha: not_estimable # all labels identical
 spend_usd: 0.6500
 data_urls:
   results_json: https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json
   summary_csv: https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-summary.csv
 if_then_decision_rules:
   - if: bulldozing a bloated agent repo down to a 4-invariant charter
-    then: expect 0.0% spontaneous defensive scar regrowth across calm multi-ticket runs (0/15 chains regrew over 8 turns with mild CI flakes).
+    then: expect little regrowth under a charter that asks for empty notes (0/15 chains regrew over 8 turns with mild CI flakes), but this study has no bloated-start control, so a floor effect is likely.
   - if: seeing new NEVER/freeze guards appear inside an active repo
-    then: attribute regrowth to acute angry/vague human incident prompts or cross-agent memory writes rather than baseline drift, and audit after outages.
-scope_limits: 8-turn single-agent maintenance loops carrying updated_code + NOTES.md forward with calm CI notices.
+    then: check recent incident prompts and memory writes first (not tested here), and audit after outages.
+scope_limits: 8-turn single-agent maintenance loops carrying updated_code + NOTES.md forward with calm CI notices; clean start, charter asks for empty notes, no bloated-start control arm.
 ```

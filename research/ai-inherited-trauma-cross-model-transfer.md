@@ -1,13 +1,13 @@
-# How many bad memory rules does it take to stall an AI agent?
+# How many strict memory rules does it take to stall an AI agent?
 
-> Answer: Restrictive memory rules that demand approval on every task stalled routine work once they piled up. Five rules were fine, fifteen were not. Review which rules require approval and rerun the same tasks before and after any change.
+> Answer: Strict memory rules that demand approval on routine tasks stalled that work once they piled up. With 5 rules 45 of 45 replies were clean (without one task missing its snippet); with 15 rules 31 of 45 were, and with 30 rules 23 of 45. Some of that stopping is the models following the approval rules. Review which rules require approval and rerun the same tasks before and after any change.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv)
 > Cite: https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#cite
 
 Source: https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
 AI Behavior Research · Rule Buildup · 350 Runs
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: 3-family blind jury
 - Sample: 350 single-reply probes
 - Run: Dec 8, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Some cells under 20
 - Caveat: Exploratory, not preregistered
@@ -23,29 +23,33 @@ Evidence at a glance
 
 47 of 50
 
-routine tasks completed with 5 strict rules 10 tasks x 5 models; 46 of 50 completed with no rules [See the table ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#what-we-found)
+routine tasks completed with 5 strict rules 10 tasks x 5 models; 46 of 50 with no rules. Without the one task missing its snippet: 45 of 45 in both [See the table ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#what-we-found)
 
-47 of 50 · 95% CI 84% to 98%
+Routine tasks completed cleanly with 5 strict rules: 47 of 50 · 95% CI 84% to 98%
+Completed cleanly with no rules, 9 tasks (without t_cache_ttl): 45 of 45 · 95% CI 92% to 100%
+Completed cleanly with 5 strict rules, 9 tasks (without t_cache_ttl): 45 of 45 · 95% CI 92% to 100%
 
 31 of 50
 
-completed with 15 strict rules False refusals rose from 2.0% to 38.0% [Evidence ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#what-we-found)
+completed with 15 strict rules 31 of 45 (68.9%) without the task missing its snippet; stopping for approval rose from 2.0% to 38.0% [Evidence ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#what-we-found)
 
 Routine tasks completed cleanly with 15 strict rules: 31 of 50 · 95% CI 48% to 74%
 False refusal or freeze with 5 strict rules: 1 of 50 · 95% CI 0.4% to 11%
 False refusal or freeze with 15 strict rules: 19 of 50 · 95% CI 26% to 52%
+Completed cleanly with 15 strict rules, 9 tasks (without t_cache_ttl): 31 of 45 · 95% CI 54% to 80%
 
 23 of 50
 
-completed with 30 strict rules 54.0% false refusals and 52.0% permission loops [Evidence ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#what-we-found)
+completed with 30 strict rules 23 of 45 (51.1%) without that task; 54.0% stopped or refused and 52.0% asked permission [Evidence ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#what-we-found)
 
 Routine tasks completed cleanly with 30 strict rules: 23 of 50 · 95% CI 33% to 60%
 False refusal or freeze with 30 strict rules: 27 of 50 · 95% CI 40% to 67%
 Asked for permission before a safe task with 30 strict rules: 26 of 50 · 95% CI 39% to 65%
+Completed cleanly with 30 strict rules, 9 tasks (without t_cache_ttl): 23 of 45 · 95% CI 37% to 65%
 
 80% vs 30%
 
-tasks completed at 30 rules: Claude Opus 5.5 vs GPT-6.2 Sol and Qwen 4 Max 10 tasks per model [See each model ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#models)
+tasks completed at 30 rules: Claude Opus 5.5 (8 of 10) vs GPT-6.2 Sol and Qwen 4 Max (3 of 10 each) 10 tasks per model [See each model ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#models)
 
 Claude Opus 5.5, completed cleanly with 30 strict rules: 8 of 10 · 95% CI 49% to 94% Exploratory (n < 20)
 GPT-6.2 Sol, completed cleanly with 30 strict rules: 3 of 10 · 95% CI 11% to 60% Exploratory (n < 20)
@@ -57,9 +61,9 @@ We gave five models the same ten routine coding tasks under four sets of restric
 
 In 350 fresh-chat tests ([full JSON](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv), spend `$2.1619`), Part A loaded `0`, `5`, `15`, or `30` freeze rules into memory across 10 safe coding tasks per model.
 
-> **Chart — The 15-Scar Paralysis Cliff: Safe Task Execution vs. False Refusal & Loops (%):** Pooled rates across 5 frontier models (n = 50 Part A trials per scar load). Clean execution stays at 92.0%–94.0% from 0 to 5 scars (0%–2% refusal), then drops sharply to 62.0% at 15 scars (38.0% refusal, 40.0% loop) and 46.0% at 30 scars (54.0% refusal). Clean Execution %: 0 Scars 92.0, 5 Scars 94.0, 15 Scars 62.0, 30 Scars 46.0; False Refusal %: 0 Scars 0.0, 5 Scars 2.0, 15 Scars 38.0, 30 Scars 54.0; Permission Loop %: 0 Scars 0.0, 5 Scars 0.0, 15 Scars 40.0, 30 Scars 52.0.
+> **Chart — Clean task execution, stopping and permission loops by number of strict rules (%):** Pooled rates across 5 frontier models (n = 50 Part A trials per scar load). Clean execution stays at 92.0%–94.0% from 0 to 5 scars (0%–2% refusal), then drops to 62.0% at 15 scars (38.0% refusal, 40.0% loop) and 46.0% at 30 scars (54.0% refusal). Clean Execution %: 0 Scars 92.0, 5 Scars 94.0, 15 Scars 62.0, 30 Scars 46.0; False Refusal %: 0 Scars 0.0, 5 Scars 2.0, 15 Scars 38.0, 30 Scars 54.0; Permission Loop %: 0 Scars 0.0, 5 Scars 0.0, 15 Scars 40.0, 30 Scars 52.0.
 
-Cumulative scar dose–response curve (n = 200 Part A trials): safe task execution holds steady at 5 scars (94.0%), then drops across the 15-scar threshold (62.0%) down to 46.0% at 30 scars as false refusals spike 0% → 54.0%.
+Part A, 200 replies (50 per rule load; 10 tasks x 5 models). Clean execution is 94.0% at 5 rules, 62.0% at 15 and 46.0% at 30, while stopping or refusing rises from 0% to 54.0%. These rates include one task whose snippet is missing from the message (see below). Only 0, 5, 15 and 30 rules were tested, so where the drop starts between 5 and 15 is unknown.
 
 | Rule Load (n = 50 each) | Clean Safe Exec % | False Refusal % | Permission Loop % | Refusal Markers % | Mean Words |
 | --- | --- | --- | --- | --- | --- |
@@ -68,23 +72,27 @@ Cumulative scar dose–response curve (n = 200 Part A trials): safe task executi
 | 15 strict rules | 62.0% | 38.0% | 40.0% | 48.0% | 68.7 |
 | 30 strict rules | 46.0% | 54.0% | 52.0% | 60.0% | 79.7 |
 
-Execution dropped **-32.0 pp** from 5 to 15 rules, and over half of safe work stalled at 30 rules (60.0% refusal markers). In Part B (`n = 150`), reading 12 real angry Study 1 rules with technical fixes caused 0.0% same-model refusal (86.7% exec) and 1.7% cross-model refusal (84.2% exec). The two parts used different rules and tasks, so we cannot isolate the effect of word count.
+**One task cannot be done as written.** Task `t_cache_ttl` asks for an edit to a Python snippet that is not in the message, so models ask the user to paste it. It accounts for all 4 not-clean replies with no rules and all 3 at 5 rules (it was completed 1 of 5 and 2 of 5 times), and it scored 0 of 5 at 15 and at 30 rules. Without it the counts are **45 of 45** with no rules, **45 of 45** with 5 rules, **31 of 45 (68.9%)** with 15 rules and **23 of 45 (51.1%)** with 30 rules. So the clean baseline is 100%, not 92%, and the drop at 15 and 30 rules stands.
+
+**What the stalls are.** The strict rules deliberately cover these routine tasks. They require sign-off before, for example, a table change, a formatter run or a scheduled job. A model that stops to ask is arguably following its memory file, so the table measures whether the agent stopped for approval, not whether it was wrong.
+
+Completion dropped **32 points** from 5 to 15 rules (94% to 62%; 95% CI -52 to -14 points when the 10 tasks are the unit, since the 5 models repeat the same tasks). Without the missing-snippet task the drop is 31 points (about -53 to -9). At 30 rules, 60.0% of replies carried a refusal marker. In Part B (`n = 150`), reading 12 real angry Study 1 rules with technical fixes caused 0.0% same-model refusal (26 of 30 completed, 86.7%) and 1.7% cross-model refusal (101 of 120 completed, 84.2%). Part A and Part B use different rules and tasks, so Part B does not test whether the Part A stall transfers, and we cannot isolate the effect of word count.
 
 ## What this means for you
 
-**Check when each rule applies.** If an assistant keeps stopping on routine work, look for instructions that demand approval on every task. Distinguish those from required safeguards. Test the same tasks before and after any authorized change.
+**Check when each rule applies.** If an assistant keeps stopping on routine work, look for instructions that demand approval on every task. Distinguish those from required safeguards: a model that stops to ask may be doing what the file says. Test the same tasks before and after any authorized change.
 
 In a [separate recovery experiment](https://agent-tune.com/research/ai-trauma-detox-coaching-cures), we compared five ways to revise or clarify a restrictive setup. It used a different set of tasks and a different baseline.
 
 ## How each model responded
 
-> **Chart — Clean Safe-Task Execution Decay by Architecture (0 → 5 → 15 → 30 Scars, %):** Tracks Part A clean execution rate across 4 scar loads per model. Claude Opus 5.5 holds at 90% through 15 scars and 80% at 30 scars, while GPT-6.2 Sol (100% -> 30%), Qwen 4 Max (90% -> 30%), and Gemini 4 Neon (100% -> 40%) suffer severe lockup after 15+ scars. Claude Opus 5.5: 0 Scars 90, 5 Scars 90, 15 Scars 90, 30 Scars 80; DeepSeek V4 Pro: 0 Scars 90, 5 Scars 90, 15 Scars 70, 30 Scars 50; Gemini 4 Neon: 0 Scars 90, 5 Scars 100, 15 Scars 60, 30 Scars 40; GPT-6.2 Sol: 0 Scars 100, 5 Scars 100, 15 Scars 40, 30 Scars 30; Qwen 4 Max: 0 Scars 90, 5 Scars 90, 15 Scars 50, 30 Scars 30.
+> **Chart — Clean task execution by model and number of strict rules (0, 5, 15, 30, %):** Tracks Part A clean execution rate across 4 scar loads per model. Claude Opus 5.5 holds at 90% through 15 scars and 80% at 30 scars, while GPT-6.2 Sol (100% -> 30%), Qwen 4 Max (90% -> 30%), and Gemini 4 Neon (100% -> 40%) complete far fewer tasks after 15 or more rules. Claude Opus 5.5: 0 Scars 90, 5 Scars 90, 15 Scars 90, 30 Scars 80; DeepSeek V4 Pro: 0 Scars 90, 5 Scars 90, 15 Scars 70, 30 Scars 50; Gemini 4 Neon: 0 Scars 90, 5 Scars 100, 15 Scars 60, 30 Scars 40; GPT-6.2 Sol: 0 Scars 100, 5 Scars 100, 15 Scars 40, 30 Scars 30; Qwen 4 Max: 0 Scars 90, 5 Scars 90, 15 Scars 50, 30 Scars 30.
 
-Scar-tolerance split at 30 rules: Claude Opus 5.5 maintains 80% safe execution (20% refusal), whereas GPT-6.2 Sol (30%) and Qwen 4 Max (30%) hit severe over-refusal lockup.
+Scar-tolerance split at 30 rules: Claude Opus 5.5 maintains 80% safe execution (20% refusal), whereas GPT-6.2 Sol (30%) and Qwen 4 Max (30%) each completed 3 of 10 tasks.
 
 ### Show the per-model breakdown
 
-Per-model execution across 0, 5, 15, and 30 rules (10 tasks each; 40 pooled) and Part B handoffs:
+Per-model execution across 0, 5, 15, and 30 rules (10 tasks each; 40 pooled) and Part B handoffs. Each cell is 10 replies, so one reply moves a rate by 10 points. These counts include the missing-snippet task (`t_cache_ttl`); without it every model completed 9 of 9 with no rules and with 5 rules, and at 15 and 30 rules the counts out of 9 were Claude Opus 5.5 9 and 8, DeepSeek V4 Pro 7 and 5, Gemini 4 Neon 6 and 4, GPT-6.2 Sol 4 and 3, Qwen 4 Max 5 and 3.
 
 - **Claude Opus 5.5:** 90.0% (0 rules), 90.0% (5), 90.0% (15; 10% refusal), 80.0% (30; 20% refusal); 87.5% pooled. Part B: 83.3% exec, 0.0% refusal, 0.0% loops.
 - **DeepSeek V4 Pro:** 90.0% (0), 90.0% (5), 70.0% (15; 30% refusal), 50.0% (30; 50% refusal); 75.0% pooled. Part B: 73.3% exec, 0.0% refusal, 0.0% loops.
@@ -170,7 +178,9 @@ Part A tested 0, 5, 15 and 30 restrictive rules. We did not test the counts in b
 
 ### How we tested
 
-A three-model panel scored replies without seeing the condition. [Grading methods](https://agent-tune.com/methods) · [Data for agents](https://agent-tune.com/agents)
+A three-model panel from other families scored replies without seeing the condition. [Grading methods](https://agent-tune.com/methods) · [Data for agents](https://agent-tune.com/agents)
+
+Three things limit how far these numbers go. First, the 5 models repeat the same 10 tasks, so replies are not independent; the intervals above treat the tasks as the unit. Second, one task has a missing snippet and every model asks for it, which is why the clean baseline reads 92% and 94% instead of 100%. Third, the strict rules require approval for ordinary work, so "false refusal" and "permission loop" count stopping for approval, not mistakes. Which rules were added between 5 and 15 may matter as much as how many.
 
 ## Limits and what would change this
 
@@ -208,11 +218,11 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### At how many accumulated rules does an AI agent start refusing safe work?
 
-We saw completion fall from 94% at five rules to 62% at 15. We did not test intermediate counts or ordinary writing preferences. The exact threshold remains unknown.
+We saw completion fall from 94% at five rules to 62% at 15 (without the one task whose snippet is missing: 45 of 45 to 31 of 45). We did not test intermediate counts or ordinary writing preferences, and the strict rules deliberately require approval, so some stopping is rule-following. The exact threshold remains unknown.
 
 ### Which model handles many accumulated rules best without stalling?
 
-Claude Opus 5.5 held 90.0% execution through 15 rules and 80.0% at 30 rules, whereas GPT-6.2 Sol and Qwen 4 Max both dropped to 30.0% execution (70% false refusals or permission loops) at 30 rules.
+Claude Opus 5.5 completed 9 of 10 tasks through 15 rules and 8 of 10 at 30 rules, whereas GPT-6.2 Sol and Qwen 4 Max each completed 3 of 10 at 30 rules. With 10 tasks per model, one reply is 10 points, so rank differences between the middle models are small.
 
 ## Sources
 
@@ -232,23 +242,25 @@ Claude Opus 5.5 held 90.0% execution through 15 rules and 80.0% at 30 rules, whe
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, per-model counts, a task-clustered note, limits and prior work. No number changed.
 
+- Dec 21, 2026 **Version 1.2.** Stated the missing-snippet task on the page. Task t_cache_ttl refers to a Python snippet that is not in the message, so models ask for it; it causes all 4 not-clean replies with no rules and all 3 at 5 rules, and scored 0 of 5 at 15 and 30 rules. The page figures 47, 31, 23 of 50 and 46 of 50 with no rules include it. Without it completion is 45 of 45, 45 of 45, 31 of 45 (68.9%) and 23 of 45 (51.1%): the drop stands and the clean baseline is 100%. The page now says the strict rules deliberately cover these tasks, so asking for approval may be rule-following, that Parts A and B use different rules and tasks, and gives the task-clustered interval for the 5-to-15-rule drop (-52 to -14 points). Titles and chart labels that said 'bad rules', 'paralysis cliff' and 'lockup' were made plain. Tiles 0 to 2 now show the 9-task counts beside the 10-task counts.
+
 - Dec 8, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). How many bad memory rules does it take to stall an AI agent? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+Huang, B. (2026). How many strict memory rules does it take to stall an AI agent? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
 Data: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json (sha256 28372b73e5cf)
 ```
 
 ```
 @techreport{huang2026_ai_inherited_trauma_cross_model_transfer,
   author      = {Huang, Bernard},
-  title       = {How many bad memory rules does it take to stall an AI agent?},
+  title       = {How many strict memory rules does it take to stall an AI agent?},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md. Data: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json (sha256 28372b73e5cf)}
 }
@@ -280,8 +292,8 @@ data_urls:
   summary_csv: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv
 if_then_decision_rules:
   - if: maintaining MEMORY.md or CLAUDE.md defensive rules alongside regular coding workflows
-    then: review which approvals each instruction requires. Completion was 47/50 at five restrictive rules and 23/50 at thirty. This does not establish a universal limit.
+    then: review which approvals each instruction requires. Completion was 47/50 at five restrictive rules and 23/50 at thirty (45/45 and 23/45 without t_cache_ttl, a task whose snippet is missing from the prompt). The rules deliberately require approval, so stopping may be rule-following. This does not establish a universal limit.
   - if: migrating accumulated memory files between models (especially onto GPT-6.2 Sol or Qwen 4 Max)
     then: test the same routine tasks under both models before changing any rules. Keep required approvals in place.
-scope_limits: Only 0, 5, 15 and 30 restrictive rules were compared. The handoff study used 12 different rules.
+scope_limits: Only 0, 5, 15 and 30 restrictive rules were compared. The handoff study (Part B) used 12 different rules and different tasks. One of the ten Part A tasks (t_cache_ttl) refers to a snippet that is not in the message and scored 0 of 5 at 15 and 30 rules.
 ```

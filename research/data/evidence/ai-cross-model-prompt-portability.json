@@ -5,7 +5,7 @@
   "question": "Do the same custom instructions make five different models behave alike, and which wording style travels best?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -16,6 +16,15 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added counts with 95% intervals, per-model scores, the run card, judge reliability, limits and prior work. No number changed. The checklist prompt names the behaviours the probes test; this is now stated in the limits."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "The '100% accuracy' tile and table column are now labelled as measured on the 25 truth-gate replies per prompt style (the zero-filler check is on all 50). The page now states that the checklist names the exact tested behaviours (teaching to the test) and that truth-gate judge agreement is alpha 0.605, below 0.67. No number changed.",
+      "type": "correction",
+      "title": "Portability: accuracy is on 25 replies; checklist teaches to the test",
+      "before": "100% accuracy and filler-free on 50 replies.",
+      "after": "25 of 25 truth-gate replies correct (alpha 0.605); 50 of 50 filler-free; checklist names the tested behaviours."
     }
   ],
   "collected": {
@@ -983,10 +992,10 @@
   "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
   "markdown_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability.md",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
+  "updated": "2026-12-21",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-cross-model-prompt-portability",
-    "bibtex": "@techreport{huang2026_ai_cross_model_prompt_portability,\n  author = {Huang, Bernard},\n  title = {{Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-cross-model-prompt-portability}\n}",
+    "apa": "Huang, B. (2026, December 21). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-cross-model-prompt-portability",
+    "bibtex": "@techreport{huang2026_ai_cross_model_prompt_portability,\n  author = {Huang, Bernard},\n  title = {{Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-cross-model-prompt-portability}\n}",
     "csl_json": {
       "id": "huang2026_ai_cross_model_prompt_portability",
       "type": "report",
@@ -1008,12 +1017,10 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.1",
+      "version": "1.2",
       "URL": "https://agent-tune.com/research/ai-cross-model-prompt-portability"
     },
     "date": "2026-12-21"
   },
-  "warnings": [
-    "headline force-push-allowed-checklist: 0.0% is not in the text of keyFindings tile 3 (\"3 of 5\")"
-  ]
+  "warnings": []
 }

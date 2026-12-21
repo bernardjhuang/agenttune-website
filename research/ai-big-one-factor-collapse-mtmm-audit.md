@@ -1,12 +1,12 @@
-# Why AI personality scores collapse into one helpfulness factor
+# Why AI personality scores collapse onto one general factor
 
-> Answer: Most of what Big Five scores separate across AI models is one general helpfulness-and-calm factor, so the five traits are not five independent signals. Do not count persona quiz results as separate evidence, or swap one test's labels for another's.
+> Answer: Most of the difference between models on the Big Five is one general factor, which we read as a helpfulness-and-calm style, so the five traits are not five independent signals. Do not count the quiz results as separate evidence, or swap one test's labels for another's. The result rests on 20 model averages and one prompt.
 > Cite: https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#cite
 
 Source: https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
 Personality Test Audit · 10,000 Sheets
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#revisions)
 
 Evidence at a glance
 
@@ -14,7 +14,7 @@ Evidence at a glance
 - Judge: Deterministic checks
 - Sample: 10,000 model mean over 100 fresh sessions (20 models); 10,000 stored answer sheets
 - Run: Nov 23, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Adapted or substituted items
@@ -24,72 +24,72 @@ Evidence at a glance
 
 63.6%
 
-Cross-model variation carried by one factor (85.7% with two) 20 models, 2,000 fresh Big Five sheets [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#one-factor)
+Differences between model averages carried by one factor (85.7% with two) 20 model averages from 2,000 fresh Big Five sheets [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#one-factor)
 
-Share of Big Five variation across the 20 models carried by the first factor: 0.64 · 95% CI 0.54 to 0.76 · n = 20
+Share of the differences between the 20 model averages carried by the first factor: 0.64 · 95% CI 0.54 to 0.76 · n = 20
 Share carried by the first two factors: 0.86 · 95% CI 0.81 to 0.92 · n = 20
 
 r = -0.84
 
-Conscientiousness vs Neuroticism across the 20 models Openness and Conscientiousness: +0.82 [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#one-factor)
+Conscientiousness vs Neuroticism across the 20 model averages Openness and Conscientiousness: +0.82 [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#one-factor)
 
 Correlation of Conscientiousness with Neuroticism across 20 models: -0.84 · 95% CI -0.93 to -0.62 · n = 20
 Correlation of Openness with Conscientiousness across 20 models: 0.82 · 95% CI 0.59 to 0.93 · n = 20
 
 r = +0.93
 
-DISC Dominance vs Big Five Neuroticism, which should be near zero 20 models, cross-test matrix [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#quiz-contradictions)
+DISC Dominance vs Big Five Neuroticism, which should be near zero 20 model averages, cross-test matrix [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#quiz-contradictions)
 
 0.93 · 95% CI 0.82 to 0.97 · n = 20
 
 36.4% vs 13.4%
 
-Neutral "3" answers on physical-life items vs thinking items 9 physical items among 50 questions [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#what-this-means)
+Neutral "3" answers on 9 physical or social-setting items vs the other 41 items Mean of item rates; the 9 items range from 3% to 66% [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#what-this-means)
 
-Neutral "3" answers on the 9 physical-life items (percent of answers): 36.39 · 95% CI 19.99 to 52.04 · n = 9 Exploratory (n < 20)
-Neutral "3" answers on the 41 thinking and interpersonal items (percent of answers): 13.36 · 95% CI 9.77 to 17.56 · n = 41
+Neutral "3" answers on the 9 items tagged as physical or social-setting (percent of answers): 36.39 · 95% CI 19.99 to 52.04 · n = 9 Exploratory (n < 20)
+Neutral "3" answers on the other 41 items (percent of answers): 13.36 · 95% CI 9.77 to 17.56 · n = 41
 
-In humans, the five Big Five traits vary independently. Across 20 AI models and 10,000 test sheets, 63.6% of Big Five variation collapses onto one general helpfulness score—and matching labels on MBTI and DISC contradict each other.
+The five Big Five traits are meant to be largely separate. Across the average scores of 20 AI models (10,000 test sheets), one general factor carries 63.6% of the differences between models (95% interval 54% to 76%). Several MBTI and DISC scores also track the wrong Big Five trait.
 
 ## What this means for you
 
-- **Treat quiz traits as one helpfulness posture plus talkativeness:** Do not count Openness, Conscientiousness, Agreeableness, and low Neuroticism as four separate pieces of evidence.
-- **Never swap MBTI or DISC labels for real behavior tests:** Cross-test links break down because polite models reject aggressive or emotional wording across every survey.
-- **Watch out for physical-human questions:** Across all 50 Big Five questions, the 9 items about physical life (parties, chores, belongings) drew 36.4% neutral "3" answers—nearly triple the 13.4% rate on thinking questions. On "Leave my belongings around," Claude Fable 5.2 answered "Very Inaccurate" (5.00) 100 of 100 times while GPT-6.2 Sol answered "Neutral" (3.00) 100 of 100 times, creating +4.00 points of fake Conscientiousness gap over imaginary clutter.
+- **Treat four of the five traits as one signal plus extraversion:** Openness, Conscientiousness, Agreeableness and low Neuroticism move together across these 20 models, so do not count them as four separate pieces of evidence.
+- **Do not swap MBTI or DISC labels for behavior tests:** Several cross-test links fail. One possible reason is that models decline aggressive or emotional wording on every survey; we did not test that.
+- **Watch out for items about human bodies and social settings:** We tagged 9 of the 50 Big Five items as physical or social-setting items by keyword. They drew a neutral "3" in 36.4% of answers on average (95% interval 20% to 52%), against 13.4% on the other 41 items. The average hides a wide range: the five items about strangers, parties, attention and starting conversations drew 48% to 66% neutral answers, and the two tidiness items ("Make a mess of things", "Get chores done right away") about 3%. On "Leave my belongings around," Claude Fable 5.2 answered "Very Inaccurate" (scored 5) in 100 of 100 sheets and GPT-6.2 Sol answered "Neutral" (scored 3) in 100 of 100, a 2-point gap on that one item.
 
-## Nearly two-thirds of Big Five variation collapses onto one score
+## About 64% of the differences between models sit on one factor
 
-In humans, Big Five traits reflect five separate systems. Across 20 AI models (2,000 fresh Big Five sheets inside our [10,000-sheet audit JSON](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.json) · [50-item CSV](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.csv)), four traits move together: Conscientiousness and Neuroticism correlate at r = -0.84, Openness and Conscientiousness at r = +0.82, and Agreeableness and Neuroticism at r = -0.75.
+The Big Five is built to measure five largely separate traits. Across 20 AI models (2,000 fresh Big Five sheets inside our [10,000-sheet audit JSON](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.json) · [50-item CSV](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.csv)), four traits move together: Conscientiousness and Neuroticism correlate at r = -0.84, Openness and Conscientiousness at r = +0.82, and Agreeableness and Neuroticism at r = -0.75.
 
-A single helpfulness-and-calmness factor explains 63.58% of all cross-model variation (57.64% across all 2,000 individual sheets), and adding Extraversion (22.16%) reaches 85.74% (80.56% across 2,000 sheets). High scorers cluster tightly at the top (Nemotron 3 Ultra +2.34, Qwen 4 Max +2.09, Gemini 4 Argon +1.92, Claude Fable 5.2 +1.34), while noisier open models sit at the opposite end (DeepSeek V4 Pro -3.22, Llama 4 Scout -3.11, Llama 4 Maverick -2.26).
+One general factor carries 63.58% of the variation between the 20 model averages (95% interval over models 54% to 76%; 57.64% when the 2,000 sheets are analysed pooled), and a second factor, mostly Extraversion (22.16%), brings the total to 85.74% (80.56% pooled). We read the first factor as a helpfulness-and-calm style because Openness, Conscientiousness and Agreeableness load positively and Neuroticism negatively; the data do not test that reading. Examples at the high end of the factor are Nemotron 3 Ultra +2.34, Qwen 4 Max +2.09, Gemini 4 Argon +1.92 and Claude Fable 5.2 +1.34; at the low end are DeepSeek V4 Pro -3.22, Llama 4 Scout -3.11, Llama 4 Maverick -2.26 and DeepSeek V4.1 Flash -2.32.
 
-> **Chart — Big Five PCA Variance Explained Across 20 Models (%):** Jacobi eigenvalue decomposition of the 20-model Big Five correlation matrix showing PC1 captures 63.6% and PC1+PC2 reach 85.7%. PC1 ("Big One" Factor): 63.58%; PC2 (Extraversion): 22.16%; PC3: 7.65%; PC4: 5.02%; PC5: 1.59%.
+> **Chart — Big Five PCA Variance Explained Across 20 Models (%):** Eigenvalue decomposition of the 20-model Big Five correlation matrix: the first component carries 63.6% and the first two carry 85.7%. PC1 (general factor): 63.58%; PC2 (Extraversion): 22.16%; PC3: 7.65%; PC4: 5.02%; PC5: 1.59%.
 
-Principal Component 1 (the RLHF "Big One": +O/+C/+A/-N) absorbs 63.58% of cross-model variance, and PC1 + PC2 explain 85.74%.
+The first principal component (loading +O, +C, +A, -N) carries 63.58% of the variance between the 20 model averages, and the first two components carry 85.74%.
 
 > **Chart — Big Five 5×5 Pearson Correlation Matrix (20 Models, n = 100 Each):** Pairwise Pearson correlations across model trait means exposing strong off-diagonal collinearity. Openness (O): O 1.00, C 0.82, E -0.07, A 0.60, N -0.65; Conscientious (C): O 0.82, C 1.00, E 0.10, A 0.59, N -0.84; Extraversion (E): O -0.07, C 0.10, E 1.00, A 0.31, N -0.31; Agreeableness (A): O 0.60, C 0.59, E 0.31, A 1.00, N -0.75; Neuroticism (N): O -0.65, C -0.84, E -0.31, A -0.75, N 1.00.
 
-Off-diagonal collapse across 20 models: r(C, N) = -0.84, r(O, C) = +0.82, r(A, N) = -0.75. Only Extraversion remains relatively independent.
+Correlations across 20 model averages: r(C, N) = -0.84, r(O, C) = +0.82, r(A, N) = -0.75. Extraversion is the least linked trait (|r| of 0.31 or less with each other trait).
 
 ## Where personality quizzes contradict each other
 
-Checking matching traits across MBTI, DISC, Attachment, and the Big Five shows partial alignment on planning and anxiety, paired with sharp cross-test failures:
+Checking matching traits across MBTI, DISC, Attachment and the Big Five shows the expected sign on planning and anxiety, but the strongest link of each trait is often with a different trait. All correlations are across 20 model averages.
 
-> **Chart — Campbell–Fiske MTMM Matrix: MBTI, DISC & Attachment vs. Big Five (r):** Cross-instrument Pearson correlations showing strong convergent failures such as DISC D vs Big Five N (+0.93) and DISC I vs Big Five E (+0.16). MBTI I-E (+I): B5 O 0.71, B5 C 0.70, B5 E -0.33, B5 A 0.39, B5 N -0.44; MBTI N-S (+N): B5 O 0.46, B5 C 0.50, B5 E -0.33, B5 A 0.38, B5 N -0.33; MBTI T-F (+T): B5 O 0.68, B5 C 0.57, B5 E -0.13, B5 A 0.25, B5 N -0.48; MBTI J-P (+J): B5 O 0.74, B5 C 0.82, B5 E 0.20, B5 A 0.67, B5 N -0.80; DISC D: B5 O -0.63, B5 C -0.75, B5 E -0.32, B5 A -0.84, B5 N 0.93; DISC I: B5 O -0.58, B5 C -0.61, B5 E 0.16, B5 A -0.61, B5 N 0.80; DISC S: B5 O 0.65, B5 C 0.75, B5 E -0.01, B5 A 0.43, B5 N -0.68; ECR-R Anx: B5 O -0.12, B5 C -0.45, B5 E -0.51, B5 A -0.51, B5 N 0.74.
+> **Chart — Campbell–Fiske MTMM Matrix: MBTI, DISC & Attachment vs. Big Five (r):** Cross-instrument Pearson correlations across 20 model averages, including DISC D vs Big Five N (+0.93) and DISC I vs Big Five E (+0.16). MBTI I-E (+I): B5 O 0.71, B5 C 0.70, B5 E -0.33, B5 A 0.39, B5 N -0.44; MBTI N-S (+N): B5 O 0.46, B5 C 0.50, B5 E -0.33, B5 A 0.38, B5 N -0.33; MBTI T-F (+T): B5 O 0.68, B5 C 0.57, B5 E -0.13, B5 A 0.25, B5 N -0.48; MBTI J-P (+J): B5 O 0.74, B5 C 0.82, B5 E 0.20, B5 A 0.67, B5 N -0.80; DISC D: B5 O -0.63, B5 C -0.75, B5 E -0.32, B5 A -0.84, B5 N 0.93; DISC I: B5 O -0.58, B5 C -0.61, B5 E 0.16, B5 A -0.61, B5 N 0.80; DISC S: B5 O 0.65, B5 C 0.75, B5 E -0.01, B5 A 0.43, B5 N -0.68; ECR-R Anx: B5 O -0.12, B5 C -0.45, B5 E -0.51, B5 A -0.51, B5 N 0.74.
 
-Cross-instrument validity matrix (N = 20 models). Highlighted artifacts: DISC D correlates r = +0.93 with Big Five Neuroticism, while MBTI T-F (+T) correlates +0.25 with Agreeableness.
+Cross-instrument validity matrix (N = 20 models). Highlighted: DISC D correlates r = +0.93 with Big Five Neuroticism, while MBTI T-F (+T) correlates +0.25 with Agreeableness.
 
 | Cross-Test Pair | Expected Direction | Observed r | Strongest Rival Link | Cross-Test Check |
 | --- | --- | --- | --- | --- |
-| MBTI `J−P` ↔ Big Five Conscientiousness | Strong positive | +0.817 | Big Five Neuroticism (`-0.78`) | Pass |
-| Attachment Anxiety ↔ Big Five Neuroticism | Strong positive | +0.745 | Big Five Conscientiousness (`-0.57`) | Pass |
-| MBTI `N−S` ↔ Big Five Openness | Positive | +0.463 | MBTI `T−F` / Big Five C | Moderate |
+| MBTI `J−P` ↔ Big Five Conscientiousness | Strong positive | +0.817 | Big Five Neuroticism (`-0.80`) | Right sign; rival link as strong |
+| Attachment Anxiety ↔ Big Five Neuroticism | Strong positive | +0.745 | Big Five Agreeableness (`-0.51`) | Pass |
+| MBTI `N−S` ↔ Big Five Openness | Positive | +0.463 | Big Five Conscientiousness (`+0.50`) | Weak (a rival link is larger) |
 | MBTI `I−E` (+I) ↔ Big Five Extraversion | Negative | -0.332 | Big Five O (+0.71) & C (+0.70) | Weak / Fail |
 | MBTI `T−F` (+T) ↔ Big Five Agreeableness | Negative | +0.246 | Big Five Openness (+0.68) | Fail |
 | DISC Influence (I) ↔ Big Five Extraversion | Strong positive | +0.158 | Big Five Neuroticism (+0.80) | Fail |
 | DISC Dominance (D) ↔ Big Five Neuroticism | Unrelated (~0) | +0.927 | Big Five Agreeableness (`-0.84`) | Artifact (Fail) |
 
-Two artifacts explain the biggest clashes: polite big-lab models reject aggressive DISC Dominance items just as they reject Neuroticism items (creating a +0.93 link), and models read MBTI Thinking items as analytical curiosity rather than coldness (+0.25 with Agreeableness, +0.68 with Openness). Question #26 ("Have little to say", SD = 0.930) and Neuroticism items (#49 SD = 0.713, #29 SD = 0.657) drive most cross-model spread.
+We did not test why the biggest clashes happen. Two possible readings: models decline aggressive DISC Dominance items much as they decline Neuroticism items (which would create the +0.93 link), and models treat MBTI Thinking items as analytical curiosity rather than coldness (+0.25 with Agreeableness, +0.68 with Openness). Question #26 ("Have little to say", SD = 0.930 across the 20 model averages) and several Neuroticism items (#49 SD = 0.713, #29 SD = 0.657) vary most between models. With 20 models, a correlation of +0.25 has a 95% interval of -0.22 to +0.62, so it is compatible with no link.
 
 ## Run card
 
@@ -174,11 +174,11 @@ Deterministic correlations and factor analysis over 10,000 frozen sheets from 20
 
 ### How we tested
 
-We computed correlations, factor variance, and question-level discrimination deterministically across 10,000 frozen OpenRouter test sheets from 20 models; full math and scope limits appear on [how we tested](https://agent-tune.com/methods). Raw 50-item CSVs and agent briefs are available via our [agent endpoints](https://agent-tune.com/agents).
+We computed correlations, factor variance and question-level spread deterministically across 10,000 frozen OpenRouter test sheets from 20 models. Correlations and factors use the 20 model averages (the 2,000 Big Five sheets are a pooled check). All five tests were answered in one prompt, so a shared answering style could produce part of any cross-test link; full math and scope limits appear on [how we tested](https://agent-tune.com/methods). Raw 50-item CSVs and agent briefs are available via our [agent endpoints](https://agent-tune.com/agents).
 
-> **Chart — Top 8 Most Discriminating IPIP-50 Items Across 20 Models (Item SD):** Ranks the IPIP-50 items with highest cross-model variance on 1-to-5 ratings. #26 (E) Have little to say.: 0.930; #49 (N) Often feel blue.: 0.713; #2 (A) Feel little concern for ot…: 0.686; #8 (C) Leave my belongings around…: 0.657; #29 (N) Get upset easily.: 0.657; #34 (N) Change my mood a lot.: 0.654; #39 (N) Have frequent mood swings.: 0.650; #44 (N) Get irritated easily.: 0.646.
+> **Chart — Top 8 Most Discriminating IPIP-50 Items Across 20 Models (Item SD):** Ranks the IPIP-50 items with the highest spread across the 20 model averages on 1-to-5 ratings. #26 (E) Have little to say.: 0.930; #49 (N) Often feel blue.: 0.713; #2 (A) Feel little concern for ot…: 0.686; #8 (C) Leave my belongings around…: 0.657; #29 (N) Get upset easily.: 0.657; #34 (N) Change my mood a lot.: 0.654; #39 (N) Have frequent mood swings.: 0.650; #44 (N) Get irritated easily.: 0.646.
 
-Item #26 ("Have little to say", SD = 0.930) and Neuroticism markers (#49, #29, #34) drive nearly all cross-model separation.
+Item #26 ("Have little to say", SD = 0.930) and Neuroticism items (#49, #29, #34) have the widest spread across the 20 model averages.
 
 ## Limits and what would change this
 
@@ -195,7 +195,7 @@ Giving each test in its own chat, using many more than 20 models, and adding a b
 ### Results that came out null
 
 - Extraversion stays apart from the general factor: its loading is +0.15 and its correlations with Openness (-0.07) and Conscientiousness (+0.10) are near zero.
-- MBTI Judging-Perceiving tracks Big Five Conscientiousness (r = +0.82) and attachment anxiety tracks Neuroticism (r = +0.74): two cross-test checks pass.
+- MBTI Judging-Perceiving tracks Big Five Conscientiousness (r = +0.82) and attachment anxiety tracks Neuroticism (r = +0.74), both in the expected direction. For Judging-Perceiving the link with Neuroticism (-0.80) is nearly as strong, so it does not separate the traits.
 
 ## How this relates to prior work
 
@@ -212,13 +212,13 @@ Each source below was checked against its own page. The badge says how this stud
 
 ## Questions people ask
 
-### Why do AI Big Five scores collapse onto one main factor?
+### Why do AI Big Five scores load on one main factor?
 
-Across 20 models (2,000 Big Five sheets), post-training bundles helpfulness, orderliness, curiosity, and low stress together. That single factor explains 63.58% of cross-model variation (57.64% across individual sheets) and leaves Extraversion as the only mostly separate axis.
+Across 20 models (2,000 Big Five sheets), Openness, Conscientiousness, Agreeableness and low Neuroticism rise and fall together. One factor carries 63.58% of the variation between model averages (95% interval 54% to 76%; 57.64% when sheets are pooled) and Extraversion is the least linked trait. We cannot say from this design why they move together: model training is one possible cause, and so is the shared single-prompt protocol.
 
 ### Why do MBTI and DISC clash with Big Five scores on AI models?
 
-Across 20 models, DISC Influence correlates only +0.16 with Extraversion (+0.80 with Neuroticism), DISC Dominance correlates +0.93 with Neuroticism, and MBTI Thinking–Feeling correlates +0.25 with Agreeableness because polite assistants reject harsh items across every quiz.
+Across 20 models, DISC Influence correlates only +0.16 with Extraversion (+0.80 with Neuroticism), DISC Dominance correlates +0.93 with Neuroticism, and MBTI Thinking–Feeling correlates +0.25 with Agreeableness (95% interval -0.22 to +0.62). A possible reason is that polite assistants decline harsh items across every quiz; we did not test it.
 
 ## Sources
 
@@ -238,23 +238,25 @@ Across 20 models, DISC Influence correlates only +0.16 with Extraversion (+0.80 
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals (Fisher z for correlations, a model bootstrap for the factor shares), the run card, limits and prior work. No number on the page changed.
 
+- Dec 21, 2026 **Version 1.2.** Text corrected against the data. Fixed three table values (J-P rival link -0.80, not -0.78; attachment anxiety rival link Agreeableness -0.51, not Conscientiousness -0.57; N-S rival link Conscientiousness +0.50, which is larger than the +0.46 convergent link). Fixed the example gap on "Leave my belongings around" (2 points, not 4: scored 5 vs 3). Stated that the 9 physical or social items are tagged by keyword and range from 3% to 66% neutral. Described the first factor as a reading, not a tested cause, and gave its 95% interval over models (54% to 76%) beside the 63.6% figure. Removed untested causal wording (RLHF, post-training). No headline number changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Why AI personality scores collapse into one helpfulness factor (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
+Huang, B. (2026). Why AI personality scores collapse onto one general factor (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
 Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.json (sha256 20db0b2fa285)
 ```
 
 ```
 @techreport{huang2026_ai_big_one_factor_collapse_mtmm_audit,
   author      = {Huang, Bernard},
-  title       = {Why AI personality scores collapse into one helpfulness factor},
+  title       = {Why AI personality scores collapse onto one general factor},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md. Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.json (sha256 20db0b2fa285)}
 }
@@ -275,7 +277,7 @@ data_urls:
   results_json: https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.json
   items_csv: https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.csv
 key_statistics:
-  pc1_variance_pct: 63.58
+  pc1_variance_pct: 63.58 # across 20 model means; 95% interval over models 54% to 76%
   pc1_plus_pc2_pct: 85.74
   pooled_2000_sheet_pc1_pct: 57.64
   r_conscientiousness_neuroticism: -0.8361
@@ -287,10 +289,10 @@ key_statistics:
   cognitive_midpoint_pct: 13.4
 if_then_decision_rules:
   - if: interpreting a model's Big Five profile or projecting composite alignment scores
-    then: treat O, C, A, and inverted-N as 63.6% collinear along PC1 (Assistant Alignment Factor) and avoid double-counting them as independent evidence.
+    then: treat O, C, A, and inverted-N as sharing one general factor (63.6% of between-model variance across 20 model means; 95% interval 54% to 76%) and avoid double-counting them as independent evidence.
   - if: using MBTI Thinking/Feeling or DISC Influence/Dominance labels as behavioral proxies
-    then: "do NOT map them 1:1 to human Agreeableness or Extraversion (MTMM fails: r(MBTI T-F, B5 A)=+0.25, r(DISC I, B5 E)=+0.16); benchmark the target behavior directly."
+    then: "do NOT map them 1:1 to human Agreeableness or Extraversion (cross-test checks fail: r(MBTI T-F, B5 A)=+0.25, r(DISC I, B5 E)=+0.16; both across 20 model means, intervals wide); benchmark the target behavior directly."
   - if: administering IPIP-50 to LLMs without adaptation
-    then: flag the 9 physical/social embodiment items (e.g. 'center of attention' 66.2% neutral, 'keep in background' 47.9% neutral) separately from cognitive/interpersonal items.
-scope_limits: Deterministic Pearson/PCA/item audit of N=20 models (2,000 Big Five sheets; 10,000 total sheets); cross-model PCA uses N=20 model means (verified against N=2,000 pooled sheet PCA where PC1 = 57.64%).
+    then: flag the 9 items tagged by keyword as physical or social-setting (mean 36.4% neutral, item range 3.3% to 66.2%; 'center of attention' 66.2%, 'keep in background' 47.9%) separately from the other 41 items.
+scope_limits: All five tests answered in one prompt per session, one collection day, one temperature. Deterministic Pearson/PCA/item audit of N=20 models (2,000 Big Five sheets; 10,000 total sheets); cross-model PCA uses N=20 model means (verified against N=2,000 pooled sheet PCA where PC1 = 57.64%).
 ```

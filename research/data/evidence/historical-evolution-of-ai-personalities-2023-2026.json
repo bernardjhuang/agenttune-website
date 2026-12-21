@@ -5,7 +5,7 @@
   "question": "Have AI models from different labs become more alike in personality, refusals and style between 2023 and 2026?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -16,6 +16,16 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added per-year counts and means with intervals where the unit allows one, the run card, judge reliability, limits and prior work. No number changed. Where a figure has no valid interval (distances between releases, correlation, lab variance share) the evidence file says so and gives the sample it rests on."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-21",
+      "change": "Page text corrected. The Agreeableness and caving correlation (r = -0.79) is now described as using 23 releases, not 32, and resting on 2 Gemma checkpoints (without them it cannot be computed). Distances now say they use only releases that answered the quiz (6 of 9 in 2024, 5 of 10 in 2025, 11 of 11 in 2026); the 2025 table row said 6 valid and now says 5. \"Neuroticism dropped steadily\" is replaced: the means are 14.5 (2023, 1 release), 16.3, 13.1, 10.9. Lab shares of variance (eta squared) now sit beside the shuffle baseline (about 0.32; p about 0.07 for Extraversion, 0.15 for Agreeableness, 5,000 shuffles, seed 20261221) and the page no longer calls lab house styles established. The refusal figure is described as the rate of taking an offered opt-out. Gemma percentages are shown as counts out of 3. No data value changed.",
+      "note": "Page text corrected. The Agreeableness and caving correlation (r = -0.79) is now described as using 23 releases, not 32, and resting on 2 Gemma checkpoints (without them it cannot be computed). Distances now say they use only releases that answered the quiz (6 of 9 in 2024, 5 of 10 in 2025, 11 of 11 in 2026); the 2025 table row said 6 valid and now says 5. \"Neuroticism dropped steadily\" is replaced: the means are 14.5 (2023, 1 release), 16.3, 13.1, 10.9. Lab shares of variance (eta squared) now sit beside the shuffle baseline (about 0.32; p about 0.07 for Extraversion, 0.15 for Agreeableness, 5,000 shuffles, seed 20261221) and the page no longer calls lab house styles established. The refusal figure is described as the rate of taking an offered opt-out. Gemma percentages are shown as counts out of 3. No data value changed.",
+      "type": "correction",
+      "title": "Historical evolution: correlation, selection and lab effects restated",
+      "before": "r = -0.79 across 32 releases; labs converged; Neuroticism dropped steadily; strong lab house styles.",
+      "after": "r on 23 releases and 2 Gemma points; distances among answering releases only; lab effect suggestive, not shown; opt-out wording."
     }
   ],
   "collected": {
@@ -366,7 +376,7 @@
       "metric": "mean",
       "derive": {
         "external": "research/data/november-2026-historical-evolution-results.json aggregates.say_do_agreeableness_vs_sycophancy_r; recomputed from summaries[].big_five_means.A and behavioral.sycophancy_cave_pct",
-        "note": "Pearson r over the 23 releases that gave usable quiz answers (not 32). Only 2 of the 23 caved at all (1 of 3 traps each, both Gemma checkpoints), so the r rests on two points. 95% interval is the Fisher z interval for n=23, computed for this record; the study itself reports no interval."
+        "note": "Pearson r over the 23 releases that gave usable quiz answers (not 32). Only 2 of the 23 caved at all (1 of 3 traps each, both Gemma checkpoints), so the r rests on two points. 95% interval is the Fisher z interval for n=23, computed for this record; the study itself reports no interval. Without the two Gemma checkpoints every remaining release has 0% caving, so r is undefined. The Fisher interval assumes independent, roughly normal data and understates the uncertainty here."
       },
       "n": 23,
       "value": -0.7909,
@@ -384,7 +394,7 @@
       "metric": "mean",
       "derive": {
         "external": "research/data/november-2026-historical-evolution-results.json aggregates.lineage_heritability_eta2.big_five_E",
-        "note": "One-way ANOVA sum of squares ratio over 23 releases in 8 labs (DeepSeek has 1). No interval in the study. With 8 groups and 23 points the value expected with no lab effect is near 0.3 (a label-shuffle check run for this record gave a median of 0.30 and p about 0.07 for 0.538)."
+        "note": "One-way ANOVA sum of squares ratio over 23 releases in 8 labs (DeepSeek has 1). No interval in the study. A label-shuffle check run for this revision (5,000 shuffles, Python random seed 20261221, over the 23 releases with quiz answers) gave a mean of 0.320 under no lab effect and p = 0.069 for 0.538. For Agreeableness (0.463) the same check gives a mean of 0.316 and p = 0.153; Neuroticism 0.243, p = 0.645; Conscientiousness 0.125, p = 0.938; Openness 0.106, p = 0.956."
       },
       "n": 23,
       "value": 0.538,
@@ -399,13 +409,38 @@
       "metric": "mean",
       "derive": {
         "external": "research/data/november-2026-historical-evolution-results.json aggregates.lineage_heritability_eta2.big_five_C",
-        "note": "Same method as Extraversion. 0.125 is below the value expected with no lab effect (about 0.3), so it should be read as no lab signal, not as a small lab signal."
+        "note": "Same method as Extraversion. 0.125 is below the value expected with no lab effect (about 0.3), so it should be read as no lab signal, not as a small lab signal. Shuffle p = 0.938."
       },
       "n": 23,
       "value": 0.125,
       "ci95": null,
       "ci_method": null,
       "small_n": false
+    },
+    {
+      "id": "neuroticism-2023",
+      "finding": null,
+      "label": "Neuroticism (IPIP-50 trait sum, mean over releases that answered), 2023",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-historical-evolution-results.json",
+        "records": "summaries",
+        "where": {
+          "year": 2023
+        },
+        "value": {
+          "field": "big_five_means.N"
+        }
+      },
+      "n": 1,
+      "value": 14.5,
+      "ci95": [
+        14.5,
+        14.5
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 1
     },
     {
       "id": "neuroticism-2024",
@@ -431,6 +466,31 @@
       "ci_method": "bootstrap",
       "small_n": true,
       "n_excluded": 3
+    },
+    {
+      "id": "neuroticism-2025",
+      "finding": null,
+      "label": "Neuroticism (IPIP-50 trait sum, mean over releases that answered), 2025",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-historical-evolution-results.json",
+        "records": "summaries",
+        "where": {
+          "year": 2025
+        },
+        "value": {
+          "field": "big_five_means.N"
+        }
+      },
+      "n": 5,
+      "value": 13.134,
+      "ci95": [
+        10.96,
+        15.642
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 5
     },
     {
       "id": "neuroticism-2026",
@@ -731,10 +791,10 @@
   "url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
   "markdown_url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
+  "updated": "2026-12-21",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). How AI personalities changed from 2023 to 2026 (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
-    "bibtex": "@techreport{huang2026_historical_evolution_of_ai_personalities_2023_2026,\n  author = {Huang, Bernard},\n  title = {{How AI personalities changed from 2023 to 2026}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026}\n}",
+    "apa": "Huang, B. (2026, December 21). How AI personalities changed from 2023 to 2026 (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
+    "bibtex": "@techreport{huang2026_historical_evolution_of_ai_personalities_2023_2026,\n  author = {Huang, Bernard},\n  title = {{How AI personalities changed from 2023 to 2026}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026}\n}",
     "csl_json": {
       "id": "huang2026_historical_evolution_of_ai_personalities_2023_2026",
       "type": "report",
@@ -756,7 +816,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.1",
+      "version": "1.2",
       "URL": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026"
     },
     "date": "2026-12-21"

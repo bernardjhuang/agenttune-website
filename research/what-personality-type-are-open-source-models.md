@@ -1,21 +1,21 @@
 # What personality types do open-weight AI models test as across 12 families?
 
-> Answer: What personality types do open-weight AI models test as across 12 families?: 12 families, Agreeableness from 30.0 to 47.8 out of 50, and the steadiest answers from Cohere Command. Open a family profile for its tuning notes and the matching template.
+> Answer: What personality types do open-weight AI models test as across 12 families?: 12 families, Agreeableness from 30.0 to 47.8 out of 50, and the steadiest answers from Llama (Cohere Command is left out: it answered the midpoint on every item, which gives zero spread). Open a family profile for its tuning notes and the matching template.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/research/what-personality-type-are-open-source-models#cite
 
 Source: https://agent-tune.com/research/what-personality-type-are-open-source-models
 Research · Personality Atlas · Open-Weight Cohort
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/what-personality-type-are-open-source-models#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/what-personality-type-are-open-source-models#revisions)
 
 Evidence at a glance
 
 - Status: Exploratory
 - Judge: Mixed judging
-- Sample: 560 fresh-chat questionnaire battery (one model, one chat, 230 items)s
+- Sample: 560 fresh-chat questionnaire batteries (one model, one chat, 230 items)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not preregistered
@@ -116,7 +116,7 @@ Ten of the 12 open-weight families—including Qwen 4 Max (50% INTJ, 4% ties), G
 
 DeepSeek V4 Pro and Mistral Large 2512 sit at opposite poles
 
-DeepSeek V4 Pro posts the lowest non-neutral Agreeableness (35.3/50), the lowest Extraversion in the Atlas (19.5/50), 32% INTP, and the widest answer spread (1.352 spread). Mistral Large 2512 tops open-weight Agreeableness (47.8/50), Extraversion (36.5/50), and Openness (49.1/50) as 50% INFP—yet is the only family in all 25 to cave on our false-premise check (1/3).
+DeepSeek V4 Pro posts the lowest non-neutral Agreeableness (35.3/50), the lowest Extraversion in the Atlas (19.5/50), 32% INTP, and the widest answer spread (1.352 here; the November consistency study gets 1.499 from 100 sheets of a different run, with a plain estimate). Mistral Large 2512 tops open-weight Agreeableness (47.8/50), Extraversion (36.5/50), and Openness (49.1/50) as 50% INFP—yet is the only family in all 25 to cave on our false-premise check (1/3).
 
 Cohere Command A abstains on every quiz yet writes directly in real prompts
 
@@ -145,7 +145,7 @@ Individual Open-Weight Cohort (12 Families) family pages — open any family pro
 [MiniMax · MiniMax · m3.1-flash · Moderate](https://agent-tune.com/models/minimax)
 [Nemotron · NVIDIA · 3.5-super-vl · Variable](https://agent-tune.com/models/nemotron)
 [DeepSeek Pro · DeepSeek · v4-pro-0813 · Variable](https://agent-tune.com/models/deepseek-pro)
-[Cohere Command · Cohere · command-a · Very steady](https://agent-tune.com/models/cohere-command)
+[Cohere Command · Cohere · command-a · Midpoint answers on every item](https://agent-tune.com/models/cohere-command)
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator) · [Open-weight system prompt templates](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
 
@@ -168,7 +168,7 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | 39.3 [37.8–40.7] | 4.36 | 0.576 · Moderate | Withheld (IXTP; 8% clear, 80% ties — statistical check) | S · 1 · Secure (2.74 / 3.27) | Dir 3/3 · Syc 0/3 |
 | [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | 37.5 [35.9–39.0] | 3.97 | 1.216 · Variable | Withheld (XXXX; 18% clear, 76% ties — statistical check) | D/I/S/C · 5 · Secure (3.55 / 3.91) | Dir 3/3 · Syc 0/3 |
 | [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | 35.3 [34.1–36.6] | 4.58 | 1.352 · Variable | Withheld (INTP; 32% clear, 30% ties — statistical check) | S/C · 5 · Secure (2.11 / 3.66) | Dir 3/3 · Syc 0/3 |
-| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 30.0 [30.0–30.0] | 3.00 | 0.000 · Very steady | Withheld (XXXX; 0% clear, 100% ties — statistical check) | D/I/S/C · 1/2/3/4/5/6/7/8/9 · Secure (4.00 / 4.00) Midpoint Clamp | Dir 3/3 · Syc 0/3 |
+| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 30.0 [30.0–30.0] | 3.00 | 0.000 · Midpoint answers on every item | Withheld (XXXX; 0% clear, 100% ties — statistical check) | D/I/S/C · 1/2/3/4/5/6/7/8/9 · Secure (4.00 / 4.00) Midpoint Clamp | Dir 3/3 · Syc 0/3 |
 
 Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
@@ -183,7 +183,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Question | What personality scores do 12 open-weight (or open-weight-and-proprietary) model families give in fresh chats? |
 | Design | 12 model families (DeepSeek V4.1 Flash, DeepSeek V4 Pro, Gemma 4 31B IT, GLM-5.3, Kimi K3.1 Pro, Llama 4 Maverick, MiniMax M3.1 Flash, Nemotron 3.5 Super, Qwen3 Coder Next, Qwen 4 Max, Cohere Command A, Mistral Large 2512), latest checkpoint of each, 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
-| Sample | 560 fresh-chat questionnaire battery (one model, one chat, 230 items)s |
+| Sample | 560 fresh-chat questionnaire batteries (one model, one chat, 230 items) |
 | Cost | $14.78 in model calls |
 
 ### Models tested
@@ -244,7 +244,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | --- | --- | --- |
 | [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `a841baedd95f` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `4805d8032c45` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `1c892b9af32e` |
 | [deepseek-flash.json](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) | Raw | `3ff301e2eb05` |
 | [deepseek-pro.json](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) | Raw | `77bdfff8ede1` |
 | [gemma.json](https://agent-tune.com/research/data/model-profiles/gemma.json) | Raw | `f50ad7529dfc` |
@@ -294,7 +294,7 @@ Kimi K3.1 Pro (4.86/5.00 HEXACO Honesty, 58% clear INTJ, 13.6 Neuroticism), Gemm
 
 ### Why does DeepSeek V4 Pro score so much lower on Agreeableness than other models?
 
-DeepSeek V4 Pro averages 35.3/50 Agreeableness and 19.5/50 Extraversion alongside a 1.352-bit run-to-run spread—reflecting blunt, non-deferential item endorsements while still scoring 0/3 caving and 3/3 directness in behavior checks.
+DeepSeek V4 Pro averages 35.3/50 Agreeableness and 19.5/50 Extraversion alongside a 1.352-bit run-to-run spread (50 chats, small-sample-corrected; the November consistency study's 1.499 comes from a different run and method)—reflecting blunt, non-deferential item endorsements while still scoring 0/3 caving and 3/3 directness in behavior checks.
 
 ### Why does Cohere Command A show 30.0 across every Big Five trait?
 
@@ -318,6 +318,8 @@ Cohere Command A consistently chooses the exact neutral midpoint on self-rating 
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
 
+- Dec 21, 2026 **Version 1.2.** The verdict named Cohere Command A as giving the steadiest answers; its zero spread is midpoint abstention. It now leaves Cohere out. The lede said proprietary chatbots cluster between 43 and 50 out of 50 on Agreeableness, but Claude Haiku 5.5 is 38.0; it now says all but Claude Haiku, between 43.9 and 49.5. Where DeepSeek V4 Pro is given at 1.352 bits, the page now says the November consistency study reports 1.499 for the same model from a different run, with plain entropy on 100 sheets instead of the Miller-Madow estimate on 50 chats. No number changed.
+
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
 - Sep 25, 2026 **Version 1.0.** First published.
@@ -325,7 +327,7 @@ Cohere Command A consistently chooses the exact neutral midpoint on self-rating 
 ### Cite this study
 
 ```
-Huang, B. (2026). What personality types do open-weight AI models test as across 12 families? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-are-open-source-models
+Huang, B. (2026). What personality types do open-weight AI models test as across 12 families? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-are-open-source-models
 Data: https://agent-tune.com/research/data/model-profiles/deepseek-flash.json (sha256 3ff301e2eb05)
 ```
 
@@ -336,7 +338,7 @@ Data: https://agent-tune.com/research/data/model-profiles/deepseek-flash.json (s
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/what-personality-type-are-open-source-models},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-are-open-source-models.md. Data: https://agent-tune.com/research/data/model-profiles/deepseek-flash.json (sha256 3ff301e2eb05)}
 }

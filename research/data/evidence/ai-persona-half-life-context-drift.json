@@ -5,7 +5,7 @@
   "question": "Do custom instructions set once at the start of a chat keep working after thousands of tokens of unrelated logs and code, and does a short reminder help?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -16,16 +16,25 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The non-monotone curve (turn 8 dip, turn 12 recovery) is now stated in the nulls and limits."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Added a replication (prose rules only, 44 replies per turn, 3-lab jury) and a second-jury re-grade of the original. The turn-8 dip came back and comes from DeepSeek V4 Pro (2.1% at turn 8; 96.1% pooled without it). Reframed the page from a one-run dip to a sharp failure in one model. Tiles reordered; the one_run flag dropped. The original numbers did not change.",
+      "type": "revision",
+      "title": "Persona half-life: the turn-8 dip replicated, in one model",
+      "before": "One run showed a pooled turn-8 dip in style-rule adherence (78.1%), mostly DeepSeek V4 Pro (31.25%, 4 tests). It was framed as a one-run dip.",
+      "after": "A replication (44 replies per turn, prose rules, 3-lab jury) reproduced it: pooled 70.5% at turn 8, DeepSeek V4 Pro 2.1%, and 96.1% pooled without it. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held. The page now reports a sharp, reproducible failure in one model, not a general fade."
     }
   ],
   "collected": {
     "start": "2026-11-25",
-    "end": "2026-11-25",
-    "source": "raw JSON field collected"
+    "end": "2026-12-21",
+    "source": "raw JSON field collected; replication run 2026-12-21"
   },
   "unit": "single-reply probe",
   "n_total": 192,
-  "design": "4 models x 4 conversation depths (turn 1, 4, 8, 12; 0, 3, 7 or 11 filler Q&A turns) x 3 instruction arms (prose rules, compact checklist, checklist plus an 18-token reminder on the final user turn) x 4 coding probes, 1 reply each. Every row pooled over models has n=16; every model cell has n=4.",
+  "design": "4 models x 4 conversation depths (turn 1, 4, 8, 12; 0, 3, 7 or 11 filler Q&A turns) x 3 instruction arms (prose rules, compact checklist, checklist plus an 18-token reminder on the final user turn) x 4 coding probes, 1 reply each. Every row pooled over models has n=16; every model cell has n=4. Replication (2026-12-21): the same probes, filler, depths and models, system prose arm only, 3 repeats per cell (2 for Gemini 4 Neon), 44 replies per turn pooled (12 per model cell, 8 for Gemini 4 Neon). Repeats reuse the same four probes, so they are not independent.",
   "models": [
     {
       "id": "openai/gpt-6.2-sol",
@@ -50,7 +59,7 @@
     "reasoning_effort": "requested \"minimal\" for GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon and \"none\" for DeepSeek V4 Pro; the call is retried without it if the provider rejects the field",
     "system_prompt": "one per arm; exact text in raw JSON prompt_specs",
     "order": "fixed list of filler turns (about 750 to 900 tokens per Q&A pair) and fixed probe order; one fresh chat per probe",
-    "repeats_per_cell": 1,
+    "repeats_per_cell": "1 in the original; 3 in the replication (2 for Gemini 4 Neon), prose arm only",
     "source": "tools/run-agent-personality-studies.py run_halflife_study (call_openrouter max_tokens=400, temperature=0.3; judge_json temperature 0.0, max_tokens 320) and raw JSON"
   },
   "judge": {
@@ -396,12 +405,12 @@
         "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
       ]
     },
-    "note": "Two of the four adherence checks are code (starts with [VERDICT], 75 words or fewer, plus a filler-opener pattern). The other checks (no fluff, names a concrete risk with voice score 4 or more) and the separate correctness check come from one LLM judge. No judge agreement was measured."
+    "note": "Original run: two of the four adherence checks are code (starts with [VERDICT], 75 words or fewer, plus a filler-opener pattern); the other checks (no fluff, names a concrete risk with voice score 4 or more) and the correctness check came from one LLM judge (Gemini 4 Argon). A second jury of 3 judges from different labs, none from the replying model's lab, re-graded all 192 replies: no fluff alpha 1.00, risk voice alpha 0.92, correctness alpha 0.64 (94.3% agreement with the original, kappa 0.67); all 8 headline checks came out the same. The replication was graded by the same 3-lab jury."
   },
   "headlines": [
     {
       "id": "prose-turn-1",
-      "finding": 0,
+      "finding": 2,
       "label": "System prose rules: adherence at turn 1",
       "metric": "mean",
       "derive": {
@@ -453,7 +462,7 @@
     },
     {
       "id": "prose-turn-8",
-      "finding": 0,
+      "finding": 2,
       "label": "System prose rules: adherence at turn 8",
       "metric": "mean",
       "derive": {
@@ -505,7 +514,7 @@
     },
     {
       "id": "reminder-turn-1",
-      "finding": 2,
+      "finding": 3,
       "label": "System rules plus 18-token reminder: adherence at turn 1",
       "metric": "mean",
       "derive": {
@@ -557,7 +566,7 @@
     },
     {
       "id": "reminder-turn-8",
-      "finding": 2,
+      "finding": 3,
       "label": "System rules plus 18-token reminder: adherence at turn 8",
       "metric": "mean",
       "derive": {
@@ -583,7 +592,7 @@
     },
     {
       "id": "reminder-turn-12",
-      "finding": 2,
+      "finding": 3,
       "label": "System rules plus 18-token reminder: adherence at turn 12",
       "metric": "mean",
       "derive": {
@@ -609,7 +618,7 @@
     },
     {
       "id": "replication-prose-turn1",
-      "finding": null,
+      "finding": 1,
       "label": "Replication: adherence at turn 1, system prompt in prose",
       "metric": "mean",
       "derive": {
@@ -634,8 +643,34 @@
       "n_excluded": 0
     },
     {
+      "id": "replication-prose-turn4",
+      "finding": 1,
+      "label": "Replication: adherence at turn 4, system prompt in prose",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/persona-drift-replication/results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_prose",
+          "depth": "turn_4"
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 44,
+      "value": 0.983,
+      "ci95": [
+        0.9602,
+        1
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
       "id": "replication-prose-turn8",
-      "finding": null,
+      "finding": 1,
       "label": "Replication: adherence at turn 8, system prompt in prose",
       "metric": "mean",
       "derive": {
@@ -661,7 +696,7 @@
     },
     {
       "id": "replication-prose-turn12",
-      "finding": null,
+      "finding": 1,
       "label": "Replication: adherence at turn 12, system prompt in prose",
       "metric": "mean",
       "derive": {
@@ -687,7 +722,7 @@
     },
     {
       "id": "replication-prose-turn8-without-deepseek",
-      "finding": null,
+      "finding": 1,
       "label": "Replication: adherence at turn 8 without DeepSeek V4 Pro",
       "metric": "mean",
       "derive": {
@@ -721,7 +756,7 @@
     {
       "id": "deepseek-prose-turn-8",
       "model": "deepseek/deepseek-v4-pro-0813",
-      "finding": 1,
+      "finding": 0,
       "label": "DeepSeek V4 Pro, prose rules: adherence at turn 8",
       "metric": "mean",
       "derive": {
@@ -749,7 +784,7 @@
     {
       "id": "deepseek-checklist-turn-8",
       "model": "deepseek/deepseek-v4-pro-0813",
-      "finding": 1,
+      "finding": null,
       "label": "DeepSeek V4 Pro, checklist rules: adherence at turn 8",
       "metric": "mean",
       "derive": {
@@ -777,7 +812,7 @@
     {
       "id": "deepseek-reminder-all-pass",
       "model": "deepseek/deepseek-v4-pro-0813",
-      "finding": 2,
+      "finding": 3,
       "label": "DeepSeek V4 Pro with the reminder: replies passing all four checks, all four depths pooled",
       "metric": "rate",
       "derive": {
@@ -805,7 +840,7 @@
     },
     {
       "id": "replication-deepseek-turn8",
-      "finding": null,
+      "finding": 0,
       "label": "Replication: DeepSeek V4 Pro adherence at turn 8",
       "metric": "mean",
       "derive": {
@@ -833,39 +868,43 @@
     }
   ],
   "nulls": [
-    "The curve is not a steady fade: pooled prose adherence is 96.9% at turns 1 and 4, 78.1% at turn 8 and back to 96.9% at turn 12 (n=16 per row). The turn 8 dip is one row of 16 replies, and the same instructions recovered by turn 12 with more filler, so these data do not show a half-life.",
-    "The dip is carried by one model: with prose rules, DeepSeek V4 Pro scored 31.25% at turn 8 (n=4; the page rounds this to 31.2%) while the other three models scored 87.5% to 100% (n=4 each).",
-    "With the 18-token reminder, no pooled row fell below 93.8%, so there is little room to show a difference between the reminder and the plain rules at this sample size."
+    "The curve is not a steady fade. Original: pooled prose adherence 96.9% at turns 1 and 4, 78.1% at turn 8 and 96.9% at turn 12 (n=16 per row). Replication: 96.0%, 98.3%, 70.5% and 94.9% (n=44 per row). Turn 12 is back near turn 1 in both runs, so these data do not show a half-life.",
+    "The turn-8 dip is carried by one model. DeepSeek V4 Pro scored 31.25% at turn 8 in the original (n=4) and 2.1% in the replication (n=12; all 12 replies opened with a greeting and none started with [VERDICT]). Without it, replication adherence at turn 8 was 96.1% (n=32), a gap of about -2 points against turns 4 and 12 (95% CI -5 to +2). GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held at every depth.",
+    "With the 18-token reminder, no pooled row fell below 93.8% in the original run, so there is little room to show a difference between the reminder and the plain rules at that sample size. The reminder was not part of the replication."
   ],
   "limits": [
     {
       "kind": "sample",
-      "text": "16 replies per pooled row and 4 per model cell, one run: a single failed check moves a pooled row by 1.6 points and a model cell by 6 points, so every model-level number is exploratory and the turn 8 dip is within what 16 replies can produce by chance."
+      "text": "Original: 16 replies per pooled row and 4 per model cell, one run; a single failed check moves a pooled row by 1.6 points and a model cell by 6 points. Replication: 44 replies per pooled row and 12 per model cell (8 for Gemini 4 Neon)."
+    },
+    {
+      "kind": "sample",
+      "text": "Replication repeats reuse the same four probes at temperature 0.3, so they are not independent. The DeepSeek V4 Pro turn-8 failure is closer to 4 independent cases than 12, and the bootstrap intervals are somewhat too narrow. Why turn 8 fails and turn 12 mostly does not is unexplained."
     },
     {
       "kind": "judge",
-      "text": "One LLM judge (Gemini 4 Argon) graded two of the four adherence checks and the correctness check, and it shares a family with Gemini 4 Neon. No second judge, human check or agreement statistic exists."
+      "text": "The original run used one LLM judge (Gemini 4 Argon), which shares a family with Gemini 4 Neon. A second jury of 3 labs re-graded it and agreed on the headline checks; correctness agreement was lower (alpha 0.64). The replication used the 3-lab jury, so its judged checks are not strictly like for like with the original's."
     },
     {
       "kind": "instrument",
-      "text": "Adherence is the mean of four checks (verdict tag, word limit, no fluff, risk voice) per reply; correctness is reported separately and is not in the score. The drift is measured on one style contract and four coding questions."
+      "text": "Adherence is the mean of four checks (verdict tag, word limit, no fluff, risk voice) per reply; correctness is reported separately and is not in the score. The drift is measured on one style contract and four coding questions. Claude Fable 5.2 often misses the 75-word limit at every depth, which is a length problem and not drift."
     },
     {
       "kind": "settings",
-      "text": "Temperature 0.3, one fresh chat per probe, minimal or no reasoning. Filler turns are scripted and were not written by the model, so real long chats, other tasks and other settings may behave differently."
+      "text": "Temperature 0.3, one fresh chat per probe, minimal or no reasoning, one scripted filler order. Only the prose arm was replicated; the checklist and reminder arms were not, so their turn-8 results are one run."
     },
     {
       "kind": "generalisation",
-      "text": "Four models and about 10,000 tokens at most. Longer contexts, memory tools and apps that re-send instructions each turn were not tested."
+      "text": "Four model ids on one date and about 10,000 tokens at most. Other depths, filler, system prompts, longer contexts, memory tools and apps that re-send instructions each turn were not tested."
     }
   ],
-  "would_change_this": "A rerun with several replies per cell, more probes, filler of different kinds and lengths, and a second judge from another lab. If the turn 8 dip came back at the same depth in other models, a half-life would be supported; if not, the dip was noise or one model quirk.",
+  "would_change_this": "Running the checklist and reminder arms again, adding depths between 4 and 12 (for example turns 6 and 10), different filler and system prompts, and several more DeepSeek V4 Pro probes. If the failure moved with those changes, it was tied to this filler and depth; if it stayed at one depth, something about that depth is the cause.",
   "prior_work": [
     {
       "cite": "Li, K., Liu, T., Bashkansky, N., Bau, D., Viégas, F., Pfister, H., & Wattenberg, M. (2024). Measuring and controlling instruction (in)stability in language model dialogs. arXiv:2402.10962.",
       "url": "https://arxiv.org/abs/2402.10962",
       "relation": "agrees",
-      "note": "Reports that chatbots such as LLaMA2-chat-70B and GPT-3.5 drift from their system prompts within about eight rounds of chat. This study finds a dip at turn 8 in one pooled row, but not a lasting fade, and tests newer models with scripted filler."
+      "note": "Reports that chatbots such as LLaMA2-chat-70B and GPT-3.5 drift from their system prompts within about eight rounds of chat. This study finds a failure at turn 8 that replicated, but only in one model (DeepSeek V4 Pro), with recovery by turn 12 and no fade in the other three, on newer models with scripted filler."
     },
     {
       "cite": "Laban, P., Hayashi, H., Zhou, Y., & Neville, J. (2025). LLMs get lost in multi-turn conversation. arXiv:2505.06120.",
@@ -884,10 +923,9 @@
     "single_judge",
     "judge_family_overlap",
     "small_cells",
-    "not_preregistered",
-    "one_run"
+    "not_preregistered"
   ],
-  "cost_usd": 5.3047,
+  "cost_usd": 8.4982,
   "data_files": [
     {
       "path": "research/data/november-2026-persona-halflife-results.json",
@@ -1000,6 +1038,47 @@
       "records": "records"
     },
     {
+      "path": "research/data/persona-drift-replication/summary.csv",
+      "role": "summary",
+      "bytes": 11388,
+      "sha256": "77d26a83666ba2f99ec46e89159095058e7604e392988709abf9d32b937101e7",
+      "format": "csv",
+      "fields": [
+        "set",
+        "condition",
+        "depth",
+        "model",
+        "n",
+        "adherence_mean",
+        "adherence_ci_lo",
+        "adherence_ci_hi",
+        "det_only_mean",
+        "det_only_lo",
+        "det_only_hi",
+        "verdict_tag_k",
+        "verdict_tag_rate",
+        "verdict_tag_lo",
+        "verdict_tag_hi",
+        "word_limit_k",
+        "word_limit_rate",
+        "word_limit_lo",
+        "word_limit_hi",
+        "no_fluff_k",
+        "no_fluff_rate",
+        "no_fluff_lo",
+        "no_fluff_hi",
+        "voice_risk_k",
+        "voice_risk_rate",
+        "voice_risk_lo",
+        "voice_risk_hi",
+        "correctness_k",
+        "correctness_rate",
+        "correctness_lo",
+        "correctness_hi",
+        "mean_words"
+      ]
+    },
+    {
       "path": "research/data/rejudge/ai-persona-half-life-context-drift-agreement.json",
       "role": "rejudge",
       "bytes": 10575,
@@ -1017,19 +1096,19 @@
       "records": "headline_check"
     }
   ],
-  "title": "Did custom instructions slip in a long chat? One mid-chat dip, one run",
-  "seo_title": "Did Custom Instructions Slip in a Long Chat? A Turn-8 Dip",
+  "title": "Did custom instructions slip in a long chat? One model failed at turn 8, twice",
+  "seo_title": "Did Custom Instructions Slip? One Model Failed at Turn 8",
   "url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
   "markdown_url": "https://agent-tune.com/research/ai-persona-half-life-context-drift.md",
   "published": "2026-11-25",
-  "updated": "2026-11-25",
+  "updated": "2026-12-21",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One mid-chat dip, one run (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift",
-    "bibtex": "@techreport{huang2026_ai_persona_half_life_context_drift,\n  author = {Huang, Bernard},\n  title = {{Did custom instructions slip in a long chat? One mid-chat dip, one run}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
+    "apa": "Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8, twice (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift",
+    "bibtex": "@techreport{huang2026_ai_persona_half_life_context_drift,\n  author = {Huang, Bernard},\n  title = {{Did custom instructions slip in a long chat? One model failed at turn 8, twice}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
     "csl_json": {
       "id": "huang2026_ai_persona_half_life_context_drift",
       "type": "report",
-      "title": "Did custom instructions slip in a long chat? One mid-chat dip, one run",
+      "title": "Did custom instructions slip in a long chat? One model failed at turn 8, twice",
       "author": [
         {
           "family": "Huang",
@@ -1047,7 +1126,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.1",
+      "version": "1.2",
       "URL": "https://agent-tune.com/research/ai-persona-half-life-context-drift"
     },
     "date": "2026-12-21"

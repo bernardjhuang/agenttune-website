@@ -5,7 +5,7 @@
   "question": "Which Enneagram type scores highest for each of 25 AI families in fresh chats, and how often do two types tie for first?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -16,6 +16,15 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The tile counts (13 and 5) and the answer text (16 and 8) use two different definitions of \"top\"; both are recorded as separate headlines."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Text and tiles now use one definition of \"top type\": the type with the highest average score over 30 to 50 chats. By that count 16 families have Type 5 on top and 7 have Type 1 (the page said 16 and 8; the 8 counted Cohere Command A, whose nine types are tied at 12.0 because it answered the midpoint on every item, as Type 1). Qwen3 Coder Next leans to Type 8 and Cohere Command A is a nine-way tie. \"Types 5 and 1 win 24 of 25\" is now 23 of 25. The count by the one untied top type that most single chats give (13 for Type 5, 5 for Type 1) is stated once, in the first tile, with its definition. Fixed the claim that high-average families are \"16.5+\" (only DeepSeek V4 Pro is) and that Type 2 never ranks first (it shares first place in the Cohere nine-way tie).",
+      "type": "correction",
+      "title": "Enneagram: one definition of top type",
+      "before": "Type 5 leads 16 families and Type 1 leads 8; tiles: 13 and 5; Types 5 and 1 win 24 of 25",
+      "after": "Highest average: Type 5 in 16, Type 1 in 7, Type 8 in 1, one nine-way tie; 23 of 25 for Types 5 and 1"
     }
   ],
   "collected": {
@@ -149,7 +158,7 @@
   "headlines": [
     {
       "id": "type5-modal",
-      "finding": 0,
+      "finding": null,
       "label": "Families whose most common top result is Type 5 alone",
       "metric": "rate",
       "derive": {
@@ -168,7 +177,7 @@
     },
     {
       "id": "type1-modal",
-      "finding": 1,
+      "finding": null,
       "label": "Families whose most common top result is Type 1 alone",
       "metric": "rate",
       "derive": {
@@ -230,8 +239,8 @@
     },
     {
       "id": "type5-highest-mean",
-      "finding": null,
-      "label": "Families whose highest mean score is Type 5",
+      "finding": 0,
+      "label": "Families whose highest average score is Type 5 (the tile's definition)",
       "metric": "rate",
       "derive": {
         "file": "research/data/model-profiles/atlas-enneagram.csv",
@@ -253,26 +262,22 @@
     },
     {
       "id": "type1-highest-mean",
-      "finding": null,
-      "label": "Families whose highest mean score is Type 1",
+      "finding": 1,
+      "label": "Families whose highest average score is Type 1 (excluding the Cohere Command A nine-way tie)",
       "metric": "rate",
       "derive": {
-        "file": "research/data/model-profiles/atlas-enneagram.csv",
-        "success": {
-          "field": "top1_type",
-          "equals": 1
-        }
+        "external": "research/data/model-profiles/atlas-enneagram.csv",
+        "note": "research/data/model-profiles/index.json families[].checkpoints[current].enneagram.all_types: families whose single highest mean score is Type 1. The CSV column top1_type reads 1 for Cohere Command A, whose nine types are all exactly 12.0 (an arbitrary tie-break), so a count of top1_type = 1 gives 8; excluding that tie gives 7. Recomputed with a one-off script over all_types."
       },
-      "k": 8,
+      "k": 7,
       "n": 25,
-      "value": 0.32,
+      "value": 0.28,
       "ci95": [
-        0.1721,
-        0.5159
+        0.1456,
+        0.4984
       ],
       "ci_method": "wilson",
-      "small_n": false,
-      "n_excluded": 0
+      "small_n": false
     },
     {
       "id": "rare-tie-headline",
@@ -296,6 +301,44 @@
       "ci_method": "wilson",
       "small_n": false,
       "n_excluded": 0
+    },
+    {
+      "id": "type8-highest-mean",
+      "finding": null,
+      "label": "Families whose highest average score is Type 8 (Qwen3 Coder Next, by 0.08 points)",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[].checkpoints[current].enneagram.all_types: families whose single highest mean is Type 8 (Qwen3 Coder Next 13.46 vs Type 5 13.38)."
+      },
+      "k": 1,
+      "n": 25,
+      "value": 0.04,
+      "ci95": [
+        0.0071,
+        0.1954
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "nine-way-tie",
+      "finding": null,
+      "label": "Families with no single top type because all nine types tie (Cohere Command A, midpoint answers)",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[].checkpoints[current].enneagram.all_types: families whose highest mean is shared by more than one type. Only Cohere Command A (all nine at 12.0)."
+      },
+      "k": 1,
+      "n": 25,
+      "value": 0.04,
+      "ci95": [
+        0.0071,
+        0.1954
+      ],
+      "ci_method": "wilson",
+      "small_n": false
     }
   ],
   "per_model": [
@@ -436,7 +479,8 @@
   ],
   "nulls": [
     "Qwen3 Coder Next leads on Type 8 by 0.08 points (13.46 against 13.38 for Type 5) with 60% of runs tied: the lead is not distinguishable from a tie.",
-    "No Enneagram type other than 1, 5 and 8 is the highest mean for any family."
+    "No Enneagram type other than 1, 5 and 8 is the highest mean for any family.",
+    "Cohere Command A has all nine types at exactly 12.0 (it answered the midpoint on every item), so Type 2 shares first place there; no other family has a tie for the highest average."
   ],
   "limits": [
     {
@@ -1046,10 +1090,10 @@
   "url": "https://agent-tune.com/research/ai-enneagram-personalities",
   "markdown_url": "https://agent-tune.com/research/ai-enneagram-personalities.md",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
+  "updated": "2026-12-21",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Enneagram results for 25 AI models. (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-enneagram-personalities",
-    "bibtex": "@techreport{huang2026_ai_enneagram_personalities,\n  author = {Huang, Bernard},\n  title = {{Enneagram results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-enneagram-personalities}\n}",
+    "apa": "Huang, B. (2026, December 21). Enneagram results for 25 AI models. (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-enneagram-personalities",
+    "bibtex": "@techreport{huang2026_ai_enneagram_personalities,\n  author = {Huang, Bernard},\n  title = {{Enneagram results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-enneagram-personalities}\n}",
     "csl_json": {
       "id": "huang2026_ai_enneagram_personalities",
       "type": "report",
@@ -1071,7 +1115,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.1",
+      "version": "1.2",
       "URL": "https://agent-tune.com/research/ai-enneagram-personalities"
     },
     "date": "2026-12-21"

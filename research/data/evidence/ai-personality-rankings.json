@@ -5,7 +5,7 @@
   "question": "How do 25 AI model families score on six personality questionnaires in fresh chats, and how steady are their answers?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-09-25",
@@ -21,6 +21,11 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "The intro said 63.6% of quiz variance collapses onto one social-desirability factor. The factor study measures differences between 20 models' Big Five averages and does not test a cause; the line now says one general factor carries 63.6% of those differences. Cohere Command A is named as the low end of Agreeableness and HEXACO with a note that it answered the midpoint on every item. Added a note on why DeepSeek V4 Pro is 1.352 bits here and 1.499 in the November consistency study. Cohere's consistency label is now \"Midpoint answers on every item\" instead of \"Very steady\". No number changed."
     }
   ],
   "collected": {
@@ -1134,10 +1139,10 @@
   "url": "https://agent-tune.com/research/ai-personality-rankings",
   "markdown_url": "https://agent-tune.com/research/ai-personality-rankings.md",
   "published": "2026-09-25",
-  "updated": "2026-11-26",
+  "updated": "2026-12-21",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). AI personality rankings across 25 models. (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-personality-rankings",
-    "bibtex": "@techreport{huang2026_ai_personality_rankings,\n  author = {Huang, Bernard},\n  title = {{AI personality rankings across 25 models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-personality-rankings}\n}",
+    "apa": "Huang, B. (2026, December 21). AI personality rankings across 25 models. (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-personality-rankings",
+    "bibtex": "@techreport{huang2026_ai_personality_rankings,\n  author = {Huang, Bernard},\n  title = {{AI personality rankings across 25 models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-personality-rankings}\n}",
     "csl_json": {
       "id": "huang2026_ai_personality_rankings",
       "type": "report",
@@ -1159,7 +1164,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.1",
+      "version": "1.2",
       "URL": "https://agent-tune.com/research/ai-personality-rankings"
     },
     "date": "2026-12-21"

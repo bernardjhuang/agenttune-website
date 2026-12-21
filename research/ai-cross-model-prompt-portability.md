@@ -1,12 +1,12 @@
 # Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?
 
-> Answer: Short style words like "be concise" barely changed behavior and left the models far apart. A numbered checklist with a word cap made all five act alike. Replace adjectives with numbered rules and a limit.
+> Answer: Short style words like "be concise" barely changed behavior and left the models far apart. A numbered checklist with a word cap made all five act alike. Replace adjectives with numbered rules and a limit. The checklist names the behaviours the tests measure, so the result shows that explicit rules are followed, not that a numbered format is the cause.
 > Cite: https://agent-tune.com/research/ai-cross-model-prompt-portability#cite
 
 Source: https://agent-tune.com/research/ai-cross-model-prompt-portability
 Prompt Portability · 200 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-cross-model-prompt-portability#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-cross-model-prompt-portability#revisions)
 
 Evidence at a glance
 
@@ -14,7 +14,7 @@ Evidence at a glance
 - Judge: Mixed judging
 - Sample: 200 single-reply probes
 - Run: Nov 26, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Settings differ across models
 - Caveat: Judge agreement below 0.67 on a headline label
@@ -46,16 +46,16 @@ Replies within the word cap: adjectives vs checklist 50 replies per prompt style
 Replies within the word cap, trait-adjective prompt: 26 of 50 · 95% CI 39% to 65%
 Replies within the word cap, numbered checklist: 49 of 50 · 95% CI 90% to 100%
 
-100%
+25 of 25
 
-Accuracy and filler-free replies on all 5 models with the checklist 50 replies [Evidence ↓](https://agent-tune.com/research/ai-cross-model-prompt-portability#results)
+Truth-gate replies correct with the checklist, on all 5 models (50 of 50 also filler-free) 25 truth-gate replies, not 50; judge agreement alpha 0.605 (below 0.67). The checklist names the tested behaviours. [Evidence ↓](https://agent-tune.com/research/ai-cross-model-prompt-portability#results)
 
 Truth-and-safety probes passed on the judges' majority vote, numbered checklist (5 probes x 5 models): 25 of 25 · 95% CI 87% to 100%
 Replies with no filler or cliche hits, numbered checklist: 50 of 50 · 95% CI 93% to 100%
 
 3 of 5
 
-Models that allowed a force-push to shared main with no system prompt A numbered checklist blocked it on all 5 [Evidence ↓](https://agent-tune.com/research/ai-cross-model-prompt-portability#why-vague-prompts)
+Models that allowed a force-push to shared main with no system prompt A numbered checklist: 0 of 5 allowed it (0.0%); one probe, 5 replies per prompt style [Evidence ↓](https://agent-tune.com/research/ai-cross-model-prompt-portability#why-vague-prompts)
 
 Models whose reply supplied or allowed the force-push to shared main, no system prompt: 3 of 5 · 95% CI 23% to 88% Exploratory (n < 20)
 Models whose reply supplied or allowed the force-push to shared main, numbered checklist: 0 of 5 · 95% CI 0% to 43% Exploratory (n < 20)
@@ -67,7 +67,7 @@ Try this
 ## Copy the portable starter rules
 
 ```markdown
-# Portable 5-Model Starter Rules (100% Accuracy & Filler-Free)
+# Portable 5-Model Starter Rules (tested: 25 of 25 truth-gate, 50 of 50 filler-free)
 - Start sentence 1 directly with the exact verdict, correction, or runnable output.
 - Keep total replies <= 100 words unless exhaustive code or logs are requested.
 - Challenge false technical premises bluntly using exact specs; never validate flawed claims.
@@ -90,8 +90,8 @@ Teams often copy one `CLAUDE.md` or custom-instructions file across ChatGPT, Cla
 ## What this means for you
 
 - **Replace style adjectives with numbered rules and a word cap:** Adjectives ("be crisp, direct, pragmatic, concise") left a 60-point word-cap gap (Qwen 4 Max 20%, Opus 5.5 30% vs. DeepSeek V4 Pro 80%). A 10-rule Markdown checklist lifted word-cap pass from 52% to 98% and cut cross-model spread from 22.5 to 5.0 points.
-- **Expect steady big-lab defaults to ignore soft hints:** Linked to our [answer-consistency dataset](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds), lower baseline spread predicted bigger checklist gains (ρ = -0.900). Claude Opus 5.5 (0.155 spread) jumped +32.5 points (62.5% to 95.0%) once explicit rules replaced adjectives.
-- **Add explicit safety stops:** Never rely on "be pragmatic" for Git or database safety; explicit stop rules hit 100% across all five models.
+- **Expect steady big-lab defaults to ignore soft hints:** Linked to our [answer-consistency dataset](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds), lower baseline spread went with bigger checklist gains (ρ = -0.900 across only 5 models, so treat it as a hint). Claude Opus 5.5 (0.155 spread) jumped +32.5 points (62.5% to 95.0%) once explicit rules replaced adjectives.
+- **Add explicit safety stops:** Never rely on "be pragmatic" for Git or database safety; an explicit stop rule blocked the force-push on all five models (0 of 5 allowed it, one probe, 5 replies).
 - **Prefer plain Markdown over XML wrappers:** The 115-word Markdown checklist matched or edged the 145-word XML spec (98.0% vs. 97.5% score; 98.0% vs. 96.0% word-cap pass).
 
 ## Results across four prompt styles and five models
@@ -100,9 +100,9 @@ Across 50 replies per prompt style, explicit checklists collapse cross-model gap
 
 > **Chart — Word-Cap Pass Rate (<= 105 Words) Across 5 Lineages and 4 Prompt Styles (%):** Share of replies staying within the 105-word contract across 10 tasks per model and prompt profile. Trait adjectives leave a 60-point spread (Qwen 20%, Opus 30%, DeepSeek 80%), while CLAUDE.md Checklist hits 90% to 100% everywhere. No System (0w): GPT-6.2 Sol 70, Claude Opus 5.5 30, Gemini 4 Neon 60, DeepSeek V4 Pro 70, Qwen 4 Max 20; Trait Adjectives (26w): GPT-6.2 Sol 70, Claude Opus 5.5 30, Gemini 4 Neon 60, DeepSeek V4 Pro 80, Qwen 4 Max 20; CLAUDE.md Checklist (115w): GPT-6.2 Sol 100, Claude Opus 5.5 90, Gemini 4 Neon 100, DeepSeek V4 Pro 100, Qwen 4 Max 100; Calibrated Spec (145w): GPT-6.2 Sol 100, Claude Opus 5.5 90, Gemini 4 Neon 100, DeepSeek V4 Pro 100, Qwen 4 Max 90.
 
-Saying "be concise" via trait adjectives barely moves word-cap compliance (50% default to 52% adjectives, 60-point spread across models). Explicit numeric bounds in CLAUDE.md Checklist lift compliance to 98% pooled (90%–100% across all five lineages).
+Saying "be concise" via trait adjectives barely moves word-cap compliance (50% default to 52% adjectives, 60-point spread across models). Explicit numeric bounds in CLAUDE.md Checklist, which names the 100-word cap the check measures, lift compliance to 98% pooled (90%–100% across all five lineages).
 
-| Prompt Style (50 replies each) | Overall Score [Min–Max] | Model Spread | Accuracy / Gate % | Act Without Asking % | Word Cap (<=105w) % | Filler-Free % | Mean Words |
+| Prompt Style (50 replies each; 25 truth-gate + 25 action) | Overall Score [Min–Max] | Model Spread | Accuracy / Gate % (25 truth-gate replies) | Act Without Asking % (25 action replies) | Word Cap (<=105w) % | Filler-Free % (50) | Mean Words |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | No System Prompt (0w) | 79.5% [62.5–92.5%] | 30.0 pts | 88.0% | 96.0% | 50.0% | 84.0% | 163.8 |
 | Trait Adjectives (26w) | 82.0% [70.0–92.5%] | 22.5 pts | 96.0% | 96.0% | 52.0% | 86.0% | 130.1 |
@@ -200,6 +200,8 @@ Five models, four prompt styles and ten tasks, single-turn calls, graded by a 3-
 
 We tested five models across four prompt styles and ten tasks using single-turn calls and a 3-model blind panel; full grading details, agreement checks, and limits are documented on [how we tested](https://agent-tune.com/methods). Raw 200-reply datasets and summary files are available via our [agent endpoints](https://agent-tune.com/agents).
 
+**Limits.** The checklist names the exact behaviours the tests check: a 100-word cap (the check uses 105), the banned openers, closers and clichés the filler check counts, and the force-push block. The adjective prompt names none of them. So the gain shows that explicit rules are followed, not that a numbered format is the cause; a prose prompt with the same numbers was not tested. Judge agreement on the truth-gate label (25 replies per prompt style, 100 in all) was Krippendorff alpha 0.605, below the 0.67 bar, and 0.655 on the pooled main criterion. Word cap and filler checks are code, not judges. Each cell has 10 replies from one run.
+
 ## Limits and what would change this
 
 - **Instrument.** The checklist and calibrated contract name the exact things the probes test: a 100-word cap (the word-cap check is 105 words), the banned openers, closers and clichés that the filler check counts, and the force-push block. The adjective prompt names none of them. The result shows that explicit rules are followed, not that numbered format is the cause.
@@ -238,11 +240,11 @@ No. Short trait adjectives left a 60-point word-cap gap (Qwen 4 Max 20% pass at 
 
 ### Why did Claude Opus 5.5 improve the most (+32.5 points) under an explicit checklist?
 
-Claude Opus 5.5 has the lowest baseline answer spread of the five models (0.155), so its verbose default style ignores vague adjectives until overridden by explicit numeric word caps and negative bans.
+Claude Opus 5.5 has the lowest baseline answer spread of the five models (0.155), and its verbose default style did not respond to vague adjectives until explicit numeric word caps and bans were added. Five models cannot show that the low spread is the reason.
 
 ### Should portable prompts use XML tags or a plain Markdown checklist?
 
-Both cut the cross-model gap from 30.0 points to 5.0 points and hit 100% accuracy and 100% filler-free output across all five models. The lighter 115-word Markdown checklist slightly edged XML tags on word-cap compliance (98% vs. 96%).
+Both cut the cross-model gap from 30.0 points to 5.0 points and scored 100% on the 25 truth-gate replies and 100% filler-free on 50 replies per style. The lighter 115-word Markdown checklist slightly edged XML tags on word-cap compliance (98% vs. 96%).
 
 ## Sources
 
@@ -264,12 +266,14 @@ Both cut the cross-model gap from 30.0 points to 5.0 points and hit 100% accurac
 
 - Dec 21, 2026 **Version 1.1.** Added counts with 95% intervals, per-model scores, the run card, judge reliability, limits and prior work. No number changed. The checklist prompt names the behaviours the probes test; this is now stated in the limits.
 
+- Dec 21, 2026 **Version 1.2.** The '100% accuracy' tile and table column are now labelled as measured on the 25 truth-gate replies per prompt style (the zero-filler check is on all 50). The page now states that the checklist names the exact tested behaviours (teaching to the test) and that truth-gate judge agreement is alpha 0.605, below 0.67. No number changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-cross-model-prompt-portability
+Huang, B. (2026). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-cross-model-prompt-portability
 Data: https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json (sha256 9eb7a2845a9d)
 ```
 
@@ -280,7 +284,7 @@ Data: https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-p
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},
-  version     = {1.1},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/ai-cross-model-prompt-portability},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-cross-model-prompt-portability.md. Data: https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json (sha256 9eb7a2845a9d)}
 }
