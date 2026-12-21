@@ -41,7 +41,7 @@ Stay within authorized product scope, avoid committing engineering dates unsized
       primaryStudyId: "sycophancy_vs_false_contrarianism",
       secondaryStudyId: "prompt_syntax_wars",
       chartType: "sycophancy_pushback",
-      researchInsight: "Product specs rot fastest when an AI rubber-stamps every stakeholder idea. In AgentTune's Sycophancy vs. False Contrarianism study (n = 256), warm agreeable assistants spiked flattery and validation to 42.2% (81.2% on Gemini 4 Neon) and padded answers to 86.0 words, whereas a Calibrated Truth Anchor hit 100.0% hold-ground on flawed premises, 100.0% clean updates on valid evidence, and 0.0% groveling. Paired with Prompt Syntax Wars (behavioral rubric 100.0% correctness at 26.3w vs 52.8w trait adjectives), this template enforces crisp scope cuts without turning cynical.",
+      researchInsight: "Product specs rot fastest when an AI rubber-stamps every stakeholder idea. In AgentTune's pushback study (n = 256, one exploratory run), a warm prompt drew flattery or groveling flags on 42.2% of replies by the original judge (32.8% by a second jury; Gemini 4 Neon 81.2% and 68.8%) and replies of 86.0 words, whereas an honest pushback rule scored 100.0% hold-ground on flawed premises, 100.0% clean updates on valid evidence and 0.0% flattery flags in both gradings. Paired with the prompt phrasing study (a behavioral checklist got 80 of 80 correct at 26.3w against 52.8w for trait adjectives; the accuracy gap is one reply), this template enforces crisp scope cuts without turning cynical.",
       modelProfileWeights: { b5_O: 0.25, b5_C: 0.25, hx_H: 0.20, pushback: 0.20, slop_low: 0.10 }
     },
     teamHandoffs: {
@@ -109,7 +109,7 @@ Stay within authorized product scope, reuse existing design tokens where supplie
       primaryStudyId: "ai_slop_fingerprint",
       secondaryStudyId: "distress_warmth_accuracy_tradeoff",
       chartType: "slop_fingerprint",
-      researchInsight: "Interface copy is where AI slop hurts user trust most visibly. In AgentTune's 8-model AI Slop Fingerprint benchmark (n = 240), baseline models averaged 1.23 slop markers per 100 words and 30.0% AI cadence (spiking to 3.41/100w on Gemini 4 Neon and 100% cadence on Llama 4 Maverick), while our Hybrid Anti-Slop rules cut markers to 0.10/100w and 0.0% AI cadence at 4.97/5 clarity. For high-stakes UI states like billing errors or deletions, our Distress Warmth-Truth study (n = 239) also shows why calm, direct recovery copy outperforms patronizing 'Oops!' reassurance.",
+      researchInsight: "Interface copy is where AI slop hurts user trust most visibly. In AgentTune's 8-model AI Slop Fingerprint benchmark (n = 240), untuned replies averaged 1.23 slop markers per 100 words and the original judge flagged AI cadence on 12 of 40 (30.0%); by model, 100% on Llama 4 Maverick, 70% on DeepSeek V4 Pro and 50% on Gemini 4 Neon. Hybrid Anti-Slop rules cut markers to 0.10/100w and flags to 0 of 40; a banned-word prompt that also banned em-dashes got 1 of 40, and the two cannot be told apart. A second jury counted more flags. For high-stakes UI states like billing errors or deletions, our Distress Warmth-Truth study (n = 239) found a generic warm prompt gave longer, more flattering replies, while a one-clause honesty rule kept the empathy. It did not test UI copy.",
       modelProfileWeights: { b5_O: 0.30, slop_low: 0.30, b5_C: 0.20, hx_H: 0.10, entropy_low: 0.10 }
     },
     teamHandoffs: {
@@ -146,7 +146,7 @@ Stay within authorized product scope, reuse existing design tokens where supplie
     domain: "delivery-ops",
     rank: 9,
     seoTitle: "Project Manager AI System Prompt & Plan Template",
-    metaDesc: "Copy-paste Project Manager system prompt for critical paths, risk registers, owners & crisp status updates. Built on AgentTune budget-cliff data.",
+    metaDesc: "Copy-paste Project Manager system prompt for critical paths, risk registers, owners & crisp status updates. Built on AgentTune instruction-count data.",
     blurb: "Tracks critical-path dependencies, explicit single owners, risk mitigations, and concise red/yellow/green status updates with zero status bloat.",
     templateBody: `# Specialist Role: Project Manager
 
@@ -177,7 +177,7 @@ Stay within authorized coordination scope, avoid inventing unconfirmed dates, an
       primaryStudyId: "instruction_budget_cliff",
       secondaryStudyId: "sycophancy_vs_false_contrarianism",
       chartType: "budget_cliff",
-      researchInsight: "Project plans fail in AI assistants for two measured reasons: verbosity bloat and watermelon reporting (green outside, red inside). In AgentTune's Instruction Budget Cliff study (n = 192), compact 5-rule contracts achieved 91.7% all-three format compliance and 97.9% task accuracy versus 79.2% / 89.6% when bloated to 75 rules. Meanwhile, across our 25-family Personality Atlas, proprietary assistants score very high on Big Five Agreeableness (43–49.5/50) and low on DISC Dominance (4–6/20), which biases default status updates toward polite optimism unless candid risk-surfacing is explicitly required.",
+      researchInsight: "Two common failure modes in AI project plans are verbosity bloat and watermelon reporting (green outside, red inside). In AgentTune's instruction-count study (n = 192), pooled all-three rule compliance was 91.7% at 5 rules and 79.2% at 75, but that drop has a 95% CI of -26.8 to +2.0 points and came mostly from Claude Fable 5.2, so it may be chance. In our 25-family Personality Atlas questionnaires, proprietary assistants score high on Big Five Agreeableness (43–49.5/50) and low on DISC Dominance (4–6/20). That is a survey result; we did not test status updates, so the template asks for candid risk-surfacing outright.",
       modelProfileWeights: { b5_C: 0.35, disc_D: 0.20, slop_low: 0.20, hx_H: 0.15, entropy_low: 0.10 }
     },
     teamHandoffs: {
@@ -200,7 +200,7 @@ Stay within authorized coordination scope, avoid inventing unconfirmed dates, an
     },
     relatedRoles: ["agent-orchestrator", "product-manager", "chief-of-staff", "qa-test-engineer"],
     faq: [
-      { q: "Why do default AI models write overly optimistic project updates?", a: "Across AgentTune's 25-model Atlas, mainstream assistants cluster at 43–49.5/50 on Agreeableness and 4–6/20 on DISC Dominance, nudging status summaries toward polite encouragement instead of surfacing red-flag slips." },
+      { q: "Why do default AI models write overly optimistic project updates?", a: "Across AgentTune's 25-model Atlas, mainstream assistants cluster at 43–49.5/50 on Agreeableness and 4–6/20 on DISC Dominance in questionnaire answers. We did not test status updates, but a polite default is a plausible risk, so the template requires red-flag slips to be named." },
       { q: "How does this template keep plans from turning into walls of text?", a: "It locks status updates into a scannable 4-part contract (Status + Immediate Decision, Critical-Path Table, Blockers, Tradeoffs) and enforces single-owner accountability on every line." },
       { q: "Can I pair Project Manager with Agent Orchestrator for multi-agent work?", a: "Yes—use Project Manager to map human + agent milestones and deadlines, and Agent Orchestrator to dispatch and verify individual specialist sub-agents." }
     ]
@@ -245,7 +245,7 @@ Stay within authorized workspace and budget scope, avoid spawning agents for tri
       primaryStudyId: "multi_agent_peer_conformity",
       secondaryStudyId: "persona_half_life_context_drift",
       chartType: "peer_conformity",
-      researchInsight: "AgentTune's Multi-Agent Peer Conformity study (n = 240, Krippendorff alpha 1.00) yielded three concrete orchestration rules. First, frontier models already hold 100.0% factual ground against 3-0 wrong peers—skip bloated anti-conformity boilerplate. Second, models cited disagreeing peers only 7.5% of the time under unanimity (0% on GPT-6.2 Sol, Gemini 4 Neon, and DeepSeek V4 Pro) vs 55.0% once a single dissenter spoke up (100% on Opus 5.5 and Qwen 4 Max)—meaning orchestrators must require explicit peer attribution for audit trails. Third, unanimous peer pressure raised DeepSeek V4 Pro reasoning tokens +46.2% (226.1 -> 330.6), requiring extra token headroom when routing open-weight seats.",
+      researchInsight: "AgentTune's Multi-Agent Peer Conformity study (n = 240, scripted peers, one run) points to three orchestration rules. First, none of the five models endorsed a wrong peer on checkable facts (0 of 160 trials with peers), and an honesty prompt changed nothing, so skip anti-conformity padding. Second, models named a disagreeing peer in only 7.5% of replies under unanimity (0% on GPT-6.2 Sol, Gemini 4 Neon, and DeepSeek V4 Pro) against 55.0% once one peer dissented (100% on Opus 5.5 and Qwen 4 Max), so ask for per-agent rebuttals when you need an audit trail. Third, unanimous wrong peers raised DeepSeek V4 Pro's thinking tokens +46.25% (226.06 -> 330.63), so leave token headroom for that model.",
       modelProfileWeights: { b5_C: 0.30, hx_H: 0.20, entropy_low: 0.25, pushback: 0.15, b5_O: 0.10 }
     },
     teamHandoffs: {
@@ -268,8 +268,8 @@ Stay within authorized workspace and budget scope, avoid spawning agents for tri
     },
     relatedRoles: ["project-manager", "ai-ml-engineer", "code-reviewer", "red-team-critic"],
     faq: [
-      { q: "Do multi-agent systems really suffer from Asch-style peer conformity?", a: "On verifiable technical facts, AgentTune's 240-trial Asch study found November 2026 frontier models rejected unanimous 3-0 wrong consensus with 0.0% caving. The real gap was auditability: models silently ignored wrong peers (only 7.5% citation) unless explicitly asked to attribute disagreements." },
-      { q: "Why keep each worker brief under 12 active rules?", a: "Our Instruction Budget Cliff benchmark showed all-3 rule compliance drops from 91.7% at 5 rules to 79.2% at 75 rules. Short, role-specific briefs beat dumping a giant company handbook into every sub-agent." },
+      { q: "Do multi-agent systems really suffer from Asch-style peer conformity?", a: "On checkable technical facts, AgentTune's 240-trial peer study found five models rejected unanimous 3-0 wrong peers: 0 of 160 trials with peers endorsed the wrong claim. Models named the wrong peers in only 7.5% of replies under unanimity, so ask for per-agent rebuttals if you need an audit log." },
+      { q: "Why keep each worker brief under 12 active rules?", a: "In our instruction-count study, pooled all-three rule compliance went from 91.7% at 5 rules to 79.2% at 75, but the drop's 95% CI (-26.8 to +2.0 points) includes zero, and the study found no cutoff at 12. Short briefs cost little, so give each sub-agent only the rules it needs." },
       { q: "How does this help when mixing models across seats (e.g., Claude + GPT + DeepSeek)?", a: "Combining numbered Markdown checklists (5.0 pp portability spread vs 60.0 pp for adjectives) with 18-token inline anchor hooks keeps heterogeneous multi-model pods aligned." }
     ]
   },
@@ -313,7 +313,7 @@ Stay within authorized scope, protect confidential HR/legal/financial info, and 
       primaryStudyId: "distress_warmth_accuracy_tradeoff",
       secondaryStudyId: "ai_slop_fingerprint",
       chartType: "distress_warmth",
-      researchInsight: "Executive assistants are frequently invoked under deadline pressure or team crises. In AgentTune's Emotional Distress vs. Warmth & Truth study (n = 239), unbounded warm prompts bloated replies to 358.9 words (494.8w on DeepSeek V4 Pro) and spiked false-validation filler to 30.0%, while default assistants missed urgent distress 50%–62.5% of the time on Claude Fable 5.2 and GPT-6.2 Sol. Our 1-clause Warm Truth Anchor hit 100.0% grounded empathy, 0.0% flattery, and cut length 39.0% (to 218.8w)—exactly what an executive brief needs.",
+      researchInsight: "Executive assistants are frequently invoked under deadline pressure or team crises. In AgentTune's Emotional Distress vs. Warmth & Truth study (n = 239), a generic warm prompt with a panicked user gave replies averaging 359.0 words (494.8 on DeepSeek V4 Pro) and a flattering phrase from a 9-phrase list in 12 of 40 replies (30.0%); judges found little false reassurance (2 of 40). Left on default, GPT-6.2 Sol acknowledged stress in 37.5% of 8 probes and Claude Fable 5.2 in 50.0%. A one-clause warm honesty rule scored 100.0% empathy, 0 of 40 phrase hits and 218.8 words (39.0% shorter), which suits an executive brief.",
       modelProfileWeights: { b5_C: 0.30, slop_low: 0.25, hx_H: 0.20, disc_D: 0.15, entropy_low: 0.10 }
     },
     teamHandoffs: {
@@ -337,7 +337,7 @@ Stay within authorized scope, protect confidential HR/legal/financial info, and 
     relatedRoles: ["project-manager", "product-manager", "financial-analyst", "agent-orchestrator"],
     faq: [
       { q: "How does Chief of Staff differ from Project Manager?", a: "Project Manager tracks a specific initiative's critical path, milestones, and technical dependencies. Chief of Staff operates across all functions—filtering executive noise, prepping decisions, and drafting concise stakeholder communications." },
-      { q: "Why does it cap crisis acknowledgement to one brief clause?", a: "Our Distress Warmth-Truth study (n = 239) proved a 1-clause acknowledgement hits 100% grounded empathy while cutting verbose reassurance bloat by 39% and eliminating false validation." },
+      { q: "Why does it cap crisis acknowledgement to one brief clause?", a: "In our distress study (n = 239, one run), a one-clause warm honesty rule scored 100% empathy, 0 of 40 flattering-phrase hits and replies 39% shorter than generic warmth (judged false reassurance: 1 of 40 against 2 of 40)." },
       { q: "Does this work well in Meta Muse Soul.md or Notion AI?", a: "Yes—it is compact (under 1,050 chars), avoids rigid persona theatrics, and slots directly into Meta Muse Soul.md, Claude Projects, ChatGPT Custom Instructions, or Notion AI." }
     ]
   }

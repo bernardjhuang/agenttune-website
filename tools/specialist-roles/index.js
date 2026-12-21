@@ -85,7 +85,7 @@ const BLUEPRINTS = [
     useCase: "Feature delivery in Claude Code, Codex CLI, or Cursor with separated build and verify seats.",
     flow: "Product Manager -> Backend + Frontend Engineers -> Code Reviewer + QA Engineer",
     seats: ["product-manager", "backend-engineer", "frontend-engineer", "code-reviewer", "qa-test-engineer"],
-    researchNote: "Separates authorship from read-only verification and stays inside a compact 5–15 rule budget per seat."
+    researchNote: "Separates authorship from read-only verification and keeps each seat to a short 5–15 rule list."
   },
   {
     id: "high-assurance-infra-pod",
@@ -93,7 +93,7 @@ const BLUEPRINTS = [
     useCase: "Production migrations, Terraform/K8s changes, and threat-modeled launches.",
     flow: "System Architect -> DevOps & SRE -> Security Auditor -> Red-Team Critic",
     seats: ["system-architect", "devops-sre-engineer", "security-auditor", "red-team-critic"],
-    researchNote: "Combines calibrated destructive-op gating (4.2% vs 50.0% default reckless rate) with read-only security sign-off."
+    researchNote: "Combines a two-rule destructive-op gate (1 of 24 reckless replies against 12 of 24 by default) with read-only security sign-off."
   },
   {
     id: "data-ai-eval-pod",
@@ -101,7 +101,7 @@ const BLUEPRINTS = [
     useCase: "Warehouse modeling, SQL metrics, RAG/agent evaluation, and multi-model orchestration.",
     flow: "Data Engineer -> Data Analyst -> AI & ML Engineer -> Agent Orchestrator",
     seats: ["data-engineer", "data-analyst", "ai-ml-engineer", "agent-orchestrator"],
-    researchNote: "Uses numbered Markdown checklists (5.0 pp portability spread across 5 lineages) and Turn-8 inline anchor hooks."
+    researchNote: "Uses numbered Markdown checklists (a 5-point spread between models across 5 lineages) and an optional reminder line for long chats (effect unconfirmed)."
   },
   {
     id: "growth-revenue-pod",
@@ -109,7 +109,7 @@ const BLUEPRINTS = [
     useCase: "Docs, editorial hubs, organic acquisition, outbound prep, and customer escalations.",
     flow: "Technical Writer + Growth & SEO -> Content Editor -> Sales Strategist + Customer Support",
     seats: ["technical-writer", "growth-seo-strategist", "content-editor", "sales-strategist", "customer-support-specialist"],
-    researchNote: "Applies Hybrid Anti-Slop (0.10/100w, 0% AI cadence) and 1-clause Warm Truth Anchoring (100% empathy, 0% false reassurance)."
+    researchNote: "Applies Hybrid Anti-Slop (0.10/100w; AI cadence flagged on 0 of 40 replies, original judge) and a one-clause warm honesty rule (100% empathy, 0 of 40 flattering-phrase hits)."
   },
   {
     id: "founder-executive-pod",
@@ -117,7 +117,7 @@ const BLUEPRINTS = [
     useCase: "Daily triage, board prep, vendor contract redlines, research, and pre-mortems.",
     flow: "Chief of Staff -> Project Manager + Deep Research -> Financial Analyst + Legal Reviewer",
     seats: ["chief-of-staff", "project-manager", "research-analyst", "financial-analyst", "legal-contract-reviewer"],
-    researchNote: "Prevents agreeable status padding and forces explicit Base/Downside/Upside assumptions before commitments."
+    researchNote: "Asks for candid status updates, not agreeable padding, and forces explicit Base/Downside/Upside assumptions before commitments."
   }
 ];
 

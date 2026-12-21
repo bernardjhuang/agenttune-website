@@ -118,7 +118,7 @@ test('Which AI Matches You, Muse Soul.md, AI Comm Style, Coding Agent, Pushback,
   // Pushback & Conflict Style (always includes Calibrated Truth Anchor)
   const pb = Q.scorePushbackStyle(['competing', 'lawful', 'neutral', 'bluf', 'tars'], 'plain');
   assert.equal(pb.status, 'complete');
-  assert.match(pb.formatted, /Calibrated Truth Anchor/);
+  assert.match(pb.formatted, /Honest pushback rule/);
 
   // AI Slop & Sycophancy Challenge
   const perfect = Q.scoreSlopChallenge(Q.SLOP_CHALLENGE_ROUNDS.map(r => r.correct));

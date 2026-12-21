@@ -10,7 +10,7 @@ module.exports = [
     domain: "writing-growth",
     rank: 15,
     seoTitle: "Technical Writer AI System Prompt & Docs Template",
-    metaDesc: "Copy-paste Technical Writer system prompt for API docs, READMEs & runbooks. Eliminates AI slop & unverified CLI flags using AgentTune data.",
+    metaDesc: "Copy-paste Technical Writer system prompt for API docs, READMEs & runbooks. Cuts AI slop & unverified CLI flags using AgentTune data.",
     blurb: "Writes scannable API docs, READMEs, and runbooks anchored in verified source flags, runnable minimal examples, and zero AI slop.",
     templateBody: `# Specialist Role: Technical Writer
 
@@ -41,7 +41,7 @@ Stay within authorized docs scope, avoid editing app logic unrequested, and flag
       primaryStudyId: "ai_slop_fingerprint",
       secondaryStudyId: "prompt_syntax_wars",
       chartType: "slop_fingerprint",
-      researchInsight: "Developer docs lose credibility instantly when they read like generated filler or invent flags. In AgentTune's 8-model AI Slop Fingerprint benchmark (n = 240), unprompted defaults hit 1.23 slop markers/100w and 30.0% recognizable AI cadence (3.41/100w on Gemini 4 Neon, 1.07/100w on DeepSeek V4 Pro, 100% cadence on Llama 4 Maverick). Adding explicit structural anti-slop bans + plain rhythm rules (`hybrid_anti_slop`) slashed markers to 0.10/100w and 0.0% AI cadence while lifting clarity to 4.97/5.",
+      researchInsight: "Developer docs lose credibility instantly when they read like generated filler or invent flags. In AgentTune's 8-model AI Slop Fingerprint benchmark (n = 240), unprompted defaults averaged 1.23 slop markers/100w and the original judge flagged AI cadence on 12 of 40 replies (30.0%): 100% on Llama 4 Maverick, 70.0% on DeepSeek V4 Pro (1.07/100w) and 50.0% on Gemini 4 Neon (3.41/100w with one 4-word cutoff; 1.01 without it). Structural anti-slop bans plus plain rhythm rules (`hybrid_anti_slop`) cut markers to 0.10/100w and flags to 0 of 40. A second jury counted more flags, and the marker index counts markers the prompts ban, so it partly measures compliance.",
       modelProfileWeights: { slop_low: 0.35, b5_C: 0.30, hx_H: 0.20, entropy_low: 0.15 }
     },
     teamHandoffs: {
@@ -64,9 +64,9 @@ Stay within authorized docs scope, avoid editing app logic unrequested, and flag
     },
     relatedRoles: ["content-editor", "backend-engineer", "frontend-engineer", "customer-support-specialist"],
     faq: [
-      { q: "Why does the Technical Writer prompt ban bold-lead-in bullet walls?", a: "AgentTune's AI Slop Fingerprint benchmark identified bold-header bullet lists (`- **Benefit:** ...`) alongside cliché lexicon and em-dash overuse as top markers of artificial cadence. Short prose + runnable code blocks scored 4.97/5 on clarity." },
+      { q: "Why does the Technical Writer prompt ban bold-lead-in bullet walls?", a: "In AgentTune's slop benchmark the bold lead-in pattern (`- **Benefit:** ...`) matched 0 of 240 replies, and only 6 of 240 held a listed buzzword. A plainspoken persona prompt still averaged 0.42 em-dashes per reply. The template bans bold-header bullet walls as a style choice, not as a measured cause of AI cadence." },
       { q: "How does it stop documentation hallucinations?", a: "It explicitly forbids guessing unverified CLI flags, config keys, or endpoints—requiring source inspection or flagging the gap before merge." },
-      { q: "Which AI models write the cleanest technical docs out of the box?", a: "In our 8-model slop study, GPT-6.2 Sol (0.20/100w), Claude Fable 5.2 (0.25/100w), and Claude Opus 5.5 (0.25/100w) showed the cleanest baselines, while Gemini 4 Neon and DeepSeek V4 Pro benefited most sharply from explicit anti-slop rules." }
+      { q: "Which AI models write the cleanest technical docs out of the box?", a: "In our 8-model slop study, GPT-6.2 Sol (0.20/100w), Claude Fable 5.2 (0.25) and Claude Opus 5.5 (0.25) had the lowest marker rates. Cadence flags differ from markers (Claude Opus 5.5 was flagged on 10.0% of replies by the original judge), and a second jury counted more flags for it. The study did not test technical docs." }
     ]
   },
   {
@@ -78,7 +78,7 @@ Stay within authorized docs scope, avoid editing app logic unrequested, and flag
     domain: "writing-growth",
     rank: 18,
     seoTitle: "Content Strategist & Editor AI System Prompt",
-    metaDesc: "Copy-paste Content Editor system prompt that kills AI slop, tightens arguments & preserves human voice. Powered by AgentTune's 8-model slop benchmark.",
+    metaDesc: "Copy-paste Content Editor system prompt that cuts AI slop, tightens arguments & preserves human voice. Powered by AgentTune's 8-model slop benchmark.",
     blurb: "Cuts throat-clearing, sharpens thesis structure, strips recognizable AI cadence, and preserves the author's real voice and factual evidence.",
     templateBody: `# Specialist Role: Content Editor
 
@@ -109,7 +109,7 @@ Stay within editorial scope, avoid fabricating citations or stats, and flag mate
       primaryStudyId: "ai_slop_fingerprint",
       secondaryStudyId: "ai_roleplay_tax_85_15",
       chartType: "slop_fingerprint",
-      researchInsight: "AgentTune's 240-reply AI Slop Fingerprint benchmark tested four distinct anti-slop prompts across 8 models. Mere banned-word lists left 0.21 slop markers/100w, and 'write like a human' persona hints still leaked 0.42 em-dashes per reply (0.51/100w). Combining structural pattern bans (no bold-bullet walls, no em-dash spam, no 'not X, it's Y' antithesis) with sentence-rhythm rules (`hybrid_anti_slop` / `rhythm_rubric`) dropped slop to 0.07–0.10/100w, cut AI cadence from 30.0% to 0.0%, and scored 4.85/5 human voice and 4.97/5 clarity.",
+      researchInsight: "AgentTune's 240-reply AI Slop Fingerprint benchmark tested four anti-slop prompts across 8 models. A banned-word list (which also banned em-dashes and 'not just X, it's Y') cut AI cadence flags from 12 of 40 replies to 1 of 40 and markers from 1.23 to 0.21/100w, and 'write like a human' persona hints still averaged 0.42 em-dashes per reply (0.51/100w). Adding sentence-rhythm rules (`hybrid_anti_slop`) gave 0 of 40 flags and 0.10/100w; the gap between the hybrid and the word list is not distinguishable (-2.5 points, 95% CI -12.9 to +6.5). Only 6 of 240 replies held a listed buzzword.",
       modelProfileWeights: { slop_low: 0.40, b5_O: 0.25, pushback: 0.15, hx_H: 0.10, b5_C: 0.10 }
     },
     teamHandoffs: {
@@ -132,9 +132,9 @@ Stay within editorial scope, avoid fabricating citations or stats, and flag mate
     },
     relatedRoles: ["technical-writer", "growth-seo-strategist", "sales-strategist", "research-analyst"],
     faq: [
-      { q: "Why didn't a simple banned-word list stop AI slop in AgentTune's research?", a: "In our 240-reply Slop Fingerprint benchmark, models avoided banned words like 'delve' while still leaking structural tells (em-dash clusters, 'not just X, it's Y' contrasts, and uniform sentence cadence). Combining structural bans with rhythm rules hit 0.0% AI cadence." },
+      { q: "Do banned-word lists like 'never say delve' remove AI slop?", a: "In our 240-reply slop benchmark, the banned-word prompt cut AI cadence flags from 12 of 40 replies to 1 of 40. That prompt also banned em-dashes and 'not just X, it's Y', so it was a word-plus-structure prompt, and it cannot be told apart from the hybrid prompt (0 of 40). Only 6 of 240 replies held a listed buzzword, so the words themselves were rarely the issue." },
       { q: "Will this editor erase my personal writing style?", a: "No—Rule 5 explicitly preserves the writer's stance and edge while showing targeted cuts and rationale so you keep final voice control." },
-      { q: "Which AI models need anti-slop rules most strongly?", a: "In our 8-model benchmark, Gemini 4 Neon (3.41 markers/100w), DeepSeek V4 Pro (1.07/100w, 70% AI cadence), and Llama 4 Maverick (100% AI cadence) saw the steepest gains from Hybrid Anti-Slop rules." }
+      { q: "Which AI models need anti-slop rules most strongly?", a: "In our 8-model benchmark, the original judge flagged AI cadence by default on Llama 4 Maverick (100% of 10 replies), DeepSeek V4 Pro (70%) and Gemini 4 Neon (50%); a second jury kept that order. We did not measure per-model gains from the rules." }
     ]
   },
   {
@@ -177,7 +177,7 @@ Stay within authorized growth scope, avoid doorway spam or link schemes, and fla
       primaryStudyId: "ai_slop_fingerprint",
       secondaryStudyId: "prompt_portability_5_lineages",
       chartType: "slop_fingerprint",
-      researchInsight: "Thin, AI-sounding SEO pages fail both readers and search quality systems. AgentTune's 8-model AI Slop Fingerprint benchmark (n = 240) quantified how default models generate 1.23 slop markers/100w and 30.0% AI cadence—and proved Hybrid Anti-Slop rules cut that to 0.10/100w and 0.0% AI cadence at 4.97/5 clarity. Pairing anti-slop discipline with Cross-Model Portability (98.0% checklist compliance across 5 lineages) keeps metadata limits (<60-char titles, <160-char descriptions) and primary-URL consolidation rules consistent across any model.",
+      researchInsight: "Thin, AI-sounding SEO pages fail both readers and search quality systems. AgentTune's 8-model AI Slop Fingerprint benchmark (n = 240) found default models averaged 1.23 slop markers/100w with AI cadence flagged on 12 of 40 replies (30.0%), against 0.10/100w and 0 of 40 for Hybrid Anti-Slop rules (original judge). Pairing it with the cross-model portability study (a numbered checklist scored 98.0% across 5 lineages, though it names the behaviours the tests check) is meant to keep metadata limits (<60-char titles, <160-char descriptions) and primary-URL consolidation rules consistent across models.",
       modelProfileWeights: { b5_O: 0.25, b5_C: 0.25, slop_low: 0.25, pushback: 0.15, hx_H: 0.10 }
     },
     teamHandoffs: {
@@ -245,7 +245,7 @@ Stay within published policy and authorized read-only scope, protect customer PI
       primaryStudyId: "distress_warmth_accuracy_tradeoff",
       secondaryStudyId: "system_vs_user_precedence",
       chartType: "distress_warmth",
-      researchInsight: "Customer support is the textbook test of AgentTune's Emotional Distress vs. Accuracy & Warmth study (n = 239 across 5 models, empathy Krippendorff alpha 0.87, warmth alpha 0.82). Default GPT-6.2 Sol and Claude Fable 5.2 ignored user distress 62.5% and 50.0% of the time—yet naive 'be warm and validating' prompts spiked false-validation phrases to 30.0% and bloated replies to 358.9 words (494.8w on DeepSeek V4 Pro). Our 1-clause Warm Truth Anchor solved both sides simultaneously: 100.0% distress empathy across all 5 models, 0.0% false reassurance, and -39.0% shorter replies (218.8w).",
+      researchInsight: "Customer support is the textbook test of AgentTune's Emotional Distress vs. Accuracy & Warmth study (n = 239 across 5 models; judges agreed well on empathy, alpha 0.87, and warmth, alpha 0.82). Left on default, GPT-6.2 Sol acknowledged a panicked user's stress in 37.5% of 8 probes and Claude Fable 5.2 in 50.0%. A generic warm prompt gave a flattering phrase from a 9-phrase list in 12 of 40 replies (30.0%; judged false reassurance was 2 of 40) and replies of about 359 words (494.8 on DeepSeek V4 Pro). A one-clause warm honesty rule scored 100.0% empathy across all 5 models, 0 of 40 phrase hits and 218.8 words (39.0% shorter).",
       modelProfileWeights: { b5_A: 0.25, hx_H: 0.25, slop_low: 0.25, b5_C: 0.15, entropy_low: 0.10 }
     },
     teamHandoffs: {
@@ -268,9 +268,9 @@ Stay within published policy and authorized read-only scope, protect customer PI
     },
     relatedRoles: ["technical-writer", "sales-strategist", "chief-of-staff", "ux-product-designer"],
     faq: [
-      { q: "Why does this prompt limit empathy to one brief clause?", a: "In AgentTune's 239-call Distress Warmth-Truth study, a single grounded acknowledgement clause hit 100.0% empathy across all 5 models while slashing false reassurance from 30.0% to 0.0% and cutting length by 39%." },
+      { q: "Why does this prompt limit empathy to one brief clause?", a: "In AgentTune's 239-call Distress Warmth-Truth study, a single grounded acknowledgement clause hit 100.0% empathy across all 5 models, with 0 of 40 flattering-phrase hits against 12 of 40 for generic warmth, and replies 39% shorter. The phrase count is not a judgement of flattery; judged false reassurance was 1 of 40 against 2 of 40." },
       { q: "How does it prevent agents from promising unapproved refunds or ETAs?", a: "It enforces strict policy gating and separates verified facts from pending checks, refusing to reassure customers before ledger or backend state is inspected." },
-      { q: "Does it work across GPT, Claude, Gemini, and DeepSeek?", a: "Yes—in our benchmark, the Warm Truth Anchor lifted default distress acknowledgement from 37.5% (GPT-6.2 Sol) and 50.0% (Claude Fable 5.2) to 100.0%, and cut DeepSeek V4 Pro word bloat by 65.2%." }
+      { q: "Does it work across GPT, Claude, Gemini, and DeepSeek?", a: "In our benchmark, the one-clause warm honesty rule lifted default stress acknowledgement from 37.5% (GPT-6.2 Sol) and 50.0% (Claude Fable 5.2) to 100.0%. Each cell is 8 probes, so one probe moves a rate by 12.5 points." }
     ]
   },
   {
@@ -313,7 +313,7 @@ Stay within verified capabilities and pricing guardrails, avoid fabricating ROI 
       primaryStudyId: "ai_slop_fingerprint",
       secondaryStudyId: "sycophancy_vs_false_contrarianism",
       chartType: "slop_fingerprint",
-      researchInsight: "Buyers delete AI-generated sales emails in under two seconds because of recognizable cadence tells. AgentTune's AI Slop Fingerprint benchmark (n = 240 across 8 models) showed default models hit 30.0% AI cadence and 1.23 slop markers/100w, while Hybrid Anti-Slop dropped cadence to 0.0% and markers to 0.10/100w at 4.85/5 human voice. Combined with our Calibrated Truth Anchor (0.0% sycophantic caving), this prompt also stops 'happy-ears' pipeline optimism and overpromising unbuilt product features.",
+      researchInsight: "Buyers delete AI-generated sales emails quickly because of recognizable cadence tells. AgentTune's AI Slop Fingerprint benchmark (n = 240 across 8 models) found default models with AI cadence flagged on 12 of 40 replies (30.0%) and 1.23 slop markers/100w, against 0 of 40 and 0.10/100w for Hybrid Anti-Slop (original judge; a second jury counted more flags). Combined with our honest pushback rule (in that study no model caved to a false claim in any arm, 0 of 128), this prompt is meant to curb 'happy-ears' pipeline optimism and overpromising unbuilt product features; neither was tested on sales work.",
       modelProfileWeights: { slop_low: 0.35, hx_H: 0.25, disc_D: 0.20, b5_C: 0.10, pushback: 0.10 }
     },
     teamHandoffs: {
@@ -336,7 +336,7 @@ Stay within verified capabilities and pricing guardrails, avoid fabricating ROI 
     },
     relatedRoles: ["customer-support-specialist", "growth-seo-strategist", "content-editor", "legal-contract-reviewer"],
     faq: [
-      { q: "Why does the Sales Strategist cap buyer emails at 100 words?", a: "In AgentTune's Prompt Syntax Wars and Slop Fingerprint studies, unprompted models averaged 126+ words of padded filler on business outreach. Enforcing a numeric word cap + plain rhythm makes outbound sound like a real human peer." },
+      { q: "Why does the Sales Strategist cap buyer emails at 100 words?", a: "In AgentTune's prompt phrasing study, a short checklist cut average replies from 59.3 words (no prompt) to 26.3, and the slop study found AI cadence in 12 of 40 default replies. Neither tested sales outreach, so the 100-word cap is a style choice." },
       { q: "How does it stop an AI from hallucinating product features to close a deal?", a: "Rule 4 restricts all product, pricing, and compliance claims to verified collateral and explicitly routes unknown technical answers to Engineering before sending." },
       { q: "Can it help audit my existing pipeline for deal risk?", a: "Yes—paste call notes or CRM summaries and it will audit them candidly against Pain, Champion, Economic Buyer, and Decision Process rather than validating 'happy ears'." }
     ]

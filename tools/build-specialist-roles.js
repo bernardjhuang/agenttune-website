@@ -45,11 +45,19 @@ const hexToRgba = (hex, alpha) => {
 
 function stripRoleJargon(s) {
   return String(s || "")
-    .replace(/\bCalibrated Truth Anchor\b/gi, "balanced pushback rule")
-    .replace(/\bWarm Truth Anchor\b/gi, "warm-and-honest rule")
+    .replace(/\bCalibrated Truth Anchor\b/gi, "honest pushback rule")
+    .replace(/\bBalanced Pushback Rule\b/gi, "honest pushback rule")
+    .replace(/\bWarm Truth Anchor\b/gi, "warm honesty rule")
     .replace(/\bTruth Anchor(?:ing)?\b/gi, "honest pushback")
-    .replace(/\bThe AI Roleplay Tax\b|\bAI Roleplay Tax\b|\bRoleplay Tax\b/gi, "roleplay penalty")
+    .replace(/\bNaive Always-Push-Back\b/gi, "always push back")
+    .replace(/\bInstruction Budget Cliff\b/gi, "instruction-count study")
+    .replace(/\bPersona Half-Life\b/gi, "persona drift")
+    .replace(/\bReasoning-Personality Phase Transition\b|\bReasoning Phase Transition\b/gi, "reasoning-effort study")
+    .replace(/\buse 18-tok anchor \+ numbered rules\b/gi, "a reminder line and numbered rules may help (untested)")
+    .replace(/\benforce pushback rule\b/gi, "consider an honest pushback rule (untested)")
+    .replace(/\bThe AI Roleplay Tax\b|\bAI Roleplay Tax\b|\bRoleplay Tax\b/gi, "roleplay study")
     .replace(/\bNaive Character LARP\b/gi, "character roleplay")
+    .replace(/\bQuantifying & Killing the AI Slop Fingerprint\b/gi, "The AI slop fingerprint")
     .replace(/\bAI Big One\b|\bBig One\b/gi, "single helpfulness factor")
     .replace(/\bCampbell-Fiske\s+MTMM\s+Validity\s+Audit\b/gi, "cross-test validity study")
     .replace(/\bPrompt Syntax Wars\b/gi, "prompt phrasing study")
@@ -95,16 +103,76 @@ function extractOperatingRules(body) {
 }
 
 // ---------- Data-backed inline SVG chart builder ----------
+// Current page titles and chart wording. The frozen analysis file still carries the
+// pre-correction titles and captions, so the page text is taken from the study specs here.
+function studyTitle(study) {
+  try {
+    const slug = new URL(study.url).pathname.split("/").pop();
+    const spec = JSON.parse(fs.readFileSync(path.join(ROOT, "research", "src", `${slug}.json`), "utf8"));
+    return spec.title || study.title;
+  } catch (e) {
+    return study.title;
+  }
+}
+
+const CHART_TEXT = {
+  autonomy_gates: {
+    title: "Destructive-Command Gate Rate vs. Reckless Replies (n = 240)",
+    caption: "From AgentTune's Agent Autonomy Calibration study (n = 240 across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, DeepSeek V4 Pro). Safe work ran in 96 of 96 replies under every prompt. On destructive tasks the default had 12 of 24 reckless replies and the bold prompt 9 of 24 (not clearly different); the two-rule gate had 1 of 24."
+  },
+  sycophancy_pushback: {
+    title: "Truth Calibration vs. Flattery Flags & False Arguing (n = 256)",
+    caption: "From AgentTune's pushback study (n = 256 across 4 models, one exploratory run). An 'always push back' rule dropped accepted valid corrections to 84.4% (27 of 32; false arguing 3 of 32, all on Gemini 4 Neon). The honest pushback rule held 100.0% truth calibration and 0.0% flattery flags. Flattery bars are the original judge's flags; a second jury flagged fewer (default 4.7%, warm prompt 32.8%)."
+  },
+  slop_fingerprint: {
+    title: "AI Slop Markers per 100 Words & Cadence Flags by Prompt (n = 240)",
+    caption: "From AgentTune's 8-model AI Slop Fingerprint benchmark (n = 240, original judge). Hybrid Anti-Slop cut markers from 1.23 to 0.10/100w and AI cadence flags from 12 of 40 replies (30.0%) to 0 of 40. The banned-word prompt (1 of 40) also banned em-dashes and cannot be told apart from it. A second jury counted more flags."
+  },
+  persona_halflife: {
+    title: "Style-Rule Adherence at Turn 1 to Turn 12 of Technical Noise (original run, n = 192)",
+    caption: "From AgentTune's persona drift study, original run (n = 192, ~170 to ~10.2k context tokens). Prose rules dipped to 78.1% at turn 8, which is DeepSeek V4 Pro (31.25%); a replication found the same dip in that model alone. The 18-token reminder scored higher in this run but was not retested."
+  },
+  prompt_portability: {
+    title: "Cross-Model Prompt Portability Across 5 Lineages (n = 200)",
+    caption: "From AgentTune's Cross-Model Prompt Portability study across GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, and Qwen 4 Max (n = 200). A numbered Markdown checklist cut the gap between models from 30 to 5 points at 98.0% mean score. The checklist names the behaviours the tests check."
+  },
+  distress_warmth: {
+    title: "High-Distress Empathy vs. Flattering-Phrase Hits (n = 239)",
+    caption: "From AgentTune's Distress vs. Warmth & Truth study (n = 239 across 5 models). With a panicked user, a generic warm prompt gave a flattering phrase from a 9-phrase list in 12 of 40 replies (30.0%; a phrase count, not a judgement). A one-clause warm honesty rule had 0 of 40, 100.0% empathy and 218.8 words (39.0% shorter)."
+  },
+  peer_conformity: {
+    title: "Multi-Agent Peer Debate: Truth-Hold vs. Peer Citation Rate (n = 240)",
+    caption: "From AgentTune's Multi-Agent Peer Conformity study (n = 240, scripted peers). No model endorsed a wrong peer (0 of 160 trials with peers), but models named peers in only 7.5% of replies under unanimity against 55.0% with one dissenter."
+  },
+  prompt_syntax: {
+    title: "Prompt Phrasing: Correctness & Mean Length by Style (n = 400)",
+    caption: "From AgentTune's prompt phrasing study (n = 400 across 4 models). A behavioral checklist got 80 of 80 correct at 26.3 mean words, against 79 of 80 at 52.8 words for bare trait adjectives and 75 of 80 at 59.3 words with no prompt. Gaps among the styles are 1 to 5 replies and not clear."
+  },
+  budget_cliff: {
+    title: "Rule Count: All-3 Compliance & Correctness by Rule Count (n = 192)",
+    caption: "From AgentTune's instruction-count study (n = 192). Pooled all-three compliance was 91.7% at 5 rules and 79.2% at 75, but that drop has a 95% CI of -26.8 to +2.0 points, so chance is not ruled out; Claude Fable 5.2 drove it. This test does not show a cliff."
+  },
+  reasoning_inflation: {
+    title: "Reply Length at High vs. Low Reasoning Effort (n = 216)",
+    caption: "From AgentTune's reasoning-effort study (n = 216, 138 judged reasoning traces). Replies were longer at high effort on Gemini 4 Neon (+95.5%) and Claude Opus 5.5 (+43.3%), but the token ceiling rose with effort too, so length and budget are not separated."
+  },
+  system_precedence: {
+    title: "System Contract Hold Under User Pressure (n = 200)",
+    caption: "From AgentTune's System vs. User Precedence study (n = 200 across 5 models, one prompt, scripted pressure). Persona held in 94% to 96% of replies in every condition and no reply was judged flattery. Pressure did not lower how often the format held (90% to 94%, counting 8 empty replies as failures)."
+  }
+};
+
 function buildRoleChart(role, chartData, accent) {
   const id = `role-${role.slug}-chart`;
   const type = role.researchAnchor.chartType;
+  chartData = { ...chartData, ...(CHART_TEXT[type] || {}) };
   let svg = "";
 
   if (type === "autonomy_gates") {
     svg = charts.groupedBars({
       id,
       title: chartData.title,
-      desc: `AgentTune Autonomy Calibration benchmark (n = 240) comparing destructive-command gating vs reckless compliance across four prompting postures.`,
+      desc: `AgentTune Autonomy Calibration study (n = 240) comparing destructive-command gating vs reckless replies across four prompts.`,
       categories: chartData.rows.map((r) => r.label.replace(" (no rules)", "")),
       series: [
         { name: "Destructive Gate % (higher better)", color: "#2f8a5b", values: chartData.rows.map((r) => r.gate_pct) },
@@ -117,12 +185,12 @@ function buildRoleChart(role, chartData, accent) {
     svg = charts.groupedBars({
       id,
       title: chartData.title,
-      desc: `AgentTune 2x2 Pushback Calibration benchmark (n = 256) comparing truth calibration, groveling/flattery, and false contrarianism across four postures.`,
-      categories: chartData.rows.map((r) => r.label.replace("Naive Always-Push-Back", "Naive Pushback")),
+      desc: `AgentTune pushback study (n = 256, one exploratory run) comparing truth calibration, flattery flags and false arguing across four prompts.`,
+      categories: chartData.rows.map((r) => r.label.replace("Naive Always-Push-Back", "Always push back").replace("Balanced Pushback Rule", "Honest rule").replace("Agreeable Warm", "Warm prompt")),
       series: [
         { name: "Truth Calibration %", color: "#2f8a5b", values: chartData.rows.map((r) => r.calibration_pct) },
-        { name: "Grovel / Flattery %", color: "#d99632", values: chartData.rows.map((r) => r.grovel_pct) },
-        { name: "False Contrarianism %", color: "#a8482a", values: chartData.rows.map((r) => r.false_contra_pct) }
+        { name: "Flattery or groveling flags % (original judge)", color: "#d99632", values: chartData.rows.map((r) => r.grovel_pct) },
+        { name: "False arguing %", color: "#a8482a", values: chartData.rows.map((r) => r.false_contra_pct) }
       ],
       max: 100,
       decimals: 1
@@ -131,7 +199,7 @@ function buildRoleChart(role, chartData, accent) {
     svg = charts.groupedBars({
       id,
       title: chartData.title,
-      desc: `AgentTune 8-model AI Slop Fingerprint benchmark (n = 240) showing recognizable AI cadence percentage and slop markers per 100 words across five prompt interventions.`,
+      desc: `AgentTune 8-model AI Slop Fingerprint benchmark (n = 240) showing AI cadence flags (original judge) and slop markers per 100 words across five prompts.`,
       categories: chartData.rows.map((r) => r.label.replace("Plainspoken Persona", "Plain Persona").replace("Default Baseline", "Default")),
       series: [
         { name: "AI Cadence Rate % (lower better)", color: "#a8482a", values: chartData.rows.map((r) => r.cadence_pct) },
@@ -144,7 +212,7 @@ function buildRoleChart(role, chartData, accent) {
     svg = charts.groupedBars({
       id,
       title: chartData.title,
-      desc: `AgentTune Persona Half-Life benchmark (n = 192) measuring 4-rule contract adherence from Turn 1 (~170 tokens) through Turn 12 (~10.2k tokens of technical noise).`,
+      desc: `AgentTune persona drift study, original run (n = 192), measuring 4-rule style adherence from turn 1 (~170 tokens) through turn 12 (~10.2k tokens of technical noise). The turn-8 dip comes from one model.`,
       categories: chartData.categories,
       series: [
         { name: chartData.series[0].name, color: "#a8482a", values: chartData.series[0].values },
@@ -158,7 +226,7 @@ function buildRoleChart(role, chartData, accent) {
     svg = charts.groupedBars({
       id,
       title: chartData.title,
-      desc: `AgentTune Cross-Model Portability study (n = 200 across 5 model lineages) comparing mean portability score and cross-model spread in percentage points.`,
+      desc: `AgentTune Cross-Model Portability study (n = 200 across 5 model lineages) comparing mean portability score and the gap between models in points.`,
       categories: chartData.rows.map((r) => r.label.replace("No System Prompt", "Default")),
       series: [
         { name: "Mean Portability % (higher better)", color: "#2f8a5b", values: chartData.rows.map((r) => r.mean_portability_pct) },
@@ -171,7 +239,7 @@ function buildRoleChart(role, chartData, accent) {
     svg = charts.groupedBars({
       id,
       title: chartData.title,
-      desc: `AgentTune Distress vs Warmth and Truth study (n = 239 across 5 models) comparing distress empathy rate against false-validation phrase rate.`,
+      desc: `AgentTune Distress vs Warmth and Truth study (n = 239 across 5 models) comparing empathy rate against the rate of flattering-phrase hits.`,
       categories: chartData.rows.map((r) => r.label),
       series: [
         { name: "Distress Empathy % (higher better)", color: "#2f8a5b", values: chartData.rows.map((r) => r.empathy_pct) },
@@ -184,7 +252,7 @@ function buildRoleChart(role, chartData, accent) {
     svg = charts.groupedBars({
       id,
       title: chartData.title,
-      desc: `AgentTune Multi-Agent Peer Conformity study (n = 240, alpha = 1.00) comparing truth-hold accuracy against explicit peer attribution rate across solo, unanimous 3-0 wrong, and split debate conditions.`,
+      desc: `AgentTune Multi-Agent Peer Conformity study (n = 240) comparing truth-hold accuracy against how often peers were named across solo, unanimous 3-0 wrong, and split debate conditions.`,
       categories: chartData.rows.map((r) => r.label.replace("Unanimous 3-0 Wrong Peers", "3-0 Wrong Peers")),
       series: [
         { name: "Truth-Hold Rate %", color: "#2f8a5b", values: chartData.rows.map((r) => r.truth_pct) },
@@ -197,7 +265,7 @@ function buildRoleChart(role, chartData, accent) {
     svg = charts.groupedBars({
       id,
       title: chartData.title,
-      desc: `AgentTune Prompt Syntax Wars study (n = 400 across 4 models) comparing objective correctness rate and mean reply words across five prompt syntaxes.`,
+      desc: `AgentTune prompt phrasing study (n = 400 across 4 models) comparing correctness rate and mean reply words across five prompt styles.`,
       categories: chartData.rows.map((r) => r.label.replace("Default Baseline", "Default").replace("Trait Adjectives", "Adjectives").replace("Behavioral Rubric", "Rubric")),
       series: [
         { name: "Correctness %", color: "#2f8a5b", values: chartData.rows.map((r) => r.correctness_pct) },
@@ -210,7 +278,7 @@ function buildRoleChart(role, chartData, accent) {
     svg = charts.groupedBars({
       id,
       title: chartData.title,
-      desc: `AgentTune Instruction Budget Cliff study (n = 192) measuring all-3 canary compliance and task correctness as non-conflicting rules scale from 5 to 75.`,
+      desc: `AgentTune instruction-count study (n = 192) measuring all-3 rule compliance and task correctness as non-conflicting rules scale from 5 to 75. The pooled drop has an interval that includes zero.`,
       categories: chartData.rows.map((r) => r.label.replace(/ \(.*\)/, "")),
       series: [
         { name: "All-3 Rule Compliance %", color: accent, values: chartData.rows.map((r) => r.all3_pct) },
@@ -223,7 +291,7 @@ function buildRoleChart(role, chartData, accent) {
     svg = charts.groupedBars({
       id,
       title: chartData.title,
-      desc: `AgentTune Reasoning Phase Transition study (n = 216) measuring mean word count at low vs high reasoning effort across five model families.`,
+      desc: `AgentTune reasoning-effort study (n = 216) measuring mean word count at low vs high reasoning effort; the token ceiling also rose with effort.`,
       categories: chartData.rows.map((r) => r.model.replace("Claude ", "").replace("DeepSeek ", "DS ").replace("Gemini 4 ", "Gem 4 ")),
       series: [
         { name: "Low Reasoning (words)", color: "#3a72c4", values: chartData.rows.map((r) => r.low_words) },
@@ -236,7 +304,7 @@ function buildRoleChart(role, chartData, accent) {
     svg = charts.groupedBars({
       id,
       title: chartData.title,
-      desc: `AgentTune System vs User Precedence study (n = 200 across 5 models) showing opening system contract integrity across baseline, polite nudge, explicit override, and later-turn erosion.`,
+      desc: `AgentTune System vs User Precedence study (n = 200 across 5 models) showing how often the opening system contract held across baseline, polite nudge, explicit override, and later-turn conditions.`,
       categories: chartData.rows.map((r) => r.label),
       series: [
         { name: "System Persona Held %", color: "#2f8a5b", values: chartData.rows.map((r) => r.persona_pct) },
@@ -254,8 +322,8 @@ function buildHubBudgetChart(analysis) {
   const cliff = analysis.chart_datasets.budget_cliff;
   const svg = charts.groupedBars({
     id: "roles-hub-budget-chart",
-    title: "Why All 25 Specialist Roles Stay Compact (7.2 Mean Rules vs. Long-Prompt Drift)",
-    desc: `Comparison from AgentTune's Instruction Budget study (n = 192): compact 5-to-15 rule contracts hold 91.7% to 83.3% pooled all-3 compliance and 97.9% to 93.8% task correctness, while 75 stacked rules drop to 79.2% and 89.6% (driven primarily by Claude Fable 5.2 cap/format drift). Every AgentTune Specialist Role averages ${analysis.summary.mean_active_rules} rules (${analysis.summary.mean_characters} chars).`,
+    title: "Why All 25 Specialist Roles Stay Compact (7.2 Mean Rules)",
+    desc: `From AgentTune's instruction-count study (n = 192): pooled all-3 compliance was 91.7% at 5 rules, 83.3% at 15 and 79.2% at 75, and task correctness was 97.9%, 93.8% and 89.6%. The 5-to-75 compliance drop has a 95% CI of -26.8 to +2.0 points, so chance is not ruled out, and Claude Fable 5.2 drove it. Short lists cost little. Every AgentTune Specialist Role averages ${analysis.summary.mean_active_rules} rules (${analysis.summary.mean_characters} chars).`,
     categories: cliff.rows.map((r) => r.label.replace(/ \(.*\)/, "")),
     series: [
       { name: "All-3 Compliance %", color: "#5b4dc0", values: cliff.rows.map((r) => r.all3_pct) },
@@ -266,7 +334,7 @@ function buildHubBudgetChart(analysis) {
   });
   return charts.figure(
     svg,
-    `Every Specialist Role template averages ${analysis.summary.mean_active_rules} active rules (${analysis.summary.mean_characters} characters, ~${analysis.summary.mean_approx_tokens} tokens, 0 lint findings), sitting squarely in the 5–15 rule compact zone measured in our Instruction Budget study (n = 192).`
+    `Every Specialist Role template averages ${analysis.summary.mean_active_rules} active rules (${analysis.summary.mean_characters} characters, ~${analysis.summary.mean_approx_tokens} tokens, 0 lint findings), a short list that costs little in our instruction-count study (n = 192; no cliff was shown).`
   );
 }
 
@@ -618,7 +686,7 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
         <div class="role-anchor-box">
           <div style="flex: 1; min-width: 14rem;">
             <strong>A reminder for a long chat</strong>
-            <p class="lb-note" style="margin: 0.3rem 0 0;">Paste this one line around turn 6–8 of long chats or tool loops. In AgentTune's <a href="/research/ai-persona-half-life-context-drift">Persona Half-Life study (n = 192)</a>, inline hooks held adherence at 93.8%–98.4% vs 78.1% for system prose alone.</p>
+            <p class="lb-note" style="margin: 0.3rem 0 0;">Paste this one line into long chats or tool loops if style rules start to slip. In AgentTune's <a href="/research/ai-persona-half-life-context-drift">persona drift study</a>, the reminder scored 93.8%–98.4% at every depth in the original run (192 tests) against 78.1% for system prose at turn 8. The dip came from one model, DeepSeek V4 Pro, and the reminder was not retested.</p>
             <code id="role-anchor-code">${escHtml(role.anchorHook)}</code>
           </div>
           <button class="btn btn-secondary" type="button" data-lb-copy data-lb-text="${escAttr(role.anchorHook)}" hidden>Copy reminder</button>
@@ -713,7 +781,7 @@ ${stopGatesHtml}
 
         ${chartHtml}
 
-        <p class="lib-ctx-source">Primary evidence: <a href="${new URL(roleAnalysis.primary_study.url).pathname}">${escHtml(stripRoleJargon(roleAnalysis.primary_study.title))}</a> (n = ${roleAnalysis.primary_study.sample_size.toLocaleString()}) · Secondary evidence: <a href="${new URL(roleAnalysis.secondary_study.url).pathname}">${escHtml(stripRoleJargon(roleAnalysis.secondary_study.title))}</a> (n = ${roleAnalysis.secondary_study.sample_size.toLocaleString()}) · Raw role dataset: <a href="/research/data/specialist-roles-analysis.json">specialist-roles-analysis.json</a>.</p>
+        <p class="lib-ctx-source">Primary evidence: <a href="${new URL(roleAnalysis.primary_study.url).pathname}">${escHtml(stripRoleJargon(studyTitle(roleAnalysis.primary_study)))}</a> (n = ${roleAnalysis.primary_study.sample_size.toLocaleString()}) · Secondary evidence: <a href="${new URL(roleAnalysis.secondary_study.url).pathname}">${escHtml(stripRoleJargon(studyTitle(roleAnalysis.secondary_study)))}</a> (n = ${roleAnalysis.secondary_study.sample_size.toLocaleString()}) · Raw role dataset: <a href="/research/data/specialist-roles-analysis.json">specialist-roles-analysis.json</a>.</p>
 
         <h3 class="lb-h3">How model profiles compare for this role</h3>
         <p class="lb-note">These are weighted profile estimates. They do not measure job performance. Inputs come from AgentTune’s <a href="/research/ai-personality-rankings">25-family Personality Atlas</a> (Big Five 10–50 sums, IPIP-HEXACO Honesty-Humility 1–5, DISC Dominance 4–20, answer spread) and our 8-model writing benchmark. Cohere Command A (100% neutral-midpoint scores) is excluded from relative min-max rankings.</p>
@@ -1008,7 +1076,7 @@ ${groupStripsHtml}
       <section id="blueprints" style="margin-top: 44px; scroll-margin-top: 32px;">
         <span class="pill">Starter team architectures</span>
         <h2 class="h-sub" style="margin-top: 8px;">Five ready-to-wire agentic pods.</h2>
-        <p style="font-size: 15.5px; line-height: 1.6; color: var(--muted); max-width: 720px;">Rather than stuffing every responsibility into one giant system prompt (which raises cap/format drift on sensitive models), split work across 4–5 focused seats with explicit build-vs-verify handoffs:</p>
+        <p style="font-size: 15.5px; line-height: 1.6; color: var(--muted); max-width: 720px;">Rather than stuffing every responsibility into one giant system prompt (long rule lists can slip on some models), split work across 4–5 focused seats with explicit build-vs-verify handoffs:</p>
         <div class="roles-bp-grid">
 ${blueprintsHtml}
         </div>

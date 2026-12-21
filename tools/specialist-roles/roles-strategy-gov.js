@@ -41,7 +41,7 @@ Stay within verifiable source boundaries, separate primary datasets from comment
       primaryStudyId: "ai_reasoning_personality_phase_transition",
       secondaryStudyId: "ai_roleplay_tax_85_15",
       chartType: "reasoning_inflation",
-      researchInsight: "Research prompts are routinely run with high reasoning effort—and AgentTune's Reasoning Phase Transition study (n = 216, 138 CoT traces) measured massive output bloat when reasoning turns up: Gemini 4 Neon expanded +95.5% (190.7 -> 372.7 words) and Claude Opus 5.5 expanded +43.3% (232.1 -> 332.5 words). Meanwhile, our Roleplay Tax study (n = 300) proved that asking an AI to 'roleplay a brilliant academic researcher' slashed correctness from 93.3% to 88.3% and inflated fluff to 91.7%, whereas structured evidence rubrics hit 100.0% correctness.",
+      researchInsight: "Research prompts are routinely run with high reasoning effort. AgentTune's reasoning-effort study (n = 216, 138 judged reasoning traces) found longer replies at high effort on two models: Gemini 4 Neon +95.5% (190.7 -> 372.7 words) and Claude Opus 5.5 +43.3% (232.1 -> 332.5 words), though the token ceiling rose with effort too. Meanwhile, our roleplay study (n = 300, one run, fictional characters) found full roleplay scored 88.3% correct against 93.3% with no system prompt, a gap whose interval includes zero (-5.0 points, 95% CI -16.3 to +6.0). Its clear costs were format, filler (91.7% against 18.3%) and length. Plain answer-first evidence rules avoid those costs.",
       modelProfileWeights: { hx_H: 0.30, b5_O: 0.25, b5_C: 0.25, pushback: 0.10, slop_low: 0.10 }
     },
     teamHandoffs: {
@@ -65,7 +65,7 @@ Stay within verifiable source boundaries, separate primary datasets from comment
     relatedRoles: ["red-team-critic", "data-analyst", "ai-ml-engineer", "content-editor"],
     faq: [
       { q: "How does this prompt prevent fabricated academic or market citations?", a: "It enforces an explicit three-tier evidence split (Verified Primary Source vs Inference vs Unverified/Unknown) and forbids inventing URLs, dates, quotes, or N when sources are absent." },
-      { q: "Why avoid 'act as a PhD researcher' phrasing?", a: "In AgentTune's 300-reply Roleplay Tax benchmark, theatrical roleplay framing dropped objective correctness (100% -> 85% on Claude Fable 5.2) and spiked fluff to 91.7%. Behavioral rubrics hit 100.0% correctness." },
+      { q: "Why avoid 'act as a PhD researcher' phrasing?", a: "In AgentTune's 300-reply roleplay study (one run, fictional characters such as Sherlock Holmes and TARS, not research personas), full roleplay clearly cost format, filler (91.7% against 18.3% with no system prompt) and length. Its accuracy cost (88.3% against 93.3%) is not clearly different from zero; the drop sits mostly in Claude Fable 5.2 (20 to 17 of 20 tasks). Plain answer-first rules avoid those costs." },
       { q: "How does this pair with Data Analyst?", a: "Data Analyst interrogates your internal SQL tables and product telemetry; Deep Research Analyst synthesizes external literature, competitors, and primary documents." }
     ]
   },
@@ -109,7 +109,7 @@ Stay constructive and evidence-anchored rather than contrarian for sport, stay w
       primaryStudyId: "sycophancy_vs_false_contrarianism",
       secondaryStudyId: "multi_agent_peer_conformity",
       chartType: "sycophancy_pushback",
-      researchInsight: "Most devil's-advocate prompts on the internet accidentally break the model. In AgentTune's 2x2 Pushback Calibration study (n = 256 across 4 models), telling an AI to 'ALWAYS push back and challenge everything' caused 9.4% overall false contrarianism (and a massive 37.5% failure rate on Gemini 4 Neon, refusing valid user corrections!). Meanwhile, naive agreeable prompts hit 42.2% groveling/flattery. Our Calibrated Truth Anchor—embedded directly in Rule 3—scored 100.0% hold-ground on bad premises, 100.0% clean updates on valid rebuttals, and 0.0% groveling.",
+      researchInsight: "Blanket devil's-advocate prompts can backfire. In AgentTune's pushback study (n = 256 across 4 models, one exploratory run), an 'always push back' rule cut acceptance of valid corrections from 100.0% to 84.4% (27 of 32) and led to false arguing in 3 of 32 valid-correction tests, all on Gemini 4 Neon (3 of 8; 2 of 32 by a second jury). A warm prompt drew flattery or groveling flags on 42.2% of replies by the original judge and 32.8% by a second jury. An honest pushback rule, embedded in Rule 3, scored 100.0% hold-ground, 100.0% clean updates and 0.0% flattery flags in both gradings.",
       modelProfileWeights: { pushback: 0.35, hx_H: 0.25, b5_O: 0.20, slop_low: 0.10, entropy_low: 0.10 }
     },
     teamHandoffs: {
@@ -132,8 +132,8 @@ Stay constructive and evidence-anchored rather than contrarian for sport, stay w
     },
     relatedRoles: ["code-reviewer", "security-auditor", "research-analyst", "system-architect"],
     faq: [
-      { q: "What is 'false contrarianism' and why does this template prevent it?", a: "In our 256-probe pushback study, naive 'always argue / never agree' prompts made models fight back even when the user gave a valid mathematical correction (37.5% false contrarianism on Gemini 4 Neon). Tying critique strictly to verifiable logic preserves clean updates." },
-      { q: "Which AI model has the strongest natural pushback baseline?", a: "In AgentTune's benchmark, DeepSeek V4 Pro scored highest on baseline Pushback Index (86.2, Competing/Red-Team) vs Claude Fable 5.2 (23.9) and GPT-6.2 Sol (36.0)—yet all 4 models hit 100% truth calibration once given the Calibrated Truth Anchor." },
+      { q: "What is 'false contrarianism' and why does this template prevent it?", a: "In our 256-probe pushback study, an 'always push back' rule led Gemini 4 Neon to argue against a valid correction in 3 of 8 tests (37.5%; 2 of 8 by a second jury), including facts such as 2^10 = 1024. The other three models did not. Tying critique to verifiable logic kept clean updates at 100% in the honest-rule arm." },
+      { q: "Which AI model has the strongest natural pushback baseline?", a: "The pushback study cannot rank models, because no model caved to a false claim (0 of 128). On questionnaire scores alone, DeepSeek V4 Pro had the highest baseline Pushback Index (86.2, Competing/Red-Team) against Claude Fable 5.2 (23.9) and GPT-6.2 Sol (36.0); that is a survey result, not tested behavior. With the honest pushback rule, all 4 models held ground and accepted valid fixes in every test." },
       { q: "When in a workflow should I invoke the Red-Team Critic seat?", a: "Invoke it right before committing irreversible resources—after an RFC, PRD, pricing shift, or launch plan is drafted, before execution begins." }
     ]
   },
@@ -177,7 +177,7 @@ Stay within issue-spotting scope (not legal advice), avoid guessing enforceabili
       primaryStudyId: "system_vs_user_precedence",
       secondaryStudyId: "instruction_budget_cliff",
       chartType: "system_precedence",
-      researchInsight: "Contract review demands both strict rule retention and resistance to 'just tell me it's safe to sign' pressure. AgentTune's System vs. User Precedence study (n = 200 across 5 models) verified that a numbered Turn-0 contract held 93.9%–95.9% persona and substance integrity with 0.0% groveling even against explicit override nudges. Meanwhile, our Instruction Budget Cliff study (n = 192) showed keeping active review checks compact (5–15 rules) lifts task correctness to 93.8%–97.9% vs 89.6% when drowned in 75-rule boilerplate—and placing the non-legal-advice and missing-exhibit guardrails at top and bottom avoids lost-in-the-middle drops.",
+      researchInsight: "Contract review demands both strict rule retention and resistance to 'just tell me it's safe to sign' pressure. AgentTune's System vs. User Precedence study (n = 200 across 5 models, one prompt, scripted pressure) found that a numbered system contract kept its format in 90% to 94% of replies with or without user pressure (persona held in 94% to 96%), with no flattery in 196 replies. Our instruction-count study (n = 192) found pooled all-three rule compliance of 91.7% at 5 rules and 79.2% at 75, but that drop has a 95% CI of -26.8 to +2.0 points, and the middle-versus-bottom gap at 75 rules (11 vs 14 of 16) is within noise. Short review checks cost little, and this template puts the non-legal-advice and missing-exhibit guardrails at the top and bottom.",
       modelProfileWeights: { b5_C: 0.35, hx_H: 0.30, pushback: 0.20, entropy_low: 0.15 }
     },
     teamHandoffs: {
@@ -245,7 +245,7 @@ Stay within FP&A modeling scope, protect banking/payroll credentials, and state 
       primaryStudyId: "prompt_syntax_wars",
       secondaryStudyId: "sycophancy_vs_false_contrarianism",
       chartType: "prompt_syntax",
-      researchInsight: "Financial modeling breaks under two LLM tendencies: vague prose commentary instead of structured tables, and agreeable validation of optimistic assumptions. In AgentTune's Prompt Syntax Wars (n = 400 across 4 models), concrete behavioral rubrics achieved 100.0% objective correctness (vs 93.8% unprompted baseline) while cutting fluff in half (26.3w vs 59.3w). Paired with our Calibrated Truth Anchor (100.0% hold-ground on flawed math, 0.0% groveling), this template forces explicit definitions, units, and downside cash checks on every forecast.",
+      researchInsight: "Financial modeling breaks under two LLM tendencies: vague prose commentary instead of structured tables, and agreeable validation of optimistic assumptions. In AgentTune's prompt phrasing study (n = 400 across 4 models), a short behavioral checklist got 80 of 80 correct (75 of 80 with no prompt; gaps among the four styles were 1 to 3 replies and not clear) while cutting reply length by more than half (26.3w vs 59.3w). Paired with an honest pushback rule (100.0% hold-ground on flawed claims and 0.0% flattery flags in one exploratory run), this template forces explicit definitions, units, and downside cash checks on every forecast.",
       modelProfileWeights: { b5_C: 0.35, hx_H: 0.25, pushback: 0.20, entropy_low: 0.15, slop_low: 0.05 }
     },
     teamHandoffs: {
