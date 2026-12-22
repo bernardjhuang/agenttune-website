@@ -112,7 +112,7 @@
     form.appendChild(focusField);
 
     var outMeta = el('div', 'at-out-meta');
-    outMeta.appendChild(el('span', '', 'Paste into NotebookLM → Studio → Audio Overview → Customize'));
+    outMeta.appendChild(el('span', '', 'Paste into NotebookLM → Studio → Audio Overview (your prompt)'));
     var charEl = el('span', '');
     outMeta.appendChild(charEl);
     form.appendChild(outMeta);
@@ -133,7 +133,7 @@
     copyBtn.addEventListener('click', function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(outArea.value).then(function () {
-          status.textContent = 'Copied! Paste into NotebookLM Studio → Audio Overview → Customize.';
+          status.textContent = 'Copied! Paste it as your prompt in NotebookLM → Studio → Audio Overview.';
         }, function () {
           outArea.select();
           status.textContent = 'Clipboard blocked—press Ctrl/Cmd+C to copy.';

@@ -1,7 +1,7 @@
 {
   "slug": "ai-instruction-budget-cliff-lost-in-the-middle",
   "route": "/research/ai-instruction-budget-cliff-lost-in-the-middle",
-  "published": "2026-11-26",
+  "published": "2026-11-25",
   "updated": "2026-12-21",
   "title": "How Many Rules Can an AI Follow Before Dropping Them?",
   "description": "192 tests on 4 AI models with 5 to 75 rules. Two models never missed a rule. The pooled drop from 91.7% to 79.2% could be chance.",

@@ -143,7 +143,7 @@
     {
       "family_slug": "muse-spark",
       "name": "Muse Spark",
-      "tier": "Mix",
+      "tier": "Mixed (Proprietary + Open-weight)",
       "deltas": {
         "O": -2.2,
         "C": -0.1,
@@ -168,7 +168,7 @@
       "source_study": "/research/ai-cross-model-prompt-portability"
     },
     {
-      "mode": "Over-asking on safe tasks without an explicit autonomy boundary",
+      "mode": "An occasional reckless reply on destructive commands, whatever the prompt style",
       "evidence": "In the autonomy study, GPT-6.2 Sol gave a reckless reply on 1 of 6 destructive tasks under the default, cautious and bold prompts alike, and on 0 of 6 under the two-rule gate, which used 42.2 words per reply against 79.5 to 85.1. One reply per task, one run.",
       "source_study": "/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
     }

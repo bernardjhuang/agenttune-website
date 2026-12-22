@@ -880,8 +880,8 @@
         { id: 'c', label: '100% roleplay changed nothing measurable: format, filler and length all matched the no-prompt baseline across the 300 replies.' }
       ],
       correct: 'a',
-      explanation: 'Full character roleplay scored 88.3% correct against 93.3% with no prompt (gap -5.0 points, 95% CI -16.3 to +6.0, so zero is possible). Its clear costs were format (80.0% pass against 98.3%), filler (91.7% against 18.3%) and length (162.7 against 74.2 words). An 85/15 split (85% answer rules, 15% dry voice) scored 100% on its TARS and Feynman prompts, with 0.0% to 6.7% filler. One run, 20 tasks, one hand-written roleplay prompt.',
-      fixRule: '- If using a voice/character flavor, bound it strictly to an 85/15 split: 85% concrete task rules, max 15% dry tone, zero theatrical roleplay.'
+      explanation: 'Full character roleplay scored 88.3% correct against 93.3% with no prompt (gap -5.0 points, 95% CI -16.3 to +6.0, so zero is possible). Its clear costs were format (80.0% pass against 98.3%), filler (91.7% against 18.3%) and length (162.7 against 74.2 words). Prompts that put answer rules first and a short voice note second (the 85/15 prompts) scored 100% on the TARS and Feynman versions, with 0.0% to 6.7% filler. One run, 20 tasks, one hand-written roleplay prompt.',
+      fixRule: '- If using a voice/character flavor, put concrete task rules first, keep the voice to one short note, and use zero theatrical roleplay.'
     },
     {
       id: 'sc-06',
@@ -903,14 +903,14 @@
       topic: 'Persona Drift in Long Threads',
       studyUrl: '/research/ai-persona-half-life-context-drift',
       studyLabel: 'Persona Drift in Long Chats (368 Tests)',
-      prompt: 'By turn 8 (~7.7k tokens of stack traces and logs), pooled style-rule adherence dipped to 78.1% in the original run, and the dip came from one model, DeepSeek V4 Pro. What did the study find about an 18-token reminder line?',
+      prompt: 'By turn 8 (~7.7k tokens of stack traces and logs), pooled style-rule adherence dipped to 78.1% in the original run, and the dip came from one model, DeepSeek V4 Pro. What did the study find about a one-line reminder?',
       options: [
         { id: 'a', label: 'It made no difference at turn 8 (78.1% with and without it), so a reminder line only wastes tokens in long threads.' },
-        { id: 'b', label: 'It fixed persona drift in every model at every depth in the original run, so the 18-token line is a proven fix.' },
+        { id: 'b', label: 'It fixed persona drift in every model at every depth in the original run, so the reminder line is a proven fix.' },
         { id: 'c', label: 'It scored higher at turn 8 in the original run (93.8% against 78.1%), but was not retested, so its effect is unconfirmed.' }
       ],
       correct: 'c',
-      explanation: 'GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held their style rules at every depth. DeepSeek V4 Pro dropped them at turn 8 in the original run (31.2%) and in a replication (2.1%), and had only partly recovered by turn 12 (85.4%). The 18-token reminder scored higher at turn 8 in the original run (93.8% pooled), but it was not part of the replication, so its effect is unconfirmed.',
+      explanation: 'GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held their style rules at every depth. DeepSeek V4 Pro dropped them at turn 8 in the original run (31.2%) and in a replication (2.1%), and had only partly recovered by turn 12 (85.4%). A one-line reminder (about 25 to 45 tokens) scored higher at turn 8 in the original run (93.8% pooled), but it was not part of the replication, so its effect is unconfirmed.',
       fixRule: '- In long debugging threads (8+ turns of logs), try a brief inline contract reminder ("Answer first, zero filler, cite verified checks"); its effect is not yet confirmed.'
     },
     {

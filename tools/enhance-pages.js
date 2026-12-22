@@ -255,7 +255,7 @@ function markdown(html,url){
   .replace(/<section class="models-compare-tray"[\s\S]*?<\/section>/g,'');
  if (url === 'https://agent-tune.com/tools/custom-instructions-generator') {
    const rules=plainCode(/<textarea id="quick-draft"[^>]*>([\s\S]*?)<\/textarea>/.exec(text)?.[1]||'');
-   text='<h1>AI custom instructions generator</h1><p>Turn a reply preference into editable Markdown. Choose an app, choose a starter or start blank, and review the exact text before copying it.</p>'+
+   text='<h1>Your reply rules, ready to paste</h1><p>Pick a style, edit the rules and copy them into ChatGPT, Claude, Muse, Gemini or Grok. Choose an app, choose a starter or start blank, and review the exact text before copying it. ChatGPT custom instructions hold 1,500 characters on Free and Go, and 5,000 on Plus, Pro, Business, Enterprise and Education.</p>'+
    '<h2>Inputs and output</h2><p>Choose ChatGPT, Claude, Meta Muse, Gemini, Grok or another Markdown destination. Start with shorter answers, editing, critique or planning. Advanced options add role, formatting and app-specific instructions.</p>'+
    '<h2>Shorter answers</h2>'+stash('\x60\x60\x60markdown\n'+rules+'\n\x60\x60\x60')+
    '<h2>Test and undo</h2><p>Back up existing text. Add only the rules you want. Ask the same question in a new chat and check the opening sentence. Remove your changes or restore your backup to undo.</p>'+

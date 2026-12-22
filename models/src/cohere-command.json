@@ -2,7 +2,7 @@
   "family_slug": "cohere-command",
   "name": "Cohere Command",
   "provider": "Cohere",
-  "tier": "Open-wt/Prop",
+  "tier": "Open-weight",
   "phase": "B",
   "published": "2026-11-26",
   "title": "Cohere Command Personality Results (2026) | AgentTune",

@@ -79,7 +79,7 @@
     "Pair warmth rules with an honest pushback rule (hold your ground with evidence when challenged wrongly; accept valid corrections in one clean sentence). In the sycophancy study, Gemini 4 Neon's flattery flags under a warm prompt were 81.2% by the original judge and 68.8% by a second jury, and it argued against 3 of 8 valid corrections under an \"always push back\" rule (exploratory, 16 tests per cell).",
     "Add explicit formatting bans (no em-dashes, no 'Here is...' openers, no closing fluff) when drafting prose; a judge flagged 5 of 10 default Gemini 4 Neon replies as AI cadence, and 0 of 10 under the hybrid anti-slop prompt.",
     "Keep your rules compact (5 to 15 bullets) at the top or bottom of your prompt, since middle-buried rules slipped in 25% of tests.",
-    "Save personal preferences in Gemini Settings -> Personal Intelligence -> Instructions for Gemini, use Custom Gems for role presets, or use ~/.gemini/GEMINI.md in Gemini CLI."
+    "Save personal preferences in Gemini Settings -> Personal Intelligence -> Instructions for Gemini, use a skill for role presets, or use ~/.gemini/GEMINI.md in Gemini CLI."
   ],
   "peer_intro": "Gemini 4 Neon sits right alongside sibling Gemini 4 Hydrogen and Claude Sonnet 5.5 on near-ceiling Conscientiousness (49.0–50.0) and calm Emotional Stability (10.0–10.4), while testing far more clearly as INTJ (78% clear vs. Hydrogen's 64% ISTJ and Sonnet's 58% border ties).",
   "fine_print_intro": "Each version was tested across 30 to 50 fresh chats with no memory using 230 standard personality items (170 core Big Five, MBTI, DISC, Enneagram, and Attachment items plus 60 public-domain HEXACO items). Run-to-run consistency measures how tightly answers repeat across sessions (very steady on Gemini 4 Neon and Argon, highly variable on Gemini 3.1 Pro Preview). Big Five scores use a 10–50 sum scale while HEXACO uses a 1.00–5.00 average scale; behavior spot-checks ran once per prompt category (3 prompts each, reported as raw out-of-3 counts) and were scored independently by three separate model families. Note: google/gemini-2.5-pro carried an OpenRouter retirement date of 2026-12-01 and was collected cleanly at 30 runs prior to sunset.",
@@ -179,7 +179,7 @@
     "Pair warmth rules with an honest pushback rule so Gemini holds its ground when challenged wrongly and accepts valid corrections cleanly.",
     "Ban em-dashes, 'Here is...' wrappers, and closing pleasantries explicitly; AI cadence was 0 of 10 under the hybrid anti-slop prompt in the slop study (one judge).",
     "Keep critical formatting rules in the first or last 5–15 lines rather than burying them mid-prompt.",
-    "Save global habits in Gemini Personal Intelligence, role prompts in Custom Gems, or CLI defaults in ~/.gemini/GEMINI.md."
+    "Save global habits in Gemini Personal Intelligence, role prompts in a skill, or CLI defaults in ~/.gemini/GEMINI.md."
   ],
   "historical_anchors": [
     {

@@ -59,7 +59,7 @@ bind('apply-fixes',()=>{if(!lastCheck)throw Error('Check your instructions first
 bind('checker-example',()=>{$('source').value='Always be concise.\nExplain every detail of every decision.\nUse plain language.\nUse plain language.\nNever mention uncertainty.';$('check-instructions').click();status('Example loaded with its findings. Clear this tool to start with your own text.');});}
 if(kind==='soul'){
   const presets = {
-    '1-concise-assistant': '## How to reply to me\n- Start with the answer.\n- Give one reason it matters.\n- Flag anything that could change the answer.',
+    '1-concise-assistant': '## How to reply to me\n- Start with the answer.\n- Keep routine replies under 120 words; expand only when I ask.\n- Give one reason it matters.\n- Flag anything that could change the answer.',
     '2-thinking-partner': '## How to review a decision\n- Name the assumption that matters most.\n- Give me one way to check it.\n- Explain what would change your recommendation.',
     '3-writing-editor': '## How to edit my drafts\n- Start with the revised text.\n- Keep my voice and meaning.\n- Flag any claim that needs a source.',
     '4-task-coordinator': '## How to track my work\n- Separate completed tasks from plans.\n- Name the next step and its owner.\n- Ask me before sending or changing anything.',

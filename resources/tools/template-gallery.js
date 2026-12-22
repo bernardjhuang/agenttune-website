@@ -178,7 +178,7 @@
 
     var pillRow = el('div', 'at-pill-row');
     var cats = [
-      ['all', 'All (' + cards.length + ')'],
+      ['all', 'All templates (' + cards.length + ')'],
       ['work', 'Work & Strategy'],
       ['coding', 'Coding & Data'],
       ['writing', 'Writing & Study'],

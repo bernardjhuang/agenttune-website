@@ -48,3 +48,17 @@ test('model cards take their access label and type from the profile data', () =>
     assert.ok(type.length <= 40 && access.length <= 40, `${fam.name} card text is too long`);
   }
 });
+
+test('type and role cards show whole sentences that fit two lines', () => {
+  const types = require('../tools/generate-og.js');
+  const roles = require('../tools/build-specialist-roles.js');
+  const cards = [...types.loadContacts().map(types.cardFor), ...roles.ROLES.map(roles.roleCard), roles.HUB_CARD];
+  assert.equal(cards.length, 43 + 25 + 1);
+  for (const { label, accent, title, deck } of cards) {
+    assert.ok(label.length <= 38, `kicker is too long: ${label}`);
+    assert.match(accent, /^#[0-9a-f]{6}$/i, title);
+    assert.ok(title.length <= 64, `headline is too long: ${title}`);
+    assert.ok(deck && deck.length <= 118, `${title}: card sentence is missing or too long (${deck && deck.length})`);
+    assert.doesNotMatch(`${label} ${title} ${deck}`, /undefined|NaN|—|…/, title);
+  }
+});

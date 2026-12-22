@@ -8,7 +8,7 @@
   "version": "1.5",
   "revisions": [
     {
-      "date": "2026-11-26",
+      "date": "2026-11-25",
       "version": "1.0",
       "change": "First published."
     },
@@ -48,16 +48,16 @@
       "date": "2026-12-21",
       "version": "1.5",
       "type": "correction",
-      "title": "First publication date moved to the run date",
-      "change": "The page said it was first published on Nov 25, 2026, but the run date in the raw data is Nov 26, 2026, so it could not have been published before the run. The first publication date is now Nov 26, 2026. No result changed.",
-      "before": "Version 1.0, first published Nov 25, 2026.",
-      "after": "Version 1.0, first published Nov 26, 2026."
+      "title": "Run date given in US Central time",
+      "change": "The page gave the run date as Nov 26, 2026, one day after it was published. That is the UTC date in the raw file. The run took place in the evening of Nov 25 in US Central time, and the page now says Nov 25, 2026. No result changed.",
+      "before": "Run date Nov 26, 2026 (UTC).",
+      "after": "Run date Nov 25, 2026 (US Central)."
     }
   ],
   "collected": {
-    "start": "2026-11-26",
-    "end": "2026-11-26",
-    "source": "raw JSON field collected"
+    "start": "2026-11-25",
+    "end": "2026-11-25",
+    "source": "raw JSON field collected (2026-11-26 UTC, no time of day); the study was committed at 19:20 US Central on 2026-11-25 (01:20 UTC on Nov 26), so the run took place in the evening of Nov 25 Central"
   },
   "unit": "single-reply probe",
   "n_total": 192,

@@ -367,7 +367,7 @@
     }
 
     renderResult();
-    root.appendChild(card);
+    root.replaceChildren(card);
   }
 
   if (document.readyState === 'loading') {

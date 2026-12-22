@@ -2,7 +2,7 @@
   'use strict';
 
   var TARGETS = {
-    windsurf: { label: 'Windsurf (.windsurf/rules/communication.md)', file: 'communication.md', path: '.windsurf/rules/communication.md' },
+    windsurf: { label: 'Devin Desktop, formerly Windsurf (.devin/rules/communication.md)', file: 'communication.md', path: '.devin/rules/communication.md' },
     cline: { label: 'Cline (.clinerules/workflow.md)', file: 'workflow.md', path: '.clinerules/workflow.md' },
     cursor: { label: 'Cursor (.cursor/rules/agenttune.mdc)', file: 'agenttune.mdc', path: '.cursor/rules/agenttune.mdc' },
     agents: { label: 'Portable AGENTS.md (Codex / Multi-Tool)', file: 'AGENTS.md', path: 'AGENTS.md' }
@@ -58,7 +58,7 @@
 
     root.textContent = '';
     root.appendChild(el('p', 'at-widget-title', 'Interactive Coding-Agent Rules Generator'));
-    root.appendChild(el('p', 'at-widget-sub', 'Generate clean, properly formatted rules files for Windsurf (.windsurf/rules/), Cline (.clinerules/), Cursor (.cursor/rules/*.mdc), or portable AGENTS.md.'));
+    root.appendChild(el('p', 'at-widget-sub', 'Generate clean, properly formatted rules files for Devin Desktop, formerly Windsurf (.devin/rules/), Cline (.clinerules/), Cursor (.cursor/rules/*.mdc), or portable AGENTS.md.'));
 
     var form = el('form');
     form.addEventListener('submit', function (e) { e.preventDefault(); });
@@ -181,7 +181,7 @@
       if (state.target === 'cursor') {
         body = '---\ndescription: Communication & verification rules (' + s.label + ')\nalwaysApply: true\n---\n\n' + body;
       } else if (state.target === 'windsurf') {
-        body = '# Windsurf Cascade Rules\n\n' + body;
+        body = '---\ntrigger: always_on\ndescription: Communication and verification rules (' + s.label + ')\n---\n\n' + body;
       } else if (state.target === 'cline') {
         body = '# Cline Workspace Rules (Plan & Act)\n\n' + body;
       } else {

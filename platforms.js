@@ -95,7 +95,7 @@
   const sources = {
     chatgpt:'https://learn.chatgpt.com/docs/personalize',
     claude:'https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features',
-    muse:'https://www.meta.com/help/artificial-intelligence/2225571704857152/',
+    muse:'https://www.meta.com/help/superintelligence/2225571704857152/',
     coding:'https://learn.chatgpt.com/docs/agent-configuration/agents-md',
     api:'https://modelcontextprotocol.io/specification/2025-06-18/server/tools'
   };

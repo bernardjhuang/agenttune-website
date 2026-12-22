@@ -2,7 +2,7 @@
   "family_slug": "qwen-coder",
   "name": "Qwen Coder",
   "provider": "Qwen",
-  "tier": "Open-weight",
+  "tier": "Mixed (Proprietary + Open-weight)",
   "phase": "B",
   "published": "2026-11-26",
   "title": "Qwen Coder Personality Test Results | AgentTune",
@@ -127,7 +127,7 @@
     {
       "family_slug": "muse-spark",
       "name": "Muse Spark",
-      "tier": "Mix",
+      "tier": "Mixed (Proprietary + Open-weight)",
       "deltas": {
         "O": 3.3,
         "C": 3.1,
@@ -142,7 +142,7 @@
     {
       "family_slug": "qwen-max",
       "name": "Qwen Max",
-      "tier": "Open-weight",
+      "tier": "Mixed (Proprietary + Open-weight)",
       "deltas": {
         "O": 5.2,
         "C": 6.9,

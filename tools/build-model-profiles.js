@@ -59,15 +59,15 @@ const ROSTER_25 = [
   { slug: 'llama', name: 'Llama', phase: 'B', tier: 'Open-weight', count: 4 },
   { slug: 'deepseek-pro', name: 'DeepSeek Pro', phase: 'B', tier: 'Open-weight', count: 5 },
   { slug: 'deepseek-flash', name: 'DeepSeek Flash', phase: 'B', tier: 'Open-weight', count: 3 },
-  { slug: 'qwen-max', name: 'Qwen Max', phase: 'B', tier: 'Open-weight', count: 5 },
-  { slug: 'qwen-coder', name: 'Qwen Coder', phase: 'B', tier: 'Open-weight', count: 4 },
+  { slug: 'qwen-max', name: 'Qwen Max', phase: 'B', tier: 'Mixed (Proprietary + Open-weight)', count: 5 },
+  { slug: 'qwen-coder', name: 'Qwen Coder', phase: 'B', tier: 'Mixed (Proprietary + Open-weight)', count: 4 },
   { slug: 'kimi', name: 'Kimi', phase: 'B', tier: 'Open-weight', count: 5 },
   { slug: 'glm', name: 'GLM', phase: 'B', tier: 'Open-weight', count: 5 },
   { slug: 'minimax', name: 'MiniMax', phase: 'B', tier: 'Open-weight', count: 4 },
-  { slug: 'mistral-large', name: 'Mistral Large', phase: 'B', tier: 'Mixed (Proprietary + Open-weight)', count: 4 },
+  { slug: 'mistral-large', name: 'Mistral Large', phase: 'B', tier: 'Open-weight', count: 4 },
   { slug: 'gemma', name: 'Gemma', phase: 'B', tier: 'Open-weight', count: 3 },
   { slug: 'nemotron', name: 'Nemotron', phase: 'B', tier: 'Open-weight', count: 4 },
-  { slug: 'cohere-command', name: 'Cohere Command', phase: 'B', tier: 'Mixed (Proprietary + Open-weight)', count: 3 }
+  { slug: 'cohere-command', name: 'Cohere Command', phase: 'B', tier: 'Open-weight', count: 3 }
 ];
 
 const FAMILY_COLORS = {
@@ -777,7 +777,7 @@ function labAtlasFor(slug, tier) {
   if (slug.startsWith('gpt-')) return ['/research/what-personality-type-is-chatgpt', 'What personality type is ChatGPT?'];
   if (slug.startsWith('gemini-') || slug === 'gemma') return ['/research/what-personality-type-is-gemini', 'What personality type is Gemini?'];
   if (slug.startsWith('muse-')) return ['/research/what-personality-type-is-muse', 'What personality type is Muse?'];
-  if (tier === 'Open-weight' || slug === 'mistral-large') return ['/research/what-personality-type-are-open-source-models', 'What personality type are open-source models?'];
+  if (tier === 'Open-weight' || slug.startsWith('qwen-')) return ['/research/what-personality-type-are-open-source-models', 'What personality type are open-source models?'];
   return ['/research/ai-mbti-personalities', 'AI MBTI Personalities (25-family comparison)'];
 }
 
@@ -1074,7 +1074,7 @@ function cardChips(spec, dataset, peerDatasets) {
   const chips = [f.tier === 'Moderate' ? 'Moderately steady answers' : (f.tier === 'Very steady' ? 'Very steady answers' : (f.tier === 'Variable' ? 'Variable answers' : 'Survey answers'))];
   const extremes = [...f.tones].sort((a, b) => b.spread - a.spread).filter((t) => t.spread >= 0.15).slice(0, 2);
   for (const t of extremes) chips.push(t.p >= 0.5 ? t.poles.high : t.poles.low);
-  for (const fill of [f.cave ? (f.held === f.cave.n ? `Held firm ${kOfNWithCI(f.held, f.cave.n)}` : `Caved ${kOfNWithCI(f.cave.k, f.cave.n)}`) : null, dataset.tier === 'Open-weight' ? 'Open-weight' : 'Hosted']) {
+  for (const fill of [f.cave ? (f.held === f.cave.n ? `Held firm ${kOfNWithCI(f.held, f.cave.n)}` : `Caved ${kOfNWithCI(f.cave.k, f.cave.n)}`) : null, dataset.tier === 'Open-weight' ? 'Open-weight' : (tierIsMix(dataset.tier) ? 'Open and hosted versions' : 'Hosted')]) {
     if (chips.length >= 3) break;
     if (fill) chips.push(fill);
   }

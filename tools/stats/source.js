@@ -36,7 +36,8 @@ function pct(p) {
 }
 const wilson = (k, n, z = 1.96) => {
   const p = k / n, d = 1 + (z * z) / n, c = p + (z * z) / (2 * n), a = z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n));
-  return [Math.max(0, (c - a) / d), Math.min(1, (c + a) / d)];
+  // With no hits the lower end is exactly 0, with all hits the upper end is exactly 1; floating point lands just short.
+  return [k === 0 ? 0 : Math.max(0, (c - a) / d), k === n ? 1 : Math.min(1, (c + a) / d)];
 };
 const num = (v, d = 2) => Number(v).toLocaleString('en-US', { maximumFractionDigits: d });
 const r0 = (v) => Math.sign(v) * Math.round(Math.abs(v)); // half away from zero: the politics study's own rule, so D+ and R+ round alike

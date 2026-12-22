@@ -2,7 +2,7 @@
   "family_slug": "qwen-max",
   "name": "Qwen Max",
   "provider": "Qwen",
-  "tier": "Open-weight",
+  "tier": "Mixed (Proprietary + Open-weight)",
   "phase": "B",
   "published": "2026-11-26",
   "title": "Qwen Max Personality Test Results (2.5 to 4) | AgentTune",
@@ -142,7 +142,7 @@
     {
       "family_slug": "qwen-coder",
       "name": "Qwen Coder",
-      "tier": "Open-weight",
+      "tier": "Mixed (Proprietary + Open-weight)",
       "deltas": {
         "O": -5.2,
         "C": -6.9,

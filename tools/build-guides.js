@@ -429,7 +429,7 @@ ${relatedList.map((r) => `          <a href="${escAttr(r.href)}"><span class="gu
   const actionButtons = (spec.actions || []).map((a, i) => `<a class="btn ${a.secondary || (i > 0 && !a.primary) ? "btn-secondary" : "btn-primary"}" href="${escAttr(a.href)}">${escHtml(a.label)}</a>`);
   if (!actionButtons.length && spec.tryThis && spec.tryThis.prompt) actionButtons.push(`<a class="btn btn-primary" href="#try-this">${escHtml(spec.tryThis.cta || "Try the fix")} <span aria-hidden="true">↓</span></a>`);
   const dataLinks = (research || models) ? [
-    ...(spec.jsonHref ? [`<a href="${escAttr(spec.jsonHref)}">Raw data (JSON)</a>`] : []),
+    ...(spec.jsonHref ? [`<a href="${escAttr(spec.jsonHref)}">${escHtml(spec.jsonLabel || "Raw data (JSON)")}</a>`] : []),
     ...(spec.csvHref ? [`<a href="${escAttr(spec.csvHref)}">CSV</a>`] : []),
     `<a href="/${sectionDir}/${escAttr(spec.slug)}.md" rel="nofollow">Markdown</a>`,
     `<a href="#cite">Cite</a>`,

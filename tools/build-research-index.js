@@ -89,13 +89,10 @@ function readJson(root, rel, fallback = null) {
 const isAtlas = (slug) => /^(ai-(mbti|enneagram|big-five|disc|attachment|hexaco)|ai-personality-rankings|what-personality-type)/.test(slug) && !/^ai-big-one/.test(slug);
 const atlasKind = (slug) => (/^ai-(mbti|enneagram|big-five|disc|attachment|hexaco)/.test(slug) ? 'survey' : 'profile_overview');
 const ATLAS_CSV = { 'ai-mbti-personalities': 'atlas-mbti.csv', 'ai-enneagram-personalities': 'atlas-enneagram.csv', 'ai-big-five-personalities': 'atlas-big-five.csv', 'ai-disc-personalities': 'atlas-disc.csv', 'ai-hexaco-personalities': 'atlas-hexaco.csv', 'ai-personality-rankings': 'atlas-overview.csv' };
-const ATLAS_FILTER = {
-  'what-personality-type-is-claude': (f) => f.provider === 'Anthropic',
-  'what-personality-type-is-chatgpt': (f) => f.provider === 'OpenAI',
-  'what-personality-type-is-gemini': (f) => f.provider === 'Google',
-  'what-personality-type-is-muse': (f) => f.provider === 'Meta',
-  'what-personality-type-are-open-source-models': (f) => f.tier === 'Open-weight'
-};
+// The five lab and cohort studies list their families in the Atlas template: read them there, so the index names the same families as the page.
+const ATLAS_FILTER = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'models/src/atlas/_template.json'), 'utf8')).pages
+  .filter((p) => p.kind === 'lab-cohort')
+  .map((p) => [p.slug, (f) => p.families.includes(f.family_slug)]));
 
 function formatPct(x) {
   const p = x * 100;

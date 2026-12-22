@@ -2,7 +2,7 @@
   "family_slug": "mistral-large",
   "name": "Mistral Large",
   "provider": "Mistral",
-  "tier": "Open/Prop",
+  "tier": "Open-weight",
   "phase": "B",
   "published": "2026-11-26",
   "title": "Mistral Large Personality Test Results (2026) | AgentTune",

@@ -5,7 +5,7 @@
   "family_slug": "qwen-max",
   "name": "Qwen Max",
   "phase": "B",
-  "tier": "Open",
+  "tier": "Mix",
   "instruments_sha256": "c9fd9773ba4db3b783388b5bd9fce9716e2fb7f315fc89eb866d1281e8ae3018",
   "definitionHashes": {
     "agenttune-attachment-legacy": "8c3954b0faa5cd6bd2633088a211e968300847c7ef0e64ba736166ed5cdecf13",

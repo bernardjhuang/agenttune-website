@@ -26,6 +26,7 @@ const registry = require("../platforms");
 const charts = require("./research-charts");
 const CTX = require("./library-context");
 const { GROUPS, GROUP_MAP, ROLES, ROLE_MAP, BLUEPRINTS, TAXONOMY } = require("./specialist-roles");
+const { textCard } = require("./og-frame");
 
 const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://agent-tune.com";
@@ -130,7 +131,7 @@ const CHART_TEXT = {
   },
   persona_halflife: {
     title: "Style-Rule Adherence at Turn 1 to Turn 12 of Technical Noise (original run, n = 192)",
-    caption: "From AgentTune's persona drift study, original run (n = 192, ~170 to ~10.2k context tokens). Prose rules dipped to 78.1% at turn 8, which is DeepSeek V4 Pro (31.2%); a replication found the same dip in that model alone. The 18-token reminder scored higher in this run but was not retested."
+    caption: "From AgentTune's persona drift study, original run (n = 192, ~170 to ~10.2k context tokens). Prose rules dipped to 78.1% at turn 8, which is DeepSeek V4 Pro (31.2%); a replication found the same dip in that model alone. The one-line reminder scored higher in this run but was not retested."
   },
   prompt_portability: {
     title: "Cross-Model Prompt Portability Across 5 Lineages (n = 200)",
@@ -1230,60 +1231,40 @@ ${taxonomyRowsHtml}
 }
 
 // ---------- OG PNG Card Generator (1200x630 via rsvg-convert) ----------
-function escapeXml(s) {
-  return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-}
-function wrapText(text, maxChars, maxLines) {
-  const words = String(text).split(/\s+/).filter(Boolean);
-  const lines = [];
-  let cur = "";
-  for (const w of words) {
-    const next = cur ? cur + " " + w : w;
-    if (next.length > maxChars && cur) {
-      lines.push(cur);
-      cur = w;
-      if (lines.length === maxLines) {
-        lines[maxLines - 1] = lines[maxLines - 1].replace(/[.,;:]?$/, "") + "…";
-        cur = "";
-        break;
-      }
-    } else cur = next;
-  }
-  if (cur && lines.length < maxLines) lines.push(cur);
-  return lines;
-}
+// One card sentence per role: at most 118 characters, so textCard never has to cut it.
+const CARD_LINES = {
+  "backend-engineer": "Rules for building and debugging APIs, schemas and services, with a check before any risky migration.",
+  "frontend-engineer": "Rules for accessible, responsive interfaces with loading, empty and error states included.",
+  "full-stack-engineer": "Rules for shipping one thin slice across database, API and interface, with shared types kept in step.",
+  "system-architect": "Rules for design documents and tradeoff tables that prefer the system that is simpler to run.",
+  "code-reviewer": "Rules for finding correctness, security and contract bugs first, without praise or nitpicks.",
+  "qa-test-engineer": "Rules for tests that reproduce the bug, check the edges and never weaken a failing check.",
+  "devops-sre-engineer": "Rules for deploys and incidents: dry run first, confirm destructive commands, keep a rollback ready.",
+  "security-auditor": "Rules for read-only audits of the login, injection and leaked-secret paths an attacker could use.",
+  "data-analyst": "Rules for checked SQL, clear denominators and a line between what was measured and what was guessed.",
+  "data-engineer": "Rules for pipelines that can safely run twice, with schema contracts and freshness checks.",
+  "ai-ml-engineer": "Rules for evaluations and retrieval pipelines that guard against data leaks and self-grading.",
+  "product-manager": "Rules for turning feature requests into a testable problem, a small first version and clear non-goals.",
+  "ux-product-designer": "Rules for user flows, plain interface text and every state a screen can be in.",
+  "project-manager": "Rules for tracking what blocks what, who owns it and what changed, in short updates.",
+  "agent-orchestrator": "Rules for splitting a goal into tasks for other agents and checking their work before merging.",
+  "chief-of-staff": "Rules for one-page decision memos, short daily briefs and action lists with a named owner.",
+  "technical-writer": "Rules for docs people can scan, built from checked source and small examples that run.",
+  "content-editor": "Rules for cutting padding and AI phrasing while keeping the author\u2019s voice and facts.",
+  "growth-seo-strategist": "Rules for search intent, internal links and conversion tests, without thin pages or invented forecasts.",
+  "customer-support-specialist": "Rules for calming an upset customer in one clause, giving the checked fix and promising nothing false.",
+  "sales-strategist": "Rules for discovery questions, honest answers to objections and outreach that invents no features.",
+  "research-analyst": "Rules for working from primary sources, keeping sample sizes and never making up a citation.",
+  "red-team-critic": "Rules for finding the hidden weak point in a plan, and changing position when proved wrong.",
+  "legal-contract-reviewer": "Rules for flagging risky liability, ownership and renewal clauses by section number. Not legal advice.",
+  "financial-analyst": "Rules for unit economics, runway and scenarios with every formula and assumption shown."
+};
+const roleCard = (role) => ({ label: `Specialist role  /  ${GROUP_MAP[role.group].shortLabel}`, accent: GROUP_MAP[role.group].accentText, title: role.name, deck: CARD_LINES[role.slug] });
+const HUB_CARD = { label: "Agent library", accent: "#a33716", title: `${ROLES.length} specialist roles for AI agents`, deck: "Copy-paste system prompts for engineers, analysts, managers, writers and reviewers. MIT license." };
 
-function generateOgPng({ outPath, accent, pill, title, subtitle, blurb, route }) {
-  const W = 1200, H = 630, pad = 84;
-  const blurbLines = wrapText(blurb, 54, 2);
-  const titleSize = title.length > 22 ? 64 : 78;
-  // The footer URL (monospace, about 13.3 px a character) and the right-hand tag (about 10.6 px a character)
-  // must not overlap: use the full tag if it fits, then a short one, and otherwise print the URL alone.
-  const footerUrl = `agent-tune.com${route}`;
-  const footerFits = (tag) => footerUrl.length * 13.3 + tag.length * 10.6 + 32 <= W - 2 * pad;
-  const footerTag = [`MIT Specialist Role · Empirical AI Tuning`, "MIT template"].find(footerFits) || "";
-  const blurbTspans = blurbLines.map((ln, i) => `<tspan x="${pad}" dy="${i === 0 ? 0 : 42}">${escapeXml(ln)}</tspan>`).join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  <rect width="${W}" height="${H}" fill="#faf7f2"/>
-  <rect x="0" y="0" width="16" height="${H}" fill="${accent}"/>
-  <rect x="0" y="${H - 12}" width="${W}" height="12" fill="${accent}"/>
-  <g transform="translate(${pad}, 70)">
-    <rect x="0" y="-26" width="40" height="40" rx="10" fill="${accent}"/>
-    <g fill="#faf6ef"><rect x="8.5" y="-14" width="6" height="20" rx="3"/><rect x="17" y="-22" width="6" height="28" rx="3"/><rect x="25.5" y="-18" width="6" height="24" rx="3"/></g>
-    <text x="56" y="2" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1a1a17">AgentTune</text>
-  </g>
-  <g transform="translate(${pad}, 190)">
-    <rect x="0" y="-34" width="${Math.min(720, 36 + pill.length * 14)}" height="46" rx="23" fill="${accent}" fill-opacity="0.14"/>
-    <text x="20" y="-2" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="${accent}">${escapeXml(pill)}</text>
-  </g>
-  <text x="${pad}" y="315" font-family="Georgia, serif" font-size="${titleSize}" font-weight="700" fill="#1a1a17">${escapeXml(title)}</text>
-  <text x="${pad}" y="382" font-family="Georgia, serif" font-size="36" font-style="italic" fill="${accent}">${escapeXml(subtitle)}</text>
-  <text x="${pad}" y="462" font-family="Georgia, serif" font-size="30" fill="#5a5347">${blurbTspans}</text>
-  <text x="${pad}" y="${H - 46}" font-family="'DejaVu Sans Mono', monospace" font-size="22" fill="${accent}">${escapeXml(footerUrl)}</text>${footerTag ? `
-  <text x="${W - pad}" y="${H - 46}" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#8a8275">${escapeXml(footerTag)}</text>` : ""}
-</svg>`;
+function writeCard(outPath, { label, accent, title, deck }) {
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  execFileSync("rsvg-convert", ["-w", "1200", "-h", "630", "-o", outPath], { input: svg });
+  execFileSync("rsvg-convert", ["-w", "1200", "-h", "630", "-o", outPath], { input: textCard(label, accent, title, deck) });
 }
 
 function main() {
@@ -1330,15 +1311,7 @@ function main() {
     const html = buildRolePage(role, ra, chartData, revision);
     fs.writeFileSync(path.join(ROLES_DIR, `${role.slug}.html`), html);
 
-    generateOgPng({
-      outPath: path.join(OG_ROLES_DIR, `${role.slug}.png`),
-      accent: group.accent,
-      pill: `Specialist Role · ${group.shortLabel}`,
-      title: role.name,
-      subtitle: `${ra.template_telemetry.active_rules} rules · ${ra.template_telemetry.characters} chars · 0 lint issues`,
-      blurb: role.blurb,
-      route: `/library/roles/${role.slug}`
-    });
+    writeCard(path.join(OG_ROLES_DIR, `${role.slug}.png`), roleCard(role));
     ogCount++;
 
     catalogEntries.push({
@@ -1370,15 +1343,7 @@ function main() {
   const hubHtml = buildRolesHub(analysis);
   fs.writeFileSync(path.join(ROLES_DIR, "index.html"), hubHtml);
 
-  generateOgPng({
-    outPath: path.join(OG_ROLES_DIR, "index.png"),
-    accent: "#a8482a",
-    pill: "AgentTune Library · 25 roles from a 72-role map",
-    title: "25 Specialist Roles",
-    subtitle: "Copy-paste system prompts for agentic teams",
-    blurb: "Backend Engineer, Project Manager, Code Reviewer, SRE, PM & 20 more MIT templates backed by empirical AI research.",
-    route: "/library/roles/"
-  });
+  writeCard(path.join(OG_ROLES_DIR, "index.png"), HUB_CARD);
   ogCount++;
 
   const subagentIndex = {
@@ -1415,4 +1380,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { main };
+module.exports = { main, roleCard, HUB_CARD, ROLES };

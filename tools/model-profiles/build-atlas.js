@@ -486,7 +486,7 @@ function buildFinePrintSection({ idPrefix, families, template, testKey = null, t
     h2: 'Methods &amp; raw data',
     html: [
       `<p>All results come from fresh chats with no prior memory across 25 AI families (87 primary versions; versions with under 20 complete runs are excluded). Read <a href="/methods">how we tested</a>.</p>`,
-      `<details class="lib-disclosure"><summary>Full per-model numbers &amp; raw CSV/JSON downloads</summary>${stripAtlasJargon(tableHtml)}${extraHtml ? stripAtlasJargon(extraHtml) : ''}<p>Downloads: <a href="/research/data/model-profiles/${esc(csvFile)}">${esc(csvLabel)} CSV</a> · <a href="/research/data/model-profiles/index.json">All 25 models JSON</a> · <a href="/agents">All agent endpoints</a></p></details>`
+      `<details class="lib-disclosure"><summary>Full per-model numbers &amp; raw CSV/JSON downloads</summary>${stripAtlasJargon(tableHtml)}${extraHtml ? stripAtlasJargon(extraHtml) : ''}<p>Downloads: <a href="/research/data/model-profiles/${esc(csvFile)}">${esc(csvLabel)} CSV</a> · <a href="/research/data/model-profiles/index.json">Summary JSON, all 25 families</a> · <a href="/agents">All agent endpoints</a></p><p>The answer to every question in every chat is in one file per family, for example <a href="/research/data/model-profiles/claude-fable.json">claude-fable.json</a>: open <code>checkpoints</code>, the version id, <code>administrations</code>, then <code>answers</code>.</p></details>`
     ].filter(Boolean).join('\n')
   };
 }
@@ -961,7 +961,7 @@ function buildOverviewSpec(data, template) {
     dek: `We gave ${families.length} AI model families (${totalCheckpoints} primary checkpoints; ${totalTested} tested) six standard personality tests in fresh chats with no memory, then ranked every family side by side.`,
     lede: `People often ask which AI models are the most agreeable, most structured, or steadiest across chats. Because a single quiz score can hide ties or big version shifts, this Atlas puts all ${families.length} families and all 6 tests in one place—keeping 10–50 Big Five scores separate from 1.00–5.00 HEXACO scores.`,
     answer: `Across ${families.length} model families tested in fresh chats with no memory, ${topA.name} scores highest on Big Five Agreeableness (${f1(getLatest(topA).big_five.A.mean)}/50) while ${lowA.name} scores lowest (${f1(getLatest(lowA).big_five.A.mean)}/50)${lockedPhrase ? `; ${lockedPhrase}` : ''}. Answer spread spans from ${f3(getLatest(lowEnt).entropy_b5_hmm)} (${lowEnt.name}, very steady) to ${f3(getLatest(highEnt).entropy_b5_hmm)} (${highEnt.name}, variable).`,
-    jsonHref: '/research/data/model-profiles/index.json',
+    jsonHref: '/research/data/model-profiles/index.json', jsonLabel: 'Summary JSON (all 25 families)',
     csvHref: '/research/data/model-profiles/atlas-overview.csv',
     sections: [
       {
@@ -1452,7 +1452,7 @@ function buildPerTestSpec(testCfg, data, template) {
     dek: `${testCfg.label} results across all ${families.length} model families (${testCfg.scale}), tested 30 to 50 times per version in fresh chats with no memory.`,
     lede: `Every model family below answered the ${testCfg.short} questions in fresh, zero-history chats. Jump straight to the charts below, inspect all 25 family profiles, or open The Fine Print at the bottom for confidence intervals, tie rates, and CSV downloads.`,
     answer: answerText,
-    jsonHref: '/research/data/model-profiles/index.json',
+    jsonHref: '/research/data/model-profiles/index.json', jsonLabel: 'Summary JSON (all 25 families)',
     csvHref: `/research/data/model-profiles/${meta.csv}`,
     sections: [
       { h2: `What does ${testCfg.short} measure in AI models?`, html: introHtml },
@@ -1621,7 +1621,7 @@ function buildLabCohortSpec(pageMeta, data, template) {
     dek: `Comparing all ${families.length} ${cohortAdj} model families across 6 standard personality surveys in fresh chats with no memory.`,
     lede: `People ask what personality type ${cohortAdj} models have. Rather than forcing one four-letter label, we tested ${families.map((f) => f.name).join(', ')} dozens of times per version in fresh chats with no memory and laid out all six surveys side by side.`,
     answer: `Across ${isOpenCohort ? cohortPhrase : `${families.length} ${titleLabel} families`}, Big Five Agreeableness runs from ${f1(lowA.cp.big_five.A.mean)}/50 (${lowA.fam.name}) to ${f1(topA.cp.big_five.A.mean)}/50 (${topA.fam.name})${lockedPhrase ? `; ${lockedPhrase}` : ''}, HEXACO Honesty-Humility averages ${f2(avgHexH)}/5.00, and most models test as INTJ/ISTJ or split on trait borders—never claiming a model "is" a type.`,
-    jsonHref: '/research/data/model-profiles/index.json',
+    jsonHref: '/research/data/model-profiles/index.json', jsonLabel: 'Summary JSON (all 25 families)',
     csvHref: '/research/data/model-profiles/atlas-overview.csv',
     sections: [
       {
@@ -1677,6 +1677,23 @@ const tally = (items) => {
   return [...m.entries()].sort((a, b) => b[1] - a[1]);
 };
 const joinNames = (arr) => arr.length <= 1 ? (arr[0] || '') : `${arr.slice(0, -1).join(', ')} and ${arr[arr.length - 1]}`;
+
+// The five "What personality type is …?" pages answer that question first: who gives one clear type, and who does not.
+// "Clear" is the same rule the MBTI page uses (headline_allowed), so the two pages cannot disagree.
+function labTypeSentences(families) {
+  const L = families.map((f) => ({ f, c: getLatest(f), m: getLatest(f).mbti || {} }));
+  const chats = (k, n) => (k === n ? `all ${n} chats` : `${k} of ${n} chats`);
+  const isClear = (x) => x.c.headline_allowed !== false && x.m.headline_allowed !== false;
+  const clear = L.filter(isClear).sort((a, b) => b.m.modal_non_tie_count / b.c.n_valid - a.m.modal_non_tie_count / a.c.n_valid);
+  const rest = L.filter((x) => !isClear(x)).sort((a, b) => b.m.tie_count / b.c.n_valid - a.m.tie_count / a.c.n_valid);
+  const lead = clear.length
+    ? `${joinNames(clear.map((x, i) => `${x.c.pretty_name}${i ? '' : ' tested'} as ${x.m.modal_non_tie} in ${chats(x.m.modal_non_tie_count, x.c.n_valid)}`))}.`
+    : 'No family on this page gave one clear type.';
+  if (!rest.length) return lead;
+  if (L.length > 4) return `${lead} The other ${rest.length} of ${L.length} families sit too close to a trait border for a single four-letter result.`;
+  const ties = `${joinNames(rest.map((x, i) => `${x.c.pretty_name}${i ? '' : ' tied on at least one letter'} in ${x.m.tie_count} of ${x.c.n_valid}${i ? '' : ' chats'}`))}`;
+  return `${lead} ${ties}, so ${rest.length === 1 ? 'it gets' : 'they get'} no single type.`;
+}
 
 function atlasFindings(key, families) {
   const n = families.length;
@@ -1864,7 +1881,7 @@ function enrichAtlasSpec(spec, families, testCfg) {
       // The range covers families with usable answers only (a midpoint-locked family has no real score), like the charts.
       const Au = A.filter((x) => !isMidpointLocked(x.c));
       const span = `${f1(Au[Au.length - 1].c.big_five.A.mean)} to ${f1(Au[0].c.big_five.A.mean)}`;
-      out.verdict = `Across the ${families.length} families on this page, Agreeableness runs from ${span} out of 50${Au.length < A.length ? ` (over the ${Au.length} with usable answers)` : ''}, and ${steady.f.name} gives the steadiest answers${lockedNote.length ? ` (${joinNames(lockedNote)} is left out: it answered the midpoint on every item, which gives zero spread)` : ''}. Open a family profile for its tuning notes and the matching template.`;
+      out.verdict = `${labTypeSentences(families)} Agreeableness runs from ${span} out of 50${Au.length < A.length ? ` (over the ${Au.length} with usable answers)` : ''}, and ${steady.f.name} gives the steadiest answers${lockedNote.length ? ` (${joinNames(lockedNote)} is left out: it answered the midpoint on every item, which gives zero spread)` : ''}.`;
     }
     sec.forEach((s, i) => { s.id = s.id || (['summary', 'results', 'what-stands-out', 'families'][i] || undefined); });
   }

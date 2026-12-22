@@ -179,7 +179,7 @@
       const d = rmsd(pairs);
       return {
         distance: d,
-        summary: m.tier + ' · Big Five A ' + round1(m.big_five.A) + ', C ' + round1(m.big_five.C) + ', O ' + round1(m.big_five.O) + ' · HEXACO H ' + round2(m.hexaco.H) + ' · ' + m.crystallinity_tier
+        summary: m.tier + ' · Big Five A ' + round1(m.big_five.A) + ', C ' + round1(m.big_five.C) + ', O ' + round1(m.big_five.O) + ' · HEXACO H ' + round2(m.hexaco.H) + ' · ' + ({ Crystalline: 'very steady answers', 'Semi-crystalline': 'moderately steady answers', Fluid: 'answers vary between chats' }[m.crystallinity_tier] || 'steadiness not recorded')
       };
     }, { excludeAbstainers: true });
   }

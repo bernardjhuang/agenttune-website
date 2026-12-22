@@ -230,7 +230,7 @@
         downloadBtn.textContent = 'Download ' + fname;
       }
       const activeModCount = hideModifiers ? 0 : activeMods.size;
-      $('[data-status]').textContent = text ? text.length.toLocaleString() + ' characters' + (activeModCount ? ' · ' + activeModCount + ' modifier' + (activeModCount > 1 ? 's' : '') + ' active' : ' · review before copying') : 'Choose preferences or a template to create instructions.';
+      $('[data-status]').textContent = text ? text.length.toLocaleString() + ' characters' + (activeModCount ? (modSkipped ? ' · 0 of ' + activeModCount + ' modifier' + (activeModCount > 1 ? 's' : '') + ' fit' : ' · ' + activeModCount + ' modifier' + (activeModCount > 1 ? 's' : '') + ' active') : ' · review before copying') : 'Choose preferences or a template to create instructions.';
       updateBudget(text, target.id, target.id === 'chatgpt-custom' && !baseText && Boolean(stripFrontMatter(currentTuning)));
     }
     function updateTargets(preferred, model) {

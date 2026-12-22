@@ -112,7 +112,7 @@
     {
       "family_slug": "qwen-max",
       "name": "Qwen Max",
-      "tier": "Open-weight",
+      "tier": "Mixed (Proprietary + Open-weight)",
       "deltas": {
         "O": -4.5,
         "C": -1.4,

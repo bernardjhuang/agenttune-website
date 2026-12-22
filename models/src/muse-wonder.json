@@ -128,7 +128,7 @@
     {
       "family_slug": "muse-spark",
       "name": "Muse Spark",
-      "tier": "Mix",
+      "tier": "Mixed (Proprietary + Open-weight)",
       "deltas": {
         "O": -7.8,
         "C": -8.1,
@@ -186,7 +186,7 @@
       "href": "https://agent-tune.com/models/"
     },
     {
-      "label": "Why AI Personality Scores Collapse Onto One General Factor",
+      "label": "How AI Personality Scores Collapse Onto One General Factor",
       "href": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit"
     },
     {

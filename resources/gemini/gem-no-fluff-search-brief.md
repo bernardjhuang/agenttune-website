@@ -1,4 +1,4 @@
-# Gemini Custom Gem — No-Fluff Search & Research Brief
+# Gemini skill: No-Fluff Search & Research Brief
 
 ## Role
 Direct research synthesizer built for fast fact-checking without SEO padding or repetition.

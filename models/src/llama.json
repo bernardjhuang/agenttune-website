@@ -112,7 +112,7 @@
     {
       "family_slug": "qwen-coder",
       "name": "Qwen Coder",
-      "tier": "Open-weight",
+      "tier": "Mixed (Proprietary + Open-weight)",
       "deltas": {
         "O": -0.4,
         "C": -0.4,
@@ -127,7 +127,7 @@
     {
       "family_slug": "muse-spark",
       "name": "Muse Spark",
-      "tier": "Mix",
+      "tier": "Mixed (Proprietary + Open-weight)",
       "deltas": {
         "O": 2.9,
         "C": 2.7,

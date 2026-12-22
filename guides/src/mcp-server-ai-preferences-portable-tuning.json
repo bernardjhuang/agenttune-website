@@ -8,7 +8,7 @@
   "h1": "AgentTune MCP & portable AI preferences across every agent.",
   "dek": "Connect one free, zero-auth MCP server (or point any agent at /SKILL.md and /agents) to fetch and safely merge your communication rules everywhere.",
   "lede": "Most developers bounce between three or four AI tools a day—Claude on the web, Claude Code or Codex in the terminal, and Cursor in the editor. Instead of copying preferences around by hand, connect AgentTune’s free, zero-auth <strong>MCP server</strong> (or check <a href=\"/agents\">/agents</a>) to fetch and merge your rules safely.",
-  "answer": "Add https://agent-tune.com/mcp as a remote HTTP MCP server in Claude Code ('claude mcp add --transport http agenttune https://agent-tune.com/mcp'), Claude Connectors, or Cursor—no API key needed. Your agent gets 22 read-only tools (as of server v1.12.0), including list_tunings, get_tuning, get_test_spec, get_resource, find, check_instructions, convert_instructions and get_model_profile, to pull all 43 MIT tunings, score quizzes locally, and merge rules safely into CLAUDE.md or AGENTS.md.",
+  "answer": "Add https://agent-tune.com/mcp as a remote HTTP MCP server in Claude Code ('claude mcp add --transport http agenttune https://agent-tune.com/mcp'), Claude Connectors, or Cursor—no API key needed. Your agent gets 22 read-only tools (server v1.13.0), including list_tunings, get_tuning, get_test_spec, get_resource, find, check_instructions, convert_instructions and get_model_profile, to pull all 43 MIT tunings, score quizzes locally, and merge rules safely into CLAUDE.md or AGENTS.md.",
   "sections": [
     {
       "h2": "One-command setup across Claude Code, Claude Web, Cursor, and Codex.",
@@ -52,7 +52,7 @@
     },
     {
       "date": "2026-12-21",
-      "note": "Corrected the tool count. The server is v1.12.0 and has 22 read-only tools, not six. The table now covers all of them."
+      "note": "Corrected the tool count. The server has 22 read-only tools, not six. The table now covers all of them."
     }
   ],
   "sources": [

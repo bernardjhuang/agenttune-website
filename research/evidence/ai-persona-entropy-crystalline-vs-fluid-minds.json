@@ -5,7 +5,7 @@
   "question": "How much do a model's questionnaire answers change from one fresh chat to the next at the same settings, and does it differ between proprietary and open-weight models?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.4",
+  "version": "1.5",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -41,6 +41,15 @@
       "type": "revision",
       "title": "Entropy: title says how, not why; Llama 4 Scout cannot be retested",
       "change": "The title and heading began \"Why\", but the page ranks models by answer spread and offers no cause. They now begin \"How much\". Llama 4 Scout is the page's example of the most opposite-item contradictions (3.8%). Its 23 November data are valid, but it had no provider endpoint when we reran the models on 26 to 27 November, so it cannot be retested; the key-finding note and the Generalisation limit now say so. No number changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.5",
+      "type": "correction",
+      "title": "Entropy: one of the 12 open-weight models is hosted only",
+      "change": "Qwen 4 Max is in the open-weight group, but its weights are not published. The page and the limits now say so and give both averages. Counted as proprietary, the averages are 0.218 bits (9 models) and 0.819 (11 models), still about 3.8 times apart. The recorded groups and the headline numbers did not change.",
+      "before": "0.776 bits for 12 open-weight models.",
+      "after": "0.776 bits for 12 models, one of them (Qwen 4 Max) hosted only."
     }
   ],
   "collected": {
@@ -242,7 +251,7 @@
     {
       "id": "open-mean",
       "finding": 1,
-      "label": "Average answer spread (bits), 12 open-weight models",
+      "label": "Average answer spread (bits), 12 open-weight models (one of them, Qwen 4 Max, is hosted only)",
       "metric": "mean",
       "derive": {
         "file": "research/data/november-2026-persona-entropy-acquiescence.json",
@@ -397,7 +406,7 @@
   "limits": [
     {
       "kind": "sample",
-      "text": "20 models, 100 sessions each. The group averages (0.208 for 8 proprietary, 0.776 for 12 open-weight) rest on 8 and 12 models, so their intervals are wide. The 27.7 times gap compares the two most extreme models; the gap between the group averages is 3.7 times."
+      "text": "20 models, 100 sessions each. The group averages (0.208 for 8 proprietary, 0.776 for 12 open-weight) rest on 8 and 12 models, so their intervals are wide. The 27.7 times gap compares the two most extreme models; the gap between the group averages is 3.7 times. One of the 12 models in the open-weight group, Qwen 4 Max, is hosted only; counted as proprietary, the averages are 0.218 (9 models) and 0.819 (11 models), still about 3.8 times apart."
     },
     {
       "kind": "instrument",

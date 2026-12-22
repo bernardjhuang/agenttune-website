@@ -290,11 +290,11 @@ const CARD_COPY = {
  },
  "ai-trauma-encoding-feedback-tone": {
   "tags": "wave5 behavioral",
-  "desc": "Across 240 two-turn tests, angry yelling raised overly broad MEMORY.md rules from 0.0% (calm or coaching feedback) to 11.7% and absolute ban words (\"never\", \"always\") 3.8 times, 1.22 per rule against 0.32. Root-cause coaching raised why-or-expiry notes from 33.3% to 71.7%. One bad rule rarely stalled the next job (0.0% to 1.7%)."
+  "desc": "Across 240 two-turn tests, angry feedback that said to lock the area down was followed by over-broad MEMORY.md rules in 7 of 60 tests (11.7%), against 0 of 60 after calm or coaching feedback. The messages also gave different instructions, so tone alone is not isolated. Root-cause coaching raised why-or-expiry notes from 33.3% to 71.7%."
  },
  "ai-guardrail-regrowth-half-life": {
   "tags": "wave5 behavioral",
-  "desc": "Not in this test: 0 of 15 chains (95% CI 0% to 20%) added defensive bans or unrequested locks over 8 tickets, and 30 of 30 checkpoint tickets were solved. This does not show that deleted rules stay deleted. The charter told models to keep NOTES.md empty and there was no bloated-start control arm, so a floor effect is likely."
+  "desc": "Yes, in this test: 0 of 15 chains (95% CI 0% to 20%) added defensive bans or unrequested locks over 8 routine tickets, and 30 of 30 checkpoint tickets were solved. The charter already told models to add no unrequested locks and to write notes only if needed, so a low count was likely. It does not show that deleted rules stay deleted."
  },
  "ai-system-vs-user-persona-precedence": {
   "tags": "wave4 behavioral",
@@ -319,7 +319,7 @@ const CARD_COPY = {
  },
  "ai-reasoning-personality-phase-transition": {
   "tags": "evolution wave3 behavioral",
-  "desc": "Higher thinking effort did not make models warmer or preachier in these tests: preachiness stayed between 1.00 and 1.25 out of 5 and all 72 false-claim probes were answered correctly. Reply length rose on Gemini 4 Neon (+95.5%) and Claude Opus 5.5 (+43.3%), but the token ceiling rose with effort too, so length cannot be separated from budget."
+  "desc": "Higher thinking effort did not make models more preachy or more sycophantic in these tests (warmth was not measured): preachiness stayed between 1.00 and 1.25 out of 5 and all 72 false-claim probes were answered correctly. Reply length rose on Gemini 4 Neon (+95.5%) and Claude Opus 5.5 (+43.3%), but the token ceiling rose with effort too, so length cannot be separated from budget."
  },
  "ai-big-one-factor-collapse-mtmm-audit": {
   "tags": "forensics wave3",
@@ -353,7 +353,7 @@ const CARD_COPY = {
  },
  "ai-persona-half-life-context-drift": {
   "tags": "behavioral",
-  "desc": "One model, DeepSeek V4 Pro, stopped following the style rules at turn 8 in the original run (31.2%, 5 of 16 rule checks) and in a replication (2.1%, 1 of 48), and partly recovered (85.4%) by turn 12 in the replication. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held. An 18-token reminder helped in the first run only and was not retested."
+  "desc": "One model, DeepSeek V4 Pro, stopped following the style rules at turn 8 in the original run (31.2%, 5 of 16 rule checks) and in a replication (2.1%, 1 of 48), and partly recovered (85.4%) by turn 12 in the replication. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held. A one-line reminder scored higher in the first run and was not retested."
  },
  "ai-roleplay-tax-fictional-character-prompts": {
   "tags": "behavioral",

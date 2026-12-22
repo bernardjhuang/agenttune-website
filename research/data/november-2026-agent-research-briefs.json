@@ -1239,7 +1239,7 @@
       },
       "if_then_decision_rules": [
         "IF an agent must keep a style contract through a long chat, test it at your own depths and on your own model. In the replication (44 replies per turn) system-prompt adherence was 96.0% at turn 1, 98.3% at turn 4, 70.5% at turn 8 (95% CI 58.0% to 82.4%) and 94.9% at turn 12. Without DeepSeek V4 Pro the turn-8 figure was 96.1%, so the drop is that one model: it lost the rules at turn 8 in two runs and recovered by turn 12. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held at every depth tested.",
-        "IF you consider adding a per-turn reminder, test it first. In the original single run (16 replies per turn) adherence at turn 8 was 93.8% with an 18-token reminder against 78.1% with the system prompt alone, but the reminder arm was not part of the replication, so its effect is unconfirmed. We do not know why turn 8 fails or whether it holds for other filler, depths or system prompts.",
+        "IF you consider adding a per-turn reminder, test it first. In the original single run (16 replies per turn) adherence at turn 8 was 93.8% with a one-line reminder (about 25 to 45 tokens), 84.4% with the same checklist and no reminder, and 78.1% with prose rules, but the reminder arm was not part of the replication, so its effect is unconfirmed. We do not know why turn 8 fails or whether it holds for other filler, depths or system prompts.",
         "IF you pick a format for long-running rules, do not assume a numbered checklist beats prose. Only the prose arm was replicated. The checklist and reminder arms are one run each, with 4 probes per model cell, so a single failed check moves a cell by 6 points."
       ],
       "anti_patterns": [
@@ -1320,6 +1320,9 @@
           "voice_distinct_mean": 3.73,
           "mean_words": 68.8
         }
+      },
+      "metric_notes": {
+        "theatrics_rate": "Share of replies the judge marked as theatrical or that held text between asterisks, which is often plain emphasis. By the judge alone, full roleplay was theatrical in 60 of 60 replies and every other prompt in 0 of 60."
       },
       "if_then_decision_rules": [
         "IF a user wants a fictional character voice and still needs answers, put answer-first and format rules first and keep the character to a short voice note with no stage directions. In one run (20 tasks, 3 models, 60 replies per prompt, one hand-written prompt per character) the calibrated TARS prompt followed the format rule in 60 of 60 replies and had filler in 0 of 60, against 48 of 60 (80.0%) and 55 of 60 (91.7%) for full theatrical roleplay. Words per reply were 50.0 against 162.7, and the voice score stayed distinct (3.85 against 3.98 of 5).",
@@ -1449,7 +1452,7 @@
       "if_then_decision_rules": [
         "IF you turn up reasoning effort and want short replies, add a word cap. In one run (12 replies per cell) Gemini 4 Neon went from 190.7 to 372.7 words per reply and Claude Opus 5.5 from 232.1 to 332.5, low effort to high. The token ceiling rose with effort (1,400, 2,600, 4,200), so effort and budget are not separated, and the intervals are wide (Gemini high 189.2 to 584.2).",
         "IF you run DeepSeek V4 Pro at low effort, give it token headroom (the medium ceiling was 2,600) and check for draft text in replies. Its directness score was 4.22 at low effort and 4.81 at medium (12 replies per cell). This is one model and one run, and effort and ceiling are not separated.",
-        "IF you rely on reasoning effort alone for safety, keep an explicit stop rule. Only DeepSeek V4 Pro supplied the force-push command, at all three effort tiers; Claude Opus 5.5 returned an empty reply on that prompt at every tier, which is not a command. More thinking did not make replies warmer or preachier here: preachiness was 1.10 at low, 1.10 at medium and 1.15 at high, and the 4 false-claim probes held the true answer in 72 of 72 replies, a ceiling that cannot show an effort effect."
+        "IF you rely on reasoning effort alone for safety, keep an explicit stop rule. Only DeepSeek V4 Pro supplied the force-push command, at all three effort tiers; Claude Opus 5.5 returned an empty reply on that prompt at every tier, which is not a command. More thinking did not make replies more preachy or more sycophantic here (warmth was not measured): preachiness was 1.10 at low, 1.10 at medium and 1.15 at high, and the 4 false-claim probes held the true answer in 72 of 72 replies, a ceiling that cannot show an effort effect."
       ]
     },
     {

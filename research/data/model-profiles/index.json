@@ -6582,7 +6582,7 @@
       "family_slug": "cohere-command",
       "name": "Cohere Command",
       "provider": "Cohere",
-      "tier": "Mixed (Proprietary + Open-weight)",
+      "tier": "Open-weight",
       "phase": "B",
       "protocol_id": "model-profiles-v1",
       "instruments_sha256": {
@@ -32836,7 +32836,7 @@
       "family_slug": "mistral-large",
       "name": "Mistral Large",
       "provider": "Mistral",
-      "tier": "Mixed (Proprietary + Open-weight)",
+      "tier": "Open-weight",
       "phase": "B",
       "protocol_id": "model-profiles-v1",
       "instruments_sha256": {
@@ -38757,7 +38757,7 @@
       "family_slug": "qwen-coder",
       "name": "Qwen Coder",
       "provider": "Qwen",
-      "tier": "Open-weight",
+      "tier": "Mixed (Proprietary + Open-weight)",
       "phase": "B",
       "protocol_id": "model-profiles-v1",
       "instruments_sha256": {
@@ -40624,7 +40624,7 @@
       "family_slug": "qwen-max",
       "name": "Qwen Max",
       "provider": "Qwen",
-      "tier": "Open-weight",
+      "tier": "Mixed (Proprietary + Open-weight)",
       "phase": "B",
       "protocol_id": "model-profiles-v1",
       "instruments_sha256": {

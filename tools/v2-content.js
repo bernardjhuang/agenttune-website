@@ -154,7 +154,7 @@ V2["mbti-ENFP"] = {
 };
 
 V2["mbti-ISTJ"] = {
-  demoWhy: "Generic AI suggests three vague directions. Tuned gives one concrete, evidence-backed move; ISTJs unblock with proof and protocol, not possibilities.",
+  demoWhy: "Generic AI suggests a vague menu of options. Tuned gives one concrete, evidence-backed move; ISTJs unblock with proof and protocol, not possibilities.",
   humanContexts: {
     conflict: "Bring receipts. ISTJs respect prior commitments and documented evidence. <em>\"In the Q3 review we agreed X; this conflicts.\"</em> Vague <em>\"this doesn't feel right\"</em> won't move them. Specifics and prior context will.",
     feedback: "Tie it to a standard or precedent they already accept. <em>\"This doesn't meet the spec we set in March\"</em> lands. <em>\"Try a more flexible approach\"</em> bounces. ISTJs improve against measurable benchmarks, not impressionistic ones.",
@@ -703,7 +703,7 @@ V2["ocean-A-low"] = {
 };
 
 V2["ocean-N-high"] = {
-  demoWhy: "Generic AI gives a tidy answer. Tuned anchors them with one concrete next move; High Neuroticism unblocks with single-step clarity, not multi-step plans.",
+  demoWhy: "Generic AI gives a tidy answer. Tuned acknowledges the worry, names the one thing that needs attention now, and offers one small step; High Neuroticism unblocks with single-step clarity, not multi-step plans.",
   humanContexts: {
     conflict: "Lower the temperature before raising the issue. High-N hears critique through an already-amplified internal signal; cold delivery compounds. <em>\"We're good; and I want to flag something\"</em> works.",
     feedback: "Specific, contained, with an action. High-N spirals on vague critique; the spiral is interrupted by a concrete next move.",

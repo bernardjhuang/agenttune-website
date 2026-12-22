@@ -465,7 +465,7 @@ const FIT = (() => {
       const val = min + ((max - min) * i) / 4, y = yPos(val);
       return `<line x1="${padL}" x2="${padL + plotW}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${i === 0 ? GRID : '#dfd7c8'}" stroke-width="${i === 0 ? 1 : 0.7}"${i === 0 ? '' : ' stroke-dasharray="3 3"'}/>` + T(padL - 5, y + 4, Number.isInteger(val) ? String(val) : val.toFixed(1), { fill: CH_MID, anchor: 'end' });
     }).join('');
-    const every = n > 6 ? 2 : 1;
+    const every = n > 6 && xLabels.some((l) => String(l).length > 4) ? 2 : 1;
     const xAxis = xLabels.map((l, i) => (i % every === 0 || i === n - 1) ? T(xPos(i), H - 6, ell(l, 9), { anchor: 'middle' }) : '').join('');
     let cut = '';
     if (cutoff != null && cutoff >= min && cutoff <= max) {

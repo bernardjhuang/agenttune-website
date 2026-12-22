@@ -59,8 +59,8 @@
       "href": "/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman"
     },
     {
-      "kicker": "Gemini Gems",
-      "label": "20 Gemini Gems & Saved Info Templates",
+      "kicker": "Gemini skills",
+      "label": "Gemini Gems are now skills: 20 templates",
       "href": "/guides/gemini-gems-system-instructions-templates"
     },
     {
@@ -70,7 +70,7 @@
     }
   ],
   "nextStep": {
-    "label": "20 Gemini Gems & Saved Info Templates",
+    "label": "Gemini Gems are now skills: 20 templates",
     "href": "/guides/gemini-gems-system-instructions-templates",
     "kicker": "Next step"
   },

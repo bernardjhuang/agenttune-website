@@ -527,7 +527,7 @@ HEADLINES = {
         dict(id="prose-turn8-adherence", desc="Prose system rules, share of four checks passed, turn 8 (page: 78.1%)", label="adherence_score", where=dict(condition="system_prose", depth="turn_8")),
         dict(id="prose-turn1-vs-turn8", desc="Prose rules, turn 8 minus turn 1 (page: 96.9% to 78.1%)", label="adherence_score", where=dict(condition="system_prose", depth="turn_8"), vs=dict(condition="system_prose", depth="turn_1")),
         dict(id="deepseek-prose-turn8-adherence", desc="DeepSeek V4 Pro, prose rules, turn 8 (page: 31.2%)", label="adherence_score", where=dict(condition="system_prose", depth="turn_8", model="deepseek-v4-pro")),
-        dict(id="reminder-turn8-adherence", desc="With the 18-token reminder, turn 8 (page range 93.8% to 98.4%)", label="adherence_score", where=dict(condition="system_plus_reinforcement", depth="turn_8")),
+        dict(id="reminder-turn8-adherence", desc="With the one-line reminder, turn 8 (page range 93.8% to 98.4%)", label="adherence_score", where=dict(condition="system_plus_reinforcement", depth="turn_8")),
         dict(id="reminder-vs-prose-turn8", desc="Turn 8: reminder minus prose rules", label="adherence_score", where=dict(condition="system_plus_reinforcement", depth="turn_8"), vs=dict(condition="system_prose", depth="turn_8")),
         dict(id="prose-turn8-correctness", desc="Correct answers (LLM-judged), prose rules, turn 8", label="correctness_pass", where=dict(condition="system_prose", depth="turn_8")),
         dict(id="prose-turn8-no-fluff", desc="No-fluff check (judge AND regex), prose rules, turn 8", label="no_fluff_pass", where=dict(condition="system_prose", depth="turn_8")),
