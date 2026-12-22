@@ -566,7 +566,7 @@ function renderMbtiVersionStacked(dataset) {
     };
   });
 
-  const svg = charts.stackedRows({
+  const svg = charts.dual.stackedRows({
     id,
     title: `${dataset.name}: MBTI-Style Results by Version (% of Runs)`,
     desc: `Share of fresh-chat runs for each ${dataset.name} version landing on a clear ${modalTarget} result, landing on a trait border or tie, or resolving to another type.`,
@@ -596,7 +596,7 @@ function renderDiscVersionBars(dataset) {
     { name: 'Steadiness (S)', color: C.green, values: cps.map((c) => Number(c.disc?.S?.mean ?? 4)) },
     { name: 'Conscientiousness (C)', color: C.secondary, values: cps.map((c) => Number(c.disc?.C?.mean ?? 4)) }
   ];
-  let svg = charts.groupedBars({
+  const spec = {
     id,
     title: `${dataset.name}: DISC Work Style Scores by Version (4–20 Scale)`,
     desc: `Average Dominance, Influence, Steadiness, and Conscientiousness scores (4 to 20 scale) across ${cps.length} ${dataset.name} versions.`,
@@ -606,7 +606,8 @@ function renderDiscVersionBars(dataset) {
     max: 20,
     decimals: 1,
     height: 235
-  });
+  };
+  let svg = charts.groupedBars(spec);
   const vb = /viewBox="0 0 (\d+) (\d+)"/.exec(svg);
   if (vb) {
     const newH = Number(vb[2]) + 16;
@@ -619,7 +620,7 @@ function renderDiscVersionBars(dataset) {
   }
   return wrapChart(
     id,
-    svg,
+    svg + charts.phone('groupedBars', spec),
     `DISC scores across ${dataset.name} versions (4–20 per style). Higher bars reflect stronger agreement with that work style.`
   );
 }
@@ -704,7 +705,7 @@ function renderTrajectoryChart(dataset) {
     }
   }
 
-  const svg = charts.lineTrajectory({
+  const svg = charts.dual.lineTrajectory({
     id,
     title: `${dataset.name}: Big Five Scores Across Versions (10–50 Scale)`,
     desc: `Average Big Five trait scores across ${cps.length} releases of ${dataset.name} (10 to 50 scale), with earlier study data plotted separately as hollow points.`,
@@ -729,7 +730,13 @@ function plainConsistencyLabel(tier) {
   const t = String(tier || '').toLowerCase();
   if (t.includes('semi')) return 'Moderate';
   if (t.includes('fluid')) return 'Variable';
-  return 'Very steady';
+  if (t.includes('crystalline')) return 'Very steady';
+  return 'Unknown';
+}
+
+// A checkpoint that answered nearly every item at the neutral middle has no steady stance to report.
+function consistencyLabelFor(cp) {
+  return Number(cp && cp.neutral_rate) > 0.9 ? 'All neutral' : plainConsistencyLabel(cp && cp.crystallinity_tier);
 }
 
 function renderPeerEntropyBars(dataset, peerDatasets) {
@@ -741,7 +748,7 @@ function renderPeerEntropyBars(dataset, peerDatasets) {
       const cp = getLatestCheckpoint(d);
       return {
         label: `${d.name} (${cp.label})`,
-        sub: `${d.tier} · ${plainConsistencyLabel(cp.crystallinity_tier)}`,
+        sub: `${d.tier} · ${consistencyLabelFor(cp)}`,
         value: Number(cp.entropy_b5_hmm),
         color: d.family_slug === slug ? (d.color || C.primary) : (d.tier === 'Open-weight' ? C.secondary : C.slate)
       };
@@ -749,7 +756,7 @@ function renderPeerEntropyBars(dataset, peerDatasets) {
     .sort((a, b) => a.value - b.value);
 
   const maxVal = Math.max(1.0, ...rows.map((r) => Math.ceil((r.value + 0.15) * 10) / 10));
-  const svg = charts.horizontalBars({
+  const svg = charts.dual.horizontalBars({
     id,
     title: `${dataset.name} vs. Peers: Run-to-Run Answer Spread (Lower = Steadier)`,
     desc: `Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing ${dataset.name} against other tested AI families.`,
@@ -834,7 +841,11 @@ function renderLegend(items, x, y, maxW = 676) {
   return { g, rows };
 }
 
-function renderTraitSpectrumSvg({ id, title, desc, series, traits = DEFAULT_B5_TRAITS, min = 10, max = 50, mid = 30, decimals = 1 }) {
+function renderTraitSpectrumSvg(spec) {
+  return wideTraitSpectrum(spec) + charts.phone('traitSpectrum', { traits: DEFAULT_B5_TRAITS, ...spec });
+}
+
+function wideTraitSpectrum({ id, title, desc, series, traits = DEFAULT_B5_TRAITS, min = 10, max = 50, mid = 30, decimals = 1 }) {
   const W = 680, plotX = 144, plotW = 468, lg = renderLegend(series, 4, 14);
   const top = 30 + (lg.rows - 1) * 16;
   const barH = series.length >= 4 ? 7 : 8;
@@ -1045,9 +1056,11 @@ function renderTraitDotPlot(dataset, peerDatasets) {
 
 module.exports = {
   ...charts,
+  ...charts.dual, // atlas studies draw through these names; each call returns the wide and the phone drawing
   SYS_HUES,
   wrapChart,
   plainConsistencyLabel,
+  consistencyLabelFor,
   renderRoseWheel,
   renderCardWheel,
   renderCheckpointMiniWheel,

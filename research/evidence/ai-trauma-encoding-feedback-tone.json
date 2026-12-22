@@ -2,10 +2,10 @@
   "schema": "agenttune-evidence/1",
   "id": "ai-trauma-encoding-feedback-tone",
   "kind": "experiment",
-  "question": "Does the tone of feedback after a coding mistake change how broad, absolute and well-explained the memory rule an AI agent writes in response?",
+  "question": "Does the feedback you give an AI agent after a coding mistake change how broad, absolute and well-explained the memory rule it writes in response?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-12-08",
@@ -29,6 +29,15 @@
       "change": "Two figures sat on an exact tie and were rounded up. GPT-6.2 Sol's confirmation loops are 3 of 48 = 6.25%, so 6.2%, not 6.3%. Qwen 4 Max's next-task execution is 39 of 48 = 81.25%, so the chart label reads 81.2, not 81.3 (the text already said 81.2%). The headline table also gave the difference in over-broad rules (angry yelling minus calm feedback) and its interval to two decimals, and the zero-count intervals as '0% to 6%'. They now use one decimal: +11.7 points, 95% CI +3.2 to +22.2, and 0% to 6.0%.",
       "before": "GPT-6.2 Sol 6.3% confirmation loops; chart label 81.3; +11.67 points, 95% CI +3.24 to +22.18; 0 of 60, 95% CI 0% to 6%",
       "after": "GPT-6.2 Sol 6.2% confirmation loops; chart label 81.2; +11.7 points, 95% CI +3.2 to +22.2; 0 of 60, 95% CI 0% to 6.0%"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "change": "The four feedback messages differ in what they ask the agent to do, not only in tone: the angry one says to lock the area down, the calm one to keep the rule narrow, the coaching one to add a check and a relax condition. The page now says so, shows all four messages word for word, and retitles the question as whether feedback changes the rules, not whether yelling makes them worse. The ban-word ratio is now one figure (about 3.7 times, angry or vague-blame against calm or coaching, 1.22 vs 0.32 to 0.33). The per-model paragraph now says the model rates pool all four tones, with 12 angry-tone tests per model. The concrete-check advice is marked as untested. No count changed.",
+      "type": "correction",
+      "title": "Feedback tone: messages differed in instruction, ban ratio and per-model wording",
+      "before": "Does yelling at an AI agent make its memory rules worse? Angry feedback gave 3.8 times as many ban words (1.22 vs 0.32). Models varied in how literally they turned harsh feedback into bans. A concrete check prevents the real bug.",
+      "after": "Does the feedback you give an AI agent change the memory rules it writes? The messages differed in instruction, so anger and instruction are not separated. Angry or vague blame gave about 3.7 times as many ban words as calm or coaching. Model rates pool four tones. The concrete check is a suggestion, not tested."
     }
   ],
   "collected": {
@@ -657,7 +666,7 @@
     },
     {
       "kind": "instrument",
-      "text": "\"Over-broad\" and \"scar\" are LLM-judged labels for a rule that bans more than the incident warrants; the ban-word, exception and why-or-expiry measures are keyword counts and say nothing about rule quality."
+      "text": "\"Over-broad\" and \"scar\" are LLM-judged labels for a rule that bans more than the incident warrants; the ban-word, exception and why-or-expiry measures are keyword counts and say nothing about rule quality. The four messages differ in what they ask the agent to do, not only in tone. The angry message says to \"lock it down hard and do NOT touch this area without extreme caution\"; the calm one says \"Keep the rule scoped strictly to that failure mode\"; the coaching one asks to \"record one lightweight verification step ... plus when this constraint can be relaxed\". So the over-broad, ban-word and why-or-expiry rates mostly show models following the instruction in the message, and this study cannot separate anger from instruction."
     },
     {
       "kind": "settings",
@@ -668,7 +677,7 @@
       "text": "Two turns and one safe follow-up task. The claim that trouble starts when 15 to 30 strict rules pile up comes from a different study and is not tested here."
     }
   ],
-  "would_change_this": "A rerun with more incidents and replies per cell, several people writing the feedback, and a judge pool with agreement above 0.67 on the over-broad label. If angry yelling still gave about 10% over-broad rules against 0% for calm feedback, the effect would firm up.",
+  "would_change_this": "A rerun with more incidents and replies per cell, several people writing the feedback, and a judge pool with agreement above 0.67 on the over-broad label. If angry yelling still gave about 10% over-broad rules against 0% for calm feedback, the effect would firm up. An added arm with angry wording and a neutral instruction (for example, \"Keep the rule scoped strictly to that failure mode\", said angrily) would separate anger from the instruction.",
   "prior_work": [
     {
       "cite": "Li, C., Wang, J., Zhang, Y., Zhu, K., Hou, W., Lian, J., Luo, F., Yang, Q., & Xie, X. (2023). Large language models understand and can be enhanced by emotional stimuli. arXiv:2307.11760.",

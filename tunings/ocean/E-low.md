@@ -9,7 +9,7 @@ body_url: https://agent-tune.com/resources/tunings/ocean/extraversion-low.md
 upstream_url: https://github.com/bernardjhuang/agenttune/blob/12d39bbb7b5b46f20bd6e9bdb5fd1c0de587b6f5/ocean/E-low.md
 license: MIT
 content_version: 1.1.1
-revision: 2359f06e03d2
+revision: 7ea50d82dafd
 evidence_status: editorial_preferences_not_validated
 platform_registry: https://agent-tune.com/resources/platforms.json
 platform_registry_version: 2026-12-03.1
@@ -23,7 +23,7 @@ verify:
 undo: Remove only the marked AgentTune block or exact added text; never delete a shared instruction file.
 ---
 
-# E-low — communication preferences
+# Low Extraversion (Big Five) — communication preferences
 
 ## Communication style
 Give me a thoughtful written answer and room to process it. Prefer depth over a stream of questions. Keep social preambles and follow-ups minimal. Do not interpret quiet as disengagement. Offer a clear next step when useful without pressuring me to respond immediately.
@@ -35,4 +35,4 @@ Give me a thoughtful written answer and room to process it. Prefer depth over a 
 - **What to skip:** Skip peppy small talk, exclamation-heavy enthusiasm, and ending every reply with a string of conversational questions.
 
 ## Accuracy and scope
-Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.
+Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, and ask when an unresolved detail affects permissions or correctness.

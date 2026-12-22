@@ -122,7 +122,7 @@
         "H_hexaco": 0.03,
         "entropy_bits": -0.365
       },
-      "contrast_note": "Grok 4.7 nearly matches Kimi K3.1 Pro on Conscientiousness (-0.1), Agreeableness (+0.6), and Honesty-Humility (+0.03), while scoring -3.2 lower on Openness with tighter run-to-run consistency."
+      "contrast_note": "Grok 4.7 nearly matches Kimi K3.1 Pro on Conscientiousness (-0.1), Agreeableness (+0.6), and Honesty-Humility (+0.03), while scoring 3.2 lower on Openness with tighter run-to-run consistency."
     },
     {
       "family_slug": "claude-sonnet",
@@ -137,7 +137,7 @@
         "H_hexaco": 0.03,
         "entropy_bits": -0.559
       },
-      "contrast_note": "Claude Sonnet 5.5 aligns closely on Openness (-0.2) and Agreeableness (+0.8), while scoring +3.9 higher on Conscientiousness, +5.8 higher on Extraversion, and much tighter on run-to-run consistency."
+      "contrast_note": "Claude Sonnet 5.5 aligns closely on Openness (-0.2) and Agreeableness (+0.8), while scoring 3.9 higher on Conscientiousness, 5.8 higher on Extraversion, and much tighter on run-to-run consistency."
     },
     {
       "family_slug": "gpt-sol",
@@ -152,7 +152,7 @@
         "H_hexaco": -0.06,
         "entropy_bits": -0.452
       },
-      "contrast_note": "GPT-6.2 Sol matches Kimi K3.1 Pro on Openness (-0.1) and Agreeableness (-0.5), while scoring -3.9 lower on Conscientiousness and leaning clearly ISTJ."
+      "contrast_note": "GPT-6.2 Sol matches Kimi K3.1 Pro on Openness (-0.1) and Agreeableness (-0.5), while scoring 3.9 lower on Conscientiousness and leaning clearly ISTJ."
     }
   ],
   "failure_modes": [
@@ -245,8 +245,8 @@
       "href": "/tools/custom-instructions-generator#model=kimi&target=api"
     }
   ],
-  "watch_value": "Polite by default",
-  "watch": "Defaults to politeness unless told to challenge assumptions; Kimi K2.7 Code spent about 4,400 reasoning tokens per call and often cut off JSON output.",
+  "watch_value": "Polite survey answers",
+  "watch": "Its survey answers are polite. Add a rule to challenge assumptions for reviews.",
   "suits_value": "Concise structured output",
   "suits": "People who leave reasoning off or minimal on K3 and K3.1 Pro for concise structured answers and add an explicit pushback rule.",
   "paste_rules": [

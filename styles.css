@@ -6392,9 +6392,10 @@ body.research-page .article-wrap:has(.press-spread) > .press-spread {
     overflow-y: auto;
   }
 
+  /* The list scrolls inside its column, so two-digit numbers need room on the left or they are cut off. */
   .press-spread > .article-toc ol {
     columns: 1;
-    padding-left: 1.1rem;
+    padding-left: 1.75rem;
     margin-top: 0.7rem;
     line-height: 1.5;
   }
@@ -8090,3 +8091,11 @@ main:has(.resource-filter) :is(.type-card,.hub-article-card):hover {border-color
 .evidence-glossary p { font: 400 0.85rem/1.5 var(--font-sans); margin: 0.5rem 0 0; }
 @media print { .evidence-glossary { display: none; } }
 /* End evidence UI */
+
+/* Charts drawn twice (tools/research-charts.js `dual`): the wide drawing, and a phone drawing of the same numbers. */
+.research-chart-scroll > .research-chart[data-phone] { display: none; }
+@media (max-width: 640px) {
+  .research-chart-scroll:has(> .research-chart[data-phone]) { overflow: visible; }
+  .research-chart-scroll:has(> .research-chart[data-phone]) > .research-chart:not([data-phone]) { display: none; }
+  .research-chart-scroll > .research-chart[data-phone] { display: block; min-width: 0; width: 100%; max-width: 480px; }
+}

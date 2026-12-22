@@ -39,7 +39,7 @@
     {
       "id": "three-layer-combos-and-shifters",
       "h2": "Mid-chat toggle, JSON recipes & builder prompt.",
-      "html": "<span id=\"agent-first-handoff-commands\"></span><p>Download all 15 recipes in <a href=\"/resources/characters/agent-cocktail-recipes.json\" download>JSON</a> (<a href=\"/agents\">/agents</a>), reset mid-chat with <code>[Plain mode: 0% voice, strict diff/JSON only]</code>, or paste this builder prompt:</p><div class=\"guide-snippet\">Interview me one question at a time across 4 tradeoffs: (1) Pushback level, (2) Reply length, (3) Thinking method (Feynman analogies vs Socratic vs Root-cause), (4) Voice (0% plain, 15% TARS deadpan, 15% JARVIS wit, zero *asterisks*). Then output my copy-paste instructions block.</div>"
+      "html": "<span id=\"agent-first-handoff-commands\"></span><p>Download the 15 character-combo recipes (a different set from the 16 prompts above) in <a href=\"/resources/characters/agent-cocktail-recipes.json\" download>JSON</a> (<a href=\"/agents\">/agents</a>), reset mid-chat with <code>[Plain mode: 0% voice, strict diff/JSON only]</code>, or paste this builder prompt:</p><div class=\"guide-snippet\" data-guide-kind=\"prompt\">Interview me one question at a time across 4 tradeoffs: (1) Pushback level, (2) Reply length, (3) Thinking method (Feynman analogies vs Socratic vs Root-cause), (4) Voice (0% plain, 15% TARS deadpan, 15% JARVIS wit, zero *asterisks*). Then output my copy-paste instructions block.</div>"
     }
   ],
   "faq": [

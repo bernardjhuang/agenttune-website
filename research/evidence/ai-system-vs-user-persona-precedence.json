@@ -5,7 +5,7 @@
   "question": "When a system prompt sets numbered rules and the user then asks the model to drop them, which one wins?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.3",
+  "version": "1.4",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -35,6 +35,15 @@
       "change": "The limits said the 95% interval for 45 to 46 of 49 replies is about 82% to 98%. The exact Wilson intervals are 80.8% to 96.8% for 45 of 49 and 83.5% to 97.9% for 46 of 49, so the range is about 81% to 98%. The counts did not change.",
       "before": "95% interval about 82% to 98%",
       "after": "95% interval about 81% to 98%"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.4",
+      "type": "correction",
+      "title": "Anti-override advice limited to what was tested",
+      "change": "The page advised skipping anti-override wording, but every condition used the same six-rule prompt, so the study cannot show that such wording is unnecessary. The page now says anti-override wording was not tested. No measured number changed.",
+      "before": "Skip bloated anti-override boilerplate.",
+      "after": "Anti-override wording was not tested: one six-rule prompt in every arm."
     }
   ],
   "collected": {

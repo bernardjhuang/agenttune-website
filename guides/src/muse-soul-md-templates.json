@@ -1,7 +1,7 @@
 {
   "slug": "muse-soul-md-templates",
   "published": "2026-09-25",
-  "updated": "2026-12-13",
+  "updated": "2026-12-21",
   "title": "Best Meta Muse Soul.md Templates: 20 Copy-Paste Examples",
   "h1": "20 Soul.md templates for Meta Muse",
   "dek": "Copy or download a Meta Muse Soul.md template for writing, planning or clearer answers. Choose from four starters and 16 roles. Test that your changes stick.",
@@ -63,13 +63,13 @@
     },
     {
       "label": "Meta: customize Muse’s personality and memories",
-      "href": "https://www.meta.com/help/artificial-intelligence/995796179982326/"
+      "href": "https://www.meta.com/help/superintelligence/995796179982326/"
     }
   ],
   "related": [
     {
       "kicker": "Interactive Quiz",
-      "label": "Build a custom Soul.md in 90 seconds (Muse Quiz)",
+      "label": "Build a custom Soul.md in about 2 minutes (Muse Quiz)",
       "href": "/tests/muse-soul-quiz"
     },
     {
@@ -84,6 +84,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-21",
+      "note": "Corrected the quiz time to about 2 minutes and updated the Meta help link."
+    },
     {
       "date": "2026-12-13",
       "note": "Added a practice task, an illustrative reply and a failure to watch for with each of the 20 templates."
@@ -107,7 +111,7 @@
     "sourceLabel": "Meta help"
   },
   "nextStep": {
-    "label": "Build a custom Soul.md in 90 seconds (Muse Quiz)",
+    "label": "Build a custom Soul.md in about 2 minutes (Muse Quiz)",
     "href": "/tests/muse-soul-quiz",
     "kicker": "Next step"
   }

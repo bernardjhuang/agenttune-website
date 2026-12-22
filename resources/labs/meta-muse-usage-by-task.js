@@ -58,11 +58,11 @@
     $('save').disabled=!rows.length;
     $('unit').disabled=Boolean(rows.length);
     document.querySelectorAll('.mw-unit-label').forEach(el=>el.textContent=unit==='percent'?'(%)':'(tokens)');
-    $('log-note').textContent='One unit per worksheet. Save and start over to change units. Dates use UTC.';
+    $('log-note').textContent=(rows.some(x=>x.sample)?'Sample readings, not Muse data. Choose Start over to enter your own. ':'')+'One unit per worksheet. Save and start over to change units. Dates use UTC.';
     $('rows').replaceChildren();
-    rows.forEach(({task,before,after,batch,date,rate},i)=>{
+    rows.forEach(({task,before,after,batch,date,rate,sample},i)=>{
       const li=document.createElement('li'),span=document.createElement('span'),btn=document.createElement('button');
-      span.textContent=date+' · '+names[task]+' · '+fmt(before)+' → '+fmt(after)+unitText()+' over '+batch+' '+(batch===1?'task':'tasks')+' · '+fmt(rate)+unitText()+' each';
+      span.textContent=(sample?'Sample':date)+' · '+names[task]+' · '+fmt(before)+' → '+fmt(after)+unitText()+' over '+batch+' '+(batch===1?'task':'tasks')+' · '+fmt(rate)+unitText()+' each';
       btn.type='button';btn.className='lab-btn secondary';btn.textContent='Remove';
       btn.setAttribute('aria-label','Remove reading '+(i+1)+' for '+names[task]);
       btn.onclick=()=>{
@@ -144,8 +144,8 @@
   $('reset').onclick=()=>restore({rows:[],counts:[0,0,0,0],plan:'custom',unit:'percent'});
   document.getElementById('muse-week').hidden=false;
   // Open on a sample week so the estimate is visible at once. Reset clears it.
-  rows=[[0,82,81.5,5],[0,76,75,8],[1,81.5,80,3],[2,80,76,2]].map(([task,before,after,batch])=>reading({task,before,after,batch,direction:'down',date:'2026-12-15'},'percent'));
+  rows=[[0,82,81.5,5],[0,76,75,8],[1,81.5,80,3],[2,80,76,2]].map(([task,before,after,batch])=>reading({task,before,after,batch,direction:'down',date:'2026-12-15'},'percent')).map(x=>({...x,sample:true}));
   [20,6,4,0].forEach((n,i)=>$('n-'+i).value=n);
   render();
-  $('feedback').textContent='Sample week loaded: four readings and a weekly mix. Choose Start over to enter your own.';
+  $('feedback').textContent='Sample week loaded: made-up readings and a weekly mix, not Muse data. Choose Start over to enter your own.';
 })();

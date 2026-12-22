@@ -4,17 +4,21 @@
   const MODELS = window.ATPlatforms.models;
   const INTEGRATIONS = window.ATPlatforms.destinations;
   const APPS = window.ATPlatforms.apps;
-  const modelFor = id => MODELS.find(m => m.id === id) || MODELS[0];
+  const modelFor = id => MODELS.find(m => m.id === id || (m.aliases || []).includes(id)) || MODELS[0];
   const stripFrontMatter = text => String(text || "").replace(/^\uFEFF?---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, "").trim();
   const escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   function prompt(tuning, modelId) {
     const body = stripFrontMatter(tuning);
     if (!body) return "";
     const model = modelFor(modelId);
+    // The generator's own drafts already open with a heading; keep one heading, not two.
+    const draft = /^# My communication preferences\s*\n+/;
     return "# Communication preferences — " + model.fullName + "\n\n" +
       "Use these preferences for tone, pacing, and structure. My current task and explicit corrections take precedence. Preserve accuracy and say when uncertainty matters.\n\n" +
-      model.rules.map(rule => "- " + rule).join("\n") + "\n\n## My tuning\n\n" + body;
+      model.rules.map(rule => "- " + rule).join("\n") + "\n\n" + (draft.test(body) ? body.replace(draft, "") : "## My tuning\n\n" + body);
   }
+  // Markers let a block in a file be found and replaced later. A chat or a settings box would show them as text.
+  const FILE_TARGETS = ["muse", "codex-cli", "claude-md", "claude-code", "claude-subagent", "cursor", "windsurf", "copilot", "gemini-code-assist", "hermes", "openclaw"];
   function snippet(tuning, modelId, targetId) {
     if (targetId === "mcp") return "claude mcp add --transport http agenttune https://agent-tune.com/mcp";
     if (targetId === "chatgpt-custom") {
@@ -24,8 +28,9 @@
       const adapted = prompt(source, modelId);
       return adapted.length <= 1500 ? adapted : source.length <= 1500 ? source : "";
     }
-    const body = "<!-- agenttune:preferences:start -->\n" + prompt(tuning, modelId) + "\n<!-- agenttune:preferences:end -->";
     if (!stripFrontMatter(tuning)) return "";
+    if (!FILE_TARGETS.includes(targetId)) return prompt(tuning, modelId);
+    const body = "<!-- agenttune:preferences:start -->\n" + prompt(tuning, modelId) + "\n<!-- agenttune:preferences:end -->";
     if (targetId === "muse") return 'Update only the "How to work with me" section in Soul.md with the communication preferences below. Preserve all other content and existing permissions. Show me the resulting section.\n\n' + body;
     if (targetId === "claude-code") return "---\nname: AgentTune\ndescription: Personal communication preferences from AgentTune\nkeep-coding-instructions: true\n---\n\n" + body;
     if (targetId === "claude-subagent") return "---\nname: agenttune\ndescription: Communication and workflow preferences from AgentTune\n---\n\n" + body;
@@ -70,17 +75,6 @@
     "mcp": "mcp-setup.sh"
   };
   const filenameFor = targetId => TARGET_FILENAMES[targetId] || "agenttune-instructions.md";
-  const MODEL_PROFILE_URLS = {
-    "any": "/models/",
-    "muse": "/models/muse-spark",
-    "astra-6": "/models/gpt-astra",
-    "sol-6": "/models/gpt-sol",
-    "fable-5-1": "/models/claude-fable",
-    "opus-5-5": "/models/claude-opus",
-    "gemini-neon": "/models/gemini-pro",
-    "grok-4-7": "/models/grok",
-    "deepseek-v4": "/models/deepseek-pro"
-  };
   window.AT_INTEGRATIONS = INTEGRATIONS;
   window.AT_PROMPTS = { models: MODELS, modelFor, prompt, snippet, stripFrontMatter, destinations, modifiers: MODIFIERS, filenameFor };
   window.renderIntegrations = function (tuning, containerOrOpts) {
@@ -223,7 +217,7 @@
       $('[data-sub]').textContent = target.sub; $('[data-note]').textContent = model.note;
       const profileLink = $('[data-model-profile]');
       if (profileLink) {
-        profileLink.href = MODEL_PROFILE_URLS[model.id] || '/models/';
+        profileLink.href = '/models/' + (model.profile || '');
         profileLink.textContent = model.id === 'any' ? 'Browse all 25 model profiles →' : 'View ' + model.name + ' personality profile →';
       }
       $('[data-steps]').innerHTML = target.steps;
@@ -245,7 +239,8 @@
       targetSelect.innerHTML = items.map(t => '<option value="' + t.id + '">' + escapeHtml(t.name) + '</option>').join('');
       targetSelect.value = items.some(t => t.id === preferred) ? preferred : items[0]?.id;
       modelSelect.innerHTML = MODELS.filter(m => app.models.includes(m.id)).map(m => '<option value="' + m.id + '">' + m.name + '</option>').join('');
-      modelSelect.value = app.models.includes(model) ? model : 'any';
+      const modelId = model ? modelFor(model).id : 'any'; // resolves older ids in links and saved drafts
+      modelSelect.value = app.models.includes(modelId) ? modelId : 'any';
       updatePanel();
     }
     appSelect.addEventListener('change', () => { updateTargets(undefined, modelSelect.value); notifyChange(); });

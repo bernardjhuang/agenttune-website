@@ -15,10 +15,10 @@ const table=cases.map(c=>`<tr><th scope="row">${c.state==='default'?'Trusted, de
 const initial=cases.find(r=>r.state==='default'&&r.cwd==='.');
 module.exports={
   route:'/guides/cursor-rules-vs-agents-md-test',
-  title:'Cursor Rules vs AGENTS.md — Which Files Get Picked Up?',
+  title:'Cursor Rules vs AGENTS.md in Grok Build: Files Found',
   description:'Explore 18 local checks of Cursor .mdc files and nested AGENTS.md in Grok Build Terminal. Download a tiny test project and verify your own setup.',
   eyebrow:'Developer guide · Cursor rules',
-  h1:'Which Cursor rules and AGENTS.md files <em>show up?</em>',
+  h1:'Which Cursor rules and AGENTS.md files does <em>Grok Build list?</em>',
   intro:'Grok Build Terminal listed four rule files at the project root and five inside a subfolder. Turning off Cursor rules left their paths visible. The disabled flag made the difference.',
   status:'18 local inspections · Grok Build TUI 2.0.21',
   panelTitle:'Explore the test project',

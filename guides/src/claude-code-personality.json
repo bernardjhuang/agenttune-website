@@ -16,9 +16,9 @@
       "html": "<p class=\"guide-snippet-dest\">Paste into: ~/.claude/output-styles/straight-answers.md (create the folder if it is missing)</p><div class=\"guide-snippet\" data-tuning-prompt data-prompt-target=\"claude-code\" data-guide-kind=\"rules\" data-app=\"Claude Code\" data-dest=\"~/.claude/output-styles/straight-answers.md (create the folder if it is missing)\">---\nname: Straight answers\ndescription: Conclusion first, no hedging, one recommendation.\nkeep-coding-instructions: true\n---\n\nThese rules change how you talk, not how you engineer:\n\n- Lead with the answer or recommendation. Reasoning comes after.\n- Drop hedges like \"I think\" and \"it depends\". If you don't know, say so in one line.\n- Give one recommendation, not a menu, unless asked for options.\n- Push back when I am wrong, and say why.\n- Skip openers, prompt recaps, and closing offers.</div><ol><li>Create <strong>~/.claude/output-styles/straight-answers.md</strong> and paste the block, front matter included. Keep <code>keep-coding-instructions: true</code> so coding behavior stays on.</li><li>Restart Claude Code.</li><li>Activate the style with <strong>/output-style</strong> or <strong>/config</strong>.</li><li>Keep build and test commands in <strong>./CLAUDE.md</strong>, not in the style.</li></ol><div class=\"guide-test\"><p>Test it: ask this, expect that</p><div class=\"guide-snippet\" data-guide-kind=\"question\">Should we split this repo into two packages?</div><p><strong>Expect:</strong> one recommendation in the first line, no \"I think\" or \"it depends\", and no closing offer. If the style did not load, restart and run /output-style again.</p></div>"
     },
     {
-      "id": "twenty-second-setup",
-      "h2": "The twenty-second setup.",
-      "html": "<p>Install a ready-made style into <code>~/.claude/output-styles/</code> and activate it:</p><p class=\"guide-snippet-dest\">Paste into: Your terminal (installs ~/.claude/output-styles/agenttune-mbti-intj.md)</p><div class=\"guide-snippet\" data-dest=\"Your terminal (installs ~/.claude/output-styles/agenttune-mbti-intj.md)\">tuning_dir=$(mktemp -d ./agenttune.XXXXXX) &&\\\n  curl --fail --show-error --location https://agent-tune.com/output-styles/agenttune-mbti-intj.md \\\n  --output \"$tuning_dir/style.md\" &&\\\n  mkdir -p ~/.claude/output-styles &&\\\n  (set -C; cat \"$tuning_dir/style.md\" &gt; ~/.claude/output-styles/agenttune-mbti-intj.md)</div><ol><li>Restart Claude Code (styles load at startup).</li><li>Run <code>/output-style</code> and pick <strong>AgentTune INTJ</strong> (or choose it under <code>/config</code>).</li></ol><p>All 43 MIT-licensed downloads are <a href=\"#43-style-pack\">below</a> and include <code>keep-coding-instructions: true</code>.</p>"
+      "id": "install-a-ready-made-style",
+      "h2": "Install a ready-made style in one command.",
+      "html": "<span id=\"twenty-second-setup\"></span><p>Install a ready-made style into <code>~/.claude/output-styles/</code> and activate it:</p><p class=\"guide-snippet-dest\">Paste into: Your terminal (installs ~/.claude/output-styles/agenttune-mbti-intj.md)</p><div class=\"guide-snippet\" data-dest=\"Your terminal (installs ~/.claude/output-styles/agenttune-mbti-intj.md)\">tuning_dir=$(mktemp -d) &&\\\n  curl --fail --show-error --location https://agent-tune.com/output-styles/agenttune-mbti-intj.md \\\n  --output \"$tuning_dir/style.md\" &&\\\n  mkdir -p ~/.claude/output-styles &&\\\n  (set -C; cat \"$tuning_dir/style.md\" &gt; ~/.claude/output-styles/agenttune-mbti-intj.md); rm -rf \"$tuning_dir\"</div><ol><li>Restart Claude Code (styles load at startup).</li><li>Run <code>/output-style</code> and pick <strong>AgentTune INTJ</strong> (or choose it under <code>/config</code>).</li></ol><p>All 43 MIT-licensed downloads are <a href=\"#43-style-pack\">below</a> and include <code>keep-coding-instructions: true</code>.</p>"
     },
     {
       "id": "four-instruction-layers",
@@ -113,12 +113,12 @@
       "href": "/guides/ai-coding-agent-rules-files-matrix"
     }
   ],
-  "promptModel": "fable-5-1",
+  "promptModel": "claude-fable",
   "promptDestination": "claude-code",
   "focus": {
     "accent": "Claude Code",
     "sourceLabel": "Claude Code docs",
-    "steps": "<p><a href=\"#four-instruction-layers\">Which file wins?</a> · <a href=\"#twenty-second-setup\">One-command install</a></p>"
+    "steps": "<p><a href=\"#four-instruction-layers\">Which file wins?</a> · <a href=\"#install-a-ready-made-style\">One-command install</a></p>"
   },
   "nextStep": {
     "label": "Free CLAUDE.md & Coding Rules Generator",

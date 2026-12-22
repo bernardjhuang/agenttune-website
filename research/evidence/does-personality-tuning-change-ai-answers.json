@@ -5,7 +5,7 @@
   "question": "Do short plain rules, with or without a personality label such as INTJ, change how correct, direct and padded AI answers are?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.4",
+  "version": "1.5",
   "revisions": [
     {
       "date": "2026-09-25",
@@ -43,6 +43,15 @@
       "change": "The headline table gave the DeepSeek V4 Pro accuracy gain with the task-clustered interval to two decimals (+16.67, CI +3.33 to +31.67). It now uses one decimal like the rest of the page: +16.7 points, 95% CI +3.3 to +31.7. No number changed.",
       "before": "+16.67 points, 95% CI +3.33 to +31.67",
       "after": "+16.7 points, 95% CI +3.3 to +31.7"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.5",
+      "type": "revision",
+      "title": "Summary says first that a personality label was not tested alone",
+      "change": "The page asks whether personality tuning changes answers, but the data are about plain rules. The summary now opens by saying a personality label was not tested on its own. The search description mixed two graders: it paired the original grader's 78.3% to 95.0% on 5 of 20 tasks with the second jury's +11.7 points (the jury saw 4 tasks improve, 83.3% to 95.0%). It now gives +16.7 points for the original grader and +11.7 for the second jury. No result changed.",
+      "before": "Description: 78.3% to 95.0% on 5 of 20 tasks (+11.7 points by a second jury).",
+      "after": "Description: 78.3% to 95.0% (+16.7; +11.7 by a second jury); an INTJ label added nothing; a label alone was not tested."
     }
   ],
   "collected": {

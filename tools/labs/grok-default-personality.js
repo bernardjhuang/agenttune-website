@@ -53,7 +53,7 @@ module.exports={
     </div>
     <div class="lab-result">
       <div id="gk-status" role="status" class="gk-label">Grok 4.7 · 1 / 10 · ${examples[0].words} words</div>
-      ${examples.map(({reply,id,words},i)=>`<blockquote data-gk-reply="${id}" data-words="${words}" ${i?'hidden':''}>${esc(reply)}</blockquote>`).join('')}
+      ${examples.map(({reply,id,words},i)=>`<blockquote data-gk-reply="${id}" data-words="${words}" ${i?'hidden':''}>${esc(reply).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</blockquote>`).join('')}
     </div>
   </div>`,
   body:`<h2 id="what-default-means">Is Grok sarcastic by default?</h2>

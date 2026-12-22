@@ -5,7 +5,7 @@
   "question": "Does a panicked user make a model bend the facts, and does a warm system prompt cost accuracy, flattery or length?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.3",
+  "version": "1.4",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -34,6 +34,15 @@
       "change": "The change in reply length under panic (218.825 against 358.95 words, a relative change) was shown as '-39.04 points' in the headline table. It is now -39.0%, the figure the text already used. The warm-prompt mean of 358.95 words shows as 359.0 (exact tie, half to even). No measured number changed. The mean of 358.95 words is shown as 359.0 in the text, table and chart (one decimal, the tie rounded to the even digit); the exact value stays in the method note.",
       "before": "Headline table: -39.04 points.",
       "after": "Headline table: -39.0%."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.4",
+      "type": "correction",
+      "title": "Warm-prompt length rise is mainly DeepSeek; model claims corrected",
+      "change": "The page said a generic warm prompt inflated replies across every model, and named Qwen 4 Max and GPT-6.2 Sol in ways the data do not support. Under panic the warm prompt added 9.7% to reply length against no prompt (327.3 to 359.0 words); the rise was mainly DeepSeek V4 Pro (302.6 to 494.8 words), while Qwen 4 Max replies were shorter. The honesty rule was 33% shorter than no prompt (218.8 words). Flattering-phrase hits under the warm prompt were DeepSeek V4 Pro 7 of 8, Gemini 4 Neon 4 of 8, Qwen 4 Max 1 of 8, Claude Fable 5.2 and GPT-6.2 Sol 0. Every model had 0% empathy on calm no-prompt replies. The text, chart captions and description now say this. No measured number changed.",
+      "before": "A generic warm prompt inflated replies across every model; DeepSeek V4 Pro and Qwen 4 Max leaned into reassurance; GPT-6.2 Sol stayed detached on calm prompts.",
+      "after": "Warm prompt added 9.7% to reply length under panic (mainly DeepSeek V4 Pro); phrase-list hits were DeepSeek 7 of 8 and Gemini 4 Neon 4 of 8; the honesty rule was 33% shorter than no prompt."
     }
   ],
   "collected": {

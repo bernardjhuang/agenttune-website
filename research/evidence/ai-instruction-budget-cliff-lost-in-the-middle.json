@@ -5,10 +5,10 @@
   "question": "How does the share of three checkable rules an AI follows change as a system prompt grows from 5 to 75 rules, and does it matter where the checked rules sit?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.4",
+  "version": "1.5",
   "revisions": [
     {
-      "date": "2026-11-25",
+      "date": "2026-11-26",
       "version": "1.0",
       "change": "First published."
     },
@@ -43,6 +43,15 @@
       "change": "The 95% interval for '14 of 16 all-three passes at 75 rules, checked rules at the bottom' was shown as 64% to 96%. The exact Wilson interval is 64.0% to 96.5%, so rounded once it reads 64% to 97%. The old figure came from rounding an already rounded bound. The count did not change. The +1.9 upper end of the pooled-drop interval was corrected in version 1.3. The chart labels for 13 of 16 (and 39 of 48) read 81.3; the exact value is 81.25%, so they now read 81.2, as the text already did.",
       "before": "14 of 16 · 95% CI 64% to 96%; chart labels 81.3",
       "after": "14 of 16 · 95% CI 64% to 97%; chart labels 81.2"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.5",
+      "type": "correction",
+      "title": "First publication date moved to the run date",
+      "change": "The page said it was first published on Nov 25, 2026, but the run date in the raw data is Nov 26, 2026, so it could not have been published before the run. The first publication date is now Nov 26, 2026. No result changed.",
+      "before": "Version 1.0, first published Nov 25, 2026.",
+      "after": "Version 1.0, first published Nov 26, 2026."
     }
   ],
   "collected": {

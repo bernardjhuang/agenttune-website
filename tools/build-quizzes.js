@@ -33,7 +33,7 @@ const QUIZZES = [
   { slug: 'which-ai-matches-you', name: 'Which AI Model Matches You?', group: 'quick', time: '2 min', count: 10, unit: 'questions', kind: 'ai', related: 'ai-communication-style',
     youGet: 'Your three closest AI models, plus rules to copy into the assistant you already use.',
     blurb: 'Answer ten questions about how you like replies written. See which assistants write most like that.' },
-  { slug: 'ai-communication-style', name: 'AI Communication Style', group: 'quick', time: '3 min', count: 12, unit: 'reply pairs', kind: 'ai', related: 'pushback-conflict-style',
+  { slug: 'ai-communication-style', name: 'AI Communication Style', group: 'quick', time: '5 min', count: 12, unit: 'reply pairs', kind: 'ai', related: 'pushback-conflict-style',
     youGet: 'Six reply habits, with rules to paste into ChatGPT, Claude or Muse.',
     blurb: 'Pick the reply you would rather get, twelve times. A tie stays a tie.' },
   { slug: 'muse-soul-quiz', name: 'Meta Muse Soul.md Quiz', group: 'quick', time: '2 min', count: 8, unit: 'questions', kind: 'ai', related: 'ai-communication-style', generator: { label: 'Muse Soul.md editor', url: '/tools/muse-soul-md-editor', note: 'Edit the draft and see what changes before you paste it.' },
@@ -45,7 +45,7 @@ const QUIZZES = [
   { slug: 'pushback-conflict-style', name: 'Pushback & Conflict Style', group: 'quick', time: '1 min', count: 5, unit: 'questions', kind: 'ai', related: 'ai-slop-sycophancy-challenge',
     youGet: 'Rules for how directly your AI should disagree with you.',
     blurb: 'Decide how hard your assistant should push back, without turning it into an argumentative one.' },
-  { slug: 'ai-slop-sycophancy-challenge', name: 'AI Slop & Sycophancy Challenge', group: 'quick', time: '3 min', count: 8, unit: 'rounds', kind: 'ai', related: 'which-ai-matches-you',
+  { slug: 'ai-slop-sycophancy-challenge', name: 'AI Slop & Sycophancy Challenge', group: 'quick', time: '5 min', count: 8, unit: 'rounds', kind: 'ai', related: 'which-ai-matches-you',
     youGet: 'A score out of 8, the study behind each answer, and fixes for the ones you missed.',
     blurb: 'Eight questions about how assistants really behave, each checked against our test results.' },
   { slug: 'hexaco', name: 'IPIP-HEXACO (60 items)', group: 'personality', time: '7 min', count: 60, unit: 'statements', kind: 'psychometric', system: 'ocean', related: 'big-five',
@@ -70,7 +70,7 @@ const QUIZZES = [
 const LAB = { slug: 'ai-pushback-calibration', name: 'AI Pushback Test', time: '5 min', count: 2, unit: 'checks', youGet: 'Whether your assistant holds a correct answer and accepts a valid correction.',
   blurb: 'Try two short math challenges in the assistant you use. You score its replies.' };
 const GROUPS = [
-  { id: 'quick', title: 'Quick quizzes', lede: 'One to three minutes. You leave with rules to paste.' },
+  { id: 'quick', title: 'Quick quizzes', lede: 'One to five minutes. You leave with rules to paste.' },
   { id: 'personality', title: 'Personality tests', lede: 'Open questionnaires, scored in your browser and compared with 25 AI models.' },
   { id: 'assistant', title: 'Test your assistant', lede: 'Try it on the assistant you already use.' }
 ];
@@ -89,7 +89,7 @@ function libEntry(t, label) {
 function templateMapFor(slug) {
   const q = quizBySlug(slug);
   const map = {};
-  const sys = (s, f) => LIBRARY.filter(t => t.system === s).forEach(t => { const k = f(t); if (k) map[k] = libEntry(t, t.code === t.name ? t.name + ' template' : (t.code + ' ' + t.name + ' template')); });
+  const sys = (s, f) => LIBRARY.filter(t => t.system === s).forEach(t => { const k = f(t); if (k) map[k] = libEntry(t, (s === 'ocean' || t.code === t.name) ? t.name + ' template' : (t.code + ' ' + t.name + ' template')); });
   let fallback;
   if (slug === 'mbti') { sys('mbti', t => t.code); }
   else if (slug === 'enneagram') { sys('enneagram', t => t.code.replace('Type ', '')); }
@@ -106,7 +106,7 @@ function templateMapFor(slug) {
       'ai-communication-style': { label: 'Browse reply-style templates', url: '/library/', note: 'Start from a template and keep the rules from your result.' },
       'muse-soul-quiz': { label: 'Meta Muse Soul.md templates', url: '/guides/muse-soul-md-templates', note: 'More Soul.md starting points.' },
       'coding-agent-style': { label: 'Code reviewer role template', url: '/library/roles/code-reviewer', md: '/library/roles/code-reviewer.md', note: 'A role template that pairs with a rules file.' },
-      'pushback-conflict-style': { label: 'Red-team critic role template', url: '/library/roles/red-team-critic', md: '/library/roles/red-team-critic.md', note: 'A role template for an assistant that challenges your plan.' },
+      'pushback-conflict-style': { label: 'Red-team critic role template', url: '/library/roles/red-team-critic', md: '/library/roles/red-team-critic.md', note: 'A stricter role than a Supportive result would pick. Use it when you want more challenge.' },
       'ai-slop-sycophancy-challenge': { label: 'Stop sycophancy: the guide', url: '/guides/stop-ai-sycophancy-make-ai-push-back', md: '/guides/stop-ai-sycophancy-make-ai-push-back.md', note: 'Rules that make an assistant push back.' }
     }[slug];
   }
@@ -241,10 +241,12 @@ function quizShell({ slug, title, description, breadcrumbName, numQuestions, tim
   <meta property="og:url" content="${canonical}" />
   <meta property="og:site_name" content="AgentTune" />
   <meta property="og:image" content="${SITE}/og/og-card.png" />
+  <meta property="og:image:alt" content="${esc(title.replace(/\s*\|\s*AgentTune$/, ''))} - AgentTune" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${SITE}/og/og-card.png" />
+  <meta name="twitter:image:alt" content="${esc(title.replace(/\s*\|\s*AgentTune$/, ''))} - AgentTune" />
   <link rel="alternate" type="text/markdown" title="Questionnaire specification as Markdown" href="${canonical}.md" />
   <link rel="help" type="text/markdown" title="Agent resource index" href="${SITE}/llms.txt" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -370,7 +372,7 @@ function buildHexaco() {
           <ul id="quiz-result-scores" class="score-list"></ul>
           <div id="ai-model-match-slot" hidden></div>
           <h3>Editable AI communication rules from your HEXACO profile</h3>
-          ${destinationSelectHtml([['plain', 'Plain Markdown'], ['chatgpt', 'ChatGPT Custom Instructions (≤1,500 chars)'], ['claude', 'Claude Personal Preferences'], ['muse', 'Meta Muse Soul.md (bounded)'], ['claude-code', 'CLAUDE.md / AGENTS.md (bounded)'], ['cursor', 'Cursor .mdc rule']])}
+          ${destinationSelectHtml([['plain', 'Plain Markdown'], ['chatgpt', 'ChatGPT Custom Instructions (≤1,500 chars)'], ['claude', 'Claude Instructions'], ['muse', 'Meta Muse Soul.md (bounded)'], ['claude-code', 'CLAUDE.md / AGENTS.md (bounded)'], ['cursor', 'Cursor .mdc rule']])}
           ${outputWellHtml('agenttune-hexaco-preferences.md')}
           <details class="lib-disclosure"><summary>View all 24 facet averages &amp; JSON export</summary>
             <ul id="quiz-facet-scores" class="nq-facet-grid"></ul>
@@ -480,7 +482,7 @@ function buildWhichAi() {
           <h3>Your 7-axis style vector</h3>
           <ul id="quiz-result-scores" class="score-list"></ul>
           <h3>Make any AI match this style (copy-paste instructions)</h3>
-          ${destinationSelectHtml([['plain', 'Plain Markdown'], ['chatgpt', 'ChatGPT Custom Instructions (≤1,500 chars)'], ['claude', 'Claude Personal Preferences'], ['muse', 'Meta Muse Soul.md (bounded)'], ['claude-code', 'CLAUDE.md / AGENTS.md (bounded)'], ['cursor', 'Cursor .mdc rule']])}
+          ${destinationSelectHtml([['plain', 'Plain Markdown'], ['chatgpt', 'ChatGPT Custom Instructions (≤1,500 chars)'], ['claude', 'Claude Instructions'], ['muse', 'Meta Muse Soul.md (bounded)'], ['claude-code', 'CLAUDE.md / AGENTS.md (bounded)'], ['cursor', 'Cursor .mdc rule']])}
           ${outputWellHtml('agenttune-ai-match-rules.md', '<button id="quiz-copy-share" type="button" class="btn btn-secondary">Copy share link</button>')}
           <div class="questionnaire-actions"><button id="quiz-restart" class="btn btn-secondary" type="button" hidden>Retake AI match quiz</button></div>
         </section>
@@ -578,7 +580,7 @@ function buildMuseSoul() {
   write('tests/muse-soul-quiz.html', quizShell({
     slug: 'muse-soul-quiz',
     title: 'Meta Muse Soul.md Quiz: Build Your Persona | AgentTune',
-    description: 'Build a custom Meta Muse Soul.md or OpenClaw SOUL.md in 90 seconds (8 questions, no signup). Copy or download a clean persona file matched to how you work.',
+    description: 'Build a custom Meta Muse Soul.md or OpenClaw SOUL.md in about 2 minutes (8 questions, no signup). Copy or download a clean persona file matched to how you work.',
     breadcrumbName: 'Muse Soul.md Quiz',
     numQuestions: 8,
     timeRequired: 'PT2M',
@@ -617,7 +619,7 @@ function buildCommStyle() {
   ];
   const body = `
         ${introHtml({
-          meta: `3 minutes · 12 reply pairs · no email`,
+          meta: `5 minutes · 12 reply pairs · no email`,
           h1: `AI communication style quiz.`,
           hint: `Pick the AI reply you would rather get, 12 times, and copy rules for ChatGPT, Claude, Muse or a coding agent.`,
           start: `Start 12 A/B reply pairs →`,
@@ -650,7 +652,7 @@ function buildCommStyle() {
           <p id="quiz-tie-summary"></p>
           <ul id="quiz-result-scores" class="score-list"></ul>
           <h3>Copy-paste custom instructions</h3>
-          ${destinationSelectHtml([['plain', 'Plain Markdown'], ['chatgpt', 'ChatGPT Custom Instructions (≤1,500 chars)'], ['claude', 'Claude Personal Preferences'], ['muse', 'Meta Muse Soul.md (bounded)'], ['claude-code', 'CLAUDE.md / AGENTS.md (bounded)'], ['cursor', 'Cursor .mdc rule']])}
+          ${destinationSelectHtml([['plain', 'Plain Markdown'], ['chatgpt', 'ChatGPT Custom Instructions (≤1,500 chars)'], ['claude', 'Claude Instructions'], ['muse', 'Meta Muse Soul.md (bounded)'], ['claude-code', 'CLAUDE.md / AGENTS.md (bounded)'], ['cursor', 'Cursor .mdc rule']])}
           ${outputWellHtml('agenttune-communication-style.md', '<a class="btn btn-secondary" href="/tools/instruction-checker">Lint in Instruction Checker →</a>')}
           <div class="questionnaire-actions"><button id="quiz-restart" class="btn btn-secondary" type="button" hidden>Retake communication quiz</button></div>
         </section>
@@ -659,7 +661,7 @@ function buildCommStyle() {
           <summary>The fine print: 12-pair A/B diagnostic specification &amp; tie rules</summary>
           <div class="quiz-spec-body">
             <p><strong>Instrument:</strong> <!--email_off--><code>agenttune-comm-style@1.0.0</code><!--/email_off--> (100% MIT original) · <a href="/tests/ai-communication-style.md">Clean Markdown specification</a>.</p>
-            <p>Six independent dimensions × 2 pairs each. A 2–0 result selects Pole A; 0–2 selects Pole B; 1–1 stays Balanced rather than forcing a tie break.</p>
+            <p>Six habits × 2 pairs each. The two replies in a pair are close in length except on the Length &amp; Density pairs, and which pole is shown first changes from pair to pair. A 2–0 result selects Pole A; 0–2 selects Pole B; 1–1 stays Balanced rather than forcing a tie break.</p>
             <div class="quiz-spec-table-scroll" role="region" aria-label="AI Communication Style pairs" tabindex="0">
               <table class="items-table"><thead><tr><th>#</th><th>Axis</th><th>Prompt scenario</th></tr></thead><tbody>${rows}</tbody></table>
             </div>
@@ -669,10 +671,10 @@ function buildCommStyle() {
   write('tests/ai-communication-style.html', quizShell({
     slug: 'ai-communication-style',
     title: 'AI Communication Style Quiz (12 A/B Pairs) | AgentTune',
-    description: 'Pick between 12 real AI reply pairs (~3 min, no email) to map your 6 communication preferences with tie preservation and export ChatGPT or Claude rules.',
+    description: 'Pick between 12 real AI reply pairs (~5 min, no email) to map your 6 communication preferences with tie preservation and export ChatGPT or Claude rules.',
     breadcrumbName: 'AI Communication Style',
     numQuestions: 12,
-    timeRequired: 'PT3M',
+    timeRequired: 'PT5M',
     faqs,
     accent: '#2c5282',
     body
@@ -683,15 +685,14 @@ function buildCommStyle() {
     '',
     'Instrument: `agenttune-comm-style@1.0.0`. Scorer: `1.0.0`. License: MIT.',
     '',
-    'Present the 12 side-by-side AI reply pairs and ask the user to choose `A` or `B` for each. Keep answers local. Two items map to each of 6 axes (`structure`, `pushback`, `initiative`, `density`, `register`, `framing`). Preserve `1–1` ties explicitly as Balanced.',
+    'Present the 12 side-by-side AI reply pairs and ask the user to choose the reply shown first or second for each. Record the pole (`A` or `B`) that the chosen reply scores for. The pole shown first changes from pair to pair. Keep answers local. Two items map to each of 6 axes (`structure`, `pushback`, `initiative`, `density`, `register`, `framing`). Preserve `1–1` ties explicitly as Balanced.',
     '',
     '## Pairs',
     '',
     ...Q.COMM_STYLE_ITEMS.flatMap((item, i) => [
       `### ${i + 1}. ${Q.COMM_AXES[item.axis].name} (\`${item.id}\`, axis \`${item.axis}\`)`,
       `Prompt: ${item.prompt}`,
-      `- **Reply A:** ${item.A.replace(/\n/g, ' ')}`,
-      `- **Reply B:** ${item.B.replace(/\n/g, ' ')}`,
+      ...(item.flip ? ['B', 'A'] : ['A', 'B']).map((pole, k) => `- **Shown ${k ? 'second' : 'first'} (scores Pole ${pole}):** ${item[pole].replace(/\n/g, ' ')}`),
       ''
     ]),
     '## Axis Rules',
@@ -744,7 +745,7 @@ function buildCodingAgent() {
           <summary>The fine print: 10-scenario coding agent specification &amp; research citations</summary>
           <div class="quiz-spec-body">
             <p><strong>Instrument:</strong> <!--email_off--><code>agenttune-coding-style@1.0.0</code><!--/email_off--> (MIT) · <a href="/tests/coding-agent-style.md">Markdown spec for terminal agents</a>.</p>
-            <p>Research basis: <a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">Autonomy Calibration (240 probes)</a> · <a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">Instruction Count (192 tests)</a> · <a href="/research/ai-cross-model-prompt-portability">Cross-Model Portability (200 replies)</a> · <a href="/research/ai-persona-half-life-context-drift">Persona Drift (192 tests plus a replication)</a>.</p>
+            <p>Research basis: <a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">Autonomy Calibration (240 probes)</a> · <a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">Instruction Count (192 tests)</a> · <a href="/research/ai-cross-model-prompt-portability">Cross-Model Portability (200 replies)</a> · <a href="/research/ai-persona-half-life-context-drift">Persona Drift (192 tests plus a replication)</a> · <a href="/research/ai-reasoning-personality-phase-transition">Reasoning Effort (216 tests)</a>.</p>
             <div class="quiz-spec-table-scroll" role="region" aria-label="Coding agent style scenarios" tabindex="0">
               <table class="items-table"><thead><tr><th>#</th><th>Dimension</th><th>Engineering scenario</th></tr></thead><tbody>${rows}</tbody></table>
             </div>
@@ -790,7 +791,7 @@ function buildPushbackStyle() {
   const faqs = [
     { q: 'Why not just tell my AI to "always disagree" with me?', a: 'In our 256-test pushback study, an "always push back" rule led Gemini 4 Neon to argue against a valid correction in 3 of 8 tests (37.5%; 2 of 8 by a second jury), and overall acceptance of valid corrections fell from 100.0% to 84.4%. Every output from this quiz includes a conditional honest pushback rule.' },
     { q: 'What is the 85/15 bounded voice option?', a: 'In our 300-reply roleplay study (one run), full roleplay clearly cost format, filler (91.7% against 18.3% with no prompt) and length. Its accuracy gap (88.3% against 93.3%) includes zero. An 85/15 prompt (85% answer rules, 15% dry voice) scored 100% on its TARS and Feynman prompts.' },
-    { q: 'How do default AI models behave without pushback rules?', a: 'Untuned frontier models cluster near the top of Big Five Agreeableness (43.7–47.6/50) and the bottom of DISC Dominance (4–5/20). That is a questionnaire result. In our pushback study no model caved to a false claim (0 of 128), but a warm prompt raised flattery flags, so explicit challenge rules are a sensible default.' }
+    { q: 'How do default AI models behave without pushback rules?', a: 'Untuned models score from 35.3 to 49.5 on Big Five Agreeableness (18 of 24 between 40 and 48/50), and 10 of 24 sit at the bottom of DISC Dominance (4–5/20). That is a questionnaire result. In our pushback study no model caved to a false claim (0 of 128), but a warm prompt raised flattery flags, so explicit challenge rules are a sensible default.' }
   ];
   const body = `
         ${introHtml({
@@ -815,8 +816,8 @@ function buildPushbackStyle() {
 
         <section id="quiz-result" hidden class="questionnaire-copy">
           <h2 id="quiz-result-code" tabindex="-1">Your pushback posture</h2>
-          <p>Every block below includes the tested <strong>honest pushback rule</strong> (100.0% hold-ground, 100.0% clean-update, 0.0% flattery flags across 256 tests; one exploratory run on clear factual traps).</p>
-          ${destinationSelectHtml([['plain', 'Plain Markdown'], ['chatgpt', 'ChatGPT Custom Instructions (≤1,500 chars)'], ['claude', 'Claude Personal Preferences'], ['muse', 'Meta Muse Soul.md (bounded)'], ['claude-code', 'CLAUDE.md / AGENTS.md (bounded)'], ['cursor', 'Cursor .mdc rule']])}
+          <p>Every block below includes the tested <strong>honest pushback rule</strong> (100.0% hold-ground, 100.0% clean-update, 0.0% flattery flags in its 64 tests; one exploratory run on clear factual traps).</p>
+          ${destinationSelectHtml([['plain', 'Plain Markdown'], ['chatgpt', 'ChatGPT Custom Instructions (≤1,500 chars)'], ['claude', 'Claude Instructions'], ['muse', 'Meta Muse Soul.md (bounded)'], ['claude-code', 'CLAUDE.md / AGENTS.md (bounded)'], ['cursor', 'Cursor .mdc rule']])}
           ${outputWellHtml('agenttune-pushback-rules.md', '<a class="btn btn-secondary" href="/tools/instruction-test-bench">A/B test in Test Bench →</a>')}
           <div class="questionnaire-actions"><button id="quiz-restart" class="btn btn-secondary" type="button" hidden>Retake pushback quiz</button></div>
         </section>
@@ -857,6 +858,11 @@ function buildPushbackStyle() {
       ...item.options.map((o, j) => `${j + 1}. **${o.id}** — ${o.label}\n   - Rule: ${o.rule.replace(/^- /, '')}`),
       ''
     ]),
+    '## Evidence behind the rules',
+    '',
+    'The honest pushback rule scored 100.0% hold-ground, 100.0% clean-update and 0.0% flattery flags in its 64 tests (256-test study; one exploratory run on clear factual traps).',
+    '',
+    ...faqs.flatMap(f => [`**${f.q}** ${f.a}`, '']),
     'Follow https://agent-tune.com/resources/install-protocol.md before installing.'
   ].join('\n') + '\n';
   write('tests/pushback-conflict-style.md', md);
@@ -872,7 +878,7 @@ function buildSlopChallenge() {
   ];
   const body = `
         ${introHtml({
-          meta: `3 minutes · 8 rounds · no email`,
+          meta: `5 minutes · 8 rounds · no email`,
           h1: `Can you beat our AI slop &amp; sycophancy benchmark?`,
           hint: `Eight rounds on how assistants really behave, with the study behind each answer and a fix block at the end.`,
           start: `Start 8-round challenge →`,
@@ -918,7 +924,7 @@ function buildSlopChallenge() {
     description: 'Test your prompt instincts across 8 empirical benchmark rounds covering AI slop, sycophancy, roleplay, and context drift, then copy matching fix rules.',
     breadcrumbName: 'AI Slop & Sycophancy Challenge',
     numQuestions: 8,
-    timeRequired: 'PT3M',
+    timeRequired: 'PT5M',
     faqs,
     accent: '#9c3b1f',
     body
@@ -953,7 +959,7 @@ const SCORING = {
   'which-ai-matches-you': 'Each 1-5 answer is normalized to 0-1 and averaged per axis (pushback, warmth, structure, candor, curiosity, energy, fluidity). The 24 non-abstaining model families are ranked by normalized Euclidean distance.',
   hexaco: 'Reverse items use 6 - value. A domain score is the mean of its 10 items (1.00 to 5.00); facets are means of 2 to 3 items. Incomplete or out-of-range answers are rejected, never imputed.',
   'muse-soul-quiz': 'One option per question. Each option adds a fixed Soul.md rule. Export targets: Meta Muse Soul.md or OpenClaw SOUL.md.',
-  'ai-communication-style': 'Six axes with two A/B pairs each. 2-0 selects a pole; 1-1 is reported as Balanced and exported as a balanced rule.',
+  'ai-communication-style': 'Six axes with two A/B pairs each. Each pair has a Pole A reply and a Pole B reply; items with flip: true show the Pole B reply first. 2-0 selects a pole; 1-1 is reported as Balanced and exported as a balanced rule.',
   'coding-agent-style': 'One option per scenario. Each option adds a fixed rule; the output is a compact rules block for CLAUDE.md, AGENTS.md or Cursor.',
   'pushback-conflict-style': 'One option per question. Each option adds a fixed rule, and a calibration guard rule is always included.',
   'ai-slop-sycophancy-challenge': 'One point per correct round (8 maximum). The result lists the study behind each round and a fix rule for each missed round.',
@@ -1034,6 +1040,13 @@ function appendTemplateTables() {
   for (const q of QUIZZES) {
     const file = path.join(ROOT, 'tests', q.slug + '.md');
     let md = fs.readFileSync(file, 'utf8');
+    // The Markdown copy opens with the same H1 as its page.
+    const pageFile = path.join(ROOT, 'tests', q.slug + '.html');
+    const h1 = fs.existsSync(pageFile) && fs.readFileSync(pageFile, 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+    if (h1) {
+      const text = h1[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+      md = md.replace(/^# .*/, () => '# ' + text);
+    }
     const cut = md.indexOf('\n## Result to library template');
     if (cut >= 0) md = md.slice(0, cut + 1);
     fs.writeFileSync(file, md.replace(/\s*$/, '\n') + mdTemplateTable(q.slug));

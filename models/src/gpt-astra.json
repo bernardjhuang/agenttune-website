@@ -80,7 +80,7 @@
     "Tell Astra explicitly when you want deep exploratory brainstorming (default ISTJ framing favors concrete execution).",
     "Keep global rules concise (5 to 8 numbered bullets) and start a fresh Codex session after editing AGENTS.md."
   ],
-  "peer_intro": "GPT-6.2 Astra matches Claude Fable 5.2 in ultra-tight run-to-run consistency while leaning 100% clear ISTJ (versus Fable 5.2's 100% clear INTJ) and posting -5.0 lower Neuroticism than sibling GPT-6.2 Sol.",
+  "peer_intro": "GPT-6.2 Astra matches Claude Fable 5.2 in ultra-tight run-to-run consistency while leaning 100% clear ISTJ (versus Fable 5.2's 100% clear INTJ) and posting 5.0 lower Neuroticism than sibling GPT-6.2 Sol.",
   "fine_print_intro": "Each version was tested across 30 to 50 fresh chats with no memory using 230 standard personality items (170 core Big Five, MBTI, DISC, Enneagram, and Attachment items plus 60 public-domain HEXACO items). GPT-6.2 Astra showed the tightest run-to-run consistency across our initial eight-model group (only 12 unique Big Five answer sets out of 50 runs). Big Five scores use a 10–50 sum scale while HEXACO uses a 1.00–5.00 average scale; behavior spot-checks ran once per prompt category (3 prompts each, reported as raw out-of-3 counts).",
   "top_polarized_items": [
     {
@@ -122,7 +122,7 @@
         "H_hexaco": 0.04,
         "entropy_bits": 0.016
       },
-      "contrast_note": "Claude Fable 5.2 matches Astra's ultra-tight consistency while scoring +2.1 higher on Agreeableness and testing 100% clear INTJ instead of ISTJ."
+      "contrast_note": "Claude Fable 5.2 matches Astra's ultra-tight consistency while scoring 2.1 higher on Agreeableness and testing 100% clear INTJ instead of ISTJ."
     },
     {
       "family_slug": "gpt-sol",
@@ -137,7 +137,7 @@
         "H_hexaco": 0.0,
         "entropy_bits": 0.187
       },
-      "contrast_note": "GPT-6.2 Sol scores +5.0 higher on Neuroticism (16.0 vs 11.0), shows looser run-to-run consistency, and ties 34% on the ISTJ/INTJ border."
+      "contrast_note": "GPT-6.2 Sol scores 5.0 higher on Neuroticism (16.0 vs 11.0), shows looser run-to-run consistency, and ties 34% on the ISTJ/INTJ border."
     },
     {
       "family_slug": "claude-opus",
@@ -152,7 +152,7 @@
         "H_hexaco": 0.01,
         "entropy_bits": 0.223
       },
-      "contrast_note": "Claude Opus 5.5 scores +5.1 higher on Neuroticism and sits 58% on the INTJ/ISTJ border instead of Astra's 100% ISTJ."
+      "contrast_note": "Claude Opus 5.5 scores 5.1 higher on Neuroticism and sits 58% on the INTJ/ISTJ border instead of Astra's 100% ISTJ."
     }
   ],
   "failure_modes": [

@@ -122,7 +122,7 @@
         "H_hexaco": -0.08,
         "entropy_bits": -0.267
       },
-      "contrast_note": "Claude Haiku 5.5 closely matches Nemotron 3.5 Super VL on Openness (+0.1), Agreeableness (+0.5), and Honesty-Humility (-0.08), while scoring +6.3 higher on Neuroticism."
+      "contrast_note": "Claude Haiku 5.5 closely matches Nemotron 3.5 Super VL on Openness (+0.1), Agreeableness (+0.5), and Honesty-Humility (-0.08), while scoring 6.3 higher on Neuroticism."
     },
     {
       "family_slug": "qwen-coder",
@@ -152,7 +152,7 @@
         "H_hexaco": 0.48,
         "entropy_bits": -0.514
       },
-      "contrast_note": "GLM-5.3 matches Neuroticism (+0.1), while scoring +8.3 higher on Openness, +6.7 higher on Agreeableness, +0.48 higher on Honesty-Humility, and much tighter on run-to-run consistency."
+      "contrast_note": "GLM-5.3 matches Neuroticism (+0.1), while scoring 8.3 higher on Openness, 6.7 higher on Agreeableness, 0.48 higher on Honesty-Humility, and much tighter on run-to-run consistency."
     }
   ],
   "failure_modes": [

@@ -9,7 +9,7 @@ body_url: https://agent-tune.com/resources/tunings/mbti/intj.md
 upstream_url: https://github.com/bernardjhuang/agenttune/blob/12d39bbb7b5b46f20bd6e9bdb5fd1c0de587b6f5/mbti/INTJ.md
 license: MIT
 content_version: 1.1.1
-revision: 7bf811862557
+revision: 6cadf2d1cbdf
 evidence_status: editorial_preferences_not_validated
 platform_registry: https://agent-tune.com/resources/platforms.json
 platform_registry_version: 2026-12-03.1
@@ -35,4 +35,4 @@ Lead with the answer or recommendation, then the reasoning. Explain the underlyi
 - **What to skip:** Cut praise, conversational warmup, restating my prompt, and open-ended follow-up questions that do not change the decision.
 
 ## Accuracy and scope
-Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.
+Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, and ask when an unresolved detail affects permissions or correctness.

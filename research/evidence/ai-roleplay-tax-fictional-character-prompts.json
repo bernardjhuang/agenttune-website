@@ -2,10 +2,10 @@
   "schema": "agenttune-evidence/1",
   "id": "ai-roleplay-tax-fictional-character-prompts",
   "kind": "experiment",
-  "question": "Does asking an AI to stay fully in a fictional character cost accuracy, format discipline and brevity, and does a prompt that is mostly answer rules with a little voice keep the character without the cost?",
+  "question": "Does asking an AI to stay fully in a fictional character cost accuracy, format discipline and brevity, and does a prompt that puts answer rules first and adds a short voice note keep the character without the cost?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.5",
+  "version": "1.6",
   "revisions": [
     {
       "date": "2026-11-24",
@@ -52,6 +52,15 @@
       "change": "The rules for AI agents at the end of the page still listed the prompt that keeps the model fully in character under its raw data name, naive_character_larp. They now call it full_roleplay and give the raw data name beside it as raw_id: naive_character_larp. The raw data files and the evidence ids keep naive_character_larp. No number changed.",
       "before": "Condition key in the rules for AI agents: naive_character_larp.",
       "after": "Condition key in the rules for AI agents: full_roleplay (raw_id: naive_character_larp)."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.6",
+      "change": "The page said the 85/15 prompts gave 85% of the prompt to answer rules and 15% to voice. By word count the TARS prompt is about 45% rules and 55% voice (35 of 79 words are rules), and the other two are about 35% rules. 85/15 is a label written in the prompt, and no other ratios were tested. The theatrics column mixed the judge's flag with a code check for asterisks, so no system prompt showed 28.3% theatrics; the judge flagged none of the first four styles. The table now shows the judge's flag (0.0% for all but full roleplay at 100.0%) and the asterisk pattern (28.3%, 91.7%, 10.0%, 10.0%, 20.0%) in separate columns. The pushback paragraph said only two models cleared a 55-point bar; MiniMax M3.1 Flash (56.9) is also above it, and the score is a proxy from personality-test answers. The character builder is now marked as an illustration that was not tested.",
+      "type": "correction",
+      "title": "85/15 is a label, theatrics split, builder marked untested",
+      "before": "Give 85% of your prompt to answer rules and 10-15% to voice. Theatrics: default 28.3%, TARS 10.0%, Feynman 20.0%.",
+      "after": "The 85/15 prompts were about 35 to 45% rules by word count; 85/15 is a label and other ratios were not tested. Theatrics by the judge: 0.0% for default and all three calibrated prompts, 100.0% for full roleplay; the asterisk pattern is shown separately."
     }
   ],
   "collected": {
@@ -898,7 +907,7 @@
     },
     {
       "kind": "judge",
-      "text": "One LLM judge (Gemini 4 Argon) decided correctness, format, filler and theatrics. It is from a different family than the three tested models, which avoids self-preference. A second jury of three judges re-graded all 300 replies and agreed on 97.7% of correctness calls, but the jurors agreed with each other only moderately on format (alpha 0.41); no human check exists. 'Theatrics' also counts a code pattern for text between asterisks, which can match markdown emphasis."
+      "text": "One LLM judge (Gemini 4 Argon) decided correctness, format, filler and theatrics. It is from a different family than the three tested models, which avoids self-preference. A second jury of three judges re-graded all 300 replies and agreed on 97.7% of correctness calls, but the jurors agreed with each other only moderately on format (alpha 0.41); no human check exists. The table shows theatrics as the judge's flag, and the asterisk pattern as a separate code check for text between asterisks, which can match markdown emphasis such as bold."
     },
     {
       "kind": "instrument",
@@ -910,7 +919,7 @@
     },
     {
       "kind": "generalisation",
-      "text": "Three models, 20 tasks and four characters (a Sherlock, TARS and wizard blend for full roleplay; TARS, JARVIS with Sherlock, and Feynman for the 85/15 prompts). The '85/15' split is a label for how the prompt text is divided, not a tuned ratio, and other ratios were not tested."
+      "text": "Three models, 20 tasks and four characters (a Sherlock, TARS and wizard blend for full roleplay; TARS, JARVIS with Sherlock, and Feynman for the 85/15 prompts). The 85/15 name is a label in the prompt text, not the share of words (by word count the TARS prompt is about 45% rules and 55% voice); it is not a tuned or tested ratio, and other ratios were not tested."
     }
   ],
   "would_change_this": "A rerun with 60 or more tasks, several differently written roleplay prompts and character sets, tested ratios other than 85/15, and a second judge from another lab. If the accuracy gap against the default stayed inside the interval, the 'accuracy penalty' wording would be dropped in favour of the format and length penalty.",

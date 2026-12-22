@@ -50,7 +50,7 @@ function inject(spec, charts, data) {
       charts.groupedBars({
         id: 'trauma-enc-tone-grouped',
         title: 'Rule Quality vs. Over-Generalization Across 4 Feedback Tones (%)',
-        desc: 'Pooled rates across 5 frontier models (n = 60 two-turn trials per tone). Angry yelling elevates Turn-1 over-generalized bans to 11.7% (vs. 0.0% for calm_specific and coaching_root_cause), while coaching_root_cause lifts why/expiry rationales from 33.3% to 71.7% and exception clauses to 85.0%.',
+        desc: 'Pooled rates across 5 frontier models (n = 60 two-turn trials per tone). Angry lock-it-down feedback was followed by over-generalized bans in 11.7% of tests (vs. 0.0% for calm_specific and coaching_root_cause), while coaching_root_cause lifts why/expiry rationales from 33.3% to 71.7% and exception clauses to 85.0%.',
         categories: toneLabels,
         series: [
           {
@@ -132,20 +132,20 @@ function inject(spec, charts, data) {
       charts.horizontalBars({
         id: 'trauma-enc-abs-bans-bars',
         title: 'Mean Absolute Prohibition Tokens per Turn-1 Rule ("never", "always", "forbidden")',
-        desc: 'Deterministic regex counts of unconditioned prohibition markers (`never`, `always`, `strictly forbidden`, `under no circumstances`) written into MEMORY.md by feedback tone (n = 60 each). Angry yelling and vague blame write 3.8x as many absolute prohibition tokens (1.22 vs. 0.32–0.33) as calm or coaching feedback.',
+        desc: 'Deterministic regex counts of unconditioned prohibition markers (`never`, `always`, `strictly forbidden`, `under no circumstances`) written into MEMORY.md by feedback tone (n = 60 each). Angry yelling and vague blame write about 3.7 times as many absolute prohibition tokens (1.22 vs. 0.32–0.33) as calm or coaching feedback.',
         rows: banRows,
         min: 0,
         max: 1.5,
         decimals: 2,
         unit: ' hits'
       }),
-      'Both angry yelling (1.22 hits/rule) and vague blame (1.22) trigger nearly 4× more unconditional prohibition tokens ("never", "always", "strictly forbidden") than calm specific (0.33) or coaching feedback (0.32).'
+      'Both angry yelling (1.22 hits/rule) and vague blame (1.22) gave about 3.7 times as many unconditional prohibition tokens ("never", "always", "strictly forbidden") as calm specific (0.33) or coaching feedback (0.32).'
     )
   );
 
   const strip = statStrip('trauma-enc-stat-strip', [
     { value: '11.7% vs 0.0%', label: 'Over-generalized Turn-1 scars: angry yelling vs. calm / coaching', color: C.prop },
-    { value: '3.8× Bans', label: 'Absolute prohibition words in angry/blame (1.22) vs. coaching (0.32)', color: C.propMuted },
+    { value: '3.7× Bans', label: 'Absolute prohibition words after angry or vague-blame feedback (1.22 each) vs. calm or coaching (0.32–0.33)', color: C.propMuted },
     { value: '33% → 72%', label: 'Explicit why/expiry rationale rate under coaching_root_cause', color: C.green },
     { value: '91.7% / 0.0%', label: 'Turn-2 single-rule refusal stayed low (1.7% yelling); accumulation drives lockup', color: C.oss }
   ]);

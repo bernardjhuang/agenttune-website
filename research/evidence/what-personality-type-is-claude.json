@@ -5,7 +5,7 @@
   "question": "What personality scores do Anthropic's four Claude families give in fresh chats, and how steady are they?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-09-25",
@@ -28,6 +28,13 @@
       "type": "revision",
       "title": "Summary opens with the families on the page",
       "change": "The summary opened with the page's question followed by a colon. It now opens 'Across the 4 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "type": "revision",
+      "title": "Claude: results are API runs, not the Claude app",
+      "change": "The Limits did not say the runs were API calls with one fixed prompt, no memory and no app settings. The Generalisation limit now says so and that the Claude app can answer differently. No number changed."
     }
   ],
   "collected": {
@@ -250,7 +257,7 @@
     },
     {
       "kind": "generalisation",
-      "text": "One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions."
+      "text": "One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions. Scope. These are API checkpoints answering one fixed prompt in fresh chats with no memory or app settings. The Claude app adds its own system prompts, memory and style settings, so its answers can differ."
     }
   ],
   "would_change_this": "A rerun at one fixed temperature and reasoning setting, with items asked in separate chats, and a test of whether these self-reported profiles predict behaviour on real tasks.",

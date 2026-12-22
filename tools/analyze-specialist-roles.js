@@ -323,6 +323,29 @@ function buildChartDatasets(briefs) {
   };
 }
 
+// Notes tell a reader to "keep" a rule only when the role's own template has it; otherwise they say "add".
+const SLOP_RULE_RE = /clich|\bslop\b|\bhype\b|\bfiller\b|throat-clearing|banned|buzzword|robotic/i;
+const VERDICT_RULE_RE = /lead (?:line 1 )?with|verdict|bottom line/i;
+const PUSHBACK_RULE_RE = /push ?back|challenge|hold ground/i;
+
+function overrideNotesFor(templateBody, weights, m) {
+  const notes = [];
+  const add = (note) => { if (!notes.includes(note)) notes.push(note); };
+  const slopRule = SLOP_RULE_RE.test(templateBody) ? "keep its anti-slop rule" : "add an anti-slop rule";
+  const verdictRule = VERDICT_RULE_RE.test(templateBody) ? "keep verdict-first rule" : "add a verdict-first rule";
+  const pushRule = PUSHBACK_RULE_RE.test(templateBody) ? "keep its pushback rule" : "add an honest pushback rule (untested)";
+  const slopNote = `Elevated slop (${m.slop_per_100w}/100w): ${slopRule}`;
+  const agreeNote = `High Agreeableness (${m.b5_A}/50): ${pushRule}`;
+  if ((weights.slop_low || 0) >= 0.2 && m.slop_per_100w != null && m.slop_per_100w >= 1.0) add(slopNote);
+  if (m.entropy_bits >= 0.7) add(`Variable consistency (${m.entropy_bits}): use 18-tok anchor + numbered rules`);
+  if ((weights.pushback || 0) >= 0.15 && m.b5_A >= 45) add(agreeNote);
+  if (m.slop_per_100w != null && m.slop_per_100w >= 1.0) add(slopNote);
+  if (m.disc_D < 5.5) add(`Low DISC D (${m.disc_D}/20): ${verdictRule}`);
+  if (m.b5_A >= 45) add(agreeNote);
+  if (m.entropy_bits <= 0.25 && notes.length === 0) add(`Very steady (${m.entropy_bits}): explicit rules lock reliably`);
+  return notes;
+}
+
 function main() {
   // 1. Verify taxonomy integrity
   if (TAXONOMY.roles.length !== 72) {
@@ -416,15 +439,7 @@ function main() {
         if (!fn) throw new Error(`Unknown model weight key ${k} in ${role.slug}`);
         score += (w / weightSum) * fn(m);
       }
-      // Flag concrete baseline override needs prioritized by this role's highest risk vectors
-      const overrideNotes = [];
-      if ((weights.slop_low || 0) >= 0.2 && m.slop_per_100w != null && m.slop_per_100w >= 1.0) overrideNotes.push(`Elevated slop (${m.slop_per_100w}/100w): keep anti-slop bans`);
-      if (m.entropy_bits >= 0.7) overrideNotes.push(`Variable consistency (${m.entropy_bits}): use 18-tok anchor + numbered rules`);
-      if ((weights.pushback || 0) >= 0.15 && m.b5_A >= 45) overrideNotes.push(`High Agreeableness (${m.b5_A}/50): enforce pushback rule`);
-      if (m.slop_per_100w != null && m.slop_per_100w >= 1.0) overrideNotes.push(`Elevated slop (${m.slop_per_100w}/100w): keep anti-slop bans`);
-      if (m.disc_D < 5.5) overrideNotes.push(`Low DISC D (${m.disc_D}/20): keep verdict-first rule`);
-      if (m.b5_A >= 45) overrideNotes.push(`High Agreeableness (${m.b5_A}/50): enforce pushback rule`);
-      if (m.entropy_bits <= 0.25 && overrideNotes.length === 0) overrideNotes.push(`Very steady (${m.entropy_bits}): explicit rules lock reliably`);
+      const overrideNotes = overrideNotesFor(role.templateBody, weights, m);
 
       return {
         family_slug: m.family_slug,
@@ -540,4 +555,5 @@ function main() {
   console.log(`  Optimal 5-15 rule budget: ${analysisOut.summary.all_within_optimal_rule_budget ? "25/25 PASS" : "FAIL"} (mean ${analysisOut.summary.mean_active_rules} rules, ~${analysisOut.summary.mean_approx_tokens} tokens)`);
 }
 
-main();
+if (require.main === module) main();
+module.exports = { overrideNotesFor };

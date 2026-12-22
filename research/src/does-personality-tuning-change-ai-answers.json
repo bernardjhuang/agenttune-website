@@ -4,11 +4,11 @@
   "published": "2026-09-25",
   "updated": "2026-12-21",
   "title": "Does Personality Tuning Change AI Answers? (540 Runs)",
-  "description": "540 tests on 3 main models plus a Claude Opus pilot. Plain rules lifted DeepSeek V4 Pro from 78.3% to 95.0% on 5 of 20 tasks (+11.7 points by a second jury).",
+  "description": "Plain rules lifted DeepSeek V4 Pro from 78.3% to 95.0% (+16.7; +11.7 by a second jury) in 540 tests. An INTJ label added nothing; a label alone was not tested.",
   "pill": "AI behavior · November 2026 · 540 replies",
   "h1": "Does personality tuning change AI answers?",
   "dek": "We tried the same 20 tasks with default settings, plain instructions and those instructions plus an INTJ label.",
-  "lede": "Plain rules changed accuracy by different amounts on three main models. The clear gain is on one model, DeepSeek V4 Pro, and it comes from 5 of the 20 tasks: +16.7 points by the original grader and +11.7 points by a second jury. The jury did not confirm the filler result. This study did not test a personality label on its own, so its data cannot rule out a benefit from one. A separate Claude check tested a word limit, and an earlier pilot looked at how answers begin.",
+  "lede": "We did not test a personality label on its own. Plain rules changed accuracy by different amounts on three main models. The clear gain is on one model, DeepSeek V4 Pro, and it comes from 5 of the 20 tasks: +16.7 points by the original grader and +11.7 points by a second jury. The jury did not confirm the filler result. So these data cannot rule out a benefit from a label alone. A separate Claude check tested a word limit, and an earlier pilot looked at how answers begin.",
   "answer": "Accuracy depended on the model. With plain rules, DeepSeek V4 Pro went from 78.3% to 95.0% correct: +16.7 points by the original grader (task-clustered 95% CI +3.3 to +31.7; 5 of 20 tasks improved and none got worse) and +11.7 points by a second jury (83.3% to 95.0%; task-clustered 95% CI +1.7 to +25.0; 4 of 20 tasks improved and none got worse). Claude Fable 5.2 went from 96.7% to 100%. GPT-6.2 Sol went from 100% to 98.3%, a difference of one reply. The claim that rules cut filler on DeepSeek did not hold under the second jury.",
   "sections": [
     {

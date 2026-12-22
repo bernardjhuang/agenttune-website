@@ -163,6 +163,10 @@ test('render helpers: formats, missing values, estimable false', () => {
   assert.match(rc, /not estimable/);
   assert.match(rc, /Cohen&#39;s kappa|Cohen's kappa/);
   assert.match(rc, /No tested model shares the judge's family/);
+  // With several judges, the promise is per reply: the pool may include the lab of another tested model.
+  const pool = EV.runCardSection({ ...ev, judge: { ...ev.judge, models: ['x/y', 'z/w'] } }).html;
+  assert.match(pool, /No judge graded a reply from its own developer/);
+  assert.doesNotMatch(pool, /No tested model shares/);
   const chips = EV.chipsHtml(ev);
   assert.match(chips, /3-family blind jury/);
   assert.match(chips, /Questionnaire answers, not behaviour/);

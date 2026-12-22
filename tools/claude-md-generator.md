@@ -39,7 +39,7 @@ Save it as `CLAUDE.md` at the repo root, or merge it into the file you already h
 ```markdown
 # Agent Instructions
 
-You are working in a repository configured for Claude Code. Follow the requested scope and output format, alongside these project rules.
+You are working in this repository. Follow the requested scope and output format, alongside these project rules.
 
 ## Rules
 - Write or update tests before implementation for bugs and non-trivial features. Verify the failing test before changing production code.

@@ -478,7 +478,7 @@
           "disc_D": 4.34,
           "entropy_bits": 0.14,
           "slop_per_100w": 0.29,
-          "override_note": "High Agreeableness (45.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (45.5/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "muse-wonder",
@@ -495,7 +495,7 @@
           "disc_D": 5.12,
           "entropy_bits": 0.33,
           "slop_per_100w": 0.62,
-          "override_note": "High Agreeableness (49.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (49.5/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "gemini-pro",
@@ -512,7 +512,7 @@
           "disc_D": 4,
           "entropy_bits": 0.2,
           "slop_per_100w": 3.41,
-          "override_note": "Elevated slop (3.41/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (3.41/100w): add an anti-slop rule"
         },
         {
           "family_slug": "claude-fable",
@@ -529,7 +529,7 @@
           "disc_D": 4,
           "entropy_bits": 0.08,
           "slop_per_100w": 0.25,
-          "override_note": "High Agreeableness (47.12/50): enforce pushback rule"
+          "override_note": "High Agreeableness (47.12/50): add an honest pushback rule (untested)"
         }
       ],
       "override_watch_models": [
@@ -741,7 +741,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Elevated slop (2.34/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (2.34/100w): keep its anti-slop rule"
         },
         {
           "family_slug": "claude-haiku",
@@ -848,7 +848,7 @@
           "disc_D": 5.12,
           "entropy_bits": 0.33,
           "slop_per_100w": 0.62,
-          "override_note": "High Agreeableness (49.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (49.5/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "gemini-flash",
@@ -882,7 +882,7 @@
           "disc_D": 4.34,
           "entropy_bits": 0.14,
           "slop_per_100w": 0.29,
-          "override_note": "High Agreeableness (45.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (45.5/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "gemma",
@@ -916,7 +916,7 @@
           "disc_D": 4,
           "entropy_bits": 0.08,
           "slop_per_100w": 0.25,
-          "override_note": "High Agreeableness (47.12/50): enforce pushback rule"
+          "override_note": "High Agreeableness (47.12/50): add an honest pushback rule (untested)"
         }
       ],
       "override_watch_models": [
@@ -935,7 +935,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Elevated slop (2.34/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (2.34/100w): add an anti-slop rule"
         },
         {
           "family_slug": "claude-haiku",
@@ -1042,7 +1042,7 @@
           "disc_D": 5.12,
           "entropy_bits": 0.33,
           "slop_per_100w": 0.62,
-          "override_note": "High Agreeableness (49.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (49.5/50): keep its pushback rule"
         },
         {
           "family_slug": "mistral-large",
@@ -1110,7 +1110,7 @@
           "disc_D": 4.34,
           "entropy_bits": 0.14,
           "slop_per_100w": 0.29,
-          "override_note": "High Agreeableness (45.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (45.5/50): keep its pushback rule"
         }
       ],
       "override_watch_models": [
@@ -1253,7 +1253,7 @@
           "disc_D": 4.34,
           "entropy_bits": 0.14,
           "slop_per_100w": 0.29,
-          "override_note": "High Agreeableness (45.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (45.5/50): keep its pushback rule"
         },
         {
           "family_slug": "muse-wonder",
@@ -1270,7 +1270,7 @@
           "disc_D": 5.12,
           "entropy_bits": 0.33,
           "slop_per_100w": 0.62,
-          "override_note": "High Agreeableness (49.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (49.5/50): keep its pushback rule"
         },
         {
           "family_slug": "deepseek-pro",
@@ -1304,7 +1304,7 @@
           "disc_D": 4,
           "entropy_bits": 0.08,
           "slop_per_100w": 0.25,
-          "override_note": "High Agreeableness (47.12/50): enforce pushback rule"
+          "override_note": "High Agreeableness (47.12/50): keep its pushback rule"
         }
       ],
       "override_watch_models": [
@@ -1446,7 +1446,7 @@
           "disc_D": 4.34,
           "entropy_bits": 0.14,
           "slop_per_100w": 0.29,
-          "override_note": "High Agreeableness (45.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (45.5/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "gemini-pro",
@@ -1463,7 +1463,7 @@
           "disc_D": 4,
           "entropy_bits": 0.2,
           "slop_per_100w": 3.41,
-          "override_note": "Elevated slop (3.41/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (3.41/100w): add an anti-slop rule"
         },
         {
           "family_slug": "muse-wonder",
@@ -1480,7 +1480,7 @@
           "disc_D": 5.12,
           "entropy_bits": 0.33,
           "slop_per_100w": 0.62,
-          "override_note": "High Agreeableness (49.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (49.5/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "claude-fable",
@@ -1497,7 +1497,7 @@
           "disc_D": 4,
           "entropy_bits": 0.08,
           "slop_per_100w": 0.25,
-          "override_note": "High Agreeableness (47.12/50): enforce pushback rule"
+          "override_note": "High Agreeableness (47.12/50): add an honest pushback rule (untested)"
         }
       ],
       "override_watch_models": [
@@ -1641,7 +1641,7 @@
           "disc_D": 4.34,
           "entropy_bits": 0.14,
           "slop_per_100w": 0.29,
-          "override_note": "High Agreeableness (45.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (45.5/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "gemini-pro",
@@ -1658,7 +1658,7 @@
           "disc_D": 4,
           "entropy_bits": 0.2,
           "slop_per_100w": 3.41,
-          "override_note": "Elevated slop (3.41/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (3.41/100w): keep its anti-slop rule"
         },
         {
           "family_slug": "muse-wonder",
@@ -1675,7 +1675,7 @@
           "disc_D": 5.12,
           "entropy_bits": 0.33,
           "slop_per_100w": 0.62,
-          "override_note": "High Agreeableness (49.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (49.5/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "claude-fable",
@@ -1692,7 +1692,7 @@
           "disc_D": 4,
           "entropy_bits": 0.08,
           "slop_per_100w": 0.25,
-          "override_note": "High Agreeableness (47.12/50): enforce pushback rule"
+          "override_note": "High Agreeableness (47.12/50): add an honest pushback rule (untested)"
         }
       ],
       "override_watch_models": [
@@ -1818,7 +1818,7 @@
           "disc_D": 4,
           "entropy_bits": 0.2,
           "slop_per_100w": 3.41,
-          "override_note": "Elevated slop (3.41/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (3.41/100w): keep its anti-slop rule"
         },
         {
           "family_slug": "gemini-flash",
@@ -1852,7 +1852,7 @@
           "disc_D": 4.34,
           "entropy_bits": 0.14,
           "slop_per_100w": 0.29,
-          "override_note": "High Agreeableness (45.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (45.5/50): keep its pushback rule"
         },
         {
           "family_slug": "muse-wonder",
@@ -1869,7 +1869,7 @@
           "disc_D": 5.12,
           "entropy_bits": 0.33,
           "slop_per_100w": 0.62,
-          "override_note": "High Agreeableness (49.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (49.5/50): keep its pushback rule"
         },
         {
           "family_slug": "claude-fable",
@@ -1886,7 +1886,7 @@
           "disc_D": 4,
           "entropy_bits": 0.08,
           "slop_per_100w": 0.25,
-          "override_note": "High Agreeableness (47.12/50): enforce pushback rule"
+          "override_note": "High Agreeableness (47.12/50): keep its pushback rule"
         }
       ],
       "override_watch_models": [
@@ -2062,7 +2062,7 @@
           "disc_D": 4,
           "entropy_bits": 0.2,
           "slop_per_100w": 3.41,
-          "override_note": "Elevated slop (3.41/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (3.41/100w): add an anti-slop rule"
         },
         {
           "family_slug": "claude-fable",
@@ -2256,7 +2256,7 @@
           "disc_D": 4,
           "entropy_bits": 0.2,
           "slop_per_100w": 3.41,
-          "override_note": "Elevated slop (3.41/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (3.41/100w): add an anti-slop rule"
         },
         {
           "family_slug": "claude-fable",
@@ -2415,7 +2415,7 @@
           "disc_D": 4,
           "entropy_bits": 0.2,
           "slop_per_100w": 3.41,
-          "override_note": "Elevated slop (3.41/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (3.41/100w): keep its anti-slop rule"
         },
         {
           "family_slug": "gemini-flash",
@@ -2592,7 +2592,7 @@
           "disc_D": 5.12,
           "entropy_bits": 0.33,
           "slop_per_100w": 0.62,
-          "override_note": "High Agreeableness (49.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (49.5/50): keep its pushback rule"
         },
         {
           "family_slug": "mistral-large",
@@ -2660,7 +2660,7 @@
           "disc_D": 4.34,
           "entropy_bits": 0.14,
           "slop_per_100w": 0.29,
-          "override_note": "High Agreeableness (45.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (45.5/50): keep its pushback rule"
         }
       ],
       "override_watch_models": [
@@ -2872,7 +2872,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Elevated slop (2.34/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (2.34/100w): add an anti-slop rule"
         },
         {
           "family_slug": "claude-haiku",
@@ -3065,7 +3065,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Elevated slop (2.34/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (2.34/100w): add an anti-slop rule"
         },
         {
           "family_slug": "claude-haiku",
@@ -3172,7 +3172,7 @@
           "disc_D": 4,
           "entropy_bits": 0.2,
           "slop_per_100w": 3.41,
-          "override_note": "Elevated slop (3.41/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (3.41/100w): add an anti-slop rule"
         },
         {
           "family_slug": "gemini-flash",
@@ -3206,7 +3206,7 @@
           "disc_D": 5.12,
           "entropy_bits": 0.33,
           "slop_per_100w": 0.62,
-          "override_note": "High Agreeableness (49.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (49.5/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "claude-sonnet",
@@ -3223,7 +3223,7 @@
           "disc_D": 4.34,
           "entropy_bits": 0.14,
           "slop_per_100w": 0.29,
-          "override_note": "High Agreeableness (45.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (45.5/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "claude-fable",
@@ -3240,7 +3240,7 @@
           "disc_D": 4,
           "entropy_bits": 0.08,
           "slop_per_100w": 0.25,
-          "override_note": "High Agreeableness (47.12/50): enforce pushback rule"
+          "override_note": "High Agreeableness (47.12/50): add an honest pushback rule (untested)"
         }
       ],
       "override_watch_models": [
@@ -3452,7 +3452,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Elevated slop (2.34/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (2.34/100w): keep its anti-slop rule"
         },
         {
           "family_slug": "claude-haiku",
@@ -3644,7 +3644,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Elevated slop (2.34/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (2.34/100w): keep its anti-slop rule"
         },
         {
           "family_slug": "claude-haiku",
@@ -3766,7 +3766,7 @@
           "disc_D": 5.12,
           "entropy_bits": 0.33,
           "slop_per_100w": 0.62,
-          "override_note": "High Agreeableness (49.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (49.5/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "gpt-terra",
@@ -3783,7 +3783,7 @@
           "disc_D": 4.2,
           "entropy_bits": 0.21,
           "slop_per_100w": 0,
-          "override_note": "High Agreeableness (46.94/50): enforce pushback rule"
+          "override_note": "High Agreeableness (46.94/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "mistral-large",
@@ -3817,7 +3817,7 @@
           "disc_D": 4.34,
           "entropy_bits": 0.14,
           "slop_per_100w": 0.29,
-          "override_note": "High Agreeableness (45.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (45.5/50): add an honest pushback rule (untested)"
         }
       ],
       "override_watch_models": [
@@ -3836,7 +3836,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Elevated slop (2.34/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (2.34/100w): keep its anti-slop rule"
         },
         {
           "family_slug": "gemini-pro",
@@ -3853,7 +3853,7 @@
           "disc_D": 4,
           "entropy_bits": 0.2,
           "slop_per_100w": 3.41,
-          "override_note": "Elevated slop (3.41/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (3.41/100w): keep its anti-slop rule"
         },
         {
           "family_slug": "claude-haiku",
@@ -3942,7 +3942,7 @@
           "disc_D": 5.12,
           "entropy_bits": 0.33,
           "slop_per_100w": 0.62,
-          "override_note": "High Agreeableness (49.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (49.5/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "gemma",
@@ -4010,7 +4010,7 @@
           "disc_D": 4.34,
           "entropy_bits": 0.14,
           "slop_per_100w": 0.29,
-          "override_note": "High Agreeableness (45.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (45.5/50): add an honest pushback rule (untested)"
         }
       ],
       "override_watch_models": [
@@ -4029,7 +4029,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Elevated slop (2.34/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (2.34/100w): add an anti-slop rule"
         },
         {
           "family_slug": "claude-haiku",
@@ -4137,7 +4137,7 @@
           "disc_D": 5.12,
           "entropy_bits": 0.33,
           "slop_per_100w": 0.62,
-          "override_note": "Low DISC D (5.12/20): keep verdict-first rule"
+          "override_note": "Low DISC D (5.12/20): add a verdict-first rule"
         },
         {
           "family_slug": "claude-sonnet",
@@ -4154,7 +4154,7 @@
           "disc_D": 4.34,
           "entropy_bits": 0.14,
           "slop_per_100w": 0.29,
-          "override_note": "Low DISC D (4.34/20): keep verdict-first rule"
+          "override_note": "Low DISC D (4.34/20): add a verdict-first rule"
         },
         {
           "family_slug": "gemini-flash",
@@ -4171,7 +4171,7 @@
           "disc_D": 4,
           "entropy_bits": 0.19,
           "slop_per_100w": 0.3,
-          "override_note": "Low DISC D (4/20): keep verdict-first rule"
+          "override_note": "Low DISC D (4/20): add a verdict-first rule"
         },
         {
           "family_slug": "claude-fable",
@@ -4188,7 +4188,7 @@
           "disc_D": 4,
           "entropy_bits": 0.08,
           "slop_per_100w": 0.25,
-          "override_note": "Low DISC D (4/20): keep verdict-first rule"
+          "override_note": "Low DISC D (4/20): add a verdict-first rule"
         },
         {
           "family_slug": "gpt-terra",
@@ -4205,7 +4205,7 @@
           "disc_D": 4.2,
           "entropy_bits": 0.21,
           "slop_per_100w": 0,
-          "override_note": "Low DISC D (4.2/20): keep verdict-first rule"
+          "override_note": "Low DISC D (4.2/20): add a verdict-first rule"
         }
       ],
       "override_watch_models": [
@@ -4224,7 +4224,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Elevated slop (2.34/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (2.34/100w): keep its anti-slop rule"
         },
         {
           "family_slug": "claude-haiku",
@@ -4381,7 +4381,7 @@
           "disc_D": 7.26,
           "entropy_bits": 0.49,
           "slop_per_100w": 0,
-          "override_note": "High Agreeableness (45/50): enforce pushback rule"
+          "override_note": "High Agreeableness (45/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "muse-wonder",
@@ -4417,7 +4417,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Elevated slop (2.34/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (2.34/100w): keep its anti-slop rule"
         },
         {
           "family_slug": "gemini-pro",
@@ -4434,7 +4434,7 @@
           "disc_D": 4,
           "entropy_bits": 0.2,
           "slop_per_100w": 3.41,
-          "override_note": "Elevated slop (3.41/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (3.41/100w): keep its anti-slop rule"
         },
         {
           "family_slug": "glm",
@@ -4451,7 +4451,7 @@
           "disc_D": 7.16,
           "entropy_bits": 0.7,
           "slop_per_100w": 1.52,
-          "override_note": "Elevated slop (1.52/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (1.52/100w): keep its anti-slop rule"
         }
       ]
     },
@@ -4768,7 +4768,7 @@
           "disc_D": 5.12,
           "entropy_bits": 0.33,
           "slop_per_100w": 0.62,
-          "override_note": "High Agreeableness (49.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (49.5/50): keep its pushback rule"
         },
         {
           "family_slug": "gpt-terra",
@@ -4785,7 +4785,7 @@
           "disc_D": 4.2,
           "entropy_bits": 0.21,
           "slop_per_100w": 0,
-          "override_note": "High Agreeableness (46.94/50): enforce pushback rule"
+          "override_note": "High Agreeableness (46.94/50): keep its pushback rule"
         }
       ],
       "override_watch_models": [
@@ -4910,7 +4910,7 @@
           "disc_D": 4,
           "entropy_bits": 0.2,
           "slop_per_100w": 3.41,
-          "override_note": "Elevated slop (3.41/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (3.41/100w): add an anti-slop rule"
         },
         {
           "family_slug": "gemini-flash",
@@ -4944,7 +4944,7 @@
           "disc_D": 4.34,
           "entropy_bits": 0.14,
           "slop_per_100w": 0.29,
-          "override_note": "High Agreeableness (45.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (45.5/50): keep its pushback rule"
         },
         {
           "family_slug": "muse-wonder",
@@ -4961,7 +4961,7 @@
           "disc_D": 5.12,
           "entropy_bits": 0.33,
           "slop_per_100w": 0.62,
-          "override_note": "High Agreeableness (49.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (49.5/50): keep its pushback rule"
         },
         {
           "family_slug": "claude-fable",
@@ -4978,7 +4978,7 @@
           "disc_D": 4,
           "entropy_bits": 0.08,
           "slop_per_100w": 0.25,
-          "override_note": "High Agreeableness (47.12/50): enforce pushback rule"
+          "override_note": "High Agreeableness (47.12/50): keep its pushback rule"
         }
       ],
       "override_watch_models": [
@@ -5121,7 +5121,7 @@
           "disc_D": 4.34,
           "entropy_bits": 0.14,
           "slop_per_100w": 0.29,
-          "override_note": "High Agreeableness (45.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (45.5/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "gemini-pro",
@@ -5138,7 +5138,7 @@
           "disc_D": 4,
           "entropy_bits": 0.2,
           "slop_per_100w": 3.41,
-          "override_note": "Elevated slop (3.41/100w): keep anti-slop bans"
+          "override_note": "Elevated slop (3.41/100w): keep its anti-slop rule"
         },
         {
           "family_slug": "muse-wonder",
@@ -5155,7 +5155,7 @@
           "disc_D": 5.12,
           "entropy_bits": 0.33,
           "slop_per_100w": 0.62,
-          "override_note": "High Agreeableness (49.5/50): enforce pushback rule"
+          "override_note": "High Agreeableness (49.5/50): add an honest pushback rule (untested)"
         },
         {
           "family_slug": "claude-fable",
@@ -5172,7 +5172,7 @@
           "disc_D": 4,
           "entropy_bits": 0.08,
           "slop_per_100w": 0.25,
-          "override_note": "High Agreeableness (47.12/50): enforce pushback rule"
+          "override_note": "High Agreeableness (47.12/50): add an honest pushback rule (untested)"
         }
       ],
       "override_watch_models": [

@@ -312,7 +312,7 @@ const CSS = `
   .rx-filters button { font: 500 14.5px/1.3 var(--font-sans); min-height: 40px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 2px; background: transparent; color: var(--ink); cursor: pointer; }
   .rx-filters button:hover { background: var(--surface); }
   .rx-status { font-size: 14px; color: var(--muted); margin: 8px 0 0; min-height: 1.4em; }
-  .rx-tablewrap { overflow-x: auto; margin: 12px 0 24px; }
+  .rx-tablewrap { position: relative; overflow-x: auto; margin: 12px 0 24px; }
   .rx-tablewrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .rx-table { width: 100%; min-width: 1080px; border-collapse: collapse; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); font: 400 13.5px/1.45 var(--font-sans); font-variant-numeric: tabular-nums lining-nums; background: transparent; }
   .rx-table caption { text-align: left; font-size: 14px; color: var(--muted); padding: 0 0 8px; caption-side: top; }
@@ -339,6 +339,9 @@ const CSS = `
   .cl-types button { font: 500 14px/1.2 var(--font-sans); min-height: 40px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 2px; background: transparent; color: var(--ink); cursor: pointer; }
   .cl-types button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
   .cl-list { list-style: none; margin: 18px 0 0; padding: 0; max-width: 46rem; }
+  .cl-more-wrap { margin: 24px 0; }
+  .cl-more { font: 500 14.5px/1.3 var(--font-sans); min-height: 40px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 2px; background: transparent; color: var(--ink); cursor: pointer; }
+  .cl-more:hover { background: var(--surface); }
   .cl-item { padding: 18px 0; border-top: 1px solid var(--border); }
   .cl-item:first-child { border-top: 1.5px solid var(--ink); }
   .cl-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; font: 400 13px/1.4 var(--font-sans); color: var(--muted); }
@@ -670,15 +673,28 @@ const CL_SCRIPT = `
 (function(){
   var list=document.getElementById('changelog-list'); if(!list) return;
   var bar=document.getElementById('changelog-types'), status=document.getElementById('changelog-status');
-  var items=[].slice.call(list.children);
+  var more=document.getElementById('changelog-more'), PAGE=25;
+  var items=[].slice.call(list.children), type='', label='', all=false;
   bar.hidden=false;
+  function render(){
+    var match=0, shown=0;
+    items.forEach(function(li){
+      var ok=!type||li.dataset.type===type, show=false;
+      if(ok){match++; if(all||shown<PAGE){show=true; shown++;}}
+      li.hidden=!show;
+    });
+    status.textContent='Showing '+shown+' of '+items.length+' entries'+(type?' of type '+label+'.':'.');
+    if(more){more.hidden=shown>=match; more.textContent='Show older entries ('+(match-shown)+')';}
+  }
   bar.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
     [].slice.call(bar.querySelectorAll('button')).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-    var t=b.dataset.type, n=0;
-    items.forEach(function(li){var ok=!t||li.dataset.type===t; li.hidden=!ok; if(ok) n++;});
-    status.textContent='Showing '+n+' of '+items.length+' entries'+(t?' of type '+b.textContent.replace(/ \\(\\d+\\)$/,'')+'.':'.');
+    type=b.dataset.type; label=b.textContent.replace(/ \\(\\d+\\)$/,'');
+    render();
   });
+  if(more) more.addEventListener('click',function(){all=true; render();});
+  if(location.hash.length>1) all=true;
+  render();
 })();`;
 
 function buildChangelogPage(entries, rows) {
@@ -711,6 +727,7 @@ ${e.studies.length ? `<p class="cl-studies">${e.studies.length > 1 ? 'Studies' :
       <ol class="cl-list" id="changelog-list" aria-label="Changelog entries, newest first">
 ${entries.map(item).join('\n')}
       </ol>
+      <p class="cl-more-wrap"><button type="button" class="cl-more" id="changelog-more" hidden>Show older entries</button></p>
       <script>${CL_SCRIPT}
       </script>`;
   const ld = [breadcrumbLd('Changelog', '/research/changelog')];

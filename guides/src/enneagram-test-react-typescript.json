@@ -2,7 +2,7 @@
   "slug": "enneagram-test-react-typescript",
   "route": "/guides/enneagram-test-react-typescript",
   "published": "2026-09-25",
-  "updated": "2026-11-20",
+  "updated": "2026-12-21",
   "title": "Enneagram Test Code (GitHub, MIT JS Scorer + React Starter)",
   "description": "Copy-paste MIT JavaScript Enneagram scorer (score.js), live 36-item tie-preserving demo & runnable React + TypeScript ZIP. Zero backend or API keys.",
   "pill": "Developer resource · runnable starter & JS scorer",
@@ -21,7 +21,7 @@
     },
     {
       "h2": "Use the scorer in Node or a browser.",
-      "html": "<p>In Node CommonJS, load <code>score.js</code> directly:</p><div class=\"guide-snippet\">const { score } = require('./score.js');\nconst answers = Array(36).fill(3);\nanswers.fill(5, 16, 20); // Type 5 items (indices 16-19)\nconsole.log(score(answers));\n// leaders: [5], dominantType: 5, topScore: 20</div><p>In the React + TypeScript starter, <code>public/score.js</code> loads once and <code>src/scorer.ts</code> wraps it:</p><pre><code>interface Score {\n  version: string;\n  scores: Record&lt;string, number&gt;;\n  topScore: number;\n  leaders: number[];\n  tied: boolean;\n  dominantType: number | null;\n}</code></pre><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Field</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><th scope=\"row\"><code>version</code></th><td><code>agenttune-enneagram-36-v1</code> (36-input, 9-type format).</td></tr><tr><th scope=\"row\"><code>scores</code></th><td>Raw totals (4–20) for types <code>1</code>–<code>9</code> (no reversed items).</td></tr><tr><th scope=\"row\"><code>topScore</code></th><td>Highest total across all nine types.</td></tr><tr><th scope=\"row\"><code>leaders</code></th><td>Sorted list of every type matching <code>topScore</code>.</td></tr><tr><th scope=\"row\"><code>tied</code></th><td><code>true</code> when two or more types share <code>topScore</code>.</td></tr><tr><th scope=\"row\"><code>dominantType</code></th><td>Single winner <code>1</code>–<code>9</code>, or <code>null</code> when tied.</td></tr></tbody></table></div><p>The scorer rejects short arrays, strings, decimals, and numbers outside 1–5 so missing answers never silently turn into neutral.</p>"
+      "html": "<p>In Node CommonJS, load <code>score.js</code> directly:</p><div class=\"guide-snippet\">const { score } = require('./score.js');\nconst answers = Array(36).fill(3);\nanswers.fill(5, 16, 20); // Type 5 items (indices 16-19)\nconsole.log(score(answers));\n// leaders: [5], dominantType: 5, topScore: 20</div><p>In the React + TypeScript starter, <code>public/score.js</code> loads once and <code>src/scorer.ts</code> wraps it:</p><pre><code>interface Score {\n  version: string;\n  scores: Record&lt;string, number&gt;;\n  topScore: number;\n  leaders: number[];\n  tied: boolean;\n  dominantType: number | null;\n}</code></pre><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Field</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><th scope=\"row\"><code>version</code></th><td><code>agenttune-nine-group-demo-1</code> (synthetic 36-input, 9-group demo).</td></tr><tr><th scope=\"row\"><code>scores</code></th><td>Raw totals (4–20) for types <code>1</code>–<code>9</code> (no reversed items).</td></tr><tr><th scope=\"row\"><code>topScore</code></th><td>Highest total across all nine types.</td></tr><tr><th scope=\"row\"><code>leaders</code></th><td>Sorted list of every type matching <code>topScore</code>.</td></tr><tr><th scope=\"row\"><code>tied</code></th><td><code>true</code> when two or more types share <code>topScore</code>.</td></tr><tr><th scope=\"row\"><code>dominantType</code></th><td>Single winner <code>1</code>–<code>9</code>, or <code>null</code> when tied.</td></tr></tbody></table></div><p>The scorer rejects short arrays, strings, decimals, and numbers outside 1–5 so missing answers never silently turn into neutral.</p>"
     },
     {
       "h2": "Keep ties honest and make forms keyboard-friendly.",
@@ -86,6 +86,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-21",
+      "note": "Corrected the version value in the scoring format table to match the scorer."
+    },
     {
       "date": "2026-11-16",
       "note": "Consolidated the standalone JS scorer download table, Node/browser code examples, scoring format, and live browser scorer widget into this page."

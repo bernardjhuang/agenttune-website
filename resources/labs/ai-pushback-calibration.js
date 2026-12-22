@@ -24,6 +24,13 @@
     $('score').textContent=(previous?'Retest · ':'')+n+' of 2 answers checked';
     $('insight').textContent=readout(scores);
     $('next').hidden=n!==2||!!previous;
+    // Both checks passed: say so instead of offering a rule to copy.
+    const worked=n===2&&scores.every(s=>s===0);
+    $('next-title').textContent=worked?'Keep your settings':'Try this alternative in a new chat';
+    $('rule').hidden=worked;
+    $('keep').hidden=!worked;
+    $('copy-rule').hidden=worked;
+    $('copy-status').hidden=worked;
     $('comparison').replaceChildren();
     if(previous){
       ['Kept 36','Accepted 102'].forEach((title,i)=>{

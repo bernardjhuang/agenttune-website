@@ -1,7 +1,7 @@
 {
   "slug": "gemini-live-voices-personal-intelligence",
   "published": "2026-11-20",
-  "updated": "2026-12-13",
+  "updated": "2026-12-21",
   "title": "How to Change Gemini Live Voices on Android and iPhone",
   "description": "Change Gemini Live’s voice on Android or iPhone. Find the voice menu, preview your options, and check why some voices may be missing.",
   "pill": "Gemini · Live",
@@ -13,7 +13,7 @@
     {
       "id": "gemini-live-voice-list",
       "h2": "Android and iPhone",
-      "html": "<h3>Find the voice menu</h3><p>Sign in to the Gemini app. Tap <strong>Menu</strong> on the left, then your profile picture or initial. Open <strong>Settings → Gemini’s Voice</strong>.</p><h3>Preview and save</h3><p>Tap a name to hear a sample. Try a second voice, then tap the one you prefer and select <strong>Confirm</strong>.</p><p>Missing the setting? Google offers voice selection only in the mobile app, and availability varies by language.</p>"
+      "html": "<h3>Find the voice menu</h3><p>The steps are the same on Android and iPhone. Open the Gemini app. At the left, tap <strong>Menu</strong>, then open <strong>Settings → Voice → Gemini’s Voice</strong>.</p><h3>Preview and save</h3><p>Tap a name to hear a sample. Try a second voice, then tap the one you prefer and select <strong>Confirm</strong> to save it. A speed slider sits on the same screen.</p><p>Missing the setting? Google offers voice selection only in the mobile app, and availability varies by language.</p>"
     },
     {
       "id": "interactive-gemini-voice-picker",
@@ -41,6 +41,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-21",
+      "note": "Corrected the menu path. Google’s steps are Menu → Settings → Voice → Gemini’s Voice, with no profile picture step, and they are the same on Android and iPhone. The Dec 13 note below said the paths had been checked, but this step had not matched."
+    },
     {
       "date": "2026-12-13",
       "note": "Checked both mobile paths against Google’s instructions, labeled voice names as examples and removed an unverified workaround."

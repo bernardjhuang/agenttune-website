@@ -119,9 +119,11 @@
     const input = form.querySelector('input'), status = form.querySelector('[data-find-status]'), sections = [...document.querySelectorAll('[data-topic]')];
     const run = () => {
       const words = input.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
+      // A typed word matches the start of a word, so “rent” finds rent control and not “current”.
+      const starts = words.map((w) => new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'));
       for (const s of sections) {
         let hits = 0;
-        for (const r of s.querySelectorAll('[data-row]')) { const show = words.length ? words.every((w) => r.dataset.find.includes(w)) : r.dataset.lead === '1'; r.hidden = !show; hits += show; }
+        for (const r of s.querySelectorAll('[data-row]')) { const show = words.length ? starts.every((re) => re.test(r.dataset.find)) : r.dataset.lead === '1'; r.hidden = !show; hits += show; }
         s.hidden = !hits; n += hits; s.querySelector('.st-topic-body')?.classList.toggle('is-searching', words.length > 0);
       }
       for (const x of document.querySelectorAll('[data-hub-extra]')) x.hidden = words.length > 0;

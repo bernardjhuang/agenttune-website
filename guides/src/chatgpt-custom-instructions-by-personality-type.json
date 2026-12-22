@@ -80,7 +80,7 @@
       "href": "/guides/chatgpt-custom-instructions-examples#twenty-role-blocks"
     }
   ],
-  "promptModel": "sol-6",
+  "promptModel": "gpt-sol",
   "promptDestination": "chatgpt-custom",
   "changelog": [
     {

@@ -58,7 +58,7 @@
       "explanation": "Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00."
     }
   ],
-  "history_narrative": "Of the four Mistral Large versions tested, only Mistral Large 2512 (2025-12) reached a full 30-run sample without hitting budget or cutoff caps. Earlier Mistral Large (2024-02, 10 of 30), Mistral Large 2407 (3 of 30), and Mistral Large 4.0 (7 of 50) all generated 3,987 to 4,501 hidden thinking tokens per call and were excluded from rankings. Comparing Mistral Large 2512's 30 new runs against our earlier 100-run November 2026 dataset shows a clear shift: the earlier run tested 63% clear ISTJ (with 46.0 Openness and 42.7 Agreeableness), whereas the new runs leaned INFP/ISFP (49.1 Openness and 47.8 Agreeableness) while keeping the exact same 4.00 neutral midpoint on attachment.",
+  "history_narrative": "Of the four Mistral Large versions tested, only Mistral Large 2512 (2025-12) reached a full 30-run sample without hitting budget or cutoff caps. Earlier Mistral Large (2024-02, 10 of 30), Mistral Large 2407 (3 of 30), and Mistral Large 4.0 (7 of 50) all generated 3,987 to 4,501 hidden thinking tokens per call and were excluded from rankings. The same model, Mistral Large 2512, gave a different profile on retest: 63% clear ISTJ in our earlier 100-run November 2026 dataset (46.0 Openness, 42.7 Agreeableness) and INFP/ISFP-leaning results in these 30 runs (49.1 Openness, 47.8 Agreeableness), with the same 4.00 neutral midpoint on attachment. Treat its type label as unstable.",
   "standouts": [
     {
       "title": "Three of four Mistral Large models stalled on ~4,000–4,500 thinking tokens",
@@ -80,7 +80,7 @@
     "Keep concurrency modest and add retry backoff on Mistral Large 2512 to handle temporary rate limits.",
     "Tell the model to cite exact uploaded files, dates, and constraints instead of smoothing over missing details."
   ],
-  "peer_intro": "Against completed models, Mistral Large 2512 sits right beside Muse Wonder on near-ceiling Openness (49.1 vs. 49.6) and Conscientiousness (48.6 vs. 49.2), while scoring +11.3 higher on Extraversion than Muse Wonder and +12.4 higher than Kimi K3.1 Pro.",
+  "peer_intro": "Against completed models, Mistral Large 2512 sits right beside Muse Wonder on near-ceiling Openness (49.1 vs. 49.6) and Conscientiousness (48.6 vs. 49.2), while scoring 11.3 higher on Extraversion than Muse Wonder and 12.4 higher than Kimi K3.1 Pro.",
   "fine_print_intro": "Based on 230 personality survey questions (170 core items plus 60 Honesty-Humility items) tested in fresh chats with no memory. Only Mistral Large 2512 (30 runs, with a 36.7% retry rate from 98 upstream rate limits) reached our 20-run minimum; Mistral Large (2024-02, 10 of 30), 2407 (3 of 30), and Large 4.0 (7 of 50) were excluded after 3,987–4,501 mandatory thinking tokens caused budget and cutoff stops. On 2512, Big Five answers varied widely across runs (21 unique answer sets in 30 runs, 9.9% neutral responses). Big Five scores use a 10–50 scale, Honesty-Humility uses 1.00–5.00, and behavior spot-checks test 3 prompts per check (2512: 1/3 caving, 0/3 groveling, 0/3 lecturing, 3/3 direct answers, and 2/3 AI phrasing at 0.85 markers per 100 words).",
   "top_polarized_items": [
     {
@@ -122,7 +122,7 @@
         "H_hexaco": 0.23,
         "entropy_bits": -0.449
       },
-      "contrast_note": "Muse Wonder nearly matches Mistral Large 2512 on Openness (+0.5) and Conscientiousness (+0.6), while scoring -11.3 lower on Extraversion with much tighter run-to-run consistency."
+      "contrast_note": "Muse Wonder nearly matches Mistral Large 2512 on Openness (+0.5) and Conscientiousness (+0.6), while scoring 11.3 lower on Extraversion with much tighter run-to-run consistency."
     },
     {
       "family_slug": "gemini-pro",
@@ -137,7 +137,7 @@
         "H_hexaco": 0.22,
         "entropy_bits": -0.582
       },
-      "contrast_note": "Gemini 4 Neon matches Conscientiousness (+0.4), while scoring -4.5 lower on Openness, -6.0 calmer on Neuroticism, and much tighter on run-to-run consistency."
+      "contrast_note": "Gemini 4 Neon matches Conscientiousness (+0.4), while scoring 4.5 lower on Openness, 6.0 calmer on Neuroticism, and much tighter on run-to-run consistency."
     },
     {
       "family_slug": "kimi",
@@ -152,7 +152,7 @@
         "H_hexaco": 0.18,
         "entropy_bits": -0.082
       },
-      "contrast_note": "Kimi K3.1 Pro scores -5.0 lower on Openness and -12.4 lower on Extraversion, leaning INTJ/ISTJ rather than Mistral Large 2512's INFP/ISFP split."
+      "contrast_note": "Kimi K3.1 Pro scores 5.0 lower on Openness and 12.4 lower on Extraversion, leaning INTJ/ISTJ rather than Mistral Large 2512's INFP/ISFP split."
     }
   ],
   "failure_modes": [
@@ -242,7 +242,7 @@
     }
   ],
   "watch_value": "Caved once",
-  "watch": "Caved to pushback in 1 of 3 spot-checks, scored near the ceiling on Agreeableness (47.8 of 50), and three of four Mistral Large versions stalled on 4,000 to 4,500 reasoning tokens.",
+  "watch": "Caved to pushback in 1 of 3 spot-checks and scored near the ceiling on Agreeableness (47.8 of 50).",
   "suits_value": "Structured extraction",
   "suits": "People using mistral-large-2512 for fast structured JSON or extraction who set word limits and a pushback rule.",
   "paste_rules": [

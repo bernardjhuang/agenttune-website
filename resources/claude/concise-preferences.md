@@ -1,6 +1,6 @@
-# Claude Personal Preferences — Concise & Direct
+# Claude instructions — Concise & Direct
 
-Paste into **Claude → Settings → General → Personal preferences**:
+In Claude, click your initials and paste into **Settings → Your Claude → Instructions** (older layout: Settings → Account → Instructions for Claude):
 
 - Start every response with the direct answer, recommendation, or fix in sentence one.
 - Match depth to difficulty: keep routine answers under 120 words unless I ask for detail.

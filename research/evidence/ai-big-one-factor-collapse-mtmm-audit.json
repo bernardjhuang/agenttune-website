@@ -5,7 +5,7 @@
   "question": "Do the Big Five traits, and the other quizzes, separate AI models as independent signals, or is most of the difference one general factor?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -21,6 +21,15 @@
       "date": "2026-12-21",
       "version": "1.2",
       "change": "Text corrected against the data. Fixed three table values (J-P rival link -0.80, not -0.78; attachment anxiety rival link Agreeableness -0.51, not Conscientiousness -0.57; N-S rival link Conscientiousness +0.50, which is larger than the +0.46 convergent link). Fixed the example gap on \"Leave my belongings around\" (2 points, not 4: scored 5 vs 3). Stated that the 9 physical or social items are tagged by keyword and range from 3% to 66% neutral. Described the first factor as a reading, not a tested cause, and gave its 95% interval over models (54% to 76%) beside the 63.6% figure. Removed untested causal wording (RLHF, post-training). The sample unit read \"model mean over 100 fresh sessions (20 models); 10,000 stored answer sheets\"; the 10,000 are answer sheets (one questionnaire in one session), and the unit now says so. The statistics still use 20 model means. No headline number changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "type": "correction",
+      "title": "MTMM audit: interval typo, item grouping and title",
+      "change": "The Sample limit gave the 95% interval for r = -0.84 (Conscientiousness and Neuroticism) as -0.93 to -0.64; the card and data give -0.93 to -0.62. The 9 keyword-tagged items were called human-body or physical items, but none is about the body: five are about social situations (48% to 66% neutral) and four are about tidiness or being the life of the party (3% to 20%). The heading, card label and text now say so, and name the two items that were left out of the range. The title and heading start with \"How\" instead of \"Why\", because this design cannot say why the traits move together. No data value changed.",
+      "before": "Interval -0.93 to -0.64; items about human bodies and social settings; Why AI personality scores collapse onto one general factor",
+      "after": "Interval -0.93 to -0.62; items about social situations and tidiness; How AI personality scores collapse onto one general factor"
     }
   ],
   "collected": {
@@ -227,7 +236,7 @@
     {
       "id": "mid-embodied",
       "finding": 3,
-      "label": "Neutral \"3\" answers on the 9 items tagged as physical or social-setting (percent of answers)",
+      "label": "Neutral \"3\" answers on the 9 keyword-tagged items (percent of answers)",
       "metric": "mean",
       "derive": {
         "file": "research/data/november-2026-factor-collapse-mtmm.csv",
@@ -349,7 +358,7 @@
   "limits": [
     {
       "kind": "sample",
-      "text": "Every correlation and factor share rests on 20 model means, so the intervals are wide: the first factor carries 54% to 76% (95% bootstrap over models), and r = -0.84 for Conscientiousness and Neuroticism has a 95% interval of -0.93 to -0.64. The 20 models are a convenience set, not a random draw."
+      "text": "Every correlation and factor share rests on 20 model means, so the intervals are wide: the first factor carries 54% to 76% (95% bootstrap over models), and r = -0.84 for Conscientiousness and Neuroticism has a 95% interval of -0.93 to -0.62. The 20 models are a convenience set, not a random draw."
     },
     {
       "kind": "instrument",

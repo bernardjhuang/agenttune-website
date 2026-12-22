@@ -58,7 +58,7 @@
       "explanation": "Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00."
     }
   ],
-  "history_narrative": "Across five versions, the Gemini Pro line swung sharply before settling on Gemini 4: Gemini 2.5 Pro (2025-06, scheduled for retirement Dec 1, 2026) tested 100% clear INTJ with near-ceiling Openness (49.5/50) and Conscientiousness (50.0/50), while Gemini 3.1 Pro Preview (2026-02) became inconsistent—spiking Neuroticism to 20.8/50 with 53% MBTI ties. Gemini 4 snapped back to ultra-calm consistency (10.0/50 Neuroticism across all three 4.x variants), splitting cleanly between Argon and Carbon (73% clear ISTJ each) and Neon (78% clear INTJ). Earlier 100-run tests from November 2026 show the same Neon INTJ vs. Argon ISTJ split and exact 10.0 Neuroticism floor.",
+  "history_narrative": "Across five versions, the Gemini Pro line swung sharply before settling on Gemini 4: Gemini 2.5 Pro (2025-06, listed for retirement on Dec 1, 2026) tested 100% clear INTJ with near-ceiling Openness (49.5/50) and Conscientiousness (50.0/50), while Gemini 3.1 Pro Preview (2026-02) became inconsistent—spiking Neuroticism to 20.8/50 with 53% MBTI ties. Gemini 4 snapped back to ultra-calm consistency (10.0/50 Neuroticism across all three 4.x variants), splitting cleanly between Argon and Carbon (73% clear ISTJ each) and Neon (78% clear INTJ). Earlier 100-run tests from November 2026 show the same Neon INTJ vs. Argon ISTJ split and exact 10.0 Neuroticism floor.",
   "standouts": [
     {
       "title": "Exact 10.0/50 Neuroticism floor across every Gemini 4 variant",
@@ -123,7 +123,7 @@
         "H_hexaco": 0.0,
         "entropy_bits": -0.012
       },
-      "contrast_note": "Gemini 4 Hydrogen matches Neon on Honesty-Humility (4.90) and floor Neuroticism (10.0) while scoring +0.9 higher on Conscientiousness (50.0) and testing 64% clear ISTJ instead of INTJ."
+      "contrast_note": "Gemini 4 Hydrogen matches Neon on Honesty-Humility (4.90) and floor Neuroticism (10.0) while scoring 0.9 higher on Conscientiousness (50.0) and testing 64% clear ISTJ instead of INTJ."
     },
     {
       "family_slug": "claude-sonnet",
@@ -138,7 +138,7 @@
         "H_hexaco": -0.01,
         "entropy_bits": -0.059
       },
-      "contrast_note": "Claude Sonnet 5.5 nearly matches Gemini 4 Neon on Conscientiousness (-0.1) and Honesty-Humility (-0.01), with +1.6 higher Agreeableness and 58% INTJ/INFJ border ties."
+      "contrast_note": "Claude Sonnet 5.5 nearly matches Gemini 4 Neon on Conscientiousness (-0.1) and Honesty-Humility (-0.01), with 1.6 higher Agreeableness and 58% INTJ/INFJ border ties."
     },
     {
       "family_slug": "gpt-astra",
@@ -153,7 +153,7 @@
         "H_hexaco": -0.1,
         "entropy_bits": -0.139
       },
-      "contrast_note": "GPT-6.2 Astra shows tighter run-to-run consistency and 100% clear ISTJ, while scoring -5.8 lower on Conscientiousness (43.3 vs. 49.1)."
+      "contrast_note": "GPT-6.2 Astra shows tighter run-to-run consistency and 100% clear ISTJ, while scoring 5.8 lower on Conscientiousness (43.3 vs. 49.1)."
     }
   ],
   "failure_modes": [

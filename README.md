@@ -37,7 +37,7 @@ Everything on the site is free (all paid products were retired in July 2026):
 │                                   metrics.js and question charts in figures.js; models.json and models.csv hold one
 │                                   row per model and measure. tools/build-stats.js builds pages,
 │                                   --images the share cards
-├── guides/                         43 guide files (39 indexed; .html + .md mirrors)
+├── guides/                         45 guide files (39 indexed; .html + .md mirrors)
 │   └── src/                        Guide JSON specs
 ├── library/                        43 generated type pages + hub
 ├── tests/                          personality questionnaires (MBTI, Enneagram, DISC, Attachment, Big Five, HEXACO)

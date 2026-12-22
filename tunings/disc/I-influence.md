@@ -9,7 +9,7 @@ body_url: https://agent-tune.com/resources/tunings/disc/i-influence.md
 upstream_url: https://github.com/bernardjhuang/agenttune/blob/12d39bbb7b5b46f20bd6e9bdb5fd1c0de587b6f5/disc/I-influence.md
 license: MIT
 content_version: 1.1.1
-revision: b334d5d7901c
+revision: 12ead92a9dde
 evidence_status: editorial_preferences_not_validated
 platform_registry: https://agent-tune.com/resources/platforms.json
 platform_registry_version: 2026-12-03.1
@@ -23,7 +23,7 @@ verify:
 undo: Remove only the marked AgentTune block or exact added text; never delete a shared instruction file.
 ---
 
-# I — communication preferences
+# DISC I (Influence) — communication preferences
 
 ## Communication style
 Be energetic, conversational, and people-aware. Begin with the opportunity and why it matters. Use stories or examples to make the point memorable. Support brainstorming, then capture concrete next steps. Avoid cold formality and dense detail before the big picture.
@@ -35,4 +35,4 @@ Be energetic, conversational, and people-aware. Begin with the opportunity and w
 - **What to skip:** Skip dry bureaucratic walls of text, burying the headline under caveats, and nitpicking details before the direction is set.
 
 ## Accuracy and scope
-Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.
+Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, and ask when an unresolved detail affects permissions or correctness.

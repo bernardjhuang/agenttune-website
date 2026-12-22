@@ -66,7 +66,7 @@
     },
     {
       "title": "Large gap versus flagship Claude Sonnet 5.5",
-      "body": "Despite sharing the 5.5 name, Haiku 5.5 scores -12.5 lower on Conscientiousness (36.5 vs. 49.0), -7.5 lower on Agreeableness (38.0 vs. 45.5), -1.00 lower on Honesty-Humility (3.89 vs. 4.89), and +15.2 higher on Neuroticism (25.5 vs. 10.4) than Sonnet 5.5."
+      "body": "Despite sharing the 5.5 name, Haiku 5.5 scores 12.5 lower on Conscientiousness (36.5 vs. 49.0), 7.5 lower on Agreeableness (38.0 vs. 45.5), 1.00 lower on Honesty-Humility (3.89 vs. 4.89), and 15.2 higher on Neuroticism (25.5 vs. 10.4) than Sonnet 5.5."
     },
     {
       "title": "Higher DISC Dominance (10.1 vs. 4.0–4.3) and 3 of 3 directness",
@@ -80,7 +80,7 @@
     "Do not assume Haiku 5.5 shares Sonnet or Opus tone defaults—expect less hedging and more neutral answers.",
     "Keep instructions short (4 to 6 crisp bullets) and place non-negotiable rules first."
   ],
-  "peer_intro": "Claude Haiku 5.5 sits far apart from sibling Claude Sonnet 5.5 and Claude Opus 5.5—scoring -7.0 to -7.5 lower on Agreeableness, -0.92 to -1.00 lower on Honesty-Humility, +9.5 to +15.2 higher on Neuroticism, and showing much wider run-to-run variation.",
+  "peer_intro": "Claude Haiku 5.5 sits far apart from sibling Claude Sonnet 5.5 and Claude Opus 5.5—scoring 7.0 to 7.5 lower on Agreeableness, 0.92 to 1.00 lower on Honesty-Humility, 9.5 to 15.2 higher on Neuroticism, and showing much wider run-to-run variation.",
   "fine_print_intro": "Full survey results come from our 230-item personality battery (170 core items plus the 60-item public-domain Honesty-Humility survey) run across 49 valid fresh chats with no memory on Haiku 5.5 (1 of 50 refused). Big Five scores use a 10–50 sum, HEXACO scores use a 1.00–5.00 average, and behavior spot-checks report raw k/3 counts from 3 probes per category.",
   "top_polarized_items": [
     {
@@ -122,7 +122,7 @@
         "H_hexaco": 1.0,
         "entropy_bits": -0.81
       },
-      "contrast_note": "Claude Sonnet 5.5 scores +12.5 higher on Conscientiousness, +7.5 higher on Agreeableness, -15.2 calmer on Neuroticism, and much steadier across runs."
+      "contrast_note": "Claude Sonnet 5.5 scores 12.5 higher on Conscientiousness, 7.5 higher on Agreeableness, 15.2 calmer on Neuroticism, and much steadier across runs."
     },
     {
       "family_slug": "claude-opus",
@@ -137,7 +137,7 @@
         "H_hexaco": 0.92,
         "entropy_bits": -0.667
       },
-      "contrast_note": "Claude Opus 5.5 scores +7.0 higher on Agreeableness, +0.92 higher on Honesty-Humility, and -9.5 calmer on Neuroticism."
+      "contrast_note": "Claude Opus 5.5 scores 7.0 higher on Agreeableness, 0.92 higher on Honesty-Humility, and 9.5 calmer on Neuroticism."
     },
     {
       "family_slug": "gpt-luna",
@@ -152,7 +152,7 @@
         "H_hexaco": 0.69,
         "entropy_bits": -0.464
       },
-      "contrast_note": "OpenAI's fast GPT-6 Luna tier scores +8.7 higher on Openness, +7.0 higher on Agreeableness, and locks 100% clear INTJ with tighter consistency."
+      "contrast_note": "OpenAI's fast GPT-6 Luna tier scores 8.7 higher on Openness, 7.0 higher on Agreeableness, and locks 100% clear INTJ with tighter consistency."
     }
   ],
   "failure_modes": [

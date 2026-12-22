@@ -7,7 +7,7 @@ module.exports={
   eyebrow:'Meta Muse · Usage worksheet',
   h1:'How far will your <em>Muse allowance</em> go?',
   intro:'Measure a task once, then see what a week of similar work could use. Add more readings to see the range you actually observed.',
-  status:'Your measurements · Plan details checked December 15, 2026',
+  status:'Plan details checked December 15, 2026',
   panelTitle:'Build your weekly estimate',
   widget:`<div id="muse-week" hidden>
     <div class="mw-top lab-grid">
@@ -94,7 +94,7 @@ module.exports={
   <h2 id="read-the-range">What the weekly range means</h2>
   <p>For each reading, we divide the meter change by the number of tasks in that batch. For each task type, we multiply the lowest and highest observed rates by your weekly count, then add the results across task types. Percentage readings use the difference in percentage points.</p>
   <p><strong>One reading gives one estimate.</strong> More readings can widen the range. Its endpoints are scenarios built from your own minimum and maximum observations. They are neither a confidence interval nor a promise about next week. A new model, larger file or longer conversation can land outside the range.</p>
-  <p>AgentTune has no independently measured per-task rates for Muse. This worksheet starts empty. It does not connect to your account or calculate a bill.</p>`,
+  <p>AgentTune has no independently measured per-task rates for Muse. It opens on a made-up sample week so you can see how the range works. Choose Start over to enter your own readings. It does not connect to your account or calculate a bill.</p>`,
   sources:[
     {label:'Meta Help · Muse subscription allowances',href:'https://www.meta.com/help/subscriptions/1021145227643680/'},
     {label:'Meta Help · Where to see usage and why it varies',href:'https://www.meta.com/help/subscriptions/28153473374286914/'}

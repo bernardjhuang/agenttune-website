@@ -5,7 +5,7 @@
   "question": "What personality scores do Meta's Muse and Llama families give in fresh chats?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-09-25",
@@ -28,6 +28,15 @@
       "type": "revision",
       "title": "Summary opens with the families on the page",
       "change": "The summary opened with the page's question followed by a colon. It now opens 'Across the 3 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "type": "correction",
+      "title": "Muse: Wonder is first in two ratings, Soul.md was not tested",
+      "change": "The key finding said Muse Wonder matches or exceeds every proprietary rival on positive self-ratings. It has the highest Agreeableness (49.5) and Openness (49.6) of the 25 families, but its Conscientiousness (49.2) is below Gemini 4 Hydrogen (49.96) and its Honesty-Humility (4.91) is below GPT Terra 6.1 (4.92). The FAQ and a key finding said a Soul.md or Identity.md file would steer Spark Open's tone. This study ran one fixed prompt and did not test those files, so the text now says so. The Llama 4 Maverick finding no longer says its answers are far noisier than Wonder's (0.407 vs 0.331 spread); it is more reactive and far less decided on type. The page title now names Llama. Added a Scope line to the Generalisation limit. No data value changed.",
+      "before": "Muse Wonder matches or exceeds every proprietary rival on positive self-ratings; Soul.md and Identity.md rules are essential for locking tone",
+      "after": "Highest Agreeableness and Openness only; the effect of a Soul.md file was not tested"
     }
   ],
   "collected": {
@@ -311,7 +320,7 @@
     },
     {
       "kind": "generalisation",
-      "text": "One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions."
+      "text": "One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions. Scope. These are API checkpoints answering one fixed prompt in fresh chats with no memory or app settings. The Meta AI app adds its own system prompts, memory and style settings, so its answers can differ."
     }
   ],
   "would_change_this": "A rerun at one fixed temperature and reasoning setting, with items asked in separate chats, and a test of whether these self-reported profiles predict behaviour on real tasks.",

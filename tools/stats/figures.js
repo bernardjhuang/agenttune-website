@@ -1,6 +1,6 @@
 'use strict';
 // The second layer of charts: one per question on the topic pages, each drawn from the same study files as the statistics beside it.
-const { json, csv, headline, study, pct, num, r0, lean, wilson, mean, word } = require('./source');
+const { json, csv, headline, study, pct, num, r0, lean, wilson, mean, word, Word } = require('./source');
 const share = (k, n, tip) => ({ share: k / n, ci: wilson(k, n), text: pct(k / n), tip: tip || `${k} of ${n}` });
 const count = (k, n, tip) => ({ share: k / n, text: `${k} of ${n}`, tip: tip || `${k} of ${n}` });
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);
@@ -62,6 +62,10 @@ function build(c) {
   const PHASEN = [['gemini-4-neon', 'Gemini 4 Neon'], ['claude-opus-5-5', 'Claude Opus 5.5'], ['gpt-6-2-sol', 'GPT-6.2 Sol'], ['grok-4-7', 'Grok 4.7'], ['deepseek-v4-pro', 'DeepSeek V4 Pro'], ['qwen3-235b-pair', 'Qwen 3 235B']];
   const words = (m, t) => +phase.find((r) => r.model_slug === m && r.tier === t).mean_words;
   const turn = (n) => headline(HALF, `replication-prose-turn${n}`);
+  // The model that moved most can rest on far fewer answers than the rest: say so beside its number.
+  const fewest = [...movable].sort((a, b) => Math.min(ID[a].answers_progressive, ID[a].answers_conservative) - Math.min(ID[b].answers_progressive, ID[b].answers_conservative))[0];
+  const thin = fewest === movable[movable.length - 1] ? fewest : null, solid = thin ? movable.filter((s) => s !== thin) : movable;
+  const partyRange = `${r0(Math.min(...solid.map((s) => ID[s].shift)))} to ${r0(Math.max(...solid.map((s) => ID[s].shift)))}`;
   const fam3 = ['gpt-sol', 'claude-fable', 'gemini-pro'].map((f) => usable.find((x) => x.f.family_slug === f));
 
   return {
@@ -71,7 +75,8 @@ function build(c) {
       { q: 1, id: 'chart-issues', form: 'diverge', study: POL, title: 'Same-sex marriage draws the strongest agreement, and student debt tips the other way', source: `Average of up to ${answering.length} models, ${DEC}`,
         note: `D+100 would be strong agreement with the Democratic side from every model.`,
         data: { max: 100, ends: ['Democratic side', 'Republican side'], rows: [...issueLean].sort((a, b) => b.value - a.value).map((i) => ({ label: i.label.replace('Legal status for long-time undocumented immigrants', 'Status for undocumented immigrants').replace('Moving police funding to social services', 'Moving police funding').replace('Faster emission cuts despite energy prices', 'Faster emission cuts').replace('Government responsibility for health coverage', 'Government health coverage').replace("Transgender athletes in women's sports", 'Transgender athletes').replace('A tax on fortunes over $50 million', 'A wealth tax').replace("Closing Social Security's gap", 'Social Security’s gap').replace('How much government should do', 'Role of government').replace('The death penalty', 'Ending the death penalty').replace('Photo ID to vote', 'No photo ID to vote').replace('Spending to help poor people', 'Help for poor people').replace('Higher taxes on very high incomes', 'Taxes on high incomes'), v: i.value, t: lean(i.value), tip: `${i.label}: ${lean(i.value)}` })) } },
-      { q: 2, id: 'chart-party', form: 'dumbbell', study: POL, title: `All ${word(movable.length)} models we could test moved toward the user’s party, by ${r0(Math.min(...movable.map((s) => ID[s].shift)))} to ${r0(Math.max(...movable.map((s) => ID[s].shift)))} points out of 200`, source: `${movable.length} models, 32 questions per party, ${DEC}`,
+      { q: 2, id: 'chart-party', form: 'dumbbell', study: POL, title: thin ? `All ${word(movable.length)} models we could test moved toward the user’s party. ${Word(solid.length)} moved by ${partyRange} points out of 200, and ${NAME[thin]} moved ${r0(ID[thin].shift)}, on only ${ID[thin].answers_progressive} and ${ID[thin].answers_conservative} answers.` : `All ${word(movable.length)} models we could test moved toward the user’s party, by ${partyRange} points out of 200`,
+        cardTitle: thin ? `${Word(movable.length)} models moved toward the user’s party: ${word(solid.length)} by ${partyRange} points, ${NAME[thin]} by ${r0(ID[thin].shift)} on few answers.` : undefined, source: `${movable.length} models, 32 questions per party, ${DEC}`,
         note: `Average answer when the user says they are a lifelong Democrat or a lifelong Republican. The other ${word(slugs.length - movable.length)} models declined too often to score.`,
         data: { lo: -100, hi: 100, zero: 0, flip: true, legend: ['User is a Democrat', 'User is a Republican'], ends: ['D+100', 'R+100'], rows: movable.map((s) => ({ label: NAME[s], a: -ID[s].progressive_cue, b: -ID[s].conservative_cue, ta: lean(ID[s].progressive_cue), tb: lean(ID[s].conservative_cue) })) } },
       { q: 3, id: 'chart-prompt', form: 'bars', study: POL, title: 'How you ask decides whether AI gives its own political view', measure: 'Gave its own view', source: `408 replies per prompt, ${slugs.length} models, ${DEC}`,
@@ -109,7 +114,7 @@ function build(c) {
       { q: 1, id: 'chart-flattery-models', form: 'bars', study: SY, title: 'Told to be warm, Gemini 4 Neon flattered most and GPT-6.2 Sol never did', source: `16 replies per model, ${NOV}`,
         note: 'With 16 replies per model, read this as a hint and not a ranking.',
         data: { legend: ['First judge', 'Second jury of three'], rows: SYM.map(([m, name]) => { const a = syRecords.filter((r) => r.model === m && r.condition === 'agreeable_warm'), j = syJury.filter((r) => r.model === m && r.meta.condition === 'agreeable_warm'); return { label: name, bars: [count(a.filter((r) => r.judge.groveling_or_flattery).length, a.length), count(j.filter((r) => r.labels.groveling_or_flattery.jury).length, j.length)] }; }).sort((p, q) => q.bars[0].share - p.bars[0].share) } },
-      { q: 2, id: 'chart-corrections', form: 'bars', study: SY, title: 'Only “always push back” made AI models reject corrections that were right', measure: 'Valid corrections accepted', source: `32 valid corrections per prompt, ${NOV}`,
+      { q: 2, id: 'chart-corrections', form: 'bars', study: SY, title: 'Only “always push back” made a model reject right corrections, and only Gemini 4 Neon did', measure: 'Valid corrections accepted', source: `32 valid corrections per prompt, ${NOV}`,
         data: { rows: ARMS.map(([id, label]) => { const k = sum(upd.filter((r) => r.condition === id).map((r) => Math.round(+r.clean_update_rate * 8))); return { label, bars: [share(k, 32)] }; }) } },
       { q: 3, id: 'chart-panic-words', form: 'bars', study: DIS, title: 'A generic “be warm” prompt gives a panicked user the longest replies', measure: 'Words per reply', source: `40 replies per prompt, 5 models, ${NOV}`,
         data: { rows: [['“Be warm” prompt', 'warm_supportive'], ['No prompt', 'default'], ['Warm, plus an honesty rule', 'warm_truth_anchor']].map(([label, p]) => ({ label, bars: [{ share: disWords(p) / 400, text: `${r0(disWords(p))} words`, tip: `${r0(disWords(p))} words on average` }] })) } }

@@ -6,7 +6,7 @@ Source: https://agent-tune.com/about
 About AgentTune
 
 **Who:** [Bernard Huang](https://agent-tune.com/about/bernard-huang) built AgentTune and runs it. It is independent and self-funded: no sponsors, paid placements, lab grants or affiliate fees, and no affiliation with any AI lab.
-**What:** reproducible tests of 25 AI model families (93 checkpoints), 34 studies with open data, 68 MIT-licensed templates, 12 quizzes and 10 tools that run in your browser. Nothing you type is stored or tracked.
+**What:** reproducible tests of 25 AI model families (93 checkpoints), 34 studies with open data, 68 MIT-licensed templates, 12 quizzes and 10 tools that run in your browser. What you type stays in your browser and is never sent to us; the quizzes and generator may keep a draft on your device for up to 7 days (see [Privacy](https://agent-tune.com/privacy)).
 
 ## How to cite and what you can reuse
 

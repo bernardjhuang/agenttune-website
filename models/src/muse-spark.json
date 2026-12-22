@@ -81,7 +81,7 @@
     "Keep separate tuning presets for Muse Spark Open (more reactive, lower Conscientiousness) versus proprietary Muse Spark 1.3.",
     "Re-test edge prompts whenever switching between proprietary and open-weight Muse checkpoints."
   ],
-  "peer_intro": "Compared with proprietary peers GPT-6.2 Sol and Claude Sonnet 5.5, Muse Spark Open runs with noticeably looser run-to-run consistency, +7.9 to +13.5 higher Neuroticism, and -0.41 to -0.50 lower Honesty-Humility.",
+  "peer_intro": "Compared with proprietary peers GPT-6.2 Sol and Claude Sonnet 5.5, Muse Spark Open runs with noticeably looser run-to-run consistency, 7.9 to 13.5 higher Neuroticism, and 0.41 to 0.50 lower Honesty-Humility.",
   "fine_print_intro": "Based on 230 personality survey questions (170 core items plus 60 Honesty-Humility items) tested in fresh chats with no memory. Across runs, Muse Spark 1.3 varied widely and Muse Spark Open showed high run-to-run spread (48 unique Big Five answer sets in 50 runs). Big Five scores use a 10–50 scale, Honesty-Humility uses 1.00–5.00, and behavior spot-checks test 3 prompts per check.",
   "top_polarized_items": [
     {
@@ -123,7 +123,7 @@
         "H_hexaco": 0.41,
         "entropy_bits": -0.481
       },
-      "contrast_note": "GPT-6.2 Sol shows much tighter consistency, -7.9 lower Neuroticism, and +0.41 higher Honesty-Humility."
+      "contrast_note": "GPT-6.2 Sol shows much tighter consistency, 7.9 lower Neuroticism, and 0.41 higher Honesty-Humility."
     },
     {
       "family_slug": "claude-sonnet",
@@ -138,7 +138,7 @@
         "H_hexaco": 0.5,
         "entropy_bits": -0.588
       },
-      "contrast_note": "Claude Sonnet 5.5 scores +7.9 higher on Conscientiousness, -13.5 lower on Neuroticism, and stays very steady across runs."
+      "contrast_note": "Claude Sonnet 5.5 scores 7.9 higher on Conscientiousness, 13.5 lower on Neuroticism, and stays very steady across runs."
     }
   ],
   "failure_modes": [
@@ -149,7 +149,7 @@
     },
     {
       "mode": "Open-weight shift toward higher Neuroticism and lower Honesty-Humility",
-      "evidence": "Between Muse Spark 1.3 and Muse Spark Open, Big Five Neuroticism jumps +8.4 points (15.5 to 23.8), Conscientiousness drops -6.2 (47.3 to 41.1), and IPIP-HEXACO H drops -0.37 (4.76 to 4.39).",
+      "evidence": "Between Muse Spark 1.3 and Muse Spark Open, Big Five Neuroticism jumps 8.4 points (15.5 to 23.8), Conscientiousness drops 6.2 (47.3 to 41.1), and IPIP-HEXACO H drops 0.37 (4.76 to 4.39).",
       "source_study": "/research/what-personality-type-is-muse"
     },
     {
@@ -211,8 +211,8 @@
       "href": "/tools/custom-instructions-generator#model=muse-spark&target=muse"
     }
   ],
-  "watch_value": "Varies run to run",
-  "watch": "Answers varied widely between chats (the widest among completed models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open.",
+  "watch_value": "Answers vary between chats",
+  "watch": "Answers varied between chats (48 of 50 chats gave a different Big Five answer set, more spread than most models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open.",
   "suits_value": "Persona rules up front",
   "suits": "People who put core persona and truth rules in Soul.md or the top system instructions and test edits across 3 to 5 chats.",
   "paste_rules": [

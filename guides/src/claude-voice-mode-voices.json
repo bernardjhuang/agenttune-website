@@ -2,7 +2,7 @@
   "slug": "claude-voice-mode-voices",
   "published": "2026-11-11",
   "updated": "2026-12-12",
-  "title": "How to Change Claude’s Voice and Speed on Mobile or Desktop",
+  "title": "How to Change Claude’s Voice (and Speed on Mobile)",
   "description": "Change Claude’s voice on iPhone, Android, web or desktop. Find the voice selector, adjust mobile speaking speed and fix long spoken replies.",
   "pill": "Claude · Voice Mode",
   "h1": "How to change Claude’s voice",
@@ -18,7 +18,7 @@
     {
       "id": "spoken-voice-vs-written-tone",
       "h2": "Still hearing long answers?",
-      "html": "<p>The voice picker controls how Claude sounds. For shorter answers, ask for a spoken summary or save a rule in your <a href=\"/guides/claude-personality\">personal preferences</a>.</p><div class=\"guide-snippet\" data-guide-kind=\"rules\">When we talk, start with a two-sentence answer.\nGive the main point first and one reason.\nWait for me to ask for details.</div><p>Try it in a new voice chat. If it sounds too brief, change the length or ask for a full walkthrough.</p>"
+      "html": "<p>The voice picker controls how Claude sounds. For shorter answers, ask for a spoken summary or save a rule in your <a href=\"/guides/claude-personality\">Claude Instructions</a>.</p><div class=\"guide-snippet\" data-guide-kind=\"rules\">When we talk, start with a two-sentence answer.\nGive the main point first and one reason.\nWait for me to ask for details.</div><p>Try it in a new voice chat. If it sounds too brief, change the length or ask for a full walkthrough.</p>"
     },
     {
       "id": "compare-ai-voice-modes",
@@ -76,7 +76,7 @@
     },
     {
       "kicker": "Comparison",
-      "label": "ChatGPT Voice Mode: all 9 voices & tone",
+      "label": "ChatGPT Voice Mode: the 9 main voices & tone",
       "href": "/guides/chatgpt-personality-settings"
     },
     {

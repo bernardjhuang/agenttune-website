@@ -5,7 +5,7 @@
   "question": "Which four-letter MBTI-style type does each of 25 AI families give in fresh chats, and how often does a result sit too close to a border to name?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.3",
+  "version": "1.4",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -28,6 +28,15 @@
       "type": "revision",
       "title": "'Points', not 'percentage points'",
       "change": "A finding title said version updates reshape border rates 'by up to 100 percentage points'; it now says 'by up to 100 points', the word the site uses for a difference between two percentages. No number changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.4",
+      "change": "The page said Mistral Large was the only family whose modal runs favor Feeling. DeepSeek Flash (INFP) and Qwen Coder (ENFJ) also lean Feeling on average, so the page now says Mistral Large leans furthest toward Feeling (50% INFP, 30% ISFP) and that the other two lean Feeling on average but land on a trait border in 66% and 68% of runs. The version-shift table now lists the ten largest changes in border rate, largest first (it was ordered by a different measure and left out GPT Astra at -100 points). The FAQ no longer says instruction tuning sharpens a stance, which this study did not test, and no longer says survey defaults and chat habits \"measure different things\"; it says they differed in these checks. A limit now says the behaviour checks are 3 probes per family and cannot rank families.",
+      "type": "correction",
+      "title": "MBTI: Feeling lean is not unique to Mistral Large; shift table sorted by border rate",
+      "before": "Mistral Large is the only family whose modal runs favor Feeling; table not sorted by border-rate change",
+      "after": "Mistral Large leans furthest toward Feeling; DeepSeek Flash and Qwen Coder also lean Feeling on average but mostly land on borders; table sorted by border-rate change"
     }
   ],
   "collected": {
@@ -445,6 +454,10 @@
     {
       "kind": "instrument",
       "text": "The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types."
+    },
+    {
+      "kind": "judge",
+      "text": "Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families."
     },
     {
       "kind": "settings",

@@ -9,7 +9,7 @@ body_url: https://agent-tune.com/resources/tunings/attachment/secure.md
 upstream_url: https://github.com/bernardjhuang/agenttune/blob/12d39bbb7b5b46f20bd6e9bdb5fd1c0de587b6f5/attachment/secure.md
 license: MIT
 content_version: 1.1.1
-revision: a819daae61a7
+revision: b9938e1effc0
 evidence_status: editorial_preferences_not_validated
 platform_registry: https://agent-tune.com/resources/platforms.json
 platform_registry_version: 2026-12-03.1
@@ -35,4 +35,4 @@ Speak to me as a capable peer. Be warm when appropriate and direct about the sub
 - **What to skip:** Skip performative validation, patronizing reassurance, and creating unnecessary dependence on follow-up prompts.
 
 ## Accuracy and scope
-Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.
+Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, and ask when an unresolved detail affects permissions or correctness.

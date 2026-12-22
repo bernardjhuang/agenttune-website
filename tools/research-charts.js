@@ -316,7 +316,7 @@ function heatmapMatrix({ id, title, desc, rows, cols, values, min = -1, max = 1,
  * Same signatures as the originals, drawn on a 360-unit canvas that the page
  * shows at 343px without sideways scrolling (see resources/css/research.css),
  * brand palette only, labels printed on the bars instead of in a legend.
- * Research pages use these; model profiles and roles keep the originals above.
+ * Research pages use these; model profiles, atlas studies and roles use `dual` below.
  * ------------------------------------------------------------------------- */
 const FIT = (() => {
   const W = 360;
@@ -362,13 +362,15 @@ const FIT = (() => {
       const val = fmt(r.value, decimals) + unit + (r.badge ? ' ' + r.badge : '');
       const room = Math.floor((W - val.length * CW - 10) / CW);
       const lab = ell(r.label, room);
-      const sub = r.sub && (lab.length + r.sub.length + 2) <= room ? T(lab.length * CW * 1.04 + 6, y + 10, r.sub, { fill: CH_MID }) : '';
-      return T(0, y + 10, lab, { bold: true }) + sub + T(W, y + 10, val, { bold: true, anchor: 'end' }) + track(0, y + 15, trackW, 8) + bar(0, y + 15, w, 8, brand(r.color), r.reported);
+      // The second label is a tspan, so it starts where the name really ends.
+      const sub = r.sub && (lab.length + r.sub.length + 2) <= room ? `<tspan dx="7" font-weight="400" fill="${CH_MID}">${esc(r.sub)}</tspan>` : '';
+      return T(0, y + 10, lab, { bold: true }).replace('</text>', sub + '</text>') + T(W, y + 10, val, { bold: true, anchor: 'end' }) + track(0, y + 15, trackW, 8) + bar(0, y + 15, w, 8, brand(r.color), r.reported);
     }).join('');
     let cut = '';
     if (cutoff != null && cutoff >= min && cutoff <= max) {
       const cx = xPos(cutoff);
-      cut = `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${top + 12}" y2="${H - 18}" stroke="${CH_MID}" stroke-width="1.2" stroke-dasharray="4 3"/>` + (cutoffLabel ? T(Math.min(Math.max(cx, 60), W - 60), top - 2, cutoffLabel, { bold: true, fill: CH_MID, anchor: 'middle' }) : '');
+      // Marked on each bar only, so the line never runs through a name.
+      cut = rows.map((r, ri) => `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${top + ri * pitch + 12}" y2="${top + ri * pitch + 26}" stroke="${CH_INK}" stroke-width="1.2"/>`).join('') + (cutoffLabel ? T(Math.min(Math.max(cx, 60), W - 60), top - 2, cutoffLabel, { bold: true, fill: CH_MID, anchor: 'middle' }) : '');
     }
     const axis = T(0, H - 4, String(min), { fill: CH_MID }) + T(W, H - 4, 'scale ' + min + ' to ' + max + unit, { fill: CH_MID, anchor: 'end' });
     const descText = rows.map((r) => `${r.label}${evidenceSuffix(r)}: ${fmt(r.value, decimals)}${unit}`).join('; ');
@@ -441,7 +443,7 @@ const FIT = (() => {
         const v = r.values[s.key] || 0;
         if (!v) return '';
         const w = (v / max) * W, color = RAMP[si % RAMP.length];
-        const txt = w > 24 ? T(x + w / 2, y + 28, String(v), { bold: true, fill: ['#9e9587', '#c9c2b4'].includes(color) ? CH_INK : '#f8f4ec', anchor: 'middle' }) : '';
+        const txt = w > 24 ? T(x + w / 2, y + 28, String(v), { bold: true, fill: s.hatch || ['#9e9587', '#c9c2b4'].includes(color) ? CH_INK : '#f8f4ec', anchor: 'middle', extra: s.hatch ? ` stroke="${PAPER}" stroke-width="4" paint-order="stroke"` : '' }) : '';
         const g = `<rect x="${x.toFixed(1)}" y="${y + 15}" width="${w.toFixed(1)}" height="19" fill="${s.hatch ? `url(#${id}-hatch)` : color}" stroke="${s.hatch ? FOCAL : PAPER}" stroke-width="1"/>` + txt;
         x += w;
         return g;
@@ -538,4 +540,11 @@ const FIT = (() => {
   return { figure, groupedBars, stackedRows, horizontalBars, divergingBars, traitSpectrum, lineTrajectory, heatmapMatrix, smallMultiples, plane, brand };
 })();
 
-module.exports = { figure, groupedBars, stackedRows, smallMultiples, plane, horizontalBars, divergingBars, traitSpectrum, lineTrajectory, heatmapMatrix, fit: FIT };
+/* A 680-unit chart is cut off at the edge of a phone, with its values out of sight. `dual` returns the wide drawing
+ * followed by the phone-fit drawing of the same numbers. styles.css shows one of them, by screen width, and the
+ * Markdown copy keeps one (tools/enhance-pages.js drops data-phone). */
+const WIDE = { groupedBars, stackedRows, horizontalBars, divergingBars, traitSpectrum, lineTrajectory, heatmapMatrix };
+const phone = (name, o) => FIT[name]({ ...o, id: o.id + '-m', height: undefined }).replace('<svg class="research-chart"', '<svg class="research-chart" data-phone="1"');
+const dual = Object.fromEntries(Object.keys(WIDE).map((name) => [name, (o) => WIDE[name](o) + phone(name, o)]));
+
+module.exports = { figure, ...WIDE, smallMultiples, plane, fit: FIT, dual, phone };

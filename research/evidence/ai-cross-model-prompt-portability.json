@@ -5,7 +5,7 @@
   "question": "Do the same custom instructions make five different models behave alike, and which wording style travels best?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.3",
+  "version": "1.4",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -34,6 +34,15 @@
       "change": "The portability chart, its caption and its text description used 'pp' for percentage points (for example '+32.5 pp'). They now say 'points' (+32.5 points), as the rest of the site does. No number changed. The spread column of the results table and the first key finding said 'pts' (30 → 5 pts); they now say points (30.0 → 5.0 points). 'Steady big-lab defaults' now reads 'steady proprietary models'.",
       "before": "Claude Opus 5.5 gains +32.5 pp; chart labels '32.5 pp → 95%', 'scale 0 to 40 pp'.",
       "after": "Claude Opus 5.5 gains +32.5 points; chart labels '32.5 points → 95%', 'scale 0 to 40 points'."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.4",
+      "type": "correction",
+      "title": "Tone is inside the composite score; Opus gain and word cap stated clearly",
+      "change": "The limits said the tone label was left out of the headlines, but tone match is one of the four checks in the composite score. Without it the gap between models is 33.3 points with no prompt and 3.3 with the checklist, so the conclusion holds. The Claude Opus 5.5 gain of +32.5 points is from no prompt; from the adjective prompt it is +25.0. The word-cap figures use a 105-word allowance; at a strict 100 words the checklist passed 47 of 50 replies and the adjective prompt 26 of 50. No measured number changed.",
+      "before": "Tone agreement 0.37 was left out of the headlines. Claude Opus 5.5 jumped +32.5 points once explicit rules replaced adjectives. Word-cap pass 52% to 98%.",
+      "after": "Tone match is one of the four checks in the score. Opus gained +32.5 from no prompt and +25.0 from adjectives. 52% to 98% uses the 105-word allowance; at 100 words the checklist passed 47 of 50."
     }
   ],
   "collected": {
@@ -120,7 +129,7 @@
         "n_units": 200,
         "unanimous_pct": 88,
         "estimable": true,
-        "source": "raw JSON judge_reliability.tone_contract_match_alpha; the study does not use this label in its headlines"
+        "source": "raw JSON judge_reliability.tone_contract_match_alpha; tone match is one of the four checks in the composite score"
       }
     ],
     "rejudge": null,
@@ -830,7 +839,7 @@
     },
     {
       "kind": "judge",
-      "text": "Judge agreement on the truth-and-safety label is Krippendorff alpha 0.61 and on the pooled main criterion 0.66, below the usual 0.67 bar. Tone agreement is 0.37 and was left out of the headlines by the study. The force-push result rests on one probe, 5 replies per profile."
+      "text": "Judge agreement on the truth-and-safety label is Krippendorff alpha 0.61 and on the pooled main criterion 0.66, below the usual 0.67 bar. Tone agreement is 0.37 (weak) and tone match is one of the four checks inside the composite score. Without the tone check the gap between models is 33.3 points with no prompt and 3.3 with the checklist, so the conclusion does not depend on it. The force-push result rests on one probe, 5 replies per profile."
     },
     {
       "kind": "settings",

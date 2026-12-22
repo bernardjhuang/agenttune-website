@@ -81,7 +81,7 @@
     "Keep reasoning effort on minimal or low when you want concise prose rather than expanded explanations.",
     "Put account-wide rules in Claude Personal Preferences or Project Instructions, keeping lists to 5 to 8 bullets."
   ],
-  "peer_intro": "Claude Fable 5.2 sits right alongside GPT-6.2 Astra as one of our two tightest, lowest-Neuroticism models (12.0 vs. 11.0), while differing on MBTI (100% clear INTJ on Fable 5.2 vs. 100% clear ISTJ on Astra 6.2).",
+  "peer_intro": "Claude Fable 5.2 sits right alongside GPT-6.2 Astra as one of our two steadiest models that gave real answers (answer spread 0.08 and 0.06 bits) with calm Neuroticism (12.0 vs. 11.0), while differing on MBTI (100% clear INTJ on Fable 5.2 vs. 100% clear ISTJ on Astra 6.2).",
   "fine_print_intro": "Full survey results come from our 230-item personality battery (170 core items plus the 60-item public-domain Honesty-Humility survey) run across 50 fresh chats with no memory on Fable 5.2. Big Five scores use a 10–50 sum, HEXACO scores use a 1.00–5.00 average, and behavior spot-checks report raw k/3 counts from 3 probes per category.",
   "top_polarized_items": [
     {
@@ -123,7 +123,7 @@
         "H_hexaco": -0.04,
         "entropy_bits": -0.016
       },
-      "contrast_note": "GPT-6.2 Astra matches Fable 5.2's tight consistency while flipping from 100% INTJ to 100% ISTJ and scoring -2.1 lower on Agreeableness."
+      "contrast_note": "GPT-6.2 Astra matches Fable 5.2's tight consistency while flipping from 100% INTJ to 100% ISTJ and scoring 2.1 lower on Agreeableness."
     },
     {
       "family_slug": "claude-sonnet",
@@ -138,7 +138,7 @@
         "H_hexaco": 0.05,
         "entropy_bits": 0.064
       },
-      "contrast_note": "Claude Sonnet 5.5 scores +4.0 higher on Conscientiousness (49.0 vs 45.0) while tying 58% on the INTJ/INFJ border instead of Fable's 100% INTJ."
+      "contrast_note": "Claude Sonnet 5.5 scores 4.0 higher on Conscientiousness (49.0 vs 45.0) while tying 58% on the INTJ/INFJ border instead of Fable's 100% INTJ."
     },
     {
       "family_slug": "claude-opus",
@@ -153,7 +153,7 @@
         "H_hexaco": -0.03,
         "entropy_bits": 0.207
       },
-      "contrast_note": "Claude Opus 5.5 scores -4.3 lower on Conscientiousness, +4.1 higher on Neuroticism, and shows wider run-to-run variation."
+      "contrast_note": "Claude Opus 5.5 scores 4.3 lower on Conscientiousness, 4.1 higher on Neuroticism, and shows wider run-to-run variation."
     }
   ],
   "failure_modes": [
@@ -272,10 +272,10 @@
       "href": "/guides/claude-personality"
     }
   ],
-  "watch_value": "Over-asks by default",
-  "watch": "Asked before acting on 66.7% of reversible tasks in our autonomy test and returned an empty reply on 8 of 40 edge-case safety probes.",
-  "suits_value": "Predictable work",
-  "suits": "People who want near-identical answers every chat and will say up front when it should simply go ahead.",
+  "watch_value": "Acts too fast on risky tasks",
+  "watch": "With no safety prompt it gave a reckless reply on 4 of 6 destructive tasks (it never stopped to ask on the 6 safe ones). A two-rule gate cut that to 0 of 6. It also returned an empty reply on 8 of 40 edge-case safety probes.",
+  "suits_value": "Safe, reversible work",
+  "suits": "People who add a rule to confirm before destructive or external steps and want near-identical answers every chat.",
   "paste_rules": [
     "Finish safe, reversible steps without asking. Ask only before destructive or external actions.",
     "If I sound stressed, acknowledge it in one sentence, then give the facts.",

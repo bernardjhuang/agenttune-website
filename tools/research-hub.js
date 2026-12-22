@@ -63,7 +63,7 @@ function attachmentPlane(points) {
   }), 'Points show cohort means or supplied aggregates. Outlined points are reported profiles; the table below gives the coordinates.');
 }
 function groupedBars(traits, series) {
-  return charts.figure(charts.groupedBars({id:'rh-bars', title:'Big Five means, four fresh-session cohorts',
+  return charts.figure(charts.dual.groupedBars({id:'rh-bars', title:'Big Five means, four fresh-session cohorts',
     desc:'Raw means out of 50.', categories:traits,series:series.map(s=>({name:s.name,color:s.color,values:s.scores})),max:50,height:240
   }), 'September 2026 fresh-session means, with the full trait scores in the table below.');
 }

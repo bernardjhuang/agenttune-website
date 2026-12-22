@@ -31,7 +31,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"Attachment Test (ECR-R)","description":"Interactive 36-item adult attachment assessment. Returns Secure / Anxious / Avoidant / Disorganized.","url":"https://agent-tune.com/tests/attachment","inLanguage":"en","applicationCategory":"UtilityApplication","operatingSystem":"Any","isAccessibleForFree":true,"dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com/"}}
   </script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this 36-item attachment style test free without email or signup?","acceptedAnswer":{"@type":"Answer","text":"Yes. All 36 ECR-R items (including 14 reverse-scored items) run locally in your browser with zero email gate or server upload, returning your Anxiety and Avoidance coordinates (1.0–7.0) and a matching AI communication block."}},{"@type":"Question","name":"How do Anxiety and Avoidance map to the four attachment styles?","acceptedAnswer":{"@type":"Answer","text":"Scores at or below the 4.0 midpoint on both dimensions fall in the Secure quadrant; high Anxiety with low Avoidance maps to Anxious; low Anxiety with high Avoidance maps to Avoidant; and high scores on both map to Disorganized."}},{"@type":"Question","name":"How do AI models score on the Attachment questionnaire?","acceptedAnswer":{"@type":"Answer","text":"Most commercial assistants score Secure on the 4.00 midpoint grid, while open-weight and edge models diverge—for example Grok 4.6 landed at 4.06 Avoidance (just over the boundary), Cohere Command sits near Secure/Avoidant, and Llama 4 Scout hit 48/100 Anxious runs."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this 36-item attachment style test free without email or signup?","acceptedAnswer":{"@type":"Answer","text":"Yes. All 36 ECR-R items (including 14 reverse-scored items) run locally in your browser with zero email gate or server upload, returning your Anxiety and Avoidance coordinates (1.0–7.0) and a matching AI communication block."}},{"@type":"Question","name":"How do Anxiety and Avoidance map to the four attachment styles?","acceptedAnswer":{"@type":"Answer","text":"Scores at or below the 4.0 midpoint on both dimensions fall in the Secure quadrant; high Anxiety with low Avoidance maps to Anxious; low Anxiety with high Avoidance maps to Avoidant; and high scores on both map to Disorganized."}},{"@type":"Question","name":"How do AI models score on the Attachment questionnaire?","acceptedAnswer":{"@type":"Answer","text":"Of the 25 tested families, 24 score Secure on the 4.00 midpoint grid. Gemma is the only exception (anxiety 4.01), and Cohere Command sits exactly on 4.00 / 4.00 because it answered the midpoint on every item."}}]}</script>
 
   <script defer src="/consent.js" fetchpriority="low"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -117,7 +117,6 @@
           <text x="160" y="335" text-anchor="middle" font-size="20" font-weight="700" fill="#2f8a5b">Secure</text>
           <text x="160" y="358" text-anchor="middle" font-size="11" fill="#7a7468">low anxiety</text>
           <text x="160" y="374" text-anchor="middle" font-size="11" fill="#7a7468">low avoidance</text>
-          <text x="160" y="396" text-anchor="middle" font-size="10" fill="#2f8a5b" font-style="italic">~55% of adults</text>
           <rect x="260" y="245" width="200" height="185" fill="#e07a8a" fill-opacity="0.06"/>
           <text x="360" y="335" text-anchor="middle" font-size="20" font-weight="700" fill="#e07a8a">Anxious</text>
           <text x="360" y="358" text-anchor="middle" font-size="11" fill="#7a7468">high anxiety</text>
@@ -242,7 +241,7 @@
         </details>
         <details>
           <summary>How do AI models score on the Attachment questionnaire?</summary>
-          <p>Most commercial assistants score Secure on the 4.00 midpoint grid, while open-weight and edge models diverge—for example <a href="/models/grok">Grok 4.6</a> landed at 4.06 Avoidance (just over the boundary), <a href="/models/cohere-command">Cohere Command</a> sits near Secure/Avoidant, and <a href="/models/llama">Llama 4 Scout</a> hit 48/100 Anxious runs.</p>
+          <p>Of the 25 tested families, 24 score Secure on the 4.00 midpoint grid. <a href="/models/gemma">Gemma</a> is the only exception (anxiety 4.01), and <a href="/models/cohere-command">Cohere Command</a> sits exactly on 4.00 / 4.00 because it answered the midpoint on every item.</p>
         </details>
       </div>
     </section>
@@ -296,7 +295,7 @@
         <div class="quiz-spec-table-scroll" role="region" aria-label="Attachment specification table 3" tabindex="0"><table class="score-table">
           <thead><tr><th>Style</th><th>Anxiety</th><th>Avoidance</th><th>One-line</th><th>File</th></tr></thead>
           <tbody>
-            <tr><td class="mono">Secure</td><td class="mono">low (≤4)</td><td class="mono">low (≤4)</td><td>Direct without cushioning. Peer register. ~55% of adults.</td><td class="mono">attachment/secure.md</td></tr>
+            <tr><td class="mono">Secure</td><td class="mono">low (≤4)</td><td class="mono">low (≤4)</td><td>Direct without cushioning. Peer register.</td><td class="mono">attachment/secure.md</td></tr>
             <tr><td class="mono">Anxious</td><td class="mono">high (&gt;4)</td><td class="mono">low (≤4)</td><td>Reassure with decisiveness. Warmth + clarity together.</td><td class="mono">attachment/anxious.md</td></tr>
             <tr><td class="mono">Avoidant</td><td class="mono">low (≤4)</td><td class="mono">high (&gt;4)</td><td>Give them space. No performative warmth they didn't ask for.</td><td class="mono">attachment/avoidant.md</td></tr>
             <tr><td class="mono">Disorganized</td><td class="mono">high (&gt;4)</td><td class="mono">high (&gt;4)</td><td>Tolerate inconsistency. Predictability over warmth.</td><td class="mono">attachment/disorganized.md</td></tr>
@@ -329,7 +328,7 @@
     const scoreAnswers=answers=>window.AgentTuneScoring.scoreOrdered(instrumentId,instrumentVersion,answers);
 
     const STYLE_META = {
-      secure:       { name: "Secure",       avatar: "Se", color: "#246f48", file: "secure",       blurb: "Direct without cushioning. Peer register. ~55% of adults score Secure." },
+      secure:       { name: "Secure",       avatar: "Se", color: "#246f48", file: "secure",       blurb: "Direct without cushioning. Peer register." },
       anxious:      { name: "Anxious",      avatar: "An", color: "#914d59", file: "anxious",      blurb: "Reassure with decisiveness. Warmth AND clarity together — no caveats undercutting." },
       avoidant:     { name: "Avoidant",     avatar: "Av", color: "#3160a7", file: "avoidant",     blurb: "Give them space. No performative warmth they didn't ask for." },
       disorganized: { name: "Disorganized", avatar: "Di", color: "#7a4ac8", file: "disorganized", blurb: "Tolerate inconsistency. Predictability over warmth." }
@@ -408,7 +407,7 @@
         window.AgentTuneModelMatch.loadBaselines().then(models => {
           if (!models.length) return;
           window.AgentTuneModelMatch.renderComparisonPanel($("ai-model-match-slot"), window.AgentTuneModelMatch.compareAttachment(r.anxiety, r.avoidance, models), {
-            heading: "Your Attachment coordinates vs. 25 tested AI model families",
+            heading: "Your Attachment coordinates vs. {n} ranked AI model families",
             atlasLabel: "AI Attachment Atlas",
             atlasHref: "/research/ai-attachment-styles"
           });

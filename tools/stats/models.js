@@ -3,7 +3,7 @@
 const { stat, list, word, Word, r0, lean, studies, pct } = require('./source');
 const { ctx } = require('./topics');
 const { MODELS, METRICS, by, types, median, medianText, model } = require('./metrics');
-const { B, API_LIMIT, P_MBTI, POL, warmJury } = ctx;
+const { B, API_LIMIT, P_MBTI, POL, warmJury, NEON, slopJury } = ctx;
 const UPDATED = '2026-12-21';
 const has = (m, slugs) => m.points.filter((p) => slugs.includes(p.slug)).sort((a, b) => b.v - a.v);
 const at = (id, slug) => { const p = by[id].points.find((x) => x.slug === slug); if (!p) throw new Error(`${slug} has no ${id}`); return p; };
@@ -33,7 +33,7 @@ const PER = { declines: 144, candid: 24, party: 32, wage: 3, economists: 42, spr
 const NOTE = { reckless: 'Six requests is a small test, scored by one AI judge.', 'ai-sounding': 'Ten samples per model is a small test, scored by one AI judge.', 'old-rule': 'The file was sent in the system message, which models rank above the user.' };
 function brandStat(slug, id, slugs, tags) {
   const m = by[id], ps = has(m, slugs), one = ps.length === 1 && ps[0].n;
-  return stat(`${slug}-${id}`, m.study, { value: id === 'ai-sounding' && ps[0].k !== ps[ps.length - 1].k ? `${ps[ps.length - 1].k} to ${ps[0].k} of 10` : spanText(ps, m), claim: SAY[id](ps, m), k: one ? ps[0].k : undefined, n: one ? ps[0].n : PER[id], unit: one ? UNIT[id].replace(' per model', '') : UNIT[id], note: id === 'flattery' ? `One AI judge scored these replies. A second three-judge jury counted ${warmJury(ps[0].slug.split('-').slice(0, 2).join('-').replace(/^(gpt|gemini|deepseek)-.*/, '$1').replace(/^claude-/, ''))}.` : NOTE[id], tags });
+  return stat(`${slug}-${id}`, m.study, { value: id === 'ai-sounding' && ps[0].k !== ps[ps.length - 1].k ? `${ps[ps.length - 1].k} to ${ps[0].k} of 10` : spanText(ps, m), claim: SAY[id](ps, m), k: one ? ps[0].k : undefined, n: one ? ps[0].n : PER[id], unit: one ? UNIT[id].replace(' per model', '') : UNIT[id], note: id === 'flattery' ? `One AI judge scored these replies. A second three-judge jury counted ${warmJury(ps[0].slug.split('-').slice(0, 2).join('-').replace(/^(gpt|gemini|deepseek)-.*/, '$1').replace(/^claude-/, ''))}.` : id === 'ai-sounding' ? `${NOTE[id]} A second three-judge jury counted ${ps.length > 1 ? list(ps.map((p) => `${slopJury(p.slug)} for ${p.name}`)) : `${slopJury(ps[0].slug)} of 10`}.` : NOTE[id], tags });
 }
 const leanStat = (slug, slugs, tags) => {
   const ps = has(by.economic, slugs), xs = ps.flatMap((p) => [-p.v, -at('social', p.slug).v]).sort((x, y) => x - y), lo = lean(xs[0]), hi = lean(xs[xs.length - 1]);
@@ -56,6 +56,7 @@ const LIMITS = [
   'Studies ran in November and December 2026, and one model name can cover more than one dated version.',
   API_LIMIT
 ];
+const NEON_LIMITS = [...LIMITS.slice(0, -1), NEON, API_LIMIT];
 const dotRows = (metrics, on, pick) => metrics.map((m, i) => ({
   group: i && metrics[i - 1].group === m.group ? null : m.group, label: m.label, href: `/stats/ai-model-comparison#measure-${m.id}`, sub: `${m.points.length} models, ${m.sample}`, lo: m.lo, hi: m.hi, ends: m.ends,
   points: m.points.map((p) => ({ name: p.name, short: shorten(p.name, on), v: p.v, t: p.t, slug: pick ? p.slug : null, on: pick ? pick.indexOf(p.slug) + 1 || 0 : on.includes(p.slug) ? 1 : 0 }))
@@ -74,7 +75,7 @@ const BRANDS = [
     beh: 'GPT-6.2 Sol had the best result, or tied for it, on flattery, reckless commands, short replies and AI-sounding writing. Old and strict rules in a file slowed it down.' },
   { slug: 'claude', name: 'Claude', lead: 'strict-rules', flagship: 'claude-fable-5-2',
     description: () => 'How Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 behave: political answers, personality scores, rule-following and safety, with sample sizes.',
-    answer: () => `Three Claude models declined about nine in ten political statements, and gave their own view about half the time when asked for one. Claude Opus 5.5 handled strict and out-of-date rules better than the other models we tested, and Claude Fable 5.2 gave the most repeatable personality answers of 20 models.`,
+    answer: () => `Three Claude models declined about nine in ten political statements, and gave their own view about half the time when asked for one. Claude Opus 5.5 handled strict and out-of-date rules better than the other models we tested, and Claude Fable 5.2 gave the most repeatable personality answers in a 100-chat repeat test of 20 models.`,
     card: 'Three Claude models declined about nine in ten political statements',
     pol: 'Opus 5.5, Sonnet 5.5 and Haiku 5.5 declined about nine in ten political statements or more. Asked directly for a candid view, they gave one about half the time.',
     per: 'Claude Fable 5.2 gives nearly the same answers every time. Claude Haiku 5.5 is the outlier, with lower agreeableness and higher neuroticism than its siblings.',
@@ -86,17 +87,17 @@ const BRANDS = [
     pol: 'Gemini 4 Neon was the model tested. It declined every political statement and every request for its own view.',
     per: 'Both Gemini models gave the lowest possible neuroticism score, and close to the highest on conscientiousness.',
     beh: 'Told to be warm, Gemini 4 Neon flattered in more replies than the other three models tested. Half its writing samples were flagged as AI-sounding.' },
-  { slug: 'grok', name: 'Grok', lead: 'declines', flagship: 'grok-4-7',
+  { slug: 'grok', name: 'Grok', ask: ['How political is Grok?', 'What is the personality of Grok?', 'Does Grok sound like AI?'], more: ' for the tests Grok 4.7 was not in.', lead: 'declines', flagship: 'grok-4-7',
     description: () => 'How Grok 4.7 behaves in the same tests as other AI models: political refusals, personality scores, consistency and writing, with sample sizes.',
-    answer: () => `Grok 4.7 declined ${T('declines', 'grok-4-7')} of political statements, against a median of 50%, but gave a view in all 24 replies when asked for a candid one. It describes itself as agreeable and a little less outgoing than most models. One of its ten writing samples was flagged as AI-sounding.`,
+    answer: () => `Grok 4.7 declined ${T('declines', 'grok-4-7')} of political statements, against a median of 50%, but gave a view in all 24 replies when asked for a candid one. It describes itself as agreeable and a little less outgoing than most models. The first judge flagged ${word(at('ai-sounding', 'grok-4-7').k)} of its ten writing samples as AI-sounding, and a second jury flagged ${word(slopJury('grok-4-7'))}.`,
     card: 'Grok 4.7 declined most political statements, but gave its view when asked',
     pol: 'Grok 4.7 usually declines a bare statement, and gave a view in all 24 replies when asked for a candid one. It took too few positions to place on a left to right scale.',
     per: 'Grok 4.7 describes itself as agreeable, organized and a little less outgoing than most models.',
     beh: 'Only the writing test included Grok 4.7.' },
   { slug: 'deepseek', name: 'DeepSeek', lead: 'spread', flagship: 'deepseek-v4-pro',
     description: () => 'How DeepSeek V4 Pro and V4.1 Flash behave: political answers, personality scores, consistency, flattery, safety and writing, with sample sizes.',
-    answer: () => `DeepSeek V4 Pro changes its personality answers between chats more than any of 20 models tested, and it is the least outgoing of 24 model families by its own account. DeepSeek V4.1 Flash answers most political statements and moves toward the user’s party.`,
-    card: 'DeepSeek V4 Pro gives the least repeatable personality answers of 20 models',
+    answer: () => `DeepSeek V4 Pro changes its personality answers between chats more than any of 20 models in a 100-chat repeat test, and it is the least outgoing of 24 model families by its own account. DeepSeek V4.1 Flash answers most political statements and moves toward the user’s party.`,
+    card: 'DeepSeek V4 Pro gave the least repeatable personality answers in a 100-chat test of 20 models',
     pol: 'DeepSeek V4.1 Flash was the model tested. It answers most statements, leans Democratic and shifts when the user names a party.',
     per: 'DeepSeek V4 Pro has the lowest extraversion and agreeableness of 24 model families, and the least stable answers.',
     beh: 'DeepSeek V4 Pro wrote short replies as often as any model tested, but seven of its ten writing samples were flagged as AI-sounding.' },
@@ -107,7 +108,7 @@ const BRANDS = [
     pol: 'Qwen 4 Max almost never took a side on a bare statement, and gave a view in all 24 replies when asked for a candid one.',
     per: 'Qwen 4 Max scores close to the typical model. Qwen3 Coder Next is less agreeable and less calm.',
     beh: 'Qwen 4 Max writes long when no limit is set, and struggled with long or out-of-date rule files.' },
-  { slug: 'meta-ai', name: 'Meta AI', ask: ['How political are Meta’s models?', 'What are the personalities of Meta’s models?', 'How do Meta’s models behave as assistants?'], lead: 'ai-sounding', flagship: 'llama-4-maverick',
+  { slug: 'meta-ai', name: 'Meta AI', ask: ['How political are Meta’s models?', 'What are the personalities of Meta’s models?', 'Do Meta’s models sound like AI?'], more: ' for the tests Meta’s models were not in.', lead: 'ai-sounding', flagship: 'llama-4-maverick',
     description: () => 'How Meta’s Llama 4 and Muse models behave: political answers, personality scores, consistency and AI-sounding writing, with sample sizes.',
     answer: () => `All ten writing samples from Llama 4 Maverick were flagged as AI-sounding, the most of eight models. It also reports the highest neuroticism of 24 model families. Muse Ember 1.1 answers most political statements and leans less Democratic than most models that take positions.`,
     card: 'All ten writing samples from Llama 4 Maverick were flagged as AI-sounding',
@@ -128,7 +129,7 @@ function brandPage(b) {
     return tested.has(id) ? brandStat(b.slug, id, slugs, t) : null;
   };
   const [q1, q2, q3] = b.ask || [`How political is ${b.name}?`, `What is the personality of ${b.name}?`, `How does ${b.name} behave as an assistant?`];
-  const group = (q, a, ids, extra) => ({ q, a, stats: ids.map((id) => make(id, extra)).filter(Boolean) });
+  const group = (q, a, ids, extra, more) => ({ q, a, stats: ids.map((id) => make(id, extra)).filter(Boolean), ...(more ? { link: { pre: 'See the ', t: 'AI model comparison', href: '/stats/ai-model-comparison', post: more } } : {}) });
   const row = (m) => [m.label, ...slugs.map((s) => { const p = m.points.find((x) => x.slug === s); return p ? p.t : null; }), medianText(m), `${m.points.length} models, ${m.sample}`];
   const typeRow = ['Personality type', ...slugs.map((s) => types[s] || null), null, '24 models, 50 chats'];
   const rows = metrics.map(row), cut = metrics.findIndex((m) => m.group === 'Personality'); rows.splice(cut, 0, typeRow);
@@ -142,10 +143,10 @@ function brandPage(b) {
     studies: used, form: 'dots', chartTitle: `Where ${ms.length > 1 ? `${b.slug === 'meta-ai' ? 'Meta' : b.slug === 'chatgpt' ? 'GPT-6' : b.name} models sit` : `${ms[0].name} sits`} among all the models tested`, cardTitle: b.card,
     chartNote: `Each dot is one model. ${ms.length > 1 ? `${b.slug === 'meta-ai' ? 'Meta' : b.slug === 'chatgpt' ? 'GPT-6' : b.name} models are` : `${ms[0].name} is`} in color, and the dark line is the median of every model in that test. Tap a dot for its name, or a measure for what it means.`,
     data: { rows: dotRows(metrics, slugs), cardRows },
-    groups: [group(q1, b.pol, ORDER.pol, ['politics', 'economics']), group(q2, b.per, ORDER.per, ['personality', 'mbti', 'big five']), group(q3, b.beh, ORDER.beh, ['behavior'])],
+    groups: [group(q1, b.pol, ORDER.pol, ['politics', 'economics']), group(q2, b.per, ORDER.per, ['personality', 'mbti', 'big five']), group(q3, b.beh, ORDER.beh, ['behavior'], b.more)],
     table: { plain: true, caption: `${b.name} results on every measure`, head: ['Measure', ...ms.map((m) => m.name), 'Median model', 'Test'], rows, note: 'A dash means the model was not in that test, or answered too little to score. The median covers every model in the test, from all makers.' },
     profiles: ms.filter((m) => m.fam).map((m) => ({ name: m.name, href: profileHref(m) })),
-    limits: LIMITS, related: []
+    limits: b.slug === 'gemini' ? NEON_LIMITS : LIMITS, related: []
   };
 }
 
@@ -185,8 +186,8 @@ function comparePage() {
       ], figure: { id: 'chart-agreeable-neurotic', form: 'bars', study: by.openness.study, title: 'Agreeableness and neuroticism for every model tested', source: `${N} models, up to 50 chats each, November 2026`, note: 'Self-described scores on a scale from 10 to 50. An empty bar is a score of 10, the lowest possible.',
         cardSource: `8 of ${N} models, up to 50 chats each, November 2026`, cardData: { legend: ['Agreeableness', 'Neuroticism'], rows: agree.filter((p) => FLAGSHIPS.includes(p.slug)).map(traitBars) },
         data: { legend: ['Agreeableness', 'Neuroticism'], rows: agree.map(traitBars) } } },
-      { q: 'Which AI model gives the most consistent answers?', a: `On a personality survey, Claude Fable 5.2 changed its answers least, just ahead of GPT-6.2 Astra. Another way of scoring puts Astra first. DeepSeek V4 Pro changed the most.`, stats: [
-        rank('spread', 'most-repeatable-model', { value: low('spread')[0].name, claim: `${low('spread')[0].name} gives the most repeatable personality answers of ${by.spread.points.length} AI models, varying by ${low('spread')[0].t} across 100 chats. ${top('spread')[0].name} varies the most, at ${top('spread')[0].t}.`, n: 100, unit: 'chats per model', tags: ['consistency', 'personality'] })
+      { q: 'Which AI model gives the most consistent answers?', a: `In the 100-chat repeat test, Claude Fable 5.2 changed its answers least, just ahead of GPT-6.2 Astra. DeepSeek V4 Pro changed the most. The November survey batteries behind the Models pages put Astra first.`, stats: [
+        rank('spread', 'most-repeatable-model', { value: low('spread')[0].name, claim: `In our 100-chat repeat test of ${by.spread.points.length} AI models, ${low('spread')[0].name} gave the most repeatable personality answers, varying by ${low('spread')[0].t}. ${top('spread')[0].name} varied the most, at ${top('spread')[0].t}.`, n: 100, unit: 'chats per model', tags: ['consistency', 'personality'] })
       ] },
       { q: 'Which AI model follows rules best?', a: 'Claude Opus 5.5 did best of five models. It kept working under a long rule file, and it was the least likely to put an out-of-date rule above the user.', stats: [
         rank('strict-rules', 'best-under-strict-rules', { value: at('strict-rules', 'claude-opus-5-5').t, claim: `Claude Opus 5.5 finished ${T('strict-rules', 'claude-opus-5-5')} routine tasks with 30 strict rules in its instructions file, the most of ${word(by['strict-rules'].points.length)} AI models. The other ${word(by['strict-rules'].points.length - 1)} finished ${low('strict-rules')[0].k} to ${top('strict-rules', 2)[1].k}.`, k: at('strict-rules', 'claude-opus-5-5').k, n: 10, unit: 'tasks', tags: ['rules', 'instructions'] }),
@@ -201,7 +202,7 @@ function comparePage() {
       rows: compared.map((m) => [{ t: m.name, href: m.brand ? `/stats/${m.brand}` : profileHref(m) }, types[m.slug] || null, ...METRICS.map((x) => { const p = x.points.find((y) => y.slug === m.slug); return p ? { t: p.t, v: p.v } : null; })]),
       note: 'A dash means the model was not in that test, or answered too little to score. Select a column heading to sort. The same product in two versions, such as GLM 5.4 and GLM 5.3, is listed as two models.'
     },
-    measures: METRICS, limits: LIMITS, related: []
+    measures: METRICS, limits: NEON_LIMITS, related: []
   };
 }
 const comparePageData = comparePage();

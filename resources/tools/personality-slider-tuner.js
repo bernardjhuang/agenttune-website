@@ -66,9 +66,9 @@
 
   var TARGETS = {
     chatgpt: { label: 'ChatGPT Custom Instructions (≤1,500 chars)', max: 1500, header: 'How to respond to me:' },
-    claude: { label: 'Claude Personal Preferences', max: 0, header: '# Communication Preferences (Claude)' },
+    claude: { label: 'Claude Instructions', max: 0, header: '# Communication Preferences (Claude)' },
     muse: { label: 'Meta Muse / OpenClaw Soul.md', max: 0, header: '## How to work with me (Soul.md)' },
-    gemini: { label: 'Gemini Personal Intelligence / Gems', max: 0, header: '## Instructions for Gemini' },
+    gemini: { label: 'Gemini Personal Intelligence instructions', max: 0, header: '## Instructions for Gemini' },
     grok: { label: 'Grok (Settings → Customize Grok)', max: 4000, header: '## Customize Grok Rules' },
     copilot: { label: 'Microsoft Copilot Custom Instructions', max: 0, header: '## Copilot Communication Rules' },
     agents: { label: 'AGENTS.md / CLAUDE.md (Coding Agent)', max: 0, header: '<!-- agenttune:preferences:start -->\n## Personal Communication Preferences' }

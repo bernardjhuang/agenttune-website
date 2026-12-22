@@ -12,11 +12,12 @@ function load(fetch = async () => { throw new Error("Unexpected fetch"); }) {
   vm.runInNewContext(source, context);
   return context.window;
 }
+const FILE_TARGETS = ["muse", "codex-cli", "claude-md", "claude-code", "claude-subagent", "cursor", "windsurf", "copilot", "gemini-code-assist", "hermes", "openclaw"];
 test("all 43 tunings retain their complete body across supported model/destination combinations", () => {
   const { AT_PROMPTS: p } = load();
   const catalog = JSON.parse(fs.readFileSync(path.join(root, "library/index.json")));
   assert.equal(catalog.tunings.length, 43);
-  assert.deepEqual(Array.from(p.models, m => m.name).sort(), ["Any model", "Muse", "Astra 6", "Sol 6", "Fable 5.1", "Opus 5.5", "Gemini Neon", "Grok 4.7", "DeepSeek V4"].sort());
+  assert.deepEqual(Array.from(p.models, m => m.name).sort(), ["Any model", "Muse", "GPT Astra", "GPT Sol", "Claude Fable", "Claude Opus", "Gemini Pro & Neon", "Grok", "DeepSeek Pro"].sort());
   for (const tuning of catalog.tunings) {
     const md = fs.readFileSync(path.join(root, tuning.src), "utf8");
     const body = p.stripFrontMatter(md);
@@ -33,7 +34,9 @@ test("all 43 tunings retain their complete body across supported model/destinati
           assert.ok(result.length > 150 && result.length <= 1500, tuning.code + " compact " + model.id);
           continue;
         }
-        assert.ok(result.includes(body + "\n<!-- agenttune:preferences:end -->"), tuning.code + " / " + model.id + " / " + target.id);
+        // Files get markers so the block can be found again; a chat or a settings box must not show them.
+        if (FILE_TARGETS.includes(target.id)) assert.ok(result.includes(body + "\n<!-- agenttune:preferences:end -->"), tuning.code + " / " + model.id + " / " + target.id);
+        else { assert.ok(result.endsWith(body), tuning.code + " / " + model.id + " / " + target.id); assert.doesNotMatch(result, /<!--/); }
         assert.ok(result.includes(model.fullName));
         assert.ok(result.includes("My current task and explicit corrections take precedence."));
         assert.doesNotMatch(result, /TUNING_PLACEHOLDER|cat > (?:CLAUDE|AGENTS)\.md/);
@@ -45,23 +48,40 @@ test("file formats retain valid headers without leaking source metadata", () => 
   const p = load().AT_PROMPTS;
   const md = "\uFEFF---\r\nid: example\r\n---\r\n# My preferences\r\nKeep <code> & $variables literal.";
   assert.equal(p.stripFrontMatter(md), "# My preferences\r\nKeep <code> & $variables literal.");
-  const style = p.snippet(md, "fable-5-1", "claude-code");
+  const style = p.snippet(md, "claude-fable", "claude-code");
   assert.match(style, /^---\nname: AgentTune\n[\s\S]*keep-coding-instructions: true\n---\n/);
   assert.doesNotMatch(style, /id: example/);
-  assert.match(p.snippet(md, "astra-6", "cursor"), /^---\ndescription: .*?\nalwaysApply: true\n---\n/);
-  assert.match(p.snippet(md, "fable-5-1", "claude-subagent"), /^---\nname: agenttune\ndescription: .*?\n---\n/);
-  assert.match(p.snippet(md, "gemini-neon", "windsurf"), /^---\ntrigger: always_on\ndescription: .*?\n---\n/);
-  assert.match(p.snippet(md, "opus-5-5", "claude-md"), /^<!-- agenttune:preferences:start -->\n/);
+  assert.match(p.snippet(md, "gpt-astra", "cursor"), /^---\ndescription: .*?\nalwaysApply: true\n---\n/);
+  assert.match(p.snippet(md, "claude-fable", "claude-subagent"), /^---\nname: agenttune\ndescription: .*?\n---\n/);
+  assert.match(p.snippet(md, "gemini-pro", "windsurf"), /^---\ntrigger: always_on\ndescription: .*?\n---\n/);
+  assert.match(p.snippet(md, "claude-opus", "claude-md"), /^<!-- agenttune:preferences:start -->\n/);
   assert.match(p.snippet(md, "muse", "muse"), /^Update only the "How to work with me" section in Soul\.md/);
   assert.equal(p.prompt("", "sol-6"), "");
   assert.equal(p.snippet("", "fable-5-1", "claude-code"), "");
   assert.equal(p.modelFor("unknown").id, "any");
 });
+test("models are families: links made with the older version ids still work and every profile link is real", () => {
+  const { AT_PROMPTS: p, ATPlatforms: reg } = load();
+  const old = { "astra-6": "gpt-astra", "sol-6": "gpt-sol", "fable-5-1": "claude-fable", "opus-5-5": "claude-opus", "gemini-neon": "gemini-pro", "grok-4-7": "grok", "deepseek-v4": "deepseek-pro" };
+  for (const [from, to] of Object.entries(old)) assert.equal(p.modelFor(from).id, to);
+  const families = JSON.parse(fs.readFileSync(path.join(root, "models/index.json"), "utf8")).models.map(m => m.slug || m.family_slug);
+  for (const m of reg.models) {
+    assert.doesNotMatch(m.name + m.fullName + m.note + m.rules.join(" "), /\d\.\d|\b(?:Astra|Sol|Grok|Fable|Opus|Neon) \d/, m.id + " names a version that will go out of date");
+    if (m.id !== "any") assert.ok(families.includes(m.profile), m.id + " links to a model page that does not exist");
+  }
+  for (const app of reg.apps) for (const id of app.models) assert.ok(reg.models.some(m => m.id === id), app.id + " lists unknown model " + id);
+});
+test("a draft that already has the generator's heading keeps one heading", () => {
+  const p = load().AT_PROMPTS;
+  const out = p.prompt("# My communication preferences\n\n- Lead with the answer.", "any");
+  assert.equal(out.match(/^#{1,2} /gm).length, 1);
+  assert.match(out, /- Lead with the answer\.$/);
+});
 test("model destinations and the legacy only filter remain compatible", () => {
   const p = load().AT_PROMPTS;
   assert.deepEqual(Array.from(p.destinations("muse"), d => d.id), ["anywhere", "muse"]);
-  assert.ok(!p.destinations("grok-4-7").some(d => d.id === "claude-ai"));
-  assert.deepEqual(Array.from(p.destinations("fable-5-1", ["claude-code", "codex-cli"]), d => d.id), ["claude-code"]);
+  assert.ok(!p.destinations("grok").some(d => d.id === "claude-ai"));
+  assert.deepEqual(Array.from(p.destinations("claude-fable", ["claude-code", "codex-cli"]), d => d.id), ["claude-code"]);
 });
 test("the tuning loader accepts both existing quiz paths and catalog paths, caches successes, and retries failures", async () => {
   const urls = [];

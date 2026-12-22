@@ -3,10 +3,10 @@
   "route": "/research/ai-persona-entropy-crystalline-vs-fluid-minds",
   "published": "2026-11-26",
   "updated": "2026-12-21",
-  "title": "Why Some AI Models Repeat Themselves While Others Vary",
+  "title": "How Much AI Models Repeat Themselves, and Which Ones Vary",
   "description": "10,000 test sheets on 20 AI models: answer spread differs 27.7 times between the two extreme models and 3.7 times between the group averages.",
   "pill": "Answer Consistency · 10,000 Sheets",
-  "h1": "Why some AI models repeat themselves while others vary",
+  "h1": "How much AI models repeat themselves, and which ones vary",
   "dek": "Average scores hide large differences in how steady AI models are from chat to chat. The two extreme models differ 27.7 times: Claude Fable 5.2 gives almost identical answers every run (0.054 bits of spread, 2 of 100 distinct DISC sheets) and DeepSeek V4 Pro varies widely (1.499). The averages of the two groups, 8 proprietary and 12 open-weight models, differ 3.7 times (0.208 vs 0.776 bits).",
   "lede": "Looking only at average scores treats every 100-run test cohort as equally steady. Measuring run-to-run answer spread, distinct sheets, yea-saying tilt and opposite-question contradictions across 10,000 test sheets shows large differences. The two extreme models are 27.7 times apart: Claude Fable 5.2 has 0.054 bits of spread (out of 2.322 possible), with 8 of 100 distinct Big Five sheets and 2 of 100 distinct DISC sheets at temperature 0.7, while DeepSeek V4 Pro has 1.499 (1.593 across all 5 tests). Those are the two ends of the range. The group averages, which rest on 8 and 12 models, are 3.7 times apart. Answer spread does not drop late in a 50-item quiz: it edges up from 0.519 (items 1 to 10) to 0.585 (items 41 to 50).",
   "answer": "Average Big Five scores hide differences in consistency. The two extreme models are 27.7 times apart in per-item answer spread: Claude Fable 5.2 at 0.054 bits and DeepSeek V4 Pro at 1.499. The group averages are 3.7 times apart: 0.208 bits for the 8 proprietary models (which include Grok 4.7 at 0.404) and 0.776 for the 12 open-weight models (such as Gemma, GLM, Kimi, Qwen, Llama and Mistral). The five steadiest models are all proprietary: Claude Fable 5.2 (0.054), GPT-6.2 Astra (0.085), Gemini 4 Argon (0.150), Claude Opus 5.5 (0.155) and Gemini 4 Neon (0.191), each with 0.0% opposite-item contradictions. Llama 4 Scout has the most yea-saying tilt (+0.098) and 3.8% contradictions. Spread does not drop across the 50-question quiz (0.519 to 0.585). The steadiest model depends on the protocol: the Big Five rankings page, which corrects for small samples and uses 30 to 50 chats, names GPT-6.2 Astra (0.059 bits) first.",
@@ -60,7 +60,7 @@
   "related": [
     {
       "kicker": "Quiz audit",
-      "label": "Why AI Personality Scores Collapse Into Helpfulness",
+      "label": "How AI Personality Scores Collapse Onto One General Factor",
       "href": "/research/ai-big-one-factor-collapse-mtmm-audit"
     },
     {
@@ -101,7 +101,7 @@
     {
       "value": "0.0% vs 3.8%",
       "label": "Opposite-item contradictions, five steadiest models vs Llama 4 Scout",
-      "note": "10,000 answer sheets from 2,000 sessions in total",
+      "note": "10,000 answer sheets from 2,000 sessions in total. Llama 4 Scout has no provider endpoint now and cannot be retested",
       "href": "#what-this-means",
       "hrefLabel": "See the evidence"
     }

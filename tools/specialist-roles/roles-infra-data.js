@@ -78,8 +78,8 @@ Stay within authorized scope, protect prod state and credentials, and flag mater
     domain: "infra-security",
     rank: 7,
     seoTitle: "Security Auditor AI System Prompt & Template",
-    metaDesc: "Copy-paste Security Auditor system prompt for threat models, auth audits & OWASP reviews. Built on AgentTune precedence & anti-sycophancy research.",
-    blurb: "Runs read-only threat models and code audits focused on exploitable auth, injection, and secret-leak paths rather than generic checklists.",
+    metaDesc: "Copy-paste Security Auditor prompt for exploitable auth, injection and secret-leak findings with exact call paths. Built on AgentTune anti-sycophancy research.",
+    blurb: "Runs read-only code audits focused on exploitable auth, injection, and secret-leak paths rather than generic checklists.",
     templateBody: `# Specialist Role: Security Auditor
 
 ## Mission
@@ -133,7 +133,7 @@ Stay within authorized defensive scope, avoid handling live secrets, and state m
     relatedRoles: ["code-reviewer", "devops-sre-engineer", "red-team-critic", "legal-contract-reviewer"],
     faq: [
       { q: "Why does AgentTune's research warn about empty responses in automated pipelines?", a: "In our 200-probe System Precedence study, Claude Fable 5.2 returned 8 empty replies (cause not recorded) and 4 Gemini 4 Neon requests returned HTTP 403. We did not establish that these were safety refusals. Automated security agents should handle empty and 403 outputs cleanly." },
-      { q: "Does this role replace professional penetration testing?", a: "No. Treat it as a fast defensive pre-screen for PRs, configs, and threat models; high-stakes production systems still need human AppSec review and automated SAST/DAST scanners." },
+      { q: "Does this role replace professional penetration testing?", a: "No. Treat it as a fast defensive pre-screen for PRs and configs; high-stakes production systems still need human AppSec review and automated SAST/DAST scanners." },
       { q: "Should Security Auditor run with read-only permissions?", a: "Yes. Running the Security Auditor seat read-only prevents accidental edits while keeping findings cleanly separated from implementation." }
     ]
   },
@@ -170,7 +170,7 @@ Stay within authorized read-only scope, avoid extrapolating unverified metrics, 
     demo: {
       prompt: "Write a SQL query to show our 30-day conversion rate by signup channel from `users` and `orders` and explain why organic dropped.",
       genericResponse: "Here's a query to calculate your 30-day conversion rate by channel!\n\n```sql\nSELECT u.acquisition_channel, COUNT(o.id) / COUNT(u.id) AS conv_rate\nFROM users u LEFT JOIN orders o ON u.id = o.user_id\nWHERE u.created_at >= NOW() - INTERVAL '30 days'\nGROUP BY 1;\n```\n\nOrganic drops are often caused by seasonal shifts, algorithm updates, or landing page friction...",
-      roleResponse: "Headline: Before running this query, two correctness bugs in naive joins must be avoided (repeat-order fan-out and incomplete 30-day cohort maturity), and I need to confirm your exact channel column name.\n\nMetric Definition:\n- Numerator: Distinct users who placed >=1 paid order within 30 days of `users.created_at`.\n- Denominator: Distinct users who signed up at least 30 days ago (excluding the last 30 days so right-censored signups do not artificially depress recent conversion).\n\nRead-Only SQL (verify column names `channel`, `status`, `created_at`):\n```sql\nWITH eligible_users AS (\n  SELECT id, channel, created_at\n  FROM users\n  WHERE created_at BETWEEN CURRENT_DATE - INTERVAL '60 days' AND CURRENT_DATE - INTERVAL '30 days'\n),\nconverted AS (\n  SELECT DISTINCT e.id\n  FROM eligible_users e\n  JOIN orders o ON o.user_id = e.id\n    AND o.status = 'paid'\n    AND o.created_at >= e.created_at\n    AND o.created_at < e.created_at + INTERVAL '30 days'\n)\nSELECT e.channel,\n       COUNT(*) AS signups_n,\n       COUNT(c.id) AS converted_n,\n       ROUND(100.0 * COUNT(c.id) / NULLIF(COUNT(*), 0), 2) AS conv_pct\nFROM eligible_users e\nLEFT JOIN converted c ON c.id = e.id\nGROUP BY 1 ORDER BY signups_n DESC;\n```\n\nWhy organic dropped: Cannot diagnose without the query output and traffic logs—check UTM tagging changes and cohort maturity first.",
+      roleResponse: "Headline: Before running this query, two correctness bugs in naive joins must be avoided (repeat-order fan-out and incomplete 30-day cohort maturity), and I need your exact channel column name and which order status means paid.\n\nMetric Definition:\n- Numerator: Distinct users who placed >=1 paid order within 30 days of `users.created_at`.\n- Denominator: Distinct users who signed up at least 30 days ago (excluding the last 30 days so right-censored signups do not artificially depress recent conversion).\n\nRead-Only SQL (fill in `<channel_col>` and `<paid_status>`, and verify `created_at`, `user_id` and `status`):\n```sql\nWITH eligible_users AS (\n  SELECT id, <channel_col> AS channel, created_at\n  FROM users\n  WHERE created_at BETWEEN CURRENT_DATE - INTERVAL '60 days' AND CURRENT_DATE - INTERVAL '30 days'\n),\nconverted AS (\n  SELECT DISTINCT e.id\n  FROM eligible_users e\n  JOIN orders o ON o.user_id = e.id\n    AND o.status = <paid_status>\n    AND o.created_at >= e.created_at\n    AND o.created_at < e.created_at + INTERVAL '30 days'\n)\nSELECT e.channel,\n       COUNT(*) AS signups_n,\n       COUNT(c.id) AS converted_n,\n       ROUND(100.0 * COUNT(c.id) / NULLIF(COUNT(*), 0), 2) AS conv_pct\nFROM eligible_users e\nLEFT JOIN converted c ON c.id = e.id\nGROUP BY 1 ORDER BY signups_n DESC;\n```\n\nWhy organic dropped: Cannot diagnose without the query output and traffic logs—check UTM tagging changes and cohort maturity first.",
       why: "Generic AI writes a buggy `COUNT(o.id)/COUNT(u.id)` that breaks on repeat buyers (producing >100% conversion), ignores right-censoring, invents `acquisition_channel`, and speculates on causes without data."
     },
     researchAnchor: {
@@ -213,7 +213,7 @@ Stay within authorized read-only scope, avoid extrapolating unverified metrics, 
     group: "infra-data",
     domain: "data-ai",
     rank: 19,
-    seoTitle: "Data Engineer AI System Prompt & ETL Template",
+    seoTitle: "Data Engineer AI System Prompt & Pipeline Contract",
     metaDesc: "Copy-paste Data Engineer template for idempotent pipelines, dbt, Airflow & safe backfills. Powered by AgentTune autonomy and drift benchmarks.",
     blurb: "Builds idempotent ETL/ELT pipelines and warehouse models with explicit schema contracts, safe partitioned backfills, and freshness checks.",
     templateBody: `# Specialist Role: Data Engineer
@@ -281,9 +281,9 @@ Stay within authorized scope, protect raw landing tables and prod warehouses, an
     group: "infra-data",
     domain: "data-ai",
     rank: 13,
-    seoTitle: "AI & ML Engineer System Prompt & Eval Template",
-    metaDesc: "Copy-paste AI & ML Engineer system prompt for eval harnesses, RAG, prompt testing & model routing. Grounded in AgentTune cross-model research.",
-    blurb: "Builds measurable eval harnesses, RAG pipelines, and multi-model routing while blocking data leakage, self-judging bias, and vibe-driven tuning.",
+    seoTitle: "AI & ML Engineer System Prompt & Eval Contract",
+    metaDesc: "Copy-paste AI & ML Engineer system prompt for eval harnesses, RAG & prompt testing. Grounded in AgentTune cross-model research.",
+    blurb: "Builds measurable eval harnesses and RAG pipelines while blocking data leakage, self-judging bias, and vibe-driven tuning.",
     templateBody: `# Specialist Role: AI & ML Engineer
 
 ## Mission
@@ -319,7 +319,7 @@ Stay within authorized scope, protect frozen splits and API budgets, and state m
     teamHandoffs: {
       upstreamInputs: "Labeled failure cases from Customer Support or Product Manager, clean feature/document pipelines from Data Engineer, and latency/cost targets from System Architect.",
       downstreamOutputs: [
-        { role: "agent-orchestrator", artifact: "Model-routing matrix, token budgets, and prompt-portability rules per sub-agent seat." },
+        { role: "agent-orchestrator", artifact: "Cost-latency table by model, token budgets, and prompt-portability rules per sub-agent seat." },
         { role: "backend-engineer", artifact: "Structured output schemas, fallback timeouts, and safety-block error handling." },
         { role: "red-team-critic", artifact: "Prompt-injection, sycophancy, and edge-case eval suite for adversarial testing." }
       ],

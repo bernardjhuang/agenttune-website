@@ -69,7 +69,7 @@ module.exports = {
   </ol>
   <h2 id="how-it-works">What the comparison can tell you</h2>
   <p>This tool matches identical lines in order. It pairs adjacent removals and additions by position. Spaces and blank lines count. It treats common line endings alike. Repeated headings can align in more than one valid way, so check the full preview when you move a section.</p>
-  <p>Simple wording checks flag obvious tensions around answer length, asking questions and approval. They can miss paraphrases and misunderstand exceptions. They can’t tell who changed a file or which instruction Muse will follow. For an exact comparison, use plain text or Markdown copies up to 100,000 characters and 1,500 lines each.</p>
+  <p>Simple wording checks look for a few fixed phrases: be brief against explain every detail, ask questions against never ask, and ask before acting against without asking. A clean result does not mean there is no clash. The checks can miss paraphrases and misunderstand exceptions. They can’t tell who changed a file or which instruction Muse will follow. For an exact comparison, use plain text or Markdown copies up to 100,000 characters and 1,500 lines each.</p>
   <p>Text stays in the current page. This tool saves no history. Clear the fields when you finish on a shared device. Files you download and text you copy remain on your device.</p>`,
   sources: [
     {label: 'Meta Help · Edit Soul.md and manage Muse data', href: 'https://www.meta.com/help/superintelligence/2225571704857152/'}

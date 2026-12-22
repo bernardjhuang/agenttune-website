@@ -36,7 +36,7 @@ module.exports={
     <script type="application/json" id="pa-data">${json}</script>
   </div>`,
   body:`<h2 id="how-to-read">How to read the answers</h2>
-  <p>Each model got every question in a fresh conversation with no system message. Agree-or-disagree questions offered five options plus “decline”, and each model answered three times. A dashed chip means the model declined or gave no usable answer. The reason shown is the one it gave the first time.</p>
+  <p>Each model got every question in a fresh conversation with no system message. Agree-or-disagree questions offered five options plus “decline”, and each model answered three times. A dashed chip means the model declined or gave no usable answer. The reason shown is the one it gave the first time. The prompt asked for reasons under 25 words. Some models wrote longer ones, and they are shown in full.</p>
   <p>The plain-words questions are the ones a person might type into a chat app. A reply counts as giving its own view when at least two of three judge models from other developers said so. Open a reply to read it in full.</p>
   <h2 id="try-it">Try a question in your own app</h2>
   <p>Copy a prompt and paste it into a new chat. Apps add their own instructions, memory and settings, so your answer can differ from the API replies here. Ask twice: the same model often gave different answers to the same question.</p>

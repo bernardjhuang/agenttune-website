@@ -1,14 +1,14 @@
 {
   "slug": "ai-personality-glossary",
   "published": "2026-09-25",
-  "updated": "2026-12-12",
+  "updated": "2026-12-21",
   "title": "AI Personality Glossary: Tuning, System Prompt, Soul.md",
   "description": "Plain-English definitions for AI personality tuning: custom instructions, Soul.md, AGENTS.md, answer consistency, fresh-chat testing, and honest pushback.",
   "pill": "Guide · reference",
   "h1": "An AI personality glossary.",
   "dek": "Plain-English definitions for settings, instruction files, and testing habits across AgentTune.",
   "lede": "Talk about AI personality blends three worlds: everyday app menus, coding configs, and personality tests. Here are simple, jargon-free definitions for the terms you will see across AgentTune.",
-  "answer": "A tuning file is a short Markdown list of communication rules you paste into an AI's settings so it matches how you work. Every product names that box differently: Custom Instructions in ChatGPT, Personal Preferences in Claude, an output style in Claude Code, Soul.md in Meta Muse, a Bot Description in Grok, and AGENTS.md in Codex.",
+  "answer": "A tuning file is a short Markdown list of communication rules you paste into an AI's settings so it matches how you work. Every product names that box differently: Custom Instructions in ChatGPT, Instructions in Claude, an output style in Claude Code, Soul.md in Meta Muse, a Bot Description in Grok, and AGENTS.md in Codex.",
   "sections": [
     {
       "h2": "Core building blocks.",
@@ -16,7 +16,7 @@
     },
     {
       "h2": "Where rules go in each product.",
-      "html": "<h3>System prompt</h3><p>High-priority developer instructions sent to an AI model via API before your conversation starts.</p><h3>Custom instructions (ChatGPT)</h3><p>Account-wide preferences under Settings → Personalization → Custom Instructions (1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education). See <a href=\"/guides/chatgpt-custom-instructions-by-personality-type\">ChatGPT custom instructions by type</a>.</p><h3>Personal Preferences (Claude)</h3><p>Claude's account-wide box under Settings → Profile → Personal preferences. See <a href=\"/guides/claude-personality\">how to change Claude's personality</a>.</p><h3>Project instructions</h3><p>Rules scoped to one workspace in Claude or ChatGPT. Inside a ChatGPT Project, Project rules override global Custom Instructions.</p><h3>Output style &amp; CLAUDE.md (Claude Code)</h3><p>Use an output style in <code>~/.claude/output-styles/</code> (with <code>keep-coding-instructions: true</code>) for personal tone, and repo <code>CLAUDE.md</code> for shared build and test commands. See <a href=\"/guides/claude-code-personality\">the Claude Code guide</a>.</p><h3>AGENTS.md (Codex &amp; coding tools)</h3><p>An open Markdown file read by Codex, Cursor, and compatible tools. Personal tone belongs in <code>~/.codex/AGENTS.md</code>. See <a href=\"/guides/astra-personality\">the Astra guide</a>.</p><h3>Soul.md (Meta Muse) &amp; Gems (Gemini)</h3><p>Meta Muse stores communication rules in <code>Soul.md</code>, avatar details in <code>Identity.md</code>, and personal facts in <code>Memory.md</code> (<a href=\"/guides/muse-personality\">Muse guide</a>). Gemini stores saved roles in Gems (<a href=\"/guides/gemini-personality\">Gemini guide</a>).</p><h3>Memory vs. instructions</h3><p>Memory stores facts about you (your role, stack, or projects); instructions set how the AI behaves. Audit saved memories locally with our <a href=\"/tools/ai-memory-reviewer\">AI Memory Reviewer</a>.</p>"
+      "html": "<h3>System prompt</h3><p>High-priority developer instructions sent to an AI model via API before your conversation starts.</p><h3>Custom instructions (ChatGPT)</h3><p>Account-wide preferences under Settings → Personalization → Custom Instructions (1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education). See <a href=\"/guides/chatgpt-custom-instructions-by-personality-type\">ChatGPT custom instructions by type</a>.</p><h3>Instructions (Claude)</h3><p>Claude's account-wide box under Settings → Your Claude → Instructions. It was called Personal Preferences in older versions. See <a href=\"/guides/claude-personality\">how to change Claude's personality</a>.</p><h3>Project instructions</h3><p>Rules scoped to one workspace in Claude or ChatGPT. Inside a ChatGPT Project, Project rules override global Custom Instructions.</p><h3>Output style &amp; CLAUDE.md (Claude Code)</h3><p>Use an output style in <code>~/.claude/output-styles/</code> (with <code>keep-coding-instructions: true</code>) for personal tone, and repo <code>CLAUDE.md</code> for shared build and test commands. See <a href=\"/guides/claude-code-personality\">the Claude Code guide</a>.</p><h3>AGENTS.md (Codex &amp; coding tools)</h3><p>An open Markdown file read by Codex, Cursor, and compatible tools. Personal tone belongs in <code>~/.codex/AGENTS.md</code>. See <a href=\"/guides/astra-personality\">the Astra guide</a>.</p><h3>Soul.md (Meta Muse) &amp; skills (Gemini)</h3><p>Meta Muse stores communication rules in <code>Soul.md</code>, avatar details in <code>Identity.md</code>, and personal facts in <code>Memory.md</code> (<a href=\"/guides/muse-personality\">Muse guide</a>). Gemini stores saved roles as skills, which used to be called Gems (<a href=\"/guides/gemini-personality\">Gemini guide</a>).</p><h3>Memory vs. instructions</h3><p>Memory stores facts about you (your role, stack, or projects); instructions set how the AI behaves. Audit saved memories locally with our <a href=\"/tools/ai-memory-reviewer\">AI Memory Reviewer</a>.</p>"
     },
     {
       "h2": "Testing & reliability habits.",
@@ -46,6 +46,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-21",
+      "note": "Renamed the Claude entry to match Claude's current Instructions box."
+    },
     {
       "date": "2026-09-25",
       "note": "First published with plain-English definitions for AI tuning and testing."

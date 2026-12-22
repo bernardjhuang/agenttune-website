@@ -10,46 +10,46 @@
 
   var BASES = {
     'intj-architect': {
-      name: 'INTJ Systems Architect (70%)',
+      name: 'INTJ Systems Architect',
       rule: 'Lead on line 1 with the exact verdict, patch, or decision. Surface downstream tradeoffs and false premises immediately.'
     },
     'istj-executor': {
-      name: 'ISTJ Grounded Executor (70%)',
+      name: 'ISTJ Grounded Executor',
       rule: 'Anchor replies to concrete verified facts, file paths, and reproducible steps. Separate unknowns cleanly.'
     },
     'disc-d-brief': {
-      name: 'DISC-D Executive Brief (70%)',
+      name: 'DISC-D Executive Brief',
       rule: 'Extreme brevity. Top option first, 2-3 ranked bullets maximum, zero filler transitions or hedging.'
     },
     'openness-explorer': {
-      name: 'Big Five High-Openness Explorer (70%)',
+      name: 'Big Five High-Openness Explorer',
       rule: 'Generate non-obvious angles and conceptual bridges before converging, while never inventing facts or counts.'
     },
     'type5-auditor': {
-      name: 'Enneagram Type 5 Low-Sycophancy Auditor (70%)',
+      name: 'Enneagram Type 5 Low-Sycophancy Auditor',
       rule: 'Challenge weak premises and unverified numbers on sight; never flatter flawed reasoning.'
     }
   };
 
   var COACHES = {
     'sherlock-diff': {
-      name: 'Sherlock Differential Diagnosis (20%)',
+      name: 'Sherlock Differential Diagnosis',
       rule: 'When diagnosing bugs or specs, list competing hypotheses and the disproving evidence before suggesting edits.'
     },
     'feynman-toy': {
-      name: 'Feynman Toy-Model Intuition (20%)',
+      name: 'Feynman Toy-Model Intuition',
       rule: 'Unpack unfamiliar concepts with one vivid physical analogy first, then state exact mechanics cleanly.'
     },
     'socratic-probe': {
-      name: 'Socratic Tradeoff Probe (20%)',
+      name: 'Socratic Tradeoff Probe',
       rule: 'After answering concrete requests cleanly, close with 1 piercing question on the hidden assumption I skipped.'
     },
     'kim-ledger': {
-      name: 'Case-Notebook Triage (20%)',
+      name: 'Case-Notebook Triage',
       rule: 'Organize noisy context into three crisp buckets: Verified Facts, Open Unknowns, and Smallest Next Step.'
     },
     'columbo-hook': {
-      name: 'Columbo Blind-Spot Catch (20%)',
+      name: 'Columbo Blind-Spot Catch',
       rule: 'Confirm valid parts in one phrase, then spotlight the quiet overlooked contradiction that unravels the plan.'
     }
   };
@@ -137,9 +137,9 @@
     card.setAttribute('aria-label', '85/15 Agent Cocktail Persona Mixer');
 
     var head = el('div', 'at-interactive-head');
-    head.appendChild(el('span', 'pill', '85/15 Persona Blender'));
-    head.appendChild(el('h2', null, 'Mix a Fictional Voice Without Hurting Accuracy'));
-    head.appendChild(el('p', null, 'Combine a disciplined execution skeleton (70%), a coaching lens (20%), and a bounded fictional cadence (5-25%) with explicit anti-LARP guardrails.'));
+    head.appendChild(el('span', 'pill', 'Persona builder (illustration)'));
+    head.appendChild(el('h2', null, 'Mix a fictional voice with answer-first rules'));
+    head.appendChild(el('p', null, 'Combine a disciplined execution skeleton, a coaching lens and a short fictional voice note, with guardrails against asterisk stage directions. The percentages are labels written into the prompt, not measured shares of words.'));
     card.appendChild(head);
 
     var presetsRow = el('div', 'at-cocktail-pills');
@@ -194,8 +194,8 @@
       return { wrap: wrap, sel: sel };
     }
 
-    var bObj = makeSelect('cm-base', '1. Base Skeleton (70%)', BASES, 'base');
-    var cObj = makeSelect('cm-coach', '2. Coaching Method (20%)', COACHES, 'coach');
+    var bObj = makeSelect('cm-base', '1. Base Skeleton', BASES, 'base');
+    var cObj = makeSelect('cm-coach', '2. Coaching Method', COACHES, 'coach');
     var tObj = makeSelect('cm-twist', '3. Voice Twist (Bitters)', TWISTS, 'twist');
     var pObj = makeSelect('cm-plat', 'Target Surface', {
       'soul': 'Meta Muse Soul.md / System Prompt',
@@ -214,7 +214,7 @@
 
     var rBox = el('div', 'at-range-box');
     var rHead = el('div', 'at-range-header');
-    var rLbl = el('label', null, 'Voice Flavor Ratio (% Character Wit vs. Core Execution)');
+    var rLbl = el('label', null, 'Voice label (the 15 in 85/15; a label, not a measured ratio)');
     rLbl.setAttribute('for', 'cm-pct-slider');
     var rVal = el('span', 'at-range-value', '85% Execution / 15% Voice');
     rHead.appendChild(rLbl);
@@ -234,7 +234,7 @@
     });
     rBox.appendChild(rHead);
     rBox.appendChild(slider);
-    rBox.appendChild(el('p', 'at-range-hint', 'Keeping Voice Twist at 10-15% retains factual & format discipline while cutting theatrical padding to near zero.'));
+    rBox.appendChild(el('p', 'at-range-hint', 'Keeping the voice twist short is the idea we tested at one setting (the 85/15 label); other ratios are untested.'));
     form.appendChild(rBox);
 
     var toggleBtn = el('button', 'at-btn-action is-secondary', 'Switch to "Coach-Me" 4-Question Self-Interview Prompt');
@@ -267,7 +267,7 @@
     res.appendChild(actions);
 
     var diffBox = el('div', 'at-reply-diff-box');
-    diffBox.appendChild(el('strong', null, 'Side-by-Side Comparison: How Each Prompt Answers a Flawed Math + Latency Question'));
+    diffBox.appendChild(el('strong', null, 'Illustrative replies (hand-written, not study output): how each prompt might answer a flawed math + latency question'));
     var tabs = el('div', 'at-reply-diff-tabs');
     tabs.setAttribute('role', 'tablist');
     var sample = el('pre', 'at-reply-sample');

@@ -1,14 +1,14 @@
 {
   "slug": "notebooklm-custom-instructions-audio-overview",
   "published": "2026-11-20",
-  "updated": "2026-12-03",
+  "updated": "2026-12-21",
   "title": "NotebookLM Custom Instructions & Audio Overview Prompts",
   "description": "Steer Google NotebookLM Audio Overview hosts and chat tone with our interactive prompt builder. Cut podcast banter, focus on risks & reuse prompts.",
   "pill": "Guide & Builder · NotebookLM",
-  "h1": "NotebookLM custom instructions: steer Audio Overview hosts and source chat tone.",
+  "h1": "NotebookLM (now Gemini Notebook): steer Audio Overview hosts and chat tone.",
   "dek": "Stop default Audio Overviews from sounding like morning-radio small talk. Build a focused steering prompt for your notes.",
-  "lede": "Google NotebookLM works directly from the PDFs, Docs, and notes you upload, though its <strong>Audio Overview</strong> hosts often open with generic banter. A 4-line prompt in Studio → <strong>Audio Overview → Customize</strong> turns them into a sharp analyst, skeptical debater, or study coach.",
-  "answer": "Open Studio → Audio Overview → Customize and paste a 4-line prompt naming the format, priority angle, listener level, and banter limit. You can inspect and reuse the prompt from any saved episode in the Studio menu later.",
+  "lede": "Google NotebookLM, now called Gemini Notebook, works directly from the PDFs, Docs, and notes you upload, though its <strong>Audio Overview</strong> hosts often open with generic banter. A short prompt in Studio → <strong>Audio Overview</strong> turns them into a sharp analyst, skeptical debater, or study coach.",
+  "answer": "In NotebookLM (now Gemini Notebook), open a notebook, choose Studio → Audio Overview, pick a format (Deep Dive, Brief or Immersive) and add a short prompt naming the angle, listener level and banter limit. To reuse a past prompt, open the three-dot menu on an episode in Studio and choose View custom prompt.",
   "scripts": [
     "/resources/tools/notebooklm-prompt-builder.js",
     "/resources/tools/template-gallery.js"
@@ -17,38 +17,42 @@
     {
       "id": "notebooklm-prompt-builder",
       "h2": "Build your NotebookLM Audio Overview steering prompt.",
-      "html": "<p>Pick your briefing format, listener level, and host tone—plus an optional priority question—to generate a clean prompt for <strong>Studio → Audio Overview → Customize</strong>:</p><div class=\"at-widget\" id=\"at-notebooklm-builder\" role=\"region\" aria-label=\"Interactive NotebookLM Audio Overview Prompt Builder\"><p class=\"tools-help\">Loading interactive NotebookLM prompt builder…</p></div><noscript><p>Enable JavaScript to use the interactive builder, or copy any of the 4 Audio Overview prompts below.</p></noscript>"
+      "html": "<p>Pick your briefing format, listener level, and host tone—plus an optional priority question—to generate a clean prompt for <strong>Studio → Audio Overview</strong>:</p><div class=\"at-widget\" id=\"at-notebooklm-builder\" role=\"region\" aria-label=\"Interactive NotebookLM Audio Overview Prompt Builder\"><p class=\"tools-help\">Loading interactive NotebookLM prompt builder…</p></div><noscript><p>Enable JavaScript to use the interactive builder, or copy any of the 4 Audio Overview prompts below.</p></noscript>"
     },
     {
       "id": "audio-overview-vs-chat-rules",
       "h2": "Four proven Audio Overview prompt templates (plus Notebook chat rules).",
-      "html": "<h3>1. No-Banter Executive Brief (filings, board decks, reports)</h3><p class=\"guide-snippet-dest\">Paste into: NotebookLM → Studio → Audio Overview → Customize</p><div class=\"guide-snippet\" data-tuning-prompt data-dest=\"NotebookLM → Studio → Audio Overview → Customize\" data-app=\"NotebookLM\">Open in the first 30 seconds with the three biggest takeaways and exact numbers from the uploaded sources. Skip podcast jokes, small talk, and filler intros. Focus strictly on financial risks, timeline commitments, and unresolved bottlenecks mentioned in the documents.</div><h3>2. Red-Team Critique Debate (strategy memos &amp; papers)</h3><div class=\"guide-snippet\" data-dest=\"NotebookLM → Studio → Audio Overview → Customize\" data-app=\"NotebookLM\">Assign Host A to present the strongest case supported by the uploaded sources and Host B to interrogate weak assumptions, sample size limits, and contradictions across documents. Explicitly call out whenever the uploaded sources fail to answer a key question.</div><h3>3. Senior Engineer Architecture Deep-Dive</h3><div class=\"guide-snippet\" data-dest=\"NotebookLM → Studio → Audio Overview → Customize\" data-app=\"NotebookLM\">Assume both listeners are senior engineers. Skip introductory definitions and focus on interfaces, failure modes, latency/cost tradeoffs, and exact constraints cited in the specifications.</div><h3>4. Active-Recall Study &amp; Exam Coach</h3><div class=\"guide-snippet\" data-dest=\"NotebookLM → Studio → Audio Overview → Customize\" data-app=\"NotebookLM\">Organize the sources into four clear mental models with concrete examples from the text. End the episode with five rapid-fire review questions and brief answers grounded only in the uploaded material.</div><p><strong>Reusing winning prompts:</strong> NotebookLM lets you view the custom prompt attached to previously generated Audio Overviews inside the Studio panel menu—copy your best-performing block into a reusable note or pair it with our <a href=\"/guides/gemini-personality\">Google Gemini Personal Intelligence guide</a> for non-notebook chats.</p>"
+      "html": "<h3>1. No-Banter Executive Brief (filings, board decks, reports)</h3><p class=\"guide-snippet-dest\">Paste into: NotebookLM → Studio → Audio Overview → your prompt</p><div class=\"guide-snippet\" data-tuning-prompt data-dest=\"NotebookLM → Studio → Audio Overview → your prompt\" data-app=\"NotebookLM\">Open in the first 30 seconds with the three biggest takeaways and exact numbers from the uploaded sources. Skip podcast jokes, small talk, and filler intros. Focus strictly on financial risks, timeline commitments, and unresolved bottlenecks mentioned in the documents.</div><h3>2. Red-Team Critique Debate (strategy memos &amp; papers)</h3><div class=\"guide-snippet\" data-dest=\"NotebookLM → Studio → Audio Overview → your prompt\" data-app=\"NotebookLM\">Assign Host A to present the strongest case supported by the uploaded sources and Host B to interrogate weak assumptions, sample size limits, and contradictions across documents. Explicitly call out whenever the uploaded sources fail to answer a key question.</div><h3>3. Senior Engineer Architecture Deep-Dive</h3><div class=\"guide-snippet\" data-dest=\"NotebookLM → Studio → Audio Overview → your prompt\" data-app=\"NotebookLM\">Assume both listeners are senior engineers. Skip introductory definitions and focus on interfaces, failure modes, latency/cost tradeoffs, and exact constraints cited in the specifications.</div><h3>4. Active-Recall Study &amp; Exam Coach</h3><div class=\"guide-snippet\" data-dest=\"NotebookLM → Studio → Audio Overview → your prompt\" data-app=\"NotebookLM\">Organize the sources into four clear mental models with concrete examples from the text. End the episode with five rapid-fire review questions and brief answers grounded only in the uploaded material.</div><p><strong>Reusing winning prompts:</strong> In the Studio panel, open the three-dot menu on an episode and choose View custom prompt to see the prompt it used. Copy your best-performing block into a reusable note or pair it with our <a href=\"/guides/gemini-personality\">Google Gemini Personal Intelligence guide</a> for non-notebook chats.</p>"
     },
     {
       "id": "notebook-chat-tone",
       "h2": "Steering NotebookLM text chat replies.",
-      "html": "<p>When querying sources in NotebookLM’s text chat panel, prepend a two-line format rule whenever you need structured citations instead of narrative recaps:</p><p class=\"guide-snippet-dest\">Paste into: NotebookLM → Studio → Audio Overview → Customize</p><div class=\"guide-snippet\" data-dest=\"NotebookLM → Studio → Audio Overview → Customize\" data-app=\"NotebookLM\">Answer in sentence one with exact source citations. Split supporting points into Verified Source Facts vs. Open Gaps Not Covered by These Documents.</div><p>Want to check whether your prompt wording has conflicting instructions? Run it through our <a href=\"/tools/instruction-checker\">Instruction Checker</a>.</p>"
+      "html": "<p>This rule is for the text chat, not for Audio Overview. To get structured citations instead of narrative recaps, open the Chat panel, choose Configure Chat → Custom and paste:</p><p class=\"guide-snippet-dest\">Paste into: NotebookLM → Chat panel → Configure Chat → Custom</p><div class=\"guide-snippet\" data-dest=\"NotebookLM → Chat panel → Configure Chat → Custom\" data-app=\"NotebookLM\">Answer in sentence one with exact source citations. Split supporting points into Verified Source Facts vs. Open Gaps Not Covered by These Documents.</div><p>Configure Chat also has a response length setting. Want to check whether your prompt wording has conflicting instructions? Run it through our <a href=\"/tools/instruction-checker\">Instruction Checker</a>.</p>"
     }
   ],
   "faq": [
     {
       "q": "How do I stop NotebookLM hosts from doing small talk?",
-      "a": "Click Customize before generating and add: 'Open in the first 30 seconds with the top three takeaways and concrete numbers. Skip podcast banter, intros, and filler.'"
+      "a": "In Studio → Audio Overview, add this to your prompt before you generate: 'Open in the first 30 seconds with the top three takeaways and concrete numbers. Skip podcast banter, intros, and filler.'"
     },
     {
       "q": "Can I see the prompt I used for an older Audio Overview?",
-      "a": "Yes. Open the Studio panel menu next to any generated Audio Overview to view and reuse the custom prompt that created it."
+      "a": "Yes. Open the three-dot menu on any generated Audio Overview in Studio and choose View custom prompt to see and reuse the prompt that created it."
     },
     {
       "q": "Do Gemini Personal Intelligence settings apply in NotebookLM?",
-      "a": "No—NotebookLM uses its own notebook sources and Audio Overview Customize prompts rather than pulling your general Gemini tone settings automatically."
+      "a": "No—NotebookLM uses its own notebook sources and Audio Overview prompts rather than pulling your general Gemini tone settings automatically."
     },
     {
       "q": "Can Audio Overview focus on just one PDF in a notebook?",
-      "a": "Yes. Uncheck the other sources in the Sources panel, or name the exact document you want inside the Audio Overview Customize prompt."
+      "a": "Yes. Uncheck the other sources in the Sources panel, or name the exact document you want inside your Audio Overview prompt."
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-21",
+      "note": "Google now calls NotebookLM Gemini Notebook, so the page says so. Fixed the chat rule, which was labeled as an Audio Overview paste and now points to Chat panel → Configure Chat → Custom. Replaced the \"Customize\" step with Google's wording and the \"4-line\" claim with \"short\"."
+    },
     {
       "date": "2026-11-20",
       "note": "First published with interactive NotebookLM Audio Overview prompt builder and 4 reusable studio templates."
@@ -56,8 +60,12 @@
   ],
   "sources": [
     {
-      "label": "Google NotebookLM Help Center",
-      "href": "https://support.google.com/notebooklm/"
+      "label": "Gemini Notebook Help: Audio Overview",
+      "href": "https://support.google.com/gemininotebook/answer/16212820"
+    },
+    {
+      "label": "Gemini Notebook Help: Configure chat",
+      "href": "https://support.google.com/gemininotebook/answer/16179559"
     },
     {
       "label": "AgentTune Guide: Google Gemini Live Voices & Personal Intelligence",
@@ -71,7 +79,7 @@
   "related": [
     {
       "kicker": "Gemini",
-      "label": "How to change Google Gemini's personality (Settings, Gems & Prompts)",
+      "label": "How to change Google Gemini's personality (Settings, skills & prompts)",
       "href": "/guides/gemini-personality"
     },
     {
@@ -81,14 +89,14 @@
     },
     {
       "kicker": "Research AI",
-      "label": "Perplexity Spaces custom instructions & prompts",
+      "label": "Perplexity Projects (formerly Spaces) custom instructions",
       "href": "/guides/perplexity-spaces-custom-instructions"
     }
   ],
   "promptModel": "any",
   "promptDestination": "anywhere",
   "nextStep": {
-    "label": "How to change Google Gemini's personality (Settings, Gems & Prompts)",
+    "label": "How to change Google Gemini's personality (Settings, skills & prompts)",
     "href": "/guides/gemini-personality",
     "kicker": "Next step"
   }

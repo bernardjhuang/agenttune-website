@@ -8,7 +8,7 @@ function status(message,error=false){
   field.dataset.error = String(error);
 }
 function run(fn){try{fn();}catch(e){status(e.message,true);}}
-function output(value,name){$('tool-output').value=value;$('copy-output').disabled = $('download-output').disabled = !value.trim();window.ATTextareas?.resize($('tool-output'));if(name)fileName=name;$('output-count').textContent=value.length.toLocaleString()+' characters · edit before copying';refreshPanel();}
+function output(value,name){$('tool-output').value=value;$('copy-output').disabled = $('download-output').disabled = !value.trim();window.ATTextareas?.resize($('tool-output'));if(name)fileName=name;$('output-count').textContent=Array.from(value).length.toLocaleString()+' characters · edit before copying';refreshPanel();}
 // The shared output panel: destination and steps, limit meter, and links that carry the text to the next tool in the URL hash.
 const MAX_CARRY=2400;
 function refreshPanel(){
@@ -20,7 +20,7 @@ function refreshPanel(){
   if($('out-meter')){$('out-meter').hidden=!ls||!ls.limited;if(ls&&ls.limited){$('out-meter-fill').style.width=Math.min(100,100*ls.used/ls.max)+'%';$('out-meter').dataset.over=String(ls.used>ls.max);}}
   carry(text);
 }
-function carry(text){root.querySelectorAll?.('[data-carry]').forEach(a=>{const base=a.getAttribute('href').split('#')[0];a.setAttribute('href',text.trim()&&text.length<=MAX_CARRY?base+'#draft='+encodeURIComponent(text):base);});}
+function carry(text){const tooLong=Boolean(text.trim())&&text.length>MAX_CARRY;root.querySelectorAll?.('[data-carry]').forEach(a=>{const base=a.getAttribute('href').split('#')[0];a.setAttribute('href',text.trim()&&!tooLong?base+'#draft='+encodeURIComponent(text):base);});root.querySelectorAll?.('.out-next-note').forEach(n=>{n.hidden=!tooLong;});}
 function incomingDraft(){const h=(typeof location!=='undefined'&&location.hash)||'';if(!h.startsWith('#draft=')||h.length>30000)return null;try{const t=decodeURIComponent(h.slice(7));return t.trim()&&t.length<=MAX_CARRY?t:null;}catch{return null;}}
 function download(value,name,type='text/plain'){const url=URL.createObjectURL(new Blob([value],{type})),a=node('a',null,{href:url,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function copy(value,field=$('tool-output')){
@@ -46,7 +46,7 @@ if($('destination')){C.destinations.forEach(d=>$('destination').append(node('opt
 bind('copy-output',()=>copy($('tool-output').value));bind('download-output',()=>{if(!$('tool-output').value.trim())throw Error('Create or enter some output first.');download($('tool-output').value,fileName,fileName.endsWith('.json')?'application/json':'text/markdown');if (kind==='soul' || kind==='preferences') window.atTrack?.('template_download');status('Download prepared.');});
 if($('tool-output'))$('tool-output').addEventListener('input',()=>{
   const field = $('tool-output');
-  $('output-count').textContent = field.value.length.toLocaleString()+' characters · edited';
+  $('output-count').textContent = Array.from(field.value).length.toLocaleString()+' characters · edited';
   refreshPanel();
   if (kind !== 'soul') $('copy-output').disabled = $('download-output').disabled = !field.value.trim();
 });
@@ -54,7 +54,7 @@ bind('clear-tool',()=>{root.querySelectorAll('textarea,input[type=text],input[ty
 root.querySelectorAll('input[type=file]').forEach(input=>input.addEventListener('change',async()=>{try{const file=input.files[0];if(!file)return;if(file.size>500000)throw Error('Choose a text, Markdown, or JSON file smaller than 500 KB.');if(!/\.(txt|md|json)$/i.test(file.name))throw Error('Supported files: .txt, .md and .json.');const target=$(input.dataset.target),content=await file.text();if(content.includes('\u0000'))throw Error('This file appears to be binary. Export it as text first.');if(content.length>target.maxLength)throw Error('The file exceeds this field’s '+target.maxLength.toLocaleString()+' character limit.');if (target.value && !confirm('Replace the current text with this file?')) return;target.value=content;target.dispatchEvent(new Event('input',{bubbles:true}));window.ATTextareas?.resize(target);status('File loaded locally. Review it, then use the action below.');}catch(e){status(e.message,true);}finally{input.value='';}}));
 if(kind==='preferences'){bind('build-preferences',()=>{const d=destination();output(C.convert(C.preferences(values()),d.id),d.filename);status('Built from your selected preferences. Edit any wording that does not fit.');});}
 if(kind==='checker'){
-bind('check-instructions',()=>{lastCheck=required('source');const report=C.check(lastCheck);output(lastCheck,'reviewed-instructions.md');$('findings').replaceChildren();for(const f of report.findings){const li=node('li',null);if(f.code==='duplicate'){const label=node('label',null,{class:'tools-check'}),cb=node('input',null,{type:'checkbox','data-remove-line':String(f.line)});label.append(cb,document.createTextNode('Remove line '+f.line+': '+f.message));li.append(label);}else li.textContent=(f.line?'Line '+f.line+': ':'Across the text: ')+f.message;$('findings').append(li);}status(report.findings.length+' suggestion'+(report.findings.length===1?'':'s')+'. '+report.limitation);$('checker-summary').textContent=report.words+' words · '+report.characters+' characters';});
+bind('check-instructions',()=>{lastCheck='';$('findings').replaceChildren();$('checker-summary').textContent='';output('');lastCheck=required('source');const report=C.check(lastCheck);output(lastCheck,'reviewed-instructions.md');$('findings').replaceChildren();for(const f of report.findings){const li=node('li',null);if(f.code==='duplicate'){const label=node('label',null,{class:'tools-check'}),cb=node('input',null,{type:'checkbox','data-remove-line':String(f.line)});label.append(cb,document.createTextNode('Remove line '+f.line+': '+f.message));li.append(label);}else li.textContent=(f.line?'Line '+f.line+': ':'Across the text: ')+f.message;$('findings').append(li);}status(report.findings.length+' suggestion'+(report.findings.length===1?'':'s')+'. '+report.limitation);$('checker-summary').textContent=report.words+' words · '+report.characters+' characters';});
 bind('apply-fixes',()=>{if(!lastCheck)throw Error('Check your instructions first.');if($('source').value!==lastCheck)throw Error('The source changed. Check it again before applying removals.');if($('tool-output').value!==lastCheck)throw Error('Your output has manual edits. Copy it into the source and check again to preserve those changes.');const lines=[...root.querySelectorAll('[data-remove-line]:checked')].map(x=>Number(x.dataset.removeLine));if(!lines.length)throw Error('Select duplicate lines to remove. Other suggestions need a manual edit.');output(C.removeDuplicates(lastCheck,lines));status('Selected duplicate lines removed from the output. Your source is unchanged.');});
 bind('checker-example',()=>{$('source').value='Always be concise.\nExplain every detail of every decision.\nUse plain language.\nUse plain language.\nNever mention uncertainty.';$('check-instructions').click();status('Example loaded with its findings. Clear this tool to start with your own text.');});}
 if(kind==='soul'){
@@ -196,19 +196,26 @@ if(kind==='soul'){
   });
 }
 if(kind==='converter'){
+  // The marked block is for files. Settings boxes in ChatGPT and Claude take plain text, so they get no existing-file field.
+  const FILE_DESTINATIONS=['muse','claude-code','codex'];
+  window.__syncExisting=()=>{const wrap=$('existing-wrap'),show=FILE_DESTINATIONS.includes($('destination').value);if(wrap)wrap.hidden=!show;if(!show)$('existing').value='';};
+  $('destination').addEventListener('change',window.__syncExisting);
   bind('converter-example', () => {
     if(($('source').value || $('existing').value) && !confirm('Replace the source fields with example text?')) return;
     $('source').value='- State the result first.\n- Include the command you ran to verify the change.';
     $('existing').value='# Repository rules\n\nRun npm test before handing off changes.';
     $('destination').value='claude-code';
     $('destination-help').textContent=destination().help;
+    window.__syncExisting();
     $('convert-instructions').click();
     window.ATTextareas?.resize($('source'));
     window.ATTextareas?.resize($('existing'));
   });
   bind('convert-instructions',()=>{
     const d=destination();
-    output(C.convert(required('source'),d.id,$('existing').value),d.filename);
+    let result;
+    try{result=C.convert(required('source'),d.id,$('existing').value);}catch(e){output('');throw e;}
+    output(result,d.filename);
     status('Review the result before saving. Check requirements in your app.');
   });
 }
@@ -239,15 +246,15 @@ bind('enneagram-import',()=>{let answers;try{answers=JSON.parse(required('answer
 bind('score-enneagram',()=>{const answers=[...root.querySelectorAll('[data-answer]')].map(el=>el.value===''?null:Number(el.value)),result=window.AgentTuneEnneagram.score(answers);result.answers=answers;result.contributions=Array.from({length:9},(_,i)=>({type:i+1,items:answers.slice(i*4,i*4+4)}));output(JSON.stringify(result,null,2),'enneagram-scores.json');$('score-bars').replaceChildren();for(const [type,value]of Object.entries(result.scores)){const row=node('div',null,{class:'tools-score-row'});row.append(node('span','Group '+type),node('progress',null,{value,max:20,'aria-label':'Group '+type+' total: '+value+' out of 20'}),node('span',value+'/20'));$('score-bars').append(row);}status(result.tied?'Tie: groups '+result.leaders.join(', ')+'. No single dominant type is assigned.':'Highest total: group '+result.dominantType+'. Synthetic demo result; this measures no personality trait.');});}
 if(kind==='memory'){
 function renderRows(){const wrap=$('memory-rows');wrap.replaceChildren();for(const row of memory){const section=node('div',null,{class:'tools-memory-row'}),label=node('label',null,{class:'tools-check'}),keep=node('input',null,{type:'checkbox','aria-label':'Keep entry '+row.id});keep.checked=row.keep;keep.addEventListener('change',()=>row.keep=keep.checked);label.append(keep,document.createTextNode('Keep entry '+row.id));const editLabel=node('label','Entry '+row.id,{for:'memory-'+row.id}),edit=node('textarea',null,{id:'memory-'+row.id,maxlength:10000,rows:2});edit.value=row.text;edit.addEventListener('input',()=>row.text=edit.value);const category=node('select',null,{'aria-label':'Category for entry '+row.id});['Communication preference','Context — review','Sensitive — review'].forEach(c=>category.append(node('option',c,{value:c})));category.value=row.category;category.addEventListener('change',()=>row.category=category.value);section.append(label,node('p',row.source,{class:'tools-help'}),editLabel,edit,category);wrap.append(section);}}
-bind('review-memory',()=>{memory=C.memoryRows(required('source',500000));renderRows();output('','reviewed-memory.md');status(memory.length+' entries extracted locally. Categories are keyword hints; inspect every entry before sharing.');});
+bind('review-memory',()=>{try{memory=C.memoryRows(required('source',500000));}catch(e){memory=[];renderRows();output('','reviewed-memory.md');throw e;}renderRows();output('','reviewed-memory.md');status(memory.length+' entries extracted locally. Categories are keyword hints; inspect every entry before sharing.');});
 bind('dedupe-memory',()=>{if(!memory.length)throw Error('Review an export first.');memory=C.dedupe(memory);renderRows();status('Exact duplicates, ignoring case and spacing, unchecked. You can reselect any entry.');});
-bind('redact-memory',()=>{if(!memory.length)throw Error('Review an export first.');memory=memory.map(r=>({...r,text:C.redact(r.text)}));renderRows();status('Email addresses, common key formats, and long numbers redacted in the review list. This can miss sensitive facts or remove harmless numbers; inspect and edit every entry. Original input remains above.');});
-bind('export-memory',()=>{const kept=memory.filter(r=>r.keep&&r.text.trim());if(!kept.length)throw Error('Keep at least one nonempty entry.');output('# Reviewed memory\n\n'+['Communication preference','Context — review','Sensitive — review'].map(c=>{const rows=kept.filter(r=>r.category===c);return rows.length?'## '+c+'\n'+rows.map(r=>'- '+r.text.trim()).join('\n'):'';}).filter(Boolean).join('\n\n')+'\n','reviewed-memory.md');status('Output prepared from '+kept.length+' selected entries. Read it again before downloading or importing elsewhere.');});}
+bind('redact-memory',()=>{if(!memory.length)throw Error('Review an export first.');memory=memory.map(r=>({...r,text:C.redact(r.text)}));renderRows();status('Email addresses, keys that start sk-, ghp_ or github_pat_, and phone-style or long numbers (including dates) redacted in the review list. Other keys, tokens and passwords are not caught, and harmless numbers can be removed; inspect and edit every entry. Original input remains above.');});
+bind('export-memory',()=>{const kept=memory.filter(r=>r.keep&&r.text.trim());if(!kept.length)throw Error('Keep at least one nonempty entry.');const grouped=!$('memory-group')||$('memory-group').checked;output(grouped?'# Reviewed memory\n\n'+['Communication preference','Context — review','Sensitive — review'].map(c=>{const rows=kept.filter(r=>r.category===c);return rows.length?'## '+c+'\n'+rows.map(r=>'- '+r.text.trim()).join('\n'):'';}).filter(Boolean).join('\n\n')+'\n':kept.map(r=>'- '+r.text.trim()).join('\n')+'\n','reviewed-memory.md');status('Output prepared from '+kept.length+' selected entries. Read it again before downloading or importing elsewhere.');});}
 if(kind==='card'){
 function cardValues(){return Object.fromEntries(['name','communication','feedback','decisions','support'].map(k=>[k,$('card-'+k).value]));}
 bind('build-card',()=>{const v=cardValues();if(!v.communication.trim()&&!v.feedback.trim()&&!v.decisions.trim()&&!v.support.trim())throw Error('Add at least one working preference.');output(C.card(v),'how-to-work-with-me.md');$('card-preview').textContent=$('tool-output').value;status('Card ready. Edit the output before exporting. Only share details you want others to see.');});
 $('tool-output').addEventListener('input',()=>{$('card-preview').textContent=$('tool-output').value;$('share-result').hidden=true;});
-bind('share-card',()=>{const content=required('tool-output',2400);if(!$('share-confirm').checked)throw Error('Confirm that the card contains only information you want to share.');const url=new URL(location.href);url.search='';url.hash='card='+encodeURIComponent(content);$('share-url').value=url.href;$('share-result').hidden=false;status('Share link created. Anyone with it can read the card. The content is in the URL fragment and is not saved by AgentTune.');});
+bind('share-card',()=>{const content=required('tool-output',1000000);if(content.length>2400)throw Error('This card is '+Array.from(content).length.toLocaleString()+' characters. Shared links hold up to 2,400. Shorten it by '+(content.length-2400).toLocaleString()+'.');if(!$('share-confirm').checked)throw Error('Confirm that the card contains only information you want to share.');const url=new URL(location.href);url.search='';url.hash='card='+encodeURIComponent(content);$('share-url').value=url.href;$('share-result').hidden=false;status('Share link created. Anyone with it can read the card. The content is in the URL fragment and is not saved by AgentTune.');});
 bind('copy-share',()=>copy($('share-url').value));
 const sharedCard=window.AgentTuneSharedCard||location.hash;delete window.AgentTuneSharedCard;cardShared=sharedCard.startsWith('#card=');if(sharedCard.startsWith('#card=')){run(()=>{if(sharedCard.length>30000)throw Error('This shared card is too large.');const content=decodeURIComponent(sharedCard.slice(6));if(content.length>2400)throw Error('This shared card is too large.');output(content,'how-to-work-with-me.md');$('card-preview').textContent=content;status('Shared card loaded as plain text. Review it before using it as instructions.');});}
 }
@@ -259,7 +266,7 @@ const sharedCard=window.AgentTuneSharedCard||location.hash;delete window.AgentTu
   if(carried&&kind==='converter')$('existing').value='';
   if(kind==='preferences')$('build-preferences').click();
   else if(kind==='checker')$('check-instructions').click();
-  else if(kind==='converter'){if(!carried&&$('destination')){$('destination').value='claude-code';$('destination-help').textContent=destination().help;}$('convert-instructions').click();}
+  else if(kind==='converter'){if(!carried&&$('destination')){$('destination').value='claude-code';$('destination-help').textContent=destination().help;}window.__syncExisting();$('convert-instructions').click();}
   else if(kind==='soul')window.__soulBoot?.();
   else if(kind==='memory')$('review-memory').click();
   else if(kind==='card'&&!cardShared)$('build-card').click();

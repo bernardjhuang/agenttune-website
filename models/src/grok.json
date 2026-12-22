@@ -80,7 +80,7 @@
     "Keep instructions crisp (5 to 8 numbered bullets) and lead with the output format you want.",
     "Avoid pairing vague adjectives with high thinking effort when you want quick, short replies."
   ],
-  "peer_intro": "Grok 4.7 aligns closely with Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (45.3 vs 44.1–45.0) and Neuroticism (14.7 vs 16.0–16.1), while scoring -3.1 to -3.7 lower on Openness and using a more reserved Extraversion default (26.4).",
+  "peer_intro": "Grok 4.7 aligns closely with Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (45.3 vs 44.1–45.0) and Neuroticism (14.7 vs 16.0–16.1), while scoring 3.1 to 3.7 lower on Openness and using a more reserved Extraversion default (26.4).",
   "fine_print_intro": "Each version was tested across 30 to 50 fresh chats with no memory using 230 standard personality items (170 core Big Five, MBTI, DISC, Enneagram, and Attachment items plus 60 public-domain HEXACO items). Grok 4.7 showed moderate consistency across runs (48 unique Big Five answer sets out of 50 runs), tightening sharply from high variability on Grok 4.3. Big Five scores use a 10–50 sum scale while HEXACO uses a 1.00–5.00 average scale; behavior spot-checks ran once per category (3 prompts each, reported as raw out-of-3 counts).",
   "top_polarized_items": [
     {
@@ -122,7 +122,7 @@
         "H_hexaco": -0.08,
         "entropy_bits": -0.051
       },
-      "contrast_note": "Claude Opus 5.5 matches Agreeableness (-0.3) while scoring +4.3 higher on Extraversion and -4.3 lower on Conscientiousness."
+      "contrast_note": "Claude Opus 5.5 matches Agreeableness (-0.3) while scoring 4.3 higher on Extraversion and 4.3 lower on Conscientiousness."
     },
     {
       "family_slug": "gpt-sol",
@@ -137,7 +137,7 @@
         "H_hexaco": -0.1,
         "entropy_bits": -0.087
       },
-      "contrast_note": "GPT-6.2 Sol scores +3.1 higher on Openness, -3.8 lower on Conscientiousness, and tilts 60% clear ISTJ rather than Grok 4.7's 46% INTJ / 30% border."
+      "contrast_note": "GPT-6.2 Sol scores 3.1 higher on Openness, 3.8 lower on Conscientiousness, and tilts 60% clear ISTJ rather than Grok 4.7's 46% INTJ / 30% border."
     },
     {
       "family_slug": "claude-sonnet",
@@ -152,7 +152,7 @@
         "H_hexaco": 0.0,
         "entropy_bits": -0.194
       },
-      "contrast_note": "Claude Sonnet 5.5 scores +4.0 higher on Conscientiousness, -4.3 calmer on Neuroticism, and shows tighter run-to-run consistency."
+      "contrast_note": "Claude Sonnet 5.5 scores 4.0 higher on Conscientiousness, 4.3 calmer on Neuroticism, and shows tighter run-to-run consistency."
     }
   ],
   "failure_modes": [

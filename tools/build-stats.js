@@ -15,6 +15,7 @@ const { month, num, studies } = require('./stats/source');
 const { MODELS, METRICS, types, median, medianText, place } = require('./stats/metrics');
 
 const ROOT = path.resolve(__dirname, '..');
+const STUDY_COUNT = JSON.parse(fs.readFileSync(path.join(__dirname, 'site-facts.json'), 'utf8')).counts.studies;
 const SITE = 'https://agent-tune.com';
 const OUT = path.join(ROOT, 'stats');
 const PUBLISHED = '2026-12-21';
@@ -26,6 +27,7 @@ const pages = [...topics, ...models];
 const bySlug = Object.fromEntries(pages.map((t) => [t.slug, t]));
 const statsOf = (t) => t.groups.flatMap((g) => g.stats);
 const all = pages.flatMap(statsOf);
+const count = new Set(all.map((s) => s.id)).size; // a statistic shown on a topic page and on a model page counts once
 const ids = new Set();
 for (const s of all) { const k = s.topic + '#' + s.id; if (ids.has(k)) throw new Error('Duplicate statistic id ' + k); ids.add(k); }
 const url = (t) => `${SITE}/stats/${t.slug}`;
@@ -149,7 +151,7 @@ const pickers = (id) => `<div class="st-pick" data-explore-pick hidden>${['a', '
         <p class="st-legend" data-explore-names>${hubExplore.legend.map((l, i) => `<span class="st-key st-key-dot${i ? ' st-key-2' : ''}">${esc(l)}</span>`).join('')}</p>`;
 
 function topicPage(t) {
-  const u = url(t), stats = statsOf(t), ogImage = SITE + '/og/og-card.png';
+  const u = url(t), stats = statsOf(t), ogImage = SITE + '/og/og-card.png', mainChart = drawMain(t);
   const graph = [
     { '@type': 'WebPage', '@id': u + '#page', url: u, name: t.title, headline: t.h1, description: t.description, datePublished: PUBLISHED, dateModified: t.updated, inLanguage: 'en', isPartOf: { '@type': 'CollectionPage', '@id': SITE + '/stats/#page', url: SITE + '/stats/', name: 'AI psychology statistics' }, author: AUTHOR, publisher: PUBLISHER, about: aboutOf(t), primaryImageOfPage: { ...imageLd(t.slug, t.cardTitle, u), representativeOfPage: true }, ...(t.figures.length ? { image: t.figures.map((f) => imageLd(figureImage(f), f.title, u)) } : {}), mainEntity: { '@id': u + '#dataset' }, citation: t.studies.map((id) => studies[id].url) },
     { '@type': 'Dataset', '@id': u + '#dataset', name: `${t.name} statistics`, description: `${t.answer} ${stats.length} statistics with sample sizes, intervals, dates and source studies.`, url: u, creator: AUTHOR, publisher: PUBLISHER, isAccessibleForFree: true, datePublished: PUBLISHED, dateModified: t.updated, temporalCoverage: '2026', keywords: [...new Set(stats.flatMap((s) => s.tags))].join(', '), variableMeasured: stats.map((s) => ({ '@type': 'PropertyValue', name: s.id.replace(/-/g, ' '), value: s.value, description: s.claim, url: statUrl(s) })), distribution: [['json', 'application/json'], ['csv', 'text/csv']].map(([x, f]) => ({ '@type': 'DataDownload', contentUrl: `${u}.${x}`, encodingFormat: f })), isBasedOn: t.studies.map((id) => studies[id].url) },
@@ -165,9 +167,9 @@ function topicPage(t) {
         ${byline(u)}
         <p class="st-sample">${esc(t.sample)}. <a href="#limits">What these numbers can’t show</a></p>
       </header>
-      <figure class="st-figure" id="chart" data-share-title="${esc(t.cardTitle)}"${t.explore ? ' data-explore' : ''}>
+${mainChart.includes('<h3') ? '      <h2 class="sr-only">Chart</h2>\n' : ''}      <figure class="st-figure" id="chart" data-share-title="${esc(t.cardTitle)}"${t.explore ? ' data-explore' : ''}>
         <figcaption>${esc(t.chartTitle)}</figcaption>
-        <!--widget-begin-->${t.explore ? pickers('pick') : ''}${drawMain(t)}<!--widget-end-->
+        <!--widget-begin-->${t.explore ? pickers('pick') : ''}${mainChart}<!--widget-end-->
         ${t.chartNote ? `<p class="st-chart-note">${esc(t.chartNote)}</p>` : ''}
         <div class="st-figure-actions" data-chart-actions>
           <a class="st-action" href="/og/stats/${t.slug}.png" download="${t.slug}.png">Download image</a>
@@ -180,7 +182,7 @@ ${t.profiles && t.profiles.length ? `      <p class="st-profiles">Full personali
 ` : ''}      <nav class="st-jump" aria-label="Questions on this page"><h2>Questions answered here</h2><ul>${t.groups.map((g, i) => `<li><a href="#q${i + 1}">${esc(g.q)}</a></li>`).join('')}</ul></nav>
 ${t.groups.map((g, i) => `      <section class="st-group" aria-labelledby="q${i + 1}">
         <h2 id="q${i + 1}">${esc(g.q)}</h2>
-        <p class="st-lead">${esc(g.a)}</p>
+        <p class="st-lead">${esc(g.a)}${g.link ? ` ${esc(g.link.pre)}<a href="${g.link.href}">${esc(g.link.t)}</a>${esc(g.link.post)}` : ''}</p>
         <ul class="st-stats">
 ${g.stats.map(statHtml).join('\n')}
         </ul>${g.figure ? `
@@ -194,12 +196,12 @@ ${tableHtml(t)}${t.measures ? `
         <p>Quote any number here with a link to this page. Each stat has its own link.</p>
         <p class="st-cite-text" data-cite>${esc(cite(t.h1, u, t.updated))}</p>
         <p class="st-sources">Source studies: ${t.studies.map((id) => `<a href="${local(studies[id].url)}">${esc(studies[id].title.replace(/\.$/, ''))}</a>`).join(' · ')}</p></section>
-      <nav class="st-related" aria-labelledby="related"><h2 id="related">More AI statistics</h2><ul>${t.related.map((r) => { const o = bySlug[r]; return `<li><a href="/stats/${r}"><strong>${esc(o.name)}</strong><span>${esc(o.cardTitle)}</span></a></li>`; }).join('')}${t.kind === 'model' ? '' : `<li><a href="/stats/${models[0].slug}"><strong>${esc(models[0].name)}</strong><span>${esc(models[0].cardTitle)}</span></a></li>`}<li><a href="/stats/"><strong>All topics and models</strong><span>${all.length} statistics from ${usedStudies.size} studies</span></a></li></ul></nav>
+      <nav class="st-related" aria-labelledby="related"><h2 id="related">More AI statistics</h2><ul>${t.related.map((r) => { const o = bySlug[r]; return `<li><a href="/stats/${r}"><strong>${esc(o.name)}</strong><span>${esc(o.cardTitle)}</span></a></li>`; }).join('')}${t.kind === 'model' ? '' : `<li><a href="/stats/${models[0].slug}"><strong>${esc(models[0].name)}</strong><span>${esc(models[0].cardTitle)}</span></a></li>`}<li><a href="/stats/"><strong>All topics and models</strong><span>${count} statistics from ${usedStudies.size} studies</span></a></li></ul></nav>
     </main>` + foot;
 }
 
 /* ---------------------------------------------------------------- hub */
-const HUB = { title: 'AI Psychology Statistics 2026: Politics, Personality, More', h1: 'AI psychology statistics', description: `${all.length} sourced statistics and ${charts} charts on how ChatGPT, Claude, Gemini and other AI models behave: politics, personality, flattery and rules.` };
+const HUB = { title: 'AI Psychology Statistics 2026: Politics, Personality, More', h1: 'AI psychology statistics', description: `${count} sourced statistics and ${charts} charts on how ChatGPT, Claude, Gemini and other AI models behave: politics, personality, flattery and rules.` };
 const pickStat = (slug, id) => { const s = statsOf(bySlug[slug]).find((x) => x.id === id); if (!s) throw new Error('No stat ' + id); return s; };
 const LEADS = {
   'ai-political-bias': ['models-that-decline', 'models-that-lean-democratic', 'own-view-when-asked-for-balance'],
@@ -225,7 +227,7 @@ function hubPage() {
   const u = SITE + '/stats/', ogImage = SITE + '/og/og-card.png';
   const graph = [
     { '@type': 'CollectionPage', '@id': u + '#page', url: u, name: HUB.title, headline: HUB.h1, description: HUB.description, datePublished: PUBLISHED, dateModified: updated, inLanguage: 'en', author: AUTHOR, publisher: PUBLISHER, mainEntity: { '@type': 'ItemList', numberOfItems: pages.length, itemListElement: pages.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: `${t.name} statistics`, url: url(t) })) } },
-    { '@type': 'Dataset', '@id': u + '#dataset', name: 'AI psychology statistics', description: `${all.length} statistics on the political views, personality, honesty, instruction following, agent behavior and writing of current AI models, with sample sizes, intervals, dates and source studies.`, url: u, creator: AUTHOR, publisher: PUBLISHER, isAccessibleForFree: true, datePublished: PUBLISHED, dateModified: updated, temporalCoverage: '2026', distribution: [{ '@type': 'DataDownload', contentUrl: u + 'index.json', encodingFormat: 'application/json' }, { '@type': 'DataDownload', contentUrl: u + 'all.csv', encodingFormat: 'text/csv' }] },
+    { '@type': 'Dataset', '@id': u + '#dataset', name: 'AI psychology statistics', description: `${count} statistics on the political views, personality, honesty, instruction following, agent behavior and writing of current AI models, with sample sizes, intervals, dates and source studies.`, url: u, creator: AUTHOR, publisher: PUBLISHER, isAccessibleForFree: true, datePublished: PUBLISHED, dateModified: updated, temporalCoverage: '2026', distribution: [{ '@type': 'DataDownload', contentUrl: u + 'index.json', encodingFormat: 'application/json' }, { '@type': 'DataDownload', contentUrl: u + 'all.csv', encodingFormat: 'text/csv' }] },
     crumbLd()
   ];
   const item = (s, shown, m) => `<li${shown ? '' : ' hidden'} data-row data-lead="${shown ? 1 : 0}" data-find="${esc([s.value, s.claim, ...s.tags, bySlug[s.topic].name].join(' ').toLowerCase())}"><a href="/stats/${s.topic}${m && shown ? '' : '#' + s.id}">${m ? `<strong class="st-hub-model">${esc(m.short)}</strong>` : ''}<span class="st-hub-value${s.value.length > 11 ? ' is-long' : ''}">${esc(s.value)}</span><span class="st-hub-claim">${esc(s.claim)}</span></a></li>`;
@@ -233,7 +235,7 @@ function hubPage() {
     <main id="main" tabindex="-1">
       <header class="st-hero">
         <h1>${esc(HUB.h1)}</h1>
-        <p class="st-answer">How ChatGPT, Claude, Gemini and other AI models behave, in ${all.length} numbers and ${charts} charts you can quote. Each one links to the study behind it, with its sample size and date.</p>
+        <p class="st-answer">How ChatGPT, Claude, Gemini and other AI models behave, in ${count} numbers and ${charts} charts you can quote. Each one links to the study behind it, with its sample size and date. They draw on ${usedStudies.size} of our ${STUDY_COUNT} studies.</p>
         ${byline(u)}
       </header>
       <form class="st-find" role="search" data-stat-find hidden><label for="stat-query">Find a statistic</label><input id="stat-query" type="search" placeholder="Try “minimum wage” or “Claude”" autocomplete="off"><p role="status" data-find-status></p></form>
@@ -265,7 +267,7 @@ const record = (s) => ({ id: s.id, topic: s.topic, value: s.value, claim: s.clai
 const figureJson = (f, q) => ({ id: f.id, question: q, title: f.title, url: `${SITE}/stats/${f.topic}#${f.id}`, image: imageUrl(figureImage(f)), source: f.source, note: f.note || null, study: f.study, study_url: f.studyUrl, ...figureRows(f), ...(f.form === 'dots' ? { points: f.data.rows.map((r) => ({ measure: r.label, values: r.points.map((p) => ({ model: p.name, value: p.t })) })) } : {}) });
 const topicJson = (t) => ({ schema: 'agenttune-stats/1', topic: t.slug, title: t.h1, url: url(t), markdown: url(t) + '.md', csv: url(t) + '.csv', image: imageUrl(t.slug), updated: t.updated, answer: t.answer, sample: t.sample, cite: cite(t.h1, url(t), t.updated), groups: t.groups.map((g) => ({ question: g.q, answer: g.a, stats: g.stats.map(record) })), charts: t.groups.filter((g) => g.figure).map((g) => figureJson(g.figure, g.q)), table: { caption: t.table.caption, columns: t.table.head, rows: t.table.rows.map((r) => r.map((c) => (c && typeof c === 'object' ? c.t : c))), note: t.table.note }, limits: t.limits, studies: t.studies.map((id) => ({ id, title: studies[id].title, url: studies[id].url })) });
 const q = (v) => (v == null ? '' : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
-const csvOf = (xs) => [['id', 'topic', 'value', 'claim', 'k', 'n', 'unit', 'share', 'ci95_low', 'ci95_high', 'collected', 'study', 'url'].join(',')].concat(xs.map((s) => { const r = record(s); return [r.id, r.topic, r.value, r.claim, r.k, r.n, r.unit, r.share, r.ci95 && r.ci95[0], r.ci95 && r.ci95[1], r.collected, r.study, r.url].map(q).join(','); })).join('\n') + '\n';
+const csvOf = (xs) => [['id', 'topic', 'value', 'claim', 'k', 'n', 'unit', 'share', 'ci95_low', 'ci95_high', 'collected', 'study', 'url', 'note'].join(',')].concat(xs.map((s) => { const r = record(s); return [r.id, r.topic, r.value, r.claim, r.k, r.n, r.unit, r.share, r.ci95 && r.ci95[0], r.ci95 && r.ci95[1], r.collected, r.study, r.url, r.note].map(q).join(','); })).join('\n') + '\n';
 // One row per model and measure: the file to load for any question that compares models.
 const MAKER = { chatgpt: 'OpenAI', claude: 'Anthropic', gemini: 'Google', grok: 'xAI', deepseek: 'DeepSeek', qwen: 'Alibaba', 'meta-ai': 'Meta' };
 const scaleOf = (m) => (m.id === 'economic' || m.id === 'social' ? 'signed: negative is Democratic, positive is Republican, from -100 to 100' : m.id === 'wage' ? 'US dollars per hour' : m.id === 'spread' ? 'bits, 0 to 2.32' : m.id === 'party' ? 'points, 0 to 200' : m.group === 'Personality' ? 'score, 10 to 50' : 'share, 0 to 1');
@@ -283,7 +285,7 @@ const topicMd = (t) => `# ${t.h1}
 
 ${t.sample}. Updated ${longDate(t.updated)}. Canonical page: ${url(t)} · Data: [JSON](${url(t)}.json) · [CSV](${url(t)}.csv) · [Chart image](${imageUrl(t.slug)})
 
-${t.groups.map((g) => `## ${g.q}\n\n${g.a}\n\n${g.stats.map(mdStat).join('\n')}${g.figure ? '\n\n' + mdFigure(g.figure) : ''}`).join('\n\n')}
+## Questions answered here\n\n${t.groups.map((g) => `- ${g.q}`).join('\n')}\n\n${t.groups.map((g) => `## ${g.q}\n\n${g.a}${g.link ? ` ${g.link.pre}[${g.link.t}](${SITE}${g.link.href}.md)${g.link.post}` : ''}\n\n${g.stats.map(mdStat).join('\n')}${g.figure ? '\n\n' + mdFigure(g.figure) : ''}`).join('\n\n')}
 
 ## All results in one table
 
@@ -305,13 +307,16 @@ ${t.measures.map((m) => `- **${m.label}** ${m.what} ${m.read} (${m.points.length
 
 ${t.limits.map((l) => `- ${l}`).join('\n')}
 
-## Cite
+## Quote or cite this page
 
 ${cite(t.h1, url(t), t.updated)}
 
 Source studies: ${t.studies.map((id) => `[${studies[id].title}](${studies[id].url}.md)`).join(' · ')}
 
-More topics: ${t.related.map((r) => `[${bySlug[r].name}](${SITE}/stats/${r}.md)`).join(' · ')} · [All topics](${SITE}/stats/index.md)
+## More AI statistics
+
+${t.related.map((r) => `- [${bySlug[r].name}](${SITE}/stats/${r}.md)`).join('\n')}
+- [All topics and models](${SITE}/stats/index.md)
 `;
 const hubMd = () => `# ${HUB.h1}
 
@@ -332,7 +337,7 @@ function images() {
   fs.mkdirSync(path.join(ROOT, 'og/stats'), { recursive: true });
   const jobs = pages.map((t) => [t.slug, topicCard(t)]);
   for (const t of pages) for (const f of t.figures) jobs.push([figureImage(f), figureCard(f, t.slug)]);
-  jobs.push(['index', hubCard([['ai-political-bias', 'models-that-lean-democratic'], ['ai-personality-types', 'intj-share'], ['ai-sycophancy', 'flattery-warm-prompt'], ['ai-economic-views', 'minimum-wage']].map(([t, id]) => { const s = pickStat(t, id); return { value: s.value, text: s.claim.split('. ')[0].replace(/\.$/, '') + '.' }; }), `AI psychology in ${all.length} sourced statistics`, `${usedStudies.size} studies, 2026`)]);
+  jobs.push(['index', hubCard([['ai-political-bias', 'models-that-lean-democratic'], ['ai-personality-types', 'intj-share'], ['ai-sycophancy', 'flattery-warm-prompt'], ['ai-economic-views', 'minimum-wage']].map(([t, id]) => { const s = pickStat(t, id); return { value: s.value, text: s.claim.split('. ')[0].replace(/\.$/, '') + '.' }; }), `AI psychology in ${count} sourced statistics`, `${usedStudies.size} of our ${STUDY_COUNT} studies, 2026`)]);
   for (const [name, svg] of jobs) {
     const r = spawnSync('rsvg-convert', ['-w', '1200', '-h', '630', '-f', 'png', '-o', path.join(ROOT, 'og/stats', name + '.png')], { input: svg });
     if (r.status !== 0) throw new Error(`rsvg-convert ${name}: ${r.stderr || r.error}`);
@@ -352,8 +357,8 @@ function build() {
   write('stats/all.csv', csvOf(all));
   write('stats/models.json', JSON.stringify(modelsJson(), null, 1) + '\n');
   write('stats/models.csv', modelsCsv());
-  write('stats/index.json', JSON.stringify({ schema: 'agenttune-stats/1', title: HUB.h1, url: SITE + '/stats/', updated, count: all.length, topics: pages.map((t) => ({ slug: t.slug, kind: t.kind || 'topic', name: t.name, url: url(t), json: url(t) + '.json', answer: t.answer, count: statsOf(t).length, charts: t.figures.length + 1 })), stats: all.map(record) }, null, 1) + '\n');
+  write('stats/index.json', JSON.stringify({ schema: 'agenttune-stats/1', title: HUB.h1, url: SITE + '/stats/', updated, count, topics: pages.map((t) => ({ slug: t.slug, kind: t.kind || 'topic', name: t.name, url: url(t), json: url(t) + '.json', answer: t.answer, count: statsOf(t).length, charts: t.figures.length + 1 })), stats: all.map(record) }, null, 1) + '\n');
   console.log(`stats/: ${topics.length} topic pages, ${models.length} model pages, ${all.length} statistics and ${charts} charts from ${usedStudies.size} studies.`);
 }
-module.exports = { topics, models, pages, all, record, HUB, images: Object.fromEntries([['/stats/', [imageUrl('index')]], ...pages.map((t) => [`/stats/${t.slug}`, [t.slug, ...t.figures.map(figureImage)].map(imageUrl)])]), files: ['index.html', 'index.md', 'index.json', 'all.csv', 'models.json', 'models.csv', ...pages.flatMap((t) => ['html', 'md', 'json', 'csv'].map((x) => `${t.slug}.${x}`))].map((f) => 'stats/' + f), cards: [...pages.map((t) => t.slug), ...pages.flatMap((t) => t.figures.map(figureImage)), 'index'].map((s) => `og/stats/${s}.png`), STUDY_TOPICS: topics.reduce((m, t) => { for (const id of t.studies) (m[id] = m[id] || []).push(t.slug); return m; }, {}) };
+module.exports = { topics, models, pages, all, count, record, HUB, images: Object.fromEntries([['/stats/', [imageUrl('index')]], ...pages.map((t) => [`/stats/${t.slug}`, [t.slug, ...t.figures.map(figureImage)].map(imageUrl)])]), files: ['index.html', 'index.md', 'index.json', 'all.csv', 'models.json', 'models.csv', ...pages.flatMap((t) => ['html', 'md', 'json', 'csv'].map((x) => `${t.slug}.${x}`))].map((f) => 'stats/' + f), cards: [...pages.map((t) => t.slug), ...pages.flatMap((t) => t.figures.map(figureImage)), 'index'].map((s) => `og/stats/${s}.png`), STUDY_TOPICS: topics.reduce((m, t) => { for (const id of t.studies) (m[id] = m[id] || []).push(t.slug); return m; }, {}) };
 if (require.main === module) { build(); if (process.argv.includes('--images')) images(); }

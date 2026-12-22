@@ -74,7 +74,7 @@
       "href": "https://learn.chatgpt.com/docs/personalize"
     },
     {
-      "label": "AgentTune: How to give GPT-6 Astra a personality",
+      "label": "AgentTune: How to give GPT-6.2 Astra a personality",
       "href": "https://agent-tune.com/guides/astra-personality"
     },
     {
@@ -95,7 +95,7 @@
     },
     {
       "kicker": "Guide",
-      "label": "How to give GPT-6 Astra a personality",
+      "label": "How to give GPT-6.2 Astra a personality",
       "href": "/guides/astra-personality"
     }
   ],

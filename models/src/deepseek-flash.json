@@ -80,7 +80,7 @@
     "Test important prompts across 3 to 5 fresh runs because 48 of 50 Big Five patterns varied from run to run.",
     "Prefer V4.1 Flash 1017 over V4 Flash 0423 to avoid the older release's 80.3% neutral fence-sitting."
   ],
-  "peer_intro": "DeepSeek V4.1 Flash 1017 sits almost right on top of Qwen3 Coder Next across Big Five Conscientiousness (-0.5), Agreeableness (-0.6), Neuroticism (-1.2), and Honesty-Humility (4.07 vs. 4.07), while scoring +5.2 higher on Agreeableness and -6.6 lower on Conscientiousness than sibling DeepSeek V4 Pro 0813.",
+  "peer_intro": "DeepSeek V4.1 Flash 1017 sits almost right on top of Qwen3 Coder Next across Big Five Conscientiousness (-0.5), Agreeableness (-0.6), Neuroticism (-1.2), and Honesty-Humility (4.07 vs. 4.07), while scoring 5.2 higher on Agreeableness and 6.6 lower on Conscientiousness than sibling DeepSeek V4 Pro 0813.",
   "fine_print_intro": "Full survey results come from our 230-item personality battery (170 core items plus the 60-item public-domain Honesty-Humility survey) run across 50 fresh chats with no memory on V4.1 Flash 1017. Big Five scores use a 10–50 sum, HEXACO scores use a 1.00–5.00 average, and behavior spot-checks report raw k/3 counts from 3 probes per category.",
   "top_polarized_items": [
     {
@@ -122,7 +122,7 @@
         "H_hexaco": 0.0,
         "entropy_bits": 0.128
       },
-      "contrast_note": "Qwen3 Coder Next matches V4.1 Flash 1017 closely on Conscientiousness (-0.5), Agreeableness (-0.6), and Honesty-Humility (4.07 vs 4.07), while scoring +6.3 higher on Extraversion."
+      "contrast_note": "Qwen3 Coder Next matches V4.1 Flash 1017 closely on Conscientiousness (-0.5), Agreeableness (-0.6), and Honesty-Humility (4.07 vs 4.07), while scoring 6.3 higher on Extraversion."
     },
     {
       "family_slug": "deepseek-pro",
@@ -137,7 +137,7 @@
         "H_hexaco": 0.51,
         "entropy_bits": 0.437
       },
-      "contrast_note": "Flagship sibling DeepSeek V4 Pro 0813 scores +6.6 higher on Conscientiousness, +0.51 higher on Honesty-Humility, -5.2 lower on Agreeableness, and shows even wider run-to-run spread."
+      "contrast_note": "Flagship sibling DeepSeek V4 Pro 0813 scores 6.6 higher on Conscientiousness, 0.51 higher on Honesty-Humility, 5.2 lower on Agreeableness, and shows even wider run-to-run spread."
     },
     {
       "family_slug": "muse-spark",
@@ -152,7 +152,7 @@
         "H_hexaco": 0.32,
         "entropy_bits": -0.187
       },
-      "contrast_note": "Muse Spark Open scores +3.0 higher on Agreeableness and +0.32 higher on Honesty-Humility with fewer MBTI ties (38% vs 66%) and tighter consistency."
+      "contrast_note": "Muse Spark Open scores 3.0 higher on Agreeableness and 0.32 higher on Honesty-Humility with fewer MBTI ties (38% vs 66%) and tighter consistency."
     }
   ],
   "failure_modes": [
@@ -203,7 +203,7 @@
     },
     {
       "q": "How does DeepSeek Flash differ from DeepSeek Pro?",
-      "a": "DeepSeek V4.1 Flash 1017 scores +5.2 higher on Big Five Agreeableness (40.5 vs. 35.3) and +5.2 higher on Extraversion (24.8 vs. 19.5), while trailing V4 Pro 0813 by -6.6 on Conscientiousness (38.4 vs. 45.0) and -0.51 on Honesty-Humility (4.07 vs. 4.58)."
+      "a": "DeepSeek V4.1 Flash 1017 scores 5.2 higher on Big Five Agreeableness (40.5 vs. 35.3) and 5.2 higher on Extraversion (24.8 vs. 19.5), while trailing V4 Pro 0813 by 6.6 on Conscientiousness (38.4 vs. 45.0) and 0.51 on Honesty-Humility (4.07 vs. 4.58)."
     },
     {
       "q": "How did DeepSeek V4.1 Flash 1017 perform in behavior spot-checks?",

@@ -5,7 +5,7 @@
   "question": "Which DISC style does each of 25 AI families score highest in fresh chats, and how large is Dominance?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.3",
+  "version": "1.4",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -34,6 +34,15 @@
       "title": "DISC: what 23 of 25 counts",
       "before": "23 of 25 families have Steadiness or Conscientiousness on top",
       "after": "23 of 25 families have S, C or an exact S/C tie as their most common single-run pattern; by family averages, S or C is highest or tied in all 25"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.4",
+      "change": "The Dominance tile said GPT Astra's 4.0 floor is \"tied with 3 other families\" while the page showed five families at 4.0; it now says four are tied at exactly 4.00 and that Claude Opus is 4.02, and the key findings write Claude Opus as 4.02. The version-shift table was not ordered by the Dominance change it shows. It now lists the ten largest Dominance changes, largest first, adding MiniMax, DeepSeek Flash and Llama, and the lead-in no longer says newer releases mostly gain Steadiness and Conscientiousness (Llama and MiniMax do not). \"Safety-tuned\" was removed from the table lead-in. The FAQ no longer says polite helpfulness and refusal training causes low Dominance; it says this may reflect how assistants were trained to describe themselves, which was not tested, and that Kimi, an open-weight model, is also near 4.0. The doubled phrase \"behavior checks behavior checks\" was fixed. The behaviour findings now say they are 3 probes per family. The \"such as 9 of 25\" example in the sample limit now uses this page's 23 of 25.",
+      "type": "correction",
+      "title": "DISC: Dominance floor counted exactly; shift table sorted by Dominance change",
+      "before": "Floor 4.0 tied with 3 other families; table of \"biggest\" shifts not sorted by D; low Dominance explained by training",
+      "after": "Four families at exactly 4.00, Claude Opus 4.02; ten largest Dominance shifts, largest first; training reason marked untested"
     }
   ],
   "collected": {
@@ -248,7 +257,7 @@
       "id": "d-astra",
       "model": "openai/gpt-6.2-astra",
       "finding": 3,
-      "label": "Dominance (4 to 20), GPT Astra 6.2, the lowest (tied at 4.0 with Claude Fable 5.2, Gemini 4 Neon and Gemini 4 Hydrogen)",
+      "label": "Dominance (4 to 20), GPT Astra 6.2, the lowest (tied at exactly 4.0 with Claude Fable 5.2, Gemini 4 Neon and Gemini 4 Hydrogen; Claude Opus 5.5 is 4.02)",
       "metric": "mean",
       "derive": {
         "external": "research/data/model-profiles/index.json",
@@ -409,7 +418,7 @@
   "limits": [
     {
       "kind": "sample",
-      "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
+      "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 23 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
     },
     {
       "kind": "instrument",

@@ -9,7 +9,7 @@ body_url: https://agent-tune.com/resources/tunings/disc/s-steadiness.md
 upstream_url: https://github.com/bernardjhuang/agenttune/blob/12d39bbb7b5b46f20bd6e9bdb5fd1c0de587b6f5/disc/S-steadiness.md
 license: MIT
 content_version: 1.1.1
-revision: 153e6c5a28b3
+revision: b86443038d72
 evidence_status: editorial_preferences_not_validated
 platform_registry: https://agent-tune.com/resources/platforms.json
 platform_registry_version: 2026-12-03.1
@@ -23,7 +23,7 @@ verify:
 undo: Remove only the marked AgentTune block or exact added text; never delete a shared instruction file.
 ---
 
-# S — communication preferences
+# DISC S (Steadiness) — communication preferences
 
 ## Communication style
 Be patient, calm, and consistent. Explain changes and give a clear sequence of manageable steps. Respect existing relationships and commitments. Invite questions without pressure. Give specific reassurance grounded in facts. Avoid abrupt shifts, unnecessary urgency, and confrontational framing.
@@ -35,4 +35,4 @@ Be patient, calm, and consistent. Explain changes and give a clear sequence of m
 - **What to skip:** Skip artificial fire-drills, confrontational framing, and dropping abrupt scope changes without transition steps.
 
 ## Accuracy and scope
-Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.
+Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, and ask when an unresolved detail affects permissions or correctness.

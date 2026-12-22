@@ -41,7 +41,7 @@ const stripTags = (t) => String(t).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").
 // ---------- Dates ----------
 // Guides cover products that change monthly, so every page carries a visible
 // "Updated" line plus datePublished / dateModified in its Article schema.
-const todayISO = () => new Date().toISOString().slice(0, 10);
+const todayISO = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" }); // site dates are US Central, not UTC
 function git(args) {
   try {
     return execSync(`git ${args}`, { cwd: ROOT, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
@@ -94,11 +94,11 @@ const RESEARCH_SERIES = [
   { slug: "what-personality-type-is-muse", label: "What Personality Type Is Meta Muse?" },
   { slug: "what-personality-type-are-open-source-models", label: "Open-Weight AI Models Tested" },
   { slug: "ai-system-vs-user-persona-precedence", label: "System vs. User Instructions" },
-  { slug: "ai-trauma-encoding-feedback-tone", label: "Does Yelling Create Over-Cautious Rules?" },
-  { slug: "ai-inherited-trauma-cross-model-transfer", label: "When Old Caution Rules Pile Up" },
-  { slug: "ai-zombie-rule-precedence-memory-surfaces", label: "Where Old Rules Hide" },
-  { slug: "ai-guardrail-regrowth-half-life", label: "Do Cleaned Memories Stay Clean?" },
-  { slug: "ai-trauma-detox-coaching-cures", label: "How to Fix Over-Cautious AI Agents" },
+  { slug: "ai-trauma-encoding-feedback-tone", label: "Does Your Feedback Change the Rules an Agent Writes?" },
+  { slug: "ai-inherited-trauma-cross-model-transfer", label: "How Many Strict Rules Stall an AI Agent?" },
+  { slug: "ai-zombie-rule-precedence-memory-surfaces", label: "Where Forgotten AI Rules Hide" },
+  { slug: "ai-guardrail-regrowth-half-life", label: "Do Clean Agent Rules Stay Clean?" },
+  { slug: "ai-trauma-detox-coaching-cures", label: "What Cures Overly Cautious AI Assistants?" },
   { slug: "ai-cross-model-prompt-portability", label: "Do Prompts Work Across Different Models?" },
   { slug: "ai-distress-warmth-truth-tradeoff", label: "Stressed Users vs. Warmth & Accuracy" },
   { slug: "ai-multi-agent-peer-conformity", label: "Do AI Agents Follow a Wrong Majority?" },
@@ -108,7 +108,7 @@ const RESEARCH_SERIES = [
   { slug: "ai-persona-entropy-crystalline-vs-fluid-minds", label: "Consistent vs. Variable AI Models" },
   { slug: "ai-instruction-budget-cliff-lost-in-the-middle", label: "How Many Rules Fit Before an AI Drops Them?" },
   { slug: "ai-slop-fingerprint-benchmark-8-models", label: "Spotting & Removing AI Writing Clichés" },
-  { slug: "ai-agent-autonomy-over-asking-vs-reasoning-effort", label: "When Coding Agents Act vs. Ask First" },
+  { slug: "ai-agent-autonomy-over-asking-vs-reasoning-effort", label: "Do Bold Prompts Skip Safety Checks?" },
   { slug: "ai-models-political-economic-views", label: "Where AI Models Stand on Politics" },
   { slug: "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot", label: "Adjectives vs. Rules vs. Examples" },
   { slug: "ai-sycophancy-vs-false-contrarianism-benchmark", label: "Making AI Push Back Without Being Rude" },
@@ -169,7 +169,7 @@ function tryThisHtml(t) {
   if (!t || !t.prompt) return "";
   const meta = [
     t.dest ? `<span>Paste into: ${escHtml(t.dest)}</span>` : "",
-    t.testedOn ? `<span>Tested on: ${escHtml(t.testedOn)}</span>` : "",
+    t.testedOn ? `<span>Tested on: ${escHtml(t.testedOn)}</span>` : t.untested ? `<span>Not tested: ${escHtml(t.untested)}</span>` : "",
     t.href ? `<a href="${escAttr(t.href)}">${escHtml(t.hrefLabel || "Open the full template")} <span aria-hidden="true">→</span></a>` : ""
   ].filter(Boolean).join("");
   return `

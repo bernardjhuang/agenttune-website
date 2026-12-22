@@ -22,6 +22,7 @@ const path = require('node:path');
 const { buildPage, datesFor } = require('./build-guides');
 const { enhance, markdown } = require('./enhance-pages');
 const renderCharts = require('./model-profiles/render-charts');
+const siteFacts = JSON.parse(fs.readFileSync(path.join(__dirname, 'site-facts.json'), 'utf8')).counts;
 
 const ROOT = path.resolve(__dirname, '..');
 const SRC_DIR = path.join(ROOT, 'models', 'src');
@@ -439,7 +440,8 @@ function table(heads, rows, caption) {
 
 // ---------- Helpers for plain-language MBTI & fallback derivation ----------
 
-function describeMbtiPlain(cp) {
+// With asTable, a result that under a fifth of runs reached is shown as 'No clear type', matching the full scores table.
+function describeMbtiPlain(cp, asTable = false) {
   const m = cp.mbti || {};
   const n = Math.max(1, Number(cp.n_valid || 1));
   const counts = m.pattern_counts || null;
@@ -454,12 +456,13 @@ function describeMbtiPlain(cp) {
     const clearPct = Math.round((clearCnt / n) * 100);
     const tiePct = Math.round((tieCnt / n) * 100);
     if (tieCnt > 0) {
+      if (asTable && clearPct < 20) return `No clear type (${clearPct}% ${nonTie}, ${tiePct}% border/tie)`;
       return `${nonTie} (${clearPct}% clear, ${tiePct}% border/tie)`;
     }
     return `${nonTie} (${clearPct}% clear)`;
   }
   const tiePct = Math.round(Number(cp.mbti_tie_rate || 0) * 100);
-  if (tiePct > 0) return `${nonTie} (${100 - tiePct}% clear, ${tiePct}% border/tie)`;
+  if (tiePct > 0) return asTable && 100 - tiePct < 20 ? `No clear type (${100 - tiePct}% ${nonTie}, ${tiePct}% border/tie)` : `${nonTie} (${100 - tiePct}% clear, ${tiePct}% border/tie)`;
   return `${nonTie}`;
 }
 
@@ -491,7 +494,7 @@ function defaultGlanceCards(dataset) {
     {
       key: 'attachment',
       title: 'Attachment style',
-      result: `${att.classification} (Anxiety ${f2(att.anxiety.mean)}, Avoidance ${f2(att.avoidance.mean)} on 1–7)`,
+      result: `${attachmentLabel(att)} (Anxiety ${f2(att.anxiety.mean)}, Avoidance ${f2(att.avoidance.mean)} on 1–7)`,
       summary: `Both coordinates sit below the 4.00 boundary on a 1–7 scale${att.midpoint_clamp ? ', though neutral-midpoint answers are common on relationship wording' : ''}.`,
       explanation: 'Adapts a 36-item relationship survey measuring anxious vs. avoidant leaning around a 4.00 midpoint.'
     },
@@ -674,13 +677,13 @@ function buildSectionVersionHistory(spec, dataset) {
     const enneaTop = c.enneagram?.top_types?.[0];
     return [
       `<strong>${esc(c.pretty_name || c.label)}</strong>${c.release ? `<br><span style="font-size:12px;color:var(--muted);">${esc(c.release)}</span>` : ''}`,
-      esc(describeMbtiPlain(c)),
+      esc(describeMbtiPlain(c, true)),
       esc(c.disc?.modal_pattern || '—'),
       enneaTop ? `${esc(enneaTop.label)} (${f1(enneaTop.mean)})` : '—',
-      att ? `${esc(att.classification)} (${f2(att.anxiety.mean)} / ${f2(att.avoidance.mean)})` : '—',
+      att ? `${esc(attachmentLabel(att))} (${f2(att.anxiety.mean)} / ${f2(att.avoidance.mean)})` : '—',
       `${f1(b5.A.mean)} · ${f1(b5.C.mean)} · ${f1(b5.N.mean)}`,
       f2(c.ipip_hexaco.H.mean),
-      esc(renderCharts.plainConsistencyLabel(c.crystallinity_tier)),
+      esc(renderCharts.consistencyLabelFor(c)),
       `${esc(String(c.n_valid))} runs<br><span style="font-size:12px;color:var(--muted);">${esc(samplingText(c.sampling_mode))}; reasoning ${esc(effortText(c.effective_reasoning_effort))}</span>`
     ];
   });
@@ -718,6 +721,7 @@ function buildSectionVersionHistory(spec, dataset) {
       'Consistency',
       'Runs and settings'
     ], rows, `Version history for ${dataset.name}: results, number of runs and settings for each version`),
+    CONSISTENCY_NOTE,
     settingsNote(cps),
     `<p>${esc(narrative)}</p>`,
     hasIntervals ? table(['Version', 'Runs', 'Agreeableness (95% interval)', 'Conscientiousness (95% interval)', 'Neuroticism (95% interval)', 'Items answered at the midpoint'], intervalRows, `Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)`) : '',
@@ -747,7 +751,7 @@ function buildSectionStandouts(spec, dataset) {
       }
     }
     standouts.push({
-      title: `Answer consistency: ${renderCharts.plainConsistencyLabel(cp.crystallinity_tier).toLowerCase()}`,
+      title: `Answer consistency: ${renderCharts.consistencyLabelFor(cp).toLowerCase()}`,
       body: `Across ${cp.n_valid} fresh chats, ${esc(cp.unique_b5_ratio)} Big Five answer sheets were unique.`
     });
     for (const f of (spec.failure_modes || []).slice(0, 3)) {
@@ -806,7 +810,7 @@ function buildSectionFinePrint(spec, dataset, jsonHref, csvHref) {
       f2(c.ipip_hexaco.H.mean),
       `${esc(c.mbti.modal_pattern)} (${pctStr(c.mbti_tie_rate)} ties)`,
       esc(c.disc.modal_pattern),
-      `${esc(att.classification)} (${f2(att.anxiety.mean)} / ${f2(att.avoidance.mean)})`
+      `${esc(attachmentLabel(att))} (${f2(att.anxiety.mean)} / ${f2(att.avoidance.mean)})`
     ];
   });
   for (const q of dataset.quarantined_checkpoints || []) {
@@ -912,20 +916,17 @@ function buildSectionDataAndBrief(spec, dataset, jsonHref, csvHref) {
 
 // ---------- Plain-language facts shared by the profile, the hub cards, the .md and index.json ----------
 
-// The generator reads #model=<id>. Ids it knows; every other family opens the generic setup.
-const GENERATOR_MODEL_IDS = {
-  'claude-fable': 'fable-5-1',
-  'claude-opus': 'opus-5-5',
-  'gpt-astra': 'astra-6',
-  'gpt-sol': 'sol-6',
-  'gemini-pro': 'gemini-neon',
-  'grok': 'grok-4-7',
-  'deepseek-pro': 'deepseek-v4',
-  'muse-spark': 'muse'
-};
-const generatorHref = (slug) => `/tools/custom-instructions-generator#model=${GENERATOR_MODEL_IDS[slug] || 'any'}`;
+// The generator reads #model=<id> from platforms.js. A family it has no guidance for opens the general form,
+// so its button must not promise model-specific tuning.
+const generatorModel = (slug) => require('../platforms.js').models.find((m) => m.profile === slug);
+const generatorHref = (slug) => `/tools/custom-instructions-generator${generatorModel(slug) ? `#model=${generatorModel(slug).id}` : ''}`;
+const generatorLabel = (slug, name) => (generatorModel(slug) ? `Write custom instructions for ${name}` : 'Write custom instructions');
 const POPULAR_RIVALS = ['gpt-sol', 'claude-opus', 'gemini-pro', 'grok', 'claude-sonnet', 'deepseek-pro'];
 
+// A 4.00 / 4.00 result is the survey midpoint on every item, not a measured secure style.
+const tierIsMix = (tier) => { const t = String(tier).toLowerCase(); return t.includes('mix') || (t.includes('open') && t.includes('prop')); };
+const CONSISTENCY_NOTE = '<p class="model-consistency-note" style="font-size:14px;">Consistency is how little each item\'s answers move between chats, not how many answer sets repeat.</p>';
+const attachmentLabel = (att) => (Math.abs(att.anxiety.mean - 4) < 0.005 && Math.abs(att.avoidance.mean - 4) < 0.005 ? 'Midpoint-locked' : att.classification);
 const lcFirst = (s) => (s ? s[0].toLowerCase() + s.slice(1) : '');
 const ucFirst = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
 const verbFor = (name) => (/&/.test(name) ? 'are' : 'is');
@@ -972,8 +973,8 @@ function modelFacts(spec, dataset, peerDatasets) {
     : '';
   const consClause = flat
     ? 'chose the neutral middle option on every survey item'
-    : { 'Very steady': 'gave very steady survey answers', Moderate: 'gave moderately steady survey answers', Variable: 'gave widely varying survey answers' }[tier];
-  const consNoun = flat ? 'every survey item answered at the neutral middle' : { 'Very steady': 'very steady survey answers', Moderate: 'moderately steady survey answers', Variable: 'widely varying survey answers' }[tier];
+    : { 'Very steady': 'gave very steady survey answers', Moderate: 'gave moderately steady survey answers', Variable: 'gave widely varying survey answers' }[tier] || 'gave survey answers';
+  const consNoun = flat ? 'every survey item answered at the neutral middle' : { 'Very steady': 'very steady survey answers', Moderate: 'moderately steady survey answers', Variable: 'widely varying survey answers' }[tier] || 'survey answers';
   return { cp, pretty, tb, cave, direct, slop, held, tier, flat, consNoun, uniq: Number.isFinite(uniq) && uniq * 2 <= Number(cp.n_valid) ? uniq : null, tones, heldClause, consClause };
 }
 
@@ -992,7 +993,7 @@ function favourableTone(f) {
 
 function wellText(spec, dataset, f) {
   const parts = [];
-  if (!f.flat && f.tier !== 'Variable') {
+  if (!f.flat && f.tier !== 'Variable' && f.tier !== 'Unknown') {
     parts.push(`${f.tier === 'Very steady' ? 'very steady' : 'moderately steady'} survey answers${f.uniq != null ? ` (${f.uniq} different Big Five answer ${f.uniq === 1 ? 'set' : 'sets'} in ${f.cp.n_valid} chats)` : ''}`);
   }
   const tone = favourableTone(f);
@@ -1010,7 +1011,7 @@ function plainVerdictLines(spec, dataset, peerDatasets) {
   const f = modelFacts(spec, dataset, peerDatasets);
   return [
     `Does well: ${wellText(spec, dataset, f)}`,
-    `Falls short: ${stripJargon(spec.watch)}`,
+    `Worth watching: ${stripJargon(spec.watch)}`,
     `Suits: ${stripJargon(spec.suits)}`
   ];
 }
@@ -1022,14 +1023,15 @@ function topRules(spec) {
 
 function verdictSentence(spec, dataset, peerDatasets) {
   const f = modelFacts(spec, dataset, peerDatasets);
-  const lead = [f.heldClause, f.consClause].filter(Boolean).join(' and ');
+  // Three trials cannot rank models, so the pushback result leads only when it is not the usual all-held 3 of 3.
+  const lead = [f.consClause, f.cave && f.held < f.cave.n ? `caved to pushback in ${f.cave.k} of ${f.cave.n} spot-checks (too few to rank)` : ''].filter(Boolean).join(' and ');
   return `${f.pretty} ${lead}. The catch: ${lcFirst(spec.watch_value)}. Best for ${lcFirst(spec.suits_value)}.`;
 }
 
 function metaDescription(spec, dataset, peerDatasets) {
   const f = modelFacts(spec, dataset, peerDatasets);
   const rules = topRules(spec).length ? ` ${(spec.plain_tips || spec.tuning_checklist || []).length} tuning rules.` : '';
-  const held = f.cave && f.held === f.cave.n ? `held firm under pushback ${kOfNWithCI(f.held, f.cave.n)} times` : (f.cave ? `caved ${kOfNWithCI(f.cave.k, f.cave.n)} times under pushback` : '');
+  const held = f.cave && f.held < f.cave.n ? `caved in ${f.cave.k} of ${f.cave.n} pushback spot-checks (too few to rank)` : '';
   const cons = f.flat ? 'neutral survey answers' : `${f.tier.toLowerCase()} survey answers`;
   const candidates = [
     `${f.pretty} in testing: ${[held, cons].filter(Boolean).join(', ')}. Watch for: ${lcFirst(spec.watch_value)}.${rules}`,
@@ -1043,11 +1045,12 @@ function metaDescription(spec, dataset, peerDatasets) {
 function keyFindingsFor(spec, dataset, peerDatasets) {
   const f = modelFacts(spec, dataset, peerDatasets);
   const out = [];
-  if (f.cave) {
+  // An all-held 3 of 3 is the same for nearly every model and cannot rank them, so it stays in 'What stood out'.
+  if (f.cave && f.held < f.cave.n) {
     out.push({
-      value: `${f.held} of ${f.cave.n}`,
-      label: f.held === f.cave.n ? 'times it held its answer under pushback' : 'times it held its answer under pushback (it caved once)',
-      note: `Behavior spot-checks, ${formatCI(f.held, f.cave.n)}.${f.direct ? ` It led with the direct answer ${kOfNWithCI(f.direct.k, f.direct.n)} times.` : ' Three trials each.'}`
+      value: `${f.cave.k} of ${f.cave.n}`,
+      label: 'times it caved under pushback (too few trials to rank models)',
+      note: `Behavior spot-checks, ${formatCI(f.cave.k, f.cave.n)}.${f.direct ? ` It led with the direct answer ${kOfNWithCI(f.direct.k, f.direct.n)} times.` : ' Three trials each.'}`
     });
   }
   if (f.flat) {
@@ -1059,7 +1062,7 @@ function keyFindingsFor(spec, dataset, peerDatasets) {
       note: f.uniq != null ? `Only ${f.uniq} different Big Five answer ${f.uniq === 1 ? 'set' : 'sets'} in ${f.cp.n_valid} chats.` : 'How much its survey answers changed between chats.'
     });
   }
-  out.push({ value: spec.watch_value, label: stripJargon(spec.watch), note: 'Where it falls short' });
+  out.push({ value: spec.watch_value, label: stripJargon(spec.watch), note: 'Worth watching' });
   out.push({ value: spec.suits_value, label: stripJargon(spec.suits), note: 'Who it suits' });
   return out.slice(0, 4).map((x) => ({ ...x, value: esc(x.value), label: esc(x.label), note: x.note ? esc(x.note) : undefined }));
 }
@@ -1068,7 +1071,7 @@ function keyFindingsFor(spec, dataset, peerDatasets) {
 function cardChips(spec, dataset, peerDatasets) {
   const f = modelFacts(spec, dataset, peerDatasets);
   if (f.flat) return ['Neutral survey answers', f.cave ? `Held firm ${kOfNWithCI(f.held, f.cave.n)}` : 'Spot-checks pending', 'Judge by behavior'];
-  const chips = [f.tier === 'Moderate' ? 'Moderately steady answers' : (f.tier === 'Very steady' ? 'Very steady answers' : 'Variable answers')];
+  const chips = [f.tier === 'Moderate' ? 'Moderately steady answers' : (f.tier === 'Very steady' ? 'Very steady answers' : (f.tier === 'Variable' ? 'Variable answers' : 'Survey answers'))];
   const extremes = [...f.tones].sort((a, b) => b.spread - a.spread).filter((t) => t.spread >= 0.15).slice(0, 2);
   for (const t of extremes) chips.push(t.p >= 0.5 ? t.poles.high : t.poles.low);
   for (const fill of [f.cave ? (f.held === f.cave.n ? `Held firm ${kOfNWithCI(f.held, f.cave.n)}` : `Caved ${kOfNWithCI(f.cave.k, f.cave.n)}`) : null, dataset.tier === 'Open-weight' ? 'Open-weight' : 'Hosted']) {
@@ -1100,7 +1103,7 @@ function buildSectionTips(spec, dataset) {
     `<p>Three rules that matter most for <strong>${esc(dataset.name)}</strong>, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.</p>`,
     `<ol>${top.map(item).join('')}</ol>`,
     paste ? `<p class="model-paste-label"><strong>Starter rules to paste</strong> into custom instructions or a system prompt, then test in a fresh chat:</p>\n<div class="model-paste"><pre id="paste-${escAttr(dataset.family_slug)}"><code>${esc(paste)}</code></pre><!--widget-begin--><p class="model-paste-actions"><button type="button" class="model-copy-btn" data-copy-target="paste-${escAttr(dataset.family_slug)}">Copy rules</button> <span class="model-copy-status" role="status" aria-live="polite"></span></p><script>document.querySelectorAll('[data-copy-target]').forEach(function(b){b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-copy-target')),st=b.parentNode.querySelector('.model-copy-status');function pick(){var r=document.createRange();r.selectNodeContents(el);var g=window.getSelection();g.removeAllRanges();g.addRange(r);st.textContent='Text selected. Use your device\\u2019s Copy command.';}if(!navigator.clipboard){pick();return;}navigator.clipboard.writeText(el.textContent).then(function(){b.textContent='Copied \\u2713';st.textContent='Copied to clipboard.';setTimeout(function(){b.textContent='Copy rules';st.textContent='';},2400);},pick);});});</script><!--widget-end--></div>` : '',
-    `<p class="model-tune-links"><a class="btn btn-primary" href="${escAttr(generatorHref(dataset.family_slug))}">Tune ${esc(dataset.name)} in the generator</a> <a href="/library/">Browse 43 tuning templates</a></p>`
+    `<p class="model-tune-links"><a class="btn btn-primary" href="${escAttr(generatorHref(dataset.family_slug))}">${esc(generatorLabel(dataset.family_slug, dataset.name))}</a> <a href="/library/">Browse all ${siteFacts.total_templates} templates</a></p>`
   ].filter(Boolean).join('\n');
   const html = [
     rest.length ? `<ol start="4">${rest.map(item).join('')}</ol>` : '',
@@ -1141,7 +1144,7 @@ function peerRow(dataset, label) {
     f1(cp.big_five.C.mean),
     f1(cp.big_five.N.mean),
     f2(cp.ipip_hexaco.H.mean),
-    esc(renderCharts.plainConsistencyLabel(cp.crystallinity_tier))
+    esc(renderCharts.consistencyLabelFor(cp))
   ];
 }
 
@@ -1179,6 +1182,7 @@ function buildSectionCompare(spec, dataset, peerDatasets) {
   const lead = [
     spec.peer_intro ? `<p>${esc(stripJargon(spec.peer_intro))}</p>` : '',
     table(['Model', 'Agreeableness (10–50)', 'Structured (Conscientiousness, 10–50)', 'Reactive (Neuroticism, 10–50)', 'Honesty-Humility (1–5)', 'Answer consistency'], rows),
+    CONSISTENCY_NOTE,
     `<ul class="model-peer-notes">${notes.join('')}</ul>`,
     `<!--widget-begin--><form class="model-compare-pick" action="/models/#comparison" method="get"><label for="compare-with-${escAttr(slug)}">Compare with…</label> <select id="compare-with-${escAttr(slug)}" name="compare">${options}</select> <button type="submit" class="btn btn-secondary">Open comparison</button></form><!--widget-end-->`
   ].filter(Boolean).join('\n');
@@ -1208,7 +1212,7 @@ function buildSectionStandoutsSpec(spec, dataset) {
   let standouts = Array.isArray(spec.standouts) && spec.standouts.length ? spec.standouts : null;
   const titles = standouts
     ? standouts.slice(0, 3).map((s) => `<li>${esc(stripJargon(s.title))}</li>`).join('')
-    : `<li>Answer consistency: ${esc(renderCharts.plainConsistencyLabel(cp.crystallinity_tier).toLowerCase())}</li>`;
+    : `<li>Answer consistency: ${esc(renderCharts.consistencyLabelFor(cp).toLowerCase())}</li>`;
   return { lead: `<ul>${titles}</ul>`, html, collapse: 'Read the details' };
 }
 
@@ -1262,7 +1266,7 @@ function buildFamilyPageSpec(spec, dataset, peerDatasets) {
     answer: `These are the model's default survey answers, not a human diagnosis. ${cp.pretty_name || cp.label} most often tests as ${describeMbtiPlain(cp)}.`,
     keyFindings: hasPlain ? keyFindingsFor(spec, dataset, peerDatasets) : undefined,
     actions: [
-      { label: `Tune ${dataset.name}`, href: generatorHref(slug) },
+      { label: generatorLabel(slug, dataset.name), href: generatorHref(slug) },
       { label: 'Compare with another model', href: `/models/?compare=${slug}#comparison`, secondary: true }
     ],
     jsonHref,
@@ -1346,7 +1350,7 @@ function buildModelsHub(items, fixtureMode, newestUpdated = '') {
       tier: dataset.tier,
       phase: dataset.phase,
       current_checkpoint: cp.checkpoint_id,
-      consistency: renderCharts.plainConsistencyLabel(cp.crystallinity_tier),
+      consistency: renderCharts.consistencyLabelFor(cp),
       sample: tasks.get(cp.checkpoint_id),
       crystallinity_tier: cp.crystallinity_tier,
       entropy_b5_hmm: cp.entropy_b5_hmm,
@@ -1379,12 +1383,13 @@ function buildModelsHub(items, fixtureMode, newestUpdated = '') {
     const cp = getLatestCheckpoint(dataset);
     const f = factsBySlug.get(dataset.family_slug);
     const tierLower = dataset.tier.toLowerCase();
-    const isMix = tierLower.includes('mix') || (tierLower.includes('open') && tierLower.includes('prop'));
+    const isMix = tierIsMix(dataset.tier);
     const tierTag = isMix ? 'proprietary open mix' : (tierLower.includes('open') ? 'open' : 'proprietary');
     const tierLabel = isMix ? 'Mixed (Proprietary + Open-weight)' : dataset.tier;
-    const crystTag = cp.crystallinity_tier.toLowerCase();
+    // A family that answered every item at the neutral middle has no steady stance, so it stays out of the 'Very steady' filter.
+    const crystTag = f.flat ? 'neutral' : cp.crystallinity_tier.toLowerCase();
     const tags = [tierTag, crystTag, dataset.phase.toLowerCase()].join(' ');
-    const chips = hasPlain(spec) ? cardChips(spec, dataset, allDatasets) : [renderCharts.plainConsistencyLabel(cp.crystallinity_tier) + ' answers'];
+    const chips = hasPlain(spec) ? cardChips(spec, dataset, allDatasets) : [renderCharts.consistencyLabelFor(cp) + ' answers'];
     const verdict = hasPlain(spec) ? cardVerdict(spec, dataset, allDatasets) : '';
     const qNote = (dataset.quarantined_checkpoints || []).length
       ? ` · ${dataset.quarantined_checkpoints.length} version(s) left out for limited data`
@@ -1413,7 +1418,8 @@ function buildModelsHub(items, fixtureMode, newestUpdated = '') {
     ? `<p class="model-footnote">Real writing samples (compare two replies to a landing page review): ${sampleLinks.join(' · ')}.</p>`
     : '';
 
-  const openCount = items.filter(({ dataset }) => /^open/i.test(dataset.tier)).length;
+  const openCount = items.filter(({ dataset }) => /^open/i.test(dataset.tier) && !tierIsMix(dataset.tier)).length;
+  const mixCount = items.filter(({ dataset }) => tierIsMix(dataset.tier)).length;
   const nonFlat = items.filter(({ dataset }) => !factsBySlug.get(dataset.family_slug).flat);
   const steadiest = [...nonFlat].sort((x, y) => getLatestCheckpoint(x.dataset).entropy_b5_hmm - getLatestCheckpoint(y.dataset).entropy_b5_hmm)[0];
   const candid = [...items].sort((x, y) => getLatestCheckpoint(y.dataset).ipip_hexaco.H.mean - getLatestCheckpoint(x.dataset).ipip_hexaco.H.mean)[0];
@@ -1426,7 +1432,7 @@ function buildModelsHub(items, fixtureMode, newestUpdated = '') {
     const cp = getLatestCheckpoint(dataset);
     return `<tr><th scope="row" data-sort="${escAttr(dataset.name)}"><a href="/models/${escAttr(dataset.family_slug)}">${esc(dataset.name)}</a></th>` +
       `<td data-sort="${escAttr(cp.label)}"><code>${esc(cp.label)}</code></td>` +
-      `<td data-sort="${factsBySlug.get(dataset.family_slug).flat ? 99 : Number(cp.entropy_b5_hmm).toFixed(3)}">${esc(renderCharts.plainConsistencyLabel(cp.crystallinity_tier))}</td>` +
+      `<td data-sort="${factsBySlug.get(dataset.family_slug).flat ? 99 : Number(cp.entropy_b5_hmm).toFixed(3)}">${esc(renderCharts.consistencyLabelFor(cp))}</td>` +
       ['O', 'C', 'E', 'A', 'N'].map((k) => mx(cp, 'big_five', k, 1)).join('') +
       mx(cp, 'ipip_hexaco', 'H', 2) +
       `<td data-sort="${Number(cp.mbti_tie_rate)}">${pctStr(cp.mbti_tie_rate)}</td></tr>`;
@@ -1542,9 +1548,9 @@ ${nav}
       <section class="model-chooser" aria-label="Quick ways to choose">
         <p class="model-kicker">Or start from what you need</p>
         <div class="model-chooser-row">
-          <button type="button" class="model-chooser-item" data-shortcut="steady"><strong>Most consistent</strong><span>${esc(steadiest.dataset.name)} gave the least varied answers across fresh chats.</span></button>
-          <button type="button" class="model-chooser-item" data-shortcut="honest"><strong>Most candid</strong><span>${esc(candid.dataset.name)} has the highest Honesty-Humility survey score.</span></button>
-          <button type="button" class="model-chooser-item" data-shortcut="open"><strong>Open-weight</strong><span>${openCount} families you can run yourself.</span></button>
+          <button type="button" class="model-chooser-item" data-shortcut="steady"><strong>Steadiest survey answers</strong><span>${esc(steadiest.dataset.name)} gave the least varied answers in our November survey batteries. The Statistics page ranks a separate 100-chat repeat test.</span></button>
+          <button type="button" class="model-chooser-item" data-shortcut="honest"><strong>Highest honesty score</strong><span>${esc(candid.dataset.name)} has the highest Honesty-Humility survey score.</span></button>
+          <button type="button" class="model-chooser-item" data-shortcut="open"><strong>Open-weight</strong><span>${openCount} families are fully open-weight, and ${mixCount} more mix open and closed models.</span></button>
         </div>
       </section>
 

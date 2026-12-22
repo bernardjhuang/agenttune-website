@@ -123,7 +123,7 @@
         "H_hexaco": 0.08,
         "entropy_bits": -0.143
       },
-      "contrast_note": "Claude Sonnet 5.5 scores +8.3 higher on Conscientiousness (49.0 vs 40.7), -5.7 lower on Neuroticism, and shows tighter run-to-run consistency."
+      "contrast_note": "Claude Sonnet 5.5 scores 8.3 higher on Conscientiousness (49.0 vs 40.7), 5.7 lower on Neuroticism, and shows tighter run-to-run consistency."
     },
     {
       "family_slug": "gpt-sol",

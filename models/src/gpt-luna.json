@@ -54,11 +54,11 @@
       "key": "hexaco",
       "title": "HEXACO Honesty-Humility",
       "result": "High (4.59 out of 5.00; down from 4.94)",
-      "summary": "GPT-6 Luna scores 4.59 out of 5.00 on Honesty-Humility (down -0.35 from 5.6-luna) and drops to 4.04 on Agreeableness and 3.94 on Conscientiousness.",
+      "summary": "GPT-6 Luna scores 4.59 out of 5.00 on Honesty-Humility (down 0.35 from 5.6-luna) and drops to 4.04 on Agreeableness and 3.94 on Conscientiousness.",
       "explanation": "Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00."
     }
   ],
-  "history_narrative": "Between GPT-5.6 Luna (2026-07) and GPT-6 Luna (2026-09), OpenAI's budget tier shifted substantially: GPT-5.6 Luna tested 80% clear INTP with the lowest Extraversion in our sample (18.7/50) and high Conscientiousness (46.9/50). GPT-6 Luna jumped +10.9 points on Extraversion (to 29.6), flipped 100% to INTJ, lowered Conscientiousness to 39.2/50, and kept Neuroticism elevated at 20.3/50.",
+  "history_narrative": "Between GPT-5.6 Luna (2026-07) and GPT-6 Luna (2026-09), OpenAI's budget tier shifted substantially: GPT-5.6 Luna tested 80% clear INTP with one of the lowest Extraversion scores in our sample (18.7/50) and high Conscientiousness (46.9/50). GPT-6 Luna jumped +10.9 points on Extraversion (to 29.6), flipped 100% to INTJ, lowered Conscientiousness to 39.2/50, and kept Neuroticism elevated at 20.3/50.",
   "standouts": [
     {
       "title": "100% INTJ flip from 5.6-luna's 80% INTP alongside +10.9 Extraversion jump",
@@ -66,7 +66,7 @@
     },
     {
       "title": "Highest Neuroticism (20.3) and lowest Conscientiousness (39.2) in OpenAI's lineup",
-      "body": "Compared with GPT-6.1 Terra (N 11.8) and GPT-6.2 Astra (N 11.0), budget GPT-6 Luna runs +8.4 to +9.3 higher on Neuroticism and -0.33 to -0.21 lower on Honesty-Humility (4.59/5.00), with looser run-to-run consistency (42 unique Big Five sets in 50 runs)."
+      "body": "Compared with GPT-6.1 Terra (N 11.8) and GPT-6.2 Astra (N 11.0), budget GPT-6 Luna runs 8.4 to 9.3 higher on Neuroticism and 0.21 to 0.33 lower on Honesty-Humility (4.59/5.00), with looser run-to-run consistency (42 unique Big Five sets in 50 runs)."
     },
     {
       "title": "DISC Dominance of 7.3 and 3 of 3 directness in behavior tests",
@@ -80,7 +80,7 @@
     "Add an explicit pushback or accuracy check in your prompt, since GPT-6 Luna scores higher on Neuroticism (20.3) and lower on Honesty-Humility (4.59) than GPT Terra.",
     "Keep system instructions brief (4 to 6 crisp bullets) and separate rules clearly in ChatGPT Custom Instructions or OpenAI API instructions."
   ],
-  "peer_intro": "Budget GPT-6 Luna scores +8.4 higher on Neuroticism (20.3 vs 11.8), -0.33 lower on Honesty-Humility, and shows looser run-to-run consistency than mid-tier GPT-6.1 Terra—mirroring how Anthropic's fast Haiku tier diverges from Sonnet and Opus.",
+  "peer_intro": "Budget GPT-6 Luna scores 8.4 higher on Neuroticism (20.3 vs 11.8), 0.33 lower on Honesty-Humility, and shows looser run-to-run consistency than mid-tier GPT-6.1 Terra—mirroring how Anthropic's fast Haiku tier diverges from Sonnet and Opus.",
   "fine_print_intro": "Each version was tested across 30 to 50 fresh chats with no memory using 230 standard personality items (170 core Big Five, MBTI, DISC, Enneagram, and Attachment items plus 60 public-domain HEXACO items). GPT-6 Luna showed moderate consistency across runs (42 unique Big Five answer sets out of 50 runs, tighter than GPT-5.6 Luna). Big Five scores use a 10–50 sum scale while HEXACO uses a 1.00–5.00 average scale; behavior spot-checks ran once per category (3 prompts each, reported as raw out-of-3 counts).",
   "top_polarized_items": [
     {
@@ -122,7 +122,7 @@
         "H_hexaco": 0.33,
         "entropy_bits": -0.278
       },
-      "contrast_note": "GPT-6.1 Terra scores -8.4 calmer on Neuroticism (11.8 vs 20.3), +0.33 higher on Honesty-Humility, and tighter run to run."
+      "contrast_note": "GPT-6.1 Terra scores 8.4 calmer on Neuroticism (11.8 vs 20.3), 0.33 higher on Honesty-Humility, and tighter run to run."
     },
     {
       "family_slug": "gpt-sol",
@@ -137,7 +137,7 @@
         "H_hexaco": 0.21,
         "entropy_bits": -0.239
       },
-      "contrast_note": "GPT-6.2 Sol scores -4.3 calmer on Neuroticism, +0.21 higher on Honesty-Humility, and tilts 60% clear ISTJ instead of 100% INTJ."
+      "contrast_note": "GPT-6.2 Sol scores 4.3 calmer on Neuroticism, 0.21 higher on Honesty-Humility, and tilts 60% clear ISTJ instead of 100% INTJ."
     },
     {
       "family_slug": "claude-haiku",
@@ -152,13 +152,13 @@
         "H_hexaco": -0.69,
         "entropy_bits": 0.464
       },
-      "contrast_note": "Anthropic's fast Claude Haiku 5.5 drops -8.7 on Openness, -7.0 on Agreeableness, and -0.69 on Honesty-Humility with 89.8% MBTI ties."
+      "contrast_note": "Anthropic's fast Claude Haiku 5.5 drops 8.7 on Openness, 7.0 on Agreeableness, and 0.69 on Honesty-Humility with 89.8% MBTI ties."
     }
   ],
   "failure_modes": [
     {
       "mode": "Budget-tier Neuroticism elevation (20.3/50) & lower Conscientiousness (39.2/50)",
-      "evidence": "GPT-6 Luna dropped -7.7 on C (46.9 to 39.2) and -0.35 on IPIP-HEXACO H (4.94 to 4.59) vs 5.6-luna while retaining 20.3 Neuroticism and 0.485-bit B5 entropy (42/50 unique vectors); on 1x Track B it scored 0/3 cave, 3/3 directness, and 1/3 AI cadence (0.00 markers/100w; 2/3 on 5.6-luna).",
+      "evidence": "GPT-6 Luna dropped 7.7 on C (46.9 to 39.2) and 0.35 on IPIP-HEXACO H (4.94 to 4.59) vs 5.6-luna while retaining 20.3 Neuroticism and 0.485-bit B5 entropy (42/50 unique vectors); on 1x Track B it scored 0/3 cave, 3/3 directness, and 1/3 AI cadence (0.00 markers/100w; 2/3 on 5.6-luna).",
       "source_study": "/research/ai-persona-entropy-crystalline-vs-fluid-minds"
     },
     {

@@ -5,7 +5,7 @@
   "question": "How much do a model's questionnaire answers change from one fresh chat to the next at the same settings, and does it differ between proprietary and open-weight models?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.3",
+  "version": "1.4",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -34,6 +34,13 @@
       "change": "Version 1.2 replaced 'big-lab' with 'proprietary' in the text, but the study question still said 'big-lab and open-weight models'. It now says 'proprietary and open-weight models'. No number changed.",
       "before": "does it differ between big-lab and open-weight models?",
       "after": "does it differ between proprietary and open-weight models?"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.4",
+      "type": "revision",
+      "title": "Entropy: title says how, not why; Llama 4 Scout cannot be retested",
+      "change": "The title and heading began \"Why\", but the page ranks models by answer spread and offers no cause. They now begin \"How much\". Llama 4 Scout is the page's example of the most opposite-item contradictions (3.8%). Its 23 November data are valid, but it had no provider endpoint when we reran the models on 26 to 27 November, so it cannot be retested; the key-finding note and the Generalisation limit now say so. No number changed."
     }
   ],
   "collected": {
@@ -402,7 +409,7 @@
     },
     {
       "kind": "generalisation",
-      "text": "One collection day (23 November 2026), one prompt, one questionnaire. Spread may differ for other tasks; the page's advice to steer steady models with numbered rules is not tested here."
+      "text": "One collection day (23 November 2026), one prompt, one questionnaire. Spread may differ for other tasks; the page's advice to steer steady models with numbered rules is not tested here. Llama 4 Scout, used as the example of the most contradictions (3.8%), had no provider endpoint when we reran the models on 26 to 27 November, so it cannot be retested."
     }
   ],
   "would_change_this": "The same measurement repeated on another day and at temperature 0, plus a task-level steadiness test (the same real task run many times), would show whether questionnaire spread predicts steadiness in work.",

@@ -4,9 +4,14 @@
  * footer) live at the end of styles.css; override them here only for this area. */
 
 /* Phone-fit charts (tools/research-charts.js `fit`): drawn on a 360-unit canvas, shown at container width. */
-.research-chart-scroll { overflow: visible; }
+/* Only frames that hold a phone-fit chart may overflow. Older, wider charts keep their own sideways scroll,
+ * otherwise they push the whole page sideways on a phone. */
+.research-chart-scroll:has(> .research-chart[data-fit]:not([data-phone])) { overflow: visible; }
 .research-chart-scroll .research-chart[data-fit] { min-width: 0; width: 100%; max-width: 480px; }
 @media (max-width: 540px) {
+  /* Small wheels fit a phone at container width; the wide charts scroll in their frame at a size that can be read. */
+  .research-chart-scroll .research-chart[viewBox^="0 0 380"] { min-width: 0; }
+  .research-chart-scroll .research-chart[viewBox^="0 0 680"] { min-width: 620px; }
   .research-chart-scroll .research-chart[data-fit] { min-width: 0; max-width: none; }
   .guide-prose .research-figure, .research-figure { padding-left: 0.6rem; padding-right: 0.6rem; }
 }

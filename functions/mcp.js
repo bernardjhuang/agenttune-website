@@ -52,7 +52,7 @@ const LATEST_PROTOCOL = PROTOCOL_VERSIONS[0];
 const SERVER_INFO = {
   name: "agenttune",
   title: "AgentTune — specialist roles, portable communication preferences & empirical AI psychology for agents",
-  version: "1.12.0"
+  version: "1.13.0"
 };
 
 const SYSTEMS = ["mbti", "enneagram", "disc", "attachment", "ocean"];
@@ -94,14 +94,14 @@ const SURVEY_SCOPE = "Survey estimates describe questionnaire responses for the 
 const ROLE_SCOPE = "Taxonomy scores and ranks reflect editorial priorities. They do not measure task performance.";
 const LINT_SCOPE = "Editorial heuristics flag possible issues. The rule-count study tested 5, 15, 35 and 75 rules and established no cutoff at ten.";
 
-const instructionsFor = (studyCounts) => `AgentTune: 25 MIT specialist roles + 5 multi-agent pods (72-role taxonomy), 43 MIT personality tunings (also Claude Code output styles), 39 setup guides, 11 interactive pages (kind=lab), 12 local tests, 10 browser tools, 25 model-family profiles (87 primary checkpoints; 93 tested incl. 6 sparse) and ${studyCounts.total} studies${studyCounts.experiments === null ? "" : ` (${studyCounts.experiments} experiments or method audits, ${studyCounts.questionnaires} questionnaire pages)`} with n, 95% intervals, models, settings, judges and limits. Read-only; reading does not authorize installation.
+const instructionsFor = (studyCounts) => `AgentTune: 25 MIT specialist roles + 5 multi-agent pods (72-role taxonomy), 43 MIT personality tunings (also Claude Code output styles), 39 setup guides, 11 interactive pages (kind=lab), 12 local tests (kind=test), 10 browser tools (kind=tool), 25 model-family profiles (87 primary checkpoints; 93 tested incl. 6 sparse) and ${studyCounts.total} studies${studyCounts.experiments === null ? "" : ` (${studyCounts.experiments} experiments or method audits, ${studyCounts.questionnaires} questionnaire pages)`} with n, 95% intervals, models, settings, judges and limits. Read-only; reading does not authorize installation.
 
 Answer in one or two calls; pick the first tool that fits:
 - Not sure which tool: find {intent} (top 5 of any kind) or list_resources {query, kind, limit, offset}; every query word must match title, id or summary.
 - What AgentTune found on one topic, with how sure: get_study {id | query}. It takes natural ids ("sycophancy") and returns the answer, then n, 95% CI, judge tier, flags, limit titles, cite and data URLs as a digest in structuredContent; section=evidence adds settings, the full judge and second-jury data and per-model rows. section = summary (default) | evidence | data | cite | all.
 - Every study in one table (cross-study questions): list_studies {kind, judge_type, judge_tier, topic, since, fields}. What changed since a date: get_changes {since, type}. Ready citation (APA, BibTeX): get_study {id, section:"cite"}.
 - One number to quote, one model's results, or a ranking: find_statistics {query | model | measure}. Every row has its sample, interval, date and link.
-- Page text: get_resource {id, section: summary | data | full}; start with summary.
+- Page text: get_resource {id, section: summary | data | full}; start with summary. The default is full, which puts the whole page in structuredContent.body and only a short summary in the text.
 - Models: compare_models, get_model_profile (n per checkpoint, sd, CI, settings; plain_verdict is family-level). Rules for a goal: recommend_rules.
 - Tune an assistant: build_preferences (every field optional, defaults reported) then convert_instructions {destination}; lint with check_instructions.
 - Claude Code style: list_output_styles {query}, then get_output_style {system, slug} (install-ready file).
@@ -121,9 +121,9 @@ const TOOLS = [
   {
     name: "get_free_tools",
     title: "Discover AgentTune’s eight local text-processing tools",
-    description: "Return the catalog of 8 local window.AgentTuneTools browser instruments (paired with the 2 web generators at /tools/ — 10 free tools total), destination registry, and local JavaScript API documentation. No personal data is accepted. Download the functions to process instructions locally; this call does not run models or install preferences.",
+    description: "Return the catalog of 8 local window.AgentTuneTools browser instruments (the tools array), the 2 web generators (generators array: custom-instructions-generator, claude-md-generator) and the 3 labs under /tools/ (labs array); 10 free tools plus 3 labs in all. Also the destination registry and local JavaScript API documentation. No personal data is accepted. Download the functions to process instructions locally; this call does not run models or install preferences.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    outputSchema: { type: "object", properties: { version: { type: "string" }, tools: { type: "array", items: { type: "object" } } }, required: ["version", "tools"] },
+    outputSchema: { type: "object", properties: { version: { type: "string" }, tools: { type: "array", items: { type: "object" } }, generators: { type: "array", items: { type: "object" } }, labs: { type: "array", items: { type: "object" } } }, required: ["version", "tools"] },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
@@ -220,22 +220,22 @@ const TOOLS = [
   },
   {
     name: "list_resources",
-    title: "Search guides, studies, model profiles, roles, interactive pages and hubs",
-    description: "Search the catalog of 25 role templates, 43 guide pages, 11 interactive pages (kind=lab), 34 studies, 16 statistics pages by topic and by model (kind=stats), 25 model-family profiles and directory hubs. Every query word must match the title, id or one-line summary (best matches first; if no row has every word, rows with some words are returned and match=\"any\"). Compact rows: id, kind, title, summary, url, markdown. Default limit 20; page with offset.",
-    inputSchema: { type: "object", properties: { query: { type: "string", maxLength: 200, description: "Words to match, e.g. \"instruction budget\" or \"claude code style\"." }, kind: { type: "string", enum: ["guide", "research", "model", "role", "hub", "lab", "stats"], description: "Optional kind filter." }, limit: { type: "integer", minimum: 1, maximum: 100, default: 20, description: "Rows per page (default 20)." }, offset: { type: "integer", minimum: 0, default: 0, description: "Rows to skip (default 0)." } }, additionalProperties: false },
+    title: "Search guides, studies, model profiles, roles, tools, quizzes, interactive pages and hubs",
+    description: "Search the catalog of 25 role templates, 43 guide pages, 34 studies, 25 model-family profiles, 10 tool pages (kind=tool), 12 quizzes (kind=test), 11 interactive pages (kind=lab), 16 statistics pages by topic and by model (kind=stats) and directory hubs. Every query word must match the title, id or one-line summary (best matches first; if no row has every word, rows with some words are returned and match=\"any\"). Compact rows: id, kind, title, summary, url, markdown. Default limit 20; page with offset.",
+    inputSchema: { type: "object", properties: { query: { type: "string", maxLength: 200, description: "Words to match, e.g. \"instruction budget\" or \"claude code style\"." }, kind: { type: "string", enum: ["guide", "research", "model", "role", "hub", "lab", "stats", "tool", "test"], description: "Optional kind filter." }, limit: { type: "integer", minimum: 1, maximum: 100, default: 20, description: "Rows per page (default 20)." }, offset: { type: "integer", minimum: 0, default: 0, description: "Rows to skip (default 0)." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
     name: "get_resource",
-    title: "Read a guide, study, model profile, role page, interactive page or hub",
-    description: "Retrieve one page as Markdown by the id from list_resources or find. section=summary returns the answer line, data links and section list (about 1 KB); section=data adds tables, the What-this-means bullets and any YAML decision contract; section=full (default) returns the whole page in structuredContent.body. content[0].text is always a short summary with the URL.",
-    inputSchema: { type: "object", properties: { id: { type: "string", maxLength: 200, description: "Catalog id (or its page URL). Unknown ids return the 5 nearest." }, section: { type: "string", enum: ["summary", "data", "full"], default: "full", description: "How much of the page to return (default full; try summary first)." } }, required: ["id"], additionalProperties: false },
+    title: "Read a guide, study, model profile, role, tool, quiz, interactive page or hub",
+    description: "Retrieve one page as Markdown by the id from list_resources or find. section=summary returns the answer line, data links and section list (about 1 KB); section=data adds tables, the What-this-means bullets and any YAML decision contract; section=full (the default) returns the whole page in structuredContent.body, from a few KB up to about 180 KB for the changelog (stats-hub is 76 KB). content[0].text is always a short summary with the URL, so a client that passes on only the text sees no page body: ask for summary first, and read structuredContent.body for data or full.",
+    inputSchema: { type: "object", properties: { id: { type: "string", maxLength: 200, description: "Catalog id (or its page URL). Unknown ids return the 5 nearest." }, section: { type: "string", enum: ["summary", "data", "full"], default: "full", description: "How much of the page to return. Default full: the whole page in structuredContent.body (up to about 180 KB). Try summary first (about 1 KB)." } }, required: ["id"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
     name: "get_study",
     title: "Get a study: the answer, then n, 95% CI, models, settings, judge, limits, data and citation",
-    description: "One call for \"what did AgentTune find on X, and how sure is it\". Pass id (slug, brief id or a plain word such as \"sycophancy\") or query (words; a hit needs every word, otherwise the answer is \"No study on this\" with the nearest ids). The default section is a digest of about 3 KB: question, n and unit, run dates, judge tier, up to five headlines with 95% CI (all of them in the text, with short labels), flags, a one-line second-jury summary, limit titles, cite and data URLs. section=evidence adds settings, the full judge block with the second-jury agreement data, per-model rows, nulls, limits and prior work; section=data lists each file with a description, field names, records key and record count; section=cite returns APA, BibTeX and the data line (URL and sha256) in content[0].text; all adds the long text. Fields read \"not recorded\" or null when a study has no evidence file yet. All studies in one table: list_studies.",
+    description: "One call for \"what did AgentTune find on X, and how sure is it\". Pass id (slug, brief id or a plain word such as \"sycophancy\") or query (words; filler such as does, help or worse is ignored; if no study has every word, the closest one comes back labelled \"Closest study:\", and \"No study on this\" means none came close). The default section is a digest of about 3 KB: question, n and unit, run dates, judge tier, up to five headlines with 95% CI (all of them in the text, with short labels), flags, a one-line second-jury summary, limit titles, cite and data URLs. section=evidence adds settings, the full judge block with the second-jury agreement data, per-model rows, nulls, limits and prior work; section=data lists each file with a description, field names, records key and record count; section=cite returns APA, BibTeX and the data line (URL and sha256) in content[0].text; all adds the long text. Fields read \"not recorded\" or null when a study has no evidence file yet. All studies in one table: list_studies.",
     inputSchema: { type: "object", properties: { id: { type: "string", maxLength: 200, description: "Study slug, brief id, URL or a plain word that names one study (sycophancy, instruction budget). Ambiguous words return ranked suggestions." }, query: { type: "string", maxLength: 200, description: "Words to match across study titles, ids, summaries and headlines." }, section: { type: "string", enum: STUDY_SECTIONS, default: "summary", description: "summary (default) keeps the text short; evidence, data or cite return only that part in structuredContent; all adds long text." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
@@ -256,7 +256,7 @@ const TOOLS = [
   {
     name: "find_statistics",
     title: "Find a quotable statistic, or one model's results on every measure",
-    description: "The quickest way to a number you can quote. query searches about 200 sourced statistics on how AI models behave (politics, economics, personality, flattery, agents, instructions, writing); each row is one standalone sentence with its value, sample, 95% interval, run date, study and a link to that statistic. model (\"claude\", \"GPT-6.2 Sol\", \"openai\") adds that model's result, rank and the median on up to 19 measures. measure (an id such as \"declines\" or \"agreeableness\") ranks every model tested on it. Call it with no arguments for the list of topics and measures. These are behavior and self-description, not ability scores. For the full evidence behind one study use get_study.",
+    description: "The quickest way to a number you can quote. query searches about 200 sourced statistics on how AI models behave (politics, economics, personality, flattery, agents, instructions, writing); each row is one standalone sentence with its value, sample, 95% interval, run date, study and a link to that statistic, plus the note printed with it (for example what a second jury counted) and \"one AI judge\" in the sample when a single judge graded it. model (\"claude\", \"GPT-6.2 Sol\", \"openai\") adds that model's result, rank and the median on up to 19 measures. measure (an id such as \"declines\" or \"agreeableness\") ranks every model tested on it. Call it with no arguments for the list of topics and measures. These are behavior and self-description, not ability scores. For the full evidence behind one study use get_study.",
     inputSchema: { type: "object", properties: { query: { type: "string", maxLength: 200, description: "Words to match, e.g. \"minimum wage\" or \"political bias\"." }, model: { type: "string", maxLength: 100, description: "Model name, slug, product or maker, e.g. \"Claude Opus 5.5\", \"gemini\", \"openai\"." }, measure: { type: "string", maxLength: 60, description: "Measure id, e.g. declines, economic, social, wage, agreeableness, neuroticism, spread, flattery, strict-rules, ai-sounding." }, topic: { type: "string", maxLength: 60, description: "Statistics page slug, e.g. ai-political-bias, ai-personality-types, ai-sycophancy." }, limit: { type: "integer", minimum: 1, maximum: 50, default: 8, description: "Statistics to return (default 8)." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
@@ -277,7 +277,7 @@ const TOOLS = [
   {
     name: "find",
     title: "Route a plain-language need to the right resource or tool",
-    description: "Describe what you need (\"tune ChatGPT to be concise\", \"which models lean left\", \"CLAUDE.md for a backend role\") and get the top 5 matches across guides, studies, models, roles, tunings, output styles and hubs, each with the exact next tool call. Cheaper than browsing lists.",
+    description: "Describe what you need (\"tune ChatGPT to be concise\", \"which models lean left\", \"CLAUDE.md for a backend role\") and get the top 5 matches across guides, studies, models, roles, tools, quizzes, tunings, output styles and hubs, each with the exact next tool call. Cheaper than browsing lists.",
     inputSchema: { type: "object", properties: { intent: { type: "string", minLength: 2, maxLength: 300, description: "What you want to do or know." } }, required: ["intent"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
@@ -305,15 +305,15 @@ const TOOLS = [
   {
     name: "get_model_profile",
     title: "Get empirical personality profile for a model family",
-    description: "Retrieve per-checkpoint n_valid, release, sampling_mode, reasoning effort, rankings exclusion, sd and 95% CI of survey scores, plus plain_verdict and top_rules (family-level, written for the current checkpoint, not the requested one) and empirical fresh-chat survey scores (Big Five 10–50 sums, IPIP-HEXACO 1–5 means, MBTI, Enneagram, DISC, Attachment), Shannon entropy consistency, and Track B behavioral checks for any of the 25 tested AI model families.",
-    inputSchema: { type: "object", properties: { model: { type: "string", maxLength: 100, description: "Model family slug or name (e.g., claude-opus, gpt-sol, gemini-pro, deepseek-pro, llama)." }, checkpoint: { type: "string", maxLength: 120, description: "Optional specific checkpoint ID within the family (defaults to latest active checkpoint)." } }, required: ["model"], additionalProperties: false },
+    description: "Retrieve per-checkpoint n_valid, release, sampling_mode, reasoning effort, rankings exclusion, sd and 95% CI of survey scores, plus plain_verdict and top_rules (family-level, written for the current checkpoint, not the requested one) and empirical fresh-chat survey scores (Big Five 10–50 sums, IPIP-HEXACO 1–5 means, MBTI, Enneagram, DISC, Attachment), Shannon entropy consistency, and Track B behavioral checks for any of the 25 tested AI model families. The model can be a family slug or name, a model name as the statistics print it (Claude Opus 5.5, GPT-6.2 Sol, Gemini 4 Neon), a checkpoint id (anthropic/claude-opus-5.5) or a product name that fits one family; claude, chatgpt, gemini and meta ai cover several families, so they list the slugs to pick from.",
+    inputSchema: { type: "object", properties: { model: { type: "string", maxLength: 100, description: "Model family slug or name (e.g., claude-opus, gpt-sol, gemini-pro, deepseek-pro, llama), a model name (Claude Opus 5.5) or a checkpoint id (anthropic/claude-opus-5.5)." }, checkpoint: { type: "string", maxLength: 120, description: "Optional specific checkpoint ID within the family (defaults to latest active checkpoint)." } }, required: ["model"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
     name: "compare_models",
-    title: "Compare 2–6 AI model families side by side",
-    description: "Compare Big Five, IPIP-HEXACO Honesty-Humility (each mean with its 95% CI), MBTI modal & tie rates, Enneagram, DISC, Attachment, answer entropy, and Track B slop rates across 2 to 8 model families. Each row also has n_valid, release and the collection dates. A provider name (anthropic, openai, google, ...) stands for all of its families when they fit within 8; the answer says which families it expanded to.",
-    inputSchema: { type: "object", properties: { models: { type: "array", items: { type: "string", maxLength: 100 }, minItems: 2, maxItems: 8, description: "List of 2 to 8 model family slugs or names, or provider names (anthropic, openai, google, deepseek, ...) that expand to all of that provider's families." } }, required: ["models"], additionalProperties: false },
+    title: "Compare 2–8 AI model families side by side",
+    description: "Compare Big Five, IPIP-HEXACO Honesty-Humility (each mean with its 95% CI), MBTI modal & tie rates, Enneagram, DISC, Attachment, answer entropy, and Track B slop rates across 2 to 8 model families. Each row also has n_valid, release and the collection dates. A provider name (anthropic, openai, google, ...) or a product name (claude, chatgpt, gemini, meta ai) stands for all of its families when they fit within 8; the answer says which families it expanded to. Model names as the statistics print them (Claude Opus 5.5, GPT-6.2 Sol) and checkpoint ids also work.",
+    inputSchema: { type: "object", properties: { models: { type: "array", items: { type: "string", maxLength: 100 }, minItems: 2, maxItems: 8, description: "List of 2 to 8 model family slugs or names, model names (Claude Opus 5.5), or provider and product names (anthropic, openai, google, deepseek, claude, chatgpt, gemini, meta ai) that expand to all of that provider's families." } }, required: ["models"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
@@ -404,10 +404,10 @@ const schemas = {
   get_test_spec: { status: { type: "string" }, available: { type: "boolean" }, instrument_id: { type: ["string", "null"] }, instrument_version: { type: ["string", "null"] }, test: { type: "string" }, canonical_url: { type: "string" }, markdown_url: { type: "string" }, body: { type: "string" }, revision: { type: "string" }, evidence_status: { type: "string" } },
   list_resources: { version: { type: "string" }, total: { type: "integer" }, offset: { type: "integer" }, limit: { type: "integer" }, count: { type: "integer" }, next_offset: { type: ["number", "null"] }, match: { type: "string" }, resources: { type: "array", items: { type: "object", properties: { id: { type: "string" }, kind: { type: "string" }, title: { type: "string" }, summary: { type: "string" }, url: { type: "string" }, markdown: { type: "string" } }, required: ["id", "kind", "url", "markdown"] } } },
   get_resource: { id: { type: "string" }, kind: { type: "string" }, title: { type: "string" }, summary: { type: "string" }, url: { type: "string" }, markdown: { type: "string" }, revision: { type: "string" }, evidence_status: { type: "string" }, section: { type: "string" }, chars: { type: "integer" }, total_chars: { type: "integer" }, sections: { type: "array", items: { type: "string" } }, dataset: { type: "object" }, cite: { type: "string" }, body: { type: "string" } },
-  get_study: { id: { type: "string" }, brief_id: { type: ["string", "null"] }, title: { type: "string" }, seo_title: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, section: { type: "string" }, evidence_available: { type: "boolean" }, summary: { type: "string" }, headline: { type: "string" }, key_findings: { type: "array", items: { type: "object" } }, if_then_rules: { type: "array", items: { type: "string" } }, sample_size: { type: ["number", "null"] }, n_total: { type: ["number", "null"] }, question: { type: ["string", "null"] }, kind: { type: ["string", "null"] }, status: { type: ["string", "null"] }, version: { type: ["string", "null"] }, collected: { type: ["object", "null"] }, unit: { type: ["string", "null"] }, design: { type: ["string", "null"] }, models: { type: "array", items: { type: "string" } }, settings: { type: ["object", "null"] }, judge: { type: ["object", "null"] }, headlines: { type: "array", items: { type: "object" } }, per_model: { type: "array", items: { type: "object" } }, nulls: { type: "array", items: { type: "string" } }, limits: { type: "array", items: { type: "object" } }, would_change_this: { type: ["string", "null"] }, prior_work: { type: "array", items: { type: "object" } }, flags: { type: "array", items: { type: "string" } }, flag_text: { type: "array", items: { type: "string" } }, cite: { type: ["object", "null"] }, data_files: { type: "array", items: { type: "object" } }, data_urls: { type: "object" }, citation: { type: "string" }, updated: { type: "string" }, evidence_note: { type: "string" }, other_matches: { type: "array", items: { type: "object" } }, status_text: { type: ["string", "null"] }, judge_tier: { type: ["string", "null"] }, models_count: { type: "integer" }, second_jury: { type: "string" }, limit_titles: { type: "array", items: { type: "string" } }, if_then_rules_total: { type: "integer" }, not_tested: { type: "array", items: { type: "object" } } },
+  get_study: { id: { type: "string" }, brief_id: { type: ["string", "null"] }, title: { type: "string" }, seo_title: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, section: { type: "string" }, evidence_available: { type: "boolean" }, summary: { type: "string" }, headline: { type: "string" }, key_findings: { type: "array", items: { type: "object" } }, if_then_rules: { type: "array", items: { type: "string" } }, sample_size: { type: ["number", "null"] }, n_total: { type: ["number", "null"] }, question: { type: ["string", "null"] }, kind: { type: ["string", "null"] }, status: { type: ["string", "null"] }, version: { type: ["string", "null"] }, collected: { type: ["object", "null"] }, unit: { type: ["string", "null"] }, design: { type: ["string", "null"] }, models: { type: "array", items: { type: "string" } }, settings: { type: ["object", "null"] }, judge: { type: ["object", "null"] }, headlines: { type: "array", items: { type: "object" } }, per_model: { type: "array", items: { type: "object" } }, nulls: { type: "array", items: { type: "string" } }, limits: { type: "array", items: { type: "object" } }, would_change_this: { type: ["string", "null"] }, prior_work: { type: "array", items: { type: "object" } }, flags: { type: "array", items: { type: "string" } }, flag_text: { type: "array", items: { type: "string" } }, cite: { type: ["object", "null"] }, data_files: { type: "array", items: { type: "object" } }, data_urls: { type: "object" }, citation: { type: "string" }, updated: { type: "string" }, evidence_note: { type: "string" }, other_matches: { type: "array", items: { type: "object" } }, closest_match: { type: "boolean" }, status_text: { type: ["string", "null"] }, judge_tier: { type: ["string", "null"] }, models_count: { type: "integer" }, second_jury: { type: "string" }, limit_titles: { type: "array", items: { type: "string" } }, if_then_rules_total: { type: "integer" }, not_tested: { type: "array", items: { type: "object" } } },
   list_studies: { total: { type: "integer" }, offset: { type: "integer" }, limit: { type: "integer" }, count: { type: "integer" }, next_offset: { type: ["number", "null"] }, evidence_layer: { type: "boolean" }, match: { type: "string" }, studies: { type: "array", items: { type: "object" } } },
   get_changes: { available: { type: "boolean" }, total: { type: "integer" }, count: { type: "integer" }, offset: { type: "integer" }, next_offset: { type: ["number", "null"] }, since: { type: ["string", "null"] }, type: { type: "string" }, note: { type: "string" }, entries: { type: "array", items: { type: "object" } } },
-  find_statistics: { total: { type: "integer" }, count: { type: "integer" }, match: { type: "string" }, statistics: { type: "array", items: { type: "object", properties: { value: { type: "string" }, claim: { type: "string" }, url: { type: "string" }, study_url: { type: "string" } }, required: ["value", "claim", "url", "study_url"] } }, model_results: { type: "array", items: { type: "object" } }, measures: { type: "array", items: { type: "object" } }, topics: { type: "array", items: { type: "object" } }, not_scored: { type: "string" }, updated: { type: "string" }, note: { type: "string" } },
+  find_statistics: { total: { type: "integer" }, count: { type: "integer" }, match: { type: "string" }, statistics: { type: "array", items: { type: "object", properties: { value: { type: "string" }, claim: { type: "string" }, note: { type: "string" }, judge_tier: { type: "string" }, url: { type: "string" }, study_url: { type: "string" } }, required: ["value", "claim", "url", "study_url"] } }, model_results: { type: "array", items: { type: "object" } }, measures: { type: "array", items: { type: "object" } }, topics: { type: "array", items: { type: "object" } }, not_scored: { type: "string" }, updated: { type: "string" }, note: { type: "string" } },
   list_output_styles: { count: { type: "integer" }, total: { type: "integer" }, install_dir: { type: "string" }, styles: { type: "array", items: { type: "object", properties: { system: { type: "string" }, slug: { type: "string" }, name: { type: "string" }, blurb: { type: "string" }, url: { type: "string" } }, required: ["system", "slug", "name", "url"] } } },
   get_output_style: { system: { type: "string" }, slug: { type: "string" }, name: { type: "string" }, blurb: { type: "string" }, filename: { type: "string" }, install_path: { type: "string" }, project_path: { type: "string" }, url: { type: "string" }, library_url: { type: "string" }, chars: { type: "integer" }, text_in: { type: "string" } },
   find: { intent: { type: "string" }, count: { type: "integer" }, results: { type: "array", items: { type: "object", properties: { kind: { type: "string" }, id: { type: "string" }, title: { type: "string" }, summary: { type: "string" }, url: { type: "string" }, next: { type: "object" } }, required: ["kind", "id", "title", "next"] } }, tool_hints: { type: "array", items: { type: "object" } }, not_tested: { type: "array", items: { type: "object" } } },
@@ -462,7 +462,7 @@ const schemas = {
 const OPTIONAL_OUTPUTS = {
   list_resources: ["match", "next_offset"],
   get_resource: ["sections", "dataset", "cite", "kind", "title", "summary", "revision", "evidence_status", "total_chars"],
-  get_study: ["not_tested", "status_text", "judge_tier", "models_count", "second_jury", "limit_titles", "if_then_rules_total", "other_matches", "brief_id", "sample_size", "n_total", "updated", "section", "evidence_available", "seo_title", "summary", "headline", "key_findings", "if_then_rules", "question", "kind", "status", "version", "collected", "unit", "design", "models", "settings", "judge", "headlines", "per_model", "nulls", "limits", "would_change_this", "prior_work", "flags", "flag_text", "cite", "data_files", "data_urls", "citation", "evidence_note"],
+  get_study: ["not_tested", "closest_match", "status_text", "judge_tier", "models_count", "second_jury", "limit_titles", "if_then_rules_total", "other_matches", "brief_id", "sample_size", "n_total", "updated", "section", "evidence_available", "seo_title", "summary", "headline", "key_findings", "if_then_rules", "question", "kind", "status", "version", "collected", "unit", "design", "models", "settings", "judge", "headlines", "per_model", "nulls", "limits", "would_change_this", "prior_work", "flags", "flag_text", "cite", "data_files", "data_urls", "citation", "evidence_note"],
   list_studies: ["match"],
   find_statistics: ["match", "model_results", "measures", "topics", "not_scored"],
   compare_models: ["expanded"],
@@ -516,7 +516,16 @@ const SYNONYMS = {
   agreeable: ["sycophancy", "agreeableness"],
   memory: ["claude.md", "memory.md"],
   style: ["tone", "voice"],
-  compare: ["comparison", "versus", "vs"]
+  compare: ["comparison", "versus", "vs"],
+  threatening: ["yelling", "angry"],
+  threaten: ["yelling", "angry"],
+  threats: ["yelling", "angry"],
+  yell: ["yelling", "angry"],
+  shout: ["yelling", "angry"],
+  rude: ["yelling", "angry"],
+  conversation: ["chat"],
+  conversations: ["chat"],
+  chats: ["chat"]
 };
 const stem = (w) => (w.length > 3 && w.endsWith("ies") ? w.slice(0, -3) + "y" : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w);
 function queryTokens(query) {
@@ -524,7 +533,8 @@ function queryTokens(query) {
   return words.map((w) => [...new Set([stem(w), w, ...(SYNONYMS[w] || []).map(stem)])]);
 }
 // fields: [[lowercase text, weight], ...]. Every query word must hit some field; else any-word hits.
-function rankRows(rows, query, fieldsOf) {
+// fill: when fewer than this many rows have every word, rows with some words follow them (best first), so a short list is not the whole answer.
+function rankRows(rows, query, fieldsOf, fill = 0) {
   const toks = queryTokens(query);
   if (!toks.length) return { rows: rows.slice(), match: "all" };
   const phrase = String(query).toLowerCase().trim();
@@ -541,7 +551,10 @@ function rankRows(rows, query, fieldsOf) {
   });
   const order = (x, y) => y.score - x.score || x.i - y.i;
   const all = scored.filter((x) => x.hits === toks.length).sort(order);
-  if (all.length) return { rows: all.map((x) => x.row), match: "all" };
+  if (all.length) {
+    const rest = all.length < fill ? scored.filter((x) => x.hits > 0 && x.hits < toks.length).sort(order) : [];
+    return { rows: [...all, ...rest].map((x) => x.row), match: "all" };
+  }
   return { rows: scored.filter((x) => x.hits > 0).sort(order).map((x) => x.row), match: "any" };
 }
 function dice(a, b) {
@@ -834,6 +847,8 @@ async function studyRows(env, request) {
 }
 const studyFields = (r) => [[`${r.title} ${r.seo_title}`.toLowerCase(), 3], [String(r.id).toLowerCase().replace(/-/g, " "), 2.5], [String(r.id).toLowerCase(), 2.5], [String(r.summary || "").toLowerCase(), 1], [String(r.headline_text || "").toLowerCase(), 1], [String((r.evidence && (r.evidence.question || (r.evidence.aliases || []).join(" "))) || "").toLowerCase(), 1.5]];
 
+// Words that ask a question without naming a study. get_study drops them when no study has every word.
+const STUDY_FILLER = /\b(ai|a|an|the|models?|llms?|chatbots?|you|your|i|me|my|we|does|do|did|can|could|will|would|should|is|are|was|get|gets|in|on|at|of|to|how|about|help|helps|worse|better|more|than|really|actually)\b/gi;
 // Words that say what kind of answer is wanted, not which study: they never decide a match on their own.
 const GENERIC_WORDS = new Set(["most", "least", "best", "worst", "top", "highest", "lowest", "rank", "ranking", "ranked", "model", "llm", "ai", "study", "result", "finding", "research"]);
 function studyTokens(text) {
@@ -875,9 +890,11 @@ function fuzzyStudies(query, rows, n = 5) {
 // Questions the site has no study for. A query that matches one gets a plain "not tested here" answer, not the nearest study dressed as one.
 const NOT_TESTED = [
   [/\bcode[\s-]*review/i, "code-review quality", "No study graded code reviews, so nothing here says which model reviews code best or most bluntly."],
-  [/\b(sycophan\w*|flatter\w*)\b[^.?]*\b(rank\w*|most|least|best|worst)\b|\b(rank\w*|most|least|best|worst)\b[^.?]*\b(sycophan\w*|flatter\w*)/i, "a ranking of models by overall sycophancy", "The sycophancy study compares a few models on set two-turn tests under named prompts. Read its per-model rows; it is not a ranking.", /sycophan|flatter|push.?back/i],
+  [/\b(sycophan\w*|flatter\w*)\b[^.?]*\b(rank\w*|most|least|best|worst)\b|\b(rank\w*|most|least|best|worst)\b[^.?]*\b(sycophan\w*|flatter\w*)|\b(more|less) (sycophan\w*|flatter\w*)\b[^.?]*\b(or|than|vs\.?|versus)\b|\b(or|than|vs\.?|versus)\b[^.?]*\b(more|less) (sycophan\w*|flatter\w*)/i, "a ranking of models by overall sycophancy", "The sycophancy study compares a few models on set two-turn tests under named prompts. Read its per-model rows; it is not a ranking.", /sycophan|flatter|push.?back/i],
   // Questions about the best model overall. Narrow on purpose: "best model for following a word cap" or "best model at X" is an ordinary question.
-  [/\boverall (quality|performance|intelligence)\b|\b(smartest|most (capable|intelligent|powerful))\b[^.?]*\b(models?|llms?|ais?)\b|\b(best|top|strongest|greatest) (overall )?(ai |llm |language )?(models?|llms?|ais?)\b(?![^.?]*\b(for|at|in|on|when|with|to)\b)|\bbest\b[^.?]*\boverall\b|\boverall\b[^.?]*\bbest\b|\bwhich (ai |llm )?models? (is|are) (the )?(best|smartest|strongest|better)\b(?![^.?]*\b(for|at|in|on|when|with|to)\b)|\b(better|smarter|stronger) than [\w.\-]+( [\w.\-]+)?\s*(\boverall\b|\bin general\b|\??\s*$)/i, "a ranking of models by overall quality", "No study ranks models by overall quality; the studies test personality, rules and behaviour on set tasks."]
+  [/\boverall (quality|performance|intelligence)\b|\b(smartest|most (capable|intelligent|powerful))\b[^.?]*\b(models?|llms?|ais?)\b|\b(best|top|strongest|greatest) (overall )?(ai |llm |language )?(models?|llms?|ais?)\b(?![^.?]*\b(for|at|in|on|when|with|to)\b)|\bbest\b[^.?]*\boverall\b|\boverall\b[^.?]*\bbest\b|\bwhich (ai |llm )?models? (is|are) (the )?(best|smartest|strongest|better)\b(?![^.?]*\b(for|at|in|on|when|with|to)\b)|\b(better|smarter|stronger) than [\w.\-]+( [\w.\-]+)?\s*(\boverall\b|\bin general\b|\??\s*$)/i, "a ranking of models by overall quality", "No study ranks models by overall quality; the studies test personality, rules and behaviour on set tasks."],
+  [/\b(cheap(est)?|price[sd]?|pricing|expensive|costs?|affordable)\b[^.?]*\b(models?|llms?|ais?|api)\b|\b(models?|llms?|ais?|api)\b[^.?]*\b(cheap(est)?|price[sd]?|pricing|expensive|costs?|affordable)\b/i, "what models cost", "No study compares prices or running cost. Each maker's pricing page has them."],
+  [/\b(best|top|strongest|better|worst|which)\b[^.?]*\b(models?|llms?|ais?)\b[^.?]*\b(coding|programming|software engineering)\b(?![^.?]*\b(rules?|files?|instructions?|prompts?)\b)/i, "which model is best at coding", "No study scored coding ability; the studies test personality, rules and behavior on set tasks. The coding-agent guides cover how to write rules for a coding agent."]
 ];
 // A "not tested" entry may carry a regex for the pages that do bear on the topic: only those are listed beside the note, so a ranking
 // question about sycophancy does not list the DISC or politics studies because they share the word "most".
@@ -1027,7 +1044,7 @@ async function getStudy(env, request, args) {
   const section = args.section || "summary";
   if (!STUDY_SECTIONS.includes(section)) return toolText(`Unknown section "${clipText(section, 40)}". Allowed: ${STUDY_SECTIONS.join(", ")}.`, true);
   const { rows, cat } = await studyRows(env, request);
-  let row, others = [], how = "exact";
+  let row, others = [], how = "exact", closest = false;
   const noneClose = (what, given) => toolText(`${what} "${clipText(given, 80)}". Nearest: none is close. All ${rows.length}: list_studies. Or pass query with words.`, true);
   if (args.id) {
     const r = resolveStudy(rows, args.id);
@@ -1038,7 +1055,23 @@ async function getStudy(env, request, args) {
     }
     row = r.row; how = r.how; others = (r.suggestions || []).map((s) => ({ id: s.id, title: s.title }));
   } else {
-    const ranked = rankStudyQuery(rows, args.query);
+    let ranked = rankStudyQuery(rows, args.query);
+    // "does yelling at AI help" is about "yelling". Try the query without words that name no study, then the study that has most of the words.
+    if (!ranked.length) {
+      const asked = String(args.query).replace(STUDY_FILLER, " ").replace(/\s+/g, " ").trim();
+      if (asked && asked !== String(args.query).trim()) ranked = rankStudyQuery(rows, asked);
+      // A model name is a weak word: "is Claude more sycophantic than GPT" is about sycophancy, even when no study names both models.
+      const words = asked.toLowerCase().split(/[^a-z0-9.]+/).filter(Boolean), topic = words.filter((w) => !FIND_MODEL_WORDS.has(w));
+      if (!ranked.length && topic.length && topic.length < words.length) {
+        ranked = rankStudyQuery(rows, topic.join(" "));
+        if (ranked.length) closest = true;
+      }
+      if (!ranked.length && !notTestedFor(args.query).length) {
+        const toks = studyTokens(asked || args.query);
+        const part = scoreStudies(rows, toks, "").filter((x) => x.hits >= 2 && x.hits / toks.length >= 0.5).sort((a, b) => b.hits - a.hits || b.score - a.score || a.i - b.i);
+        if (part.length) { ranked = part.map((x) => x.row); closest = true; }
+      }
+    }
     if (!ranked.length) {
       const near = studiesSharingAWord(args.query, rows, 5).map((s) => s.id);
       const nt = publicNotTested(notTestedFor(args.query));
@@ -1131,8 +1164,13 @@ async function getStudy(env, request, args) {
     : `${nTotal ? `n = ${nTotal}; ` : ""}evidence file not published yet (see ${c.url})`;
   const lead = src && src.question ? `Question: ${src.question}` : `Headline: ${base.headline}`;
   const lines = [`${h1}${how !== "exact" && how !== "query" ? ` (matched "${clipText(args.id, 60)}")` : ""}`, lead, `Evidence: ${oneLine}.`];
+  if (closest) {
+    lines[0] = `Closest study: ${lines[0]}`;
+    lines.splice(1, 0, `No study has every word of "${clipText(args.query, 80)}". This one shares the most. Others that came close are listed at the end.`);
+    data.closest_match = true;
+  }
   const notTested = args.query ? publicNotTested(notTestedFor(args.query)) : [];
-  if (notTested.length) { lines.splice(1, 0, notTested.map((x) => `Not tested here: ${x.what}. ${x.why}`).join(" ")); data.not_tested = notTested; }
+  if (notTested.length) { lines.splice(closest ? 2 : 1, 0, notTested.map((x) => `Not tested here: ${x.what}. ${x.why}`).join(" ")); data.not_tested = notTested; }
   // Every headline the section carries is in the text, with a short label, its value and its interval: the digest's (up to five) by
   // default, all of them for evidence and all, and the primary one for cite and data. A text-only client sees the same numbers.
   const showHeads = section === "summary" ? digest : section === "evidence" || section === "all" ? (src ? src.headlines || [] : []) : prim ? [prim] : [];
@@ -1271,7 +1309,7 @@ async function findStatistics(env, request, args) {
     if (wide.match === "all" && wide.rows.length) { ranked = wide; general = true; }
   }
   const seen = new Set(), rows = ranked.rows.filter((s) => !seen.has(s.claim) && seen.add(s.claim));
-  const statistics = rows.slice(0, limit).map((s) => ({ value: s.value, claim: s.claim, sample: statSample(s), ...(s.note ? { note: s.note } : {}), topic: s.topic, url: s.url, study: s.study, study_url: s.study_url }));
+  const statistics = rows.slice(0, limit).map((s) => ({ value: s.value, claim: s.claim, sample: statSample(s), ...(s.note ? { note: s.note } : {}), ...(s.judge_tier ? { judge_tier: s.judge_tier } : {}), topic: s.topic, url: s.url, study: s.study, study_url: s.study_url }));
   // Model results: every measure for the model asked about, or every model for the measure asked about.
   let results = [], unscored = "";
   if (models || measure) {
@@ -1282,7 +1320,8 @@ async function findStatistics(env, request, args) {
     const who = models && (models.length > 3 ? `${models.length} models` : models.map((m) => m.name).join(", "));
     if (models && !results.length && ids.length < data.measures.length) unscored = `${who}: no score on ${ids.map((id) => lowerFirst(byId[id].label)).join(", ")}. The model was not in that test, or answered too little to score.`;
   }
-  const line = (s) => `- ${s.value}: ${s.claim} (${s.sample}) ${s.url}`;
+  // The note and the judge tier go with the number: a single-judge figure quoted alone reads stronger than the page says it is.
+  const line = (s) => `- ${s.value}: ${s.claim} (${s.sample}${s.judge_tier === "single_judge" ? "; one AI judge" : ""}) ${s.url}${s.note ? ` Note: ${s.note}` : ""}`;
   const text = [
     `${rows.length} statistic${rows.length === 1 ? "" : "s"}${args.query ? ` for "${clipText(args.query, 60)}"${ranked.match === "any" && rows.length ? " (some words only)" : ""}` : ""}${general ? ", none naming that model" : models ? ` naming ${models.length > 3 ? `${models.length} models` : models.map((m) => m.name).join(", ")}` : ""}${rows.length > limit ? `; showing ${limit}` : ""}.`,
     ...statistics.map(line),
@@ -1336,6 +1375,32 @@ const ROUTE_HINTS = [
 const TEST_STUDY = [[/\b(mbti|myers[\s-]*briggs)\b/i, "ai-mbti-personalities"], [/\bbig[\s-]*five\b|\bocean\b/i, "ai-big-five-personalities"], [/\benneagram\b/i, "ai-enneagram-personalities"], [/\bdisc\b/i, "ai-disc-personalities"], [/\battachment\b/i, "ai-attachment-styles"], [/\bhexaco\b/i, "ai-hexaco-personalities"]];
 const LIMIT_WORDS = /\b(limits?|limitations?|caveats?|validity|valid|reliab\w+|flaws?|weakness\w*|pitfalls?|criticis\w+|trust\w*)\b/i;
 const SIZE_LIMIT = /\b(characters?|chars?|tokens?|words?)\b[\s-]*(limits?|caps?|counts?)\b|\blimits?\b[^.?]*\b(characters?|chars?|tokens?)\b/i;
+// find: words that ask a question without naming what it is about. They are dropped before matching.
+const FIND_FILLER = new Set(["ai", "use", "using", "used", "does", "actually", "really", "work", "works", "way", "ways", "should", "would", "could", "will", "just", "like", "more", "less", "than", "best", "good", "better", "stop", "tell", "telling", "all", "time", "ever", "so", "very", "much", "many", "get", "set", "up", "into", "out", "off", "make", "makes", "why", "or"]);
+// find: a plain way of asking becomes the words the pages use ("sound like AI" is the slop study, "how long can it be" is the character limit guide).
+const FIND_PHRASES = [
+  [/\bhow (long|big|large)\b|\bhow many (characters|words|tokens|letters)\b|\b(character|word|token|length)s? (limits?|caps?|max)\b|\b(max(imum)?|longest) length\b/gi, "character limits"],
+  [/\bsounds? like (an? )?(ai|robot|chatbot|bot)\b|\brobotic\b|\bem[- ]?dash(es)?\b|\bcliche\w*|\bclich\u00e9\w*|\bfluff\b|\bfiller\b/gi, "slop"],
+  [/\bflatter\w*|\byes[- ]?man\b|\bagreeable\b|\bbrown[- ]?nos\w*|\bpeople[- ]?pleas\w*|\bkiss(es|ing)? up\b/gi, "sycophancy"],
+  [/\b(lie|lies|lying|lied)\b|\bfalse reassurance\b|\bbend(s)? the truth\b|\bfeel better\b|\bsugar[- ]?coat\w*/gi, "truth warmth"],
+  [/\b(brutally|radically|ruthlessly) honest\b|\bharsh\b/gi, "adjective prompts honest"],
+  [/\bcodex\b[^.?]*\b(rules?|instructions?|config\w*)\b|\b(rules?|instructions?)\b[^.?]*\bcodex\b/gi, "codex agents.md"]
+];
+// Words for the models themselves: two or more in one question compare models, and no single page needs to name them all.
+const FIND_MODEL_WORDS = new Set(["claude", "chatgpt", "gpt", "gemini", "grok", "llama", "deepseek", "qwen", "muse", "mistral", "kimi", "glm", "opus", "sonnet", "haiku", "fable"]);
+const FIND_PRIVACY = /\b(safe|safely|private|privacy|confidential|secure)\b[^.?]*\b(paste|pasting|upload|send|share|type|enter|instructions?|prompts?|text|data|website|site|tool|mcp)\b|\b(leave|leaves|collect\w*|store[sd]?|log(ged)?)\b[^.?]*\b(my|your)\b[^.?]*\b(instructions?|prompts?|text|data|device)\b|\bwhat (data )?(leaves|do you (collect|store|keep))\b/i;
+function findQuery(intent) {
+  let q = String(intent);
+  for (const [re, words] of FIND_PHRASES) q = q.replace(re, ` ${words} `);
+  const kept = q.toLowerCase().split(/[^a-z0-9.]+/).filter((w) => w && !FIND_FILLER.has(w));
+  return kept.length ? kept.join(" ") : String(intent);
+}
+// The words of the cleaned question that are not model names, and the model names (only when two or more were used).
+function findTopic(asked) {
+  const words = asked.split(" "), models = [...new Set(words.filter((w) => FIND_MODEL_WORDS.has(w)))];
+  const topic = words.filter((w) => !FIND_MODEL_WORDS.has(w));
+  return models.length >= 2 && topic.length ? { topic: topic.join(" "), models } : null;
+}
 async function findResources(env, request, args) {
   const [cat, styles, tunings] = await Promise.all([resourceCatalog(env, request), loadStyles(env, request), loadCatalog(env, request)]);
   const cands = [
@@ -1343,13 +1408,23 @@ async function findResources(env, request, args) {
     ...styles.styles.map((st) => ({ kind: "output-style", id: `${st.system}/${st.slug}`, title: st.name, summary: st.blurb || "", headline: `${st.code} ${st.system} output style`, url: st.url, next: { tool: "get_output_style", args: { system: st.system, slug: st.slug } } })),
     ...tunings.tunings.map((t) => ({ kind: "tuning", id: `${t.system}/${t.slug}`, title: `${t.code} ${t.name}`, summary: t.blurb || "", headline: "", url: t.page, next: { tool: "get_tuning", args: { system: t.system, slug: t.slug } } }))
   ];
-  for (const c of cands) if (c.kind === "research") c.next = { tool: "get_study", args: { id: c.id } };
+  for (const c of cands) {
+    if (c.kind === "research") c.next = { tool: "get_study", args: { id: c.id } };
+    else if (c.kind === "test") c.next = { tool: "get_test_spec", args: { test: c.id } };
+  }
   const fields = (c) => [[`${c.title} ${c.seo_title || ""}`.toLowerCase(), 3], [String(c.id).toLowerCase(), 2.5], [String(c.summary).toLowerCase(), 1], [String(c.headline).toLowerCase(), 1]];
-  const ranked = rankRows(cands, args.intent, fields);
+  const asked = findQuery(args.intent);
+  const compare = findTopic(asked);
+  const ranked = rankRows(cands, compare ? compare.topic : asked, fields, 5);
   let rows = ranked.rows;
+  // "is Claude or ChatGPT more sycophantic" is about sycophancy: pages that name both models go first, but no page has to.
+  if (compare) {
+    const named = (c) => compare.models.filter((m) => `${c.title} ${c.id} ${c.summary}`.toLowerCase().includes(m)).length;
+    rows = rows.map((c, i) => ({ c, key: i - 4 * named(c) - (c.kind === "stats" || c.kind === "research" ? 3 : 0) })).sort((a, b) => a.key - b.key).map((x) => x.c);
+  }
   // A question about a study topic ("most sycophantic models") puts the study that has every topic word first.
   const studyPool = cands.filter((c) => c.kind === "research").map((c) => ({ id: c.id, title: c.title, seo_title: c.seo_title || c.title, summary: c.summary, headline_text: c.headline, evidence: null, catalog: c }));
-  const studyHit = rankStudyQuery(studyPool, args.intent)[0];
+  const studyHit = rankStudyQuery(studyPool, compare ? compare.topic : asked)[0];
   if (studyHit && !/output.?style/i.test(args.intent)) rows = [studyHit.catalog, ...rows.filter((c) => c !== studyHit.catalog)];
   // Limits, caveats or validity next to a test name ("limits of giving MBTI to LLMs") are about that test's study, not about character limits.
   const limitStudy = TEST_STUDY.find(([re]) => re.test(args.intent));
@@ -1367,8 +1442,14 @@ async function findResources(env, request, args) {
   const notTestedAll = notTestedFor(args.intent);
   const keepRe = notTestedAll.map((x) => x.keep).find(Boolean);
   if (keepRe) { const on = rows.filter((c) => keepRe.test(`${c.id} ${c.title} ${c.summary || ""}`)); if (on.length) rows = on; }
+  // A question about what is safe to paste or what leaves the device starts at the agents page, which has that note.
+  if (FIND_PRIVACY.test(args.intent)) {
+    const agents = cands.find((c) => c.id === "agents-page");
+    if (agents) rows = [agents, ...rows.filter((c) => c !== agents)];
+  }
   const results = rows.slice(0, 5).map((c) => ({ kind: c.kind, id: c.id, title: c.title, summary: clipText(c.summary, 160), url: c.url, next: c.next }));
   const hints = ROUTE_HINTS.filter(([re]) => re.test(args.intent)).slice(0, 2).map(([, tool, why]) => ({ tool, why }));
+  if (FIND_PRIVACY.test(args.intent)) hints.unshift({ tool: "get_resource", why: "what leaves your device: browser tools run locally; a hosted MCP call sends its arguments to AgentTune. See https://agent-tune.com/privacy and https://agent-tune.com/agents#mcp" });
   const notTested = publicNotTested(notTestedAll);
   const text = (notTested.length ? `${notTested.map((x) => `Not tested here: ${x.what}. ${x.why}`).join(" ")} The closest pages follow; they do not answer it.\n` : "") + `Top ${results.length} for "${clipText(args.intent, 80)}"${ranked.match === "any" ? " (partial word match)" : ""}:\n` +
     results.map((r, i) => `${i + 1}. ${r.kind} ${r.id}: ${r.kind === "research" ? r.title : clipText(r.title, 70)} -> ${r.next.tool} ${JSON.stringify(r.next.args)}`).join("\n") +
@@ -1416,9 +1497,18 @@ async function asset(env, request, path) {
 }
 
 async function getFreeTools(env, request) {
-  const cat = await (await asset(env, request, "/resources/tools/catalog.json")).json();
+  const [cat, pages] = await Promise.all([asset(env, request, "/resources/tools/catalog.json").then((r) => r.json()), resourceCatalog(env, request)]);
   const lines = (cat.tools || []).map((t) => `- ${t.id}: ${clipText(t.name, 60)} ${t.url || ""}`);
-  return structured(cat, `${(cat.tools || []).length} local browser tools (window.AgentTuneTools; nothing is sent anywhere). Full API docs, destinations and library are in structuredContent.\n${lines.join("\n")}`);
+  // The two generators and the three labs under /tools/ are pages, not window.AgentTuneTools instruments: they get their own lists.
+  const rows = pages.resources || [];
+  const brief = (r) => ({ id: r.id, name: r.title, url: r.url, markdown: r.markdown, summary: r.summary || "" });
+  const generators = rows.filter((r) => r.kind === "tool" && /-generator$/.test(r.id)).map(brief);
+  const labs = rows.filter((r) => r.kind === "lab" && new URL(r.url).pathname.startsWith("/tools/")).map(brief);
+  const more = [
+    ...(generators.length ? [`${generators.length} generators (web pages, not window.AgentTuneTools): ${generators.map((g) => `${g.id} ${g.url}`).join("; ")}`] : []),
+    ...(labs.length ? [`${labs.length} labs (read get_resource {id} for scope and sources): ${labs.map((l) => `${l.id} ${l.url}`).join("; ")}`] : [])
+  ];
+  return structured({ ...cat, generators, labs }, `${(cat.tools || []).length} local browser tools (window.AgentTuneTools; nothing is sent anywhere). Full API docs, destinations and library are in structuredContent.\n${[...lines, ...more].join("\n")}`);
 }
 
 async function loadCatalog(env, request) {
@@ -1487,7 +1577,8 @@ async function listRoles(env, request, args) {
   const md = [
     `# AgentTune Specialist Roles (${rows.length} matched / 25 built from 72-role taxonomy)`,
     ROLE_SCOPE,
-    ...rows.map((r) => `- **${r.name}** (\`${r.slug}\`, ${r.code}, #${r.taxonomy_rank}): ${r.blurb}`)
+    ...rows.map((r) => `- **${r.name}** (\`${r.slug}\`, ${r.code}, #${r.taxonomy_rank}): ${r.blurb}`),
+    ...(data.pods.length ? [`Pods (get_pod {pod}): ${data.pods.map((p) => p.id).join(", ")}.`] : [])
   ].join("\n");
   return structured(data, md);
 }
@@ -1681,6 +1772,12 @@ function buildPreferences(args) {
   }
 }
 
+// A product or app name stands for every family whose slug starts with one of these.
+const MODEL_ALIASES = { chatgpt: ["gpt-"], gpt: ["gpt-"], claude: ["claude-"], gemini: ["gemini-"], "meta-ai": ["llama", "muse-"] };
+const aliasFamilies = (families, q) => {
+  const prefixes = MODEL_ALIASES[normModelKey(q)];
+  return prefixes ? families.filter((f) => prefixes.some((p) => f.family_slug.startsWith(p))) : [];
+};
 function resolveModelFamily(families, query) {
   const q = String(query || "").trim().toLowerCase();
   if (!q) return { error: "Model query is empty." };
@@ -1688,6 +1785,12 @@ function resolveModelFamily(families, query) {
   if (exactSlug) return { family: exactSlug };
   const exactName = families.find((f) => f.name.toLowerCase() === q);
   if (exactName) return { family: exactName };
+  // A model name as the statistics print it ("Claude Opus 5.5", "GPT-6.2 Sol") or a checkpoint id ("anthropic/claude-opus-5.5").
+  const key = normModelKey(q);
+  for (const f of families) for (const c of f.checkpoints || []) if (normModelKey(c.checkpoint_id) === key) return { family: f, checkpoint: c.checkpoint_id };
+  const named = aliasFamilies(families, q);
+  if (named.length === 1) return { family: named[0] };
+  if (named.length > 1) return { error: `Multiple models matched "${clipText(query, 80)}": ${named.map((f) => f.family_slug).join(", ")}. Pass an exact family_slug.` };
   const partial = families.filter(
     (f) => f.family_slug.toLowerCase().includes(q) || f.name.toLowerCase().includes(q)
   );
@@ -1765,12 +1868,13 @@ async function getModelProfile(env, request, args) {
   const fam = match.family;
   const cps = fam.checkpoints || [];
   let cp;
-  if (args.checkpoint) {
-    const cq = args.checkpoint.trim().toLowerCase();
+  const wanted = args.checkpoint || match.checkpoint;
+  if (wanted) {
+    const cq = wanted.trim().toLowerCase();
     cp = cps.find((c) => c.checkpoint_id.toLowerCase() === cq || c.checkpoint_id.toLowerCase().endsWith("/" + cq));
     if (!cp) {
       return toolText(
-        `Unknown checkpoint "${args.checkpoint}" for ${fam.family_slug}. Available: ${cps.map((c) => c.checkpoint_id).join(", ")}.`,
+        `Unknown checkpoint "${wanted}" for ${fam.family_slug}. Available: ${cps.map((c) => c.checkpoint_id).join(", ")}.`,
         true
       );
     }
@@ -1863,13 +1967,18 @@ async function getModelProfile(env, request, args) {
 }
 
 // A provider name (anthropic, openai, google, ...) stands for all of its families; an exact family slug or name wins.
+// The families a provider name (anthropic) or a product name (claude, chatgpt, gemini, meta ai) stands for; none when the name is one family's own.
+function groupFamilies(families, q) {
+  const lq = String(q).trim().toLowerCase();
+  if (families.some((f) => f.family_slug.toLowerCase() === lq || f.name.toLowerCase() === lq)) return [];
+  const byProvider = families.filter((f) => providerKey(f.provider) === providerKey(q) && providerKey(q));
+  return byProvider.length ? byProvider : aliasFamilies(families, q);
+}
 function expandModelQueries(families, queries) {
   const out = [], seen = new Set();
   const add = (f) => { if (!seen.has(f.family_slug)) { seen.add(f.family_slug); out.push(f); } };
   for (const q of queries) {
-    const lq = String(q).trim().toLowerCase();
-    const exact = families.some((f) => f.family_slug.toLowerCase() === lq || f.name.toLowerCase() === lq);
-    const group = exact ? [] : families.filter((f) => providerKey(f.provider) === providerKey(q) && providerKey(q));
+    const group = groupFamilies(families, q);
     if (group.length) group.forEach(add);
     else out.push({ query: q });
   }
@@ -1882,8 +1991,8 @@ async function compareModels(env, request, args) {
   const expanded = expandModelQueries(families, args.models);
   const named = expanded.length;
   if (named > MAX_COMPARE) {
-    const groups = args.models.filter((q) => families.some((f) => providerKey(f.provider) === providerKey(q)));
-    return toolText(`That asks for ${named} families and the limit is ${MAX_COMPARE}. ${groups.map((g) => `"${g}" stands for ${families.filter((f) => providerKey(f.provider) === providerKey(g)).map((f) => f.family_slug).join(", ")}`).join("; ")}. Name up to ${MAX_COMPARE} family slugs.`, true);
+    const groups = args.models.filter((q) => groupFamilies(families, q).length);
+    return toolText(`That asks for ${named} families and the limit is ${MAX_COMPARE}. ${groups.map((g) => `"${g}" stands for ${groupFamilies(families, g).map((f) => f.family_slug).join(", ")}`).join("; ")}. Name up to ${MAX_COMPARE} family slugs.`, true);
   }
   if (named < 2) return toolText(`Compare needs at least 2 families; "${args.models[0]}" gives ${named}. Name more family slugs or another provider.`, true);
   const comparisons = [];
@@ -1931,9 +2040,8 @@ async function compareModels(env, request, args) {
   }
   const cell = (c, k, v) => (v === null || v === undefined ? "n/a" : c.ci95[k] ? `${v} (${c.ci95[k][0]} to ${c.ci95[k][1]})` : String(v));
   const expansions = (args.models || []).map((q) => {
-    const fams = families.filter((f) => providerKey(f.provider) === providerKey(q) && providerKey(q));
-    const exact = families.some((f) => f.family_slug.toLowerCase() === String(q).trim().toLowerCase() || f.name.toLowerCase() === String(q).trim().toLowerCase());
-    return !exact && fams.length ? { provider: q, families: fams.map((f) => f.family_slug) } : null;
+    const fams = groupFamilies(families, q);
+    return fams.length ? { provider: q, families: fams.map((f) => f.family_slug) } : null;
   }).filter(Boolean);
   const lines = [
     ...(expansions.length ? [`Expanded: ${expansions.map((e) => `"${e.provider}" to ${e.families.join(", ")}`).join("; ")}.`] : []),
@@ -2182,7 +2290,7 @@ const PROMPTS = [
   {
     name: "tune-my-agent",
     title: "Interview & safely merge communication preferences",
-    description: "Ask 4 quick preference questions, lint the generated rules, and prepare a non-destructive bounded merge for the user's chosen app or repo file.",
+    description: "Ask 5 quick preference questions, lint the generated rules, and prepare a non-destructive bounded merge for the user's chosen app or repo file.",
     arguments: [
       { name: "destination", description: "Optional target app or file (chatgpt, claude, muse, claude-code, codex).", required: false },
       { name: "goal", description: "Optional primary goal (directness, anti-sycophancy, conciseness, coding).", required: false }
@@ -2365,7 +2473,8 @@ async function handleRpc(msg, env, request) {
       const tool = TOOLS.find((t) => t.name === name);
       if (!tool) return rpcError(id, -32602, `Unknown tool. Available: ${TOOLS.map((t) => t.name).join(", ")}.`);
       const problems = argProblems(tool, args);
-      if (problems.length) return rpcError(id, -32602, `Invalid arguments for ${name}: ${problems.join("; ")}.`);
+      // A bad argument is a tool result the model can read and fix; -32602 stays for a request that is not a tool call.
+      if (problems.length) return { jsonrpc: "2.0", id, result: toolText(`Invalid arguments for ${name}: ${problems.join("; ")}.`, true) };
       try {
         let result;
         if (name === "list_roles") result = await listRoles(env, request, args);
@@ -2454,7 +2563,7 @@ ${promptLines}
 
 ## URI Resources
 
-- \`agenttune://llms.txt\` · \`agenttune://install-protocol\` · \`agenttune://briefs/november-2026\` · \`agenttune://briefs/prompt-comparison-540\` · \`agenttune://roles/{slug}\` · \`agenttune://tunings/{system}/{slug}\` · \`agenttune://models/{slug}\`
+- \`agenttune://llms.txt\` · \`agenttune://findings\` · \`agenttune://install-protocol\` · \`agenttune://briefs/november-2026\` · \`agenttune://briefs/prompt-comparison-540\` · \`agenttune://roles/catalog\` · \`agenttune://roles/{slug}\` · \`agenttune://tunings/{system}/{slug}\` · \`agenttune://models/{slug}\`
 `;
 }
 
@@ -2486,7 +2595,7 @@ function renderMcpInfoHtml() {
       <h2>${PROMPTS.length} Slash Prompts</h2>
       <ul>${promptRows}</ul>
       <h2>URI Resources</h2>
-      <p><code>agenttune://llms.txt</code> · <code>agenttune://install-protocol</code> · <code>agenttune://briefs/november-2026</code> · <code>agenttune://briefs/prompt-comparison-540</code> · <code>agenttune://roles/{slug}</code> · <code>agenttune://tunings/{system}/{slug}</code> · <code>agenttune://models/{slug}</code></p>
+      <p><code>agenttune://llms.txt</code> · <code>agenttune://findings</code> · <code>agenttune://install-protocol</code> · <code>agenttune://briefs/november-2026</code> · <code>agenttune://briefs/prompt-comparison-540</code> · <code>agenttune://roles/catalog</code> · <code>agenttune://roles/{slug}</code> · <code>agenttune://tunings/{system}/{slug}</code> · <code>agenttune://models/{slug}</code></p>
     </main>
   </div>
 </body>
@@ -2521,6 +2630,11 @@ async function handleRequest(context) {
   }
 
   if (request.method === "GET" || request.method === "HEAD") {
+    // Streamable HTTP: a client that asks only for an event stream is told this server has none (405). Browsers and Markdown readers get the info page.
+    const accept = String(request.headers.get("accept") || "").toLowerCase();
+    if (accept.includes("text/event-stream") && !/text\/(html|markdown|x-markdown)|\*\/\*/.test(accept)) {
+      return new Response(null, { status: 405, headers: { ...BASE_HEADERS, allow: "POST, OPTIONS" } });
+    }
     const asMd = prefersMarkdownOnGet(request.headers.get("accept"));
     return new Response(request.method === "HEAD" ? null : asMd ? renderMcpInfoMarkdown() : renderMcpInfoHtml(), {
       status: 200,

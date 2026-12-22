@@ -29,13 +29,38 @@ const ATLAS_FOR = {
   attachment: { href: "/research/ai-attachment-styles", label: "Attachment styles across 25 AI families" },
   ocean: { href: "/research/ai-big-five-personalities", label: "Big Five scores across 25 AI families" }
 };
+// The 25-family atlas tables back the per-type sentences below.
+const fs = require("fs");
+const path = require("path");
+function atlasRows(name) {
+  const lines = fs.readFileSync(path.join(__dirname, "..", "research", "data", "model-profiles", name), "utf8").trim().split(/\r?\n/);
+  const head = lines[0].split(",");
+  return lines.slice(1).map((l) => { const v = l.split(","); const o = {}; head.forEach((h, i) => { o[h] = v[i]; }); return o; });
+}
+const TRAIT_NAME = { O: "Openness", C: "Conscientiousness", E: "Extraversion", A: "Agreeableness", N: "Neuroticism" };
+function traitNote(letter) {
+  const vals = atlasRows("atlas-big-five.csv").map((r) => Number(r[letter + "_mean"])).sort((a, b) => a - b);
+  const above = vals.filter((v) => v > 30).length;
+  const median = vals[Math.floor(vals.length / 2)];
+  const f = (n) => n.toFixed(1).replace(/\.0$/, "");
+  return `Across ${vals.length} tested AI families, average ${TRAIT_NAME[letter]} scores run from ${f(vals[0])} to ${f(vals[vals.length - 1])} out of 50 (30 is the middle of the scale; the middle family scores ${f(median)}). ${above} of ${vals.length} families average above 30. Explicit rules let you dial any single trait up or down.`;
+}
+function mbtiNote(code) {
+  const all = atlasRows("atlas-mbti.csv");
+  const clear = all.filter((r) => r.headline_allowed === "1").map((r) =>
+    (Number(r.axis_I_minus_E) > 0 ? "I" : "E") + (Number(r.axis_N_minus_S) > 0 ? "N" : "S") + (Number(r.axis_T_minus_F) > 0 ? "T" : "F") + (Number(r.axis_J_minus_P) > 0 ? "J" : "P"));
+  const n = (t) => clear.filter((x) => x === t).length;
+  const own = n(code);
+  const others = ["INTJ", "ISTJ"].filter((t) => t !== code && n(t)).map((t, i) => `${n(t)} ${i ? "" : "test clearly "}as ${t}`);
+  return `Across ${all.length} AI families today, ${own ? own + " test" : "none test"} clearly as ${code}.${others.length ? ` For comparison, ${others.join(" and ")}.` : ""} The other ${all.length - clear.length} families stay split or tied on at least one axis. In our earlier May archive, 597 of 600 scoring records were labeled INTJ (including repeated scoring of single answer sets).`;
+}
 function defaultGap(c, research) {
   const notes = {
-    mbti: 'In our earlier May archive, 597 of 600 scoring records were labeled INTJ (including repeated scoring of single answer sets). Across 25 AI families today, 16 families stay split or tied on at least one axis while 9 consistently test as INTJ or ISTJ.',
+    mbti: mbtiNote(c.code),
     enneagram: 'On the 36-item Enneagram test, AI models often tie at the top (up to 90% in some families). Model scores reflect survey wording, not human motives.',
     disc: 'Every tested AI model scores high on Steadiness and Conscientiousness and low on Dominance (4.0 to 12.0 out of 20). If you want fast, direct answers, you have to ask for them explicitly.',
     attachment: 'Almost every tested AI family (24 of 25) lands in the Secure quadrant, with three families clamping near the 4.00 midpoint on romantic items. Those scores reflect how models answer relationship questions, not emotional attachment.',
-    ocean: 'Across 25 tested AI families, most proprietary assistants score high on Agreeableness (43–49.5/50) and Openness (41–49.6/50). Explicit rules let you dial any single trait up or down.'
+    ocean: traitNote(c.code.split("-")[0])
   };
   if (!notes[c.system]) return null;
   const atlas = ATLAS_FOR[c.system];
@@ -129,6 +154,7 @@ const COUNTS = {
   get templates() { return this.roles + this.tunings; },
   taxonomy: SPECIALIST.TAXONOMY.roles.length,
   pods: SPECIALIST.BLUEPRINTS.length,
+  seats: new Set(SPECIALIST.BLUEPRINTS.flatMap((bp) => bp.seats)).size,
   outputStyles: 43
 };
 // The one sentence every page uses for the totals.
@@ -154,9 +180,9 @@ function installTabs(o) {
   return [
     { id: "chatgpt", label: "ChatGPT", reg: dest("chatgpt-custom"), path: "Settings → Personalization → Custom Instructions", limit: "1,500 characters on Free and Go; 5,000 on paid plans", cap: 1500,
       steps: `Paste it, save, then start a new chat. On mobile, open Settings → Customize ChatGPT. For one project only, use that project’s instructions instead. <a href="/guides/chatgpt-personality-settings">ChatGPT guide →</a>` },
-    { id: "claude", label: "Claude", reg: dest("claude-personal"), path: "Settings → General → Instructions for Claude", limit: "No character limit published",
+    { id: "claude", label: "Claude", reg: dest("claude-personal"), path: "Settings → Your Claude → Instructions", limit: "No character limit published",
       steps: dest("claude-personal").steps },
-    { id: "gemini", label: "Gemini", reg: dest("gemini-gems"), path: "Gemini → Gems → New Gem → Instructions", limit: "No character limit published",
+    { id: "gemini", label: "Gemini", reg: dest("gemini-gems"), path: "Customize → Skills → Create → Create manually", limit: "No character limit published",
       steps: dest("gemini-gems").steps },
     { id: "muse", label: "Muse", reg: dest("muse"), path: "Assistant icon → Identity → Soul.md", limit: "No character limit published",
       steps: `Back up Soul.md first. Append this block under “How to work with me” and save. To undo, remove just that block. <a href="/guides/muse-personality">Muse guide →</a>` },

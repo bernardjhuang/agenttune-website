@@ -400,7 +400,7 @@
       INTP: { name: "The Logician",    blurb: "Curious, model-builder. Wants the why before the what." },
       INFJ: { name: "The Advocate",    blurb: "Insight-driven, careful. Reads between the lines." },
       INFP: { name: "The Mediator",    blurb: "Values-led, reflective. Wants thinking-with, not advice-at." },
-      ISTJ: { name: "The Inspector",   blurb: "Methodical, evidence-based. Wants procedure." },
+      ISTJ: { name: "The Logistician", blurb: "Methodical, evidence-based. Wants procedure." },
       ISTP: { name: "The Virtuoso",    blurb: "Hands-on, terse. Wants the lever, not the lecture." },
       ISFJ: { name: "The Defender",    blurb: "Caring, practical. Wants steady support." },
       ISFP: { name: "The Adventurer",  blurb: "Aesthetic, present-focused. Trusts feel." },
@@ -583,7 +583,7 @@
         window.AgentTuneModelMatch.loadBaselines().then(models => {
           if (!models.length) return;
           window.AgentTuneModelMatch.renderComparisonPanel($("ai-model-match-slot"), window.AgentTuneModelMatch.compareMbti(axisDiffs, models), {
-            heading: "Your MBTI axis scores vs. 25 tested AI model families",
+            heading: "Your MBTI axis scores vs. {n} ranked AI model families",
             atlasLabel: "AI MBTI Atlas",
             atlasHref: "/research/ai-mbti-personalities"
           });

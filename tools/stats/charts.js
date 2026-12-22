@@ -239,7 +239,7 @@ function topicCard(t) {
   return f.svg((t.form ? forms[t.form].card(t.data, f.box) : card[t.chart](t, f.box)));
 }
 function figureCard(f, slug) {
-  const fr = frame({ title: f.title, source: f.cardSource || f.source, url: `agent-tune.com/stats/${slug}` });
+  const fr = frame({ title: f.cardTitle || f.title, source: f.cardSource || f.source, url: `agent-tune.com/stats/${slug}` });
   return fr.svg(forms[f.form].card(f.cardData || f.data, fr.box));
 }
 function hubCard(rows, title, source) {

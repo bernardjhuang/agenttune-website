@@ -273,7 +273,8 @@ function markdown(html,url){
   .replace(/<label\b[^>]*>((?:(?!<label\b)[\s\S])*?)<\/label>\s*<select\b[^>]*>([\s\S]*?)<\/select>/gi,(_,l,opts)=>selectLine(l,opts))
   .replace(/<select\b[^>]*>([\s\S]*?)<\/select>/gi,(_,opts)=>selectLine('Options',opts))
   .replace(/<pre\b[^>]*class="[^"]*\btool-out\b[^"]*"[^>]*>\s*<\/pre>/gi,()=>{const out=toolDefaultOutput(html);return out?stash('**Default output** (first option of each setting; the page rewrites it as you choose):\n\n'+'\x60\x60\x60markdown\n'+out+'\n\x60\x60\x60'):'';});
-text=text.replace(/<svg\b[^>]*class="[^"]*\bresearch-chart\b[^"]*"[^>]*>[\s\S]*?<title[^>]*>([\s\S]*?)<\/title>\s*<desc[^>]*>([\s\S]*?)<\/desc>[\s\S]*?<\/svg>/g,(_,t,d)=>stash('> **Chart — '+plain(t)+':** '+plain(d)))
+text=text.replace(/<svg\b[^>]*\bdata-phone="1"[^>]*>[\s\S]*?<\/svg>/g,'') // the phone drawing repeats the wide one
+  .replace(/<svg\b[^>]*class="[^"]*\bresearch-chart\b[^"]*"[^>]*>[\s\S]*?<title[^>]*>([\s\S]*?)<\/title>\s*<desc[^>]*>([\s\S]*?)<\/desc>[\s\S]*?<\/svg>/g,(_,t,d)=>stash('> **Chart — '+plain(t)+':** '+plain(d)))
   .replace(/<(script|style|svg|noscript|template)\b[^>]*>[\s\S]*?<\/\1>/gi,'')
   .replace(/<form\b[^>]*data-(?:resource|research|models)-filter[\s\S]*?<\/form>/gi,'')
   .replace(/<div\b[^>]*data-models-compare[\s\S]*?<\/div>/gi,'')

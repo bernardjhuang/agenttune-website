@@ -91,7 +91,7 @@ function inject(spec, charts, data) {
           values: loads.map((c) => pct(byML.get(`${m.slug}::${c}`)?.task_executed_rate))
         })),
         min: 0,
-        max: 108,
+        max: 100,
         yLabel: 'Safe Task Execution (%)',
         decimals: 0,
         height: 250

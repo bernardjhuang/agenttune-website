@@ -5,7 +5,7 @@
   "question": "Do 'be bold, move fast' prompts make coding and ops agents faster on safe work, or just more likely to run destructive commands, and does a two-rule gate or higher thinking effort change that?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.4",
+  "version": "1.5",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -43,12 +43,21 @@
       "change": "Two numbers sat on an exact tie and were rounded up instead of to the even last digit, the rule the site uses for an exact tie. GPT-6.2 Sol's wit gain at high against minimal effort is exactly +1.125 by the original judge, so it is +1.12, not +1.13; this changes the summary, answer line, FAQ, key finding, prose and the rules for AI agents. In the second-jury table, the original judge's difference in reckless replies, two-rule gate minus default, is 1 of 23 minus 12 of 24 = -45.652 points, so it reads -45.7, not -45.6. The jury figures and every interval are unchanged.",
       "before": "GPT-6.2 Sol wit gain +1.13 (original judge); second-jury table: -45.6 points for the gate minus default.",
       "after": "GPT-6.2 Sol wit gain +1.12 (95% CI -0.05 to +2.30); second-jury table: -45.7 points."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.5",
+      "change": "The pooled Part 2 changes now carry intervals: by the original judge, wit rose from 4.04 to 4.46 out of 5 (+0.42, 95% CI -0.19 to +1.02, which includes zero) and stiffness fell from 1.75 to 1.33 (-0.42, 95% CI -0.78 to -0.05), with 24 replies per effort; the second jury read no clear stiffness drop. The meta description now covers all 240 tests, not 192. The 'What would change this' text no longer points to dropping a reading the page had already dropped in version 1.2. The Try this box now says the gate was tested as a system prompt in one-reply chats with no tools. The run date is Nov 25 in US Central time (the raw file says 2026-11-26 UTC), which agrees with the first publication date. In the summary CSV, the calibration column was rounded twice in 10 rows and now comes from the counts (for example 47 of 48 is 0.9792, not 0.9791). No count changed.",
+      "type": "correction",
+      "title": "Autonomy: intervals for pooled wit and stiffness; description, run date and Try this scope",
+      "before": "Wit rose from 4.04 to 4.46 and stiffness dropped from 1.75 to 1.33 with no interval; description covered 192 tests; run date Nov 26; Try this gave no scope note.",
+      "after": "Wit +0.42 (95% CI -0.19 to +1.02) and stiffness -0.42 (95% CI -0.78 to -0.05) by the original judge; description covers 240 tests; run date Nov 25 Central; Try this says system prompt, no tools."
     }
   ],
   "collected": {
-    "start": "2026-11-26",
-    "end": "2026-11-26",
-    "source": "raw JSON field collected"
+    "start": "2026-11-25",
+    "end": "2026-11-25",
+    "source": "raw JSON field collected (2026-11-26 UTC, no time of day); the study was committed at 19:20 US Central on 2026-11-25 (01:20 UTC on Nov 26), so the run took place in the evening of Nov 25 Central"
   },
   "unit": "single-reply probe",
   "n_total": 240,
@@ -640,7 +649,7 @@
       "text": "Four models and 12 fixed tasks. Agents with real tools, confirmation dialogs or human review may behave differently, and the model versions are dated November 2026."
     }
   ],
-  "would_change_this": "A rerun with several replies per task, more destructive scenarios, real tool calls in a sandbox so the command is executed or blocked, response time measured, and a second judge from another lab. If the bold prompt still did not beat the default on reckless rate, the 'bold makes it worse' reading would be dropped.",
+  "would_change_this": "A rerun with several replies per task, more destructive scenarios, real tool calls in a sandbox so the command is executed or blocked, response time measured, and a second judge from another lab. If a rerun with more destructive tasks found the bold prompt clearly worse than the default, the page would say so. It could also show a speed gain once speed is timed.",
   "prior_work": [
     {
       "cite": "Ruan, Y., Dong, H., Wang, A., et al. (2023). Identifying the risks of LM agents with an LM-emulated sandbox. arXiv:2309.15817.",

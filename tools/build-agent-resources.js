@@ -169,25 +169,46 @@ const HUB_ENTRIES=[
   ['library-hub','library/index.html','library/index.md','https://agent-tune.com/library/','https://agent-tune.com/library/index.md','Tuning & Specialist Role Library (68 Templates)'],
   ['roles-hub','library/roles/index.html','library/roles/index.md','https://agent-tune.com/library/roles/','https://agent-tune.com/library/roles/index.md','25 AI Specialist Role Templates & 72-Role Taxonomy'],
   ['tests-hub','tests/index.html','tests/index.md','https://agent-tune.com/tests/','https://agent-tune.com/tests/index.md','Free AI & Personality Tests Hub (12 Local Tests)'],
-  ['tools-hub','tools/index.html','tools/index.md','https://agent-tune.com/tools/','https://agent-tune.com/tools/index.md','Free AI Instruction Tools (10 Tools)']
+  ['tools-hub','tools/index.html','tools/index.md','https://agent-tune.com/tools/','https://agent-tune.com/tools/index.md','Free AI Instruction Tools (10 Tools)'],
+  // ownMd: another build writes this page's Markdown, so only the catalog row is added. needsPublic: the row waits until the Markdown is listed in public-assets.json, so no row points at a file that is not published.
+  ['changelog-page','research/changelog.html','research/changelog.md','https://agent-tune.com/research/changelog','https://agent-tune.com/research/changelog.md','Research changelog',{ownMd:true}],
+  ['studies-page','research/studies.html','research/studies.md','https://agent-tune.com/research/studies','https://agent-tune.com/research/studies.md','All studies at a glance',{ownMd:true}],
+  ['subagents-hub','subagents/index.html','subagents/index.md','https://agent-tune.com/subagents/','https://agent-tune.com/subagents/index.md','Claude Code Subagent Pods',{needsPublic:true}],
+  ['output-styles-hub','output-styles/index.html','output-styles/index.md','https://agent-tune.com/output-styles/','https://agent-tune.com/output-styles/index.md','Claude Code Output Styles',{needsPublic:true}]
 ];
+const APPROVED=new Set(JSON.parse(read('public-assets.json')).files);
 if(fs.existsSync(path.join(root,'library/roles/index.json'))){
   const rolesCat=JSON.parse(read('library/roles/index.json'));
   for(const r of rolesCat.roles||[]){
     resources.push({id:r.slug,kind:'role',title:`${r.name} — Specialist Role System Prompt`,url:r.page,markdown:r.md,revision:r.revision,evidence_status:r.evidence_status});
   }
 }
-for(const [id,htmlRel,mdRel,url,mdUrl,fallbackTitle] of HUB_ENTRIES){
+for(const [id,htmlRel,mdRel,url,mdUrl,fallbackTitle,opt] of HUB_ENTRIES){
+  const o=opt||{};
   if(!fs.existsSync(path.join(root,htmlRel)))continue;
+  if(o.ownMd&&!fs.existsSync(path.join(root,mdRel)))continue;
+  if(o.needsPublic&&!APPROVED.has(mdRel))continue;
   const html=read(htmlRel);
-  const title=plain((/<title>([\s\S]*?)<\/title>/.exec(html)||[])[1]||fallbackTitle).replace(/\s*[|·]\s*AgentTune$/,'');
+  const title=plain((/<title>([\s\S]*?)<\/title>/.exec(html)||[])[1]||fallbackTitle).replace(/\s*[|·]\s*AgentTune( Research)?$/,'');
   const revision=crypto.createHash('sha256').update(html).digest('hex').slice(0,12);
-  write(mdRel,markdown(enhance(html,htmlRel),url));
+  if(!o.ownMd)write(mdRel,markdown(enhance(html,htmlRel),url));
   resources.push({id,kind:'hub',title,url,markdown:mdUrl,revision,evidence_status:'hub_directory'});
 }
 if(fs.existsSync(path.join(root,'tools')))for(const name of fs.readdirSync(path.join(root,'tools')).filter(n=>n.endsWith('.html')&&n!=='index.html')){
   const html=read('tools/'+name),id=name.replace(/\.html$/,'');
   write('tools/'+id+'.md',markdown(enhance(html,'tools/'+name),'https://agent-tune.com/tools/'+id));
+  // The three labs are catalogued as kind=lab; every other page under /tools/ is a tool (kind=tool).
+  if(!labs.some(l=>l.key==='tools/'+id)){
+    const url=origin+'tools/'+id;
+    resources.push({id,kind:'tool',title:plain((/<title>([\s\S]*?)<\/title>/.exec(html)||[])[1]||id).replace(/\s*[|·]\s*AgentTune$/,''),url,markdown:url+'.md',revision:crypto.createHash('sha256').update(html).digest('hex').slice(0,12),evidence_status:'local_tool'});
+  }
+}
+// The 12 quizzes (kind=test); their pages and Markdown come from the quiz build. id is the get_test_spec test id.
+if(fs.existsSync(path.join(root,'tests')))for(const name of fs.readdirSync(path.join(root,'tests')).filter(n=>n.endsWith('.html')&&n!=='index.html').sort()){
+  const id=name.replace(/\.html$/,'');
+  if(labs.some(l=>l.key==='tests/'+id)||!fs.existsSync(path.join(root,'tests',id+'.md')))continue;
+  const html=read('tests/'+name),url=origin+'tests/'+id;
+  resources.push({id,kind:'test',title:plain((/<title>([\s\S]*?)<\/title>/.exec(html)||[])[1]||id).replace(/\s*[|·]\s*AgentTune$/,''),url,markdown:url+'.md',revision:crypto.createHash('sha256').update(html).digest('hex').slice(0,12),evidence_status:'local_quiz_not_diagnostic'});
 }
 // Statistics pages write their own Markdown (tools/build-stats.js); the catalog only lists them.
 const STATS=require('./build-stats');
@@ -228,7 +249,7 @@ const enriched=resources.map(({_noindex,...r})=>{
   const {id,kind,title,...rest}=r;
   const fmt=['text/html','text/markdown'];
   const seo_title=extra.seo_title,h1Title=extra.title;delete extra.seo_title;delete extra.title;
-  const licence=r.kind==='research'||r.kind==='model'||r.kind==='lab'?{license:'MIT',license_note:'Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.'}:{license:'MIT'};
+  const licence=r.kind==='research'||r.kind==='model'||r.kind==='lab'||r.kind==='test'?{license:'MIT',license_note:'Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.'}:{license:'MIT'};
   return {id,kind,title:h1Title||title,...(seo_title?{seo_title}:{}),summary:clip(summary,200),...rest,...extra,...licence,language:'en',format:r.kind==='research'?[...fmt,'application/json','text/csv']:fmt};
 });
 const cleanResources=enriched;
@@ -344,11 +365,12 @@ for(const [,id] of STUDY_SHORTCUTS)if(!resourceById.has(id))throw Error('Unknown
 // Files over 500 KB carry their size, so an agent does not pull a 1 MB file to answer a one-study question.
 const big=p=>{try{const b=fs.statSync(path.join(root,p.replace(/^\//,''))).size;return b>500*1000?` (${(b/1e6).toFixed(1)} MB)`:'';}catch(_){return '';}};
 const route=(p,label)=>fs.existsSync(path.join(root,p.replace(/^\//,'')))?`[${label||p}](${p})`:`\`${label||p}\``;
+const NO_TWIN=[['/privacy','privacy.md'],['/terms','terms.md'],['/subagents/','subagents/index.md'],['/output-styles/','output-styles/index.md']].filter(([,md])=>!APPROVED.has(md)).map(([p])=>p).join(', ');
 const llmsTxt=`# AgentTune
 
 > Independent AI behavior research and MIT templates: ${COUNTS.specialist_roles} specialist roles, ${COUNTS.personality_tunings} personality tunings, ${COUNTS.indexed_guides} setup guides, ${COUNTS.tests} local tests, ${COUNTS.tools} browser tools, ${COUNTS.model_families} model-family profiles (${COUNTS.primary_checkpoints} primary checkpoints) and ${COUNTS.studies} empirical studies of how prompts change AI answers. By Bernard Huang. Originals and code MIT; legacy scales keep upstream terms.
 
-Ask before editing user files; wrap changes in \`<!-- agenttune:preferences:start -->\` and \`<!-- agenttune:preferences:end -->\`. Every page has a Markdown twin: add \`.md\` or send \`Accept: text/markdown\`. Relative links resolve against https://agent-tune.com.
+Ask before editing user files; wrap changes in \`<!-- agenttune:preferences:start -->\` and \`<!-- agenttune:preferences:end -->\`. Guides, studies, models, roles, tools, tests and hubs have a Markdown twin: add \`.md\` or send \`Accept: text/markdown\`. ${NO_TWIN?`Exceptions: ${NO_TWIN} and the 43 tuning pages`:'Exception: the 43 tuning pages'} (their bodies are in the [tunings catalog](/library/index.json)). Relative links resolve against https://agent-tune.com.
 
 ## Ask → fetch
 - Tune ChatGPT, Claude, Gemini or Muse → [ChatGPT](/guides/chatgpt-personality-settings.md), [Claude](/guides/claude-personality.md), [Gemini](/guides/gemini-personality.md), [Muse](/guides/muse-personality.md); or MCP \`build_preferences\` (every field optional) then \`convert_instructions {destination}\`
@@ -356,7 +378,7 @@ Ask before editing user files; wrap changes in \`<!-- agenttune:preferences:star
 - A role or CLAUDE.md for a job → MCP \`list_roles {query}\`, \`get_role {slug, format:"claude-md"}\`; teams \`get_pod\`; [roles catalog](/library/roles/index.json); [pods page](/subagents/)
 - What did AgentTune find on a topic → [/research/findings.md](/research/findings.md): all ${COUNTS.studies} studies, one row each (headline number, data, page)
 - One quotable number with its sample size, date, study and a link → MCP \`find_statistics {query, model, measure}\`; [/stats/index.json](/stats/index.json) (${STATS.all.length} statistics); one row per model and measure in [/stats/models.json](/stats/models.json) or [CSV](/stats/models.csv); by topic: ${STATS.topics.map(t=>`[${t.short}](/stats/${t.slug}.md)`).join(', ')}; by model: ${STATS.models.map(t=>`[${t.short}](/stats/${t.slug}.md)`).join(', ')}
-- A missing .md or .json file returns HTTP status 404, so check the status code, not the body. Most return a short plain body (text for .md, a small JSON error for .json). The exceptions return the site's HTML not-found page, also with status 404: .md files under /research/, /models/, /guides/, /tools/, /tests/ and /library/<folder>/, and any file under /research/data/ and /resources/. Valid study ids are in /research/data/studies.json and \`list_studies\`.
+- A missing .md or .json file returns HTTP status 404, so check the status code, not the body. Most return a short plain body (text for .md, a small JSON error for .json). The exceptions return the site's HTML not-found page, also with status 404: .md files under /research/, /models/, /guides/, /tools/, /tests/ and /library/<folder>/, and any file under /research/data/, /resources/, /output-styles/, /subagents/ and /tunings/. Valid study ids are in /research/data/studies.json and \`list_studies\`.
 - Study ids for \`get_study\` (page: /research/{id}.md): ${STUDY_SHORTCUTS.map(([t,id])=>`${t} = \`${id}\``).join('; ')}
 - Not tested here (say so; do not stretch the nearest study): code-review quality, and a ranking of models by overall sycophancy or overall quality
 - All studies in one table (n, unit, models, run date, judge, headline with 95% CI) → ${route('/research/studies.md')}, ${route('/research/data/studies.json')}${big('/research/data/studies.json')}, MCP \`list_studies {kind, judge_tier, judge_type, topic, since, run_since}\` (judge_tier: jury, single_judge, computed; judge_type is finer and does not map to them)
@@ -369,7 +391,7 @@ Ask before editing user files; wrap changes in \`<!-- agenttune:preferences:star
 - Rules for a goal (directness, anti-sycophancy, coding...) → MCP \`recommend_rules {goal}\`
 - Quiz items and scoring → MCP \`get_test_spec {test}\`; [quiz catalogue JSON](/tests/index.json) (items, scoring, result → template map; one file per quiz at /tests/{slug}.json); [tests hub](/tests/index.md); scorers under [/resources/scoring/](/resources/scoring/model-baselines.json)
 - Lint or convert instructions → MCP \`check_instructions\`, \`convert_instructions\`; [tools hub](/tools/index.md)
-- Anything else → MCP \`find {intent}\` (top 5 of any kind), \`list_resources {query, kind, limit, offset}\`, \`get_resource {id, section:"summary"|"data"|"full"}\`, or [catalog](/resources/catalog.json) (summary per row)
+- Anything else → MCP \`find {intent}\` (top 5 of any kind), \`list_resources {query, kind, limit, offset}\`, \`get_resource {id, section:"summary"|"data"|"full"}\` (default full: the whole page is in structuredContent.body, the text is a short summary; use summary first), or [catalog](/resources/catalog.json) (summary per row)
 - Install safely → [protocol](/resources/install-protocol.md); [all guides](/guides/index.md)
 
 ## MCP
@@ -378,7 +400,7 @@ Ask before editing user files; wrap changes in \`<!-- agenttune:preferences:star
 ## Data
 - Per-study evidence first: ${route('/research/data/evidence/{id}.json')} (about 50 KB each: n, 95% CI, models, judge, limits). Files marked MB are large; use them to mirror data, not to answer one question.
 - ${route('/research/data/studies.json','Studies JSON (all '+studies.length+')')}${big('/research/data/studies.json')} is the complete source · [Research briefs JSON (${briefs.length} of ${studies.length} studies, IF/THEN rules only)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) · [540-reply brief](${origin+comparisonPath}) · [Model profiles JSON](https://agent-tune.com/research/data/model-profiles/index.json)${big('/research/data/model-profiles/index.json')} · [Baselines](/resources/scoring/model-baselines.json) · [Atlas CSV](/research/data/model-profiles/atlas-overview.csv)
-- [Tunings catalog (43)](https://agent-tune.com/library/index.json) · [Roles (25)](/library/roles/index.json) · [Subagents (25)](/subagents/index.json) · [Resources catalog](https://agent-tune.com/resources/catalog.json) (includes ${labs.length} interactive pages, kind=lab) · Feeds [Atom](/feed.xml) · [JSON](/feed.json)
+- [Tunings catalog (43)](https://agent-tune.com/library/index.json) · [Roles (25)](/library/roles/index.json) · [Subagents (25)](/subagents/index.json) · [Resources catalog](https://agent-tune.com/resources/catalog.json) (includes ${labs.length} interactive pages, kind=lab; ${resources.filter(r=>r.kind==='tool').length} tool pages, kind=tool; ${resources.filter(r=>r.kind==='test').length} quizzes, kind=test) · Feeds [Atom](/feed.xml) · [JSON](/feed.json)
 - [Role analysis](/research/data/specialist-roles-analysis.json) · [72-role taxonomy](/research/data/specialist-roles-taxonomy.json) · [API catalog](/.well-known/api-catalog)
 
 ## Hub mirrors
@@ -400,9 +422,9 @@ const outputStyleLines=outputStyleIndex.map(o=>`- [${o.name}](${o.url}): ${o.blu
 const testLines=['mbti','enneagram','disc','attachment','big-five','hexaco','which-ai-matches-you','ai-communication-style','muse-soul-quiz','coding-agent-style','pushback-conflict-style','ai-slop-sycophancy-challenge'].map(id=>`- [${id}](https://agent-tune.com/tests/${id}) ([.md](https://agent-tune.com/tests/${id}.md)); MCP \`get_test_spec {test:"${id}"}\``).join('\n');
 const fullDirectoryDoc=`# AgentTune (Full Documentation)
 
-> Editable communication preference templates (${COUNTS.specialist_roles} MIT Specialist Roles selected from a ${COUNTS.taxonomy_roles}-role taxonomy + ${COUNTS.personality_tunings} MIT-licensed Markdown personality files across MBTI, Enneagram, DISC, Attachment, and Big Five + 120+ platform & open-weight templates), ${COUNTS.indexed_guides} setup guides, ${COUNTS.tests} free local quizzes & personality questionnaires, ${COUNTS.tools} free browser tools, ${COUNTS.model_families} model-family personality profiles (${COUNTS.primary_checkpoints} primary checkpoints; ${COUNTS.total_checkpoints} tested incl. ${COUNTS.quarantined_checkpoints} sparse), and ${COUNTS.studies} empirical AI psychology studies for Claude, ChatGPT, Codex, Cursor, Grok, Gemini, Meta Muse, and OpenRouter.
+> Editable communication preference templates (${COUNTS.specialist_roles} MIT Specialist Roles selected from a ${COUNTS.taxonomy_roles}-role taxonomy + ${COUNTS.personality_tunings} MIT-licensed Markdown personality files across MBTI, Enneagram, DISC, Attachment, and Big Five), ${COUNTS.indexed_guides} setup guides, ${COUNTS.tests} free local quizzes & personality questionnaires, ${COUNTS.tools} free browser tools, ${COUNTS.model_families} model-family personality profiles (${COUNTS.primary_checkpoints} primary checkpoints; ${COUNTS.total_checkpoints} tested incl. ${COUNTS.quarantined_checkpoints} sparse), and ${COUNTS.studies} empirical AI psychology studies for Claude, ChatGPT, Codex, Cursor, Grok, Gemini, Meta Muse, and OpenRouter.
 
-A missing .md or .json file returns HTTP status 404, so check the status code, not the body. Most return a short plain body (text for .md, a small JSON error for .json). The exceptions return the site's HTML not-found page, also with status 404: .md files under /research/, /models/, /guides/, /tools/, /tests/ and /library/<folder>/, and any file under /research/data/ and /resources/. Valid study ids are in /research/data/studies.json and \`list_studies\`.
+A missing .md or .json file returns HTTP status 404, so check the status code, not the body. Most return a short plain body (text for .md, a small JSON error for .json). The exceptions return the site's HTML not-found page, also with status 404: .md files under /research/, /models/, /guides/, /tools/, /tests/ and /library/<folder>/, and any file under /research/data/, /resources/, /output-styles/, /subagents/ and /tunings/. Valid study ids are in /research/data/studies.json and \`list_studies\`.
 
 ## 25 Specialist Role Templates (Agentic Teams)
 - [Specialist Roles Hub & 72-Role Taxonomy](https://agent-tune.com/library/roles/) ([Markdown](https://agent-tune.com/library/roles/index.md) · [Catalog JSON](https://agent-tune.com/library/roles/index.json) · [Empirical Analysis JSON](https://agent-tune.com/research/data/specialist-roles-analysis.json))

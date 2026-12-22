@@ -64,7 +64,7 @@
       "openrouter_id": "qwen/qwen4-max",
       "name": "Qwen 4 Max",
       "provider": "Alibaba Qwen",
-      "license": "Apache-2.0 / Qwen",
+      "license": "Hosted only, weights not released",
       "params": "Flagship MoE",
       "n_runs": 100,
       "mbti_legacy_mode": "INTJ (99/100)",

@@ -205,7 +205,7 @@
           if (!models.length) return;
           const comp = M.compareHexaco(result.means, models);
           M.renderComparisonPanel($('ai-model-match-slot'), comp, {
-            heading: 'Your HEXACO-60 scores vs. 25 tested AI model families',
+            heading: 'Your HEXACO-60 scores vs. {n} ranked AI model families',
             atlasLabel: 'AI HEXACO Atlas (25 families)',
             atlasHref: '/research/ai-hexaco-personalities'
           });
@@ -356,7 +356,8 @@
           heading: 'Top 3 matching AI model families (out of ' + res.comparison.total_compared + ' ranked)',
           subtitle: 'Cohere Command A is excluded from behavioral recommendations because it selected the neutral midpoint on 100% of survey items.',
           atlasLabel: '25-Family Personality Atlas',
-          atlasHref: '/research/ai-personality-rankings'
+          atlasHref: '/research/ai-personality-rankings',
+          hideMatchQuizLink: true
         });
       }
 
@@ -596,30 +597,36 @@
       $('quiz-progress-bar').style.width = ((state.currentIndex / total) * 100) + '%';
       $('quiz-item-dimension').textContent = axisSpec.name + ' · Pair ' + (state.currentIndex + 1) + ' of ' + total;
       $('quiz-item-statement').textContent = item.prompt;
-      $('ab-text-a').textContent = item.A;
-      $('ab-text-b').textContent = item.B;
+      // A pair with flip: true shows its Pole B reply first, so position does not follow the pole.
+      const leftPole = item.flip ? 'B' : 'A';
+      const rightPole = item.flip ? 'A' : 'B';
+      $('ab-text-a').textContent = item[leftPole];
+      $('ab-text-b').textContent = item[rightPole];
 
       const btnA = $('ab-btn-a');
       const btnB = $('ab-btn-b');
-      btnA.classList.toggle('selected', state.answers[state.currentIndex] === 'A');
-      btnB.classList.toggle('selected', state.answers[state.currentIndex] === 'B');
-      btnA.setAttribute('aria-pressed', String(state.answers[state.currentIndex] === 'A'));
-      btnB.setAttribute('aria-pressed', String(state.answers[state.currentIndex] === 'B'));
+      btnA.classList.toggle('selected', state.answers[state.currentIndex] === leftPole);
+      btnB.classList.toggle('selected', state.answers[state.currentIndex] === rightPole);
+      btnA.setAttribute('aria-pressed', String(state.answers[state.currentIndex] === leftPole));
+      btnB.setAttribute('aria-pressed', String(state.answers[state.currentIndex] === rightPole));
       $('quiz-back').disabled = state.currentIndex === 0;
       window.ATQuiz.focusQuestion(document, state.currentIndex, total);
     }
 
-    function selectChoice(val) {
+    function selectChoice(position) {
       if ($('quiz-runner').hidden) return;
+      // position is the button chosen (A = left, B = right); the answer stored is the pole of that reply.
+      const flipped = Boolean(ITEMS[state.currentIndex].flip);
+      const val = flipped ? (position === 'A' ? 'B' : 'A') : position;
       if (!advance.schedule(function () {
         if (state.currentIndex < total - 1) { state.currentIndex++; renderQuestion(); }
         else showResult();
       })) return;
       state.answers[state.currentIndex] = val;
-      $('ab-btn-a').classList.toggle('selected', val === 'A');
-      $('ab-btn-b').classList.toggle('selected', val === 'B');
-      $('ab-btn-a').setAttribute('aria-pressed', String(val === 'A'));
-      $('ab-btn-b').setAttribute('aria-pressed', String(val === 'B'));
+      $('ab-btn-a').classList.toggle('selected', position === 'A');
+      $('ab-btn-b').classList.toggle('selected', position === 'B');
+      $('ab-btn-a').setAttribute('aria-pressed', String(position === 'A'));
+      $('ab-btn-b').setAttribute('aria-pressed', String(position === 'B'));
     }
 
     $('ab-btn-a').addEventListener('click', function (e) { if (e.detail <= 1) selectChoice('A'); });

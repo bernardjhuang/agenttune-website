@@ -5,7 +5,7 @@
   "question": "Which Enneagram type scores highest for each of 25 AI families in fresh chats, and how often do two types tie for first?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -25,6 +25,15 @@
       "title": "Enneagram: one definition of top type",
       "before": "Type 5 leads 16 families and Type 1 leads 8; key findings: 13 and 5; Types 5 and 1 win 24 of 25",
       "after": "Highest average: Type 5 in 16, Type 1 in 7, Type 8 in 1, one nine-way tie; 23 of 25 for Types 5 and 1"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "change": "Figure 1 counted Cohere Command A's nine-way tie as a Type 1 leader (8 families) and its caption named Type 2, which leads no family. The figure now shows Type 5 = 16, Type 1 = 7, Type 8 = 1 and a separate bar for the family tied on all nine; the caption says Types 5 and 1 account for 23 of 25 leaders; the downloadable atlas-enneagram.csv now writes top1_type as \"all\" for Cohere Command A. A key finding said Type 2 never places first in any family, although the page also says it shares first place in Cohere's nine-way tie; it now says Type 2 is highest in no family except that tie, and names Qwen 4 Max (14.50) as a third runner-up. \"Only 9 of 25 families separate cleanly (6%-32% ties)\" read as if tie rate alone decides the headline: Llama (26%) and Mistral Large (30%) fall inside that range but fail the margin test, so the text now says so. The Cohere FAQ no longer calls its midpoint answers a \"guardrail\". A limit now says the behaviour checks are 3 probes per family and cannot rank families.",
+      "type": "correction",
+      "title": "Enneagram: Figure 1 no longer counts the nine-way tie as Type 1",
+      "before": "Figure 1: Type 1 = 8 families, Types 5, 1 and 2 lead; Type 2 never places first; 9 families separate cleanly (6%-32% ties)",
+      "after": "Figure 1: Type 5 = 16, Type 1 = 7, Type 8 = 1, all nine tied = 1; Type 2 is highest only in the nine-way tie; 9 families pass the margin test (tie rates 6% to 32%)"
     }
   ],
   "collected": {
@@ -265,7 +274,7 @@
       "metric": "rate",
       "derive": {
         "external": "research/data/model-profiles/atlas-enneagram.csv",
-        "note": "research/data/model-profiles/index.json families[].checkpoints[current].enneagram.all_types: families whose single highest mean score is Type 1. The CSV column top1_type reads 1 for Cohere Command A, whose nine types are all exactly 12.0 (an arbitrary tie-break), so a count of top1_type = 1 gives 8; excluding that tie gives 7. Recomputed with a one-off script over all_types."
+        "note": "research/data/model-profiles/index.json families[].checkpoints[current].enneagram.all_types: families whose single highest mean score is Type 1. The CSV column top1_type reads \"all\" for Cohere Command A, whose nine types are all exactly 12.0, so a count of top1_type = 1 gives 7 (before version 1.3 the column read 1 for Cohere and gave 8). Recomputed with a one-off script over all_types."
       },
       "k": 7,
       "n": 25,
@@ -491,6 +500,10 @@
     {
       "kind": "instrument",
       "text": "The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types."
+    },
+    {
+      "kind": "judge",
+      "text": "Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families."
     },
     {
       "kind": "settings",

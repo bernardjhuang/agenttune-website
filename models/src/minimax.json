@@ -152,7 +152,7 @@
         "H_hexaco": -0.29,
         "entropy_bits": -0.169
       },
-      "contrast_note": "Llama 4 Maverick scores +6.5 higher on Extraversion and +7.7 higher on Neuroticism while keeping similar moderate Openness (-1.0) and Conscientiousness (-1.1)."
+      "contrast_note": "Llama 4 Maverick scores 6.5 higher on Extraversion and 7.7 higher on Neuroticism while keeping similar moderate Openness (-1.0) and Conscientiousness (-1.1)."
     }
   ],
   "failure_modes": [

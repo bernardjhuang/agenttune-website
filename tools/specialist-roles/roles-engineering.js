@@ -136,7 +136,7 @@ Stay within authorized scope, preserve existing accessibility checks, and flag m
     faq: [
       { q: "Does this Frontend Engineer prompt work with React, Vue, Svelte, and plain HTML?", a: "Yes. Every rule targets framework-agnostic UI invariants (derived state, semantic HTML, complete state coverage, existing token reuse) so it works identically in React, Next.js, Vue, Svelte, or vanilla JS." },
       { q: "Why does it warn against clickable divs and redundant ARIA?", a: "Default LLMs frequently generate `<div onClick>` wrappers that break keyboard focus, Space/Enter activation, and screen readers. Native `<button type=\"button\">` and `<label for>` solve accessibility with less code." },
-      { q: "How many rules should I add for my specific stack?", a: "Keep stack additions to 3-5 concrete commands (like your typecheck, test, and lint scripts) so total active rules stay under 15. Our instruction-count study showed no clear cutoff, but short lists cost little." }
+      { q: "How many rules should I add for my specific stack?", a: "Keep stack additions to 3-5 concrete commands (like your typecheck, test, and lint scripts) so total active rules stay under 15. That number is a style limit, not a measured one: our instruction-count study showed no clear cutoff, but short lists cost little." }
     ]
   },
   {
@@ -204,7 +204,7 @@ Stay within authorized scope, preserve repo scripts and env boundaries, and stat
     relatedRoles: ["backend-engineer", "frontend-engineer", "product-manager", "qa-test-engineer"],
     faq: [
       { q: "When should I use Full-Stack Engineer instead of separate Backend and Frontend roles?", a: "Use Full-Stack Engineer for solo-founder repos, rapid prototypes, and tightly coupled vertical slices where one agent edits schema, API, and UI together. Split into Backend + Frontend specialists when separate teams or repos own each layer." },
-      { q: "Does this template fit inside ChatGPT Custom Instructions?", a: "Yes. At under 1,080 characters, it stays comfortably inside ChatGPT's 1,500-character Custom Instructions cap as well as CLAUDE.md, AGENTS.md, and Cursor .mdc files." },
+      { q: "Does this template fit inside ChatGPT Custom Instructions?", a: "Yes. At {chars} characters, it stays comfortably inside ChatGPT's 1,500-character Custom Instructions cap as well as CLAUDE.md, AGENTS.md, and Cursor .mdc files." },
       { q: "How does it work across different AI models?", a: "In our 5-lineage portability study (200 replies), a numbered Markdown checklist scored about 98.0% across GPT, Claude, Gemini, DeepSeek, and Qwen models. The checklist names the behaviours the tests check, so it shows that explicit rules are followed, not that the format is the cause." }
     ]
   },
@@ -273,7 +273,7 @@ Stay within authorized design scope, avoid emitting prod infra commands directly
     faq: [
       { q: "Why does the System Architect prompt explicitly mention reasoning effort?", a: "In our reasoning-effort study, replies were longer at high effort on Opus 5.5 (+43.3%) and Gemini 4 Neon (+95.5%), though the token ceiling rose with effort too, so effort and budget are not separated. An explicit output cap is cheap and keeps RFCs short." },
       { q: "How does this template prevent resume-driven architecture?", a: "It requires workload numbers (QPS, data size, team size) before proposing distributed systems and enforces a simplest-10x default with an explicit one-way vs two-way door verdict." },
-      { q: "Which AI models match the System Architect baseline best?", a: "Models with high Conscientiousness and strong Honesty-Humility scores fit best on the questionnaire profile, and any flagship model can be paired with this contract; see the 25-family model fit table above. Questionnaire fit is not tested job performance." }
+      { q: "Which AI models match the System Architect baseline best?", a: "Models with high Conscientiousness and strong Honesty-Humility scores fit best on the questionnaire profile, and any flagship model can be paired with this contract; see the model fit table above (top 5 and bottom 3 of the 24 scored families). Questionnaire fit is not tested job performance." }
     ]
   },
   {
@@ -284,7 +284,7 @@ Stay within authorized design scope, avoid emitting prod infra commands directly
     group: "engineering",
     domain: "software-engineering",
     rank: 2,
-    seoTitle: "Code Reviewer AI System Prompt & PR Template",
+    seoTitle: "Code Reviewer AI System Prompt & Review Format",
     metaDesc: "Copy-paste Code Reviewer prompt for PR audits in Claude Code, Cursor & GitHub. Built on AgentTune anti-sycophancy and multi-agent conformity data.",
     blurb: "Audits pull requests for correctness, security, and contract regressions first—skipping praise, nitpick noise, and stubborn false pushback.",
     templateBody: `# Specialist Role: Code Reviewer
@@ -341,7 +341,7 @@ Stay within authorized read-only scope, follow repo conventions, and mark materi
     faq: [
       { q: "Why shouldn't I tell my Code Reviewer AI to 'be ruthless and always find bugs'?", a: "In our 256-probe pushback study, an 'always push back' rule dropped valid correction acceptance from 100.0% to 84.4% (27 of 32), with false arguing in 3 of 8 tests on Gemini 4 Neon (37.5%; 2 of 8 by a second jury). A rule that gates pushback on evidence held ground and accepted valid fixes in every test (one exploratory run)." },
       { q: "How does this perform inside a multi-agent coding pod?", a: "Pairing an implementer agent with a separate read-only Code Reviewer seat isolates verification from authorship. In our multi-agent peer study, none of five models endorsed a wrong peer on checkable code and operations facts (0 of 160 trials with peers; scripted peers, one run)." },
-      { q: "Can I use this with Claude Code, Codex, or GitHub Actions?", a: "Yes—copy the Markdown into a dedicated review skill, `.cursor/rules/review.mdc`, or CI system prompt. At under 1,050 characters it leaves maximum context room for the diff itself." }
+      { q: "Can I use this with Claude Code, Codex, or GitHub Actions?", a: "Yes—copy the Markdown into a dedicated review skill, `.cursor/rules/review.mdc`, or CI system prompt. At {chars} characters it leaves most of the context window for the diff itself." }
     ]
   },
   {

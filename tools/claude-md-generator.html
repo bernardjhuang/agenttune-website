@@ -159,7 +159,7 @@ docs/ - written guides</textarea>
 
 <script>
 const $ = id => document.getElementById(id);
-const clean = (v, n) => String(v || '').replace(/[`\r\n]+/g, ' ').trim().slice(0, n);
+const clean = (v, n) => String(v || '').replace(/[`\r\n]+/g, ' ').replace(/ {2,}/g, ' ').trim().slice(0, n);
 function md(){
  const tests=$('tests').value, scope=$('scope').value, deps=$('deps').value;
  const testRule=tests==='strict'?'Write or update tests before implementation for bugs and non-trivial features. Verify the failing test before changing production code.':tests==='regression'?'For bugs, add a regression test that fails before implementation. For features, add targeted tests around changed behavior.':'Run the smallest useful verification for the risk level and report exactly what ran.';
@@ -168,7 +168,7 @@ function md(){
  const stack=clean($('stack').value,160), build=clean($('build').value,160), test=clean($('test').value,160);
  const layout=String($('layout').value||'').split(/\r?\n/).map(x=>clean(x,160).replace(/^[-*]\s*/,'')).filter(Boolean).slice(0,12);
  const project=[stack&&'- Stack: '+stack, build&&'- Build: `'+build+'`', test&&'- Test: `'+test+'`'].filter(Boolean);
- let out='# Agent Instructions\n\nYou are working in a repository configured for Claude Code. Follow the requested scope and output format, alongside these project rules.\n';
+ let out='# Agent Instructions\n\nYou are working in this repository. Follow the requested scope and output format, alongside these project rules.\n';
  if(project.length) out+='\n## Project\n'+project.join('\n')+'\n';
  if(layout.length) out+='\n## Repo layout\n'+layout.map(x=>'- '+x).join('\n')+'\n';
  out+='\n## Rules\n- '+testRule+'\n- '+scopeRule+'\n- '+depRule+'\n- Inspect enough context to avoid guessing. Ask about gaps that materially change the result.\n- For long tasks, share brief updates at meaningful checkpoints.\n- Never claim tests passed unless you actually ran them'+(test?'. Run `'+test+'` before handing off.':'.')+'\n- End with files changed, commands run, and remaining risks.';

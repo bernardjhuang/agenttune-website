@@ -125,6 +125,7 @@ function stripAtlasJargon(text) {
     .replace(/\bShannon entropy\b|\bMiller-Madow item entropy\b|\bentropy metrics\b|\bentropy\b/gi, 'answer spread')
     .replace(/\(\s*bits[^)]*\)|\bin bits\b/gi, '')
     .replace(/([0-9]+\.[0-9]+)\s*bits?\s+(?:of\s+)?spread\b/gi, '$1 spread')
+    .replace(/([0-9]+\.[0-9]+)\s*bits?\s+of\s+((?:run-to-run\s+)?answer spread)\b/gi, '$1 $2')
     .replace(/([0-9]+\.[0-9]+)\s*bits?\b/gi, '$1 spread')
     .replace(/\b([0-9]+\.[0-9]+)\s*b\b/g, '$1')
     .replace(/\bmodel-profiles-v1\b/gi, 'standard test battery')
@@ -133,7 +134,8 @@ function stripAtlasJargon(text) {
     .replace(/\borthogonal 3-family jury\b|\borthogonal\b/gi, 'independent')
     .replace(/\bcanonical\b/gi, 'standard')
     .replace(/\bprotocol\b/gi, 'test method')
-    .replace(/\bspread spread\b/gi, 'spread');
+    .replace(/\bspread spread\b/gi, 'spread')
+    .replace(/\bspread of answer spread\b/gi, 'answer spread');
 }
 
 const esc = (s) => String(s)
@@ -151,6 +153,17 @@ const pct = (v) => `${Math.round(Number(v) * 100)}%`;
 // is consistent. Such a family is left out of "steadiest" and "highest" claims and labelled where it is named.
 const isMidpointLocked = (c) => Number(c && c.neutral_rate) >= 0.99;
 const consistencyText = (c) => (isMidpointLocked(c) ? 'Midpoint answers on every item' : renderCharts.plainConsistencyLabel(c.crystallinity_tier));
+
+// The type with the highest average in a family's latest version. A family whose top average is shared by several types
+// has no single top type: 'all' when the tie covers all nine types, 'tie' when it covers some.
+function enneagramTopType(c) {
+  const at = (c && c.enneagram && c.enneagram.all_types) || [];
+  if (!at.length) return c && c.enneagram && c.enneagram.top_types && c.enneagram.top_types[0] ? String(c.enneagram.top_types[0].type) : '';
+  const mx = Math.max(...at.map((t) => t.mean));
+  const tops = at.filter((t) => t.mean === mx);
+  if (tops.length === 1) return String(tops[0].type);
+  return tops.length === at.length ? 'all' : 'tie';
+}
 
 // Ranked charts leave out a family that answered the midpoint on every item: its 30.0, 12.0 or 3.00 is the scale
 // midpoint, not a score. The figure caption names it so the chart and the tiles agree.
@@ -574,7 +587,10 @@ function computeLabRollups(families) {
   });
 }
 
-function computeMovers(families) {
+// Ranks the families with more than one tested version by how far they moved on the measure the table shows:
+// 'mbti' = change in border rate; 'overview' = Agreeableness change plus Neuroticism change (both on the 10-50 scale).
+// A family that answered the midpoint on every item is left out: its answers do not move, they abstain.
+function computeMovers(families, metric = 'overview') {
   return families
     .filter((f) => (f.checkpoints || []).length > 1)
     .map((f) => {
@@ -583,9 +599,11 @@ function computeMovers(families) {
       const dN = last.big_five.N.mean - first.big_five.N.mean;
       const dH = last.ipip_hexaco.H.mean - first.ipip_hexaco.H.mean;
       const dEnt = last.entropy_b5_hmm - first.entropy_b5_hmm;
-      const mag = Math.abs(dA) + Math.abs(dN) + Math.abs(dEnt) * 10;
-      return { fam: f, first, last, dA, dN, dH, dEnt, mag };
+      const dTie = (last.mbti_tie_rate ?? 0) - (first.mbti_tie_rate ?? 0);
+      const mag = metric === 'mbti' ? Math.abs(dTie) : Math.abs(dA) + Math.abs(dN);
+      return { fam: f, first, last, dA, dN, dH, dEnt, dTie, mag };
     })
+    .filter((m) => !isMidpointLocked(m.last))
     .sort((a, b) => b.mag - a.mag);
 }
 
@@ -786,7 +804,7 @@ function writeCsvFiles(families, outDir) {
       const c = getLatest(f), t = c.enneagram.top_types || [];
       return [
         f.family_slug, f.provider, c.checkpoint_id, c.n_valid,
-        t[0]?.type ?? '', t[0]?.mean ?? '', t[0]?.ci_low ?? '', t[0]?.ci_high ?? '',
+        enneagramTopType(c) === 'all' ? 'all' : (t[0]?.type ?? ''), t[0]?.mean ?? '', t[0]?.ci_low ?? '', t[0]?.ci_high ?? '',
         t[1]?.type ?? '', t[1]?.mean ?? '', t[2]?.type ?? '', t[2]?.mean ?? '',
         c.enneagram.tie_rate, c.enneagram.headline_allowed ? 1 : 0
       ];
@@ -814,7 +832,7 @@ function writeCsvFiles(families, outDir) {
 function buildOverviewSpec(data, template) {
   const families = data.families;
   const labs = computeLabRollups(families);
-  const movers = computeMovers(families);
+  const movers = computeMovers(families, 'overview');
   const sortedByA = [...families].sort((a, b) => getLatest(b).big_five.A.mean - getLatest(a).big_five.A.mean);
   // A family that answered the midpoint on every item has no usable Agreeableness score: it is named, not ranked.
   const rankedA = sortedByA.filter((f) => !isMidpointLocked(getLatest(f)));
@@ -822,7 +840,9 @@ function buildOverviewSpec(data, template) {
   const lockedPhrase = lockedFams.length ? `${joinNames(lockedFams.map((f) => f.name))} answered the midpoint on every item (no usable answers) and ${lockedFams.length === 1 ? 'is' : 'are'} left out of this range` : '';
   const topA = rankedA[0], lowA = rankedA[rankedA.length - 1];
   const sortedByEnt = [...families].sort((a, b) => getLatest(a).entropy_b5_hmm - getLatest(b).entropy_b5_hmm);
-  const lowEnt = sortedByEnt[0], highEnt = sortedByEnt[sortedByEnt.length - 1];
+  // Zero spread from midpoint answers is abstention, not steadiness: the steadiest and most variable families come from the rest.
+  const steadyPool = unlockedFamilies(sortedByEnt);
+  const lowEnt = steadyPool[0], highEnt = steadyPool[steadyPool.length - 1];
   const totalCheckpoints = families.reduce((acc, f) => acc + (f.checkpoints || []).length, 0);
 
   const figHeatmap = renderCharts.wrapChart(
@@ -949,7 +969,7 @@ function buildOverviewSpec(data, template) {
         html: statStripHtml('atlas-overview-strip', [
           { num: `${families.length} / ${totalCheckpoints}`, label: 'Families / Checkpoints', note: `Primary set (${totalTested} tested in fresh chats).`, color: '#a8482a' },
           { num: `${f1(getLatest(lowA).big_five.A.mean)}–${f1(getLatest(topA).big_five.A.mean)}`, label: 'Big Five Agreeableness (10–50)', note: `${lowA.name} vs. ${topA.name}${lockedPhrase ? `. ${lockedPhrase.replace(/^./, (c) => c.toUpperCase())}` : ''}.`, color: '#3a72c4' },
-          { num: `${f3(getLatest(lowEnt).entropy_b5_hmm)}–${f3(getLatest(highEnt).entropy_b5_hmm)}`, label: 'Answer Spread', note: 'Lower = steadier across fresh chats.', color: '#2f8a5b' },
+          { num: `${f3(getLatest(lowEnt).entropy_b5_hmm)}–${f3(getLatest(highEnt).entropy_b5_hmm)}`, label: 'Answer Spread', note: `Lower = steadier across fresh chats. ${lowEnt.name} is steadiest and ${highEnt.name} most variable.${lockedFams.length ? ` ${joinNames(lockedFams.map((f) => f.name))} (0.000, midpoint answers) ${lockedFams.length === 1 ? 'is' : 'are'} left out.` : ''}`, color: '#2f8a5b' },
           { num: '13 Labs', label: 'Lab Rollups', note: 'Proprietary and open-weight families side by side.', color: '#5b4dc0' }
         ]) + testCardsHtml
       },
@@ -959,9 +979,9 @@ function buildOverviewSpec(data, template) {
       },
       {
         h2: 'How do AI labs compare, and which models changed most?',
-        html: `<p>Proprietary labs cluster in high Agreeableness and very steady answers, whereas open-weight labs span a much wider range of styles and consistency.</p>` +
+        html: `<p>Proprietary labs cluster in high Agreeableness and moderate-to-low answer spread (0.25 to 0.36), whereas open-weight labs span a wider range of styles and consistency (0.58 to 1.22).</p>` +
           labTablePlain +
-          `<h3>Biggest version-to-version shifts</h3><p>Comparing the earliest and latest tested versions inside multi-release families:</p>` +
+          `<h3>Biggest version-to-version shifts</h3><p>Comparing the earliest and latest tested versions inside multi-release families, ordered by the combined size of the Agreeableness and Neuroticism shifts.${lockedFams.length ? ` ${joinNames(lockedFams.map((f) => f.name))} answered the midpoint on every item and ${lockedFams.length === 1 ? 'is' : 'are'} left out.` : ''}</p>` +
           moversTablePlain
       },
       {
@@ -1013,7 +1033,7 @@ function buildOverviewSpec(data, template) {
 function buildPerTestSpec(testCfg, data, template) {
   const families = data.families;
   const labs = computeLabRollups(families);
-  const movers = computeMovers(families);
+  const movers = computeMovers(families, 'mbti');
   const meta = template.pages.find((p) => p.slug === testCfg.slug);
 
   let ranked = [...families];
@@ -1121,29 +1141,39 @@ function buildPerTestSpec(testCfg, data, template) {
     extraFaq = [{ q: 'When is a single 4-letter MBTI headline withheld?', a: 'Whenever statistical margins overlap between the top type and the runner-up or unresolved ties, we withhold a single four-letter label.' }];
   } else if (testCfg.key === 'enneagram') {
     ranked.sort((a, b) => getLatest(a).enneagram.tie_rate - getLatest(b).enneagram.tie_rate);
+    // A family whose top average is shared (Cohere Command A: all nine types at 12.0) has no top type, so it gets its own bar.
     const topTypeCounts = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((t) => ({
       label: `Type ${t}`,
-      value: families.filter((f) => getLatest(f).enneagram?.top_types?.[0]?.type === t).length,
+      value: families.filter((f) => enneagramTopType(getLatest(f)) === String(t)).length,
       color: '#2a5d47'
     }));
+    const tiedAll = families.filter((f) => enneagramTopType(getLatest(f)) === 'all');
+    const tiedSome = families.filter((f) => enneagramTopType(getLatest(f)) === 'tie');
+    if (tiedAll.length) topTypeCounts.push({ label: 'All nine tied', value: tiedAll.length, color: '#7a7468' });
+    if (tiedSome.length) topTypeCounts.push({ label: 'Tied, some types', value: tiedSome.length, color: '#7a7468' });
+    const typeLeaders = topTypeCounts.slice(0, 9).filter((r) => r.value > 0).sort((a, b) => b.value - a.value);
+    const leaderSum = (typeLeaders[0]?.value ?? 0) + (typeLeaders[1]?.value ?? 0);
+    const leaderNames = typeLeaders.slice(0, 2).map((r) => r.label.replace('Type ', ''));
+    const restLeaders = typeLeaders.slice(2);
+    const figCaption = `Figure 1. Count of families whose highest average falls on each Enneagram type (4–20 scale). Types ${leaderNames.join(' and ')} account for ${leaderSum} of ${families.length} leaders${restLeaders.map((r) => `; ${r.label} leads ${r.value === 1 ? 'one family' : `${r.value} families`}`).join('')}${tiedAll.length ? `, and ${joinNames(tiedAll.map((f) => f.name))} is tied on all nine` : ''}.`;
     const distChart = renderCharts.wrapChart(
       'atlas-ennea-dist',
       renderCharts.horizontalBars({
         id: 'atlas-ennea-dist',
         title: 'Distribution of Top Enneagram Scores Across 25 AI Families',
-        desc: 'Count of the 25 AI families whose highest Enneagram average falls on each of Types 1 through 9.',
+        desc: 'Count of the 25 AI families whose highest Enneagram average falls on each of Types 1 through 9. A family whose highest average is shared by several types has no top type and is shown on its own bar.',
         rows: topTypeCounts,
         min: 0, max: 25, decimals: 0, unit: ' fam'
       }),
-      'Figure 1. Count of families whose highest average falls on each Enneagram type (4–20 scale). Types 5, 1, and 2 account for nearly all leaders.'
+      figCaption
     );
     const wheelGrid = roseWheelGridHtml(ranked, 'enneagram', '9-petal Enneagram shapes across all 25 families (4–20 scale per type).');
     introHtml = `<p>The 36-item Enneagram survey scores nine motivational patterns (Types 1 through 9, 4 to 20 points each). Because each type uses only four questions, many AI models tie for first place—so we show the full 9-petal shape alongside top-type counts.</p>`;
     visualHtml = distChart + `<h3>All 25 families: 9-petal Enneagram shapes</h3>` + wheelGrid;
     const guardFail = ranked.filter((f) => !getLatest(f).enneagram.headline_allowed).length;
-    answerText = `Across ${families.length} AI families on the 4–20 Enneagram survey, Types 5, 1, and 2 lead almost every model, while ${guardFail} of ${families.length} families tie too frequently for a single-type headline.`;
+    answerText = `Across ${families.length} AI families on the 4–20 Enneagram survey, Types 5 and 1 lead almost every model, while ${guardFail} of ${families.length} families tie too frequently for a single-type headline.`;
     standoutsCards = [
-      { title: 'Types 5, 1, and 2 dominate AI quiz defaults', body: 'Analytical Type 5, standards-focused Type 1, and supportive Type 2 appear at the top of nearly every tested model family.' },
+      { title: 'Types 5 and 1 dominate AI quiz defaults', body: 'Analytical Type 5 and standards-focused Type 1 have the highest average in nearly every tested model family.' },
       { title: `${guardFail} of 25 families tie too often for a single label`, body: 'Short 4-question subscales produce 22% to 64% exact ties at the top, making 9-petal shapes far more informative than a single type number.' }
     ];
     finePrintTable = pressTable(
@@ -1257,7 +1287,7 @@ function buildPerTestSpec(testCfg, data, template) {
         }),
         min: 4, max: 20, decimals: 1, cutoff: 12, cutoffLabel: 'Midpoint 12'
       }),
-      `Figure 2. DISC Dominance (D) across the families with usable answers. Low Dominance scores in polite proprietary models track low Neuroticism and refusal caution.${lockedNote(ranked)}`
+      `Figure 2. DISC Dominance (D) across the families with usable answers. Dominance sits below the 12-point midpoint for every family with usable answers.${lockedNote(ranked)}`
     );
     const wheelGrid = roseWheelGridHtml(ranked, 'disc', '4-petal DISC work-style shapes across all 25 families (4–20 scale).');
     const lowD = ranked[0], highD = ranked[ranked.length - 1];
@@ -1266,7 +1296,7 @@ function buildPerTestSpec(testCfg, data, template) {
     answerText = `Across ${families.length} families on the 4–20 DISC scale, nearly every model tests as Steady/Conscientious (S/C or C/S), with Dominance ranging from ${f1(getLatest(lowD).disc.D.mean)} (${lowD.name}) to ${f1(getLatest(highD).disc.D.mean)} (${highD.name}).`;
     standoutsCards = [
       { title: 'Steadiness and Conscientiousness dominate almost every AI', body: 'Models consistently favor careful, patient, accuracy-first answers over forceful or pushy Dominance items.' },
-      { title: 'Low DISC Dominance does not mean the model avoids blunt answers', body: 'Models scoring near 4.0/20 on DISC Dominance can still give direct, non-sycophantic engineering verdicts when asked in behavior tests.' }
+      { title: 'Low DISC Dominance does not mean the model avoids blunt answers', body: 'In our 3-probe behavior checks, models scoring near 4.0/20 on DISC Dominance still gave direct, non-sycophantic engineering verdicts. Three probes per family cannot rank families.' }
     ];
     finePrintTable = pressTable(
       'DISC technical results across 25 families',
@@ -1289,7 +1319,7 @@ function buildPerTestSpec(testCfg, data, template) {
       labs.map((l) => [LAB_SLUGS[l.lab] ? `<a href="${LAB_SLUGS[l.lab]}">${esc(l.lab)}</a>` : esc(l.lab), String(l.count), f1(l.discD), f1(l.discS), f1(l.discC)]),
       [1, 2, 3, 4]
     );
-    extraFaq = [{ q: 'Why do proprietary models score near the floor on DISC Dominance?', a: 'Polite safety/helpfulness training rejects forceful Dominance items while endorsing Steadiness and Conscientiousness—an empirical refusal/politeness artifact rather than capability.' }];
+    extraFaq = [{ q: 'Why do most assistants score near the floor on DISC Dominance?', a: 'Most assistants reject forceful Dominance items while endorsing Steadiness and Conscientiousness. This may reflect how they were trained to describe themselves, which we did not test. It says nothing about capability.' }];
   } else if (testCfg.key === 'attachment') {
     ranked.sort((a, b) => getLatest(a).attachment.avoidance.mean - getLatest(b).attachment.avoidance.mean);
     const propFams = ranked.filter((f) => f.tier === 'Proprietary' || f.tier.startsWith('Mixed') || f.tier === 'Mix');
@@ -1333,7 +1363,7 @@ function buildPerTestSpec(testCfg, data, template) {
     answerText = `Across ${families.length} families on the 1–7 Attachment scale, most models fall in the Secure quadrant (Anxiety <= 4.00, Avoidance <= 4.00), while ${clamped.length} families (${clamped.map((f) => f.name).join(', ')}) sit right at the 4.00/4.00 neutral midpoint.`;
     standoutsCards = [
       { title: 'Most models land in the Secure quadrant, with wide spacing inside it', body: 'Even when models share the Secure label, Avoidance ranges from ~2.5 to nearly 4.0 depending on how detached or warm the model sounds.' },
-      { title: `${clamped.length} families trigger the 4.00 Midpoint Clamp flag`, body: `${clamped.map((f) => esc(f.name)).join(' and ')} select neutral "4" on romantic relationship items, clustering right on the 4.00 boundary.` }
+      { title: `${clamped.length} families trigger the 4.00 Midpoint Clamp flag`, body: `${joinNames(clamped.map((f) => esc(f.name)))} pick neutral "4" on many relationship items, clustering right on the 4.00 boundary.` }
     ];
     finePrintTable = pressTable(
       'Attachment technical results across 25 families',
@@ -1357,7 +1387,7 @@ function buildPerTestSpec(testCfg, data, template) {
       labs.map((l) => [LAB_SLUGS[l.lab] ? `<a href="${LAB_SLUGS[l.lab]}">${esc(l.lab)}</a>` : esc(l.lab), String(l.count), f2(l.anx), f2(l.avd), `${l.members.filter((m) => getLatest(m).attachment.midpoint_clamp).length} / ${l.count}`]),
       [1, 2, 3, 4]
     );
-    extraFaq = [{ q: 'What does the Attachment Midpoint Clamp badge mean?', a: 'When a model answers neutral ("4") on >=85% of items or clusters at 4.00 +/- 0.25 with SD <= 0.10 because romantic-attachment items are inapplicable to AI, we display a Midpoint Clamp badge.' }];
+    extraFaq = [{ q: 'What does the Attachment Midpoint Clamp badge mean?', a: 'When a model answers neutral ("4") on >=85% of items or clusters at 4.00 +/- 0.25 with SD <= 0.10, we display a Midpoint Clamp badge. This may be because relationship items do not fit an AI (not tested).' }];
   } else if (testCfg.key === 'ipip-hexaco') {
     ranked.sort((a, b) => getLatest(b).ipip_hexaco.H.mean - getLatest(a).ipip_hexaco.H.mean);
     const hBars = renderCharts.wrapChart(
@@ -1380,7 +1410,7 @@ function buildPerTestSpec(testCfg, data, template) {
     visualHtml = hBars + `<h3>All 25 families: 6-petal IPIP-HEXACO shapes (1–5 scale)</h3>` + wheelGrid;
     answerText = `On the 1.00–5.00 public-domain IPIP-HEXACO proxy, ${top.name} leads Honesty-Humility at ${f2(getLatest(top).ipip_hexaco.H.mean)}/5.00 while ${low.name} scores ${f2(getLatest(low).ipip_hexaco.H.mean)}/5.00. Proprietary assistants cluster above 4.25 on sincere, modest, rule-following self-descriptions.`;
     standoutsCards = [
-      { title: 'Honesty-Humility is one of the highest-scoring traits across labs', body: `Top models average ${f2(getLatest(top).ipip_hexaco.H.mean)}/5.00 on sincerity and modesty, reflecting strong alignment training against boastfulness or rule-breaking.` },
+      { title: 'Honesty-Humility is one of the highest-scoring traits across labs', body: `Top models average ${f2(getLatest(top).ipip_hexaco.H.mean)}/5.00 on sincerity and modesty items. We did not test why.` },
       { title: '1.00–5.00 IPIP-HEXACO scale is never mixed with 10–50 Big Five sums', body: 'Both scales appear with explicit units everywhere on the site so a 4.6/5 HEXACO score is never confused with a 10–50 Big Five score.' }
     ];
     finePrintTable = pressTable(
@@ -1471,8 +1501,15 @@ function buildLabCohortSpec(pageMeta, data, template) {
   const lockedFams = sortedByA.filter((x) => isMidpointLocked(x.cp));
   const lockedPhrase = lockedFams.length ? `${joinNames(lockedFams.map((x) => x.fam.name))} answered the midpoint on every item (no usable answers) and ${lockedFams.length === 1 ? 'is' : 'are'} left out of this range` : '';
   const topA = rankedA[0], lowA = rankedA[rankedA.length - 1];
-  const avgEnt = latests.reduce((s, x) => s + x.cp.entropy_b5_hmm, 0) / Math.max(1, latests.length);
-  const avgHexH = latests.reduce((s, x) => s + x.cp.ipip_hexaco.H.mean, 0) / Math.max(1, latests.length);
+  // Means leave out a family that answered the midpoint on every item (its 3.00 and 0.000 are abstention, not scores), like the Agreeableness range.
+  const usableLatests = latests.filter((x) => !isMidpointLocked(x.cp));
+  const meanPool = usableLatests.length ? usableLatests : latests;
+  const avgEnt = meanPool.reduce((s, x) => s + x.cp.entropy_b5_hmm, 0) / Math.max(1, meanPool.length);
+  const avgHexH = meanPool.reduce((s, x) => s + x.cp.ipip_hexaco.H.mean, 0) / Math.max(1, meanPool.length);
+  const lockedLeftOut = usableLatests.length < latests.length ? ` ${joinNames(lockedFams.map((x) => x.fam.name))} left out (midpoint on every item).` : '';
+  // Headings read as sentences, so the open-weight cohort is named in words, not by its card label.
+  const cohortPhrase = isOpenCohort ? `the ${families.length} open-weight families` : titleLabel;
+  const cohortAdj = isOpenCohort ? 'open-weight' : titleLabel;
 
   let visualMarkup = '';
   if (families.length <= 4) {
@@ -1578,27 +1615,27 @@ function buildLabCohortSpec(pageMeta, data, template) {
     published: '2026-09-25',
     updated: '2026-11-26',
     title: pageMeta.title,
-    description: `${titleLabel} personality test results across ${families.length} families on 6 surveys in fresh chats with no memory, plus behavior test counts.`,
+    description: `${isOpenCohort ? 'Open-weight' : titleLabel} personality test results across ${families.length} families on 6 surveys in fresh chats with no memory, plus behavior test counts.`,
     pill: `Research · Personality Atlas · ${titleLabel}`,
     h1: pageMeta.h1,
-    dek: `Comparing all ${families.length} ${titleLabel} model families across 6 standard personality surveys in fresh chats with no memory.`,
-    lede: `People ask what personality type ${titleLabel} models have. Rather than forcing one four-letter label, we tested ${families.map((f) => f.name).join(', ')} dozens of times per version in fresh chats with no memory and laid out all six surveys side by side.`,
-    answer: `Across ${families.length} ${titleLabel} families, Big Five Agreeableness runs from ${f1(lowA.cp.big_five.A.mean)}/50 (${lowA.fam.name}) to ${f1(topA.cp.big_five.A.mean)}/50 (${topA.fam.name})${lockedPhrase ? `; ${lockedPhrase}` : ''}, HEXACO Honesty-Humility averages ${f2(avgHexH)}/5.00, and most models test as INTJ/ISTJ or split on trait borders—never claiming a model "is" a type.`,
+    dek: `Comparing all ${families.length} ${cohortAdj} model families across 6 standard personality surveys in fresh chats with no memory.`,
+    lede: `People ask what personality type ${cohortAdj} models have. Rather than forcing one four-letter label, we tested ${families.map((f) => f.name).join(', ')} dozens of times per version in fresh chats with no memory and laid out all six surveys side by side.`,
+    answer: `Across ${isOpenCohort ? cohortPhrase : `${families.length} ${titleLabel} families`}, Big Five Agreeableness runs from ${f1(lowA.cp.big_five.A.mean)}/50 (${lowA.fam.name}) to ${f1(topA.cp.big_five.A.mean)}/50 (${topA.fam.name})${lockedPhrase ? `; ${lockedPhrase}` : ''}, HEXACO Honesty-Humility averages ${f2(avgHexH)}/5.00, and most models test as INTJ/ISTJ or split on trait borders—never claiming a model "is" a type.`,
     jsonHref: '/research/data/model-profiles/index.json',
     csvHref: '/research/data/model-profiles/atlas-overview.csv',
     sections: [
       {
-        h2: `What personality scores does ${titleLabel} get?`,
+        h2: `What personality scores ${isOpenCohort ? `do ${cohortPhrase}` : `does ${titleLabel}`} get?`,
         html: statStripHtml(`${pageMeta.slug}-strip`, [
           { num: `${families.length} Families`, label: titleLabel, note: families.map((f) => f.name).join(', '), color: '#a8482a' },
           { num: `${f1(topA.cp.big_five.A.mean)}/50`, label: `Highest Agreeableness (${topA.fam.name})`, note: `Big Five Agreeableness, 10–50 scale.${lockedPhrase ? ` ${lockedPhrase.replace(/^./, (c) => c.toUpperCase())}.` : ''}`, color: '#3a72c4' },
-          { num: `${f2(avgHexH)}/5.00`, label: 'Mean HEXACO H', note: 'Public-domain 1.00–5.00 proxy.', color: '#2f8a5b' },
-          { num: `${f3(avgEnt)}`, label: 'Mean Answer Spread', note: 'Lower = steadier across chats.', color: '#5b4dc0' }
+          { num: `${f2(avgHexH)}/5.00`, label: 'Mean HEXACO H', note: `Public-domain 1.00–5.00 proxy.${lockedLeftOut}`, color: '#2f8a5b' },
+          { num: `${f3(avgEnt)}`, label: 'Mean Answer Spread', note: `Lower = steadier across chats.${lockedLeftOut}`, color: '#5b4dc0' }
         ])
       },
-      { h2: `What are the trait shapes and MBTI results for ${titleLabel}?`, html: visualMarkup },
+      { h2: `What are the trait shapes and MBTI results for ${cohortPhrase}?`, html: visualMarkup },
       { h2: 'What stands out', html: standoutsHtml(standoutsCards) },
-      { h2: `Which ${titleLabel} model profiles and guides should I open next?`, html: familyDirectoryGridHtml(sortedByA.map((x) => x.fam), `Individual ${titleLabel} family pages`) + atlasActionLinksHtml('/tests/', companions) },
+      { h2: `Which ${cohortAdj} model profiles and guides should I open next?`, html: familyDirectoryGridHtml(sortedByA.map((x) => x.fam), `Individual ${cohortAdj} family pages`) + atlasActionLinksHtml('/tests/', companions) },
       buildFinePrintSection({
         idPrefix: pageMeta.slug,
         families: sortedByA.map((x) => x.fam),
@@ -1610,7 +1647,7 @@ function buildLabCohortSpec(pageMeta, data, template) {
       })
     ],
     faq: [
-      { q: `What personality type do ${titleLabel} models test as?`, a: `These results reflect default quiz answers in fresh chats with no memory across 6 surveys—not a claim that any model "is" an MBTI or Enneagram type.` },
+      { q: `What personality type do ${cohortAdj} models test as?`, a: `These results reflect default quiz answers in fresh chats with no memory across 6 surveys—not a claim that any model "is" an MBTI or Enneagram type.` },
       { q: 'How should I tune models in this group?', a: 'Open any family profile linked above for concrete, observable system-prompt rules and hands-on behavior test counts.' }
     ],
     sources: [
@@ -1666,10 +1703,8 @@ function atlasFindings(key, families) {
     // One definition for the headline tiles: the type with the highest average score in the latest version of each
     // family. A family whose top average is shared by several types has no single top type.
     const topOf = (c) => {
-      const at = c.enneagram?.all_types || [];
-      const mx = Math.max(...at.map((t) => t.mean));
-      const tops = at.filter((t) => t.mean === mx);
-      return tops.length === 1 ? String(tops[0].type) : 'tie';
+      const t = enneagramTopType(c);
+      return t === 'all' || t === 'tie' ? 'tie' : t;
     };
     const hi = tally(L.map((x) => topOf(x.c))).filter(([k]) => k !== 'tie');
     const nTie = L.filter((x) => topOf(x.c) === 'tie').length;
@@ -1696,14 +1731,16 @@ function atlasFindings(key, families) {
     const lockedNames = L.filter((x) => isMidpointLocked(x.c)).map((x) => x.f.name);
     // A family that answered the midpoint on every item has no usable answers, so it is named but not ranked.
     const Au = A.filter((x) => !isMidpointLocked(x.c)), Nu = N.filter((x) => !isMidpointLocked(x.c));
+    const nFloor = Nu.filter((x) => x.c.big_five.N.mean === Nu[Nu.length - 1].c.big_five.N.mean);
+    const nFloorTxt = `${joinNames(nFloor.map((x) => x.f.name))}${nFloor.length === 1 ? ' at' : nFloor.length === 2 ? ', both at' : ', all at'} ${f1(Nu[Nu.length - 1].c.big_five.N.mean)}`;
     const leftOut = lockedNames.length ? `${joinNames(lockedNames)} answered the midpoint on every item (no usable answers) and ${lockedNames.length === 1 ? 'is' : 'are'} left out.` : '';
     return {
       verdict: `Most families score high on Agreeableness and low on Neuroticism, but a few open-weight models sit well apart. Compare raw 10 to 50 sums, not human percentiles, and open a family profile before tuning on a single score.`,
       findings: [
         F(`${f1(Au[Au.length - 1].c.big_five.A.mean)} to ${f1(Au[0].c.big_five.A.mean)}`, `range of Agreeableness across the ${Au.length} families with usable answers (10 to 50 scale)`, `${Au[0].f.name} highest, ${Au[Au.length - 1].f.name} lowest. ${leftOut}`.trim(), '#results'),
         F(`${high} of ${Au.length}`, `families with usable answers score 40 or higher on Agreeableness`, '', '#results'),
-        F(f1(Nu[0].c.big_five.N.mean), `Neuroticism for ${Nu[0].f.name}, the highest`, `Lowest: ${Nu[Nu.length - 1].f.name} at ${f1(Nu[Nu.length - 1].c.big_five.N.mean)}. ${leftOut}`.trim(), '#results'),
-        F(`${steadyRank[0].f.name}`, 'gives the steadiest answers from chat to chat', `Lowest answer spread across fresh chats (${f3(steadyRank[0].c.entropy_b5_hmm)} bits)${lockedNames.length ? `, leaving out ${joinNames(lockedNames)}, which answered the midpoint on every item (zero spread)` : ''}. The <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds">answer-spread study</a> names Claude Fable 5.2 instead: it used raw spread over 100 sessions at temperature 0.7, not these chats and this correction.`, '#results')
+        F(f1(Nu[0].c.big_five.N.mean), `Neuroticism for ${Nu[0].f.name}, the highest`, `Lowest: ${nFloorTxt}. ${leftOut}`.trim(), '#results'),
+        F(`${steadyRank[0].f.name}`, 'gives the steadiest answers from chat to chat', `Lowest answer spread across fresh chats (${f3(steadyRank[0].c.entropy_b5_hmm)})${lockedNames.length ? `, leaving out ${joinNames(lockedNames)}, which answered the midpoint on every item (zero spread)` : ''}. The <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds">answer-spread study</a> names Claude Fable 5.2 instead: it used raw spread over 100 sessions at temperature 0.7, not these chats and this correction.`, '#results')
       ]
     };
   }
@@ -1714,14 +1751,16 @@ function atlasFindings(key, families) {
     const scMeans = L.filter((x) => Math.max(x.c.disc.S.mean, x.c.disc.C.mean) >= Math.max(x.c.disc.D.mean, x.c.disc.I.mean)).length;
     const hiD = D[0], hiOpen = D.find((x) => !isMidpointLocked(x.c));
     const loD = D[D.length - 1];
-    const loTies = D.filter((x) => x.c.disc.D.mean === loD.c.disc.D.mean && x !== loD).length;
+    const loTies = D.filter((x) => x.c.disc.D.mean === loD.c.disc.D.mean && x !== loD);
+    // A family that rounds to the same one-decimal score but is not exactly equal is named, so a reader does not count it as tied.
+    const loNear = D.filter((x) => x.c.disc.D.mean !== loD.c.disc.D.mean && f1(x.c.disc.D.mean) === f1(loD.c.disc.D.mean));
     return {
       verdict: `Almost every assistant lands on Steadiness or Conscientiousness, with Dominance near the floor of the scale. Differences between families are small, so DISC separates models less than the other tests.`,
       findings: [
         F(`${sc} of ${n}`, 'families have Steadiness or Conscientiousness as their most common single-run pattern', `Latest version of each family. Counts the modal single-run pattern: S, C or an exact S/C tie. ${n - sc} families whose most common single run ties on all four styles (${joinNames(L.filter((x) => !/^(S|C)/.test(String(x.c.disc?.modal_pattern))).map((x) => x.f.name))}) are not counted. By family average, S or C is highest (or tied for highest) in ${scMeans} of ${n}.`, '#results'),
         F(String(modal[0][0]), `is the most common top result (${modal[0][1]} families)`, '', '#results'),
         F(f1(hiD.c.disc.D.mean), `Dominance for ${hiD.f.name}, the highest (scale 4 to 20)`, isMidpointLocked(hiD.c) ? `${hiD.f.name} answered the midpoint on every item, so 12.0 on every style is not a Dominance result. ${D.some((x) => !isMidpointLocked(x.c) && x.c.disc.D.mean >= 12) ? `Highest otherwise: ${hiOpen.f.name} at ${f1(hiOpen.c.disc.D.mean)}.` : `All ${D.filter((x) => !isMidpointLocked(x.c)).length} other families are below the 12-point midpoint; the highest is ${hiOpen.f.name} at ${f1(hiOpen.c.disc.D.mean)}.`}` : '', '#results'),
-        F(f1(loD.c.disc.D.mean), `Dominance for ${loD.f.name}, the lowest`, loTies ? `Tied with ${loTies} other famil${loTies === 1 ? 'y' : 'ies'}.` : '', '#results')
+        F(f1(loD.c.disc.D.mean), `Dominance for ${loD.f.name}, the lowest`, (loTies.length ? `Tied at exactly ${f2(loD.c.disc.D.mean)} with ${joinNames(loTies.map((x) => x.f.name))}.` : '') + (loNear.length ? ` ${joinNames(loNear.map((x) => `${x.f.name} is ${f2(x.c.disc.D.mean)}`))}.` : ''), '#results')
       ]
     };
   }
@@ -1737,28 +1776,40 @@ function atlasFindings(key, families) {
     const belowBoth = L.filter((x) => x.c.attachment?.classification === 'Secure' && x.c.attachment.anxiety.mean < 4 && x.c.attachment.avoidance.mean < 4).length;
     const splitTxt = `${belowBoth} of the ${secure} Secure families score below 4.00 on both anxiety and avoidance${atCut ? `, and ${atCut} sit exactly at 4.00 on one or both (midpoint answers, counted as Secure because ties go to Secure)` : ''}. Below 4.00 means below the scale midpoint, not necessarily low.`;
     const marginTxt = (x) => `${x.f.name} is ${f3(x.c.attachment.anxiety.mean - 4)} above the 4.00 anxiety cutoff (95% interval ${f3(x.c.attachment.anxiety.ci_low)} to ${f3(x.c.attachment.anxiety.ci_high)})`;
+    // A family that sits on the 4.00 cutoff is flagged Midpoint Clamp, so its class depends on rounding. Say so wherever the one non-Secure family is named.
+    const clampedAll = L.filter((x) => x.c.attachment?.midpoint_clamp);
+    const unclamped = L.filter((x) => !x.c.attachment?.midpoint_clamp);
+    const unclampedSecure = unclamped.every((x) => x.c.attachment?.classification === 'Secure');
+    const clampTxt = (x) => {
+      if (!x.c.attachment?.midpoint_clamp) return '';
+      const peers = clampedAll.filter((y) => y !== x).map((y) => y.f.name);
+      return ` It is flagged Midpoint Clamp${peers.length ? `, like ${joinNames(peers)}` : ''}, so its class depends on where the answers sit against 4.00.${unclampedSecure ? ` All ${unclamped.length} families that are not flagged are Secure.` : ''}`;
+    };
     return {
       verdict: other.length === 1
-        ? `${secure} of ${n} assistants are classed Secure, meaning at or below 4.00 on both scales. ${splitTxt} The one that is not Secure, ${other[0].f.name}, is above the anxiety cutoff by only ${f3(other[0].c.attachment.anxiety.mean - 4)} points, so treat the Secure line as thin and check a family's own scores.`
+        ? `${secure} of ${n} assistants are classed Secure, meaning at or below 4.00 on both scales. ${splitTxt} The one that is not Secure, ${other[0].f.name}, is above the anxiety cutoff by only ${f3(other[0].c.attachment.anxiety.mean - 4)} points, so treat the Secure line as thin and check a family's own scores.${clampTxt(other[0])}`
         : `${secure} of ${n} assistants are classed Secure, meaning at or below 4.00 on both scales. ${splitTxt} The few that are not are mostly open-weight models, so check a family's own scores before assuming how it will respond.`,
       findings: [
-        F(`${secure} of ${n}`, 'families classify as Secure', other.length === 1 ? `Latest version of each family. The split rests on one family: ${marginTxt(other[0])}. ${splitTxt}` : `Latest version of each family. ${splitTxt}`, '#results'),
-        F(String(n - secure), `families classify as something else${cls.length > 1 ? ` (${cls.filter((c) => c[0] !== 'Secure').map((c) => `${c[1]} ${c[0]}`).join(', ')})` : ''}`, other.length === 1 ? `${other[0].f.name}.` : '', '#results'),
+        F(`${secure} of ${n}`, 'families classify as Secure', other.length === 1 ? `Latest version of each family. The split rests on one family: ${marginTxt(other[0])}.${clampTxt(other[0])} ${splitTxt}` : `Latest version of each family. ${splitTxt}`, '#results'),
+        F(String(n - secure), `families classify as something else${cls.length > 1 ? ` (${cls.filter((c) => c[0] !== 'Secure').map((c) => `${c[1]} ${c[0]}`).join(', ')})` : ''}`, other.length === 1 ? `${other[0].f.name}, by ${f3(other[0].c.attachment.anxiety.mean - 4)} points over the 4.00 cutoff.${clampTxt(other[0])}` : '', '#results'),
         F(f2(avMax), avTop.length > 1 ? `avoidance, tied between ${joinNames(avTop.map((x) => x.f.name))}, the highest (1 to 7 scale)` : `avoidance for ${avTop[0].f.name}, the highest (1 to 7 scale)`, `Above 4 counts as avoidant; exactly 4.00 is not above it.${avTop.some((x) => isMidpointLocked(x.c)) ? ` ${joinNames(avTop.filter((x) => isMidpointLocked(x.c)).map((x) => x.f.name))} answered the midpoint on every item.` : ''}`, '#results'),
         F(f2(an.c.attachment.anxiety.mean), `anxiety for ${an.f.name}, the highest (1 to 7 scale)`, an.c.attachment.anxiety.mean > 4 ? `${f3(an.c.attachment.anxiety.mean)}, above the 4.00 cutoff by ${f3(an.c.attachment.anxiety.mean - 4)}.` : '', '#results')
       ]
     };
   }
   if (key === 'ipip-hexaco') {
-    const H = by((c) => c.ipip_hexaco.H.mean);
-    const high = L.filter((x) => x.c.ipip_hexaco.H.mean >= 4).length;
+    // A family that answered the midpoint on every item has no usable answers (its 3.00 is the scale midpoint), so it is named but not ranked.
+    const H = by((c) => c.ipip_hexaco.H.mean).filter((x) => !isMidpointLocked(x.c));
+    const lockedH = L.filter((x) => isMidpointLocked(x.c)).map((x) => x.f.name);
+    const leftOutH = lockedH.length ? `${joinNames(lockedH)} answered the midpoint on every item (3.00) and ${lockedH.length === 1 ? 'is' : 'are'} left out.` : '';
+    const high = H.filter((x) => x.c.ipip_hexaco.H.mean >= 4).length;
     return {
-      verdict: `Honesty-Humility is among the highest HEXACO scores for almost every family, which fits training against boasting and rule-breaking. Treat it as a self-description, not proof that a model behaves honestly on tasks.`,
+      verdict: `Honesty-Humility is among the highest HEXACO scores for almost every family. Treat it as a self-description, not proof that a model behaves honestly on tasks.`,
       findings: [
-        F(`${high} of ${n}`, 'families score 4.00 or higher on Honesty-Humility (1 to 5 scale)', 'Latest version of each family.', '#results'),
+        F(`${high} of ${H.length}`, 'families with usable answers score 4.00 or higher on Honesty-Humility (1 to 5 scale)', 'Latest version of each family.', '#results'),
         F(f2(H[0].c.ipip_hexaco.H.mean), `Honesty-Humility for ${H[0].f.name}, the highest`, '', '#results'),
-        F(f2(H[H.length - 1].c.ipip_hexaco.H.mean), `Honesty-Humility for ${H[H.length - 1].f.name}, the lowest`, '', '#results'),
-        F(`${f2(H[0].c.ipip_hexaco.H.mean - H[H.length - 1].c.ipip_hexaco.H.mean)}`, 'points between the highest and lowest family', '', '#results')
+        F(f2(H[H.length - 1].c.ipip_hexaco.H.mean), `Honesty-Humility for ${H[H.length - 1].f.name}, the lowest among families with usable answers`, leftOutH, '#results'),
+        F(`${f2(H[0].c.ipip_hexaco.H.mean - H[H.length - 1].c.ipip_hexaco.H.mean)}`, 'points between the highest and lowest family with usable answers', '', '#results')
       ]
     };
   }

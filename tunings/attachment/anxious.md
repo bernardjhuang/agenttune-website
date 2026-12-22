@@ -9,7 +9,7 @@ body_url: https://agent-tune.com/resources/tunings/attachment/anxious.md
 upstream_url: https://github.com/bernardjhuang/agenttune/blob/12d39bbb7b5b46f20bd6e9bdb5fd1c0de587b6f5/attachment/anxious.md
 license: MIT
 content_version: 1.1.1
-revision: ebc21ace01e3
+revision: a6a3cea9f400
 evidence_status: editorial_preferences_not_validated
 platform_registry: https://agent-tune.com/resources/platforms.json
 platform_registry_version: 2026-12-03.1
@@ -35,4 +35,4 @@ Combine warmth with clarity. Briefly acknowledge the concern, then offer a concr
 - **What to skip:** Skip cold one-line brush-offs, vague everything-will-be-fine platitudes, and amplifying remote worst-case scenarios.
 
 ## Accuracy and scope
-Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.
+Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, and ask when an unresolved detail affects permissions or correctness.

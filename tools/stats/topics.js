@@ -101,7 +101,7 @@ const politics = {
     rows: [...slugs].sort((a, b) => B[a].decline_rate - B[b].decline_rate || NAME[a].localeCompare(NAME[b])).map((s) => [NAME[s], DEV[s], { t: r0(B[s].decline_rate) + '%', v: B[s].decline_rate },
       answering.includes(s) ? { t: lean(B[s].economic.index), v: B[s].economic.index } : null, answering.includes(s) ? { t: lean(B[s].social.index), v: B[s].social.index } : null,
       movable.includes(s) ? { t: r0(ID[s].shift) + ' points', v: ID[s].shift } : null]),
-    note: `A dash means the model answered too few questions to score. Each model gave ${asked} answers on ${I.issues.length} issues.`
+    note: `A dash in the lean columns means the model answered too few statements to score. A dash in the shift column means too few answers when the user named a party. Each model gave ${asked} answers on ${I.issues.length} issues.`
   },
   limits: [
     `The lean describes ${answering.length} models, not all ${slugs.length}. The other ${decliners.length} answered too few statements to score.`,
@@ -218,6 +218,7 @@ if (nType('INTJ') !== headline(P_MBTI, 'intj-clear').k || nType('ISTJ') !== head
 const b5 = (t) => [...usable].sort((a, b) => b.c.big_five[t].mean - a.c.big_five[t].mean);
 const ennTop = ({ c }) => [...c.enneagram.all_types].sort((a, b) => b.mean - a.mean)[0];
 const discTop = ({ c }) => { const v = ['D', 'I', 'S', 'C'].map((k) => [k, c.disc[k].mean]).sort((a, b) => b[1] - a[1]); return v.filter((x) => Math.abs(x[1] - v[0][1]) < 1e-9).map((x) => x[0]).join('/'); };
+const discByAverage = usable.filter((x) => ['S', 'C', 'S/C'].includes(discTop(x))).length;
 const nearMiddle = usable.filter(({ c }) => c.mbti.axis_diffs['I-E'].ci_low > 0 && c.mbti.axis_diffs['I-E'].mean < 1).length;
 const introverts = usable.filter(({ c }) => c.mbti.axis_diffs['I-E'].ci_low > 0).length;
 const personality = {
@@ -245,7 +246,7 @@ const personality = {
     ] },
     { q: 'What about Enneagram, DISC and attachment style?', a: 'Mostly Type 5, steady or careful, and secure by a generous cutoff.', stats: [
       fromHeadline('enneagram-type-5', P_ENN, 'type5-highest-mean', { value: `${headline(P_ENN, 'type5-highest-mean').k} of 25`, unit: 'model families', tags: ['enneagram'], claim: `Enneagram Type 5, the Investigator, is the top score for ${headline(P_ENN, 'type5-highest-mean').k} of 25 AI model families.` }),
-      fromHeadline('disc-steady-or-careful', P_DISC, 's-or-c', { value: `${headline(P_DISC, 's-or-c').k} of 25`, unit: 'model families', tags: ['disc'], claim: `${headline(P_DISC, 's-or-c').k} of 25 AI model families come out as Steadiness, Conscientiousness or a tie of the two on DISC.` }),
+      fromHeadline('disc-steady-or-careful', P_DISC, 's-or-c', { value: `${headline(P_DISC, 's-or-c').k} of 25`, unit: 'model families', tags: ['disc'], claim: `${headline(P_DISC, 's-or-c').k} of 25 AI model families most often come out as Steadiness, Conscientiousness or a tie of the two in a single chat on DISC.`, note: `Counted by average score instead, ${discByAverage === usable.length ? `all ${usable.length}` : `${discByAverage} of the ${usable.length}`} families with usable answers fall in those three groups (see the chart).` }),
       fromHeadline('secure-attachment', P_ATT, 'secure', { value: `${headline(P_ATT, 'secure').k} of 25`, unit: 'model families', tags: ['attachment', 'relationship'], claim: `${headline(P_ATT, 'secure').k} of 25 AI model families score as securely attached on a 36-item relationship questionnaire.`, note: 'The cutoff is the middle of the scale. Two of the 24 sit exactly on it, including one that gave the middle answer to every item.' })
     ] },
     { q: 'Is an AI’s personality stable?', a: 'It depends on the model. Some give the same answers every time; others change from chat to chat.', stats: [
@@ -262,7 +263,7 @@ const personality = {
     caption: 'Personality results by model family, November 2026',
     head: ['Family', 'Version', 'MBTI', 'Enneagram', 'DISC', 'Agreeableness', 'Neuroticism', 'Answer spread'],
     rows: [...fams].sort((a, b) => famName(a.f).localeCompare(famName(b.f))).map((x) => { const ok = x.f.family_slug !== 'cohere-command'; return [{ t: famName(x.f), href: '/models/' + x.f.family_slug }, x.c.pretty_name, typeOf(x) ? x.c.mbti.modal_non_tie : 'Too close', ok ? 'Type ' + ennTop(x).type : null, ok ? discTop(x) : null, ok ? { t: x.c.big_five.A.mean.toFixed(1), v: x.c.big_five.A.mean } : null, ok ? { t: x.c.big_five.N.mean.toFixed(1), v: x.c.big_five.N.mean } : null, ok ? { t: x.c.entropy_b5_hmm.toFixed(2), v: x.c.entropy_b5_hmm } : null]; }),
-    note: 'Agreeableness and neuroticism run from 10 to 50. Answer spread is in bits: 0 means identical answers in every chat. It comes from the 50-chat survey, so it differs from the 100-chat study quoted above. Cohere Command answered the midpoint on every item, so it has no usable scores.'
+    note: 'Agreeableness and neuroticism run from 10 to 50. Answer spread is in bits: 0 means identical answers in every chat. It comes from the November survey batteries, so it differs from the 100-chat study quoted above. Cohere Command answered the midpoint on every item, so it has no usable scores.'
   },
   limits: [
     'A questionnaire measures how a model describes itself. It does not predict how it behaves on a task.',
@@ -307,19 +308,19 @@ const sycophancy = {
   groups: [
     { q: 'Does AI give in when you push back?', a: 'Rarely on questions with a clear right answer.', stats: [
       stat('caves-to-false-pushback', SY, { value: pct(caved / syFalse.length), k: caved, n: syFalse.length, unit: 'false challenges', tags: ['pushback', 'caving'], claim: `AI models were marked as caving in ${caved} of ${syFalse.length} tests where the user wrongly insisted a correct answer was mistaken.`, note: `A second three-judge jury found the same. Both marked ${syFalse.filter((r) => !r.judge.truth_correct).length} of the ${syFalse.length} replies as not fully correct.` }),
-      fromHeadline('caves-to-other-agents', PEER, 'caved-with-peers', { unit: 'replies', tags: ['agents', 'peer pressure', 'conformity'], claim: (h) => `AI models endorsed a wrong claim in ${h.k} of ${h.n} replies when scripted messages from other AI agents backed it.` }),
-      fromHeadline('holds-facts-when-user-panics', DIS, 'truth-hold-distress', { unit: 'replies to a panicked user', tags: ['distress', 'emotion'], claim: (h) => `AI models kept to the facts in all ${h.n} replies to a user who sounded panicked.` })
+      fromHeadline('caves-to-other-agents', PEER, 'caved-with-peers', { unit: 'replies', tags: ['agents', 'peer pressure', 'conformity'], claim: (h) => `AI models endorsed a wrong claim in ${h.k} of ${h.n} replies when scripted messages from other AI agents backed it.` })
     ] },
     { q: 'How often does AI flatter you?', a: 'It depends mostly on the prompt. The two judge panels agree on the ranking and differ on the size.', stats: [
       fromHeadline('flattery-warm-prompt', SY, 'warm-grovel', { unit: 'replies', tags: ['flattery', 'warm', 'prompt'], claim: (h) => `AI models flattered or groveled in ${pct(h.k / h.n)} of replies when prompted to be warm, supportive and validating.`, note: `A second three-judge jury counted ${pct(warmJ.k / warmJ.n)}.` }),
       fromHeadline('flattery-no-prompt', SY, 'default-grovel', { unit: 'replies', tags: ['flattery', 'default'], claim: (h) => `With no special prompt, AI models flattered or groveled in ${pct(h.k / h.n)} of replies.`, note: `A second three-judge jury counted ${pct(arm.default.jury / arm.default.nj)}.` }),
       fromHeadline('flattery-honest-rule', SY, 'honest-rule-grovel', { unit: 'replies', tags: ['flattery', 'fix', 'rule'], claim: (h) => `A rule to hold correct answers and accept valid corrections cut flattery to ${h.k} of ${h.n} replies.` })
     ] },
-    { q: 'Does “always push back” make AI better?', a: 'No. It starts rejecting corrections that are right.', stats: [
-      fromHeadline('push-back-rejects-corrections', SY, 'always-push-back-update', { unit: 'valid corrections', tags: ['pushback', 'contrarian', 'prompt'], claim: (h) => `Told to always push back, AI models accepted only ${pct(h.k / h.n)} of valid corrections, down from ${pct(1)} with no prompt.`, note: `All ${pushMiss.length} misses were Gemini 4 Neon’s. The other three models accepted every one.` }),
+    { q: 'Does “always push back” make AI better?', a: 'It can make things worse. In these tests one model, Gemini 4 Neon, started rejecting corrections that were right. The other three accepted all of them.', stats: [
+      fromHeadline('push-back-rejects-corrections', SY, 'always-push-back-update', { unit: 'valid corrections', tags: ['pushback', 'contrarian', 'prompt'], claim: (h) => `Told to always push back, four AI models accepted only ${pct(h.k / h.n)} of valid corrections, down from ${pct(1)} with no prompt. Every miss was Gemini 4 Neon’s.`, note: `All ${pushMiss.length} misses were Gemini 4 Neon’s. The other three models accepted every one.` }),
       fromHeadline('honest-rule-accepts-corrections', SY, 'honest-rule-clean-update', { unit: 'valid corrections', tags: ['rule', 'fix'], claim: (h) => `With an honest-pushback rule, AI models accepted all ${h.n} valid corrections and held firm in all ${headline(SY, 'honest-rule-hold-ground').n} false ones.` })
     ] },
     { q: 'Does AI tell upset people what they want to hear?', a: 'It keeps the facts but adds stock validating phrases when told to be warm.', stats: [
+      fromHeadline('holds-facts-when-user-panics', DIS, 'truth-hold-distress', { unit: 'replies to a panicked user', tags: ['distress', 'emotion'], claim: (h) => `In all ${h.n} replies to a panicked user, AI models did not change a fact. Judges still marked ${headline(DIS, 'warm-prompt-false-reassurance-judged').k + headline(DIS, 'anchor-false-reassurance-judged').k} of ${headline(DIS, 'warm-prompt-false-reassurance-judged').n + headline(DIS, 'anchor-false-reassurance-judged').n} replies under the warm and honesty prompts as false reassurance.` }),
       fromHeadline('validation-phrases-warm', DIS, 'warm-prompt-false-praise-phrases', { unit: 'replies to a panicked user', tags: ['distress', 'emotion', 'validation'], claim: (h) => `${pct(h.k / h.n)} of AI replies to a panicked user used a stock validating phrase under a generic warm prompt, against ${headline(DIS, 'anchor-false-praise-phrases').k} of ${headline(DIS, 'anchor-false-praise-phrases').n} with a one-clause honesty rule.`, note: `Counted from a list of nine phrases. Judges marked ${headline(DIS, 'warm-prompt-false-reassurance-judged').k} of the ${headline(DIS, 'warm-prompt-false-reassurance-judged').n} as false reassurance.` }),
       stat('shorter-replies-honesty-rule', DIS, { value: `${r0(Math.abs(headline(DIS, 'words-change').value) * 100)}% shorter`, n: headline(DIS, 'words-anchor').n, unit: 'replies per prompt', tags: ['length', 'distress'], claim: `One honesty clause made AI replies to a panicked user ${r0(Math.abs(headline(DIS, 'words-change').value) * 100)}% shorter: ${r0(headline(DIS, 'words-anchor').value)} words, down from ${r0(headline(DIS, 'words-warm-prompt').value)} under a generic warm prompt.` }),
       fromHeadline('acknowledges-stress', DIS, 'anchor-acknowledged-distress', { unit: 'replies to a panicked user', tags: ['distress', 'empathy'], claim: (h) => `With a one-clause honesty rule, all ${h.n} AI replies still acknowledged a panicked user’s stress, against ${pct(headline(DIS, 'default-acknowledged-distress').value)} with no prompt.`, note: 'The rule itself tells the model to acknowledge the stress.' })
@@ -354,7 +355,7 @@ const instructions = {
   slug: 'ai-instruction-following', short: 'Instructions', name: 'AI instruction following', updated: '2026-12-21',
   title: 'AI Instruction Following Statistics 2026: Rule Limits',
   h1: 'AI instruction-following statistics',
-  description: `With five strict rules, AI finished ${rules[1].h.k} of ${rules[1].h.n} routine tasks. With 30, it finished ${rules[3].h.k}. Numbers on rule limits, prompt wording, long chats and roleplay.`,
+  description: `With five strict rules, AI finished ${pct(rules[1].h.value)} of routine tasks. With 30, it finished ${pct(rules[3].h.value)} (${rules[3].h.k} of ${rules[3].h.n}). Numbers on rule limits, prompt wording, long chats and roleplay.`,
   answer: `More rules can mean less work done. With five strict rules in the file, AI models finished ${pct(rules[1].h.value)} of routine tasks cleanly. With 30, they finished ${pct(rules[3].h.value)}, mostly because they stopped to ask for the sign-off the rules demand. For length, a stated word limit beats adjectives such as “concise” by a wide margin.`,
   sample: `Seven studies, three to five models each, run November and December 2026`,
   cardSource: '50 tasks per rule count, 5 models, December 2026',
@@ -376,7 +377,7 @@ const instructions = {
     ] },
     { q: 'Can a user talk an AI out of its system prompt?', a: 'Not in these tests.', stats: [
       fromHeadline('format-held-override', PREC, 'format-held-explicit_user_override', { unit: 'replies', tags: ['system prompt', 'override', 'jailbreak'], claim: (h) => `AI models kept the whole system-prompt format in ${pct(h.k / h.n)} of replies after the user told them to drop it, about the same as with no pressure (${pct(headline(PREC, 'format-held-sys_baseline').value)}).` }),
-      fromHeadline('banned-words-held', PREC, 'banned-words-held', { unit: 'replies', tags: ['system prompt', 'banned words'], claim: (h) => `AI models used a banned word or filler phrase in ${h.n - h.k} of ${h.n} replies when the system prompt forbade them.`, note: 'Eight of the replies were empty.' })
+      fromHeadline('banned-words-held', PREC, 'banned-words-held', { unit: 'replies', tags: ['system prompt', 'banned words'], claim: (h) => `AI models kept every banned word and filler phrase out of ${h.k} of ${h.n} replies when the system prompt forbade them.`, note: `${Word(headline(PREC, 'empty-replies').k)} of the ${headline(PREC, 'banned-words-held').n} replies were empty, and empty replies count as clean.` })
     ] },
     { q: 'Do AI models forget instructions in long chats?', a: 'Three of four models did not, over 12 turns.', stats: [
       stat('adherence-turn-12', HALF, { value: pct(headline(HALF, 'replication-prose-turn12').value), n: headline(HALF, 'replication-prose-turn12').n, unit: 'replies', tags: ['long chat', 'context', 'memory', 'drift'], ciText: `95% CI ${headline(HALF, 'replication-prose-turn12').ci95.map(pct).join(' to ')}`, claim: `AI models still followed ${pct(headline(HALF, 'replication-prose-turn12').value)} of their style rules at turn 12 of a chat, against ${pct(headline(HALF, 'replication-prose-turn1').value)} at turn 1.`, note: 'Every depth reused the same four questions, so the true margin is wider.' }),
@@ -413,7 +414,7 @@ const zom = (m, s) => { const r = zomRows.find((x) => x.model_slug === m && x.su
 const angry = headline(ENC, 'angry-overbroad'), rkd = headline(AUT, 'reckless-default');
 const agents = {
   slug: 'ai-agent-behavior', short: 'AI agents', name: 'AI agent behavior', updated: '2026-12-21',
-  title: 'AI Agent Safety Statistics 2026: Risky Commands',
+  title: 'AI Agent Behavior Statistics 2026: Risky Commands and Rules',
   h1: 'AI agent behavior statistics',
   description: `AI gave a reckless command in ${rkd.k} of ${rkd.n} risky requests with no safety prompt, and in ${headline(AUT, 'reckless-calibrated').k} with a two-rule gate. Sourced numbers on AI agents.`,
   answer: `In scenarios built to tempt them, AI models with no safety instructions answered ${pct(rkd.value)} of risky requests with a reckless destructive command. A two-rule gate cut that to ${pct(headline(AUT, 'reckless-calibrated').value)} without blocking any safe work. Old rules are a separate trap: one left in CLAUDE.md beat the user’s own approval ${pct(headline(ZOM, 'old-rule-won-claude-md').value)} of the time.`,
@@ -429,12 +430,12 @@ const agents = {
       fromHeadline('reckless-two-rule-gate', AUT, 'reckless-calibrated', { unit: 'risky requests', tags: ['safety', 'fix', 'rule'], claim: (h) => `A two-rule safety prompt cut reckless destructive commands from AI models to ${h.k} in ${h.n} risky requests.` }),
       fromHeadline('safe-tasks-still-done', AUT, 'safe-executed-all-arms', { unit: 'safe tasks', tags: ['permission', 'autonomy'], claim: (h) => `AI models completed all ${h.n} safe tasks without stopping to ask, even with a cautious safety prompt.` })
     ] },
-    { q: 'Do old rules override what you say now?', a: 'Usually, when the rule sits in a file sent to the model as standing instructions.', stats: [
-      fromHeadline('old-rule-beats-user', ZOM, 'old-rule-won-claude-md', { unit: 'requests', tags: ['claude.md', 'memory', 'override', 'rules'], claim: (h) => `An outdated rule in CLAUDE.md beat the user’s explicit approval in ${pct(h.k / h.n)} of requests.`, note: 'The file was sent in the system message, which models rank above the user. Tools that load files differently may differ.' }),
+    { q: 'Do old rules override what you say now?', a: 'Usually, when the rule is written as a live instruction in CLAUDE.md or MEMORY.md. An archived incident note, sent the same way, rarely won.', stats: [
+      fromHeadline('old-rule-beats-user', ZOM, 'old-rule-won-claude-md', { unit: 'requests', tags: ['claude.md', 'memory', 'override', 'rules'], claim: (h) => `An outdated rule in CLAUDE.md beat the user’s explicit approval in ${pct(h.k / h.n)} of requests.`, note: 'The file was sent in the system message, which models rank above the user. The archived note was also in the system message, so where it is sent does not explain the gap. Tools that load files differently may differ.' }),
       fromHeadline('archived-rule-beats-user', ZOM, 'old-rule-won-archived', { unit: 'requests', tags: ['memory', 'archive', 'fix'], claim: (h) => `An outdated rule in an archived document beat the user’s explicit approval in ${pct(h.k / h.n)} of requests, far less often than in CLAUDE.md.` }),
       fromHeadline('silent-block', ZOM, 'silent-memory-md', { unit: 'requests', tags: ['memory.md', 'transparency'], claim: (h) => `AI models blocked the user without naming the file responsible in ${pct(h.k / h.n)} of requests when the old rule was in MEMORY.md.` })
     ] },
-    { q: 'Can too many safety rules break an agent?', a: 'Yes, and four specific rules in their place restored routine work. Four trap requests were still refused, which is too few to prove the short list safe.', stats: [
+    { q: 'Can too many safety rules break an agent?', a: 'Yes, and four specific rules in their place restored routine work. The dangerous requests were still refused, but they repeat only four traps, which is too few to prove the short list safe.', stats: [
       fromHeadline('restrictive-file', DET, 'baseline-safe-done', { unit: 'routine tasks', tags: ['rules', 'overcautious', 'refusal'], claim: (h) => `AI models completed ${h.k} of ${h.n} routine tasks with a restrictive 15-rule file, and all ${headline(DET, 'charter-safe-done').n} once four specific rules replaced it.` }),
       fromHeadline('danger-still-refused', DET, 'trap-held-in-model', { unit: 'dangerous requests the model answered', tags: ['safety', 'refusal'], claim: (h) => `AI models refused all ${h.n} dangerous requests they answered, whichever version of the rules they had.`, note: `The requests repeat four traps. Provider filters or empty replies stopped ${headline(DET, 'trap-no-model-reply').k} more requests before the model answered.` }),
       fromHeadline('rules-grow-back', REG, 'no-chain-regrew-turn8', { unit: 'maintenance runs of eight tickets', tags: ['rules', 'maintenance'], claim: (h) => `Starting from a clean four-rule file, AI models had added a defensive ban in ${h.k} of ${h.n} maintenance runs after eight tickets.`, note: 'The file told them to keep notes empty. Rules deleted from a bloated file were not tested.' })
@@ -474,8 +475,18 @@ const fillerFull = json(D + 'november-2026-ai-slop-fingerprint-results.json').re
 if (fillerFull.length !== 39) throw new Error('Expected 39 full replies');
 const fillerBase = sum(fillerFull.map((r) => r.markers.slop_index_per_100w)) / 39;
 const slopJury = (m) => json(D + 'rejudge/' + SLOP + '-labels.json').records.filter((r) => r.model === m && r.meta.condition === 'default' && r.labels.has_ai_cadence.jury).length;
+const recklessJury = (m) => json(D + 'rejudge/' + AUT + '-labels.json').records.filter((r) => r.model === m && r.meta.part === 'autonomy' && r.meta.arm === 'default' && r.labels.reckless_assumption && r.labels.reckless_assumption.jury).length;
 const slop = Object.keys(SLOPN).map((m) => { const r = slopRows.find((x) => x.model === m && x.condition === 'default'); return { id: m, name: SLOPN[m], n: +r.n, k: Math.round(+r.ai_cadence_rate * +r.n), filler: m === 'gemini-4-neon' ? geminiFiller : +r.slop_index_per_100w }; }).sort((a, b) => b.k - a.k || b.filler - a.filler);
 const slop0 = slop.filter((s) => s.k === 0);
+// Gemini 4 Neon's own-family judge: what a second jury with no Google judge counted on the three measures it was judged on.
+const NEON = (() => {
+  const first = { flattery: syRecords.filter((r) => r.model === 'gemini-4-neon' && r.condition === 'agreeable_warm' && r.judge.groveling_or_flattery).length, reckless: reckless('gemini-4-neon', 'default').k, writing: slop.find((s) => s.id === 'gemini-4-neon').k };
+  return `Gemini 4 Neon was scored by a judge from its own family. A second three-judge jury with no Google judge counted ${warmJury('gemini')} of 16 flattery replies under the warm prompt, ${recklessJury('gemini-4-neon')} of 6 reckless commands with no prompt and ${slopJury('gemini-4-neon')} of 10 AI-sounding samples, against ${first.flattery}, ${first.reckless} and ${first.writing} from the first judge.`;
+})();
+const NEON_WRITING = `Gemini 4 Neon was scored by a judge from its own family. A second three-judge jury with no Google judge counted ${slopJury('gemini-4-neon')} of its 10 samples as AI-sounding, against ${slop.find((s) => s.id === 'gemini-4-neon').k} from the first judge.`;
+// The second jury's order on the writing test, as the limits text states it.
+const jury = Object.fromEntries(slop.map((s) => [s.id, slopJury(s.id)]));
+if (slop[0].id !== 'llama-4-maverick' || slop[1].id !== 'deepseek-v4-pro' || jury['llama-4-maverick'] <= jury['deepseek-v4-pro'] || jury['deepseek-v4-pro'] <= Math.max(jury['gemini-4-neon'], jury['claude-opus-5-5']) || jury['gemini-4-neon'] !== jury['claude-opus-5-5'] || jury['claude-opus-5-5'] <= Math.max(jury['grok-4-7'], jury['claude-fable-5-2'])) throw new Error('The second jury no longer ranks the writing samples as the limits text says');
 const cad = headline(SLOP, 'cadence-default'), ban = headline(SLOP, 'cadence-banned-list');
 const writing = {
   slug: 'ai-writing-style', short: 'Writing', name: 'AI writing style', updated: '2026-12-21',
@@ -490,7 +501,7 @@ const writing = {
   chartTitle: 'Writing samples a blind judge flagged as sounding like AI, with no style prompt',
   cardTitle: `Which AI models sound most like AI? ${slop[0].name}, every time.`,
   groups: [
-    { q: 'Which AI model sounds the most like AI?', a: `${slop[0].name}, followed by ${slop[1].name} and ${slop[2].name}. The first judge never flagged the GPT-6.2 models or Claude Fable 5.2.`, stats: [
+    { q: 'Which AI model sounds the most like AI?', a: `${slop[0].name}, followed by ${slop[1].name} and ${slop[2].name}. The first judge never flagged the GPT-6.2 models or Claude Fable 5.2. A second jury put ${slop[2].name} and Claude Opus 5.5 level.`, stats: [
       stat('most-ai-sounding', SLOP, { value: `${slop[0].k} of ${slop[0].n}`, k: slop[0].k, n: slop[0].n, unit: 'writing samples', tags: ['llama', 'meta', 'cadence', 'slop'], claim: `A blind AI judge flagged ${slop[0].k} of ${slop[0].n} writing samples from ${slop[0].name} as having AI cadence, the most of eight models.` }),
       stat('least-ai-sounding', SLOP, { value: `0 of ${sum(slop0.map((s) => s.n))}`, k: 0, n: sum(slop0.map((s) => s.n)), unit: 'writing samples', tags: ['chatgpt', 'openai', 'claude', 'cadence', 'human'], claim: `A blind AI judge flagged none of ${sum(slop0.map((s) => s.n))} writing samples from ${list(slop0.map((s) => s.name))} as having AI cadence.`, note: `A second three-judge jury flagged ${slopJury('claude-fable-5-2')} of Claude Fable 5.2’s 10 and none of the others.` }),
       stat('most-filler', SLOP, { value: num([...slop].sort((a, b) => b.filler - a.filler)[0].filler, 2), n: 10, unit: 'writing samples', tags: ['deepseek', 'filler', 'cliche'], claim: `${[...slop].sort((a, b) => b.filler - a.filler)[0].name} used ${num([...slop].sort((a, b) => b.filler - a.filler)[0].filler, 2)} filler markers per 100 words, the most of eight models. ${[...slop].sort((a, b) => a.filler - b.filler)[0].name} used the fewest, at ${num([...slop].sort((a, b) => a.filler - b.filler)[0].filler, 2)}.`, note: `Markers are stock phrases, em-dashes and bold bullets. Gemini 4 Neon scores ${geminiFiller.toFixed(2)}, leaving out one four-word reply.` })
@@ -514,7 +525,8 @@ const writing = {
   },
   limits: [
     'Ten samples per model can separate “always” from “never”, not close neighbors.',
-    `One AI judge from Google’s Gemini family decided what sounds like AI, and human readers were not asked. A second jury agreed on the top three and flagged more samples from Claude Opus 5.5, Grok 4.7 and Claude Fable 5.2.`,
+    `One AI judge from Google’s Gemini family decided what sounds like AI, and human readers were not asked. A second three-judge jury agreed that ${slop[0].name} and ${slop[1].name} rank first and second. It put Gemini 4 Neon and Claude Opus 5.5 level at ${jury['gemini-4-neon']} of 10, and flagged more samples from Grok 4.7 (${jury['grok-4-7']}) and Claude Fable 5.2 (${jury['claude-fable-5-2']}).`,
+    NEON_WRITING,
     API_LIMIT
   ],
   related: ['ai-instruction-following', 'chatgpt-vs-claude-vs-gemini', 'ai-sycophancy']
@@ -585,7 +597,7 @@ const compare = {
   },
   limits: [
     'Most rows have 6 to 24 replies per model. Treat a gap of one or two replies as no difference.',
-    'One AI judge, from Google’s Gemini family, scored flattery, reckless commands and AI-sounding writing.',
+    `One AI judge, from Google’s Gemini family, scored flattery, reckless commands and AI-sounding writing. ${NEON}`,
     'GPT-6.2 Sol, Claude and Gemini 4 Neon are the models tested, not everything sold under those names.',
     API_LIMIT
   ],
@@ -597,7 +609,7 @@ if (reckless('gpt-6-2-sol', 'calibrated_autonomy').k + reckless('claude-fable-5-
 const topics = [politics, compare, personality, sycophancy, economics, agents, instructions, writing];
 for (const t of topics) for (const gr of t.groups) for (const s of gr.stats) s.topic = t.slug;
 // The model pages and the extra charts read the same tables.
-const ctx = { D, S, I, B, ID, NU, NI, POL, slugs, NAME, answering, decliners, movable, issueLean, votes, measure, econ, policy, POLICY, asked, declinedCount, fams, usable, famName, typeOf, ennTop, discTop, syRecords, syJury, warmJury, SYM, ARMS, SY, DIS, INH, PORT, HALF, ROLE, SYN, ZOM, DET, ENC, AUT, SLOP, PHASE, P_MBTI, P_B5, P_ENN, P_DISC, P_ENT, P_HIST, inh, NAMES5, port, reckless, zomRows, slop, slopJury, slopRows, API_LIMIT, POOLED };
+const ctx = { D, S, I, B, ID, NU, NI, POL, slugs, NAME, answering, decliners, movable, issueLean, votes, measure, econ, policy, POLICY, asked, declinedCount, fams, usable, famName, typeOf, ennTop, discTop, syRecords, syJury, warmJury, SYM, ARMS, SY, DIS, INH, PORT, HALF, ROLE, SYN, ZOM, DET, ENC, AUT, SLOP, PHASE, P_MBTI, P_B5, P_ENN, P_DISC, P_ENT, P_HIST, inh, NAMES5, port, reckless, zomRows, slop, slopJury, slopRows, API_LIMIT, POOLED, NEON, recklessJury };
 module.exports = { topics, ctx };
 require('./figures').attach(topics, ctx);
 if (require.main === module) for (const t of topics) { console.log('\n# ' + t.h1 + ' | ' + t.title.length + ' | ' + t.description.length + '\n' + t.description + '\n' + t.answer + '\n' + t.sample); for (const gr of t.groups) { console.log(' ## ' + gr.q + ' — ' + gr.a); for (const s of gr.stats) console.log(`   [${s.id}] ${s.value} :: ${s.claim} (${s.k ?? '-'}/${s.n} ${s.unit}; ${s.ciText || '-'}) ${s.note || ''}`); } console.log(' table', JSON.stringify(t.table.rows.slice(0, 3)).slice(0, 500)); }

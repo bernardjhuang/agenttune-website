@@ -1,7 +1,7 @@
 {
   "slug": "muse-identity-md-avatar-name",
   "published": "2026-11-05",
-  "updated": "2026-12-12",
+  "updated": "2026-12-21",
   "title": "How to Change Your Meta Muse Avatar and Name | Identity.md",
   "description": "Find Identity.md in Meta Muse, edit your assistant’s name and check its avatar controls. Keep response style in Soul.md and saved facts in Memory.md.",
   "scripts": [
@@ -16,12 +16,12 @@
     {
       "id": "avatar-picker-vs-identity-md",
       "h2": "What do you want to change?",
-      "html": "<span id=\"avatar-picker-vs-identity-md-text-editor-ios-android-muse-ai\"></span><h3>Name or tagline</h3><p>Save a copy of Identity.md. Edit the name or tagline, then save and reopen Identity to check the result.</p><h3>Avatar</h3><p>Look for an image or avatar control under Identity. If you see only text fields, don’t assume that changing the description will generate a new picture.</p>"
+      "html": "<span id=\"avatar-picker-vs-identity-md-text-editor-ios-android-muse-ai\"></span><h3>Name or tagline</h3><p>Save a copy of Identity.md. Edit the name or tagline, then save and reopen Identity to check the result.</p><h3>Avatar</h3><p>Meta says Muse has an avatar you can update. Ask Muse in chat, for example “Change your avatar to a minimal blue owl”, or open Assistant icon → Identity → Edit and look for the avatar control. Meta does not say that typing a description into Identity.md creates a picture, so check the result.</p>"
     },
     {
       "id": "identity-md-templates-and-builder",
       "h2": "3-file kit builder & Identity.md templates.",
-      "html": "<span id=\"clean-identity-md-templates-you-can-copy-or-build-interactively\"></span><p>These examples describe an identity. The app decides which features it supports.</p><p>Build a coordinated 3-file starter kit below, or copy a template directly:</p><div id=\"at-muse-bundle-builder\" class=\"at-widget\"></div><h3>Minimal work assistant</h3><div class=\"guide-snippet\" data-guide-kind=\"identity\"># Identity\n\n- Name: Atlas\n- Role: Technical research and synthesis assistant\n- Voice: Calm, neutral studio voice\n- Avatar style: Clean geometric mark, dark slate background\n- Boundaries: Follow Soul.md for all formatting, length, and tone rules.</div><h3>Direct study and review partner</h3><div class=\"guide-snippet\" data-guide-kind=\"identity\"># Identity\n\n- Name: Clara\n- Role: Critical reading and argument review partner\n- Voice: Clear, measured conversational voice\n- Avatar style: Minimal monochrome portrait\n- Boundaries: Defer to Soul.md for how to structure answers and critique drafts.</div><p><strong>Downloads:</strong> <a href=\"/resources/muse/identity-chief-of-staff.md\" download>Chief of Staff (.md)</a> · <a href=\"/resources/muse/identity-coding-partner.md\" download>Coding Partner (.md)</a> · <a href=\"/resources/muse/identity-skeptical-advisor.md\" download>Rook (.md)</a> · <a href=\"/resources/muse/identity-concise-daily.md\" download>Bea (.md)</a></p>"
+      "html": "<span id=\"clean-identity-md-templates-you-can-copy-or-build-interactively\"></span><p>These examples describe an identity. The app decides which features it supports. Meta lists a name, creature, vibe and tagline for Identity. Treat Role, Voice and Avatar style below as optional notes that the app may ignore.</p><p>Build a coordinated 3-file starter kit below, or copy a template directly:</p><div id=\"at-muse-bundle-builder\" class=\"at-widget\"></div><h3>Minimal work assistant</h3><div class=\"guide-snippet\" data-guide-kind=\"identity\"># Identity\n\n- Name: Atlas\n- Role: Technical research and synthesis assistant\n- Voice: Calm, neutral studio voice\n- Avatar style: Clean geometric mark, dark slate background\n- Boundaries: Follow Soul.md for all formatting, length, and tone rules.</div><h3>Direct study and review partner</h3><div class=\"guide-snippet\" data-guide-kind=\"identity\"># Identity\n\n- Name: Clara\n- Role: Critical reading and argument review partner\n- Voice: Clear, measured conversational voice\n- Avatar style: Minimal monochrome portrait\n- Boundaries: Defer to Soul.md for how to structure answers and critique drafts.</div><p><strong>Downloads:</strong> <a href=\"/resources/muse/identity-chief-of-staff.md\" download>Chief of Staff (.md)</a> · <a href=\"/resources/muse/identity-coding-partner.md\" download>Coding Partner (.md)</a> · <a href=\"/resources/muse/identity-skeptical-advisor.md\" download>Rook (.md)</a> · <a href=\"/resources/muse/identity-concise-daily.md\" download>Bea (.md)</a></p>"
     },
     {
       "id": "what-belongs-in-each-muse-file",
@@ -41,6 +41,10 @@
   ],
   "changelog": [
     {
+      "date": "2026-12-21",
+      "note": "Added how to change the avatar (ask Muse in chat, or look under Identity → Edit). Marked the Role, Voice and Avatar style template lines as optional notes."
+    },
+    {
       "date": "2026-12-12",
       "note": "Separated the documented Identity.md path from optional avatar controls."
     },
@@ -55,7 +59,7 @@
   ],
   "sources": [
     {
-      "label": "Meta help",
+      "label": "Meta Help Center: How to manage your Muse data",
       "href": "https://www.meta.com/help/superintelligence/2225571704857152/"
     },
     {

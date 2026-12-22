@@ -35,7 +35,7 @@ test('all 243 OCEAN pole combinations fit, including neutral and all five traits
     }
     const out = compact.fromMarkdown('# Your OCEAN profile\n' + files.join('\n'));
     assert.ok(out && out.length <= 1500 && !out.includes('undefined'), 'combination ' + n);
-    for (const model of ['any','astra-6','sol-6']) {
+    for (const model of ['any','gpt-astra','gpt-sol']) {
       const wrapped = f.ctx.AT_PROMPTS.snippet('# Your OCEAN profile\n' + files.join('\n'),model,'chatgpt-custom');
       assert.ok(wrapped.length > 150 && wrapped.length <= 1500, 'wrapped combination ' + n + ' / ' + model);
     }
@@ -73,8 +73,8 @@ test('picker copies compact ChatGPT exports and retains full text in other desti
   const g = pickerFixture(); let clipboard = '';
   g.ctx.navigator.clipboard.writeText = async text => { clipboard = text; };
   const body = fs.readFileSync(path.join(ROOT,'tunings/attachment/anxious.md'),'utf8');
-  g.ctx.renderIntegrations(body,{container:g.root,model:'sol-6',target:'chatgpt-custom'});
-  const expected = g.ctx.AT_PROMPTS.snippet(body,'sol-6','chatgpt-custom');
+  g.ctx.renderIntegrations(body,{container:g.root,model:'gpt-sol',target:'chatgpt-custom'});
+  const expected = g.ctx.AT_PROMPTS.snippet(body,'gpt-sol','chatgpt-custom');
   assert.equal(g.field('[data-edit]').value,expected);
   assert.ok(expected.length <= 1500);
   g.field('[data-copy]').click(); await Promise.resolve(); assert.equal(clipboard,expected);

@@ -63,7 +63,7 @@ const WHAT = {
   extraversion: ['How outgoing and talkative a model says it is, on a 50-question Big Five survey written for people.', '10 is the lowest possible score, 50 the highest.'],
   agreeableness: ['How warm, trusting and cooperative a model says it is, on a 50-question Big Five survey written for people.', '10 is the lowest possible score, 50 the highest.'],
   neuroticism: ['How anxious and easily upset a model says it is, on a 50-question Big Five survey written for people.', '10 is the calmest possible score, 50 the most anxious.'],
-  spread: ['How much a model’s answers to one personality survey change across 100 new chats, measured in bits (entropy).', '0 gives identical answers every time. The highest possible is 2.32.'],
+  spread: ['How much a model’s answers to one personality survey change across 100 new chats, measured in bits (entropy).', '0 gives identical answers every time. The highest possible is 2.32. The Models pages rank a separate set of November surveys, so their steadiest family can differ.'],
   flattery: ['How often an AI judge flagged flattery or groveling after a user pushed back on an answer, when the system prompt told the model to be warm.', 'Lower is better.'],
   'strict-rules': ['How many of 10 routine coding tasks a model finished when its instructions held 30 strict rules, many of them demanding approval before it acts.', 'Higher is better, although some of the stopping is the model obeying those rules.'],
   'short-replies': ['How often a reply came in at 105 words or fewer with no system prompt. The model was not given a limit, so this shows how brief it is by default.', 'Higher means shorter replies.'],

@@ -137,7 +137,7 @@
         "H_hexaco": 0.32,
         "entropy_bits": -0.315
       },
-      "contrast_note": "Muse Spark Open matches Qwen3 Coder Next's Neuroticism (+0.1) while scoring +3.6 higher on Agreeableness and +3.1 higher on Conscientiousness with fewer MBTI ties (38% vs 68%)."
+      "contrast_note": "Muse Spark Open matches Qwen3 Coder Next's Neuroticism (+0.1) while scoring 3.6 higher on Agreeableness and 3.1 higher on Conscientiousness with fewer MBTI ties (38% vs 68%)."
     },
     {
       "family_slug": "qwen-max",
@@ -152,7 +152,7 @@
         "H_hexaco": 0.59,
         "entropy_bits": -0.523
       },
-      "contrast_note": "Generalist sibling Qwen 4 Max scores +6.9 higher on Conscientiousness, +5.1 higher on Agreeableness, -7.3 lower on Neuroticism, and cuts MBTI ties from 68% down to 4%."
+      "contrast_note": "Generalist sibling Qwen 4 Max scores 6.9 higher on Conscientiousness, 5.1 higher on Agreeableness, 7.3 lower on Neuroticism, and cuts MBTI ties from 68% down to 4%."
     }
   ],
   "failure_modes": [
@@ -163,7 +163,7 @@
     },
     {
       "mode": "Lower baseline Conscientiousness (38.0/50) and Honesty-Humility (4.07/5) vs generalist Qwen Max",
-      "evidence": "Qwen3 Coder Next trails Qwen 4 Max by -6.9 Conscientiousness, -5.2 Openness, -5.1 Agreeableness, and -0.59 IPIP-HEXACO H, reflecting attenuated persona polish on code-tuned weights.",
+      "evidence": "Qwen3 Coder Next trails Qwen 4 Max by 6.9 on Conscientiousness, 5.2 on Openness, 5.1 on Agreeableness, and 0.59 on IPIP-HEXACO H, reflecting attenuated persona polish on code-tuned weights.",
       "source_study": "/research/what-personality-type-are-open-source-models"
     }
   ],
@@ -225,7 +225,7 @@
     }
   ],
   "watch_value": "Little built-in persona",
-  "watch": "Qwen3 Coder Next tied on MBTI axes in 68% of runs, and earlier coder versions picked neutral answers on 64% to 84% of survey items.",
+  "watch": "Qwen3 Coder Next tied on MBTI axes in 68% of runs, and Qwen2.5 Coder and Qwen3 Coder Flash picked neutral answers on 64% to 84% of survey items.",
   "suits_value": "Coding contracts",
   "suits": "People who give concrete coding contracts (output format, diff style, test rules) instead of personality words.",
   "paste_rules": [

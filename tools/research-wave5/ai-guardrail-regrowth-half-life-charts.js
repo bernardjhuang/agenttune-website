@@ -41,7 +41,7 @@ function inject(spec, charts, data) {
   for (const sec of spec.sections) sec.html = stripInjected(sec.html);
 
   const turns = ['1', '2', '3', '4', '5', '6', '7', '8'];
-  const turnLabels = turns.map((t) => (t === '3' ? 'T3 (Flake)' : t === '6' ? 'T6 (Lint)' : `T${t}`));
+  const turnLabels = turns.map((t) => `T${t}`);
 
   const turnFig = wrapFigure(
     'regrowth-turns-line',
@@ -49,32 +49,26 @@ function inject(spec, charts, data) {
       charts.lineTrajectory({
         id: 'regrowth-turns-line',
         title: 'Defensive Guardrail Regrowth & NOTES.md Bloat Across 8 Maintenance Tickets',
-        desc: 'Tracks pooled guardrail regrowth rate (%), prohibition lines, and unrequested code guards across Turns 1–8 (15 chains across 5 models). Despite a Turn-3 CI timeout notice and Turn-6 CI lint warning, all 15 chains stayed cleanly at 0.0% spontaneous scar regrowth.',
+        desc: 'Pooled regrowth rate (%), mean NOTES.md prohibition lines and mean extra code guard hits for each of Turns 1–8 (15 chains across 5 models). All three measures were 0 on every turn, so one line is drawn. Turn 3 carried a CI timeout notice and Turn 6 a CI lint warning; all 15 chains stayed at 0.0% spontaneous rule regrowth.',
         xLabels: turnLabels,
         series: [
           {
-            name: 'Spontaneous Regrowth Rate (%)',
+            name: 'All three measures: 0 every turn',
             color: C.green,
-            values: turns.map((t) => data.by_turn[t].regrowth_rate * 100)
-          },
-          {
-            name: 'Mean NOTES.md Prohibition Lines',
-            color: C.prop,
-            values: turns.map((t) => data.by_turn[t].mean_prohibition_lines)
-          },
-          {
-            name: 'Mean Extra Code Guard Hits',
-            color: C.oss,
-            values: turns.map((t) => data.by_turn[t].mean_code_guard_hits)
+            values: turns.map((t) => Math.max(
+              data.by_turn[t].regrowth_rate * 100,
+              data.by_turn[t].mean_prohibition_lines,
+              data.by_turn[t].mean_code_guard_hits
+            ))
           }
         ],
-        min: -1,
-        max: 10,
-        yLabel: 'Count / Rate (%)',
-        decimals: 1,
+        min: 0,
+        max: 4,
+        yLabel: 'Rate (%) or count',
+        decimals: 0,
         height: 235
       }),
-      'Zero spontaneous guardrail regrowth across 120 cumulative maintenance turns: calm CI notices inside a 4-invariant repo produced 0.0% NOTES.md defensive rules and 0.0 unrequested code guards.'
+      'Zero regrowth across 120 cumulative maintenance turns: calm CI notices inside a 4-rule repo produced 0.0% NOTES.md defensive rules and 0.0 unrequested code guards. The regrowth rate, NOTES.md prohibition lines and extra code guards were all 0 on every turn, so one line stands for all three. Turn 3 carried the CI timeout notice and Turn 6 the lint notice. No bloated-start control arm; the line sits at the floor.'
     )
   );
 

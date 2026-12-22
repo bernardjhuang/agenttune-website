@@ -55,7 +55,7 @@
     const rows=text.split('\n').map(l=>l.trim().toLowerCase());
     const rules=[
       ['Length',/\b(?:be brief|be concise|keep (?:answers|replies) short)\b/,/\b(?:always (?:give|include|provide) (?:a )?(?:long|detailed)|explain every detail)\b/],
-      ['Questions',/\b(?:never|do not|don’t|don't) ask\b/,/\balways ask\b/],
+      ['Questions',/\b(?:never|do not|don’t|don't) ask\b/,/\balways ask\b|(?<!never )(?<!do not )(?<!don’t )(?<!don't )\bask\b.{0,30}\bquestions?\b/],
       ['Approval',/\b(?:ask (?:me )?before|wait for (?:my )?approval)\b/,/\b(?:without (?:asking|approval)|no approval needed)\b/]
     ];
     const hits=[];

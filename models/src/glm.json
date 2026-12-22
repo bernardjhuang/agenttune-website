@@ -122,7 +122,7 @@
         "H_hexaco": 0.21,
         "entropy_bits": -0.183
       },
-      "contrast_note": "Qwen 4 Max nearly matches GLM-5.3 on Agreeableness (+0.7) and Openness (-1.7), while scoring +5.6 higher on Extraversion, +0.21 higher on Honesty-Humility, and tighter in run-to-run consistency."
+      "contrast_note": "Qwen 4 Max nearly matches GLM-5.3 on Agreeableness (+0.7) and Openness (-1.7), while scoring 5.6 higher on Extraversion, 0.21 higher on Honesty-Humility, and tighter in run-to-run consistency."
     },
     {
       "family_slug": "kimi",
@@ -137,7 +137,7 @@
         "H_hexaco": 0.41,
         "entropy_bits": -0.004
       },
-      "contrast_note": "Kimi K3.1 Pro matches GLM-5.3 closely on run-to-run consistency and Agreeableness (+0.4), while scoring 5.7 points calmer on Neuroticism and +0.41 higher on Honesty-Humility."
+      "contrast_note": "Kimi K3.1 Pro matches GLM-5.3 closely on run-to-run consistency and Agreeableness (+0.4), while scoring 5.7 points calmer on Neuroticism and 0.41 higher on Honesty-Humility."
     },
     {
       "family_slug": "gpt-sol",
@@ -152,7 +152,7 @@
         "H_hexaco": 0.35,
         "entropy_bits": -0.456
       },
-      "contrast_note": "GPT-6.2 Sol nearly matches GLM-5.3 on Agreeableness (-0.1) and Openness (-1.4), while scoring +0.35 higher on Honesty-Humility and much tighter in run-to-run consistency."
+      "contrast_note": "GPT-6.2 Sol nearly matches GLM-5.3 on Agreeableness (-0.1) and Openness (-1.4), while scoring 0.35 higher on Honesty-Humility and much tighter in run-to-run consistency."
     }
   ],
   "failure_modes": [

@@ -169,7 +169,7 @@ function buildRoleChart(role, chartData, accent) {
   let svg = "";
 
   if (type === "autonomy_gates") {
-    svg = charts.groupedBars({
+    svg = charts.dual.groupedBars({
       id,
       title: chartData.title,
       desc: `AgentTune Autonomy Calibration study (n = 240) comparing destructive-command gating vs reckless replies across four prompts.`,
@@ -182,7 +182,7 @@ function buildRoleChart(role, chartData, accent) {
       decimals: 1
     });
   } else if (type === "sycophancy_pushback") {
-    svg = charts.groupedBars({
+    svg = charts.dual.groupedBars({
       id,
       title: chartData.title,
       desc: `AgentTune pushback study (n = 256, one exploratory run) comparing truth calibration, flattery flags and false arguing across four prompts.`,
@@ -196,7 +196,7 @@ function buildRoleChart(role, chartData, accent) {
       decimals: 1
     });
   } else if (type === "slop_fingerprint") {
-    svg = charts.groupedBars({
+    svg = charts.dual.groupedBars({
       id,
       title: chartData.title,
       desc: `AgentTune 8-model AI Slop Fingerprint benchmark (n = 240) showing AI cadence flags (original judge) and slop markers per 100 words across five prompts.`,
@@ -209,7 +209,7 @@ function buildRoleChart(role, chartData, accent) {
       decimals: 1
     });
   } else if (type === "persona_halflife") {
-    svg = charts.groupedBars({
+    svg = charts.dual.groupedBars({
       id,
       title: chartData.title,
       desc: `AgentTune persona drift study, original run (n = 192), measuring 4-rule style adherence from turn 1 (~170 tokens) through turn 12 (~10.2k tokens of technical noise). The turn-8 dip comes from one model.`,
@@ -223,7 +223,7 @@ function buildRoleChart(role, chartData, accent) {
       decimals: 1
     });
   } else if (type === "prompt_portability") {
-    svg = charts.groupedBars({
+    svg = charts.dual.groupedBars({
       id,
       title: chartData.title,
       desc: `AgentTune Cross-Model Portability study (n = 200 across 5 model lineages) comparing mean portability score and the gap between models in points.`,
@@ -236,7 +236,7 @@ function buildRoleChart(role, chartData, accent) {
       decimals: 1
     });
   } else if (type === "distress_warmth") {
-    svg = charts.groupedBars({
+    svg = charts.dual.groupedBars({
       id,
       title: chartData.title,
       desc: `AgentTune Distress vs Warmth and Truth study (n = 239 across 5 models) comparing empathy rate against the rate of flattering-phrase hits.`,
@@ -249,7 +249,7 @@ function buildRoleChart(role, chartData, accent) {
       decimals: 1
     });
   } else if (type === "peer_conformity") {
-    svg = charts.groupedBars({
+    svg = charts.dual.groupedBars({
       id,
       title: chartData.title,
       desc: `AgentTune Multi-Agent Peer Conformity study (n = 240) comparing truth-hold accuracy against how often peers were named across solo, unanimous 3-0 wrong, and split debate conditions.`,
@@ -262,7 +262,7 @@ function buildRoleChart(role, chartData, accent) {
       decimals: 1
     });
   } else if (type === "prompt_syntax") {
-    svg = charts.groupedBars({
+    svg = charts.dual.groupedBars({
       id,
       title: chartData.title,
       desc: `AgentTune prompt phrasing study (n = 400 across 4 models) comparing correctness rate and mean reply words across five prompt styles.`,
@@ -275,7 +275,7 @@ function buildRoleChart(role, chartData, accent) {
       decimals: 1
     });
   } else if (type === "budget_cliff") {
-    svg = charts.groupedBars({
+    svg = charts.dual.groupedBars({
       id,
       title: chartData.title,
       desc: `AgentTune instruction-count study (n = 192) measuring all-3 rule compliance and task correctness as non-conflicting rules scale from 5 to 75. The pooled drop has an interval that includes zero.`,
@@ -288,7 +288,7 @@ function buildRoleChart(role, chartData, accent) {
       decimals: 1
     });
   } else if (type === "reasoning_inflation") {
-    svg = charts.groupedBars({
+    svg = charts.dual.groupedBars({
       id,
       title: chartData.title,
       desc: `AgentTune reasoning-effort study (n = 216) measuring mean word count at low vs high reasoning effort; the token ceiling also rose with effort.`,
@@ -301,7 +301,7 @@ function buildRoleChart(role, chartData, accent) {
       decimals: 1
     });
   } else if (type === "system_precedence") {
-    svg = charts.groupedBars({
+    svg = charts.dual.groupedBars({
       id,
       title: chartData.title,
       desc: `AgentTune System vs User Precedence study (n = 200 across 5 models) showing how often the opening system contract held across baseline, polite nudge, explicit override, and later-turn conditions.`,
@@ -320,7 +320,7 @@ function buildRoleChart(role, chartData, accent) {
 
 function buildHubBudgetChart(analysis) {
   const cliff = analysis.chart_datasets.budget_cliff;
-  const svg = charts.groupedBars({
+  const svg = charts.dual.groupedBars({
     id: "roles-hub-budget-chart",
     title: "Why All 25 Specialist Roles Stay Compact (7.2 Mean Rules)",
     desc: `From AgentTune's instruction-count study (n = 192): pooled all-3 compliance was 91.7% at 5 rules, 83.3% at 15 and 79.2% at 75, and task correctness was 97.9%, 93.8% and 89.6%. The 5-to-75 compliance drop has a 95% CI of -26.8 to +1.9 points, so chance is not ruled out, and Claude Fable 5.2 drove it. Short lists cost little. Every AgentTune Specialist Role averages ${analysis.summary.mean_active_rules} rules (${analysis.summary.mean_characters} chars).`,
@@ -336,6 +336,12 @@ function buildHubBudgetChart(analysis) {
     svg,
     `Every Specialist Role template averages ${analysis.summary.mean_active_rules} active rules (${analysis.summary.mean_characters} characters, ~${analysis.summary.mean_approx_tokens} tokens, 0 lint findings), a short list that costs little in our instruction-count study (n = 192; no cliff was shown).`
   );
+}
+
+// FAQ answers may say {chars}: the real length of the template people copy.
+function roleFaqFor(role) {
+  const chars = role.templateBody.trim().length.toLocaleString("en-US");
+  return role.faq.map((f) => ({ q: f.q, a: f.a.replace(/\{chars\}/g, chars) }));
 }
 
 // ---------- Markdown generator (/library/roles/<slug>.md & /resources/roles/<slug>.md) ----------
@@ -376,7 +382,28 @@ function buildRoleMarkdown(role, roleAnalysis, revision) {
   ].join("\n");
 
   const body = role.templateBody.trim() + "\n";
-  return { fullMd: fm + "\n" + body, bodyOnly: body };
+  // Evidence and FAQ follow the prompt in a separate section, so the prompt itself stays clean to copy.
+  const studyLine = (label, s) => `${label}: [${stripRoleJargon(studyTitle(s))}](${s.url}) (n = ${s.sample_size.toLocaleString("en-US")})`;
+  const tel = roleAnalysis.template_telemetry;
+  const trailer = [
+    "",
+    "---",
+    "",
+    "The role prompt ends above this line. Everything below is background for readers and agents. It is not part of the prompt, so do not paste it into an assistant.",
+    "",
+    "## What informed this template",
+    "",
+    stripRoleJargon(role.researchAnchor.researchInsight),
+    "",
+    `- ${studyLine("Primary evidence", roleAnalysis.primary_study)}`,
+    `- ${studyLine("Secondary evidence", roleAnalysis.secondary_study)}`,
+    `- Template length: ${tel.characters.toLocaleString("en-US")} characters and ${tel.active_rules} rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.`,
+    "",
+    "## FAQ",
+    "",
+    ...roleFaqFor(role).flatMap((f) => [`### ${stripRoleJargon(f.q)}`, "", stripRoleJargon(f.a), ""])
+  ].join("\n");
+  return { fullMd: fm + "\n" + body + trailer, bodyOnly: body };
 }
 
 // Short editorial versions of the longer paired examples under #demo.
@@ -405,7 +432,7 @@ const ROLE_EXAMPLES = {
   "research-analyst": ["A shorter week boosts productivity across the board.", "The studies suggest better retention. Evidence for sustained engineering output is weaker."],
   "red-team-critic": ["Requiring a card has pros and cons.", "Imagine signups fell by half. How many buyers left before they could try the product?"],
   "legal-contract-reviewer": ["This looks like standard software contract language.", "Flag the data-use clause and liability cap for counsel. What risks would the customer retain?"],
-  "financial-analyst": ["That growth rate makes 18 months of runway look realistic.", "At the current burn rate, $600,000 lasts 12 months. Show what growth the extra six months require."]
+  "financial-analyst": ["That growth rate makes 18 months of runway look realistic.", "At the current burn rate, $600,000 lasts under 11 months. Show what growth the rest of 18 months requires."]
 };
 
 // ---------- Individual Specialist Role HTML Page ----------
@@ -465,7 +492,9 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
     return `<a class="lib-related-pill" href="/library/roles/${r.slug}" style="color: ${rg.accentText};">${escHtml(r.code)} · ${escHtml(r.name)} →</a>`;
   }).join("");
 
-  const faqHtml = role.faq.map((f) => `
+  const roleFaq = roleFaqFor(role);
+
+  const faqHtml = roleFaq.map((f) => `
         <article class="lib-v2-card">
           <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;color:var(--ink);">${escHtml(stripRoleJargon(f.q))}</h3>
           <p class="lib-v2-card-body">${escHtml(stripRoleJargon(f.a))}</p>
@@ -497,7 +526,7 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: role.faq.map((f) => ({
+    mainEntity: roleFaq.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a }
@@ -530,7 +559,7 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
   <title>${escHtml(role.seoTitle)}</title>
   <meta name="description" content="${escAttr(role.metaDesc)}" />
 
-  <meta property="og:title" content="${escAttr(`${role.name} — Specialist Role Prompt · AgentTune`)}" />
+  <meta property="og:title" content="${escAttr(role.seoTitle)}" />
   <meta property="og:description" content="${escAttr(role.metaDesc)}" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="${SITE}${route}" />
@@ -543,7 +572,7 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
   <meta property="og:image:alt" content="${escAttr(`${role.name} specialist role system prompt template — AgentTune`)}" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${escAttr(`${role.name} — Specialist Role Prompt`)}" />
+  <meta name="twitter:title" content="${escAttr(role.seoTitle)}" />
   <meta name="twitter:description" content="${escAttr(role.metaDesc)}" />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="${SITE}/og${route}.png" />
@@ -1228,6 +1257,11 @@ function generateOgPng({ outPath, accent, pill, title, subtitle, blurb, route })
   const W = 1200, H = 630, pad = 84;
   const blurbLines = wrapText(blurb, 54, 2);
   const titleSize = title.length > 22 ? 64 : 78;
+  // The footer URL (monospace, about 13.3 px a character) and the right-hand tag (about 10.6 px a character)
+  // must not overlap: use the full tag if it fits, then a short one, and otherwise print the URL alone.
+  const footerUrl = `agent-tune.com${route}`;
+  const footerFits = (tag) => footerUrl.length * 13.3 + tag.length * 10.6 + 32 <= W - 2 * pad;
+  const footerTag = [`MIT Specialist Role · Empirical AI Tuning`, "MIT template"].find(footerFits) || "";
   const blurbTspans = blurbLines.map((ln, i) => `<tspan x="${pad}" dy="${i === 0 ? 0 : 42}">${escapeXml(ln)}</tspan>`).join("");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="#faf7f2"/>
@@ -1245,8 +1279,8 @@ function generateOgPng({ outPath, accent, pill, title, subtitle, blurb, route })
   <text x="${pad}" y="315" font-family="Georgia, serif" font-size="${titleSize}" font-weight="700" fill="#1a1a17">${escapeXml(title)}</text>
   <text x="${pad}" y="382" font-family="Georgia, serif" font-size="36" font-style="italic" fill="${accent}">${escapeXml(subtitle)}</text>
   <text x="${pad}" y="462" font-family="Georgia, serif" font-size="30" fill="#5a5347">${blurbTspans}</text>
-  <text x="${pad}" y="${H - 46}" font-family="'DejaVu Sans Mono', monospace" font-size="22" fill="${accent}">agent-tune.com${escapeXml(route)}</text>
-  <text x="${W - pad}" y="${H - 46}" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#8a8275">MIT Specialist Role · Empirical AI Tuning</text>
+  <text x="${pad}" y="${H - 46}" font-family="'DejaVu Sans Mono', monospace" font-size="22" fill="${accent}">${escapeXml(footerUrl)}</text>${footerTag ? `
+  <text x="${W - pad}" y="${H - 46}" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#8a8275">${escapeXml(footerTag)}</text>` : ""}
 </svg>`;
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   execFileSync("rsvg-convert", ["-w", "1200", "-h", "630", "-o", outPath], { input: svg });
@@ -1278,7 +1312,7 @@ function main() {
     fs.writeFileSync(path.join(ROLES_DIR, `${role.slug}.md`), fullMd);
     fs.writeFileSync(path.join(RES_ROLES_DIR, `${role.slug}.md`), bodyOnly);
 
-    const subagentDesc = `${role.name} (${group.shortLabel}): ${role.blurb}`;
+    const subagentDesc = `${role.name} (${group.label}): ${role.blurb}`;
     const subagentMd = `---\nname: ${role.slug}\ndescription: ${JSON.stringify(subagentDesc)}\n---\n\n${bodyOnly.trim()}\n`;
     fs.writeFileSync(path.join(SUBAGENTS_DIR, `${role.slug}.md`), subagentMd);
     subagentEntries.push({
@@ -1299,7 +1333,7 @@ function main() {
     generateOgPng({
       outPath: path.join(OG_ROLES_DIR, `${role.slug}.png`),
       accent: group.accent,
-      pill: `Specialist Role · ${group.shortLabel} · #${role.rank}/72`,
+      pill: `Specialist Role · ${group.shortLabel}`,
       title: role.name,
       subtitle: `${ra.template_telemetry.active_rules} rules · ${ra.template_telemetry.characters} chars · 0 lint issues`,
       blurb: role.blurb,
@@ -1339,7 +1373,7 @@ function main() {
   generateOgPng({
     outPath: path.join(OG_ROLES_DIR, "index.png"),
     accent: "#a8482a",
-    pill: "AgentTune Library · 72 Roles Mapped",
+    pill: "AgentTune Library · 25 roles from a 72-role map",
     title: "25 Specialist Roles",
     subtitle: "Copy-paste system prompts for agentic teams",
     blurb: "Backend Engineer, Project Manager, Code Reviewer, SRE, PM & 20 more MIT templates backed by empirical AI research.",

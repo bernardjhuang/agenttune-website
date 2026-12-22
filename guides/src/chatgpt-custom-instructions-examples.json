@@ -38,7 +38,7 @@
     {
       "id": "chatgpt-project-instruction-starters",
       "h2": "Three templates for individual projects",
-      "html": "<p>Keep everyday preferences in Custom Instructions. Add a template below to the relevant project. Its instructions take priority over your saved rules inside that project.</p><h3>1. Spec &amp; PRD Critic</h3><p class=\"guide-snippet-dest\">Paste into: ChatGPT → your project → Project instructions</p><div class=\"guide-snippet\" data-dest=\"ChatGPT → your project → Project instructions\" data-app=\"ChatGPT\">Stress-test specs against edge cases and scope creep.\n- List the top 3 weak assumptions before editing copy.\n- Structure under: Evidence, Metric, Non-Goals, Rollout Risk, Open Questions.\n- Never invent dates or numbers missing from Project files.</div><h3>2. Debug &amp; SQL Pair</h3><div class=\"guide-snippet\" data-dest=\"ChatGPT → your project → Project instructions\" data-app=\"ChatGPT\">Stay grounded in uploaded schemas and logs.\n- Check uploaded schemas before naming columns; ask if a table is missing.\n- Lead with root cause, exact diff or query, and a minimal test check.</div><h3>3. Editorial &amp; Research Desk</h3><div class=\"guide-snippet\" data-dest=\"ChatGPT → your project → Project instructions\" data-app=\"ChatGPT\">Edit against uploaded style docs or summarize uploaded PDFs.\n- Cite filename and section for every figure.\n- Flag small samples or missing denominators instead of smoothing them over.</div>"
+      "html": "<p>Keep everyday preferences in Custom Instructions. Add a template below to the relevant project. Its instructions take priority over your saved rules inside that project.</p><h3>1. Spec &amp; PRD Critic</h3><p class=\"guide-snippet-dest\">Paste into: ChatGPT → your project → ••• → Project settings → Instructions</p><div class=\"guide-snippet\" data-dest=\"ChatGPT → your project → ••• → Project settings → Instructions\" data-app=\"ChatGPT\">Stress-test specs against edge cases and scope creep.\n- List the top 3 weak assumptions before editing copy.\n- Structure under: Evidence, Metric, Non-Goals, Rollout Risk, Open Questions.\n- Never invent dates or numbers missing from Project files.</div><h3>2. Debug &amp; SQL Pair</h3><div class=\"guide-snippet\" data-dest=\"ChatGPT → your project → ••• → Project settings → Instructions\" data-app=\"ChatGPT\">Stay grounded in uploaded schemas and logs.\n- Check uploaded schemas before naming columns; ask if a table is missing.\n- Lead with root cause, exact diff or query, and a minimal test check.</div><h3>3. Editorial &amp; Research Desk</h3><div class=\"guide-snippet\" data-dest=\"ChatGPT → your project → ••• → Project settings → Instructions\" data-app=\"ChatGPT\">Edit against uploaded style docs or summarize uploaded PDFs.\n- Cite filename and section for every figure.\n- Flag small samples or missing denominators instead of smoothing them over.</div>"
     }
   ],
   "faq": [
@@ -100,7 +100,7 @@
       "href": "/guides/chatgpt-custom-instructions-by-personality-type#jump-to-your-mbti-type"
     }
   ],
-  "promptModel": "astra-6",
+  "promptModel": "gpt-astra",
   "promptDestination": "chatgpt-custom",
   "focus": {
     "accent": "Custom Instructions",

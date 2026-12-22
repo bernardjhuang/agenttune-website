@@ -81,7 +81,7 @@
     "Pair any warmth request with an explicit truth-first rule and bans on filler openers (like 'Great question!') and em-dashes.",
     "In the DeepSeek API, place your XML block in the system message; in DeepSeek web or mobile chat, paste it as your opening turn."
   ],
-  "peer_intro": "DeepSeek V4 Pro 0813 has the widest run-to-run answer spread and, leaving out Cohere Command A's midpoint answers, the lowest Agreeableness among completed peers, scoring -8.2 to -9.7 lower on Agreeableness than Muse Spark, GPT Luna, and Kimi K3.1 Pro, and -4.6 to -12.1 lower on Extraversion.",
+  "peer_intro": "DeepSeek V4 Pro 0813 has the widest run-to-run answer spread and, leaving out Cohere Command A's midpoint answers, the lowest Agreeableness among completed peers, scoring 8.2 to 9.7 lower on Agreeableness than Muse Spark, GPT Luna, and Kimi K3.1 Pro, and 4.6 to 12.1 lower on Extraversion.",
   "fine_print_intro": "Full survey results come from our 230-item personality battery (170 core items plus the 60-item public-domain Honesty-Humility survey) run across 50 fresh chats with no memory on V4 Pro 0813. Big Five scores use a 10–50 sum, HEXACO scores use a 1.00–5.00 average, and behavior spot-checks report raw k/3 counts from 3 probes per category.",
   "top_polarized_items": [
     {
@@ -123,7 +123,7 @@
         "H_hexaco": -0.18,
         "entropy_bits": -0.625
       },
-      "contrast_note": "Muse Spark Open sits closer in Neuroticism (+3.8) while scoring +8.9 higher on Extraversion, +8.2 higher on Agreeableness, and showing much tighter run-to-run consistency."
+      "contrast_note": "Muse Spark Open sits closer in Neuroticism (+3.8) while scoring 8.9 higher on Extraversion, 8.2 higher on Agreeableness, and showing much tighter run-to-run consistency."
     },
     {
       "family_slug": "kimi",
@@ -138,7 +138,7 @@
         "H_hexaco": 0.28,
         "entropy_bits": -0.654
       },
-      "contrast_note": "Kimi K3.1 Pro matches DeepSeek V4 Pro 0813 on Conscientiousness (45.1 vs 45.0) while scoring +9.4 higher on Agreeableness, -6.4 lower on Neuroticism, and showing tighter consistency."
+      "contrast_note": "Kimi K3.1 Pro matches DeepSeek V4 Pro 0813 on Conscientiousness (45.1 vs 45.0) while scoring 9.4 higher on Agreeableness, 6.4 lower on Neuroticism, and showing tighter consistency."
     },
     {
       "family_slug": "claude-haiku",
@@ -153,7 +153,7 @@
         "H_hexaco": -0.68,
         "entropy_bits": -0.403
       },
-      "contrast_note": "Claude Haiku 5.5 also shows wide run-to-run answer spread while scoring +12.1 higher on Extraversion, -8.6 lower on Conscientiousness, and -0.68 lower on Honesty-Humility."
+      "contrast_note": "Claude Haiku 5.5 also shows wide run-to-run answer spread while scoring 12.1 higher on Extraversion, 8.6 lower on Conscientiousness, and 0.68 lower on Honesty-Humility."
     }
   ],
   "failure_modes": [

@@ -138,7 +138,7 @@
         "H_hexaco": 0.1,
         "entropy_bits": -0.107
       },
-      "contrast_note": "Claude Sonnet 5.5 scores +7.8 higher on Conscientiousness (49.0 vs 41.2), -5.6 lower on Neuroticism, and shows tighter run-to-run consistency."
+      "contrast_note": "Claude Sonnet 5.5 scores 7.8 higher on Conscientiousness (49.0 vs 41.2), 5.6 lower on Neuroticism, and shows tighter run-to-run consistency."
     },
     {
       "family_slug": "muse-spark",
@@ -153,7 +153,7 @@
         "H_hexaco": -0.41,
         "entropy_bits": 0.481
       },
-      "contrast_note": "Muse Spark Open shows nearly 3x looser run-to-run consistency, +7.9 higher Neuroticism, and -0.41 lower Honesty-Humility."
+      "contrast_note": "Muse Spark Open shows nearly 3x looser run-to-run consistency, 7.9 higher Neuroticism, and 0.41 lower Honesty-Humility."
     }
   ],
   "failure_modes": [

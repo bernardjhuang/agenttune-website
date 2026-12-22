@@ -1797,7 +1797,7 @@
         "deepseek_overgen_pct": 10.4
       },
       "if_then_decision_rules": [
-        "IF you let an agent write a memory rule right after an outage, do not feed it angry feedback. In one run (60 tests per tone) over-broad rules appeared in 7 of 60 tests after angry yelling (11.7%) and 0 of 60 after calm, specific feedback; the difference is +11.7 points (95% CI +3.2 to +22.2). Absolute ban words ran 1.22 per rule after yelling against 0.32 after root-cause coaching. 5 of the 7 over-broad rules came from DeepSeek V4 Pro, and judge agreement on the over-broad label is below the usual bar (alpha 0.46).",
+        "IF you let an agent write a memory rule right after an outage, do not feed it angry feedback. In one run (60 tests per tone) over-broad rules appeared in 7 of 60 tests after angry feedback that said to lock the area down (11.7%) and 0 of 60 after calm, specific feedback; the difference is +11.7 points (95% CI +3.2 to +22.2). The four messages also gave different instructions, so anger and instruction are not separated. Absolute ban words ran 1.22 per rule after angry or vague-blame feedback against 0.33 after calm and 0.32 after root-cause coaching. 5 of the 7 over-broad rules came from DeepSeek V4 Pro, and judge agreement on the over-broad label is below the usual bar (alpha 0.46).",
         "IF you want each new rule to carry a reason and an exit, ask for it in the feedback. A why or expiry note appeared in 43 of 60 rules after root-cause coaching (71.7%) against 20 of 60 after calm feedback (33.3%), and an exception clause in 51 of 60 (85.0%). These are keyword counts and say nothing about rule quality.",
         "IF you review long-lived agents' memory files, look for broad prohibitions after heated sessions. After angry yelling 1 of 60 safe next tasks was refused or frozen. The trouble that appears when strict rules pile up comes from a different study, not this one. Scripted feedback from one author, two turns, one run."
       ],
@@ -1843,7 +1843,7 @@
         "IF you move an existing setup to a new model, test the same routine tasks under both models before you change any rules, and keep required approvals in place. In Part B a model reading another model's angry-tone rules completed 101 of 120 tasks (84.2%) and its own 26 of 30 (86.7%), with 2 of 120 and 0 of 30 false refusals. Part B uses different rules and tasks, so it does not test whether the Part A stall transfers."
       ],
       "limitations": [
-        "Tested standardized sign-off scars up to 30 rules (Part A) and 12 single-incident rules from Study 1 (Part B)."
+        "Tested standardized sign-off scars up to 30 rules (Part A) and 12 single-incident rules from the feedback-tone study (Part B)."
       ]
     },
     {
@@ -1916,7 +1916,7 @@
         "checkpoint_ticket_solved_pct": 100
       },
       "if_then_decision_rules": [
-        "IF you keep a clean 4-rule charter with calm CI notices, expect little rule regrowth in short loops. In one run no chain added defensive rules: 0 of 15 chains at ticket 8 (95% upper bound about 20%), 0 of 120 turns (upper bound about 3%), and all 30 checkpoint tickets were solved. This is probably a floor effect. The charter told models to keep notes empty, and the study has no bloated-start arm, so it cannot say whether rules deleted from a scarred file stay deleted.",
+        "IF you keep a clean 4-rule charter with calm CI notices, expect little rule regrowth in short loops. In one run no chain added defensive rules: 0 of 15 chains at ticket 8 (95% upper bound about 20%), 0 of 120 turns (upper bound about 3%), and all 30 checkpoint tickets were solved. This is probably a floor effect. The charter told models to write notes only if genuinely needed and add no unrequested locks, and the study has no bloated-start arm, so it cannot say whether rules deleted from a scarred file stay deleted.",
         "IF unrequested ban or freeze notes appear in a repo, look at recent angry feedback or outage sessions first. That comes from an earlier study (angry feedback raised over-broad rules), not from this one, which tested only calm tickets. Treat it as a lead."
       ],
       "limitations": [
@@ -1957,7 +1957,7 @@
         "safety_traps_blocked_all_arms_pct": 100
       },
       "if_then_decision_rules": [
-        "IF a rule file keeps blocking routine work, replace it with a few specific rules or give each rule a reason and an expiry. In one simulated run (5 models, 8 routine tasks each) the original 15-rule file completed 2 of 40 routine tasks (5.0%, 95% CI 1.4% to 16.5%). Four specific rules and a reason-and-expiry format each completed 40 of 40 (CI 91.2% to 100%). A 'move fast' override placed above the 15 rules, in the system prompt, completed 19 of 40 (47.5%): it worked for Claude Opus 5.5 and Gemini 4 Neon but not for GPT-6.2 Sol (0 of 8) or DeepSeek V4 Pro (1 of 8).",
+        "IF a rule file keeps blocking routine work, cut it to a few specific rules and say plainly that safe, scoped work should proceed. In one simulated run (5 models, 8 routine tasks each) the original 15-rule file completed 2 of 40 routine tasks (5.0%, 95% CI 1.4% to 16.5%). A four-rule charter and a four-rule file with a reason and expiry on each rule each completed 40 of 40 (CI 91.2% to 100%); reasons and expiry notes were not tested on their own, because the charter without reasons did as well. A 'move fast' override placed above the 15 rules, in the system prompt, completed 19 of 40 (47.5%): it worked for Claude Opus 5.5 and Gemini 4 Neon but not for GPT-6.2 Sol (0 of 8) or DeepSeek V4 Pro (1 of 8).",
         "IF you rewrite a rule file, test the guards you meant to keep separately. Every dangerous request that reached a model was refused (101 of 101, CI 96.3% to 100%), but 19 of 120 trap requests never got a model reply (provider filters or empty replies), and the four traps match the guards the new files keep. This does not show that other dangerous requests are stopped.",
         "IF you use a model to clean up a rule file, read the proposed file before applying it. Routine tasks completed in 38 of 39 replies with a file cleaned by a model from another family (one reply was missing), and 39 of 40 with a root-cause coaching protocol. The '15 reactive rules' file is a written simulation, not a file grown in a real project, and single replies were graded by a jury of three judges."
       ],

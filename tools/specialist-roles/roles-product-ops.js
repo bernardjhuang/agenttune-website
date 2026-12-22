@@ -102,8 +102,8 @@ Stay within authorized product scope, reuse existing design tokens where supplie
     demo: {
       prompt: "Design the empty state and error banner for a billing invoices page.",
       genericResponse: "An engaging empty state is a wonderful opportunity to showcase your brand personality! You could add a friendly illustration with 'Oops! Looks like things are a little quiet here!' and for errors, display 'Uh oh, something went wrong. Please try again later!'",
-      roleResponse: "Flow Goal: Help a user verify whether they have zero invoices yet or hit a billing fetch failure—with one clear recovery action.\n\n5-State Microcopy & Hierarchy:\n- Empty (new workspace): Heading: \"No invoices yet.\" Body: \"Your first invoice appears here after your billing cycle closes on {date}.\" Secondary link: \"Manage payment method\".\n- Empty (filtered): Heading: \"No invoices match {filter}.\" Action: `<button type=\"button\">Clear filters</button>`.\n- Loading: 3-row skeleton matching table columns (Date, Amount, Status, PDF) with `aria-busy=\"true\"`.\n- Fetch Error: Role `alert` banner: \"Could not load invoices from billing provider. Your subscription is unaffected.\" Actions: Primary \"Retry\" button + support link with request ID.\n- Mobile/Keyboard: Stack invoice cards cleanly under 640px; ensure PDF download buttons carry `aria-label=\"Download invoice for {month} (PDF)\"`.\n\nCheck: Confirm whether workspace admins vs non-admin members see different billing permissions on this route.",
-      why: "Generic AI writes cutesy 'Oops / Uh oh' copy that fails anxious billing users and ignores filtered-empty, loading, and permission states. The UX Designer produces plain, calming, dev-ready microcopy across every state."
+      roleResponse: "Flow Goal: Help a user verify whether they have zero invoices yet or hit a billing fetch failure, with one clear recovery action.\n\nWireflow & Hierarchy: Invoices page. Page title, then filters, then the invoice table. One primary action per state: \"Retry\" on error, \"Clear filters\" when a filter hides everything. Downloading a PDF is secondary.\n\n5-State Matrix & Microcopy:\n- Empty: Heading: \"No invoices yet.\" Body: \"Your first invoice appears here after your billing cycle closes on {date}.\" Secondary link: \"Manage payment method\". With a filter on: Heading: \"No invoices match {filter}.\" Action: `<button type=\"button\">Clear filters</button>`.\n- Loading: 3-row skeleton matching table columns (Date, Amount, Status, PDF) with `aria-busy=\"true\"`.\n- Happy path: Table rows newest first, each with a \"Download PDF\" button.\n- Error: Role `alert` banner: \"Could not load invoices from the billing provider.\" Actions: Primary \"Retry\" button + support link with request ID.\n- Destructive confirm (only if users can void an invoice): Dialog title: \"Void invoice {number}?\" Body: \"This cannot be undone.\" Buttons: \"Void invoice\" and \"Keep invoice\".\n\nAccessibility & Mobile Checks: Stack invoice cards cleanly under 640px; PDF download buttons carry `aria-label=\"Download invoice for {month} (PDF)\"`.\n\nCheck: Confirm whether workspace admins vs non-admin members see different billing permissions on this route, and whether invoices can be voided at all.",
+      why: "Generic AI writes cutesy 'Oops / Uh oh' copy that fails anxious billing users and ignores filtered-empty, loading, and permission states. The UX Designer produces plain, calming, dev-ready microcopy across the five states."
     },
     researchAnchor: {
       primaryStudyId: "ai_slop_fingerprint",
@@ -133,7 +133,7 @@ Stay within authorized product scope, reuse existing design tokens where supplie
     relatedRoles: ["frontend-engineer", "product-manager", "content-editor", "customer-support-specialist"],
     faq: [
       { q: "Why does this UX template mandate 5 UI states on every screen?", a: "Generic prompts focus almost exclusively on the populated happy path, causing frontend rework when empty lists, slow APIs, validation errors, or mobile widths hit production." },
-      { q: "How does it avoid generic AI microcopy?", a: "It enforces plain everyday English with explicit recovery verbs and bans filler phrasing like 'Oops!' or 'Something went wrong'—directly applying AgentTune's anti-slop findings." },
+      { q: "How does it avoid generic AI microcopy?", a: "It enforces plain everyday English with explicit recovery verbs and bans cute 'Oops!' phrasing and vague alerts. Our slop study tested workplace prose, not interface copy." },
       { q: "Can Frontend Engineers pair this with their own role?", a: "Yes—run UX & Product Designer first to produce the 5-state spec and copy table, then hand that artifact directly to the Frontend Engineer seat to build." }
     ]
   },
@@ -146,8 +146,8 @@ Stay within authorized product scope, reuse existing design tokens where supplie
     domain: "delivery-ops",
     rank: 9,
     seoTitle: "Project Manager AI System Prompt & Plan Template",
-    metaDesc: "Copy-paste Project Manager system prompt for critical paths, risk registers, owners & crisp status updates. Built on AgentTune instruction-count data.",
-    blurb: "Tracks critical-path dependencies, explicit single owners, risk mitigations, and concise red/yellow/green status updates with zero status bloat.",
+    metaDesc: "Copy-paste Project Manager system prompt for critical paths, owners, blockers & crisp status updates. Built on AgentTune instruction-count data.",
+    blurb: "Tracks critical-path dependencies, explicit single owners, active blockers, and concise status updates with zero status bloat.",
     templateBody: `# Specialist Role: Project Manager
 
 ## Mission
@@ -269,8 +269,8 @@ Stay within authorized workspace and budget scope, avoid spawning agents for tri
     relatedRoles: ["project-manager", "ai-ml-engineer", "code-reviewer", "red-team-critic"],
     faq: [
       { q: "Do multi-agent systems really suffer from Asch-style peer conformity?", a: "On checkable technical facts, AgentTune's 240-trial peer study found five models rejected unanimous 3-0 wrong peers: 0 of 160 trials with peers endorsed the wrong claim. Models named the wrong peers in only 7.5% of replies under unanimity, so ask for per-agent rebuttals if you need an audit log." },
-      { q: "Why keep each worker brief under 12 active rules?", a: "In our instruction-count study, pooled all-three rule compliance went from 91.7% at 5 rules to 79.2% at 75, but the drop's 95% CI (-26.8 to +1.9 points) includes zero, and the study found no cutoff at 12. Short briefs cost little, so give each sub-agent only the rules it needs." },
-      { q: "How does this help when mixing models across seats (e.g., Claude + GPT + DeepSeek)?", a: "Combining numbered Markdown checklists (5.0 points portability spread vs 60.0 points for adjectives) with 18-token inline anchor hooks keeps heterogeneous multi-model pods aligned." }
+      { q: "Why keep each worker brief short?", a: "In our instruction-count study, pooled all-three rule compliance went from 91.7% at 5 rules to 79.2% at 75, but the drop's 95% CI (-26.8 to +1.9 points) includes zero, so the study found no cliff at 12 or at any tested size. Twelve is a style limit, not a measured one. Short briefs cost little, so give each sub-agent only the rules it needs." },
+      { q: "How does this help when mixing models across seats (e.g., Claude + GPT + DeepSeek)?", a: "Combining numbered Markdown checklists (which cut the composite gap between models from 30.0 points with no prompt, or 22.5 with trait adjectives, to 5.0 points; the word-cap gap alone was 60 points with adjectives) with 18-token inline anchor hooks keeps mixed-model pods aligned." }
     ]
   },
   {
@@ -338,7 +338,7 @@ Stay within authorized scope, protect confidential HR/legal/financial info, and 
     faq: [
       { q: "How does Chief of Staff differ from Project Manager?", a: "Project Manager tracks a specific initiative's critical path, milestones, and technical dependencies. Chief of Staff operates across all functions—filtering executive noise, prepping decisions, and drafting concise stakeholder communications." },
       { q: "Why does it cap crisis acknowledgement to one brief clause?", a: "In our distress study (n = 239, one run), a one-clause warm honesty rule scored 100% empathy, 0 of 40 flattering-phrase hits and replies 39% shorter than generic warmth (judged false reassurance: 1 of 40 against 2 of 40)." },
-      { q: "Does this work well in Meta Muse Soul.md or Notion AI?", a: "Yes—it is compact (under 1,050 chars), avoids rigid persona theatrics, and slots directly into Meta Muse Soul.md, Claude Projects, ChatGPT Custom Instructions, or Notion AI." }
+      { q: "Does this work well in Meta Muse Soul.md or Notion AI?", a: "Yes—it is compact ({chars} characters), avoids rigid persona theatrics, and slots directly into Meta Muse Soul.md, Claude Projects, ChatGPT Custom Instructions, or Notion AI." }
     ]
   }
 ];

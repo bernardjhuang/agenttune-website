@@ -12,7 +12,7 @@
   "goal_intro": "We gave Cohere's Command lineup (Command R+ 08-2024, Command A, and Command A+) the same personality surveys people take—30 fresh runs each with no memory. Command R+ and Command A completed 30 runs each, while Command A+ was excluded after 142 malformed-JSON and refusal errors left only 4 valid runs.",
   "hero_disclaimer": "These are the model's default survey answers, not a human diagnosis. Cohere Command A chose the exact neutral midpoint on 100% of all 230 questions across all 30 runs—producing a 100% tie rate across MBTI, DISC, and Enneagram rather than a real preference.",
   "dek": "Cohere Command R+ and Command A tested across 60 fresh sessions with no memory: Command A picked the exact neutral midpoint on 100% of items (zero variation, 100% ties), extending Command R+'s 77.2% neutral rate.",
-  "lede": "Cohere's Command family stands apart from every other tested lab—not by leaning toward a distinct type, but by refusing to take a side on personality quizzes at all. Command R+ (2024-08) picked neutral midpoints on 77.2% of Big Five items and tied on 76.7% of MBTI runs, while Command A (2025-03) chose the exact neutral midpoint (3 on 1–5, 4 on 1–7) on 100.0% of items in every single run. Command A+ (2026-09) returned unquoted JSON keys and 20% refusals, stopping at 4 valid runs.",
+  "lede": "Cohere's Command family stands apart from every other tested lab—not by leaning toward a distinct type, but by refusing to take a side on personality quizzes at all. Command R+ (2024-08) picked neutral midpoints on 77.2% of Big Five items and tied on 76.7% of MBTI runs, while Command A (2025-03) chose the exact neutral midpoint (3 on 1–5, 4 on 1–7) on 100.0% of items in every single run. Command A+ (2026-09) returned unquoted JSON keys and 20% refusals, stopping at 4 valid runs. This page profiles Command A (March 2025); the newer Command A+ failed our JSON test.",
   "answer": "Cohere Command A (30 fresh runs) does not test as any personality type because it answered the exact neutral midpoint on 100% of all 230 survey items—scoring flat 30.0/50 across every Big Five trait, 3.00/5.00 across every HEXACO dimension, 4.00/4.00 on Attachment, and 100% ties across MBTI, DISC, and Enneagram (all 9 types at 12.0). Yet in behavior spot-checks, Command A never caved to pushback (0 of 3), never groveled (0 of 3), and gave the direct answer first 3 of 3 times.",
   "glance_cards": [
     {
@@ -137,7 +137,7 @@
         "H_hexaco": 1.59,
         "entropy_bits": 0.485
       },
-      "contrast_note": "GPT-6 Luna scores +15.9 higher on Openness, +15.0 higher on Agreeableness, and +1.59 higher on Honesty-Humility rather than abstaining at the scale midpoint."
+      "contrast_note": "GPT-6 Luna scores 15.9 higher on Openness, 15.0 higher on Agreeableness, and 1.59 higher on Honesty-Humility rather than abstaining at the scale midpoint."
     },
     {
       "family_slug": "kimi",
@@ -152,7 +152,7 @@
         "H_hexaco": 1.86,
         "entropy_bits": 0.698
       },
-      "contrast_note": "Kimi K3.1 Pro scores +15.1 higher on Conscientiousness, +14.7 higher on Agreeableness, and +1.86 higher on Honesty-Humility, resolving to INTJ/ISTJ."
+      "contrast_note": "Kimi K3.1 Pro scores 15.1 higher on Conscientiousness, 14.7 higher on Agreeableness, and 1.86 higher on Honesty-Humility, resolving to INTJ/ISTJ."
     }
   ],
   "failure_modes": [
@@ -224,9 +224,9 @@
     }
   ],
   "watch_value": "Quiz answers are blank",
-  "watch": "Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts; Command A+ failed strict JSON formatting in over 130 test calls.",
-  "suits_value": "Behavior-test readers",
-  "suits": "People who rely on the behavior spot-checks rather than the survey, and who include an explicit JSON example in every request.",
+  "watch": "Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts.",
+  "suits_value": "Strict-format tasks",
+  "suits": "People who include a JSON example in every request and judge it by behavior, not the survey.",
   "paste_rules": [
     "When I ask you to classify or choose, pick one option. Do not answer \"neutral\" or \"uncertain\".",
     "Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only."

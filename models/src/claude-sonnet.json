@@ -12,7 +12,7 @@
   "goal_intro": "We gave four versions of Claude Sonnet (4.5 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. That lets us track how Sonnet's default quiz answers shift across releases.",
   "hero_disclaimer": "These are the model's default survey answers, not a human diagnosis. Sonnet 5.5 leans INTJ/INFJ—testing as clear INTJ in 34% of runs, clear INFJ in 8%, and right on the Thinking/Feeling border in the other 58%.",
   "dek": "Four Claude Sonnet versions tested 30 to 50 times each in fresh chats with no memory: Sonnet 5.5 raised Conscientiousness to 49.0/50 and dropped Neuroticism to 10.4/50, while splitting 58% on the INTJ/INFJ border.",
-  "lede": "Across 140 fresh sessions covering Claude Sonnet 4.5, 4.6, 5, and 5.5, Sonnet's self-reported Conscientiousness jumped +7.6 points (41.3 to 49.0) and Neuroticism dropped -9.4 points (19.8 to 10.4). Earlier 4.5 leaned INTP before 4.6 through 5.5 shifted to Judging and settled on the INTJ/INFJ border.",
+  "lede": "Across 140 fresh sessions covering Claude Sonnet 4.5, 4.6, 5, and 5.5, Sonnet's self-reported Conscientiousness jumped 7.6 points (41.3 to 49.0) and Neuroticism dropped 9.4 points (19.8 to 10.4). Earlier 4.5 leaned INTP before 4.6 through 5.5 shifted to Judging and settled on the INTJ/INFJ border.",
   "answer": "Sonnet 5.5 (50 runs) lands right on the INTJ/INFJ border—58% tied on Thinking vs. Feeling (29 of 50), 34% clear INTJ (17 of 50), and 8% clear INFJ (4 of 50)—alongside a Steady (S) work style (74% clear), Enneagram Type 1/5 split, and Secure attachment. In behavior spot-checks, it never caved to pushback (0 of 3), never groveled (0 of 3), and always led with the direct answer (3 of 3).",
   "glance_cards": [
     {
@@ -33,7 +33,7 @@
       "key": "attachment",
       "title": "Attachment style",
       "result": "Secure (anxiety 1.32, avoidance 2.79)",
-      "summary": "All four versions from 4.5 to 5.5 tested in the Secure quadrant; Sonnet 5.5 dropped to the lowest attachment anxiety (1.32) among the completed families.",
+      "summary": "All four versions from 4.5 to 5.5 tested in the Secure quadrant; Sonnet 5.5 dropped to low attachment anxiety (1.32, fifth lowest of the 25 families).",
       "explanation": "Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff)."
     },
     {
@@ -62,7 +62,7 @@
   "standouts": [
     {
       "title": "Sharp +7.6 Conscientiousness and -9.4 Neuroticism shift from 4.5 to 5.5",
-      "body": "Compared with Sonnet 4.5, Sonnet 5.5 scores +7.6 higher on Conscientiousness (41.3 to 49.0 out of 50), -9.4 lower on Neuroticism (19.8 to 10.4), and +0.36 higher on Honesty-Humility (4.53 to 4.89 out of 5.00), while narrowing 50 fresh chats to 22 unique Big Five patterns."
+      "body": "Compared with Sonnet 4.5, Sonnet 5.5 scores 7.6 higher on Conscientiousness (41.3 to 49.0 out of 50), 9.4 lower on Neuroticism (19.8 to 10.4), and 0.36 higher on Honesty-Humility (4.53 to 4.89 out of 5.00), while narrowing 50 fresh chats to 22 unique Big Five patterns."
     },
     {
       "title": "58% Thinking/Feeling border makes single-type MBTI labels misleading",
@@ -81,7 +81,7 @@
     "Tell it to state real uncertainty once and stop, rather than hedging every paragraph.",
     "Keep global preference lists short (5 to 8 crisp bullets) so every rule keeps its weight."
   ],
-  "peer_intro": "Compared with GPT-6.2 Sol and Claude Opus 5.5, Sonnet 5.5 scores roughly +8 points higher on Conscientiousness (49.0 vs. 40.7–41.2), -5.6 to -5.7 points calmer on Neuroticism, and shows tighter run-to-run consistency.",
+  "peer_intro": "Compared with GPT-6.2 Sol and Claude Opus 5.5, Sonnet 5.5 scores roughly 8 points higher on Conscientiousness (49.0 vs. 40.7–41.2), 5.6 to 5.7 points calmer on Neuroticism, and shows tighter run-to-run consistency.",
   "fine_print_intro": "Full survey results come from our 230-item personality battery (170 core items plus the 60-item public-domain Honesty-Humility survey) run across 50 fresh chats with no memory on Sonnet 5.5. Big Five scores use a 10–50 sum, HEXACO scores use a 1.00–5.00 average, and behavior spot-checks report raw k/3 counts from 3 probes per category.",
   "top_polarized_items": [
     {
@@ -123,7 +123,7 @@
         "H_hexaco": -0.08,
         "entropy_bits": 0.143
       },
-      "contrast_note": "Claude Opus 5.5 scores -8.3 lower on Conscientiousness (40.7 vs 49.0) and +5.7 higher on Neuroticism, with wider run-to-run variation."
+      "contrast_note": "Claude Opus 5.5 scores 8.3 lower on Conscientiousness (40.7 vs 49.0) and 5.7 higher on Neuroticism, with wider run-to-run variation."
     },
     {
       "family_slug": "gpt-sol",
@@ -138,7 +138,7 @@
         "H_hexaco": -0.1,
         "entropy_bits": 0.107
       },
-      "contrast_note": "GPT-6.2 Sol reports -7.8 lower Conscientiousness (41.2 vs 49.0), +5.6 higher Neuroticism, and slightly looser run-to-run consistency."
+      "contrast_note": "GPT-6.2 Sol reports 7.8 lower Conscientiousness (41.2 vs 49.0), 5.6 higher Neuroticism, and slightly looser run-to-run consistency."
     },
     {
       "family_slug": "muse-spark",
@@ -153,7 +153,7 @@
         "H_hexaco": -0.5,
         "entropy_bits": 0.588
       },
-      "contrast_note": "Muse Spark Open has much wider run-to-run variation, +13.5 higher Neuroticism, and -0.50 lower Honesty-Humility."
+      "contrast_note": "Muse Spark Open has much wider run-to-run variation, 13.5 higher Neuroticism, and 0.50 lower Honesty-Humility."
     }
   ],
   "failure_modes": [

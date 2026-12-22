@@ -25,11 +25,13 @@
   }
 
   function rankModels(models, scorer, opts) {
-    const excludeAbstainers = Boolean(opts && opts.excludeAbstainers);
+    // A model that chose the midpoint on every item sits near any middling profile, so it is left out unless a caller opts back in.
+    const excludeAbstainers = !(opts && opts.excludeAbstainers === false);
     const scored = [];
+    const excluded = [];
     for (let i = 0; i < models.length; i++) {
       const m = models[i];
-      if (excludeAbstainers && m.neutral_rate >= 0.99) continue;
+      if (excludeAbstainers && m.neutral_rate >= 0.99) { excluded.push(m); continue; }
       const out = scorer(m);
       if (!out || !Number.isFinite(out.distance)) continue;
       const similarity = Math.round(clamp((1 - out.distance) * 100, 0, 100));
@@ -53,6 +55,7 @@
     });
     return {
       total_compared: scored.length,
+      excluded: excluded.map(function (m) { return { slug: m.slug, name: [m.provider, m.pretty_name || m.name].filter(Boolean).join(' ') }; }),
       closest: scored.slice(0, 3),
       opposite: scored.length ? scored[scored.length - 1] : null,
       all: scored
@@ -213,12 +216,16 @@
     container.replaceChildren();
     container.hidden = false;
 
+    // "{n}" in a heading becomes the number of families actually ranked.
+    const headingText = (o.heading || 'How your scores compare to {n} ranked AI model families').replace('{n}', String(comparison.total_compared));
     const wrap = el('section', 'ai-match-panel');
-    wrap.setAttribute('aria-label', o.heading || 'Closest AI model families');
+    wrap.setAttribute('aria-label', headingText);
 
     const kicker = el('p', 'ai-match-kicker', '25-Family Personality Atlas · Live Vector Comparison');
-    const h = el('h3', 'ai-match-heading', o.heading || 'How your scores compare to 25 tested AI model families');
-    const sub = el('p', 'ai-match-sub', o.subtitle || 'Ranked by normalized Euclidean distance across raw survey scores (all calculation runs locally in your browser).');
+    const h = el('h3', 'ai-match-heading', headingText);
+    const left = (comparison.excluded || []).map(function (m) { return m.name; });
+    const leftNote = left.length ? ' ' + left.join(' and ') + (left.length > 1 ? ' are' : ' is') + ' not ranked because ' + (left.length > 1 ? 'they' : 'it') + ' chose the midpoint on every item.' : '';
+    const sub = el('p', 'ai-match-sub', o.subtitle || 'Ranked by normalized Euclidean distance across raw survey scores (all calculation runs locally in your browser).' + leftNote);
     wrap.append(kicker, h, sub);
 
     const list = el('div', 'ai-match-grid');
@@ -252,10 +259,14 @@
     foot.append(document.createTextNode('Self-report vectors only (not human percentiles or task-accuracy rankings). Explore '));
     const atlasLink = el('a', null, o.atlasLabel || 'full 25-family Atlas');
     atlasLink.href = o.atlasHref || '/research/ai-personality-rankings';
-    foot.append(atlasLink, document.createTextNode(' or take the '));
-    const matchQuiz = el('a', null, '2-minute Which AI Matches You quiz');
-    matchQuiz.href = '/tests/which-ai-matches-you';
-    foot.append(matchQuiz, document.createTextNode('.'));
+    if (o.hideMatchQuizLink) {
+      foot.append(atlasLink, document.createTextNode('.'));
+    } else {
+      foot.append(atlasLink, document.createTextNode(' or take the '));
+      const matchQuiz = el('a', null, '2-minute Which AI Matches You quiz');
+      matchQuiz.href = '/tests/which-ai-matches-you';
+      foot.append(matchQuiz, document.createTextNode('.'));
+    }
     wrap.append(foot);
 
     container.append(wrap);

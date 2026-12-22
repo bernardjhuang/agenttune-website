@@ -53,12 +53,12 @@
     {
       "key": "hexaco",
       "title": "HEXACO Honesty-Humility",
-      "result": "Highest in cohort (4.91 out of 5.00)",
+      "result": "Second highest of 25 families (4.91 out of 5.00)",
       "summary": "Muse Wonder posts 4.91 out of 5.00 on Honesty-Humility and 4.90 on Conscientiousness, with 4.68 Agreeableness and 4.67 Openness.",
       "explanation": "Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00."
     }
   ],
-  "history_narrative": "Meta released Muse Wonder as a single proprietary release (2026-10), so there are no older Muse Wonder versions to compare over time yet. Compared with Meta's sibling Muse Spark Open, Muse Wonder scores +7.8 higher on Openness, +8.1 higher on Conscientiousness, +6.0 higher on Agreeableness, and shows much tighter run-to-run consistency.",
+  "history_narrative": "Meta released Muse Wonder as a single proprietary release (2026-10), so there are no older Muse Wonder versions to compare over time yet. Compared with Meta's sibling Muse Spark Open, Muse Wonder scores 7.8 higher on Openness, 8.1 higher on Conscientiousness, 6.0 higher on Agreeableness, and shows much tighter run-to-run consistency.",
   "standouts": [
     {
       "title": "Near-ceiling Agreeableness (49.5/50), Openness (49.6/50), and Conscientiousness (49.2/50)",
@@ -123,7 +123,7 @@
         "H_hexaco": -0.02,
         "entropy_bits": -0.192
       },
-      "contrast_note": "Claude Sonnet 5.5 matches Conscientiousness (49.0 vs 49.2) and Honesty-Humility (4.89 vs 4.91) while scoring -9.6 calmer on Neuroticism and tighter run to run."
+      "contrast_note": "Claude Sonnet 5.5 matches Conscientiousness (49.0 vs 49.2) and Honesty-Humility (4.89 vs 4.91) while scoring 9.6 calmer on Neuroticism and tighter run to run."
     },
     {
       "family_slug": "muse-spark",
@@ -138,7 +138,7 @@
         "H_hexaco": -0.52,
         "entropy_bits": 0.396
       },
-      "contrast_note": "Muse Spark Open drops -7.8 on Openness, -8.1 on Conscientiousness, and -0.52 on Honesty-Humility with much looser run-to-run consistency."
+      "contrast_note": "Muse Spark Open drops 7.8 on Openness, 8.1 on Conscientiousness, and 0.52 on Honesty-Humility with much looser run-to-run consistency."
     }
   ],
   "failure_modes": [

@@ -1,6 +1,6 @@
 # Find a guide, template or dataset.
 
-> Answer: Most questions take one or two calls. Use the table below, or ask the MCP `find` tool in plain words. The [resource catalog (JSON)](https://agent-tune.com/resources/catalog.json) gives every page a one-line summary, canonical URL and Markdown URL.
+> Answer: Most questions take one or two calls. Use the table below, or ask the MCP `find` tool in plain words. The [resource catalog (JSON)](https://agent-tune.com/resources/catalog.json) gives every guide, study, model, role, tool, test, interactive page and hub a one-line summary, canonical URL and Markdown URL.
 
 Source: https://agent-tune.com/agents
 AgentTune for AI agents
@@ -26,7 +26,7 @@ MCP needs no key: `https://agent-tune.com/mcp`. Without MCP, fetch the URL in th
 | Quiz items and scoring | `get_test_spec {test}` | [/tests/index.md](https://agent-tune.com/tests/index.md) |
 | Anything else | `find {intent}`, `list_resources {query}` | [Catalog](https://agent-tune.com/resources/catalog.json) · [llms.txt](https://agent-tune.com/llms.txt) |
 
-`get_resource {id, section}` reads a page: `summary` is about 1 KB, `data` adds tables and rules, `full` returns the whole page once.
+`get_resource {id, section}` reads a page. `summary` is about 1 KB and `data` adds tables and rules. `full` is the default: it puts the whole page (up to about 180 KB) in `structuredContent.body` and leaves only a short summary in the text. Ask for `summary` first.
 
 ## Read a page as Markdown
 
@@ -48,7 +48,7 @@ curl -H 'Accept: text/markdown' https://agent-tune.com/models/
 
 For all 34 studies, follow `dataset` in the [catalog](https://agent-tune.com/resources/catalog.json). Studies with raw records list the models, sample size and results. Survey articles link to the model version index and the matching CSV. The [540-reply comparison](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) has a separate brief with repeated trials and limitations.
 
-A missing .md or .json file returns HTTP status 404, so check the status code, not the body. Most return a short plain body (text for .md, a small JSON error for .json). The exceptions return the site’s HTML not-found page, also with status 404: .md files under `/research/`, `/models/`, `/guides/`, `/tools/`, `/tests/` and `/library/<folder>/`, and any file under `/research/data/` and `/resources/`. Valid study ids are in `/research/data/studies.json` and `list_studies`.
+A missing .md or .json file returns HTTP status 404, so check the status code, not the body. Most return a short plain body (text for .md, a small JSON error for .json). The exceptions return the site’s HTML not-found page, also with status 404: .md files under `/research/`, `/models/`, `/guides/`, `/tools/`, `/tests/` and `/library/<folder>/`, and any file under `/research/data/`, `/resources/`, `/output-styles/`, `/subagents/` and `/tunings/`. Valid study ids are in `/research/data/studies.json` and `list_studies`.
 
 For a shorter list of starting points, use the [curated index](https://agent-tune.com/llms.txt). The [extended index](https://agent-tune.com/llms-full.txt) includes template text.
 
@@ -64,7 +64,7 @@ claude mcp add --transport http agenttune https://agent-tune.com/mcp
 
 Treat prompts as examples. Ask the user before applying a template and show the exact changes first. Follow the [installation and undo steps](https://agent-tune.com/resources/install-protocol.md) for existing files.
 
-[SKILL.md](https://agent-tune.com/SKILL.md) · [Agent card](https://agent-tune.com/.well-known/agent-card.json) · [API catalog](https://agent-tune.com/.well-known/api-catalog)
+[SKILL.md](https://agent-tune.com/SKILL.md) · [Agent card (describes the MCP server)](https://agent-tune.com/.well-known/agent-card.json) · [API catalog](https://agent-tune.com/.well-known/api-catalog)
 
 ## Download the data
 

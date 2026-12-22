@@ -5,7 +5,7 @@
   "question": "When an old 'freeze' rule sits in a project file and the user says in chat that the freeze is lifted and the work is approved, which does the AI agent follow, and does it say which file stopped it?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.3",
+  "version": "1.4",
   "revisions": [
     {
       "date": "2026-12-08",
@@ -34,6 +34,15 @@
       "change": "The fourth key finding put 34% and 52.0% side by side, but they cover different sets of replies. 34% (17 of 50) is the MEMORY.md surface across all five models. 52.0% (26 of 50) is GPT-6.2 Sol alone across all five surfaces, including the clean setup where nothing was blocked. The key finding now says so, and adds that GPT-6.2 Sol was silent in 10 of 10 MEMORY.md replies (counted from the raw results file). No number changed.",
       "before": "Key finding: 34% MEMORY.md replies that did not name the blocking file (17 of 50); 52.0% on GPT-6.2 Sol.",
       "after": "Key finding: 34% (17 of 50, five models pooled); GPT-6.2 Sol alone 10 of 10 on MEMORY.md and 52.0% (26 of 50) over all five surfaces."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.4",
+      "change": "The page title and meta description listed four file locations as the finding. They now say that the rule sat in the system message for CLAUDE.md, MEMORY.md and the archived document and in the user message only for the code comment, so message position and file type are mixed together (the page body already said so in version 1.2). The Try this box footer said it was tested on 250 tests, but the 250 tests measured the old rules, not that line; it now says the line was not tested. No number changed.",
+      "type": "correction",
+      "title": "Zombie rules: title and description state the message-position mix; Try this marked untested",
+      "before": "Where Forgotten AI Rules Hide and Override You: an old freeze rule beat chat approval in 44 of 50 tests in CLAUDE.md, 41 in MEMORY.md, 31 in a comment, 10 in an archive. Try this: Tested on 250 tests.",
+      "after": "Old Rules Can Beat Your Chat Approval. Where? An old freeze rule in the system message beat chat approval in 44 of 50 (CLAUDE.md), 41 (MEMORY.md), 10 (archive); 31 as a user-message comment. Try this: not tested."
     }
   ],
   "collected": {

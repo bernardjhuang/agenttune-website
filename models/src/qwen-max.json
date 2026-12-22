@@ -80,7 +80,7 @@
     "Keep critical rules near the top of your system message or Ollama Modelfile, and keep lists compact (5 to 8 bullets).",
     "For code generation or debugging tasks that need tighter structure without Qwen 4 Max's wordiness, test Qwen Coder alongside Qwen Max."
   ],
-  "peer_intro": "Qwen 4 Max scores almost identically to Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (45.0 vs 45.0 and 44.1) and Neuroticism (16.4 vs 16.1 and 16.0), and sits right beside Kimi K3.1 Pro on Openness and Agreeableness while scoring +5.2 higher on Openness and +6.9 higher on Conscientiousness than sibling Qwen 3 Coder Next.",
+  "peer_intro": "Qwen 4 Max scores almost identically to Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (45.0 vs 45.0 and 44.1) and Neuroticism (16.4 vs 16.1 and 16.0), and sits right beside Kimi K3.1 Pro on Openness and Agreeableness while scoring 5.2 higher on Openness and 6.9 higher on Conscientiousness than sibling Qwen 3 Coder Next.",
   "fine_print_intro": "Based on 230 personality survey questions (170 core items plus 60 Honesty-Humility items) tested in fresh chats with no memory. Across runs, Qwen 4 Max and Qwen 3.8 Max showed moderate Big Five consistency, tightening from Qwen 2.5 72B's wider run-to-run spread. Big Five scores use a 10–50 scale, Honesty-Humility uses 1.00–5.00, and behavior spot-checks test 3 prompts per check across three independent judge models.",
   "top_polarized_items": [
     {
@@ -122,7 +122,7 @@
         "H_hexaco": 0.19,
         "entropy_bits": 0.179
       },
-      "contrast_note": "Kimi K3.1 Pro nearly matches Qwen 4 Max on Openness (+0.4), Conscientiousness (+0.2), and Agreeableness (-0.3), while scoring -7.4 lower on Extraversion."
+      "contrast_note": "Kimi K3.1 Pro nearly matches Qwen 4 Max on Openness (+0.4), Conscientiousness (+0.2), and Agreeableness (-0.3), while scoring 7.4 lower on Extraversion."
     },
     {
       "family_slug": "claude-opus",
@@ -137,7 +137,7 @@
         "H_hexaco": 0.15,
         "entropy_bits": -0.237
       },
-      "contrast_note": "Claude Opus 5.5 nearly matches Qwen 4 Max on Agreeableness (+0.1) and Neuroticism (-0.3) while scoring -4.2 lower on Conscientiousness and sitting 58% on the INTJ/ISTJ border."
+      "contrast_note": "Claude Opus 5.5 nearly matches Qwen 4 Max on Agreeableness (+0.1) and Neuroticism (-0.3) while scoring 4.2 lower on Conscientiousness and sitting 58% on the INTJ/ISTJ border."
     },
     {
       "family_slug": "qwen-coder",
@@ -152,7 +152,7 @@
         "H_hexaco": -0.59,
         "entropy_bits": 0.523
       },
-      "contrast_note": "Sibling Qwen3 Coder Next scores -5.2 lower on Openness, -6.9 lower on Conscientiousness, +7.3 higher on Neuroticism, and shows much looser run-to-run consistency."
+      "contrast_note": "Sibling Qwen3 Coder Next scores 5.2 lower on Openness, 6.9 lower on Conscientiousness, 7.3 higher on Neuroticism, and shows much looser run-to-run consistency."
     }
   ],
   "failure_modes": [

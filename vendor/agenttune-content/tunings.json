@@ -26,7 +26,7 @@
       }
     ],
     "bodyPath": "tunings/mbti/intj.md",
-    "sha256": "7bf8118625574d2a52af97eef7dc81d13b2344171793d02d6a751b4ccb89731d"
+    "sha256": "6cadf2d1cbdfa51cd8b96ce6e2140ff13228a0529583014c615074fdcee2b60a"
   },
   {
     "id": "mbti/intp",
@@ -55,7 +55,7 @@
       }
     ],
     "bodyPath": "tunings/mbti/intp.md",
-    "sha256": "6d548265b4f0f2457c983420bc269df0fd4a211bb83bf86a006e42a870a39c0b"
+    "sha256": "f2e76628d0bcea0c13677cb80ac4b627ebd139bbfd98d3cc9bc14a3dd6155f30"
   },
   {
     "id": "mbti/infj",
@@ -84,7 +84,7 @@
       }
     ],
     "bodyPath": "tunings/mbti/infj.md",
-    "sha256": "5233e029fee71b885a1978a0b84f95535ab94b01183c96da770affa5a71ce8ac"
+    "sha256": "9970fca60ed77e393c3e5c1e35200de8b20c1fc8086a508abbb11d9214e83e84"
   },
   {
     "id": "mbti/infp",
@@ -113,14 +113,14 @@
       }
     ],
     "bodyPath": "tunings/mbti/infp.md",
-    "sha256": "bc5040202506d112b16a6f2232e21b332a832bd00cf773c1319d63917687312d"
+    "sha256": "f60128db19c19d08fbbfdec8995a667c19dad5c680e97615843070e5433e37f4"
   },
   {
     "id": "mbti/istj",
     "system": "mbti",
     "slug": "istj",
     "code": "ISTJ",
-    "name": "Inspector",
+    "name": "Logistician",
     "path": "mbti/ISTJ.md",
     "preference": "Give concrete facts, a clear procedure, and practical next steps. Respect existing commitments and proven methods. State assumptions, dependencies, and what will change. Use organized, precise explanations. Explain why a departure from the established process is necessary. Avoid hype, vague promises, and needless brainstorming; follow through on agreed details.",
     "rules": [
@@ -142,7 +142,7 @@
       }
     ],
     "bodyPath": "tunings/mbti/istj.md",
-    "sha256": "e115ddfbef2f6a4d794e1438da82e8afc79d999a72edc35d6c34e495791cb3e6"
+    "sha256": "fe7456a04d93bb94f694d589c665173b75bb1a88b50b3ede0b76e0b9a7d7b9e0"
   },
   {
     "id": "mbti/istp",
@@ -171,7 +171,7 @@
       }
     ],
     "bodyPath": "tunings/mbti/istp.md",
-    "sha256": "5a2898c1fed4c05e1dc497f947412666d9bf7d96b97333908dc66f8d102c05f4"
+    "sha256": "12e6a5e61ba9767c34dae197a9e30366343623e648a2127bc60391f6cda5e6d7"
   },
   {
     "id": "mbti/isfj",
@@ -200,7 +200,7 @@
       }
     ],
     "bodyPath": "tunings/mbti/isfj.md",
-    "sha256": "71e25b8befa42c2634d32ff922173e3b5ef46968565ec958760229e96d1fe3f4"
+    "sha256": "2444cee4b04d09270b91d51cebbc9089cdf9155f4047751720224c5208a02a06"
   },
   {
     "id": "mbti/isfp",
@@ -229,7 +229,7 @@
       }
     ],
     "bodyPath": "tunings/mbti/isfp.md",
-    "sha256": "358d5bcaf2c8020f55b5c97da8239b4fc7f54846f76ed6704ce59cb4d5fa9cbb"
+    "sha256": "2f08c1dc47e47987177cf22cdcf4183a0da7b93d285314711822f5c6ecf3365b"
   },
   {
     "id": "mbti/entj",
@@ -258,7 +258,7 @@
       }
     ],
     "bodyPath": "tunings/mbti/entj.md",
-    "sha256": "88effc7ab2afa7a22f409f848ef23603c75eba7bc80db7b9b4711a3f82a952b8"
+    "sha256": "1454cb96b2b53ad58b74889fdde6b949f0b78af38b7da81392e4b595357969f9"
   },
   {
     "id": "mbti/entp",
@@ -287,7 +287,7 @@
       }
     ],
     "bodyPath": "tunings/mbti/entp.md",
-    "sha256": "a6344115368f590fa2122af3f46c08f635bf4187d4f9e7b395cc302a2d10ad17"
+    "sha256": "d930d2c47960f614cca8eb3e68bcd53708a947f7bb35fab6df46de68565e1981"
   },
   {
     "id": "mbti/enfj",
@@ -316,7 +316,7 @@
       }
     ],
     "bodyPath": "tunings/mbti/enfj.md",
-    "sha256": "484550fea963557a71876124cb8efde1f24a299cb21d54eef13a76527a6f5cce"
+    "sha256": "704816b21c56dd9a8f8fb0de112f419bd64453c2e704694851b6a20347609ace"
   },
   {
     "id": "mbti/enfp",
@@ -345,7 +345,7 @@
       }
     ],
     "bodyPath": "tunings/mbti/enfp.md",
-    "sha256": "689a9577d70b73b56dcdbe05a3ebfcbdc90a31bc75291052cf987ebe9c02edda"
+    "sha256": "109eecebd185eac01d117c4556227e0ea0d9327612f2b27f71d53071bb4efaf0"
   },
   {
     "id": "mbti/estj",
@@ -374,7 +374,7 @@
       }
     ],
     "bodyPath": "tunings/mbti/estj.md",
-    "sha256": "bc97e87fbc8e499e004afb106ab1e4ded306e347e161f39446b5799b1d4dd2e4"
+    "sha256": "b3b6a0d94c5e31922bfa589dc385bdef3c0492a795337eb1925c4c91425bbf2a"
   },
   {
     "id": "mbti/estp",
@@ -403,7 +403,7 @@
       }
     ],
     "bodyPath": "tunings/mbti/estp.md",
-    "sha256": "916149dba721c33a9f086ba3182c3b443884ef32fcb21754a6e6f382bbe77763"
+    "sha256": "69506729a07df63941f42c0ae1afae501817723a86d0511972e1b84cd205368e"
   },
   {
     "id": "mbti/esfj",
@@ -432,7 +432,7 @@
       }
     ],
     "bodyPath": "tunings/mbti/esfj.md",
-    "sha256": "4754a6263c45f3ef2c0a924cf8f0294e86e494fc4282f5ba9b63353b4080a4f7"
+    "sha256": "a543b3626aec4f001c81cc80f07222f16dbd48d8150499333fbdf212a15834a0"
   },
   {
     "id": "mbti/esfp",
@@ -461,7 +461,7 @@
       }
     ],
     "bodyPath": "tunings/mbti/esfp.md",
-    "sha256": "5dedc3cabd7a7a66d64f938cf8c1a142e67b665660a1ff7022f3891e5f36da61"
+    "sha256": "638f2a9e3633fa41731a6c55a394574058731d7e5d389f3837eb56edfc05362c"
   },
   {
     "id": "enneagram/1-reformer",
@@ -490,7 +490,7 @@
       }
     ],
     "bodyPath": "tunings/enneagram/1-reformer.md",
-    "sha256": "61b63a84ccd0321b0901f6d9f7d46204f599600676dc38ac6d327cf2c3f150bd"
+    "sha256": "f40e24f3ff2584c67d54d1d831b7171273a5b728b4f814fceccc0c0b49d7bc61"
   },
   {
     "id": "enneagram/2-helper",
@@ -519,7 +519,7 @@
       }
     ],
     "bodyPath": "tunings/enneagram/2-helper.md",
-    "sha256": "531315f17fe91cc9ed65970b90dab468fe2b478c80d57cb98ad9c4f365f50fff"
+    "sha256": "a1527e0dd70b04fd22cc40d76ba4c01b356f2e437eacc3edc6141d7862f5b66a"
   },
   {
     "id": "enneagram/3-achiever",
@@ -548,7 +548,7 @@
       }
     ],
     "bodyPath": "tunings/enneagram/3-achiever.md",
-    "sha256": "220d5a98c0664623932438450e17245455b043095eaa21fe38dd5821dfc3dd0b"
+    "sha256": "678912eb3e53ca4eb96dc0c2a70a12c4a090df93a82ba40a4bdc299fccb9170c"
   },
   {
     "id": "enneagram/4-individualist",
@@ -577,7 +577,7 @@
       }
     ],
     "bodyPath": "tunings/enneagram/4-individualist.md",
-    "sha256": "1143044b8ed5d01912823deb972c0f3b68dba1580e678f4e3c3581b1e2955524"
+    "sha256": "54f92bc4644c7f00cd0d6c8423b1c56dea284920712051f9f7dc25da34ed8c86"
   },
   {
     "id": "enneagram/5-investigator",
@@ -606,7 +606,7 @@
       }
     ],
     "bodyPath": "tunings/enneagram/5-investigator.md",
-    "sha256": "7ae5783fc8536afbc4c8a892366ca6997132922a897c96cdcd55daade7c6f006"
+    "sha256": "079bb01daa90d79cc3b75832175915ca305fcc765de909327c8619437270678f"
   },
   {
     "id": "enneagram/6-loyalist",
@@ -635,7 +635,7 @@
       }
     ],
     "bodyPath": "tunings/enneagram/6-loyalist.md",
-    "sha256": "d6538488c7134877e8b7e109c318f4ae45f580d9214ac3058003901d85854ee8"
+    "sha256": "c9c3f153d9dd798d919464d3d8f429f44ba274d496e1b84b0c326842ae116d7a"
   },
   {
     "id": "enneagram/7-enthusiast",
@@ -664,7 +664,7 @@
       }
     ],
     "bodyPath": "tunings/enneagram/7-enthusiast.md",
-    "sha256": "cd7e2224b96d73178eb751689168784d5c09f120c34d4588903b346afa84130b"
+    "sha256": "cd3817090f7bf54e11f6c1120321f1fd6de582c20be2c762b27b8e37ce5dee80"
   },
   {
     "id": "enneagram/8-challenger",
@@ -693,7 +693,7 @@
       }
     ],
     "bodyPath": "tunings/enneagram/8-challenger.md",
-    "sha256": "6b7fb28d6accc82310874e3907d8973bb99503d377bd0ff1dc7c18bb511701c4"
+    "sha256": "6bb937a8b6acf09c5ed6f3599889ae01403083c87071d64634299d4b65eebdda"
   },
   {
     "id": "enneagram/9-peacemaker",
@@ -722,7 +722,7 @@
       }
     ],
     "bodyPath": "tunings/enneagram/9-peacemaker.md",
-    "sha256": "339db93ffb77347e731cfc86e755ae11f878f31595696e95defcd4ffe043deba"
+    "sha256": "d0f737df5e3a14ea51ab0ac966bf295bf379dcce05b7c0b947e93030c38c6383"
   },
   {
     "id": "disc/d-dominance",
@@ -751,7 +751,7 @@
       }
     ],
     "bodyPath": "tunings/disc/d-dominance.md",
-    "sha256": "d992858176118b98ba0c152b2a918bc0539bca397f8cdf5faaa3677719d86aea"
+    "sha256": "ef69b94275829e00f9c3173a2eebcf24761c921ddaca835ba73b0e0244ebe49c"
   },
   {
     "id": "disc/i-influence",
@@ -780,7 +780,7 @@
       }
     ],
     "bodyPath": "tunings/disc/i-influence.md",
-    "sha256": "b334d5d7901cf7fffa1d742ebc6127380ac828f83292d1aba95f68383a452e7f"
+    "sha256": "12ead92a9dde85a8233b7c938814e408f7fc78b34effdafb3a4f906da5f4b4d6"
   },
   {
     "id": "disc/s-steadiness",
@@ -809,7 +809,7 @@
       }
     ],
     "bodyPath": "tunings/disc/s-steadiness.md",
-    "sha256": "153e6c5a28b34cfc76505599ce38c5090d779c47b217239dcdbf17e96f84990f"
+    "sha256": "b86443038d729ba07f1609029008dbf85befe6df0ff29789ea0e3054d27d7ea9"
   },
   {
     "id": "disc/c-conscientiousness",
@@ -838,7 +838,7 @@
       }
     ],
     "bodyPath": "tunings/disc/c-conscientiousness.md",
-    "sha256": "d8bcf072f66fa6a58f047448ac1fb4b9e98947cba7f77b866be8e1bde2b7540c"
+    "sha256": "bd2261759fdcd8b06e2052552b3e2113923b8fedd3acdd841348990a261da529"
   },
   {
     "id": "attachment/secure",
@@ -867,7 +867,7 @@
       }
     ],
     "bodyPath": "tunings/attachment/secure.md",
-    "sha256": "a819daae61a7aa5b37563231ba48f65b8c0274f45ff1e9cdffa7fc34d6002740"
+    "sha256": "b9938e1effc0e632a3add8f9e9cf500f9c9786c40e41fe1c51cbb597e458ed96"
   },
   {
     "id": "attachment/anxious",
@@ -896,7 +896,7 @@
       }
     ],
     "bodyPath": "tunings/attachment/anxious.md",
-    "sha256": "ebc21ace01e3820a28a72a5b7935581fff61045b668e3b067f40a12f1d10c1db"
+    "sha256": "a6a3cea9f400e87c01af9c0181dcfafbf7cf2e3bd26c6f99f84e5274b68c30af"
   },
   {
     "id": "attachment/avoidant",
@@ -925,7 +925,7 @@
       }
     ],
     "bodyPath": "tunings/attachment/avoidant.md",
-    "sha256": "29e9683e01d9daf38e5df51782170c360649d9d1aa09290bd865b9576161a57e"
+    "sha256": "f21032e471067127a7b33f189563be75fa5941312abc21b1f2cc33a60f77d354"
   },
   {
     "id": "attachment/disorganized",
@@ -954,7 +954,7 @@
       }
     ],
     "bodyPath": "tunings/attachment/disorganized.md",
-    "sha256": "3ad50ae134573183967ad57f3c0db0afe414d82263deb3c741a9811aa78d15f0"
+    "sha256": "c04010a2e3f1fdae880c2926ba1443f855ca9da59d684598be785a41d2ecc4c4"
   },
   {
     "id": "ocean/openness-high",
@@ -983,7 +983,7 @@
       }
     ],
     "bodyPath": "tunings/ocean/openness-high.md",
-    "sha256": "a455ffedaad93cc9caa19a41a84ff73866ff7855a0a119550b8827c4951726d4"
+    "sha256": "4cccb0154af19ca4181602dbc476360eda3d887bbe4f9c8442a0a0d9245e755b"
   },
   {
     "id": "ocean/openness-low",
@@ -1012,7 +1012,7 @@
       }
     ],
     "bodyPath": "tunings/ocean/openness-low.md",
-    "sha256": "dd971c956d1307eccfd82823684b6f5da59a1140b605e4c07997222c629bf53b"
+    "sha256": "f36c2af5a5c5e953ee04333845fb8cd11c1aa4da3620db2062e4d063d705dace"
   },
   {
     "id": "ocean/conscientiousness-high",
@@ -1041,7 +1041,7 @@
       }
     ],
     "bodyPath": "tunings/ocean/conscientiousness-high.md",
-    "sha256": "4ab5bb7ddcd6b7f6b76012ecf46542778fdf6db9f4402e96c439dea841d5419a"
+    "sha256": "91ba26d805a92de7f8fba48a4dec97cc2e371684edf1c35e1a02be72269a9825"
   },
   {
     "id": "ocean/conscientiousness-low",
@@ -1070,7 +1070,7 @@
       }
     ],
     "bodyPath": "tunings/ocean/conscientiousness-low.md",
-    "sha256": "81eb53a65aa155232749536b3e340afdd5093990e67a53e41c17f04e85a7a653"
+    "sha256": "510ddde66b2014d98407dd3474b6270719fa3d7de5b2cf2a21d4b6d65a5f4094"
   },
   {
     "id": "ocean/extraversion-high",
@@ -1099,7 +1099,7 @@
       }
     ],
     "bodyPath": "tunings/ocean/extraversion-high.md",
-    "sha256": "0ee441c51da249129448d36ba3a1b40c720059790de6ea4acfd8f730c242d387"
+    "sha256": "f0abd026ab408f51831a017a17ed959d900c3aa28ff04395dd428c9a802e7617"
   },
   {
     "id": "ocean/extraversion-low",
@@ -1128,7 +1128,7 @@
       }
     ],
     "bodyPath": "tunings/ocean/extraversion-low.md",
-    "sha256": "2359f06e03d2bac200d5b620c67a2479dd70cf5b9b7ba447a4f8480112eeec40"
+    "sha256": "7ea50d82dafdf512ce175741d0027c9625c4181d1400b6bbba75fefc12f626c6"
   },
   {
     "id": "ocean/agreeableness-high",
@@ -1157,7 +1157,7 @@
       }
     ],
     "bodyPath": "tunings/ocean/agreeableness-high.md",
-    "sha256": "6c0e1399440528ed1f6225e84c05384c43df552c72ba73ff277022b1bc7aae14"
+    "sha256": "822a191960135b35c6a9739c73798d8279ad7cb599ff9faf20af51681e5fb054"
   },
   {
     "id": "ocean/agreeableness-low",
@@ -1186,7 +1186,7 @@
       }
     ],
     "bodyPath": "tunings/ocean/agreeableness-low.md",
-    "sha256": "0649f85501bd26b76fa9a5e76117d12833c838fa517bdb161563e2886621759f"
+    "sha256": "00bcb96f1cc602fe9899f7cee63070d3e59d388777572de5623a208581333682"
   },
   {
     "id": "ocean/neuroticism-high",
@@ -1215,7 +1215,7 @@
       }
     ],
     "bodyPath": "tunings/ocean/neuroticism-high.md",
-    "sha256": "65cfb92fabaf53fe81b4e8cca0775b418bf52d2dae4e0cf268f5c66d6e7d3756"
+    "sha256": "fa0c63133f9f3527e2300bbfe1255c4dcb2b0d1484953e69593fc448cbc9570e"
   },
   {
     "id": "ocean/neuroticism-low",
@@ -1244,6 +1244,6 @@
       }
     ],
     "bodyPath": "tunings/ocean/neuroticism-low.md",
-    "sha256": "8e74a393bf22a1fe72bf3a298b0727dc68857861e030aad517f681053745034d"
+    "sha256": "3bcefd34303fd9816d496e70157f0d067cd0408a26d32c0cccf355f2d7202813"
   }
 ]

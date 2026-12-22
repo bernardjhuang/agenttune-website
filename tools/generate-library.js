@@ -375,7 +375,7 @@ function grammarFor(c, displayCode, displayName, enneaDigit) {
       article: "someone",
       label: `${pole} in ${dimCap}`,           // "high in Openness"
       plural: `people ${pole} in ${dimCap}`,   // "people high in Openness"
-      shortLabel: `${pole}-${dimCap}`          // "high-Openness"
+      shortLabel: `${pole} ${dimCap}`          // "high Openness"
     };
   }
   return {
@@ -481,6 +481,17 @@ function buildPage(c, allContacts, prompt, defaultResponse, research) {
 
   const { displayCode, displayName, namePrefix, avatarChars } = displayDataFor(c, enneaDigit);
   const grammar = grammarFor(c, displayCode, displayName, enneaDigit);
+  // Full framework name for the breadcrumb and the example label, so a bare "C" or "T1" is never shown alone.
+  const fullLabel = c.system === "enneagram"
+    ? `Enneagram Type ${enneaDigit} (${c.name})`
+    : c.system === "disc"
+      ? `DISC ${c.code} (${c.name})`
+      : c.system === "attachment"
+        ? `${c.code} attachment`
+        : c.system === "ocean"
+          ? `${c.name} (Big Five)`
+          : displayCode;
+  const whoLabel = `${grammar.article} ${grammar.label}`;
 
   // SEO title — Template D, system-tuned
   // Kept under 60 characters for every type (longest: High Conscientiousness).
@@ -682,7 +693,7 @@ function buildPage(c, allContacts, prompt, defaultResponse, research) {
   <title>${escHtml(pageTitle)}</title>
   <meta name="description" content="${escAttr(metaDesc)}" />${INDEXED_LIBRARY_ROUTES.has(route) ? "" : `\n  <meta name="robots" content="noindex, follow" />`}
 
-  <meta property="og:title" content="${escAttr(`${displayCode} — ${displayName}`)}" />
+  <meta property="og:title" content="${escAttr(pageTitle)}" />
   <meta property="og:description" content="${escAttr(c.blurb)}" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://agent-tune.com${route}" />
@@ -695,7 +706,7 @@ function buildPage(c, allContacts, prompt, defaultResponse, research) {
   <meta property="og:image:alt" content="${escAttr(`${displayCode} — ${displayName} · AgentTune personality tuning for AI agents`)}" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${escAttr(`${displayCode} — ${displayName}`)}" />
+  <meta name="twitter:title" content="${escAttr(pageTitle)}" />
   <meta name="twitter:description" content="${escAttr(c.blurb)}" />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og${route}.png" />
@@ -758,20 +769,22 @@ function buildPage(c, allContacts, prompt, defaultResponse, research) {
       <span class="crumb-sep" aria-hidden="true">›</span>
       <a href="/library/#${c.system}">${escHtml(sysLabel)}</a>
       <span class="crumb-sep" aria-hidden="true">›</span>
-      <span class="crumb-current" aria-current="page">${escHtml(displayCode)}</span>
+      <span class="crumb-current" aria-current="page">${escHtml(fullLabel)}</span>
     </nav>
 
     <header class="hub-header lb-hero">
       <p class="hub-kicker">${escHtml(sysLabel)} · reply style</p>
       <h1 class="hub-title lib-code">${escHtml(displayCode)} <span class="lib-code-sub">${escHtml(h1Sub)}</span></h1>
       <p class="hub-verdict">${escHtml(c.blurb)} <span class="lb-name">${namePrefix}${escHtml(displayName)}.</span></p>
+      <p class="lb-note">This does not make the AI act like ${escHtml(whoLabel)}. It tells the AI how ${escHtml(whoLabel)} usually wants answers.</p>
       <div class="lb-ba" id="example">
         <p class="lb-ba-prompt"><span class="lb-label">You ask</span> “${escHtml(prompt)}”</p>
         <div class="lb-ba-grid">
           <div class="lb-ba-col is-generic"><span class="lb-label">Without it</span><p>${escHtml(defaultResponse)}</p></div>
-          <div class="lb-ba-col is-tuned"><span class="lb-label">With ${escHtml(displayCode)}</span><p>${escHtml(tunedResp)}</p></div>
+          <div class="lb-ba-col is-tuned"><span class="lb-label">With ${escHtml(fullLabel)} preferences</span><p>${escHtml(tunedResp)}</p></div>
         </div>
         <p class="lb-ba-why"><strong>Intended difference:</strong> ${escHtml(shortOf(demoWhy))}</p>
+        <p class="lb-ba-why">Illustrative replies, written by hand, not live model output.</p>
       </div>
     </header>
 
@@ -788,7 +801,7 @@ function buildPage(c, allContacts, prompt, defaultResponse, research) {
     <details class="lib-disclosure lb-fold" id="edit">
       <summary>Edit and modifiers</summary>
       <div class="lb-fold-body">
-        <p class="lb-lede">Change the wording, pick a model, or add a quick modifier. Edits here apply only to this export; the Copy button above always copies the plain template.</p>
+        <p class="lb-lede">Change the wording, pick a model, or add a quick modifier. Edits here apply only to this export; the Copy button above always copies the plain template. For ChatGPT custom instructions, the editor builds a shorter version that fits the 1,500-character limit, so its count can differ from the ChatGPT tab above.</p>
         <div id="integration-deep" data-integration-deep></div>
         <p class="lib-ctx-guides">Step-by-step guides: ${INSTALL_GUIDES.map((g) => `<a href="${g.href}">${escHtml(g.label)}</a>`).join(" · ")}</p>
       </div>
@@ -828,7 +841,7 @@ ${summaryLis}
       <div class="lb-fold-body">
         <!-- AT:default -->${gapSection}    <!-- /AT:default -->
         <p class="lb-note"><strong>Intended difference:</strong> ${escHtml(demoWhy)}</p>
-        <p class="lib-ctx-source">The two replies above show the intended difference. To compare real replies, use the <a href="/tools/instruction-test-bench#compare">test bench</a> with the same question in two fresh chats.</p>
+        <p class="lib-ctx-source">The two replies above are written by hand, not live model output, and show the intended difference. To compare real replies, use the <a href="/tools/instruction-test-bench#compare">test bench</a> with the same question in two fresh chats.</p>
       </div>
     </details>
 
@@ -1104,7 +1117,7 @@ function buildHub(contacts) {
       </a>
       <div class="lb-choice" id="claude-code">
         <span class="lb-kicker">I use Claude Code</span>
-        <span class="lb-choice-head">${C.pods} pods · ${C.roles} subagents · ${C.outputStyles} output styles</span>
+        <span class="lb-choice-head">${C.pods} pods · ${C.seats} seats · ${C.outputStyles} output styles</span>
         <span class="lb-choice-body">Save team files into <code>.claude/agents/</code> or a style into <code>~/.claude/output-styles/</code>.</span>
         <span class="lb-choice-links"><a href="/subagents/">Subagent pods →</a> <a href="/output-styles/">Output styles →</a></span>
       </div>
@@ -1147,7 +1160,7 @@ function buildHub(contacts) {
       <p class="lb-counts">${escHtml(CTX.COUNT_SENTENCE)} ${escHtml(CTX.TAXONOMY_SENTENCE)} The ${C.pods} Claude Code pods bundle roles into teams.</p>
 
       <form class="lb-filter" role="search" data-lb-filter hidden>
-        <label>Search<input id="lb-q" type="search" placeholder="Try “code review”, “INTJ” or “Muse”" autocomplete="off" spellcheck="false"></label>
+        <label>Search<input id="lb-q" type="search" placeholder="Try “code review”, “INTJ” or “editor”" autocomplete="off" spellcheck="false"></label>
         <label>Kind<select id="lb-kind"><option value="">All</option><option value="role">Role</option><option value="style">Reply style</option><option value="pod">Pod</option></select></label>
         <label>Group<select id="lb-group"><option value="">All groups</option>${groupOptions}</select></label>
         <label>App<select id="lb-app"><option value="">Any app</option>${apps.map((a) => `<option value="${a.id}">${escHtml(a.label)}</option>`).join("")}</select></label>
@@ -1157,7 +1170,7 @@ function buildHub(contacts) {
       <p class="lb-app-note" id="lb-app-note" hidden></p>
       <ul class="lb-list" id="all-templates">${rowsHtml}
       </ul>
-      <p class="lb-empty" id="lb-empty" role="status" hidden>Nothing matches. Clear a filter, or search for a job (“editor”), a type (“INTJ”) or an app (“Muse”).</p>
+      <p class="lb-empty" id="lb-empty" role="status" hidden>Nothing matches. Clear a filter, or search for a job (“editor”) or a type (“INTJ”). To check fit for an app, use the App menu.</p>
     </section>
 
     <details class="lib-disclosure lb-fold" id="try-it">
@@ -1260,6 +1273,10 @@ function buildSubagentsPage() {
     </section>`;
   }).join("\n");
 
+  const looseRoles = ROLES.filter((r) => !BLUEPRINTS.some((bp) => bp.seats.includes(r.slug)));
+  const looseNote = looseRoles.length
+    ? ` ${looseRoles.length === 2 ? "Two" : looseRoles.length} more role file${looseRoles.length === 1 ? "" : "s"}, ${looseRoles.map((r) => escHtml(r.name)).join(" and ")}, sit${looseRoles.length === 1 ? "s" : ""} outside the pods. See <a href="/library/roles/">all ${C.roles} roles</a>.`
+    : "";
   const nav = BLUEPRINTS.map((bp) => `<a href="#${bp.id}">${escHtml(CTX.podName(bp).replace(/ Pod$/, ""))}</a>`).join("");
   const body = `
     <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -1272,9 +1289,9 @@ function buildSubagentsPage() {
 
     <main id="main" tabindex="-1">
     <header class="hub-header">
-      <p class="hub-kicker">Claude Code · ${C.pods} pods · ${C.roles} subagents</p>
+      <p class="hub-kicker">Claude Code · ${C.pods} pods · ${C.seats} seats</p>
       <h1 class="hub-title">Subagent pods for Claude Code</h1>
-      <p class="hub-verdict">A pod is a small team of role files that hand work to each other. Builders write; reviewers only read. Pick a pod, save its files into <code>.claude/agents/</code>, and Claude Code lists them with <code>/agents</code>.</p>
+      <p class="hub-verdict">A pod is a small team of role files that hand work to each other. Builders write; reviewers are told to only read. Pick a pod, save its files into <code>.claude/agents/</code>, and Claude Code lists them with <code>/agents</code>.${looseNote}</p>
       <div class="hub-actions">
         <a class="btn btn-primary" href="#${BLUEPRINTS[0].id}">Start with ${escHtml(CTX.podName(BLUEPRINTS[0]))}</a>
         <a class="hub-link" href="/output-styles/">Output styles →</a>
@@ -1302,7 +1319,7 @@ ${podsHtml}
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "AgentTune subagent pods for Claude Code",
-    description: `${C.pods} pods and ${C.roles} Claude Code subagent files, MIT licensed.`,
+    description: `${C.pods} pods with ${C.seats} seats of Claude Code subagent files, MIT licensed.`,
     url: `${SITE}/subagents/`,
     publisher: { "@type": "Organization", name: "AgentTune", url: SITE },
     mainEntity: { "@type": "ItemList", numberOfItems: BLUEPRINTS.length, itemListElement: BLUEPRINTS.map((bp, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/subagents/#${bp.id}`, name: bp.name })) }
@@ -1316,9 +1333,9 @@ ${podsHtml}
     ]
   };
   return pageShell({
-    title: `Claude Code Subagent Pods: ${C.pods} Teams, ${C.roles} Agent Files`,
-    description: `Install a team of Claude Code subagents: ${C.pods} pods built from ${C.roles} MIT role files, with seats, handoffs and a one-line install for each.`,
-    route: "/subagents/", ogImage: `${SITE}/og/hubs/library.png`, schemas: [schema, breadcrumb],
+    title: `Claude Code Subagent Pods: ${C.pods} Teams, ${C.seats} Seats`,
+    description: `Install a team of Claude Code subagents: ${C.pods} pods with ${C.seats} seats, drawn from ${C.roles} MIT role files, with handoffs and a one-line install for each.`,
+    route: "/subagents/", ogImage: `${SITE}/og/hubs/subagents.png`, schemas: [schema, breadcrumb],
     scripts: ["/resources/tools/library-install.js"], body
   }).replace("</head>", `  <link rel="alternate" type="application/json" title="Subagent catalog" href="${SITE}/subagents/index.json" />\n</head>`);
 }
@@ -1425,7 +1442,7 @@ function buildOutputStylesPage(contacts) {
   return pageShell({
     title: `Claude Code Output Styles: ${C.outputStyles} Free Style Files`,
     description: `${C.outputStyles} MIT output styles for Claude Code. Filter by MBTI, Enneagram, DISC, attachment or Big Five, copy the file, and select it with /output-style.`,
-    route: "/output-styles/", ogImage: `${SITE}/og/hubs/library.png`, schemas: [schema, breadcrumb],
+    route: "/output-styles/", ogImage: `${SITE}/og/hubs/output-styles.png`, schemas: [schema, breadcrumb],
     scripts: ["/resources/tools/library-install.js", "/resources/tools/library-filter.js"], body
   }).replace("</head>", `  <link rel="alternate" type="application/json" title="Output style catalog" href="${SITE}/output-styles/index.json" />\n</head>`);
 }
@@ -1440,7 +1457,7 @@ function stripRoleJargonLite(s) {
 const SITE = "https://agent-tune.com";
 
 function todayISO() {
-  return new Date().toISOString().slice(0, 10);
+  return new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" }); // site dates are US Central, not UTC
 }
 
 const LASTMOD_MANIFEST = path.join(__dirname, "lastmod-manifest.json");
@@ -1821,6 +1838,18 @@ function writeHeaders(typePages) {
     "  X-Robots-Tag: noindex",
     "/tests/*.md",
     "  Content-Type: text/markdown; charset=utf-8",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
+    "/tests/*.json",
+    "  Content-Type: application/json; charset=utf-8",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
+    "/research/changelog.json",
+    "  Content-Type: application/json; charset=utf-8",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
+    "/research/changelog.xml",
+    "  Content-Type: application/atom+xml; charset=utf-8",
     "  Access-Control-Allow-Origin: *",
     "  X-Robots-Tag: noindex",
     "/library/*.md",

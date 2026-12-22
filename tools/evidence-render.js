@@ -501,7 +501,7 @@ function runCardSection(ev, root = ROOT) {
     jrows.push(["Type", esc(JUDGE_TYPE[j.type] || humanize(j.type) || "not recorded")]);
     if ((j.models || []).length) jrows.push([j.models.length > 1 ? "Judge models" : "Judge model", j.models.map((m) => code(m)).join(", ")]);
     jrows.push(["Blind to model and arm", j.blind === true ? "Yes" : j.blind === false ? "No" : "not recorded"]);
-    jrows.push(["Shares a family with a tested model", (j.family_overlap || []).length ? esc(j.family_overlap.map((id) => modelLabel(ev, id)).join(", ")) : "No tested model shares the judge's family"]);
+    jrows.push(["Shares a family with a tested model", (j.family_overlap || []).length ? esc(j.family_overlap.map((id) => modelLabel(ev, id)).join(", ")) : (j.models || []).length > 1 ? "No judge graded a reply from its own developer" : "No tested model shares the judge's family"]);
     parts.push(table("Judge", ["Item", "Detail"], jrows));
     if ((j.reliability || []).length) {
       parts.push(table("Judge agreement as published by the study", ["Label", "Metric", "Value", "Units rated"], j.reliability.map((r) => [

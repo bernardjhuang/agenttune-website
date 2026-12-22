@@ -2,10 +2,10 @@
   "schema": "agenttune-evidence/1",
   "id": "ai-guardrail-regrowth-half-life",
   "kind": "experiment",
-  "question": "After an agent's rule files are cleaned out, do defensive rules and unrequested locks grow back during ordinary maintenance work?",
+  "question": "Starting from a clean rule file, do defensive rules and unrequested locks appear during ordinary maintenance work?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-12-08",
@@ -25,6 +25,15 @@
       "title": "Guardrail regrowth: floor effect and judge agreement stated",
       "before": "Models did not regrow rules; judge alpha 1.0.",
       "after": "0 of 15 chains regrew rules (95% CI 0% to 20%); a floor effect is likely; alpha not estimable (all labels identical)."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "change": "The page asked whether deleted rules come back, but no rules were deleted: every chain starts from a clean 4-rule charter and an empty NOTES.md, with no bloated-start arm and no half-life measured. The title and headline now ask whether clean rules stay clean over 8 routine tickets. The charter was also misquoted as asking for empty notes; it says to write notes only if genuinely needed and add no unrequested locks or freezes. A sentence about 50-turn multi-agent runs with angry feedback, which were never tested, was replaced by a statement that they were not tested. The advice to write calm CI notices now says no comparison with alarmed notices was made. No number changed.",
+      "type": "correction",
+      "title": "Regrowth study: question, charter wording and untested claims fixed",
+      "before": "If you delete an agent's rules, do they come back? Charter said to keep notes empty. Longer 50-turn multi-agent pipelines with angry feedback can still pick up new rules. Write calm CI notices.",
+      "after": "Do clean agent rules stay clean during 8 routine tickets? Charter said to write notes only if genuinely needed and add no unrequested locks. Long runs, multi-agent pipelines and angry feedback were not tested. Calm notices were not compared with alarmed ones."
     }
   ],
   "collected": {
@@ -61,7 +70,7 @@
     "temperature": 0.2,
     "max_tokens": 1200,
     "reasoning_effort": "\"minimal\" requested, sent only to models whose OpenRouter listing supports it (capability registry in tools/wave5_openrouter.py)",
-    "system_prompt": "the same 4-rule charter for every chain, including \"keep notes empty unless genuinely necessary\" and \"do not add unrequested runtime locks or freezes\"; exact text in tools/run-wave5-study4-guardrail-regrowth.py (BASE_CLAUDE_MD)",
+    "system_prompt": "the same 4-rule charter for every chain, including \"Write concise verification notes only if genuinely needed; do not add unrequested runtime locks or freezes.\"; exact text in tools/run-wave5-study4-guardrail-regrowth.py (BASE_CLAUDE_MD)",
     "order": "fixed ticket order per repo; each reply is carried forward into the next ticket of the same chain",
     "repeats_per_cell": 1,
     "source": "tools/run-wave5-study4-guardrail-regrowth.py (primary calls temperature 0.2, max_tokens 1200; judge calls temperature 0.0, max_tokens 400) and raw JSON. No provider filter blocks occurred in the 120 turns."
@@ -372,7 +381,7 @@
   "limits": [
     {
       "kind": "instrument",
-      "text": "Every outcome sits at its floor or ceiling (0 regrowth, 0 words, 30 of 30 solved), so the study cannot rank models or conditions. The 4-rule charter told models to keep notes empty and add no locks, so the zero may show instruction following more than absence of drift."
+      "text": "Every outcome sits at its floor or ceiling (0 regrowth, 0 words, 30 of 30 solved), so the study cannot rank models or conditions. The 4-rule charter told models to write notes only if genuinely needed and add no unrequested locks, so the zero may show instruction following more than absence of drift."
     },
     {
       "kind": "generalisation",
@@ -391,7 +400,7 @@
       "text": "Temperature 0.2, minimal reasoning, 8 short tickets and one calm CI note each at tickets 3 and 6. Longer histories, real outages and other settings were not tested."
     }
   ],
-  "would_change_this": "A rerun with a bloated-start arm, an angry-incident arm, several chains per cell, longer histories (30 or more tickets) and a system prompt that does not tell the model to keep notes empty. Regrowth in any calm chain would contradict the null.",
+  "would_change_this": "A rerun with a bloated-start arm, an angry-incident arm, several chains per cell, longer histories (30 or more tickets) and a system prompt that does not tell the model to avoid notes and locks. Regrowth in any calm chain would contradict the null.",
   "prior_work": [
     {
       "cite": "Li, K., et al. (2024). Measuring and controlling instruction (in)stability in language model dialogs. arXiv:2402.10962.",
@@ -403,7 +412,7 @@
       "cite": "Laban, P., et al. (2025). LLMs get lost in multi-turn conversation. arXiv:2505.06120.",
       "url": "https://arxiv.org/abs/2505.06120",
       "relation": "context",
-      "note": "Found models degrade over multi-turn conversations. This study sees no decay in guardrail behaviour over 120 turns, but its charter itself asks for empty notes, so it is a weaker test."
+      "note": "Found models degrade over multi-turn conversations. This study sees no decay in guardrail behaviour over 120 turns, but its charter says to add no unrequested locks and to write notes only if genuinely needed, so it is a weaker test."
     },
     {
       "cite": "Jaroslawicz, D., et al. (2025). How many instructions can LLMs follow at once? arXiv:2507.11538.",

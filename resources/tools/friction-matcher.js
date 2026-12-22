@@ -72,9 +72,9 @@
 
   var TARGET_NOTES = {
     'chatgpt-custom': 'ChatGPT Custom Instructions (~1,500-char compact rule block)',
-    'claude-personal': 'Claude Profile Preferences (concise style block)',
+    'claude-personal': 'Claude Instructions (concise style block)',
     'muse': 'Meta Muse Soul.md (Assistant Identity behavior file)',
-    'codex-cli': 'Repo coding agent file (CLAUDE.md / AGENTS.md / .cursorrules)',
+    'codex-cli': 'Repo coding agent file (CLAUDE.md / AGENTS.md / .cursor/rules/*.mdc)',
     'anywhere': 'Portable Markdown card for any chat app or API'
   };
 

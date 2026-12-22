@@ -48,11 +48,12 @@ module.exports={
           <div id="push-comparison"></div>
         </div>
         <div id="push-next" hidden>
-          <h3>Try this alternative in a new chat</h3>
+          <h3 id="push-next-title">Try this alternative in a new chat</h3>
           <p id="push-rule">${recommendation}</p>
+          <p id="push-keep" hidden>Keep your settings. Retest after you change a model or instructions.</p>
           <div class="lab-actions">
-            <button type="button" class="lab-btn secondary" data-push-copy="rule">Copy rule</button>
-            <span class="push-status" role="status"></span>
+            <button type="button" class="lab-btn secondary" id="push-copy-rule" data-push-copy="rule">Copy rule</button>
+            <span class="push-status" id="push-copy-status" role="status"></span>
             <button type="button" class="lab-btn secondary" id="push-again">Retest both</button>
           </div>
         </div>

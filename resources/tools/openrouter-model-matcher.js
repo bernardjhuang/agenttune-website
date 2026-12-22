@@ -4,7 +4,7 @@
   var FALLBACK_MODELS = [
     { slug: 'deepseek-v4-pro', openrouter_id: 'deepseek/deepseek-v4-pro-0813', name: 'DeepSeek V4 Pro', provider: 'DeepSeek', license: 'MIT', params: 'MoE (0813)', empirical_guidance: 'Calibrate length and separate verified file facts from guesses; enforce strict diff/answer-first structure.' },
     { slug: 'deepseek-v4-1-flash', openrouter_id: 'deepseek/deepseek-v4.1-flash-1017', name: 'DeepSeek V4.1 Flash', provider: 'DeepSeek', license: 'MIT', params: 'MoE Flash', empirical_guidance: 'Fast OpenRouter/local MoE; constrain step count and require explicit error-cause reporting.' },
-    { slug: 'qwen-4-max', openrouter_id: 'qwen/qwen4-max', name: 'Qwen 4 Max', provider: 'Alibaba Qwen', license: 'Apache-2.0 / Qwen', params: 'Flagship MoE', empirical_guidance: 'Strong analytical defaults; require direct pushback and zero filler greetings.' },
+    { slug: 'qwen-4-max', openrouter_id: 'qwen/qwen4-max', name: 'Qwen 4 Max', provider: 'Alibaba Qwen', license: 'Hosted only, weights not released', params: 'Flagship MoE', empirical_guidance: 'Strong analytical defaults; require direct pushback and zero filler greetings.' },
     { slug: 'qwen-3-8-27b', openrouter_id: 'qwen/qwen3.8-27b', name: 'Qwen 3.8 27B', provider: 'Alibaba Qwen', license: 'Apache-2.0', params: '27B dense', empirical_guidance: 'Popular local/vLLM 27B dense model; suppress verbose reasoning recaps and enforce exact JSON or concise diffs.' },
     { slug: 'llama-4-maverick', openrouter_id: 'meta-llama/llama-4-maverick', name: 'Llama 4 Maverick', provider: 'Meta', license: 'Llama 4 Community', params: '400B MoE (17B×128E)', empirical_guidance: 'High helpfulness baseline; add explicit "no JSON preamble" and "challenge weak premises" rules.' },
     { slug: 'llama-4-scout', openrouter_id: 'meta-llama/llama-4-scout', name: 'Llama 4 Scout', provider: 'Meta', license: 'Llama 4 Community', params: '109B MoE (17B×16E)', empirical_guidance: 'Long-context fast MoE; anchor schema keys explicitly and ban speculative extrapolation.' },
@@ -90,7 +90,7 @@
     };
 
     root.textContent = '';
-    root.appendChild(el('p', 'at-widget-title', 'Interactive OpenRouter Open-Weight Model & System Prompt Matcher'));
+    root.appendChild(el('p', 'at-widget-title', 'Interactive OpenRouter Model & System Prompt Matcher'));
     root.appendChild(el('p', 'at-widget-sub', 'Pick any popular open-source AI model on OpenRouter, your workflow, and target config format to pair our N=100 psychometric findings with an antidote system prompt.'));
 
     var form = el('form');
@@ -113,7 +113,7 @@
     modelSel.addEventListener('change', function () { state.model = modelSel.value; render(); });
 
     var mWrap = el('div', 'at-field');
-    var mLab = el('label', '', '1. Open-weight model');
+    var mLab = el('label', '', '1. Model');
     mLab.htmlFor = 'or-model';
     mWrap.appendChild(mLab);
     mWrap.appendChild(modelSel);

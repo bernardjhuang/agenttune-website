@@ -147,7 +147,7 @@ function notFoundMarkdown(pathname) {
 
 > Answer: There is no page at \`${safe}\`. Start from https://agent-tune.com/llms.txt (ask-to-fetch routes) or search with the MCP \`find {intent}\` tool at https://agent-tune.com/mcp.
 
-- Catalog of every page, with summaries: https://agent-tune.com/resources/catalog.json
+- Catalog of guides, studies, models, roles, tools, tests and hubs, with summaries: https://agent-tune.com/resources/catalog.json
 - One row per study: https://agent-tune.com/research/findings.md
 - Hubs: /research.md, /models/index.md, /guides/index.md, /library/index.md, /tools/index.md
 `;

@@ -287,7 +287,8 @@
    cards.forEach(c=>{
     const tags=(c.dataset.tags||'').toLowerCase().split(/\s+/).filter(Boolean);
     const tagOk=activeFilter==='all'||tags.includes(activeFilter);
-    const text=(c.textContent+' '+(c.dataset.tags||'')).toLowerCase();
+    const cc=c.cloneNode(true);cc.querySelectorAll('.model-card-actions').forEach(x=>x.remove());
+    const text=(cc.textContent+' '+(c.dataset.tags||'')).toLowerCase();
     const qOk=!words.length||words.every(w=>text.includes(w));
     const show=tagOk&&qOk;
     c.hidden=!show;
@@ -696,8 +697,8 @@
    for(const r of pool){const last=r[2].replace(/\/+$/,'').split('/').pop()||'home';const d=lev(seg,last.toLowerCase());if(d<bd){bd=d;best=r;}}
    if(!best||!seg)return;
    const link=diag.querySelector('[data-diag-nearest]');
-   if(link){link.textContent=best[1];link.href=best[2];}
-   setText('[data-diag-distance]','edit distance '+bd);
+   if(bd<=2){if(link){link.textContent=best[1];link.href=best[2];}
+    setText('[data-diag-distance]','edit distance '+bd);}else{setText('[data-diag-distance]','no close match');}
    const conf=bd<=2?'moderate':bd<=5?'low':'very low';
    setText('[data-diag-verdict]','hallucinated route; confidence '+conf+', n = 1');
   });

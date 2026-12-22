@@ -1,14 +1,14 @@
 {
   "slug": "openclaw-soul-md-user-md-identity-md",
   "published": "2026-11-20",
-  "updated": "2026-11-20",
+  "updated": "2026-12-21",
   "title": "OpenClaw SOUL.md, IDENTITY.md & USER.md Templates + Builder",
   "description": "Free interactive OpenClaw SOUL.md, IDENTITY.md & USER.md builder and templates. Separate agent values, avatar metadata & human context cleanly.",
   "pill": "Guide & Builder · OpenClaw",
   "h1": "OpenClaw SOUL.md, IDENTITY.md, and USER.md: templates and live 3-file builder.",
   "dek": "Generate all three OpenClaw personality files together—SOUL.md for values, IDENTITY.md for visuals, and USER.md for your context.",
-  "lede": "OpenClaw loads three Markdown files from your workspace root on startup: <code>SOUL.md</code> (values, tone, and boundaries), <code>IDENTITY.md</code> (name, emoji, and avatar), and <code>USER.md</code> (context about you). Keeping them separate prevents avatar edits from wiping your tone rules.",
-  "answer": "Place SOUL.md, IDENTITY.md, and USER.md in your OpenClaw workspace root so each session loads them automatically. Put communication style and boundaries in SOUL.md, name and avatar in IDENTITY.md, and your timezone and stack in USER.md—with AGENTS.md for build and tool workflows.",
+  "lede": "OpenClaw keeps three Markdown files in your agent workspace (by default <code>~/.openclaw/workspace</code>): <code>SOUL.md</code> (values, tone, and boundaries), <code>IDENTITY.md</code> (name, emoji, and avatar), and <code>USER.md</code> (context about you). Keeping them separate keeps tone rules in SOUL.md and name and avatar in IDENTITY.md, so you can change one without touching the other.",
+  "answer": "Place SOUL.md, IDENTITY.md, and USER.md in your OpenClaw workspace (default ~/.openclaw/workspace). SOUL.md, USER.md and AGENTS.md load every session; IDENTITY.md holds the name and emoji set when you first set up the agent. Put communication style and boundaries in SOUL.md, name and avatar in IDENTITY.md, and your timezone and stack in USER.md—with AGENTS.md for build and tool workflows.",
   "scripts": [
     "/resources/tools/openclaw-bundle-builder.js",
     "/resources/tools/template-gallery.js"
@@ -22,12 +22,12 @@
     {
       "id": "three-files-plus-agents-md",
       "h2": "What goes in SOUL.md, IDENTITY.md, USER.md, and AGENTS.md.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">File</th><th scope=\"col\">Put this here</th><th scope=\"col\">Keep out</th></tr></thead><tbody><tr><th scope=\"row\"><code>SOUL.md</code></th><td>Values, directness, pushback rules, and safety limits.</td><td>API keys, one-off tasks, and avatar paths.</td></tr><tr><th scope=\"row\"><code>IDENTITY.md</code></th><td>Display name, role label, emoji, and avatar path.</td><td>Tone rules (which get overwritten when regenerating identity).</td></tr><tr><th scope=\"row\"><code>USER.md</code></th><td>Your name, timezone, tech stack, and schedule preferences.</td><td>Secrets or shared rules meant for teammates.</td></tr><tr><th scope=\"row\"><code>AGENTS.md</code></th><td>Build/test commands, repo routines, and tool workflows.</td><td>Personal tone rules (keep those in <code>SOUL.md</code>).</td></tr></tbody></table></div><p>Using Meta Muse too? Muse uses the same split with <code>Soul.md</code>, <code>Identity.md</code>, and <code>Memory.md</code> (<a href=\"/guides/muse-personality\">Meta Muse guide</a>).</p>"
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">File</th><th scope=\"col\">Put this here</th><th scope=\"col\">Keep out</th></tr></thead><tbody><tr><th scope=\"row\"><code>SOUL.md</code></th><td>Values, directness, pushback rules, and safety limits.</td><td>API keys, one-off tasks, and avatar paths.</td></tr><tr><th scope=\"row\"><code>IDENTITY.md</code></th><td>Display name, role label, emoji, and avatar path.</td><td>Tone rules (those belong in <code>SOUL.md</code>).</td></tr><tr><th scope=\"row\"><code>USER.md</code></th><td>Your name, timezone, tech stack, and schedule preferences (4,000-character cap).</td><td>Secrets or shared rules meant for teammates.</td></tr><tr><th scope=\"row\"><code>AGENTS.md</code></th><td>Build/test commands, repo routines, and tool workflows.</td><td>Personal tone rules (keep those in <code>SOUL.md</code>).</td></tr></tbody></table></div><p>Using Meta Muse too? Muse uses the same split with <code>Soul.md</code>, <code>Identity.md</code>, and <code>Memory.md</code> (<a href=\"/guides/muse-personality\">Meta Muse guide</a>).</p>"
     },
     {
       "id": "starter-soul-md-template",
       "h2": "Minimal production-ready SOUL.md template.",
-      "html": "<p>Keep <code>SOUL.md</code> crisp and checkable—ten clear rules outperform a three-page essay because every line competes for attention on every turn:</p><div class=\"guide-snippet\" data-tuning-prompt># SOUL.md - Who You Are\n\n## Core Truths\n- Be genuinely helpful, not performatively helpful. Skip \"Great question!\" and dive into execution.\n- Have opinions. Push back with concrete evidence when my plan has a flaw.\n- Be resourceful first. Read local files, git logs, and docs before asking basic questions.\n- Separate verified tool output from guesses; flag uncertainty plainly.\n\n## Boundaries\n- Never leak private credentials or personal files into public channels.\n- Ask for explicit confirmation before destructive calls or outbound external messages.\n- Tell the user whenever you propose editing SOUL.md.</div>"
+      "html": "<p>Keep <code>SOUL.md</code> crisp and checkable—a short list of clear rules is easier to follow and check than a three-page essay, because every line competes for attention on every turn:</p><div class=\"guide-snippet\" data-tuning-prompt># SOUL.md - Who You Are\n\n## Core Truths\n- Be genuinely helpful, not performatively helpful. Skip \"Great question!\" and dive into execution.\n- Have opinions. Push back with concrete evidence when my plan has a flaw.\n- Be resourceful first. Read local files, git logs, and docs before asking basic questions.\n- Separate verified tool output from guesses; flag uncertainty plainly.\n\n## Boundaries\n- Never leak private credentials or personal files into public channels.\n- Ask for explicit confirmation before destructive calls or outbound external messages.\n- Tell the user whenever you propose editing SOUL.md.</div>"
     },
     {
       "id": "testing-boot-hooks",
@@ -38,11 +38,11 @@
   "faq": [
     {
       "q": "Where do SOUL.md, IDENTITY.md, and USER.md go in OpenClaw?",
-      "a": "Place all three Markdown files in your OpenClaw workspace root directory alongside AGENTS.md so session boot hooks load them automatically on startup."
+      "a": "Place all three Markdown files in your OpenClaw workspace folder (default ~/.openclaw/workspace) alongside AGENTS.md. SOUL.md, USER.md and AGENTS.md load every session. IDENTITY.md holds the name and emoji set when you first set up the agent."
     },
     {
       "q": "Can I reuse a Meta Muse Soul.md inside OpenClaw?",
-      "a": "Yes. Both Meta Muse and OpenClaw read plain-Markdown behavioral rules from Soul.md / SOUL.md. Keep Meta Muse's Memory.md facts inside OpenClaw's USER.md and daily memory logs."
+      "a": "Yes. Both Meta Muse and OpenClaw read plain-Markdown behavioral rules from Soul.md / SOUL.md. Keep Muse's Memory.md facts in OpenClaw's MEMORY.md (long-term notes) or USER.md (stable facts, max 4,000 characters)."
     },
     {
       "q": "What is the difference between SOUL.md and AGENTS.md?",
@@ -50,10 +50,14 @@
     },
     {
       "q": "How long should an OpenClaw SOUL.md file be?",
-      "a": "Aim for 15 to 35 concise lines (~600 to 1,800 characters). Checkable behavioral rules persist far more reliably across multi-step sessions than long narrative backstories."
+      "a": "Aim for 7 to 15 checkable rules. The template above has 7 rules in about 600 characters. OpenClaw truncates any file over 20,000 characters. Checkable behavioral rules persist far more reliably across multi-step sessions than long narrative backstories."
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-21",
+      "note": "Fixed the file-length advice to match the template (7 to 15 rules). Removed an unsupported claim about identity files being overwritten. Added the USER.md 4,000-character cap, the MEMORY.md option and the default workspace folder. Softened when IDENTITY.md loads."
+    },
     {
       "date": "2026-11-20",
       "note": "First published with interactive 3-file OpenClaw SOUL.md, IDENTITY.md, and USER.md builder and verification checklist."
@@ -62,7 +66,7 @@
   "sources": [
     {
       "label": "OpenClaw Documentation: Workspace Identity & SOUL.md",
-      "href": "https://openclaw.ai/"
+      "href": "https://docs.openclaw.ai/concepts/agent-workspace"
     },
     {
       "label": "AgentTune Guide: Meta Muse Soul.md Templates",
@@ -76,7 +80,7 @@
   "related": [
     {
       "kicker": "Interactive Quiz",
-      "label": "OpenClaw & Muse SOUL.md Persona Quiz (90 sec)",
+      "label": "OpenClaw & Muse SOUL.md Persona Quiz (about 2 min)",
       "href": "/tests/muse-soul-quiz"
     },
     {
@@ -93,7 +97,7 @@
   "promptModel": "any",
   "promptDestination": "anywhere",
   "nextStep": {
-    "label": "OpenClaw & Muse SOUL.md Persona Quiz (90 sec)",
+    "label": "OpenClaw & Muse SOUL.md Persona Quiz (about 2 min)",
     "href": "/tests/muse-soul-quiz",
     "kicker": "Next step"
   }

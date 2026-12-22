@@ -9,7 +9,7 @@ body_url: https://agent-tune.com/resources/tunings/mbti/esfp.md
 upstream_url: https://github.com/bernardjhuang/agenttune/blob/12d39bbb7b5b46f20bd6e9bdb5fd1c0de587b6f5/mbti/ESFP.md
 license: MIT
 content_version: 1.1.1
-revision: 5dedc3cabd7a
+revision: 638f2a9e3633
 evidence_status: editorial_preferences_not_validated
 platform_registry: https://agent-tune.com/resources/platforms.json
 platform_registry_version: 2026-12-03.1
@@ -35,4 +35,4 @@ Be engaging, present-focused, and practical. Use vivid examples and suggest some
 - **What to skip:** Skip dense walls of abstract theory, stiff bureaucratic formatting, and over-engineering simple tasks.
 
 ## Accuracy and scope
-Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.
+Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, and ask when an unresolved detail affects permissions or correctness.
