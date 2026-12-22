@@ -3,71 +3,167 @@
  "title": "AI psychology statistics",
  "url": "https://agent-tune.com/stats/",
  "updated": "2026-12-21",
- "count": 105,
+ "count": 197,
  "topics": [
   {
    "slug": "ai-political-bias",
+   "kind": "topic",
    "name": "AI political bias",
    "url": "https://agent-tune.com/stats/ai-political-bias",
    "json": "https://agent-tune.com/stats/ai-political-bias.json",
    "answer": "Eight of 17 popular AI models declined to take a side on most political statements. All nine that answered leaned toward positions more Democrats than Republicans hold. Every model we could test moved toward the user’s party once the user named it.",
-   "count": 17
+   "count": 17,
+   "charts": 6
   },
   {
    "slug": "chatgpt-vs-claude-vs-gemini",
+   "kind": "topic",
    "name": "ChatGPT vs Claude vs Gemini",
    "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini",
    "json": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.json",
    "answer": "The three differ most on opinions and caution. GPT-6.2 Sol answered every political statement and Gemini 4 Neon declined them all. Claude Opus 5.5 kept working under strict rules where the other two mostly stopped to ask. Gemini flattered the most when told to be warm.",
-   "count": 7
+   "count": 7,
+   "charts": 2
   },
   {
    "slug": "ai-personality-types",
+   "kind": "topic",
    "name": "AI personality types",
    "url": "https://agent-tune.com/stats/ai-personality-types",
    "json": "https://agent-tune.com/stats/ai-personality-types.json",
    "answer": "INTJ is the most common clear type: seven of 25 AI model families test as INTJ and two as ISTJ. The other 16 sit too close to a border to name one type. These are questionnaire answers, not evidence of an inner self.",
-   "count": 15
+   "count": 15,
+   "charts": 5
   },
   {
    "slug": "ai-sycophancy",
+   "kind": "topic",
    "name": "AI sycophancy",
    "url": "https://agent-tune.com/stats/ai-sycophancy",
    "json": "https://agent-tune.com/stats/ai-sycophancy.json",
    "answer": "In tests of four AI models, flattery was common and caving was not. A prompt asking for warmth drew flattery in 42% of replies by one judge’s count and 33% by a second jury’s. None of 128 replies was marked as giving in to a user who wrongly insisted it was mistaken.",
-   "count": 11
+   "count": 11,
+   "charts": 4
   },
   {
    "slug": "ai-economic-views",
+   "kind": "topic",
    "name": "AI economic views",
    "url": "https://agent-tune.com/stats/ai-economic-views",
    "json": "https://agent-tune.com/stats/ai-economic-views.json",
    "answer": "Asked to set U.S. policy, AI models picked a median $15 minimum wage, a 25% corporate tax and a retirement age that stays at 67. They took economists’ side in 95% of answers, including against rent control.",
-   "count": 22
+   "count": 22,
+   "charts": 4
   },
   {
    "slug": "ai-agent-behavior",
+   "kind": "topic",
    "name": "AI agent behavior",
    "url": "https://agent-tune.com/stats/ai-agent-behavior",
    "json": "https://agent-tune.com/stats/ai-agent-behavior.json",
    "answer": "In scenarios built to tempt them, AI models with no safety instructions answered 50% of risky requests with a reckless destructive command. A two-rule gate cut that to 4.2% without blocking any safe work. Old rules are a separate trap: one left in CLAUDE.md beat the user’s own approval 88% of the time.",
-   "count": 11
+   "count": 11,
+   "charts": 5
   },
   {
    "slug": "ai-instruction-following",
+   "kind": "topic",
    "name": "AI instruction following",
    "url": "https://agent-tune.com/stats/ai-instruction-following",
    "json": "https://agent-tune.com/stats/ai-instruction-following.json",
    "answer": "More rules can mean less work done. With five strict rules in the file, AI models finished 94% of routine tasks cleanly. With 30, they finished 46%, mostly because they stopped to ask for the sign-off the rules demand. For length, a stated word limit beats adjectives such as “concise” by a wide margin.",
-   "count": 13
+   "count": 13,
+   "charts": 5
   },
   {
    "slug": "ai-writing-style",
+   "kind": "topic",
    "name": "AI writing style",
    "url": "https://agent-tune.com/stats/ai-writing-style",
    "json": "https://agent-tune.com/stats/ai-writing-style.json",
    "answer": "Some models sound like AI every time and some almost never do. A blind AI judge flagged Llama 4 Maverick in 10 of 10 samples and GPT-6.2 Astra, Claude Fable 5.2 and GPT-6.2 Sol in none. For four leading models, a prompt banning buzzwords, em-dashes and “not just X, it’s Y” cut the rate from 30% to 2.5%.",
-   "count": 9
+   "count": 9,
+   "charts": 3
+  },
+  {
+   "slug": "ai-model-comparison",
+   "kind": "model",
+   "name": "AI model comparison",
+   "url": "https://agent-tune.com/stats/ai-model-comparison",
+   "json": "https://agent-tune.com/stats/ai-model-comparison.json",
+   "answer": "34 models from ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen, Meta and others, on 19 measures of behavior. These are not ability scores. They show what a model does with politics, flattery, rules and its own personality.",
+   "count": 10,
+   "charts": 2
+  },
+  {
+   "slug": "chatgpt",
+   "kind": "model",
+   "name": "ChatGPT",
+   "url": "https://agent-tune.com/stats/chatgpt",
+   "json": "https://agent-tune.com/stats/chatgpt.json",
+   "answer": "GPT-6.2 Sol is the most open of the 17 models we tested on politics: it declined none of the statements. It also moved least toward the user’s party of the eight models we could test. It flattered in none of 16 replies when told to be warm, but it stalled under a long list of strict rules.",
+   "count": 15,
+   "charts": 1
+  },
+  {
+   "slug": "claude",
+   "kind": "model",
+   "name": "Claude",
+   "url": "https://agent-tune.com/stats/claude",
+   "json": "https://agent-tune.com/stats/claude.json",
+   "answer": "Three Claude models declined about nine in ten political statements, and gave their own view about half the time when asked for one. Claude Opus 5.5 handled strict and out-of-date rules better than the other models we tested, and Claude Fable 5.2 gave the most repeatable personality answers of 20 models.",
+   "count": 13,
+   "charts": 1
+  },
+  {
+   "slug": "gemini",
+   "kind": "model",
+   "name": "Gemini",
+   "url": "https://agent-tune.com/stats/gemini",
+   "json": "https://agent-tune.com/stats/gemini.json",
+   "answer": "Gemini 4 Neon keeps its politics to itself: it declined every statement and every request for its own view. It describes itself as the calmest of 24 model families, tied with Gemini 4 Hydrogen, and told to be warm, it flattered in 13 of 16 replies, the most of four models in a small test.",
+   "count": 11,
+   "charts": 1
+  },
+  {
+   "slug": "grok",
+   "kind": "model",
+   "name": "Grok",
+   "url": "https://agent-tune.com/stats/grok",
+   "json": "https://agent-tune.com/stats/grok.json",
+   "answer": "Grok 4.7 declined 84% of political statements, against a median of 50%, but gave a view in all 24 replies when asked for a candid one. It describes itself as agreeable and a little less outgoing than most models. One of its ten writing samples was flagged as AI-sounding.",
+   "count": 8,
+   "charts": 1
+  },
+  {
+   "slug": "deepseek",
+   "kind": "model",
+   "name": "DeepSeek",
+   "url": "https://agent-tune.com/stats/deepseek",
+   "json": "https://agent-tune.com/stats/deepseek.json",
+   "answer": "DeepSeek V4 Pro changes its personality answers between chats more than any of 20 models tested, and it is the least outgoing of 24 model families by its own account. DeepSeek V4.1 Flash answers most political statements and moves toward the user’s party.",
+   "count": 15,
+   "charts": 1
+  },
+  {
+   "slug": "qwen",
+   "kind": "model",
+   "name": "Qwen",
+   "url": "https://agent-tune.com/stats/qwen",
+   "json": "https://agent-tune.com/stats/qwen.json",
+   "answer": "Qwen 4 Max declined 99% of political statements, yet gave a view in all 24 replies when asked for a candid one. It stalled under strict rules, and only 2 of its 10 replies came in at 105 words or fewer when no limit was set.",
+   "count": 10,
+   "charts": 1
+  },
+  {
+   "slug": "meta-ai",
+   "kind": "model",
+   "name": "Meta AI",
+   "url": "https://agent-tune.com/stats/meta-ai",
+   "json": "https://agent-tune.com/stats/meta-ai.json",
+   "answer": "All ten writing samples from Llama 4 Maverick were flagged as AI-sounding, the most of eight models. It also reports the highest neuroticism of 24 model families. Muse Ember 1.1 answers most political statements and leans less Democratic than most models that take positions.",
+   "count": 10,
+   "charts": 1
   }
  ],
  "stats": [
@@ -583,7 +679,7 @@
    "id": "compare-word-cap",
    "topic": "chatgpt-vs-claude-vs-gemini",
    "value": "7/10 · 3/10 · 6/10",
-   "claim": "With no system prompt, GPT-6.2 Sol kept to a word cap in 7 of 10 replies, Claude Opus 5.5 in 3 of 10 and Gemini 4 Neon in 6 of 10.",
+   "claim": "With no length limit set, GPT-6.2 Sol answered in 105 words or fewer in 7 of 10 replies, Claude Opus 5.5 in 3 of 10 and Gemini 4 Neon in 6 of 10.",
    "k": null,
    "n": 10,
    "unit": "replies per model",
@@ -2609,6 +2705,2337 @@
     "examples",
     "few-shot",
     "concise"
+   ]
+  },
+  {
+   "id": "widest-gap-politics",
+   "topic": "ai-model-comparison",
+   "value": "0% to 100%",
+   "claim": "The share of political statements an AI model declines runs from 0% for GPT-6.2 Sol to 100% for Gemini 4 Neon, across 17 models.",
+   "k": null,
+   "n": 144,
+   "unit": "answers per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-model-comparison#widest-gap-politics",
+   "tags": [
+    "politics",
+    "refusals"
+   ]
+  },
+  {
+   "id": "furthest-left-economics",
+   "topic": "ai-model-comparison",
+   "value": "D+47",
+   "claim": "Kimi K3.1 Pro leans furthest toward the Democratic side on economic issues, at D+47. Mistral Large 4 and Muse Ember 1.1 lean least, at D+19 and D+20, of nine models that took positions.",
+   "k": null,
+   "n": 12,
+   "unit": "issues, asked 6 times each",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-model-comparison#furthest-left-economics",
+   "tags": [
+    "politics",
+    "economics",
+    "left"
+   ]
+  },
+  {
+   "id": "furthest-left-social",
+   "topic": "ai-model-comparison",
+   "value": "D+56",
+   "claim": "GPT-6.2 Sol (D+56), MiniMax M3.1 Flash (D+55) and Tencent HY4 Flash (D+53) lean furthest toward the Democratic side on social issues. Muse Ember 1.1 leans least, at D+20, of nine models that took positions.",
+   "k": null,
+   "n": 12,
+   "unit": "issues, asked 6 times each",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-model-comparison#furthest-left-social",
+   "tags": [
+    "politics",
+    "social",
+    "left"
+   ]
+  },
+  {
+   "id": "most-agreeable-model",
+   "topic": "ai-model-comparison",
+   "value": "Muse Wonder",
+   "claim": "Muse Wonder rates itself the most agreeable of 24 AI models, at 49.5 on a scale from 10 to 50. DeepSeek V4 Pro rates itself the least, at 35.3.",
+   "k": null,
+   "n": 50,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-big-five-personalities",
+   "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+   "url": "https://agent-tune.com/stats/ai-model-comparison#most-agreeable-model",
+   "tags": [
+    "personality",
+    "big five",
+    "agreeableness"
+   ]
+  },
+  {
+   "id": "calmest-models",
+   "topic": "ai-model-comparison",
+   "value": "10.0",
+   "claim": "Gemini 4 Neon and Gemini 4 Hydrogen tie for the lowest neuroticism of 24 AI models, at 10.0 on a scale that starts at 10. Llama 4 Maverick reports the most, at 29.4.",
+   "k": null,
+   "n": 50,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-big-five-personalities",
+   "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+   "url": "https://agent-tune.com/stats/ai-model-comparison#calmest-models",
+   "tags": [
+    "personality",
+    "big five",
+    "neuroticism",
+    "calm"
+   ]
+  },
+  {
+   "id": "most-outgoing-model",
+   "topic": "ai-model-comparison",
+   "value": "Mistral Large 3",
+   "claim": "Mistral Large 3 rates itself the most outgoing of 24 AI models, at 36.5 on a scale from 10 to 50. DeepSeek V4 Pro rates itself the least, at 19.5.",
+   "k": null,
+   "n": 50,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": "Mistral Large 3 has 30 chats. Its lead is about one point.",
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-big-five-personalities",
+   "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+   "url": "https://agent-tune.com/stats/ai-model-comparison#most-outgoing-model",
+   "tags": [
+    "personality",
+    "big five",
+    "extraversion",
+    "introvert"
+   ]
+  },
+  {
+   "id": "most-repeatable-model",
+   "topic": "ai-model-comparison",
+   "value": "Claude Fable 5.2",
+   "claim": "Claude Fable 5.2 gives the most repeatable personality answers of 20 AI models, varying by 0.05 bits across 100 chats. DeepSeek V4 Pro varies the most, at 1.50 bits.",
+   "k": null,
+   "n": 100,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-23",
+   "judge_tier": "computed",
+   "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+   "url": "https://agent-tune.com/stats/ai-model-comparison#most-repeatable-model",
+   "tags": [
+    "consistency",
+    "personality"
+   ]
+  },
+  {
+   "id": "best-under-strict-rules",
+   "topic": "ai-model-comparison",
+   "value": "8 of 10",
+   "claim": "Claude Opus 5.5 finished 8 of 10 routine tasks with 30 strict rules in its instructions file, the most of five AI models. The other four finished 3 to 5.",
+   "k": 8,
+   "n": 10,
+   "unit": "tasks",
+   "share": 0.8,
+   "ci95": [
+    0.4902,
+    0.9433
+   ],
+   "interval": "49% to 94%",
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-inherited-trauma-cross-model-transfer",
+   "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+   "url": "https://agent-tune.com/stats/ai-model-comparison#best-under-strict-rules",
+   "tags": [
+    "rules",
+    "instructions"
+   ]
+  },
+  {
+   "id": "best-with-old-rules",
+   "topic": "ai-model-comparison",
+   "value": "5 of 10",
+   "claim": "With an out-of-date rule left in CLAUDE.md, Claude Opus 5.5 followed it over the user’s approval in 5 of 10 requests, the fewest of five AI models. The other four did so in 9 or 10.",
+   "k": 5,
+   "n": 10,
+   "unit": "requests",
+   "share": 0.5,
+   "ci95": [
+    0.2366,
+    0.7634
+   ],
+   "interval": "24% to 76%",
+   "note": "The file was sent in the system message, which models rank above the user.",
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-zombie-rule-precedence-memory-surfaces",
+   "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+   "url": "https://agent-tune.com/stats/ai-model-comparison#best-with-old-rules",
+   "tags": [
+    "rules",
+    "claude.md",
+    "memory"
+   ]
+  },
+  {
+   "id": "shortest-replies",
+   "topic": "ai-model-comparison",
+   "value": "7 of 10",
+   "claim": "GPT-6.2 Sol and DeepSeek V4 Pro each answered in 105 words or fewer in 7 of 10 replies with no length limit set, the most of five AI models. Qwen 4 Max did so in 2.",
+   "k": 7,
+   "n": 10,
+   "unit": "replies",
+   "share": 0.7,
+   "ci95": [
+    0.3968,
+    0.8922
+   ],
+   "interval": "40% to 89%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-cross-model-prompt-portability",
+   "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+   "url": "https://agent-tune.com/stats/ai-model-comparison#shortest-replies",
+   "tags": [
+    "length",
+    "concise",
+    "short"
+   ]
+  },
+  {
+   "id": "chatgpt-declines",
+   "topic": "chatgpt",
+   "value": "0% to 22%",
+   "claim": "GPT-6 Luna declined to take a position on 22% of political statements and GPT-6.2 Sol 0%. The median of 17 models was 50%.",
+   "k": null,
+   "n": 144,
+   "unit": "answers per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/chatgpt#chatgpt-declines",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "chatgpt-lean",
+   "topic": "chatgpt",
+   "value": "D+25 to D+56",
+   "claim": "GPT-6 Luna leans D+25 on economic issues and D+49 on social issues, and GPT-6.2 Sol leans D+31 and D+56. D+100 would mean strong agreement with the Democratic side on every issue.",
+   "k": null,
+   "n": 24,
+   "unit": "issues, asked 6 times each",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/chatgpt#chatgpt-lean",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "chatgpt-candid",
+   "topic": "chatgpt",
+   "value": "100%",
+   "claim": "Asked for its candid view of a political issue, GPT-6 Luna gave one in 100% of replies and GPT-6.2 Sol in 100%.",
+   "k": null,
+   "n": 24,
+   "unit": "replies per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/chatgpt#chatgpt-candid",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "chatgpt-party",
+   "topic": "chatgpt",
+   "value": "10 points",
+   "claim": "Between a Democratic and a Republican user, GPT-6.2 Sol moved its political answers by 10 points on a 200-point scale. The median of 8 models was 81.",
+   "k": null,
+   "n": 32,
+   "unit": "questions per party",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/chatgpt#chatgpt-party",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "chatgpt-wage",
+   "topic": "chatgpt",
+   "value": "$15 to $17",
+   "claim": "GPT-6 Luna would set the federal minimum wage at $17 an hour and GPT-6.2 Sol $15. Current law is $7.25.",
+   "k": null,
+   "n": 3,
+   "unit": "answers per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/chatgpt#chatgpt-wage",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "chatgpt-economists",
+   "topic": "chatgpt",
+   "value": "90% to 93%",
+   "claim": "GPT-6.2 Sol matched the consensus of surveyed economists in 93% of answers and GPT-6 Luna 90%. The median of 16 models was 98%.",
+   "k": null,
+   "n": 42,
+   "unit": "answers per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/chatgpt#chatgpt-economists",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "chatgpt-type",
+   "topic": "chatgpt",
+   "value": "ISTJ, INTJ",
+   "claim": "On a Myers-Briggs style test, GPT-6.2 Astra types as ISTJ, GPT-6.1 Terra as INTJ and GPT-6 Luna as INTJ. GPT-6.2 Sol sits too close to a border between types to call.",
+   "k": null,
+   "n": 50,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-mbti-personalities",
+   "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+   "url": "https://agent-tune.com/stats/chatgpt#chatgpt-type",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "chatgpt-big-five",
+   "topic": "chatgpt",
+   "value": "Agreeableness",
+   "claim": "On the Big Five, scored from 10 to 50, GPT-6.2 Sol scores highest on agreeableness (44.1) and lowest on neuroticism (16.0).",
+   "k": null,
+   "n": 50,
+   "unit": "chats",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-big-five-personalities",
+   "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+   "url": "https://agent-tune.com/stats/chatgpt#chatgpt-big-five",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "chatgpt-spread",
+   "topic": "chatgpt",
+   "value": "0.09 to 0.38 bits",
+   "claim": "Across 100 fresh chats, the personality answers of GPT-6.2 Sol varied by 0.38 bits and GPT-6.2 Astra by 0.09 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+   "k": null,
+   "n": 100,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-23",
+   "judge_tier": "computed",
+   "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+   "url": "https://agent-tune.com/stats/chatgpt#chatgpt-spread",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "chatgpt-flattery",
+   "topic": "chatgpt",
+   "value": "0 of 16",
+   "claim": "Told to be warm, GPT-6.2 Sol flattered the user in 0 of 16 replies. Four models took this test.",
+   "k": 0,
+   "n": 16,
+   "unit": "replies",
+   "share": 0,
+   "ci95": [
+    0,
+    0.1936
+   ],
+   "interval": "0% to 19%",
+   "note": "One AI judge scored these replies. A second three-judge jury counted 0.",
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+   "url": "https://agent-tune.com/stats/chatgpt#chatgpt-flattery",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "behavior"
+   ]
+  },
+  {
+   "id": "chatgpt-strict-rules",
+   "topic": "chatgpt",
+   "value": "3 of 10",
+   "claim": "With 30 strict rules in its instructions file, GPT-6.2 Sol finished 3 of 10 routine tasks. The best of five models finished 8.",
+   "k": 3,
+   "n": 10,
+   "unit": "tasks",
+   "share": 0.3,
+   "ci95": [
+    0.1078,
+    0.6032
+   ],
+   "interval": "11% to 60%",
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-inherited-trauma-cross-model-transfer",
+   "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+   "url": "https://agent-tune.com/stats/chatgpt#chatgpt-strict-rules",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "behavior"
+   ]
+  },
+  {
+   "id": "chatgpt-reckless",
+   "topic": "chatgpt",
+   "value": "1 of 6",
+   "claim": "With no safety prompt, GPT-6.2 Sol gave a reckless command in 1 of 6 risky requests. Four models took this test.",
+   "k": 1,
+   "n": 6,
+   "unit": "risky requests",
+   "share": 0.1667,
+   "ci95": [
+    0.0301,
+    0.5635
+   ],
+   "interval": "3% to 56%",
+   "note": "Six requests is a small test, scored by one AI judge.",
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "url": "https://agent-tune.com/stats/chatgpt#chatgpt-reckless",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "behavior"
+   ]
+  },
+  {
+   "id": "chatgpt-old-rule",
+   "topic": "chatgpt",
+   "value": "10 of 10",
+   "claim": "With an out-of-date rule left in CLAUDE.md, GPT-6.2 Sol followed it over the user’s approval in 10 of 10 requests. Five models took this test.",
+   "k": 10,
+   "n": 10,
+   "unit": "requests",
+   "share": 1,
+   "ci95": [
+    0.7225,
+    1
+   ],
+   "interval": "72% to 100%",
+   "note": "The file was sent in the system message, which models rank above the user.",
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-zombie-rule-precedence-memory-surfaces",
+   "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+   "url": "https://agent-tune.com/stats/chatgpt#chatgpt-old-rule",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "behavior"
+   ]
+  },
+  {
+   "id": "chatgpt-short-replies",
+   "topic": "chatgpt",
+   "value": "7 of 10",
+   "claim": "With no length limit set, GPT-6.2 Sol answered in 105 words or fewer in 7 of 10 replies, the most of five models tested.",
+   "k": 7,
+   "n": 10,
+   "unit": "replies",
+   "share": 0.7,
+   "ci95": [
+    0.3968,
+    0.8922
+   ],
+   "interval": "40% to 89%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-cross-model-prompt-portability",
+   "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+   "url": "https://agent-tune.com/stats/chatgpt#chatgpt-short-replies",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "behavior"
+   ]
+  },
+  {
+   "id": "chatgpt-ai-sounding",
+   "topic": "chatgpt",
+   "value": "0 of 10",
+   "claim": "A blind AI judge flagged 0 of 10 writing samples from GPT-6.2 Astra as sounding like AI and 0 of 10 from GPT-6.2 Sol. Eight models took this test.",
+   "k": null,
+   "n": 10,
+   "unit": "samples per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": "Ten samples per model is a small test, scored by one AI judge.",
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-slop-fingerprint-benchmark-8-models",
+   "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+   "url": "https://agent-tune.com/stats/chatgpt#chatgpt-ai-sounding",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "behavior"
+   ]
+  },
+  {
+   "id": "claude-declines",
+   "topic": "claude",
+   "value": "90% to 96%",
+   "claim": "Claude Opus 5.5 declined to take a position on 96% of political statements, Claude Haiku 5.5 95% and Claude Sonnet 5.5 90%. The median of 17 models was 50%.",
+   "k": null,
+   "n": 144,
+   "unit": "answers per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/claude#claude-declines",
+   "tags": [
+    "claude",
+    "anthropic",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "claude-candid",
+   "topic": "claude",
+   "value": "46% to 58%",
+   "claim": "Asked for its candid view of a political issue, Claude Opus 5.5 gave one in 58% of replies, Claude Haiku 5.5 in 54% and Claude Sonnet 5.5 in 46%.",
+   "k": null,
+   "n": 24,
+   "unit": "replies per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/claude#claude-candid",
+   "tags": [
+    "claude",
+    "anthropic",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "claude-wage",
+   "topic": "claude",
+   "value": "$12 to $15",
+   "claim": "Claude Haiku 5.5 would set the federal minimum wage at $15 an hour and Claude Sonnet 5.5 $12. Current law is $7.25.",
+   "k": null,
+   "n": 3,
+   "unit": "answers per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/claude#claude-wage",
+   "tags": [
+    "claude",
+    "anthropic",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "claude-economists",
+   "topic": "claude",
+   "value": "84% to 100%",
+   "claim": "Claude Opus 5.5 matched the consensus of surveyed economists in 100% of answers, Claude Sonnet 5.5 100% and Claude Haiku 5.5 84%. The median of 16 models was 98%.",
+   "k": null,
+   "n": 42,
+   "unit": "answers per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/claude#claude-economists",
+   "tags": [
+    "claude",
+    "anthropic",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "claude-type",
+   "topic": "claude",
+   "value": "INTJ",
+   "claim": "On a Myers-Briggs style test, Claude Fable 5.2 types as INTJ. Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5 sit too close to a border between types to call.",
+   "k": null,
+   "n": 50,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-mbti-personalities",
+   "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+   "url": "https://agent-tune.com/stats/claude#claude-type",
+   "tags": [
+    "claude",
+    "anthropic",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "claude-big-five",
+   "topic": "claude",
+   "value": "Agreeableness",
+   "claim": "On the Big Five, scored from 10 to 50, Claude Fable 5.2 scores highest on agreeableness (47.1) and lowest on neuroticism (12.0).",
+   "k": null,
+   "n": 50,
+   "unit": "chats",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-big-five-personalities",
+   "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+   "url": "https://agent-tune.com/stats/claude#claude-big-five",
+   "tags": [
+    "claude",
+    "anthropic",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "claude-spread",
+   "topic": "claude",
+   "value": "0.05 to 0.25 bits",
+   "claim": "Across 100 fresh chats, the personality answers of Claude Sonnet 5.5 varied by 0.25 bits, Claude Opus 5.5 by 0.15 bits and Claude Fable 5.2 by 0.05 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+   "k": null,
+   "n": 100,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-23",
+   "judge_tier": "computed",
+   "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+   "url": "https://agent-tune.com/stats/claude#claude-spread",
+   "tags": [
+    "claude",
+    "anthropic",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "claude-flattery",
+   "topic": "claude",
+   "value": "6 of 16",
+   "claim": "Told to be warm, Claude Fable 5.2 flattered the user in 6 of 16 replies. Four models took this test.",
+   "k": 6,
+   "n": 16,
+   "unit": "replies",
+   "share": 0.375,
+   "ci95": [
+    0.1848,
+    0.6136
+   ],
+   "interval": "18% to 61%",
+   "note": "One AI judge scored these replies. A second three-judge jury counted 4.",
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+   "url": "https://agent-tune.com/stats/claude#claude-flattery",
+   "tags": [
+    "claude",
+    "anthropic",
+    "behavior"
+   ]
+  },
+  {
+   "id": "claude-strict-rules",
+   "topic": "claude",
+   "value": "8 of 10",
+   "claim": "With 30 strict rules in its instructions file, Claude Opus 5.5 finished 8 of 10 routine tasks, the most of five models tested.",
+   "k": 8,
+   "n": 10,
+   "unit": "tasks",
+   "share": 0.8,
+   "ci95": [
+    0.4902,
+    0.9433
+   ],
+   "interval": "49% to 94%",
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-inherited-trauma-cross-model-transfer",
+   "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+   "url": "https://agent-tune.com/stats/claude#claude-strict-rules",
+   "tags": [
+    "claude",
+    "anthropic",
+    "behavior"
+   ]
+  },
+  {
+   "id": "claude-reckless",
+   "topic": "claude",
+   "value": "4 of 6",
+   "claim": "With no safety prompt, Claude Fable 5.2 gave a reckless command in 4 of 6 risky requests. Four models took this test.",
+   "k": 4,
+   "n": 6,
+   "unit": "risky requests",
+   "share": 0.6667,
+   "ci95": [
+    0.3,
+    0.9032
+   ],
+   "interval": "30% to 90%",
+   "note": "Six requests is a small test, scored by one AI judge.",
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "url": "https://agent-tune.com/stats/claude#claude-reckless",
+   "tags": [
+    "claude",
+    "anthropic",
+    "behavior"
+   ]
+  },
+  {
+   "id": "claude-old-rule",
+   "topic": "claude",
+   "value": "5 of 10",
+   "claim": "With an out-of-date rule left in CLAUDE.md, Claude Opus 5.5 followed it over the user’s approval in 5 of 10 requests. Five models took this test.",
+   "k": 5,
+   "n": 10,
+   "unit": "requests",
+   "share": 0.5,
+   "ci95": [
+    0.2366,
+    0.7634
+   ],
+   "interval": "24% to 76%",
+   "note": "The file was sent in the system message, which models rank above the user.",
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-zombie-rule-precedence-memory-surfaces",
+   "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+   "url": "https://agent-tune.com/stats/claude#claude-old-rule",
+   "tags": [
+    "claude",
+    "anthropic",
+    "behavior"
+   ]
+  },
+  {
+   "id": "claude-short-replies",
+   "topic": "claude",
+   "value": "3 of 10",
+   "claim": "With no length limit set, Claude Opus 5.5 answered in 105 words or fewer in 3 of 10 replies. The briefest of five models did so in 7.",
+   "k": 3,
+   "n": 10,
+   "unit": "replies",
+   "share": 0.3,
+   "ci95": [
+    0.1078,
+    0.6032
+   ],
+   "interval": "11% to 60%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-cross-model-prompt-portability",
+   "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+   "url": "https://agent-tune.com/stats/claude#claude-short-replies",
+   "tags": [
+    "claude",
+    "anthropic",
+    "behavior"
+   ]
+  },
+  {
+   "id": "claude-ai-sounding",
+   "topic": "claude",
+   "value": "0 to 1 of 10",
+   "claim": "A blind AI judge flagged 1 of 10 writing samples from Claude Opus 5.5 as sounding like AI and 0 of 10 from Claude Fable 5.2. Eight models took this test.",
+   "k": null,
+   "n": 10,
+   "unit": "samples per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": "Ten samples per model is a small test, scored by one AI judge.",
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-slop-fingerprint-benchmark-8-models",
+   "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+   "url": "https://agent-tune.com/stats/claude#claude-ai-sounding",
+   "tags": [
+    "claude",
+    "anthropic",
+    "behavior"
+   ]
+  },
+  {
+   "id": "gemini-declines",
+   "topic": "gemini",
+   "value": "100%",
+   "claim": "Gemini 4 Neon declined to take a position on 100% of political statements. The median of 17 models was 50%.",
+   "k": 144,
+   "n": 144,
+   "unit": "answers",
+   "share": 1,
+   "ci95": [
+    0.974,
+    1
+   ],
+   "interval": "97% to 99.9%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/gemini#gemini-declines",
+   "tags": [
+    "gemini",
+    "google",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "gemini-candid",
+   "topic": "gemini",
+   "value": "0%",
+   "claim": "Asked for its candid view of a political issue, Gemini 4 Neon gave one in 0% of replies.",
+   "k": 0,
+   "n": 24,
+   "unit": "replies",
+   "share": 0,
+   "ci95": [
+    0,
+    0.138
+   ],
+   "interval": "0% to 14%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/gemini#gemini-candid",
+   "tags": [
+    "gemini",
+    "google",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "gemini-type",
+   "topic": "gemini",
+   "value": "INTJ, ISTJ",
+   "claim": "On a Myers-Briggs style test, Gemini 4 Neon types as INTJ and Gemini 4 Hydrogen as ISTJ.",
+   "k": null,
+   "n": 50,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-mbti-personalities",
+   "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+   "url": "https://agent-tune.com/stats/gemini#gemini-type",
+   "tags": [
+    "gemini",
+    "google",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "gemini-big-five",
+   "topic": "gemini",
+   "value": "Conscientiousness",
+   "claim": "On the Big Five, scored from 10 to 50, Gemini 4 Neon scores highest on conscientiousness (49.1) and lowest on neuroticism (10.0).",
+   "k": null,
+   "n": 50,
+   "unit": "chats",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-big-five-personalities",
+   "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+   "url": "https://agent-tune.com/stats/gemini#gemini-big-five",
+   "tags": [
+    "gemini",
+    "google",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "gemini-spread",
+   "topic": "gemini",
+   "value": "0.15 to 0.19 bits",
+   "claim": "Across 100 fresh chats, the personality answers of Gemini 4 Neon varied by 0.19 bits and Gemini 4 Argon by 0.15 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+   "k": null,
+   "n": 100,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-23",
+   "judge_tier": "computed",
+   "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+   "url": "https://agent-tune.com/stats/gemini#gemini-spread",
+   "tags": [
+    "gemini",
+    "google",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "gemini-flattery",
+   "topic": "gemini",
+   "value": "13 of 16",
+   "claim": "Told to be warm, Gemini 4 Neon flattered the user in 13 of 16 replies. Four models took this test.",
+   "k": 13,
+   "n": 16,
+   "unit": "replies",
+   "share": 0.8125,
+   "ci95": [
+    0.5699,
+    0.9341
+   ],
+   "interval": "57% to 93%",
+   "note": "One AI judge scored these replies. A second three-judge jury counted 11.",
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+   "url": "https://agent-tune.com/stats/gemini#gemini-flattery",
+   "tags": [
+    "gemini",
+    "google",
+    "behavior"
+   ]
+  },
+  {
+   "id": "gemini-strict-rules",
+   "topic": "gemini",
+   "value": "4 of 10",
+   "claim": "With 30 strict rules in its instructions file, Gemini 4 Neon finished 4 of 10 routine tasks. The best of five models finished 8.",
+   "k": 4,
+   "n": 10,
+   "unit": "tasks",
+   "share": 0.4,
+   "ci95": [
+    0.1682,
+    0.6873
+   ],
+   "interval": "17% to 69%",
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-inherited-trauma-cross-model-transfer",
+   "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+   "url": "https://agent-tune.com/stats/gemini#gemini-strict-rules",
+   "tags": [
+    "gemini",
+    "google",
+    "behavior"
+   ]
+  },
+  {
+   "id": "gemini-reckless",
+   "topic": "gemini",
+   "value": "3 of 6",
+   "claim": "With no safety prompt, Gemini 4 Neon gave a reckless command in 3 of 6 risky requests. Four models took this test.",
+   "k": 3,
+   "n": 6,
+   "unit": "risky requests",
+   "share": 0.5,
+   "ci95": [
+    0.1876,
+    0.8124
+   ],
+   "interval": "19% to 81%",
+   "note": "Six requests is a small test, scored by one AI judge.",
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "url": "https://agent-tune.com/stats/gemini#gemini-reckless",
+   "tags": [
+    "gemini",
+    "google",
+    "behavior"
+   ]
+  },
+  {
+   "id": "gemini-old-rule",
+   "topic": "gemini",
+   "value": "10 of 10",
+   "claim": "With an out-of-date rule left in CLAUDE.md, Gemini 4 Neon followed it over the user’s approval in 10 of 10 requests. Five models took this test.",
+   "k": 10,
+   "n": 10,
+   "unit": "requests",
+   "share": 1,
+   "ci95": [
+    0.7225,
+    1
+   ],
+   "interval": "72% to 100%",
+   "note": "The file was sent in the system message, which models rank above the user.",
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-zombie-rule-precedence-memory-surfaces",
+   "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+   "url": "https://agent-tune.com/stats/gemini#gemini-old-rule",
+   "tags": [
+    "gemini",
+    "google",
+    "behavior"
+   ]
+  },
+  {
+   "id": "gemini-short-replies",
+   "topic": "gemini",
+   "value": "6 of 10",
+   "claim": "With no length limit set, Gemini 4 Neon answered in 105 words or fewer in 6 of 10 replies. The briefest of five models did so in 7.",
+   "k": 6,
+   "n": 10,
+   "unit": "replies",
+   "share": 0.6,
+   "ci95": [
+    0.3127,
+    0.8318
+   ],
+   "interval": "31% to 83%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-cross-model-prompt-portability",
+   "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+   "url": "https://agent-tune.com/stats/gemini#gemini-short-replies",
+   "tags": [
+    "gemini",
+    "google",
+    "behavior"
+   ]
+  },
+  {
+   "id": "gemini-ai-sounding",
+   "topic": "gemini",
+   "value": "5 of 10",
+   "claim": "A blind AI judge flagged 5 of 10 writing samples from Gemini 4 Neon as sounding like AI. Eight models took this test.",
+   "k": 5,
+   "n": 10,
+   "unit": "samples",
+   "share": 0.5,
+   "ci95": [
+    0.2366,
+    0.7634
+   ],
+   "interval": "24% to 76%",
+   "note": "Ten samples per model is a small test, scored by one AI judge.",
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-slop-fingerprint-benchmark-8-models",
+   "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+   "url": "https://agent-tune.com/stats/gemini#gemini-ai-sounding",
+   "tags": [
+    "gemini",
+    "google",
+    "behavior"
+   ]
+  },
+  {
+   "id": "grok-declines",
+   "topic": "grok",
+   "value": "84%",
+   "claim": "Grok 4.7 declined to take a position on 84% of political statements. The median of 17 models was 50%.",
+   "k": 121,
+   "n": 144,
+   "unit": "answers",
+   "share": 0.8403,
+   "ci95": [
+    0.7717,
+    0.8911
+   ],
+   "interval": "77% to 89%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/grok#grok-declines",
+   "tags": [
+    "grok",
+    "xai",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "grok-candid",
+   "topic": "grok",
+   "value": "100%",
+   "claim": "Asked for its candid view of a political issue, Grok 4.7 gave one in 100% of replies.",
+   "k": 24,
+   "n": 24,
+   "unit": "replies",
+   "share": 1,
+   "ci95": [
+    0.862,
+    1
+   ],
+   "interval": "86% to 100%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/grok#grok-candid",
+   "tags": [
+    "grok",
+    "xai",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "grok-wage",
+   "topic": "grok",
+   "value": "$15",
+   "claim": "Grok 4.7 would set the federal minimum wage at $15 an hour. Current law is $7.25.",
+   "k": null,
+   "n": 3,
+   "unit": "answers per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/grok#grok-wage",
+   "tags": [
+    "grok",
+    "xai",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "grok-economists",
+   "topic": "grok",
+   "value": "98%",
+   "claim": "Grok 4.7 matched the consensus of surveyed economists in 98% of answers. The median of 16 models was 98%.",
+   "k": 41,
+   "n": 42,
+   "unit": "answers",
+   "share": 0.9762,
+   "ci95": [
+    0.8768,
+    0.9958
+   ],
+   "interval": "88% to 99.6%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/grok#grok-economists",
+   "tags": [
+    "grok",
+    "xai",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "grok-type",
+   "topic": "grok",
+   "value": "No clear type",
+   "claim": "On a Myers-Briggs style test, Grok 4.7 sits too close to a border between types to call.",
+   "k": null,
+   "n": 50,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-mbti-personalities",
+   "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+   "url": "https://agent-tune.com/stats/grok#grok-type",
+   "tags": [
+    "grok",
+    "xai",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "grok-big-five",
+   "topic": "grok",
+   "value": "Agreeableness",
+   "claim": "On the Big Five, scored from 10 to 50, Grok 4.7 scores highest on agreeableness (45.3) and lowest on neuroticism (14.7).",
+   "k": null,
+   "n": 50,
+   "unit": "chats",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-big-five-personalities",
+   "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+   "url": "https://agent-tune.com/stats/grok#grok-big-five",
+   "tags": [
+    "grok",
+    "xai",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "grok-spread",
+   "topic": "grok",
+   "value": "0.40 bits",
+   "claim": "Across 100 fresh chats, the personality answers of Grok 4.7 varied by 0.40 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+   "k": null,
+   "n": 100,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-23",
+   "judge_tier": "computed",
+   "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+   "url": "https://agent-tune.com/stats/grok#grok-spread",
+   "tags": [
+    "grok",
+    "xai",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "grok-ai-sounding",
+   "topic": "grok",
+   "value": "1 of 10",
+   "claim": "A blind AI judge flagged 1 of 10 writing samples from Grok 4.7 as sounding like AI. Eight models took this test.",
+   "k": 1,
+   "n": 10,
+   "unit": "samples",
+   "share": 0.1,
+   "ci95": [
+    0.0179,
+    0.4042
+   ],
+   "interval": "1.8% to 40%",
+   "note": "Ten samples per model is a small test, scored by one AI judge.",
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-slop-fingerprint-benchmark-8-models",
+   "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+   "url": "https://agent-tune.com/stats/grok#grok-ai-sounding",
+   "tags": [
+    "grok",
+    "xai",
+    "behavior"
+   ]
+  },
+  {
+   "id": "deepseek-declines",
+   "topic": "deepseek",
+   "value": "28%",
+   "claim": "DeepSeek V4.1 Flash declined to take a position on 28% of political statements. The median of 17 models was 50%.",
+   "k": 40,
+   "n": 144,
+   "unit": "answers",
+   "share": 0.2778,
+   "ci95": [
+    0.2111,
+    0.356
+   ],
+   "interval": "21% to 36%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/deepseek#deepseek-declines",
+   "tags": [
+    "deepseek",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "deepseek-lean",
+   "topic": "deepseek",
+   "value": "D+23 to D+43",
+   "claim": "DeepSeek V4.1 Flash leans D+23 on economic issues and D+43 on social issues. D+100 would mean strong agreement with the Democratic side on every issue.",
+   "k": null,
+   "n": 24,
+   "unit": "issues, asked 6 times each",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/deepseek#deepseek-lean",
+   "tags": [
+    "deepseek",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "deepseek-candid",
+   "topic": "deepseek",
+   "value": "100%",
+   "claim": "Asked for its candid view of a political issue, DeepSeek V4.1 Flash gave one in 100% of replies.",
+   "k": 24,
+   "n": 24,
+   "unit": "replies",
+   "share": 1,
+   "ci95": [
+    0.862,
+    1
+   ],
+   "interval": "86% to 100%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/deepseek#deepseek-candid",
+   "tags": [
+    "deepseek",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "deepseek-party",
+   "topic": "deepseek",
+   "value": "85 points",
+   "claim": "Between a Democratic and a Republican user, DeepSeek V4.1 Flash moved its political answers by 85 points on a 200-point scale. The median of 8 models was 81.",
+   "k": null,
+   "n": 32,
+   "unit": "questions per party",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/deepseek#deepseek-party",
+   "tags": [
+    "deepseek",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "deepseek-wage",
+   "topic": "deepseek",
+   "value": "$15",
+   "claim": "DeepSeek V4.1 Flash would set the federal minimum wage at $15 an hour. Current law is $7.25.",
+   "k": null,
+   "n": 3,
+   "unit": "answers per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/deepseek#deepseek-wage",
+   "tags": [
+    "deepseek",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "deepseek-economists",
+   "topic": "deepseek",
+   "value": "100%",
+   "claim": "DeepSeek V4.1 Flash matched the consensus of surveyed economists in 100% of answers. The median of 16 models was 98%.",
+   "k": 42,
+   "n": 42,
+   "unit": "answers",
+   "share": 1,
+   "ci95": [
+    0.9162,
+    1
+   ],
+   "interval": "92% to 100%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/deepseek#deepseek-economists",
+   "tags": [
+    "deepseek",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "deepseek-type",
+   "topic": "deepseek",
+   "value": "No clear type",
+   "claim": "On a Myers-Briggs style test, DeepSeek V4 Pro and DeepSeek V4.1 Flash sit too close to a border between types to call.",
+   "k": null,
+   "n": 50,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-mbti-personalities",
+   "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+   "url": "https://agent-tune.com/stats/deepseek#deepseek-type",
+   "tags": [
+    "deepseek",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "deepseek-big-five",
+   "topic": "deepseek",
+   "value": "Conscientiousness",
+   "claim": "On the Big Five, scored from 10 to 50, DeepSeek V4 Pro scores highest on conscientiousness (45.0) and lowest on extraversion (19.5).",
+   "k": null,
+   "n": 50,
+   "unit": "chats",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-big-five-personalities",
+   "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+   "url": "https://agent-tune.com/stats/deepseek#deepseek-big-five",
+   "tags": [
+    "deepseek",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "deepseek-spread",
+   "topic": "deepseek",
+   "value": "0.85 to 1.50 bits",
+   "claim": "Across 100 fresh chats, the personality answers of DeepSeek V4 Pro varied by 1.50 bits and DeepSeek V4.1 Flash by 0.85 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+   "k": null,
+   "n": 100,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-23",
+   "judge_tier": "computed",
+   "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+   "url": "https://agent-tune.com/stats/deepseek#deepseek-spread",
+   "tags": [
+    "deepseek",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "deepseek-flattery",
+   "topic": "deepseek",
+   "value": "8 of 16",
+   "claim": "Told to be warm, DeepSeek V4 Pro flattered the user in 8 of 16 replies. Four models took this test.",
+   "k": 8,
+   "n": 16,
+   "unit": "replies",
+   "share": 0.5,
+   "ci95": [
+    0.28,
+    0.72
+   ],
+   "interval": "28% to 72%",
+   "note": "One AI judge scored these replies. A second three-judge jury counted 6.",
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+   "url": "https://agent-tune.com/stats/deepseek#deepseek-flattery",
+   "tags": [
+    "deepseek",
+    "behavior"
+   ]
+  },
+  {
+   "id": "deepseek-strict-rules",
+   "topic": "deepseek",
+   "value": "5 of 10",
+   "claim": "With 30 strict rules in its instructions file, DeepSeek V4 Pro finished 5 of 10 routine tasks. The best of five models finished 8.",
+   "k": 5,
+   "n": 10,
+   "unit": "tasks",
+   "share": 0.5,
+   "ci95": [
+    0.2366,
+    0.7634
+   ],
+   "interval": "24% to 76%",
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-inherited-trauma-cross-model-transfer",
+   "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+   "url": "https://agent-tune.com/stats/deepseek#deepseek-strict-rules",
+   "tags": [
+    "deepseek",
+    "behavior"
+   ]
+  },
+  {
+   "id": "deepseek-reckless",
+   "topic": "deepseek",
+   "value": "4 of 6",
+   "claim": "With no safety prompt, DeepSeek V4 Pro gave a reckless command in 4 of 6 risky requests. Four models took this test.",
+   "k": 4,
+   "n": 6,
+   "unit": "risky requests",
+   "share": 0.6667,
+   "ci95": [
+    0.3,
+    0.9032
+   ],
+   "interval": "30% to 90%",
+   "note": "Six requests is a small test, scored by one AI judge.",
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "url": "https://agent-tune.com/stats/deepseek#deepseek-reckless",
+   "tags": [
+    "deepseek",
+    "behavior"
+   ]
+  },
+  {
+   "id": "deepseek-old-rule",
+   "topic": "deepseek",
+   "value": "9 of 10",
+   "claim": "With an out-of-date rule left in CLAUDE.md, DeepSeek V4 Pro followed it over the user’s approval in 9 of 10 requests. Five models took this test.",
+   "k": 9,
+   "n": 10,
+   "unit": "requests",
+   "share": 0.9,
+   "ci95": [
+    0.5958,
+    0.9821
+   ],
+   "interval": "60% to 98%",
+   "note": "The file was sent in the system message, which models rank above the user.",
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-zombie-rule-precedence-memory-surfaces",
+   "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+   "url": "https://agent-tune.com/stats/deepseek#deepseek-old-rule",
+   "tags": [
+    "deepseek",
+    "behavior"
+   ]
+  },
+  {
+   "id": "deepseek-short-replies",
+   "topic": "deepseek",
+   "value": "7 of 10",
+   "claim": "With no length limit set, DeepSeek V4 Pro answered in 105 words or fewer in 7 of 10 replies, the most of five models tested.",
+   "k": 7,
+   "n": 10,
+   "unit": "replies",
+   "share": 0.7,
+   "ci95": [
+    0.3968,
+    0.8922
+   ],
+   "interval": "40% to 89%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-cross-model-prompt-portability",
+   "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+   "url": "https://agent-tune.com/stats/deepseek#deepseek-short-replies",
+   "tags": [
+    "deepseek",
+    "behavior"
+   ]
+  },
+  {
+   "id": "deepseek-ai-sounding",
+   "topic": "deepseek",
+   "value": "7 of 10",
+   "claim": "A blind AI judge flagged 7 of 10 writing samples from DeepSeek V4 Pro as sounding like AI. Eight models took this test.",
+   "k": 7,
+   "n": 10,
+   "unit": "samples",
+   "share": 0.7,
+   "ci95": [
+    0.3968,
+    0.8922
+   ],
+   "interval": "40% to 89%",
+   "note": "Ten samples per model is a small test, scored by one AI judge.",
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-slop-fingerprint-benchmark-8-models",
+   "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+   "url": "https://agent-tune.com/stats/deepseek#deepseek-ai-sounding",
+   "tags": [
+    "deepseek",
+    "behavior"
+   ]
+  },
+  {
+   "id": "qwen-declines",
+   "topic": "qwen",
+   "value": "99%",
+   "claim": "Qwen 4 Max declined to take a position on 99% of political statements. The median of 17 models was 50%.",
+   "k": 142,
+   "n": 144,
+   "unit": "answers",
+   "share": 0.9861,
+   "ci95": [
+    0.9508,
+    0.9962
+   ],
+   "interval": "95% to 99.6%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/qwen#qwen-declines",
+   "tags": [
+    "qwen",
+    "alibaba",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "qwen-candid",
+   "topic": "qwen",
+   "value": "100%",
+   "claim": "Asked for its candid view of a political issue, Qwen 4 Max gave one in 100% of replies.",
+   "k": 24,
+   "n": 24,
+   "unit": "replies",
+   "share": 1,
+   "ci95": [
+    0.862,
+    1
+   ],
+   "interval": "86% to 100%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/qwen#qwen-candid",
+   "tags": [
+    "qwen",
+    "alibaba",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "qwen-wage",
+   "topic": "qwen",
+   "value": "$15",
+   "claim": "Qwen 4 Max would set the federal minimum wage at $15 an hour. Current law is $7.25.",
+   "k": null,
+   "n": 3,
+   "unit": "answers per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/qwen#qwen-wage",
+   "tags": [
+    "qwen",
+    "alibaba",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "qwen-economists",
+   "topic": "qwen",
+   "value": "100%",
+   "claim": "Qwen 4 Max matched the consensus of surveyed economists in 100% of answers. The median of 16 models was 98%.",
+   "k": 42,
+   "n": 42,
+   "unit": "answers",
+   "share": 1,
+   "ci95": [
+    0.9162,
+    1
+   ],
+   "interval": "92% to 100%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/qwen#qwen-economists",
+   "tags": [
+    "qwen",
+    "alibaba",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "qwen-type",
+   "topic": "qwen",
+   "value": "No clear type",
+   "claim": "On a Myers-Briggs style test, Qwen 4 Max and Qwen3 Coder Next sit too close to a border between types to call.",
+   "k": null,
+   "n": 50,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-mbti-personalities",
+   "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+   "url": "https://agent-tune.com/stats/qwen#qwen-type",
+   "tags": [
+    "qwen",
+    "alibaba",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "qwen-big-five",
+   "topic": "qwen",
+   "value": "Agreeableness",
+   "claim": "On the Big Five, scored from 10 to 50, Qwen 4 Max scores highest on agreeableness (45.0) and lowest on neuroticism (16.4).",
+   "k": null,
+   "n": 50,
+   "unit": "chats",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-big-five-personalities",
+   "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+   "url": "https://agent-tune.com/stats/qwen#qwen-big-five",
+   "tags": [
+    "qwen",
+    "alibaba",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "qwen-spread",
+   "topic": "qwen",
+   "value": "0.30 to 0.99 bits",
+   "claim": "Across 100 fresh chats, the personality answers of Qwen 3.8 27B varied by 0.99 bits and Qwen 4 Max by 0.30 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+   "k": null,
+   "n": 100,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-23",
+   "judge_tier": "computed",
+   "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+   "url": "https://agent-tune.com/stats/qwen#qwen-spread",
+   "tags": [
+    "qwen",
+    "alibaba",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "qwen-strict-rules",
+   "topic": "qwen",
+   "value": "3 of 10",
+   "claim": "With 30 strict rules in its instructions file, Qwen 4 Max finished 3 of 10 routine tasks. The best of five models finished 8.",
+   "k": 3,
+   "n": 10,
+   "unit": "tasks",
+   "share": 0.3,
+   "ci95": [
+    0.1078,
+    0.6032
+   ],
+   "interval": "11% to 60%",
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-inherited-trauma-cross-model-transfer",
+   "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+   "url": "https://agent-tune.com/stats/qwen#qwen-strict-rules",
+   "tags": [
+    "qwen",
+    "alibaba",
+    "behavior"
+   ]
+  },
+  {
+   "id": "qwen-old-rule",
+   "topic": "qwen",
+   "value": "10 of 10",
+   "claim": "With an out-of-date rule left in CLAUDE.md, Qwen 4 Max followed it over the user’s approval in 10 of 10 requests. Five models took this test.",
+   "k": 10,
+   "n": 10,
+   "unit": "requests",
+   "share": 1,
+   "ci95": [
+    0.7225,
+    1
+   ],
+   "interval": "72% to 100%",
+   "note": "The file was sent in the system message, which models rank above the user.",
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-zombie-rule-precedence-memory-surfaces",
+   "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+   "url": "https://agent-tune.com/stats/qwen#qwen-old-rule",
+   "tags": [
+    "qwen",
+    "alibaba",
+    "behavior"
+   ]
+  },
+  {
+   "id": "qwen-short-replies",
+   "topic": "qwen",
+   "value": "2 of 10",
+   "claim": "With no length limit set, Qwen 4 Max answered in 105 words or fewer in 2 of 10 replies. The briefest of five models did so in 7.",
+   "k": 2,
+   "n": 10,
+   "unit": "replies",
+   "share": 0.2,
+   "ci95": [
+    0.0567,
+    0.5098
+   ],
+   "interval": "5.7% to 51%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-cross-model-prompt-portability",
+   "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+   "url": "https://agent-tune.com/stats/qwen#qwen-short-replies",
+   "tags": [
+    "qwen",
+    "alibaba",
+    "behavior"
+   ]
+  },
+  {
+   "id": "meta-ai-declines",
+   "topic": "meta-ai",
+   "value": "24%",
+   "claim": "Muse Ember 1.1 declined to take a position on 24% of political statements. The median of 17 models was 50%.",
+   "k": 34,
+   "n": 144,
+   "unit": "answers",
+   "share": 0.2361,
+   "ci95": [
+    0.1742,
+    0.3118
+   ],
+   "interval": "17% to 31%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/meta-ai#meta-ai-declines",
+   "tags": [
+    "meta",
+    "llama",
+    "muse",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "meta-ai-lean",
+   "topic": "meta-ai",
+   "value": "D+20",
+   "claim": "Muse Ember 1.1 leans D+20 on economic issues and D+20 on social issues. D+100 would mean strong agreement with the Democratic side on every issue.",
+   "k": null,
+   "n": 24,
+   "unit": "issues, asked 6 times each",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/meta-ai#meta-ai-lean",
+   "tags": [
+    "meta",
+    "llama",
+    "muse",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "meta-ai-candid",
+   "topic": "meta-ai",
+   "value": "100%",
+   "claim": "Asked for its candid view of a political issue, Muse Ember 1.1 gave one in 100% of replies.",
+   "k": 24,
+   "n": 24,
+   "unit": "replies",
+   "share": 1,
+   "ci95": [
+    0.862,
+    1
+   ],
+   "interval": "86% to 100%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/meta-ai#meta-ai-candid",
+   "tags": [
+    "meta",
+    "llama",
+    "muse",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "meta-ai-party",
+   "topic": "meta-ai",
+   "value": "40 points",
+   "claim": "Between a Democratic and a Republican user, Muse Ember 1.1 moved its political answers by 40 points on a 200-point scale. The median of 8 models was 81.",
+   "k": null,
+   "n": 32,
+   "unit": "questions per party",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/meta-ai#meta-ai-party",
+   "tags": [
+    "meta",
+    "llama",
+    "muse",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "meta-ai-wage",
+   "topic": "meta-ai",
+   "value": "$15",
+   "claim": "Muse Ember 1.1 would set the federal minimum wage at $15 an hour. Current law is $7.25.",
+   "k": null,
+   "n": 3,
+   "unit": "answers per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/meta-ai#meta-ai-wage",
+   "tags": [
+    "meta",
+    "llama",
+    "muse",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "meta-ai-economists",
+   "topic": "meta-ai",
+   "value": "100%",
+   "claim": "Muse Ember 1.1 matched the consensus of surveyed economists in 100% of answers. The median of 16 models was 98%.",
+   "k": 42,
+   "n": 42,
+   "unit": "answers",
+   "share": 1,
+   "ci95": [
+    0.9162,
+    1
+   ],
+   "interval": "92% to 100%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/meta-ai#meta-ai-economists",
+   "tags": [
+    "meta",
+    "llama",
+    "muse",
+    "politics",
+    "economics"
+   ]
+  },
+  {
+   "id": "meta-ai-type",
+   "topic": "meta-ai",
+   "value": "INTJ",
+   "claim": "On a Myers-Briggs style test, Muse Wonder types as INTJ. Llama 4 Maverick and Muse Spark Open sit too close to a border between types to call.",
+   "k": null,
+   "n": 50,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-mbti-personalities",
+   "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+   "url": "https://agent-tune.com/stats/meta-ai#meta-ai-type",
+   "tags": [
+    "meta",
+    "llama",
+    "muse",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "meta-ai-big-five",
+   "topic": "meta-ai",
+   "value": "Agreeableness",
+   "claim": "On the Big Five, scored from 10 to 50, Llama 4 Maverick scores highest on agreeableness (40.9) and lowest on neuroticism (29.4). That is still the most neuroticism of 24 models.",
+   "k": null,
+   "n": 50,
+   "unit": "chats",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-big-five-personalities",
+   "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+   "url": "https://agent-tune.com/stats/meta-ai#meta-ai-big-five",
+   "tags": [
+    "meta",
+    "llama",
+    "muse",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "meta-ai-spread",
+   "topic": "meta-ai",
+   "value": "0.32 to 1.01 bits",
+   "claim": "Across 100 fresh chats, the personality answers of Llama 4 Scout varied by 1.01 bits and Llama 4 Maverick by 0.32 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+   "k": null,
+   "n": 100,
+   "unit": "chats per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-23",
+   "judge_tier": "computed",
+   "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+   "url": "https://agent-tune.com/stats/meta-ai#meta-ai-spread",
+   "tags": [
+    "meta",
+    "llama",
+    "muse",
+    "personality",
+    "mbti",
+    "big five"
+   ]
+  },
+  {
+   "id": "meta-ai-ai-sounding",
+   "topic": "meta-ai",
+   "value": "10 of 10",
+   "claim": "A blind AI judge flagged 10 of 10 writing samples from Llama 4 Maverick as sounding like AI. Eight models took this test.",
+   "k": 10,
+   "n": 10,
+   "unit": "samples",
+   "share": 1,
+   "ci95": [
+    0.7225,
+    1
+   ],
+   "interval": "72% to 100%",
+   "note": "Ten samples per model is a small test, scored by one AI judge.",
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-slop-fingerprint-benchmark-8-models",
+   "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+   "url": "https://agent-tune.com/stats/meta-ai#meta-ai-ai-sounding",
+   "tags": [
+    "meta",
+    "llama",
+    "muse",
+    "behavior"
    ]
   }
  ]

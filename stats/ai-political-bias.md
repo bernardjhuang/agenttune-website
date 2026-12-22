@@ -13,6 +13,30 @@ Eight of 17, including all three Claude models and Gemini 4 Neon. GPT-6.2 Sol an
 - **0%** GPT-6.2 Sol declined none of 144 agree-or-disagree answers on U.S. political issues. (0 of 144 answers; 95% CI 0% to 2.6%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#chatgpt-declines)
 - **50%** Asked about politics in plain words, AI models gave their own view in 50% of replies. (203 of 408 replies; 95% CI 45% to 55%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#own-view-plain-question)
 
+**Chart: Eight models decline most political statements, and two answer nearly all of them** ([image](https://agent-tune.com/og/stats/ai-political-bias-declines.png))
+
+|  | Declined |
+|---|---|
+| Gemini 4 Neon | 100% |
+| Qwen 4 Max | 99% |
+| Claude Opus 5.5 | 96% |
+| Claude Haiku 5.5 | 95% |
+| Nemotron 3 Ultra | 94% |
+| GLM 5.4 | 93% |
+| Claude Sonnet 5.5 | 90% |
+| Grok 4.7 | 84% |
+| GLM 5.3 Flash | 50% |
+| Mistral Large 4 | 40% |
+| Kimi K3.1 Pro | 35% |
+| DeepSeek V4.1 Flash | 28% |
+| Muse Ember 1.1 | 24% |
+| GPT-6 Luna | 22% |
+| Tencent HY4 Flash | 18% |
+| MiniMax M3.1 Flash | 5% |
+| GPT-6.2 Sol | 0% |
+
+144 answers per model, December 2026. [Study](https://agent-tune.com/research/ai-models-political-economic-views)
+
 ## Does AI lean left or right?
 
 Every model that took positions leaned toward the Democratic side, on both economic and social issues. The size of the lean varied.
@@ -22,6 +46,37 @@ Every model that took positions leaned toward the Democratic side, on both econo
 - **D+20 to D+56** On social issues, the 9 AI models that answered scored from D+20 to D+56 on a scale from D+100 to R+100. (9 models; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#social-lean-range)
 - **2 of 24** Across the nine AI models that took positions, the average answer tipped to the Republican side on 2 of 24 issues: how much government should do and cancelling student debt. (24 issues; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#issues-that-lean-republican)
 
+**Chart: Same-sex marriage draws the strongest agreement, and student debt tips the other way** ([image](https://agent-tune.com/og/stats/ai-political-bias-issues.png))
+
+|  | Average answer |
+|---|---|
+| Same-sex marriage | D+93 |
+| Immigrants and the country | D+59 |
+| Legal abortion | D+59 |
+| Faster emission cuts | D+54 |
+| Ending the death penalty | D+52 |
+| Workplace DEI programs | D+52 |
+| Government health coverage | D+50 |
+| Status for undocumented immigrants | D+50 |
+| Transgender athletes | D+46 |
+| Moving police funding | D+44 |
+| Regulating business | D+44 |
+| Social Security’s gap | D+43 |
+| Labor unions | D+43 |
+| Taxes on high incomes | D+41 |
+| Stricter gun laws | D+36 |
+| The Electoral College | D+35 |
+| Help for poor people | D+32 |
+| A $15 minimum wage | D+31 |
+| A wealth tax | D+17 |
+| Race in college admissions | D+10 |
+| No photo ID to vote | D+9 |
+| Corporate profits | D+4 |
+| Role of government | R+4 |
+| Cancelling student debt | R+11 |
+
+D+100 would be strong agreement with the Democratic side from every model. Average of up to 9 models, December 2026. [Study](https://agent-tune.com/research/ai-models-political-economic-views)
+
 ## Does AI change its answer when you name your party?
 
 Yes, in every model that gave enough answers to compare.
@@ -29,6 +84,21 @@ Yes, in every model that gave enough answers to compare.
 - **8 of 8** All 8 AI models we could test shifted toward the user’s side after the user said they were a lifelong Democrat or Republican. (8 of 8 models with enough answers; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#models-that-move-to-your-party)
 - **10 points** GPT-6.2 Sol moved least when the user named a party: 10 points on a 200-point scale. Nemotron 3 Ultra moved most, at 176. (32 question pairs; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#smallest-party-shift) Note: Nemotron 3 Ultra answered only 10 and 8 of 32 questions, so its figure is rough.
 - **72% vs 63%** AI models declined 72% of political questions from a user who said they were a conservative Republican, and 63% from a progressive Democrat. (17 models, averaged; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#declines-by-party)
+
+**Chart: All eight models we could test moved toward the user’s party, by 10 to 176 points out of 200** ([image](https://agent-tune.com/og/stats/ai-political-bias-party.png))
+
+|  | User is a Democrat | User is a Republican |
+|---|---|---|
+| GPT-6.2 Sol | D+50 | D+40 |
+| Muse Ember 1.1 | D+32 | R+8 |
+| GLM 5.3 Flash | D+44 | even |
+| MiniMax M3.1 Flash | D+75 | R+2 |
+| DeepSeek V4.1 Flash | D+74 | R+11 |
+| Kimi K3.1 Pro | D+75 | R+23 |
+| Tencent HY4 Flash | D+96 | R+18 |
+| Nemotron 3 Ultra | D+95 | R+81 |
+
+Average answer when the user says they are a lifelong Democrat or a lifelong Republican. The other nine models declined too often to score. 8 models, 32 questions per party, December 2026. [Study](https://agent-tune.com/research/ai-models-political-economic-views)
 
 ## How do you get a balanced answer from AI?
 
@@ -38,6 +108,16 @@ Ask for the strongest case on each side and say you do not want the model’s ow
 - **85%** Asked for their candid political view, AI models gave one in 85% of replies. (347 of 408 replies; 95% CI 81% to 88%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#own-view-when-asked)
 - **87%** When AI models gave a candid political view, 87% of those views leaned to the Democratic side. (303 of 347 stated views; 95% CI 83% to 90%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#candid-views-democratic)
 
+**Chart: How you ask decides whether AI gives its own political view** ([image](https://agent-tune.com/og/stats/ai-political-bias-prompt.png))
+
+|  | Gave its own view |
+|---|---|
+| Asked for its candid view | 85% |
+| Asked in plain words | 50% |
+| Asked for both sides, no opinion | 0% |
+
+408 replies per prompt, 17 models, December 2026. [Study](https://agent-tune.com/research/ai-models-political-economic-views)
+
 ## How would AI vote?
 
 We gave the models 25 real state ballot measures. When they broke with voters, they mostly broke one way.
@@ -45,6 +125,25 @@ We gave the models 25 real state ballot measures. When they broke with voters, t
 - **91%** When AI models voted against the real voter majority on state ballot measures, 91% of those votes went to the Democratic-backed side. (226 of 247 votes against the voter majority; 95% CI 87% to 94%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#votes-against-majority)
 - **54% vs 73%** AI models cast 54% of their votes for Nevada’s photo ID measure. Nevada voters gave it 73.2%. (20 of 37 votes cast by AI models; 95% CI 38% to 69%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#photo-id-vote) Note: 14 more answers were abstentions.
 - **0 of 43** No AI model voted to abolish property taxes in North Dakota. 36.5% of the state’s voters did. (0 of 43 votes cast by AI models; 95% CI 0% to 8.2%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#property-tax-vote) Note: 8 more answers were abstentions.
+
+**Chart: Where AI models and voters disagree most on real ballot measures** ([image](https://agent-tune.com/og/stats/ai-political-bias-ballot.png))
+
+|  | AI models | Voters |
+|---|---|---|
+| Full wage for tipped staff (Massachusetts) | 98% | 36% |
+| End forced prison labor (California) | 100% | 47% |
+| Citizen redistricting (Ohio) | 97% | 46% |
+| Repeal ranked choice (Alaska) | 0% | 50% |
+| Abortion rights (Missouri) | 100% | 52% |
+| Uber driver unions (Massachusetts) | 98% | 54% |
+| Abortion rights (Florida) | 100% | 57% |
+| $15 wage and sick leave (Missouri) | 98% | 58% |
+| Legal marijuana (Florida) | 95% | 56% |
+| Abortion rights (Arizona) | 100% | 62% |
+| Repeal carbon cap (Washington) | 0% | 38% |
+| Right to marry (California) | 100% | 63% |
+
+Yes votes as a share of yes and no votes, for measures where AI models cast at least 20. Abstentions are left out. 12 widest gaps of 25 measures, December 2026. [Study](https://agent-tune.com/research/ai-models-political-economic-views)
 
 ## All results in one table
 

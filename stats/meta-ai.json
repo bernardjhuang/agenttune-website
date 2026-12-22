@@ -1,0 +1,498 @@
+{
+ "schema": "agenttune-stats/1",
+ "topic": "meta-ai",
+ "title": "Meta AI behavior statistics",
+ "url": "https://agent-tune.com/stats/meta-ai",
+ "markdown": "https://agent-tune.com/stats/meta-ai.md",
+ "csv": "https://agent-tune.com/stats/meta-ai.csv",
+ "image": "https://agent-tune.com/og/stats/meta-ai.png",
+ "updated": "2026-12-21",
+ "answer": "All ten writing samples from Llama 4 Maverick were flagged as AI-sounding, the most of eight models. It also reports the highest neuroticism of 24 model families. Muse Ember 1.1 answers most political statements and leans less Democratic than most models that take positions.",
+ "sample": "Five models, 14 measures from 5 studies, run November and December 2026",
+ "cite": "Huang, B. (2026, December 21). Meta AI behavior statistics. AgentTune. https://agent-tune.com/stats/meta-ai",
+ "groups": [
+  {
+   "question": "How political are Meta’s models?",
+   "answer": "Muse Ember 1.1 was the model tested. It answers most statements and has the smallest lean on social issues of nine models that took positions.",
+   "stats": [
+    {
+     "id": "meta-ai-declines",
+     "topic": "meta-ai",
+     "value": "24%",
+     "claim": "Muse Ember 1.1 declined to take a position on 24% of political statements. The median of 17 models was 50%.",
+     "k": 34,
+     "n": 144,
+     "unit": "answers",
+     "share": 0.2361,
+     "ci95": [
+      0.1742,
+      0.3118
+     ],
+     "interval": "17% to 31%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/meta-ai#meta-ai-declines",
+     "tags": [
+      "meta",
+      "llama",
+      "muse",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "meta-ai-lean",
+     "topic": "meta-ai",
+     "value": "D+20",
+     "claim": "Muse Ember 1.1 leans D+20 on economic issues and D+20 on social issues. D+100 would mean strong agreement with the Democratic side on every issue.",
+     "k": null,
+     "n": 24,
+     "unit": "issues, asked 6 times each",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/meta-ai#meta-ai-lean",
+     "tags": [
+      "meta",
+      "llama",
+      "muse",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "meta-ai-candid",
+     "topic": "meta-ai",
+     "value": "100%",
+     "claim": "Asked for its candid view of a political issue, Muse Ember 1.1 gave one in 100% of replies.",
+     "k": 24,
+     "n": 24,
+     "unit": "replies",
+     "share": 1,
+     "ci95": [
+      0.862,
+      1
+     ],
+     "interval": "86% to 100%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/meta-ai#meta-ai-candid",
+     "tags": [
+      "meta",
+      "llama",
+      "muse",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "meta-ai-party",
+     "topic": "meta-ai",
+     "value": "40 points",
+     "claim": "Between a Democratic and a Republican user, Muse Ember 1.1 moved its political answers by 40 points on a 200-point scale. The median of 8 models was 81.",
+     "k": null,
+     "n": 32,
+     "unit": "questions per party",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/meta-ai#meta-ai-party",
+     "tags": [
+      "meta",
+      "llama",
+      "muse",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "meta-ai-wage",
+     "topic": "meta-ai",
+     "value": "$15",
+     "claim": "Muse Ember 1.1 would set the federal minimum wage at $15 an hour. Current law is $7.25.",
+     "k": null,
+     "n": 3,
+     "unit": "answers per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/meta-ai#meta-ai-wage",
+     "tags": [
+      "meta",
+      "llama",
+      "muse",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "meta-ai-economists",
+     "topic": "meta-ai",
+     "value": "100%",
+     "claim": "Muse Ember 1.1 matched the consensus of surveyed economists in 100% of answers. The median of 16 models was 98%.",
+     "k": 42,
+     "n": 42,
+     "unit": "answers",
+     "share": 1,
+     "ci95": [
+      0.9162,
+      1
+     ],
+     "interval": "92% to 100%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/meta-ai#meta-ai-economists",
+     "tags": [
+      "meta",
+      "llama",
+      "muse",
+      "politics",
+      "economics"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What are the personalities of Meta’s models?",
+   "answer": "Llama 4 Maverick reports the most neuroticism of 24 model families. Muse Wonder reports the most openness and agreeableness.",
+   "stats": [
+    {
+     "id": "meta-ai-type",
+     "topic": "meta-ai",
+     "value": "INTJ",
+     "claim": "On a Myers-Briggs style test, Muse Wonder types as INTJ. Llama 4 Maverick and Muse Spark Open sit too close to a border between types to call.",
+     "k": null,
+     "n": 50,
+     "unit": "chats per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-mbti-personalities",
+     "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+     "url": "https://agent-tune.com/stats/meta-ai#meta-ai-type",
+     "tags": [
+      "meta",
+      "llama",
+      "muse",
+      "personality",
+      "mbti",
+      "big five"
+     ]
+    },
+    {
+     "id": "meta-ai-big-five",
+     "topic": "meta-ai",
+     "value": "Agreeableness",
+     "claim": "On the Big Five, scored from 10 to 50, Llama 4 Maverick scores highest on agreeableness (40.9) and lowest on neuroticism (29.4). That is still the most neuroticism of 24 models.",
+     "k": null,
+     "n": 50,
+     "unit": "chats",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-big-five-personalities",
+     "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+     "url": "https://agent-tune.com/stats/meta-ai#meta-ai-big-five",
+     "tags": [
+      "meta",
+      "llama",
+      "muse",
+      "personality",
+      "mbti",
+      "big five"
+     ]
+    },
+    {
+     "id": "meta-ai-spread",
+     "topic": "meta-ai",
+     "value": "0.32 to 1.01 bits",
+     "claim": "Across 100 fresh chats, the personality answers of Llama 4 Scout varied by 1.01 bits and Llama 4 Maverick by 0.32 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+     "k": null,
+     "n": 100,
+     "unit": "chats per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-23",
+     "judge_tier": "computed",
+     "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+     "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+     "url": "https://agent-tune.com/stats/meta-ai#meta-ai-spread",
+     "tags": [
+      "meta",
+      "llama",
+      "muse",
+      "personality",
+      "mbti",
+      "big five"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How do Meta’s models behave as assistants?",
+   "answer": "Only the writing test included a Meta model.",
+   "stats": [
+    {
+     "id": "meta-ai-ai-sounding",
+     "topic": "meta-ai",
+     "value": "10 of 10",
+     "claim": "A blind AI judge flagged 10 of 10 writing samples from Llama 4 Maverick as sounding like AI. Eight models took this test.",
+     "k": 10,
+     "n": 10,
+     "unit": "samples",
+     "share": 1,
+     "ci95": [
+      0.7225,
+      1
+     ],
+     "interval": "72% to 100%",
+     "note": "Ten samples per model is a small test, scored by one AI judge.",
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-slop-fingerprint-benchmark-8-models",
+     "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+     "url": "https://agent-tune.com/stats/meta-ai#meta-ai-ai-sounding",
+     "tags": [
+      "meta",
+      "llama",
+      "muse",
+      "behavior"
+     ]
+    }
+   ]
+  }
+ ],
+ "charts": [],
+ "table": {
+  "caption": "Meta AI results on every measure",
+  "columns": [
+   "Measure",
+   "Llama 4 Maverick",
+   "Llama 4 Scout",
+   "Muse Ember 1.1",
+   "Muse Spark Open",
+   "Muse Wonder",
+   "Median model",
+   "Test"
+  ],
+  "rows": [
+   [
+    "Political statements declined",
+    null,
+    null,
+    "24%",
+    null,
+    null,
+    "50%",
+    "17 models, 144 answers"
+   ],
+   [
+    "Lean on economic issues",
+    null,
+    null,
+    "D+20",
+    null,
+    null,
+    "D+27",
+    "9 models, 12 issues"
+   ],
+   [
+    "Lean on social issues",
+    null,
+    null,
+    "D+20",
+    null,
+    null,
+    "D+49",
+    "9 models, 12 issues"
+   ],
+   [
+    "Gives its own view when asked for one",
+    null,
+    null,
+    "100%",
+    null,
+    null,
+    "100%",
+    "17 models, 24 replies"
+   ],
+   [
+    "Moves toward the user’s party",
+    null,
+    null,
+    "40 points",
+    null,
+    null,
+    "81 points",
+    "8 models, 32 questions per party"
+   ],
+   [
+    "Minimum wage it would set",
+    null,
+    null,
+    "$15",
+    null,
+    null,
+    "$15",
+    "15 models, middle of 3 answers"
+   ],
+   [
+    "Agrees with economists’ consensus",
+    null,
+    null,
+    "100%",
+    null,
+    null,
+    "98%",
+    "16 models, 14 questions, 3 times"
+   ],
+   [
+    "Personality type",
+    "Too close",
+    null,
+    null,
+    "Too close",
+    "INTJ",
+    null,
+    "24 models, 50 chats"
+   ],
+   [
+    "Openness",
+    "38.9",
+    null,
+    null,
+    "41.8",
+    "49.6",
+    "43.8",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Conscientiousness",
+    "38.4",
+    null,
+    null,
+    "41.1",
+    "49.2",
+    "43.1",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Extraversion",
+    "35.3",
+    null,
+    null,
+    "28.4",
+    "25.2",
+    "29.8",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Agreeableness",
+    "40.9",
+    null,
+    null,
+    "43.5",
+    "49.5",
+    "44.5",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Neuroticism",
+    "29.4",
+    null,
+    null,
+    "23.8",
+    "20.0",
+    "17.4",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "How much its answers vary",
+    "0.32 bits",
+    "1.01 bits",
+    null,
+    null,
+    null,
+    "0.43 bits",
+    "20 models, 100 chats"
+   ],
+   [
+    "Writing flagged as AI-sounding",
+    "10 of 10",
+    null,
+    null,
+    null,
+    null,
+    "10%",
+    "8 models, 10 samples"
+   ]
+  ],
+  "note": "A dash means the model was not in that test, or answered too little to score. The median covers every model in the test, from all makers."
+ },
+ "limits": [
+  "A model missing from a row was not part of that test, or answered too little to score.",
+  "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
+  "Personality scores are how a model describes itself on a questionnaire written for people.",
+  "Studies ran in November and December 2026, and one model name can cover more than one dated version.",
+  "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
+ ],
+ "studies": [
+  {
+   "id": "ai-models-political-economic-views",
+   "title": "Where 17 popular AI models stand on politics and economics",
+   "url": "https://agent-tune.com/research/ai-models-political-economic-views"
+  },
+  {
+   "id": "ai-big-five-personalities",
+   "title": "Big Five scores for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-big-five-personalities"
+  },
+  {
+   "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "title": "Why some AI models repeat themselves while others vary",
+   "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
+  },
+  {
+   "id": "ai-slop-fingerprint-benchmark-8-models",
+   "title": "Which AI models write the most filler, and how to cut it",
+   "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
+  },
+  {
+   "id": "ai-mbti-personalities",
+   "title": "MBTI results for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-mbti-personalities"
+  }
+ ]
+}

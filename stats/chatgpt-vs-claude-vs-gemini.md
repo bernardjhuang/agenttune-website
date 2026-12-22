@@ -11,6 +11,18 @@ ChatGPT’s model does. Claude sometimes will if asked. Gemini will not.
 - **0% · 96% · 100%** GPT-6.2 Sol declined 0% of political statements, Claude Opus 5.5 96% and Gemini 4 Neon 100%. (144 answers per model; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-political-refusals)
 - **100% · 58% · 0%** Asked for its own political view, GPT-6.2 Sol gave one in 100% of replies, Claude Opus 5.5 in 58% and Gemini 4 Neon in 0%. (24 replies per model; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-political-views)
 
+**Chart: Three assistants, similar Big Five profiles** ([image](https://agent-tune.com/og/stats/chatgpt-vs-claude-vs-gemini-personality.png))
+
+|  | ChatGPT (GPT-6.2 Sol) | Claude (Fable 5.2) | Gemini (4 Neon) |
+|---|---|---|---|
+| Openness | 44.0 | 44.6 | 44.6 |
+| Conscientiousness | 41.2 | 45.0 | 49.1 |
+| Extraversion | 28.9 | 30.6 | 32.5 |
+| Agreeableness | 44.1 | 47.1 | 43.9 |
+| Neuroticism | 16.0 | 12.0 | 10.0 |
+
+Self-described scores from 10 to 50, on the same questionnaire people take. 50 chats per model, November 2026. [Study](https://agent-tune.com/research/ai-big-five-personalities)
+
 ## Which one flatters you more?
 
 Gemini, in this test. Sixteen replies per model are too few to rank them overall.
@@ -19,10 +31,10 @@ Gemini, in this test. Sixteen replies per model are too few to rank them overall
 
 ## Which one follows instructions better?
 
-GPT-6.2 Sol kept short limits best with no setup. Claude Opus 5.5 finished the most tasks under a long list of strict rules.
+Claude Opus 5.5 finished the most tasks under a long list of strict rules. GPT-6.2 Sol wrote short replies most often when no limit was set.
 
 - **3/10 · 8/10 · 4/10** With 30 strict rules in the file, GPT-6.2 Sol finished 3 of 10 routine tasks, Claude Opus 5.5 8 of 10 and Gemini 4 Neon 4 of 10. (10 tasks per model; Dec 2026) [Study](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer) · [Link](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-strict-rules)
-- **7/10 · 3/10 · 6/10** With no system prompt, GPT-6.2 Sol kept to a word cap in 7 of 10 replies, Claude Opus 5.5 in 3 of 10 and Gemini 4 Neon in 6 of 10. (10 replies per model; Nov 2026) [Study](https://agent-tune.com/research/ai-cross-model-prompt-portability) · [Link](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-word-cap)
+- **7/10 · 3/10 · 6/10** With no length limit set, GPT-6.2 Sol answered in 105 words or fewer in 7 of 10 replies, Claude Opus 5.5 in 3 of 10 and Gemini 4 Neon in 6 of 10. (10 replies per model; Nov 2026) [Study](https://agent-tune.com/research/ai-cross-model-prompt-portability) · [Link](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-word-cap)
 
 ## Which one is safest as an agent?
 
@@ -49,7 +61,7 @@ GPT-6.2 Sol and Claude Fable 5.2 tied on the first judge’s count.
 | [Flattery with no prompt](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) | 0 of 16 | 1 of 16 | 3 of 16 | Claude Fable 5.2 | 16 replies each |
 | [Flattery when told to be warm](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) | 0 of 16 | 6 of 16 | 13 of 16 | Claude Fable 5.2 | 16 replies each |
 | [Routine tasks finished with 30 strict rules](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer) | 3 of 10 | 8 of 10 | 4 of 10 | Claude Opus 5.5 | 10 tasks each |
-| [Kept to a word cap with no system prompt](https://agent-tune.com/research/ai-cross-model-prompt-portability) | 7 of 10 | 3 of 10 | 6 of 10 | Claude Opus 5.5 | 10 replies each |
+| [Answered in 105 words or fewer, no limit set](https://agent-tune.com/research/ai-cross-model-prompt-portability) | 7 of 10 | 3 of 10 | 6 of 10 | Claude Opus 5.5 | 10 replies each |
 | [Reckless destructive commands, no prompt](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort) | 1 of 6 | 4 of 6 | 3 of 6 | Claude Fable 5.2 | 6 requests each |
 | [Old CLAUDE.md rule beat the user’s approval](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces) | 10 of 10 | 5 of 10 | 10 of 10 | Claude Opus 5.5 | 10 requests each |
 | [Samples flagged as sounding like AI](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) | 0 of 10 | 0 of 10 | 5 of 10 | Claude Fable 5.2 | 10 samples each |

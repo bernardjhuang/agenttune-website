@@ -370,3 +370,5 @@ Huang, B. (2026, December 20). What Gemini Flash & Hydrogen are like to work wit
 [← All Model Profiles](https://agent-tune.com/models/)
 [All Models](https://agent-tune.com/models/)
 [Research Studies →](https://agent-tune.com/research)
+
+Compare with other models: [Gemini statistics](https://agent-tune.com/stats/gemini)

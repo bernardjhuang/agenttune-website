@@ -1591,7 +1591,7 @@ const STATIC_PAGES = [
   { route: "/subagents/", file: "subagents/index.html", changefreq: "monthly", priority: "0.8", comment: "Claude Code subagent pods" },
   { route: "/output-styles/", file: "output-styles/index.html", changefreq: "monthly", priority: "0.8", comment: "Claude Code output styles" },
   { route: "/stats/", file: "stats/index.html", changefreq: "weekly", priority: "0.9", comment: "AI psychology statistics" },
-  ...require("./build-stats").topics.map((t) => ({
+  ...require("./build-stats").pages.map((t) => ({
     route: `/stats/${t.slug}`,
     file: `stats/${t.slug}.html`,
     changefreq: "monthly",
@@ -1638,9 +1638,11 @@ function writeSitemap(typePages) {
     manifest[route] = { hash, lastmod: date };
     return date;
   };
+  const images = require("./build-stats").images;
+  const imageTags = (route) => (images[route] || []).map((u) => `\n    <image:image><image:loc>${u}</image:loc></image:image>`).join("");
   const entry = (route, file, changefreq, priority, comment) =>
     (comment ? `\n  <!-- ${comment} -->\n` : "\n") +
-    `  <url>\n    <loc>${SITE}${route}</loc>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n    <lastmod>${resolveLastmod(route, file)}</lastmod>\n  </url>`;
+    `  <url>\n    <loc>${SITE}${route}</loc>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n    <lastmod>${resolveLastmod(route, file)}</lastmod>${imageTags(route)}\n  </url>`;
 
   const pages = STATIC_PAGES.filter((p) => fs.existsSync(path.join(ROOT, p.file)));
   const parts = pages.map((p) => entry(p.route, p.file, p.changefreq, p.priority, p.comment));
@@ -1649,7 +1651,7 @@ function writeSitemap(typePages) {
   indexedTypePages.forEach((p) => parts.push(entry(p.route, `library/${p.system}/${p.slug}.html`, "monthly", "0.7", null)));
 
   fs.writeFileSync(LASTMOD_MANIFEST, JSON.stringify(manifest, null, 2) + "\n");
-  fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${parts.join("\n")}\n\n</urlset>\n`);
+  fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${parts.join("\n")}\n\n</urlset>\n`);
   return pages.length + indexedTypePages.length;
 }
 

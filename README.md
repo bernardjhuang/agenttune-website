@@ -18,7 +18,7 @@ Everything on the site is free (all paid products were retired in July 2026):
 ## Stack
 
 - **Static HTML + CSS + vanilla JS** — deterministic content generators outputting generated HTML pages and a public-only `dist/` deployment bundle
-- **Cloudflare Pages + Pages Functions** — hosts the static site, `Accept: text/markdown` content negotiation (`functions/_middleware.js` + `_routes.json`), `301` redirect rules (`_redirects`), custom Markdown headers (`_headers`), and the `v1.11.0` stateless streamable-HTTP MCP server (`functions/mcp.js` at `/mcp`)
+- **Cloudflare Pages + Pages Functions** — hosts the static site, `Accept: text/markdown` content negotiation (`functions/_middleware.js` + `_routes.json`), `301` redirect rules (`_redirects`), custom Markdown headers (`_headers`), and the `v1.12.0` stateless streamable-HTTP MCP server (`functions/mcp.js` at `/mcp`)
 - **Discovery & agent specs** — curated `llms.txt` (`<= 10 KB`), `llms-full.txt`, `SKILL.md`, `.well-known/mcp/server-card.json`, `resources/catalog.json`, content-hash `sitemap.xml` (`tools/lastmod-manifest.json`), and 1:1 `.md` article mirrors
 
 ## Project layout
@@ -32,8 +32,11 @@ Everything on the site is free (all paid products were retired in July 2026):
 ├── research/                       34 empirical studies (.html + .md mirrors)
 │   ├── src/                        Study & promoted Atlas JSON specs
 │   └── data/model-profiles/        Live 25-family JSONs + index.json + the Atlas CSVs
-├── stats/                          Generated statistics pages by topic (.html, .md, .json, .csv). Edit the copy in
-│                                   tools/stats/topics.js; tools/build-stats.js builds pages, --images the share cards
+├── stats/                          Generated statistics pages by topic and by model (.html, .md, .json, .csv). Edit topic
+│                                   copy in tools/stats/topics.js, model copy in models.js, per-model measures in
+│                                   metrics.js and question charts in figures.js; models.json and models.csv hold one
+│                                   row per model and measure. tools/build-stats.js builds pages,
+│                                   --images the share cards
 ├── guides/                         43 guide files (39 indexed; .html + .md mirrors)
 │   └── src/                        Guide JSON specs
 ├── library/                        43 generated type pages + hub

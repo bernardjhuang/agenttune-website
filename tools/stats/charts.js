@@ -2,7 +2,7 @@
 // Charts for the statistics pages. Page charts are HTML and scale with the text; cards are 1200 x 630 SVGs for sharing and embedding.
 const { r0, num, pct, lean } = require('./source');
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const SIENNA = '#a33716', MOSS = '#265e52', INK = '#21231f', MUTED = '#605e56', RULE = '#d6d2c7', TRACK = '#e7e2d6', BG = '#f8f5ef';
+const SIENNA = '#a33716', MOSS = '#265e52', INK = '#21231f', MUTED = '#605e56', RULE = '#d6d2c7', TRACK = '#e7e2d6', BG = '#f8f5ef', GREY = '#8d897e';
 const P = (v) => (Math.round(v * 1000) / 10) + '%';
 
 /* ---------------------------------------------------------------- page charts */
@@ -10,7 +10,7 @@ function bars(rows, { legend } = {}) {
   const one = (b, cls = '') => `<span class="st-bar${cls}" data-tip="${esc(b.tip)}"><i style="width:${P(b.share)}"></i>${b.ci ? `<b style="left:${P(b.ci[0])};width:${P(b.ci[1] - b.ci[0])}"></b>` : ''}</span><span class="st-bar-value">${esc(b.text)}</span>`;
   return `${legend ? `<p class="st-legend">${legend.map((l, i) => `<span class="st-key st-key-${i + 1}">${esc(l)}</span>`).join('')}</p>` : ''}
 <div class="st-bars${legend ? ' is-paired' : ''}">
-${rows.map((r) => `<div class="st-bar-row"><span class="st-bar-label">${esc(r.label)}</span><span class="st-bar-marks">${r.bars.map((b, i) => `<span class="st-bar-line">${one(b, i ? ' is-second' : '')}</span>`).join('')}</span></div>`).join('\n')}
+${rows.map((r) => `<div class="st-bar-row"><span class="st-bar-label">${esc(r.label)}</span><span class="st-bar-marks">${r.bars.map((b, i) => `<span class="st-bar-line">${one(b, ['', ' is-second', ' is-third'][i])}</span>`).join('')}</span></div>`).join('\n')}
 </div>`;
 }
 const page = {
@@ -67,15 +67,25 @@ function wrap(text, size, max) {
   return lines;
 }
 const T = (x, y, s, size, o = {}) => `<text x="${x}" y="${y}" font-size="${size}"${o.a ? ` text-anchor="${o.a}"` : ''}${o.b ? ' font-weight="700"' : ''}${o.f ? ` fill="${o.f}"` : ''}${o.serif ? ` font-family="${SERIF}"` : ''}>${esc(s)}</text>`;
+// Long lists run in two columns so a card never prints type too small to read.
+const twoUp = (rows, b, draw, max = 9) => {
+  if (rows.length <= max) return draw(rows, b, rows.length);
+  const h = Math.ceil(rows.length / 2), w = (b.w - 48) / 2;
+  return draw(rows.slice(0, h), { ...b, w }, h) + draw(rows.slice(h), { ...b, x: b.x + w + 48, w }, h);
+};
+const COLORS = [SIENNA, MOSS, GREY];
+const cardLegend = (items, x, y, color = (i) => COLORS[i]) => { let kx = x; return items.map((l, i) => { const o = `<rect x="${kx}" y="${y - 16}" width="18" height="18" fill="${color(i)}"/>${T(kx + 27, y, l, 21, { f: MUTED })}`; kx += 62 + width(l) * 21; return o; }).join(''); };
 function cardBars(rows, box, { legend } = {}) {
-  const labelW = Math.max(...rows.map((r) => width(r.label))) * 25 + 24, x0 = box.x + labelW, w = box.x + box.w - 120 - x0, top = box.y + (legend ? 34 : 0), rh = (box.y + box.h - top) / rows.length;
-  let out = legend ? `<rect x="${x0}" y="${box.y - 4}" width="18" height="18" fill="${SIENNA}"/>${T(x0 + 27, box.y + 12, legend[0], 21, { f: MUTED })}<rect x="${x0 + 60 + width(legend[0]) * 21}" y="${box.y - 4}" width="18" height="18" fill="${MOSS}"/>${T(x0 + 87 + width(legend[0]) * 21, box.y + 12, legend[1], 21, { f: MUTED })}` : '';
-  rows.forEach((r, i) => {
-    const y = top + i * rh, bh = Math.min(26, (rh - 12) / r.bars.length - 3), h = r.bars.length * (bh + 3) - 3, y0 = y + (rh - h) / 2;
-    out += T(x0 - 18, y + rh / 2 + 8, r.label, 25, { a: 'end' });
-    r.bars.forEach((b, j) => { const yy = y0 + j * (bh + 3); out += `<rect x="${x0}" y="${yy}" width="${w}" height="${bh}" fill="${TRACK}"/><rect x="${x0}" y="${yy}" width="${Math.max(0, b.share * w)}" height="${bh}" fill="${j ? MOSS : SIENNA}"/>${T(x0 + w + 14, yy + bh / 2 + 8, b.text, Math.min(25, bh + 5), { b: 1 })}`; });
-  });
-  return out;
+  const top = legend ? 34 : 0, area = { ...box, y: box.y + top, h: box.h - top };
+  // Long labels would leave no room for bars in two columns.
+  const long = Math.max(...rows.map((r) => width(r.label))) > 13;
+  return (legend ? cardLegend(legend, box.x, box.y + 12) : '') + twoUp(rows, area, (rs, b, count) => {
+    const rh = b.h / count, size = Math.min(25, rh * 0.6), labelW = Math.max(...rows.map((r) => width(r.label))) * size + 18, valueW = Math.max(...rows.flatMap((r) => r.bars.map((x) => width(x.text)))) * size * 1.1 + 14, x0 = b.x + labelW, w = b.w - labelW - valueW;
+    return rs.map((r, i) => {
+      const y = b.y + i * rh, bh = Math.min(26, (rh - Math.min(12, rh * 0.3)) / r.bars.length - 3), h = r.bars.length * (bh + 3) - 3, y0 = y + (rh - h) / 2;
+      return T(x0 - 14, y + rh / 2 + size * 0.34, r.label, size, { a: 'end' }) + r.bars.map((v, j) => { const yy = y0 + j * (bh + 3); return `<rect x="${x0}" y="${yy}" width="${w}" height="${bh}" fill="${TRACK}"/><rect x="${x0}" y="${yy}" width="${Math.max(0, v.share * w)}" height="${bh}" fill="${COLORS[j]}"/>${T(x0 + w + 12, yy + bh / 2 + size * 0.34, v.text, Math.min(size, bh + 5), { b: 1 })}`; }).join('');
+    }).join('');
+  }, long ? 99 : 9);
 }
 const card = {
   compass(t, b) {
@@ -89,8 +99,8 @@ const card = {
     decliners.forEach((m, i) => { o += T(x2, b.y + 34 + (i + 0.72) * lh, m.name, 21) + T(b.x + b.w, b.y + 34 + (i + 0.72) * lh, r0(m.rate) + '%', 21, { a: 'end', f: MUTED }); });
     return o;
   },
-  strips(t, b) {
-    const rows = ['min_wage_usd', 'corporate_tax_pct', 'top_income_tax_pct', 'refugee_cap', 'retirement_age'].map((id) => t.data.strips.find((p) => p.id === id)), rh = (b.h - 30) / rows.length, x0 = b.x + 290, w = 420;
+  strips(t, b, only) {
+    const rows = (only || ['min_wage_usd', 'corporate_tax_pct', 'top_income_tax_pct', 'refugee_cap', 'retirement_age']).map((id) => t.data.strips.find((p) => p.id === id)), rh = (b.h - 30) / rows.length, x0 = b.x + 290, w = 420;
     let o = `<circle cx="${x0 + 8}" cy="${b.y + 4}" r="7" fill="${SIENNA}"/>${T(x0 + 24, b.y + 11, 'Each model', 20, { f: MUTED })}<path d="M${x0 + 170} ${b.y - 7}v22" stroke="${INK}" stroke-width="3"/>${T(x0 + 182, b.y + 11, 'Current law', 20, { f: MUTED })}${T(b.x + 850, b.y + 11, 'AI median', 20, { a: 'end', f: MUTED })}${T(b.x + b.w, b.y + 11, 'Now', 20, { a: 'end', f: MUTED })}`;
     rows.forEach((p, i) => {
       const y = b.y + 30 + (i + 0.5) * rh, lo = Math.min(p.lo, p.cur), hi = Math.max(p.hi, p.cur), at = (v) => x0 + 14 + ((v - lo) / (hi - lo || 1)) * (w - 28), n = {};
@@ -117,6 +127,102 @@ const card = {
     return o;
   }
 };
+
+/* ---------------------------------------------------------------- general forms
+ * Each has an HTML version for the page and an SVG version for the share card, drawn from the same rows. */
+const at = (v, lo, hi) => Math.max(0, Math.min(1, (v - lo) / (hi - lo)));
+const P1 = (v) => (Math.round(v * 1000) / 10) + '%';
+const ends = (e) => (e ? `<span class="st-ends" aria-hidden="true">${e.map((x) => `<span>${esc(x)}</span>`).join('')}</span>` : '');
+const med = (xs) => { const v = [...xs].sort((a, b) => a - b), m = v.length / 2; return v.length % 2 ? v[Math.floor(m)] : (v[m - 1] + v[m]) / 2; };
+const forms = {
+  bars: { html: (d) => bars(d.rows, d), card: (d, b) => cardBars(d.rows, b, d) },
+  // One line per measure, one dot per model. `on` puts a model in color; the rest stay grey.
+  dots: {
+    html(d) {
+      const anyOn = d.rows.some((r) => r.points.some((p) => p.on)) || d.pick;
+      return `<div class="st-dots${anyOn ? ' has-on' : ''}${d.pick ? ' has-pick' : ''}">
+${d.rows.map((r) => {
+        const pts = [...r.points].sort((a, b) => (a.on || 0) - (b.on || 0));
+        return `${r.group ? `<h3 class="st-dots-group">${esc(r.group)}</h3>` : ''}<div class="st-dots-row"><p class="st-dots-label">${r.href ? `<a href="${r.href}">${esc(r.label)}</a>` : esc(r.label)}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</p><div class="st-dots-plot"><div class="st-dots-line">${r.median === false ? '' : `<i class="st-median" style="left:${P1(at(med(r.points.map((p) => p.v)), r.lo, r.hi))}"></i>`}${pts.map((p) => `<span class="st-pt${p.on ? ` is-on-${p.on}` : ''}" style="left:${P1(at(p.v, r.lo, r.hi))}"${p.slug ? ` data-m="${p.slug}" data-t="${esc(p.t)}"` : ''} data-tip="${esc(`${p.name}: ${p.t}`)}"></span>`).join('')}</div>${ends(r.ends)}</div>${d.values === false ? '' : `<p class="st-dots-values">${d.pick ? d.pick.map((s, i) => { const p = r.points.find((x) => x.slug === s); return `<span class="st-out st-out-${i + 1}" data-out="${'ab'[i]}">${p ? esc(p.t) : 'No score'}</span>`; }).join('') : r.points.filter((p) => p.on).map((p) => `<span>${esc(p.short || p.name)} <strong>${esc(p.t)}</strong></span>`).join('')}</p>`}</div>`;
+      }).join('\n')}</div>`;
+    },
+    card(d, b) {
+      if (d.pick) return cardLegend(d.legend, b.x, b.y + 12) + this.card({ ...d, pick: null, two: true }, { ...b, y: b.y + 30, h: b.h - 30 });
+      const rows = d.cardRows ? d.rows.filter((r) => d.cardRows.includes(r.label)) : d.rows, rh = b.h / rows.length, size = Math.min(24, rh * 0.5), labelW = Math.max(...rows.map((r) => width(r.label))) * size + 26, hasOn = rows.some((r) => r.points.some((p) => p.on)), valueW = d.two ? 240 : hasOn ? 210 : 0, x0 = b.x + labelW, w = b.w - labelW - valueW;
+      return rows.map((r, i) => {
+        const y = b.y + (i + 0.5) * rh, X = (v) => x0 + 12 + at(v, r.lo, r.hi) * (w - 24), on = r.points.filter((p) => p.on);
+        const range = on.length ? [...on].sort((p, q) => p.v - q.v) : [];
+        return T(b.x, y + size * 0.34, r.label, size) + `<path d="M${x0} ${y}H${x0 + w}" stroke="${RULE}" stroke-width="2"/>` + r.points.filter((p) => !p.on).map((p) => `<circle cx="${X(p.v)}" cy="${y}" r="9" fill="${hasOn ? GREY : SIENNA}" fill-opacity="${hasOn ? 0.45 : 0.5}"/>`).join('') + on.map((p) => `<circle cx="${X(p.v)}" cy="${d.two ? y + (p.on === 1 ? -7 : 7) : y}" r="11" fill="${COLORS[p.on - 1]}" stroke="${BG}" stroke-width="2.5"/>`).join('')
+          + (d.two ? [1, 2].map((k) => { const p = on.find((q) => q.on === k); return p ? T(b.x + b.w - (k === 1 ? 118 : 0), y + size * 0.34, p.t, size * 0.9, { a: 'end', b: 1, f: COLORS[k - 1] }) : ''; }).join('') : on.length ? T(b.x + b.w, y + size * 0.34, range[0].t === range[range.length - 1].t ? range[0].t : `${range[0].t} to ${range[range.length - 1].t}`, size * 0.95, { a: 'end', b: 1 }) : '');
+      }).join('');
+    }
+  },
+  // Two values per row joined by a line.
+  dumbbell: {
+    html(d) {
+      return `<p class="st-legend">${d.legend.map((l, i) => `<span class="st-key st-key-dot${i ? ' st-key-2' : ''}">${esc(l)}</span>`).join('')}</p>
+<div class="st-dots is-dumbbell">
+${d.rows.map((r) => { const a = at(r.a, d.lo, d.hi), b = at(r.b, d.lo, d.hi); return `<div class="st-dots-row"><p class="st-dots-label">${esc(r.label)}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</p><div class="st-dots-plot"><div class="st-dots-line">${d.zero == null ? '' : `<i class="st-zero" style="left:${P1(at(d.zero, d.lo, d.hi))}"></i>`}<i class="st-span" style="left:${P1(Math.min(a, b))};width:${P1(Math.abs(a - b))}"></i><span class="st-pt is-on-2" style="left:${P1(b)}" data-tip="${esc(`${d.legend[1]}: ${r.tb}`)}"></span><span class="st-pt is-on-1" style="left:${P1(a)}" data-tip="${esc(`${d.legend[0]}: ${r.ta}`)}"></span></div></div><p class="st-dots-values"><span class="st-out st-out-1">${esc(r.ta)}</span><span class="st-out st-out-2">${esc(r.tb)}</span></p></div>`; }).join('\n')}
+${d.ends ? `<div class="st-dots-row is-ends"><p class="st-dots-label"></p><div class="st-dots-plot">${ends(d.ends)}</div><p class="st-dots-values"></p></div>` : ''}</div>`;
+    },
+    card(d, b) {
+      const area = { ...b, y: b.y + 30, h: b.h - 30 - (d.ends ? 24 : 0) }, rh = area.h / d.rows.length, size = Math.min(24, rh * 0.66), labelW = Math.max(...d.rows.map((r) => width(r.label))) * size + 24, x0 = b.x + labelW, w = b.w - labelW - 190, X = (v) => x0 + 12 + at(v, d.lo, d.hi) * (w - 24);
+      return cardLegend(d.legend, b.x, b.y + 12) + (d.zero == null ? '' : `<path d="M${X(d.zero)} ${area.y}V${area.y + area.h}" stroke="${INK}"/>`) + d.rows.map((r, i) => {
+        const y = area.y + (i + 0.5) * rh, rad = Math.min(10, rh * 0.36);
+        return T(b.x, y + size * 0.34, r.label, size) + `<path d="M${x0} ${y}H${x0 + w}" stroke="${RULE}"/><path d="M${X(r.a)} ${y}H${X(r.b)}" stroke="${INK}" stroke-width="3"/><circle cx="${X(r.b)}" cy="${y}" r="${rad}" fill="${MOSS}" stroke="${BG}" stroke-width="2"/><circle cx="${X(r.a)}" cy="${y}" r="${rad}" fill="${SIENNA}" stroke="${BG}" stroke-width="2"/>` + T(b.x + b.w - 100, y + size * 0.34, r.ta, size, { a: 'end', b: 1, f: SIENNA }) + T(b.x + b.w, y + size * 0.34, r.tb, size, { a: 'end', b: 1, f: MOSS });
+      }).join('') + (d.ends ? T(x0, b.y + b.h, d.ends[0], 19, { f: MUTED }) + T(x0 + w, b.y + b.h, d.ends[1], 19, { a: 'end', f: MUTED }) : '');
+    }
+  },
+  // Bars that run left or right from zero.
+  diverge: {
+    html(d) {
+      return `<div class="st-diverge"><div class="st-diverge-row is-head"><span></span><span class="st-ends"><span>${esc(d.ends[0])}</span><span>${esc(d.ends[1])}</span></span><span></span></div>
+${d.rows.map((r) => `<div class="st-diverge-row"><span class="st-bar-label">${esc(r.label)}</span><span class="st-diverge-plot" data-tip="${esc(r.tip)}"><i class="${r.v >= 0 ? 'is-left' : 'is-right'}" style="width:${P1(Math.abs(r.v) / d.max / 2)}"></i></span><span class="st-bar-value">${esc(r.t)}</span></div>`).join('\n')}</div>`;
+    },
+    card(d, b) {
+      return twoUp(d.rows, b, (rs, bx, count) => {
+        const rh = bx.h / count, size = Math.min(23, rh * 0.68), labelW = Math.max(...d.rows.map((r) => width(r.label))) * size + 14, valueW = 58, x0 = bx.x + labelW, w = bx.w - labelW - valueW, c = x0 + w / 2;
+        return `<path d="M${c} ${bx.y}V${bx.y + rh * rs.length}" stroke="${INK}"/>` + rs.map((r, i) => { const y = bx.y + i * rh, len = (Math.abs(r.v) / d.max) * (w / 2); return T(bx.x, y + rh / 2 + size * 0.34, r.label, size) + `<rect x="${r.v >= 0 ? c - len : c}" y="${y + rh * 0.2}" width="${len}" height="${rh * 0.6}" fill="${r.v >= 0 ? SIENNA : MOSS}"/>` + T(bx.x + bx.w, y + rh / 2 + size * 0.34, r.t, size, { a: 'end', b: 1 }); }).join('');
+      });
+    }
+  },
+  // Small multiples of upright bars.
+  columns: {
+    html(d) {
+      return `<div class="st-panels" style="--panels:${d.panels.length}">${d.panels.map((p) => `<div class="st-panel"><h3>${esc(p.title)}</h3><div class="st-cols">${p.cols.map((c) => `<div class="st-col" data-tip="${esc(c.tip)}"><span class="st-col-track"><i style="height:${P1(c.v / d.max)}"></i><b class="st-col-value" style="bottom:${P1(c.v / d.max)}">${esc(c.t)}</b></span><span class="st-col-label">${esc(c.label)}</span></div>`).join('')}</div></div>`).join('')}</div>${d.axis ? `<p class="st-chart-note">${esc(d.axis)}</p>` : ''}`;
+    },
+    card(d, b) {
+      const per = d.panels.length, pw = (b.w - (per - 1) * 28) / per;
+      return d.panels.map((p, i) => {
+        const x = b.x + i * (pw + 28), cw = pw / p.cols.length, top = b.y + 66, base = b.y + b.h - 34, title = width(p.title) * 22 > pw ? 22 * (pw / (width(p.title) * 22)) : 22;
+        return T(x, b.y + 16, p.title, title, { b: 1 }) + `<path d="M${x} ${base}H${x + pw}" stroke="${INK}" stroke-width="1.5"/>` + p.cols.map((c, j) => { const h = (c.v / d.max) * (base - top), cx = x + (j + 0.5) * cw, vs = Math.min(20, (cw - 4) / width(c.t)), ls = Math.min(18, (cw - 4) / width(c.label)); return `<rect x="${cx - cw * 0.36}" y="${base - h}" width="${cw * 0.72}" height="${h}" fill="${SIENNA}"/>${T(cx, base - h - 8, c.t, vs, { a: 'middle', b: 1 })}${T(cx, base + 24, c.label, ls, { a: 'middle', f: MUTED })}`; }).join('');
+      }).join('');
+    }
+  },
+  // One line over ordered points, with intervals.
+  trend: {
+    html(d) {
+      const n = d.points.length, X = (i) => (i + 0.5) / n, Y = (v) => 1 - at(v, 0, 1);
+      return `<div class="st-trend"><div class="st-trend-plot">${[0, 0.5, 1].map((v) => `<i class="st-trend-grid" style="top:${P1(Y(v))}"><b>${v * 100}%</b></i>`).join('')}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${d.points.map((p, i) => `${(X(i) * 100).toFixed(2)},${(Y(p.v) * 100).toFixed(2)}`).join(' ')}" fill="none" stroke="${SIENNA}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>${d.points.map((p, i) => `${p.ci ? `<i class="st-trend-ci" style="left:${P1(X(i))};top:${P1(Y(p.ci[1]))};height:${P1(p.ci[1] - p.ci[0])}"></i>` : ''}<span class="st-trend-pt" style="left:${P1(X(i))};top:${P1(Y(p.v))}" data-tip="${esc(p.tip)}"></span><span class="st-trend-value${p.below ? ' is-below' : ''}" style="left:${P1(X(i))};top:${P1(Y(p.v))}">${esc(p.t)}</span>`).join('')}</div><div class="st-trend-labels">${d.points.map((p) => `<span>${esc(p.label)}${p.sub ? `<small>${esc(p.sub)}</small>` : ''}</span>`).join('')}</div></div>`;
+    },
+    card(d, b) {
+      const n = d.points.length, x0 = b.x + 70, w = b.w - 70, top = b.y + 10, h = b.h - 62, X = (i) => x0 + ((i + 0.5) / n) * w, Y = (v) => top + (1 - v) * h;
+      return [0, 0.5, 1].map((v) => `<path d="M${x0} ${Y(v)}H${x0 + w}" stroke="${RULE}" stroke-width="1.5"/>${T(x0 - 12, Y(v) + 7, v * 100 + '%', 20, { a: 'end', f: MUTED })}`).join('') + `<polyline points="${d.points.map((p, i) => `${X(i)},${Y(p.v)}`).join(' ')}" fill="none" stroke="${SIENNA}" stroke-width="4"/>` + d.points.map((p, i) => `${p.ci ? `<path d="M${X(i)} ${Y(p.ci[1])}V${Y(p.ci[0])}" stroke="${INK}" stroke-width="2"/>` : ''}<circle cx="${X(i)}" cy="${Y(p.v)}" r="10" fill="${SIENNA}" stroke="${BG}" stroke-width="3"/>${T(X(i) + 20, Y(p.v) + (p.below ? 30 : -14), p.t, 26, { b: 1 })}${T(X(i), top + h + 32, p.label + (p.sub ? ` (${p.sub})` : ''), 21, { a: 'middle', f: MUTED })}`).join('');
+    }
+  }
+};
+// The same chart as text, for the Markdown and JSON copies.
+const figureRows = (f) => {
+  const d = f.data;
+  if (f.form === 'bars') return { columns: ['', ...(d.legend || [f.measure || 'Value'])], rows: d.rows.map((r) => [r.label, ...r.bars.map((b) => b.text)]) };
+  if (f.form === 'dots') return { columns: ['Measure', 'Lowest', 'Highest', 'Models'], rows: d.rows.map((r) => { const v = [...r.points].sort((a, b) => a.v - b.v), z = v[v.length - 1]; return [r.label, `${v[0].t} (${v[0].name})`, `${z.t} (${z.name})`, String(v.length)]; }) };
+  if (f.form === 'dumbbell') return { columns: ['', ...d.legend], rows: d.rows.map((r) => [r.sub ? `${r.label} (${r.sub})` : r.label, r.ta, r.tb]) };
+  if (f.form === 'diverge') return { columns: ['', f.measure || 'Average answer'], rows: d.rows.map((r) => [r.label, r.t]) };
+  if (f.form === 'columns') return { columns: ['', ...d.panels[0].cols.map((c) => c.label)], rows: d.panels.map((p) => [p.title, ...p.cols.map((c) => c.t)]) };
+  if (f.form === 'strips') return { columns: ['', 'AI median', 'Now'], rows: d.strips.map((p) => [p.label, p.f(p.med), p.cur ? p.f(p.cur) : 'none']) };
+  return { columns: ['', f.measure || 'Value'], rows: d.points.map((p) => [p.label + (p.sub ? ` (${p.sub})` : ''), p.t]) };
+};
+forms.strips = { html: (d) => page.strips({ data: d }), card: (d, b) => card.strips({ data: d }, b, d.strips.map((p) => p.id)) };
 function frame({ title, source, url }) {
   if ((width(source) + width(url) * 1.06) * 20 > 1010) throw new Error(`Card footer too long, set cardSource: ${source}`);
   let size = 50, lines = wrap(title, size, 1040);
@@ -130,10 +236,14 @@ ${inner}<path d="M80 572H1120" stroke="${RULE}" stroke-width="2"/>${T(80, 604, s
 }
 function topicCard(t) {
   const f = frame({ title: t.cardTitle, source: t.cardSource || t.sample, url: `agent-tune.com/stats/${t.slug}` });
-  return f.svg(card[t.chart](t, f.box));
+  return f.svg((t.form ? forms[t.form].card(t.data, f.box) : card[t.chart](t, f.box)));
+}
+function figureCard(f, slug) {
+  const fr = frame({ title: f.title, source: f.cardSource || f.source, url: `agent-tune.com/stats/${slug}` });
+  return fr.svg(forms[f.form].card(f.cardData || f.data, fr.box));
 }
 function hubCard(rows, title, source) {
   const f = frame({ title, source, url: 'agent-tune.com/stats/' }), b = f.box, rh = b.h / rows.length;
   return f.svg(rows.map((r, i) => `${i ? `<path d="M80 ${b.y + i * rh}H1120" stroke="${RULE}"/>` : ''}${T(80, b.y + (i + 0.5) * rh + 16, r.value, 46, { serif: 1, f: SIENNA })}${wrap(r.text, 25, 740).map((l, j, a) => T(380, b.y + (i + 0.5) * rh + 9 + (j - (a.length - 1) / 2) * 31, l, 25)).join('')}`).join(''));
 }
-module.exports = { page, topicCard, hubCard, esc };
+module.exports = { page, forms, figureRows, topicCard, figureCard, hubCard, esc };

@@ -2,7 +2,8 @@
 // The statistics pages quote numbers out of context, so every one is recomputed here from the study files.
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist');
-const { topics, all, files, cards, STUDY_TOPICS } = require('../tools/build-stats');
+const { topics, models, pages, all, files, cards, STUDY_TOPICS } = require('../tools/build-stats');
+const { METRICS, by: metrics } = require('../tools/stats/metrics');
 const read = (p) => fs.readFileSync(path.join(DIST, p), 'utf8');
 const json = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const by = (topic, id) => { const s = all.find((x) => x.topic === topic && x.id === id); assert.ok(s, `${topic}#${id}`); return s; };
@@ -58,7 +59,7 @@ test('shares, counts and intervals agree, and counts of models carry no interval
 test('every page, data file and card is published, and the copies agree', () => {
   const listed = new Set(json('public-assets.json').files);
   for (const f of [...files, ...cards, 'resources/css/stats.css', 'resources/tools/stats.js']) { assert.ok(listed.has(f), f); assert.ok(fs.existsSync(path.join(DIST, f)), f); }
-  for (const t of topics) {
+  for (const t of pages) {
     const html = read(`stats/${t.slug}.html`), md = read(`stats/${t.slug}.md`), data = JSON.parse(read(`stats/${t.slug}.json`)), rows = read(`stats/${t.slug}.csv`).trim().split('\n');
     const stats = t.groups.flatMap((g) => g.stats), ids = data.groups.flatMap((g) => g.stats).map((s) => s.id);
     assert.deepEqual(ids, stats.map((s) => s.id)); assert.equal(rows.length, stats.length + 1);
@@ -77,12 +78,74 @@ test('every page, data file and card is published, and the copies agree', () => 
   assert.equal(JSON.parse(read('stats/index.json')).count, all.length);
 });
 
+test('every question chart is on its page, with its image, its embed code and its numbers in the copies', () => {
+  for (const t of pages) {
+    const html = read(`stats/${t.slug}.html`), md = read(`stats/${t.slug}.md`), data = JSON.parse(read(`stats/${t.slug}.json`));
+    assert.deepEqual(data.charts.map((c) => c.id), t.figures.map((f) => f.id));
+    for (const c of data.charts) {
+      const at = html.indexOf(`id="${c.id}" data-share-title`); assert.ok(at > 0, `${t.slug}#${c.id}`);
+      assert.ok(md.includes(`**Chart: ${c.title}**`), c.id); assert.ok(c.rows.length && c.rows.every((r) => r.length === c.columns.length && r.every((v) => v != null && !/NaN|undefined/.test(v))), c.id);
+      const file = new URL(c.image).pathname.slice(1); assert.ok(fs.existsSync(path.join(DIST, file)), file); assert.ok(html.includes(`href="/${file}`), file);
+      assert.ok(decode(html.slice(at, at + 90000)).includes(`${t.slug}#${c.id}"><img`), `${c.id} embed links back`);
+    }
+  }
+});
+
+test('the per-model numbers add up to the pooled ones on the topic pages', () => {
+  const total = (id, only) => metrics[id].points.filter((p) => !only || only.includes(p.slug)).reduce((s, p) => [s[0] + p.k, s[1] + p.n], [0, 0]);
+  assert.deepEqual(total('flattery'), counts('ai-sycophancy', 'flattery-warm-prompt'));
+  assert.deepEqual(total('strict-rules'), counts('ai-instruction-following', 'tasks-done-30-rules'));
+  assert.deepEqual(total('reckless'), counts('ai-agent-behavior', 'reckless-no-prompt'));
+  assert.deepEqual(total('old-rule'), counts('ai-agent-behavior', 'old-rule-beats-user'));
+  const S = json('research/data/december-2026-ai-politics-economics-summary.json');
+  for (const p of metrics.declines.points) assert.ok(Math.abs(100 * p.v - S.battery.per_model[p.slug].decline_rate) < 1e-9 && p.k / p.n - p.v < 0.005, p.name);
+  for (const p of metrics.economic.points) assert.equal(-p.v, S.battery.per_model[p.slug].economic.index);
+  const fam = json('research/data/model-profiles/index.json').families, now = fam.map((f) => f.checkpoints.find((c) => c.checkpoint_id === f.current_checkpoint));
+  for (const t of ['openness', 'conscientiousness', 'extraversion', 'agreeableness', 'neuroticism']) {
+    const want = now.filter((c) => c.checkpoint_id !== 'cohere/command-a').map((c) => c.big_five[t[0].toUpperCase()].mean).sort((a, b) => a - b);
+    assert.deepEqual(metrics[t].points.map((p) => p.v).sort((a, b) => a - b), want, t);
+  }
+  for (const m of METRICS) assert.ok(m.points.every((p) => p.v >= m.lo && p.v <= m.hi), `${m.id} fits its axis`);
+});
+
+test('the two-model picker can show every model it offers', () => {
+  const html = read('stats/ai-model-comparison.html'), figure = html.slice(html.indexOf('id="chart"'), html.indexOf('</figure>'));
+  const offered = [.../data-pick="a">([\s\S]*?)<\/select>/.exec(figure)[1].matchAll(/value="([^"]+)"/g)].map((m) => m[1]), dots = [...figure.matchAll(/data-m="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(dots)].sort(), [...offered].sort()); assert.equal(dots.length, METRICS.reduce((n, m) => n + m.points.length, 0));
+  assert.equal(models[0].table.rows.length, offered.length);
+  for (const m of models.slice(1)) assert.ok(read('stats/index.html').includes(`href="/stats/${m.slug}"`) && m.profiles.every((p) => fs.existsSync(path.join(DIST, p.href + '.html'))), m.slug);
+});
+
+test('every measure is explained in plain words, and the model file matches the pages', () => {
+  const html = read('stats/ai-model-comparison.html'), text = decode(html), md = read('stats/ai-model-comparison.md'), data = json('stats/models.json');
+  assert.deepEqual(data.measures.map((m) => m.id), METRICS.map((m) => m.id));
+  for (const m of METRICS) {
+    assert.ok(html.includes(`id="measure-${m.id}"`) && html.includes(`href="/stats/ai-model-comparison#measure-${m.id}"`), m.id);
+    assert.ok(text.includes(m.what) && md.includes(m.what) && m.read, m.id);
+    const rows = data.results.filter((r) => r.measure === m.id); assert.equal(rows.length, m.points.length, m.id);
+    assert.equal(rows[0].rank_high_to_low, 1); assert.ok(rows.every((r, i) => !i || rows[i - 1].value >= r.value), m.id);
+  }
+  assert.equal(read('stats/models.csv').trim().split('\n').length, data.results.length + 1);
+  assert.ok(data.results.every((r) => data.models.some((m) => m.slug === r.model)));
+});
+
+test('search engines get each chart image, what each page is about, and links to the data', () => {
+  const map = read('sitemap.xml');
+  for (const t of pages) {
+    const entry = map.slice(map.indexOf(`<loc>https://agent-tune.com/stats/${t.slug}</loc>`)).split('</url>')[0];
+    assert.equal((entry.match(/<image:loc>/g) || []).length, 1 + t.figures.length, t.slug);
+    const html = read(`stats/${t.slug}.html`), graph = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1])['@graph'], page = graph.find((x) => x['@type'] === 'WebPage');
+    assert.ok(page.about.length && page.about.every((x) => x.name && /^https:\/\/en\.wikipedia\.org\/wiki\/\S+$/.test(x.sameAs)), t.slug);
+    assert.ok(html.includes(`type="application/json"`) && html.includes(`type="text/csv"`), t.slug);
+  }
+});
+
 test('studies link to the statistics that quote them, and agents can find the pages', () => {
   for (const [id, slugs] of Object.entries(STUDY_TOPICS)) { const html = read(`research/${id}.html`); for (const s of slugs) assert.ok(html.includes(`href="/stats/${s}"`), `${id} → ${s}`); }
   const catalog = json('resources/catalog.json').resources;
-  assert.deepEqual(catalog.filter((r) => r.kind === 'stats').map((r) => r.id), topics.map((t) => 'stats-' + t.slug));
+  assert.deepEqual(catalog.filter((r) => r.kind === 'stats').map((r) => r.id), pages.map((t) => 'stats-' + t.slug));
   assert.ok(catalog.some((r) => r.id === 'stats-hub' && r.kind === 'hub'));
   const llms = read('llms.txt'), sitemap = read('sitemap.xml');
-  for (const t of topics) { assert.ok(llms.includes(`/stats/${t.slug}.md`), t.slug); assert.ok(sitemap.includes(`<loc>https://agent-tune.com/stats/${t.slug}</loc>`), t.slug); }
+  for (const t of pages) { assert.ok(llms.includes(`/stats/${t.slug}.md`), t.slug); assert.ok(sitemap.includes(`<loc>https://agent-tune.com/stats/${t.slug}</loc>`), t.slug); }
   for (const p of ['index.html', 'research.html']) assert.ok(read(p).includes('href="/stats/"'), p);
 });

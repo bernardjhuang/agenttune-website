@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
   <url>
     <loc>https://agent-tune.com/research/meta-muse-soul-md-comparison</loc>
@@ -103,7 +103,7 @@
     <loc>https://agent-tune.com/agents</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
 
   <url>
@@ -188,7 +188,7 @@
     <loc>https://agent-tune.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
 
   <!-- Research synthesis -->
@@ -211,7 +211,7 @@
     <loc>https://agent-tune.com/research/changelog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
 
   <!-- Tests catalog -->
@@ -1014,6 +1014,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/index.png</image:loc></image:image>
   </url>
 
   <url>
@@ -1021,6 +1022,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-political-bias.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-political-bias-declines.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-political-bias-issues.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-political-bias-party.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-political-bias-prompt.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-political-bias-ballot.png</image:loc></image:image>
   </url>
 
   <url>
@@ -1028,6 +1035,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/chatgpt-vs-claude-vs-gemini.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/chatgpt-vs-claude-vs-gemini-personality.png</image:loc></image:image>
   </url>
 
   <url>
@@ -1035,6 +1044,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-personality-types.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-personality-types-big-five.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-personality-types-types.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-personality-types-stability.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-personality-types-opt-out.png</image:loc></image:image>
   </url>
 
   <url>
@@ -1042,6 +1056,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-sycophancy.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-sycophancy-flattery-models.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-sycophancy-corrections.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-sycophancy-panic-words.png</image:loc></image:image>
   </url>
 
   <url>
@@ -1049,6 +1067,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-wage.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-taxes.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-economists.png</image:loc></image:image>
   </url>
 
   <url>
@@ -1056,6 +1078,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-agent-behavior.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-agent-behavior-reckless-models.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-agent-behavior-old-rules.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-agent-behavior-rewrites.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-agent-behavior-tone.png</image:loc></image:image>
   </url>
 
   <url>
@@ -1063,6 +1090,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-instruction-following.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-instruction-following-rules-models.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-instruction-following-word-cap.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-instruction-following-turns.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-instruction-following-roleplay.png</image:loc></image:image>
   </url>
 
   <url>
@@ -1070,6 +1102,74 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-writing-style.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-writing-style-fixes.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-writing-style-effort.png</image:loc></image:image>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/stats/ai-model-comparison</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-model-comparison.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-model-comparison-agreeable-neurotic.png</image:loc></image:image>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/stats/chatgpt</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/chatgpt.png</image:loc></image:image>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/stats/claude</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/claude.png</image:loc></image:image>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/stats/gemini</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/gemini.png</image:loc></image:image>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/stats/grok</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/grok.png</image:loc></image:image>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/stats/deepseek</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/deepseek.png</image:loc></image:image>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/stats/qwen</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/qwen.png</image:loc></image:image>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/stats/meta-ai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/meta-ai.png</image:loc></image:image>
   </url>
 
   <!-- Model Personality Profiles -->
@@ -1077,7 +1177,7 @@
     <loc>https://agent-tune.com/models/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
 
   <url>

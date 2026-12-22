@@ -160,19 +160,31 @@ test('get_changes lists entries newest first, filters by date and type, and says
   assert.match(none.content[0].text, /No changelog is published yet/);
 });
 
-test('tool list has 21 tools, matches site facts, and routing text names the new tools', async () => {
+test('tool list has 22 tools, matches site facts, and routing text names the new tools', async () => {
   const { onRequest } = await modulePromise;
   const facts = require('../tools/site-facts.json').counts;
   const request = new Request('https://agent-tune.com/mcp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }) });
   const init = await (await onRequest({ request, env: makeEnv() })).json();
-  assert.equal(init.result.serverInfo.version, '1.11.0'); assert.equal(facts.mcp_version, '1.11.0');
+  assert.equal(init.result.serverInfo.version, '1.12.0'); assert.equal(facts.mcp_version, '1.12.0');
   assert.match(init.result.instructions, /list_studies/); assert.match(init.result.instructions, /get_changes/); assert.match(init.result.instructions, /section="cite"|section:"cite"/);
   const list = await (await onRequest({ request: new Request('https://agent-tune.com/mcp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list' }) }), env: makeEnv() })).json();
-  assert.equal(list.result.tools.length, 21); assert.equal(facts.mcp_tools, 21);
+  assert.equal(list.result.tools.length, 22); assert.equal(facts.mcp_tools, 22);
   for (const n of ['list_studies', 'get_changes']) assert.ok(list.result.tools.some(t => t.name === n && t.outputSchema), n);
   assert.equal(facts.studies_experiments + facts.studies_surveys, facts.studies);
   const f = (await tool('find', { intent: 'what changed in the research since December' })).result.structuredContent;
   assert.ok(f.tool_hints.some(h => h.tool === 'get_changes'));
+});
+
+test('find_statistics gives a quotable number, one model on every measure, or a ranking', async () => {
+  const q = (await tool('find_statistics', { query: 'minimum wage' })).result;
+  assert.ok(q.structuredContent.count > 0 && q.structuredContent.statistics.every((s) => /minimum wage/i.test(s.claim + s.topic) && /^https:\/\/agent-tune\.com\/stats\/.+#/.test(s.url) && /run 2026-/.test(s.sample)), q.content[0].text);
+  for (const model of ['Claude Opus 5.5', 'claude-opus-5-5']) { const d = (await tool('find_statistics', { model })).result.structuredContent; assert.ok(d.model_results.length > 5 && d.model_results.every((r) => r.model === 'Claude Opus 5.5')); assert.ok(d.statistics.every((s) => s.claim.includes('Claude Opus 5.5'))); }
+  const maker = (await tool('find_statistics', { model: 'openai' })).result.structuredContent; assert.ok(new Set(maker.model_results.map((r) => r.model)).size > 2);
+  const rank = (await tool('find_statistics', { measure: 'agreeableness' })).result; assert.equal(rank.structuredContent.model_results.length, 24); assert.match(rank.content[0].text, /1 of 24/);
+  const plain = (await tool('find_statistics', { query: 'does AI flatter you' })).result.structuredContent; assert.equal(plain.match, 'all'); assert.ok(plain.statistics.every((s) => /flatter/i.test(s.claim)));
+  const menu = (await tool('find_statistics', {})).result.structuredContent; assert.equal(menu.measures.length, 19); assert.equal(menu.topics.length, 16); assert.ok(menu.measures.every((m) => m.what && m.how_to_read));
+  for (const bad of [{ model: 'nonesuch-9' }, { measure: 'agreeablenes' }, { topic: 'ai-politics' }]) assert.equal((await tool('find_statistics', bad)).result.isError, true, JSON.stringify(bad));
+  assert.match((await tool('find_statistics', { measure: 'agreeablenes' })).result.content[0].text, /agreeableness/);
 });
 
 test('get_model_profile reports n, sampling, sd and CI, and labels the verdict family-level', async () => {

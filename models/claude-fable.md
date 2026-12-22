@@ -356,3 +356,5 @@ Huang, B. (2026, December 21). What Claude Fable is like to work with [Model pro
 [← All Model Profiles](https://agent-tune.com/models/)
 [All Models](https://agent-tune.com/models/)
 [Research Studies →](https://agent-tune.com/research)
+
+Compare with other models: [Claude statistics](https://agent-tune.com/stats/claude)

@@ -128,6 +128,6 @@ One AI grader scored 60 replies per model in each condition; a second jury of th
 
 - [Research](https://agent-tune.com/research) 34 studies
 
-- [Stats](https://agent-tune.com/stats/) numbers by topic
+- [Stats](https://agent-tune.com/stats/) numbers and charts by topic and model
 
 - [Tools](https://agent-tune.com/tools/) 10 tools

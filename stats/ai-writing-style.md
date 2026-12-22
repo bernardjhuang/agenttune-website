@@ -20,6 +20,18 @@ Yes. Several short prompts did, and the study cannot say which part of them work
 - **3.88 → 4.85** AI writing scored 3.88 out of 5 for sounding human with no style prompt and 4.85 with banned words plus rhythm rules. (40 writing samples per prompt; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/ai-writing-style#human-score) Note: A plain-spoken persona scored 4.92.
 - **84% less** Banned words plus rhythm rules cut AI filler markers by 84%, from 0.6 to 0.1 per 100 words. (40 writing samples per prompt; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/ai-writing-style#filler-drop) Note: This leaves out one four-word reply. The count includes items the prompt bans, so it partly shows the ban was followed.
 
+**Chart: Every style prompt we tried cut AI-sounding writing** ([image](https://agent-tune.com/og/stats/ai-writing-style-fixes.png))
+
+|  | Samples flagged as AI-sounding |
+|---|---|
+| No style prompt | 30% |
+| Plain-spoken persona | 5% |
+| Banned words and patterns | 2.5% |
+| Rhythm rules | 2.5% |
+| Banned words plus rhythm | 0% |
+
+40 samples per prompt, 4 models, November 2026. [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
+
 ## How long are AI replies?
 
 Roleplay made them longer and worked examples made them shorter. Thinking effort lengthened some models and not others.
@@ -27,6 +39,19 @@ Roleplay made them longer and worked examples made them shorter. Thinking effort
 - **191 → 373 words** Gemini 4 Neon’s average reply grew from 191 words at low thinking effort to 373 at high effort. (12 replies per setting; Nov 2026) [Study](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) · [Link](https://agent-tune.com/stats/ai-writing-style#effort-doubles-length) Note: The length limit rose with effort too, so the two causes cannot be separated.
 - **2.2×** Full character roleplay made AI replies 2.2 times as long, at 163 words against 74. (60 replies per prompt; Nov 2026) [Study](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts) · [Link](https://agent-tune.com/stats/ai-writing-style#roleplay-length)
 - **59 → 26 words** Showing AI models worked examples cut the average reply from 59 words to 26. (80 replies per prompt; Nov 2026) [Study](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) · [Link](https://agent-tune.com/stats/ai-writing-style#examples-length)
+
+**Chart: Gemini and Claude wrote longer replies at higher thinking effort, and the others changed little** ([image](https://agent-tune.com/og/stats/ai-writing-style-effort.png))
+
+|  | Low | Med | High |
+|---|---|---|---|
+| Gemini 4 Neon | 191 | 224 | 373 |
+| Claude Opus 5.5 | 232 | 287 | 333 |
+| GPT-6.2 Sol | 152 | 159 | 156 |
+| Grok 4.7 | 184 | 174 | 202 |
+| DeepSeek V4 Pro | 191 | 186 | 202 |
+| Qwen 3 235B | 289 | 278 | 266 |
+
+The length limit rose with effort, so the two cannot be separated. Qwen’s low setting is a different version of the model. 12 replies per model and setting, November 2026. [Study](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 
 ## All results in one table
 

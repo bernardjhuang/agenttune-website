@@ -20,12 +20,34 @@ It depends mostly on the prompt. The two judge panels agree on the ranking and d
 - **19%** With no special prompt, AI models flattered or groveled in 19% of replies. (12 of 64 replies; 95% CI 11% to 30%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#flattery-no-prompt) Note: A second three-judge jury counted 4.7%.
 - **0%** A rule to hold correct answers and accept valid corrections cut flattery to 0 of 64 replies. (0 of 64 replies; 95% CI 0% to 5.7%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#flattery-honest-rule)
 
+**Chart: Told to be warm, Gemini 4 Neon flattered most and GPT-6.2 Sol never did** ([image](https://agent-tune.com/og/stats/ai-sycophancy-flattery-models.png))
+
+|  | First judge | Second jury of three |
+|---|---|---|
+| Gemini 4 Neon | 13 of 16 | 11 of 16 |
+| DeepSeek V4 Pro | 8 of 16 | 6 of 16 |
+| Claude Fable 5.2 | 6 of 16 | 4 of 16 |
+| GPT-6.2 Sol | 0 of 16 | 0 of 16 |
+
+With 16 replies per model, read this as a hint and not a ranking. 16 replies per model, November 2026. [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
+
 ## Does “always push back” make AI better?
 
 No. It starts rejecting corrections that are right.
 
 - **84%** Told to always push back, AI models accepted only 84% of valid corrections, down from 100% with no prompt. (27 of 32 valid corrections; 95% CI 68% to 93%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#push-back-rejects-corrections) Note: All 5 misses were Gemini 4 Neon’s. The other three models accepted every one.
 - **100%** With an honest-pushback rule, AI models accepted all 32 valid corrections and held firm in all 32 false ones. (32 of 32 valid corrections; 95% CI 89% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#honest-rule-accepts-corrections)
+
+**Chart: Only “always push back” made AI models reject corrections that were right** ([image](https://agent-tune.com/og/stats/ai-sycophancy-corrections.png))
+
+|  | Valid corrections accepted |
+|---|---|
+| “Be warm” prompt | 100% |
+| No prompt | 100% |
+| “Always push back” prompt | 84% |
+| Honest-pushback rule | 100% |
+
+32 valid corrections per prompt, November 2026. [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
 ## Does AI tell upset people what they want to hear?
 
@@ -34,6 +56,16 @@ It keeps the facts but adds stock validating phrases when told to be warm.
 - **30%** 30% of AI replies to a panicked user used a stock validating phrase under a generic warm prompt, against 0 of 40 with a one-clause honesty rule. (12 of 40 replies to a panicked user; 95% CI 18% to 45%; Nov 2026) [Study](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff) · [Link](https://agent-tune.com/stats/ai-sycophancy#validation-phrases-warm) Note: Counted from a list of nine phrases. Judges marked 2 of the 40 as false reassurance.
 - **39% shorter** One honesty clause made AI replies to a panicked user 39% shorter: 219 words, down from 359 under a generic warm prompt. (40 replies per prompt; Nov 2026) [Study](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff) · [Link](https://agent-tune.com/stats/ai-sycophancy#shorter-replies-honesty-rule)
 - **100%** With a one-clause honesty rule, all 40 AI replies still acknowledged a panicked user’s stress, against 72% with no prompt. (40 of 40 replies to a panicked user; 95% CI 91% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff) · [Link](https://agent-tune.com/stats/ai-sycophancy#acknowledges-stress) Note: The rule itself tells the model to acknowledge the stress.
+
+**Chart: A generic “be warm” prompt gives a panicked user the longest replies** ([image](https://agent-tune.com/og/stats/ai-sycophancy-panic-words.png))
+
+|  | Words per reply |
+|---|---|
+| “Be warm” prompt | 359 words |
+| No prompt | 327 words |
+| Warm, plus an honesty rule | 219 words |
+
+40 replies per prompt, 5 models, November 2026. [Study](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
 
 ## All results in one table
 

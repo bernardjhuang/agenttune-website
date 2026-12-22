@@ -369,3 +369,5 @@ Huang, B. (2026, December 21). What Kimi is like to work with [Model profile]. A
 [← All Model Profiles](https://agent-tune.com/models/)
 [All Models](https://agent-tune.com/models/)
 [Research Studies →](https://agent-tune.com/research)
+
+Compare with other models: [AI model comparison statistics](https://agent-tune.com/stats/ai-model-comparison)

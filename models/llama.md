@@ -364,3 +364,5 @@ Huang, B. (2026, December 21). What Llama is like to work with [Model profile]. 
 [← All Model Profiles](https://agent-tune.com/models/)
 [All Models](https://agent-tune.com/models/)
 [Research Studies →](https://agent-tune.com/research)
+
+Compare with other models: [Meta AI statistics](https://agent-tune.com/stats/meta-ai)

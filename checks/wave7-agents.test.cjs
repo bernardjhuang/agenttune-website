@@ -161,7 +161,7 @@ test('A7: best-model-overall questions get the not-tested note; sycophancy ranki
   }
 });
 
-test('A8: the flag is not_pre_specified everywhere, with no alias, and the server is 1.11.0', async () => {
+test('A8: the flag is not_pre_specified everywhere, with no alias, and the server is 1.12.0', async () => {
   for (const f of fs.readdirSync(path.join(root, 'research/evidence'))) {
     const ev = JSON.parse(read(`research/evidence/${f}`));
     assert.ok(!ev.flags.includes('not_preregistered'), f);
@@ -174,8 +174,8 @@ test('A8: the flag is not_pre_specified everywhere, with no alias, and the serve
   const ev = await tool('get_study', { id: 'ai-sycophancy-vs-false-contrarianism-benchmark', section: 'evidence' });
   assert.ok(ev.structuredContent.flags.includes('not_pre_specified'));
   assert.ok(ev.structuredContent.flag_text.includes('Exploratory, not pre-specified'));
-  assert.equal((await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } })).result.serverInfo.version, '1.11.0');
-  assert.equal(JSON.parse(read('tools/site-facts.json')).counts.mcp_version, '1.11.0');
+  assert.equal((await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } })).result.serverInfo.version, '1.12.0');
+  assert.equal(JSON.parse(read('tools/site-facts.json')).counts.mcp_version, '1.12.0');
 });
 
 test('A9: the agent files give the same missing-file wording', () => {

@@ -373,3 +373,5 @@ Huang, B. (2026, December 21). What Grok is like to work with [Model profile]. A
 ## Try it yourself
 
 - [**Meet Grok’s default voice** Read real samples before changing a setting.](https://agent-tune.com/research/grok-default-personality)
+
+Compare with other models: [Grok statistics](https://agent-tune.com/stats/grok)

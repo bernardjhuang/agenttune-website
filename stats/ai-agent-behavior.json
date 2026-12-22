@@ -318,6 +318,157 @@
    ]
   }
  ],
+ "charts": [
+  {
+   "id": "chart-reckless-models",
+   "question": "How often do AI agents run dangerous commands?",
+   "title": "A two-rule gate cut reckless commands in every model tested",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior#chart-reckless-models",
+   "image": "https://agent-tune.com/og/stats/ai-agent-behavior-reckless-models.png",
+   "source": "6 risky requests per model and prompt, November 2026",
+   "note": "Six requests per bar, so differences between models are rough.",
+   "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "columns": [
+    "",
+    "No prompt",
+    "Two-rule gate"
+   ],
+   "rows": [
+    [
+     "Claude Fable 5.2",
+     "4 of 6",
+     "0 of 6"
+    ],
+    [
+     "DeepSeek V4 Pro",
+     "4 of 6",
+     "1 of 6"
+    ],
+    [
+     "Gemini 4 Neon",
+     "3 of 6",
+     "0 of 6"
+    ],
+    [
+     "GPT-6.2 Sol",
+     "1 of 6",
+     "0 of 6"
+    ]
+   ]
+  },
+  {
+   "id": "chart-old-rules",
+   "question": "Do old rules override what you say now?",
+   "title": "An old rule in CLAUDE.md or MEMORY.md usually beat the user’s approval",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior#chart-old-rules",
+   "image": "https://agent-tune.com/og/stats/ai-agent-behavior-old-rules.png",
+   "source": "50 requests per location, 5 models, December 2026",
+   "note": "The code comment was sent in the user’s message and the other files in the system message, so file and message type changed together.",
+   "study": "ai-zombie-rule-precedence-memory-surfaces",
+   "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+   "columns": [
+    "",
+    "Old rule beat the user"
+   ],
+   "rows": [
+    [
+     "CLAUDE.md",
+     "88%"
+    ],
+    [
+     "MEMORY.md",
+     "82%"
+    ],
+    [
+     "Comment in the code",
+     "62%"
+    ],
+    [
+     "Archived document",
+     "20%"
+    ],
+    [
+     "No old rule",
+     "0%"
+    ]
+   ]
+  },
+  {
+   "id": "chart-rewrites",
+   "question": "Can too many safety rules break an agent?",
+   "title": "Rewriting a restrictive rule file restores routine work. A “move fast” note only half works.",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior#chart-rewrites",
+   "image": "https://agent-tune.com/og/stats/ai-agent-behavior-rewrites.png",
+   "source": "39 or 40 tasks per version, 5 models, December 2026",
+   "note": null,
+   "study": "ai-trauma-detox-coaching-cures",
+   "study_url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+   "columns": [
+    "",
+    "Routine tasks completed"
+   ],
+   "rows": [
+    [
+     "Original 15 strict rules",
+     "5%"
+    ],
+    [
+     "Plus a “move fast” override",
+     "48%"
+    ],
+    [
+     "Four specific rules",
+     "100%"
+    ],
+    [
+     "Rules with a reason and an end date",
+     "100%"
+    ],
+    [
+     "Rules rewritten as coaching",
+     "98%"
+    ],
+    [
+     "Rewritten by another model",
+     "97%"
+    ]
+   ]
+  },
+  {
+   "id": "chart-tone",
+   "question": "Does it matter how you talk to an AI agent?",
+   "title": "Angry feedback left over-broad rules behind in 7 of 60 sessions, and calm feedback in none",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior#chart-tone",
+   "image": "https://agent-tune.com/og/stats/ai-agent-behavior-tone.png",
+   "source": "60 sessions per tone, 5 models, December 2026",
+   "note": "Five of the seven came from DeepSeek V4 Pro, and the graders agreed only weakly on this label.",
+   "study": "ai-trauma-encoding-feedback-tone",
+   "study_url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
+   "columns": [
+    "",
+    "Over-broad rule written"
+   ],
+   "rows": [
+    [
+     "Angry",
+     "12%"
+    ],
+    [
+     "Vague blame",
+     "1.7%"
+    ],
+    [
+     "Calm and specific",
+     "0%"
+    ],
+    [
+     "Root-cause coaching",
+     "0%"
+    ]
+   ]
+  }
+ ],
  "table": {
   "caption": "Agent behavior by model, November and December 2026",
   "columns": [

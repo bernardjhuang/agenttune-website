@@ -1128,6 +1128,18 @@
       "after": null
     },
     {
+      "id": "2026-12-21-site-statistics-pages-by-model-a-chart-for-each-question-and-mcp",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-site-statistics-pages-by-model-a-chart-for-each-question-and-mcp",
+      "date": "2026-12-21",
+      "type": "site",
+      "type_label": "Site",
+      "studies": [],
+      "title": "Statistics pages by model, a chart for each question, and MCP 1.12.0 with find_statistics",
+      "detail": "The statistics section gained a comparison of 34 models on 19 measures, pages for ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen and Meta AI, and a chart for most questions on the topic pages. Every measure has a plain-words definition. New files: /stats/models.json and /stats/models.csv, with one row per model and measure. The MCP tool find_statistics returns one quotable number, one model's results or a ranking. One label was corrected: the word-limit result with no system prompt now says 'answered in 105 words or fewer, no limit set', because the models were not told a limit in that part of the test. No number changed.",
+      "before": "8 topic pages; 'kept to a word cap with no system prompt'; MCP 1.11.0, 21 tools",
+      "after": "8 topic pages and 8 model pages; 'answered in 105 words or fewer, no limit set'; MCP 1.12.0, 22 tools"
+    },
+    {
       "id": "2026-12-21-revision-what-personality-type-are-open-source-models1-3",
       "url": "https://agent-tune.com/research/changelog#2026-12-21-revision-what-personality-type-are-open-source-models1-3",
       "date": "2026-12-21",

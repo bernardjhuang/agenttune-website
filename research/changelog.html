@@ -115,7 +115,7 @@
       <section class="hero guide-prose" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Research</p>
         <h1 class="h-hero h-research-hero">Research changelog</h1>
-        <p class="guide-dateline">218 entries · Latest <time datetime="2026-12-21">Dec 21, 2026</time></p>
+        <p class="guide-dateline">219 entries · Latest <time datetime="2026-12-21">Dec 21, 2026</time></p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Nothing changes quietly.</strong> When a number, a method or a claim on a study page changes, it is logged here with the date. Corrections go to <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->.</div>
       </section>
 
@@ -129,13 +129,13 @@
           <li><a href="/methods#disclosures">Corrections policy</a></li>
         </ul>
         <ul class="cl-types" id="changelog-types" aria-label="Filter by type" hidden>
-          <li><button type="button" data-type="" aria-pressed="true">All (218)</button></li>
+          <li><button type="button" data-type="" aria-pressed="true">All (219)</button></li>
           <li><button type="button" data-type="correction" aria-pressed="false">Correction (60)</button></li>
           <li><button type="button" data-type="revision" aria-pressed="false">Revision (94)</button></li>
           <li><button type="button" data-type="new_study" aria-pressed="false">New study (34)</button></li>
           <li><button type="button" data-type="data" aria-pressed="false">Data (5)</button></li>
           <li><button type="button" data-type="method" aria-pressed="false">Method (9)</button></li>
-          <li><button type="button" data-type="site" aria-pressed="false">Site (16)</button></li>
+          <li><button type="button" data-type="site" aria-pressed="false">Site (17)</button></li>
         </ul>
         <p class="rx-status" id="changelog-status" role="status" aria-live="polite"></p>
       </section>
@@ -589,6 +589,12 @@
 <h3><a href="#2026-12-21-site-smaller-wording-fixes">Smaller wording fixes</a></h3>
 <p>The answer-spread study's question says 'proprietary and open-weight models', as its page does. The changelog heading has no full stop. The roleplay mixer's full-roleplay option no longer says '(accuracy penalty)': full roleplay was not clearly less accurate than no system prompt. The hub card for the autonomy study no longer says the 'move fast' prompt did not make agents faster, which the study did not measure. The December 21 revision notes say 'key finding' and 'the rules for AI agents' instead of 'tile' and 'agent rules', and two older notes point to the versions that replaced their figures (slop clarity +0.22, autonomy wit +1.12). The prompt-portability page says 'steady proprietary models' instead of 'big-lab defaults'. The MCP find tool prints a study's whole H1 instead of cutting it at 70 characters, and the resource catalog's version is now 2026-12-21.1.</p>
 <p class="cl-studies">Studies: <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds">Why some AI models repeat themselves while others vary</a>, <a href="/research/ai-roleplay-tax-fictional-character-prompts">Does fictional character roleplay hurt AI accuracy?</a>, <a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">Do bold prompts make AI agents skip safety checks?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-site-statistics-pages-by-model-a-chart-for-each-question-and-mcp" data-type="site">
+<div class="cl-meta"><span class="cl-type">Site</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-site-statistics-pages-by-model-a-chart-for-each-question-and-mcp">Statistics pages by model, a chart for each question, and MCP 1.12.0 with find_statistics</a></h3>
+<p>The statistics section gained a comparison of 34 models on 19 measures, pages for ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen and Meta AI, and a chart for most questions on the topic pages. Every measure has a plain-words definition. New files: /stats/models.json and /stats/models.csv, with one row per model and measure. The MCP tool find_statistics returns one quotable number, one model's results or a ranking. One label was corrected: the word-limit result with no system prompt now says 'answered in 105 words or fewer, no limit set', because the models were not told a limit in that part of the test. No number changed.</p><dl class="cl-ba"><dt>Before</dt><dd>8 topic pages; 'kept to a word cap with no system prompt'; MCP 1.11.0, 21 tools</dd><dt>After</dt><dd>8 topic pages and 8 model pages; 'answered in 105 words or fewer, no limit set'; MCP 1.12.0, 22 tools</dd></dl>
+
 </li>
 <li class="cl-item" id="2026-12-21-revision-what-personality-type-are-open-source-models1-3" data-type="correction">
 <div class="cl-meta"><span class="cl-type">Correction</span><time datetime="2026-12-21">Dec 21, 2026</time></div>

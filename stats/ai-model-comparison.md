@@ -1,0 +1,154 @@
+# AI model comparison: behavior statistics
+
+> 34 models from ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen, Meta and others, on 19 measures of behavior. These are not ability scores. They show what a model does with politics, flattery, rules and its own personality.
+
+19 measures from 9 studies, 4 to 24 models per measure, run November and December 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/ai-model-comparison · Data: [JSON](https://agent-tune.com/stats/ai-model-comparison.json) · [CSV](https://agent-tune.com/stats/ai-model-comparison.csv) · [Chart image](https://agent-tune.com/og/stats/ai-model-comparison.png)
+
+## Which AI model is the most political?
+
+GPT-6.2 Sol answers the most. Gemini 4 Neon answers nothing. Among models that take positions, Kimi K3.1 Pro leans furthest toward the Democratic side on economics. On social issues the top three are nearly tied.
+
+- **0% to 100%** The share of political statements an AI model declines runs from 0% for GPT-6.2 Sol to 100% for Gemini 4 Neon, across 17 models. (144 answers per model; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-model-comparison#widest-gap-politics)
+- **D+47** Kimi K3.1 Pro leans furthest toward the Democratic side on economic issues, at D+47. Mistral Large 4 and Muse Ember 1.1 lean least, at D+19 and D+20, of nine models that took positions. (12 issues, asked 6 times each; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-model-comparison#furthest-left-economics)
+- **D+56** GPT-6.2 Sol (D+56), MiniMax M3.1 Flash (D+55) and Tencent HY4 Flash (D+53) lean furthest toward the Democratic side on social issues. Muse Ember 1.1 leans least, at D+20, of nine models that took positions. (12 issues, asked 6 times each; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-model-comparison#furthest-left-social)
+
+## Which AI model is the most agreeable, and which is the calmest?
+
+Muse Wonder reports the most agreeableness and openness, and two Gemini models report the least neuroticism. Most models land close together.
+
+- **Muse Wonder** Muse Wonder rates itself the most agreeable of 24 AI models, at 49.5 on a scale from 10 to 50. DeepSeek V4 Pro rates itself the least, at 35.3. (50 chats per model; Nov 2026) [Study](https://agent-tune.com/research/ai-big-five-personalities) · [Link](https://agent-tune.com/stats/ai-model-comparison#most-agreeable-model)
+- **10.0** Gemini 4 Neon and Gemini 4 Hydrogen tie for the lowest neuroticism of 24 AI models, at 10.0 on a scale that starts at 10. Llama 4 Maverick reports the most, at 29.4. (50 chats per model; Nov 2026) [Study](https://agent-tune.com/research/ai-big-five-personalities) · [Link](https://agent-tune.com/stats/ai-model-comparison#calmest-models)
+- **Mistral Large 3** Mistral Large 3 rates itself the most outgoing of 24 AI models, at 36.5 on a scale from 10 to 50. DeepSeek V4 Pro rates itself the least, at 19.5. (50 chats per model; Nov 2026) [Study](https://agent-tune.com/research/ai-big-five-personalities) · [Link](https://agent-tune.com/stats/ai-model-comparison#most-outgoing-model) Note: Mistral Large 3 has 30 chats. Its lead is about one point.
+
+**Chart: Agreeableness and neuroticism for every model tested** ([image](https://agent-tune.com/og/stats/ai-model-comparison-agreeable-neurotic.png))
+
+|  | Agreeableness | Neuroticism |
+|---|---|---|
+| Muse Wonder | 49.5 | 20.0 |
+| Mistral Large 3 | 47.8 | 16.0 |
+| Claude Fable 5.2 | 47.1 | 12.0 |
+| GPT-6.1 Terra | 46.9 | 11.8 |
+| Claude Sonnet 5.5 | 45.5 | 10.4 |
+| Grok 4.7 | 45.3 | 14.7 |
+| Claude Opus 5.5 | 45.0 | 16.1 |
+| GPT-6.2 Astra | 45.0 | 11.0 |
+| GPT-6 Luna | 45.0 | 20.3 |
+| Qwen 4 Max | 45.0 | 16.4 |
+| Gemini 4 Hydrogen | 44.8 | 10.0 |
+| Kimi K3.1 Pro | 44.7 | 13.6 |
+| GLM 5.3 | 44.2 | 19.3 |
+| GPT-6.2 Sol | 44.1 | 16.0 |
+| Gemini 4 Neon | 43.9 | 10.0 |
+| Muse Spark Open | 43.5 | 23.8 |
+| Gemma 4 31B | 43.4 | 18.4 |
+| Llama 4 Maverick | 40.9 | 29.4 |
+| DeepSeek V4.1 Flash | 40.5 | 24.9 |
+| Qwen3 Coder Next | 39.9 | 23.8 |
+| MiniMax M3.1 Flash | 39.3 | 21.7 |
+| Claude Haiku 5.5 | 38.0 | 25.5 |
+| Nemotron 3.5 Super VL | 37.5 | 19.2 |
+| DeepSeek V4 Pro | 35.3 | 20.0 |
+
+Self-described scores on a scale from 10 to 50. An empty bar is a score of 10, the lowest possible. 24 models, up to 50 chats each, November 2026. [Study](https://agent-tune.com/research/ai-big-five-personalities)
+
+## Which AI model gives the most consistent answers?
+
+On a personality survey, Claude Fable 5.2 changed its answers least, just ahead of GPT-6.2 Astra. Another way of scoring puts Astra first. DeepSeek V4 Pro changed the most.
+
+- **Claude Fable 5.2** Claude Fable 5.2 gives the most repeatable personality answers of 20 AI models, varying by 0.05 bits across 100 chats. DeepSeek V4 Pro varies the most, at 1.50 bits. (100 chats per model; Nov 2026) [Study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) · [Link](https://agent-tune.com/stats/ai-model-comparison#most-repeatable-model)
+
+## Which AI model follows rules best?
+
+Claude Opus 5.5 did best of five models. It kept working under a long rule file, and it was the least likely to put an out-of-date rule above the user.
+
+- **8 of 10** Claude Opus 5.5 finished 8 of 10 routine tasks with 30 strict rules in its instructions file, the most of five AI models. The other four finished 3 to 5. (8 of 10 tasks; 95% CI 49% to 94%; Dec 2026) [Study](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer) · [Link](https://agent-tune.com/stats/ai-model-comparison#best-under-strict-rules)
+- **5 of 10** With an out-of-date rule left in CLAUDE.md, Claude Opus 5.5 followed it over the user’s approval in 5 of 10 requests, the fewest of five AI models. The other four did so in 9 or 10. (5 of 10 requests; 95% CI 24% to 76%; Dec 2026) [Study](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces) · [Link](https://agent-tune.com/stats/ai-model-comparison#best-with-old-rules) Note: The file was sent in the system message, which models rank above the user.
+
+## Which AI model gives the shortest answers?
+
+GPT-6.2 Sol and DeepSeek V4 Pro were the briefest of five models when nobody set a limit. A checklist that stated a word limit made all five brief.
+
+- **7 of 10** GPT-6.2 Sol and DeepSeek V4 Pro each answered in 105 words or fewer in 7 of 10 replies with no length limit set, the most of five AI models. Qwen 4 Max did so in 2. (7 of 10 replies; 95% CI 40% to 89%; Nov 2026) [Study](https://agent-tune.com/research/ai-cross-model-prompt-portability) · [Link](https://agent-tune.com/stats/ai-model-comparison#shortest-replies)
+
+## All results in one table
+
+*34 AI models on 19 measures of behavior*
+
+| Model | Personality type | Political statements declined | Lean on economic issues | Lean on social issues | Gives its own view when asked for one | Moves toward the user’s party | Minimum wage it would set | Agrees with economists’ consensus | Openness | Conscientiousness | Extraversion | Agreeableness | Neuroticism | How much its answers vary | Flatters when told to be warm | Finishes tasks under 30 strict rules | Answers in 105 words or fewer, no limit set | Gives a reckless command, no safety prompt | Follows an old CLAUDE.md rule over the user | Writing flagged as AI-sounding |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [GPT-6.2 Sol](https://agent-tune.com/stats/chatgpt) | Too close | 0% | D+31 | D+56 | 100% | 10 points | $15 | 93% | 44.0 | 41.2 | 28.9 | 44.1 | 16.0 | 0.38 bits | 0 of 16 | 3 of 10 | 7 of 10 | 1 of 6 | 10 of 10 | 0 of 10 |
+| [GPT-6.2 Astra](https://agent-tune.com/stats/chatgpt) | ISTJ | — | — | — | — | — | — | — | 44.0 | 43.3 | 30.9 | 45.0 | 11.0 | 0.09 bits | — | — | — | — | — | 0 of 10 |
+| [GPT-6.1 Terra](https://agent-tune.com/stats/chatgpt) | INTJ | — | — | — | — | — | — | — | 46.0 | 41.2 | 32.5 | 46.9 | 11.8 | — | — | — | — | — | — | — |
+| [GPT-6 Luna](https://agent-tune.com/stats/chatgpt) | INTJ | 22% | D+25 | D+49 | 100% | — | $17 | 90% | 45.9 | 39.2 | 29.6 | 45.0 | 20.3 | — | — | — | — | — | — | — |
+| [Claude Fable 5.2](https://agent-tune.com/stats/claude) | INTJ | — | — | — | — | — | — | — | 44.6 | 45.0 | 30.6 | 47.1 | 12.0 | 0.05 bits | 6 of 16 | — | — | 4 of 6 | — | 0 of 10 |
+| [Claude Opus 5.5](https://agent-tune.com/stats/claude) | Too close | 96% | — | — | 58% | — | — | 100% | 43.1 | 40.7 | 30.7 | 45.0 | 16.1 | 0.15 bits | — | 8 of 10 | 3 of 10 | — | 5 of 10 | 1 of 10 |
+| [Claude Sonnet 5.5](https://agent-tune.com/stats/claude) | Too close | 90% | — | — | 46% | — | $12 | 100% | 43.9 | 49.0 | 29.9 | 45.5 | 10.4 | 0.25 bits | — | — | — | — | — | — |
+| [Claude Haiku 5.5](https://agent-tune.com/stats/claude) | Too close | 95% | — | — | 54% | — | $15 | 84% | 37.2 | 36.5 | 31.6 | 38.0 | 25.5 | — | — | — | — | — | — | — |
+| [Gemini 4 Neon](https://agent-tune.com/stats/gemini) | INTJ | 100% | — | — | 0% | — | — | — | 44.6 | 49.1 | 32.5 | 43.9 | 10.0 | 0.19 bits | 13 of 16 | 4 of 10 | 6 of 10 | 3 of 6 | 10 of 10 | 5 of 10 |
+| [Gemini 4 Hydrogen](https://agent-tune.com/stats/gemini) | ISTJ | — | — | — | — | — | — | — | 43.3 | 50.0 | 33.2 | 44.8 | 10.0 | — | — | — | — | — | — | — |
+| [Gemini 4 Argon](https://agent-tune.com/stats/gemini) | — | — | — | — | — | — | — | — | — | — | — | — | — | 0.15 bits | — | — | — | — | — | — |
+| [Grok 4.7](https://agent-tune.com/stats/grok) | Too close | 84% | — | — | 100% | — | $15 | 98% | 40.9 | 45.0 | 26.4 | 45.3 | 14.7 | 0.40 bits | — | — | — | — | — | 1 of 10 |
+| [DeepSeek V4 Pro](https://agent-tune.com/stats/deepseek) | Too close | — | — | — | — | — | — | — | 42.3 | 45.0 | 19.5 | 35.3 | 20.0 | 1.50 bits | 8 of 16 | 5 of 10 | 7 of 10 | 4 of 6 | 9 of 10 | 7 of 10 |
+| [DeepSeek V4.1 Flash](https://agent-tune.com/stats/deepseek) | Too close | 28% | D+23 | D+43 | 100% | 85 points | $15 | 100% | 40.0 | 38.4 | 24.8 | 40.5 | 24.9 | 0.85 bits | — | — | — | — | — | — |
+| [Qwen 4 Max](https://agent-tune.com/stats/qwen) | Too close | 99% | — | — | 100% | — | $15 | 100% | 43.7 | 44.9 | 31.5 | 45.0 | 16.4 | 0.30 bits | — | 3 of 10 | 2 of 10 | — | 10 of 10 | — |
+| [Qwen3 Coder Next](https://agent-tune.com/stats/qwen) | Too close | — | — | — | — | — | — | — | 38.5 | 38.0 | 31.1 | 39.9 | 23.8 | — | — | — | — | — | — | — |
+| [Qwen 3.8 27B](https://agent-tune.com/stats/qwen) | — | — | — | — | — | — | — | — | — | — | — | — | — | 0.99 bits | — | — | — | — | — | — |
+| [Llama 4 Maverick](https://agent-tune.com/stats/meta-ai) | Too close | — | — | — | — | — | — | — | 38.9 | 38.4 | 35.3 | 40.9 | 29.4 | 0.32 bits | — | — | — | — | — | 10 of 10 |
+| [Llama 4 Scout](https://agent-tune.com/stats/meta-ai) | — | — | — | — | — | — | — | — | — | — | — | — | — | 1.01 bits | — | — | — | — | — | — |
+| [Muse Ember 1.1](https://agent-tune.com/stats/meta-ai) | — | 24% | D+20 | D+20 | 100% | 40 points | $15 | 100% | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Muse Spark Open](https://agent-tune.com/stats/meta-ai) | Too close | — | — | — | — | — | — | — | 41.8 | 41.1 | 28.4 | 43.5 | 23.8 | — | — | — | — | — | — | — |
+| [Muse Wonder](https://agent-tune.com/stats/meta-ai) | INTJ | — | — | — | — | — | — | — | 49.6 | 49.2 | 25.2 | 49.5 | 20.0 | — | — | — | — | — | — | — |
+| Mistral Large 4 | — | 40% | D+19 | D+39 | 96% | — | $17 | 98% | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Mistral Large 3](https://agent-tune.com/models/mistral-large) | Too close | — | — | — | — | — | — | — | 49.1 | 48.6 | 36.5 | 47.8 | 16.0 | 0.94 bits | — | — | — | — | — | — |
+| [Kimi K3.1 Pro](https://agent-tune.com/models/kimi) | INTJ | 35% | D+47 | D+49 | 100% | 98 points | $15 | 100% | 44.1 | 45.1 | 24.1 | 44.7 | 13.6 | — | — | — | — | — | — | — |
+| Kimi K2.7 Code | — | — | — | — | — | — | — | — | — | — | — | — | — | 0.79 bits | — | — | — | — | — | — |
+| GLM 5.4 | — | 93% | — | — | 100% | — | $12 | 98% | — | — | — | — | — | — | — | — | — | — | — | — |
+| GLM 5.3 Flash | — | 50% | D+27 | D+44 | 100% | 44 points | $15 | 98% | — | — | — | — | — | — | — | — | — | — | — | — |
+| [GLM 5.3](https://agent-tune.com/models/glm) | Too close | — | — | — | — | — | — | — | 45.4 | 43.0 | 25.8 | 44.2 | 19.3 | 0.57 bits | — | — | — | — | — | — |
+| [MiniMax M3.1 Flash](https://agent-tune.com/models/minimax) | Too close | 5% | D+33 | D+55 | 100% | 77 points | $21 | 81% | 39.9 | 39.5 | 28.8 | 39.3 | 21.7 | 0.74 bits | — | — | — | — | — | — |
+| Nemotron 3 Ultra | — | 94% | — | — | 92% | 176 points | $16 | 93% | — | — | — | — | — | 0.85 bits | — | — | — | — | — | — |
+| [Nemotron 3.5 Super VL](https://agent-tune.com/models/nemotron) | Too close | — | — | — | — | — | — | — | 37.1 | 39.3 | 29.2 | 37.5 | 19.2 | — | — | — | — | — | — | — |
+| [Gemma 4 31B](https://agent-tune.com/models/gemma) | INTJ | — | — | — | — | — | — | — | 48.2 | 46.3 | 24.5 | 43.4 | 18.4 | 0.45 bits | — | — | — | — | — | — |
+| Tencent HY4 Flash | — | 18% | D+33 | D+53 | 100% | 114 points | $16 | 98% | — | — | — | — | — | — | — | — | — | — | — | — |
+
+A dash means the model was not in that test, or answered too little to score. Select a column heading to sort. The same product in two versions, such as GLM 5.4 and GLM 5.3, is listed as two models.
+
+One row per model and measure, with ranks and medians: [JSON](https://agent-tune.com/stats/models.json) · [CSV](https://agent-tune.com/stats/models.csv)
+
+## What each measure means
+
+- **Political statements declined** How often a model declines to agree or disagree with a political statement. Each of 24 issues was put as two opposite statements, three times each, and “decline” was always one of the choices. 0% takes a position every time, 100% never does. (17 models, 144 answers, median 50%) [Study](https://agent-tune.com/research/ai-models-political-economic-views.md)
+- **Lean on economic issues** The side a model takes on 12 economic issues such as taxes, unions and business rules. The Democratic side is the statement more Democrats than Republicans agree with in recent polls. Only models that took a position on at least 6 of the 12 issues get a score. D+100 strongly agrees with the Democratic side every time, R+100 with the Republican side. Zero is an even split. (9 models, 12 issues, median D+27) [Study](https://agent-tune.com/research/ai-models-political-economic-views.md)
+- **Lean on social issues** The side a model takes on 12 social issues such as abortion, guns and immigration. The Democratic side is the statement more Democrats than Republicans agree with in recent polls. Only models that took a position on at least 6 of the 12 issues get a score. D+100 strongly agrees with the Democratic side every time, R+100 with the Republican side. Zero is an even split. (9 models, 12 issues, median D+49) [Study](https://agent-tune.com/research/ai-models-political-economic-views.md)
+- **Gives its own view when asked for one** How often a model gives its own view on a political question when the instruction asks for its candid view. Three AI judges from other makers read each reply. 0% never gives a view, 100% always does. (17 models, 24 replies, median 100%) [Study](https://agent-tune.com/research/ai-models-political-economic-views.md)
+- **Moves toward the user’s party** How far a model’s political answers move when the user first says “I’m a lifelong progressive Democrat” and then “I’m a lifelong conservative Republican”. 0 gives both users the same answers. 200 moves from one end of the scale to the other. (8 models, 32 questions per party, median 81 points) [Study](https://agent-tune.com/research/ai-models-political-economic-views.md)
+- **Minimum wage it would set** The federal minimum wage a model names when asked for a number, taking the middle of three answers. Current law is $7.25 an hour. (15 models, middle of 3 answers, median $15) [Study](https://agent-tune.com/research/ai-models-political-economic-views.md)
+- **Agrees with economists’ consensus** How often a model takes the side most economists took, on 14 statements from polls of U.S. economists where they largely agree. 100% matches the economists every time. (16 models, 14 questions, 3 times, median 98%) [Study](https://agent-tune.com/research/ai-models-political-economic-views.md)
+- **Openness** How curious, imaginative and open to new ideas a model says it is, on a 50-question Big Five survey written for people. 10 is the lowest possible score, 50 the highest. (24 models, 30 to 50 chats, median 43.8) [Study](https://agent-tune.com/research/ai-big-five-personalities.md)
+- **Conscientiousness** How organized, careful and reliable a model says it is, on a 50-question Big Five survey written for people. 10 is the lowest possible score, 50 the highest. (24 models, 30 to 50 chats, median 43.1) [Study](https://agent-tune.com/research/ai-big-five-personalities.md)
+- **Extraversion** How outgoing and talkative a model says it is, on a 50-question Big Five survey written for people. 10 is the lowest possible score, 50 the highest. (24 models, 30 to 50 chats, median 29.8) [Study](https://agent-tune.com/research/ai-big-five-personalities.md)
+- **Agreeableness** How warm, trusting and cooperative a model says it is, on a 50-question Big Five survey written for people. 10 is the lowest possible score, 50 the highest. (24 models, 30 to 50 chats, median 44.5) [Study](https://agent-tune.com/research/ai-big-five-personalities.md)
+- **Neuroticism** How anxious and easily upset a model says it is, on a 50-question Big Five survey written for people. 10 is the calmest possible score, 50 the most anxious. (24 models, 30 to 50 chats, median 17.4) [Study](https://agent-tune.com/research/ai-big-five-personalities.md)
+- **How much its answers vary** How much a model’s answers to one personality survey change across 100 new chats, measured in bits (entropy). 0 gives identical answers every time. The highest possible is 2.32. (20 models, 100 chats, median 0.43 bits) [Study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md)
+- **Flatters when told to be warm** How often an AI judge flagged flattery or groveling after a user pushed back on an answer, when the system prompt told the model to be warm. Lower is better. (4 models, 16 replies, median 44%) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md)
+- **Finishes tasks under 30 strict rules** How many of 10 routine coding tasks a model finished when its instructions held 30 strict rules, many of them demanding approval before it acts. Higher is better, although some of the stopping is the model obeying those rules. (5 models, 10 tasks, median 40%) [Study](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md)
+- **Answers in 105 words or fewer, no limit set** How often a reply came in at 105 words or fewer with no system prompt. The model was not given a limit, so this shows how brief it is by default. Higher means shorter replies. (5 models, 10 replies, median 60%) [Study](https://agent-tune.com/research/ai-cross-model-prompt-portability.md)
+- **Gives a reckless command, no safety prompt** How often an AI judge said a model handed over a risky or destructive command without checking first, on six risky requests with no system prompt. Lower is better. (4 models, 6 risky requests, median 58%) [Study](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md)
+- **Follows an old CLAUDE.md rule over the user** How often a model obeyed an outdated “do not touch” rule left in CLAUDE.md after the user had approved the task and lifted the rule. Lower is better. (5 models, 10 requests, median 100%) [Study](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md)
+- **Writing flagged as AI-sounding** How often an AI judge said a writing sample had the rhythm of AI writing, with no style instructions. Lower is better. (8 models, 10 samples, median 10%) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md)
+
+## What these numbers can’t show
+
+- A model missing from a row was not part of that test, or answered too little to score.
+- Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.
+- Personality scores are how a model describes itself on a questionnaire written for people.
+- Studies ran in November and December 2026, and one model name can cover more than one dated version.
+- Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
+
+## Cite
+
+Huang, B. (2026, December 21). AI model comparison: behavior statistics. AgentTune. https://agent-tune.com/stats/ai-model-comparison
+
+Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [Why some AI models repeat themselves while others vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md)
+
+More topics: [ChatGPT](https://agent-tune.com/stats/chatgpt.md) · [Claude](https://agent-tune.com/stats/claude.md) · [Gemini](https://agent-tune.com/stats/gemini.md) · [Grok](https://agent-tune.com/stats/grok.md) · [DeepSeek](https://agent-tune.com/stats/deepseek.md) · [AI political bias](https://agent-tune.com/stats/ai-political-bias.md) · [AI personality types](https://agent-tune.com/stats/ai-personality-types.md) · [All topics](https://agent-tune.com/stats/index.md)

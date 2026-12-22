@@ -854,6 +854,15 @@
       ],
       "title": "Smaller wording fixes",
       "detail": "The answer-spread study's question says 'proprietary and open-weight models', as its page does. The changelog heading has no full stop. The roleplay mixer's full-roleplay option no longer says '(accuracy penalty)': full roleplay was not clearly less accurate than no system prompt. The hub card for the autonomy study no longer says the 'move fast' prompt did not make agents faster, which the study did not measure. The December 21 revision notes say 'key finding' and 'the rules for AI agents' instead of 'tile' and 'agent rules', and two older notes point to the versions that replaced their figures (slop clarity +0.22, autonomy wit +1.12). The prompt-portability page says 'steady proprietary models' instead of 'big-lab defaults'. The MCP find tool prints a study's whole H1 instead of cutting it at 70 characters, and the resource catalog's version is now 2026-12-21.1."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "site",
+      "studies": [],
+      "title": "Statistics pages by model, a chart for each question, and MCP 1.12.0 with find_statistics",
+      "detail": "The statistics section gained a comparison of 34 models on 19 measures, pages for ChatGPT, Claude, Gemini, Grok, DeepSeek, Qwen and Meta AI, and a chart for most questions on the topic pages. Every measure has a plain-words definition. New files: /stats/models.json and /stats/models.csv, with one row per model and measure. The MCP tool find_statistics returns one quotable number, one model's results or a ranking. One label was corrected: the word-limit result with no system prompt now says 'answered in 105 words or fewer, no limit set', because the models were not told a limit in that part of the test. No number changed.",
+      "before": "8 topic pages; 'kept to a word cap with no system prompt'; MCP 1.11.0, 21 tools",
+      "after": "8 topic pages and 8 model pages; 'answered in 105 words or fewer, no limit set'; MCP 1.12.0, 22 tools"
     }
   ]
 }

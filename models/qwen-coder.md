@@ -363,3 +363,5 @@ Huang, B. (2026, December 21). What Qwen Coder is like to work with [Model profi
 [← All Model Profiles](https://agent-tune.com/models/)
 [All Models](https://agent-tune.com/models/)
 [Research Studies →](https://agent-tune.com/research)
+
+Compare with other models: [Qwen statistics](https://agent-tune.com/stats/qwen)

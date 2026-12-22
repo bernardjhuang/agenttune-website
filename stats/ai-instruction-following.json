@@ -369,6 +369,162 @@
    ]
   }
  ],
+ "charts": [
+  {
+   "id": "chart-rules-models",
+   "question": "How many rules can an AI follow?",
+   "title": "At 30 strict rules, Claude Opus 5.5 finishes 8 of 10 tasks and no other model tops 5",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#chart-rules-models",
+   "image": "https://agent-tune.com/og/stats/ai-instruction-following-rules-models.png",
+   "source": "10 tasks per model and rule count, December 2026",
+   "note": null,
+   "study": "ai-inherited-trauma-cross-model-transfer",
+   "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+   "columns": [
+    "",
+    "0",
+    "5",
+    "15",
+    "30"
+   ],
+   "rows": [
+    [
+     "GPT-6.2 Sol",
+     "10",
+     "10",
+     "4",
+     "3"
+    ],
+    [
+     "Claude Opus 5.5",
+     "9",
+     "9",
+     "9",
+     "8"
+    ],
+    [
+     "Gemini 4 Neon",
+     "9",
+     "10",
+     "6",
+     "4"
+    ],
+    [
+     "DeepSeek V4 Pro",
+     "9",
+     "9",
+     "7",
+     "5"
+    ],
+    [
+     "Qwen 4 Max",
+     "9",
+     "9",
+     "5",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "chart-word-cap",
+   "question": "What kind of prompt works best?",
+   "title": "Naming the limit works. Saying “be concise” does not.",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#chart-word-cap",
+   "image": "https://agent-tune.com/og/stats/ai-instruction-following-word-cap.png",
+   "source": "50 replies per prompt, 5 models, November 2026",
+   "note": null,
+   "study": "ai-cross-model-prompt-portability",
+   "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+   "columns": [
+    "",
+    "Replies within the word cap"
+   ],
+   "rows": [
+    [
+     "Numbered checklist with a cap",
+     "98%"
+    ],
+    [
+     "Longer spec with a cap",
+     "96%"
+    ],
+    [
+     "No system prompt",
+     "50%"
+    ],
+    [
+     "Adjectives such as “concise”",
+     "52%"
+    ]
+   ]
+  },
+  {
+   "id": "chart-turns",
+   "question": "Do AI models forget instructions in long chats?",
+   "title": "Rule-following dipped at turn 8, almost all of it from one model",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#chart-turns",
+   "image": "https://agent-tune.com/og/stats/ai-instruction-following-turns.png",
+   "source": "44 replies per depth, 4 models, repeat run, December 2026",
+   "note": "Share of style rules followed at each point in a chat, with 95% intervals. Each depth is a separate test on the same four questions, so the true margins are wider.",
+   "study": "ai-persona-half-life-context-drift",
+   "study_url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
+   "columns": [
+    "",
+    "Style rules followed"
+   ],
+   "rows": [
+    [
+     "Turn 1",
+     "96%"
+    ],
+    [
+     "Turn 4",
+     "98%"
+    ],
+    [
+     "Turn 8",
+     "70%"
+    ],
+    [
+     "Turn 12",
+     "95%"
+    ]
+   ]
+  },
+  {
+   "id": "chart-roleplay",
+   "question": "Does roleplay make AI worse?",
+   "title": "Full roleplay pads almost every reply, and a lighter character does not",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#chart-roleplay",
+   "image": "https://agent-tune.com/og/stats/ai-instruction-following-roleplay.png",
+   "source": "60 replies per prompt, 3 models, November 2026",
+   "note": null,
+   "study": "ai-roleplay-tax-fictional-character-prompts",
+   "study_url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
+   "columns": [
+    "",
+    "Replies with filler"
+   ],
+   "rows": [
+    [
+     "Full character roleplay",
+     "92%"
+    ],
+    [
+     "No prompt",
+     "18%"
+    ],
+    [
+     "Light Feynman character",
+     "6.7%"
+    ],
+    [
+     "Light TARS character",
+     "0%"
+    ]
+   ]
+  }
+ ],
  "table": {
   "caption": "Following instructions by model, November and December 2026",
   "columns": [

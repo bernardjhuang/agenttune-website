@@ -20,33 +20,34 @@ Connect any Streamable HTTP MCP client to **`https://agent-tune.com/mcp`** (no A
 claude mcp add --transport http agenttune https://agent-tune.com/mcp
 ```
 
-### Read-Only MCP Tools (21 Tools, v1.11.0)
+### Read-Only MCP Tools (22 Tools, v1.12.0)
 Answer in one or two calls. `structuredContent` carries the data; `content[0].text` is a short summary with the URL (`get_output_style` puts the install-ready file there). Errors name the field and its allowed values, and unknown ids list the 5 nearest.
 
 **Find and read**
 1. `find` (`{ intent }`): Top 5 matches across guides, studies, models, roles, tunings and output styles, each with the exact next call.
-2. `list_resources` (`{ query?, kind?: "guide" | "research" | "model" | "role" | "hub" | "lab", limit? = 20, offset? }`): Every query word must match title, id or the one-line summary; compact rows (id, kind, title, summary, url, markdown).
+2. `list_resources` (`{ query?, kind?: "guide" | "research" | "model" | "role" | "hub" | "lab" | "stats", limit? = 20, offset? }`): Every query word must match title, id or the one-line summary; compact rows (id, kind, title, summary, url, markdown).
 3. `get_resource` (`{ id, section?: "summary" | "data" | "full" }`): Markdown page by id. `summary` is about 1 KB (answer line, data links, section list); `data` adds tables and decision rules; `full` is the whole page, sent once.
 
 **Research**
 4. `get_study` (`{ id?, query?, section?: "summary" | "evidence" | "data" | "cite" | "all" }`): The answer first, then the evidence in one call: `question`, `kind`, `status`, `version`, `collected`, `unit`, `n_total`, `design`, `models` (ids), `settings`, `judge` (`type`, `models`, `family_overlap`, `reliability`, `rejudge`), `headlines` (`k`, `n`, `value`, `ci95`, `small_n`, and where a study has them `n_note` and `second_jury`), `per_model`, `nulls`, `limits`, `would_change_this`, `prior_work`, `flags`, `cite` (`apa`, `bibtex`) and `data_files` (`url`, `role`, `bytes`, `sha256`), plus the older `headline`, `key_findings`, `if_then_rules` and `data_urls`. `id` accepts a plain word (`sycophancy`); an ambiguous word returns ranked suggestions. A field with no published value reads `not recorded` or null. The text answer stays short; `section=cite` returns APA and BibTeX.
 5. `list_studies` (`{ kind?, judge_tier?, judge_type?, topic?, since?, run_since?, fields?, limit? = 50, offset? }`): All 34 studies in one table: id, title, kind, `headline` and `headline_ci` (`value`, `ci95`, `k`, `n` of the primary headline), `n_total`, unit, models count (`fields:["models_list"]` gives the ids), run date, `judge_type`, `judge_tier`, status, flags and URL. The text lists every row on the page. Use `judge_tier` (`jury`, `single_judge`, `computed`, the three tiers on /methods) to count studies by judge; `judge_type` is a finer descriptor and does not map to the tiers. `since` matches the later of the run end and the last update, so it can match every study; `run_since` matches the run end date.
 6. `get_changes` (`{ since?, type?, study?, limit? = 30, offset?, compact?, exclude_auto_revisions? }`): Corrections, revisions, new studies and data or method changes since a date, newest first, with before and after values where a number changed. Page with `next_offset`; `compact` returns date, type, title and id; `exclude_auto_revisions` drops the automatic "Revised to version x" rows.
-7. `recommend_rules` (`{ goal, destination? }`): Rules, IF/THEN guidance and study citations for `directness`, `anti-sycophancy`, `conciseness`, `reasoning`, `precedence`, `warmth-without-flattery`, `multi-agent`, `coding` or `anti-trauma`.
-8. `get_model_profile` (`{ model, checkpoint? }`): per-checkpoint `n_valid`, release, `sampling_mode`, reasoning effort, `excluded_from_rankings` and sd and 95% CI of the survey scores, plus `plain_verdict` (family-level, written for the current checkpoint) and `top_rules` when published, with Big Five, IPIP-HEXACO, MBTI, Enneagram, DISC, Attachment, entropy and Track B metrics for any of the 25 families (87 primary checkpoints).
-9. `compare_models` (`{ models: string[] }`): 2 to 8 families side by side, with `n_valid`, release, collection dates and 95% CIs. A provider name (`anthropic`, `openai`, ...) expands to all of that provider's families; the answer lists the expansion.
+7. `find_statistics` (`{ query?, model?, measure?, topic?, limit? = 8 }`): One quotable number at a time: about 200 standalone sentences with value, sample, 95% interval, run date, study and link. `model` (name, product or maker) adds that model's result, rank and the median on up to 19 measures; `measure` ranks every model tested on it. No arguments lists topics and measures. Behavior and self-description, not ability.
+8. `recommend_rules` (`{ goal, destination? }`): Rules, IF/THEN guidance and study citations for `directness`, `anti-sycophancy`, `conciseness`, `reasoning`, `precedence`, `warmth-without-flattery`, `multi-agent`, `coding` or `anti-trauma`.
+9. `get_model_profile` (`{ model, checkpoint? }`): per-checkpoint `n_valid`, release, `sampling_mode`, reasoning effort, `excluded_from_rankings` and sd and 95% CI of the survey scores, plus `plain_verdict` (family-level, written for the current checkpoint) and `top_rules` when published, with Big Five, IPIP-HEXACO, MBTI, Enneagram, DISC, Attachment, entropy and Track B metrics for any of the 25 families (87 primary checkpoints).
+10. `compare_models` (`{ models: string[] }`): 2 to 8 families side by side, with `n_valid`, release, collection dates and 95% CIs. A provider name (`anthropic`, `openai`, ...) expands to all of that provider's families; the answer lists the expansion.
 
 **Build and install**
-10. `build_preferences` (`{ length?, tone?, format?, challenge?, questions?, context?, destination?, existing? }`): Every field is optional; applied defaults are reported in `defaults_applied`.
-11. `convert_instructions` (`{ text, destination, existing? }`): Format or merge with `agenttune:preferences` markers for `plain`, `chatgpt`, `claude`, `project`, `muse`, `claude-code`, `codex` or `api`.
-12. `check_instructions` (`{ text }`): Lint for duplicates, absolute rules without exceptions, safety-override wording, uncertainty suppression, long lines and verbosity contradictions.
-13. `list_output_styles` (`{ query?, system?, limit? }`) and 14. `get_output_style` (`{ system, slug }`): The 43 Claude Code output styles with one-line blurbs; the second returns the file to save under `~/.claude/output-styles/`.
-15. `list_roles` (`{ group?, query? }`), 16. `get_role` (`{ slug, format? }`), 17. `get_pod` (`{ pod }`): 25 MIT specialist roles, harness-ready files (`claude-subagent`, `claude-md`, `agents-md`, `cursor-mdc`, `soul-md`) and 5 multi-agent pods.
-18. `list_tunings` (`{ system? }`) and 19. `get_tuning` (`{ system, slug }`): 43 MIT communication templates; install **only** `structuredContent.body`.
+11. `build_preferences` (`{ length?, tone?, format?, challenge?, questions?, context?, destination?, existing? }`): Every field is optional; applied defaults are reported in `defaults_applied`.
+12. `convert_instructions` (`{ text, destination, existing? }`): Format or merge with `agenttune:preferences` markers for `plain`, `chatgpt`, `claude`, `project`, `muse`, `claude-code`, `codex` or `api`.
+13. `check_instructions` (`{ text }`): Lint for duplicates, absolute rules without exceptions, safety-override wording, uncertainty suppression, long lines and verbosity contradictions.
+14. `list_output_styles` (`{ query?, system?, limit? }`) and 15. `get_output_style` (`{ system, slug }`): The 43 Claude Code output styles with one-line blurbs; the second returns the file to save under `~/.claude/output-styles/`.
+16. `list_roles` (`{ group?, query? }`), 17. `get_role` (`{ slug, format? }`), 18. `get_pod` (`{ pod }`): 25 MIT specialist roles, harness-ready files (`claude-subagent`, `claude-md`, `agents-md`, `cursor-mdc`, `soul-md`) and 5 multi-agent pods.
+19. `list_tunings` (`{ system? }`) and 20. `get_tuning` (`{ system, slug }`): 43 MIT communication templates; install **only** `structuredContent.body`.
 
 **Tests and tools**
-20. `get_test_spec` (`{ test }`): Items, scales and scoring for the 12 tests (`mbti`, `enneagram`, `disc`, `attachment`, `big-five`, `hexaco`, `which-ai-matches-you`, `muse-soul-quiz`, `ai-communication-style`, `coding-agent-style`, `pushback-conflict-style`, `ai-slop-sycophancy-challenge`). **Keep user answers local.**
-21. `get_free_tools` (`{}`): The 8 local `window.AgentTuneTools` instruments (10 free browser tools with the 2 generators at `/tools/`).
+21. `get_test_spec` (`{ test }`): Items, scales and scoring for the 12 tests (`mbti`, `enneagram`, `disc`, `attachment`, `big-five`, `hexaco`, `which-ai-matches-you`, `muse-soul-quiz`, `ai-communication-style`, `coding-agent-style`, `pushback-conflict-style`, `ai-slop-sycophancy-challenge`). **Keep user answers local.**
+22. `get_free_tools` (`{}`): The 8 local `window.AgentTuneTools` instruments (10 free browser tools with the 2 generators at `/tools/`).
 
 ### MCP Slash Prompts & URI Resources
 - **Prompts (`prompts/list`, `prompts/get`):** `tune-my-agent`, `spawn-specialist-role`, `compose-agent-pod`, `audit-my-instructions`.

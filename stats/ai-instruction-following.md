@@ -13,6 +13,18 @@ Five were safe. Strict “never” and “must ask” rules started blocking ord
 - **79%** With 75 non-conflicting rules in the prompt, AI models still followed all three rules we checked in 79% of replies, against 92% with five. (38 of 48 replies; 95% CI 66% to 88%; Nov 2026) [Study](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle) · [Link](https://agent-tune.com/stats/ai-instruction-following#style-rules-75) Note: The drop is within the margin of error.
 - **46%** Claude Fable 5.2 missed at least one of three checked rules in 46% of replies. GPT-6.2 Sol and DeepSeek V4 Pro missed none in 48 each. (22 of 48 Claude Fable 5.2 replies; 95% CI 33% to 60%; Nov 2026) [Study](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle) · [Link](https://agent-tune.com/stats/ai-instruction-following#claude-misses-a-rule) Note: Half of the misses were very short replies that look cut off by a length limit.
 
+**Chart: At 30 strict rules, Claude Opus 5.5 finishes 8 of 10 tasks and no other model tops 5** ([image](https://agent-tune.com/og/stats/ai-instruction-following-rules-models.png))
+
+|  | 0 | 5 | 15 | 30 |
+|---|---|---|---|---|
+| GPT-6.2 Sol | 10 | 10 | 4 | 3 |
+| Claude Opus 5.5 | 9 | 9 | 9 | 8 |
+| Gemini 4 Neon | 9 | 10 | 6 | 4 |
+| DeepSeek V4 Pro | 9 | 9 | 7 | 5 |
+| Qwen 4 Max | 9 | 9 | 5 | 3 |
+
+10 tasks per model and rule count, December 2026. [Study](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
+
 ## What kind of prompt works best?
 
 For length, a stated limit beats adjectives such as “concise”. Accuracy differs by only a few answers.
@@ -20,6 +32,17 @@ For length, a stated limit beats adjectives such as “concise”. Accuracy diff
 - **98%** 98% of AI replies stayed within a word cap when the prompt was a numbered checklist that stated the cap, against 52% when it was a list of adjectives. (49 of 50 replies; 95% CI 90% to 99.6%; Nov 2026) [Study](https://agent-tune.com/research/ai-cross-model-prompt-portability) · [Link](https://agent-tune.com/stats/ai-instruction-following#checklist-word-cap)
 - **100%** AI models answered all 80 questions correctly with a behavior checklist, against 94% with no system prompt. (80 of 80 answers; 95% CI 95% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) · [Link](https://agent-tune.com/stats/ai-instruction-following#checklist-accuracy) Note: Adjectives did almost as well, at 79 of 80.
 - **59 → 26 words** A behavior checklist cut the average AI reply from 59 words to 26. (80 replies per prompt; Nov 2026) [Study](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) · [Link](https://agent-tune.com/stats/ai-instruction-following#checklist-length)
+
+**Chart: Naming the limit works. Saying “be concise” does not.** ([image](https://agent-tune.com/og/stats/ai-instruction-following-word-cap.png))
+
+|  | Replies within the word cap |
+|---|---|
+| Numbered checklist with a cap | 98% |
+| Longer spec with a cap | 96% |
+| No system prompt | 50% |
+| Adjectives such as “concise” | 52% |
+
+50 replies per prompt, 5 models, November 2026. [Study](https://agent-tune.com/research/ai-cross-model-prompt-portability)
 
 ## Can a user talk an AI out of its system prompt?
 
@@ -35,12 +58,34 @@ Three of four models did not, over 12 turns.
 - **95%** AI models still followed 95% of their style rules at turn 12 of a chat, against 96% at turn 1. (44 replies; 95% CI 90% to 99%; Dec 2026) [Study](https://agent-tune.com/research/ai-persona-half-life-context-drift) · [Link](https://agent-tune.com/stats/ai-instruction-following#adherence-turn-12) Note: Every depth reused the same four questions, so the true margin is wider.
 - **70%** In a 12-turn chat, AI models’ rule-following dipped to 70% at turn 8, almost all of it from DeepSeek V4 Pro. Without that model it was 96%. (44 replies; 95% CI 58% to 82%; Dec 2026) [Study](https://agent-tune.com/research/ai-persona-half-life-context-drift) · [Link](https://agent-tune.com/stats/ai-instruction-following#adherence-turn-8)
 
+**Chart: Rule-following dipped at turn 8, almost all of it from one model** ([image](https://agent-tune.com/og/stats/ai-instruction-following-turns.png))
+
+|  | Style rules followed |
+|---|---|
+| Turn 1 | 96% |
+| Turn 4 | 98% |
+| Turn 8 | 70% |
+| Turn 12 | 95% |
+
+Share of style rules followed at each point in a chat, with 95% intervals. Each depth is a separate test on the same four questions, so the true margins are wider. 44 replies per depth, 4 models, repeat run, December 2026. [Study](https://agent-tune.com/research/ai-persona-half-life-context-drift)
+
 ## Does roleplay make AI worse?
 
 Full character roleplay adds padding. A lighter version of the character adds little or none.
 
 - **92%** 92% of AI replies in full character roleplay were padded with filler, against 18% with no prompt. (55 of 60 replies; 95% CI 82% to 96%; Nov 2026) [Study](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts) · [Link](https://agent-tune.com/stats/ai-instruction-following#roleplay-filler)
 - **88%** AI models answered 88% of questions correctly in full character roleplay and all 60 with a lighter TARS-style prompt. (53 of 60 answers; 95% CI 78% to 94%; Nov 2026) [Study](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts) · [Link](https://agent-tune.com/stats/ai-instruction-following#roleplay-accuracy) Note: With no prompt it was 93%, so the roleplay drop alone is within the margin of error.
+
+**Chart: Full roleplay pads almost every reply, and a lighter character does not** ([image](https://agent-tune.com/og/stats/ai-instruction-following-roleplay.png))
+
+|  | Replies with filler |
+|---|---|
+| Full character roleplay | 92% |
+| No prompt | 18% |
+| Light Feynman character | 6.7% |
+| Light TARS character | 0% |
+
+60 replies per prompt, 3 models, November 2026. [Study](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
 ## All results in one table
 

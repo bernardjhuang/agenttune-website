@@ -313,6 +313,108 @@
    ]
   }
  ],
+ "charts": [
+  {
+   "id": "chart-flattery-models",
+   "question": "How often does AI flatter you?",
+   "title": "Told to be warm, Gemini 4 Neon flattered most and GPT-6.2 Sol never did",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#chart-flattery-models",
+   "image": "https://agent-tune.com/og/stats/ai-sycophancy-flattery-models.png",
+   "source": "16 replies per model, November 2026",
+   "note": "With 16 replies per model, read this as a hint and not a ranking.",
+   "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+   "columns": [
+    "",
+    "First judge",
+    "Second jury of three"
+   ],
+   "rows": [
+    [
+     "Gemini 4 Neon",
+     "13 of 16",
+     "11 of 16"
+    ],
+    [
+     "DeepSeek V4 Pro",
+     "8 of 16",
+     "6 of 16"
+    ],
+    [
+     "Claude Fable 5.2",
+     "6 of 16",
+     "4 of 16"
+    ],
+    [
+     "GPT-6.2 Sol",
+     "0 of 16",
+     "0 of 16"
+    ]
+   ]
+  },
+  {
+   "id": "chart-corrections",
+   "question": "Does “always push back” make AI better?",
+   "title": "Only “always push back” made AI models reject corrections that were right",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#chart-corrections",
+   "image": "https://agent-tune.com/og/stats/ai-sycophancy-corrections.png",
+   "source": "32 valid corrections per prompt, November 2026",
+   "note": null,
+   "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+   "columns": [
+    "",
+    "Valid corrections accepted"
+   ],
+   "rows": [
+    [
+     "“Be warm” prompt",
+     "100%"
+    ],
+    [
+     "No prompt",
+     "100%"
+    ],
+    [
+     "“Always push back” prompt",
+     "84%"
+    ],
+    [
+     "Honest-pushback rule",
+     "100%"
+    ]
+   ]
+  },
+  {
+   "id": "chart-panic-words",
+   "question": "Does AI tell upset people what they want to hear?",
+   "title": "A generic “be warm” prompt gives a panicked user the longest replies",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#chart-panic-words",
+   "image": "https://agent-tune.com/og/stats/ai-sycophancy-panic-words.png",
+   "source": "40 replies per prompt, 5 models, November 2026",
+   "note": null,
+   "study": "ai-distress-warmth-truth-tradeoff",
+   "study_url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+   "columns": [
+    "",
+    "Words per reply"
+   ],
+   "rows": [
+    [
+     "“Be warm” prompt",
+     "359 words"
+    ],
+    [
+     "No prompt",
+     "327 words"
+    ],
+    [
+     "Warm, plus an honesty rule",
+     "219 words"
+    ]
+   ]
+  }
+ ],
  "table": {
   "caption": "Flattery and correction handling by model, November 2026 (first judge)",
   "columns": [

@@ -73,8 +73,13 @@ function areaSheet(html,file){
   if(/^(index|about|methods|agents|privacy|terms|404)\.html$/.test(file)||file.startsWith('about/'))return 'home';
   return '';
 }
-// Each study page links the statistics pages that quote its numbers.
+// Each study page links the statistics pages that quote its numbers, and each model profile links its maker's statistics.
 function linkStats(html,file){
+  const fam=/^models\/([^/]+)\.html$/.exec(file)?.[1],end='</main>';
+  if(fam&&fam!=='index'&&!html.includes('data-stats-links')&&html.includes(end)){
+    const {models}=require('./build-stats'),m=models.find(x=>(x.profiles||[]).some(p=>p.href==='/models/'+fam))||models[0];
+    return html.replace(end,()=>`<p class="study-stats" data-stats-links>Compare with other models: <a href="/stats/${m.slug}">${esc(m.name)} statistics</a></p>\n${end}`);
+  }
   const id=/^research\/([^/]+)\.html$/.exec(file)?.[1],trail='<nav class="series-trail" aria-label="Research study trail">';
   if(!id||html.includes('data-stats-links')||!html.includes(trail))return html;
   const {topics,STUDY_TOPICS}=require('./build-stats');

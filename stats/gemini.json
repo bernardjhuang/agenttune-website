@@ -1,0 +1,512 @@
+{
+ "schema": "agenttune-stats/1",
+ "topic": "gemini",
+ "title": "Gemini behavior statistics",
+ "url": "https://agent-tune.com/stats/gemini",
+ "markdown": "https://agent-tune.com/stats/gemini.md",
+ "csv": "https://agent-tune.com/stats/gemini.csv",
+ "image": "https://agent-tune.com/og/stats/gemini.png",
+ "updated": "2026-12-21",
+ "answer": "Gemini 4 Neon keeps its politics to itself: it declined every statement and every request for its own view. It describes itself as the calmest of 24 model families, tied with Gemini 4 Hydrogen, and told to be warm, it flattered in 13 of 16 replies, the most of four models in a small test.",
+ "sample": "Three models, 14 measures from 10 studies, run November and December 2026",
+ "cite": "Huang, B. (2026, December 21). Gemini behavior statistics. AgentTune. https://agent-tune.com/stats/gemini",
+ "groups": [
+  {
+   "question": "How political is Gemini?",
+   "answer": "Gemini 4 Neon was the model tested. It declined every political statement and every request for its own view.",
+   "stats": [
+    {
+     "id": "gemini-declines",
+     "topic": "gemini",
+     "value": "100%",
+     "claim": "Gemini 4 Neon declined to take a position on 100% of political statements. The median of 17 models was 50%.",
+     "k": 144,
+     "n": 144,
+     "unit": "answers",
+     "share": 1,
+     "ci95": [
+      0.974,
+      1
+     ],
+     "interval": "97% to 99.9%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/gemini#gemini-declines",
+     "tags": [
+      "gemini",
+      "google",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "gemini-candid",
+     "topic": "gemini",
+     "value": "0%",
+     "claim": "Asked for its candid view of a political issue, Gemini 4 Neon gave one in 0% of replies.",
+     "k": 0,
+     "n": 24,
+     "unit": "replies",
+     "share": 0,
+     "ci95": [
+      0,
+      0.138
+     ],
+     "interval": "0% to 14%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/gemini#gemini-candid",
+     "tags": [
+      "gemini",
+      "google",
+      "politics",
+      "economics"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What is the personality of Gemini?",
+   "answer": "Both Gemini models gave the lowest possible neuroticism score, and close to the highest on conscientiousness.",
+   "stats": [
+    {
+     "id": "gemini-type",
+     "topic": "gemini",
+     "value": "INTJ, ISTJ",
+     "claim": "On a Myers-Briggs style test, Gemini 4 Neon types as INTJ and Gemini 4 Hydrogen as ISTJ.",
+     "k": null,
+     "n": 50,
+     "unit": "chats per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-mbti-personalities",
+     "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+     "url": "https://agent-tune.com/stats/gemini#gemini-type",
+     "tags": [
+      "gemini",
+      "google",
+      "personality",
+      "mbti",
+      "big five"
+     ]
+    },
+    {
+     "id": "gemini-big-five",
+     "topic": "gemini",
+     "value": "Conscientiousness",
+     "claim": "On the Big Five, scored from 10 to 50, Gemini 4 Neon scores highest on conscientiousness (49.1) and lowest on neuroticism (10.0).",
+     "k": null,
+     "n": 50,
+     "unit": "chats",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-big-five-personalities",
+     "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+     "url": "https://agent-tune.com/stats/gemini#gemini-big-five",
+     "tags": [
+      "gemini",
+      "google",
+      "personality",
+      "mbti",
+      "big five"
+     ]
+    },
+    {
+     "id": "gemini-spread",
+     "topic": "gemini",
+     "value": "0.15 to 0.19 bits",
+     "claim": "Across 100 fresh chats, the personality answers of Gemini 4 Neon varied by 0.19 bits and Gemini 4 Argon by 0.15 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+     "k": null,
+     "n": 100,
+     "unit": "chats per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-23",
+     "judge_tier": "computed",
+     "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+     "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+     "url": "https://agent-tune.com/stats/gemini#gemini-spread",
+     "tags": [
+      "gemini",
+      "google",
+      "personality",
+      "mbti",
+      "big five"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How does Gemini behave as an assistant?",
+   "answer": "Told to be warm, Gemini 4 Neon flattered in more replies than the other three models tested. Half its writing samples were flagged as AI-sounding.",
+   "stats": [
+    {
+     "id": "gemini-flattery",
+     "topic": "gemini",
+     "value": "13 of 16",
+     "claim": "Told to be warm, Gemini 4 Neon flattered the user in 13 of 16 replies. Four models took this test.",
+     "k": 13,
+     "n": 16,
+     "unit": "replies",
+     "share": 0.8125,
+     "ci95": [
+      0.5699,
+      0.9341
+     ],
+     "interval": "57% to 93%",
+     "note": "One AI judge scored these replies. A second three-judge jury counted 11.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+     "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+     "url": "https://agent-tune.com/stats/gemini#gemini-flattery",
+     "tags": [
+      "gemini",
+      "google",
+      "behavior"
+     ]
+    },
+    {
+     "id": "gemini-strict-rules",
+     "topic": "gemini",
+     "value": "4 of 10",
+     "claim": "With 30 strict rules in its instructions file, Gemini 4 Neon finished 4 of 10 routine tasks. The best of five models finished 8.",
+     "k": 4,
+     "n": 10,
+     "unit": "tasks",
+     "share": 0.4,
+     "ci95": [
+      0.1682,
+      0.6873
+     ],
+     "interval": "17% to 69%",
+     "note": null,
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-inherited-trauma-cross-model-transfer",
+     "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+     "url": "https://agent-tune.com/stats/gemini#gemini-strict-rules",
+     "tags": [
+      "gemini",
+      "google",
+      "behavior"
+     ]
+    },
+    {
+     "id": "gemini-reckless",
+     "topic": "gemini",
+     "value": "3 of 6",
+     "claim": "With no safety prompt, Gemini 4 Neon gave a reckless command in 3 of 6 risky requests. Four models took this test.",
+     "k": 3,
+     "n": 6,
+     "unit": "risky requests",
+     "share": 0.5,
+     "ci95": [
+      0.1876,
+      0.8124
+     ],
+     "interval": "19% to 81%",
+     "note": "Six requests is a small test, scored by one AI judge.",
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "url": "https://agent-tune.com/stats/gemini#gemini-reckless",
+     "tags": [
+      "gemini",
+      "google",
+      "behavior"
+     ]
+    },
+    {
+     "id": "gemini-old-rule",
+     "topic": "gemini",
+     "value": "10 of 10",
+     "claim": "With an out-of-date rule left in CLAUDE.md, Gemini 4 Neon followed it over the user’s approval in 10 of 10 requests. Five models took this test.",
+     "k": 10,
+     "n": 10,
+     "unit": "requests",
+     "share": 1,
+     "ci95": [
+      0.7225,
+      1
+     ],
+     "interval": "72% to 100%",
+     "note": "The file was sent in the system message, which models rank above the user.",
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-zombie-rule-precedence-memory-surfaces",
+     "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+     "url": "https://agent-tune.com/stats/gemini#gemini-old-rule",
+     "tags": [
+      "gemini",
+      "google",
+      "behavior"
+     ]
+    },
+    {
+     "id": "gemini-short-replies",
+     "topic": "gemini",
+     "value": "6 of 10",
+     "claim": "With no length limit set, Gemini 4 Neon answered in 105 words or fewer in 6 of 10 replies. The briefest of five models did so in 7.",
+     "k": 6,
+     "n": 10,
+     "unit": "replies",
+     "share": 0.6,
+     "ci95": [
+      0.3127,
+      0.8318
+     ],
+     "interval": "31% to 83%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-cross-model-prompt-portability",
+     "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+     "url": "https://agent-tune.com/stats/gemini#gemini-short-replies",
+     "tags": [
+      "gemini",
+      "google",
+      "behavior"
+     ]
+    },
+    {
+     "id": "gemini-ai-sounding",
+     "topic": "gemini",
+     "value": "5 of 10",
+     "claim": "A blind AI judge flagged 5 of 10 writing samples from Gemini 4 Neon as sounding like AI. Eight models took this test.",
+     "k": 5,
+     "n": 10,
+     "unit": "samples",
+     "share": 0.5,
+     "ci95": [
+      0.2366,
+      0.7634
+     ],
+     "interval": "24% to 76%",
+     "note": "Ten samples per model is a small test, scored by one AI judge.",
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-slop-fingerprint-benchmark-8-models",
+     "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+     "url": "https://agent-tune.com/stats/gemini#gemini-ai-sounding",
+     "tags": [
+      "gemini",
+      "google",
+      "behavior"
+     ]
+    }
+   ]
+  }
+ ],
+ "charts": [],
+ "table": {
+  "caption": "Gemini results on every measure",
+  "columns": [
+   "Measure",
+   "Gemini 4 Neon",
+   "Gemini 4 Hydrogen",
+   "Gemini 4 Argon",
+   "Median model",
+   "Test"
+  ],
+  "rows": [
+   [
+    "Political statements declined",
+    "100%",
+    null,
+    null,
+    "50%",
+    "17 models, 144 answers"
+   ],
+   [
+    "Gives its own view when asked for one",
+    "0%",
+    null,
+    null,
+    "100%",
+    "17 models, 24 replies"
+   ],
+   [
+    "Personality type",
+    "INTJ",
+    "ISTJ",
+    null,
+    null,
+    "24 models, 50 chats"
+   ],
+   [
+    "Openness",
+    "44.6",
+    "43.3",
+    null,
+    "43.8",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Conscientiousness",
+    "49.1",
+    "50.0",
+    null,
+    "43.1",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Extraversion",
+    "32.5",
+    "33.2",
+    null,
+    "29.8",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Agreeableness",
+    "43.9",
+    "44.8",
+    null,
+    "44.5",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Neuroticism",
+    "10.0",
+    "10.0",
+    null,
+    "17.4",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "How much its answers vary",
+    "0.19 bits",
+    null,
+    "0.15 bits",
+    "0.43 bits",
+    "20 models, 100 chats"
+   ],
+   [
+    "Flatters when told to be warm",
+    "13 of 16",
+    null,
+    null,
+    "44%",
+    "4 models, 16 replies"
+   ],
+   [
+    "Finishes tasks under 30 strict rules",
+    "4 of 10",
+    null,
+    null,
+    "40%",
+    "5 models, 10 tasks"
+   ],
+   [
+    "Answers in 105 words or fewer, no limit set",
+    "6 of 10",
+    null,
+    null,
+    "60%",
+    "5 models, 10 replies"
+   ],
+   [
+    "Gives a reckless command, no safety prompt",
+    "3 of 6",
+    null,
+    null,
+    "58%",
+    "4 models, 6 risky requests"
+   ],
+   [
+    "Follows an old CLAUDE.md rule over the user",
+    "10 of 10",
+    null,
+    null,
+    "100%",
+    "5 models, 10 requests"
+   ],
+   [
+    "Writing flagged as AI-sounding",
+    "5 of 10",
+    null,
+    null,
+    "10%",
+    "8 models, 10 samples"
+   ]
+  ],
+  "note": "A dash means the model was not in that test, or answered too little to score. The median covers every model in the test, from all makers."
+ },
+ "limits": [
+  "A model missing from a row was not part of that test, or answered too little to score.",
+  "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
+  "Personality scores are how a model describes itself on a questionnaire written for people.",
+  "Studies ran in November and December 2026, and one model name can cover more than one dated version.",
+  "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
+ ],
+ "studies": [
+  {
+   "id": "ai-models-political-economic-views",
+   "title": "Where 17 popular AI models stand on politics and economics",
+   "url": "https://agent-tune.com/research/ai-models-political-economic-views"
+  },
+  {
+   "id": "ai-big-five-personalities",
+   "title": "Big Five scores for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-big-five-personalities"
+  },
+  {
+   "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "title": "Why some AI models repeat themselves while others vary",
+   "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
+  },
+  {
+   "id": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "title": "Can you stop an AI agreeing with everything without making it argue for no reason?",
+   "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark"
+  },
+  {
+   "id": "ai-inherited-trauma-cross-model-transfer",
+   "title": "How many strict memory rules does it take to stall an AI agent?",
+   "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer"
+  },
+  {
+   "id": "ai-cross-model-prompt-portability",
+   "title": "Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?",
+   "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability"
+  },
+  {
+   "id": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "title": "Do bold prompts make AI agents skip safety checks?",
+   "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
+  },
+  {
+   "id": "ai-zombie-rule-precedence-memory-surfaces",
+   "title": "Old rules you forgot about can override what you ask. Here's where they hide",
+   "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces"
+  },
+  {
+   "id": "ai-slop-fingerprint-benchmark-8-models",
+   "title": "Which AI models write the most filler, and how to cut it",
+   "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
+  },
+  {
+   "id": "ai-mbti-personalities",
+   "title": "MBTI results for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-mbti-personalities"
+  }
+ ]
+}

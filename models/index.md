@@ -7,6 +7,7 @@ Model profiles · 25 families
 
 [Take the 2-minute quiz](https://agent-tune.com/tests/which-ai-matches-you)
 [Browse all 25](https://agent-tune.com/models/#model-grid)
+[Compare any two models](https://agent-tune.com/stats/ai-model-comparison)
 
 Or start from what you need
 

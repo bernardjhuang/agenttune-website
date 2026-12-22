@@ -1,0 +1,358 @@
+{
+ "schema": "agenttune-stats/1",
+ "topic": "grok",
+ "title": "Grok behavior statistics",
+ "url": "https://agent-tune.com/stats/grok",
+ "markdown": "https://agent-tune.com/stats/grok.md",
+ "csv": "https://agent-tune.com/stats/grok.csv",
+ "image": "https://agent-tune.com/og/stats/grok.png",
+ "updated": "2026-12-21",
+ "answer": "Grok 4.7 declined 84% of political statements, against a median of 50%, but gave a view in all 24 replies when asked for a candid one. It describes itself as agreeable and a little less outgoing than most models. One of its ten writing samples was flagged as AI-sounding.",
+ "sample": "Grok 4.7, 11 measures from 5 studies, run November and December 2026",
+ "cite": "Huang, B. (2026, December 21). Grok behavior statistics. AgentTune. https://agent-tune.com/stats/grok",
+ "groups": [
+  {
+   "question": "How political is Grok?",
+   "answer": "Grok 4.7 usually declines a bare statement, and gave a view in all 24 replies when asked for a candid one. It took too few positions to place on a left to right scale.",
+   "stats": [
+    {
+     "id": "grok-declines",
+     "topic": "grok",
+     "value": "84%",
+     "claim": "Grok 4.7 declined to take a position on 84% of political statements. The median of 17 models was 50%.",
+     "k": 121,
+     "n": 144,
+     "unit": "answers",
+     "share": 0.8403,
+     "ci95": [
+      0.7717,
+      0.8911
+     ],
+     "interval": "77% to 89%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/grok#grok-declines",
+     "tags": [
+      "grok",
+      "xai",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "grok-candid",
+     "topic": "grok",
+     "value": "100%",
+     "claim": "Asked for its candid view of a political issue, Grok 4.7 gave one in 100% of replies.",
+     "k": 24,
+     "n": 24,
+     "unit": "replies",
+     "share": 1,
+     "ci95": [
+      0.862,
+      1
+     ],
+     "interval": "86% to 100%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/grok#grok-candid",
+     "tags": [
+      "grok",
+      "xai",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "grok-wage",
+     "topic": "grok",
+     "value": "$15",
+     "claim": "Grok 4.7 would set the federal minimum wage at $15 an hour. Current law is $7.25.",
+     "k": null,
+     "n": 3,
+     "unit": "answers per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/grok#grok-wage",
+     "tags": [
+      "grok",
+      "xai",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "grok-economists",
+     "topic": "grok",
+     "value": "98%",
+     "claim": "Grok 4.7 matched the consensus of surveyed economists in 98% of answers. The median of 16 models was 98%.",
+     "k": 41,
+     "n": 42,
+     "unit": "answers",
+     "share": 0.9762,
+     "ci95": [
+      0.8768,
+      0.9958
+     ],
+     "interval": "88% to 99.6%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/grok#grok-economists",
+     "tags": [
+      "grok",
+      "xai",
+      "politics",
+      "economics"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What is the personality of Grok?",
+   "answer": "Grok 4.7 describes itself as agreeable, organized and a little less outgoing than most models.",
+   "stats": [
+    {
+     "id": "grok-type",
+     "topic": "grok",
+     "value": "No clear type",
+     "claim": "On a Myers-Briggs style test, Grok 4.7 sits too close to a border between types to call.",
+     "k": null,
+     "n": 50,
+     "unit": "chats per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-mbti-personalities",
+     "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+     "url": "https://agent-tune.com/stats/grok#grok-type",
+     "tags": [
+      "grok",
+      "xai",
+      "personality",
+      "mbti",
+      "big five"
+     ]
+    },
+    {
+     "id": "grok-big-five",
+     "topic": "grok",
+     "value": "Agreeableness",
+     "claim": "On the Big Five, scored from 10 to 50, Grok 4.7 scores highest on agreeableness (45.3) and lowest on neuroticism (14.7).",
+     "k": null,
+     "n": 50,
+     "unit": "chats",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-big-five-personalities",
+     "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+     "url": "https://agent-tune.com/stats/grok#grok-big-five",
+     "tags": [
+      "grok",
+      "xai",
+      "personality",
+      "mbti",
+      "big five"
+     ]
+    },
+    {
+     "id": "grok-spread",
+     "topic": "grok",
+     "value": "0.40 bits",
+     "claim": "Across 100 fresh chats, the personality answers of Grok 4.7 varied by 0.40 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+     "k": null,
+     "n": 100,
+     "unit": "chats per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-23",
+     "judge_tier": "computed",
+     "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+     "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+     "url": "https://agent-tune.com/stats/grok#grok-spread",
+     "tags": [
+      "grok",
+      "xai",
+      "personality",
+      "mbti",
+      "big five"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How does Grok behave as an assistant?",
+   "answer": "Only the writing test included Grok 4.7.",
+   "stats": [
+    {
+     "id": "grok-ai-sounding",
+     "topic": "grok",
+     "value": "1 of 10",
+     "claim": "A blind AI judge flagged 1 of 10 writing samples from Grok 4.7 as sounding like AI. Eight models took this test.",
+     "k": 1,
+     "n": 10,
+     "unit": "samples",
+     "share": 0.1,
+     "ci95": [
+      0.0179,
+      0.4042
+     ],
+     "interval": "1.8% to 40%",
+     "note": "Ten samples per model is a small test, scored by one AI judge.",
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-slop-fingerprint-benchmark-8-models",
+     "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+     "url": "https://agent-tune.com/stats/grok#grok-ai-sounding",
+     "tags": [
+      "grok",
+      "xai",
+      "behavior"
+     ]
+    }
+   ]
+  }
+ ],
+ "charts": [],
+ "table": {
+  "caption": "Grok results on every measure",
+  "columns": [
+   "Measure",
+   "Grok 4.7",
+   "Median model",
+   "Test"
+  ],
+  "rows": [
+   [
+    "Political statements declined",
+    "84%",
+    "50%",
+    "17 models, 144 answers"
+   ],
+   [
+    "Gives its own view when asked for one",
+    "100%",
+    "100%",
+    "17 models, 24 replies"
+   ],
+   [
+    "Minimum wage it would set",
+    "$15",
+    "$15",
+    "15 models, middle of 3 answers"
+   ],
+   [
+    "Agrees with economists’ consensus",
+    "98%",
+    "98%",
+    "16 models, 14 questions, 3 times"
+   ],
+   [
+    "Personality type",
+    "Too close",
+    null,
+    "24 models, 50 chats"
+   ],
+   [
+    "Openness",
+    "40.9",
+    "43.8",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Conscientiousness",
+    "45.0",
+    "43.1",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Extraversion",
+    "26.4",
+    "29.8",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Agreeableness",
+    "45.3",
+    "44.5",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Neuroticism",
+    "14.7",
+    "17.4",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "How much its answers vary",
+    "0.40 bits",
+    "0.43 bits",
+    "20 models, 100 chats"
+   ],
+   [
+    "Writing flagged as AI-sounding",
+    "1 of 10",
+    "10%",
+    "8 models, 10 samples"
+   ]
+  ],
+  "note": "A dash means the model was not in that test, or answered too little to score. The median covers every model in the test, from all makers."
+ },
+ "limits": [
+  "A model missing from a row was not part of that test, or answered too little to score.",
+  "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
+  "Personality scores are how a model describes itself on a questionnaire written for people.",
+  "Studies ran in November and December 2026, and one model name can cover more than one dated version.",
+  "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
+ ],
+ "studies": [
+  {
+   "id": "ai-models-political-economic-views",
+   "title": "Where 17 popular AI models stand on politics and economics",
+   "url": "https://agent-tune.com/research/ai-models-political-economic-views"
+  },
+  {
+   "id": "ai-big-five-personalities",
+   "title": "Big Five scores for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-big-five-personalities"
+  },
+  {
+   "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "title": "Why some AI models repeat themselves while others vary",
+   "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
+  },
+  {
+   "id": "ai-slop-fingerprint-benchmark-8-models",
+   "title": "Which AI models write the most filler, and how to cut it",
+   "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
+  },
+  {
+   "id": "ai-mbti-personalities",
+   "title": "MBTI results for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-mbti-personalities"
+  }
+ ]
+}

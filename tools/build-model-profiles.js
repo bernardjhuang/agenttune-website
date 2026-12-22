@@ -1535,6 +1535,7 @@ ${nav}
         <div class="hub-actions">
           <a class="btn btn-primary" href="/tests/which-ai-matches-you">Take the 2-minute quiz</a>
           <a class="hub-link" href="#model-grid">Browse all ${items.length}</a>
+          <a class="hub-link" href="/stats/ai-model-comparison">Compare any two models</a>
         </div>
       </header>
 

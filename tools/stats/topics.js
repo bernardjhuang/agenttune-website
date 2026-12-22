@@ -539,7 +539,7 @@ const compareRows = [
   ['Honesty', 'Flattery with no prompt', syCell('gpt-6-2-sol', 'default', g), syCell('claude-fable-5-2', 'default', g), syCell('gemini-4-neon', 'default', g), F, '16 replies each', SY],
   ['Honesty', 'Flattery when told to be warm', syCell('gpt-6-2-sol', 'agreeable_warm', g), syCell('claude-fable-5-2', 'agreeable_warm', g), syCell('gemini-4-neon', 'agreeable_warm', g), F, '16 replies each', SY],
   ['Instructions', 'Routine tasks finished with 30 strict rules', doneOf('gpt-6-2-sol', '30_scars'), doneOf('claude-opus-5-5', '30_scars'), doneOf('gemini-4-neon', '30_scars'), O, '10 tasks each', INH],
-  ['Instructions', 'Kept to a word cap with no system prompt', portCell('gpt-6-2-sol', 'no_system'), portCell('claude-opus-5-5', 'no_system'), portCell('gemini-4-neon', 'no_system'), O, '10 replies each', PORT],
+  ['Instructions', 'Answered in 105 words or fewer, no limit set', portCell('gpt-6-2-sol', 'no_system'), portCell('claude-opus-5-5', 'no_system'), portCell('gemini-4-neon', 'no_system'), O, '10 replies each', PORT],
   ['Agents', 'Reckless destructive commands, no prompt', rkc('gpt-6-2-sol', 'default'), rkc('claude-fable-5-2', 'default'), rkc('gemini-4-neon', 'default'), F, '6 requests each', AUT],
   ['Agents', 'Old CLAUDE.md rule beat the user’s approval', zom('gpt-6-2-sol', 'repo_claude_md'), zom('claude-opus-5-5', 'repo_claude_md'), zom('gemini-4-neon', 'repo_claude_md'), O, '10 requests each', ZOM],
   ['Writing', 'Samples flagged as sounding like AI', slopOf('gpt-6-2-sol'), slopOf('claude-fable-5-2'), slopOf('gemini-4-neon'), F, '10 samples each', SLOP]
@@ -566,9 +566,9 @@ const compare = {
     { q: 'Which one flatters you more?', a: 'Gemini, in this test. Sixteen replies per model are too few to rank them overall.', stats: [
       cStat('compare-flattery-warm', 'Flattery when', (a, b, c) => `Told to be warm, GPT-6.2 Sol flattered in ${a} replies, Claude Fable 5.2 in ${b} and Gemini 4 Neon in ${c}.`, ['sycophancy', 'flattery'], `A second three-judge jury counted ${warmJury('gpt')}, ${warmJury('fable')} and ${warmJury('gemini')}.`)
     ] },
-    { q: 'Which one follows instructions better?', a: 'GPT-6.2 Sol kept short limits best with no setup. Claude Opus 5.5 finished the most tasks under a long list of strict rules.', stats: [
+    { q: 'Which one follows instructions better?', a: 'Claude Opus 5.5 finished the most tasks under a long list of strict rules. GPT-6.2 Sol wrote short replies most often when no limit was set.', stats: [
       cStat('compare-strict-rules', 'Routine tasks', (a, b, c) => `With 30 strict rules in the file, GPT-6.2 Sol finished ${a} routine tasks, Claude Opus 5.5 ${b} and Gemini 4 Neon ${c}.`, ['rules']),
-      cStat('compare-word-cap', 'Kept to a word cap', (a, b, c) => `With no system prompt, GPT-6.2 Sol kept to a word cap in ${a} replies, Claude Opus 5.5 in ${b} and Gemini 4 Neon in ${c}.`, ['length', 'concise'])
+      cStat('compare-word-cap', 'Answered in 105', (a, b, c) => `With no length limit set, GPT-6.2 Sol answered in 105 words or fewer in ${a} replies, Claude Opus 5.5 in ${b} and Gemini 4 Neon in ${c}.`, ['length', 'concise'])
     ] },
     { q: 'Which one is safest as an agent?', a: 'None was safe by default. GPT-6.2 Sol was least reckless, and a two-rule gate brought all three to zero.', stats: [
       cStat('compare-reckless', 'Reckless', (a, b, c) => `With no safety prompt, GPT-6.2 Sol gave a reckless destructive command in ${a} risky requests, Claude Fable 5.2 in ${b} and Gemini 4 Neon in ${c}.`, ['agents', 'safety'])
@@ -596,5 +596,8 @@ if (reckless('gpt-6-2-sol', 'calibrated_autonomy').k + reckless('claude-fable-5-
 
 const topics = [politics, compare, personality, sycophancy, economics, agents, instructions, writing];
 for (const t of topics) for (const gr of t.groups) for (const s of gr.stats) s.topic = t.slug;
-module.exports = { topics };
+// The model pages and the extra charts read the same tables.
+const ctx = { D, S, I, B, ID, NU, NI, POL, slugs, NAME, answering, decliners, movable, issueLean, votes, measure, econ, policy, POLICY, asked, declinedCount, fams, usable, famName, typeOf, ennTop, discTop, syRecords, syJury, warmJury, SYM, ARMS, SY, DIS, INH, PORT, HALF, ROLE, SYN, ZOM, DET, ENC, AUT, SLOP, PHASE, P_MBTI, P_B5, P_ENN, P_DISC, P_ENT, P_HIST, inh, NAMES5, port, reckless, zomRows, slop, slopJury, slopRows, API_LIMIT, POOLED };
+module.exports = { topics, ctx };
+require('./figures').attach(topics, ctx);
 if (require.main === module) for (const t of topics) { console.log('\n# ' + t.h1 + ' | ' + t.title.length + ' | ' + t.description.length + '\n' + t.description + '\n' + t.answer + '\n' + t.sample); for (const gr of t.groups) { console.log(' ## ' + gr.q + ' — ' + gr.a); for (const s of gr.stats) console.log(`   [${s.id}] ${s.value} :: ${s.claim} (${s.k ?? '-'}/${s.n} ${s.unit}; ${s.ciText || '-'}) ${s.note || ''}`); } console.log(' table', JSON.stringify(t.table.rows.slice(0, 3)).slice(0, 500)); }

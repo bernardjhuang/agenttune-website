@@ -65,10 +65,12 @@
       b('Save as image', () => { saveImage(li); track('stats_image'); })));
   }
 
-  const figure = document.querySelector('[data-share-title]');
-  figure?.querySelector('[data-chart-actions]')?.prepend(shareButton('st-action is-primary', base, figure.dataset.shareTitle));
-  document.querySelector('#embed-code')?.addEventListener('focus', (e) => e.target.select());
-  document.querySelector('.st-embed')?.addEventListener('toggle', (e) => { if (e.target.open) { track('stats_embed'); const t = e.target.querySelector('textarea'); t.focus(); } });
+  for (const figure of document.querySelectorAll('[data-share-title]')) {
+    const sub = figure.classList.contains('is-sub');
+    figure.querySelector('[data-chart-actions]')?.prepend(shareButton(sub ? 'st-link' : 'st-action is-primary', sub ? `${base}#${figure.id}` : base, figure.dataset.shareTitle));
+  }
+  for (const t of document.querySelectorAll('.st-embed textarea')) t.addEventListener('focus', () => t.select());
+  for (const d of document.querySelectorAll('.st-embed')) d.addEventListener('toggle', () => { if (d.open) { track('stats_embed'); d.querySelector('textarea').focus(); } });
   const cite = document.querySelector('[data-cite]');
   if (cite) { const x = el('button', { type: 'button', className: 'st-action', textContent: 'Copy citation' }); x.addEventListener('click', () => { copy(cite.textContent.trim(), 'Citation copied'); track('stats_cite'); }); cite.after(x); }
 
@@ -86,6 +88,30 @@
     });
   }
 
+  /* Compare two models: recolor the dots that are already on the page */
+  for (const box of document.querySelectorAll('[data-explore]')) {
+    const picks = [...box.querySelectorAll('[data-pick]')], more = box.querySelector('[data-explore-more]');
+    const params = new URLSearchParams(location.search), valid = (v, s) => [...s.options].some((o) => o.value === v);
+    picks.forEach((s) => { const v = params.get(s.dataset.pick); if (v && valid(v, s)) s.value = v; });
+    const draw = () => {
+      const chosen = picks.map((s) => s.value);
+      for (const row of box.querySelectorAll('.st-dots-row')) {
+        const dots = [...row.querySelectorAll('[data-m]')];
+        dots.forEach((d) => d.classList.remove('is-on-1', 'is-on-2'));
+        chosen.forEach((m, i) => {
+          const d = dots.find((x) => x.dataset.m === m), out = row.querySelector(`[data-out="${'ab'[i]}"]`);
+          d?.classList.add(`is-on-${i + 1}`); out.textContent = d ? d.dataset.t : 'No score'; out.classList.toggle('is-none', !d);
+        });
+      }
+      if (more) more.href = `${more.pathname}?a=${chosen[0]}&b=${chosen[1]}`;
+    };
+    picks.forEach((s) => s.addEventListener('change', () => {
+      draw(); track('stats_compare');
+      const u = new URL(location.href); picks.forEach((p) => u.searchParams.set(p.dataset.pick, p.value)); history.replaceState(null, '', u);
+    }));
+    box.querySelector('[data-explore-pick]').hidden = false; box.querySelector('[data-explore-names]').hidden = true; draw(); // the pickers carry the colors now
+  }
+
   /* Hub: find a statistic */
   const form = document.querySelector('[data-stat-find]');
   if (form) {
@@ -96,8 +122,9 @@
       for (const s of sections) {
         let hits = 0;
         for (const r of s.querySelectorAll('[data-row]')) { const show = words.length ? words.every((w) => r.dataset.find.includes(w)) : r.dataset.lead === '1'; r.hidden = !show; hits += show; }
-        s.hidden = !hits; n += hits;
+        s.hidden = !hits; n += hits; s.querySelector('.st-topic-body')?.classList.toggle('is-searching', words.length > 0);
       }
+      for (const x of document.querySelectorAll('[data-hub-extra]')) x.hidden = words.length > 0;
       status.textContent = !words.length ? '' : n ? `${n} ${n === 1 ? 'statistic matches' : 'statistics match'}` : 'No statistic matches. Try a model name, a topic or one shorter word.';
     };
     input.addEventListener('input', run); form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
@@ -114,5 +141,5 @@
     tip.style.left = `${Math.max(8, Math.min(innerWidth - t.width - 8, r.left + r.width / 2 - t.width / 2)) + scrollX}px`;
     tip.style.top = `${(r.top - t.height - 8 > 0 ? r.top - t.height - 8 : r.bottom + 8) + scrollY}px`;
   };
-  if (figure) { figure.addEventListener('pointerover', show); figure.addEventListener('pointerleave', hide); figure.addEventListener('click', show); }
+  for (const box of document.querySelectorAll('figure, [data-explore]')) { box.addEventListener('pointerover', show); box.addEventListener('pointerleave', hide); box.addEventListener('click', show); }
 })();

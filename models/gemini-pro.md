@@ -370,3 +370,5 @@ Huang, B. (2026, December 21). What Gemini Pro & Neon are like to work with [Mod
 [← All Model Profiles](https://agent-tune.com/models/)
 [All Models](https://agent-tune.com/models/)
 [Research Studies →](https://agent-tune.com/research)
+
+Compare with other models: [Gemini statistics](https://agent-tune.com/stats/gemini)

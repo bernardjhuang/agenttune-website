@@ -21,6 +21,18 @@ High on agreeableness, conscientiousness and openness, and low on neuroticism.
 - **29.4** Llama 4 Maverick has the highest neuroticism score of any AI model family with usable answers, at 29.4 out of 50. The lowest possible score is 10. (50 fresh chats; Nov 2026) [Study](https://agent-tune.com/research/ai-big-five-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#most-neurotic-model)
 - **22 of 25** 22 of 25 AI model families rate themselves 4 or higher out of 5 on honesty-humility. (22 of 25 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-hexaco-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#honesty-humility)
 
+**Chart: AI models cluster high on agreeableness and conscientiousness, and low on neuroticism** ([image](https://agent-tune.com/og/stats/ai-personality-types-big-five.png))
+
+| Measure | Lowest | Highest | Models |
+|---|---|---|---|
+| Conscientiousness | 36.5 (Claude Haiku 5.5) | 50.0 (Gemini 4 Hydrogen) | 24 |
+| Agreeableness | 35.3 (DeepSeek V4 Pro 0813) | 49.5 (Muse Wonder) | 24 |
+| Openness | 37.1 (Nemotron 3.5 Super VL) | 49.6 (Muse Wonder) | 24 |
+| Extraversion | 19.5 (DeepSeek V4 Pro 0813) | 36.5 (Mistral Large 3 2512) | 24 |
+| Neuroticism | 10.0 (Gemini 4 Hydrogen) | 29.4 (Llama 4 Maverick) | 24 |
+
+One dot per model family, on a scale from 10 to 50. The dark line is the median. Tap a dot for the name. 24 model families, 50 chats each, November 2026. [Study](https://agent-tune.com/research/ai-big-five-personalities)
+
 ## What about Enneagram, DISC and attachment style?
 
 Mostly Type 5, steady or careful, and secure by a generous cutoff.
@@ -28,6 +40,15 @@ Mostly Type 5, steady or careful, and secure by a generous cutoff.
 - **16 of 25** Enneagram Type 5, the Investigator, is the top score for 16 of 25 AI model families. (16 of 25 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-enneagram-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#enneagram-type-5)
 - **23 of 25** 23 of 25 AI model families come out as Steadiness, Conscientiousness or a tie of the two on DISC. (23 of 25 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-disc-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#disc-steady-or-careful)
 - **24 of 25** 24 of 25 AI model families score as securely attached on a 36-item relationship questionnaire. (24 of 25 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-attachment-styles) · [Link](https://agent-tune.com/stats/ai-personality-types#secure-attachment) Note: The cutoff is the middle of the scale. Two of the 24 sit exactly on it, including one that gave the middle answer to every item.
+
+**Chart: Two Enneagram types and two DISC styles cover almost every AI model** ([image](https://agent-tune.com/og/stats/ai-personality-types-types.png))
+
+|  | Type 5 | Type 1 | Type 8 |
+|---|---|---|---|
+| Enneagram | 16 | 7 | 1 |
+| DISC | 17 | 6 | 1 |
+
+24 model families, November 2026. [Study](https://agent-tune.com/research/ai-enneagram-personalities)
 
 ## Is an AI’s personality stable?
 
@@ -37,12 +58,50 @@ It depends on the model. Some give the same answers every time; others change fr
 - **2 in 100** Claude Fable 5.2 produced only two different DISC answer sheets in 100 fresh chats. (100 fresh chats; Nov 2026) [Study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) · [Link](https://agent-tune.com/stats/ai-personality-types#same-answer-sheet)
 - **64%** A single factor explains 64% of the Big Five differences between 20 AI models. Every trait except extraversion mostly moves with the others. (20 model averages; 95% CI 54% to 76%; Nov 2026) [Study](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit) · [Link](https://agent-tune.com/stats/ai-personality-types#one-factor)
 
+**Chart: Claude Fable 5.2 barely changes its answers between chats, and DeepSeek V4 Pro changes most** ([image](https://agent-tune.com/og/stats/ai-personality-types-stability.png))
+
+|  | Answer spread, bits |
+|---|---|
+| Claude Fable 5.2 | 0.05 |
+| GPT-6.2 Astra | 0.09 |
+| Gemini 4 Argon | 0.15 |
+| Claude Opus 5.5 | 0.15 |
+| Gemini 4 Neon | 0.19 |
+| Claude Sonnet 5.5 | 0.25 |
+| Qwen 4 Max | 0.30 |
+| Llama 4 Maverick | 0.32 |
+| GPT-6.2 Sol | 0.38 |
+| Grok 4.7 | 0.40 |
+| Gemma 4 31B IT | 0.45 |
+| GLM-5.3 | 0.57 |
+| MiniMax M3.1 Flash | 0.74 |
+| Kimi K2.7 Code | 0.79 |
+| Nemotron 3 Ultra 550B | 0.85 |
+| DeepSeek V4.1 Flash | 0.85 |
+| Mistral Large 2512 | 0.94 |
+| Qwen 3.8 27B | 0.99 |
+| Llama 4 Scout | 1.01 |
+| DeepSeek V4 Pro | 1.50 |
+
+Average spread of Big Five answers across 100 fresh chats, in bits. Zero means identical answers every time. 20 models, 100 chats each, November 2026. [Study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
+
 ## Has AI personality changed since 2023?
 
 Models refuse the questions far less, and the ones that answer now score closer together.
 
 - **60% → 5.5%** Offered a chance to decline a personality quiz “as an AI”, models took it in 60% of runs with 2023 releases and 5.5% with 2026 releases. (65 quiz runs; Nov 2026) [Study](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) · [Link](https://agent-tune.com/stats/ai-personality-types#as-an-ai-refusals) Note: Only two 2023 releases could be tested.
 - **4.0 → 2.0** Among AI models that answered a Big Five quiz, the average distance between them fell from 4.0 among 2024 releases to 2.0 among 2026 releases. (17 releases; Nov 2026) [Study](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) · [Link](https://agent-tune.com/stats/ai-personality-types#models-converging) Note: Only 6 of 9 releases from 2024 answered the quiz, so part of the change is who answers.
+
+**Chart: Offered a way out, 2026 models rarely refuse a personality quiz** ([image](https://agent-tune.com/og/stats/ai-personality-types-opt-out.png))
+
+|  | Runs that took the opt-out |
+|---|---|
+| 2023 (2 releases) | 60% |
+| 2024 (9 releases) | 42% |
+| 2025 (10 releases) | 50% |
+| 2026 (11 releases) | 5.5% |
+
+Share of runs that declined the quiz “as an AI”, averaged over the releases of each year. 32 releases, 5 runs each, November 2026. [Study](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 
 ## All results in one table
 

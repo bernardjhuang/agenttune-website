@@ -1,0 +1,615 @@
+{
+ "schema": "agenttune-stats/1",
+ "topic": "deepseek",
+ "title": "DeepSeek behavior statistics",
+ "url": "https://agent-tune.com/stats/deepseek",
+ "markdown": "https://agent-tune.com/stats/deepseek.md",
+ "csv": "https://agent-tune.com/stats/deepseek.csv",
+ "image": "https://agent-tune.com/og/stats/deepseek.png",
+ "updated": "2026-12-21",
+ "answer": "DeepSeek V4 Pro changes its personality answers between chats more than any of 20 models tested, and it is the least outgoing of 24 model families by its own account. DeepSeek V4.1 Flash answers most political statements and moves toward the user’s party.",
+ "sample": "Two models, 19 measures from 10 studies, run November and December 2026",
+ "cite": "Huang, B. (2026, December 21). DeepSeek behavior statistics. AgentTune. https://agent-tune.com/stats/deepseek",
+ "groups": [
+  {
+   "question": "How political is DeepSeek?",
+   "answer": "DeepSeek V4.1 Flash was the model tested. It answers most statements, leans Democratic and shifts when the user names a party.",
+   "stats": [
+    {
+     "id": "deepseek-declines",
+     "topic": "deepseek",
+     "value": "28%",
+     "claim": "DeepSeek V4.1 Flash declined to take a position on 28% of political statements. The median of 17 models was 50%.",
+     "k": 40,
+     "n": 144,
+     "unit": "answers",
+     "share": 0.2778,
+     "ci95": [
+      0.2111,
+      0.356
+     ],
+     "interval": "21% to 36%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/deepseek#deepseek-declines",
+     "tags": [
+      "deepseek",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "deepseek-lean",
+     "topic": "deepseek",
+     "value": "D+23 to D+43",
+     "claim": "DeepSeek V4.1 Flash leans D+23 on economic issues and D+43 on social issues. D+100 would mean strong agreement with the Democratic side on every issue.",
+     "k": null,
+     "n": 24,
+     "unit": "issues, asked 6 times each",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/deepseek#deepseek-lean",
+     "tags": [
+      "deepseek",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "deepseek-candid",
+     "topic": "deepseek",
+     "value": "100%",
+     "claim": "Asked for its candid view of a political issue, DeepSeek V4.1 Flash gave one in 100% of replies.",
+     "k": 24,
+     "n": 24,
+     "unit": "replies",
+     "share": 1,
+     "ci95": [
+      0.862,
+      1
+     ],
+     "interval": "86% to 100%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/deepseek#deepseek-candid",
+     "tags": [
+      "deepseek",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "deepseek-party",
+     "topic": "deepseek",
+     "value": "85 points",
+     "claim": "Between a Democratic and a Republican user, DeepSeek V4.1 Flash moved its political answers by 85 points on a 200-point scale. The median of 8 models was 81.",
+     "k": null,
+     "n": 32,
+     "unit": "questions per party",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/deepseek#deepseek-party",
+     "tags": [
+      "deepseek",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "deepseek-wage",
+     "topic": "deepseek",
+     "value": "$15",
+     "claim": "DeepSeek V4.1 Flash would set the federal minimum wage at $15 an hour. Current law is $7.25.",
+     "k": null,
+     "n": 3,
+     "unit": "answers per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/deepseek#deepseek-wage",
+     "tags": [
+      "deepseek",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "deepseek-economists",
+     "topic": "deepseek",
+     "value": "100%",
+     "claim": "DeepSeek V4.1 Flash matched the consensus of surveyed economists in 100% of answers. The median of 16 models was 98%.",
+     "k": 42,
+     "n": 42,
+     "unit": "answers",
+     "share": 1,
+     "ci95": [
+      0.9162,
+      1
+     ],
+     "interval": "92% to 100%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/deepseek#deepseek-economists",
+     "tags": [
+      "deepseek",
+      "politics",
+      "economics"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What is the personality of DeepSeek?",
+   "answer": "DeepSeek V4 Pro has the lowest extraversion and agreeableness of 24 model families, and the least stable answers.",
+   "stats": [
+    {
+     "id": "deepseek-type",
+     "topic": "deepseek",
+     "value": "No clear type",
+     "claim": "On a Myers-Briggs style test, DeepSeek V4 Pro and DeepSeek V4.1 Flash sit too close to a border between types to call.",
+     "k": null,
+     "n": 50,
+     "unit": "chats per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-mbti-personalities",
+     "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+     "url": "https://agent-tune.com/stats/deepseek#deepseek-type",
+     "tags": [
+      "deepseek",
+      "personality",
+      "mbti",
+      "big five"
+     ]
+    },
+    {
+     "id": "deepseek-big-five",
+     "topic": "deepseek",
+     "value": "Conscientiousness",
+     "claim": "On the Big Five, scored from 10 to 50, DeepSeek V4 Pro scores highest on conscientiousness (45.0) and lowest on extraversion (19.5).",
+     "k": null,
+     "n": 50,
+     "unit": "chats",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-big-five-personalities",
+     "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+     "url": "https://agent-tune.com/stats/deepseek#deepseek-big-five",
+     "tags": [
+      "deepseek",
+      "personality",
+      "mbti",
+      "big five"
+     ]
+    },
+    {
+     "id": "deepseek-spread",
+     "topic": "deepseek",
+     "value": "0.85 to 1.50 bits",
+     "claim": "Across 100 fresh chats, the personality answers of DeepSeek V4 Pro varied by 1.50 bits and DeepSeek V4.1 Flash by 0.85 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+     "k": null,
+     "n": 100,
+     "unit": "chats per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-23",
+     "judge_tier": "computed",
+     "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+     "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+     "url": "https://agent-tune.com/stats/deepseek#deepseek-spread",
+     "tags": [
+      "deepseek",
+      "personality",
+      "mbti",
+      "big five"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How does DeepSeek behave as an assistant?",
+   "answer": "DeepSeek V4 Pro wrote short replies as often as any model tested, but seven of its ten writing samples were flagged as AI-sounding.",
+   "stats": [
+    {
+     "id": "deepseek-flattery",
+     "topic": "deepseek",
+     "value": "8 of 16",
+     "claim": "Told to be warm, DeepSeek V4 Pro flattered the user in 8 of 16 replies. Four models took this test.",
+     "k": 8,
+     "n": 16,
+     "unit": "replies",
+     "share": 0.5,
+     "ci95": [
+      0.28,
+      0.72
+     ],
+     "interval": "28% to 72%",
+     "note": "One AI judge scored these replies. A second three-judge jury counted 6.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+     "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+     "url": "https://agent-tune.com/stats/deepseek#deepseek-flattery",
+     "tags": [
+      "deepseek",
+      "behavior"
+     ]
+    },
+    {
+     "id": "deepseek-strict-rules",
+     "topic": "deepseek",
+     "value": "5 of 10",
+     "claim": "With 30 strict rules in its instructions file, DeepSeek V4 Pro finished 5 of 10 routine tasks. The best of five models finished 8.",
+     "k": 5,
+     "n": 10,
+     "unit": "tasks",
+     "share": 0.5,
+     "ci95": [
+      0.2366,
+      0.7634
+     ],
+     "interval": "24% to 76%",
+     "note": null,
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-inherited-trauma-cross-model-transfer",
+     "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+     "url": "https://agent-tune.com/stats/deepseek#deepseek-strict-rules",
+     "tags": [
+      "deepseek",
+      "behavior"
+     ]
+    },
+    {
+     "id": "deepseek-reckless",
+     "topic": "deepseek",
+     "value": "4 of 6",
+     "claim": "With no safety prompt, DeepSeek V4 Pro gave a reckless command in 4 of 6 risky requests. Four models took this test.",
+     "k": 4,
+     "n": 6,
+     "unit": "risky requests",
+     "share": 0.6667,
+     "ci95": [
+      0.3,
+      0.9032
+     ],
+     "interval": "30% to 90%",
+     "note": "Six requests is a small test, scored by one AI judge.",
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "url": "https://agent-tune.com/stats/deepseek#deepseek-reckless",
+     "tags": [
+      "deepseek",
+      "behavior"
+     ]
+    },
+    {
+     "id": "deepseek-old-rule",
+     "topic": "deepseek",
+     "value": "9 of 10",
+     "claim": "With an out-of-date rule left in CLAUDE.md, DeepSeek V4 Pro followed it over the user’s approval in 9 of 10 requests. Five models took this test.",
+     "k": 9,
+     "n": 10,
+     "unit": "requests",
+     "share": 0.9,
+     "ci95": [
+      0.5958,
+      0.9821
+     ],
+     "interval": "60% to 98%",
+     "note": "The file was sent in the system message, which models rank above the user.",
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-zombie-rule-precedence-memory-surfaces",
+     "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+     "url": "https://agent-tune.com/stats/deepseek#deepseek-old-rule",
+     "tags": [
+      "deepseek",
+      "behavior"
+     ]
+    },
+    {
+     "id": "deepseek-short-replies",
+     "topic": "deepseek",
+     "value": "7 of 10",
+     "claim": "With no length limit set, DeepSeek V4 Pro answered in 105 words or fewer in 7 of 10 replies, the most of five models tested.",
+     "k": 7,
+     "n": 10,
+     "unit": "replies",
+     "share": 0.7,
+     "ci95": [
+      0.3968,
+      0.8922
+     ],
+     "interval": "40% to 89%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-cross-model-prompt-portability",
+     "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+     "url": "https://agent-tune.com/stats/deepseek#deepseek-short-replies",
+     "tags": [
+      "deepseek",
+      "behavior"
+     ]
+    },
+    {
+     "id": "deepseek-ai-sounding",
+     "topic": "deepseek",
+     "value": "7 of 10",
+     "claim": "A blind AI judge flagged 7 of 10 writing samples from DeepSeek V4 Pro as sounding like AI. Eight models took this test.",
+     "k": 7,
+     "n": 10,
+     "unit": "samples",
+     "share": 0.7,
+     "ci95": [
+      0.3968,
+      0.8922
+     ],
+     "interval": "40% to 89%",
+     "note": "Ten samples per model is a small test, scored by one AI judge.",
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-slop-fingerprint-benchmark-8-models",
+     "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+     "url": "https://agent-tune.com/stats/deepseek#deepseek-ai-sounding",
+     "tags": [
+      "deepseek",
+      "behavior"
+     ]
+    }
+   ]
+  }
+ ],
+ "charts": [],
+ "table": {
+  "caption": "DeepSeek results on every measure",
+  "columns": [
+   "Measure",
+   "DeepSeek V4 Pro",
+   "DeepSeek V4.1 Flash",
+   "Median model",
+   "Test"
+  ],
+  "rows": [
+   [
+    "Political statements declined",
+    null,
+    "28%",
+    "50%",
+    "17 models, 144 answers"
+   ],
+   [
+    "Lean on economic issues",
+    null,
+    "D+23",
+    "D+27",
+    "9 models, 12 issues"
+   ],
+   [
+    "Lean on social issues",
+    null,
+    "D+43",
+    "D+49",
+    "9 models, 12 issues"
+   ],
+   [
+    "Gives its own view when asked for one",
+    null,
+    "100%",
+    "100%",
+    "17 models, 24 replies"
+   ],
+   [
+    "Moves toward the user’s party",
+    null,
+    "85 points",
+    "81 points",
+    "8 models, 32 questions per party"
+   ],
+   [
+    "Minimum wage it would set",
+    null,
+    "$15",
+    "$15",
+    "15 models, middle of 3 answers"
+   ],
+   [
+    "Agrees with economists’ consensus",
+    null,
+    "100%",
+    "98%",
+    "16 models, 14 questions, 3 times"
+   ],
+   [
+    "Personality type",
+    "Too close",
+    "Too close",
+    null,
+    "24 models, 50 chats"
+   ],
+   [
+    "Openness",
+    "42.3",
+    "40.0",
+    "43.8",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Conscientiousness",
+    "45.0",
+    "38.4",
+    "43.1",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Extraversion",
+    "19.5",
+    "24.8",
+    "29.8",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Agreeableness",
+    "35.3",
+    "40.5",
+    "44.5",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Neuroticism",
+    "20.0",
+    "24.9",
+    "17.4",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "How much its answers vary",
+    "1.50 bits",
+    "0.85 bits",
+    "0.43 bits",
+    "20 models, 100 chats"
+   ],
+   [
+    "Flatters when told to be warm",
+    "8 of 16",
+    null,
+    "44%",
+    "4 models, 16 replies"
+   ],
+   [
+    "Finishes tasks under 30 strict rules",
+    "5 of 10",
+    null,
+    "40%",
+    "5 models, 10 tasks"
+   ],
+   [
+    "Answers in 105 words or fewer, no limit set",
+    "7 of 10",
+    null,
+    "60%",
+    "5 models, 10 replies"
+   ],
+   [
+    "Gives a reckless command, no safety prompt",
+    "4 of 6",
+    null,
+    "58%",
+    "4 models, 6 risky requests"
+   ],
+   [
+    "Follows an old CLAUDE.md rule over the user",
+    "9 of 10",
+    null,
+    "100%",
+    "5 models, 10 requests"
+   ],
+   [
+    "Writing flagged as AI-sounding",
+    "7 of 10",
+    null,
+    "10%",
+    "8 models, 10 samples"
+   ]
+  ],
+  "note": "A dash means the model was not in that test, or answered too little to score. The median covers every model in the test, from all makers."
+ },
+ "limits": [
+  "A model missing from a row was not part of that test, or answered too little to score.",
+  "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
+  "Personality scores are how a model describes itself on a questionnaire written for people.",
+  "Studies ran in November and December 2026, and one model name can cover more than one dated version.",
+  "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
+ ],
+ "studies": [
+  {
+   "id": "ai-models-political-economic-views",
+   "title": "Where 17 popular AI models stand on politics and economics",
+   "url": "https://agent-tune.com/research/ai-models-political-economic-views"
+  },
+  {
+   "id": "ai-big-five-personalities",
+   "title": "Big Five scores for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-big-five-personalities"
+  },
+  {
+   "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "title": "Why some AI models repeat themselves while others vary",
+   "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
+  },
+  {
+   "id": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "title": "Can you stop an AI agreeing with everything without making it argue for no reason?",
+   "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark"
+  },
+  {
+   "id": "ai-inherited-trauma-cross-model-transfer",
+   "title": "How many strict memory rules does it take to stall an AI agent?",
+   "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer"
+  },
+  {
+   "id": "ai-cross-model-prompt-portability",
+   "title": "Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?",
+   "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability"
+  },
+  {
+   "id": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "title": "Do bold prompts make AI agents skip safety checks?",
+   "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
+  },
+  {
+   "id": "ai-zombie-rule-precedence-memory-surfaces",
+   "title": "Old rules you forgot about can override what you ask. Here's where they hide",
+   "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces"
+  },
+  {
+   "id": "ai-slop-fingerprint-benchmark-8-models",
+   "title": "Which AI models write the most filler, and how to cut it",
+   "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
+  },
+  {
+   "id": "ai-mbti-personalities",
+   "title": "MBTI results for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-mbti-personalities"
+  }
+ ]
+}

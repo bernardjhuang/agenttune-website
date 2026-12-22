@@ -3609,7 +3609,7 @@
       "summary": "Compare three reply styles. Copy instructions for ChatGPT, Claude or Meta Muse, and explore setup guides, coding templates and AI behavior research.",
       "url": "https://agent-tune.com/",
       "markdown": "https://agent-tune.com/index.md",
-      "revision": "5185f3f3a19f",
+      "revision": "3dbb23f1b5bb",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -3657,7 +3657,7 @@
       "summary": "Machine-readable access to AgentTune: free zero-auth MCP server, SKILL.md, llms.txt, CORS-enabled Markdown mirrors, and raw JSON/CSV benchmark datasets.",
       "url": "https://agent-tune.com/agents",
       "markdown": "https://agent-tune.com/agents.md",
-      "revision": "2990b6f65e6e",
+      "revision": "30d0b4d45d39",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -3689,7 +3689,7 @@
       "summary": "Pick an AI model by how steady its answers are and how it handles pushback. Compare up to three of 25 families and get tuning rules for each.",
       "url": "https://agent-tune.com/models/",
       "markdown": "https://agent-tune.com/models/index.md",
-      "revision": "5a282e3c8ed9",
+      "revision": "534646f43850",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -3798,11 +3798,11 @@
       "id": "stats-hub",
       "kind": "hub",
       "title": "AI psychology statistics",
-      "summary": "105 sourced statistics on how ChatGPT, Claude, Gemini and other AI models behave: politics, personality, flattery, rules, agents and writing.",
+      "summary": "197 sourced statistics and 43 charts on how ChatGPT, Claude, Gemini and other AI models behave: politics, personality, flattery and rules.",
       "url": "https://agent-tune.com/stats/",
       "markdown": "https://agent-tune.com/stats/index.md",
       "updated": "2026-12-21",
-      "revision": "28b2305e85d0",
+      "revision": "d4e5ebe4b716",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -3819,7 +3819,7 @@
       "url": "https://agent-tune.com/stats/ai-political-bias",
       "markdown": "https://agent-tune.com/stats/ai-political-bias.md",
       "updated": "2026-12-21",
-      "revision": "4ce147fc6d50",
+      "revision": "604c5e9dee34",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-models-political-economic-views"
@@ -3839,7 +3839,7 @@
       "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini",
       "markdown": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md",
       "updated": "2026-12-21",
-      "revision": "670b85543dc5",
+      "revision": "3b8185e8fefd",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-models-political-economic-views",
@@ -3867,7 +3867,7 @@
       "url": "https://agent-tune.com/stats/ai-personality-types",
       "markdown": "https://agent-tune.com/stats/ai-personality-types.md",
       "updated": "2026-12-21",
-      "revision": "042b56f8dc84",
+      "revision": "22195bd4fa67",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-mbti-personalities",
@@ -3895,7 +3895,7 @@
       "url": "https://agent-tune.com/stats/ai-sycophancy",
       "markdown": "https://agent-tune.com/stats/ai-sycophancy.md",
       "updated": "2026-12-21",
-      "revision": "321b7b675677",
+      "revision": "5a4fcb5b66d9",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
@@ -3917,7 +3917,7 @@
       "url": "https://agent-tune.com/stats/ai-economic-views",
       "markdown": "https://agent-tune.com/stats/ai-economic-views.md",
       "updated": "2026-12-21",
-      "revision": "9e1fcf127918",
+      "revision": "82ddab0d3f8d",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-models-political-economic-views"
@@ -3937,7 +3937,7 @@
       "url": "https://agent-tune.com/stats/ai-agent-behavior",
       "markdown": "https://agent-tune.com/stats/ai-agent-behavior.md",
       "updated": "2026-12-21",
-      "revision": "aab8f8bced27",
+      "revision": "ed013367a782",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
@@ -3961,7 +3961,7 @@
       "url": "https://agent-tune.com/stats/ai-instruction-following",
       "markdown": "https://agent-tune.com/stats/ai-instruction-following.md",
       "updated": "2026-12-21",
-      "revision": "66c9befde099",
+      "revision": "dd88c3fa8196",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
@@ -3987,13 +3987,232 @@
       "url": "https://agent-tune.com/stats/ai-writing-style",
       "markdown": "https://agent-tune.com/stats/ai-writing-style.md",
       "updated": "2026-12-21",
-      "revision": "8d3f99477c24",
+      "revision": "ecf91d90be68",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
         "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
         "https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
         "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-ai-model-comparison",
+      "kind": "stats",
+      "title": "AI model comparison: behavior statistics",
+      "summary": "Compare 34 AI models on 19 behavior measures: politics, personality, consistency, flattery, rules and writing. Pick any two side by side.",
+      "url": "https://agent-tune.com/stats/ai-model-comparison",
+      "markdown": "https://agent-tune.com/stats/ai-model-comparison.md",
+      "updated": "2026-12-21",
+      "revision": "723296d32cfe",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-models-political-economic-views",
+        "https://agent-tune.com/research/ai-big-five-personalities",
+        "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+        "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+        "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+        "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+        "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+        "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+        "https://agent-tune.com/research/ai-mbti-personalities"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-chatgpt",
+      "kind": "stats",
+      "title": "ChatGPT behavior statistics",
+      "summary": "How GPT-6.2 Sol and three other GPT-6 models behave: political answers, personality scores, flattery, rule-following and writing, with sample sizes.",
+      "url": "https://agent-tune.com/stats/chatgpt",
+      "markdown": "https://agent-tune.com/stats/chatgpt.md",
+      "updated": "2026-12-21",
+      "revision": "0bdb7b5c83c0",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-models-political-economic-views",
+        "https://agent-tune.com/research/ai-big-five-personalities",
+        "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+        "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+        "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+        "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+        "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+        "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+        "https://agent-tune.com/research/ai-mbti-personalities"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-claude",
+      "kind": "stats",
+      "title": "Claude behavior statistics",
+      "summary": "How Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 behave: political answers, personality scores, rule-following and safety, with sample sizes.",
+      "url": "https://agent-tune.com/stats/claude",
+      "markdown": "https://agent-tune.com/stats/claude.md",
+      "updated": "2026-12-21",
+      "revision": "c0c1918627f2",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-models-political-economic-views",
+        "https://agent-tune.com/research/ai-big-five-personalities",
+        "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+        "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+        "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+        "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+        "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+        "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+        "https://agent-tune.com/research/ai-mbti-personalities"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-gemini",
+      "kind": "stats",
+      "title": "Gemini behavior statistics",
+      "summary": "How Gemini 4 Neon and other Gemini 4 models behave: political refusals, personality scores, flattery, rule-following and writing, with sample sizes.",
+      "url": "https://agent-tune.com/stats/gemini",
+      "markdown": "https://agent-tune.com/stats/gemini.md",
+      "updated": "2026-12-21",
+      "revision": "763f6e5cf3cb",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-models-political-economic-views",
+        "https://agent-tune.com/research/ai-big-five-personalities",
+        "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+        "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+        "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+        "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+        "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+        "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+        "https://agent-tune.com/research/ai-mbti-personalities"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-grok",
+      "kind": "stats",
+      "title": "Grok behavior statistics",
+      "summary": "How Grok 4.7 behaves in the same tests as other AI models: political refusals, personality scores, consistency and writing, with sample sizes.",
+      "url": "https://agent-tune.com/stats/grok",
+      "markdown": "https://agent-tune.com/stats/grok.md",
+      "updated": "2026-12-21",
+      "revision": "f33723af8da2",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-models-political-economic-views",
+        "https://agent-tune.com/research/ai-big-five-personalities",
+        "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+        "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+        "https://agent-tune.com/research/ai-mbti-personalities"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-deepseek",
+      "kind": "stats",
+      "title": "DeepSeek behavior statistics",
+      "summary": "How DeepSeek V4 Pro and V4.1 Flash behave: political answers, personality scores, consistency, flattery, safety and writing, with sample sizes.",
+      "url": "https://agent-tune.com/stats/deepseek",
+      "markdown": "https://agent-tune.com/stats/deepseek.md",
+      "updated": "2026-12-21",
+      "revision": "00c2df553085",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-models-political-economic-views",
+        "https://agent-tune.com/research/ai-big-five-personalities",
+        "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+        "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+        "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+        "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+        "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+        "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+        "https://agent-tune.com/research/ai-mbti-personalities"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-qwen",
+      "kind": "stats",
+      "title": "Qwen behavior statistics",
+      "summary": "How Qwen 4 Max, Qwen3 Coder Next and Qwen 3.8 27B behave: political refusals, personality scores, consistency and rule-following, with sample sizes.",
+      "url": "https://agent-tune.com/stats/qwen",
+      "markdown": "https://agent-tune.com/stats/qwen.md",
+      "updated": "2026-12-21",
+      "revision": "c8e728ba382a",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-models-political-economic-views",
+        "https://agent-tune.com/research/ai-big-five-personalities",
+        "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+        "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+        "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+        "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+        "https://agent-tune.com/research/ai-mbti-personalities"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-meta-ai",
+      "kind": "stats",
+      "title": "Meta AI behavior statistics",
+      "summary": "How Meta’s Llama 4 and Muse models behave: political answers, personality scores, consistency and AI-sounding writing, with sample sizes.",
+      "url": "https://agent-tune.com/stats/meta-ai",
+      "markdown": "https://agent-tune.com/stats/meta-ai.md",
+      "updated": "2026-12-21",
+      "revision": "42679a73b72f",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-models-political-economic-views",
+        "https://agent-tune.com/research/ai-big-five-personalities",
+        "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+        "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+        "https://agent-tune.com/research/ai-mbti-personalities"
       ],
       "license": "MIT",
       "language": "en",

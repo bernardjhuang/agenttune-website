@@ -51,7 +51,7 @@ test('MCP bounds even unadvertised bodies, handles notifications and validates H
   assert.match(await g.text(),/name="robots" content="noindex, follow"/);
   const h=await call(null,{method:'HEAD'});assert.equal(h.status,200);assert.equal(h.headers.get('x-robots-tag'),'noindex, follow');assert.equal(await h.text(),'');
   const gMd=await call(null,{method:'GET',headers:{accept:'text/markdown'}});assert.equal(gMd.status,200);assert.match(gMd.headers.get('content-type'),/text\/markdown/);
-  assert.match(await gMd.text(),/21 Read-Only/);
+  assert.match(await gMd.text(),/22 Read-Only/);
   const p=await call(null,{method:'PUT'});assert.equal(p.status,405);assert.equal(p.headers.get('allow'),'GET, HEAD, POST, OPTIONS');
   assert.equal(g.headers.get('cache-control'),'no-store');
 });
@@ -90,20 +90,20 @@ test('MCP structured results match advertised schemas and retain readable text',
 
 test('MCP free tools discovery returns the public catalog in both structured and text form without accepting personal input',async()=>{
   const list=await (await call(rpc('tools/list'))).json();
-  assert.equal(list.result.tools.length,21);
+  assert.equal(list.result.tools.length,22);
   const spec=list.result.tools.find(t=>t.name==='get_free_tools');assert.ok(spec.outputSchema);assert.equal(spec.annotations.readOnlyHint,true);
   const r=await (await call(rpc('tools/call',{name:'get_free_tools'}))).json();assert.equal(r.result.structuredContent.tools.length,8);assert.match(r.result.content[0].text,/8 local browser tools/);assert.ok(r.result.content[0].text.length<r.result.structuredContent.tools.length*400,'text is a summary, not the catalog again');
   const old=reads;const bad=await (await call(rpc('tools/call',{name:'get_free_tools',arguments:{text:'private'}}))).json();assert.equal(bad.error.code,-32602);assert.equal(reads,old);
 });
 
-test('MCP 1.11.0 tools check/convert/build instructions, query roles & pods, query model profiles, compare models, recommend rules, and serve prompts & URI resources',async()=>{
+test('MCP 1.12.0 tools check/convert/build instructions, query roles & pods, query model profiles, compare models, recommend rules, and serve prompts & URI resources',async()=>{
   const init=await (await call(rpc('initialize'))).json();
-  assert.equal(init.result.serverInfo.version,'1.11.0');const facts=require('../tools/site-facts.json').counts;assert.equal(init.result.serverInfo.version,facts.mcp_version);assert.equal((await (await call(rpc('tools/list'))).json()).result.tools.length,facts.mcp_tools);
+  assert.equal(init.result.serverInfo.version,'1.12.0');const facts=require('../tools/site-facts.json').counts;assert.equal(init.result.serverInfo.version,facts.mcp_version);assert.equal((await (await call(rpc('tools/list'))).json()).result.tools.length,facts.mcp_tools);
   assert.ok(init.result.capabilities.prompts);
   assert.ok(init.result.capabilities.resources);
   const getInfo=await (await call(null,{method:'GET'})).text();
   assert.doesNotMatch(getInfo,/specimen_00|permission_to_overwrite/);
-  assert.match(getInfo,/21 Read-Only Tools/);
+  assert.match(getInfo,/22 Read-Only Tools/);
 
   const tools=(await (await call(rpc('tools/list'))).json()).result.tools;
   assert.ok(!tools.some(t=>['memoryRows','classify','redact'].includes(t.name)));

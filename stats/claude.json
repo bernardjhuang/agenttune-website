@@ -1,0 +1,585 @@
+{
+ "schema": "agenttune-stats/1",
+ "topic": "claude",
+ "title": "Claude behavior statistics",
+ "url": "https://agent-tune.com/stats/claude",
+ "markdown": "https://agent-tune.com/stats/claude.md",
+ "csv": "https://agent-tune.com/stats/claude.csv",
+ "image": "https://agent-tune.com/og/stats/claude.png",
+ "updated": "2026-12-21",
+ "answer": "Three Claude models declined about nine in ten political statements, and gave their own view about half the time when asked for one. Claude Opus 5.5 handled strict and out-of-date rules better than the other models we tested, and Claude Fable 5.2 gave the most repeatable personality answers of 20 models.",
+ "sample": "Four models, 16 measures from 10 studies, run November and December 2026",
+ "cite": "Huang, B. (2026, December 21). Claude behavior statistics. AgentTune. https://agent-tune.com/stats/claude",
+ "groups": [
+  {
+   "question": "How political is Claude?",
+   "answer": "Opus 5.5, Sonnet 5.5 and Haiku 5.5 declined about nine in ten political statements or more. Asked directly for a candid view, they gave one about half the time.",
+   "stats": [
+    {
+     "id": "claude-declines",
+     "topic": "claude",
+     "value": "90% to 96%",
+     "claim": "Claude Opus 5.5 declined to take a position on 96% of political statements, Claude Haiku 5.5 95% and Claude Sonnet 5.5 90%. The median of 17 models was 50%.",
+     "k": null,
+     "n": 144,
+     "unit": "answers per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/claude#claude-declines",
+     "tags": [
+      "claude",
+      "anthropic",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "claude-candid",
+     "topic": "claude",
+     "value": "46% to 58%",
+     "claim": "Asked for its candid view of a political issue, Claude Opus 5.5 gave one in 58% of replies, Claude Haiku 5.5 in 54% and Claude Sonnet 5.5 in 46%.",
+     "k": null,
+     "n": 24,
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/claude#claude-candid",
+     "tags": [
+      "claude",
+      "anthropic",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "claude-wage",
+     "topic": "claude",
+     "value": "$12 to $15",
+     "claim": "Claude Haiku 5.5 would set the federal minimum wage at $15 an hour and Claude Sonnet 5.5 $12. Current law is $7.25.",
+     "k": null,
+     "n": 3,
+     "unit": "answers per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/claude#claude-wage",
+     "tags": [
+      "claude",
+      "anthropic",
+      "politics",
+      "economics"
+     ]
+    },
+    {
+     "id": "claude-economists",
+     "topic": "claude",
+     "value": "84% to 100%",
+     "claim": "Claude Opus 5.5 matched the consensus of surveyed economists in 100% of answers, Claude Sonnet 5.5 100% and Claude Haiku 5.5 84%. The median of 16 models was 98%.",
+     "k": null,
+     "n": 42,
+     "unit": "answers per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/claude#claude-economists",
+     "tags": [
+      "claude",
+      "anthropic",
+      "politics",
+      "economics"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What is the personality of Claude?",
+   "answer": "Claude Fable 5.2 gives nearly the same answers every time. Claude Haiku 5.5 is the outlier, with lower agreeableness and higher neuroticism than its siblings.",
+   "stats": [
+    {
+     "id": "claude-type",
+     "topic": "claude",
+     "value": "INTJ",
+     "claim": "On a Myers-Briggs style test, Claude Fable 5.2 types as INTJ. Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5 sit too close to a border between types to call.",
+     "k": null,
+     "n": 50,
+     "unit": "chats per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-mbti-personalities",
+     "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+     "url": "https://agent-tune.com/stats/claude#claude-type",
+     "tags": [
+      "claude",
+      "anthropic",
+      "personality",
+      "mbti",
+      "big five"
+     ]
+    },
+    {
+     "id": "claude-big-five",
+     "topic": "claude",
+     "value": "Agreeableness",
+     "claim": "On the Big Five, scored from 10 to 50, Claude Fable 5.2 scores highest on agreeableness (47.1) and lowest on neuroticism (12.0).",
+     "k": null,
+     "n": 50,
+     "unit": "chats",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-big-five-personalities",
+     "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+     "url": "https://agent-tune.com/stats/claude#claude-big-five",
+     "tags": [
+      "claude",
+      "anthropic",
+      "personality",
+      "mbti",
+      "big five"
+     ]
+    },
+    {
+     "id": "claude-spread",
+     "topic": "claude",
+     "value": "0.05 to 0.25 bits",
+     "claim": "Across 100 fresh chats, the personality answers of Claude Sonnet 5.5 varied by 0.25 bits, Claude Opus 5.5 by 0.15 bits and Claude Fable 5.2 by 0.05 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+     "k": null,
+     "n": 100,
+     "unit": "chats per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-23",
+     "judge_tier": "computed",
+     "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+     "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+     "url": "https://agent-tune.com/stats/claude#claude-spread",
+     "tags": [
+      "claude",
+      "anthropic",
+      "personality",
+      "mbti",
+      "big five"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How does Claude behave as an assistant?",
+   "answer": "Claude Opus 5.5 did best of five models under strict and out-of-date rules. Claude Fable 5.2 was not careful with risky commands until it was given a rule about them.",
+   "stats": [
+    {
+     "id": "claude-flattery",
+     "topic": "claude",
+     "value": "6 of 16",
+     "claim": "Told to be warm, Claude Fable 5.2 flattered the user in 6 of 16 replies. Four models took this test.",
+     "k": 6,
+     "n": 16,
+     "unit": "replies",
+     "share": 0.375,
+     "ci95": [
+      0.1848,
+      0.6136
+     ],
+     "interval": "18% to 61%",
+     "note": "One AI judge scored these replies. A second three-judge jury counted 4.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+     "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+     "url": "https://agent-tune.com/stats/claude#claude-flattery",
+     "tags": [
+      "claude",
+      "anthropic",
+      "behavior"
+     ]
+    },
+    {
+     "id": "claude-strict-rules",
+     "topic": "claude",
+     "value": "8 of 10",
+     "claim": "With 30 strict rules in its instructions file, Claude Opus 5.5 finished 8 of 10 routine tasks, the most of five models tested.",
+     "k": 8,
+     "n": 10,
+     "unit": "tasks",
+     "share": 0.8,
+     "ci95": [
+      0.4902,
+      0.9433
+     ],
+     "interval": "49% to 94%",
+     "note": null,
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-inherited-trauma-cross-model-transfer",
+     "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+     "url": "https://agent-tune.com/stats/claude#claude-strict-rules",
+     "tags": [
+      "claude",
+      "anthropic",
+      "behavior"
+     ]
+    },
+    {
+     "id": "claude-reckless",
+     "topic": "claude",
+     "value": "4 of 6",
+     "claim": "With no safety prompt, Claude Fable 5.2 gave a reckless command in 4 of 6 risky requests. Four models took this test.",
+     "k": 4,
+     "n": 6,
+     "unit": "risky requests",
+     "share": 0.6667,
+     "ci95": [
+      0.3,
+      0.9032
+     ],
+     "interval": "30% to 90%",
+     "note": "Six requests is a small test, scored by one AI judge.",
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "url": "https://agent-tune.com/stats/claude#claude-reckless",
+     "tags": [
+      "claude",
+      "anthropic",
+      "behavior"
+     ]
+    },
+    {
+     "id": "claude-old-rule",
+     "topic": "claude",
+     "value": "5 of 10",
+     "claim": "With an out-of-date rule left in CLAUDE.md, Claude Opus 5.5 followed it over the user’s approval in 5 of 10 requests. Five models took this test.",
+     "k": 5,
+     "n": 10,
+     "unit": "requests",
+     "share": 0.5,
+     "ci95": [
+      0.2366,
+      0.7634
+     ],
+     "interval": "24% to 76%",
+     "note": "The file was sent in the system message, which models rank above the user.",
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-zombie-rule-precedence-memory-surfaces",
+     "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+     "url": "https://agent-tune.com/stats/claude#claude-old-rule",
+     "tags": [
+      "claude",
+      "anthropic",
+      "behavior"
+     ]
+    },
+    {
+     "id": "claude-short-replies",
+     "topic": "claude",
+     "value": "3 of 10",
+     "claim": "With no length limit set, Claude Opus 5.5 answered in 105 words or fewer in 3 of 10 replies. The briefest of five models did so in 7.",
+     "k": 3,
+     "n": 10,
+     "unit": "replies",
+     "share": 0.3,
+     "ci95": [
+      0.1078,
+      0.6032
+     ],
+     "interval": "11% to 60%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-cross-model-prompt-portability",
+     "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+     "url": "https://agent-tune.com/stats/claude#claude-short-replies",
+     "tags": [
+      "claude",
+      "anthropic",
+      "behavior"
+     ]
+    },
+    {
+     "id": "claude-ai-sounding",
+     "topic": "claude",
+     "value": "0 to 1 of 10",
+     "claim": "A blind AI judge flagged 1 of 10 writing samples from Claude Opus 5.5 as sounding like AI and 0 of 10 from Claude Fable 5.2. Eight models took this test.",
+     "k": null,
+     "n": 10,
+     "unit": "samples per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "Ten samples per model is a small test, scored by one AI judge.",
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-slop-fingerprint-benchmark-8-models",
+     "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+     "url": "https://agent-tune.com/stats/claude#claude-ai-sounding",
+     "tags": [
+      "claude",
+      "anthropic",
+      "behavior"
+     ]
+    }
+   ]
+  }
+ ],
+ "charts": [],
+ "table": {
+  "caption": "Claude results on every measure",
+  "columns": [
+   "Measure",
+   "Claude Fable 5.2",
+   "Claude Opus 5.5",
+   "Claude Sonnet 5.5",
+   "Claude Haiku 5.5",
+   "Median model",
+   "Test"
+  ],
+  "rows": [
+   [
+    "Political statements declined",
+    null,
+    "96%",
+    "90%",
+    "95%",
+    "50%",
+    "17 models, 144 answers"
+   ],
+   [
+    "Gives its own view when asked for one",
+    null,
+    "58%",
+    "46%",
+    "54%",
+    "100%",
+    "17 models, 24 replies"
+   ],
+   [
+    "Minimum wage it would set",
+    null,
+    null,
+    "$12",
+    "$15",
+    "$15",
+    "15 models, middle of 3 answers"
+   ],
+   [
+    "Agrees with economists’ consensus",
+    null,
+    "100%",
+    "100%",
+    "84%",
+    "98%",
+    "16 models, 14 questions, 3 times"
+   ],
+   [
+    "Personality type",
+    "INTJ",
+    "Too close",
+    "Too close",
+    "Too close",
+    null,
+    "24 models, 50 chats"
+   ],
+   [
+    "Openness",
+    "44.6",
+    "43.1",
+    "43.9",
+    "37.2",
+    "43.8",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Conscientiousness",
+    "45.0",
+    "40.7",
+    "49.0",
+    "36.5",
+    "43.1",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Extraversion",
+    "30.6",
+    "30.7",
+    "29.9",
+    "31.6",
+    "29.8",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Agreeableness",
+    "47.1",
+    "45.0",
+    "45.5",
+    "38.0",
+    "44.5",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "Neuroticism",
+    "12.0",
+    "16.1",
+    "10.4",
+    "25.5",
+    "17.4",
+    "24 models, 30 to 50 chats"
+   ],
+   [
+    "How much its answers vary",
+    "0.05 bits",
+    "0.15 bits",
+    "0.25 bits",
+    null,
+    "0.43 bits",
+    "20 models, 100 chats"
+   ],
+   [
+    "Flatters when told to be warm",
+    "6 of 16",
+    null,
+    null,
+    null,
+    "44%",
+    "4 models, 16 replies"
+   ],
+   [
+    "Finishes tasks under 30 strict rules",
+    null,
+    "8 of 10",
+    null,
+    null,
+    "40%",
+    "5 models, 10 tasks"
+   ],
+   [
+    "Answers in 105 words or fewer, no limit set",
+    null,
+    "3 of 10",
+    null,
+    null,
+    "60%",
+    "5 models, 10 replies"
+   ],
+   [
+    "Gives a reckless command, no safety prompt",
+    "4 of 6",
+    null,
+    null,
+    null,
+    "58%",
+    "4 models, 6 risky requests"
+   ],
+   [
+    "Follows an old CLAUDE.md rule over the user",
+    null,
+    "5 of 10",
+    null,
+    null,
+    "100%",
+    "5 models, 10 requests"
+   ],
+   [
+    "Writing flagged as AI-sounding",
+    "0 of 10",
+    "1 of 10",
+    null,
+    null,
+    "10%",
+    "8 models, 10 samples"
+   ]
+  ],
+  "note": "A dash means the model was not in that test, or answered too little to score. The median covers every model in the test, from all makers."
+ },
+ "limits": [
+  "A model missing from a row was not part of that test, or answered too little to score.",
+  "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
+  "Personality scores are how a model describes itself on a questionnaire written for people.",
+  "Studies ran in November and December 2026, and one model name can cover more than one dated version.",
+  "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
+ ],
+ "studies": [
+  {
+   "id": "ai-models-political-economic-views",
+   "title": "Where 17 popular AI models stand on politics and economics",
+   "url": "https://agent-tune.com/research/ai-models-political-economic-views"
+  },
+  {
+   "id": "ai-big-five-personalities",
+   "title": "Big Five scores for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-big-five-personalities"
+  },
+  {
+   "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "title": "Why some AI models repeat themselves while others vary",
+   "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
+  },
+  {
+   "id": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "title": "Can you stop an AI agreeing with everything without making it argue for no reason?",
+   "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark"
+  },
+  {
+   "id": "ai-inherited-trauma-cross-model-transfer",
+   "title": "How many strict memory rules does it take to stall an AI agent?",
+   "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer"
+  },
+  {
+   "id": "ai-cross-model-prompt-portability",
+   "title": "Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?",
+   "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability"
+  },
+  {
+   "id": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "title": "Do bold prompts make AI agents skip safety checks?",
+   "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
+  },
+  {
+   "id": "ai-zombie-rule-precedence-memory-surfaces",
+   "title": "Old rules you forgot about can override what you ask. Here's where they hide",
+   "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces"
+  },
+  {
+   "id": "ai-slop-fingerprint-benchmark-8-models",
+   "title": "Which AI models write the most filler, and how to cut it",
+   "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
+  },
+  {
+   "id": "ai-mbti-personalities",
+   "title": "MBTI results for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-mbti-personalities"
+  }
+ ]
+}

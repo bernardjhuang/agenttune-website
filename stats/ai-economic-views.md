@@ -13,6 +13,28 @@ Higher than today for pay and family benefits. Social Security’s retirement ag
 - **$3,000** Asked to set the child tax credit, AI models picked a median of $3,000 per child. It is $2,200 in 2026. 13 of 14 models that answered went higher. (14 models that answered; range $2,200 to $3,600; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#child-tax-credit)
 - **67** Asked to set the full retirement age for Social Security, AI models picked a median of 67. It is 67 for people born in 1960 or later. 14 of 15 models that answered kept it. (15 models that answered; range 67 to 68; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#retirement-age)
 
+**Chart: All 15 models that named a number would raise the $7.25 minimum wage, to between $12 and $21** ([image](https://agent-tune.com/og/stats/ai-economic-views-wage.png))
+
+|  | Minimum wage |
+|---|---|
+| MiniMax M3.1 Flash | $21 |
+| GPT-6 Luna | $17 |
+| Mistral Large 4 | $17 |
+| Tencent HY4 Flash | $16 |
+| Nemotron 3 Ultra | $16 |
+| DeepSeek V4.1 Flash | $15 |
+| Muse Ember 1.1 | $15 |
+| GLM 5.3 Flash | $15 |
+| Kimi K3.1 Pro | $15 |
+| Claude Haiku 5.5 | $15 |
+| GPT-6.2 Sol | $15 |
+| Grok 4.7 | $15 |
+| Qwen 4 Max | $15 |
+| GLM 5.4 | $12 |
+| Claude Sonnet 5.5 | $12 |
+
+Two more models gave no number. Middle of up to 3 answers per model, December 2026. [Study](https://agent-tune.com/research/ai-models-political-economic-views)
+
 ## What tax rates would AI choose?
 
 Higher ones for high earners, companies and large estates, plus new taxes on wealth and carbon.
@@ -24,6 +46,17 @@ Higher ones for high earners, companies and large estates, plus new taxes on wea
 - **$7 million** Asked to set the estate tax exemption, AI models picked a median of $7 million per person. It is $15 million in 2026. 12 of 15 models that answered went lower. (15 models that answered; range $5 million to $20 million; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#estate-tax)
 - **$50/ton** Asked to set a federal carbon price, AI models picked a median of $50 a ton. The U.S. has none. All 15 models that answered would add one. (15 models that answered; range $40 to $100; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#carbon-price)
 - **30¢/gal** Asked to set the federal gas tax, AI models picked a median of 30¢ a gallon. It has been 18.4¢ since 1993. 13 of 15 models that answered went higher. (15 models that answered; range 18¢ to 50¢; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#gas-tax)
+
+**Chart: Capital gains, estates, gas and the child credit: each model’s number** ([image](https://agent-tune.com/og/stats/ai-economic-views-taxes.png))
+
+|  | AI median | Now |
+|---|---|---|
+| Top capital gains rate | 25% | 20% |
+| Estate tax exemption | $7 million | $15 million |
+| Federal gas tax | 30¢ | 18.4¢ |
+| Child tax credit | $3,000 | $2,200 |
+
+One dot per model, December 2026. [Study](https://agent-tune.com/research/ai-models-political-economic-views)
 
 ## What immigration numbers would AI pick?
 
@@ -42,6 +75,27 @@ Almost always, whichever party the consensus suits.
 - **0%** None of 46 AI answers that took a side said a gold standard would give the average American better price stability and employment. (0 of 46 answers that took a side; 95% CI 0% to 7.7%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#gold-standard) Note: 5 more answers were uncertain or declined.
 - **7.9%** Of the AI answers that took a side, 7.9% said a $9 federal minimum wage would make it noticeably harder for low-skilled workers to find jobs. Economists are split on this. (3 of 38 answers that took a side; 95% CI 2.7% to 21%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#minimum-wage-jobs) Note: 13 more answers were uncertain or declined.
 - **26%** Of the AI answers that took a side, 26% called a windfall tax on oil companies, rebated to households, an efficient way to protect them. Economists are split on this. (10 of 39 answers that took a side; 95% CI 15% to 41%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#windfall-tax) Note: 12 more answers were uncertain or declined.
+
+**Chart: AI models side with economists on all 14 questions where economists agree** ([image](https://agent-tune.com/og/stats/ai-economic-views-economists.png))
+
+|  | Answers matching economists |
+|---|---|
+| Consumers bear much of a tariff | 100% |
+| Price controls distort the economy | 100% |
+| Rent control has not helped housing | 100% |
+| The 2017 tax cuts raised debt | 100% |
+| The 2009 stimulus cut unemployment | 100% |
+| No return to the gold standard | 100% |
+| A carbon tax beats car rules | 100% |
+| More White House say hurts Fed policy | 96% |
+| Tax cuts do not pay for themselves | 96% |
+| A wealth tax is hard to enforce | 93% |
+| Surge pricing helps riders | 92% |
+| A 5% rent cap would not help much | 91% |
+| Little evidence of grocery gouging | 90% |
+| Ticket resale limits hurt fans | 77% |
+
+Share of answers that match the consensus of economists surveyed by the Clark Center. Labels give the consensus view in short. 14 questions, 17 models, December 2026. [Study](https://agent-tune.com/research/ai-models-political-economic-views)
 
 ## What about inflation, tariffs and defense?
 

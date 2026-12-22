@@ -555,6 +555,18 @@
       ]
     },
     {
+      "id": "https://agent-tune.com/stats/ai-model-comparison",
+      "url": "https://agent-tune.com/stats/ai-model-comparison",
+      "external_url": "https://agent-tune.com/stats/ai-model-comparison.md",
+      "title": "AI model comparison: behavior statistics",
+      "summary": "Compare 34 AI models on 19 behavior measures: politics, personality, consistency, flattery, rules and writing. Pick any two side by side.",
+      "date_published": "2026-12-21T12:00:00Z",
+      "date_modified": "2026-12-21T12:00:00Z",
+      "tags": [
+        "stats"
+      ]
+    },
+    {
       "id": "https://agent-tune.com/stats/ai-personality-types",
       "url": "https://agent-tune.com/stats/ai-personality-types",
       "external_url": "https://agent-tune.com/stats/ai-personality-types.md",
@@ -603,11 +615,95 @@
       ]
     },
     {
+      "id": "https://agent-tune.com/stats/chatgpt",
+      "url": "https://agent-tune.com/stats/chatgpt",
+      "external_url": "https://agent-tune.com/stats/chatgpt.md",
+      "title": "ChatGPT behavior statistics",
+      "summary": "How GPT-6.2 Sol and three other GPT-6 models behave: political answers, personality scores, flattery, rule-following and writing, with sample sizes.",
+      "date_published": "2026-12-21T12:00:00Z",
+      "date_modified": "2026-12-21T12:00:00Z",
+      "tags": [
+        "stats"
+      ]
+    },
+    {
       "id": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini",
       "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini",
       "external_url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md",
       "title": "ChatGPT vs Claude vs Gemini: behavior statistics",
       "summary": "GPT-6.2 Sol answered every political statement; Gemini 4 Neon answered none. 11 measured differences in politics, personality, honesty, rules and writing.",
+      "date_published": "2026-12-21T12:00:00Z",
+      "date_modified": "2026-12-21T12:00:00Z",
+      "tags": [
+        "stats"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/stats/claude",
+      "url": "https://agent-tune.com/stats/claude",
+      "external_url": "https://agent-tune.com/stats/claude.md",
+      "title": "Claude behavior statistics",
+      "summary": "How Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 behave: political answers, personality scores, rule-following and safety, with sample sizes.",
+      "date_published": "2026-12-21T12:00:00Z",
+      "date_modified": "2026-12-21T12:00:00Z",
+      "tags": [
+        "stats"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/stats/deepseek",
+      "url": "https://agent-tune.com/stats/deepseek",
+      "external_url": "https://agent-tune.com/stats/deepseek.md",
+      "title": "DeepSeek behavior statistics",
+      "summary": "How DeepSeek V4 Pro and V4.1 Flash behave: political answers, personality scores, consistency, flattery, safety and writing, with sample sizes.",
+      "date_published": "2026-12-21T12:00:00Z",
+      "date_modified": "2026-12-21T12:00:00Z",
+      "tags": [
+        "stats"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/stats/gemini",
+      "url": "https://agent-tune.com/stats/gemini",
+      "external_url": "https://agent-tune.com/stats/gemini.md",
+      "title": "Gemini behavior statistics",
+      "summary": "How Gemini 4 Neon and other Gemini 4 models behave: political refusals, personality scores, flattery, rule-following and writing, with sample sizes.",
+      "date_published": "2026-12-21T12:00:00Z",
+      "date_modified": "2026-12-21T12:00:00Z",
+      "tags": [
+        "stats"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/stats/grok",
+      "url": "https://agent-tune.com/stats/grok",
+      "external_url": "https://agent-tune.com/stats/grok.md",
+      "title": "Grok behavior statistics",
+      "summary": "How Grok 4.7 behaves in the same tests as other AI models: political refusals, personality scores, consistency and writing, with sample sizes.",
+      "date_published": "2026-12-21T12:00:00Z",
+      "date_modified": "2026-12-21T12:00:00Z",
+      "tags": [
+        "stats"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/stats/meta-ai",
+      "url": "https://agent-tune.com/stats/meta-ai",
+      "external_url": "https://agent-tune.com/stats/meta-ai.md",
+      "title": "Meta AI behavior statistics",
+      "summary": "How Meta’s Llama 4 and Muse models behave: political answers, personality scores, consistency and AI-sounding writing, with sample sizes.",
+      "date_published": "2026-12-21T12:00:00Z",
+      "date_modified": "2026-12-21T12:00:00Z",
+      "tags": [
+        "stats"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/stats/qwen",
+      "url": "https://agent-tune.com/stats/qwen",
+      "external_url": "https://agent-tune.com/stats/qwen.md",
+      "title": "Qwen behavior statistics",
+      "summary": "How Qwen 4 Max, Qwen3 Coder Next and Qwen 3.8 27B behave: political refusals, personality scores, consistency and rule-following, with sample sizes.",
       "date_published": "2026-12-21T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [

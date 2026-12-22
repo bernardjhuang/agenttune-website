@@ -355,3 +355,5 @@ Huang, B. (2026, December 20). What Cohere Command is like to work with [Model p
 [← All Model Profiles](https://agent-tune.com/models/)
 [All Models](https://agent-tune.com/models/)
 [Research Studies →](https://agent-tune.com/research)
+
+Compare with other models: [AI model comparison statistics](https://agent-tune.com/stats/ai-model-comparison)

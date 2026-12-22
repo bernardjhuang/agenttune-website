@@ -252,6 +252,100 @@
    ]
   }
  ],
+ "charts": [
+  {
+   "id": "chart-fixes",
+   "question": "Can a prompt stop AI from sounding like AI?",
+   "title": "Every style prompt we tried cut AI-sounding writing",
+   "url": "https://agent-tune.com/stats/ai-writing-style#chart-fixes",
+   "image": "https://agent-tune.com/og/stats/ai-writing-style-fixes.png",
+   "source": "40 samples per prompt, 4 models, November 2026",
+   "note": null,
+   "study": "ai-slop-fingerprint-benchmark-8-models",
+   "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+   "columns": [
+    "",
+    "Samples flagged as AI-sounding"
+   ],
+   "rows": [
+    [
+     "No style prompt",
+     "30%"
+    ],
+    [
+     "Plain-spoken persona",
+     "5%"
+    ],
+    [
+     "Banned words and patterns",
+     "2.5%"
+    ],
+    [
+     "Rhythm rules",
+     "2.5%"
+    ],
+    [
+     "Banned words plus rhythm",
+     "0%"
+    ]
+   ]
+  },
+  {
+   "id": "chart-effort",
+   "question": "How long are AI replies?",
+   "title": "Gemini and Claude wrote longer replies at higher thinking effort, and the others changed little",
+   "url": "https://agent-tune.com/stats/ai-writing-style#chart-effort",
+   "image": "https://agent-tune.com/og/stats/ai-writing-style-effort.png",
+   "source": "12 replies per model and setting, November 2026",
+   "note": "The length limit rose with effort, so the two cannot be separated. Qwen’s low setting is a different version of the model.",
+   "study": "ai-reasoning-personality-phase-transition",
+   "study_url": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
+   "columns": [
+    "",
+    "Low",
+    "Med",
+    "High"
+   ],
+   "rows": [
+    [
+     "Gemini 4 Neon",
+     "191",
+     "224",
+     "373"
+    ],
+    [
+     "Claude Opus 5.5",
+     "232",
+     "287",
+     "333"
+    ],
+    [
+     "GPT-6.2 Sol",
+     "152",
+     "159",
+     "156"
+    ],
+    [
+     "Grok 4.7",
+     "184",
+     "174",
+     "202"
+    ],
+    [
+     "DeepSeek V4 Pro",
+     "191",
+     "186",
+     "202"
+    ],
+    [
+     "Qwen 3 235B",
+     "289",
+     "278",
+     "266"
+    ]
+   ]
+  }
+ ],
  "table": {
   "caption": "AI-sounding writing by model, no style prompt, November 2026",
   "columns": [

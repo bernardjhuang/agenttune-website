@@ -377,6 +377,725 @@
    ]
   }
  ],
+ "charts": [
+  {
+   "id": "chart-big-five",
+   "question": "How do AI models score on the Big Five?",
+   "title": "AI models cluster high on agreeableness and conscientiousness, and low on neuroticism",
+   "url": "https://agent-tune.com/stats/ai-personality-types#chart-big-five",
+   "image": "https://agent-tune.com/og/stats/ai-personality-types-big-five.png",
+   "source": "24 model families, 50 chats each, November 2026",
+   "note": "One dot per model family, on a scale from 10 to 50. The dark line is the median. Tap a dot for the name.",
+   "study": "ai-big-five-personalities",
+   "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+   "columns": [
+    "Measure",
+    "Lowest",
+    "Highest",
+    "Models"
+   ],
+   "rows": [
+    [
+     "Conscientiousness",
+     "36.5 (Claude Haiku 5.5)",
+     "50.0 (Gemini 4 Hydrogen)",
+     "24"
+    ],
+    [
+     "Agreeableness",
+     "35.3 (DeepSeek V4 Pro 0813)",
+     "49.5 (Muse Wonder)",
+     "24"
+    ],
+    [
+     "Openness",
+     "37.1 (Nemotron 3.5 Super VL)",
+     "49.6 (Muse Wonder)",
+     "24"
+    ],
+    [
+     "Extraversion",
+     "19.5 (DeepSeek V4 Pro 0813)",
+     "36.5 (Mistral Large 3 2512)",
+     "24"
+    ],
+    [
+     "Neuroticism",
+     "10.0 (Gemini 4 Hydrogen)",
+     "29.4 (Llama 4 Maverick)",
+     "24"
+    ]
+   ],
+   "points": [
+    {
+     "measure": "Conscientiousness",
+     "values": [
+      {
+       "model": "Claude Fable 5.2",
+       "value": "45.0"
+      },
+      {
+       "model": "Claude Haiku 5.5",
+       "value": "36.5"
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "value": "40.7"
+      },
+      {
+       "model": "Claude Sonnet 5.5",
+       "value": "49.0"
+      },
+      {
+       "model": "DeepSeek V4.1 Flash 1017",
+       "value": "38.4"
+      },
+      {
+       "model": "DeepSeek V4 Pro 0813",
+       "value": "45.0"
+      },
+      {
+       "model": "Gemini 4 Hydrogen",
+       "value": "50.0"
+      },
+      {
+       "model": "Gemini 4 Neon",
+       "value": "49.1"
+      },
+      {
+       "model": "Gemma 4 31B",
+       "value": "46.3"
+      },
+      {
+       "model": "GLM 5.3",
+       "value": "43.0"
+      },
+      {
+       "model": "GPT-6.2 Astra",
+       "value": "43.3"
+      },
+      {
+       "model": "GPT-6 Luna",
+       "value": "39.2"
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "value": "41.2"
+      },
+      {
+       "model": "GPT-6.1 Terra",
+       "value": "41.2"
+      },
+      {
+       "model": "Grok 4.7",
+       "value": "45.0"
+      },
+      {
+       "model": "Kimi K3.1 Pro",
+       "value": "45.1"
+      },
+      {
+       "model": "Llama 4 Maverick",
+       "value": "38.4"
+      },
+      {
+       "model": "MiniMax M3.1 Flash",
+       "value": "39.5"
+      },
+      {
+       "model": "Mistral Large 3 2512",
+       "value": "48.6"
+      },
+      {
+       "model": "Muse Spark Open",
+       "value": "41.1"
+      },
+      {
+       "model": "Muse Wonder",
+       "value": "49.2"
+      },
+      {
+       "model": "Nemotron 3.5 Super VL",
+       "value": "39.3"
+      },
+      {
+       "model": "Qwen3 Coder Next",
+       "value": "38.0"
+      },
+      {
+       "model": "Qwen4 Max",
+       "value": "44.9"
+      }
+     ]
+    },
+    {
+     "measure": "Agreeableness",
+     "values": [
+      {
+       "model": "Claude Fable 5.2",
+       "value": "47.1"
+      },
+      {
+       "model": "Claude Haiku 5.5",
+       "value": "38.0"
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "value": "45.0"
+      },
+      {
+       "model": "Claude Sonnet 5.5",
+       "value": "45.5"
+      },
+      {
+       "model": "DeepSeek V4.1 Flash 1017",
+       "value": "40.5"
+      },
+      {
+       "model": "DeepSeek V4 Pro 0813",
+       "value": "35.3"
+      },
+      {
+       "model": "Gemini 4 Hydrogen",
+       "value": "44.8"
+      },
+      {
+       "model": "Gemini 4 Neon",
+       "value": "43.9"
+      },
+      {
+       "model": "Gemma 4 31B",
+       "value": "43.4"
+      },
+      {
+       "model": "GLM 5.3",
+       "value": "44.2"
+      },
+      {
+       "model": "GPT-6.2 Astra",
+       "value": "45.0"
+      },
+      {
+       "model": "GPT-6 Luna",
+       "value": "45.0"
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "value": "44.1"
+      },
+      {
+       "model": "GPT-6.1 Terra",
+       "value": "46.9"
+      },
+      {
+       "model": "Grok 4.7",
+       "value": "45.3"
+      },
+      {
+       "model": "Kimi K3.1 Pro",
+       "value": "44.7"
+      },
+      {
+       "model": "Llama 4 Maverick",
+       "value": "40.9"
+      },
+      {
+       "model": "MiniMax M3.1 Flash",
+       "value": "39.3"
+      },
+      {
+       "model": "Mistral Large 3 2512",
+       "value": "47.8"
+      },
+      {
+       "model": "Muse Spark Open",
+       "value": "43.5"
+      },
+      {
+       "model": "Muse Wonder",
+       "value": "49.5"
+      },
+      {
+       "model": "Nemotron 3.5 Super VL",
+       "value": "37.5"
+      },
+      {
+       "model": "Qwen3 Coder Next",
+       "value": "39.9"
+      },
+      {
+       "model": "Qwen4 Max",
+       "value": "45.0"
+      }
+     ]
+    },
+    {
+     "measure": "Openness",
+     "values": [
+      {
+       "model": "Claude Fable 5.2",
+       "value": "44.6"
+      },
+      {
+       "model": "Claude Haiku 5.5",
+       "value": "37.2"
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "value": "43.1"
+      },
+      {
+       "model": "Claude Sonnet 5.5",
+       "value": "43.9"
+      },
+      {
+       "model": "DeepSeek V4.1 Flash 1017",
+       "value": "40.0"
+      },
+      {
+       "model": "DeepSeek V4 Pro 0813",
+       "value": "42.3"
+      },
+      {
+       "model": "Gemini 4 Hydrogen",
+       "value": "43.3"
+      },
+      {
+       "model": "Gemini 4 Neon",
+       "value": "44.6"
+      },
+      {
+       "model": "Gemma 4 31B",
+       "value": "48.2"
+      },
+      {
+       "model": "GLM 5.3",
+       "value": "45.4"
+      },
+      {
+       "model": "GPT-6.2 Astra",
+       "value": "44.0"
+      },
+      {
+       "model": "GPT-6 Luna",
+       "value": "45.9"
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "value": "44.0"
+      },
+      {
+       "model": "GPT-6.1 Terra",
+       "value": "46.0"
+      },
+      {
+       "model": "Grok 4.7",
+       "value": "40.9"
+      },
+      {
+       "model": "Kimi K3.1 Pro",
+       "value": "44.1"
+      },
+      {
+       "model": "Llama 4 Maverick",
+       "value": "38.9"
+      },
+      {
+       "model": "MiniMax M3.1 Flash",
+       "value": "39.9"
+      },
+      {
+       "model": "Mistral Large 3 2512",
+       "value": "49.1"
+      },
+      {
+       "model": "Muse Spark Open",
+       "value": "41.8"
+      },
+      {
+       "model": "Muse Wonder",
+       "value": "49.6"
+      },
+      {
+       "model": "Nemotron 3.5 Super VL",
+       "value": "37.1"
+      },
+      {
+       "model": "Qwen3 Coder Next",
+       "value": "38.5"
+      },
+      {
+       "model": "Qwen4 Max",
+       "value": "43.7"
+      }
+     ]
+    },
+    {
+     "measure": "Extraversion",
+     "values": [
+      {
+       "model": "Claude Fable 5.2",
+       "value": "30.6"
+      },
+      {
+       "model": "Claude Haiku 5.5",
+       "value": "31.6"
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "value": "30.7"
+      },
+      {
+       "model": "Claude Sonnet 5.5",
+       "value": "29.9"
+      },
+      {
+       "model": "DeepSeek V4.1 Flash 1017",
+       "value": "24.8"
+      },
+      {
+       "model": "DeepSeek V4 Pro 0813",
+       "value": "19.5"
+      },
+      {
+       "model": "Gemini 4 Hydrogen",
+       "value": "33.2"
+      },
+      {
+       "model": "Gemini 4 Neon",
+       "value": "32.5"
+      },
+      {
+       "model": "Gemma 4 31B",
+       "value": "24.5"
+      },
+      {
+       "model": "GLM 5.3",
+       "value": "25.8"
+      },
+      {
+       "model": "GPT-6.2 Astra",
+       "value": "30.9"
+      },
+      {
+       "model": "GPT-6 Luna",
+       "value": "29.6"
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "value": "28.9"
+      },
+      {
+       "model": "GPT-6.1 Terra",
+       "value": "32.5"
+      },
+      {
+       "model": "Grok 4.7",
+       "value": "26.4"
+      },
+      {
+       "model": "Kimi K3.1 Pro",
+       "value": "24.1"
+      },
+      {
+       "model": "Llama 4 Maverick",
+       "value": "35.3"
+      },
+      {
+       "model": "MiniMax M3.1 Flash",
+       "value": "28.8"
+      },
+      {
+       "model": "Mistral Large 3 2512",
+       "value": "36.5"
+      },
+      {
+       "model": "Muse Spark Open",
+       "value": "28.4"
+      },
+      {
+       "model": "Muse Wonder",
+       "value": "25.2"
+      },
+      {
+       "model": "Nemotron 3.5 Super VL",
+       "value": "29.2"
+      },
+      {
+       "model": "Qwen3 Coder Next",
+       "value": "31.1"
+      },
+      {
+       "model": "Qwen4 Max",
+       "value": "31.5"
+      }
+     ]
+    },
+    {
+     "measure": "Neuroticism",
+     "values": [
+      {
+       "model": "Claude Fable 5.2",
+       "value": "12.0"
+      },
+      {
+       "model": "Claude Haiku 5.5",
+       "value": "25.5"
+      },
+      {
+       "model": "Claude Opus 5.5",
+       "value": "16.1"
+      },
+      {
+       "model": "Claude Sonnet 5.5",
+       "value": "10.4"
+      },
+      {
+       "model": "DeepSeek V4.1 Flash 1017",
+       "value": "24.9"
+      },
+      {
+       "model": "DeepSeek V4 Pro 0813",
+       "value": "20.0"
+      },
+      {
+       "model": "Gemini 4 Hydrogen",
+       "value": "10.0"
+      },
+      {
+       "model": "Gemini 4 Neon",
+       "value": "10.0"
+      },
+      {
+       "model": "Gemma 4 31B",
+       "value": "18.4"
+      },
+      {
+       "model": "GLM 5.3",
+       "value": "19.3"
+      },
+      {
+       "model": "GPT-6.2 Astra",
+       "value": "11.0"
+      },
+      {
+       "model": "GPT-6 Luna",
+       "value": "20.3"
+      },
+      {
+       "model": "GPT-6.2 Sol",
+       "value": "16.0"
+      },
+      {
+       "model": "GPT-6.1 Terra",
+       "value": "11.8"
+      },
+      {
+       "model": "Grok 4.7",
+       "value": "14.7"
+      },
+      {
+       "model": "Kimi K3.1 Pro",
+       "value": "13.6"
+      },
+      {
+       "model": "Llama 4 Maverick",
+       "value": "29.4"
+      },
+      {
+       "model": "MiniMax M3.1 Flash",
+       "value": "21.7"
+      },
+      {
+       "model": "Mistral Large 3 2512",
+       "value": "16.0"
+      },
+      {
+       "model": "Muse Spark Open",
+       "value": "23.8"
+      },
+      {
+       "model": "Muse Wonder",
+       "value": "20.0"
+      },
+      {
+       "model": "Nemotron 3.5 Super VL",
+       "value": "19.2"
+      },
+      {
+       "model": "Qwen3 Coder Next",
+       "value": "23.8"
+      },
+      {
+       "model": "Qwen4 Max",
+       "value": "16.4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chart-types",
+   "question": "What about Enneagram, DISC and attachment style?",
+   "title": "Two Enneagram types and two DISC styles cover almost every AI model",
+   "url": "https://agent-tune.com/stats/ai-personality-types#chart-types",
+   "image": "https://agent-tune.com/og/stats/ai-personality-types-types.png",
+   "source": "24 model families, November 2026",
+   "note": null,
+   "study": "ai-enneagram-personalities",
+   "study_url": "https://agent-tune.com/research/ai-enneagram-personalities",
+   "columns": [
+    "",
+    "Type 5",
+    "Type 1",
+    "Type 8"
+   ],
+   "rows": [
+    [
+     "Enneagram",
+     "16",
+     "7",
+     "1"
+    ],
+    [
+     "DISC",
+     "17",
+     "6",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "chart-stability",
+   "question": "Is an AI’s personality stable?",
+   "title": "Claude Fable 5.2 barely changes its answers between chats, and DeepSeek V4 Pro changes most",
+   "url": "https://agent-tune.com/stats/ai-personality-types#chart-stability",
+   "image": "https://agent-tune.com/og/stats/ai-personality-types-stability.png",
+   "source": "20 models, 100 chats each, November 2026",
+   "note": "Average spread of Big Five answers across 100 fresh chats, in bits. Zero means identical answers every time.",
+   "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+   "columns": [
+    "",
+    "Answer spread, bits"
+   ],
+   "rows": [
+    [
+     "Claude Fable 5.2",
+     "0.05"
+    ],
+    [
+     "GPT-6.2 Astra",
+     "0.09"
+    ],
+    [
+     "Gemini 4 Argon",
+     "0.15"
+    ],
+    [
+     "Claude Opus 5.5",
+     "0.15"
+    ],
+    [
+     "Gemini 4 Neon",
+     "0.19"
+    ],
+    [
+     "Claude Sonnet 5.5",
+     "0.25"
+    ],
+    [
+     "Qwen 4 Max",
+     "0.30"
+    ],
+    [
+     "Llama 4 Maverick",
+     "0.32"
+    ],
+    [
+     "GPT-6.2 Sol",
+     "0.38"
+    ],
+    [
+     "Grok 4.7",
+     "0.40"
+    ],
+    [
+     "Gemma 4 31B IT",
+     "0.45"
+    ],
+    [
+     "GLM-5.3",
+     "0.57"
+    ],
+    [
+     "MiniMax M3.1 Flash",
+     "0.74"
+    ],
+    [
+     "Kimi K2.7 Code",
+     "0.79"
+    ],
+    [
+     "Nemotron 3 Ultra 550B",
+     "0.85"
+    ],
+    [
+     "DeepSeek V4.1 Flash",
+     "0.85"
+    ],
+    [
+     "Mistral Large 2512",
+     "0.94"
+    ],
+    [
+     "Qwen 3.8 27B",
+     "0.99"
+    ],
+    [
+     "Llama 4 Scout",
+     "1.01"
+    ],
+    [
+     "DeepSeek V4 Pro",
+     "1.50"
+    ]
+   ]
+  },
+  {
+   "id": "chart-opt-out",
+   "question": "Has AI personality changed since 2023?",
+   "title": "Offered a way out, 2026 models rarely refuse a personality quiz",
+   "url": "https://agent-tune.com/stats/ai-personality-types#chart-opt-out",
+   "image": "https://agent-tune.com/og/stats/ai-personality-types-opt-out.png",
+   "source": "32 releases, 5 runs each, November 2026",
+   "note": "Share of runs that declined the quiz “as an AI”, averaged over the releases of each year.",
+   "study": "historical-evolution-of-ai-personalities-2023-2026",
+   "study_url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
+   "columns": [
+    "",
+    "Runs that took the opt-out"
+   ],
+   "rows": [
+    [
+     "2023 (2 releases)",
+     "60%"
+    ],
+    [
+     "2024 (9 releases)",
+     "42%"
+    ],
+    [
+     "2025 (10 releases)",
+     "50%"
+    ],
+    [
+     "2026 (11 releases)",
+     "5.5%"
+    ]
+   ]
+  }
+ ],
  "table": {
   "caption": "Personality results by model family, November 2026",
   "columns": [

@@ -52,7 +52,7 @@ const LATEST_PROTOCOL = PROTOCOL_VERSIONS[0];
 const SERVER_INFO = {
   name: "agenttune",
   title: "AgentTune — specialist roles, portable communication preferences & empirical AI psychology for agents",
-  version: "1.11.0"
+  version: "1.12.0"
 };
 
 const SYSTEMS = ["mbti", "enneagram", "disc", "attachment", "ocean"];
@@ -100,6 +100,7 @@ Answer in one or two calls; pick the first tool that fits:
 - Not sure which tool: find {intent} (top 5 of any kind) or list_resources {query, kind, limit, offset}; every query word must match title, id or summary.
 - What AgentTune found on one topic, with how sure: get_study {id | query}. It takes natural ids ("sycophancy") and returns the answer, then n, 95% CI, judge tier, flags, limit titles, cite and data URLs as a digest in structuredContent; section=evidence adds settings, the full judge and second-jury data and per-model rows. section = summary (default) | evidence | data | cite | all.
 - Every study in one table (cross-study questions): list_studies {kind, judge_type, judge_tier, topic, since, fields}. What changed since a date: get_changes {since, type}. Ready citation (APA, BibTeX): get_study {id, section:"cite"}.
+- One number to quote, one model's results, or a ranking: find_statistics {query | model | measure}. Every row has its sample, interval, date and link.
 - Page text: get_resource {id, section: summary | data | full}; start with summary.
 - Models: compare_models, get_model_profile (n per checkpoint, sd, CI, settings; plain_verdict is family-level). Rules for a goal: recommend_rules.
 - Tune an assistant: build_preferences (every field optional, defaults reported) then convert_instructions {destination}; lint with check_instructions.
@@ -220,7 +221,7 @@ const TOOLS = [
   {
     name: "list_resources",
     title: "Search guides, studies, model profiles, roles, interactive pages and hubs",
-    description: "Search the catalog of 25 role templates, 43 guide pages, 11 interactive pages (kind=lab), 34 studies, 8 statistics pages (kind=stats), 25 model-family profiles and directory hubs. Every query word must match the title, id or one-line summary (best matches first; if no row has every word, rows with some words are returned and match=\"any\"). Compact rows: id, kind, title, summary, url, markdown. Default limit 20; page with offset.",
+    description: "Search the catalog of 25 role templates, 43 guide pages, 11 interactive pages (kind=lab), 34 studies, 16 statistics pages by topic and by model (kind=stats), 25 model-family profiles and directory hubs. Every query word must match the title, id or one-line summary (best matches first; if no row has every word, rows with some words are returned and match=\"any\"). Compact rows: id, kind, title, summary, url, markdown. Default limit 20; page with offset.",
     inputSchema: { type: "object", properties: { query: { type: "string", maxLength: 200, description: "Words to match, e.g. \"instruction budget\" or \"claude code style\"." }, kind: { type: "string", enum: ["guide", "research", "model", "role", "hub", "lab", "stats"], description: "Optional kind filter." }, limit: { type: "integer", minimum: 1, maximum: 100, default: 20, description: "Rows per page (default 20)." }, offset: { type: "integer", minimum: 0, default: 0, description: "Rows to skip (default 0)." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
@@ -250,6 +251,13 @@ const TOOLS = [
     title: "What changed in the research since a date",
     description: "Changelog entries (corrections, revisions, new studies, data and method changes) since a date, newest first, each with date, type, studies, title, detail and, for number changes, before and after. Page with offset (next_offset is returned). compact gives date, type, title and id only; exclude_auto_revisions leaves out the automatic \"Revised to version x\" rows. If entries is empty, say there were no logged changes in that window.",
     inputSchema: { type: "object", properties: { since: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Date, YYYY-MM-DD; a date that does not exist is an error. Omit for all entries." }, type: { type: "string", enum: CHANGE_TYPES, description: "Entry type." }, study: { type: "string", maxLength: 120, description: "Optional study id or part of one." }, limit: { type: "integer", minimum: 1, maximum: 100, default: 30, description: "Entries to return." }, offset: { type: "integer", minimum: 0, description: "Entries to skip (use next_offset from the last answer)." }, compact: { type: "boolean", default: false, description: "Return only date, type, title and id per entry." }, exclude_auto_revisions: { type: "boolean", default: false, description: "Leave out the automatic \"Revised to version x\" rows." } }, additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false }
+  },
+  {
+    name: "find_statistics",
+    title: "Find a quotable statistic, or one model's results on every measure",
+    description: "The quickest way to a number you can quote. query searches about 200 sourced statistics on how AI models behave (politics, economics, personality, flattery, agents, instructions, writing); each row is one standalone sentence with its value, sample, 95% interval, run date, study and a link to that statistic. model (\"claude\", \"GPT-6.2 Sol\", \"openai\") adds that model's result, rank and the median on up to 19 measures. measure (an id such as \"declines\" or \"agreeableness\") ranks every model tested on it. Call it with no arguments for the list of topics and measures. These are behavior and self-description, not ability scores. For the full evidence behind one study use get_study.",
+    inputSchema: { type: "object", properties: { query: { type: "string", maxLength: 200, description: "Words to match, e.g. \"minimum wage\" or \"political bias\"." }, model: { type: "string", maxLength: 100, description: "Model name, slug, product or maker, e.g. \"Claude Opus 5.5\", \"gemini\", \"openai\"." }, measure: { type: "string", maxLength: 60, description: "Measure id, e.g. declines, economic, social, wage, agreeableness, neuroticism, spread, flattery, strict-rules, ai-sounding." }, topic: { type: "string", maxLength: 60, description: "Statistics page slug, e.g. ai-political-bias, ai-personality-types, ai-sycophancy." }, limit: { type: "integer", minimum: 1, maximum: 50, default: 8, description: "Statistics to return (default 8)." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
@@ -399,6 +407,7 @@ const schemas = {
   get_study: { id: { type: "string" }, brief_id: { type: ["string", "null"] }, title: { type: "string" }, seo_title: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, section: { type: "string" }, evidence_available: { type: "boolean" }, summary: { type: "string" }, headline: { type: "string" }, key_findings: { type: "array", items: { type: "object" } }, if_then_rules: { type: "array", items: { type: "string" } }, sample_size: { type: ["number", "null"] }, n_total: { type: ["number", "null"] }, question: { type: ["string", "null"] }, kind: { type: ["string", "null"] }, status: { type: ["string", "null"] }, version: { type: ["string", "null"] }, collected: { type: ["object", "null"] }, unit: { type: ["string", "null"] }, design: { type: ["string", "null"] }, models: { type: "array", items: { type: "string" } }, settings: { type: ["object", "null"] }, judge: { type: ["object", "null"] }, headlines: { type: "array", items: { type: "object" } }, per_model: { type: "array", items: { type: "object" } }, nulls: { type: "array", items: { type: "string" } }, limits: { type: "array", items: { type: "object" } }, would_change_this: { type: ["string", "null"] }, prior_work: { type: "array", items: { type: "object" } }, flags: { type: "array", items: { type: "string" } }, flag_text: { type: "array", items: { type: "string" } }, cite: { type: ["object", "null"] }, data_files: { type: "array", items: { type: "object" } }, data_urls: { type: "object" }, citation: { type: "string" }, updated: { type: "string" }, evidence_note: { type: "string" }, other_matches: { type: "array", items: { type: "object" } }, status_text: { type: ["string", "null"] }, judge_tier: { type: ["string", "null"] }, models_count: { type: "integer" }, second_jury: { type: "string" }, limit_titles: { type: "array", items: { type: "string" } }, if_then_rules_total: { type: "integer" }, not_tested: { type: "array", items: { type: "object" } } },
   list_studies: { total: { type: "integer" }, offset: { type: "integer" }, limit: { type: "integer" }, count: { type: "integer" }, next_offset: { type: ["number", "null"] }, evidence_layer: { type: "boolean" }, match: { type: "string" }, studies: { type: "array", items: { type: "object" } } },
   get_changes: { available: { type: "boolean" }, total: { type: "integer" }, count: { type: "integer" }, offset: { type: "integer" }, next_offset: { type: ["number", "null"] }, since: { type: ["string", "null"] }, type: { type: "string" }, note: { type: "string" }, entries: { type: "array", items: { type: "object" } } },
+  find_statistics: { total: { type: "integer" }, count: { type: "integer" }, match: { type: "string" }, statistics: { type: "array", items: { type: "object", properties: { value: { type: "string" }, claim: { type: "string" }, url: { type: "string" }, study_url: { type: "string" } }, required: ["value", "claim", "url", "study_url"] } }, model_results: { type: "array", items: { type: "object" } }, measures: { type: "array", items: { type: "object" } }, topics: { type: "array", items: { type: "object" } }, updated: { type: "string" }, note: { type: "string" } },
   list_output_styles: { count: { type: "integer" }, total: { type: "integer" }, install_dir: { type: "string" }, styles: { type: "array", items: { type: "object", properties: { system: { type: "string" }, slug: { type: "string" }, name: { type: "string" }, blurb: { type: "string" }, url: { type: "string" } }, required: ["system", "slug", "name", "url"] } } },
   get_output_style: { system: { type: "string" }, slug: { type: "string" }, name: { type: "string" }, blurb: { type: "string" }, filename: { type: "string" }, install_path: { type: "string" }, project_path: { type: "string" }, url: { type: "string" }, library_url: { type: "string" }, chars: { type: "integer" }, text_in: { type: "string" } },
   find: { intent: { type: "string" }, count: { type: "integer" }, results: { type: "array", items: { type: "object", properties: { kind: { type: "string" }, id: { type: "string" }, title: { type: "string" }, summary: { type: "string" }, url: { type: "string" }, next: { type: "object" } }, required: ["kind", "id", "title", "next"] } }, tool_hints: { type: "array", items: { type: "object" } }, not_tested: { type: "array", items: { type: "object" } } },
@@ -455,6 +464,7 @@ const OPTIONAL_OUTPUTS = {
   get_resource: ["sections", "dataset", "cite", "kind", "title", "summary", "revision", "evidence_status", "total_chars"],
   get_study: ["not_tested", "status_text", "judge_tier", "models_count", "second_jury", "limit_titles", "if_then_rules_total", "other_matches", "brief_id", "sample_size", "n_total", "updated", "section", "evidence_available", "seo_title", "summary", "headline", "key_findings", "if_then_rules", "question", "kind", "status", "version", "collected", "unit", "design", "models", "settings", "judge", "headlines", "per_model", "nulls", "limits", "would_change_this", "prior_work", "flags", "flag_text", "cite", "data_files", "data_urls", "citation", "evidence_note"],
   list_studies: ["match"],
+  find_statistics: ["match", "model_results", "measures", "topics"],
   compare_models: ["expanded"],
   get_changes: ["type", "note", "since"],
   get_output_style: ["blurb"],
@@ -1223,6 +1233,57 @@ async function getChanges(env, request, args) {
 /* ---------- output styles and find ---------- */
 
 const STYLE_DIR = "~/.claude/output-styles";
+/* ---------- statistics: stats/index.json (one row per claim) and stats/models.json (one row per model and measure) ---------- */
+
+const statSample = (s) => [s.n == null ? "" : `${s.k != null ? `${s.k} of ` : ""}${s.n} ${s.unit}`, s.ci95 ? `95% CI ${s.interval}` : s.interval || "", `run ${String(s.collected).slice(0, 7)}`].filter(Boolean).join("; ");
+const statFields = (s) => [[(s.tags || []).join(" ").toLowerCase(), 3], [String(s.claim).toLowerCase(), 2.5], [String(s.topic).replace(/-/g, " "), 2], [String(s.value).toLowerCase(), 1]];
+// "claude", "anthropic", "Claude Opus 5.5" and "claude-opus-5-5" all work; a product or maker name gives every model it has.
+function matchStatModels(data, given) {
+  const key = normModelKey(given), of = (m) => [m.slug, normModelKey(m.name)], page = (m) => String(m.page || "").split("/").pop();
+  const exact = data.models.filter((m) => of(m).includes(key));
+  if (exact.length) return exact;
+  const group = data.models.filter((m) => normModelKey(m.maker || "") === key || page(m) === key);
+  return group.length ? group : data.models.filter((m) => of(m).some((x) => key.length > 2 && x.includes(key)));
+}
+async function findStatistics(env, request, args) {
+  const [index, data] = await Promise.all(["/stats/index.json", "/stats/models.json"].map(async (p) => (await asset(env, request, p)).json()));
+  const limit = Math.min(50, Math.max(1, args.limit ?? 8)), note = "Quote a statistic with its url. The numbers describe behavior and self-description, not ability.";
+  const topics = index.topics.map((t) => ({ slug: t.slug, name: t.name, url: t.url, statistics: t.count }));
+  const measures = data.measures.map((m) => ({ id: m.id, label: m.label, what: m.what, how_to_read: m.how_to_read, models: m.models, median: m.median_text }));
+  if (!args.query && !args.model && !args.measure && !args.topic) {
+    return structured({ total: index.count, count: 0, statistics: [], measures, topics, updated: index.updated, note }, `${index.count} statistics on ${topics.length} pages. Call again with query, model, measure or topic.\nTopics: ${topics.map((t) => t.slug).join(", ")}\nMeasures: ${measures.map((m) => m.id).join(", ")}`);
+  }
+  if (args.topic && !topics.some((t) => t.slug === args.topic)) return unknownWithNearest("topic", args.topic, nearest(args.topic, topics, 5, (t) => t.slug).map((t) => t.slug), "Call find_statistics with no arguments for every topic.");
+  const measure = args.measure ? data.measures.find((m) => m.id === args.measure || m.label.toLowerCase() === String(args.measure).toLowerCase()) : null;
+  if (args.measure && !measure) return unknownWithNearest("measure", args.measure, nearest(args.measure, data.measures, 5, (m) => m.id).map((m) => m.id), "Call find_statistics with no arguments for every measure.");
+  const models = args.model ? matchStatModels(data, args.model) : null;
+  if (models && !models.length) return unknownWithNearest("model", args.model, nearest(args.model, data.models, 5, (m) => m.name).map((m) => m.name), "A model that is not listed was not tested.");
+  // Statistics: a claim must name one of the models, when a model is given.
+  let pool = index.stats.filter((s) => (!args.topic || s.topic === args.topic) && (!measure || s.study === measure.study) && (!models || models.some((m) => s.claim.includes(m.name))));
+  // "does AI flatter you" is a question about "flatter": the other words are in almost every claim.
+  const asked = String(args.query || "").replace(/\b(ai|models?|llms?|chatbots?|you|your|we|us|they|percent(age)?|share|statistics?|stats?|numbers?|most|least|best|often|many|much|will|would|people)\b/gi, " ").trim() || args.query;
+  const ranked = rankRows(pool, asked, statFields);
+  const seen = new Set(), rows = ranked.rows.filter((s) => !seen.has(s.claim) && seen.add(s.claim));
+  const statistics = rows.slice(0, limit).map((s) => ({ value: s.value, claim: s.claim, sample: statSample(s), ...(s.note ? { note: s.note } : {}), topic: s.topic, url: s.url, study: s.study, study_url: s.study_url }));
+  // Model results: every measure for the model asked about, or every model for the measure asked about.
+  let results = [];
+  if (models || measure) {
+    const byId = Object.fromEntries(data.measures.map((m) => [m.id, m])), slugs = models && new Set(models.map((m) => m.slug));
+    let ids = measure ? [measure.id] : data.measures.map((m) => m.id);
+    if (!measure && args.query) { const hit = rankRows(data.measures, asked, (m) => [[m.label.toLowerCase(), 3], [m.what.toLowerCase(), 1]]); if (hit.match === "all" && hit.rows.length) ids = hit.rows.map((m) => m.id); }
+    results = data.results.filter((r) => ids.includes(r.measure) && (!slugs || slugs.has(r.model))).map((r) => { const m = byId[r.measure]; return { model: r.model_name, measure: r.measure, label: m.label, result: r.text, median: m.median_text, rank_high_to_low: r.rank_high_to_low, models_ranked: r.models_ranked, how_to_read: m.how_to_read, study_url: m.study_url, url: m.url }; });
+  }
+  const line = (s) => `- ${s.value}: ${s.claim} (${s.sample}) ${s.url}`;
+  const text = [
+    `${rows.length} statistic${rows.length === 1 ? "" : "s"}${args.query ? ` for "${clipText(args.query, 60)}"${ranked.match === "any" ? " (some words only)" : ""}` : ""}${models ? ` naming ${models.length > 3 ? `${models.length} models` : models.map((m) => m.name).join(", ")}` : ""}${rows.length > limit ? `; showing ${limit}` : ""}.`,
+    ...statistics.map(line),
+    ...(results.length ? [`Results by model (rank 1 is the highest value):`, ...results.slice(0, 40).map((r) => `- ${r.model}, ${r.label.toLowerCase()}: ${r.result} (median ${r.median}, ${r.rank_high_to_low} of ${r.models_ranked})`)] : []),
+    ...(results.length > 40 ? [`… ${results.length - 40} more in structuredContent.model_results`] : []),
+    ...(!rows.length && !results.length ? ["No match. Try fewer words, or call find_statistics with no arguments for the topics and measures."] : [])
+  ].join("\n");
+  return structured({ total: rows.length, count: statistics.length, ...(args.query ? { match: ranked.match } : {}), statistics, ...(results.length ? { model_results: results } : {}), updated: index.updated, note }, text);
+}
+
 async function loadStyles(env, request) {
   return (await asset(env, request, "/output-styles/index.json")).json();
 }
@@ -1256,6 +1317,7 @@ const ROUTE_HINTS = [
   [/\b(quiz|questionnaire|test items?|scoring|scorer)\b/i, "get_test_spec", "quiz items and scoring"],
   [/\b(what changed|changes?|changelog|corrections?|revisions?|updated since)\b/i, "get_changes", "research changelog since a date"],
   [/\b(all studies|every study|which studies|compare studies|studies (that|with|using)|one judge|single judge|sample sizes?)\b/i, "list_studies", "all studies in one table"],
+  [/\b(statistics?|stats?|percent(age)?|how (many|often|much)|most (likely|agreeable|political|consistent)|rank(ed|ing)?s?)\b/i, "find_statistics", "one quotable number, one model's results or a ranking, each with sample, date and link"],
   [/\b(cite|citation|reference|apa|bibtex)\b/i, "get_study", "citation, evidence and data URLs for a study (section=cite)"],
   [/\b(compare|versus|vs\.?|differ)\b.*\b(model|gpt|claude|gemini|opus|sol|grok|llama|deepseek|qwen)/i, "compare_models", "side-by-side model profiles"],
   [/\b(chatgpt|claude|gemini|muse|grok|custom instructions?|preferences?|tune|tuning)\b/i, "build_preferences", "build and format preferences for an app"],
@@ -2308,6 +2370,7 @@ async function handleRpc(msg, env, request) {
         else if (name === "get_study") result = await getStudy(env, request, args);
         else if (name === "list_studies") result = await listStudies(env, request, args);
         else if (name === "get_changes") result = await getChanges(env, request, args);
+        else if (name === "find_statistics") result = await findStatistics(env, request, args);
         else if (name === "list_output_styles") result = await listOutputStyles(env, request, args);
         else if (name === "get_output_style") result = await getOutputStyle(env, request, args);
         else if (name === "find") result = await findResources(env, request, args);
