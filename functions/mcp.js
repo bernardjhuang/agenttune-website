@@ -407,7 +407,7 @@ const schemas = {
   get_study: { id: { type: "string" }, brief_id: { type: ["string", "null"] }, title: { type: "string" }, seo_title: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, section: { type: "string" }, evidence_available: { type: "boolean" }, summary: { type: "string" }, headline: { type: "string" }, key_findings: { type: "array", items: { type: "object" } }, if_then_rules: { type: "array", items: { type: "string" } }, sample_size: { type: ["number", "null"] }, n_total: { type: ["number", "null"] }, question: { type: ["string", "null"] }, kind: { type: ["string", "null"] }, status: { type: ["string", "null"] }, version: { type: ["string", "null"] }, collected: { type: ["object", "null"] }, unit: { type: ["string", "null"] }, design: { type: ["string", "null"] }, models: { type: "array", items: { type: "string" } }, settings: { type: ["object", "null"] }, judge: { type: ["object", "null"] }, headlines: { type: "array", items: { type: "object" } }, per_model: { type: "array", items: { type: "object" } }, nulls: { type: "array", items: { type: "string" } }, limits: { type: "array", items: { type: "object" } }, would_change_this: { type: ["string", "null"] }, prior_work: { type: "array", items: { type: "object" } }, flags: { type: "array", items: { type: "string" } }, flag_text: { type: "array", items: { type: "string" } }, cite: { type: ["object", "null"] }, data_files: { type: "array", items: { type: "object" } }, data_urls: { type: "object" }, citation: { type: "string" }, updated: { type: "string" }, evidence_note: { type: "string" }, other_matches: { type: "array", items: { type: "object" } }, status_text: { type: ["string", "null"] }, judge_tier: { type: ["string", "null"] }, models_count: { type: "integer" }, second_jury: { type: "string" }, limit_titles: { type: "array", items: { type: "string" } }, if_then_rules_total: { type: "integer" }, not_tested: { type: "array", items: { type: "object" } } },
   list_studies: { total: { type: "integer" }, offset: { type: "integer" }, limit: { type: "integer" }, count: { type: "integer" }, next_offset: { type: ["number", "null"] }, evidence_layer: { type: "boolean" }, match: { type: "string" }, studies: { type: "array", items: { type: "object" } } },
   get_changes: { available: { type: "boolean" }, total: { type: "integer" }, count: { type: "integer" }, offset: { type: "integer" }, next_offset: { type: ["number", "null"] }, since: { type: ["string", "null"] }, type: { type: "string" }, note: { type: "string" }, entries: { type: "array", items: { type: "object" } } },
-  find_statistics: { total: { type: "integer" }, count: { type: "integer" }, match: { type: "string" }, statistics: { type: "array", items: { type: "object", properties: { value: { type: "string" }, claim: { type: "string" }, url: { type: "string" }, study_url: { type: "string" } }, required: ["value", "claim", "url", "study_url"] } }, model_results: { type: "array", items: { type: "object" } }, measures: { type: "array", items: { type: "object" } }, topics: { type: "array", items: { type: "object" } }, updated: { type: "string" }, note: { type: "string" } },
+  find_statistics: { total: { type: "integer" }, count: { type: "integer" }, match: { type: "string" }, statistics: { type: "array", items: { type: "object", properties: { value: { type: "string" }, claim: { type: "string" }, url: { type: "string" }, study_url: { type: "string" } }, required: ["value", "claim", "url", "study_url"] } }, model_results: { type: "array", items: { type: "object" } }, measures: { type: "array", items: { type: "object" } }, topics: { type: "array", items: { type: "object" } }, not_scored: { type: "string" }, updated: { type: "string" }, note: { type: "string" } },
   list_output_styles: { count: { type: "integer" }, total: { type: "integer" }, install_dir: { type: "string" }, styles: { type: "array", items: { type: "object", properties: { system: { type: "string" }, slug: { type: "string" }, name: { type: "string" }, blurb: { type: "string" }, url: { type: "string" } }, required: ["system", "slug", "name", "url"] } } },
   get_output_style: { system: { type: "string" }, slug: { type: "string" }, name: { type: "string" }, blurb: { type: "string" }, filename: { type: "string" }, install_path: { type: "string" }, project_path: { type: "string" }, url: { type: "string" }, library_url: { type: "string" }, chars: { type: "integer" }, text_in: { type: "string" } },
   find: { intent: { type: "string" }, count: { type: "integer" }, results: { type: "array", items: { type: "object", properties: { kind: { type: "string" }, id: { type: "string" }, title: { type: "string" }, summary: { type: "string" }, url: { type: "string" }, next: { type: "object" } }, required: ["kind", "id", "title", "next"] } }, tool_hints: { type: "array", items: { type: "object" } }, not_tested: { type: "array", items: { type: "object" } } },
@@ -464,7 +464,7 @@ const OPTIONAL_OUTPUTS = {
   get_resource: ["sections", "dataset", "cite", "kind", "title", "summary", "revision", "evidence_status", "total_chars"],
   get_study: ["not_tested", "status_text", "judge_tier", "models_count", "second_jury", "limit_titles", "if_then_rules_total", "other_matches", "brief_id", "sample_size", "n_total", "updated", "section", "evidence_available", "seo_title", "summary", "headline", "key_findings", "if_then_rules", "question", "kind", "status", "version", "collected", "unit", "design", "models", "settings", "judge", "headlines", "per_model", "nulls", "limits", "would_change_this", "prior_work", "flags", "flag_text", "cite", "data_files", "data_urls", "citation", "evidence_note"],
   list_studies: ["match"],
-  find_statistics: ["match", "model_results", "measures", "topics"],
+  find_statistics: ["match", "model_results", "measures", "topics", "not_scored"],
   compare_models: ["expanded"],
   get_changes: ["type", "note", "since"],
   get_output_style: ["blurb"],
@@ -1237,6 +1237,7 @@ const STYLE_DIR = "~/.claude/output-styles";
 
 const statSample = (s) => [s.n == null ? "" : `${s.k != null ? `${s.k} of ` : ""}${s.n} ${s.unit}`, s.ci95 ? `95% CI ${s.interval}` : s.interval || "", `run ${String(s.collected).slice(0, 7)}`].filter(Boolean).join("; ");
 const statFields = (s) => [[(s.tags || []).join(" ").toLowerCase(), 3], [String(s.claim).toLowerCase(), 2.5], [String(s.topic).replace(/-/g, " "), 2], [String(s.value).toLowerCase(), 1]];
+const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 // "claude", "anthropic", "Claude Opus 5.5" and "claude-opus-5-5" all work; a product or maker name gives every model it has.
 function matchStatModels(data, given) {
   const key = normModelKey(given), of = (m) => [m.slug, normModelKey(m.name)], page = (m) => String(m.page || "").split("/").pop();
@@ -1262,26 +1263,35 @@ async function findStatistics(env, request, args) {
   let pool = index.stats.filter((s) => (!args.topic || s.topic === args.topic) && (!measure || s.study === measure.study) && (!models || models.some((m) => s.claim.includes(m.name))));
   // "does AI flatter you" is a question about "flatter": the other words are in almost every claim.
   const asked = String(args.query || "").replace(/\b(ai|models?|llms?|chatbots?|you|your|we|us|they|percent(age)?|share|statistics?|stats?|numbers?|most|least|best|often|many|much|will|would|people)\b/gi, " ").trim() || args.query;
-  const ranked = rankRows(pool, asked, statFields);
+  let ranked = rankRows(pool, asked, statFields);
+  // Nothing names this model: return the statistics on the question itself, and say so.
+  let general = false;
+  if (models && args.query && (!ranked.rows.length || ranked.match === "any")) {
+    const wide = rankRows(index.stats.filter((s) => (!args.topic || s.topic === args.topic) && (!measure || s.study === measure.study)), asked, statFields);
+    if (wide.match === "all" && wide.rows.length) { ranked = wide; general = true; }
+  }
   const seen = new Set(), rows = ranked.rows.filter((s) => !seen.has(s.claim) && seen.add(s.claim));
   const statistics = rows.slice(0, limit).map((s) => ({ value: s.value, claim: s.claim, sample: statSample(s), ...(s.note ? { note: s.note } : {}), topic: s.topic, url: s.url, study: s.study, study_url: s.study_url }));
   // Model results: every measure for the model asked about, or every model for the measure asked about.
-  let results = [];
+  let results = [], unscored = "";
   if (models || measure) {
     const byId = Object.fromEntries(data.measures.map((m) => [m.id, m])), slugs = models && new Set(models.map((m) => m.slug));
     let ids = measure ? [measure.id] : data.measures.map((m) => m.id);
     if (!measure && args.query) { const hit = rankRows(data.measures, asked, (m) => [[m.label.toLowerCase(), 3], [m.what.toLowerCase(), 1]]); if (hit.match === "all" && hit.rows.length) ids = hit.rows.map((m) => m.id); }
     results = data.results.filter((r) => ids.includes(r.measure) && (!slugs || slugs.has(r.model))).map((r) => { const m = byId[r.measure]; return { model: r.model_name, measure: r.measure, label: m.label, result: r.text, median: m.median_text, rank_high_to_low: r.rank_high_to_low, models_ranked: r.models_ranked, how_to_read: m.how_to_read, study_url: m.study_url, url: m.url }; });
+    const who = models && (models.length > 3 ? `${models.length} models` : models.map((m) => m.name).join(", "));
+    if (models && !results.length && ids.length < data.measures.length) unscored = `${who}: no score on ${ids.map((id) => lowerFirst(byId[id].label)).join(", ")}. The model was not in that test, or answered too little to score.`;
   }
   const line = (s) => `- ${s.value}: ${s.claim} (${s.sample}) ${s.url}`;
   const text = [
-    `${rows.length} statistic${rows.length === 1 ? "" : "s"}${args.query ? ` for "${clipText(args.query, 60)}"${ranked.match === "any" ? " (some words only)" : ""}` : ""}${models ? ` naming ${models.length > 3 ? `${models.length} models` : models.map((m) => m.name).join(", ")}` : ""}${rows.length > limit ? `; showing ${limit}` : ""}.`,
+    `${rows.length} statistic${rows.length === 1 ? "" : "s"}${args.query ? ` for "${clipText(args.query, 60)}"${ranked.match === "any" && rows.length ? " (some words only)" : ""}` : ""}${general ? ", none naming that model" : models ? ` naming ${models.length > 3 ? `${models.length} models` : models.map((m) => m.name).join(", ")}` : ""}${rows.length > limit ? `; showing ${limit}` : ""}.`,
     ...statistics.map(line),
-    ...(results.length ? [`Results by model (rank 1 is the highest value):`, ...results.slice(0, 40).map((r) => `- ${r.model}, ${r.label.toLowerCase()}: ${r.result} (median ${r.median}, ${r.rank_high_to_low} of ${r.models_ranked})`)] : []),
+    ...(unscored ? [unscored] : []),
+    ...(results.length ? [`Results by model (rank 1 is the highest value):`, ...results.slice(0, 40).map((r) => `- ${r.model}, ${lowerFirst(r.label)}: ${r.result} (median ${r.median}, ${r.rank_high_to_low} of ${r.models_ranked})`)] : []),
     ...(results.length > 40 ? [`… ${results.length - 40} more in structuredContent.model_results`] : []),
-    ...(!rows.length && !results.length ? ["No match. Try fewer words, or call find_statistics with no arguments for the topics and measures."] : [])
+    ...(!rows.length && !results.length && !unscored ? ["No match. Try fewer words, or call find_statistics with no arguments for the topics and measures."] : [])
   ].join("\n");
-  return structured({ total: rows.length, count: statistics.length, ...(args.query ? { match: ranked.match } : {}), statistics, ...(results.length ? { model_results: results } : {}), updated: index.updated, note }, text);
+  return structured({ total: rows.length, count: statistics.length, ...(args.query ? { match: ranked.match } : {}), statistics, ...(results.length ? { model_results: results } : {}), ...(unscored ? { not_scored: unscored } : {}), updated: index.updated, note }, text);
 }
 
 async function loadStyles(env, request) {
