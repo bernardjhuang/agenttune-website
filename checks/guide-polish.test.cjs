@@ -80,7 +80,12 @@ test('focused guides put an actionable answer ahead of the contents and export i
     const toc = html.indexOf('class="article-toc"');
     assert.ok(first > 0 && (toc < 0 || toc > first), slug);
     assert.ok(md.includes(spec.h1) && md.includes(spec.sections[0].h2), slug);
-    assert.doesNotMatch(html, /data-guide-model=|Buttery|Glassy|Mellow|Rounded/);
+    assert.doesNotMatch(html, /data-guide-model=/);
+    // Anthropic names no Claude voices. Only the voice guide may list them, dated and credited to the press reports that do.
+    if (slug === 'claude-voice-mode-voices') {
+      assert.match(html, /does not name its voices\..{0,300}Engadget.{0,80}August 9, 2026.{0,80}Buttery, Airy, Mellow, Glassy and Rounded/s);
+      assert.match(html, /trust your app/);
+    } else assert.doesNotMatch(html, /Buttery|Glassy|Mellow|Rounded/);
     assert.ok(spec.title.length <= 60 && spec.description.length <= 160);
   }
 });

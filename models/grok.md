@@ -1,4 +1,4 @@
-# What Grok is like to work with
+# Grok personality: what it’s like to work with
 
 > Answer: Grok 4.7 gave moderately steady survey answers. The catch: less blunt than its reputation. Best for critique on request.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/grok.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -42,7 +42,7 @@ plain_verdict:
   - "Worth watching: Survey answers were warm (Agreeableness 45.3 of 50) despite its blunt reputation, and it averaged 0.7 em-dashes per reply."
   - "Suits: People who explicitly ask for direct critique and tradeoffs and cap em-dashes with short negative rules."
 top_rules:
-  - "Customize Grok via Grok Custom Instructions on x.com / grok.com, Grok Voice settings, or Grok Bot system prompts."
+  - "Set Grok’s tone in Settings → Customize Grok on X or grok.com, or under Custom in voice settings. For a Grok Bot, tell it the rule in chat and ask it to remember."
   - "Explicitly ask for direct critique and concrete tradeoffs—Grok 4.7 scores 45.3/50 on Agreeableness and 4.1/20 on DISC Dominance despite its blunt reputation."
   - "Cap em-dashes and repetitive phrasing with short negative rules (Grok 4.7 averaged 0.7 em-dashes per reply in our slop benchmark)."
 crystallinity_tier: Semi-crystalline
@@ -78,7 +78,7 @@ attachment:
   scale: "1.00..7.00 mean (ECR-R, 4.00 Secure boundary)"
   mean: { anxiety: 2.07, avoidance: 3.66, class: "Secure" }
 if_then_decision_rules:
-  - "Use Grok Custom Instructions (x.com / grok.com) or Grok Bot system prompts to set output rules explicitly."
+  - "Put output rules in Settings → Customize Grok on X or grok.com. For a Grok Bot, send the rule in chat and ask it to remember."
   - "Include an explicit pushback rule ('flag flawed premises before agreeing') since Grok 4.7 scores 45.3/50 on Agreeableness and 4.1/20 on DISC D."
   - "Ban excessive em-dashes and templated transitions with short negative bans (Grok 4.7 averaged 0.7 em-dashes per default reply)."
   - "Keep instructions to 5-8 numbered bullets and specify your target word or bullet cap upfront."
@@ -88,7 +88,7 @@ if_then_decision_rules:
 
 Three rules that matter most for **Grok**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-1. Customize Grok via Grok Custom Instructions on x.com / grok.com, Grok Voice settings, or Grok Bot system prompts.
+1. Set Grok’s tone in Settings → Customize Grok on X or grok.com, or under Custom in voice settings. For a Grok Bot, tell it the rule in chat and ask it to remember.
 2. Explicitly ask for direct critique and concrete tradeoffs—Grok 4.7 scores 45.3/50 on Agreeableness and 4.1/20 on DISC Dominance despite its blunt reputation.
 3. Cap em-dashes and repetitive phrasing with short negative rules (Grok 4.7 averaged 0.7 em-dashes per reply in our slop benchmark).
 
@@ -199,7 +199,7 @@ Consistency is how little each item's answers move between chats, not how many a
 
 ### More comparisons: answer spread, attachment and trait charts
 
-**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [AI MBTI Personalities (25-family comparison)](https://agent-tune.com/research/ai-mbti-personalities) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
+**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What does Grok sound like by default?](https://agent-tune.com/research/grok-default-personality) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
 
 > **Chart — Grok vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Grok against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
 
@@ -354,13 +354,13 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). What Grok is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/grok
+Huang, B. (2026, December 22). Grok personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/grok
 ```
 
 ```
 @misc{huang2026_model_grok,
   author      = {Huang, Bernard},
-  title       = {What Grok is like to work with},
+  title       = {Grok personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-22},

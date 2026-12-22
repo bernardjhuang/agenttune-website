@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings
 Guide · Google & Gemini
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 ## What you can (and can't) control across Google's four AI surfaces.
 
@@ -38,7 +38,7 @@ Or download the starter [No-Fluff Search Brief skill (.md)](https://agent-tune.c
 
 ## Workaround 2: Set permanent tone rules in Personal Intelligence.
 
-For daily lookups in Gemini web or mobile, save this concise block under **Settings → Personal Intelligence → Instructions for Gemini** (labeled Saved info on older builds):
+For daily lookups in Gemini, save this concise block. On the web, open **Settings → Personal Intelligence → Instructions for Gemini**. In the phone app, tap Menu and your profile picture, then Personal Intelligence. Older builds call it Saved info.
 
 ```markdown
 When answering me: lead with the direct answer or conclusion in sentence one. Assume technical familiarity and skip introductory definitions unless I ask. Default to concise prose; use tables only when comparing 3+ options. Separate verified primary-source facts from inference, flag material uncertainty explicitly, and push back if my premise has a flaw.
@@ -56,7 +56,7 @@ Not permanently inside automatic Search AI Overviews. You can steer one search w
 
 ### Where do I set permanent tone rules in Google Gemini?
 
-On gemini.google.com or the mobile app, open Settings → Personal Intelligence → Instructions for Gemini (formerly Saved info) for global rules, or Customize → Skills → Create for a dedicated search assistant.
+On gemini.google.com, open Settings → Personal Intelligence → Instructions for Gemini (formerly Saved info). In the phone app, tap Menu, then your profile picture, then Personal Intelligence. For a dedicated search assistant, use Customize → Skills → Create.
 
 ### How do I stop Gemini from writing long intros and bullet walls?
 
@@ -67,6 +67,8 @@ Add two lines under Instructions for Gemini: 'Lead with the direct answer in sen
 No. Gemini CLI reads local Markdown files—put personal tone in ~/.gemini/GEMINI.md and team rules in your project's root GEMINI.md.
 
 ## What changed
+
+- December 22, 2026 Added the phone app’s path to Instructions for Gemini.
 
 - December 21, 2026 Google removed personal Gems on December 17, 2026. Workaround 1 now builds a skill (Customize → Skills → Create manually). Fixed the Gemini menu path to Settings → Personal Intelligence (there is no "& help" level).
 

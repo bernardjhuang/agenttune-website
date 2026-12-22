@@ -1,4 +1,4 @@
-# What Claude Sonnet is like to work with
+# Claude Sonnet personality: what it’s like to work with
 
 > Answer: Claude Sonnet 5.5 gave very steady survey answers. The catch: low quiz-based pushback index. Best for structured, calm work.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -347,13 +347,13 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). What Claude Sonnet is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-sonnet
+Huang, B. (2026, December 22). Claude Sonnet personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-sonnet
 ```
 
 ```
 @misc{huang2026_model_claude_sonnet,
   author      = {Huang, Bernard},
-  title       = {What Claude Sonnet is like to work with},
+  title       = {Claude Sonnet personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-22},

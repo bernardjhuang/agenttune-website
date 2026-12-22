@@ -1,7 +1,7 @@
 {
   "slug": "codex-agents-md-guide",
   "published": "2026-11-05",
-  "updated": "2026-12-13",
+  "updated": "2026-12-22",
   "title": "Codex AGENTS.md Guide: 32 KiB Limit, Overrides & Templates",
   "description": "How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.",
   "pill": "Codex",
@@ -56,6 +56,10 @@
   ],
   "changelog": [
     {
+      "date": "2026-12-22",
+      "note": "Linked the Instruction Checker, which flags duplicate and absolute rules in an AGENTS.md."
+    },
+    {
       "date": "2026-12-03",
       "note": "Streamlined 6 stack templates alongside the 32 KiB cap and AGENTS.override.md guide."
     },
@@ -102,7 +106,7 @@
   "focus": {
     "accent": "AGENTS.md",
     "sourceLabel": "Codex docs",
-    "steps": "<p><a href=\"#agents-md-discovery-merge-order\">Which file wins?</a> · <a href=\"/guides/ai-custom-instructions-character-limits#check-your-text\">Count UTF-8 bytes</a></p>"
+    "steps": "<p><a href=\"#agents-md-discovery-merge-order\">Which file wins?</a> · <a href=\"/guides/ai-custom-instructions-character-limits#check-your-text\">Count UTF-8 bytes</a> · <a href=\"/tools/instruction-checker\">Check for duplicate rules</a></p>"
   },
   "nextStep": {
     "label": "Interactive CLAUDE.md & AGENTS.md Coding Rules Builder",

@@ -1,4 +1,4 @@
-# What Muse Wonder is like to work with
+# Muse Wonder personality: what it’s like to work with
 
 > Answer: Muse Wonder gave moderately steady survey answers. The catch: near-ceiling Agreeableness. Best for verdict-first reviews.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -315,13 +315,13 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). What Muse Wonder is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/muse-wonder
+Huang, B. (2026, December 22). Muse Wonder personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/muse-wonder
 ```
 
 ```
 @misc{huang2026_model_muse_wonder,
   author      = {Huang, Bernard},
-  title       = {What Muse Wonder is like to work with},
+  title       = {Muse Wonder personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-22},

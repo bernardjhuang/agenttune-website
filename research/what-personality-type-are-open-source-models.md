@@ -272,7 +272,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `4f891cb8fd7d` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `b7d6d8d044b9` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `9fcd496d4063` |
 | [deepseek-flash.json](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) | Raw | `3ff301e2eb05` |
 | [deepseek-pro.json](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) | Raw | `77bdfff8ede1` |
 | [gemma.json](https://agent-tune.com/research/data/model-profiles/gemma.json) | Raw | `f50ad7529dfc` |

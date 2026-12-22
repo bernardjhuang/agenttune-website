@@ -1,46 +1,59 @@
 {
   "slug": "gemini-live-voices-personal-intelligence",
   "published": "2026-11-20",
-  "updated": "2026-12-21",
-  "title": "How to Change Gemini Live Voices on Android and iPhone",
-  "description": "Change Gemini Live’s voice on Android or iPhone. Find the voice menu, preview your options, and check why some voices may be missing.",
+  "updated": "2026-12-22",
+  "title": "How to Change Gemini Live Voices: Names, Accents & Speed",
+  "description": "Change Gemini Live’s voice on Android or iPhone. See the ten US English voice names, the newer regional accents and how to set the speaking speed.",
   "pill": "Gemini · Live",
-  "h1": "How to change Gemini Live’s voice",
-  "dek": "Change Gemini Live’s voice on Android or iPhone. Find the voice menu, preview your options, and check why some voices may be missing.",
-  "lede": "Choose a voice in the Gemini mobile app. You’ll hear it in Gemini Live and when you tap Listen on a written reply.",
-  "answer": "Choose a voice in the Gemini mobile app. You’ll hear it in Gemini Live and when you tap Listen on a written reply.",
+  "h1": "How to change Gemini Live’s voice, accent and speed",
+  "dek": "Change Gemini Live’s voice on Android or iPhone. See the ten US English voice names, the newer regional accents and how to set the speaking speed.",
+  "lede": "In the Gemini mobile app, open Menu → Settings → Voice → Gemini’s Voice. Swipe through the voices, set the speed and tap Confirm.",
+  "answer": "In the Gemini mobile app, open Menu → Settings → Voice → Gemini’s Voice. Swipe through the voices, set the speed and tap Confirm.",
   "sections": [
     {
       "id": "gemini-live-voice-list",
       "h2": "Android and iPhone",
-      "html": "<h3>Find the voice menu</h3><p>The steps are the same on Android and iPhone. Open the Gemini app. At the left, tap <strong>Menu</strong>, then open <strong>Settings → Voice → Gemini’s Voice</strong>.</p><h3>Preview and save</h3><p>Tap a name to hear a sample. Try a second voice, then tap the one you prefer and select <strong>Confirm</strong> to save it. A speed slider sits on the same screen.</p><p>Missing the setting? Google offers voice selection only in the mobile app, and availability varies by language.</p>"
+      "html": "<h3>Find the voice menu</h3><p>The steps are the same on Android and iPhone. Open the Gemini app. At the left, tap <strong>Menu</strong>, then open <strong>Settings → Voice → Gemini’s Voice</strong>.</p><h3>Preview and save</h3><p>Swipe through the voices to hear a sample of each. Stop on the one you like and select <strong>Confirm</strong> to save it. You’ll hear it in Gemini Live and when you tap Listen on a written reply.</p><h3 id=\"gemini-voice-speed\">Change the speed</h3><p>The speed slider is on the same screen. <a href=\"https://9to5google.com/2026/12/17/gemini-live-voice-speed/\">9to5Google</a> reports a range of 0.75x to 2x. Move it, listen to the sample and tap <strong>Confirm</strong>.</p><p>Missing the setting? <a href=\"https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en\">Google</a> offers voice selection only in the mobile app, and the number of voices depends on your language.</p>"
+    },
+    {
+      "id": "gemini-voice-names",
+      "h2": "Which voices does Gemini have?",
+      "html": "<p>Google’s help page does not list names. On December 17, 2026, <a href=\"https://9to5google.com/2026/12/17/gemini-live-voice-speed/\">9to5Google</a> saw ten voices for US English.</p><ul><li><strong>Already in the app:</strong> Ursa, Flare, Polaris and Glow</li><li><strong>Marked new:</strong> Koda, Horizon, Mist, Eris, Axis and Equinox</li></ul><p>Older names such as Vega, Orbit or Pegasus were not in that list. If your app shows different voices, trust your app.</p><h3 id=\"gemini-regional-accents\">British and regional accents</h3><p>Google began adding 66 regional voices in November 2026, <a href=\"https://9to5google.com/2026/11/16/gemini-rolling-out-66-new-regional-voices-on-android-and-ios-including-10-uk-dialects/\">9to5Google reported</a>. They cover US, UK and Indian English, Hindi, Brazilian Portuguese, Indonesian and Korean. UK accents include Geordie, Scouse, Brummie, Scottish, Welsh and Northern Irish.</p><p>The menu does not label a voice by region, so you have to find the accent by ear.</p>"
     },
     {
       "id": "interactive-gemini-voice-picker",
-      "h2": "Which Gemini Live voice should I try?",
-      "html": "<p>Choose the sound you want, then listen in the app. These names and descriptions are examples. Your list may differ, and the same voice can sound different to two listeners.</p><div id=\"at-voice-picker\" data-guide-choices><div id=\"calm\" data-guide-card=\"Calm\"><h3>Calm</h3><p>Look for <strong>Ursa</strong>, <strong>Capella</strong> or <strong>Glow</strong>. For reading aloud, listen for pauses between ideas. Can you follow a full paragraph without replaying it?</p></div><div id=\"bright\" data-guide-card=\"Bright\"><h3>Bright</h3><p>Try <strong>Vega</strong>, <strong>Eclipse</strong> or <strong>Flare</strong>. For quick answers, listen for clear emphasis on names and numbers.</p></div><div id=\"deeper\" data-guide-card=\"Deeper\"><h3>Deeper</h3><p>Compare <strong>Dipper</strong>, <strong>Pegasus</strong>, <strong>Orbit</strong> or <strong>Orion</strong>. Try your usual speaker or headphones. Does the lower pitch still sound clear at a comfortable volume?</p></div></div><p><strong>Compare two voices fairly.</strong> Tap Listen on one written reply, change the voice, then replay the same reply. Keeping the words the same makes it easier to hear differences in pace and pitch.</p>"
+      "h2": "Pick a voice by how you use it",
+      "html": "<p>Neither source says which voice is calm or deep. Choose what you use voice for, then try two voices on the same reply.</p><div id=\"at-voice-picker\" data-guide-choices=\"Choose how you use voice\"><div id=\"calm\" data-guide-card=\"Reading aloud\"><h3>Reading aloud</h3><p>Tap Listen on a long reply. Can you follow a full paragraph without replaying it? Listen for pauses between ideas. If it feels rushed, lower the speed before you change the voice.</p></div><div id=\"bright\" data-guide-card=\"Quick answers\"><h3>Quick answers</h3><p>Ask for a time, a price and a street name. Could you repeat all three? Listen for clear emphasis on names and numbers.</p></div><div id=\"deeper\" data-guide-card=\"Speaker or car\"><h3>Speaker or car</h3><p>Play the sample on the speaker you use most. A low voice can turn muddy in a noisy room. Is every word clear at a comfortable volume?</p></div></div><p><strong>Compare two voices fairly.</strong> Tap Listen on one written reply, change the voice, then replay the same reply. The words stay the same, so you hear only the voice.</p>"
     },
     {
       "id": "gemini-live-sync-fix",
       "h2": "Want shorter spoken answers?",
-      "html": "<p>Changing the voice controls how Gemini sounds. To change how much it says, try saying this at the start of a Live conversation.</p><div class=\"guide-snippet\" data-guide-kind=\"prompt\">Give me the answer in two sentences. Start with the main point, then give one reason. Wait for me to ask for details.</div><p>Try asking, “What’s the difference between weather and climate?” If the answer still runs long, ask for just the main point. For written chats, see <a href=\"/guides/gemini-personality\">how to set Gemini’s reply style</a>.</p>"
+      "html": "<p>Changing the voice controls how Gemini sounds. To change how much it says, try saying this at the start of a Live conversation.</p><div class=\"guide-snippet\" data-guide-kind=\"prompt\">Give me the answer in two sentences. Start with the main point, then give one reason. Wait for me to ask for details.</div><p>Try asking, “What’s the difference between weather and climate?” If the answer still runs long, ask for just the main point. For written chats, see <a href=\"/guides/gemini-personality\">how to set Gemini’s reply style</a>. Using ChatGPT too? <a href=\"/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices\">Compare its nine voices</a>.</p>"
     }
   ],
   "faq": [
     {
       "q": "How many Gemini Live voices are there?",
-      "a": "The number depends on your language. The list under Gemini’s Voice in your mobile app shows the choices available to you."
+      "a": "9to5Google counted ten for US English on December 17, 2026. The number depends on your language, so your app has the final list."
     },
     {
       "q": "Can I choose a British accent or a male or female voice?",
-      "a": "Use the previews to judge the accent and pitch. Google’s help page doesn’t label voices by accent, so listen to a few before you choose. A name alone doesn’t guarantee a particular sound."
+      "a": "Yes for British accents, if you find one by ear. 9to5Google reports more than ten UK voices, but the menu does not label them by region. Google does not label voices as male or female."
     },
     {
       "q": "Can I change the voice on a computer?",
       "a": "Google puts this setting in the mobile app. Choose a voice there while signed in to the account you use on your computer. The choice applies across Gemini Apps."
+    },
+    {
+      "q": "Can I make Gemini talk faster or slower?",
+      "a": "Yes. Use the speed slider under Menu → Settings → Voice → Gemini’s Voice, then tap Confirm."
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-22",
+      "note": "Replaced an out-of-date list of voice names with the ten reported in December 2026. Added regional accents and the speed range. Removed notes on which voices sound calm or deep, because no source supports them."
+    },
     {
       "date": "2026-12-21",
       "note": "Corrected the menu path. Google’s steps are Menu → Settings → Voice → Gemini’s Voice, with no profile picture step, and they are the same on Android and iPhone. The Dec 13 note below said the paths had been checked, but this step had not matched."
@@ -66,6 +79,14 @@
     {
       "label": "Google Gemini Help for iOS",
       "href": "https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DiOS&hl=en"
+    },
+    {
+      "label": "9to5Google: Gemini Live voice speed and new voices (December 17, 2026)",
+      "href": "https://9to5google.com/2026/12/17/gemini-live-voice-speed/"
+    },
+    {
+      "label": "9to5Google: 66 regional Gemini voices (November 16, 2026)",
+      "href": "https://9to5google.com/2026/11/16/gemini-rolling-out-66-new-regional-voices-on-android-and-ios-including-10-uk-dialects/"
     }
   ],
   "related": [
@@ -87,7 +108,7 @@
   ],
   "focus": {
     "accent": "Gemini Live’s voice",
-    "steps": "<p><a href=\"#interactive-gemini-voice-picker\">Compare voice examples ↓</a></p>",
+    "steps": "<p><a href=\"#gemini-voice-names\">See the voice names ↓</a> · <a href=\"#gemini-regional-accents\">Find a British or regional accent ↓</a></p>",
     "sourceLabel": "Google help"
   },
   "nextStep": {

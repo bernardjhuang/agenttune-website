@@ -27,7 +27,7 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AgentTune CLAUDE.md Generator","url":"https://agent-tune.com/tools/claude-md-generator","applicationCategory":"DeveloperApplication","operatingSystem":"Any (browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Generates a starter CLAUDE.md instruction file for Claude Code from three questions about testing style, diff scope, and dependency policy.","publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://agent-tune.com/tools/"},{"@type":"ListItem","position":3,"name":"CLAUDE.md Generator"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What belongs in CLAUDE.md vs. personal settings?","acceptedAnswer":{"@type":"Answer","text":"Put shared repository facts—build commands, test runners, code conventions, and diff-scope rules—in ./CLAUDE.md. Keep personal tone and response-format preferences in ~/.claude/CLAUDE.md or an output style so teammates are not forced into your style."}},{"@type":"Question","name":"How long should a CLAUDE.md file be?","acceptedAnswer":{"@type":"Answer","text":"Keep project CLAUDE.md files concise—well under 200 lines works best. Claude Code loads CLAUDE.md into session context, and shorter, concrete rules achieve higher compliance than long prose essays."}},{"@type":"Question","name":"Does this generator upload my repository setup?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs locally inside your browser tab with no API calls, accounts, or server storage."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What belongs in CLAUDE.md vs. personal settings?","acceptedAnswer":{"@type":"Answer","text":"Put shared repository facts—build commands, test runners, code conventions, and diff-scope rules—in ./CLAUDE.md. Keep personal tone and response-format preferences in ~/.claude/CLAUDE.md or an output style so teammates are not forced into your style."}},{"@type":"Question","name":"How long should a CLAUDE.md file be?","acceptedAnswer":{"@type":"Answer","text":"Under 200 lines per file, by Anthropic’s guidance. Longer files use more context and Claude follows them less closely. Move rules that matter to one part of the codebase into path-scoped files under .claude/rules/."}},{"@type":"Question","name":"Does this generator upload my repository setup?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs locally inside your browser tab with no API calls, accounts, or server storage."}}]}</script>
 
   <script defer src="/consent.js"></script>
 
@@ -83,7 +83,7 @@
     <main class="tools-main" id="main" tabindex="-1">
       <header class="tool-hero">
         <p class="tool-eyebrow">Free tool · CLAUDE.md &amp; AGENTS.md generator</p>
-        <h1>Your project CLAUDE.md, ready to commit</h1>
+        <h1>CLAUDE.md generator: your project rules, ready to commit</h1>
         <p class="tool-line">Add your stack and commands, choose three habits, and copy a short <code>CLAUDE.md</code> for Claude Code. The same text works as <code>AGENTS.md</code>.</p>
         <p class="tool-runs">Runs in your browser. <a href="/guides/claude-code-personality">CLAUDE.md &amp; output styles guide</a> · <a href="/tools/custom-instructions-generator">Personal tone rules</a></p>
       </header>
@@ -108,7 +108,7 @@ docs/ - written guides</textarea>
           <p class="out-dest"><span>Paste into:</span> <strong>CLAUDE.md in your repo root</strong></p>
           <p class="out-steps tools-help">Save it as <code>CLAUDE.md</code> at the repo root, or merge it into the file you already have. Keep your own build and test commands. Use <code>~/.claude/CLAUDE.md</code> for personal rules.</p>
           <pre class="tool-out" id="out" tabindex="0"></pre>
-          <p class="tools-help out-limit" id="out-limit">No published limit. Aim for well under 200 lines.</p>
+          <p class="tools-help out-limit" id="out-limit">Anthropic’s guidance: under 200 lines per file.</p>
           <p class="tools-help" id="out-count"></p>
           <div class="tools-actions out-bar"><button class="tool-copy" id="copy" type="button">Copy CLAUDE.md</button><button class="tool-copy is-secondary" id="download" type="button">Save CLAUDE.md</button></div>
           <p id="copy-status" role="status" aria-live="polite" class="tools-help"></p>
@@ -119,7 +119,15 @@ docs/ - written guides</textarea>
       <section class="guide-prose tools-prose">
         <h2>What CLAUDE.md does.</h2>
         <p>Claude Code reads <code>CLAUDE.md</code> at the start of every session. Use it for project facts: how to run tests, code conventions, and files to leave alone. The three controls above cover the habits that cause the most daily friction: when to run tests, how many files a diff can touch, and whether the agent can install new packages.</p>
-        <p>Keep it short—under 200 lines works best. Claude Code loads <code>CLAUDE.md</code> as context rather than a hard guardrail, so short, specific rules beat long essays.</p>
+        <p>Keep it short. <a href="https://code.claude.com/docs/en/memory">Anthropic’s memory page</a> explains the 200-line target. Claude Code loads <code>CLAUDE.md</code> as context rather than a hard guardrail, so short, specific rules beat long essays.</p>
+
+        <h2 id="claude-md-or-agents-md">CLAUDE.md or AGENTS.md?</h2>
+        <p>By default, Claude Code reads <code>AGENTS.md</code> only when there is no <code>CLAUDE.md</code> or <code>CLAUDE.local.md</code> in your working folder or above it. This needs version 2.1.277 or later. If your repo has both files, import the shared one at the top of <code>CLAUDE.md</code>:</p>
+        <pre><code>@AGENTS.md
+
+## Claude Code
+- Run npm test before you say a task is done.</code></pre>
+        <p>Then run <code>/context all</code> in a new session and check that <code>CLAUDE.md</code> is listed under <strong>Memory files</strong>. Already have code? <code>/init</code> writes a first draft from your project. Use this page when you want to choose the testing, diff and package habits yourself.</p>
 
         <h2>Keep project rules separate from personal tone.</h2>
         <p>Project rules belong in <code>CLAUDE.md</code>. How Claude Code talks to you—like leading with the answer, skipping preamble, or pushing back on weak ideas—belongs in your personal <code>~/.claude/CLAUDE.md</code> or a Claude Code <strong>output style</strong> so you don't force your personal tone onto teammates.</p>
@@ -133,7 +141,7 @@ docs/ - written guides</textarea>
           <li><code>./CLAUDE.md</code> or <code>./.claude/CLAUDE.md</code> — shared project rules committed to Git.</li>
           <li><code>./CLAUDE.local.md</code> — your personal rules for this repo only (gitignored).</li>
         </ul>
-        <p>Run <code>/memory</code> in Claude Code to edit active files, or <code>/context</code> to inspect what loaded. You can also pull in other files with <code>@path</code>.</p>
+        <p>Run <code>/memory</code> in Claude Code to edit active files, or <code>/context all</code> to see which ones loaded. You can also pull in other files with <code>@path</code>.</p>
 
         <h2>How it works &amp; common questions.</h2>
         <details class="lib-disclosure" open>
@@ -142,7 +150,7 @@ docs/ - written guides</textarea>
         </details>
         <details class="lib-disclosure">
           <summary>How long should a CLAUDE.md file be?</summary>
-          <p>Keep project CLAUDE.md files concise—well under 200 lines works best. Claude Code loads CLAUDE.md into session context, and shorter, concrete rules achieve higher compliance than long prose essays.</p>
+          <p>Under 200 lines per file, by Anthropic’s guidance. Longer files use more context and Claude follows them less closely. Move rules that matter to one part of the codebase into path-scoped files under .claude/rules/.</p>
         </details>
         <details class="lib-disclosure">
           <summary>Does this generator upload my repository setup?</summary>
@@ -179,7 +187,7 @@ function render(){
  const text=md(), lines=text.split('\n').length;
  $('out').textContent=text;
  $('out-count').textContent=text.length.toLocaleString()+' characters · '+lines+' lines';
- $('out-limit').textContent='No published limit. '+(lines>200?'This is over 200 lines. Cut it down so the rules get followed.':'Aim for well under 200 lines.');
+ $('out-limit').textContent=lines>=200?'Anthropic’s guidance is under 200 lines per file. This has '+lines+'. Cut it down so the rules get followed.':'Anthropic’s guidance: under 200 lines per file.';
  document.querySelectorAll('[data-carry]').forEach(a=>{const base=a.getAttribute('href').split('#')[0];a.setAttribute('href',text.length<=2400?base+'#draft='+encodeURIComponent(text):base);});
 }
 document.querySelectorAll('select,input,textarea').forEach(el=>el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',render));

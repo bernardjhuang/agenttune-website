@@ -1,4 +1,4 @@
-# What Claude Opus is like to work with
+# Claude Opus personality: what it’s like to work with
 
 > Answer: Claude Opus 5.5 gave moderately steady survey answers. The catch: ignores style words. Best for answer-first readers.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-opus.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -351,13 +351,13 @@ Despite high Agreeableness (45.0/50) and low DISC Dominance (4.0/20) on quizzes,
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). What Claude Opus is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-opus
+Huang, B. (2026, December 22). Claude Opus personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-opus
 ```
 
 ```
 @misc{huang2026_model_claude_opus,
   author      = {Huang, Bernard},
-  title       = {What Claude Opus is like to work with},
+  title       = {Claude Opus personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-22},

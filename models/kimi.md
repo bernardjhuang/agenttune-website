@@ -1,4 +1,4 @@
-# What Kimi is like to work with
+# Kimi personality: what it’s like to work with
 
 > Answer: Kimi K3.1 Pro gave moderately steady survey answers. The catch: polite survey answers. Best for concise structured output.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/kimi.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -354,13 +354,13 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What Kimi is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/kimi
+Huang, B. (2026, December 21). Kimi personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/kimi
 ```
 
 ```
 @misc{huang2026_model_kimi,
   author      = {Huang, Bernard},
-  title       = {What Kimi is like to work with},
+  title       = {Kimi personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},

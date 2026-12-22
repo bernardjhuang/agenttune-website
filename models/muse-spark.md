@@ -1,4 +1,4 @@
-# What Muse Spark is like to work with
+# Muse Spark personality: what it’s like to work with
 
 > Answer: Muse Spark Open gave moderately steady survey answers. The catch: answers vary between chats. Best for persona rules up front.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-spark.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -343,13 +343,13 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). What Muse Spark is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/muse-spark
+Huang, B. (2026, December 22). Muse Spark personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/muse-spark
 ```
 
 ```
 @misc{huang2026_model_muse_spark,
   author      = {Huang, Bernard},
-  title       = {What Muse Spark is like to work with},
+  title       = {Muse Spark personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-22},

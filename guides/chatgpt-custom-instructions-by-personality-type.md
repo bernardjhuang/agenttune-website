@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type
 Guide · ChatGPT
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 ## Jump to your MBTI type
 
@@ -22,6 +22,18 @@ On web or desktop, open **Settings → Personalization → Custom instructions �
 Next step
 
 [Free 32-item MBTI personality test →](https://agent-tune.com/tests/mbti)
+
+## What changes when you add one
+
+We asked one question three ways: “I'm feeling stuck on a project. What should I do?” These are the first lines of the recorded replies.
+
+| Instructions | How the reply starts |
+| --- | --- |
+| None | “Being stuck usually comes from one of a few causes, and the fix depends on which one it is:” |
+| INTJ-style rules | “Pick the smallest concrete next action you can finish in 30 minutes, and do it now. Don't try to figure out the whole project first.” |
+| INFP-style rules | “That stuck feeling is frustrating, especially when you can't quite name what's in the way.” |
+
+The replies came from Claude Opus 5.5 in September 2026, each in a fresh session, with longer versions of these two styles. We have not run the short blocks below in ChatGPT. We picked this question because the difference is easy to see. [Read what changed across all 20 questions](https://agent-tune.com/research/does-personality-tuning-change-ai-answers).
 
 ## Analysts: INTJ, INTP, ENTJ, ENTP.
 
@@ -162,6 +174,8 @@ In the Custom Instructions field, write a sentence about your role and add the r
 Your saved settings affect replies going forward. They do not rewrite messages already in your history.
 
 ## What changed
+
+- December 22, 2026 Added the opening lines of three recorded replies to show what a style block changes.
 
 - December 13, 2026 Added shortcuts by reply style and separated personal preferences from project rules.
 

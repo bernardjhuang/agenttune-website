@@ -1,4 +1,4 @@
-# What GPT Luna is like to work with
+# GPT Luna personality: what it’s like to work with
 
 > Answer: GPT-6 Luna gave moderately steady survey answers. The catch: less steady, more reactive. Best for spelled-out formats.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -334,13 +334,13 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What GPT Luna is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-luna
+Huang, B. (2026, December 21). GPT Luna personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-luna
 ```
 
 ```
 @misc{huang2026_model_gpt_luna,
   author      = {Huang, Bernard},
-  title       = {What GPT Luna is like to work with},
+  title       = {GPT Luna personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},

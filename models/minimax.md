@@ -1,4 +1,4 @@
-# What MiniMax is like to work with
+# MiniMax personality: what it’s like to work with
 
 > Answer: MiniMax M3.1 Flash gave moderately steady survey answers. The catch: unclear personality type. Best for strict-template triage.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/minimax.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -345,13 +345,13 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). What MiniMax is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/minimax
+Huang, B. (2026, December 22). MiniMax personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/minimax
 ```
 
 ```
 @misc{huang2026_model_minimax,
   author      = {Huang, Bernard},
-  title       = {What MiniMax is like to work with},
+  title       = {MiniMax personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-22},

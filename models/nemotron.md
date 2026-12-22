@@ -1,4 +1,4 @@
-# What Nemotron is like to work with
+# Nemotron personality: what it’s like to work with
 
 > Answer: Nemotron 3.5 Super VL gave widely varying survey answers. The catch: unstable personality cues. Best for forced-choice tasks.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/nemotron.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -344,13 +344,13 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). What Nemotron is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/nemotron
+Huang, B. (2026, December 22). Nemotron personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/nemotron
 ```
 
 ```
 @misc{huang2026_model_nemotron,
   author      = {Huang, Bernard},
-  title       = {What Nemotron is like to work with},
+  title       = {Nemotron personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-22},

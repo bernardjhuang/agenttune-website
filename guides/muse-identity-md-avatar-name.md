@@ -1,23 +1,78 @@
 # How to change your Meta Muse avatar and name
 
-> Answer: Open the Assistant icon → Identity → Edit. This is where you change Muse’s name and identity.
+> Answer: Ask Muse in chat to change its name, avatar or tagline, or open the Assistant icon → Identity → Edit. Copy a request below to start.
 
 Source: https://agent-tune.com/guides/muse-identity-md-avatar-name
 [Guides](https://agent-tune.com/guides/) / Meta Muse · Identity.md
 
+[Six avatar requests ↓](https://agent-tune.com/guides/muse-identity-md-avatar-name#avatar) · [Six name ideas ↓](https://agent-tune.com/guides/muse-identity-md-avatar-name#name-or-tagline)
+
 Want the same avatar with a different reply style? Open [Identity → Soul](https://agent-tune.com/guides/muse-personality).
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/995796179982326/)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/995796179982326/)
 
-## What do you want to change?
-
-### Name or tagline
-
-Save a copy of Identity.md. Edit the name or tagline, then save and reopen Identity to check the result.
+## Copy an avatar request or a name
 
 ### Avatar
 
-Meta says Muse has an avatar you can update. Ask Muse in chat, for example “Change your avatar to a minimal blue owl”, or open Assistant icon → Identity → Edit and look for the avatar control. Meta does not say that typing a description into Identity.md creates a picture, so check the result.
+Send one request in a Muse chat. [Meta’s help page](https://www.meta.com/help/superintelligence/995796179982326/) says you can ask Muse to change its avatar.
+
+### Minimal owl
+
+Paste into: a Muse chat
+
+```markdown
+Change your avatar to a minimal blue owl on a plain white background.
+```
+
+### Friendly robot
+
+```markdown
+Change your avatar to a friendly round robot with one small antenna. Use flat colors and no text.
+```
+
+### Calm fox
+
+```markdown
+Change your avatar to a calm fox curled up. Use soft orange and cream, simple shapes and no text.
+```
+
+### Houseplant
+
+```markdown
+Change your avatar to a smiling houseplant in a clay pot. Use pastel colors and no text.
+```
+
+### Pixel-art astronaut
+
+```markdown
+Change your avatar to a pixel-art astronaut helmet in 16 colors on a dark background.
+```
+
+### Letter mark
+
+```markdown
+Change your avatar to a navy circle with one white letter M in the center and no other text.
+```
+
+Name the subject, the colors and the style. Change one of them at a time if the picture isn’t right. You can also look for the avatar control under Assistant icon → Identity → Edit. Meta does not say that a description typed into Identity.md creates a picture.
+
+### Name or tagline
+
+```markdown
+Change your name to Quill and your tagline to “Short drafts, sharp edits.” Leave your tone and Soul.md as they are.
+```
+
+| Name idea | Tagline | Fits |
+| --- | --- | --- |
+| Quill | Short drafts, sharp edits. | Writing and editing |
+| Tally | Counts the details so you don’t have to. | Lists, budgets and trackers |
+| Bramble | Pushes back kindly. | Second opinions |
+| Moss | Slow down, check twice. | Careful reviews |
+| Wren | Quick help, no fuss. | Everyday questions |
+| Compass | Points the way, you choose. | Planning and decisions |
+
+To type it yourself, save a copy of Identity.md, edit the name or tagline, then save and reopen Identity to check the result. A new name does not change how Muse replies. For that, [edit Soul.md](https://agent-tune.com/guides/muse-personality).
 
 ## 3-file kit builder & Identity.md templates.
 
@@ -79,15 +134,21 @@ Put your writing rules in `Soul.md` ([20 Soul.md templates](https://agent-tune.c
 
 ## Questions people ask
 
+### How do I change Muse’s avatar?
+
+Ask in a Muse chat, for example “Change your avatar to a minimal blue owl on a plain white background.” You can also open Assistant icon → Identity → Edit and look for the avatar control.
+
 ### Can I change how Muse replies without renaming it?
 
-Yes. Go to Identity → Soul to edit tone and formatting rules separately.
+Yes. Go to Identity → Soul to edit tone and formatting rules separately, or ask Muse in chat to change only its tone.
 
 ### Can I upload a photo as my avatar?
 
 Check the options under Identity in your app. The Identity.md text editor alone does not confirm support for photo uploads.
 
 ## What changed
+
+- December 22, 2026 Added six avatar requests to send in chat and six name and tagline ideas.
 
 - December 21, 2026 Added how to change the avatar (ask Muse in chat, or look under Identity → Edit). Marked the Role, Voice and Avatar style template lines as optional notes.
 

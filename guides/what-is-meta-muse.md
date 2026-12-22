@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/what-is-meta-muse
 Guide · Meta Muse
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 ## Try your first task in Main Chat
 
@@ -45,18 +45,22 @@ For a reusable planning preference, [edit Soul.md](https://agent-tune.com/guides
 
 Check [Meta’s plans page](https://www.meta.com/help/subscriptions/1021145227643680/) for current prices and usage allowances before subscribing. Subscriptions need a Meta account for someone aged 18 or the local age of majority, and Meta says Muse subscriptions are in limited testing.
 
+We did not find a number for the free plan’s limit on Meta’s page. To see how far an allowance goes for your own work, [measure one task in the usage worksheet](https://agent-tune.com/research/meta-muse-usage-by-task).
+
 ## Check privacy settings before connecting an app
 
 Review **Settings → Data controls → Help improve our AI models** and read [Meta’s permissions guide](https://www.meta.com/help/superintelligence/1047255454427887/) before connecting email or calendar. To correct something Muse has saved, [check one fact in Memory.md](https://agent-tune.com/guides/muse-memory-md-privacy-reset). Reset Muse returns Muse to its original state, permanently deletes all your Muse information and cannot be undone. To keep a copy first, use **Settings → Data controls → Download your Muse data**.
 
-## Muse's default personality—and where to go next.
+## Muse’s default personality, and where to go next
 
-· In reported tests for Muse Spark 1.3 (100 runs without raw answer files), Muse scored **ISTJ in 80/100 MBTI runs**, **Type 2 (Helper) in 78/100 Enneagram runs**, and **Secure in 100/100 attachment runs** ([Muse study](https://agent-tune.com/research/what-personality-type-is-muse) · [how we test](https://agent-tune.com/methods)).
+· In our November 2026 questionnaires, Muse Wonder tested as **INTJ in 49 of 50 fresh chats**. Muse Spark Open had **no single type**: ISTJ in 23 of 50, with a tied letter in 19. We tested both through an API, not the Muse app ([Muse study](https://agent-tune.com/research/what-personality-type-is-muse) · [how we test](https://agent-tune.com/methods)).
 
 | Next step | Link |
 | --- | --- |
 | Copy a personality template | [20 Soul.md Templates →](https://agent-tune.com/guides/muse-soul-md-templates) |
-| Pick a name & avatar | [Identity.md Guide & 3-File Builder →](https://agent-tune.com/guides/muse-identity-md-avatar-name) |
+| Give Muse a character | [Three characters to paste →](https://agent-tune.com/guides/muse-personality#three-meta-muse-characters-to-paste-into-soul-md) |
+| Pick a name & avatar | [Avatar requests and name ideas →](https://agent-tune.com/guides/muse-identity-md-avatar-name) |
+| Write your own rules | [Custom instructions generator →](https://agent-tune.com/tools/custom-instructions-generator) |
 | Merge rules safely | [Soul.md Merge Editor →](https://agent-tune.com/tools/muse-soul-md-editor) |
 
 ## Questions people ask
@@ -78,6 +82,8 @@ Muse offers a free plan with usage limits. Check the subscription page for curre
 Edit Soul.md under Assistant icon → Identity → Soul (keep a backup first), and switch off 'Help improve our AI models' under Settings → Data controls.
 
 ## What changed
+
+- December 22, 2026 Replaced the older Muse Spark 1.3 report with our November test. Linked the usage worksheet, three characters and avatar requests.
 
 - December 21, 2026 Added that Muse is in limited testing, the daily phone-call allowances on paid plans and the age rule. Reset Muse now says it deletes all your Muse information and cannot be undone. Identity.md covers name, tagline and look. Updated Meta help links.
 

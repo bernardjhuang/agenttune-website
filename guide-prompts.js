@@ -188,7 +188,7 @@
     const controls = document.createElement("div");
     controls.className = "guide-options";
     controls.setAttribute("role", "group");
-    controls.setAttribute("aria-label", "Choose a reply style");
+    controls.setAttribute("aria-label", group.dataset.guideChoices || "Choose a reply style");
     function select(id) {
       cards.forEach((card, i) => {
         const active = card.id === id;

@@ -5,9 +5,9 @@
 Source: https://agent-tune.com/guides/codex-agents-md-guide
 [Guides](https://agent-tune.com/guides/) / Codex
 
-[Which file wins?](https://agent-tune.com/guides/codex-agents-md-guide#agents-md-discovery-merge-order) · [Count UTF-8 bytes](https://agent-tune.com/guides/ai-custom-instructions-character-limits#check-your-text)
+[Which file wins?](https://agent-tune.com/guides/codex-agents-md-guide#agents-md-discovery-merge-order) · [Count UTF-8 bytes](https://agent-tune.com/guides/ai-custom-instructions-character-limits#check-your-text) · [Check for duplicate rules](https://agent-tune.com/tools/instruction-checker)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Codex docs ↗](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Codex docs ↗](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
 ## Start with one testable rule
 
@@ -138,6 +138,8 @@ The repo's AGENTS.md (and any subfolder file closer to your working directory) l
 Codex loads AGENTS.md once at session startup—start a fresh session after editing.
 
 ## What changed
+
+- December 22, 2026 Linked the Instruction Checker, which flags duplicate and absolute rules in an AGENTS.md.
 
 - December 3, 2026 Streamlined 6 stack templates alongside the 32 KiB cap and AGENTS.override.md guide.
 

@@ -5,11 +5,11 @@
 Source: https://agent-tune.com/guides/claude-personality
 [Guides](https://agent-tune.com/guides/) / Claude
 
-Choose from [7 reply setups](https://agent-tune.com/guides/claude-personality#five-claude-personality-setups-to-try) or set [instructions for one Project](https://agent-tune.com/guides/claude-personality#claude-project-instructions-patterns).
+[Match one of 7 prompts to your job ↓](https://agent-tune.com/guides/claude-personality#five-claude-personality-setups-to-try) · [Rules for one Project](https://agent-tune.com/guides/claude-personality#claude-project-instructions-patterns)
 
 Want a different sound? [Change Claude’s spoken voice](https://agent-tune.com/guides/claude-voice-mode-voices).
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Claude help ↗](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Claude help ↗](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)
 
 ## Try one preference
 
@@ -38,6 +38,16 @@ In our test, one set of brevity rules made Claude Fable 5.2 write more. [See wha
 ## 7 prompts for Claude’s Instructions
 
 On web, desktop or mobile, paste one block into **Instructions** (older layout: Settings → Account → Instructions for Claude; once called personal preferences). Save your current settings first so you can undo the change. You can also [write your own rules](https://agent-tune.com/tools/custom-instructions-generator#target=claude-personal).
+
+| You want | Use | What you should see first |
+| --- | --- | --- |
+| The answer first, no filler | [1. Straight answers](https://agent-tune.com/guides/claude-personality#claude-straight-answers) | A yes, a no or a recommendation |
+| Your reasoning checked | [2. Thinking partner](https://agent-tune.com/guides/claude-personality#claude-thinking-partner) | Facts kept apart from guesses |
+| A calm tone for a worry | [3. Warm and steady](https://agent-tune.com/guides/claude-personality#claude-warm-and-steady) | One line about the concern, then steps |
+| Flaws found in a plan | [4. Critical reviewer](https://agent-tune.com/guides/claude-personality#claude-critical-reviewer) | The weakest assumption |
+| Help with code | [5. Coding pair](https://agent-tune.com/guides/claude-personality#claude-coding-pair) | What changed, file by file |
+| Edits that keep your voice | [6. Editor](https://agent-tune.com/guides/claude-personality#claude-editor) | The revised text |
+| Status updates | [7. Task coordinator](https://agent-tune.com/guides/claude-personality#claude-task-coordinator) | Done, blocked and next |
 
 ### 1. Straight answers (Download .md)
 
@@ -139,12 +149,12 @@ Flag correctness bugs, race conditions, and unsupported claims first with exact 
 - Never add generic filler or unverified stats.
 ```
 
-## Voice Mode, Skills & Claude Code.
+## Voice Mode, Skills and Claude Code
 
 ·
 - **Voice Mode:** Open **Settings → Capabilities → Voice settings** on the web or use the gear during a mobile voice chat ([Voice guide →](https://agent-tune.com/guides/claude-voice-mode-voices)).
-- **Skills (formerly Styles):** Anthropic is moving the old Styles menu into reusable [Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Everyday tone now goes in Instructions ([migration guide →](https://agent-tune.com/guides/claude-styles-to-skills-migration)).
-- **Claude Code CLI:** Use `/output-style` with `keep-coding-instructions: true` ([Claude Code guide →](https://agent-tune.com/guides/claude-code-personality)).
+- **Skills:** Use a [Skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude) for one kind of task, such as a memo or a changelog. Keep everyday tone in Instructions. If you used the old Styles menu, see [where each style fits now](https://agent-tune.com/guides/claude-styles-to-skills-migration).
+- **Claude Code:** Run `/output-style concise` to try one of its four built-in styles besides Default. For your own wording, [save a style file](https://agent-tune.com/guides/claude-code-personality) or [browse 43 ready-made styles](https://agent-tune.com/output-styles/). For project rules, [generate a CLAUDE.md](https://agent-tune.com/tools/claude-md-generator).
 
 ## Test & troubleshoot ignored rules.
 
@@ -223,9 +233,11 @@ Fable 5.2 tested 100/100 INTJ in Nov 2026, while Opus 5.5 and Sonnet 5.5 split b
 
 ### Where did Claude Styles go?
 
-Anthropic is moving Styles into Skills (reusable task formats). Account-wide tone now lives in your Instructions. Claude Code still has /output-style.
+Anthropic’s help page now lists Instructions, Project instructions and Skills, and no longer mentions Styles. Put everyday tone in Instructions and one kind of task in a Skill. Claude Code still has /output-style.
 
 ## What changed
+
+- December 22, 2026 Added a table that matches each of the 7 prompts to a job and the first thing to look for. Updated the Skills and Claude Code notes to match Anthropic’s current help pages.
 
 - December 13, 2026 Separated written preferences, Project instructions and spoken voice settings. Linked the directness tests.
 

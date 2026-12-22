@@ -5,11 +5,13 @@
 Source: https://agent-tune.com/guides/gemini-gems-system-instructions-templates
 Guide · Gemini
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 ## Quick pick: Top Gemini skills & Saved Info downloads.
 
 Google [moved personal accounts from Gems to skills](https://support.google.com/gemini/answer/18560919). To make a skill, open gemini.google.com and choose Customize in the sidebar (look under More if it is missing). Then choose Skills → Create → Create manually, add a name and a description, paste a template below as the instructions and choose Create. On a work or school account that still has Gems, paste the same text as the Gem's instructions. More in the [setup steps](https://agent-tune.com/guides/gemini-personality#skills-and-gems).
+
+**Not sure where to start?** Use template 1 for every chat. Add template 2 if you check facts in Gemini, or template 3 if you review code. Test one before you add the next.
 
 | Template | Surface | Jump / Download |
 | --- | --- | --- |
@@ -206,6 +208,8 @@ Instructions for Gemini apply across standard Gemini chats. A skill holds longer
 Yes. Work accounts keep Gems until March 2027 and school accounts until June 2027. Paste a template as the Gem's instructions.
 
 ## What changed
+
+- December 22, 2026 Added a short note on which template to try first.
 
 - December 21, 2026 Google removed personal Gems on December 17, 2026. Rewrote the steps and labels for skills (Customize → Skills → Create → Create manually). Gem instructions still apply to work and school accounts.
 

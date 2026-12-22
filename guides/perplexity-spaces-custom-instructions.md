@@ -9,7 +9,7 @@ Put everyday tone and formatting rules in Perplexity Settings → Personalizatio
 
 [Personal or Project?](https://agent-tune.com/guides/perplexity-spaces-custom-instructions#profile-vs-spaces) · [Five Project templates](https://agent-tune.com/guides/perplexity-spaces-custom-instructions#five-space-templates)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [AgentTune ↗](https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Perplexity help ↗](https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects)
 
 ## Paste this into a Perplexity Project
 

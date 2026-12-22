@@ -1,11 +1,11 @@
 {
   "slug": "ai-custom-instructions-character-limits",
   "published": "2026-11-05",
-  "updated": "2026-12-13",
+  "updated": "2026-12-22",
   "title": "ChatGPT & Codex Custom Instructions Limits & Counter",
   "description": "Count characters for ChatGPT Free, Go and paid plans or measure UTF-8 bytes for Codex AGENTS.md. Check your draft locally and try a shorter template.",
   "pill": "Character counter",
-  "h1": "Will your custom instructions fit?",
+  "h1": "Custom instructions character limits: will your text fit?",
   "dek": "Check a draft against ChatGPT and Codex limits, or enter the limit shown in your app.",
   "lede": "ChatGPT allows 1,500 characters on Free and Go, or 5,000 on Plus, Pro, Business, Enterprise and Education. Codex uses a combined 32 KiB budget by default.",
   "answer": "ChatGPT allows 1,500 characters on Free and Go, or 5,000 on Plus, Pro, Business, Enterprise and Education. Codex uses a combined 32 KiB budget by default.",
@@ -18,12 +18,12 @@
     {
       "id": "platform-character-limits-table",
       "h2": "Which limit applies?",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Where you paste</th><th scope=\"col\">Limit</th></tr></thead><tbody><tr><th scope=\"row\">ChatGPT Free and Go</th><td>1,500 characters in Custom Instructions</td></tr><tr><th scope=\"row\">ChatGPT Plus, Pro, Business, Enterprise and Education</th><td>5,000 characters in Custom Instructions</td></tr><tr><th scope=\"row\">Codex project instructions</th><td>32,768 bytes by default across the active instruction files. Your project_doc_max_bytes setting can change this.</td></tr></tbody></table></div><p>Checked December 13, 2026 against <a href=\"https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions\">OpenAI’s plan limits</a> and the <a href=\"https://learn.chatgpt.com/docs/agent-configuration/agents-md\">Codex file guide</a>.</p><p><strong>Using another field?</strong> Custom GPTs, Projects, Claude, Perplexity, Gemini, Muse, Grok and Cursor have different editors. Perplexity Projects (formerly Spaces) allow up to 8,000 characters under Project settings → General. Choose “My own limit” and enter the character count shown in that editor. If you see no limit, try the short template below before adding rules.</p>"
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Where you paste</th><th scope=\"col\">Limit</th></tr></thead><tbody><tr><th scope=\"row\">ChatGPT Free and Go</th><td>1,500 characters in Custom Instructions</td></tr><tr><th scope=\"row\">ChatGPT Plus, Pro, Business, Enterprise and Education</th><td>5,000 characters in Custom Instructions</td></tr><tr><th scope=\"row\">Codex project instructions</th><td>32,768 bytes by default across the active instruction files. Your project_doc_max_bytes setting can change this.</td></tr></tbody></table></div><p>Checked December 22, 2026 against <a href=\"https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions\">OpenAI’s plan limits</a> and the <a href=\"https://learn.chatgpt.com/docs/agent-configuration/agents-md\">Codex file guide</a>.</p><p><strong>Using another field?</strong> Custom GPTs, Projects, Claude, Perplexity, Gemini, Muse, Grok and Cursor have different editors. Perplexity Projects (formerly Spaces) allow up to 8,000 characters under Project settings → General. Choose “My own limit” and enter the character count shown in that editor. If you see no limit, try the short template below before adding rules.</p><p>We found no character limit on the help pages for <a href=\"https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features\">Claude’s Instructions</a> or <a href=\"https://support.google.com/gemini/answer/16598625?hl=en\">Instructions for Gemini</a>. If you use the same rules everywhere, 1,500 characters fits every ChatGPT plan.</p>"
     },
     {
       "id": "universal-580-char-template",
       "h2": "A short version for everyday chats",
-      "html": "<p>Keep the lines you would use on a busy day. Try the same question before and after you save.</p><div class=\"guide-snippet\" data-guide-kind=\"rules\">Start with the answer. Give one reason it matters.\nIf a fact is missing, say what you need.\nWhen I ask for a specific format, follow it exactly.</div><p><a href=\"/tools/custom-instructions-generator\">Write your own instructions</a> · <a href=\"/tools/instruction-checker\">Check for repeated or rigid rules</a></p>"
+      "html": "<p>Keep the lines you would use on a busy day. Try the same question before and after you save.</p><div class=\"guide-snippet\" data-guide-kind=\"rules\">Start with the answer. Give one reason it matters.\nIf a fact is missing, say what you need.\nWhen I ask for a specific format, follow it exactly.</div><p><a href=\"/tools/custom-instructions-generator\">Write your own instructions</a> · <a href=\"/tools/instruction-checker\">Check for repeated or rigid rules</a> · <a href=\"/guides/chatgpt-personality-settings\">Set up ChatGPT</a> · <a href=\"/tools/claude-md-generator\">Write a CLAUDE.md under 200 lines</a></p>"
     },
     {
       "id": "custom-gpt-8000-char-template",
@@ -33,7 +33,7 @@
     {
       "id": "why-shorter-tunings-win",
       "h2": "What to cut first",
-      "html": "<p>Delete repeated requests, then move one-off details into the chat. Keep instructions you can test. Replace “be concise, short and direct” with “give me the two deadlines and nothing else.”</p><p><a href=\"/tools/instruction-test-bench?task=extract_1#compare\">Compare the two deadline replies</a>. One model added an introduction even though its instructions asked it to be brief.</p>"
+      "html": "<p>Cut in this order: repeated requests, one-off details, then words you cannot check. Keep only what you can test.</p><p><strong>Before · 271 characters</strong></p><div class=\"guide-snippet\">Always be concise and keep your answers short. Don't be wordy and don't ramble. I like direct answers, so get straight to the point. Always be friendly, polite, warm and positive. I am planning a trip to Lisbon in May. Never use jargon and always explain technical terms.</div><p><strong>After · 127 characters</strong></p><div class=\"guide-snippet\" data-guide-kind=\"rules\">Give the answer in the first sentence.\nKeep routine replies under 100 words.\nDefine a technical term the first time you use it.</div><p>Six ways of asking for short, direct answers became two rules you can check. The two jargon rules became one. The Lisbon trip belongs in the chat about the trip. “Friendly, polite, warm and positive” went because a reply cannot clearly pass or fail it.</p><p>Want proof that wording matters? <a href=\"/tools/instruction-test-bench?task=extract_1#compare\">Compare the two deadline replies</a>. One model added an introduction even though its instructions asked it to be brief.</p>"
     }
   ],
   "faq": [
@@ -55,6 +55,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-22",
+      "note": "Added a before-and-after example of trimming a draft, with character counts. Rechecked the ChatGPT limits against OpenAI’s page."
+    },
     {
       "date": "2026-12-13",
       "note": "Added a local counter and separated plan limits from custom fields. Removed the multi-assistant limits table because the other apps publish no limit we could verify. Kept the ChatGPT and Codex limits."

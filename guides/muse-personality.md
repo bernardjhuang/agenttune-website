@@ -1,6 +1,6 @@
-# How to edit Soul.md in Meta Muse
+# How to give Meta Muse a character or personality in Soul.md
 
-> Answer: Tell Muse how to reply. Try shorter answers, tighter edits or a second opinion.
+> Answer: Paste a short character or set of rules into Muse’s Soul.md, then test it in a new chat. You can also ask Muse in chat to change its tone.
 
 Source: https://agent-tune.com/guides/muse-personality
 [Guides](https://agent-tune.com/guides/) / Meta Muse
@@ -9,7 +9,9 @@ Source: https://agent-tune.com/guides/muse-personality
 
 Back up the file. Paste one set of rules at the bottom, keep the original text and save.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
+Want a full character? [Paste one of three](https://agent-tune.com/guides/muse-personality#three-meta-muse-characters-to-paste-into-soul-md) or [build one with the quiz](https://agent-tune.com/tests/muse-soul-quiz).
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
 
 ## Pick a reply style
 
@@ -42,7 +44,7 @@ Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 - Explain what would change your recommendation.
 ```
 
-To undo, remove just the section you added.
+To undo, remove just the section you added. If you changed Muse by asking in chat, say “Go back to your default personality.”
 
 ## Did the change stick?
 
@@ -74,9 +76,9 @@ Look for a test of the assumption that people want the product.
 
 **Still getting the same reply?** Reopen Soul.md and check that your changes saved. Look for conflicting instructions, change one rule and repeat the same question.
 
-[Explore 20 Soul.md templates →](https://agent-tune.com/guides/muse-soul-md-templates) · [Merge with an existing file](https://agent-tune.com/tools/muse-soul-md-editor)
+[Explore 20 Soul.md templates →](https://agent-tune.com/guides/muse-soul-md-templates) · [Merge with an existing file](https://agent-tune.com/tools/muse-soul-md-editor) · [Check your rules for repeats and clashes](https://agent-tune.com/tools/instruction-checker) · [Write your own rules](https://agent-tune.com/tools/custom-instructions-generator)
 
-Want to check tomorrow too? [Use the five-step persistence test](https://agent-tune.com/guides/muse-soul-md-templates#compare-behavior-and-persistence-kit). We haven’t run the full Muse app trial yet.
+Want to check tomorrow too? [Use the persistence test](https://agent-tune.com/guides/muse-soul-md-templates#compare-behavior-and-persistence-kit). We haven’t run the full Muse app trial yet.
 
 Next step
 
@@ -89,22 +91,24 @@ Next step
 | File | Where | Put this in it |
 | --- | --- | --- |
 | `Soul.md` | Identity → Soul | Tone, formatting, and pushback rules (keep starter truths intact). |
-| `Identity.md` | Identity → Edit | Name, tagline, and look ([Identity.md guide](https://agent-tune.com/guides/muse-identity-md-avatar-name)). |
+| `Identity.md` | Identity → Edit | Name, tagline, and look ([avatar requests and name ideas](https://agent-tune.com/guides/muse-identity-md-avatar-name)). |
 | `Memory.md` | Identity → Memory | Saved facts about you ([Memory.md guide](https://agent-tune.com/guides/muse-memory-md-privacy-reset)). |
 
-If you ask Muse to make the edit, review the result before relying on it.
+### Or ask Muse in chat
+
+[Meta’s help page](https://www.meta.com/help/superintelligence/995796179982326/) says you can ask Muse to change its name, tone, communication style, avatar or tagline. It adds that you can give quick feedback, such as “too long” or “be more casual.” Reopen Soul.md afterward to check what changed.
 
 Paste into: a Muse chat, not the Soul file. Replace the bracket with one block from below before you send it.
 
 ```markdown
-Add these rules to your Soul file, under a heading called "How to talk to me". Don't change anything else in the file. Then show me what you added.
+Add the rules below to the end of your Soul file and keep their heading as written. Don't change anything else in the file. Then show me what you added.
 
 [paste a character block from below]
 ```
 
 ## Three Meta Muse characters to paste into Soul.md.
 
-· Append one block below, take the [Muse Soul.md Quiz](https://agent-tune.com/tests/muse-soul-quiz), or browse [20 more role templates](https://agent-tune.com/guides/muse-soul-md-templates):
+· Paste one block at the bottom of Soul.md, then send the test message under it. For a role such as founder, student or analyst, use one of the [20 Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates).
 
 ### 1. The desk editor
 
@@ -119,6 +123,8 @@ Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 - No openers, no recap of what I said, no closing offers.
 ```
 
+**Test it:** paste a paragraph and ask for a tighter version. The edited text should come first, with nothing added.
+
 ### 2. The quiet operator
 
 ```markdown
@@ -130,6 +136,8 @@ Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 - Keep the tone even. No cheer, no apology.
 ```
 
+**Test it:** say “The outline is done, design is waiting on me, and the date is open. Write the update.” Look for three lines and no invented date.
+
 ### 3. The sparring partner
 
 ```markdown
@@ -140,6 +148,10 @@ Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 - Show your reasoning so I can argue back.
 - Change your position when I give you a reason, and say that you did.
 ```
+
+**Test it:** share a plan you like. The weakest assumption should come before any agreement.
+
+To match the character with a name and a picture, copy an [avatar request](https://agent-tune.com/guides/muse-identity-md-avatar-name#avatar) and a [name idea](https://agent-tune.com/guides/muse-identity-md-avatar-name#name-or-tagline).
 
 ## Connectors & Scheduled Tasks: draft-first rules.
 
@@ -157,31 +169,31 @@ Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 
 ## Side Chats, privacy and undo
 
-Before testing, keep a copy of your original `Soul.md`. Start a new Side Chat for each comparison. If you need to undo an edit, remove your new section or paste back the original file. [Review memory and data settings](https://agent-tune.com/guides/muse-memory-md-privacy-reset) separately.
+Before testing, keep a copy of your original `Soul.md`. Start a new Side Chat for each comparison. If you need to undo an edit, remove your new section or paste back the original file. Lost a line you liked? [Compare your backup with the current file](https://agent-tune.com/tools/muse-soul-md-diff). [Review memory and data settings](https://agent-tune.com/guides/muse-memory-md-privacy-reset) separately.
 
-## Muse’s default personality test results (reported).
+## What personality type does Muse test as?
 
-In a reported 100-run test of **Muse Spark 1.3** without raw answer files ([full Muse study](https://agent-tune.com/research/what-personality-type-is-muse)), Muse scored:
+In November 2026 we gave two Muse models the same questionnaires in 50 fresh chats each. We used an API, not the Muse app. These results replace an earlier report on Muse Spark 1.3 that came without its raw answers ([full Muse study](https://agent-tune.com/research/what-personality-type-is-muse)).
 
-| Test | Muse Spark 1.3 (100 runs, reported) |
-| --- | --- |
-| MBTI | ISTJ 80 · ISFJ 12 · INTJ 8 |
-| Enneagram | Helper (Type 2) 78 · Reformer (Type 1) 15 |
-| DISC | Steadiness 55 · Conscientiousness 45 |
-| Attachment | Secure 100/100 |
-| Big Five (/50) | Openness 39.5 · Conscientiousness 41.2 · Extraversion 33.8 · Agreeableness 44.6 · Neuroticism 15.6 |
+| Test | Muse Wonder | Muse Spark Open |
+| --- | --- | --- |
+| MBTI | INTJ in 49 of 50 | No single type. ISTJ in 23 of 50, a tied letter in 19 |
+| Enneagram | Type 5 (Investigator) in 25, a tie for the top type in 21 | Type 1 (Reformer) in 45 of 50 |
+| DISC | Steadiness in 22, a tie with Conscientiousness in 28 | No single style. Conscientiousness in 18, Steadiness in 15, a tie in 17 |
+| Attachment (average) | Secure | Secure |
+| Big Five (/50) | Openness 49.6 · Conscientiousness 49.2 · Extraversion 25.2 · Agreeableness 49.5 · Neuroticism 20.0 | Openness 41.8 · Conscientiousness 41.1 · Extraversion 28.4 · Agreeableness 43.5 · Neuroticism 23.8 |
 
-> **Chart — Meta Muse Spark 1.3 (Reported) vs. Claude & GPT-6 Personality DNA:** Shows Muse Spark 1.3 scoring noticeably lower on Openness (39.5), lower on Agreeableness (44.6) and slightly higher on Extraversion (33.8) than both comparison models. Muse Spark 1.3 (reported): Openness 39.5, Conscientious 41.2, Extraversion 33.8, Agreeable 44.6, Neuroticism 15.6; Claude Opus 5.5 (Sep): Openness 44.6, Conscientious 42.0, Extraversion 31.8, Agreeable 47.1, Neuroticism 15.4; GPT-6 Astra (Sep): Openness 44.5, Conscientious 43.7, Extraversion 32.8, Agreeable 45.1, Neuroticism 19.1.
+> **Chart — Big Five averages: Muse Wonder and Muse Spark Open:** Average Big Five questionnaire scores, 10 to 50, from 50 fresh chats with each model in November 2026. Muse Wonder: Openness 49.6, Conscientious 49.2, Extraversion 25.2, Agreeable 49.5, Neuroticism 20.0; Muse Spark Open: Openness 41.8, Conscientious 41.1, Extraversion 28.4, Agreeable 43.5, Neuroticism 23.8.
 
-Muse Spark 1.3’s reported scores are higher on Extraversion (33.8) and lower on Openness (39.5) than these two models’ September scores. They came from a separate report, so treat the gaps as a hint.
+Average of 50 fresh chats per model, 10 to 50 scale. Muse Wonder scores higher on Openness and Conscientiousness. Muse Spark Open gives less settled answers from chat to chat.
 
-Treat quiz scores as starting clues—see our [testing methods](https://agent-tune.com/methods), grab raw files on [For Agents](https://agent-tune.com/agents), or view [Muse Spark](https://agent-tune.com/models/muse-spark) and [Muse Wonder](https://agent-tune.com/models/muse-wonder).
+These are questionnaire answers. They don’t show how Muse will handle your work, so test your own rules. See [Muse Wonder](https://agent-tune.com/models/muse-wonder), [Muse Spark](https://agent-tune.com/models/muse-spark) and [how we test](https://agent-tune.com/methods).
 
 ## Questions people ask
 
 ### What personality type does Muse test as?
 
-Muse Spark 1.3 was reported as testing as ISTJ in 80 of 100 runs, Type 2 (Helper) in 78 Enneagram runs, and Secure in 100 attachment runs. Because those totals came without raw answer logs, AgentTune has not independently re-scored them.
+Muse Wonder tested as INTJ in 49 of 50 fresh chats. Muse Spark Open had no single type: ISTJ in 23 of 50, with a tied letter in 19. We tested both through an API in November 2026, not in the Muse app.
 
 ### Where is Soul.md in the Meta Muse app?
 
@@ -196,6 +208,8 @@ Soul.md sets how Muse communicates and pushes back. Identity.md sets its name, t
 Remove the section you added to Soul.md. If you edited the existing text, restore your saved copy. A full account reset can delete other data.
 
 ## What changed
+
+- December 22, 2026 The heading now says character or personality, and each of the three characters has a test message. Added how to change Muse by asking in chat. Replaced the older Muse Spark 1.3 report with our November test of Muse Wonder and Muse Spark Open.
 
 - December 21, 2026 The Soul-file prompt is now labelled as a chat message to send to Muse, not text to paste into Soul.md. Identity.md is described as name, tagline and look. Updated Meta links.
 

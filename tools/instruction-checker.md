@@ -1,11 +1,11 @@
-# A report on duplicates and rigid rules in your instructions
+# AI instruction checker: find duplicate, rigid and clashing rules
 
 > Answer: Spot exact duplicate lines, rigid always/never rules and one common clash, brevity against full detail, in your prompt files. Every flag shows the line and the rule that triggered it.
 > MCP: `check_instructions` runs the same lint on pasted text. Server: https://agent-tune.com/mcp
 
 Source: https://agent-tune.com/tools/instruction-checker
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Instruction checker
-Free tool · Instruction checker
+Free tool
 
 Runs in your browser. Same logic for agents: MCP tool `check_instructions`. [Read guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) · [How we tested](https://agent-tune.com/methods)
 
@@ -66,6 +66,20 @@ No. This tool runs deterministic text checks in your browser. Always review the 
 - [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Edit a reply style, start blank or combine 16 behaviors.
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Muse Soul.md editor](https://agent-tune.com/tools/muse-soul-md-editor) — Preview changes to Muse Soul.md and back up your original.
+
+## Rewrite a flagged rule so you can test it
+
+| Flagged line | A version you can check |
+| --- | --- |
+| Always be concise. | Keep routine replies under 120 words. Expand when I ask. |
+| Always answer in bullet points. | Use bullets for lists of three or more items. Use sentences to explain a reason. |
+| Never use jargon. | Define a technical term the first time you use it. |
+
+To test one, start a new chat and ask something you have asked before. Count the words for the first rule, check the lists for the second and look for a definition for the third. [See five saved rules checked and fixed](https://agent-tune.com/guides/ai-instruction-precedence-overrides#find-the-clash-example).
+
+## Checking a CLAUDE.md?
+
+Anthropic’s docs say that if two instructions contradict each other, [Claude may pick one arbitrarily](https://code.claude.com/docs/en/memory). This page checks fixed patterns in your browser. In Claude Code 2.1.283 or later, `/doctor prompt-audit` has Claude look for outdated or conflicting instructions and suggest edits. Run this checker first, then the audit for a second look.
 
 ## Which rule would you miss?
 

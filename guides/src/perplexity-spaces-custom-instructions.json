@@ -102,7 +102,7 @@
   ],
   "focus": {
     "accent": "Perplexity",
-    "sourceLabel": "AgentTune",
+    "sourceLabel": "Perplexity help",
     "steps": "<p><a href=\"#profile-vs-spaces\">Personal or Project?</a> · <a href=\"#five-space-templates\">Five Project templates</a></p>"
   },
   "nextStep": {

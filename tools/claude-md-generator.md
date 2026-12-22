@@ -1,4 +1,4 @@
-# Your project CLAUDE.md, ready to commit
+# CLAUDE.md generator: your project rules, ready to commit
 
 > Answer: Add your stack and commands, choose three habits, and copy a short `CLAUDE.md` for Claude Code. The same text works as `AGENTS.md`.
 > MCP: No MCP tool builds this project starter. `build_preferences` writes personal reply preferences, not project test, diff or dependency rules. For a role-specific file use `get_role {slug, format:"claude-md"}`. Server: https://agent-tune.com/mcp
@@ -51,7 +51,7 @@ You are working in this repository. Follow the requested scope and output format
 - End with files changed, commands run, and remaining risks.
 ```
 
-No published limit. Aim for well under 200 lines.
+Anthropic’s guidance: under 200 lines per file.
 
 Copy CLAUDE.md
 
@@ -63,7 +63,20 @@ Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker) ·
 
 Claude Code reads `CLAUDE.md` at the start of every session. Use it for project facts: how to run tests, code conventions, and files to leave alone. The three controls above cover the habits that cause the most daily friction: when to run tests, how many files a diff can touch, and whether the agent can install new packages.
 
-Keep it short—under 200 lines works best. Claude Code loads `CLAUDE.md` as context rather than a hard guardrail, so short, specific rules beat long essays.
+Keep it short. [Anthropic’s memory page](https://code.claude.com/docs/en/memory) explains the 200-line target. Claude Code loads `CLAUDE.md` as context rather than a hard guardrail, so short, specific rules beat long essays.
+
+## CLAUDE.md or AGENTS.md?
+
+By default, Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md` or `CLAUDE.local.md` in your working folder or above it. This needs version 2.1.277 or later. If your repo has both files, import the shared one at the top of `CLAUDE.md`:
+
+```
+@AGENTS.md
+
+## Claude Code
+- Run npm test before you say a task is done.
+```
+
+Then run `/context all` in a new session and check that `CLAUDE.md` is listed under **Memory files**. Already have code? `/init` writes a first draft from your project. Use this page when you want to choose the testing, diff and package habits yourself.
 
 ## Keep project rules separate from personal tone.
 
@@ -83,7 +96,7 @@ Claude Code checks four locations and combines what it finds:
 
 - `./CLAUDE.local.md` — your personal rules for this repo only (gitignored).
 
-Run `/memory` in Claude Code to edit active files, or `/context` to inspect what loaded. You can also pull in other files with `@path`.
+Run `/memory` in Claude Code to edit active files, or `/context all` to see which ones loaded. You can also pull in other files with `@path`.
 
 ## How it works & common questions.
 
@@ -93,7 +106,7 @@ Put shared repository facts—build commands, test runners, code conventions, an
 
 ### How long should a CLAUDE.md file be?
 
-Keep project CLAUDE.md files concise—well under 200 lines works best. Claude Code loads CLAUDE.md into session context, and shorter, concrete rules achieve higher compliance than long prose essays.
+Under 200 lines per file, by Anthropic’s guidance. Longer files use more context and Claude follows them less closely. Move rules that matter to one part of the codebase into path-scoped files under .claude/rules/.
 
 ### Does this generator upload my repository setup?
 

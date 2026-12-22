@@ -1,13 +1,13 @@
-# How to change Gemini Live’s voice
+# How to change Gemini Live’s voice, accent and speed
 
-> Answer: Choose a voice in the Gemini mobile app. You’ll hear it in Gemini Live and when you tap Listen on a written reply.
+> Answer: In the Gemini mobile app, open Menu → Settings → Voice → Gemini’s Voice. Swipe through the voices, set the speed and tap Confirm.
 
 Source: https://agent-tune.com/guides/gemini-live-voices-personal-intelligence
 [Guides](https://agent-tune.com/guides/) / Gemini · Live
 
-[Compare voice examples ↓](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence#interactive-gemini-voice-picker)
+[See the voice names ↓](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence#gemini-voice-names) · [Find a British or regional accent ↓](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence#gemini-regional-accents)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Google help ↗](https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Google help ↗](https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en)
 
 ## Android and iPhone
 
@@ -17,31 +17,50 @@ The steps are the same on Android and iPhone. Open the Gemini app. At the left, 
 
 ### Preview and save
 
-Tap a name to hear a sample. Try a second voice, then tap the one you prefer and select **Confirm** to save it. A speed slider sits on the same screen.
+Swipe through the voices to hear a sample of each. Stop on the one you like and select **Confirm** to save it. You’ll hear it in Gemini Live and when you tap Listen on a written reply.
 
-Missing the setting? Google offers voice selection only in the mobile app, and availability varies by language.
+### Change the speed
 
-## Which Gemini Live voice should I try?
+The speed slider is on the same screen. [9to5Google](https://9to5google.com/2026/12/17/gemini-live-voice-speed/) reports a range of 0.75x to 2x. Move it, listen to the sample and tap **Confirm**.
 
-Choose the sound you want, then listen in the app. These names and descriptions are examples. Your list may differ, and the same voice can sound different to two listeners.
+Missing the setting? [Google](https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en) offers voice selection only in the mobile app, and the number of voices depends on your language.
 
-### Calm
+## Which voices does Gemini have?
 
-Look for **Ursa**, **Capella** or **Glow**. For reading aloud, listen for pauses between ideas. Can you follow a full paragraph without replaying it?
+Google’s help page does not list names. On December 17, 2026, [9to5Google](https://9to5google.com/2026/12/17/gemini-live-voice-speed/) saw ten voices for US English.
 
-### Bright
+- **Already in the app:** Ursa, Flare, Polaris and Glow
+- **Marked new:** Koda, Horizon, Mist, Eris, Axis and Equinox
 
-Try **Vega**, **Eclipse** or **Flare**. For quick answers, listen for clear emphasis on names and numbers.
+Older names such as Vega, Orbit or Pegasus were not in that list. If your app shows different voices, trust your app.
 
-### Deeper
+### British and regional accents
 
-Compare **Dipper**, **Pegasus**, **Orbit** or **Orion**. Try your usual speaker or headphones. Does the lower pitch still sound clear at a comfortable volume?
+Google began adding 66 regional voices in November 2026, [9to5Google reported](https://9to5google.com/2026/11/16/gemini-rolling-out-66-new-regional-voices-on-android-and-ios-including-10-uk-dialects/). They cover US, UK and Indian English, Hindi, Brazilian Portuguese, Indonesian and Korean. UK accents include Geordie, Scouse, Brummie, Scottish, Welsh and Northern Irish.
 
-**Compare two voices fairly.** Tap Listen on one written reply, change the voice, then replay the same reply. Keeping the words the same makes it easier to hear differences in pace and pitch.
+The menu does not label a voice by region, so you have to find the accent by ear.
 
 Next step
 
 [How to change Gemini’s personality →](https://agent-tune.com/guides/gemini-personality)
+
+## Pick a voice by how you use it
+
+Neither source says which voice is calm or deep. Choose what you use voice for, then try two voices on the same reply.
+
+### Reading aloud
+
+Tap Listen on a long reply. Can you follow a full paragraph without replaying it? Listen for pauses between ideas. If it feels rushed, lower the speed before you change the voice.
+
+### Quick answers
+
+Ask for a time, a price and a street name. Could you repeat all three? Listen for clear emphasis on names and numbers.
+
+### Speaker or car
+
+Play the sample on the speaker you use most. A low voice can turn muddy in a noisy room. Is every word clear at a comfortable volume?
+
+**Compare two voices fairly.** Tap Listen on one written reply, change the voice, then replay the same reply. The words stay the same, so you hear only the voice.
 
 ## Want shorter spoken answers?
 
@@ -51,23 +70,29 @@ Changing the voice controls how Gemini sounds. To change how much it says, try s
 Give me the answer in two sentences. Start with the main point, then give one reason. Wait for me to ask for details.
 ```
 
-Try asking, “What’s the difference between weather and climate?” If the answer still runs long, ask for just the main point. For written chats, see [how to set Gemini’s reply style](https://agent-tune.com/guides/gemini-personality).
+Try asking, “What’s the difference between weather and climate?” If the answer still runs long, ask for just the main point. For written chats, see [how to set Gemini’s reply style](https://agent-tune.com/guides/gemini-personality). Using ChatGPT too? [Compare its nine voices](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices).
 
 ## Questions people ask
 
 ### How many Gemini Live voices are there?
 
-The number depends on your language. The list under Gemini’s Voice in your mobile app shows the choices available to you.
+9to5Google counted ten for US English on December 17, 2026. The number depends on your language, so your app has the final list.
 
 ### Can I choose a British accent or a male or female voice?
 
-Use the previews to judge the accent and pitch. Google’s help page doesn’t label voices by accent, so listen to a few before you choose. A name alone doesn’t guarantee a particular sound.
+Yes for British accents, if you find one by ear. 9to5Google reports more than ten UK voices, but the menu does not label them by region. Google does not label voices as male or female.
 
 ### Can I change the voice on a computer?
 
 Google puts this setting in the mobile app. Choose a voice there while signed in to the account you use on your computer. The choice applies across Gemini Apps.
 
+### Can I make Gemini talk faster or slower?
+
+Yes. Use the speed slider under Menu → Settings → Voice → Gemini’s Voice, then tap Confirm.
+
 ## What changed
+
+- December 22, 2026 Replaced an out-of-date list of voice names with the ten reported in December 2026. Added regional accents and the speed range. Removed notes on which voices sound calm or deep, because no source supports them.
 
 - December 21, 2026 Corrected the menu path. Google’s steps are Menu → Settings → Voice → Gemini’s Voice, with no profile picture step, and they are the same on Android and iPhone. The Dec 13 note below said the paths had been checked, but this step had not matched.
 
@@ -82,6 +107,10 @@ Google puts this setting in the mobile app. Choose a voice there while signed in
 - [Google Gemini Help for Android](https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en)
 
 - [Google Gemini Help for iOS](https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DiOS&hl=en)
+
+- [9to5Google: Gemini Live voice speed and new voices (December 17, 2026)](https://9to5google.com/2026/12/17/gemini-live-voice-speed/)
+
+- [9to5Google: 66 regional Gemini voices (November 16, 2026)](https://9to5google.com/2026/11/16/gemini-rolling-out-66-new-regional-voices-on-android-and-ios-including-10-uk-dialects/)
 
 ## Keep going
 

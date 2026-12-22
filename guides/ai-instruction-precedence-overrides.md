@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/ai-instruction-precedence-overrides
 Reference · Precedence & Scope
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 ## Which layer wins on each platform.
 
@@ -30,6 +30,38 @@ Next step
 | 3. Workspace override | Works in normal chats, fails in a Project or repo | Check Project rules, Skills, or nested `AGENTS.override.md` |
 | 4. Stale memory | Old tone notes or stacks keep coming back | Clean out ChatGPT Memory, Claude Memory, or `Memory.md` |
 | 5. Silent truncation | Top rules stick; bottom rules vanish | Stay under caps (ChatGPT varies by plan, Codex 32 KiB; [limits →](https://agent-tune.com/guides/ai-custom-instructions-character-limits)) |
+
+## See a clash and fix it
+
+These five saved lines include a clash, a repeat and two rigid rules.
+
+```markdown
+Always be concise.
+Explain every detail of every decision.
+Use plain language.
+Use plain language.
+Never mention uncertainty.
+```
+
+We ran them through the [Instruction Checker](https://agent-tune.com/tools/instruction-checker) on December 22, 2026. It opens with this same example, so you can repeat it.
+
+| Where | What the checker says |
+| --- | --- |
+| Line 1 | “Always” is an absolute rule. Check whether it needs an exception. |
+| Line 4 | It repeats line 3. |
+| Line 5 | It is absolute, and it may hide useful uncertainty. |
+| Whole text | It asks for both brevity and full detail. Each needs a clear scope. |
+
+**One way to fix it**
+
+```markdown
+Keep routine replies under 120 words.
+For a design or money decision, explain the main tradeoffs.
+Use plain language.
+If you are unsure, say so in one line.
+```
+
+Now each rule says when it applies, so the short rule no longer cancels the detailed one. The checker looks for fixed patterns. It will not catch every contradiction.
 
 ## How overrides work in ChatGPT, Codex & Claude.
 
@@ -73,6 +105,8 @@ No. Codex reads ~/.codex/AGENTS.md first and the repository files afterward, so 
 Check three places: whether you are inside a Project with its own rules, whether Base style or Characteristic sliders clash with your instructions, and whether Saved Memory holds stale tone notes.
 
 ## What changed
+
+- December 22, 2026 Added a worked example: five saved rules, what the Instruction Checker reports and one way to fix them.
 
 - December 21, 2026 Renamed Claude's Personal preferences box to Instructions and updated its menu path.
 

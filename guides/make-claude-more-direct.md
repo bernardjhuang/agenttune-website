@@ -7,7 +7,7 @@ Source: https://agent-tune.com/guides/make-claude-more-direct
 
 [Where else to paste](https://agent-tune.com/guides/make-claude-more-direct#where-to-paste-and-test) · [Why it wrote more](https://agent-tune.com/guides/make-claude-more-direct#when-claude-wrote-more)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Anthropic Help Center ↗](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Claude help ↗](https://support.claude.com/en/articles/10185728)
 
 ## Paste this into Claude Instructions
 
@@ -28,10 +28,10 @@ Paste into: Claude → your initials → Settings → Your Claude → Instructio
 Test it: ask this, expect that
 
 ```markdown
-I'll use a 30-day free trial of three tools to pick one. Good plan?
+We raised the price from $80 to $100, a 20% increase. Is that a good line for the announcement?
 ```
 
-**Expect:** the first sentence answers yes, no or conditional, a wrong premise is named before anything else, and there is no praise or closing offer.
+**Expect:** the first sentence corrects the figure, because $80 to $100 is a 25% increase. There is no praise and no closing offer.
 
 ## Three copy-paste directness prompts for Claude.
 
@@ -39,15 +39,7 @@ These are editable examples. The studies below used different wording.
 
 ### Block 1: Four-line starter
 
-Paste into: Claude → your initials → Settings → Your Claude → Instructions
-
-```markdown
-# Communication preferences
-- Lead with the answer. Reasoning after, only if it changes what I'd do.
-- Say what you don't know in one line. No hedging around it.
-- No praise, no recap of my question, no closing offers.
-- If my premise is wrong, say so first.
-```
+This is the block [at the top of this page](https://agent-tune.com/guides/make-claude-more-direct#paste-direct-preferences).
 
 ### Block 2: Full directness block
 
@@ -82,7 +74,7 @@ Next step
 
 - **Every chat:** **Settings → Your Claude → Instructions**.
 - **One project:** The Claude Project’s **Project instructions** box.
-- **Claude Code:** An output style in `~/.claude/output-styles/` ([Claude Code guide →](https://agent-tune.com/guides/claude-code-personality)).
+- **Claude Code:** Run `/output-style concise`. This built-in style leads with the result and drops recaps. To use your own wording, [save a style file](https://agent-tune.com/guides/claude-code-personality).
 - **API:** The `system` parameter ([API & agent tools →](https://agent-tune.com/agents)).
 
 Open a fresh chat and test a prompt with a hidden assumption:
@@ -102,7 +94,7 @@ Claude Fable 5.2 wrote more on average with a prompt that asked for both concisi
 - On [November 23, 2026](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json), the mean rose from **68.5 to 84.1 words** with the plain-English rules. Each condition had 60 replies, three per task.
 - On [November 25](https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json), the mean fell from **74.0 to 35.8 words** with a checklist asking for fewer than 90 words. Each condition had 20 replies, one per task.
 
-> **Chart — Claude Fable 5.2 mean reply length in words:** The first study used plain-English rules and three replies per task. The second used a checklist and one reply per task. Default: Nov 23 · Plain rules 68.5, Nov 25 · Checklist 74.0; With instructions: Nov 23 · Plain rules 84.1, Nov 25 · Checklist 35.9.
+> **Chart — Claude Fable 5.2 mean reply length in words:** The first study used plain-English rules and three replies per task. The second used a checklist and one reply per task. Default: Nov 23 · Plain rules 68.5, Nov 25 · Checklist 74.0; With instructions: Nov 23 · Plain rules 84.1, Nov 25 · Checklist 35.8.
 
 Mean words per reply within each study. Compare each prompt with its own baseline.
 
@@ -163,17 +155,19 @@ Paste them into a Claude Project's instructions, a Claude Code output style (~/.
 
 ## What changed
 
+- December 22, 2026 The first test now contains a wrong figure, so you can see whether Claude corrects it. Added Claude Code’s built-in Concise style. The text and the chart now round the checklist average the same way.
+
 - December 13, 2026 Separated recorded word counts from AI grades and compared two Fable 5.2 prompt studies.
 
 - September 25, 2026 First published, with the 60-reply before-and-after test on Claude Opus 5.5.
 
 ## Sources
 
+- [Anthropic Help Center: Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728)
+
 - [Does a personality tuning change AI answers? (the test)](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
 - [Claude Opus: measured default & checkpoints](https://agent-tune.com/models/claude-opus)
-
-- [Anthropic Help Center: Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728)
 
 ## Keep going
 

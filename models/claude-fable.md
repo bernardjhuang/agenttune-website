@@ -1,4 +1,4 @@
-# What Claude Fable is like to work with
+# Claude Fable personality: what it’s like to work with
 
 > Answer: Claude Fable 5.2 gave very steady survey answers. The catch: acts too fast on risky tasks. Best for safe, reversible work.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-fable.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -341,13 +341,13 @@ In hands-on behavior spot-checks judged by a three-model panel, Fable 5.2 scored
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). What Claude Fable is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-fable
+Huang, B. (2026, December 22). Claude Fable personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-fable
 ```
 
 ```
 @misc{huang2026_model_claude_fable,
   author      = {Huang, Bernard},
-  title       = {What Claude Fable is like to work with},
+  title       = {Claude Fable personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-22},

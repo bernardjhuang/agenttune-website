@@ -7,9 +7,9 @@ Source: https://agent-tune.com/guides/grokbot-personality
 
 [Browse 16 character profiles ↓](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles)
 
-For everyday replies on X or grok.com, use [6 prompts for Customize Grok](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts).
+For everyday replies on X or grok.com, use [8 prompts for Customize Grok](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts).
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [xAI docs ↗](https://docs.grok.com/grok-bot/bots)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Grok docs ↗](https://docs.grok.com/grok-bot/bots)
 
 ## Choose a job for your bot
 
@@ -58,7 +58,7 @@ Send the profile to your bot and ask it to remember it, or save it in a Team Bot
 
 ## Set up a bot to sort your inbox
 
-With a personal Bot, paste the block into a message and ask it to save it as your standing instructions for this Bot. With a Team Bot, click the Bot’s name at the top of the chat and edit the description under **About**. Keep a copy of any current description first, then adapt this example.
+With a personal Bot, paste the block into a message, then [ask it to remember it](https://agent-tune.com/guides/grokbot-personality#make-it-stick). With a Team Bot, click the Bot’s name at the top of the chat and edit the description under **About**. Keep a copy of any current description first, then adapt this example.
 
 Paste into: Grok Bot → send as a chat message (personal Bot) or Team Bot → About → Description
 
@@ -75,6 +75,22 @@ HOW TO TALK TO ME
 - Give one clear pick unless I ask for options; push back when I'm wrong.
 - Skip openers, recaps, and closing offers.
 ```
+
+### Make it stick, then check it
+
+Send this to a personal Bot after the profile.
+
+```markdown
+From now on, follow the profile above in every chat. Remember it as your standing instructions.
+```
+
+Then ask what it saved.
+
+```markdown
+What do you remember about me?
+```
+
+If the rule is missing, send it again in one short message. To remove something it saved, say “Forget that” and name it. Finish with a safe trial: ask for an email draft to yourself and check that the Bot asks before sending.
 
 Customize any style in our [library](https://agent-tune.com/library/) or the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator#model=grok&target=grok).
 
@@ -232,7 +248,7 @@ HOW TO TALK TO ME: Name one reversible default move and two quick sanity checks.
 
 ## Grok's default personality (Grok 4.7 vs. Grok 4.6).
 
-Across [100 fresh chats with Grok 4.7](https://agent-tune.com/models/grok), the average Agreeableness score was **44.9 out of 50**. We have only one reported result for Grok 4.6. These [questionnaire scores](https://agent-tune.com/methods) tell us little about whether Grok will challenge a mistake in your work.
+Across [100 fresh chats with Grok 4.7](https://agent-tune.com/research/data/november-2026-openrouter-summary.json), the average Agreeableness score was **44.9 out of 50**. We have only one reported result for Grok 4.6. Our [Grok model page](https://agent-tune.com/models/grok) uses a separate set of 50 chats, so its numbers differ slightly. These [questionnaire scores](https://agent-tune.com/methods) tell us little about whether Grok will challenge a mistake in your work.
 
 | Test | Grok 4.7 (Nov 2026, n=100) | Grok 4.6 (Sept 2026, n=1 reported) |
 | --- | --- | --- |
@@ -265,6 +281,8 @@ Yes. Open Share → Create a copy → Publish → Copy link (on phones, Share as
 
 ## What changed
 
+- December 22, 2026 Added the message that asks a personal Bot to remember its profile, and a way to check what it saved. The 100-chat link now opens the data behind it.
+
 - December 21, 2026 Fixed the setup. Personal Bots have no Edit Profile or Description field, so the page now says to tell the Bot in chat, and that only Team Bots have a description under About. Fixed the Test, Duplicate and Share steps and moved the source links to docs.grok.com.
 
 - December 13, 2026 Added three example descriptions and separated individual bot profiles from account preferences.
@@ -279,15 +297,15 @@ Yes. Open Share → Create a copy → Publish → Copy link (on phones, Share as
 
 ## Sources
 
-- [xAI docs: Create and manage Bots](https://docs.grok.com/grok-bot/bots)
+- [Grok docs: Create and manage Bots](https://docs.grok.com/grok-bot/bots)
 
-- [xAI docs: Get started with Grok Bot](https://docs.grok.com/grok-bot/get-started)
+- [Grok docs: Get started with Grok Bot](https://docs.grok.com/grok-bot/get-started)
 
-- [xAI docs: Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications)
+- [Grok docs: Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications)
 
-- [xAI docs: Skills and routines](https://docs.grok.com/grok-bot/skills-routines-and-automations)
+- [Grok docs: Skills and routines](https://docs.grok.com/grok-bot/skills-routines-and-automations)
 
-- [xAI docs: Grok Bot FAQ](https://docs.grok.com/grok-bot/faq)
+- [Grok docs: Grok Bot FAQ](https://docs.grok.com/grok-bot/faq)
 
 - [Cursor forum: staff answer on conversation length and Duplicate](https://forum.cursor.com/t/171540)
 

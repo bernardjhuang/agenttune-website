@@ -1,22 +1,22 @@
 {
   "slug": "muse-identity-md-avatar-name",
   "published": "2026-11-05",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "title": "How to Change Your Meta Muse Avatar and Name | Identity.md",
-  "description": "Find Identity.md in Meta Muse, edit your assistant’s name and check its avatar controls. Keep response style in Soul.md and saved facts in Memory.md.",
+  "description": "Change your Meta Muse avatar, name or tagline by asking in chat or editing Identity.md. Copy one of six avatar requests or six name ideas, then check it.",
   "scripts": [
     "/resources/tools/muse-bundle-builder.js"
   ],
   "pill": "Meta Muse · Identity.md",
   "h1": "How to change your Meta Muse avatar and name",
-  "dek": "Find Identity.md in Meta Muse, edit your assistant’s name and check its avatar controls. Keep response style in Soul.md and saved facts in Memory.md.",
-  "lede": "Open the Assistant icon → Identity → Edit. This is where you change Muse’s name and identity.",
-  "answer": "Open the Assistant icon → Identity → Edit. This is where you change Muse’s name and identity.",
+  "dek": "Change your Meta Muse avatar, name or tagline by asking in chat or editing Identity.md. Copy one of six avatar requests or six name ideas, then check it.",
+  "lede": "Ask Muse in chat to change its name, avatar or tagline, or open the Assistant icon → Identity → Edit. Copy a request below to start.",
+  "answer": "Ask Muse in chat to change its name, avatar or tagline, or open the Assistant icon → Identity → Edit. Copy a request below to start.",
   "sections": [
     {
       "id": "avatar-picker-vs-identity-md",
-      "h2": "What do you want to change?",
-      "html": "<span id=\"avatar-picker-vs-identity-md-text-editor-ios-android-muse-ai\"></span><h3>Name or tagline</h3><p>Save a copy of Identity.md. Edit the name or tagline, then save and reopen Identity to check the result.</p><h3>Avatar</h3><p>Meta says Muse has an avatar you can update. Ask Muse in chat, for example “Change your avatar to a minimal blue owl”, or open Assistant icon → Identity → Edit and look for the avatar control. Meta does not say that typing a description into Identity.md creates a picture, so check the result.</p>"
+      "h2": "Copy an avatar request or a name",
+      "html": "<span id=\"avatar-picker-vs-identity-md-text-editor-ios-android-muse-ai\"></span><h3 id=\"avatar\">Avatar</h3><p>Send one request in a Muse chat. <a href=\"https://www.meta.com/help/superintelligence/995796179982326/\">Meta’s help page</a> says you can ask Muse to change its avatar.</p><div data-guide-choices=\"Choose an avatar request\"><div data-guide-card=\"Owl\" id=\"avatar-owl\"><h3>Minimal owl</h3><p class=\"guide-snippet-dest\">Paste into: a Muse chat</p><div class=\"guide-snippet\" data-guide-kind=\"prompt\" data-dest=\"a Muse chat\" data-app=\"Meta Muse\">Change your avatar to a minimal blue owl on a plain white background.</div></div><div data-guide-card=\"Robot\" id=\"avatar-robot\"><h3>Friendly robot</h3><div class=\"guide-snippet\" data-guide-kind=\"prompt\" data-dest=\"a Muse chat\" data-app=\"Meta Muse\">Change your avatar to a friendly round robot with one small antenna. Use flat colors and no text.</div></div><div data-guide-card=\"Fox\" id=\"avatar-fox\"><h3>Calm fox</h3><div class=\"guide-snippet\" data-guide-kind=\"prompt\" data-dest=\"a Muse chat\" data-app=\"Meta Muse\">Change your avatar to a calm fox curled up. Use soft orange and cream, simple shapes and no text.</div></div><div data-guide-card=\"Plant\" id=\"avatar-plant\"><h3>Houseplant</h3><div class=\"guide-snippet\" data-guide-kind=\"prompt\" data-dest=\"a Muse chat\" data-app=\"Meta Muse\">Change your avatar to a smiling houseplant in a clay pot. Use pastel colors and no text.</div></div><div data-guide-card=\"Pixel art\" id=\"avatar-pixel\"><h3>Pixel-art astronaut</h3><div class=\"guide-snippet\" data-guide-kind=\"prompt\" data-dest=\"a Muse chat\" data-app=\"Meta Muse\">Change your avatar to a pixel-art astronaut helmet in 16 colors on a dark background.</div></div><div data-guide-card=\"Letter\" id=\"avatar-letter\"><h3>Letter mark</h3><div class=\"guide-snippet\" data-guide-kind=\"prompt\" data-dest=\"a Muse chat\" data-app=\"Meta Muse\">Change your avatar to a navy circle with one white letter M in the center and no other text.</div></div></div><p>Name the subject, the colors and the style. Change one of them at a time if the picture isn’t right. You can also look for the avatar control under Assistant icon → Identity → Edit. Meta does not say that a description typed into Identity.md creates a picture.</p><h3 id=\"name-or-tagline\">Name or tagline</h3><div class=\"guide-snippet\" data-guide-kind=\"prompt\" data-dest=\"a Muse chat\" data-app=\"Meta Muse\">Change your name to Quill and your tagline to “Short drafts, sharp edits.” Leave your tone and Soul.md as they are.</div><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Name idea</th><th scope=\"col\">Tagline</th><th scope=\"col\">Fits</th></tr></thead><tbody><tr><th scope=\"row\">Quill</th><td>Short drafts, sharp edits.</td><td>Writing and editing</td></tr><tr><th scope=\"row\">Tally</th><td>Counts the details so you don’t have to.</td><td>Lists, budgets and trackers</td></tr><tr><th scope=\"row\">Bramble</th><td>Pushes back kindly.</td><td>Second opinions</td></tr><tr><th scope=\"row\">Moss</th><td>Slow down, check twice.</td><td>Careful reviews</td></tr><tr><th scope=\"row\">Wren</th><td>Quick help, no fuss.</td><td>Everyday questions</td></tr><tr><th scope=\"row\">Compass</th><td>Points the way, you choose.</td><td>Planning and decisions</td></tr></tbody></table></div><p>To type it yourself, save a copy of Identity.md, edit the name or tagline, then save and reopen Identity to check the result. A new name does not change how Muse replies. For that, <a href=\"/guides/muse-personality\">edit Soul.md</a>.</p>"
     },
     {
       "id": "identity-md-templates-and-builder",
@@ -31,8 +31,12 @@
   ],
   "faq": [
     {
+      "q": "How do I change Muse’s avatar?",
+      "a": "Ask in a Muse chat, for example “Change your avatar to a minimal blue owl on a plain white background.” You can also open Assistant icon → Identity → Edit and look for the avatar control."
+    },
+    {
       "q": "Can I change how Muse replies without renaming it?",
-      "a": "Yes. Go to Identity → Soul to edit tone and formatting rules separately."
+      "a": "Yes. Go to Identity → Soul to edit tone and formatting rules separately, or ask Muse in chat to change only its tone."
     },
     {
       "q": "Can I upload a photo as my avatar?",
@@ -40,6 +44,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-22",
+      "note": "Added six avatar requests to send in chat and six name and tagline ideas."
+    },
     {
       "date": "2026-12-21",
       "note": "Added how to change the avatar (ask Muse in chat, or look under Identity → Edit). Marked the Role, Voice and Avatar style template lines as optional notes."
@@ -94,7 +102,7 @@
   ],
   "focus": {
     "accent": "avatar and name",
-    "steps": "<p>Want the same avatar with a different reply style? Open <a href=\"/guides/muse-personality\">Identity → Soul</a>.</p>",
+    "steps": "<p><a href=\"#avatar\">Six avatar requests ↓</a> · <a href=\"#name-or-tagline\">Six name ideas ↓</a></p><p>Want the same avatar with a different reply style? Open <a href=\"/guides/muse-personality\">Identity → Soul</a>.</p>",
     "sourceLabel": "Meta help"
   },
   "nextStep": {

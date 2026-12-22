@@ -1,4 +1,4 @@
-# What DeepSeek Flash is like to work with
+# DeepSeek Flash personality: what it’s like to work with
 
 > Answer: DeepSeek V4.1 Flash 1017 gave widely varying survey answers. The catch: tone can drift. Best for concrete rule writers.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -344,13 +344,13 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What DeepSeek Flash is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/deepseek-flash
+Huang, B. (2026, December 21). DeepSeek Flash personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/deepseek-flash
 ```
 
 ```
 @misc{huang2026_model_deepseek_flash,
   author      = {Huang, Bernard},
-  title       = {What DeepSeek Flash is like to work with},
+  title       = {DeepSeek Flash personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},

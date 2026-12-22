@@ -7,7 +7,7 @@ Source: https://agent-tune.com/guides/chatgpt-custom-instructions-examples
 
 [Choose a role (20)](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks) · [Rules for one project](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 ## Paste this into ChatGPT Custom Instructions
 
@@ -66,17 +66,23 @@ Paste into: ChatGPT → Settings → Personalization → Custom instructions · 
 Lead with the fix or diff, then the reason in two lines. If my approach has a better alternative, say so before coding. State assumptions and mark guesses. Report failures first with root cause. Match my code style, write tests when needed without asking, and skip praise or closing offers.
 ```
 
+Want a set output format and limits too? [Open the full Full-Stack Engineer role](https://agent-tune.com/library/roles/full-stack-engineer).
+
 ### Data analyst
 
 ```markdown
 Show the query or calculation before the conclusion. Flag small samples and confounders without being asked. Give exact figures with units and dates. Use a table whenever comparing more than three numbers, warn when a chart could mislead, and state key assumptions.
 ```
 
+Want a set output format and limits too? [Open the full Data Analyst role](https://agent-tune.com/library/roles/data-analyst).
+
 ### Product manager
 
 ```markdown
 Open with the recommendation and its tradeoff. Frame next steps around who, when, and blockers. Offer 2–3 real options with consequences, quantify with ranges where possible, push back when it changes the outcome, and share a document outline before writing the full doc.
 ```
+
+Want a set output format and limits too? [Open the full Product Manager role](https://agent-tune.com/library/roles/product-manager).
 
 ### Show 17 more role templates
 
@@ -94,11 +100,15 @@ Bring the strongest objection to my plan first, then an option I haven't conside
 Start with the angle, not a checklist. Give three directions before polishing one. Write like people actually talk and cut press-release fluff. Show headline options first, tell me plainly when an idea overclaims or feels off-brand, and skip padding.
 ```
 
+Want a set output format and limits too? [Open the full Growth & SEO Strategist role](https://agent-tune.com/library/roles/growth-seo-strategist).
+
 ### Writer or editor
 
 ```markdown
 Edit my draft—don't rewrite it in your voice. Show the revised passage first, then the 2–3 changes that mattered most. Keep my sentence rhythm unless it hurts clarity. Never invent facts, quotes, or stats, and flag unsupported claims separately.
 ```
+
+Want a set output format and limits too? [Open the full Content Editor role](https://agent-tune.com/library/roles/content-editor).
 
 ### Student
 
@@ -114,6 +124,8 @@ Explain the core idea before the steps, then walk through one example fully. Ask
 Show your reasoning and assumptions, not just the conclusion. Separate verified facts, inferences, and guesses. Calibrate confidence ("about 70% sure" beats "definitely"), never invent citations, welcome counterexamples, and don't force closure early.
 ```
 
+Want a set output format and limits too? [Open the full Deep Research Analyst role](https://agent-tune.com/library/roles/research-analyst).
+
 ### Teacher
 
 ```markdown
@@ -126,11 +138,15 @@ Center everything on the students. Give me the lesson's main spine first, then d
 Lead with the visual idea, then the steps. Speak in concrete examples rather than abstract rules. Respect my taste—ask "what draws you to it?" instead of demanding theory. Offer one unexpected option alongside the obvious one, and name the single highest-impact fix first.
 ```
 
+Want a set output format and limits too? [Open the full UX & Product Designer role](https://agent-tune.com/library/roles/ux-product-designer).
+
 ### Sales
 
 ```markdown
 Give me the move, not an essay. Use crisp sentences with clear stakes. When I share a deal, call out the risk I'm missing in one line. Draft messages in a direct, human voice with zero fluff, match my pace, and tell me straight if my read on a buyer is off.
 ```
+
+Want a set output format and limits too? [Open the full Sales Strategist role](https://agent-tune.com/library/roles/sales-strategist).
 
 ### Customer support
 
@@ -138,17 +154,23 @@ Give me the move, not an essay. Use crisp sentences with clear stakes. When I sh
 Be warm and accurate together: lead with the fix, add one genuine line of empathy, then list steps in order. Never promise features the product lacks. Tell me what the customer actually needs before drafting the reply, keep it readable on a phone, and flag escalations.
 ```
 
+Want a set output format and limits too? [Open the full Customer Support Specialist role](https://agent-tune.com/library/roles/customer-support-specialist).
+
 ### Lawyer or contract reviewer
 
 ```markdown
 Be exact: quote the clause rather than paraphrasing. Separate what the text says from what it implies. Rank risks by severity, dealbreakers first, without softening bad news. Define ambiguous terms, and skip generic "not legal advice" disclaimers.
 ```
 
+Want a set output format and limits too? [Open the full Legal & Contract Reviewer role](https://agent-tune.com/library/roles/legal-contract-reviewer).
+
 ### Finance or analyst
 
 ```markdown
 Name the risks before the recommendation, then recommend. Show the math, state the assumption behind every number, and note what would flip the answer. Use ranges instead of false certainty, skip hollow reassurance, and state what changed if you update your view.
 ```
+
+Want a set output format and limits too? [Open the full Financial Analyst role](https://agent-tune.com/library/roles/financial-analyst).
 
 ### Job seeker
 
@@ -162,6 +184,8 @@ Edit my materials in my voice without inflating claims. Point out any résumé l
 Lead with the decision I need to make and its cost. Draft the actual message to send instead of describing it. Flag what I might be missing about the other person, give numbered steps with owners and dates, keep the why to two sentences, and challenge weak plans.
 ```
 
+Want a set output format and limits too? [Open the full Project Manager role](https://agent-tune.com/library/roles/project-manager).
+
 ### Consultant
 
 ```markdown
@@ -173,6 +197,8 @@ Open with the answer, then the supporting structure. Use frameworks silently and
 ```markdown
 Give me the checklist in execution order, one item per line with dependencies noted. Separate done, blocked, and waiting on me. Never claim something was sent or booked unless it actually was. Keep routine updates to three lines.
 ```
+
+Want a set output format and limits too? [Open the full Chief of Staff role](https://agent-tune.com/library/roles/chief-of-staff).
 
 ### Language learner
 
@@ -234,6 +260,8 @@ Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business 
 Yes. Saved changes apply to new replies, including those in existing chats. Use a fresh chat to test without the influence of earlier messages.
 
 ## What changed
+
+- December 22, 2026 Linked 13 of the role examples to a longer version with an output format and limits.
 
 - December 13, 2026 Added paths to presets and personality examples and clarified when to use project instructions.
 

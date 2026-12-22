@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Claude Code Personality: /output-style &amp; CLAUDE.md Guide</title>
-  <meta name="description" content="Customize Claude Code's personality with ~/.claude/output-styles (/output-style + keep-coding-instructions: true) and clean CLAUDE.md starter templates." />
+  <meta name="description" content="Change how Claude Code talks. Try a built-in output style with /output-style concise, or save your own in ~/.claude/output-styles. Includes CLAUDE.md starters." />
 
   <meta property="og:title" content="How to change Claude Code's personality." />
-  <meta property="og:description" content="Customize Claude Code's personality with ~/.claude/output-styles (/output-style + keep-coding-instructions: true) and clean CLAUDE.md starter templates." />
+  <meta property="og:description" content="Change how Claude Code talks. Try a built-in output style with /output-style concise, or save your own in ~/.claude/output-styles. Includes CLAUDE.md starters." />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-09-19" />
-  <meta property="article:modified_time" content="2026-12-03" />
+  <meta property="article:modified_time" content="2026-12-22" />
   <meta property="og:url" content="https://agent-tune.com/guides/claude-code-personality" />
   <meta property="og:site_name" content="AgentTune" />
   <meta property="og:image" content="https://agent-tune.com/og/og-card.png" />
@@ -20,7 +20,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="How to change Claude Code's personality." />
-  <meta name="twitter:description" content="Customize Claude Code's personality with ~/.claude/output-styles (/output-style + keep-coding-instructions: true) and clean CLAUDE.md starter templates." />
+  <meta name="twitter:description" content="Change how Claude Code talks. Try a built-in output style with /output-style concise, or save your own in ~/.claude/output-styles. Includes CLAUDE.md starters." />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
 
@@ -28,9 +28,9 @@
   <link rel="alternate" type="text/markdown" title="This article as Markdown" href="https://agent-tune.com/guides/claude-code-personality.md" />
   <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to change Claude Code's personality","description":"Customize Claude Code's personality with ~/.claude/output-styles (/output-style + keep-coding-instructions: true) and clean CLAUDE.md starter templates.","url":"https://agent-tune.com/guides/claude-code-personality","datePublished":"2026-09-19","dateModified":"2026-12-03","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to change Claude Code's personality","description":"Change how Claude Code talks. Try a built-in output style with /output-style concise, or save your own in ~/.claude/output-styles. Includes CLAUDE.md starters.","url":"https://agent-tune.com/guides/claude-code-personality","datePublished":"2026-09-19","dateModified":"2026-12-22","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"How to change Claude Code's personality"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Claude Code have a personality setting?","acceptedAnswer":{"@type":"Answer","text":"Yes—output styles. Pick from five built-in styles or add custom Markdown files in ~/.claude/output-styles/ via /output-style or /config."}},{"@type":"Question","name":"What is the difference between an output style and CLAUDE.md?","acceptedAnswer":{"@type":"Answer","text":"An output style shapes system-level communication rules on every turn; CLAUDE.md loads repo build commands, tests, and architecture notes."}},{"@type":"Question","name":"Why did my custom output style make Claude Code worse at coding?","acceptedAnswer":{"@type":"Answer","text":"Custom styles default to keep-coding-instructions: false, which turns off Claude Code's built-in engineering rules. Set keep-coding-instructions: true in frontmatter and restart."}},{"@type":"Question","name":"Where do custom output styles live?","acceptedAnswer":{"@type":"Answer","text":"In ~/.claude/output-styles/ for all repos, or .claude/output-styles/ inside a single repo. Restart Claude Code after editing."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Claude Code have a personality setting?","acceptedAnswer":{"@type":"Answer","text":"Yes, output styles. Claude Code has four built-in styles besides Default: Proactive, Concise, Explanatory and Learning. Switch with /output-style or /config, or save your own Markdown file in ~/.claude/output-styles/."}},{"@type":"Question","name":"What is the difference between an output style and CLAUDE.md?","acceptedAnswer":{"@type":"Answer","text":"An output style shapes system-level communication rules on every turn; CLAUDE.md loads repo build commands, tests, and architecture notes."}},{"@type":"Question","name":"Why did my custom output style make Claude Code worse at coding?","acceptedAnswer":{"@type":"Answer","text":"Custom styles default to keep-coding-instructions: false, which turns off Claude Code's built-in engineering rules. Set keep-coding-instructions: true in frontmatter and restart."}},{"@type":"Question","name":"Where do custom output styles live?","acceptedAnswer":{"@type":"Answer","text":"In ~/.claude/output-styles/ for all repos, or .claude/output-styles/ inside a single repo. Restart Claude Code after editing."}}]}</script>
 
 
   <script defer src="/consent.js" fetchpriority="low"></script>
@@ -75,13 +75,20 @@
         <header class="guide-intro">
           <p class="page-eyebrow"><a href="/guides/">Guides</a> / Guide · Claude Code</p>
           <h1 class="h-hero h-research-hero">How to change <em class="guide-title-accent">Claude Code</em>'s personality.</h1>
-          <p class="guide-summary">Save a Markdown file to ~/.claude/output-styles/ with name, description, and keep-coding-instructions: true in frontmatter, followed by your communication rules. Restart Claude Code and activate it with /output-style or /config. Keep ./CLAUDE.md for repo build and test commands.</p>
-          <p><a href="#four-instruction-layers">Which file wins?</a> · <a href="#install-a-ready-made-style">One-command install</a></p>
-          <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="2026-12-03">December 3, 2026</time> · <a href="https://code.claude.com/docs/en/output-styles">Claude Code docs ↗</a></p>
+          <p class="guide-summary">Run /output-style concise for shorter replies. For your own wording, save a Markdown file in ~/.claude/output-styles/ with keep-coding-instructions: true, restart Claude Code and pick it with /output-style. Keep ./CLAUDE.md for build and test commands.</p>
+          <p><a href="#save-an-output-style">Save your own style</a> · <a href="#four-instruction-layers">Which file wins?</a> · <a href="#install-a-ready-made-style">One-command install</a></p>
+          <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="2026-12-22">December 22, 2026</time> · <a href="https://code.claude.com/docs/en/output-styles">Claude Code docs ↗</a></p>
         </header>
         <div class="guide-action">
-          <h2 id="save-an-output-style">Save this output style for Claude Code</h2>
-          <p class="guide-snippet-dest">Paste into: ~/.claude/output-styles/straight-answers.md (create the folder if it is missing)</p><div class="guide-snippet" data-tuning-prompt data-prompt-target="claude-code" data-guide-kind="rules" data-app="Claude Code" data-dest="~/.claude/output-styles/straight-answers.md (create the folder if it is missing)">---
+          <h2 id="built-in-output-styles">Try a built-in style first</h2>
+          <p>Claude Code has four built-in styles besides Default. Type this in a session, or run <code>/output-style</code> with no name to see the list.</p><p class="guide-snippet-dest">Paste into: a Claude Code session</p><div class="guide-snippet" data-guide-kind="prompt" data-dest="a Claude Code session" data-app="Claude Code">/output-style concise</div><div class="guide-table-wrap" role="region" aria-label="Try a built-in style first: table 2" tabindex="0"><table><thead><tr><th scope="col">Style</th><th scope="col">What changes</th></tr></thead><tbody><tr><th scope="row">Concise</th><td>Leads with the result. Drops lead-ins, narration and recaps.</td></tr><tr><th scope="row">Proactive</th><td>Starts work right away and makes routine decisions without asking.</td></tr><tr><th scope="row">Explanatory</th><td>Adds short Insight notes on why it made a choice.</td></tr><tr><th scope="row">Learning</th><td>Adds the same notes and leaves small pieces of code for you to write.</td></tr></tbody></table></div><p>The new style applies from your next message (<a href="https://code.claude.com/docs/en/output-styles">Claude Code docs</a>). None of them fit? Save your own below.</p>
+        </div>
+      </section><!--action-end-->
+
+
+      <section>
+        <h2 id="save-an-output-style">Save this output style for Claude Code</h2>
+        <p class="guide-snippet-dest">Paste into: ~/.claude/output-styles/straight-answers.md (create the folder if it is missing)</p><div class="guide-snippet" data-tuning-prompt data-prompt-target="claude-code" data-guide-kind="rules" data-app="Claude Code" data-dest="~/.claude/output-styles/straight-answers.md (create the folder if it is missing)">---
 name: Straight answers
 description: Conclusion first, no hedging, one recommendation.
 keep-coding-instructions: true
@@ -94,9 +101,14 @@ These rules change how you talk, not how you engineer:
 - Give one recommendation, not a menu, unless asked for options.
 - Push back when I am wrong, and say why.
 - Skip openers, prompt recaps, and closing offers.</div><ol><li>Create <strong>~/.claude/output-styles/straight-answers.md</strong> and paste the block, front matter included. Keep <code>keep-coding-instructions: true</code> so coding behavior stays on.</li><li>Restart Claude Code.</li><li>Activate the style with <strong>/output-style</strong> or <strong>/config</strong>.</li><li>Keep build and test commands in <strong>./CLAUDE.md</strong>, not in the style.</li></ol><div class="guide-test"><p>Test it: ask this, expect that</p><div class="guide-snippet" data-guide-kind="question">Should we split this repo into two packages?</div><p><strong>Expect:</strong> one recommendation in the first line, no "I think" or "it depends", and no closing offer. If the style did not load, restart and run /output-style again.</p></div>
-        </div>
-      </section><!--action-end-->
+      </section>
+      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt these prompts for another model<select id="guide-model" data-guide-model="claude-fable" data-guide-target="claude-code"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=claude-fable&amp;target=claude-code">open the prompt generator →</a></p></aside>
 
+      <aside class="next-step">
+        <p class="next-step-kicker">Next step</p>
+        <p><a href="/tools/claude-md-generator">Free CLAUDE.md &amp; Coding Rules Generator <span aria-hidden="true">→</span></a></p>
+      </aside>
+      <div class="divider tight"></div>
 
       <section>
         <h2 id="install-a-ready-made-style">Install a ready-made style in one command.</h2>
@@ -106,12 +118,6 @@ These rules change how you talk, not how you engineer:
   mkdir -p ~/.claude/output-styles &&\
   (set -C; cat "$tuning_dir/style.md" &gt; ~/.claude/output-styles/agenttune-mbti-intj.md); rm -rf "$tuning_dir"</div><ol><li>Restart Claude Code (styles load at startup).</li><li>Run <code>/output-style</code> and pick <strong>AgentTune INTJ</strong> (or choose it under <code>/config</code>).</li></ol><p>All 43 MIT-licensed downloads are <a href="#43-style-pack">below</a> and include <code>keep-coding-instructions: true</code>.</p>
       </section>
-      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt these prompts for another model<select id="guide-model" data-guide-model="claude-fable" data-guide-target="claude-code"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=claude-fable&amp;target=claude-code">open the prompt generator →</a></p></aside>
-
-      <aside class="next-step">
-        <p class="next-step-kicker">Next step</p>
-        <p><a href="/tools/claude-md-generator">Free CLAUDE.md &amp; Coding Rules Generator <span aria-hidden="true">→</span></a></p>
-      </aside>
       <div class="divider tight"></div>
 
       <section>
@@ -171,7 +177,7 @@ These rules change how you talk, not how you engineer:
 
       <section>
         <h2 id="43-style-pack">Download all 43 MIT-licensed Claude Code output styles.</h2>
-        <p>Drop any file below into <code>~/.claude/output-styles/</code>, preview them in the <a href="/library/">Tuning Library</a>, or fetch the <a href="/output-styles/index.json">JSON catalog</a>:</p><ul><li><strong>MBTI (16):</strong> <a href="/output-styles/agenttune-mbti-intj.md" download>INTJ</a> · <a href="/output-styles/agenttune-mbti-intp.md" download>INTP</a> · <a href="/output-styles/agenttune-mbti-infj.md" download>INFJ</a> · <a href="/output-styles/agenttune-mbti-infp.md" download>INFP</a> · <a href="/output-styles/agenttune-mbti-istj.md" download>ISTJ</a> · <a href="/output-styles/agenttune-mbti-istp.md" download>ISTP</a> · <a href="/output-styles/agenttune-mbti-isfj.md" download>ISFJ</a> · <a href="/output-styles/agenttune-mbti-isfp.md" download>ISFP</a> · <a href="/output-styles/agenttune-mbti-entj.md" download>ENTJ</a> · <a href="/output-styles/agenttune-mbti-entp.md" download>ENTP</a> · <a href="/output-styles/agenttune-mbti-enfj.md" download>ENFJ</a> · <a href="/output-styles/agenttune-mbti-enfp.md" download>ENFP</a> · <a href="/output-styles/agenttune-mbti-estj.md" download>ESTJ</a> · <a href="/output-styles/agenttune-mbti-estp.md" download>ESTP</a> · <a href="/output-styles/agenttune-mbti-esfj.md" download>ESFJ</a> · <a href="/output-styles/agenttune-mbti-esfp.md" download>ESFP</a></li><li><strong>Enneagram (9):</strong> <a href="/output-styles/agenttune-enneagram-1-reformer.md" download>1</a> · <a href="/output-styles/agenttune-enneagram-2-helper.md" download>2</a> · <a href="/output-styles/agenttune-enneagram-3-achiever.md" download>3</a> · <a href="/output-styles/agenttune-enneagram-4-individualist.md" download>4</a> · <a href="/output-styles/agenttune-enneagram-5-investigator.md" download>5</a> · <a href="/output-styles/agenttune-enneagram-6-loyalist.md" download>6</a> · <a href="/output-styles/agenttune-enneagram-7-enthusiast.md" download>7</a> · <a href="/output-styles/agenttune-enneagram-8-challenger.md" download>8</a> · <a href="/output-styles/agenttune-enneagram-9-peacemaker.md" download>9</a></li><li><strong>DISC (4):</strong> <a href="/output-styles/agenttune-disc-d-dominance.md" download>D</a> · <a href="/output-styles/agenttune-disc-i-influence.md" download>I</a> · <a href="/output-styles/agenttune-disc-s-steadiness.md" download>S</a> · <a href="/output-styles/agenttune-disc-c-conscientiousness.md" download>C</a></li><li><strong>Attachment (4):</strong> <a href="/output-styles/agenttune-attachment-secure.md" download>Secure</a> · <a href="/output-styles/agenttune-attachment-anxious.md" download>Anxious</a> · <a href="/output-styles/agenttune-attachment-avoidant.md" download>Avoidant</a> · <a href="/output-styles/agenttune-attachment-disorganized.md" download>Disorganized</a></li><li><strong>Big Five (10):</strong> <a href="/output-styles/agenttune-ocean-openness-high.md" download>High O</a> · <a href="/output-styles/agenttune-ocean-openness-low.md" download>Low O</a> · <a href="/output-styles/agenttune-ocean-conscientiousness-high.md" download>High C</a> · <a href="/output-styles/agenttune-ocean-conscientiousness-low.md" download>Low C</a> · <a href="/output-styles/agenttune-ocean-extraversion-high.md" download>High E</a> · <a href="/output-styles/agenttune-ocean-extraversion-low.md" download>Low E</a> · <a href="/output-styles/agenttune-ocean-agreeableness-high.md" download>High A</a> · <a href="/output-styles/agenttune-ocean-agreeableness-low.md" download>Low A</a> · <a href="/output-styles/agenttune-ocean-neuroticism-high.md" download>High N</a> · <a href="/output-styles/agenttune-ocean-neuroticism-low.md" download>Low N</a></li></ul>
+        <p>Drop any file below into <code>~/.claude/output-styles/</code>, browse and filter them on the <a href="/output-styles/">output styles page</a>, or fetch the <a href="/output-styles/index.json">JSON catalog</a>:</p><ul><li><strong>MBTI (16):</strong> <a href="/output-styles/agenttune-mbti-intj.md" download>INTJ</a> · <a href="/output-styles/agenttune-mbti-intp.md" download>INTP</a> · <a href="/output-styles/agenttune-mbti-infj.md" download>INFJ</a> · <a href="/output-styles/agenttune-mbti-infp.md" download>INFP</a> · <a href="/output-styles/agenttune-mbti-istj.md" download>ISTJ</a> · <a href="/output-styles/agenttune-mbti-istp.md" download>ISTP</a> · <a href="/output-styles/agenttune-mbti-isfj.md" download>ISFJ</a> · <a href="/output-styles/agenttune-mbti-isfp.md" download>ISFP</a> · <a href="/output-styles/agenttune-mbti-entj.md" download>ENTJ</a> · <a href="/output-styles/agenttune-mbti-entp.md" download>ENTP</a> · <a href="/output-styles/agenttune-mbti-enfj.md" download>ENFJ</a> · <a href="/output-styles/agenttune-mbti-enfp.md" download>ENFP</a> · <a href="/output-styles/agenttune-mbti-estj.md" download>ESTJ</a> · <a href="/output-styles/agenttune-mbti-estp.md" download>ESTP</a> · <a href="/output-styles/agenttune-mbti-esfj.md" download>ESFJ</a> · <a href="/output-styles/agenttune-mbti-esfp.md" download>ESFP</a></li><li><strong>Enneagram (9):</strong> <a href="/output-styles/agenttune-enneagram-1-reformer.md" download>1</a> · <a href="/output-styles/agenttune-enneagram-2-helper.md" download>2</a> · <a href="/output-styles/agenttune-enneagram-3-achiever.md" download>3</a> · <a href="/output-styles/agenttune-enneagram-4-individualist.md" download>4</a> · <a href="/output-styles/agenttune-enneagram-5-investigator.md" download>5</a> · <a href="/output-styles/agenttune-enneagram-6-loyalist.md" download>6</a> · <a href="/output-styles/agenttune-enneagram-7-enthusiast.md" download>7</a> · <a href="/output-styles/agenttune-enneagram-8-challenger.md" download>8</a> · <a href="/output-styles/agenttune-enneagram-9-peacemaker.md" download>9</a></li><li><strong>DISC (4):</strong> <a href="/output-styles/agenttune-disc-d-dominance.md" download>D</a> · <a href="/output-styles/agenttune-disc-i-influence.md" download>I</a> · <a href="/output-styles/agenttune-disc-s-steadiness.md" download>S</a> · <a href="/output-styles/agenttune-disc-c-conscientiousness.md" download>C</a></li><li><strong>Attachment (4):</strong> <a href="/output-styles/agenttune-attachment-secure.md" download>Secure</a> · <a href="/output-styles/agenttune-attachment-anxious.md" download>Anxious</a> · <a href="/output-styles/agenttune-attachment-avoidant.md" download>Avoidant</a> · <a href="/output-styles/agenttune-attachment-disorganized.md" download>Disorganized</a></li><li><strong>Big Five (10):</strong> <a href="/output-styles/agenttune-ocean-openness-high.md" download>High O</a> · <a href="/output-styles/agenttune-ocean-openness-low.md" download>Low O</a> · <a href="/output-styles/agenttune-ocean-conscientiousness-high.md" download>High C</a> · <a href="/output-styles/agenttune-ocean-conscientiousness-low.md" download>Low C</a> · <a href="/output-styles/agenttune-ocean-extraversion-high.md" download>High E</a> · <a href="/output-styles/agenttune-ocean-extraversion-low.md" download>Low E</a> · <a href="/output-styles/agenttune-ocean-agreeableness-high.md" download>High A</a> · <a href="/output-styles/agenttune-ocean-agreeableness-low.md" download>Low A</a> · <a href="/output-styles/agenttune-ocean-neuroticism-high.md" download>High N</a> · <a href="/output-styles/agenttune-ocean-neuroticism-low.md" download>Low N</a></li></ul>
       </section>
 
       <div class="divider tight"></div>
@@ -180,7 +186,7 @@ These rules change how you talk, not how you engineer:
         <div class="guide-faq">
           <details>
             <summary>Does Claude Code have a personality setting?</summary>
-            <p>Yes—output styles. Pick from five built-in styles or add custom Markdown files in ~/.claude/output-styles/ via /output-style or /config.</p>
+            <p>Yes, output styles. Claude Code has four built-in styles besides Default: Proactive, Concise, Explanatory and Learning. Switch with /output-style or /config, or save your own Markdown file in ~/.claude/output-styles/.</p>
           </details>
           <details>
             <summary>What is the difference between an output style and CLAUDE.md?</summary>
@@ -201,6 +207,7 @@ These rules change how you talk, not how you engineer:
       <section>
         <h2>What changed</h2>
         <ul class="guide-changelog">
+          <li><time datetime="2026-12-22">December 22, 2026</time> Put the four built-in output styles first, with what each one changes. Corrected the count, which said five.</li>
           <li><time datetime="2026-12-03">December 3, 2026</time> Streamlined CLAUDE.md examples, output-style setup, and the 43-style download pack.</li>
           <li><time datetime="2026-09-19">September 19, 2026</time> First published with the 43-style pack checked against Claude Code 2.1.278.</li>
         </ul>

@@ -782,6 +782,7 @@ function labAtlasFor(slug, tier) {
   if (slug.startsWith('gpt-')) return ['/research/what-personality-type-is-chatgpt', 'What personality type is ChatGPT?'];
   if (slug.startsWith('gemini-') || slug === 'gemma') return ['/research/what-personality-type-is-gemini', 'What personality type is Gemini?'];
   if (slug.startsWith('muse-')) return ['/research/what-personality-type-is-muse', 'What personality type is Muse?'];
+  if (slug === 'grok') return ['/research/grok-default-personality', 'What does Grok sound like by default?'];
   if (tier === 'Open-weight' || slug.startsWith('qwen-')) return ['/research/what-personality-type-are-open-source-models', 'What personality type are open-source models?'];
   return ['/research/ai-mbti-personalities', 'AI MBTI Personalities (25-family comparison)'];
 }
@@ -1247,7 +1248,7 @@ function buildFamilyPageSpec(spec, dataset, peerDatasets) {
   const hasPlain = Boolean(spec.watch && spec.watch_value && spec.suits && spec.suits_value);
 
   const plainPill = `Model profile · ${spec.provider || dataset.provider}`;
-  const plainH1 = `What ${dataset.name} ${verbFor(dataset.name)} like to work with`;
+  const plainH1 = `${dataset.name} personality: what ${verbFor(dataset.name) === 'are' ? 'they’re' : 'it’s'} like to work with`;
   const baseIntro = spec.goal_intro ||
     `We gave ${dataset.name} (${cpsLabelRange(dataset)}) the same standard personality questionnaires people take, 30 to 50 times per version, each in a fresh chat with no conversation memory.`;
   const plainGoalIntro = `These are survey answers, not a human diagnosis. ${baseIntro}`;

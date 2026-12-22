@@ -1,13 +1,32 @@
 # How to change Claude Code's personality.
 
-> Answer: Save a Markdown file to ~/.claude/output-styles/ with name, description, and keep-coding-instructions: true in frontmatter, followed by your communication rules. Restart Claude Code and activate it with /output-style or /config. Keep ./CLAUDE.md for repo build and test commands.
+> Answer: Run /output-style concise for shorter replies. For your own wording, save a Markdown file in ~/.claude/output-styles/ with keep-coding-instructions: true, restart Claude Code and pick it with /output-style. Keep ./CLAUDE.md for build and test commands.
 
 Source: https://agent-tune.com/guides/claude-code-personality
 [Guides](https://agent-tune.com/guides/) / Guide · Claude Code
 
-[Which file wins?](https://agent-tune.com/guides/claude-code-personality#four-instruction-layers) · [One-command install](https://agent-tune.com/guides/claude-code-personality#install-a-ready-made-style)
+[Save your own style](https://agent-tune.com/guides/claude-code-personality#save-an-output-style) · [Which file wins?](https://agent-tune.com/guides/claude-code-personality#four-instruction-layers) · [One-command install](https://agent-tune.com/guides/claude-code-personality#install-a-ready-made-style)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 3, 2026 · [Claude Code docs ↗](https://code.claude.com/docs/en/output-styles)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Claude Code docs ↗](https://code.claude.com/docs/en/output-styles)
+
+## Try a built-in style first
+
+Claude Code has four built-in styles besides Default. Type this in a session, or run `/output-style` with no name to see the list.
+
+Paste into: a Claude Code session
+
+```markdown
+/output-style concise
+```
+
+| Style | What changes |
+| --- | --- |
+| Concise | Leads with the result. Drops lead-ins, narration and recaps. |
+| Proactive | Starts work right away and makes routine decisions without asking. |
+| Explanatory | Adds short Insight notes on why it made a choice. |
+| Learning | Adds the same notes and leaves small pieces of code for you to write. |
+
+The new style applies from your next message ([Claude Code docs](https://code.claude.com/docs/en/output-styles)). None of them fit? Save your own below.
 
 ## Save this output style for Claude Code
 
@@ -42,6 +61,10 @@ Should we split this repo into two packages?
 
 **Expect:** one recommendation in the first line, no "I think" or "it depends", and no closing offer. If the style did not load, restart and run /output-style again.
 
+Next step
+
+[Free CLAUDE.md & Coding Rules Generator →](https://agent-tune.com/tools/claude-md-generator)
+
 ## Install a ready-made style in one command.
 
 Install a ready-made style into `~/.claude/output-styles/` and activate it:
@@ -60,10 +83,6 @@ tuning_dir=$(mktemp -d) &&\
 2. Run `/output-style` and pick **AgentTune INTJ** (or choose it under `/config`).
 
 All 43 MIT-licensed downloads are [below](https://agent-tune.com/guides/claude-code-personality#43-style-pack) and include `keep-coding-instructions: true`.
-
-Next step
-
-[Free CLAUDE.md & Coding Rules Generator →](https://agent-tune.com/tools/claude-md-generator)
 
 ## Four places to put instructions.
 
@@ -151,7 +170,7 @@ Build a tailored file with our [CLAUDE.md Generator](https://agent-tune.com/tool
 
 ## Download all 43 MIT-licensed Claude Code output styles.
 
-Drop any file below into `~/.claude/output-styles/`, preview them in the [Tuning Library](https://agent-tune.com/library/), or fetch the [JSON catalog](https://agent-tune.com/output-styles/index.json):
+Drop any file below into `~/.claude/output-styles/`, browse and filter them on the [output styles page](https://agent-tune.com/output-styles/), or fetch the [JSON catalog](https://agent-tune.com/output-styles/index.json):
 
 - **MBTI (16):** [INTJ](https://agent-tune.com/output-styles/agenttune-mbti-intj.md) · [INTP](https://agent-tune.com/output-styles/agenttune-mbti-intp.md) · [INFJ](https://agent-tune.com/output-styles/agenttune-mbti-infj.md) · [INFP](https://agent-tune.com/output-styles/agenttune-mbti-infp.md) · [ISTJ](https://agent-tune.com/output-styles/agenttune-mbti-istj.md) · [ISTP](https://agent-tune.com/output-styles/agenttune-mbti-istp.md) · [ISFJ](https://agent-tune.com/output-styles/agenttune-mbti-isfj.md) · [ISFP](https://agent-tune.com/output-styles/agenttune-mbti-isfp.md) · [ENTJ](https://agent-tune.com/output-styles/agenttune-mbti-entj.md) · [ENTP](https://agent-tune.com/output-styles/agenttune-mbti-entp.md) · [ENFJ](https://agent-tune.com/output-styles/agenttune-mbti-enfj.md) · [ENFP](https://agent-tune.com/output-styles/agenttune-mbti-enfp.md) · [ESTJ](https://agent-tune.com/output-styles/agenttune-mbti-estj.md) · [ESTP](https://agent-tune.com/output-styles/agenttune-mbti-estp.md) · [ESFJ](https://agent-tune.com/output-styles/agenttune-mbti-esfj.md) · [ESFP](https://agent-tune.com/output-styles/agenttune-mbti-esfp.md)
 - **Enneagram (9):** [1](https://agent-tune.com/output-styles/agenttune-enneagram-1-reformer.md) · [2](https://agent-tune.com/output-styles/agenttune-enneagram-2-helper.md) · [3](https://agent-tune.com/output-styles/agenttune-enneagram-3-achiever.md) · [4](https://agent-tune.com/output-styles/agenttune-enneagram-4-individualist.md) · [5](https://agent-tune.com/output-styles/agenttune-enneagram-5-investigator.md) · [6](https://agent-tune.com/output-styles/agenttune-enneagram-6-loyalist.md) · [7](https://agent-tune.com/output-styles/agenttune-enneagram-7-enthusiast.md) · [8](https://agent-tune.com/output-styles/agenttune-enneagram-8-challenger.md) · [9](https://agent-tune.com/output-styles/agenttune-enneagram-9-peacemaker.md)
@@ -163,7 +182,7 @@ Drop any file below into `~/.claude/output-styles/`, preview them in the [Tuning
 
 ### Does Claude Code have a personality setting?
 
-Yes—output styles. Pick from five built-in styles or add custom Markdown files in ~/.claude/output-styles/ via /output-style or /config.
+Yes, output styles. Claude Code has four built-in styles besides Default: Proactive, Concise, Explanatory and Learning. Switch with /output-style or /config, or save your own Markdown file in ~/.claude/output-styles/.
 
 ### What is the difference between an output style and CLAUDE.md?
 
@@ -178,6 +197,8 @@ Custom styles default to keep-coding-instructions: false, which turns off Claude
 In ~/.claude/output-styles/ for all repos, or .claude/output-styles/ inside a single repo. Restart Claude Code after editing.
 
 ## What changed
+
+- December 22, 2026 Put the four built-in output styles first, with what each one changes. Corrected the count, which said five.
 
 - December 3, 2026 Streamlined CLAUDE.md examples, output-style setup, and the 43-style download pack.
 

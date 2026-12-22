@@ -10,7 +10,7 @@ Runs in your browser. Plan details checked December 15, 2026.
 ## Next
 
 - [What is Meta Muse and how do I get started?](https://agent-tune.com/guides/what-is-meta-muse)
-- [Meta AI vs. Meta Muse: how to move a style preference](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality)
+- [How to change Meta AI’s personality, and how Meta Muse differs](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality)
 
 ## How to measure one Muse task
 

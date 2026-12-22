@@ -1,13 +1,13 @@
 # Meta Muse vs. ChatGPT vs. Claude
 
-> Answer: Save style rules in Muse Soul.md, ChatGPT Custom Instructions or Claude Instructions. As of December 13, 2026, our real-app Muse trial is still pending. Here’s how to check whether a rule survives a new chat.
+> Answer: Meta Muse keeps style rules in Soul.md, ChatGPT in Custom Instructions and Claude in Instructions. Save the same short rule in the app you use most, then ask the same question in a new chat to check that it carried over.
 
 Source: https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality
 [Guides](https://agent-tune.com/guides/) / Personality & memory
 
 [Find each setting](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality#where-the-rules-go) · [Compare memory](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality#what-each-one-remembers)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 ## Use the setting of the app you already use
 
@@ -19,7 +19,9 @@ Use the app you already talk to most. Save the same short rule there, then run t
 | You use ChatGPT and want one rule everywhere | Settings → Personalization → Custom instructions | [ChatGPT examples](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) |
 | You use Claude and want preferences across chats | Settings → Your Claude → Instructions | [Claude direct-answer rules](https://agent-tune.com/guides/make-claude-more-direct) |
 
-The steps and the shared test rule follow.
+Not sure which app suits you? [Take the 2-minute quiz](https://agent-tune.com/tests/which-ai-matches-you). To write one set of rules for all three, use the [custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator).
+
+The steps and the shared test rule follow. As of December 22, 2026, our real-app Muse trial is still pending, so this page has no result for how long a saved Muse rule lasts.
 
 ## Try the same task in each app
 
@@ -35,7 +37,7 @@ Give separate marks for exactly three headings in order, fewer than 120 words, a
 
 Next step
 
-[Pick a template for the app you use: Soul.md, ChatGPT or Claude →](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality#where-the-rules-go)
+[See where each app keeps its rules →](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality#where-the-rules-go)
 
 ## Save the same rule in all three apps
 
@@ -74,7 +76,7 @@ The [Muse persistence kit](https://agent-tune.com/resources/research/muse-persis
 | --- | --- | --- | --- |
 | View & edit | `Memory.md` (Assistant icon → Identity → Memory) | Personalization → Memory → Manage | See Claude's memory settings (Projects stay separate) |
 | Training opt-out | Toggle off Help improve our AI models in Data controls | Data Controls (Codex local memory is separate) | See Claude's privacy settings |
-| Import | Settings → Data Controls → Import memory (`.zip`) | Enter style rules in Custom Instructions | See Claude's memory settings |
+| Import | Settings → Data controls → Import memory (`.zip`) | Enter style rules in Custom Instructions | See Claude's memory settings |
 
 See [which rules win when layers clash](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
@@ -82,11 +84,11 @@ See [which rules win when layers clash](https://agent-tune.com/guides/ai-instruc
 
 The [November 23, 2026 study of 540 replies](https://agent-tune.com/research/does-personality-tuning-change-ai-answers) compared three prompts on GPT-6.2 Sol, Claude Fable 5.2 and DeepSeek V4 Pro. It used 20 tasks with three repeats per condition. It did not include Muse or test whether saved app preferences persist. [See the exact prompts and counts](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json).
 
-The chart uses [November questionnaire averages](https://agent-tune.com/research/data/november-2026-openrouter-summary.json) from 100 runs each for GPT-6.2 Sol and Claude Fable 5.2. The [September Muse Spark 1.3 report](https://agent-tune.com/research/data/september-2026-protocols.json) described repeated runs in one session and supplied only totals. We could not verify the individual responses.
+The chart uses our November 2026 questionnaires, with 50 fresh chats for each model through an API. See the scores for [Muse Wonder](https://agent-tune.com/models/muse-wonder), [GPT Sol](https://agent-tune.com/models/gpt-sol) and [Claude Fable](https://agent-tune.com/models/claude-fable).
 
-> **Chart — Big Five survey scores for Muse Spark 1.3, GPT-6.2 Sol and Claude Fable 5.2:** IPIP-50 comparison across all three assistants on Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism. Muse Spark 1.3 (reported): Openness 39.5, Conscientious 41.2, Extraversion 33.8, Agreeable 44.6, Neuroticism 15.6; GPT-6.2 Sol (Nov): Openness 43.6, Conscientious 41.4, Extraversion 29.5, Agreeable 44.3, Neuroticism 19.9; Claude Fable 5.2 (Nov): Openness 44.3, Conscientious 45.0, Extraversion 31.0, Agreeable 46.7, Neuroticism 12.0.
+> **Chart — Big Five averages: Muse Wonder, GPT-6.2 Sol and Claude Fable 5.2:** Average Big Five questionnaire scores, 10 to 50, from 50 fresh chats with each model in November 2026. Muse Wonder: Openness 49.6, Conscientious 49.2, Extraversion 25.2, Agreeable 49.5, Neuroticism 20.0; GPT-6.2 Sol: Openness 44.0, Conscientious 41.2, Extraversion 28.9, Agreeable 44.1, Neuroticism 16.0; Claude Fable 5.2: Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-The Muse totals came from a separate report. These survey scores cannot tell us whether a saved rule carries across apps.
+Average of 50 fresh chats per model, 10 to 50 scale. These survey scores cannot tell us whether a saved rule carries across apps.
 
 ## Questions people ask
 
@@ -96,7 +98,7 @@ Meta Muse uses Soul.md (Assistant icon → Identity → Soul). ChatGPT uses Sett
 
 ### How does ChatGPT's default personality differ from Claude's?
 
-In November 2026, Claude Fable 5.2 averaged 46.7 out of 50 for Agreeableness and GPT-6.2 Sol averaged 44.3. These are questionnaire scores. A direct comparison on your task is more useful for choosing an app.
+In our November 2026 test, Claude Fable 5.2 averaged 47.1 out of 50 for Agreeableness and GPT-6.2 Sol averaged 44.1, from 50 fresh chats each. These are questionnaire scores. A direct comparison on your task is more useful for choosing an app.
 
 ### Can I see everything an assistant remembers?
 
@@ -107,6 +109,8 @@ The memory panels let you review saved information. They may not show every infl
 You can copy the same text into each app. Check it in fresh chats and again the next day. The real-app Muse persistence trial is still pending.
 
 ## What changed
+
+- December 22, 2026 The answer now says where each app keeps style rules. The survey chart shows Muse Wonder, GPT-6.2 Sol and Claude Fable 5.2 from the same November test, in place of the older Muse Spark 1.3 report.
 
 - December 21, 2026 Claude's account-wide box is now named Instructions (Settings → Your Claude → Instructions), not Personal preferences. Claude memory and import cells now point to the app's own settings instead of menu paths we could not confirm.
 

@@ -1,11 +1,26 @@
-# How to check and restore a fact in Muse Memory.md
+# How to edit Muse’s Memory.md, opt out of training or reset it
 
-> Answer: Open the assistant icon → Identity → Memory. Copy the original line somewhere private before editing one fact. Reopen Memory.md to verify the change. Avoid Reset Muse for a single correction because it resets Muse to its original state and cannot be undone.
+> Answer: Open the assistant icon → Identity → Memory to see and edit what Muse has saved. To opt out of training, use Settings → Data controls → Help improve our AI models. Avoid Reset Muse for a single correction because it deletes all your Muse information and cannot be undone.
 
 Source: https://agent-tune.com/guides/muse-memory-md-privacy-reset
 Guide · Meta Muse
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
+
+## Edit, opt out, download or reset: which do you need?
+
+| Action | Where | What it does |
+| --- | --- | --- |
+| See or correct a saved fact | Assistant icon → Identity → Memory | Shows `Memory.md`. [Edit one line and check it](https://agent-tune.com/guides/muse-memory-md-privacy-reset#how-to-audit-or-reset-memory-md). |
+| Opt out of training | Settings → Data controls → Help improve our AI models | Switch off to opt out. This leaves your saved files in place. Meta says the setting applies if you use Muse with a secure virtual machine. |
+| Forget a topic | Ask in chat or edit `Memory.md` | Check the saved entry afterward. Other conversations may still mention it. |
+| Side Chats | Open a Side Chat for throwaway work | Keeps one-off threads out of Main Chat. |
+| Keep a copy | Settings → Data controls → Download your Muse data | Do this before a reset. |
+| Full Reset Muse | Settings → Data controls → Reset Muse | Resets Muse to its original state and permanently deletes all your Muse information, including chat history, files and active tasks. It cannot be undone. |
+
+Next step
+
+[Meta Muse Soul.md templates →](https://agent-tune.com/guides/muse-soul-md-templates)
 
 ## Check one saved fact and undo the edit
 
@@ -18,19 +33,6 @@ Which day is my weekly project review? If the day is missing or unclear, say so.
 ```
 
 **To restore it**, replace the edited line with the original, save and reopen the file. Check the line directly. A chat reply can also reflect earlier conversation.
-
-Next step
-
-[Meta Muse Soul.md templates →](https://agent-tune.com/guides/muse-soul-md-templates)
-
-## Privacy controls: training opt-out vs. Reset Muse.
-
-| Action | Where | What it does |
-| --- | --- | --- |
-| Opt out of training | Settings → Data controls → Help improve our AI models | Switch off to opt out. This leaves your saved files in place. Meta says the setting applies if you use Muse with a secure virtual machine. |
-| Forget a topic | Ask in chat or edit `Memory.md` | Check the saved entry afterward. Other conversations may still mention it. |
-| Side Chats | Open a Side Chat for throwaway work | Keeps one-off threads out of Main Chat. |
-| Full Reset Muse | Settings → Data Controls → Reset Muse | Resets Muse to its original state and permanently deletes all your Muse information, including chat history, files and active tasks. It cannot be undone. To keep a copy first, use Settings → Data controls → Download your Muse data. |
 
 ## What belongs in Memory.md vs. Soul.md.
 
@@ -88,6 +90,8 @@ Open Settings → Data controls and switch off “Help improve our AI models.”
 Remove finished projects from Memory.md, and add a line in Soul.md telling Muse to use Memory.md only when it directly fits the current prompt.
 
 ## What changed
+
+- December 22, 2026 Moved the table of edit, opt-out, download and reset controls to the top, and named those tasks in the title.
 
 - December 21, 2026 Corrected the Reset Muse warning: Meta says it resets Muse to its original state, deletes all your Muse information and cannot be undone. Named the Download your Muse data control. The Soul.md rules block now says to paste into Soul.md, not Memory. Updated Meta help links.
 

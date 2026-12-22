@@ -1,7 +1,7 @@
 {
   "slug": "gemini-gems-system-instructions-templates",
   "published": "2026-11-23",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "title": "Gemini Gems Are Now Skills: 20 Prompt Templates",
   "h1": "Gemini Gems are now skills: 20 templates to paste.",
   "dek": "Google turned personal Gems into skills in December 2026. Here are 20 copy-paste templates for skills, Instructions for Gemini and Gemini CLI, plus 4 .md downloads.",
@@ -16,7 +16,7 @@
     {
       "id": "gemini-picker-table",
       "h2": "Quick pick: Top Gemini skills & Saved Info downloads.",
-      "html": "<p>Google <a href=\"https://support.google.com/gemini/answer/18560919\">moved personal accounts from Gems to skills</a>. To make a skill, open gemini.google.com and choose Customize in the sidebar (look under More if it is missing). Then choose Skills → Create → Create manually, add a name and a description, paste a template below as the instructions and choose Create. On a work or school account that still has Gems, paste the same text as the Gem's instructions. More in the <a href=\"/guides/gemini-personality#skills-and-gems\">setup steps</a>.</p><div id=\"at-template-gallery-meta\" data-platform=\"gemini\" data-generator=\"/tools/custom-instructions-generator#target=gemini-gems\" hidden></div><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Template</th><th scope=\"col\">Surface</th><th scope=\"col\">Jump / Download</th></tr></thead><tbody><tr><th scope=\"row\">Saved Info Global Default</th><td><code>Personal Intelligence</code></td><td><a href=\"#1-saved-info-global-default\">View</a> · <a href=\"/resources/gemini/saved-info-concise-default.md\" download>.md</a></td></tr><tr><th scope=\"row\">No-Fluff Search Brief skill</th><td><code>Skill</code></td><td><a href=\"#2-no-fluff-search-brief-gem\">View</a> · <a href=\"/resources/gemini/gem-no-fluff-search-brief.md\" download>.md</a></td></tr><tr><th scope=\"row\">Senior Code Reviewer skill</th><td><code>Skill</code></td><td><a href=\"#3-senior-code-reviewer-gem\">View</a> · <a href=\"/resources/gemini/gem-senior-code-reviewer.md\" download>.md</a></td></tr><tr><th scope=\"row\">Workspace GEMINI.md</th><td><code>Gemini CLI</code></td><td><a href=\"#4-workspace-gemini-md\">View</a> · <a href=\"/resources/gemini/gemini-md-workspace.md\" download>.md</a></td></tr><tr><th scope=\"row\">16 more skills &amp; rules</th><td>Docs, Gmail, Study &amp; SQL</td><td><a href=\"#sixteen-more-gemini-gems-and-rules\">Jump ↓</a></td></tr></tbody></table></div>"
+      "html": "<p>Google <a href=\"https://support.google.com/gemini/answer/18560919\">moved personal accounts from Gems to skills</a>. To make a skill, open gemini.google.com and choose Customize in the sidebar (look under More if it is missing). Then choose Skills → Create → Create manually, add a name and a description, paste a template below as the instructions and choose Create. On a work or school account that still has Gems, paste the same text as the Gem's instructions. More in the <a href=\"/guides/gemini-personality#skills-and-gems\">setup steps</a>.</p><p><strong>Not sure where to start?</strong> Use template 1 for every chat. Add template 2 if you check facts in Gemini, or template 3 if you review code. Test one before you add the next.</p><div id=\"at-template-gallery-meta\" data-platform=\"gemini\" data-generator=\"/tools/custom-instructions-generator#target=gemini-gems\" hidden></div><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Template</th><th scope=\"col\">Surface</th><th scope=\"col\">Jump / Download</th></tr></thead><tbody><tr><th scope=\"row\">Saved Info Global Default</th><td><code>Personal Intelligence</code></td><td><a href=\"#1-saved-info-global-default\">View</a> · <a href=\"/resources/gemini/saved-info-concise-default.md\" download>.md</a></td></tr><tr><th scope=\"row\">No-Fluff Search Brief skill</th><td><code>Skill</code></td><td><a href=\"#2-no-fluff-search-brief-gem\">View</a> · <a href=\"/resources/gemini/gem-no-fluff-search-brief.md\" download>.md</a></td></tr><tr><th scope=\"row\">Senior Code Reviewer skill</th><td><code>Skill</code></td><td><a href=\"#3-senior-code-reviewer-gem\">View</a> · <a href=\"/resources/gemini/gem-senior-code-reviewer.md\" download>.md</a></td></tr><tr><th scope=\"row\">Workspace GEMINI.md</th><td><code>Gemini CLI</code></td><td><a href=\"#4-workspace-gemini-md\">View</a> · <a href=\"/resources/gemini/gemini-md-workspace.md\" download>.md</a></td></tr><tr><th scope=\"row\">16 more skills &amp; rules</th><td>Docs, Gmail, Study &amp; SQL</td><td><a href=\"#sixteen-more-gemini-gems-and-rules\">Jump ↓</a></td></tr></tbody></table></div>"
     },
     {
       "id": "1-saved-info-global-default",
@@ -88,6 +88,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-22",
+      "note": "Added a short note on which template to try first."
+    },
     {
       "date": "2026-12-21",
       "note": "Google removed personal Gems on December 17, 2026. Rewrote the steps and labels for skills (Customize → Skills → Create → Create manually). Gem instructions still apply to work and school accounts."

@@ -1,4 +1,4 @@
-# What Qwen Max is like to work with
+# Qwen Max personality: what it’s like to work with
 
 > Answer: Qwen4 Max gave moderately steady survey answers. The catch: ignores style words. Best for checklist writers.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/qwen-max.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -356,13 +356,13 @@ Despite its 45.0/50 Agreeableness and low 5.9/20 Dominance on surveys, Qwen 4 Ma
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What Qwen Max is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/qwen-max
+Huang, B. (2026, December 21). Qwen Max personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/qwen-max
 ```
 
 ```
 @misc{huang2026_model_qwen_max,
   author      = {Huang, Bernard},
-  title       = {What Qwen Max is like to work with},
+  title       = {Qwen Max personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},

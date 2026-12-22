@@ -1,19 +1,24 @@
 {
   "slug": "claude-voice-mode-voices",
   "published": "2026-11-11",
-  "updated": "2026-12-12",
+  "updated": "2026-12-22",
   "title": "How to Change Claude’s Voice (and Speed on Mobile)",
-  "description": "Change Claude’s voice on iPhone, Android, web or desktop. Find the voice selector, adjust mobile speaking speed and fix long spoken replies.",
+  "description": "Change Claude’s voice on iPhone, Android, web or desktop. See the voice names reported for English, set the speed and compare two voices in a minute.",
   "pill": "Claude · Voice Mode",
   "h1": "How to change Claude’s voice",
-  "dek": "Change Claude’s voice on iPhone, Android, web or desktop. Find the voice selector, adjust mobile speaking speed and fix long spoken replies.",
-  "lede": "Choose a speaking voice in Voice Mode. For shorter replies, change how you ask Claude to answer.",
-  "answer": "Choose a speaking voice in Voice Mode. For shorter replies, change how you ask Claude to answer.",
+  "dek": "Change Claude’s voice on iPhone, Android, web or desktop. See the voice names reported for English, set the speed and compare two voices in a minute.",
+  "lede": "In Voice Mode, open the gear and choose a voice and speed. On the web or desktop, open Settings → Capabilities → Voice settings.",
+  "answer": "In Voice Mode, open the gear and choose a voice and speed. On the web or desktop, open Settings → Capabilities → Voice settings.",
   "sections": [
     {
       "id": "how-to-change-claude-s-voice-mobile-web-desktop",
       "h2": "Choose your device",
-      "html": "<span id=\"claude-voice-settings-paths\"></span><span id=\"at-voice-picker\"></span><h3>iPhone or Android</h3><p>Tap the sound wave beside the message field. In Voice Mode, tap the gear at the top right or, in some iPhone chats, the bottom left. Choose a voice and speaking speed.</p><h3>Web or desktop</h3><p>Open <strong>Settings → Capabilities → Voice settings</strong>. Select a voice to hear it. If the option is missing, check <strong>Settings → General</strong>.</p>"
+      "html": "<span id=\"claude-voice-settings-paths\"></span><span id=\"at-voice-picker\"></span><h3>iPhone or Android</h3><p>Tap the sound wave beside the message field. In Voice Mode, tap the gear at the top right or, in some iPhone chats, the bottom left. Choose a voice and speaking speed.</p><h3>Web or desktop</h3><p>Open <strong>Settings → Capabilities → Voice settings</strong>. Select a voice to hear it. If the option is missing, check <strong>Settings → General</strong>.</p><h3>Another language</h3><p>Each language has its own voices. On a phone, open <strong>Settings → Voice and dictation → Language</strong>. On the web or desktop, use <strong>Settings → Capabilities → Voice → Spoken language</strong>.</p>"
+    },
+    {
+      "id": "which-claude-voices",
+      "h2": "Which voices does Claude have?",
+      "html": "<p><a href=\"https://support.claude.com/en/articles/11101966-use-voice-mode\">Anthropic’s help page</a> does not name its voices. <a href=\"https://www.engadget.com/2231293/how-to-use-claude-voice-mode/\">Engadget</a> listed five English voices on August 9, 2026: <strong>Buttery, Airy, Mellow, Glassy and Rounded</strong>. <a href=\"https://www.tomsguide.com/ai/claudes-free-voice-mode-has-landed-heres-how-to-access-it\">Tom’s Guide</a> lists the same five. If your app shows other names, trust your app.</p><p>Looking for a female, male or British voice? Those articles and Anthropic’s page do not describe any voice that way, so preview each one and choose by ear.</p><h3 id=\"compare-two-claude-voices\">Compare two voices in a minute</h3><p>Pick two voices and keep the speed the same. Ask both the same question. Claude writes each spoken reply fresh, so the words will differ. Listen for how easy each voice is to follow.</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">You mostly use voice for</th><th scope=\"col\">Ask both voices</th><th scope=\"col\">Listen for</th></tr></thead><tbody><tr><th scope=\"row\">Dates, times and directions</th><td>“Plan a Saturday walk with three stops and a time for each.”</td><td>Could you repeat the times without looking?</td></tr><tr><th scope=\"row\">Learning something</th><td>“Explain a cache hit and a cache miss.”</td><td>Can you tell the two ideas apart?</td></tr><tr><th scope=\"row\">Stories and long answers</th><td>“Tell me a two-minute story about a lighthouse keeper.”</td><td>Is it still pleasant after a minute?</td></tr></tbody></table></div><p>Want to score them? <a href=\"/guides/claude-voice-comparison\">Use the two-voice listening test</a>.</p>"
     },
     {
       "id": "spoken-voice-vs-written-tone",
@@ -29,18 +34,22 @@
   "faq": [
     {
       "q": "Can I choose a male, female or British voice?",
-      "a": "Preview the voices available in your account and choose the sound you prefer. The options can change, and the names alone may not tell you the accent or pitch."
+      "a": "Anthropic’s help page does not label its voices as male, female or British. Preview the voices in your app and choose by ear. Anthropic’s page lists English once. Engadget’s August 9, 2026 article also listed English (United Kingdom) and English (India), so check the language setting in your app."
     },
     {
       "q": "Where is the speed setting on my phone?",
-      "a": "Start Voice Mode and open its gear menu. You can choose your speaking speed there."
+      "a": "Start Voice Mode and open its gear menu. Engadget lists three speeds: Slow, Normal and Fast."
     },
     {
       "q": "Do I have to change my Claude model?",
-      "a": "No. You can switch the speaking voice without choosing a different model."
+      "a": "No. You can switch the speaking voice without choosing a different model. Anthropic says Claude Fable is not currently available in voice mode."
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-22",
+      "note": "Brought back the voice names, with the press reports they come from. Added a one-minute way to compare two voices, the language setting and a note that Claude Fable is not available in voice mode."
+    },
     {
       "date": "2026-12-12",
       "note": "Separated mobile and desktop steps and replaced the fixed voice list with preview instructions."
@@ -66,6 +75,14 @@
     {
       "label": "AgentTune Study: Does personality tuning change AI answers?",
       "href": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers"
+    },
+    {
+      "label": "Engadget: How to use Claude’s voice mode (August 9, 2026)",
+      "href": "https://www.engadget.com/2231293/how-to-use-claude-voice-mode/"
+    },
+    {
+      "label": "Tom’s Guide: Claude’s voice mode is now free",
+      "href": "https://www.tomsguide.com/ai/claudes-free-voice-mode-has-landed-heres-how-to-access-it"
     }
   ],
   "related": [
@@ -87,7 +104,7 @@
   ],
   "focus": {
     "accent": "Claude’s voice",
-    "steps": "<p><a href=\"#spoken-voice-vs-written-tone\">Try shorter spoken replies ↓</a></p>",
+    "steps": "<p><a href=\"#which-claude-voices\">See the voice names ↓</a> · <a href=\"#spoken-voice-vs-written-tone\">Get shorter spoken replies ↓</a></p>",
     "sourceLabel": "Claude help"
   },
   "nextStep": {

@@ -352,7 +352,7 @@ function buildHexaco() {
           h1: `Free 60-item HEXACO-style test (IPIP-HEXACO).`,
           hint: `Rate 60 statements from 1 to 5. Your answers stay in this browser and are compared with 25 AI models.`,
           start: `Start IPIP-HEXACO test →`,
-          notes: [`Keys <kbd>1</kbd>–<kbd>5</kbd> answer and <kbd>Backspace</kbd> goes back.`, `See how 25 AI models score in the <a href="/research/ai-hexaco-personalities">AI HEXACO Atlas</a>, or take the shorter <a href="/tests/which-ai-matches-you">2-minute AI Model Match quiz</a>.`, `Scores use a 1.00 to 5.00 scale across 6 domains and 24 facets, from public-domain IPIP items.`]
+          notes: [`Keys <kbd>1</kbd>–<kbd>5</kbd> answer and <kbd>Backspace</kbd> goes back.`, `See how 25 AI models score in the <a href="/research/ai-hexaco-personalities">AI HEXACO Atlas</a>, or take the shorter <a href="/tests/which-ai-matches-you">2-minute AI Model Match quiz</a>.`, `Scores use a 1.00 to 5.00 scale across 6 domains and 24 facets, from public-domain IPIP items.`, `Your result includes reply rules based on your scores. Edit them and paste them into ChatGPT, Claude, Muse or a coding agent.`]
         })}
 
         <section id="quiz-runner" hidden>

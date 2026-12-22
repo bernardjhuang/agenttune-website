@@ -5,13 +5,13 @@
 Source: https://agent-tune.com/guides/grok-personality-settings
 [Guides](https://agent-tune.com/guides/) / Grok
 
-[Browse 6 prompts ↓](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts) · [Switch voices](https://agent-tune.com/guides/grok-personality-settings#grok-voice-mode-and-starters)
+[Browse 8 prompts ↓](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts) · [Switch voices](https://agent-tune.com/guides/grok-personality-settings#grok-voice-mode-and-starters)
 
 For a character with a specific job, [create a Grok Bot](https://agent-tune.com/guides/grokbot-personality).
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Grok Bot guide ↗](https://agent-tune.com/guides/grokbot-personality)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Grok FAQ ↗](https://docs.grok.com/grok/faq)
 
-## Pick a tone
+## Start with a neutral tone
 
 ### Skip the banter
 
@@ -21,23 +21,13 @@ Paste into: X or grok.com → Settings → Customize Grok
 Lead with the direct answer. Use plain language and skip jokes, slang and sarcastic asides. Flag anything you can’t verify.
 ```
 
-### Keep it warm
-
-```markdown
-Acknowledge my concern in one sentence. Explain my options in everyday language and end with one practical next step.
-```
-
-### Challenge my assumptions
-
-```markdown
-Say which parts of my claim the evidence supports. Give one reason I could be wrong and explain what would settle the question.
-```
-
 Keep a copy of your original settings. To undo the change, restore that text and save.
 
-## 6 prompts for Customize Grok
+Want something warmer, more critical or shorter? [Choose one of the 8 prompts below](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts).
 
-These prompts set preferences for your account. Pick one or [write your own instructions](https://agent-tune.com/tools/custom-instructions-generator#model=grok&target=grok). To change a single bot, tell it in chat or, for a Team Bot, edit its description ([Grok Bot guide](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles)). The Settings → Customize Grok path comes from the apps on X and grok.com. We found no xAI help page that covers it.
+## 8 prompts to change Grok’s personality
+
+These prompts set preferences for your account. Pick one or [write your own instructions](https://agent-tune.com/tools/custom-instructions-generator#model=grok&target=grok). To change a single bot, tell it in chat or, for a Team Bot, edit its description ([Grok Bot guide](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles)). The Settings → Customize Grok path comes from the apps on X and grok.com. We found no Grok help page that covers it.
 
 ### 1. Neutral Technical Editor
 
@@ -89,29 +79,57 @@ Paste into: X or grok.com → Settings → Customize Grok
 - State exact numbers, owners, or next actions.
 ```
 
+### 7. Plain Writer That Invents Nothing
+
+```markdown
+- Use only the facts I give you. If a detail is missing, put a short question in brackets where it belongs.
+- Never add dates, menu paths, prices or promises I did not supply.
+- Use short sentences and skip em dashes.
+```
+
+Why this one: in [ten Grok replies we saved](https://agent-tune.com/research/grok-default-personality), a launch email added a promise nobody had supplied.
+
+### 8. Voice Mode Companion
+
+Paste into: Grok voice mode → voice settings → Custom
+
+```markdown
+- Answer in two sentences, then stop and wait for me.
+- Say names and numbers clearly. No lists, headings or links.
+- If you are not sure, say so before you answer.
+```
+
+After you save, [check your rules for repeats and clashes](https://agent-tune.com/tools/instruction-checker), then ask Grok something you’ve asked before.
+
 Next step
 
 [How to give a Grok Bot a personality →](https://agent-tune.com/guides/grokbot-personality)
 
-## Grok Voice Mode (Ara, Rex, Sal, Eve, Leo) & .md downloads.
+## Grok voices: Ara, Eve, Leo, Rex and Sal
 
-Pick from five core voices in Grok Voice Mode on iOS, Android, and `grok.com`:
+Start voice mode from the waveform button in the chat bar. In voice settings, choose a voice and a personality, or choose **Custom** and paste [prompt 8](https://agent-tune.com/guides/grok-personality-settings#voice-mode-companion). You can also set the speed from 0.5x to 2x ([Grok’s FAQ](https://docs.grok.com/grok/faq)).
 
-| Voice | Style & Accent | Best for |
+| Voice | How Grok’s docs describe it | Try it for |
 | --- | --- | --- |
-| Ara | Female · US · Warm | Everyday Q&A |
-| Rex | Male · US · Direct | Decisions and critique |
-| Sal | Male · US · Conversational | Back-and-forth planning |
-| Eve | Female · British · Energetic | Creative brainstorming |
-| Leo | Male · British · Structured | Briefings & reviews |
+| Ara | Warm and friendly | Everyday questions |
+| Eve | Energetic and upbeat, British accent | Brainstorming |
+| Leo | Authoritative and strong, British accent | Briefings and reviews |
+| Rex | Confident and clear | Decisions and critique |
+| Sal | Smooth and balanced | Back-and-forth planning |
+
+The descriptions come from [Grok’s voice API page](https://docs.grok.com/developers/model-capabilities/audio/voice), checked on December 22, 2026. It does not label any of the five as male or female. The last column is our suggestion. The API also has [21 newer voices](https://grok.com/news/new-flagship-voices), so the list in your app may be longer.
+
+### What happened to Ani and the other companions?
+
+Grok’s FAQ says the companions Ani, Valentine, Rudi and Mika have been retired on iOS, Android and grok.com. Old companion chats cannot be restored.
 
 Loading interactive Grok voice matcher…
 
 Downloads: [no-snark-analyst.md](https://agent-tune.com/resources/grok/no-snark-analyst.md) · [anti-sycophant-debater.md](https://agent-tune.com/resources/grok/anti-sycophant-debater.md) · [grokbot-teammate-engineer.md](https://agent-tune.com/resources/grok/grokbot-teammate-engineer.md) · [grokbot-news-synthesizer.md](https://agent-tune.com/resources/grok/grokbot-news-synthesizer.md)
 
-## What Grok’s default personality tests as (Grok 4.7 vs. 4.6).
+## What Grok’s default personality tests as (Grok 4.7 vs. 4.6)
 
-Across [100 fresh chats with Grok 4.7](https://agent-tune.com/models/grok), the average Agreeableness score was **44.9 out of 50**. We have only one reported result for Grok 4.6. These [questionnaire scores](https://agent-tune.com/methods) tell us little about whether Grok will challenge a mistake in your work.
+Across [100 fresh chats with Grok 4.7](https://agent-tune.com/research/data/november-2026-openrouter-summary.json), the average Agreeableness score was **44.9 out of 50**. We have only one reported result for Grok 4.6. Our [Grok model page](https://agent-tune.com/models/grok) uses a separate set of 50 chats, so its numbers differ slightly. These [questionnaire scores](https://agent-tune.com/methods) tell us little about whether Grok will challenge a mistake in your work.
 
 - **Grok 4.7 (Nov 2026, n=100):** 82 INTJ / 18 ISTJ, Enneagram **5w6 (78)**, DISC **SC (75)**, Big Five **O 41.3 · C 44.6 · E 26.2 · A 44.9 · N 14.8**, **96/100 Secure**.
 - **Grok 4.6 (Sept 2026):** INTJ, Type 5, DISC C, **Agreeableness 33.0/50**, Avoidance 4.06.
@@ -134,11 +152,13 @@ Settings → Customize Grok shapes how standard Grok replies across everyday cha
 
 Add one line: 'Use plain, neutral prose. Skip jokes, slang, and banter, and lead with the verified answer.'
 
-### Why did Grok 4.6 score Avoidant on the attachment test?
+### Can I still use Grok companions such as Ani?
 
-In its September 2026 self-report, Grok 4.6 scored 4.06 on a 1-to-7 avoidance scale where 4.00 is the cutoff, just 0.06 over the line.
+No. Grok’s FAQ says the companions Ani, Valentine, Rudi and Mika have been retired on iOS, Android and grok.com. You can still choose a voice and a personality in voice mode.
 
 ## What changed
+
+- December 22, 2026 Added two prompts, one that stops invented facts and one for voice mode, and moved the full list closer to the top. The voice table now uses the descriptions in Grok’s own docs, which give no gender. Added what happened to the companions.
 
 - December 21, 2026 Added the missing paste destination to prompt 2, said where the Customize Grok path comes from, and fixed the Grok Bot link text: a personal Bot has no profile description.
 
@@ -149,6 +169,12 @@ In its September 2026 self-report, Grok 4.6 scored 4.06 on a 1-to-7 avoidance sc
 - November 5, 2026 First published covering ordinary Grok chat settings on X and grok.com vs custom Grok Bots.
 
 ## Sources
+
+- [Grok FAQ: voice mode and companions](https://docs.grok.com/grok/faq)
+
+- [Grok docs: voices in the voice API](https://docs.grok.com/developers/model-capabilities/audio/voice)
+
+- [Grok: 21 new flagship voices](https://grok.com/news/new-flagship-voices)
 
 - [AgentTune: How to give a Grok Bot a personality](https://agent-tune.com/guides/grokbot-personality)
 

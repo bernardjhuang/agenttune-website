@@ -1,4 +1,4 @@
-# What GPT Sol is like to work with
+# GPT Sol personality: what it’s like to work with
 
 > Answer: GPT-6.2 Sol gave moderately steady survey answers. The catch: misses distress. Best for facts-first answers.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -353,13 +353,13 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). What GPT Sol is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-sol
+Huang, B. (2026, December 22). GPT Sol personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-sol
 ```
 
 ```
 @misc{huang2026_model_gpt_sol,
   author      = {Huang, Bernard},
-  title       = {What GPT Sol is like to work with},
+  title       = {GPT Sol personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-22},

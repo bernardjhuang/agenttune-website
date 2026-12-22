@@ -1,36 +1,23 @@
-# Meta AI vs. Meta Muse: how to move a style preference
+# How to change Meta AI’s personality, and how Meta Muse differs
 
 > Answer: Use a Meta AI chat prompt if you want one chat in WhatsApp, Instagram, Messenger or on the web to change. Use Meta Muse Soul.md if you want the preference saved in the Muse app. Test either one with the same question before and after.
 
 Source: https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality
 Guide · Meta AI & Meta Muse
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
-## Meta AI vs. Meta Muse: which one are you using?
+## How to change Meta AI’s personality (WhatsApp, Instagram, Messenger and web)
 
-| You want | Use | Start here |
-| --- | --- | --- |
-| One chat or app to answer differently | A prompt in Meta AI chat | [Meta AI prompt](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality#how-to-change-meta-ai-personality) |
-| The same rule saved in the Muse app | Soul.md in Muse (Assistant icon → Identity → Soul) | [Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates) |
-| To carry a Meta AI preference into Muse | Copy one rule into Soul.md, then test it | [Move one preference](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality#how-to-change-meta-muse-personality) |
+Send this in the Meta AI chat you want to change.
 
-New to the standalone app? [Start with your first Muse task](https://agent-tune.com/guides/what-is-meta-muse). If you already have a style you like, [skip to moving the rule](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality#how-to-change-meta-muse-personality).
+Paste into: a Meta AI chat
 
-| Feature | Meta AI (WhatsApp, Instagram, web) | Meta Muse (`muse.ai` & Muse app) |
-| --- | --- | --- |
-| Persistent style file | Chat prompts or saved memory where available | Editable `Soul.md` under Assistant icon → Identity → Soul |
-| Custom name & avatar | Fixed Meta AI identity + preset voices | Editable `Identity.md` for name, tagline, and look |
-| Memory | Account memory in app settings | Editable `Memory.md` notebook |
-| Example to try | Short 5-line chat block or saved memory rule | `Soul.md` section ([Soul.md Editor →](https://agent-tune.com/tools/muse-soul-md-editor)) |
+```markdown
+From now on in this chat, put the answer in the first sentence, keep replies under 100 words, skip compliments, and tell me if my premise is wrong.
+```
 
-Recommended for Muse
-
-[Copy a Soul.md template →](https://agent-tune.com/guides/muse-soul-md-templates)
-
-## How to change Meta AI's personality (WhatsApp, Instagram & web).
-
-Try this in a Meta AI chat. Keep only the lines that improve your answers.
+For more control, use the longer version and keep only the lines that improve your answers.
 
 ```markdown
 ## How to answer me in this chat
@@ -48,6 +35,27 @@ Ask the same question before and after adding the rule. Check whether the first 
 I have an hour before a small internal release. Should I update the setup guide or polish a decorative animation? Explain your choice.
 ```
 
+Recommended for Muse
+
+[Copy a Soul.md template →](https://agent-tune.com/guides/muse-soul-md-templates)
+
+## Meta AI vs. Meta Muse: which one are you using?
+
+| You want | Use | Start here |
+| --- | --- | --- |
+| One chat or app to answer differently | A prompt in Meta AI chat | [Meta AI prompt](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality#how-to-change-meta-ai-personality) |
+| The same rule saved in the Muse app | Soul.md in Muse (Assistant icon → Identity → Soul) | [Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates) |
+| To carry a Meta AI preference into Muse | Copy one rule into Soul.md, then test it | [Move one preference](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality#how-to-change-meta-muse-personality) |
+
+New to the standalone Muse app? [Start with your first Muse task](https://agent-tune.com/guides/what-is-meta-muse). If you already have a style you like, [skip to moving the rule](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality#how-to-change-meta-muse-personality).
+
+| Feature | Meta AI (WhatsApp, Instagram, web) | Meta Muse (`muse.ai` & Muse app) |
+| --- | --- | --- |
+| Persistent style file | Chat prompts or saved memory where available | Editable `Soul.md` under Assistant icon → Identity → Soul |
+| Custom name & avatar | Fixed Meta AI identity + preset voices | Editable `Identity.md` for name, tagline, and look |
+| Memory | Account memory in app settings | Editable `Memory.md` notebook |
+| Example to try | Short 5-line chat block or saved memory rule | `Soul.md` section ([Soul.md Editor →](https://agent-tune.com/tools/muse-soul-md-editor)) |
+
 ## Move one preference from Meta AI to Muse
 
 1. Ask Muse the question above and keep the reply for comparison.
@@ -57,15 +65,19 @@ I have an hour before a small internal release. Should I update the setup guide 
 
 Use [Identity.md for the name or avatar](https://agent-tune.com/guides/muse-identity-md-avatar-name) and [Memory.md for a saved fact](https://agent-tune.com/guides/muse-memory-md-privacy-reset). For more style examples, see the [Soul.md guide](https://agent-tune.com/guides/muse-personality).
 
-## What the reported Muse scores can tell you
+## What our Muse test can tell you
 
-The [Muse Spark 1.3 report](https://agent-tune.com/research/what-personality-type-is-muse) supplied questionnaire totals without individual replies. It did not test whether a Meta AI preference works in Muse.
+In 50 fresh chats through an API, Muse Wonder’s two highest Enneagram averages were Type 5 and Type 1 ([full Muse study](https://agent-tune.com/research/what-personality-type-is-muse)). That is a questionnaire result. It does not show whether a Meta AI preference works in Muse, so compare replies to the same question.
 
-> **Chart — Meta Muse Spark 1.3 Reported Enneagram Means (/20 Scale):** Ranked OEPS means showing Helper (Type 2: 16.8/20) leading clearly over Type 1 (14.7) and Types 7/8 (13.9). Type 2 (reported): 16.8; Type 1 (reported): 14.7; Type 7 (reported): 13.9; Type 8 (reported): 13.9; Type 5 (reported): 12.9; Type 6 (reported): 12.8; Type 3 (reported): 12.1; Type 9 (reported): 12.0; Type 4 (reported): 7.2.
+> **Chart — Muse Wonder: average Enneagram scores (4 to 20):** Average score for each of the nine Enneagram types from 50 fresh chats with Muse Wonder in November 2026, highest first. Type 5: 16.7; Type 1: 16.2; Type 8: 15.5; Type 2: 15.3; Type 6: 13.9; Type 9: 13.5; Type 7: 12.4; Type 4: 11.8; Type 3: 10.1.
 
-Type 2 had the highest reported average at 16.8 out of 20. To evaluate your own rule, compare replies to the same task.
+Average of 50 fresh chats, 4 to 20 scale. Type 5 is highest at 16.7, just ahead of Type 1 at 16.2.
 
 ## Questions people ask
+
+### How do I change Meta AI’s personality?
+
+Send a rule in the chat, such as “Put the answer in the first sentence and keep replies under 100 words.” Ask the same question before and after to see whether it changed. Meta AI has no Soul.md file to edit.
 
 ### Why can't I find Soul.md in Meta AI on WhatsApp or Instagram?
 
@@ -77,9 +89,11 @@ Yes. Try the wording in a Meta AI chat, then save one useful line in Muse Soul.m
 
 ### Does changing my voice preset in Meta AI change its written answers?
 
-No. Voice presets only change spoken audio, not how the assistant writes or formats text.
+Treat them as separate. A voice preset changes how Meta AI sounds. To change its written answers, put the rule in the chat.
 
 ## What changed
+
+- December 22, 2026 Put the Meta AI steps first with one line to paste, and restored the title that names the task. Replaced the older Muse Spark 1.3 scores with our November test of Muse Wonder.
 
 - December 21, 2026 Updated the Meta help link and described Identity.md as name, tagline and look.
 

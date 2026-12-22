@@ -10,7 +10,7 @@ Runs in your browser. 200 archived replies · 5 models.
 ## Next
 
 - [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability)
-- [Will your custom instructions fit?](https://agent-tune.com/guides/ai-custom-instructions-character-limits)
+- [Custom instructions character limits: will your text fit?](https://agent-tune.com/guides/ai-custom-instructions-character-limits)
 - [How to make Claude more direct.](https://agent-tune.com/guides/make-claude-more-direct)
 
 ## How to ask for a shorter answer

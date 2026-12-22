@@ -1,7 +1,7 @@
 {
   "slug": "chatgpt-custom-instructions-by-personality-type",
   "published": "2026-09-25",
-  "updated": "2026-12-13",
+  "updated": "2026-12-22",
   "title": "ChatGPT Custom Instructions: All 16 MBTI Types (Copy-Paste)",
   "description": "Find short ChatGPT Custom Instructions for all 16 MBTI types. Pick a style, edit the wording and test it in a new chat.",
   "pill": "Guide · ChatGPT",
@@ -16,6 +16,11 @@
       "html": "<p class=\"guide-type-links\"><a href=\"#intj\">INTJ</a> <a href=\"#intp\">INTP</a> <a href=\"#entj\">ENTJ</a> <a href=\"#entp\">ENTP</a> <a href=\"#infj\">INFJ</a> <a href=\"#infp\">INFP</a> <a href=\"#enfj\">ENFJ</a> <a href=\"#enfp\">ENFP</a> <a href=\"#istj\">ISTJ</a> <a href=\"#isfj\">ISFJ</a> <a href=\"#estj\">ESTJ</a> <a href=\"#esfj\">ESFJ</a> <a href=\"#istp\">ISTP</a> <a href=\"#isfp\">ISFP</a> <a href=\"#estp\">ESTP</a> <a href=\"#esfp\">ESFP</a></p>",
       "lead": "<p class=\"guide-group-links\"><a href=\"#analysts-nt\">Analysts (NT)</a> · <a href=\"#diplomats-nf\">Diplomats (NF)</a> · <a href=\"#sentinels-sj\">Sentinels (SJ)</a> · <a href=\"#explorers-sp\">Explorers (SP)</a></p><p>Unsure of your type? Try <a href=\"#intj\">a direct recommendation</a>, <a href=\"#entp\">more ideas</a> or <a href=\"#istj\">numbered steps</a>. Each example is a starting point you can edit.</p><p>On web or desktop, open <strong>Settings → Personalization → Custom instructions → ChatGPT</strong>. On mobile, use <strong>Settings → Customize ChatGPT</strong>.</p>",
       "collapse": "Jump to one of the 16 types"
+    },
+    {
+      "id": "what-a-type-block-changes",
+      "h2": "What changes when you add one",
+      "html": "<p>We asked one question three ways: “I'm feeling stuck on a project. What should I do?” These are the first lines of the recorded replies.</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Instructions</th><th scope=\"col\">How the reply starts</th></tr></thead><tbody><tr><th scope=\"row\">None</th><td>“Being stuck usually comes from one of a few causes, and the fix depends on which one it is:”</td></tr><tr><th scope=\"row\">INTJ-style rules</th><td>“Pick the smallest concrete next action you can finish in 30 minutes, and do it now. Don't try to figure out the whole project first.”</td></tr><tr><th scope=\"row\">INFP-style rules</th><td>“That stuck feeling is frustrating, especially when you can't quite name what's in the way.”</td></tr></tbody></table></div><p>The replies came from Claude Opus 5.5 in September 2026, each in a fresh session, with longer versions of these two styles. We have not run the short blocks below in ChatGPT. We picked this question because the difference is easy to see. <a href=\"/research/does-personality-tuning-change-ai-answers\">Read what changed across all 20 questions</a>.</p>"
     },
     {
       "id": "analysts-nt",
@@ -83,6 +88,10 @@
   "promptModel": "gpt-sol",
   "promptDestination": "chatgpt-custom",
   "changelog": [
+    {
+      "date": "2026-12-22",
+      "note": "Added the opening lines of three recorded replies to show what a style block changes."
+    },
     {
       "date": "2026-12-13",
       "note": "Added shortcuts by reply style and separated personal preferences from project rules."

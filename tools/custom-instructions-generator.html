@@ -59,8 +59,8 @@
 
     <main class="ci-wrap" id="main" tabindex="-1">
       <header class="tool-hero">
-        <p class="tool-eyebrow">Free tool · Custom instructions generator</p>
-        <h1>Your reply rules, ready to paste</h1>
+        <p class="tool-eyebrow">Free tool</p>
+        <h1>Custom instructions generator: your reply rules, ready to paste</h1>
         <p class="tool-line">Pick a style, edit the rules and copy them into ChatGPT, Claude, Muse, Gemini or Grok.</p>
         <p class="tool-runs">Runs in your browser. <span id="quick-local">Each style keeps its own edits on this device for seven days.</span></p>
       </header>
@@ -129,6 +129,24 @@
         </div>
       </section>
 
+      <section class="guide-prose" id="where-to-paste" style="max-width: 760px; margin-top: 48px;">
+        <h2>Where to paste your rules</h2>
+        <div class="guide-table-wrap" role="region" tabindex="0" aria-label="Where to paste your rules in each app"><table>
+          <thead><tr><th scope="col">App</th><th scope="col">Where to paste</th><th scope="col">Limit and notes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ChatGPT</th><td>Web and desktop: Settings → Personalization → Custom instructions → ChatGPT.<br>Mobile: Settings → Customize ChatGPT.</td><td><a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions">OpenAI lists</a> 1,500 characters for Free and Go, and 5,000 for Plus, Pro, Business, Enterprise and Education. Inside a Project, its own instructions win a conflict. <a href="/guides/chatgpt-personality-settings">ChatGPT guide</a></td></tr>
+            <tr><th scope="row">Claude</th><td>Your initials → Settings → Your Claude → Instructions.<br>Older layout: Settings → Account → Instructions for Claude.</td><td>No published limit. They apply on web, iOS and Android. <a href="/guides/claude-personality">Claude guide</a></td></tr>
+            <tr><th scope="row">Meta Muse</th><td>Assistant icon → Identity → Soul</td><td>No published limit. Names go in Identity.md and facts in Memory.md. <a href="/guides/muse-personality">Muse guide</a> · <a href="/guides/openclaw-soul-md-user-md-identity-md">OpenClaw’s three files</a></td></tr>
+            <tr><th scope="row">Gemini</th><td>Web: Settings → Personal Intelligence → Instructions for Gemini.<br>Phone: Menu → your profile picture → Personal Intelligence → Instructions for Gemini.</td><td>No published limit. <a href="/guides/gemini-personality">Gemini guide</a></td></tr>
+            <tr><th scope="row">Grok</th><td>Settings → Customize Grok</td><td>No published limit. <a href="/guides/grok-personality-settings">Grok guide</a></td></tr>
+            <tr><th scope="row">Copilot</th><td>Chat settings → Personalization → Custom instructions</td><td><a href="/guides/microsoft-copilot-custom-instructions-memory">Copilot guide</a></td></tr>
+            <tr><th scope="row">Coding agents</th><td>A rules file such as <code>~/.claude/CLAUDE.md</code>, <code>~/.codex/AGENTS.md</code>, <code>.cursor/rules/*.mdc</code>, <code>.devin/rules/</code> (Devin Desktop, formerly Windsurf) or <code>.clinerules/</code></td><td>Codex reads up to 32,768 bytes of combined <code>AGENTS.md</code> files by default (<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex guide</a>). Use the <a href="/tools/claude-md-generator">CLAUDE.md generator</a> or <a href="/guides/ai-coding-agent-rules-files-matrix">compare rules files</a>.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Not sure your text fits? <a href="/guides/ai-custom-instructions-character-limits">Count characters and bytes</a>.</p>
+        <h2>If a rule seems ignored</h2>
+        <p>Look for a second rule that pulls the other way, such as “Be concise” beside “Explain every detail.” Say when each one applies: “Be brief on routine questions. Explain tradeoffs on design questions.” The <a href="/tools/instruction-checker">instruction checker</a> flags duplicates and always/never rules. Project instructions and saved memories can also win. <a href="/guides/ai-instruction-precedence-overrides">See which rule wins in each app</a>.</p>
+      </section>
       <details class="ci-evidence">
         <summary>Try the exact instructions from our studies</summary>
         <div>
@@ -250,21 +268,6 @@
         <button class="ci-text-link" id="clear-drafts" type="button">Clear drafts</button>
       </div>
       <section style="max-width: 760px; margin-top: 48px;" class="guide-prose">
-        <h2>Where to paste, and the limit for each app</h2>
-        <div class="guide-table-wrap" role="region" tabindex="0" aria-label="Setup instructions by app">
-          <table>
-            <thead>
-              <tr><th scope="col">Surface</th><th scope="col">Where to start</th><th scope="col">What to check</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">ChatGPT</th><td>Web and desktop · Settings → Personalization → Custom instructions → ChatGPT. Mobile · Settings → Customize ChatGPT.</td><td><a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions">OpenAI lists</a> 1,500 characters for Free and Go, and 5,000 for Plus, Pro, Business, Enterprise and Education. <a href="/guides/chatgpt-personality-settings">Project instructions</a> override conflicting lines inside that Project.</td></tr>
-              <tr><th scope="row">Claude</th><td>Initials → <strong>Settings → Your Claude → Instructions</strong>. Older layout: <strong>Settings → Account → Instructions for Claude</strong></td><td>No published limit. Account-wide across web, iOS, and Android. See <a href="/guides/claude-personality">Claude personality guide</a>.</td></tr>
-              <tr><th scope="row">Meta Muse &amp; OpenClaw</th><td><code>muse.ai</code> / app → <strong><code>Soul.md</code></strong> (voice), <code>Identity.md</code> (avatar/name), <code>Memory.md</code> (facts)</td><td>No published limit. Keep voice rules in <code>Soul.md</code> (<a href="/guides/muse-personality">Muse guide</a> · <a href="/guides/openclaw-soul-md-user-md-identity-md">OpenClaw 3-file builder</a>).</td></tr>
-              <tr><th scope="row">Grok, Gemini &amp; Copilot</th><td>Grok: <strong>Settings → Customize Grok → Custom</strong>. Gemini: <strong>Personal Intelligence → Instructions for Gemini</strong>. Copilot: <strong>Chat settings → Personalization → Custom instructions</strong>.</td><td>No published limit for Grok or Gemini; Copilot is not covered here. See the setup guides (<a href="/guides/grok-personality-settings">Grok</a> · <a href="/guides/gemini-personality">Gemini</a> · <a href="/guides/microsoft-copilot-custom-instructions-memory">Copilot</a>).</td></tr>
-              <tr><th scope="row">Coding agents</th><td><code>~/.claude/CLAUDE.md</code>, <code>~/.codex/AGENTS.md</code>, <code>.cursor/rules/*.mdc</code>, <code>.devin/rules/</code> (Devin Desktop, formerly Windsurf), or <code>.clinerules/</code></td><td>Codex reads up to 32,768 bytes of combined <code>AGENTS.md</code> files by default (<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex guide</a>). Other agents: no published limit. Use the <a href="/tools/claude-md-generator">CLAUDE.md generator</a> or <a href="/guides/ai-coding-agent-rules-files-matrix">Coding Rules Matrix</a>.</td></tr>
-            </tbody>
-          </table>
-        </div>
         <h2>Questions</h2>
         <details class="lib-disclosure">
           <summary>Where do I paste ChatGPT custom instructions on web and mobile?</summary>

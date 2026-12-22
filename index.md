@@ -65,6 +65,8 @@ Go straight to its setup guide.
 
 - [Muse](https://agent-tune.com/guides/muse-personality)
 
+- [Grok](https://agent-tune.com/guides/grok-personality-settings)
+
 - [Coding agent](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
 
 ## Start here
@@ -75,6 +77,7 @@ Go straight to its setup guide.
 [Find a template for your task](https://agent-tune.com/library/#find-task)
 [Make Claude more direct](https://agent-tune.com/guides/make-claude-more-direct)
 [ChatGPT instruction examples](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
+[Meta Muse Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates)
 
 ### Set up an agent or team
 

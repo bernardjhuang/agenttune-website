@@ -1,4 +1,4 @@
-# What Claude Haiku is like to work with
+# Claude Haiku personality: what it’s like to work with
 
 > Answer: Claude Haiku 5.5 gave widely varying survey answers. The catch: answers swing between chats. Best for explicit formats.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -338,13 +338,13 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). What Claude Haiku is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-haiku
+Huang, B. (2026, December 22). Claude Haiku personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-haiku
 ```
 
 ```
 @misc{huang2026_model_claude_haiku,
   author      = {Huang, Bernard},
-  title       = {What Claude Haiku is like to work with},
+  title       = {Claude Haiku personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-22},

@@ -1,4 +1,4 @@
-# What Qwen Coder is like to work with
+# Qwen Coder personality: what it’s like to work with
 
 > Answer: Qwen3 Coder Next gave widely varying survey answers. The catch: little built-in persona. Best for coding contracts.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -348,13 +348,13 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What Qwen Coder is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/qwen-coder
+Huang, B. (2026, December 21). Qwen Coder personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/qwen-coder
 ```
 
 ```
 @misc{huang2026_model_qwen_coder,
   author      = {Huang, Bernard},
-  title       = {What Qwen Coder is like to work with},
+  title       = {Qwen Coder personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-21},

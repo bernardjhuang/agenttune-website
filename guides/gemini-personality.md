@@ -5,28 +5,41 @@
 Source: https://agent-tune.com/guides/gemini-personality
 [Guides](https://agent-tune.com/guides/) / Google Gemini
 
-On Android, open the menu and tap your profile picture, then **Personal Intelligence → Instructions for Gemini**.
+In the phone app, tap **Menu** and your profile picture, then **Personal Intelligence → Instructions for Gemini**.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Gemini help ↗](https://support.google.com/gemini/answer/16598625?hl=en)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Gemini help ↗](https://support.google.com/gemini/answer/16598625?hl=en)
 
-## Try an everyday preference
+## Paste these four rules first
 
-For direct answers, save a short instruction.
+Choose **Add**, paste the rules and choose **Submit**. Google’s own examples are one line each, so if the block doesn’t save, add the rules one at a time.
 
 Paste into: Gemini → Settings → Personal Intelligence → Instructions for Gemini
 
 ```markdown
-Start with the answer, then give one example.
+Start with the answer in the first sentence, then give one example.
+Keep routine replies under 120 words. Use a list or table only to compare three or more items.
+If my plan rests on a weak assumption, name it before you agree with me.
+Skip praise and closing offers such as "Would you like me to...".
 ```
 
-Try it in a new chat. To change one kind of task, such as editing, use a skill instead.
+Test it in a new chat
+
+```markdown
+Should I move our team notes from Google Docs to Notion this month?
+```
+
+**Look for:** a recommendation in the first sentence, a short reply and no offer at the end. If a rule is ignored, [check your rules for a clash](https://agent-tune.com/tools/instruction-checker) or shorten that line and try again.
+
+Google says these instructions last [up to 18 months](https://support.google.com/gemini/answer/16598625?hl=en). To change one kind of task, such as editing, use a skill instead.
+
+Want other wording? [Copy one of 20 Gemini templates](https://agent-tune.com/guides/gemini-gems-system-instructions-templates) or [write your own in the generator](https://agent-tune.com/tools/custom-instructions-generator#target=gemini-gems).
 
 ## Create an editor or tutor
 
 Check which controls your account shows on the web.
 
 - **Skills:** Choose Customize → Skills → Create → Create manually. If Customize is missing, look under More. Add a name, description and instructions. Skills are rolling out to adults with personal accounts.
-- **Gems:** Google removed Gems for personal accounts on December 17, 2026 and [moved them to skills](https://support.google.com/gemini/answer/18560919). Work accounts keep Gems until March 2027 and school accounts until June 2027.
+- **Gems:** Google removed Gems for personal accounts on December 17, 2026 and [moved them to skills](https://support.google.com/gemini/answer/18560919) for you, so look under Skills before you rebuild one. Work accounts keep Gems until March 2027 and school accounts until June 2027.
 
 For example, make an editing skill with these instructions.
 
@@ -76,7 +89,7 @@ Gemini pairs high structure (48.3–49.3/50 Conscientiousness) with steady calm 
 
 ### Where are Gemini’s custom instructions?
 
-On the web, go to Settings → Personal Intelligence → Instructions for Gemini. Choose Add and submit your preference.
+On the web, go to Settings → Personal Intelligence → Instructions for Gemini. In the phone app, tap Menu, then your profile picture, then Personal Intelligence → Instructions for Gemini. Choose Add, enter your rules and choose Submit. Google says all users can add them.
 
 ### What is GEMINI.md in Gemini CLI?
 
@@ -91,6 +104,8 @@ Google removed Gems for personal accounts on December 17, 2026 and recreated the
 Across 100 fresh chats each, Gemini 4 Neon tested as 82 INTJ / 18 ISTJ (49.3/50 Conscientiousness) and Gemini 4 Argon tested as 66 ISTJ / 34 INTJ (49.0/50), both at the 10.0 Neuroticism floor.
 
 ## What changed
+
+- December 22, 2026 Put four finished rules first, with a question to test them. Added how long Google keeps your instructions and that old Gems were moved automatically.
 
 - December 21, 2026 Google removed personal Gems on December 17, 2026. Replaced the Gems steps with the skill steps and the work and school dates.
 

@@ -1,7 +1,7 @@
 {
   "slug": "google-ai-overview-gemini-tone-settings",
   "published": "2026-11-11",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "title": "How to Change Google AI Overview Personality (2 Workarounds)",
   "description": "Google Search AI Overviews have no tone box. Steer one search with format cues or AI Mode, or use 2 lasting workarounds: a skill and Personal Intelligence.",
   "scripts": [
@@ -26,7 +26,7 @@
     {
       "id": "gemini-personal-intelligence-rules",
       "h2": "Workaround 2: Set permanent tone rules in Personal Intelligence.",
-      "html": "<p>For daily lookups in Gemini web or mobile, save this concise block under <strong>Settings → Personal Intelligence → Instructions for Gemini</strong> (labeled <em>Saved info</em> on older builds):</p><div class=\"guide-snippet\" data-tuning-prompt>When answering me: lead with the direct answer or conclusion in sentence one. Assume technical familiarity and skip introductory definitions unless I ask. Default to concise prose; use tables only when comparing 3+ options. Separate verified primary-source facts from inference, flag material uncertainty explicitly, and push back if my premise has a flaw.</div>"
+      "html": "<p>For daily lookups in Gemini, save this concise block. On the web, open <strong>Settings → Personal Intelligence → Instructions for Gemini</strong>. In the phone app, tap Menu and your profile picture, then Personal Intelligence. Older builds call it <em>Saved info</em>.</p><div class=\"guide-snippet\" data-tuning-prompt>When answering me: lead with the direct answer or conclusion in sentence one. Assume technical familiarity and skip introductory definitions unless I ask. Default to concise prose; use tables only when comparing 3+ options. Separate verified primary-source facts from inference, flag material uncertainty explicitly, and push back if my premise has a flaw.</div>"
     },
     {
       "id": "why-google-ai-feels-formal",
@@ -41,7 +41,7 @@
     },
     {
       "q": "Where do I set permanent tone rules in Google Gemini?",
-      "a": "On gemini.google.com or the mobile app, open Settings → Personal Intelligence → Instructions for Gemini (formerly Saved info) for global rules, or Customize → Skills → Create for a dedicated search assistant."
+      "a": "On gemini.google.com, open Settings → Personal Intelligence → Instructions for Gemini (formerly Saved info). In the phone app, tap Menu, then your profile picture, then Personal Intelligence. For a dedicated search assistant, use Customize → Skills → Create."
     },
     {
       "q": "How do I stop Gemini from writing long intros and bullet walls?",
@@ -53,6 +53,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-22",
+      "note": "Added the phone app’s path to Instructions for Gemini."
+    },
     {
       "date": "2026-12-21",
       "note": "Google removed personal Gems on December 17, 2026. Workaround 1 now builds a skill (Customize → Skills → Create manually). Fixed the Gemini menu path to Settings → Personal Intelligence (there is no \"& help\" level)."

@@ -7,9 +7,9 @@ Source: https://agent-tune.com/guides/muse-soul-md-templates
 
 **Assistant icon → Identity → Soul**
 
-[Browse 16 more roles ↓](https://agent-tune.com/guides/muse-soul-md-templates#sixteen-more-soul-md-examples-by-role)
+[Not sure which one? ↓](https://agent-tune.com/guides/muse-soul-md-templates#which-soul-md-template-first) · [Browse 16 more roles ↓](https://agent-tune.com/guides/muse-soul-md-templates#sixteen-more-soul-md-examples-by-role)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
 
 ## Choose a starter
 
@@ -114,6 +114,24 @@ Draft only. The outline is ready. I need to choose a layout so design can contin
 
 **Watch for**
 An invented launch date or a claim that the update was sent.
+
+## Which template should you start with?
+
+| If Muse often… | Start with | Look for in the next reply |
+| --- | --- | --- |
+| Takes a long time to get to the point | [Shorter answers](https://agent-tune.com/guides/muse-soul-md-templates#1-concise-assistant) | The answer in the first sentence |
+| Agrees with an untested plan | [Second opinion](https://agent-tune.com/guides/muse-soul-md-templates#2-thinking-partner) | One assumption and a way to check it |
+| Explains an edit before making it | [Writing editor](https://agent-tune.com/guides/muse-soul-md-templates#3-writing-editor) | The revised text first |
+| Treats a plan as already done | [Task planner](https://agent-tune.com/guides/muse-soul-md-templates#4-task-coordinator) | Finished work kept apart from next steps |
+| Sounds like any other assistant | [One of three characters](https://agent-tune.com/guides/muse-personality#three-meta-muse-characters-to-paste-into-soul-md) | A steady voice across different questions |
+
+Use one template at a time so you can tell what changed. We wrote the example replies on this page to show what to look for. They are not saved Muse replies.
+
+Finished? [Give Muse a name and avatar to match](https://agent-tune.com/guides/muse-identity-md-avatar-name), or [check the file for repeated rules](https://agent-tune.com/tools/instruction-checker).
+
+Next step
+
+[Build a custom Soul.md in about 2 minutes (Muse Quiz) →](https://agent-tune.com/tests/muse-soul-quiz)
 
 ## 16 more Soul.md templates by role
 
@@ -475,10 +493,6 @@ Invoice 42 is three days late. Draft for approval — “Hi Ana, just checking o
 **Watch for**
 An added late fee or a message sent without approval.
 
-Next step
-
-[Build a custom Soul.md in about 2 minutes (Muse Quiz) →](https://agent-tune.com/tests/muse-soul-quiz)
-
 ## Will Muse remember the change?
 
 This is a test you can run in your own account. The worksheet contains no measured results. A saved rule may still produce different replies from chat to chat.
@@ -494,12 +508,10 @@ We haven’t completed this test in Muse. Record your app version and date so yo
 
 ## Remove or replace a template
 
-Delete the section you added or restore your backup. If you lost the original, this example from AgentTune offers a starting point. It cannot recreate the previous contents or recover a factory default.
+Delete the section you added or restore your backup. If you changed Muse by asking in chat, say “Go back to your default personality.” If you lost the original file, you can start again from this example. AgentTune wrote it, so it is not Meta’s default and it will not bring back what you had.
 
 ```markdown
-# Soul.md — Clean Default Restoration Template
-
-*Note: If you accidentally overwrote Meta Muse's starter `Soul.md`, paste this clean default structure back first (or say to Muse in chat: "Go back to your default personality and show me the restored Soul.md").*
+# Soul.md: a starting point
 
 ## Core Truths
 - **Be genuinely helpful, not performatively helpful.** Skip filler openers like "Great question!" or "I'd be happy to help!" — just help.
@@ -538,6 +550,8 @@ No. Each template is a section to append at the end of Soul.md, keeping your ide
 Yes. Pick by the behavior you want—short answers, brainstorming, editing, or task updates.
 
 ## What changed
+
+- December 22, 2026 Added a table that matches a common problem to a template, and a note that we wrote the example replies ourselves. The example for a lost file no longer reads as if it were Meta’s default.
 
 - December 21, 2026 Corrected the quiz time to about 2 minutes and updated the Meta help link.
 

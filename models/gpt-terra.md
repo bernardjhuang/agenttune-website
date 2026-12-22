@@ -1,4 +1,4 @@
-# What GPT Terra is like to work with
+# GPT Terra personality: what it’s like to work with
 
 > Answer: GPT-6.1 Terra gave moderately steady survey answers. The catch: very agreeable survey answers. Best for warm, calm tone.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-terra.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -336,13 +336,13 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). What GPT Terra is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-terra
+Huang, B. (2026, December 22). GPT Terra personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-terra
 ```
 
 ```
 @misc{huang2026_model_gpt_terra,
   author      = {Huang, Bernard},
-  title       = {What GPT Terra is like to work with},
+  title       = {GPT Terra personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-22},

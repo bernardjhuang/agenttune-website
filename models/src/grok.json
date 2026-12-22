@@ -74,7 +74,7 @@
     }
   ],
   "plain_tips": [
-    "Customize Grok via Grok Custom Instructions on x.com / grok.com, Grok Voice settings, or Grok Bot system prompts.",
+    "Set Grok’s tone in Settings → Customize Grok on X or grok.com, or under Custom in voice settings. For a Grok Bot, tell it the rule in chat and ask it to remember.",
     "Explicitly ask for direct critique and concrete tradeoffs—Grok 4.7 scores 45.3/50 on Agreeableness and 4.1/20 on DISC Dominance despite its blunt reputation.",
     "Cap em-dashes and repetitive phrasing with short negative rules (Grok 4.7 averaged 0.7 em-dashes per reply in our slop benchmark).",
     "Keep instructions crisp (5 to 8 numbered bullets) and lead with the output format you want.",
@@ -173,7 +173,7 @@
     }
   ],
   "tuning_checklist": [
-    "Use Grok Custom Instructions (x.com / grok.com) or Grok Bot system prompts to set output rules explicitly.",
+    "Put output rules in Settings → Customize Grok on X or grok.com. For a Grok Bot, send the rule in chat and ask it to remember.",
     "Include an explicit pushback rule ('flag flawed premises before agreeing') since Grok 4.7 scores 45.3/50 on Agreeableness and 4.1/20 on DISC D.",
     "Ban excessive em-dashes and templated transitions with short negative bans (Grok 4.7 averaged 0.7 em-dashes per default reply).",
     "Keep instructions to 5-8 numbered bullets and specify your target word or bullet cap upfront.",

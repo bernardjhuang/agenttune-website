@@ -1,4 +1,4 @@
-# What GPT Astra is like to work with
+# GPT Astra personality: what it’s like to work with
 
 > Answer: GPT-6.2 Astra gave very steady survey answers. The catch: very agreeable on surveys. Best for crisp, steady replies.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-astra.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -334,13 +334,13 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). What GPT Astra is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-astra
+Huang, B. (2026, December 22). GPT Astra personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-astra
 ```
 
 ```
 @misc{huang2026_model_gpt_astra,
   author      = {Huang, Bernard},
-  title       = {What GPT Astra is like to work with},
+  title       = {GPT Astra personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-22},

@@ -1,7 +1,7 @@
 {
   "slug": "ai-instruction-precedence-overrides",
   "published": "2026-11-05",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "title": "Why AI Ignores Custom Instructions: Precedence & Overrides",
   "description": "Which rule wins when Custom Instructions, Projects, Skills, AGENTS.md, and Saved Memory clash across ChatGPT, Claude, Codex & Meta Muse—plus how to fix it.",
   "pill": "Reference · Precedence & Scope",
@@ -19,6 +19,11 @@
       "id": "five-cause-conflict-audit",
       "h2": "Five reasons rules get ignored (and how to fix them).",
       "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Cause</th><th scope=\"col\">What you see</th><th scope=\"col\">Quick fix</th></tr></thead><tbody><tr><th scope=\"row\">1. Conflicting rules</th><td>Model flips between short and long replies</td><td>Check for clashes in the <a href=\"/tools/instruction-checker\">Instruction Checker</a></td></tr><tr><th scope=\"row\">2. Preset clash</th><td>ChatGPT ignores \"dry, no intros\"</td><td>Set <em>Base style and tone</em> back to <strong>Default</strong></td></tr><tr><th scope=\"row\">3. Workspace override</th><td>Works in normal chats, fails in a Project or repo</td><td>Check Project rules, Skills, or nested <code>AGENTS.override.md</code></td></tr><tr><th scope=\"row\">4. Stale memory</th><td>Old tone notes or stacks keep coming back</td><td>Clean out ChatGPT Memory, Claude Memory, or <code>Memory.md</code></td></tr><tr><th scope=\"row\">5. Silent truncation</th><td>Top rules stick; bottom rules vanish</td><td>Stay under caps (ChatGPT varies by plan, Codex 32 KiB; <a href=\"/guides/ai-custom-instructions-character-limits\">limits →</a>)</td></tr></tbody></table></div>"
+    },
+    {
+      "id": "find-the-clash-example",
+      "h2": "See a clash and fix it",
+      "html": "<p>These five saved lines include a clash, a repeat and two rigid rules.</p><div class=\"guide-snippet\">Always be concise.\nExplain every detail of every decision.\nUse plain language.\nUse plain language.\nNever mention uncertainty.</div><p>We ran them through the <a href=\"/tools/instruction-checker\">Instruction Checker</a> on December 22, 2026. It opens with this same example, so you can repeat it.</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Where</th><th scope=\"col\">What the checker says</th></tr></thead><tbody><tr><th scope=\"row\">Line 1</th><td>“Always” is an absolute rule. Check whether it needs an exception.</td></tr><tr><th scope=\"row\">Line 4</th><td>It repeats line 3.</td></tr><tr><th scope=\"row\">Line 5</th><td>It is absolute, and it may hide useful uncertainty.</td></tr><tr><th scope=\"row\">Whole text</th><td>It asks for both brevity and full detail. Each needs a clear scope.</td></tr></tbody></table></div><p><strong>One way to fix it</strong></p><div class=\"guide-snippet\" data-guide-kind=\"rules\">Keep routine replies under 120 words.\nFor a design or money decision, explain the main tradeoffs.\nUse plain language.\nIf you are unsure, say so in one line.</div><p>Now each rule says when it applies, so the short rule no longer cancels the detailed one. The checker looks for fixed patterns. It will not catch every contradiction.</p>"
     },
     {
       "id": "platform-override-details",
@@ -50,6 +55,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-22",
+      "note": "Added a worked example: five saved rules, what the Instruction Checker reports and one way to fix them."
+    },
     {
       "date": "2026-12-21",
       "note": "Renamed Claude's Personal preferences box to Instructions and updated its menu path."

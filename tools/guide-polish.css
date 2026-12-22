@@ -59,6 +59,8 @@
 }
 .guide-options .guide-choice:focus-visible, .guide-actions > :focus-visible { outline:2px solid var(--accent-text); outline-offset:2px }
 .is-enhanced [data-guide-card] > h3 { display:none }
+.is-enhanced [data-guide-card] > h3 + p:not(.guide-snippet-dest) { margin-top:14px }
+[data-guide-choices].is-enhanced + p { margin-top:16px }
 .guide-prose .guide-snippet { font:500 14px/1.6 var(--font-mono); padding:16px; border-radius:8px; overflow:visible }
 .guide-prose .guide-snippet:has(.guide-snippet-copy) { padding-top:16px }
 .guide-prose .guide-snippet-content { display:block; font:inherit; white-space:pre-wrap; overflow-wrap:anywhere }
@@ -89,7 +91,7 @@
 }
 .guide-prose [data-guide-card] > .guide-snippet-content,
 .guide-prose [data-guide-card] > .guide-snippet > .guide-snippet-content { min-height:120px }
-.guide-prose [data-guide-card] > .guide-snippet > .guide-snippet-content::first-line { color:#136856 }
+.guide-prose [data-guide-card] > .guide-snippet:not([data-guide-kind="prompt"]) > .guide-snippet-content::first-line { color:#136856 }
 .guide-opening .guide-action .guide-undo, .guide-opening .guide-action .guide-try {
   padding:14px var(--guide-gap); border-top:1px solid var(--border); color:#57564f;
   background:#f3f0e9; font:400 15px/1.45 var(--font-sans);

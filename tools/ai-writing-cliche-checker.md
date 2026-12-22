@@ -10,7 +10,7 @@ Runs in your browser. 7 checks · English prose.
 ## Next
 
 - [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
-- [A report on duplicates and rigid rules in your instructions](https://agent-tune.com/tools/instruction-checker)
+- [AI instruction checker: find duplicate, rigid and clashing rules](https://agent-tune.com/tools/instruction-checker)
 - [Can you beat our AI slop & sycophancy benchmark?](https://agent-tune.com/tests/ai-slop-sycophancy-challenge)
 
 ## Try cutting the first sentence

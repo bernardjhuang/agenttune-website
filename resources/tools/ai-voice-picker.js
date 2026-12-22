@@ -2,40 +2,17 @@
   'use strict';
 
   var PLATFORMS = {
-    chatgpt: {
-      title: 'Interactive ChatGPT 9-Voice Matcher & Spoken Tone Builder',
-      sub: 'Filter all 9 ChatGPT Voice Mode voices (Arbor, Breeze, Cove, Ember, Juniper, Maple, Sol, Spruce, Vale) by register, accent, and energy, then copy matching Custom Instructions.',
-      where: 'ChatGPT iOS/Android/Desktop: Settings → Voice (or switch mid-chat via Voice settings)',
-      voices: [
-        { name: 'Cove', register: 'male', accent: 'us', tone: 'crisp', desc: 'Composed and direct—popular for fast analytical answers and work triage.' },
-        { name: 'Sol', register: 'female', accent: 'us', tone: 'calm', desc: 'Savvy and relaxed—natural pacing for everyday dialogue and strategy.' },
-        { name: 'Maple', register: 'female', accent: 'us', tone: 'warm', desc: 'Cheerful and candid—energetic brainstorming without sounding robotic.' },
-        { name: 'Juniper', register: 'female', accent: 'us', tone: 'warm', desc: 'Open and upbeat—friendly coaching, language practice, and warm pacing.' },
-        { name: 'Vale', register: 'female', accent: 'uk', tone: 'crisp', desc: 'Bright and inquisitive British accent—sharp for study and questioning.' },
-        { name: 'Arbor', register: 'male', accent: 'uk', tone: 'calm', desc: 'Easygoing and versatile British accent—balanced across casual and serious topics.' },
-        { name: 'Spruce', register: 'male', accent: 'us', tone: 'calm', desc: 'Calm and affirming—steady, unhurried tone for step-by-step troubleshooting.' },
-        { name: 'Ember', register: 'male', accent: 'us', tone: 'warm', desc: 'Confident and optimistic—high-momentum pitching and idea refinement.' },
-        { name: 'Breeze', register: 'male', accent: 'us', tone: 'warm', desc: 'Animated and earnest—expressive storytelling and casual conversation.' }
-      ],
-      promptFor: function (v, pace) {
-        return '## ChatGPT Voice & Response Rules (paired with ' + v.name + ')\n' +
-          '- Lead with the direct takeaway in sentence one; keep default spoken replies under 45 seconds.\n' +
-          '- Speak in natural prose—skip reading out long numbered lists, markdown symbols, or URLs.\n' +
-          '- Pacing: ' + pace + '\n' +
-          '- Push back directly if my premise has a flaw; skip empty flattery and trailing "Want me to..." offers.\n' +
-          '- Flag material uncertainty cleanly in one sentence.';
-      }
-    },
     grok: {
-      title: 'Interactive Grok Voice & Persona Matcher',
-      sub: 'Compare xAI’s core Grok Voice Mode voices (Ara, Rex, Sal, Eve, Leo) and copy a clean Settings → Customize Grok block.',
-      where: 'Grok iOS/Android/Web: Open Voice Mode → Voice selector · Text rules: Settings → Customize Grok',
+      title: 'Match a Grok voice with reply rules',
+      sub: 'Pick a voice you want to try. Copy a short set of rules for how Grok should answer.',
+      where: 'Voice: voice mode → voice settings · Rules: Settings → Customize Grok',
+      // Descriptions and accents follow Grok's voice API page (December 22, 2026). It gives no gender for these voices.
       voices: [
-        { name: 'Ara', register: 'female', accent: 'us', tone: 'warm', desc: 'Warm and friendly—everyday conversational assistant without harsh edges.' },
-        { name: 'Rex', register: 'male', accent: 'us', tone: 'crisp', desc: 'Confident, clear, and direct—built for fast decisions and crisp briefings.' },
-        { name: 'Sal', register: 'male', accent: 'us', tone: 'calm', desc: 'Smooth, balanced, and conversational—natural steady pacing.' },
-        { name: 'Eve', register: 'female', accent: 'uk', tone: 'warm', desc: 'Energetic, upbeat British-accented delivery—lively ideation and Q&A.' },
-        { name: 'Leo', register: 'male', accent: 'uk', tone: 'crisp', desc: 'Authoritative, strong delivery—structured briefings and technical commentary.' }
+        { name: 'Ara', tone: 'warm', desc: 'Warm and friendly. Try it for everyday questions.' },
+        { name: 'Eve', tone: 'warm', accent: 'uk', desc: 'Energetic and upbeat, with a British accent. Try it for brainstorming.' },
+        { name: 'Leo', tone: 'clear', accent: 'uk', desc: 'Authoritative and strong, with a British accent. Try it for briefings and reviews.' },
+        { name: 'Rex', tone: 'clear', desc: 'Confident and clear. Try it for decisions and critique.' },
+        { name: 'Sal', tone: 'calm', desc: 'Smooth and balanced. Try it for back-and-forth planning.' }
       ],
       promptFor: function (v, pace) {
         return '## Customize Grok Rules (paired with ' + v.name + ' voice)\n' +
@@ -64,11 +41,11 @@
   function init() {
     var root = document.getElementById('at-voice-picker');
     if (!root) return;
-    var key = root.getAttribute('data-platform') || 'chatgpt';
+    var key = root.getAttribute('data-platform') || 'grok';
     var cfg = PLATFORMS[key];
     if (!cfg) return;
 
-    var state = { register: 'all', accent: 'all', pace: 'brisk', selected: cfg.voices[0].name };
+    var state = { filter: 'all', pace: 'brisk', selected: cfg.voices[0].name };
 
     root.textContent = '';
     root.appendChild(el('p', 'at-widget-title', cfg.title));
@@ -78,28 +55,23 @@
     form.addEventListener('submit', function (e) { e.preventDefault(); });
 
     var fsReg = el('fieldset');
-    fsReg.appendChild(el('legend', '', 'Filter by voice register & accent'));
+    fsReg.appendChild(el('legend', '', 'Filter by sound'));
     var pills = el('div', 'at-pill-row');
 
     var filters = [
-      { id: 'reg-all', group: 'register', val: 'all', label: 'All voices' },
-      { id: 'reg-female', group: 'register', val: 'female', label: 'Female-leaning' },
-      { id: 'reg-male', group: 'register', val: 'male', label: 'Male-leaning' },
-      { id: 'acc-uk', group: 'accent', val: 'uk', label: 'British accent' }
+      { val: 'all', label: 'All voices' },
+      { val: 'warm', label: 'Warm or upbeat' },
+      { val: 'clear', label: 'Clear and strong' },
+      { val: 'calm', label: 'Smooth' },
+      { val: 'uk', label: 'British accent' }
     ];
 
     var filterBtns = [];
     filters.forEach(function (f) {
       var b = el('button', 'at-pill-btn', f.label);
       b.type = 'button';
-      b.setAttribute('aria-pressed', f.val === 'all' ? 'true' : 'false');
       b.addEventListener('click', function () {
-        if (f.group === 'accent') {
-          state.accent = state.accent === 'uk' ? 'all' : 'uk';
-        } else {
-          state.register = f.val;
-          if (f.val === 'all') state.accent = 'all';
-        }
+        state.filter = f.val;
         syncButtons();
         render();
       });
@@ -165,14 +137,14 @@
     copyBtn.addEventListener('click', function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(outArea.value).then(function () {
-          status.textContent = 'Copied rules tailored for ' + state.selected + '. Paste into your account settings and start a fresh voice chat.';
+          status.textContent = 'Copied rules for ' + state.selected + '. Paste them into Settings → Customize Grok, then start a new voice chat.';
         }, function () {
           outArea.select();
-          status.textContent = 'Clipboard blocked—text is selected so you can press Ctrl/Cmd+C.';
+          status.textContent = 'Text selected. Use your device’s Copy command.';
         });
       } else {
         outArea.select();
-        status.textContent = 'Text selected—press Ctrl/Cmd+C to copy.';
+        status.textContent = 'Text selected. Use your device’s Copy command.';
       }
     });
     actions.appendChild(copyBtn);
@@ -183,10 +155,7 @@
 
     function syncButtons() {
       filterBtns.forEach(function (item) {
-        var active = item.spec.group === 'accent'
-          ? state.accent === 'uk'
-          : (state.register === item.spec.val && (item.spec.val !== 'all' || state.accent === 'all'));
-        item.btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        item.btn.setAttribute('aria-pressed', String(state.filter === item.spec.val));
       });
     }
 
@@ -201,15 +170,8 @@
     function render() {
       grid.textContent = '';
       var filtered = cfg.voices.filter(function (v) {
-        var regOk = state.register === 'all' || v.register === state.register;
-        var accOk = state.accent === 'all' || v.accent === state.accent;
-        return regOk && accOk;
+        return state.filter === 'all' || v.tone === state.filter || v.accent === state.filter;
       });
-      outWrap.hidden = !filtered.length;
-      if (!filtered.length) {
-        grid.appendChild(el('p', 'at-voice-desc', 'No voices match that exact combination—click "All voices" to reset.'));
-        return;
-      }
       if (!filtered.some(function (v) { return v.name === state.selected; })) {
         state.selected = filtered[0].name;
       }
@@ -217,11 +179,10 @@
         var card = el('div', 'at-voice-card' + (v.name === state.selected ? ' is-selected' : ''));
         var head = el('div', 'at-voice-name');
         head.appendChild(el('span', '', v.name));
-        var tagText = (v.accent === 'uk' ? 'UK · ' : '') + v.register;
-        head.appendChild(el('span', 'at-voice-tag', tagText));
+        if (v.accent === 'uk') head.appendChild(el('span', 'at-voice-tag', 'British'));
         card.appendChild(head);
         card.appendChild(el('p', 'at-voice-desc', v.desc));
-        var pick = el('button', 'at-btn secondary', v.name === state.selected ? 'Selected' : 'Pair with prompt');
+        var pick = el('button', 'at-btn secondary', v.name === state.selected ? 'Selected' : 'Use this voice');
         pick.type = 'button';
         pick.setAttribute('aria-label', pick.textContent + ' · ' + v.name);
         pick.setAttribute('aria-pressed', String(state.selected === v.name));
@@ -229,7 +190,7 @@
           state.selected = v.name;
           render();
           grid.querySelector('[aria-pressed=true]')?.focus();
-          status.textContent = 'Updated voice prompt for ' + v.name + '.';
+          status.textContent = 'Rules updated for ' + v.name + '.';
         });
         card.appendChild(pick);
         grid.appendChild(card);
@@ -237,6 +198,7 @@
       renderOutput();
     }
 
+    syncButtons();
     render();
   }
 

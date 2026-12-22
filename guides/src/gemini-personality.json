@@ -1,24 +1,24 @@
 {
   "slug": "gemini-personality",
   "published": "2026-11-05",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "title": "How to Change Gemini’s Personality with Rules and Skills",
-  "description": "Set everyday reply preferences in Instructions for Gemini, create a reusable skill, and keep coding rules in GEMINI.md.",
+  "description": "Paste four finished rules into Instructions for Gemini, test them with one question, make a reusable skill, and keep coding rules in GEMINI.md.",
   "pill": "Google Gemini",
   "h1": "How to change Gemini’s personality",
-  "dek": "Set everyday reply preferences in Instructions for Gemini, create a reusable skill, and keep coding rules in GEMINI.md.",
+  "dek": "Paste four finished rules into Instructions for Gemini, test them with one question, make a reusable skill, and keep coding rules in GEMINI.md.",
   "lede": "For everyday replies on the web, open Settings → Personal Intelligence → Instructions for Gemini. Choose Add, enter a preference and submit it.",
   "answer": "For everyday replies on the web, open Settings → Personal Intelligence → Instructions for Gemini. Choose Add, enter a preference and submit it.",
   "sections": [
     {
       "id": "gemini-tap-paths-and-starter-prompt",
-      "h2": "Try an everyday preference",
-      "html": "<p>For direct answers, save a short instruction.</p><p class=\"guide-snippet-dest\">Paste into: Gemini → Settings → Personal Intelligence → Instructions for Gemini</p><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-dest=\"Gemini → Settings → Personal Intelligence → Instructions for Gemini\" data-app=\"Gemini\">Start with the answer, then give one example.</div><p>Try it in a new chat. To change one kind of task, such as editing, use a skill instead.</p>"
+      "h2": "Paste these four rules first",
+      "html": "<p>Choose <strong>Add</strong>, paste the rules and choose <strong>Submit</strong>. Google’s own examples are one line each, so if the block doesn’t save, add the rules one at a time.</p><p class=\"guide-snippet-dest\">Paste into: Gemini → Settings → Personal Intelligence → Instructions for Gemini</p><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-dest=\"Gemini → Settings → Personal Intelligence → Instructions for Gemini\" data-app=\"Gemini\">Start with the answer in the first sentence, then give one example.\nKeep routine replies under 120 words. Use a list or table only to compare three or more items.\nIf my plan rests on a weak assumption, name it before you agree with me.\nSkip praise and closing offers such as \"Would you like me to...\".</div><div class=\"guide-test\"><p>Test it in a new chat</p><div class=\"guide-snippet\" data-guide-kind=\"question\">Should I move our team notes from Google Docs to Notion this month?</div><p><strong>Look for:</strong> a recommendation in the first sentence, a short reply and no offer at the end. If a rule is ignored, <a href=\"/tools/instruction-checker\">check your rules for a clash</a> or shorten that line and try again.</p></div><p>Google says these instructions last <a href=\"https://support.google.com/gemini/answer/16598625?hl=en\">up to 18 months</a>. To change one kind of task, such as editing, use a skill instead.</p><p>Want other wording? <a href=\"/guides/gemini-gems-system-instructions-templates\">Copy one of 20 Gemini templates</a> or <a href=\"/tools/custom-instructions-generator#target=gemini-gems\">write your own in the generator</a>.</p>"
     },
     {
       "id": "skills-and-gems",
       "h2": "Create an editor or tutor",
-      "html": "<p>Check which controls your account shows on the web.</p><ul><li><strong>Skills:</strong> Choose Customize → Skills → Create → Create manually. If Customize is missing, look under More. Add a name, description and instructions. Skills are rolling out to adults with personal accounts.</li><li><strong>Gems:</strong> Google removed Gems for personal accounts on December 17, 2026 and <a href=\"https://support.google.com/gemini/answer/18560919\">moved them to skills</a>. Work accounts keep Gems until March 2027 and school accounts until June 2027.</li></ul><p>For example, make an editing skill with these instructions.</p><p class=\"guide-snippet-dest\">Paste into: Gemini → Customize → Skills → Create → Create manually → Instructions</p><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-dest=\"Gemini → Customize → Skills → Create → Create manually → Instructions\" data-app=\"Gemini\">Keep my tone. Return a revised draft and flag any new factual claims.</div>"
+      "html": "<p>Check which controls your account shows on the web.</p><ul><li><strong>Skills:</strong> Choose Customize → Skills → Create → Create manually. If Customize is missing, look under More. Add a name, description and instructions. Skills are rolling out to adults with personal accounts.</li><li><strong>Gems:</strong> Google removed Gems for personal accounts on December 17, 2026 and <a href=\"https://support.google.com/gemini/answer/18560919\">moved them to skills</a> for you, so look under Skills before you rebuild one. Work accounts keep Gems until March 2027 and school accounts until June 2027.</li></ul><p>For example, make an editing skill with these instructions.</p><p class=\"guide-snippet-dest\">Paste into: Gemini → Customize → Skills → Create → Create manually → Instructions</p><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-dest=\"Gemini → Customize → Skills → Create → Create manually → Instructions\" data-app=\"Gemini\">Keep my tone. Return a revised draft and flag any new factual claims.</div>"
     },
     {
       "id": "gemini-quick-pick-starters",
@@ -39,7 +39,7 @@
   "faq": [
     {
       "q": "Where are Gemini’s custom instructions?",
-      "a": "On the web, go to Settings → Personal Intelligence → Instructions for Gemini. Choose Add and submit your preference."
+      "a": "On the web, go to Settings → Personal Intelligence → Instructions for Gemini. In the phone app, tap Menu, then your profile picture, then Personal Intelligence → Instructions for Gemini. Choose Add, enter your rules and choose Submit. Google says all users can add them."
     },
     {
       "q": "What is GEMINI.md in Gemini CLI?",
@@ -55,6 +55,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-22",
+      "note": "Put four finished rules first, with a question to test them. Added how long Google keeps your instructions and that old Gems were moved automatically."
+    },
     {
       "date": "2026-12-21",
       "note": "Google removed personal Gems on December 17, 2026. Replaced the Gems steps with the skill steps and the work and school dates."
@@ -105,7 +109,7 @@
   ],
   "focus": {
     "accent": "Gemini’s personality",
-    "steps": "<p>On Android, open the menu and tap your profile picture, then <strong>Personal Intelligence → Instructions for Gemini</strong>.</p>",
+    "steps": "<p>In the phone app, tap <strong>Menu</strong> and your profile picture, then <strong>Personal Intelligence → Instructions for Gemini</strong>.</p>",
     "sourceLabel": "Gemini help"
   },
   "nextStep": {

@@ -1,13 +1,13 @@
-# How to change ChatGPT’s personality
+# How to change ChatGPT’s personality: presets, rules and voice
 
 > Answer: Open Settings → Personalization → Base style and tone to choose a preset. Use Custom Instructions for everyday reply preferences and project instructions for one project.
 
 Source: https://agent-tune.com/guides/chatgpt-personality-settings
 [Guides](https://agent-tune.com/guides/) / Guide · OpenAI ChatGPT
 
-[Which setting wins?](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-personalization-layers) · [Pick a role template](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks)
+[Compare the 7 presets](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-personality-presets) · [Pick a role template](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 ## Paste this into ChatGPT Custom Instructions
 
@@ -33,20 +33,42 @@ Should I rewrite our small internal app in Rust?
 
 **Expect:** the first sentence is a yes, no or conditional recommendation, there is no compliment or "Would you like me to" closer, and assumptions are labelled. If not, see [why a saved rule has no effect](https://agent-tune.com/guides/chatgpt-personality-settings#writing-samples-and-projects-override).
 
+## The 7 ChatGPT personality presets
+
+Open **Settings → Personalization → Base style and tone** and pick one. It applies to all your chats, including existing ones.
+
+| Preset | How it sounds | Try it for |
+| --- | --- | --- |
+| Default | Clear and neutral | Testing your own rules |
+| Professional | Polished, precise and formal | Client emails and reports |
+| Friendly | Warm and chatty | Everyday questions |
+| Candid | Direct but encouraging | Feedback on a plan |
+| Quirky | Playful and imaginative | Brainstorming |
+| Efficient | Short and plain | Quick answers at work |
+| Cynical | Dry and sarcastic | Blunt help with some humor |
+
+The middle column sums up [OpenAI’s descriptions](https://help.openai.com/en/articles/11899719-customizing-your-chatgpt-personality). The last column is our suggestion. A preset changes tone only. It may not carry over to an email or code you ask ChatGPT to write.
+
+### Fine-tune with Characteristics
+
+On the same Personalization page, set [warmth, enthusiasm, headers and lists, or emojis](https://help.openai.com/en/articles/20001038-characteristics-in-chatgpt) to **More**, **Default** or **Less**. These work alongside your preset and Custom Instructions.
+
+**See the difference:** ask one question in a new chat on Default. Switch the preset, open another new chat and ask it again.
+
+Next step
+
+[Which AI Model Matches Your Style? (25 families) →](https://agent-tune.com/tests/which-ai-matches-you)
+
 ## Which setting should you change?
 
 | What you want | Where to start |
 | --- | --- |
-| A friendlier or more direct tone | Choose a preset in Base style and tone. Fine-tune warmth, lists or emoji in Characteristics. |
+| A friendlier or more direct tone | [Choose a preset](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-personality-presets) such as Friendly or Candid, then fine-tune it in Characteristics. |
 | An answer before the explanation | Save a concrete rule in Custom Instructions. Try the [straight answers example](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#anyone-straight-answers). |
 | A workflow for one project | Use [project instructions](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters). They override your general rules inside that project. Find them under ••• → Project settings → Instructions. |
 | A different speaking voice | Open Settings → Voice and [compare voice options](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices). |
 
 Pick the setting that matches the change. The starter rules to paste are in the first block above.
-
-Next step
-
-[Which AI Model Matches Your Style? (25 families) →](https://agent-tune.com/tests/which-ai-matches-you)
 
 ## Three Custom Instructions to try
 
@@ -78,25 +100,27 @@ Paste into: ChatGPT → Settings → Personalization → Custom instructions · 
 - Confirm before changing unrelated modules.
 ```
 
-For more options, [choose by role](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks), [choose by MBTI type](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#jump-to-your-mbti-type) or [write your own rules](https://agent-tune.com/tools/custom-instructions-generator#target=chatgpt-custom).
+For more options, [choose by role](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks), [choose by MBTI type](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#jump-to-your-mbti-type) or [write your own rules](https://agent-tune.com/tools/custom-instructions-generator#target=chatgpt-custom). Before you save, [check them for duplicates and clashes](https://agent-tune.com/tools/instruction-checker).
 
 ## The nine main ChatGPT voices
 
-Open **Settings → Voice → Voice** to hear the options in your account. OpenAI also lists extra voices by language, and says more are rolling out. Available voices vary by region and account.
+Open **Settings → Voice → Voice** to hear the options in your account. OpenAI also lists extra voices by language, and says more are rolling out. Available voices vary by region and account. If you switch in the middle of a voice chat, ChatGPT starts a new call in the same chat.
 
 | Voice | Style | Try it for |
 | --- | --- | --- |
-| Cove | Composed, direct | Quick answers at work |
-| Sol | Savvy, relaxed | Natural everyday conversation |
-| Maple | Cheerful, candid | Energetic brainstorming |
-| Juniper | Open, upbeat | Warm coaching & language practice |
-| Vale | Bright, curious | Study sessions & editorial review |
-| Arbor | Easygoing | Balanced everyday assistant |
-| Spruce | Calm, affirming | Steady step-by-step walkthroughs |
-| Ember | Confident, upbeat | Pitch practice & ideation |
-| Breeze | Animated, earnest | Expressive storytelling |
+| Cove | Composed and direct | Quick answers at work |
+| Sol | Savvy and relaxed | Natural everyday conversation |
+| Maple | Cheerful and candid | Energetic brainstorming |
+| Juniper | Open and upbeat | Warm coaching & language practice |
+| Vale | Bright and inquisitive | Study sessions & editorial review |
+| Arbor | Easygoing and versatile | Balanced everyday assistant |
+| Spruce | Calm and affirming | Steady step-by-step walkthroughs |
+| Ember | Confident and optimistic | Pitch practice & ideation |
+| Breeze | Animated and earnest | Expressive storytelling |
 
-For shorter spoken answers, try adding these lines to Custom Instructions.
+OpenAI says [personality presets do not currently apply to Live voice](https://help.openai.com/en/articles/20001274-chatgpt-voice), and there is no speed control. Ask out loud instead: “Speak a little slower and keep answers to two sentences.”
+
+You can also try these lines in Custom Instructions. OpenAI’s voice page does not say whether they apply to Live voice, so test them.
 
 Paste into: ChatGPT → Settings → Personalization → Custom instructions · limit 1,500 characters (Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education)
 
@@ -127,7 +151,7 @@ Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business 
 
 ### Can I combine a personality preset with Custom Instructions?
 
-Yes. A preset sets the general tone. Use a written rule for specific habits. If the two conflict, try the Default preset and test the rule again.
+Yes. A preset sets the general tone, and a written rule handles a specific habit. If the two conflict, switch to Default and test the rule again.
 
 ### Which ChatGPT voices sound British?
 
@@ -138,6 +162,8 @@ OpenAI does not label any voice as British. It says more English voices, includi
 Try saving “End after answering my question. Only ask a follow-up if you need more information to answer.”
 
 ## What changed
+
+- December 22, 2026 Added a table of the seven presets and a section on Characteristics. Matched the voice descriptions to OpenAI’s page. Noted that presets do not apply to Live voice.
 
 - December 13, 2026 Separated presets, saved rules, project instructions and speaking voices.
 
@@ -158,6 +184,8 @@ Try saving “End after answering my question. Only ask a follow-up if you need 
 - [AgentTune Research: Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
 - [AgentTune Tool: Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator)
+
+- [OpenAI on Characteristics](https://help.openai.com/en/articles/20001038-characteristics-in-chatgpt)
 
 ## Keep going
 

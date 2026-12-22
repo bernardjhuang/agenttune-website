@@ -1,4 +1,4 @@
-# What DeepSeek Pro is like to work with
+# DeepSeek Pro personality: what it’s like to work with
 
 > Answer: DeepSeek V4 Pro 0813 gave widely varying survey answers. The catch: dropped style rules at turn 8. Best for reserved, blunt style.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
@@ -357,13 +357,13 @@ Consistent with its lower Agreeableness (35.3/50) and higher DISC Dominance (6.8
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). What DeepSeek Pro is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/deepseek-pro
+Huang, B. (2026, December 22). DeepSeek Pro personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/deepseek-pro
 ```
 
 ```
 @misc{huang2026_model_deepseek_pro,
   author      = {Huang, Bernard},
-  title       = {What DeepSeek Pro is like to work with},
+  title       = {DeepSeek Pro personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-22},
