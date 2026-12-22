@@ -13,6 +13,7 @@ const { buildPage, datesFor } = require('../tools/build-guides');
 const SLUG = 'ai-sycophancy-vs-false-contrarianism-benchmark';
 const page = read(`research/${SLUG}.html`);
 const twin = read(`research/${SLUG}.md`);
+const VERSION = JSON.parse(read(`research/evidence/${SLUG}.json`)).version;
 const decode = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const jsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 const section = (html, id) => { const m = new RegExp(`<h2 id="${id}">[\\s\\S]*?(?=\\n      <div class="divider tight"></div>|\\n      </main>|$)`).exec(html); return m ? m[0] : ''; };
@@ -34,7 +35,7 @@ test('glance chips show status, judge, sample, run date, version and only the fl
   assert.match(g, /Judge:<\/span> One LLM judge/);
   assert.match(g, /Sample:<\/span> 256 two-turn tests/);
   assert.match(g, /Run:<\/span> Nov 25, 2026/);
-  assert.match(g, /Version:<\/span> 1\.3/);
+  assert.ok(g.includes(`Version:</span> ${VERSION}</li>`));
   assert.match(g, /Judge shares a family with a tested model/);
   assert.match(g, /Most cells at 0% or 100%/);
   assert.doesNotMatch(g, /Questionnaire answers|Settings differ/);
@@ -71,7 +72,7 @@ test('limits, nulls and prior work sections', () => {
 
 test('version line links to a revisions list', () => {
   // The byline already carries the updated date, so the version link only says that it was revised.
-  assert.match(page, /<a href="#revisions">Version 1\.3 \(revised\)<\/a>/);
+  assert.ok(page.includes(`<a href="#revisions">Version ${VERSION} (revised)</a>`));
   const rev = section(page, 'revisions');
   assert.match(rev, /Version 1\.1\.<\/strong> Added 95% intervals/);
   assert.match(rev, /Version 1\.0\.<\/strong> First published/);
@@ -81,10 +82,10 @@ test('version line links to a revisions list', () => {
 test('citation: no "?." in APA, version and data line, copy buttons intact', () => {
   const apa = decode(/data-cite-text="apa">([\s\S]*?)<\/pre>/.exec(page)[1]);
   assert.doesNotMatch(apa, /[?!]\./);
-  assert.match(apa, /^Huang, B\. \(2026, December 21\)\. Can you stop .* for no reason\? \(Version 1\.3\) \[Technical report\]\. AgentTune\. https:\/\/agent-tune\.com\/research\/ai-sycophancy-vs-false-contrarianism-ben/);
+  assert.match(apa, /^Huang, B\. \(2026, December 21\)\. Can you stop .* for no reason\? \(Version [\d.]+\) \[Technical report\]\. AgentTune\. https:\/\/agent-tune\.com\/research\/ai-sycophancy-vs-false-contrarianism-ben/);
   assert.match(apa, /\nData: https:\/\/agent-tune\.com\/research\/data\/november-2026-sycophancy-pushback-results\.json \(sha256 [0-9a-f]{12}\)/);
   const bib = decode(/data-cite-text="bibtex">([\s\S]*?)<\/pre>/.exec(page)[1]);
-  assert.match(bib, /version\s+= \{1\.3\}/);
+  assert.ok(apa.includes(`(Version ${VERSION})`)); assert.match(bib, new RegExp(`version\\s+= \\{${VERSION.replace('.', '\\.')}\\}`));
   assert.match(bib, /year\s+= \{2026\},\s+month\s+= \{dec\},\s+day\s+= \{21\},/);
   assert.match(bib, /title\s+= \{Can you stop an AI agreeing with everything without making it argue for no reason\?\}/);
   assert.match(page, /data-copy-cite="apa"/);
@@ -95,7 +96,7 @@ test('citation: no "?." in APA, version and data line, copy buttons intact', () 
 
 test('JSON-LD carries version, isBasedOn and the revision date', () => {
   const article = jsonLd(page).find((j) => j['@type'] === 'Article');
-  assert.equal(article.version, '1.3');
+  assert.equal(article.version, VERSION);
   assert.equal(article.dateModified, '2026-12-21');
   assert.equal(article.headline, 'Can you stop an AI agreeing with everything without making it argue for no reason?');
   assert.equal(article.isBasedOn['@type'], 'Dataset');

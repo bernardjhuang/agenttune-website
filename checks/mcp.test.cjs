@@ -34,10 +34,11 @@ test('MCP rejects malformed envelopes and validates arguments before asset reads
   for(const input of ['{', 'null','false','1','"text"','[]','{}',JSON.stringify({...rpc('ping'),id:null}),JSON.stringify({...rpc('ping'),id:{x:1}}),JSON.stringify({...rpc('ping'),params:[]}),JSON.stringify({...rpc('ping'),result:{}})]) assert.equal((await call(input)).status,400,input);
   const old=reads;
   for(const args of [null,[], 'x',{system:4},{extra:true}]) {
-    const r=await (await call(rpc('tools/call',{name:'list_tunings',arguments:args}))).json();assert.equal(r.error.code,-32602);
+    const r=await (await call(rpc('tools/call',{name:'list_tunings',arguments:args}))).json();assert.equal(r.result.isError,true);assert.match(r.result.content[0].text,/^Invalid arguments for list_tunings: /);
   }
   assert.equal(reads,old);
-  for(const name of ['get_tuning','get_test_spec']) assert.equal((await (await call(rpc('tools/call',{name}))).json()).error.code,-32602);
+  for(const name of ['get_tuning','get_test_spec']) assert.equal((await (await call(rpc('tools/call',{name}))).json()).result.isError,true);
+  assert.equal((await (await call(rpc('tools/call',{name:'no_such_tool'}))).json()).error.code,-32602);
 });
 test('MCP bounds even unadvertised bodies, handles notifications and validates HTTP headers',async()=>{
   assert.equal((await call(' '.repeat(65537))).status,413);
@@ -93,12 +94,12 @@ test('MCP free tools discovery returns the public catalog in both structured and
   assert.equal(list.result.tools.length,22);
   const spec=list.result.tools.find(t=>t.name==='get_free_tools');assert.ok(spec.outputSchema);assert.equal(spec.annotations.readOnlyHint,true);
   const r=await (await call(rpc('tools/call',{name:'get_free_tools'}))).json();assert.equal(r.result.structuredContent.tools.length,8);assert.match(r.result.content[0].text,/8 local browser tools/);assert.ok(r.result.content[0].text.length<r.result.structuredContent.tools.length*400,'text is a summary, not the catalog again');
-  const old=reads;const bad=await (await call(rpc('tools/call',{name:'get_free_tools',arguments:{text:'private'}}))).json();assert.equal(bad.error.code,-32602);assert.equal(reads,old);
+  const old=reads;const bad=await (await call(rpc('tools/call',{name:'get_free_tools',arguments:{text:'private'}}))).json();assert.equal(bad.result.isError,true);assert.doesNotMatch(bad.result.content[0].text,/private/);assert.equal(reads,old);
 });
 
-test('MCP 1.12.0 tools check/convert/build instructions, query roles & pods, query model profiles, compare models, recommend rules, and serve prompts & URI resources',async()=>{
+test('MCP 1.13.0 tools check/convert/build instructions, query roles & pods, query model profiles, compare models, recommend rules, and serve prompts & URI resources',async()=>{
   const init=await (await call(rpc('initialize'))).json();
-  assert.equal(init.result.serverInfo.version,'1.12.0');const facts=require('../tools/site-facts.json').counts;assert.equal(init.result.serverInfo.version,facts.mcp_version);assert.equal((await (await call(rpc('tools/list'))).json()).result.tools.length,facts.mcp_tools);
+  assert.equal(init.result.serverInfo.version,'1.13.0');const facts=require('../tools/site-facts.json').counts;assert.equal(init.result.serverInfo.version,facts.mcp_version);assert.equal((await (await call(rpc('tools/list'))).json()).result.tools.length,facts.mcp_tools);
   assert.ok(init.result.capabilities.prompts);
   assert.ok(init.result.capabilities.resources);
   const getInfo=await (await call(null,{method:'GET'})).text();
@@ -181,7 +182,7 @@ test('MCP 1.12.0 tools check/convert/build instructions, query roles & pods, que
   for(const k of Object.keys(cmp.result.structuredContent.comparisons[0]))assert.ok(cmpProps.includes(k),`compare_models undeclared key: ${k}`);
 
   const badCmp=await (await call(rpc('tools/call',{name:'compare_models',arguments:{models:['claude-opus']}}))).json();
-  assert.equal(badCmp.error.code,-32602);
+  assert.equal(badCmp.result.isError,true);
 
   const rec=await (await call(rpc('tools/call',{name:'recommend_rules',arguments:{goal:'anti-sycophancy',destination:'chatgpt'}}))).json();
   assert.ok(!rec.result.isError);
@@ -251,7 +252,7 @@ test('MCP sends bodies once: text is a short summary, structuredContent carries 
   const data=(await tool('get_resource',{id,section:'data'})).result;
   assert.match(data.structuredContent.body,/\| Prompt style/);assert.ok(data.structuredContent.body.length<full.structuredContent.body.length);
   const bad=(await tool('get_resource',{id:'ai-sycophancy-benchmark'})).result;assert.equal(bad.isError,true);assert.match(bad.content[0].text,/Nearest: .*ai-sycophancy-vs-false-contrarianism-benchmark/);
-  const badSection=await tool('get_resource',{id,section:'half'});assert.equal(badSection.error.code,-32602);assert.match(badSection.error.message,/"section".*summary, data, full/);
+  const badSection=(await tool('get_resource',{id,section:'half'})).result;assert.equal(badSection.isError,true);assert.match(badSection.content[0].text,/"section".*summary, data, full/);
 });
 test('MCP list_resources matches every word across title, id and summary, ranks, pages and keeps rows compact',async()=>{
   const r=(await tool('list_resources',{query:'instruction budget'})).result.structuredContent;
@@ -295,9 +296,9 @@ test('MCP find routes a need to the top 5 with the next call, and errors name fi
   const f=(await tool('find',{intent:'cite the instruction budget study'})).result;
   assert.ok(f.structuredContent.results.length<=5);assert.equal(f.structuredContent.results[0].id,'ai-instruction-budget-cliff-lost-in-the-middle');assert.equal(f.structuredContent.results[0].next.tool,'get_study');await conformsTool('find',f.structuredContent);
   const style=(await tool('find',{intent:'claude code output style direct and skeptical'})).result.structuredContent;assert.ok(style.results.some(r=>r.kind==='output-style'));assert.ok(style.tool_hints.some(h=>h.tool==='list_output_styles'));
-  const e=await tool('get_tuning',{system:'mbti'});assert.match(e.error.message,/missing required "slug"/);
-  const e2=await tool('convert_instructions',{text:'x',destination:'nope'});assert.match(e2.error.message,/"destination" \(expected one of: .*chatgpt/);
-  const e3=await tool('list_roles',{bogus:1});assert.match(e3.error.message,/unknown argument "bogus" \(allowed: group, query\)/);
+  const e=(await tool('get_tuning',{system:'mbti'})).result;assert.match(e.content[0].text,/missing required "slug"/);
+  const e2=await tool('convert_instructions',{text:'x',destination:'nope'});assert.match(e2.result.content[0].text,/"destination" \(expected one of: .*chatgpt/);
+  const e3=await tool('list_roles',{bogus:1});assert.match(e3.result.content[0].text,/unknown argument "bogus" \(allowed: group, query\)/);
   const nearestTuning=(await tool('get_tuning',{system:'mbti',slug:'intz'})).result;assert.match(nearestTuning.content[0].text,/Nearest: .*intj/);
 });
 test('MCP build_preferences accepts defaults for every field and reports them; get_model_profile passes verdict and rules through',async()=>{
@@ -305,7 +306,7 @@ test('MCP build_preferences accepts defaults for every field and reports them; g
   assert.ok(!p.isError);assert.deepEqual(Object.keys(p.structuredContent.defaults_applied).sort(),['challenge','format','questions','tone']);assert.match(p.structuredContent.markdown,/Start with the answer/);
   await conformsTool('build_preferences',p.structuredContent);
   const none=(await tool('build_preferences',{})).result;assert.ok(!none.isError);assert.equal(Object.keys(none.structuredContent.defaults_applied).length,5);
-  const bad=await tool('build_preferences',{tone:'sarcastic'});assert.match(bad.error.message,/"tone" \(expected one of: direct, warm, neutral\)/);
+  const bad=(await tool('build_preferences',{tone:'sarcastic'})).result;assert.equal(bad.isError,true);assert.match(bad.content[0].text,/"tone" \(expected one of: direct, warm, neutral\)/);
   const mp=(await tool('get_model_profile',{model:'claude-opus'})).result;await conformsTool('get_model_profile',mp.structuredContent);
   assert.ok(Array.isArray(mp.structuredContent.plain_verdict)&&mp.structuredContent.plain_verdict.length>=2);assert.ok(Array.isArray(mp.structuredContent.top_rules)&&mp.structuredContent.top_rules.length>=1);assert.match(mp.content[0].text,/Verdict \(family-level, current checkpoint /);assert.match(mp.structuredContent.plain_verdict_scope,/^family-level \(current checkpoint /);assert.ok(mp.structuredContent.n_valid>0);
 });

@@ -38,26 +38,26 @@ test('model-baselines.json covers all 25 active model families with complete 6-s
 
 test('AgentTuneModelMatch ranks all 6 classic surveys cleanly and excludes 100% abstainers from AI model recommendations', () => {
   const b5 = M.compareBigFive({ O: 44, C: 45, E: 30, A: 46, N: 12 }, baselines.models);
-  assert.equal(b5.total_compared, 25);
+  assert.equal(b5.total_compared, 24);
   assert.equal(b5.closest.length, 3);
   assert.ok(b5.closest[0].similarity >= b5.closest[1].similarity);
   assert.ok(b5.opposite && b5.opposite.similarity <= b5.closest[0].similarity);
 
   const hx = M.compareHexaco({ H: 4.9, E: 2.0, X: 3.8, A: 4.9, C: 4.8, O: 4.5 }, baselines.models);
-  assert.equal(hx.total_compared, 25);
+  assert.equal(hx.total_compared, 24);
   assert.ok(hx.closest[0].similarity >= 90);
 
   const dc = M.compareDisc({ D: 10, I: 10, S: 14, C: 16 }, baselines.models);
-  assert.equal(dc.total_compared, 25);
+  assert.equal(dc.total_compared, 24);
 
   const en = M.compareEnneagram({ 1: 14, 2: 14, 3: 10, 4: 10, 5: 15, 6: 12, 7: 11, 8: 8, 9: 13 }, baselines.models);
-  assert.equal(en.total_compared, 25);
+  assert.equal(en.total_compared, 24);
 
   const att = M.compareAttachment(1.2, 2.5, baselines.models);
-  assert.equal(att.total_compared, 25);
+  assert.equal(att.total_compared, 24);
 
   const mb = M.compareMbti({ 'I-E': 4, 'N-S': 4, 'T-F': 4, 'J-P': 4 }, baselines.models);
-  assert.equal(mb.total_compared, 25);
+  assert.equal(mb.total_compared, 24);
 
   const profMatch = M.compareAiMatchProfile({ warmth: 0.2, structure: 0.7, candor: 0.8, curiosity: 0.6, energy: 0.1, fluidity: 0.9, pushback: 0.9 }, baselines.models);
   assert.equal(profMatch.total_compared, 24);

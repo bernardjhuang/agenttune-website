@@ -75,7 +75,8 @@ test('every page, data file and card is published, and the copies agree', () => 
     for (const q of graph.find((g) => g['@type'] === 'FAQPage').mainEntity) assert.ok(decode(html).includes(q.name), q.name);
   }
   const hub = read('stats/index.html'); assert.equal([...hub.matchAll(/data-row /g)].length, all.length);
-  assert.equal(JSON.parse(read('stats/index.json')).count, all.length);
+  // A statistic shown on a topic page and on a model page is one statistic.
+  assert.equal(JSON.parse(read('stats/index.json')).count, new Set(all.map((s) => s.id)).size);
 });
 
 test('every question chart is on its page, with its image, its embed code and its numbers in the copies', () => {

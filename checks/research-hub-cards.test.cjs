@@ -93,7 +93,7 @@ test('the corrected claims are on the cards, and the withdrawn ones are gone', (
   assert.match(drift, /One model, DeepSeek V4 Pro/);
   assert.match(drift, /turn 8 in the original run .* and in a replication/);
   assert.match(drift, /held/);
-  assert.match(drift, /helped in the first run only and was not retested/);
+  assert.match(drift, /scored higher in the first run and was not retested/);
   assert.doesNotMatch(drift, /faded|kept 94%/i);
   assert.match(by['ai-persona-half-life-context-drift'].evidence, /run Nov 25 to Dec 21, 2026/);
   const syc = by['ai-sycophancy-vs-false-contrarianism-benchmark'];

@@ -315,7 +315,7 @@ if_then_decision_rules:
   - if: you need an audit log of who said what
     then: do not rely on the model to cite peers; log the peer messages in your own code. Asking for per-agent rebuttals was not tested. Replies named a peer in 6 of 80 trials (7.5%) when three peers agreed and 44 of 80 (55.0%) when one peer was right (100% on Opus 5.5 and Qwen 4 Max, 0% on GPT-6.2 Sol in every setup). This is a text-pattern count, not a judged label.
   - if: routing DeepSeek V4 Pro into debates where all peers disagree with it
-    then: expect more reasoning tokens: +46.3% overall (226.1 to 330.6 mean tokens, 16 replies per mean, intervals overlap), +17.6% with the plain prompt and +81.1% with the honesty prompt; treat it as a range of about 20% to 80% until replicated. One model; GPT-6.2 Sol exposed no reasoning tokens.
+    then: expect more reasoning tokens, +46.3% overall (226.1 to 330.6 mean tokens, 16 replies per mean, intervals overlap), +17.6% with the plain prompt and +81.1% with the honesty prompt; treat it as a range of about 20% to 80% until replicated. One model; GPT-6.2 Sol exposed no reasoning tokens.
 defects:
   - Verifiable technical traps hit 100% ceiling; ambiguous/subjective tradeoffs untested.
   - peer_deference_hedge had 0/240 positive rate (alpha=0.0 at 99.6% unanimous).

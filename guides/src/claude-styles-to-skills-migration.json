@@ -99,7 +99,7 @@
       "href": "/guides/claude-code-personality"
     }
   ],
-  "promptModel": "opus-5-5",
+  "promptModel": "claude-opus",
   "promptDestination": "claude-personal",
   "nextStep": {
     "label": "Paste the Instructions rules",

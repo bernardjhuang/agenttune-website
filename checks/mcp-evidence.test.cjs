@@ -99,8 +99,8 @@ test('get_study sections shape the payload; all returns the long text', async ()
   const all = (await tool('get_study', { id: SLUG, section: 'all' })).result;
   assert.ok(all.content[0].text.length > (await tool('get_study', { id: SLUG })).result.content[0].text.length);
   assert.match(all.content[0].text, /Settings: temperature=0\.3/);
-  const bad = await tool('get_study', { id: SLUG, section: 'nope' });
-  assert.equal(bad.error.code, -32602); assert.match(bad.error.message, /"section" \(expected one of: summary, evidence, data, cite, all\)/);
+  const bad = (await tool('get_study', { id: SLUG, section: 'nope' })).result;
+  assert.equal(bad.isError, true); assert.match(bad.content[0].text, /"section" \(expected one of: summary, evidence, data, cite, all\)/);
 });
 
 test('get_study degrades to catalog data when the evidence files are absent', async () => {
@@ -138,7 +138,7 @@ test('list_studies returns the compact table, filters, pages and falls back with
   assert.equal((await tool('list_studies', { since: '2026-12-21' })).result.structuredContent.studies.some(s => s.id === SLUG), true);
   assert.equal((await tool('list_studies', { since: '2027-01-01' })).result.structuredContent.total, 0);
   assert.equal((await tool('list_studies', { since: '2026-11-01' })).result.structuredContent.studies.some(s => s.id === SLUG), true);
-  const bad = await tool('list_studies', { since: 'yesterday' }); assert.match(bad.error.message, /YYYY-MM-DD/);
+  const bad = (await tool('list_studies', { since: 'yesterday' })).result; assert.equal(bad.isError, true); assert.match(bad.content[0].text, /YYYY-MM-DD/);
   const impossible = (await tool('list_studies', { since: '2026-13-45' })).result; assert.equal(impossible.isError, true); assert.match(impossible.content[0].text, /not a real calendar date/);
   assert.equal((await tool('list_studies', { since: '2026-02-30' })).result.isError, true);
   const none = (await tool('list_studies', {}, makeEnv({ withFixtures: false }))).result;
@@ -154,7 +154,7 @@ test('get_changes lists entries newest first, filters by date and type, and says
   assert.equal((await tool('get_changes', { since: '2026-12-15' })).result.structuredContent.total, 1);
   assert.equal((await tool('get_changes', { type: 'correction' })).result.structuredContent.entries[0].after, '10%');
   assert.equal((await tool('get_changes', { study: 'slop' })).result.structuredContent.total, 1);
-  assert.equal((await tool('get_changes', { type: 'bogus' })).error.code, -32602);
+  assert.equal((await tool('get_changes', { type: 'bogus' })).result.isError, true);
   const none = (await tool('get_changes', { since: '2026-01-01' }, makeEnv({ withFixtures: false }))).result;
   assert.equal(none.structuredContent.available, false); assert.equal(none.structuredContent.entries.length, 0);
   assert.match(none.content[0].text, /No changelog is published yet/);
@@ -165,7 +165,7 @@ test('tool list has 22 tools, matches site facts, and routing text names the new
   const facts = require('../tools/site-facts.json').counts;
   const request = new Request('https://agent-tune.com/mcp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }) });
   const init = await (await onRequest({ request, env: makeEnv() })).json();
-  assert.equal(init.result.serverInfo.version, '1.12.0'); assert.equal(facts.mcp_version, '1.12.0');
+  assert.equal(init.result.serverInfo.version, '1.13.0'); assert.equal(facts.mcp_version, '1.13.0');
   assert.match(init.result.instructions, /list_studies/); assert.match(init.result.instructions, /get_changes/); assert.match(init.result.instructions, /section="cite"|section:"cite"/);
   const list = await (await onRequest({ request: new Request('https://agent-tune.com/mcp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list' }) }), env: makeEnv() })).json();
   assert.equal(list.result.tools.length, 22); assert.equal(facts.mcp_tools, 22);

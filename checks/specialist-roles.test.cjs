@@ -63,7 +63,10 @@ test("all 25 specialist role templates pass core.check() with zero findings and 
     const rawMd = read(`library/roles/${r.slug}.md`);
     assert.equal(bodyMd.trim(), r.templateBody.trim(), `${r.slug} body export mismatch`);
     assert.ok(rawMd.includes("agenttune_version: 2"), `${r.slug}.md missing front-matter`);
-    assert.ok(rawMd.endsWith(bodyMd), `${r.slug}.md must end with exact body`);
+    // The page's evidence and questions follow the template, so the copy holds what the page holds.
+    const at = rawMd.indexOf(bodyMd.trim());
+    assert.ok(at > 0, `${r.slug}.md must contain the exact body`);
+    assert.match(rawMd.slice(at + bodyMd.trim().length), /^\s+---\s+The role prompt ends above this line\./, `${r.slug}.md must say where the prompt ends`);
   }
 });
 

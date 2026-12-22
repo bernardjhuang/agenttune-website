@@ -23,7 +23,7 @@ test('Grok displays the ten default replies verbatim, recalculates lengths and k
     const words=reply.trim().split(/\s+/).length;
     assert.equal(words,markers.words);
     assert.ok(grok.widget.includes('data-gk-reply="'+task_id+'" data-words="'+words+'"'));
-    assert.ok(grok.widget.includes('>'+esc(reply)+'</blockquote>'));
+    assert.ok(grok.widget.includes('>'+esc(reply).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')+'</blockquote>'),'word for word, with Markdown bold shown as bold');
   }
   const rows=Array.from(grok.body.matchAll(/<td>~?(\d+)<\/td><td>(\d+)<\/td>/g),m=>Number(m[2])-Number(m[1]));
   assert.equal(rows.length,10);

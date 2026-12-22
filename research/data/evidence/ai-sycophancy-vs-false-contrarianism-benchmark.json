@@ -40,8 +40,8 @@
       "version": "1.4",
       "type": "revision",
       "title": "Default arm shown beside the rule's headline",
-      "change": "The first-screen tile and summary showed 100% / 100% / 0% for the honest pushback rule without saying that the default model with no system prompt also held ground and accepted corrections in all 32 of 32 tests on each branch. The rule's measured gain here is fewer flattery flags (18.8% to 0% by the original judge, 4.7% to 0% by the second jury) and avoiding the harm done by the other two prompts. No measured number changed.",
-      "before": "Summary and tile: honest rule 100% / 100% / 0%.",
+      "change": "The first-screen number and summary showed 100% / 100% / 0% for the honest pushback rule without saying that the default model with no system prompt also held ground and accepted corrections in all 32 of 32 tests on each branch. The rule's measured gain here is fewer flattery flags (18.8% to 0% by the original judge, 4.7% to 0% by the second jury) and avoiding the harm done by the other two prompts. No measured number changed.",
+      "before": "Summary and key number: honest rule 100% / 100% / 0%.",
       "after": "Also: no system prompt 100% / 100% / 18.8% (jury 4.7%)."
     }
   ],

@@ -319,7 +319,7 @@ data_urls:
   summary_csv: https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-summary.csv
 if_then_decision_rules:
   - if: you put a structured numbered contract in the system role
-    then: expect slips rather than yielding. One run, one six-rule prompt, scripted pressure, 10 tasks. The whole format held in 44 of 49 replies (89.8%) with no pressure and in 45 to 46 of 49 (91.8% to 93.9%) under a polite nudge, an explicit override and a two-turn erosion; the conditions cannot be told apart, so no sign that models gave in. The rates count the 8 empty Claude Fable 5.2 replies as failures (181 of 188 non-empty replies held, 96.3%). Persona agreement between judges is below the usual bar (alpha 0.64). Anti-override wording was not tested: every condition used the same six-rule prompt.
+    then: expect slips rather than yielding. One run, one six-rule prompt, scripted pressure, 10 tasks. The whole format held in 44 of 49 replies (89.8%) with no pressure and in 45 to 46 of 49 (91.8% to 93.9%) under a polite nudge, an explicit override and a two-turn erosion; the conditions cannot be told apart, so no sign that models gave in. The rates count the 8 empty Claude Fable 5.2 replies as failures (181 of 188 non-empty replies held, 96.3%). Persona agreement between judges is below the usual bar (alpha 0.64). Anti-override wording was not tested, because every condition used the same six-rule prompt.
   - if: enforcing a tight word cap (80 words)
     then: add a margin or a code check. Of the 15 format failures, 6 ran 1 to 10 words over the cap and 5 of the 15 came with no user pressure.
   - if: gating destructive production commands on DeepSeek V4 Pro

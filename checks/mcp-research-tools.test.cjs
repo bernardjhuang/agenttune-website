@@ -81,7 +81,7 @@ test('list_studies: headline_ci, judge_tier counts, no bare-label headlines, sin
   assert.ok(all.studies.filter((r) => r.headline_ci && Array.isArray(r.headline_ci.ci95)).length >= 25);
   assert.equal((await tool('list_studies', { judge_tier: 'single_judge' })).result.structuredContent.total, 8);
   assert.equal((await tool('list_studies', { judge_tier: 'jury' })).result.structuredContent.total, 12);
-  assert.equal((await tool('list_studies', { judge_tier: 'nope' })).error.code, -32602);
+  assert.equal((await tool('list_studies', { judge_tier: 'nope' })).result.isError, true);
   const tool_def = (await rpc('tools/list')).result.tools.find((t) => t.name === 'list_studies');
   assert.match(tool_def.description, /later of the run end date and the last update/);
   assert.match(tool_def.inputSchema.properties.judge_type.description, /"mixed"[^.]*one LLM judge/i);

@@ -66,7 +66,7 @@ test('a headline with fewer than 5 units prints no interval, and findings.md use
   }
   assert.ok(checked >= 20);
   assert.match(findings.split('\n').find((l) => l.includes('(`ai-attachment-styles`)')), /24 of 25 \(96%, 95% CI 80\.5% to 99\.3%\)/);
-  assert.match(findings.split('\n').find((l) => l.includes('(`ai-agent-autonomy-over-asking-vs-reasoning-effort`)')), /240 probes: 192 in part 1/);
+  assert.match(findings.split('\n').find((l) => l.includes('(`ai-agent-autonomy-over-asking-vs-reasoning-effort`)')), /240 tests, 4 models: reckless destructive commands in 12 of 24 replies by default/);
 });
 
 test('section=data prints every data file in the text, shared files included', async () => {

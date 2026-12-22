@@ -64,10 +64,9 @@ test("models are families: links made with the older version ids still work and 
   const { AT_PROMPTS: p, ATPlatforms: reg } = load();
   const old = { "astra-6": "gpt-astra", "sol-6": "gpt-sol", "fable-5-1": "claude-fable", "opus-5-5": "claude-opus", "gemini-neon": "gemini-pro", "grok-4-7": "grok", "deepseek-v4": "deepseek-pro" };
   for (const [from, to] of Object.entries(old)) assert.equal(p.modelFor(from).id, to);
-  const families = JSON.parse(fs.readFileSync(path.join(root, "models/index.json"), "utf8")).models.map(m => m.slug || m.family_slug);
   for (const m of reg.models) {
     assert.doesNotMatch(m.name + m.fullName + m.note + m.rules.join(" "), /\d\.\d|\b(?:Astra|Sol|Grok|Fable|Opus|Neon) \d/, m.id + " names a version that will go out of date");
-    if (m.id !== "any") assert.ok(families.includes(m.profile), m.id + " links to a model page that does not exist");
+    if (m.id !== "any") assert.ok(m.profile && fs.existsSync(path.join(root, "models/src", m.profile + ".json")), m.id + " links to a model page that does not exist");
   }
   for (const app of reg.apps) for (const id of app.models) assert.ok(reg.models.some(m => m.id === id), app.id + " lists unknown model " + id);
 });
@@ -113,7 +112,7 @@ test("all generated library shortcuts and guide controls use registered models",
   for (const name of fs.readdirSync(path.join(root, "guides/src"))) {
     const spec = JSON.parse(fs.readFileSync(path.join(root, "guides/src", name)));
     if (!spec.promptModel) continue;
-    assert.ok(ids.has(spec.promptModel));
+    assert.ok(ids.has(spec.promptModel), spec.slug + " names " + spec.promptModel);
     assert.ok(p.destinations(spec.promptModel).some(d => d.id === (spec.promptDestination || "anywhere")));
     const html = fs.readFileSync(path.join(root, "guides", spec.slug + ".html"), "utf8");
     assert.ok(html.includes('data-guide-model="' + spec.promptModel + '"'));
