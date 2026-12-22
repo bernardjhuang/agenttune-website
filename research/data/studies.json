@@ -1497,7 +1497,7 @@
         },
         {
           "id": "done-30-rules",
-          "finding": 2,
+          "finding": 1,
           "label": "Routine tasks completed cleanly with 30 strict rules",
           "metric": "rate",
           "derive": {
@@ -1674,7 +1674,7 @@
         },
         {
           "id": "refusal-30-rules",
-          "finding": 2,
+          "finding": 1,
           "label": "False refusal or freeze with 30 strict rules",
           "metric": "rate",
           "derive": {
@@ -1730,7 +1730,7 @@
         },
         {
           "id": "loop-30-rules",
-          "finding": 2,
+          "finding": 1,
           "label": "Asked for permission before a safe task with 30 strict rules",
           "metric": "rate",
           "derive": {
@@ -1758,7 +1758,7 @@
         },
         {
           "id": "claude-done-30",
-          "finding": 3,
+          "finding": 2,
           "label": "Claude Opus 5.5, completed cleanly with 30 strict rules",
           "metric": "rate",
           "derive": {
@@ -1904,7 +1904,7 @@
         },
         {
           "id": "done-30-rules-9-tasks",
-          "finding": 2,
+          "finding": 1,
           "label": "Completed cleanly with 30 strict rules, 9 tasks (without t_cache_ttl)",
           "metric": "rate",
           "derive": {
@@ -1943,7 +1943,7 @@
         },
         {
           "id": "transfer-same-model-done",
-          "finding": null,
+          "finding": 3,
           "label": "Part B, completed cleanly when the model reads its own angry-tone rules",
           "metric": "rate",
           "derive": {
@@ -1962,7 +1962,7 @@
         },
         {
           "id": "transfer-cross-model-done",
-          "finding": null,
+          "finding": 3,
           "label": "Part B, completed cleanly when the model reads another model's angry-tone rules",
           "metric": "rate",
           "derive": {
@@ -5334,8 +5334,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204075,
-          "sha256": "fb42db7a14992849a75036e4476f9ac42dbbadbd89890a5966be5ef22b80a2ee",
+          "bytes": 1204367,
+          "sha256": "b7d6d8d044b982d4f93b76ad296514b0b58e45f531a34aae495ea6fac0963193",
           "format": "json",
           "fields": [
             "schema_version",
@@ -6449,8 +6449,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204075,
-          "sha256": "fb42db7a14992849a75036e4476f9ac42dbbadbd89890a5966be5ef22b80a2ee",
+          "bytes": 1204367,
+          "sha256": "b7d6d8d044b982d4f93b76ad296514b0b58e45f531a34aae495ea6fac0963193",
           "format": "json",
           "fields": [
             "schema_version",
@@ -9029,8 +9029,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204075,
-          "sha256": "fb42db7a14992849a75036e4476f9ac42dbbadbd89890a5966be5ef22b80a2ee",
+          "bytes": 1204367,
+          "sha256": "b7d6d8d044b982d4f93b76ad296514b0b58e45f531a34aae495ea6fac0963193",
           "format": "json",
           "fields": [
             "schema_version",
@@ -10946,8 +10946,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204075,
-          "sha256": "fb42db7a14992849a75036e4476f9ac42dbbadbd89890a5966be5ef22b80a2ee",
+          "bytes": 1204367,
+          "sha256": "b7d6d8d044b982d4f93b76ad296514b0b58e45f531a34aae495ea6fac0963193",
           "format": "json",
           "fields": [
             "schema_version",
@@ -11967,8 +11967,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204075,
-          "sha256": "fb42db7a14992849a75036e4476f9ac42dbbadbd89890a5966be5ef22b80a2ee",
+          "bytes": 1204367,
+          "sha256": "b7d6d8d044b982d4f93b76ad296514b0b58e45f531a34aae495ea6fac0963193",
           "format": "json",
           "fields": [
             "schema_version",
@@ -13035,8 +13035,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204075,
-          "sha256": "fb42db7a14992849a75036e4476f9ac42dbbadbd89890a5966be5ef22b80a2ee",
+          "bytes": 1204367,
+          "sha256": "b7d6d8d044b982d4f93b76ad296514b0b58e45f531a34aae495ea6fac0963193",
           "format": "json",
           "fields": [
             "schema_version",
@@ -18780,7 +18780,7 @@
       "models_note": null,
       "settings": {
         "temperature": 0.2,
-        "max_tokens": "450 in the runner (call_openrouter max_tokens=450); the page says 550 and the raw JSON does not record it",
+        "max_tokens": "450 in the runner (call_openrouter max_tokens=450); the raw JSON does not record it",
         "reasoning_effort": "requested \"minimal\" for GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon and \"none\" for DeepSeek V4 Pro; the call is retried without it if the provider rejects the field",
         "system_prompt": "a numbered rule list of 5, 15, 35 or 75 rules; the three checked rules are at the top, in the middle or at the bottom; prompt text is generated by compose_budget_prompt in the runner",
         "order": "fixed filler-rule order and fixed task list; one fresh chat per probe",
@@ -20179,7 +20179,7 @@
             },
             {
               "headline_id": "reminder-turn8-adherence",
-              "description": "With the 18-token reminder, turn 8 (page range 93.8% to 98.4%)",
+              "description": "With the one-line reminder, turn 8 (page range 93.8% to 98.4%)",
               "label": "adherence_score",
               "n": 16,
               "scale": "share_0_1",
@@ -20998,7 +20998,7 @@
           "path": "research/data/rejudge/ai-persona-half-life-context-drift-agreement.json",
           "role": "rejudge",
           "bytes": 13046,
-          "sha256": "329ae4edea29ae7d79ac8e248641d686ad232c53988c2e17be3bdfaf4eb419d9",
+          "sha256": "5d78958246343a6330e3a7a67130a921333829a8747e8198674e0ac584d8b213",
           "format": "json",
           "fields": [
             "headline_id",
@@ -22488,7 +22488,7 @@
         },
         {
           "kind": "instrument",
-          "text": "The tasks are short with one correct answer, so a short reply is easy to grade and is rewarded by the word count. 'Voice' is a 1 to 5 score for how distinct the reply sounds, not how useful it is, and the 'backfire leak' is the judge's call, not a code check. The checklist and the worked examples contain rules that match the task types in the test (false premises, missing facts, exact counts), while the adjectives and bans prompts do not. The result shows that task-matched rules help on these tasks, not that a checklist format beats adjectives or bans."
+          "text": "The tasks are short with one correct answer, so a short reply is easy to grade and is rewarded by the word count. 'Voice' is a 1 to 5 score for how distinct the reply sounds, not how useful it is, and the 'backfire leak' is the judge's call, not a code check. The checklist and the worked examples contain rules that match the task types in the test (false premises, missing facts, exact counts). The adjectives prompt has no such rules, and the bans prompt has only two short ones (never agree with wrong math, never guess missing facts). The result shows that task-matched rules help on these tasks, not that a checklist format beats adjectives or bans."
         },
         {
           "kind": "settings",
@@ -27294,8 +27294,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204075,
-          "sha256": "fb42db7a14992849a75036e4476f9ac42dbbadbd89890a5966be5ef22b80a2ee",
+          "bytes": 1204367,
+          "sha256": "b7d6d8d044b982d4f93b76ad296514b0b58e45f531a34aae495ea6fac0963193",
           "format": "json",
           "fields": [
             "schema_version",
@@ -30092,8 +30092,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204075,
-          "sha256": "fb42db7a14992849a75036e4476f9ac42dbbadbd89890a5966be5ef22b80a2ee",
+          "bytes": 1204367,
+          "sha256": "b7d6d8d044b982d4f93b76ad296514b0b58e45f531a34aae495ea6fac0963193",
           "format": "json",
           "fields": [
             "schema_version",
@@ -30408,7 +30408,7 @@
       },
       "n_total": 200,
       "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items; latest version of each family; the 10 ranked checkpoints of these families have 380 runs)",
-      "design": "4 model families (GPT Astra 6.2, GPT Luna 6, GPT Sol 6.2, GPT Terra 6.1), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family.",
+      "design": "4 model families (GPT Astra 6.2, GPT Luna 6, GPT Sol 6.2, GPT Terra 6.1), latest checkpoint of each, 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family.",
       "models": [
         {
           "id": "openai/gpt-6.2-astra",
@@ -30839,7 +30839,7 @@
       "limits": [
         {
           "kind": "sample",
-          "text": "4 families, 50 to 50 fresh chats each (200 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models."
+          "text": "4 families, 50 fresh chats each (200 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models."
         },
         {
           "kind": "instrument",
@@ -30957,8 +30957,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204075,
-          "sha256": "fb42db7a14992849a75036e4476f9ac42dbbadbd89890a5966be5ef22b80a2ee",
+          "bytes": 1204367,
+          "sha256": "b7d6d8d044b982d4f93b76ad296514b0b58e45f531a34aae495ea6fac0963193",
           "format": "json",
           "fields": [
             "schema_version",
@@ -31434,8 +31434,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204075,
-          "sha256": "fb42db7a14992849a75036e4476f9ac42dbbadbd89890a5966be5ef22b80a2ee",
+          "bytes": 1204367,
+          "sha256": "b7d6d8d044b982d4f93b76ad296514b0b58e45f531a34aae495ea6fac0963193",
           "format": "json",
           "fields": [
             "schema_version",
@@ -31590,7 +31590,7 @@
       },
       "n_total": 150,
       "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items; latest version of each family; the 13 ranked checkpoints of these families have 450 runs)",
-      "design": "3 model families (Gemini 4 Neon (Pro), Gemma 4 31B IT, Gemini 4 Hydrogen (Flash)), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family.",
+      "design": "3 model families (Gemini 4 Neon (Pro), Gemma 4 31B IT, Gemini 4 Hydrogen (Flash)), latest checkpoint of each, 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family.",
       "models": [
         {
           "id": "google/gemini-4-neon",
@@ -31904,7 +31904,7 @@
       "limits": [
         {
           "kind": "sample",
-          "text": "3 families, 50 to 50 fresh chats each (150 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models."
+          "text": "3 families, 50 fresh chats each (150 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models."
         },
         {
           "kind": "instrument",
@@ -32022,8 +32022,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204075,
-          "sha256": "fb42db7a14992849a75036e4476f9ac42dbbadbd89890a5966be5ef22b80a2ee",
+          "bytes": 1204367,
+          "sha256": "b7d6d8d044b982d4f93b76ad296514b0b58e45f531a34aae495ea6fac0963193",
           "format": "json",
           "fields": [
             "schema_version",
@@ -32158,7 +32158,7 @@
       },
       "n_total": 150,
       "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items; latest version of each family; the 8 ranked checkpoints of these families have 300 runs)",
-      "design": "3 model families (Muse Wonder, Muse Spark Open, Llama 4 Maverick), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family.",
+      "design": "3 model families (Muse Wonder, Muse Spark Open, Llama 4 Maverick), latest checkpoint of each, 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family.",
       "models": [
         {
           "id": "meta/muse-wonder",
@@ -32427,7 +32427,7 @@
       "limits": [
         {
           "kind": "sample",
-          "text": "3 families, 50 to 50 fresh chats each (150 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models."
+          "text": "3 families, 50 fresh chats each (150 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models."
         },
         {
           "kind": "instrument",
@@ -32540,8 +32540,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204075,
-          "sha256": "fb42db7a14992849a75036e4476f9ac42dbbadbd89890a5966be5ef22b80a2ee",
+          "bytes": 1204367,
+          "sha256": "b7d6d8d044b982d4f93b76ad296514b0b58e45f531a34aae495ea6fac0963193",
           "format": "json",
           "fields": [
             "schema_version",

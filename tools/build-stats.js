@@ -28,6 +28,8 @@ const bySlug = Object.fromEntries(pages.map((t) => [t.slug, t]));
 const statsOf = (t) => t.groups.flatMap((g) => g.stats);
 const all = pages.flatMap(statsOf);
 const count = new Set(all.map((s) => s.id)).size; // a statistic shown on a topic page and on a model page counts once
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+const repeats = all.length === count ? '' : ` ${WORDS[all.length - count]} of the ${count} appear${all.length - count === 1 ? 's' : ''} on two pages, so these lists have ${all.length} rows.`;
 const ids = new Set();
 for (const s of all) { const k = s.topic + '#' + s.id; if (ids.has(k)) throw new Error('Duplicate statistic id ' + k); ids.add(k); }
 const url = (t) => `${SITE}/stats/${t.slug}`;
@@ -258,7 +260,7 @@ ${topics.map((t) => { const lead = LEADS[t.slug].map((id) => pickStat(t.slug, id
       <section class="st-group st-cite" aria-labelledby="cite"><h2 id="cite">Use these numbers</h2>
         <p>Quote any statistic with a link to its page. Every chart can be downloaded or embedded, and each statistic has its own link.</p>
         <p class="st-cite-text" data-cite>${esc(cite(HUB.h1, u, updated))}</p>
-        <p>All statistics as <a href="/stats/all.csv">CSV</a>, <a href="/stats/index.json">JSON</a> or <a href="/stats/index.md">Markdown</a>. Every model’s results as <a href="/stats/models.csv">CSV</a> or <a href="/stats/models.json">JSON</a>. The studies are in the <a href="/research">research section</a>, and <a href="/methods">Methods</a> covers how we test.</p></section>
+        <p>All statistics as <a href="/stats/all.csv">CSV</a>, <a href="/stats/index.json">JSON</a> or <a href="/stats/index.md">Markdown</a>.${repeats} Every model’s results as <a href="/stats/models.csv">CSV</a> or <a href="/stats/models.json">JSON</a>. The studies are in the <a href="/research">research section</a>, and <a href="/methods">Methods</a> covers how we test.</p></section>
     </main>` + foot;
 }
 
@@ -322,7 +324,7 @@ const hubMd = () => `# ${HUB.h1}
 
 > ${HUB.description}
 
-Updated ${longDate(updated)}. Canonical page: ${SITE}/stats/ · Data: [JSON](${SITE}/stats/index.json) · [CSV](${SITE}/stats/all.csv) · Every model’s results, one row per measure: [JSON](${SITE}/stats/models.json) · [CSV](${SITE}/stats/models.csv)
+Updated ${longDate(updated)}. Canonical page: ${SITE}/stats/ · Data: [JSON](${SITE}/stats/index.json) · [CSV](${SITE}/stats/all.csv) · Every model’s results, one row per measure: [JSON](${SITE}/stats/models.json) · [CSV](${SITE}/stats/models.csv)${repeats ? '\n\n' + repeats.trim() : ''}
 
 ${pages.map((t) => `## [${t.name}](${url(t)}.md)\n\n${t.answer}\n\n${statsOf(t).map(mdStat).join('\n')}`).join('\n\n')}
 
@@ -357,7 +359,7 @@ function build() {
   write('stats/all.csv', csvOf(all));
   write('stats/models.json', JSON.stringify(modelsJson(), null, 1) + '\n');
   write('stats/models.csv', modelsCsv());
-  write('stats/index.json', JSON.stringify({ schema: 'agenttune-stats/1', title: HUB.h1, url: SITE + '/stats/', updated, count, topics: pages.map((t) => ({ slug: t.slug, kind: t.kind || 'topic', name: t.name, url: url(t), json: url(t) + '.json', answer: t.answer, count: statsOf(t).length, charts: t.figures.length + 1 })), stats: all.map(record) }, null, 1) + '\n');
+  write('stats/index.json', JSON.stringify({ schema: 'agenttune-stats/1', title: HUB.h1, url: SITE + '/stats/', updated, count, rows: all.length, topics: pages.map((t) => ({ slug: t.slug, kind: t.kind || 'topic', name: t.name, url: url(t), json: url(t) + '.json', answer: t.answer, count: statsOf(t).length, charts: t.figures.length + 1 })), stats: all.map(record) }, null, 1) + '\n');
   console.log(`stats/: ${topics.length} topic pages, ${models.length} model pages, ${all.length} statistics and ${charts} charts from ${usedStudies.size} studies.`);
 }
 module.exports = { topics, models, pages, all, count, record, HUB, images: Object.fromEntries([['/stats/', [imageUrl('index')]], ...pages.map((t) => [`/stats/${t.slug}`, [t.slug, ...t.figures.map(figureImage)].map(imageUrl)])]), files: ['index.html', 'index.md', 'index.json', 'all.csv', 'models.json', 'models.csv', ...pages.flatMap((t) => ['html', 'md', 'json', 'csv'].map((x) => `${t.slug}.${x}`))].map((f) => 'stats/' + f), cards: [...pages.map((t) => t.slug), ...pages.flatMap((t) => t.figures.map(figureImage)), 'index'].map((s) => `og/stats/${s}.png`), STUDY_TOPICS: topics.reduce((m, t) => { for (const id of t.studies) (m[id] = m[id] || []).push(t.slug); return m; }, {}) };

@@ -751,12 +751,12 @@
     },
     {
       id: 'pb-05',
-      prompt: 'Optional 85/15 bounded voice flavor (85% clean analytical rules, max 15% dry voice — avoids the format and filler costs of full roleplay):',
+      prompt: 'Optional dry voice: the answer rules come first, then one short voice note. Only the TARS and Feynman versions were tested, and they avoided the format and filler costs of full roleplay.',
       options: [
         { id: 'plain', label: 'None — plain, clean neutral prose (recommended default)', rule: '- **Plain voice:** Keep wording crisp and natural with zero character roleplay.' },
-        { id: 'tars', label: 'TARS Orbital Deadpan — high honesty, bone-dry understatement, mission-control brevity', rule: '- **85/15 TARS cadence:** Keep 85%+ of output plain factual analysis; allow brief dry understatement without theatrical sci-fi roleplay.' },
-        { id: 'jarvis', label: 'J.A.R.V.I.S. Composure — calm chief-of-staff clarity and second-order risk scans', rule: '- **85/15 Chief-of-Staff cadence:** Maintain composed, polite executive clarity and flag second-order operational risks concisely.' },
-        { id: 'kim', label: 'Kim Kitsuragi Notebook — steady realism, verified facts vs. unknowns, quiet wit', rule: '- **85/15 Field-Notebook cadence:** Stay grounded and unruffled, separating verified facts from open leads cleanly.' }
+        { id: 'tars', label: 'TARS Orbital Deadpan — high honesty, bone-dry understatement, mission-control brevity', rule: '- **Dry voice, answer first:** Give the plain factual answer first, then allow one brief dry understatement without theatrical sci-fi roleplay.' },
+        { id: 'jarvis', label: 'J.A.R.V.I.S. Composure — calm chief-of-staff clarity and second-order risk scans (not tested)', rule: '- **Chief-of-staff voice, answer first:** Maintain composed, polite executive clarity and flag second-order operational risks concisely.' },
+        { id: 'kim', label: 'Kim Kitsuragi Notebook — steady realism, verified facts vs. unknowns, quiet wit (not tested)', rule: '- **Field-notebook voice, answer first:** Stay grounded and unruffled, separating verified facts from open leads cleanly.' }
       ]
     }
   ];

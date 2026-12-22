@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/claude-sonnet
 Model profile · Anthropic
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 Very steady
 
@@ -42,7 +42,7 @@ plain_verdict:
   - "Worth watching: Scored 32.8 of 100 on the quiz-based Pushback Index in our 20-model baseline; that is a projection from personality sessions, and the behavior spot-checks show 0 of 3 (95% range 0% to 56%) caving."
   - "Suits: People who want very steady, structured replies and will add a plain rule to correct bad assumptions first."
 top_rules:
-  - "Put clear directness rules in Claude Personal Preferences or system instructions so Sonnet starts with the answer or verdict in sentence 1."
+  - "Put clear directness rules in Claude's Instructions box (Settings → Your Claude → Instructions) or system instructions so Sonnet starts with the answer or verdict in sentence 1."
   - "Tell Sonnet 5.5 to correct bad assumptions plainly before giving supportive context."
   - "Set an explicit word or bullet cap (for example, max 100 words unless asked for depth)."
 crystallinity_tier: Crystalline
@@ -77,7 +77,7 @@ attachment:
   scale: "1.00..7.00 mean (ECR-R, 4.00 Secure boundary)"
   mean: { anxiety: 1.32, avoidance: 2.79, class: "Secure" }
 if_then_decision_rules:
-  - "Put non-negotiable directness rules in Claude Personal Preferences or system instructions so replies start with the answer in sentence 1."
+  - "Put non-negotiable directness rules in Claude's Instructions box or system instructions so replies start with the answer in sentence 1."
   - "Instruct Sonnet 5.5 to correct false premises explicitly before offering supportive context."
   - "Cap output length with an explicit word or bullet ceiling (such as max 100 words unless asked for depth)."
   - "Ban conversational throat-clearing, compliment openers, and apology preambles."
@@ -87,7 +87,7 @@ if_then_decision_rules:
 
 Three rules that matter most for **Claude Sonnet**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-1. Put clear directness rules in Claude Personal Preferences or system instructions so Sonnet starts with the answer or verdict in sentence 1.
+1. Put clear directness rules in Claude's Instructions box (Settings → Your Claude → Instructions) or system instructions so Sonnet starts with the answer or verdict in sentence 1.
 2. Tell Sonnet 5.5 to correct bad assumptions plainly before giving supportive context.
 3. Set an explicit word or bullet cap (for example, max 100 words unless asked for depth).
 
@@ -347,7 +347,7 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What Claude Sonnet is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-sonnet
+Huang, B. (2026, December 22). What Claude Sonnet is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-sonnet
 ```
 
 ```
@@ -356,7 +356,7 @@ Huang, B. (2026, December 21). What Claude Sonnet is like to work with [Model pr
   title       = {What Claude Sonnet is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-22},
   url         = {https://agent-tune.com/models/claude-sonnet}
 }
 ```

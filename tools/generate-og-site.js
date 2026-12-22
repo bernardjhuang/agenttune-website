@@ -167,7 +167,7 @@ const featured = {
   "guides/enneagram-test-react-typescript.html": ["Developers  /  MIT code", "A scorer that keeps ties, a live demo and a React and TypeScript starter.", "Open-source Enneagram test"],
   "guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.html": ["Prompts  /  16 characters", "TARS, JARVIS, Sherlock and more. Answer rules come first, then a little voice.", "Character prompts that still answer"],
   "guides/gemini-gems-system-instructions-templates.html": ["Gemini  /  20 templates", "Personal Gems became skills in December 2026. Paste a template into either one.", "Gemini Gems and skills templates"],
-  "guides/google-ai-overview-gemini-tone-settings.html": ["Google Search", "There is no tone setting. Three workarounds change how the answers read.", "Change how AI Overviews answer"],
+  "guides/google-ai-overview-gemini-tone-settings.html": ["Google Search", "There is no tone setting. Two workarounds change how the answers read.", "Change how AI Overviews answer"],
   "guides/how-to-give-your-ai-a-personality.html": ["Start here", "Six blocks to paste into ChatGPT, Claude, Muse, Gemini, Perplexity or Grok.", "Give your AI a personality"],
   "guides/mcp-server-ai-preferences-portable-tuning.html": ["MCP  /  AI agents", "Let Claude, Cursor or Codex look up reply rules and research while they work.", "Take your AI preferences anywhere"],
   "guides/meta-ai-vs-meta-muse-personality.html": ["Meta AI  /  Meta Muse", "Set the tone in WhatsApp or Instagram, then carry one preference into Soul.md.", "Meta AI vs. Meta Muse"],

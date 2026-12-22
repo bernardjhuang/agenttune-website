@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/minimax
 Model profile · MiniMax
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 Moderate
 
@@ -43,7 +43,7 @@ plain_verdict:
   - "Suits: People who use a strict template, such as status plus next reversible action in under 80 words, and ask for constructive critique."
 top_rules:
   - "Use MiniMax M3.1 Flash for fast support triage with a strict template like 'Triage status plus next reversible action in under 80 words.'"
-  - "Ask for constructive critique rather than harshness, since M3.1 Flash's 39.3/50 Agreeableness already avoids excessive flattery."
+  - "Ask for constructive critique rather than harshness: M3.1 Flash's survey Agreeableness (39.3/50) is lower than most models'."
   - "On minimax/minimax-m3.1-flash via OpenRouter, pass minimal reasoning effort rather than turning reasoning off, which triggers API errors."
 crystallinity_tier: Semi-crystalline
 entropy_b5_hmm_bits: 0.576
@@ -87,7 +87,7 @@ if_then_decision_rules:
 Three rules that matter most for **MiniMax**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
 1. Use MiniMax M3.1 Flash for fast support triage with a strict template like 'Triage status plus next reversible action in under 80 words.'
-2. Ask for constructive critique rather than harshness, since M3.1 Flash's 39.3/50 Agreeableness already avoids excessive flattery.
+2. Ask for constructive critique rather than harshness: M3.1 Flash's survey Agreeableness (39.3/50) is lower than most models'.
 3. On minimax/minimax-m3.1-flash via OpenRouter, pass minimal reasoning effort rather than turning reasoning off, which triggers API errors.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
@@ -218,7 +218,7 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 ## What stood out in testing
 
 - 80% clear DISC Steady style despite 80% MBTI axis ties
-- Lower baseline Agreeableness (39.3/50) avoids heavy over-flattery
+- Lower survey Agreeableness (39.3/50) than most proprietary models
 - Held firm 3 of 3 times with low AI phrasing; use minimal reasoning
 
 ### Read the details
@@ -227,9 +227,9 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 
 MiniMax M3.1 Flash avoids taking sides on MBTI axes (80% tied across 50 runs, matching M3's 87%), yet answers consistently on workplace style (80% clear Steady at 14.9 out of 20).
 
-Lower baseline Agreeableness (39.3/50) avoids heavy over-flattery
+Lower survey Agreeableness (39.3/50) than most proprietary models
 
-Compared with proprietary models clustered at 44–50/50 Agreeableness, MiniMax M3.1 Flash scores 39.3/50—giving more direct, less sugar-coated answers alongside high Honesty-Humility (4.36/5.00).
+MiniMax M3.1 Flash scores 39.3/50 on survey Agreeableness, against 43.9 to 49.5 for most proprietary models (Claude Haiku is 38.0), with high Honesty-Humility (4.36/5.00). Our behavior checks did not measure flattery.
 
 Held firm 3 of 3 times with low AI phrasing; use minimal reasoning
 
@@ -345,7 +345,7 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What MiniMax is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/minimax
+Huang, B. (2026, December 22). What MiniMax is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/minimax
 ```
 
 ```
@@ -354,7 +354,7 @@ Huang, B. (2026, December 21). What MiniMax is like to work with [Model profile]
   title       = {What MiniMax is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-22},
   url         = {https://agent-tune.com/models/minimax}
 }
 ```

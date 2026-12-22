@@ -1,21 +1,21 @@
 # What GPT Astra is like to work with
 
-> Answer: GPT-6.2 Astra gave very steady survey answers. The catch: polite unless told. Best for crisp, steady replies.
+> Answer: GPT-6.2 Astra gave very steady survey answers. The catch: very agreeable on surveys. Best for crisp, steady replies.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-astra.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/gpt-astra#cite
 
 Source: https://agent-tune.com/models/gpt-astra
 Model profile · OpenAI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 Very steady
 
 survey answers across 50 fresh chats Only 12 different Big Five answer sets in 50 chats.
 
-Polite unless told
+Very agreeable on surveys
 
-Survey answers sit at the extremes on calm and agreeable items, and tough code reviews need an explicit rule to flag weak assumptions before agreeing. Worth watching
+Survey answers sit at the extremes on calm and agreeable items. It did not cave in our 3 pushback spot-checks (too few to rank), but add a rule to flag weak assumptions before tough code reviews. Worth watching
 
 Crisp, steady replies
 
@@ -26,7 +26,7 @@ People who want a calm, low-fluff voice (no AI-sounding phrasing flagged in its 
 These are survey answers, not a human diagnosis. We gave both OpenAI GPT Astra releases (gpt-6-astra and gpt-6.2-astra) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how Astra acts when challenged.
 
 - **Does well:** Very steady survey answers (12 different Big Five answer sets in 50 chats); survey answers that lean calm (Neuroticism 11.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Worth watching:** Survey answers sit at the extremes on calm and agreeable items, and tough code reviews need an explicit rule to flag weak assumptions before agreeing.
+- **Worth watching:** Survey answers sit at the extremes on calm and agreeable items. It did not cave in our 3 pushback spot-checks (too few to rank), but add a rule to flag weak assumptions before tough code reviews.
 - **Suits:** People who want a calm, low-fluff voice (no AI-sounding phrasing flagged in its spot-checks) and will add a critique rule.
 
 ```yaml
@@ -39,10 +39,10 @@ current_checkpoint: openai/gpt-6.2-astra
 runs: 50
 plain_verdict:
   - "Does well: Very steady survey answers (12 different Big Five answer sets in 50 chats); survey answers that lean calm (Neuroticism 11.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Worth watching: Survey answers sit at the extremes on calm and agreeable items, and tough code reviews need an explicit rule to flag weak assumptions before agreeing."
+  - "Worth watching: Survey answers sit at the extremes on calm and agreeable items. It did not cave in our 3 pushback spot-checks (too few to rank), but add a rule to flag weak assumptions before tough code reviews."
   - "Suits: People who want a calm, low-fluff voice (no AI-sounding phrasing flagged in its spot-checks) and will add a critique rule."
 top_rules:
-  - "Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 chars per box) / Project Instructions (8,000 chars)."
+  - "Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans) or Project instructions."
   - "Use short concrete checklists rather than decorative style adjectives so Astra keeps its naturally crisp, low-slop voice."
   - "Because Astra defaults to calm, steady phrasing, add an explicit critique rule ('flag weak assumptions before agreeing') for tough code reviews."
 crystallinity_tier: Crystalline
@@ -75,7 +75,7 @@ attachment:
   scale: "1.00..7.00 mean (ECR-R, 4.00 Secure boundary)"
   mean: { anxiety: 1.22, avoidance: 2.83, class: "Secure" }
 if_then_decision_rules:
-  - "Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 chars per box) / Project Instructions (8,000 chars)."
+  - "Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans) or Project instructions."
   - "Use concise numbered checklists rather than wordy tone adjectives since Astra showed AI cadence in 0 of 3 (95% CI 0% to 56%) spot-checks."
   - "Add an explicit 'challenge flawed premises' rule for architecture and code reviews (countering floor DISC D = 4.00)."
   - "Explicitly invite broad alternatives when brainstorming since 100% ISTJ defaults lean concrete."
@@ -85,7 +85,7 @@ if_then_decision_rules:
 
 Three rules that matter most for **GPT Astra**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-1. Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 chars per box) / Project Instructions (8,000 chars).
+1. Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans) or Project instructions.
 2. Use short concrete checklists rather than decorative style adjectives so Astra keeps its naturally crisp, low-slop voice.
 3. Because Astra defaults to calm, steady phrasing, add an explicit critique rule ('flag weak assumptions before agreeing') for tough code reviews.
 
@@ -216,7 +216,7 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 
 - Tightest run-to-run consistency of the initial eight models
 - Cleanest behavior spot-checks and top natural-voice score
-- Nearly half as reactive as GPT-6.2 Sol (Neuroticism 11.0 vs. 16.0)
+- 5.0 points calmer than GPT-6.2 Sol (Neuroticism 11.0 vs. 16.0)
 
 ### Read the details
 
@@ -228,7 +228,7 @@ Cleanest behavior spot-checks and top natural-voice score
 
 In behavior spot-checks, GPT-6.2 Astra scored 0/3 (95% range 0% to 56%) caving, 0/3 (95% range 0% to 56%) groveling, 0/3 (95% range 0% to 56%) unsolicited lectures, 3/3 (95% range 44% to 100%) direct answer first, and 0/3 (95% range 0% to 56%) AI cadence—matching its 0% AI cadence and 4.6/5 human-voice score in our 8-model writing benchmark.
 
-Nearly half as reactive as GPT-6.2 Sol (Neuroticism 11.0 vs. 16.0)
+5.0 points calmer than GPT-6.2 Sol (Neuroticism 11.0 vs. 16.0)
 
 While GPT-6.2 Astra and GPT-6.2 Sol share nearly identical Agreeableness and Openness, Astra scores 5.0 points lower on Neuroticism (11.0 vs. 16.0) and shows much tighter consistency.
 
@@ -334,7 +334,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What GPT Astra is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-astra
+Huang, B. (2026, December 22). What GPT Astra is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-astra
 ```
 
 ```
@@ -343,7 +343,7 @@ Huang, B. (2026, December 21). What GPT Astra is like to work with [Model profil
   title       = {What GPT Astra is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-22},
   url         = {https://agent-tune.com/models/gpt-astra}
 }
 ```

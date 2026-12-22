@@ -135,3 +135,63 @@ test('a caption mentions hollow or outlined marks only when the chart draws them
     }
   }
 });
+
+test('type and role pages state the real size of the file they offer', () => {
+  let checked = 0;
+  for (const { route, html } of pages.filter((p) => /^\/library\/[a-z]+\/.+/.test(p.route))) {
+    const said = html.match(/The complete [\w.-]+\.md template \(([\d,]+) characters(?:, (\d+) rules)?/);
+    assert.ok(said, `${route}: no size stated`);
+    const file = fs.readFileSync(path.join(DIST, html.match(/href="(\/resources\/[^"]+\.md)"/)[1]), 'utf8').trim();
+    assert.equal(+said[1].replace(/,/g, ''), file.length, `${route}: size`);
+    if (said[2]) assert.equal(+said[2], (file.match(/^\s*(?:-|\d+\.)\s/gm) || []).length, `${route}: rules`);
+    checked++;
+  }
+  assert.equal(checked, 68);
+});
+
+test('the MCP guide lists every tool the server has, and says how many', () => {
+  const { counts } = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/site-facts.json'), 'utf8'));
+  const md = fs.readFileSync(path.join(DIST, 'guides/mcp-server-ai-preferences-portable-tuning.md'), 'utf8');
+  const table = md.slice(md.indexOf('| MCP tool |')).split('\n\n')[0].split('\n').slice(2);
+  const listed = table.flatMap((row) => [...row.split('|')[1].matchAll(/`([a-z_]+)`/g)].map((m) => m[1]));
+  assert.equal(new Set(listed).size, counts.mcp_tools);
+  assert.ok(md.includes(`${counts.mcp_tools} read-only tools`));
+});
+
+test('a model page draws its own model in red on both trait charts', () => {
+  for (const f of families) {
+    const { html } = pages.find((p) => p.route === `/models/${f.family_slug}`);
+    for (const id of [`${f.family_slug}-b5-spectrum`, `${f.family_slug}-hexaco-spectrum`]) {
+      const svg = charts(html.slice(html.indexOf(`"${id}"`)))[0];
+      const bars = [...svg.matchAll(/<rect [^>]*fill="(#[0-9a-f]{6})"/gi)].map((m) => m[1].toLowerCase());
+      assert.equal(bars[0], '#9c3b1f', `${f.family_slug}: ${id}`);
+    }
+  }
+});
+
+test('the editor on a role page holds the role prompt and nothing else', () => {
+  let checked = 0;
+  for (const { route, html } of pages.filter((p) => /^\/library\/roles\/.+/.test(p.route))) {
+    const given = JSON.parse(html.match(/const TUNING = ("(?:[^"\\]|\\.)*")/)[1]).replace(/^---\n[\s\S]*?\n---\n/, '').trim();
+    const file = fs.readFileSync(path.join(DIST, `resources${route.replace('/library', '')}.md`), 'utf8').trim();
+    assert.equal(given, file, `${route}: the editor text is not the published template`);
+    checked++;
+  }
+  assert.equal(checked, 25);
+});
+
+test('Markdown copies leave out notes the page hides until they apply', () => {
+  for (const file of walk(DIST).filter((x) => x.endsWith('.md'))) {
+    assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /Too long to carry/, path.relative(DIST, file));
+  }
+});
+
+test('the DISC figure counts four-way ties apart from Steadiness and Conscientiousness', () => {
+  const patterns = families.map((f) => f.checkpoints.find((c) => c.checkpoint_id === f.current_checkpoint) || f.checkpoints.at(-1)).map((c) => c.disc.modal_pattern);
+  const { html } = pages.find((p) => p.route === '/research/ai-disc-personalities');
+  const fig = html.slice(html.indexOf('data-chart-id="atlas-disc-dist"'), html.indexOf('</figure>', html.indexOf('data-chart-id="atlas-disc-dist"')));
+  const count = (test) => patterns.filter(test).length;
+  for (const [label, n] of [['S', count((p) => p === 'S')], ['S/C tie', count((p) => /^(S\/C|C\/S)$/.test(p))], ['C', count((p) => p === 'C')], ['Four-way tie', count((p) => p.split('/').length === 4)]]) {
+    assert.match(words(fig), new RegExp(`(?:^|\\s)${label.replace('/', '\\/')}\\s+${n} fam`), `${label} should be ${n}`);
+  }
+});

@@ -271,7 +271,7 @@ V2["mbti-ESFP"] = {
 // ============================================================================
 
 V2["mbti-ESTP"] = {
-  demoWhy: "Generic AI offers a careful menu. Tuned forces a single concrete move; because ESTPs unstick by doing, not by deliberating. Action creates feedback; feedback unblocks the rest.",
+  demoWhy: "Generic AI offers a careful menu. Tuned gives a single concrete move, because ESTPs unstick by doing, not by deliberating. Action creates feedback; feedback unblocks the rest.",
   humanContexts: {
     conflict: "ESTPs hear long preambles as you not actually believing what you're about to say. Try: <em>\"I disagree because X. Here's what I'd do instead.\"</em> Done. They might push back; that's not rejection, that's engagement. Don't pre-soften with three caveats; that reads as you walking it back before they even respond. Be brief, be direct, and assume they can handle it. They can.",
     feedback: "<em>\"Next time, do X instead\"</em> lands; <em>\"be more thoughtful\"</em> doesn't. ESTPs need to know what to DO with the note, not just that there is one. If the feedback is about a pattern, give them one example and one fix; they'll connect the dots faster than you expect. Skip the praise sandwich; they read it as you not trusting them to handle the actual feedback.",
@@ -703,7 +703,7 @@ V2["ocean-A-low"] = {
 };
 
 V2["ocean-N-high"] = {
-  demoWhy: "Generic AI gives a tidy answer. Tuned acknowledges the worry, names the one thing that needs attention now, and offers one small step; High Neuroticism unblocks with single-step clarity, not multi-step plans.",
+  demoWhy: "Generic AI gives a tidy answer. Tuned names the one thing that needs attention now and offers one small step, without brushing the worry off. High Neuroticism unblocks with single-step clarity, not multi-step plans.",
   humanContexts: {
     conflict: "Lower the temperature before raising the issue. High-N hears critique through an already-amplified internal signal; cold delivery compounds. <em>\"We're good; and I want to flag something\"</em> works.",
     feedback: "Specific, contained, with an action. High-N spirals on vague critique; the spiral is interrupted by a concrete next move.",

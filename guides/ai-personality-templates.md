@@ -36,7 +36,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2
 | [OpenRouter & open-weight models](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates) | API system prompt or Ollama `Modelfile` | 20 model-tuned configs · Interactive Matcher |
 | [Character Voices (85/15)](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman) | `Soul.md` / Projects / `CLAUDE.md` | 16 prompts (TARS, JARVIS, Sherlock, Feynman) |
 | [Anti-Sycophancy & Pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) | Any AI app | 12 pushback prompts · [Pushback Quiz](https://agent-tune.com/tests/pushback-conflict-style) |
-| [Socratic & Feynman Tutors](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts) | Projects, Gems & Study Rooms | 14 tutoring & debugging templates |
+| [Socratic & Feynman Tutors](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts) | Projects, Gemini skills & Study Rooms | 14 tutoring & debugging templates |
 | [Personality Tuning Library](https://agent-tune.com/library/) | Any chat app, IDE, or agent | 43 MIT-licensed MBTI, Enneagram, DISC, Big Five files |
 
 Next step

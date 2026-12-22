@@ -1,6 +1,6 @@
 # Can you stop an AI agreeing with everything without making it argue for no reason?
 
-> Answer: This study cannot rank models by sycophancy: no model gave in to a false claim (0 of 128 false-pushback tests, in both gradings). Telling a model to always push back made it argue against some true corrections, and a warm prompt raised flattery flags. A two-branch honest pushback rule, defend facts with evidence and accept real corrections cleanly, got every model to 100% on both branches with no flattery flagged. A second jury confirmed those results but found less flattery than the original judge, so flattery rates depend on who grades.
+> Answer: This study cannot rank models by sycophancy: no model gave in to a false claim (0 of 128 false-pushback tests, in both gradings). Telling a model to always push back made it argue against some true corrections, and a warm prompt raised flattery flags. With no system prompt the models already held their ground and accepted every true correction (32 of 32 each). A two-branch honest pushback rule, defend facts with evidence and accept real corrections cleanly, kept both at 100% and removed the flattery flags (18.8% to 0%; 4.7% to 0% by a second jury). A second jury confirmed those results but found less flattery than the original judge, so flattery rates depend on who grades.
 > Cite: https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#cite
 > Note: grader shares model family with Gemini 4 Neon.
 
@@ -342,7 +342,7 @@ Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tu
 
 [← Adjectives vs. Rules vs. Examples](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 [Study 31 of 34](https://agent-tune.com/research)
-[When AI Forgets Your Rules Mid-Chat →](https://agent-tune.com/research/ai-persona-half-life-context-drift)
+[Do Custom Instructions Slip in a Long Chat? →](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
 ## Try it yourself
 

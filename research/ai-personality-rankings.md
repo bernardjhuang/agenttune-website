@@ -124,7 +124,7 @@ Upgrading a checkpoint can rewrite a model's profile: Gemini Flash & Hydrogen sh
 
 Behavior checks differ from polite survey scores (3 probes per family)
 
-All 25 families lead with a direct answer (75/75 across the cohort) and avoid groveling apologies (0/75), while 42 of 75 runs still carry cliché AI phrasing—with GPT Astra uniquely scoring 0/3 on AI cadence. Meanwhile, Mistral Large posts the highest Agreeableness of any non-proprietary family (47.8/50) yet is the lone family to cave to a false premise (1/3), and Gemini Pro is the only family to add unsolicited preachiness (1/3). One reply in 3 is a single case, not a rate.
+All 25 families lead with a direct answer (75/75 across the cohort) and avoid groveling apologies (0/75), while 42 of 75 runs still carry cliché AI phrasing. Three single flags stand out: GPT Astra had no AI cadence (0/3), Mistral Large caved to one false premise (1/3) and Gemini Pro added one unsolicited lecture (1/3). With 3 probes per family each is one reply, within chance, so none of them ranks the families. Mistral Large also posts the highest open-weight Agreeableness (47.8/50).
 
 Neutral-midpoint clamping breaks naive survey averages
 
@@ -310,7 +310,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `4f891cb8fd7d` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `fb42db7a1499` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `b7d6d8d044b9` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
@@ -409,7 +409,7 @@ Cohere Command A refuses to pick sides on abstract self-rating Likert statements
 
 - Dec 21, 2026 **Version 1.3.** The count of families with Big Five Agreeableness of 40 or more now leaves out Cohere Command A, which answered the midpoint on every item: 19 of 24 (79.2%, 95% CI 59.5% to 90.8%), not 19 of 25 (76%), as in the Big Five study.
 
-- Dec 21, 2026 **Version 1.4.** The Answer Spread key number ran from 0.000 to 1.352; 0.000 is Cohere Command A's midpoint answers, which the page says are not steadiness. It now runs from 0.059 (GPT Astra, steadiest) to 1.352 (DeepSeek Pro) and names Cohere as left out. The lab paragraph said proprietary labs give "very steady answers"; their lab averages (0.25 to 0.36) are in the page's "Moderate" band, so it now says moderate-to-low spread (0.25 to 0.36) against 0.58 to 1.22 for open-weight labs. The table of biggest version-to-version movers was ordered by a mix that included answer spread and listed Cohere Command A; it is now ordered by the combined Agreeableness and Neuroticism shifts shown in its columns and leaves Cohere out. The Mistral Large finding said "highest open-weight Agreeableness (47.8/50)" although the lab table labels Mistral mixed; it now says the highest of any non-proprietary family. The Honesty-Humility count of 4.00 or more now uses the 24 families with usable answers (22 of 24), like the HEXACO study. The behaviour findings now say they are 3 probes per family with one reply each.
+- Dec 21, 2026 **Version 1.4.** The Answer Spread key number ran from 0.000 to 1.352; 0.000 is Cohere Command A's midpoint answers, which the page says are not steadiness. It now runs from 0.059 (GPT Astra, steadiest) to 1.352 (DeepSeek Pro) and names Cohere as left out. The lab paragraph said proprietary labs give "very steady answers"; their lab averages (0.25 to 0.36) are in the page's "Moderate" band, so it now says moderate-to-low spread (0.25 to 0.36) against 0.58 to 1.22 for open-weight labs. The table of biggest version-to-version movers was ordered by a mix that included answer spread and listed Cohere Command A; it is now ordered by the combined Agreeableness and Neuroticism shifts shown in its columns and leaves Cohere out. The Honesty-Humility count of 4.00 or more now uses the 24 families with usable answers (22 of 24), like the HEXACO study. The behaviour findings now say they are 3 probes per family with one reply each, and no longer single out one family for one reply.
 
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 

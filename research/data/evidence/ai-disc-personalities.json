@@ -38,7 +38,7 @@
     {
       "date": "2026-12-21",
       "version": "1.4",
-      "change": "The Dominance key number said GPT Astra's 4.0 floor is \"tied with 3 other families\" while the page showed five families at 4.0; it now says four are tied at exactly 4.00 and that Claude Opus is 4.02, and the key findings write Claude Opus as 4.02. The version-shift table was not ordered by the Dominance change it shows. It now lists the ten largest Dominance changes, largest first, adding MiniMax, DeepSeek Flash and Llama, and the lead-in no longer says newer releases mostly gain Steadiness and Conscientiousness (Llama and MiniMax do not). \"Safety-tuned\" was removed from the table lead-in. The FAQ no longer says polite helpfulness and refusal training causes low Dominance; it says this may reflect how assistants were trained to describe themselves, which was not tested, and that Kimi, an open-weight model, is also near 4.0. The doubled phrase \"behavior checks behavior checks\" was fixed. The behaviour findings now say they are 3 probes per family. The \"such as 9 of 25\" example in the sample limit now uses this page's 23 of 25.",
+      "change": "The Dominance key number said GPT Astra's 4.0 floor is \"tied with 3 other families\" while the page showed five families at 4.0; it now says four are tied at exactly 4.00 and that Claude Opus is 4.02, and the key findings write Claude Opus as 4.02. The version-shift table was not ordered by the Dominance change it shows. It now lists the ten largest Dominance changes, largest first, adding MiniMax, DeepSeek Flash and Llama, and the lead-in no longer says newer releases mostly gain Steadiness and Conscientiousness (Llama and MiniMax do not). \"Safety-tuned\" was removed from the table lead-in. The FAQ no longer says polite helpfulness and refusal training causes low Dominance; it says this may reflect how assistants were trained to describe themselves, which was not tested, and that Kimi, an open-weight model, is also near 4.0. The doubled phrase \"behavior checks behavior checks\" was fixed. Figure 1 put the two four-way ties (Cohere Command A and Nemotron) in its S/C bar, which showed 9 families; the bars are now S 10, S/C tie 7, C 6 and four-way tie 2. The behaviour findings now say they are 3 probes per family. The \"such as 9 of 25\" example in the sample limit now uses this page's 23 of 25.",
       "type": "correction",
       "title": "DISC: Dominance floor counted exactly; shift table sorted by Dominance change",
       "before": "Floor 4.0 tied with 3 other families; table of \"biggest\" shifts not sorted by D; low Dominance explained by training",
@@ -502,8 +502,8 @@
     {
       "path": "research/data/model-profiles/index.json",
       "role": "summary",
-      "bytes": 1204075,
-      "sha256": "fb42db7a14992849a75036e4476f9ac42dbbadbd89890a5966be5ef22b80a2ee",
+      "bytes": 1204367,
+      "sha256": "b7d6d8d044b982d4f93b76ad296514b0b58e45f531a34aae495ea6fac0963193",
       "format": "json",
       "fields": [
         "schema_version",

@@ -46,7 +46,9 @@ const typeStat = (slug, slugs, tags) => {
 };
 const traitStat = (slug, s, tags) => {
   const v = TRAITS.map((t) => ({ t, v: at(t, s).v, s: T(t, s) })).sort((a, b) => b.v - a.v);
-  return stat(`${slug}-big-five`, by.openness.study, { value: v[0].t[0].toUpperCase() + v[0].t.slice(1), claim: `On the Big Five, scored from 10 to 50, ${model(s).name} scores highest on ${v[0].t} (${v[0].s}) and lowest on ${v[4].t} (${v[4].s}).${top('neuroticism')[0].slug === s && v[4].t === 'neuroticism' ? ` That is still the most neuroticism of ${by.neuroticism.points.length} models.` : ''}`, n: 50, unit: 'chats', tags });
+  return stat(`${slug}-big-five`, by.openness.study, { value: v[0].t[0].toUpperCase() + v[0].t.slice(1), claim: top('neuroticism')[0].slug === s && v[4].t === 'neuroticism'
+    ? `On the Big Five, scored from 10 to 50, ${model(s).name}’s highest trait is ${v[0].t} (${v[0].s}). Its neuroticism (${v[4].s}) is the lowest of its own five scores but the highest of ${by.neuroticism.points.length} models.`
+    : `On the Big Five, scored from 10 to 50, ${model(s).name} scores highest on ${v[0].t} (${v[0].s}) and lowest on ${v[4].t} (${v[4].s}).`, n: 50, unit: 'chats', tags });
 };
 
 const LIMITS = [

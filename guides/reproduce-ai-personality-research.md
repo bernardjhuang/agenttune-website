@@ -13,7 +13,7 @@ These scripts re-score our frozen September 24, 2026 answer lists and numeric ke
 
 Next step
 
-[Why AI Personality Tests Overlap →](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
+[AI Personality Scores and One General Factor →](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
 ## Download a self-contained scoring folder
 
@@ -51,7 +51,7 @@ Our November 2026 archive publishes every raw answer sheet, 3-family blind judge
 | Study Dataset | Sample | Frozen JSON / CSV |
 | --- | --- | --- |
 | 20-Model Personality Baseline | 10,000 sheets (20 × 5 × 100) | [responses.json](https://agent-tune.com/research/data/november-2026-openrouter-responses.json) · [summary.csv](https://agent-tune.com/research/data/november-2026-openrouter-summary.csv) |
-| Why AI Personality Tests Overlap | 10,000 sheets ($0 factor overlap) | [factor overlap (JSON)](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.json) · [50-item CSV](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.csv) |
+| AI Personality Scores and One General Factor | 10,000 sheets ($0 factor overlap) | [factor overlap (JSON)](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.json) · [50-item CSV](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.csv) |
 | Consistent vs. Variable Models | 10,000 sheets ($0 response spread) | [spread scores (JSON)](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.json) · [spread scores (CSV)](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.csv) |
 | How AI Personalities Changed (2023–2026) | 32 checkpoints · 3 blind judges | [evolution.json](https://agent-tune.com/research/data/november-2026-historical-evolution-results.json) · [summary.csv](https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv) |
 | Thinking Harder vs. Writing Longer | 216 runs · 138 reasoning traces | [reasoning.json](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json) · [summary.csv](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv) |
@@ -87,6 +87,6 @@ Both september-2026-score.cjs and our browser scorer (resources/scoring/score.js
 
 ## Keep going
 
-- [Study: Why AI Personality Tests Overlap](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
-- [Study: Consistent vs. Variable AI Models](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
+- [Study: AI Personality Scores and One General Factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
+- [Study: How Much AI Models Repeat Themselves](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 - [All Studies: All 25 Models Compared](https://agent-tune.com/research/ai-personality-rankings)

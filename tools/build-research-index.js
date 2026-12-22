@@ -623,7 +623,7 @@ ${rows.map(studiesRow).join('\n')}
     description: `All ${total} AgentTune studies in one table: question, headline number with 95% interval, sample size, models, run date, judge, status and data. Sort and filter.`,
     eyebrow: 'Research', h1: 'All studies at a glance.',
     dateline: `${total} studies${newest ? ` · Updated <time datetime="${newest}">${fmtDate(newest)}</time>` : ''}`,
-    tldr: `<strong>One table, every study.</strong> Each row gives the question, the headline number with its 95% interval, how many tests and of what, which models, when the replies were collected, who graded them and where the data is. Missing facts say "not recorded".`,
+    tldr: `<strong>One table, every study.</strong> Each row gives the question, the headline number with its 95% interval (or the main finding, for overviews with no single number), how many tests and of what, which models, when the replies were collected, who graded them and where the data is. Missing facts say "not recorded".`,
     body, ld, ogAlt: 'All AgentTune studies at a glance'
   });
 }

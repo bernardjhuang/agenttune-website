@@ -280,6 +280,7 @@ text=text.replace(/<svg\b[^>]*\bdata-phone="1"[^>]*>[\s\S]*?<\/svg>/g,'') // the
   .replace(/<div\b[^>]*data-models-compare[\s\S]*?<\/div>/gi,'')
   .replace(/<details class="article-toc"[\s\S]*?<\/details>/g,'')
   .replace(/<div class="cite-actions"[\s\S]*?<\/div>/g,'')
+  .replace(/<span\b[^>]*class="[^"]*\bout-next-note\b[^"]*"[^>]*>[\s\S]*?<\/span>/gi,'') // hidden on the page until the text is too long to carry
   .replace(/<aside class="model-compatibility"[\s\S]*?<\/aside>/g,'')
   .replace(/<span\b[^>]*class="[^"]*\btrait-popover\b[^"]*"[^>]*>[\s\S]*?<\/span>/gi,'')
   .replace(/<span\b[^>]*class="[^"]*\bguide-readtime\b[^"]*"[^>]*>[\s\S]*?<\/span>/gi,'')

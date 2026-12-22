@@ -26,7 +26,7 @@
     {
       "id": "what-belongs-in-each-muse-file",
       "h2": "Keep Identity.md separate from Soul.md & Memory.md.",
-      "html": "<span id=\"what-belongs-in-each-of-the-three-muse-files\"></span><span id=\"pairing-identity-md-with-soul-md\"></span><p>For example, give your assistant the name “Clara” in Identity.md. Ask Clara to keep feedback to three points in Soul.md.</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">File</th><th scope=\"col\">Controls</th><th scope=\"col\">Keep out</th></tr></thead><tbody><tr><th scope=\"row\"><code>Identity.md</code></th><td>Name, tagline and role.</td><td>Formatting, tone rules, and personal facts.</td></tr><tr><th scope=\"row\"><code>Soul.md</code></th><td>Directness, prose vs. lists, pushback, and pacing.</td><td>Avatar prompts, voice, and personal history.</td></tr><tr><th scope=\"row\"><code>Memory.md</code></th><td>Facts about you and active projects.</td><td>Communication style rules.</td></tr></tbody></table></div><p>Put your writing rules in <code>Soul.md</code> (<a href=\"/guides/muse-soul-md-templates\">20 Soul.md templates</a> · <a href=\"/tools/muse-soul-md-editor\">Soul.md Merge Editor</a>):</p><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-editor=\"muse\">## How to work with me\n\n- Lead with the direct answer or recommendation in the first sentence.\n- Use plain prose by default. Add lists or tables only when comparing three or more items.\n- Skip flattery, throat-clearing openers, and generic sign-offs.\n- Point out flawed assumptions in my plan before executing it.\n- State uncertainty plainly in one line when a fact cannot be verified.</div>"
+      "html": "<span id=\"what-belongs-in-each-of-the-three-muse-files\"></span><span id=\"pairing-identity-md-with-soul-md\"></span><p>For example, give your assistant the name “Clara” in Identity.md. Ask Clara to keep feedback to three points in Soul.md.</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">File</th><th scope=\"col\">Controls</th><th scope=\"col\">Keep out</th></tr></thead><tbody><tr><th scope=\"row\"><code>Identity.md</code></th><td>Name, tagline and look.</td><td>Formatting, tone rules, and personal facts.</td></tr><tr><th scope=\"row\"><code>Soul.md</code></th><td>Directness, prose vs. lists, pushback, and pacing.</td><td>Avatar prompts, voice, and personal history.</td></tr><tr><th scope=\"row\"><code>Memory.md</code></th><td>Facts about you and active projects.</td><td>Communication style rules.</td></tr></tbody></table></div><p>Put your writing rules in <code>Soul.md</code> (<a href=\"/guides/muse-soul-md-templates\">20 Soul.md templates</a> · <a href=\"/tools/muse-soul-md-editor\">Soul.md Merge Editor</a>):</p><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-editor=\"muse\">## How to work with me\n\n- Lead with the direct answer or recommendation in the first sentence.\n- Use plain prose by default. Add lists or tables only when comparing three or more items.\n- Skip flattery, throat-clearing openers, and generic sign-offs.\n- Point out flawed assumptions in my plan before executing it.\n- State uncertainty plainly in one line when a fact cannot be verified.</div>"
     }
   ],
   "faq": [
@@ -58,6 +58,10 @@
     }
   ],
   "sources": [
+    {
+      "label": "Meta Help Center: How to customize Muse's personality and memories",
+      "href": "https://www.meta.com/help/superintelligence/995796179982326/"
+    },
     {
       "label": "Meta Help Center: How to manage your Muse data",
       "href": "https://www.meta.com/help/superintelligence/2225571704857152/"

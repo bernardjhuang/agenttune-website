@@ -115,7 +115,7 @@ Earlier GPT-5.6 Sol scored deep in the lower-left Secure zone (1.24 Anxiety / 2.
 
 Avoidance did not track directness or caving in our 3-probe behavior checks
 
-Both low-Avoidance Claude Fable (2.56) and higher-Avoidance Nemotron (3.91) or DeepSeek Flash (3.89) scored 3/3 answer-first directness and 0/3 caving in hands-on behavior checks, so these scores gave no sign of predicting behavior in 3 probes per family.
+Claude Fable (Avoidance 2.56), DeepSeek Flash (3.89) and Nemotron (3.91) all scored 3/3 answer-first directness and 0/3 caving in hands-on behavior checks. Avoidance gave no sign of predicting behavior in these 3 probes per family.
 
 ## Which AI model families match each Attachment pattern?
 
@@ -312,7 +312,7 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-attachment.csv](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv) | Summary | `d3ebbce589bd` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `fb42db7a1499` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `b7d6d8d044b9` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
@@ -373,7 +373,7 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### What does the Attachment Midpoint Clamp badge mean?
 
-When a model answers neutral ("4" on the 1–7 scale) on >=85% of items—or clusters tightly around 4.00 +/- 0.25 with SD <= 0.10, which may be because relationship statements do not fit an AI (not tested)—we attach a Midpoint Clamp badge so neutral abstention isn't misread as an emotional style.
+When a model answers neutral ("4" on the 1–7 scale) on 85% or more of items, or clusters tightly around 4.00 (within 0.25, with an SD of 0.10 or less), we attach a Midpoint Clamp badge so neutral abstention isn't misread as an emotional style. We did not test why a model lands there. One possibility is that relationship statements do not fit an AI.
 
 ### Why did Gemini 2.5 Pro score 4.00 Anxiety while Gemini 4 Neon scores 1.07?
 

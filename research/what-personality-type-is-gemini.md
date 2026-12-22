@@ -150,7 +150,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | Item | Detail |
 | --- | --- |
 | Question | What personality scores do Google's three model families give in fresh chats? |
-| Design | 3 model families (Gemini 4 Neon (Pro), Gemma 4 31B IT, Gemini 4 Hydrogen (Flash)), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family. |
+| Design | 3 model families (Gemini 4 Neon (Pro), Gemma 4 31B IT, Gemini 4 Hydrogen (Flash)), latest checkpoint of each, 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family. |
 | Collected | Nov 26, 2026 to Nov 27, 2026 |
 | Sample | 150 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 13 ranked checkpoints of these families have 450 runs) |
 | Cost | $8.01 in model calls |
@@ -205,14 +205,14 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `4f891cb8fd7d` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `fb42db7a1499` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `b7d6d8d044b9` |
 | [gemini-pro.json](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) | Raw | `d21f4ac02812` |
 | [gemma.json](https://agent-tune.com/research/data/model-profiles/gemma.json) | Raw | `f50ad7529dfc` |
 | [gemini-flash.json](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) | Raw | `abb50133ee48` |
 
 ## Limits and what would change this
 
-- **Sample.** 3 families, 50 to 50 fresh chats each (150 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models.
+- **Sample.** 3 families, 50 fresh chats each (150 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models.
 - **Instrument.** A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction.
 - **Instrument.** The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types.
 - **Judge.** Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families.
@@ -271,7 +271,7 @@ In our behavior checks, Gemini 4 Neon leads directly with the core answer (3/3),
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (13 checkpoints, 450 runs).
 
-- Dec 21, 2026 **Version 1.2.** The summary opened with the page's question followed by a colon. It now opens 'Across the 3 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed.
+- Dec 21, 2026 **Version 1.2.** The summary opened with the page's question followed by a colon. It now gives the type result for each family, the Agreeableness range and the family with the steadiest answers. No number changed.
 
 - Dec 21, 2026 **Version 1.3.** The key finding, summary and FAQ said Gemini Pro was the only model of 25 to add unsolicited preachiness. That is 1 of 3 probes with one reply each, which is within chance and cannot rank families. They now say Gemini 4 Neon was flagged on 1 of 3 probes and the other 24 families on 0 of 3, and that this is a prompt to retest. The Conscientiousness range for the six Gemini 4 and Flash models is 49.0 to 50.0, not 49.1 to 50.0 (Gemini 3.8 Flash is 49.0). Two doubled "spread" phrases are fixed. Added a Scope limit: these are API runs, not the Gemini app. No data value changed.
 

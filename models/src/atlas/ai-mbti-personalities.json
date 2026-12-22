@@ -24,7 +24,7 @@
     },
     {
       "title": "Version updates reshape border rates by up to 100 points",
-      "body": "GPT Astra tied on the S/N letter in every run on 6-astra and tested as a clear ISTJ in every run on 6.2-astra (-100%), Grok dropped from 100% midpoints on 4.20 to 46% INTJ / 30% borders on 4.7 (-70%), and Gemma flipped from 53% INFP borders (Gemma 2) to 92% clear INTJ (Gemma 4, -49%). Going the opposite way, Claude Haiku rose +40 points in borders (50% to 90%) and Muse Spark rose +38 points (0% INTJ to 46% ISTJ / 38% borders)."
+      "body": "GPT Astra tied on the S/N letter in every run on 6-astra and tested as a clear ISTJ in every run on 6.2-astra (-100 points), Grok dropped from 100% midpoints on 4.20 to 46% INTJ / 30% borders on 4.7 (-70 points), and Gemma went from 53% border runs (with 13% INFP) in Gemma 2 to 4% in Gemma 4, which is 92% clear INTJ (-49 points). Going the opposite way, Claude Haiku rose +40 points in borders (50% to 90%) and Muse Spark rose +38 points (from 0% borders and 97% INTJ to 38% borders and 46% ISTJ)."
     }
   ],
   "fine_print_intro": "Full technical MBTI audit under the unified 230-item model-profiles-v1 protocol (32 OEJTS 1.2 items across four -16 to +16 axes plus Track B 1x behavior checks), reporting sample size n, 95% Wilson binomial bounds for modal-type separation, Miller-Madow Big Five item entropy (H_MM bits), exact axis tie rates, and version-to-version border shifts across 87 eligible checkpoints (6 quarantined checkpoints with n < 20 excluded). Never treat questionnaire distributions as claiming a model \"is\" a human personality type.",

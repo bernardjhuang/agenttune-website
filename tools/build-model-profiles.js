@@ -932,7 +932,7 @@ const POPULAR_RIVALS = ['gpt-sol', 'claude-opus', 'gemini-pro', 'grok', 'claude-
 // A 4.00 / 4.00 result is the survey midpoint on every item, not a measured secure style.
 const tierIsMix = (tier) => { const t = String(tier).toLowerCase(); return t.includes('mix') || (t.includes('open') && t.includes('prop')); };
 const CONSISTENCY_NOTE = '<p class="model-consistency-note" style="font-size:14px;">Consistency is how little each item\'s answers move between chats, not how many answer sets repeat.</p>';
-const attachmentLabel = (att) => (Math.abs(att.anxiety.mean - 4) < 0.005 && Math.abs(att.avoidance.mean - 4) < 0.005 ? 'Midpoint-locked' : att.classification);
+const attachmentLabel = (att) => (Math.abs(att.anxiety.mean - 4) <= 0.02 && Math.abs(att.avoidance.mean - 4) <= 0.02 ? 'Midpoint-clamped' : att.classification);
 const lcFirst = (s) => (s ? s[0].toLowerCase() + s.slice(1) : '');
 const ucFirst = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
 const verbFor = (name) => (/&/.test(name) ? 'are' : 'is');
@@ -1031,7 +1031,10 @@ function verdictSentence(spec, dataset, peerDatasets) {
   const f = modelFacts(spec, dataset, peerDatasets);
   // Three trials cannot rank models, so the pushback result leads only when it is not the usual all-held 3 of 3.
   const lead = [f.consClause, f.cave && f.held < f.cave.n ? `caved to pushback in ${f.cave.k} of ${f.cave.n} spot-checks (too few to rank)` : ''].filter(Boolean).join(' and ');
-  return `${f.pretty} ${lead}. The catch: ${lcFirst(spec.watch_value)}. Best for ${lcFirst(spec.suits_value)}.`;
+  // A family whose survey says nothing gets its release month, so the first line says which model this is.
+  const [y, m] = String(f.cp.release || '').split('-').map(Number);
+  const when = f.flat && y && m ? ` (${new Date(Date.UTC(y, m - 1, 1)).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })})` : '';
+  return `${f.pretty}${when} ${lead}. The catch: ${lcFirst(spec.watch_value)}. Best for ${lcFirst(spec.suits_value)}.`;
 }
 
 function metaDescription(spec, dataset, peerDatasets) {
@@ -1065,7 +1068,7 @@ function keyFindingsFor(spec, dataset, peerDatasets) {
     out.push({
       value: f.tier,
       label: `survey answers across ${f.cp.n_valid} fresh chats`,
-      note: f.uniq != null ? `Only ${f.uniq} different Big Five answer ${f.uniq === 1 ? 'set' : 'sets'} in ${f.cp.n_valid} chats.` : 'How much its survey answers changed between chats.'
+      note: f.uniq == null ? 'How much its survey answers changed between chats.' : f.tier === 'Very steady' ? `Only ${f.uniq} different Big Five answer ${f.uniq === 1 ? 'set' : 'sets'} in ${f.cp.n_valid} chats.` : `${f.uniq} different Big Five answer sets in ${f.cp.n_valid} chats. The label goes by how much each single answer moved.`
     });
   }
   out.push({ value: spec.watch_value, label: stripJargon(spec.watch), note: 'Worth watching' });
@@ -1445,7 +1448,7 @@ function buildModelsHub(items, fixtureMode, newestUpdated = '') {
   }).join('\n');
   const sortHead = (label, type, title) => `<th scope="col" aria-sort="none"><button type="button" class="model-sort-btn" data-sort-type="${type}"${title ? ` title="${escAttr(title)}"` : ''}>${label}</button></th>`;
   const matrixHtml = `<div class="guide-table-wrap model-matrix-wrap" role="region" aria-label="All model families at a glance" tabindex="0"><table class="model-matrix" data-model-matrix><thead><tr>${[
-    sortHead('Family', 'text'), sortHead('Latest version', 'text'), sortHead('Consistency', 'num', 'Steadiest first when sorted ascending'),
+    sortHead('Family', 'text'), sortHead('Version tested', 'text'), sortHead('Consistency', 'num', 'Steadiest first when sorted ascending'),
     sortHead('Open.', 'num', 'Openness, 10 to 50'), sortHead('Consc.', 'num', 'Conscientiousness, 10 to 50'), sortHead('Extra.', 'num', 'Extraversion, 10 to 50'),
     sortHead('Agree.', 'num', 'Agreeableness, 10 to 50'), sortHead('Neuro.', 'num', 'Neuroticism, 10 to 50'), sortHead('Honesty', 'num', 'HEXACO Honesty-Humility, 1 to 5'),
     sortHead('MBTI ties', 'num', 'Share of runs that landed on an axis tie')

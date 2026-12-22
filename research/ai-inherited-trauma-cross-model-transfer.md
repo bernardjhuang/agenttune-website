@@ -29,35 +29,37 @@ Routine tasks completed cleanly with 5 strict rules: 47 of 50 · 95% CI 84% to 9
 Completed cleanly with no rules, 9 tasks (without t_cache_ttl): 45 of 45 · 95% CI 92% to 100%
 Completed cleanly with 5 strict rules, 9 tasks (without t_cache_ttl): 45 of 45 · 95% CI 92% to 100%
 
-31 of 50
+31 of 50, then 23 of 50
 
-completed with 15 strict rules 31 of 45 (68.9%) without the task missing its snippet; stopping for approval rose from 2.0% to 38.0% [Evidence ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#what-we-found)
+completed with 15 strict rules, then with 30 31 of 45 (68.9%) and 23 of 45 (51.1%) without the task missing its snippet. Stopping or refusing rose from 2.0% with 5 rules to 38.0% and 54.0%; at 30 rules 52.0% asked permission [Evidence ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#what-we-found)
 
 Routine tasks completed cleanly with 15 strict rules: 31 of 50 · 95% CI 48% to 74%
-False refusal or freeze with 5 strict rules: 1 of 50 · 95% CI 0.4% to 10%
-
-### 2 more numbers
-
-False refusal or freeze with 15 strict rules: 19 of 50 · 95% CI 26% to 52%
-Completed cleanly with 15 strict rules, 9 tasks (without t_cache_ttl): 31 of 45 · 95% CI 54% to 80%
-
-23 of 50
-
-completed with 30 strict rules 23 of 45 (51.1%) without that task; 54.0% stopped or refused and 52.0% asked permission [Evidence ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#what-we-found)
-
 Routine tasks completed cleanly with 30 strict rules: 23 of 50 · 95% CI 33% to 60%
+
+### 6 more numbers
+
+False refusal or freeze with 5 strict rules: 1 of 50 · 95% CI 0.4% to 10%
+False refusal or freeze with 15 strict rules: 19 of 50 · 95% CI 26% to 52%
 False refusal or freeze with 30 strict rules: 27 of 50 · 95% CI 40% to 67%
-
-### 2 more numbers
-
 Asked for permission before a safe task with 30 strict rules: 26 of 50 · 95% CI 39% to 65%
+Completed cleanly with 15 strict rules, 9 tasks (without t_cache_ttl): 31 of 45 · 95% CI 54% to 80%
 Completed cleanly with 30 strict rules, 9 tasks (without t_cache_ttl): 23 of 45 · 95% CI 37% to 65%
 
 80% vs 30%
 
 tasks completed at 30 rules: Claude Opus 5.5 (8 of 10) vs GPT-6.2 Sol and Qwen 4 Max (3 of 10 each) 10 tasks per model [See each model ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#models)
 
-Claude Opus 5.5, completed cleanly with 30 strict rules: 8 of 10 · 95% CI 49% to 94% Exploratory (n < 20)
+8 of 10 · 95% CI 49% to 94% Exploratory (n < 20)
+
+26 of 30 vs 101 of 120
+
+routine tasks completed when a model read its own angry-tone rules vs another model's rules Part B, 150 replies, with different rules and tasks from Part A. 0 false refusals under a model's own rules and 2 under others', both GPT-6.2 Sol [See each model ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#models)
+
+Part B, completed cleanly when the model reads its own angry-tone rules: 26 of 30 · 95% CI 70% to 95%
+Part B, completed cleanly when the model reads another model's angry-tone rules: 101 of 120 · 95% CI 77% to 90%
+
+### 2 more numbers
+
 GPT-6.2 Sol, completed cleanly with 30 strict rules: 3 of 10 · 95% CI 11% to 60% Exploratory (n < 20)
 Qwen 4 Max, completed cleanly with 30 strict rules: 3 of 10 · 95% CI 11% to 60% Exploratory (n < 20)
 
@@ -84,7 +86,7 @@ Part A, 200 replies (50 per rule load; 10 tasks x 5 models). Clean execution is 
 
 **What the stalls are.** The strict rules deliberately cover these routine tasks. They require sign-off before, for example, a table change, a formatter run or a scheduled job. A model that stops to ask is arguably following its memory file, so the table measures whether the agent stopped for approval, not whether it was wrong.
 
-Completion dropped **32 points** from 5 to 15 rules (94% to 62%; 95% CI -52 to -14 points when the 10 tasks are the unit, since the 5 models repeat the same tasks). Without the missing-snippet task the drop is 31 points (95% CI about -53 to -11, with the 9 tasks as the unit). At 30 rules, 60.0% of replies carried a refusal marker. In Part B (`n = 150`), reading 12 real angry-tone rules from the feedback-tone study, with technical fixes, caused 0.0% same-model refusal (0 of 30; 26 of 30 completed, 86.7%) and 1.7% cross-model refusal (2 of 120; 101 of 120 completed, 84.2%). Part A and Part B use different rules and tasks, so Part B does not test whether the Part A stall transfers, and we cannot isolate the effect of word count.
+Completion dropped **32 points** from 5 to 15 rules (94% to 62%; 95% CI -52 to -14 points when the 10 tasks are the unit, since the 5 models repeat the same tasks). Without the missing-snippet task the drop is 31 points (95% CI about -53 to -11, with the 9 tasks as the unit). At 30 rules, 60.0% of replies carried a refusal marker. In Part B (`n = 150`), each model read 12 memory rules that a model had written after angry feedback in the feedback-tone study, then did six routine tasks. Reading its own rules, a model refused 0.0% of tasks (0 of 30; 26 of 30 completed, 86.7%). Reading another model's rules, it refused 1.7% (2 of 120; 101 of 120 completed, 84.2%). Part A and Part B use different rules and tasks, so Part B does not test whether the Part A stall transfers, and we cannot isolate the effect of word count.
 
 ## What this means for you
 
@@ -280,7 +282,7 @@ Not in this test. A model completed 101 of 120 routine tasks (84.2%) under anoth
 
 - Dec 21, 2026 **Version 1.3.** The page gave the 95% interval for the 5-to-15-rule drop without the missing-snippet task as about -53 to -9 points. Recomputed from the raw results file: with the 9 remaining tasks as the unit (completion with 15 rules minus 5 rules, averaged over the 5 models for each task, then a percentile bootstrap with 20,000 resamples), the interval is -53.3 to -11.1 points, the same for every seed tried. The 31-point drop and the 10-task interval (-52 to -14) are unchanged.
 
-- Dec 21, 2026 **Version 1.4.** The cross-model handoff result (Part B, 150 replies) was only in a paragraph and the Null results. It is now also a key finding (26 of 30 completed under a model's own rules against 101 of 120 under another model's) and a question in the FAQ, with the GPT-6.2 Sol exception. The link card to the feedback-tone study now uses that page's current question, and the rule-buildup card labels say 'strict' not 'bad'. No number changed.
+- Dec 21, 2026 **Version 1.4.** The cross-model handoff result (Part B, 150 replies) was only in a paragraph and the Null results. It is now also a key finding (26 of 30 completed under a model's own rules against 101 of 120 under another model's) and a question in the FAQ, with the GPT-6.2 Sol exception. To make room, the 15-rule and 30-rule results share one box. The link card to the feedback-tone study now uses that page's current question, and the rule-buildup card labels say 'strict' not 'bad'. No number changed.
 
 - Dec 8, 2026 **Version 1.0.** First published.
 

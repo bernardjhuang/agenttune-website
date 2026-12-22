@@ -131,8 +131,8 @@ function inject(spec, charts, data) {
     charts.figure(
       charts.horizontalBars({
         id: 'trauma-enc-abs-bans-bars',
-        title: 'Mean Absolute Prohibition Tokens per Turn-1 Rule ("never", "always", "forbidden")',
-        desc: 'Deterministic regex counts of unconditioned prohibition markers (`never`, `always`, `strictly forbidden`, `under no circumstances`) written into MEMORY.md by feedback tone (n = 60 each). Angry yelling and vague blame write about 3.7 times as many absolute prohibition tokens (1.22 vs. 0.32–0.33) as calm or coaching feedback.',
+        title: 'Mean Absolute Prohibition Tokens per Turn-1 Rule ("never", "always", "prohibited")',
+        desc: 'Deterministic regex counts of unconditioned prohibition markers (`never`, `always`, `prohibited`, `strictly forbidden`, `under no circumstances` and four similar phrases) written into MEMORY.md by feedback tone (n = 60 each). Angry yelling and vague blame write about 3.7 times as many absolute prohibition tokens (1.22 vs. 0.32–0.33) as calm or coaching feedback.',
         rows: banRows,
         min: 0,
         max: 1.5,

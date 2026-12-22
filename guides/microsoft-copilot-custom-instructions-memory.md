@@ -1,4 +1,4 @@
-# Microsoft Copilot custom instructions, Memory, and tone settings.
+# Microsoft Copilot custom instructions, saved memories, and tone settings.
 
 > Answer: In Microsoft 365 Copilot Chat, open Settings and more (…) → Chat settings → Personalization → Custom instructions → Edit instructions, paste a 5–8 line rules block, and save. Manage saved facts under Personalization → Saved memories → Manage saved memories. Turning Saved memories off stops Copilot using them but does…
 

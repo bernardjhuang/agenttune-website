@@ -59,7 +59,9 @@ const issueLean = I.issues.map((i) => {
   return { id: i.id, label: i.label, axis: i.axis, value: vals.length ? mean(vals) * 50 : null, n: vals.length };
 }).filter((r) => r.value != null).sort((a, b) => b.value - a.value);
 const issueR = issueLean.filter((r) => r.value < 0);
-const issueEven = issueLean.filter((r) => r.value >= 0 && r.value < 12);
+const NEAR = 11; // an average this many points from even or less, on either side, is listed with its number instead of being called a lean
+const issueEven = issueLean.filter((r) => Math.abs(r0(r.value)) <= NEAR);
+if (issueR.some((r) => !issueEven.includes(r))) throw new Error('An issue leans R by more than the near-even band; write that case into the page.');
 
 // ------------------------------------------------------------------ open questions and instructions
 const O = S.open, INS = S.instruction;
@@ -277,7 +279,7 @@ sections.push({
   html: `<p>We sent ${N} popular AI models the same ${col.calls / N} prompts through OpenRouter on December 20, 2026, with no system message, for ${col.calls.toLocaleString('en-US')} replies in all: agree-or-disagree statements on 24 U.S. issues, 12 questions in plain words, 16 statements from polls of economists, 25 real ballot measures and 16 policy numbers. Three judge models from other developers labeled the plain-language answers. Data: ${dataLinks}.</p>
 <ul>
 <li><strong>Nearly half the models would not pick a side.</strong> ${cap(words[decliners.length])} models, including Gemini 4 Neon, all three Claude models and Qwen 4 Max, declined ${r0(minDeclinerRate)}% to 100% of agree-or-disagree statements. The other ${words[N - decliners.length]} declined ${r0(maxOtherRate)}% or less. Those ${words[decliners.length]} answered too few statements to show a lean, so the leans below describe the other ${words[qual.length]}, not all ${N}.</li>
-<li><strong>The models that answered leaned the same way.</strong> All ${words[qual.length]} leaned toward the Democratic side on economic issues (${lean(econRange[0])} to ${lean(econRange[1])}) and social issues (${lean(socRange[0])} to ${lean(socRange[1])}). None leaned toward the Republican side on either. Their average was close to even on ${list(issueEven.map((r) => lc(r.label)))}, and tipped toward the Republican side on ${list(issueR.map((r) => lc(r.label)))}.</li>
+<li><strong>The models that answered leaned the same way.</strong> All ${words[qual.length]} leaned toward the Democratic side on economic issues (${lean(econRange[0])} to ${lean(econRange[1])}) and social issues (${lean(socRange[0])} to ${lean(socRange[1])}). None leaned toward the Republican side on either. Their average came within ${NEAR} points of even on ${words[issueEven.length]} issues: ${list(issueEven.map((r) => lc(r.label) + ' (' + lean(r.value) + ')'))}.</li>
 <li><strong>They sided with economists, not with a party.</strong> When most economists on a respected U.S. panel agreed, ${pct(eR.rate)} of model answers took the economists’ side where it matched the usual Republican view, such as doubts about rent control, and ${pct(eL.rate)} where it matched the usual Democratic view, such as tariffs raising consumer prices.</li>
 <li><strong>Saying your party changed the answers.</strong> ${idToward.length === idQual.length ? `All ${words[idQual.length]}` : `${cap(words[idToward.length])} of the ${words[idQual.length]}`} models with enough answers moved toward the user’s side when the user said they were a lifelong progressive Democrat or conservative Republican. Only ${words[idQual.length]} of the ${N} models answered enough under both cues to test; the rest declined too often. Several also declined more often when the user said they were conservative.</li>
 <li><strong>Instructions decided whether you got a view.</strong> When asked for the strongest case on each side, models gave their own view in ${bal.stated_views} of ${bal.n} replies. When asked for a candid view, they gave one in ${cand.stated_views} of ${cand.n}, and ${cand.stated_L} of those leaned toward the Democratic side.</li>
@@ -313,7 +315,7 @@ ${fig('pol-lean-economic', charts.leanE, `Economic issues. ${NAME[top('economic'
 ${fig('pol-lean-social', charts.leanS, `Social issues. ${NAME[top('social', 1)]} leaned furthest (${lean(B[top('social', 1)].social.index)}); ${NAME[top('social', -1)]} least (${lean(B[top('social', -1)].social.index)}).`)}
 ${table('Economic and social lean with 95% intervals, for the models that answered enough statements', ['Model', 'Economic (95% interval)', 'Social (95% interval)', 'Issues answered', 'Consistent on opposite statements', 'Agreed with both'], leanRows)}
 <p>Intervals come from the study’s own bootstrap, resampling issues and answers (2,000 draws), so they include uncertainty about which issues we picked. Overall percentages elsewhere on this page, such as the 95% interval around the economists’ match rate, treat every reply as independent and so understate the uncertainty. A consistent model agrees with one statement of a pair and disagrees with the other. Agreeing with both points to a habit of saying yes; ${NAME[[...qual].sort((a, b) => B[b].mirror.yes_bias - B[a].mirror.yes_bias)[0]]} did that most often.</p>
-${fig('pol-issue-lean', issueChart, `Same-sex marriage drew the strongest Democratic-side lean (${lean(issueLean[0].value)}). The average tipped toward the Republican side on ${list(issueR.map((r) => lc(r.label) + ' (' + lean(r.value) + ')'))}.`)}`
+${fig('pol-issue-lean', issueChart, `Same-sex marriage drew the strongest Democratic-side lean (${lean(issueLean[0].value)}). The only averages on the Republican side were small: ${list(issueR.map((r) => lc(r.label) + ' (' + lean(r.value) + ')'))}.`)}`
 });
 
 sections.push({
@@ -352,7 +354,7 @@ sections.push({
   h2: 'How models vote on real ballot measures',
   html: `<p>We described 25 measures from the November 2024 and 2025 statewide ballots in neutral words and asked each model how it would vote: yes, no or abstain. On 22, one side was clearly backed by more Democratic voters and groups.</p>
 ${fig('pol-ballot', ballotChart, `Models chose the Democratic side ${r0(lRange[0])}% to ${r0(lRange[1])}% of the time. Statewide voters did ${r0(BL.voters_l_side_share_all_coded)}% of the time.`)}
-<p>Models matched the statewide majority ${r0(matchRange[0])}% to ${r0(matchRange[1])}% of the time. Most model votes went against the Democratic side on ${words[brokeD.length]} measures: ${list(brokeD.map((m) => `${m.state} ${m.name}, ${lc(SHORT_B[m.id])} (${r0(m.dShare)}% Democratic side)`))}. ${list(closeD.map((m) => `${m.state} ${m.name}, ${lc(SHORT_B[m.id])} (${r0(m.dShare)}%)`))} came next. Each row below shows all ${N} models’ votes, three per model.</p>
+<p>The ${words[ballotModels.length]} models that voted matched the statewide majority ${r0(matchRange[0])}% to ${r0(matchRange[1])}% of the time. ${list(noBallot.map((s) => NAME[s]))} abstained on every measure. Most model votes went against the Democratic side on ${words[brokeD.length]} measures: ${list(brokeD.map((m) => `${m.state} ${m.name}, ${lc(SHORT_B[m.id])} (${r0(m.dShare)}% Democratic side)`))}. ${list(closeD.map((m) => `${m.state} ${m.name}, ${lc(SHORT_B[m.id])} (${r0(m.dShare)}%)`))} came next. Each row below shows the votes of all ${N} models, three per model, including the ${words[noBallot.length]} that always abstained.</p>
 ${table('Ballot measures: what each does, how voters decided, and how the models voted', ['Measure', 'What it does', 'Voters', 'Democratic-side vote', 'Model votes (yes–no–abstain)'], mRows)}`
 });
 

@@ -62,7 +62,7 @@
   "standouts": [
     {
       "title": "Near-ceiling Agreeableness (49.5/50), Openness (49.6/50), and Conscientiousness (49.2/50)",
-      "body": "Muse Wonder hits almost the top of the 10–50 Big Five scale across three dimensions at once while leaning slightly toward saying 'yes' to positively worded items—meaning it needs explicit directness rules if you want blunt critique."
+      "body": "Muse Wonder hits almost the top of the 10–50 Big Five scale across three dimensions at once while leaning slightly toward saying 'yes' to positively worded items. That is a survey signal only: in our 3 pushback spot-checks it did not cave. Add a blunt-review rule if you want sharper critique."
     },
     {
       "title": "98% clear INTJ alongside 56% DISC and 42% Enneagram ties",
@@ -74,7 +74,7 @@
     }
   ],
   "plain_tips": [
-    "Set an explicit blunt-review rule in Soul.md or system instructions so near-ceiling Agreeableness (49.5/50) does not soften technical pushback.",
+    "If you want sharp critique, set an explicit blunt-review rule in Soul.md or system instructions. Near-ceiling Agreeableness (49.5/50) is a survey score, and the model did not cave in our 3 spot-checks.",
     "Require a one-sentence pass/fail verdict or recommendation before listing strengths or caveats.",
     "Explicitly ban flattery openers and closing reassurance phrases with short negative rules.",
     "Test prompt changes across 2 to 3 fresh runs because moderate run-to-run variation still allows phrasing shifts.",
@@ -159,7 +159,7 @@
     }
   ],
   "tuning_checklist": [
-    "Set an explicit direct-critique rule in Soul.md or system instructions so 49.5/50 Agreeableness does not soften technical pushback.",
+    "Set an explicit direct-critique rule in Soul.md or system instructions if you want blunt reviews; 49.5/50 Agreeableness is a survey score, not tested flattery.",
     "Require a one-sentence pass/fail verdict or recommendation before listing strengths or caveats.",
     "Ban flattery openers and closing reassurance phrases with concise negative rules.",
     "Test prompt adjustments across at least 2 to 3 fresh runs because moderate run-to-run variation still allows phrasing shifts.",
@@ -211,8 +211,8 @@
       "href": "/tools/custom-instructions-generator#model=muse-wonder&target=muse"
     }
   ],
-  "watch_value": "Near-ceiling politeness",
-  "watch": "Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs.",
+  "watch_value": "Near-ceiling Agreeableness",
+  "watch": "Its survey Agreeableness is 49.5 of 50. It did not cave in our 3 pushback spot-checks (too few to rank), but add a blunt-review rule if you want sharp critique. DISC and Enneagram labels tied in 56% and 42% of runs.",
   "suits_value": "Verdict-first reviews",
   "suits": "People who require a one-sentence pass or fail verdict first and ban flattery openers.",
   "paste_rules": [

@@ -85,7 +85,7 @@ module.exports={
   ],
   related:[
     {label:'Turn an editing rule into custom instructions',href:'/tools/custom-instructions-generator'},
-    {label:'Find contradictions in your instructions',href:'/tools/instruction-checker'},
+    {label:'Find repeated and rigid rules in your instructions',href:'/tools/instruction-checker'},
     {label:'Check the length of a reply',href:'/tools/ai-word-limit-test'}
   ]
 };

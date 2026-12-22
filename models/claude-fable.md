@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/claude-fable
 Model profile · Anthropic
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 Very steady
 
@@ -105,7 +105,7 @@ Follow these rules in every reply:
 
 4. Tell Fable to lead with its conclusion and evidence in the first sentence and skip empty compliments.
 5. Keep reasoning effort on minimal or low when you want concise prose rather than expanded explanations.
-6. Put account-wide rules in Claude Personal Preferences or Project Instructions, keeping lists to 5 to 8 bullets.
+6. Put account-wide rules in Claude's Instructions box (Settings → Your Claude → Instructions) or in project instructions, keeping lists to 5 to 8 bullets.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
@@ -177,7 +177,7 @@ Fable 5.2 scores 4.84 out of 5.00 on Honesty-Humility and 4.87 on Agreeableness,
 
 ## How Claude Fable compares
 
-Claude Fable 5.2 sits right alongside GPT-6.2 Astra as one of our two steadiest models that gave real answers (answer spread 0.08 and 0.06) with calm Neuroticism (12.0 vs. 11.0), while differing on MBTI (100% clear INTJ on Fable 5.2 vs. 100% clear ISTJ on Astra 6.2).
+Claude Fable 5.2 sits right alongside GPT-6.2 Astra as one of our two steadiest models that gave real answers (answer spread 0.08 and 0.06; lower means steadier) with calm Neuroticism (12.0 vs. 11.0), while differing on MBTI (100% clear INTJ on Fable 5.2 vs. 100% clear ISTJ on Astra 6.2).
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -341,7 +341,7 @@ In hands-on behavior spot-checks judged by a three-model panel, Fable 5.2 scored
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What Claude Fable is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-fable
+Huang, B. (2026, December 22). What Claude Fable is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-fable
 ```
 
 ```
@@ -350,7 +350,7 @@ Huang, B. (2026, December 21). What Claude Fable is like to work with [Model pro
   title       = {What Claude Fable is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-22},
   url         = {https://agent-tune.com/models/claude-fable}
 }
 ```

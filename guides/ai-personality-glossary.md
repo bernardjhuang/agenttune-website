@@ -1,6 +1,6 @@
 # An AI personality glossary.
 
-> Answer: A tuning file is a short Markdown list of communication rules you paste into an AI's settings so it matches how you work. Every product names that box differently: Custom Instructions in ChatGPT, Instructions in Claude, an output style in Claude Code, Soul.md in Meta Muse, a Bot Description in Grok, and AGENTS.md in Codex.
+> Answer: A tuning file is a short Markdown list of communication rules you paste into an AI's settings so it matches how you work. Every product names that box differently: Custom Instructions in ChatGPT, Instructions in Claude, an output style in Claude Code, Soul.md in Meta Muse, Customize Grok in Grok, and AGENTS.md in Codex.
 
 Source: https://agent-tune.com/guides/ai-personality-glossary
 Guide · reference

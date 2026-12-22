@@ -286,7 +286,7 @@
     },
     {
       "headline_id": "reminder-turn8-adherence",
-      "description": "With the 18-token reminder, turn 8 (page range 93.8% to 98.4%)",
+      "description": "With the one-line reminder, turn 8 (page range 93.8% to 98.4%)",
       "label": "adherence_score",
       "n": 16,
       "scale": "share_0_1",

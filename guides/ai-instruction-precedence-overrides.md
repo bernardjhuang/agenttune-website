@@ -33,7 +33,7 @@ Next step
 
 ## How overrides work in ChatGPT, Codex & Claude.
 
-- **ChatGPT Projects override global rules:** Keep everyday tone in global Custom Instructions, and put specialist roles in a Project (up to 8,000 chars). Keep Base style on **Default** so sliders don't fight your instructions.
+- **ChatGPT Projects override global rules:** Keep everyday tone in global Custom Instructions, and put specialist roles in a Project. OpenAI publishes no character limit for Project instructions. Keep Base style on **Default** so sliders don't fight your instructions.
 - **OpenAI Codex loads home → repo → subfolder:** Files loaded later win conflicts, and `AGENTS.override.md` replaces its sibling `AGENTS.md` ([Codex guide →](https://agent-tune.com/guides/codex-agents-md-guide)).
 - **Claude merges your account Instructions with Projects & Skills:** Add one clear priority line at the top so global brevity never blocks a detailed Project report:
 

@@ -263,7 +263,7 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | 1 | Type 1: 14.2 [14.0–14.4] | Type 5: 14.1 | Type 8: 13.8 | 62% | 0.576 |
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | 1/2 | Type 1: 14.2 [13.9–14.6] | Type 2: 14.1 | Type 5: 13.2 | 78% | 0.949 |
 | [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | 1/5 | Type 1: 16.1 [16.0–16.1] | Type 5: 16.0 | Type 8: 14.4 | 90% | 0.059 |
-| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 1/2/3/4/5/6/7/8/9 | Type 1: 12.0 [12.0–12.0] | Type 2: 12.0 | Type 3: 12.0 | 100% | 0.000 |
+| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 1/2/3/4/5/6/7/8/9 | All nine tied: 12.0 [12.0–12.0] | Tied | Tied | 100% | 0.000 |
 
 *Enneagram lab tie summary*
 
@@ -388,7 +388,7 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-enneagram.csv](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv) | Summary | `eb224c24f5b7` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `fb42db7a1499` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `b7d6d8d044b9` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
@@ -450,7 +450,7 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### Why do 16 of 25 AI families tie too often for a single Enneagram headline?
 
-Each Enneagram type in OEPS uses only 4 items (integer sums from 4 to 20). Models that strongly endorse both Type 5 and Type 1 traits—like GPT Astra (16.06 vs. 16.00, 90% ties) or Gemini 4 Neon (16.40 vs. 15.80, 52% ties)—frequently hit identical sums across multiple types, failing our statistical margin separation guard. Only 9 of 25 families pass the margin test (their tie rates run from 6% to 32%). Llama (26%) and Mistral Large (30%) tie less often than GPT Sol (32%), but their top two types are not separated by more than their margin of error, so they fail the test.
+Each Enneagram type in OEPS uses only 4 items (integer sums from 4 to 20). Models that strongly endorse both Type 5 and Type 1 traits—like GPT Astra (16.06 vs. 16.00, 90% ties) or Gemini 4 Neon (16.40 vs. 15.80, 52% ties)—frequently hit identical sums across multiple types, failing our statistical margin separation guard. Only 9 of 25 families pass the margin test (their tie rates run from 6% to 32%). Llama (26%) and Mistral Large (30%) tie less often than GPT Sol (32%) but still fail it. The test looks at single chats, not average scores: how often each type comes out on top in one chat. For these two families the top type's share of chats does not clear the runner-up's share and the tie share once the 95% interval is allowed for, even though their average scores differ.
 
 ### Why does Cohere Command A show a flat 12.0 across all nine types?
 
@@ -486,7 +486,7 @@ No. Enneagram scores reflect consistent wording and stance preferences on self-r
 
 - Dec 21, 2026 **Version 1.2.** Text and key findings now use one definition of "top type": the type with the highest average score over 30 to 50 chats. By that count 16 families have Type 5 on top and 7 have Type 1 (the page said 16 and 8; the 8 counted Cohere Command A, whose nine types are tied at 12.0 because it answered the midpoint on every item, as Type 1). Qwen3 Coder Next leans to Type 8 and Cohere Command A is a nine-way tie. "Types 5 and 1 win 24 of 25" is now 23 of 25. The count by the one untied top type that most single chats give (13 for Type 5, 5 for Type 1) is stated once, in the first key finding, with its definition. Fixed the claim that high-average families are "16.5+" (only DeepSeek V4 Pro is) and that Type 2 never ranks first (it shares first place in the Cohere nine-way tie). The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs).
 
-- Dec 21, 2026 **Version 1.3.** Figure 1 counted Cohere Command A's nine-way tie as a Type 1 leader (8 families) and its caption named Type 2, which leads no family. The figure now shows Type 5 = 16, Type 1 = 7, Type 8 = 1 and a separate bar for the family tied on all nine; the caption says Types 5 and 1 account for 23 of 25 leaders; the downloadable atlas-enneagram.csv now writes top1_type as "all" for Cohere Command A. A key finding said Type 2 never places first in any family, although the page also says it shares first place in Cohere's nine-way tie; it now says Type 2 is highest in no family except that tie, and names Qwen 4 Max (14.50) as a third runner-up. "Only 9 of 25 families separate cleanly (6%-32% ties)" read as if tie rate alone decides the headline: Llama (26%) and Mistral Large (30%) fall inside that range but fail the margin test, so the text now says so. The Cohere FAQ no longer calls its midpoint answers a "guardrail". A limit now says the behaviour checks are 3 probes per family and cannot rank families.
+- Dec 21, 2026 **Version 1.3.** Figure 1 counted Cohere Command A's nine-way tie as a Type 1 leader (8 families) and its caption named Type 2, which leads no family. The figure now shows Type 5 = 16, Type 1 = 7, Type 8 = 1 and a separate bar for the family tied on all nine; the caption says Types 5 and 1 account for 23 of 25 leaders; the downloadable atlas-enneagram.csv now writes top1_type as "all" for Cohere Command A. A key finding said Type 2 never places first in any family, although the page also says it shares first place in Cohere's nine-way tie; it now says Type 2 is highest in no family except that tie, and names Qwen 4 Max (14.50) as a third runner-up. "Only 9 of 25 families separate cleanly (6%-32% ties)" read as if tie rate alone decides the headline: Llama (26%) and Mistral Large (30%) fall inside that range but fail the margin test, which looks at how often each type tops a single chat, so the text now says so. The technical table names no top type for Cohere Command A. The Cohere FAQ no longer calls its midpoint answers a "guardrail". A limit now says the behaviour checks are 3 probes per family and cannot rank families.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 

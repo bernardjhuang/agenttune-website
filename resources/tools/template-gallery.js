@@ -48,7 +48,7 @@
       return { platform: 'chatgpt', limit: 1500, unit: 'chars', generator: '/tools/custom-instructions-generator' };
     }
     if (/grok/.test(p)) {
-      return { platform: 'grok', limit: 4000, unit: 'chars', generator: '/tools/custom-instructions-generator' };
+      return { platform: 'grok', limit: 0, unit: 'chars', generator: '/tools/custom-instructions-generator' };
     }
     if (/claude-md|agents-md|cursor|windsurf|codex/.test(p)) {
       return { platform: 'coding', limit: 32768, unit: 'bytes', generator: '/tools/claude-md-generator' };

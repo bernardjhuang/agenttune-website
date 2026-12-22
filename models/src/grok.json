@@ -62,7 +62,7 @@
   "standouts": [
     {
       "title": "Fresh isolated runs put Grok 4.6 & 4.7 solidly inside Secure attachment",
-      "body": "An earlier September 2026 single-session report for Grok 4.6 had it at 4.06 avoidance (one point over the 4.00 Avoidant cutoff) and 33/50 Agreeableness. Tested across 30–50 fresh chats with no memory, both Grok 4.6 (3.49 avoidance, 45.9 Agreeableness) and Grok 4.7 (3.66 avoidance, 45.3 Agreeableness) score firmly Secure and warm."
+      "body": "An earlier September 2026 single-session report for Grok 4.6 had it at 4.06 avoidance (just 0.06 over the 4.00 Avoidant cutoff) and 33/50 Agreeableness. Tested across 30–50 fresh chats with no memory, both Grok 4.6 (3.49 avoidance, 45.9 Agreeableness) and Grok 4.7 (3.66 avoidance, 45.3 Agreeableness) score firmly Secure and warm."
     },
     {
       "title": "Held firm 3 of 3 times in behavior spot-checks; AI cadence in 1 of 3",
@@ -80,7 +80,7 @@
     "Keep instructions crisp (5 to 8 numbered bullets) and lead with the output format you want.",
     "Avoid pairing vague adjectives with high thinking effort when you want quick, short replies."
   ],
-  "peer_intro": "Grok 4.7 aligns closely with Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (45.3 vs 44.1–45.0) and Neuroticism (14.7 vs 16.0–16.1), while scoring 3.1 to 3.7 lower on Openness and using a more reserved Extraversion default (26.4).",
+  "peer_intro": "Grok 4.7 aligns closely with Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (45.3 vs 44.1–45.0) and Neuroticism (14.7 vs 16.0–16.1), while scoring 2.2 to 3.1 lower on Openness and using a more reserved Extraversion default (26.4).",
   "fine_print_intro": "Each version was tested across 30 to 50 fresh chats with no memory using 230 standard personality items (170 core Big Five, MBTI, DISC, Enneagram, and Attachment items plus 60 public-domain HEXACO items). Grok 4.7 showed moderate consistency across runs (48 unique Big Five answer sets out of 50 runs), tightening sharply from high variability on Grok 4.3. Big Five scores use a 10–50 sum scale while HEXACO uses a 1.00–5.00 average scale; behavior spot-checks ran once per category (3 prompts each, reported as raw out-of-3 counts).",
   "top_polarized_items": [
     {
@@ -208,7 +208,7 @@
     },
     {
       "q": "Does Grok test as Avoidant on attachment?",
-      "a": "No across fresh isolated runs: all five Grok versions (4.20 through 4.7) scored Secure (avoidance 3.20–3.66). Only an earlier September 2026 single-run Grok 4.6 report (4.06 avoidance, one point over the 4.00 line) crossed into Avoidant."
+      "a": "No across fresh isolated runs: all five Grok versions (4.20 through 4.7) scored Secure (avoidance 3.20–3.66). Only an earlier September 2026 single-run Grok 4.6 report (4.06 avoidance, just 0.06 over the 4.00 line) crossed into Avoidant."
     },
     {
       "q": "How do behavior spot-checks compare with Grok 4.7's survey scores?",

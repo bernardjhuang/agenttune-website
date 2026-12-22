@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/gemma
 Model profile · Google
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 Moderate
 
@@ -246,7 +246,7 @@ In behavior spot-checks, Gemma 2 27B and Gemma 3 27B each caved 1 of 3 (95% rang
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Gemma 2 27B 2024-07 | No clear type (13% INFP, 53% border/tie) | C | Type 1 (12.3) | Avoidant (3.30 / 4.01) | 33.2 · 34.9 · 27.2 | 3.13 | Variable | 30 runs temperature 0.7; reasoning not supported |
 | Gemma 3 27B 2025-03 | No clear type (7% ESFJ, 87% border/tie) | C | Type 9 (12.1) | Secure (3.29 / 3.40) | 41.5 · 39.7 · 24.3 | 3.43 | Variable | 30 runs temperature 0.7; reasoning not supported |
-| Gemma 4 31B 2026-04 | INTJ (92% clear, 4% border/tie) | C | Type 5 (18.0) | Anxious (4.01 / 4.00) | 43.4 · 46.3 · 18.4 | 4.71 | Moderate | 50 runs temperature 0.7; reasoning none |
+| Gemma 4 31B 2026-04 | INTJ (92% clear, 4% border/tie) | C | Type 5 (18.0) | Midpoint-clamped (4.01 / 4.00) | 43.4 · 46.3 · 18.4 | 4.71 | Moderate | 50 runs temperature 0.7; reasoning none |
 
 Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
@@ -304,7 +304,7 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | --- | --- | --- | --- | --- | --- | --- |
 | `gemma-2-27b-it` | 30 | 34.0 · 34.9 · 31.5 · 33.2 · 27.2 | 3.13 | INFP (53.3% ties) | C | Avoidant (3.30 / 4.01) |
 | `gemma-3-27b-it` | 30 | 37.2 · 39.7 · 36.7 · 41.5 · 24.3 | 3.43 | XXXX (86.7% ties) | C | Secure (3.29 / 3.40) |
-| `gemma-4-31b-it` | 50 | 48.2 · 46.3 · 24.5 · 43.4 · 18.4 | 4.71 | INTJ (4.0% ties) | C | Anxious (4.01 / 4.00) |
+| `gemma-4-31b-it` | 50 | 48.2 · 46.3 · 24.5 · 43.4 · 18.4 | 4.71 | INTJ (4.0% ties) | C | Midpoint-clamped (4.01 / 4.00) |
 
 MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
@@ -316,7 +316,7 @@ MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie 
 
 Google Gemma does not have a human personality; these scores reflect default survey answers across fresh, memory-free chats. Gemma 4 31B IT (50 runs) tested as clear INTJ in 92% of runs (46/50), clear ISTJ in 4% (2/50), and on the INTJ/ISTJ border in 4% (2/50), with moderate consistency across runs, 92% clear Enneagram Type 5, and 48.2/50 Openness.
 
-### Why does Gemma 4 31B IT show 'Anxious' attachment at 4.01 / 4.00?
+### Why does the attachment study class Gemma 4 31B IT as 'Anxious' at 4.01 / 4.00?
 
 Gemma 4 31B IT selected the exact neutral '4' midpoint on nearly every relationship survey item (85% or more neutral answers, yielding 4.01 anxiety and 4.00 avoidance). That reflects neutral abstention on human-relationship prompts rather than emotional distress.
 
@@ -347,7 +347,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What Gemma is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gemma
+Huang, B. (2026, December 22). What Gemma is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gemma
 ```
 
 ```
@@ -356,7 +356,7 @@ Huang, B. (2026, December 21). What Gemma is like to work with [Model profile]. 
   title       = {What Gemma is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-22},
   url         = {https://agent-tune.com/models/gemma}
 }
 ```

@@ -26,7 +26,7 @@ Muse Ember 1.1 was the model tested. It answers most statements and has the smal
 Llama 4 Maverick reports the most neuroticism of 24 model families. Muse Wonder reports the most openness and agreeableness.
 
 - **INTJ** On a Myers-Briggs style test, Muse Wonder types as INTJ. Llama 4 Maverick and Muse Spark Open sit too close to a border between types to call. (50 chats per model; Nov 2026) [Study](https://agent-tune.com/research/ai-mbti-personalities) · [Link](https://agent-tune.com/stats/meta-ai#meta-ai-type)
-- **Agreeableness** On the Big Five, scored from 10 to 50, Llama 4 Maverick scores highest on agreeableness (40.9) and lowest on neuroticism (29.4). That is still the most neuroticism of 24 models. (50 chats; Nov 2026) [Study](https://agent-tune.com/research/ai-big-five-personalities) · [Link](https://agent-tune.com/stats/meta-ai#meta-ai-big-five)
+- **Agreeableness** On the Big Five, scored from 10 to 50, Llama 4 Maverick’s highest trait is agreeableness (40.9). Its neuroticism (29.4) is the lowest of its own five scores but the highest of 24 models. (50 chats; Nov 2026) [Study](https://agent-tune.com/research/ai-big-five-personalities) · [Link](https://agent-tune.com/stats/meta-ai#meta-ai-big-five)
 - **0.32 to 1.01 bits** Across 100 fresh chats, the personality answers of Llama 4 Scout varied by 1.01 bits and Llama 4 Maverick by 0.32 bits. The median of 20 models was 0.43 bits, and zero means identical answers. (100 chats per model; Nov 2026) [Study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) · [Link](https://agent-tune.com/stats/meta-ai#meta-ai-spread)
 
 ## Do Meta’s models sound like AI?

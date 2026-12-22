@@ -23,14 +23,14 @@ Try it in a new chat. To change one kind of task, such as editing, use a skill i
 
 ## Create an editor or tutor
 
-Google [moved Gems to skills](https://support.google.com/gemini/answer/18560919). It removed Gems for personal accounts on December 17, 2026 and recreated them as skills. Check which controls your account shows on the web.
+Check which controls your account shows on the web.
 
 - **Skills:** Choose Customize → Skills → Create → Create manually. If Customize is missing, look under More. Add a name, description and instructions. Skills are rolling out to adults with personal accounts.
-- **Gems:** Google removed Gems for personal accounts on December 17, 2026 and moved them to skills. Work accounts keep Gems until March 2027 and school accounts until June 2027.
+- **Gems:** Google removed Gems for personal accounts on December 17, 2026 and [moved them to skills](https://support.google.com/gemini/answer/18560919). Work accounts keep Gems until March 2027 and school accounts until June 2027.
 
-For example, try this editing instruction.
+For example, make an editing skill with these instructions.
 
-Paste into: Gemini → Settings → Personal Intelligence → Instructions for Gemini
+Paste into: Gemini → Customize → Skills → Create → Create manually → Instructions
 
 ```markdown
 Keep my tone. Return a revised draft and flag any new factual claims.

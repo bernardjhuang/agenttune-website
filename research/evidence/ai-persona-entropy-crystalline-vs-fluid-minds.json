@@ -47,7 +47,7 @@
       "version": "1.5",
       "type": "correction",
       "title": "Entropy: one of the 12 open-weight models is hosted only",
-      "change": "Qwen 4 Max is in the open-weight group, but its weights are not published. The page and the limits now say so and give both averages. Counted as proprietary, the averages are 0.218 bits (9 models) and 0.819 (11 models), still about 3.8 times apart. The recorded groups and the headline numbers did not change.",
+      "change": "Qwen 4 Max is in the open-weight group, but its weights are not published. The page and the limits now say so and give both averages. Counted as proprietary, the averages are 0.218 bits (9 models) and 0.819 (11 models), still about 3.8 times apart. The chart of spread by question position printed rounded axis numbers, so its scale read unevenly; it now runs from 0 to 0.8 in equal steps. A key finding said answers shift \"at identical settings\"; it now says at the same temperature (0.7), because reasoning effort differs between models. The recorded groups and the headline numbers did not change.",
       "before": "0.776 bits for 12 open-weight models.",
       "after": "0.776 bits for 12 models, one of them (Qwen 4 Max) hosted only."
     }

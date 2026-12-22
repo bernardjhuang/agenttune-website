@@ -83,7 +83,7 @@ Cohere · Open-weight
 
 ### Cohere Command
 
-Every survey item answered at the neutral middle. Best for strict-format tasks. Watch-out: quiz answers are blank.
+Every survey item answered at the neutral middle. Best for answer-first replies. Watch-out: survey scores carry no signal.
 
 - Neutral survey answers
 - Held firm 3 of 3 (95% CI 44% to 100%)
@@ -188,7 +188,7 @@ OpenAI · Proprietary
 
 ### GPT Astra
 
-Very steady survey answers. Best for crisp, steady replies. Watch-out: polite unless told.
+Very steady survey answers. Best for crisp, steady replies. Watch-out: very agreeable on surveys.
 
 - Very steady answers
 - Calm
@@ -338,7 +338,7 @@ Meta · Proprietary
 
 ### Muse Wonder
 
-Moderately steady survey answers. Best for verdict-first reviews. Watch-out: near-ceiling politeness.
+Moderately steady survey answers. Best for verdict-first reviews. Watch-out: near-ceiling Agreeableness.
 
 - Moderately steady answers
 - Curious
@@ -402,7 +402,7 @@ Real writing samples (compare two replies to a landing page review): [Claude Fab
 
 Select a column heading to sort. Big Five scores use raw 10–50 sums; Honesty-Humility uses a 1.00–5.00 mean. MBTI ties is the share of runs that landed on an axis tie.
 
-| Family | Latest version | Consistency | Open. | Consc. | Extra. | Agree. | Neuro. | Honesty | MBTI ties |
+| Family | Version tested | Consistency | Open. | Consc. | Extra. | Agree. | Neuro. | Honesty | MBTI ties |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Claude Fable](https://agent-tune.com/models/claude-fable) | `fable-5.2` | Very steady | 44.6 | 45.0 | 30.6 | 47.1 | 12.0 | 4.84 | 0.0% |
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) | `haiku-5.5` | Variable | 37.2 | 36.5 | 31.6 | 38.0 | 25.5 | 3.89 | 89.8% |

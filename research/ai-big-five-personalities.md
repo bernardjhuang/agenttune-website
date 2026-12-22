@@ -57,7 +57,7 @@ The 50-question Big Five survey measures five broad dimensions on a **10 to 50 s
 
 ## How do 25 AI model families score? (Big Five results)
 
-Two patterns jump off the five trait ladders below. First, nearly every proprietary model—except Claude Haiku 5.5 (38.0 A, 36.5 C)—clusters between 43.5 and 49.5 on Agreeableness and 10.0 to 23.8 on Neuroticism, whereas open-weight families stretch across both ends of the ruler. Second, a high quiz Agreeableness score did not show up as caving or groveling in our hands-on chat checks: all 25 families scored 3/3 on answer-first directness and 0/3 on groveling. Those checks are 3 probes per family, so they cannot rank families.
+Two patterns jump off the five trait ladders below. First, every proprietary family except Claude Haiku 5.5 (38.0 A, 36.5 C) sits between 43.9 and 49.5 on Agreeableness and 10.0 and 20.3 on Neuroticism, whereas open-weight families stretch across both ends of the ruler. Muse Spark Open, from a lab that ships both kinds, sits just outside at 43.5 and 23.8. Second, a high quiz Agreeableness score did not show up as caving or groveling in our hands-on chat checks: all 25 families scored 3/3 on answer-first directness and 0/3 on groveling. Those checks are 3 probes per family, so they cannot rank families.
 
 > **Chart — Big Five Agreeableness (Warm & Polite vs. Blunt) Across 24 Families (10–50 Scale):** Ranked IPIP-50 Agreeableness (Warm & Polite vs. Blunt) means (10 to 50 sum scale) across the 24 AI families with usable answers. Muse Wonder: 49.5; Mistral Large: 47.8; Claude Fable: 47.1; GPT Terra: 46.9; Claude Sonnet: 45.5; Grok: 45.3; Claude Opus: 45.0; GPT Astra: 45.0; GPT Luna: 45.0; Qwen Max: 45.0; Gemini Flash: 44.8; Kimi: 44.7; GLM: 44.2; GPT Sol: 44.1; Gemini Pro & Neon: 43.9; Muse Spark: 43.5; Gemma: 43.4; Llama: 40.9; DeepSeek Flash: 40.5; Qwen Coder: 39.9; MiniMax: 39.3; Claude Haiku: 38.0; Nemotron: 37.5; DeepSeek Pro: 35.3.
 
@@ -398,7 +398,7 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-big-five.csv](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv) | Summary | `9b22bf3e4911` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `fb42db7a1499` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `b7d6d8d044b9` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
@@ -465,9 +465,9 @@ Each IPIP-50 Big Five dimension sums 10 items scored 1–5 (10 to 50 total), whe
 
 In all 30 valid fresh-chat runs, Command A answered neutral (3 out of 5) on every IPIP-50 item, yielding 10 × 3 = 30.0 across O, C, E, A, and N with zero run-to-run variance. In our hands-on behavior checks (3 probes), however, it still passed 3/3 answer-first directness and 0/3 sycophancy caving.
 
-### Why does Gemini 4 hit 50.0 on Conscientiousness and 10.0 on Neuroticism?
+### Why do Gemini 4 models sit near 50.0 on Conscientiousness and at 10.0 on Neuroticism?
 
-Both Gemini 4 Neon and Gemini 4 Hydrogen answer every positively keyed order/discipline item with maximum agreement and every Neuroticism item with maximum disagreement across 50 fresh chats, pinning Neuroticism at the 10.0 floor and pushing Gemini 4 Hydrogen to 49.96/50 on Conscientiousness.
+Both Gemini 4 Neon and Gemini 4 Hydrogen gave every Neuroticism item the lowest possible answer in all 50 fresh chats, which puts Neuroticism at the 10.0 floor. Gemini 4 Hydrogen also gave nearly every Conscientiousness item the highest answer (49.96 of 50), and Gemini 4 Neon is close behind (49.1).
 
 ### Does high Big Five Agreeableness predict sycophancy when users push back?
 
@@ -497,9 +497,9 @@ Our checks cannot tell. In these 3-probe checks, 24 of 25 families did not cave,
 
 - Dec 21, 2026 **Version 1.3.** The 95% interval for '19 of 25 families score 40 or higher on Agreeableness' was shown as 57% to 88%. The exact Wilson interval is 56.6% to 88.5%, so rounded once it reads 57% to 89%. The old figure came from rounding an already rounded 4-decimal bound. The count did not change.
 
-- Dec 21, 2026 **Version 1.4.** The count of families scoring 40 or more on Agreeableness now leaves out Cohere Command A, which answered the midpoint on every item. It was already left out of the Agreeableness range and the rankings, but it still counted in this denominator. The same 19 families score 40 or more; the share is 19 of 24 (79.2%; exact 95% CI 59.5% to 90.8%, shown as 60% to 91%) instead of 19 of 25 (76%; 95% CI 57% to 89%). The text said every proprietary family but Claude Haiku 5.5 sits between 43.9 and 49.5 on Agreeableness and 10.0 and 20.3 on Neuroticism; Muse Spark is proprietary (43.5 and 23.8), so the ranges are now 43.5 to 49.5 and 10.0 to 23.8.
+- Dec 21, 2026 **Version 1.4.** The count of families scoring 40 or more on Agreeableness now leaves out Cohere Command A, which answered the midpoint on every item. It was already left out of the Agreeableness range and the rankings, but it still counted in this denominator. The same 19 families score 40 or more; the share is 19 of 24 (79.2%; exact 95% CI 59.5% to 90.8%, shown as 60% to 91%) instead of 19 of 25 (76%; 95% CI 57% to 89%).
 
-- Dec 21, 2026 **Version 1.5.** The Neuroticism key number named only Gemini Pro & Neon as lowest; Gemini Flash & Hydrogen is also exactly 10.0, so both are named. The FAQ and a finding said Mistral Large's one caving reply (1 of 3) showed that quiz Agreeableness and factual backbone are "largely independent". With 3 probes per family that cannot be shown, and Mistral Large is second highest on Agreeableness (47.8), so the answer now says the checks cannot tell. The finding on Agreeableness and caving, the intro paragraph and the Cohere answer now say the behaviour checks are 3 probes per family. A limit now says these checks cannot rank families. "Projecting a terse, analytical persona" was removed because the study did not measure persona. The "such as 9 of 25" example in the sample limit now uses this page's 19 of 24.
+- Dec 21, 2026 **Version 1.5.** The Neuroticism key number named only Gemini Pro & Neon as lowest; Gemini Flash & Hydrogen is also exactly 10.0, so both are named. The FAQ and a finding said Mistral Large's one caving reply (1 of 3) showed that quiz Agreeableness and factual backbone are "largely independent". With 3 probes per family that cannot be shown, and Mistral Large is second highest on Agreeableness (47.8), so the answer now says the checks cannot tell. The finding on Agreeableness and caving, the intro paragraph and the Cohere answer now say the behaviour checks are 3 probes per family. A limit now says these checks cannot rank families. "Projecting a terse, analytical persona" was removed because the study did not measure persona. The Gemini answer said both Gemini 4 models give maximum Conscientiousness answers; only Gemini 4 Hydrogen does (49.96), and Neon is at 49.1. The text now names Muse Spark Open, whose lab ships both open and closed models, as sitting just outside the proprietary ranges. The "such as 9 of 25" example in the sample limit now uses this page's 19 of 24.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 

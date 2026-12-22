@@ -328,7 +328,7 @@ Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tu
 
 [← What Cures Overly Cautious AI Assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 [Study 19 of 34](https://agent-tune.com/research)
-[Stressed Users vs. Warmth & Accuracy →](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
+[Do AI Models Bend the Truth When You're Upset? →](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
 
 ## Try it yourself
 

@@ -355,7 +355,7 @@ On DeepSeek V4 Pro, plain rules alone increased accuracy by 16.7 points by the o
 
 - Dec 21, 2026 **Version 1.4.** The headline table gave the DeepSeek V4 Pro accuracy gain with the task-clustered interval to two decimals (+16.67, CI +3.33 to +31.67). It now uses one decimal like the rest of the page: +16.7 points, 95% CI +3.3 to +31.7. No number changed.
 
-- Dec 21, 2026 **Version 1.5.** The page asks whether personality tuning changes answers, but the data are about plain rules. The summary now opens by saying a personality label was not tested on its own. The search description mixed two graders: it paired the original grader's 78.3% to 95.0% on 5 of 20 tasks with the second jury's +11.7 points (the jury saw 4 tasks improve, 83.3% to 95.0%). It now gives +16.7 points for the original grader and +11.7 for the second jury. No result changed.
+- Dec 21, 2026 **Version 1.5.** The page asks whether personality tuning changes answers, but the data are about plain rules. The summary and the opening paragraph now say that a personality label was not tested on its own. The search description mixed two graders: it paired the original grader's 78.3% to 95.0% on 5 of 20 tasks with the second jury's +11.7 points (the jury saw 4 tasks improve). It now gives each grader's own before and after: 78.3% to 95.0% for the original grader and 83.3% to 95.0% for the second jury. No result changed.
 
 - Sep 25, 2026 **Version 1.0.** First published.
 
@@ -380,6 +380,6 @@ Data: https://agent-tune.com/research/data/november-2026-prompt-comparison-resul
 }
 ```
 
-[← The Hidden Accuracy Cost of Roleplay](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
+[← Does Fictional Roleplay Hurt AI Accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 [Study 34 of 34](https://agent-tune.com/research)
 [All Studies →](https://agent-tune.com/research)

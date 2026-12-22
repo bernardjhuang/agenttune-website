@@ -23,7 +23,7 @@
     {
       "id": "universal-580-char-template",
       "h2": "A short version for everyday chats",
-      "html": "<p>Keep the lines you would use on a busy day. Try the same question before and after you save.</p><div class=\"guide-snippet\" data-guide-kind=\"rules\">Start with the answer. Give one reason it matters.\nIf a fact is missing, say what you need.\nWhen I ask for a specific format, follow it exactly.</div><p><a href=\"/tools/custom-instructions-generator\">Write your own instructions</a> · <a href=\"/tools/instruction-checker\">Check for conflicting rules</a></p>"
+      "html": "<p>Keep the lines you would use on a busy day. Try the same question before and after you save.</p><div class=\"guide-snippet\" data-guide-kind=\"rules\">Start with the answer. Give one reason it matters.\nIf a fact is missing, say what you need.\nWhen I ask for a specific format, follow it exactly.</div><p><a href=\"/tools/custom-instructions-generator\">Write your own instructions</a> · <a href=\"/tools/instruction-checker\">Check for repeated or rigid rules</a></p>"
     },
     {
       "id": "custom-gpt-8000-char-template",
@@ -89,7 +89,7 @@
   "related": [
     {
       "kicker": "Tool",
-      "label": "Instruction Checker (catch bloated & conflicting lines)",
+      "label": "Instruction Checker (catch bloated lines and repeated rules)",
       "href": "/tools/instruction-checker"
     },
     {
@@ -112,7 +112,7 @@
     "sourceLabel": "OpenAI help"
   },
   "nextStep": {
-    "label": "Instruction Checker (catch bloated & conflicting lines)",
+    "label": "Instruction Checker (catch bloated lines and repeated rules)",
     "href": "/tools/instruction-checker",
     "kicker": "Next step"
   }

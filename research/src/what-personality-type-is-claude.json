@@ -5,7 +5,7 @@
   "published": "2026-09-25",
   "updated": "2026-12-21",
   "title": "What Personality Type Does Claude Test As? | AgentTune",
-  "description": "Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory—plus 5-check behavior counts.",
+  "description": "Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory, plus directness and caving checks.",
   "pill": "Research · Personality Atlas · Anthropic",
   "h1": "What personality type does Claude test as?",
   "dek": "We compared 14 versions of Claude across six questionnaires and short task checks. The result depends on which Claude you ask.",
@@ -93,7 +93,7 @@
     "@type": "Dataset",
     "@id": "https://agent-tune.com/research/what-personality-type-is-claude#dataset",
     "name": "What Personality Type Does Claude Test As?",
-    "description": "Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory—plus 5-check behavior counts.",
+    "description": "Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory, plus directness and caving checks.",
     "url": "https://agent-tune.com/research/what-personality-type-is-claude",
     "creator": {
       "@type": "Person",

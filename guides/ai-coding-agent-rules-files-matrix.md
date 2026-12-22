@@ -74,7 +74,7 @@ alwaysApply: true
 
 ## Windsurf, Cline & interactive rules builder.
 
-Split Windsurf (now Devin Desktop) rules under `.devin/rules/*.md` and Cline workflows under `.clinerules/*.md`, or generate ready-to-paste files for all 7 agents here:
+Split Windsurf (now Devin Desktop) rules under `.devin/rules/*.md` and Cline workflows under `.clinerules/*.md`, or generate ready-to-paste files for Devin Desktop, Cline, Cursor or portable AGENTS.md (which Codex and most other agents read) here:
 
 Loading interactive coding-agent rules builder…
 
@@ -138,7 +138,7 @@ Codex stops loading additional AGENTS.md files once combined bytes pass project_
 
 ## Keep going
 
-- [Generator: CLAUDE.md & Coding Rules Generator (all 7 agents)](https://agent-tune.com/tools/claude-md-generator)
+- [Generator: CLAUDE.md & Coding Rules Generator (Devin Desktop, Cline, Cursor, AGENTS.md)](https://agent-tune.com/tools/claude-md-generator)
 - [Claude Code: CLAUDE.md examples & /output-style setup](https://agent-tune.com/guides/claude-code-personality)
 - [Codex CLI: OpenAI Codex AGENTS.md guide: 32 KiB limit & templates](https://agent-tune.com/guides/codex-agents-md-guide)
 

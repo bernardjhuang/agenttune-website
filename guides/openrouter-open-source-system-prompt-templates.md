@@ -218,7 +218,7 @@ SYSTEM "Summarize technical documents in 3 parts: Core Mechanism, Concrete Limit
 
 ### Why did my OpenRouter open-source model return empty content?
 
-Reasoning-enabled open-weight models on OpenRouter can burn all max_tokens inside internal reasoning traces if max_tokens is small. Pass reasoning: { effort: 'none' } (or 'minimal' on Mistral/Qwen/Kimi) or increase max_tokens.
+Reasoning-enabled open-weight models on OpenRouter can burn all max_tokens inside internal reasoning traces if max_tokens is small. Pass reasoning: { effort: 'none' } (or 'minimal' on Qwen/Kimi) or increase max_tokens.
 
 ### Which models on OpenRouter need anti-preamble system rules most?
 

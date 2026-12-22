@@ -787,7 +787,8 @@ function renderAttachmentPlane(dataset, peerDatasets) {
 
 // ---------- Section 7 Technical Charts ----------
 
-const PEER_COMPARE_HUE = '#3d5a80';
+// The page's own model is red on every chart; the family beside it is gray.
+const PEER_COMPARE_HUE = C.accent;
 
 const DEFAULT_B5_TRAITS = [
   { label: 'Openness', poles: 'Routine ↔ Curious' },
@@ -864,7 +865,7 @@ function renderB5TraitSpectrum(dataset, peerDatasets) {
   const series = [
     {
       name: `${dataset.name} (${chartLabel(latest.label)}, n=${latest.n_valid})`,
-      color: dataset.color || C.primary,
+      color: C.primary,
       values: b5Keys.map((k) => Number(latest.big_five[k].mean))
     }
   ];
@@ -914,7 +915,7 @@ function renderHexacoSpectrum(dataset, peerDatasets) {
   const series = [
     {
       name: `${dataset.name} IPIP-HEXACO proxy (1..5)`,
-      color: dataset.color || C.primary,
+      color: C.primary,
       values: hKeys.map((k) => Number(latest.ipip_hexaco[k].mean))
     }
   ];

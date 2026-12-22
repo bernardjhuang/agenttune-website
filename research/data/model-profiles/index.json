@@ -2,7 +2,7 @@
   "schema_version": "model-profiles-index-v1",
   "data_status": "live-openrouter-v1",
   "protocol_id": "model-profiles-v1",
-  "generated_utc": "2026-12-22T05:03:45Z",
+  "generated_utc": "2026-12-22T06:52:36Z",
   "total_families": 25,
   "total_checkpoints": 87,
   "primary_checkpoints": 87,
@@ -6571,7 +6571,7 @@
         "Suits: People who want very steady, structured replies and will add a plain rule to correct bad assumptions first."
       ],
       "top_rules": [
-        "Put clear directness rules in Claude Personal Preferences or system instructions so Sonnet starts with the answer or verdict in sentence 1.",
+        "Put clear directness rules in Claude's Instructions box (Settings → Your Claude → Instructions) or system instructions so Sonnet starts with the answer or verdict in sentence 1.",
         "Tell Sonnet 5.5 to correct bad assumptions plainly before giving supportive context.",
         "Set an explicit word or bullet cap (for example, max 100 words unless asked for depth)."
       ]
@@ -7902,7 +7902,7 @@
       "plain_verdict": [
         "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Worth watching: Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts.",
-        "Suits: People who include a JSON example in every request and judge it by behavior, not the survey."
+        "Suits: People who judge it by behavior, not the survey, and include an output example when the format matters."
       ],
       "top_rules": [
         "Do not treat Command A's flat 30.0 Big Five or 3.00 HEXACO scores as a 'balanced personality'—they come from picking the neutral midpoint on every item.",
@@ -21061,11 +21061,11 @@
       },
       "plain_verdict": [
         "Does well: Very steady survey answers (12 different Big Five answer sets in 50 chats); survey answers that lean calm (Neuroticism 11.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
-        "Worth watching: Survey answers sit at the extremes on calm and agreeable items, and tough code reviews need an explicit rule to flag weak assumptions before agreeing.",
+        "Worth watching: Survey answers sit at the extremes on calm and agreeable items. It did not cave in our 3 pushback spot-checks (too few to rank), but add a rule to flag weak assumptions before tough code reviews.",
         "Suits: People who want a calm, low-fluff voice (no AI-sounding phrasing flagged in its spot-checks) and will add a critique rule."
       ],
       "top_rules": [
-        "Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 chars per box) / Project Instructions (8,000 chars).",
+        "Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans) or Project instructions.",
         "Use short concrete checklists rather than decorative style adjectives so Astra keeps its naturally crisp, low-slop voice.",
         "Because Astra defaults to calm, steady phrasing, add an explicit critique rule ('flag weak assumptions before agreeing') for tough code reviews."
       ]
@@ -23904,7 +23904,7 @@
       ],
       "top_rules": [
         "Put personal communication rules for Codex and ChatGPT Work in ~/.codex/AGENTS.md (32 KiB combined limit across the folder chain) and keep repo AGENTS.md for team build/test rules.",
-        "In ChatGPT, use Project Instructions (up to 8,000 characters) or Custom Instructions (1,500 characters per box), and start a fresh session after editing AGENTS.md.",
+        "In ChatGPT, use Project instructions (OpenAI publishes no limit) or Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans), and start a fresh session after editing AGENTS.md.",
         "Use an explicit numbered checklist instead of style adjectives ('be concise'): word limits were met on 10 of 10 replies against 7 of 10 (the checklist names the tested limit)."
       ]
     },
@@ -24869,7 +24869,7 @@
         "Suits: People who want a warm, calm tone and set explicit challenge rules for reviews."
       ],
       "top_rules": [
-        "Use numbered checklists in ChatGPT Custom Instructions (1,500 chars/box), Project Instructions (8,000 chars), or API instructions so Terra holds exact word caps.",
+        "Use numbered checklists in ChatGPT Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans), Project instructions or API instructions so Terra holds exact word caps.",
         "Add an explicit 'challenge weak assumptions directly' rule since GPT-6.1 Terra scores 46.9/50 on Agreeableness and 4.2/20 on DISC Dominance.",
         "Put non-negotiable output formatting in bullet 1 and keep rules concise (5 to 8 items)."
       ]
@@ -32826,7 +32826,7 @@
       ],
       "top_rules": [
         "Use MiniMax M3.1 Flash for fast support triage with a strict template like 'Triage status plus next reversible action in under 80 words.'",
-        "Ask for constructive critique rather than harshness, since M3.1 Flash's 39.3/50 Agreeableness already avoids excessive flattery.",
+        "Ask for constructive critique rather than harshness: M3.1 Flash's survey Agreeableness (39.3/50) is lower than most models'.",
         "On minimax/minimax-m3.1-flash via OpenRouter, pass minimal reasoning effort rather than turning reasoning off, which triggers API errors."
       ]
     },
@@ -36852,11 +36852,11 @@
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; survey answers that lean curious and agreeable (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
-        "Worth watching: Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs.",
+        "Worth watching: Its survey Agreeableness is 49.5 of 50. It did not cave in our 3 pushback spot-checks (too few to rank), but add a blunt-review rule if you want sharp critique. DISC and Enneagram labels tied in 56% and 42% of runs.",
         "Suits: People who require a one-sentence pass or fail verdict first and ban flattery openers."
       ],
       "top_rules": [
-        "Set an explicit blunt-review rule in Soul.md or system instructions so near-ceiling Agreeableness (49.5/50) does not soften technical pushback.",
+        "If you want sharp critique, set an explicit blunt-review rule in Soul.md or system instructions. Near-ceiling Agreeableness (49.5/50) is a survey score, and the model did not cave in our 3 spot-checks.",
         "Require a one-sentence pass/fail verdict or recommendation before listing strengths or caveats.",
         "Explicitly ban flattery openers and closing reassurance phrases with short negative rules."
       ]

@@ -48,10 +48,10 @@
       "date": "2026-12-21",
       "version": "1.5",
       "type": "revision",
-      "title": "Summary says first that a personality label was not tested alone",
-      "change": "The page asks whether personality tuning changes answers, but the data are about plain rules. The summary now opens by saying a personality label was not tested on its own. The search description mixed two graders: it paired the original grader's 78.3% to 95.0% on 5 of 20 tasks with the second jury's +11.7 points (the jury saw 4 tasks improve, 83.3% to 95.0%). It now gives +16.7 points for the original grader and +11.7 for the second jury. No result changed.",
+      "title": "Summary says that a personality label was not tested alone",
+      "change": "The page asks whether personality tuning changes answers, but the data are about plain rules. The summary and the opening paragraph now say that a personality label was not tested on its own. The search description mixed two graders: it paired the original grader's 78.3% to 95.0% on 5 of 20 tasks with the second jury's +11.7 points (the jury saw 4 tasks improve). It now gives each grader's own before and after: 78.3% to 95.0% for the original grader and 83.3% to 95.0% for the second jury. No result changed.",
       "before": "Description: 78.3% to 95.0% on 5 of 20 tasks (+11.7 points by a second jury).",
-      "after": "Description: 78.3% to 95.0% (+16.7; +11.7 by a second jury); an INTJ label added nothing; a label alone was not tested."
+      "after": "Description: 78.3% to 95.0% correct (83.3% to 95.0% by a second jury). Summary: an INTJ label added nothing to the rules; a label alone was not tested."
     }
   ],
   "collected": {

@@ -210,7 +210,7 @@
      "id": "meta-ai-big-five",
      "topic": "meta-ai",
      "value": "Agreeableness",
-     "claim": "On the Big Five, scored from 10 to 50, Llama 4 Maverick scores highest on agreeableness (40.9) and lowest on neuroticism (29.4). That is still the most neuroticism of 24 models.",
+     "claim": "On the Big Five, scored from 10 to 50, Llama 4 Maverick’s highest trait is agreeableness (40.9). Its neuroticism (29.4) is the lowest of its own five scores but the highest of 24 models.",
      "k": null,
      "n": 50,
      "unit": "chats",

@@ -120,7 +120,7 @@ const DEFAULT_PREFS = { length: "balanced", tone: "direct", format: "adaptive", 
 const TOOLS = [
   {
     name: "get_free_tools",
-    title: "Discover AgentTune’s eight local text-processing tools",
+    title: "List AgentTune’s 10 free browser tools and 3 labs",
     description: "Return the catalog of 8 local window.AgentTuneTools browser instruments (the tools array), the 2 web generators (generators array: custom-instructions-generator, claude-md-generator) and the 3 labs under /tools/ (labs array); 10 free tools plus 3 labs in all. Also the destination registry and local JavaScript API documentation. No personal data is accepted. Download the functions to process instructions locally; this call does not run models or install preferences.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     outputSchema: { type: "object", properties: { version: { type: "string" }, tools: { type: "array", items: { type: "object" } }, generators: { type: "array", items: { type: "object" } }, labs: { type: "array", items: { type: "object" } } }, required: ["version", "tools"] },
@@ -221,15 +221,15 @@ const TOOLS = [
   {
     name: "list_resources",
     title: "Search guides, studies, model profiles, roles, tools, quizzes, interactive pages and hubs",
-    description: "Search the catalog of 25 role templates, 43 guide pages, 34 studies, 25 model-family profiles, 10 tool pages (kind=tool), 12 quizzes (kind=test), 11 interactive pages (kind=lab), 16 statistics pages by topic and by model (kind=stats) and directory hubs. Every query word must match the title, id or one-line summary (best matches first; if no row has every word, rows with some words are returned and match=\"any\"). Compact rows: id, kind, title, summary, url, markdown. Default limit 20; page with offset.",
+    description: "Search the catalog of 25 role templates, 43 guide pages (39 setup guides and 4 reference pages), 34 studies, 25 model-family profiles, 10 tool pages (kind=tool), 12 quizzes (kind=test), 11 interactive pages (kind=lab), 16 statistics pages by topic and by model (kind=stats) and directory hubs. Every query word must match the title, id or one-line summary (best matches first; if no row has every word, rows with some words are returned and match=\"any\"). Compact rows: id, kind, title, summary, url, markdown. Default limit 20; page with offset.",
     inputSchema: { type: "object", properties: { query: { type: "string", maxLength: 200, description: "Words to match, e.g. \"instruction budget\" or \"claude code style\"." }, kind: { type: "string", enum: ["guide", "research", "model", "role", "hub", "lab", "stats", "tool", "test"], description: "Optional kind filter." }, limit: { type: "integer", minimum: 1, maximum: 100, default: 20, description: "Rows per page (default 20)." }, offset: { type: "integer", minimum: 0, default: 0, description: "Rows to skip (default 0)." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
     name: "get_resource",
     title: "Read a guide, study, model profile, role, tool, quiz, interactive page or hub",
-    description: "Retrieve one page as Markdown by the id from list_resources or find. section=summary returns the answer line, data links and section list (about 1 KB); section=data adds tables, the What-this-means bullets and any YAML decision contract; section=full (the default) returns the whole page in structuredContent.body, from a few KB up to about 180 KB for the changelog (stats-hub is 76 KB). content[0].text is always a short summary with the URL, so a client that passes on only the text sees no page body: ask for summary first, and read structuredContent.body for data or full.",
-    inputSchema: { type: "object", properties: { id: { type: "string", maxLength: 200, description: "Catalog id (or its page URL). Unknown ids return the 5 nearest." }, section: { type: "string", enum: ["summary", "data", "full"], default: "full", description: "How much of the page to return. Default full: the whole page in structuredContent.body (up to about 180 KB). Try summary first (about 1 KB)." } }, required: ["id"], additionalProperties: false },
+    description: "Retrieve one page as Markdown by the id from list_resources or find. section=summary returns the answer line, data links and section list (about 1 KB); section=data adds tables, the What-this-means bullets and any YAML decision contract; section=full (the default) returns the whole page in structuredContent.body, from a few KB up to over 200 KB for the changelog (stats-hub is 76 KB). content[0].text is always a short summary with the URL, so a client that passes on only the text sees no page body: ask for summary first, and read structuredContent.body for data or full.",
+    inputSchema: { type: "object", properties: { id: { type: "string", maxLength: 200, description: "Catalog id (or its page URL). Unknown ids return the 5 nearest." }, section: { type: "string", enum: ["summary", "data", "full"], default: "full", description: "How much of the page to return. Default full: the whole page in structuredContent.body (over 200 KB for the changelog). Try summary first (about 1 KB)." } }, required: ["id"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {

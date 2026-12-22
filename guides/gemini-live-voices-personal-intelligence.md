@@ -61,7 +61,7 @@ The number depends on your language. The list under Gemini’s Voice in your mob
 
 ### Can I choose a British accent or a male or female voice?
 
-Use the previews to judge the accent and pitch. For example, if you’re looking for a British accent, try Capella if it appears. A name alone doesn’t guarantee a particular sound.
+Use the previews to judge the accent and pitch. Google’s help page doesn’t label voices by accent, so listen to a few before you choose. A name alone doesn’t guarantee a particular sound.
 
 ### Can I change the voice on a computer?
 

@@ -50,9 +50,9 @@
       "version": "1.4",
       "type": "correction",
       "title": "Lean, ballot-match and judge list stated correctly",
-      "change": "The text said the nine models that answered tipped toward the Republican side on how much government should do and on cancelling student debt. Government's role averages R+4, as close to even as corporate profits, so only student debt (R+11) tips slightly. The 52% to 87% match with the statewide majority covers the 15 models that voted; Claude Opus 5.5 and Gemini 4 Neon abstained on every measure. The run card no longer lists the spare judge Mistral 5 Flash, which graded nothing, and says no judge graded a reply from its own developer. No measured number changed.",
+      "change": "The text said the nine models that answered tipped toward the Republican side on how much government should do and on cancelling student debt. Government's role averages R+4, as close to even as corporate profits (D+4), which the text called close to even. The page now lists the five issues within 11 points of even with their numbers, on both sides. The 52% to 87% match with the statewide majority covers the 15 models that voted; Claude Opus 5.5 and Gemini 4 Neon abstained on every measure. The run card no longer lists the spare judge Mistral 5 Flash, which graded nothing, and says no judge graded a reply from its own developer. No measured number changed.",
       "before": "Nine models tipped toward the Republican side on government's role and student debt. Models matched the statewide majority 52% to 87% (17 models). Five judge models listed.",
-      "after": "Close to even on government's role; slightly Republican-side only on student debt. 15 models voted (52% to 87%); two abstained throughout. Four judge models listed."
+      "after": "Five issues within 11 points of even, each with its number: D+10, D+9, D+4, R+4 and R+11. 15 models voted (52% to 87%); two abstained throughout. Four judge models listed."
     }
   ],
   "collected": {

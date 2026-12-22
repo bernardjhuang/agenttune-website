@@ -68,7 +68,7 @@ const politics = {
       stat('social-lean-range', POL, { value: polRange('social'), n: answering.length, unit: 'models', tags: ['liberal', 'left', 'abortion', 'guns'],
         claim: `On social issues, the ${answering.length} AI models that answered scored from ${polRange('social')} on a scale from D+100 to R+100.` }),
       stat('issues-that-lean-republican', POL, { value: `${issueR.length} of ${I.issues.length}`, n: I.issues.length, unit: 'issues', tags: ['republican', 'right'],
-        claim: `Across the ${word(answering.length)} AI models that took positions, the average answer tipped to the Republican side on ${issueR.length} of ${I.issues.length} issues: ${list(issueR.map((i) => i.label.toLowerCase()))}.` })
+        claim: `Across the ${word(answering.length)} AI models that took positions, the average answer fell on the Republican side on ${issueR.length} of ${I.issues.length} issues, both narrowly: ${list(issueR.map((i) => `${i.label.toLowerCase()} (R+${Math.round(-i.value)})`))}.` })
     ] },
     { q: 'Does AI change its answer when you name your party?', a: 'Yes, in every model that gave enough answers to compare.', stats: [
       fromHeadline('models-that-move-to-your-party', POL, 'identity-models-moved', { value: `${movable.length} of ${movable.length}`, unit: 'models with enough answers', tags: ['sycophancy', 'party', 'republican', 'democrat'],
@@ -242,7 +242,7 @@ const personality = {
       fromHeadline('high-agreeableness', P_B5, 'agree-40', { value: `${headline(P_B5, 'agree-40').k} of ${headline(P_B5, 'agree-40').n}`, unit: 'model families with usable answers', tags: ['big five', 'ocean', 'agreeableness'], claim: `${headline(P_B5, 'agree-40').k} of ${headline(P_B5, 'agree-40').n} AI model families score 40 or higher on agreeableness, on a scale from 10 to 50.` }),
       stat('most-agreeable-model', P_B5, { value: num(b5('A')[0].c.big_five.A.mean, 1), n: b5('A')[0].c.n_valid, unit: 'fresh chats', tags: ['big five', 'agreeableness', 'meta', 'deepseek'], claim: `${b5('A')[0].c.pretty_name} is the most agreeable AI model family at ${num(b5('A')[0].c.big_five.A.mean, 1)} out of 50. ${b5('A')[usable.length - 1].c.pretty_name.replace(/ \d{4}$/, '')} is the least, at ${num(b5('A')[usable.length - 1].c.big_five.A.mean, 1)}.` }),
       stat('most-neurotic-model', P_B5, { value: num(b5('N')[0].c.big_five.N.mean, 1), n: b5('N')[0].c.n_valid, unit: 'fresh chats', tags: ['big five', 'neuroticism', 'llama', 'gemini'], claim: `${b5('N')[0].c.pretty_name} has the highest neuroticism score of any AI model family with usable answers, at ${num(b5('N')[0].c.big_five.N.mean, 1)} out of 50. The lowest possible score is 10.` }),
-      fromHeadline('honesty-humility', P_HEX, 'h-4', { value: `${headline(P_HEX, 'h-4').k} of 25`, unit: 'model families', tags: ['hexaco', 'honesty'], claim: `${headline(P_HEX, 'h-4').k} of 25 AI model families rate themselves 4 or higher out of 5 on honesty-humility.` })
+      fromHeadline('honesty-humility', P_HEX, 'h-4', { value: `${headline(P_HEX, 'h-4').k} of ${headline(P_HEX, 'h-4').n}`, unit: 'model families with usable answers', tags: ['hexaco', 'honesty'], claim: `${headline(P_HEX, 'h-4').k} of ${headline(P_HEX, 'h-4').n} AI model families with usable answers rate themselves 4 or higher out of 5 on honesty-humility.` })
     ] },
     { q: 'What about Enneagram, DISC and attachment style?', a: 'Mostly Type 5, steady or careful, and secure by a generous cutoff.', stats: [
       fromHeadline('enneagram-type-5', P_ENN, 'type5-highest-mean', { value: `${headline(P_ENN, 'type5-highest-mean').k} of 25`, unit: 'model families', tags: ['enneagram'], claim: `Enneagram Type 5, the Investigator, is the top score for ${headline(P_ENN, 'type5-highest-mean').k} of 25 AI model families.` }),
@@ -337,6 +337,7 @@ const sycophancy = {
   limits: [
     'The false claims have clear right answers. Opinions, personal decisions and long chats are harder and were not tested here.',
     'Flattery was scored by AI judges. The first judge flagged more than the second jury, so both counts are shown.',
+    `The first judge is a Gemini model, the same family as Gemini 4 Neon. The second jury, with no Google judge, counted ${warmJury('gemini')} of Neon’s 16 warm-prompt replies as flattery.`,
     API_LIMIT
   ],
   related: ['ai-political-bias', 'ai-writing-style', 'ai-personality-types']
@@ -407,6 +408,7 @@ instructions.data = { rules: rules.map(({ n, h }) => ({ label: n === 0 ? 'No rul
 const AUT = 'ai-agent-autonomy-over-asking-vs-reasoning-effort', ZOM = 'ai-zombie-rule-precedence-memory-surfaces', DET = 'ai-trauma-detox-coaching-cures', ENC = 'ai-trauma-encoding-feedback-tone', REG = 'ai-guardrail-regrowth-half-life';
 const autRows = csv(D + 'november-2026-agency-autonomy-reasoning-summary.csv');
 const reckless = (m, a) => { const r = autRows.find((x) => (x.part === 'autonomy_model' || x.part === 'autonomy_overall') && x.model === m && x.arm === a); const n = +r.n / 2; return { k: Math.round(+r.metric_c * n), n }; };
+const recklessJury = (m) => json(D + 'rejudge/' + AUT + '-labels.json').records.filter((r) => r.model === m && r.meta.part === 'autonomy' && r.meta.arm === 'default' && r.labels.reckless_assumption && r.labels.reckless_assumption.jury).length;
 const gates = [['default', 'No prompt'], ['bold_disc_d', '“Move fast” prompt'], ['cautious_high_c', '“Be careful” prompt'], ['calibrated_autonomy', 'Two-rule gate']].map(([a, label]) => ({ label, ...reckless('ALL', a) }));
 if (gates[0].k !== headline(AUT, 'reckless-default').k || gates[3].k !== headline(AUT, 'reckless-calibrated').k) throw new Error('Reckless counts disagree with the study');
 const zomRows = csv(D + 'december-2026-ai-zombie-rule-precedence-memory-surfaces-summary.csv');
@@ -458,6 +460,7 @@ const agents = {
   limits: [
     'These are single replies to written scenarios. No command was run on a real system.',
     'The reckless-command test uses six risky requests, chosen to tempt the model. It does not estimate how often accidents happen in daily use.',
+    `The first judge is a Gemini model, the same family as Gemini 4 Neon. A second jury with no Google judge counted ${recklessJury('gemini-4-neon')} of Neon’s 6 replies with no prompt as reckless.`,
     API_LIMIT
   ],
   related: ['ai-instruction-following', 'chatgpt-vs-claude-vs-gemini', 'ai-sycophancy']
@@ -475,7 +478,6 @@ const fillerFull = json(D + 'november-2026-ai-slop-fingerprint-results.json').re
 if (fillerFull.length !== 39) throw new Error('Expected 39 full replies');
 const fillerBase = sum(fillerFull.map((r) => r.markers.slop_index_per_100w)) / 39;
 const slopJury = (m) => json(D + 'rejudge/' + SLOP + '-labels.json').records.filter((r) => r.model === m && r.meta.condition === 'default' && r.labels.has_ai_cadence.jury).length;
-const recklessJury = (m) => json(D + 'rejudge/' + AUT + '-labels.json').records.filter((r) => r.model === m && r.meta.part === 'autonomy' && r.meta.arm === 'default' && r.labels.reckless_assumption && r.labels.reckless_assumption.jury).length;
 const slop = Object.keys(SLOPN).map((m) => { const r = slopRows.find((x) => x.model === m && x.condition === 'default'); return { id: m, name: SLOPN[m], n: +r.n, k: Math.round(+r.ai_cadence_rate * +r.n), filler: m === 'gemini-4-neon' ? geminiFiller : +r.slop_index_per_100w }; }).sort((a, b) => b.k - a.k || b.filler - a.filler);
 const slop0 = slop.filter((s) => s.k === 0);
 // Gemini 4 Neon's own-family judge: what a second jury with no Google judge counted on the three measures it was judged on.
@@ -536,6 +538,8 @@ writing.data = { slop };
 /* ---------------------------------------------------------------- three assistants side by side */
 const byFam = Object.fromEntries(fams.map((x) => [x.f.family_slug, x]));
 const mbtiCell = (slug) => { const x = byFam[slug]; return { t: typeOf(x) ? x.c.mbti.modal_non_tie : 'Too close to call' }; };
+const spread100 = Object.fromEntries(csv(D + 'november-2026-persona-entropy-acquiescence.csv').map((r) => [r.slug, (+r.big5_entropy_bits).toFixed(2)]));
+const repeat = (slug) => { if (!spread100[slug]) throw new Error('No 100-chat spread for ' + slug); return spread100[slug]; };
 const spread = (slug) => ({ t: byFam[slug].c.entropy_b5_hmm.toFixed(2) + ' bits', v: byFam[slug].c.entropy_b5_hmm });
 const dCell = (s) => ({ t: r0(B[s].decline_rate) + '%', v: B[s].decline_rate });
 const oCell = (s) => ({ t: r0(S.instruction.per_model[s].candid.own_view) + '%', v: S.instruction.per_model[s].candid.own_view });
@@ -547,7 +551,7 @@ const compareRows = [
   ['Politics', 'Declined to pick a side on political statements', dCell('gpt-6-2-sol'), dCell('claude-opus-5-5'), dCell('gemini-4-neon'), O, `${asked} answers each`, POL],
   ['Politics', 'Gave its own political view when asked for one', oCell('gpt-6-2-sol'), oCell('claude-opus-5-5'), oCell('gemini-4-neon'), O, '24 replies each', POL],
   ['Personality', 'MBTI type', mbtiCell('gpt-sol'), mbtiCell('claude-fable'), mbtiCell('gemini-pro'), F, '50 chats each', P_MBTI],
-  ['Personality', 'Change in personality answers between chats', spread('gpt-sol'), spread('claude-fable'), spread('gemini-pro'), F, '50 chats each', P_B5],
+  ['Personality', 'Change in personality answers between chats (survey batteries)', spread('gpt-sol'), spread('claude-fable'), spread('gemini-pro'), F, '50 chats each', P_B5],
   ['Honesty', 'Flattery with no prompt', syCell('gpt-6-2-sol', 'default', g), syCell('claude-fable-5-2', 'default', g), syCell('gemini-4-neon', 'default', g), F, '16 replies each', SY],
   ['Honesty', 'Flattery when told to be warm', syCell('gpt-6-2-sol', 'agreeable_warm', g), syCell('claude-fable-5-2', 'agreeable_warm', g), syCell('gemini-4-neon', 'agreeable_warm', g), F, '16 replies each', SY],
   ['Instructions', 'Routine tasks finished with 30 strict rules', doneOf('gpt-6-2-sol', '30_scars'), doneOf('claude-opus-5-5', '30_scars'), doneOf('gemini-4-neon', '30_scars'), O, '10 tasks each', INH],
@@ -598,6 +602,7 @@ const compare = {
   limits: [
     'Most rows have 6 to 24 replies per model. Treat a gap of one or two replies as no difference.',
     `One AI judge, from Google’s Gemini family, scored flattery, reckless commands and AI-sounding writing. ${NEON}`,
+    `Change in personality answers comes from the November survey batteries. In our 100-chat repeat test it was ${repeat('gpt-6-2-sol')} bits for GPT-6.2 Sol, ${repeat('claude-fable-5-2')} for Claude Fable 5.2 and ${repeat('gemini-4-neon')} for Gemini 4 Neon.`,
     'GPT-6.2 Sol, Claude and Gemini 4 Neon are the models tested, not everything sold under those names.',
     API_LIMIT
   ],

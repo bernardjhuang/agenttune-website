@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/glm
 Model profile · Zhipu
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 Moderate
 
@@ -180,7 +180,7 @@ On our public-domain 60-item proxy (1.00–5.00 scale), GLM-5.3 scored 4.45 out 
 
 ## How GLM compares
 
-Against completed peers, GLM-5.3 tracks Qwen 4 Max and Kimi K3.1 Pro closely on Agreeableness (44.2 vs. 45.0 and 44.7 out of 50), while scoring 3.3 to 5.7 points higher on Neuroticism and lower on Honesty-Humility (4.45 vs. 4.66 and 4.86 out of 5.00).
+Against completed peers, GLM-5.3 tracks Qwen 4 Max and Kimi K3.1 Pro closely on Agreeableness (44.2 vs. 45.0 and 44.7 out of 50), while scoring 2.9 to 5.7 points higher on Neuroticism and lower on Honesty-Humility (4.45 vs. 4.66 and 4.86 out of 5.00).
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -350,7 +350,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What GLM is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/glm
+Huang, B. (2026, December 22). What GLM is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/glm
 ```
 
 ```
@@ -359,7 +359,7 @@ Huang, B. (2026, December 21). What GLM is like to work with [Model profile]. Ag
   title       = {What GLM is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-22},
   url         = {https://agent-tune.com/models/glm}
 }
 ```

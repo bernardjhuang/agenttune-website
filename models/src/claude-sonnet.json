@@ -74,7 +74,7 @@
     }
   ],
   "plain_tips": [
-    "Put clear directness rules in Claude Personal Preferences or system instructions so Sonnet starts with the answer or verdict in sentence 1.",
+    "Put clear directness rules in Claude's Instructions box (Settings → Your Claude → Instructions) or system instructions so Sonnet starts with the answer or verdict in sentence 1.",
     "Tell Sonnet 5.5 to correct bad assumptions plainly before giving supportive context.",
     "Set an explicit word or bullet cap (for example, max 100 words unless asked for depth).",
     "Explicitly ban filler praise, apology openers, and conversational throat-clearing.",
@@ -174,7 +174,7 @@
     }
   ],
   "tuning_checklist": [
-    "Put non-negotiable directness rules in Claude Personal Preferences or system instructions so replies start with the answer in sentence 1.",
+    "Put non-negotiable directness rules in Claude's Instructions box or system instructions so replies start with the answer in sentence 1.",
     "Instruct Sonnet 5.5 to correct false premises explicitly before offering supportive context.",
     "Cap output length with an explicit word or bullet ceiling (such as max 100 words unless asked for depth).",
     "Ban conversational throat-clearing, compliment openers, and apology preambles.",

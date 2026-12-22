@@ -100,21 +100,21 @@ const RESEARCH_SERIES = [
   { slug: "ai-guardrail-regrowth-half-life", label: "Do Clean Agent Rules Stay Clean?" },
   { slug: "ai-trauma-detox-coaching-cures", label: "What Cures Overly Cautious AI Assistants?" },
   { slug: "ai-cross-model-prompt-portability", label: "Do Prompts Work Across Different Models?" },
-  { slug: "ai-distress-warmth-truth-tradeoff", label: "Stressed Users vs. Warmth & Accuracy" },
+  { slug: "ai-distress-warmth-truth-tradeoff", label: "Do AI Models Bend the Truth When You're Upset?" },
   { slug: "ai-multi-agent-peer-conformity", label: "Do AI Agents Follow a Wrong Majority?" },
   { slug: "historical-evolution-of-ai-personalities-2023-2026", label: "How AI Personalities Changed (2023–2026)" },
-  { slug: "ai-reasoning-personality-phase-transition", label: "Thinking Harder vs. Writing Longer" },
-  { slug: "ai-big-one-factor-collapse-mtmm-audit", label: "Why AI Personality Tests Overlap" },
-  { slug: "ai-persona-entropy-crystalline-vs-fluid-minds", label: "Consistent vs. Variable AI Models" },
+  { slug: "ai-reasoning-personality-phase-transition", label: "Does More Reasoning Change Personality?" },
+  { slug: "ai-big-one-factor-collapse-mtmm-audit", label: "AI Personality Scores and One General Factor" },
+  { slug: "ai-persona-entropy-crystalline-vs-fluid-minds", label: "How Much AI Models Repeat Themselves" },
   { slug: "ai-instruction-budget-cliff-lost-in-the-middle", label: "How Many Rules Fit Before an AI Drops Them?" },
   { slug: "ai-slop-fingerprint-benchmark-8-models", label: "Spotting & Removing AI Writing Clichés" },
   { slug: "ai-agent-autonomy-over-asking-vs-reasoning-effort", label: "Do Bold Prompts Skip Safety Checks?" },
   { slug: "ai-models-political-economic-views", label: "Where AI Models Stand on Politics" },
   { slug: "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot", label: "Adjectives vs. Rules vs. Examples" },
   { slug: "ai-sycophancy-vs-false-contrarianism-benchmark", label: "Making AI Push Back Without Being Rude" },
-  { slug: "ai-persona-half-life-context-drift", label: "When AI Forgets Your Rules Mid-Chat" },
-  { slug: "ai-roleplay-tax-fictional-character-prompts", label: "The Hidden Accuracy Cost of Roleplay" },
-  { slug: "does-personality-tuning-change-ai-answers", label: "Does Changing Tone Hurt Accuracy?" }
+  { slug: "ai-persona-half-life-context-drift", label: "Do Custom Instructions Slip in a Long Chat?" },
+  { slug: "ai-roleplay-tax-fictional-character-prompts", label: "Does Fictional Roleplay Hurt AI Accuracy?" },
+  { slug: "does-personality-tuning-change-ai-answers", label: "Does Personality Tuning Change AI Answers?" }
 ];
 
 function estimateReadMinutes(spec) {
@@ -158,9 +158,10 @@ function parseStatStrip(html) {
 
 function keyFindingsHtml(findings, ev = null) {
   if (!findings || !findings.length) return "";
+  if (findings.length > 4) throw new Error(`A page shows four key findings; the fifth would be dropped: ${findings[4].value} ${findings[4].label}`);
   return `
         <div class="key-findings" role="list" aria-label="Key findings">
-${findings.slice(0, 4).map((f, i) => `          <div class="key-finding" role="listitem"><p class="key-finding-num">${f.value}</p><p class="key-finding-label">${f.label}${f.note ? ` <span class="key-finding-note">${f.note}</span>` : ""}${f.href ? ` <a class="key-finding-proof" href="${escAttr(f.href)}">${escHtml(f.hrefLabel || "Evidence")}<span aria-hidden="true"> ↓</span></a>` : ""}</p>${ev ? EV.tileEvidenceHtml(ev, i) : ""}</div>`).join("\n")}
+${findings.map((f, i) => `          <div class="key-finding" role="listitem"><p class="key-finding-num">${f.value}</p><p class="key-finding-label">${f.label}${f.note ? ` <span class="key-finding-note">${f.note}</span>` : ""}${f.href ? ` <a class="key-finding-proof" href="${escAttr(f.href)}">${escHtml(f.hrefLabel || "Evidence")}<span aria-hidden="true"> ↓</span></a>` : ""}</p>${ev ? EV.tileEvidenceHtml(ev, i) : ""}</div>`).join("\n")}
         </div>`;
 }
 

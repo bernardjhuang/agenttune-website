@@ -69,7 +69,7 @@ Keep it short—under 200 lines works best. Claude Code loads `CLAUDE.md` as con
 
 Project rules belong in `CLAUDE.md`. How Claude Code talks to you—like leading with the answer, skipping preamble, or pushing back on weak ideas—belongs in your personal `~/.claude/CLAUDE.md` or a Claude Code **output style** so you don't force your personal tone onto teammates.
 
-See [how to change Claude Code's personality](https://agent-tune.com/guides/claude-code-personality) for all 43 ready-to-save output styles, check baseline traits in our [Claude Opus](https://agent-tune.com/models/claude-opus) and [Claude Fable](https://agent-tune.com/models/claude-fable) profiles (or [all 25 model profiles](https://agent-tune.com/models/) and the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings)), or compare all coding agents in our [CLAUDE.md vs AGENTS.md vs .cursorrules matrix](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix).
+See [how to change Claude Code's personality](https://agent-tune.com/guides/claude-code-personality) for all 43 ready-to-save output styles, check baseline traits in our [Claude Opus](https://agent-tune.com/models/claude-opus) and [Claude Fable](https://agent-tune.com/models/claude-fable) profiles (or [all 25 model profiles](https://agent-tune.com/models/) and the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings)), or compare all coding agents in our [CLAUDE.md vs AGENTS.md vs Cursor .mdc, Copilot & Windsurf](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix).
 
 ## The fine print: how Claude Code loads and merges files.
 

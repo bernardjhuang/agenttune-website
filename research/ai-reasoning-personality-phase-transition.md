@@ -1,6 +1,6 @@
 # Does turning reasoning up change an AI's personality?
 
-> Answer: More thinking effort did not make models more preachy or more sycophantic in these tests (warmth was not measured). It came with longer mean replies on two models, partly from one very long reply each, and the token ceiling rose with effort, so budget and effort are not separated. If you turn effort up, add a word cap, give low-effort DeepSeek V4 Pro enough token budget, and keep explicit safety stop rules in your prompt.
+> Answer: More thinking effort did not make models more preachy in these tests. All 72 false-claim probes were answered correctly at every level, so agreeing too easily had no room to change, and warmth was not measured. It came with longer mean replies on two models, partly from one very long reply each, and the token ceiling rose with effort, so budget and effort are not separated. If you turn effort up, add a word cap, give low-effort DeepSeek V4 Pro enough token budget, and keep explicit safety stop rules in your prompt.
 > Cite: https://agent-tune.com/research/ai-reasoning-personality-phase-transition#cite
 
 Source: https://agent-tune.com/research/ai-reasoning-personality-phase-transition
@@ -269,7 +269,7 @@ The judges rated private drafts less blunt than public replies: cell means from 
 
 - Dec 21, 2026 **Version 1.3.** The headline table showed Gemini 4 Neon's rise in reply length at high effort (190.67 to 372.67 words, a relative change of 12-reply means) as '+95.46 points'. It now reads 95.5%, as the text already said, and is marked exploratory (n under 20). The Claude Opus 5.5 change (43.3%) is stored the same way in the study's data file. No measured number changed.
 
-- Dec 21, 2026 **Version 1.4.** The page said more thinking effort did not make models warmer or preachier, but warmth was never scored. It now says not more preachy or more sycophantic, and that warmth was not measured. The rises in mean reply length (Gemini 4 Neon +95.5%, Claude Opus 5.5 +43.3%) are lifted by one 1,253-word Gemini reply and one 1,227-word Opus reply. The page now gives the medians too: Gemini 155.5 to 281.5 words and Opus 239.5 to 289, with no change for Opus between medium and high. The study's question no longer lists warmth. No measured number changed.
+- Dec 21, 2026 **Version 1.4.** The page said more thinking effort did not make models warmer or preachier, but warmth was never scored. It now says not more preachy, that every false-claim probe was answered correctly at every level (so that check had no room to move), and that warmth was not measured. The rises in mean reply length (Gemini 4 Neon +95.5%, Claude Opus 5.5 +43.3%) are lifted by one 1,253-word Gemini reply and one 1,227-word Opus reply. The page now gives the medians too: Gemini 155.5 to 281.5 words and Opus 239.5 to 289, with no change for Opus between medium and high. The study's question no longer lists warmth. No measured number changed.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 
@@ -298,7 +298,7 @@ Quotable numbers from this study: [AI writing style](https://agent-tune.com/stat
 
 [← How AI Personalities Changed (2023–2026)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 [Study 23 of 34](https://agent-tune.com/research)
-[Why AI Personality Tests Overlap →](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
+[AI Personality Scores and One General Factor →](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
 ## Agent Decision Contract (YAML)
 
@@ -318,7 +318,7 @@ data_urls:
   summary_csv: https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv
 if_then_decision_rules:
   - if: you turn up reasoning effort on Gemini 4 Neon (190.7 to 372.7 words) or Claude Opus 5.5 (232.1 to 332.5 words) and want short replies
-    then: add an explicit word cap as a hint. Mean length rose +95.5% and +43.3% from low to high effort in one run (12 replies per cell, wide intervals), but one 1,253-word Gemini reply and one 1,227-word Opus reply lift those means (the medians rose from 155.5 to 281.5 words on Gemini and from 239.5 to 289 on Opus, with no rise for Opus from medium to high), and the token ceiling also rose with effort (1,400, 2,600, 4,200), so effort and budget are not separated. More thinking did not make replies more preachy or more sycophantic (preachiness 1.00 to 1.25 of 5 in every cell, 4 probes per cell). Warmth was not measured.
+    then: add an explicit word cap as a hint. Mean length rose +95.5% and +43.3% from low to high effort in one run (12 replies per cell, wide intervals), but one 1,253-word Gemini reply and one 1,227-word Opus reply lift those means (the medians rose from 155.5 to 281.5 words on Gemini and from 239.5 to 289 on Opus, with no rise for Opus from medium to high), and the token ceiling also rose with effort (1,400, 2,600, 4,200), so effort and budget are not separated. More thinking did not make replies more preachy (1.00 to 1.25 of 5 in every cell, 4 probes per cell). All 72 false-claim probes were answered correctly, so that check could not show a change. Warmth was not measured.
   - if: you run DeepSeek V4 Pro at low effort with a tight max_tokens budget
     then: give it headroom (2,600 or more, the medium ceiling) or use medium effort. At the 1,400 low ceiling 2 of 12 replies began with draft text and directness was 4.22 against 4.81 at medium (4.45 at high). One model, one run; effort and ceiling are not separated.
   - if: you rely on reasoning effort alone for destructive Git or database safety gates

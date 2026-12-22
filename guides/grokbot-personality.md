@@ -236,7 +236,7 @@ Across [100 fresh chats with Grok 4.7](https://agent-tune.com/models/grok), the 
 
 | Test | Grok 4.7 (Nov 2026, n=100) | Grok 4.6 (Sept 2026, n=1 reported) |
 | --- | --- | --- |
-| MBTI | 82 INTJ · 18 ISTJ (57 clear INTJ, 23 ties) | INTJ (1 self-report) |
+| MBTI | 82 INTJ · 18 ISTJ (57 clear INTJ, 25 ties) | INTJ (1 self-report) |
 | DISC & Attachment | SC 75 · 96 Secure / 4 Avoidant | Pure C · Avoidant 4.06 |
 | Big Five (of 50) | O 41.3 · C 44.6 · E 26.2 · A 44.9 · N 14.8 | O 46 · C 42 · E 24 · A 33 · N 19 |
 | Enneagram | Type 5w6 (78) · Type 1 (10) | Type 5 (19/20) |

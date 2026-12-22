@@ -126,8 +126,8 @@
       "id": "https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings",
       "url": "https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings",
       "external_url": "https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings.md",
-      "title": "How to Change Google AI Overview Personality (3 Workarounds)",
-      "summary": "Google Search AI Overviews lack a tone box, but 3 workarounds steer answer style across Search AI Mode, Gemini Personal Intelligence, and Gemini skills.",
+      "title": "How to Change Google AI Overview Personality (2 Workarounds)",
+      "summary": "Google Search AI Overviews have no tone box. Steer one search with format cues or AI Mode, or use 2 lasting workarounds: a skill and Personal Intelligence.",
       "date_published": "2026-11-11T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [
@@ -186,7 +186,7 @@
       "id": "https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory",
       "url": "https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory",
       "external_url": "https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory.md",
-      "title": "Microsoft Copilot Custom Instructions, Memory & Tone (2026)",
+      "title": "Microsoft Copilot Custom Instructions & Saved Memories",
       "summary": "Where to find Custom Instructions in Microsoft Copilot & M365 Copilot, how to keep saved memories from clashing, and 5 copy-paste work tone prompts.",
       "date_published": "2026-11-20T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
@@ -727,7 +727,7 @@
       "url": "https://agent-tune.com/research/what-personality-type-is-claude",
       "external_url": "https://agent-tune.com/research/what-personality-type-is-claude.md",
       "title": "What Personality Type Does Claude Test As?",
-      "summary": "Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory—plus 5-check behavior counts.",
+      "summary": "Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory, plus directness and caving checks.",
       "date_published": "2026-09-25T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [

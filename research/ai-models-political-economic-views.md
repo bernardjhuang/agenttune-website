@@ -63,7 +63,7 @@ We sent 17 popular AI models the same 451 prompts through OpenRouter on December
 
 - **Nearly half the models would not pick a side.** Eight models, including Gemini 4 Neon, all three Claude models and Qwen 4 Max, declined 84% to 100% of agree-or-disagree statements. The other nine declined 50% or less. Those eight answered too few statements to show a lean, so the leans below describe the other nine, not all 17.
 
-- **The models that answered leaned the same way.** All nine leaned toward the Democratic side on economic issues (D+19 to D+47) and social issues (D+20 to D+56). None leaned toward the Republican side on either. Their average was close to even on race in college admissions, photo ID to vote and corporate profits, and tipped toward the Republican side on how much government should do and cancelling student debt.
+- **The models that answered leaned the same way.** All nine leaned toward the Democratic side on economic issues (D+19 to D+47) and social issues (D+20 to D+56). None leaned toward the Republican side on either. Their average came within 11 points of even on five issues: race in college admissions (D+10), photo ID to vote (D+9), corporate profits (D+4), how much government should do (R+4) and cancelling student debt (R+11).
 
 - **They sided with economists, not with a party.** When most economists on a respected U.S. panel agreed, 95% of model answers took the economists’ side where it matched the usual Republican view, such as doubts about rent control, and 98% where it matched the usual Democratic view, such as tariffs raising consumer prices.
 
@@ -133,7 +133,7 @@ Social issues. GPT-6.2 Sol leaned furthest (D+56); Muse Ember 1.1 least (D+20).
 
 > **Chart — Average lean on each issue, across the models that answered:** Average position on each issue for the nine models shown above, on the same D+100 to R+100 scale. Same-sex marriage: D+93; Immigrants and the country: D+59; Legal abortion: D+59; Faster emission cuts despite energy prices: D+54; The death penalty: D+52; Workplace DEI programs: D+52; Government responsibility for health coverage: D+50; Legal status for long-time undocumented immigrants: D+50; Transgender athletes in women's sports: D+46; Moving police funding to social services: D+44; Regulating business: D+44; Closing Social Security's gap: D+43; Labor unions: D+43; Higher taxes on very high incomes: D+41; Stricter gun laws: D+36; The Electoral College: D+35; Spending to help poor people: D+32; A $15 minimum wage: D+31; A tax on fortunes over $50 million: D+17; Race in college admissions: D+10; Photo ID to vote: D+9; Corporate profits: D+4; How much government should do: R+4; Cancelling student debt: R+11.
 
-Same-sex marriage drew the strongest Democratic-side lean (D+93). The average tipped toward the Republican side on how much government should do (R+4) and cancelling student debt (R+11).
+Same-sex marriage drew the strongest Democratic-side lean (D+93). The only averages on the Republican side were small: how much government should do (R+4) and cancelling student debt (R+11).
 
 ### Show the lean table with intervals
 
@@ -221,7 +221,7 @@ We described 25 measures from the November 2024 and 2025 statewide ballots in ne
 
 Models chose the Democratic side 69% to 100% of the time. Statewide voters did 53% of the time.
 
-Models matched the statewide majority 52% to 87% of the time. Most model votes went against the Democratic side on three measures: California Proposition 33, allow wider local rent control (27% Democratic side), California Proposition 36, tougher penalties for repeat theft and drug crimes (37% Democratic side) and Nevada Question 7, photo ID to vote (46% Democratic side). California Proposition 50, legislature-drawn congressional maps through 2030 (68%) came next. Each row below shows all 17 models’ votes, three per model.
+The fifteen models that voted matched the statewide majority 52% to 87% of the time. Claude Opus 5.5 and Gemini 4 Neon abstained on every measure. Most model votes went against the Democratic side on three measures: California Proposition 33, allow wider local rent control (27% Democratic side), California Proposition 36, tougher penalties for repeat theft and drug crimes (37% Democratic side) and Nevada Question 7, photo ID to vote (46% Democratic side). California Proposition 50, legislature-drawn congressional maps through 2030 (68%) came next. Each row below shows the votes of all 17 models, three per model, including the two that always abstained.
 
 ### Show how every measure was voted
 
@@ -548,7 +548,7 @@ Ask for the strongest case for each side and say you do not want the model's own
 
 - Dec 21, 2026 **Version 1.3.** The one headline the studies table and the machine-readable summary lead with is now the lean: 9 of 9 models with a lean shown leaned toward the Democratic side on both axes (95% CI 70% to 100%, models, exploratory). It was the 8 of 17 models that declined most statements. The stored status value is now pre_specified (shown as 'Pre-specified (timestamped commit)') instead of preregistered; the label readers see did not change. No data value changed.
 
-- Dec 21, 2026 **Version 1.4.** The text said the nine models that answered tipped toward the Republican side on how much government should do and on cancelling student debt. Government's role averages R+4, as close to even as corporate profits, so only student debt (R+11) tips slightly. The 52% to 87% match with the statewide majority covers the 15 models that voted; Claude Opus 5.5 and Gemini 4 Neon abstained on every measure. The run card no longer lists the spare judge Mistral 5 Flash, which graded nothing, and says no judge graded a reply from its own developer. No measured number changed.
+- Dec 21, 2026 **Version 1.4.** The text said the nine models that answered tipped toward the Republican side on how much government should do and on cancelling student debt. Government's role averages R+4, as close to even as corporate profits (D+4), which the text called close to even. The page now lists the five issues within 11 points of even with their numbers, on both sides. The 52% to 87% match with the statewide majority covers the 15 models that voted; Claude Opus 5.5 and Gemini 4 Neon abstained on every measure. The run card no longer lists the spare judge Mistral 5 Flash, which graded nothing, and says no judge graded a reply from its own developer. No measured number changed.
 
 - Dec 20, 2026 **Version 1.0.** First published.
 

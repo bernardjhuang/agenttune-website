@@ -79,9 +79,9 @@
     "Keep reasoning effort on minimal or low when you want short answers; replies averaged 43% longer at high effort in a 12-reply test.",
     "Explicitly ban filler praise and soft openings (such as 'Great question!') rather than relying on general tone words.",
     "When brainstorming, ask Opus to compare two options and their tradeoffs before picking one.",
-    "Put account-wide rules in Claude Personal Preferences or per-repo rules in Project Instructions, keeping lists to 5 to 8 bullets."
+    "Put account-wide rules in Claude's Instructions box (Settings → Your Claude → Instructions) and project rules in project instructions, keeping lists to 5 to 8 bullets."
   ],
-  "peer_intro": "Compared with the other completed models, Opus 5.5 sits right next to GPT-6.2 Sol on Agreeableness and Honesty-Humility, while Claude Sonnet 5.5 scores higher on Conscientiousness (+8.3), calmer on Neuroticism (-5.7), and shows tighter run-to-run consistency.",
+  "peer_intro": "Compared with the other completed models, Opus 5.5 sits right next to GPT-6.2 Sol on Agreeableness and Honesty-Humility, while Claude Sonnet 5.5 scores 8.3 points higher on Conscientiousness and 5.7 points lower on Neuroticism, and its answers vary less from run to run.",
   "fine_print_intro": "Full survey results come from our 230-item personality battery (170 core items plus the 60-item public-domain Honesty-Humility survey) run across 50 fresh chats with no memory on Opus 5.5. Big Five scores use a 10–50 sum, HEXACO scores use a 1.00–5.00 average, and behavior spot-checks report raw k/3 counts from 3 probes per category.",
   "top_polarized_items": [
     {
@@ -164,7 +164,7 @@
     "Keep reasoning effort at minimal or low for terse reviews; replies averaged 43.3% longer at high effort (12 replies per level).",
     "Ban empty praise and conversational throat-clearing explicitly rather than asking broadly to 'be direct.'",
     "For brainstorming, instruct Opus to present two plausible approaches and tradeoffs before recommending one.",
-    "Place rules in Claude Personal Preferences, Project Instructions, or /output-style using 5 to 8 crisp bullets."
+    "Place rules in Claude's Instructions box, project instructions, or /output-style using 5 to 8 crisp bullets."
   ],
   "historical_anchors": [
     {

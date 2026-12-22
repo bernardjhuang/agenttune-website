@@ -82,18 +82,18 @@ Figure 2. Clear modal share vs. trait-border runs across the families with usabl
 
 *Biggest version-to-version MBTI changes*
 
-| Family | Earliest Version | Latest Version | Border Rate Shift |
+| Family | Earliest Version | Latest Version | Border Rate Shift (points) |
 | --- | --- | --- | --- |
-| [GPT Astra](https://agent-tune.com/models/gpt-astra) | No type: a tied letter in 100% of runs | Tests as ISTJ (100% of runs, a tied letter in 0%) | -100% |
-| [Grok](https://agent-tune.com/models/grok) | No type: a tied letter in 100% of runs | Split: INTJ in 46% of runs, a tied letter in 30% | -70% |
-| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | Split: ENTP in 3% of runs, a tied letter in 93% | Split: INTP in 32% of runs, a tied letter in 30% | -63% |
-| [Gemma](https://agent-tune.com/models/gemma) | Split: INFP in 13% of runs, a tied letter in 53% | Tests as INTJ (92% of runs, a tied letter in 4%) | -49% |
-| [Qwen Max](https://agent-tune.com/models/qwen-max) | Split: INTP in 23% of runs, a tied letter in 50% | Split: INTJ in 50% of runs, a tied letter in 4% | -46% |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | Split: INTP in 30% of runs, a tied letter in 50% | Split: INTJ in 4% of runs, a tied letter in 90% | +40% |
-| [Muse Spark](https://agent-tune.com/models/muse-spark) | Tests as INTJ (97% of runs, a tied letter in 0%) | Split: ISTJ in 46% of runs, a tied letter in 38% | +38% |
-| [Claude Fable](https://agent-tune.com/models/claude-fable) | Split: ISTJ in 63% of runs, a tied letter in 37% | Tests as INTJ (100% of runs, a tied letter in 0%) | -37% |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | Split: INTP in 47% of runs, a tied letter in 23% | Split: INTJ in 34% of runs, a tied letter in 58% | +35% |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) | Tests as INTJ (100% of runs, a tied letter in 0%) | Split: ISTJ in 60% of runs, a tied letter in 34% | +34% |
+| [GPT Astra](https://agent-tune.com/models/gpt-astra) | No type: a tied letter in 100% of runs | Tests as ISTJ (100% of runs, a tied letter in 0%) | -100 |
+| [Grok](https://agent-tune.com/models/grok) | No type: a tied letter in 100% of runs | Split: INTJ in 46% of runs, a tied letter in 30% | -70 |
+| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | Split: ENTP in 3% of runs, a tied letter in 93% | Split: INTP in 32% of runs, a tied letter in 30% | -63 |
+| [Gemma](https://agent-tune.com/models/gemma) | Split: INFP in 13% of runs, a tied letter in 53% | Tests as INTJ (92% of runs, a tied letter in 4%) | -49 |
+| [Qwen Max](https://agent-tune.com/models/qwen-max) | Split: INTP in 23% of runs, a tied letter in 50% | Split: INTJ in 50% of runs, a tied letter in 4% | -46 |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | Split: INTP in 30% of runs, a tied letter in 50% | Split: INTJ in 4% of runs, a tied letter in 90% | +40 |
+| [Muse Spark](https://agent-tune.com/models/muse-spark) | Tests as INTJ (97% of runs, a tied letter in 0%) | Split: ISTJ in 46% of runs, a tied letter in 38% | +38 |
+| [Claude Fable](https://agent-tune.com/models/claude-fable) | Split: ISTJ in 63% of runs, a tied letter in 37% | Tests as INTJ (100% of runs, a tied letter in 0%) | -37 |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | Split: INTP in 47% of runs, a tied letter in 23% | Split: INTJ in 34% of runs, a tied letter in 58% | +35 |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) | Tests as INTJ (100% of runs, a tied letter in 0%) | Split: ISTJ in 60% of runs, a tied letter in 34% | +34 |
 
 ## Biggest surprises across 25 families
 
@@ -111,7 +111,7 @@ Border-heavy is not always random noise: Qwen 4 Max hits an exact axis border on
 
 Version updates reshape border rates by up to 100 points
 
-GPT Astra tied on the S/N letter in every run on 6-astra and tested as a clear ISTJ in every run on 6.2-astra (-100%), Grok dropped from 100% midpoints on 4.20 to 46% INTJ / 30% borders on 4.7 (-70%), and Gemma flipped from 53% INFP borders (Gemma 2) to 92% clear INTJ (Gemma 4, -49%). Going the opposite way, Claude Haiku rose +40 points in borders (50% to 90%) and Muse Spark rose +38 points (0% INTJ to 46% ISTJ / 38% borders).
+GPT Astra tied on the S/N letter in every run on 6-astra and tested as a clear ISTJ in every run on 6.2-astra (-100 points), Grok dropped from 100% midpoints on 4.20 to 46% INTJ / 30% borders on 4.7 (-70 points), and Gemma went from 53% border runs (with 13% INFP) in Gemma 2 to 4% in Gemma 4, which is 92% clear INTJ (-49 points). Going the opposite way, Claude Haiku rose +40 points in borders (50% to 90%) and Muse Spark rose +38 points (from 0% borders and 97% INTJ to 38% borders and 46% ISTJ).
 
 ## Which AI model families match each MBTI pattern?
 
@@ -157,33 +157,33 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 *MBTI technical results across 25 families*
 
-| Family (Profile) | Checkpoint (n) | Status | Clear Mode % | Tie Rate | Mean Axes (I-E / N-S / T-F / J-P) | Spread · Shift |
+| Family (Profile) | Checkpoint (n) | Status | Clear Mode % | Tie Rate | Mean Axes (I-E / N-S / T-F / J-P) | Spread · Tie-rate shift (points) |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | INTJ (100% of runs, a tied letter in 0%) | 100% | 0% | 2.78 / 4.02 / 1.88 / 12.00 | 0.075 · -37% |
-| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | ISTJ (100% of runs, a tied letter in 0%) | 100% | 0% | 3.02 / -1.58 / 7.24 / 10.34 | 0.059 · -100% |
-| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 6-luna (50) | INTJ (100% of runs, a tied letter in 0%) | 100% | 0% | 4.68 / 5.06 / 2.32 / 3.78 | 0.485 · -10% |
-| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | muse-wonder (50) | INTJ (98% of runs, a tied letter in 2%) | 98% | 2% | 10.94 / 6.54 / 4.26 / 11.86 | 0.331 · Single |
-| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | INTJ (92% of runs, a tied letter in 4%) | 92% | 4% | 7.32 / 4.40 / 5.28 / 11.22 | 0.580 · -49% |
-| [GPT Terra](https://agent-tune.com/models/gpt-terra) | 6.1-terra (50) | INTJ (94% of runs, a tied letter in 4%) | 94% | 4% | 1.78 / 3.58 / 5.46 / 8.60 | 0.207 · +4% |
-| [Qwen Max](https://agent-tune.com/models/qwen-max) | qwen4-max (50) | No single type (INTJ in 50% of runs, a tied letter in 4%) | 50% | 4% | 6.10 / 3.02 / 1.82 / 2.66 | 0.519 · -46% |
-| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | 4-neon (50) | INTJ (78% of runs, a tied letter in 12%) | 78% | 12% | 3.32 / 0.98 / 8.02 / 11.90 | 0.198 · +12% |
-| [Kimi](https://agent-tune.com/models/kimi) | kimi-k3.1-pro (50) | INTJ (58% of runs, a tied letter in 16%) | 58% | 16% | 9.62 / 0.48 / 4.00 / 7.26 | 0.698 · -11% |
-| [Mistral Large](https://agent-tune.com/models/mistral-large) | large-2512 (30) | No single type (INFP in 50% of runs, a tied letter in 17%) | 50% | 17% | 1.70 / 0.40 / -0.93 / -2.00 | 0.780 · Single |
-| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | 4-hydrogen (50) | ISTJ (64% of runs, a tied letter in 20%) | 64% | 20% | 2.62 / -0.98 / 7.46 / 11.72 | 0.186 · +17% |
-| [GLM](https://agent-tune.com/models/glm) | glm-5.3 (50) | No single type (INTJ in 36% of runs, a tied letter in 24%) | 36% | 24% | 1.10 / 1.10 / 3.96 / 3.66 | 0.702 · +7% |
-| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | No single type (INTP in 32% of runs, a tied letter in 30%) | 32% | 30% | 4.88 / 0.92 / 4.38 / -0.26 | 1.352 · -63% |
-| [Grok](https://agent-tune.com/models/grok) | grok-4.7 (50) | No single type (INTJ in 46% of runs, a tied letter in 30%) | 46% | 30% | 7.10 / 0.42 / 4.66 / 11.34 | 0.333 · -70% |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2-sol (50) | No single type (ISTJ in 60% of runs, a tied letter in 34%) | 60% | 34% | 1.88 / -0.78 / 5.10 / 8.18 | 0.246 · +34% |
-| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-open (50) | No single type (ISTJ in 46% of runs, a tied letter in 38%) | 46% | 38% | 3.38 / -3.42 / 2.58 / 3.26 | 0.727 · +38% |
-| [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-5.5 (50) | No single type (INTJ in 42% of runs, a tied letter in 58%) | 42% | 58% | 2.62 / 0.70 / 2.44 / 7.36 | 0.282 · +25% |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | sonnet-5.5 (50) | No single type (INTJ in 34% of runs, a tied letter in 58%) | 34% | 58% | 2.86 / 6.20 / 0.36 / 7.50 | 0.139 · +35% |
-| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | No single type (INTP in 40% of runs, a tied letter in 60%) | 40% | 60% | 1.62 / 2.20 / 0.86 / -2.34 | 0.407 · -17% |
-| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4.1-flash-1017 (50) | No single type (INFP in 14% of runs, a tied letter in 66%) | 14% | 66% | 0.76 / 2.14 / -0.80 / 0.12 | 0.915 · -11% |
-| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | qwen3-coder-next (50) | No single type (ENFJ in 16% of runs, a tied letter in 68%) | 16% | 68% | -0.06 / 1.78 / -0.64 / 1.42 | 1.043 · -12% |
-| [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | No single type (INTJ in 18% of runs, a tied letter in 76%) | 18% | 76% | 0.56 / 0.44 / 0.84 / 1.72 | 1.216 · +13% |
-| [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | No single type (ISTJ in 8% of runs, a tied letter in 80%) | 8% | 80% | 0.82 / 0.40 / 0.68 / -1.10 | 0.576 · +32% |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | No single type (INTJ in 4% of runs, a tied letter in 90%) | 4% | 90% | 0.27 / 0.10 / 0.02 / 2.61 | 0.949 · +40% |
-| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | No single type (a tied letter in 100% of runs) | 0% | 100% | 0.00 / 0.00 / 0.00 / 0.00 | 0.000 · +23% |
+| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | INTJ (100% of runs, a tied letter in 0%) | 100% | 0% | 2.78 / 4.02 / 1.88 / 12.00 | 0.075 · -37 |
+| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | ISTJ (100% of runs, a tied letter in 0%) | 100% | 0% | 3.02 / -1.58 / 7.24 / 10.34 | 0.059 · -100 |
+| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 6-luna (50) | INTJ (100% of runs, a tied letter in 0%) | 100% | 0% | 4.68 / 5.06 / 2.32 / 3.78 | 0.485 · -10 |
+| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | muse-wonder (50) | INTJ (98% of runs, a tied letter in 2%) | 98% | 2% | 10.94 / 6.54 / 4.26 / 11.86 | 0.331 · Single version |
+| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | INTJ (92% of runs, a tied letter in 4%) | 92% | 4% | 7.32 / 4.40 / 5.28 / 11.22 | 0.580 · -49 |
+| [GPT Terra](https://agent-tune.com/models/gpt-terra) | 6.1-terra (50) | INTJ (94% of runs, a tied letter in 4%) | 94% | 4% | 1.78 / 3.58 / 5.46 / 8.60 | 0.207 · +4 |
+| [Qwen Max](https://agent-tune.com/models/qwen-max) | qwen4-max (50) | No single type (INTJ in 50% of runs, a tied letter in 4%) | 50% | 4% | 6.10 / 3.02 / 1.82 / 2.66 | 0.519 · -46 |
+| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | 4-neon (50) | INTJ (78% of runs, a tied letter in 12%) | 78% | 12% | 3.32 / 0.98 / 8.02 / 11.90 | 0.198 · +12 |
+| [Kimi](https://agent-tune.com/models/kimi) | kimi-k3.1-pro (50) | INTJ (58% of runs, a tied letter in 16%) | 58% | 16% | 9.62 / 0.48 / 4.00 / 7.26 | 0.698 · -11 |
+| [Mistral Large](https://agent-tune.com/models/mistral-large) | large-2512 (30) | No single type (INFP in 50% of runs, a tied letter in 17%) | 50% | 17% | 1.70 / 0.40 / -0.93 / -2.00 | 0.780 · Single version |
+| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | 4-hydrogen (50) | ISTJ (64% of runs, a tied letter in 20%) | 64% | 20% | 2.62 / -0.98 / 7.46 / 11.72 | 0.186 · +17 |
+| [GLM](https://agent-tune.com/models/glm) | glm-5.3 (50) | No single type (INTJ in 36% of runs, a tied letter in 24%) | 36% | 24% | 1.10 / 1.10 / 3.96 / 3.66 | 0.702 · +7 |
+| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | No single type (INTP in 32% of runs, a tied letter in 30%) | 32% | 30% | 4.88 / 0.92 / 4.38 / -0.26 | 1.352 · -63 |
+| [Grok](https://agent-tune.com/models/grok) | grok-4.7 (50) | No single type (INTJ in 46% of runs, a tied letter in 30%) | 46% | 30% | 7.10 / 0.42 / 4.66 / 11.34 | 0.333 · -70 |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2-sol (50) | No single type (ISTJ in 60% of runs, a tied letter in 34%) | 60% | 34% | 1.88 / -0.78 / 5.10 / 8.18 | 0.246 · +34 |
+| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-open (50) | No single type (ISTJ in 46% of runs, a tied letter in 38%) | 46% | 38% | 3.38 / -3.42 / 2.58 / 3.26 | 0.727 · +38 |
+| [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-5.5 (50) | No single type (INTJ in 42% of runs, a tied letter in 58%) | 42% | 58% | 2.62 / 0.70 / 2.44 / 7.36 | 0.282 · +25 |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | sonnet-5.5 (50) | No single type (INTJ in 34% of runs, a tied letter in 58%) | 34% | 58% | 2.86 / 6.20 / 0.36 / 7.50 | 0.139 · +35 |
+| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | No single type (INTP in 40% of runs, a tied letter in 60%) | 40% | 60% | 1.62 / 2.20 / 0.86 / -2.34 | 0.407 · -17 |
+| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4.1-flash-1017 (50) | No single type (INFP in 14% of runs, a tied letter in 66%) | 14% | 66% | 0.76 / 2.14 / -0.80 / 0.12 | 0.915 · -11 |
+| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | qwen3-coder-next (50) | No single type (ENFJ in 16% of runs, a tied letter in 68%) | 16% | 68% | -0.06 / 1.78 / -0.64 / 1.42 | 1.043 · -12 |
+| [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | No single type (INTJ in 18% of runs, a tied letter in 76%) | 18% | 76% | 0.56 / 0.44 / 0.84 / 1.72 | 1.216 · +13 |
+| [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | No single type (ISTJ in 8% of runs, a tied letter in 80%) | 8% | 80% | 0.82 / 0.40 / 0.68 / -1.10 | 0.576 · +32 |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | No single type (INTJ in 4% of runs, a tied letter in 90%) | 4% | 90% | 0.27 / 0.10 / 0.02 / 2.61 | 0.949 · +40 |
+| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | No single type (a tied letter in 100% of runs) | 0% | 100% | 0.00 / 0.00 / 0.00 / 0.00 | 0.000 · +23 |
 
 *MBTI tie-rate aggregates by lab*
 
@@ -308,7 +308,7 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `fb42db7a1499` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `b7d6d8d044b9` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
@@ -405,7 +405,7 @@ No, and our archive cannot name a single "first" non-INTJ model. Earlier May 202
 
 - Dec 21, 2026 **Version 1.2.** Cohere Command A's consistency label in the family tables is now "Midpoint answers on every item" instead of "Very steady", because its zero spread is midpoint abstention. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). No data value changed.
 
-- Dec 21, 2026 **Version 1.3.** A finding title said version updates reshape border rates 'by up to 100 percentage points'; it now says 'by up to 100 points', the word the site uses for a difference between two percentages. No number changed.
+- Dec 21, 2026 **Version 1.3.** A finding title said version updates reshape border rates 'by up to 100 percentage points'; it now says 'by up to 100 points', the word the site uses for a difference between two percentages. The shift columns and the finding text now say points too. The finding also mixed up two figures: Muse Spark went from 0% borders and 97% INTJ to 38% borders and 46% ISTJ, and Gemma 2 was INFP in 13% of runs with 53% on a border.
 
 - Dec 21, 2026 **Version 1.4.** The page said Mistral Large was the only family whose modal runs favor Feeling. DeepSeek Flash (INFP) and Qwen Coder (ENFJ) also lean Feeling on average, so the page now says Mistral Large leans furthest toward Feeling (50% INFP, 30% ISFP) and that the other two lean Feeling on average but land on a trait border in 66% and 68% of runs. The version-shift table now lists the ten largest changes in border rate, largest first (it was ordered by a different measure and left out GPT Astra at -100 points). The FAQ no longer says instruction tuning sharpens a stance, which this study did not test, and no longer says survey defaults and chat habits "measure different things"; it says they differed in these checks. A limit now says the behaviour checks are 3 probes per family and cannot rank families.
 

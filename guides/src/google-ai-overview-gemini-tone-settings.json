@@ -2,13 +2,13 @@
   "slug": "google-ai-overview-gemini-tone-settings",
   "published": "2026-11-11",
   "updated": "2026-12-21",
-  "title": "How to Change Google AI Overview Personality (3 Workarounds)",
-  "description": "Google Search AI Overviews lack a tone box, but 3 workarounds steer answer style across Search AI Mode, Gemini Personal Intelligence, and Gemini skills.",
+  "title": "How to Change Google AI Overview Personality (2 Workarounds)",
+  "description": "Google Search AI Overviews have no tone box. Steer one search with format cues or AI Mode, or use 2 lasting workarounds: a skill and Personal Intelligence.",
   "scripts": [
     "/resources/tools/template-gallery.js"
   ],
   "pill": "Guide · Google & Gemini",
-  "h1": "How to change Google AI Overview's personality (and 3 workarounds that stick).",
+  "h1": "How to change Google AI Overview's personality (and 2 workarounds that stick).",
   "dek": "Automatic Search AI Overviews ignore account settings—here is how to steer Search AI Mode, Gemini Personal Intelligence, and Gemini skills instead.",
   "lede": "Google Search AI Overviews generate on the fly and don't read a saved prompt. Still, you have three clean ways to shape Google’s answers: format cues right in Search, follow-ups in <strong>Search AI Mode</strong>, and permanent rules in <strong>Gemini</strong> (Personal Intelligence, skills, or <code>GEMINI.md</code>).",
   "answer": "Automatic Google Search AI Overviews have no saved personality box—steer a search with format cues ('in 3 bullets, no intro') or follow up in Search AI Mode. For permanent rules, open Gemini → Settings → Personal Intelligence → Instructions for Gemini (formerly Saved info) or make a Search Brief skill.",

@@ -867,7 +867,7 @@
       }
     ],
     "bodyPath": "tunings/attachment/secure.md",
-    "sha256": "b9938e1effc0e632a3add8f9e9cf500f9c9786c40e41fe1c51cbb597e458ed96"
+    "sha256": "69cf0b66a46f901be37656c35d8f0d98d1b96471cb24837bcdd7ef0611c47de1"
   },
   {
     "id": "attachment/anxious",
@@ -896,7 +896,7 @@
       }
     ],
     "bodyPath": "tunings/attachment/anxious.md",
-    "sha256": "a6a3cea9f400e87c01af9c0181dcfafbf7cf2e3bd26c6f99f84e5274b68c30af"
+    "sha256": "d04610857f27849471269c2dfb4331aae70b7705c42b6abdf1ff8a1b0d435943"
   },
   {
     "id": "attachment/avoidant",
@@ -925,7 +925,7 @@
       }
     ],
     "bodyPath": "tunings/attachment/avoidant.md",
-    "sha256": "f21032e471067127a7b33f189563be75fa5941312abc21b1f2cc33a60f77d354"
+    "sha256": "6e8f68e145c30af0f067005897590964b32029b87e6d686aaa71706018595c1a"
   },
   {
     "id": "attachment/disorganized",
@@ -954,7 +954,7 @@
       }
     ],
     "bodyPath": "tunings/attachment/disorganized.md",
-    "sha256": "c04010a2e3f1fdae880c2926ba1443f855ca9da59d684598be785a41d2ecc4c4"
+    "sha256": "d94ceb3334b8b9b378eb408d2642b63119900fa9c5d013975f8857e15e0dfe42"
   },
   {
     "id": "ocean/openness-high",

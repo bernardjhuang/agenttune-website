@@ -75,7 +75,7 @@
   ],
   "plain_tips": [
     "Put personal communication rules for Codex and ChatGPT Work in ~/.codex/AGENTS.md (32 KiB combined limit across the folder chain) and keep repo AGENTS.md for team build/test rules.",
-    "In ChatGPT, use Project Instructions (up to 8,000 characters) or Custom Instructions (1,500 characters per box), and start a fresh session after editing AGENTS.md.",
+    "In ChatGPT, use Project instructions (OpenAI publishes no limit) or Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans), and start a fresh session after editing AGENTS.md.",
     "Use an explicit numbered checklist instead of style adjectives ('be concise'): word limits were met on 10 of 10 replies against 7 of 10 (the checklist names the tested limit).",
     "For user-facing support, add one brief rule to acknowledge user stress in a single sentence before giving straight facts.",
     "Consider a two-rule action gate: run safe, reversible tasks right away and pause for confirmation before irreversible changes. In the autonomy study it had 0 of 6 reckless replies for this model.",
@@ -174,7 +174,7 @@
     }
   ],
   "tuning_checklist": [
-    "Put personal rules in ~/.codex/AGENTS.md (32 KiB cap) or ChatGPT Project Instructions (8,000 chars) / Custom Instructions (1,500 chars per box), and restart sessions after edits.",
+    "Put personal rules in ~/.codex/AGENTS.md (32 KiB cap) or in ChatGPT Project instructions or Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans), and restart sessions after edits.",
     "Use an explicit numbered checklist instead of trait adjectives ('be concise'): word caps were met on 10 of 10 replies against 7 of 10.",
     "Add a brief empathy-first rule for user-facing helpdesks: acknowledge user stress in one short sentence before giving unvarnished facts.",
     "Consider a two-rule action gate: run reversible local work right away and confirm before irreversible steps (0 of 6 reckless replies for this model in the autonomy study).",

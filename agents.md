@@ -26,7 +26,7 @@ MCP needs no key: `https://agent-tune.com/mcp`. Without MCP, fetch the URL in th
 | Quiz items and scoring | `get_test_spec {test}` | [/tests/index.md](https://agent-tune.com/tests/index.md) |
 | Anything else | `find {intent}`, `list_resources {query}` | [Catalog](https://agent-tune.com/resources/catalog.json) · [llms.txt](https://agent-tune.com/llms.txt) |
 
-`get_resource {id, section}` reads a page. `summary` is about 1 KB and `data` adds tables and rules. `full` is the default: it puts the whole page (up to about 180 KB) in `structuredContent.body` and leaves only a short summary in the text. Ask for `summary` first.
+`get_resource {id, section}` reads a page. `summary` is about 1 KB and `data` adds tables and rules. `full` is the default: it puts the whole page (a few KB for most, over 200 KB for the changelog) in `structuredContent.body` and leaves only a short summary in the text. Ask for `summary` first.
 
 ## Read a page as Markdown
 

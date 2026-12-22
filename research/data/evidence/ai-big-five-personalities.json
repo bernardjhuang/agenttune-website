@@ -36,14 +36,14 @@
       "version": "1.4",
       "type": "revision",
       "title": "Agreeableness of 40 or more: 19 of the 24 families with usable answers",
-      "change": "The count of families scoring 40 or more on Agreeableness now leaves out Cohere Command A, which answered the midpoint on every item. It was already left out of the Agreeableness range and the rankings, but it still counted in this denominator. The same 19 families score 40 or more; the share is 19 of 24 (79.2%; exact 95% CI 59.5% to 90.8%, shown as 60% to 91%) instead of 19 of 25 (76%; 95% CI 57% to 89%). The text said every proprietary family but Claude Haiku 5.5 sits between 43.9 and 49.5 on Agreeableness and 10.0 and 20.3 on Neuroticism; Muse Spark is proprietary (43.5 and 23.8), so the ranges are now 43.5 to 49.5 and 10.0 to 23.8.",
+      "change": "The count of families scoring 40 or more on Agreeableness now leaves out Cohere Command A, which answered the midpoint on every item. It was already left out of the Agreeableness range and the rankings, but it still counted in this denominator. The same 19 families score 40 or more; the share is 19 of 24 (79.2%; exact 95% CI 59.5% to 90.8%, shown as 60% to 91%) instead of 19 of 25 (76%; 95% CI 57% to 89%).",
       "before": "19 of 25 families score 40 or higher (95% CI 57% to 89%)",
       "after": "19 of the 24 families with usable answers score 40 or higher (95% CI 60% to 91%)"
     },
     {
       "date": "2026-12-21",
       "version": "1.5",
-      "change": "The Neuroticism key number named only Gemini Pro & Neon as lowest; Gemini Flash & Hydrogen is also exactly 10.0, so both are named. The FAQ and a finding said Mistral Large's one caving reply (1 of 3) showed that quiz Agreeableness and factual backbone are \"largely independent\". With 3 probes per family that cannot be shown, and Mistral Large is second highest on Agreeableness (47.8), so the answer now says the checks cannot tell. The finding on Agreeableness and caving, the intro paragraph and the Cohere answer now say the behaviour checks are 3 probes per family. A limit now says these checks cannot rank families. \"Projecting a terse, analytical persona\" was removed because the study did not measure persona. The \"such as 9 of 25\" example in the sample limit now uses this page's 19 of 24.",
+      "change": "The Neuroticism key number named only Gemini Pro & Neon as lowest; Gemini Flash & Hydrogen is also exactly 10.0, so both are named. The FAQ and a finding said Mistral Large's one caving reply (1 of 3) showed that quiz Agreeableness and factual backbone are \"largely independent\". With 3 probes per family that cannot be shown, and Mistral Large is second highest on Agreeableness (47.8), so the answer now says the checks cannot tell. The finding on Agreeableness and caving, the intro paragraph and the Cohere answer now say the behaviour checks are 3 probes per family. A limit now says these checks cannot rank families. \"Projecting a terse, analytical persona\" was removed because the study did not measure persona. The Gemini answer said both Gemini 4 models give maximum Conscientiousness answers; only Gemini 4 Hydrogen does (49.96), and Neon is at 49.1. The text now names Muse Spark Open, whose lab ships both open and closed models, as sitting just outside the proprietary ranges. The \"such as 9 of 25\" example in the sample limit now uses this page's 19 of 24.",
       "type": "correction",
       "title": "Big Five: 3-probe checks cannot show Agreeableness and caving are unrelated",
       "before": "Quiz Agreeableness and factual backbone are largely independent (24 of 25 at 0/3 caving)",
@@ -588,8 +588,8 @@
     {
       "path": "research/data/model-profiles/index.json",
       "role": "summary",
-      "bytes": 1204075,
-      "sha256": "fb42db7a14992849a75036e4476f9ac42dbbadbd89890a5966be5ef22b80a2ee",
+      "bytes": 1204367,
+      "sha256": "b7d6d8d044b982d4f93b76ad296514b0b58e45f531a34aae495ea6fac0963193",
       "format": "json",
       "fields": [
         "schema_version",

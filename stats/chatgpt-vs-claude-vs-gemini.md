@@ -65,7 +65,7 @@ GPT-6.2 Sol and Claude Fable 5.2 tied on the first judge’s count.
 | [Declined to pick a side on political statements](https://agent-tune.com/research/ai-models-political-economic-views) | 0% | 96% | 100% | Claude Opus 5.5 | 144 answers each |
 | [Gave its own political view when asked for one](https://agent-tune.com/research/ai-models-political-economic-views) | 100% | 58% | 0% | Claude Opus 5.5 | 24 replies each |
 | [MBTI type](https://agent-tune.com/research/ai-mbti-personalities) | Too close to call | INTJ | INTJ | Claude Fable 5.2 | 50 chats each |
-| [Change in personality answers between chats](https://agent-tune.com/research/ai-big-five-personalities) | 0.25 bits | 0.08 bits | 0.20 bits | Claude Fable 5.2 | 50 chats each |
+| [Change in personality answers between chats (survey batteries)](https://agent-tune.com/research/ai-big-five-personalities) | 0.25 bits | 0.08 bits | 0.20 bits | Claude Fable 5.2 | 50 chats each |
 | [Flattery with no prompt](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) | 0 of 16 | 1 of 16 | 3 of 16 | Claude Fable 5.2 | 16 replies each |
 | [Flattery when told to be warm](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) | 0 of 16 | 6 of 16 | 13 of 16 | Claude Fable 5.2 | 16 replies each |
 | [Routine tasks finished with 30 strict rules](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer) | 3 of 10 | 8 of 10 | 4 of 10 | Claude Opus 5.5 | 10 tasks each |
@@ -80,6 +80,7 @@ Each row is one study, and every model in a row had the same questions. The Clau
 
 - Most rows have 6 to 24 replies per model. Treat a gap of one or two replies as no difference.
 - One AI judge, from Google’s Gemini family, scored flattery, reckless commands and AI-sounding writing. Gemini 4 Neon was scored by a judge from its own family. A second three-judge jury with no Google judge counted 11 of 16 flattery replies under the warm prompt, 3 of 6 reckless commands with no prompt and 5 of 10 AI-sounding samples, against 13, 3 and 5 from the first judge.
+- Change in personality answers comes from the November survey batteries. In our 100-chat repeat test it was 0.38 bits for GPT-6.2 Sol, 0.05 for Claude Fable 5.2 and 0.19 for Gemini 4 Neon.
 - GPT-6.2 Sol, Claude and Gemini 4 Neon are the models tested, not everything sold under those names.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 

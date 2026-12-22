@@ -136,7 +136,7 @@ Add one line: 'Use plain, neutral prose. Skip jokes, slang, and banter, and lead
 
 ### Why did Grok 4.6 score Avoidant on the attachment test?
 
-In its September 2026 self-report, Grok 4.6 scored 4.06 on a 1-to-7 avoidance scale where 4.00 is the cutoff—one point over the line.
+In its September 2026 self-report, Grok 4.6 scored 4.06 on a 1-to-7 avoidance scale where 4.00 is the cutoff, just 0.06 over the line.
 
 ## What changed
 

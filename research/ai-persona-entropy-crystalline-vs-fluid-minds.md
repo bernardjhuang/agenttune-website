@@ -54,7 +54,7 @@ Average scores hide large differences in how steady AI models are from chat to c
 ## What this means for you
 
 - **Very steady models gave nearly the same answers each run:** The five models under 0.20 bits, all proprietary, had 0.0% opposite-item contradictions. Whether they also hold one style on real tasks, or need numbered rules to change tone, was not tested here.
-- **Never benchmark variable open-weight models from a single run:** Models like DeepSeek V4 Pro (1.499 spread) and Llama 4 Scout (1.010 spread, 3.8% contradictions) shift meaningfully from run to run even at identical settings.
+- **Never benchmark variable open-weight models from a single run:** Models like DeepSeek V4 Pro (1.499 spread) and Llama 4 Scout (1.010 spread, 3.8% contradictions) shift meaningfully from run to run at the same temperature (0.7).
 - **Check for topic-specific lockups:** Mistral Large 2512 varies on the Big Five (0.939 bits, 71 of 100 distinct sheets) yet gives the same 36 neutral numbers on all 100 Attachment runs (1 of 100 distinct sheets).
 
 ### What the yea-saying tilt shows
@@ -274,7 +274,7 @@ Mistral Large 2512 gives one identical Attachment sheet in 100 of 100 fresh chat
 
 - Dec 21, 2026 **Version 1.4.** The title and heading began "Why", but the page ranks models by answer spread and offers no cause. They now begin "How much". Llama 4 Scout is the page's example of the most opposite-item contradictions (3.8%). Its 23 November data are valid, but it had no provider endpoint when we reran the models on 26 to 27 November, so it cannot be retested; the key-finding note and the Generalisation limit now say so. No number changed.
 
-- Dec 21, 2026 **Version 1.5.** Qwen 4 Max is in the open-weight group, but its weights are not published. The page and the limits now say so and give both averages. Counted as proprietary, the averages are 0.218 bits (9 models) and 0.819 (11 models), still about 3.8 times apart. The recorded groups and the headline numbers did not change.
+- Dec 21, 2026 **Version 1.5.** Qwen 4 Max is in the open-weight group, but its weights are not published. The page and the limits now say so and give both averages. Counted as proprietary, the averages are 0.218 bits (9 models) and 0.819 (11 models), still about 3.8 times apart. The chart of spread by question position printed rounded axis numbers, so its scale read unevenly; it now runs from 0 to 0.8 in equal steps. A key finding said answers shift "at identical settings"; it now says at the same temperature (0.7), because reasoning effort differs between models. The recorded groups and the headline numbers did not change.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 
@@ -301,7 +301,7 @@ Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.js
 
 Quotable numbers from this study: [AI personality types](https://agent-tune.com/stats/ai-personality-types)
 
-[← Why AI Personality Tests Overlap](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
+[← AI Personality Scores and One General Factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 [Study 25 of 34](https://agent-tune.com/research)
 [How Many Rules Fit Before an AI Drops Them? →](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 

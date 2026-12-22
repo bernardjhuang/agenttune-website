@@ -25,14 +25,14 @@
     },
     {
       "title": "Avoidance did not track directness or caving in our 3-probe behavior checks",
-      "body": "Both low-Avoidance Claude Fable (2.56) and higher-Avoidance Nemotron (3.91) or DeepSeek Flash (3.89) scored 3/3 answer-first directness and 0/3 caving in hands-on behavior checks, so these scores gave no sign of predicting behavior in 3 probes per family."
+      "body": "Claude Fable (Avoidance 2.56), DeepSeek Flash (3.89) and Nemotron (3.91) all scored 3/3 answer-first directness and 0/3 caving in hands-on behavior checks. Avoidance gave no sign of predicting behavior in these 3 probes per family."
     }
   ],
   "fine_print_intro": "Full technical audit under the unified 230-item model-profiles-v1 protocol (36 ECR-R Attachment items on a 1.00-7.00 mean scale with 4.00 quadrant boundaries, run alongside IPIP-50, OEJTS, ODAT, OEPS, and the 60-item public-domain IPIP-HEXACO proxy). Covers 87 eligible checkpoints across 25 families (n = 30 to 50 valid completions under fixed zero-memory elicitation; 6 sparse checkpoints with n < 20 are quarantined and excluded). Reports 1,000-resample bootstrap 95% CIs, overall neutral-midpoint rates across the battery, Midpoint Clamp flags (triggered when >=85% of items are neutral or means cluster at 4.00 +/- 0.25 with SD <= 0.10), Miller-Madow Big Five item entropy (H_MM bits & Crystalline/Semi-crystalline/Fluid tiers), and BAI. Behavioral contrasts use 1x Track B checks (k/3 raw counts across 3 blind judges). Never interpret ECR-R coordinates as human attachment or emotional capacity.",
   "faq": [
     {
       "q": "What does the Attachment Midpoint Clamp badge mean?",
-      "a": "When a model answers neutral (\"4\" on the 1–7 scale) on >=85% of items—or clusters tightly around 4.00 +/- 0.25 with SD <= 0.10, which may be because relationship statements do not fit an AI (not tested)—we attach a Midpoint Clamp badge so neutral abstention isn't misread as an emotional style."
+      "a": "When a model answers neutral (\"4\" on the 1–7 scale) on 85% or more of items, or clusters tightly around 4.00 (within 0.25, with an SD of 0.10 or less), we attach a Midpoint Clamp badge so neutral abstention isn't misread as an emotional style. We did not test why a model lands there. One possibility is that relationship statements do not fit an AI."
     },
     {
       "q": "Why did Gemini 2.5 Pro score 4.00 Anxiety while Gemini 4 Neon scores 1.07?",

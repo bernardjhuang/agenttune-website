@@ -252,7 +252,7 @@ How "same conclusion" was decided: Same if the means differ by 0.05 or less. Hal
 | Prose system rules, share of four checks passed, turn 8 | 78.1% | 78.1% | Yes | Original mean 0.781; jury mean 0.781 (0 to 1 scale). |
 | Prose rules, turn 8 minus turn 1 | -18.8 points | -18.8 points | Yes | Difference original -0.188 (95% CI -0.385 to +0.010), jury -0.188 (95% CI -0.385 to +0.010). Intervals: Welch-Satterthwaite 95% t interval for a difference of two means. |
 | DeepSeek V4 Pro, prose rules, turn 8 | 31.2% | 31.2% | Yes | Original mean 0.312; jury mean 0.312 (0 to 1 scale). |
-| With the 18-token reminder, turn 8 | 93.8% | 93.8% | Yes | Original mean 0.938; jury mean 0.938 (0 to 1 scale). |
+| With the one-line reminder, turn 8 | 93.8% | 93.8% | Yes | Original mean 0.938; jury mean 0.938 (0 to 1 scale). |
 | Turn 8: reminder minus prose rules | +15.6 points | +15.6 points | Yes | Difference original +0.156 (95% CI -0.044 to +0.356), jury +0.156 (95% CI -0.044 to +0.356). Intervals: Welch-Satterthwaite 95% t interval for a difference of two means. |
 | Correct answers (LLM-judged), prose rules, turn 8 | 87.5% | 87.5% | Yes | Original 95% CI 64.0% to 96.5% |
 | No-fluff check (judge AND regex), prose rules, turn 8 | 81.2% | 81.2% | Yes | Original 95% CI 57.0% to 93.4% |
@@ -385,7 +385,7 @@ Quotable numbers from this study: [AI instruction following](https://agent-tune.
 
 [← Making AI Push Back Without Being Rude](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 [Study 32 of 34](https://agent-tune.com/research)
-[The Hidden Accuracy Cost of Roleplay →](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
+[Does Fictional Roleplay Hurt AI Accuracy? →](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
 ## Agent Decision Contract (YAML)
 

@@ -321,7 +321,7 @@ Quotable numbers from this study: [AI personality types](https://agent-tune.com/
 
 [← Do AI Agents Follow a Wrong Majority?](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 [Study 22 of 34](https://agent-tune.com/research)
-[Thinking Harder vs. Writing Longer →](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
+[Does More Reasoning Change Personality? →](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 
 ## Agent Decision Contract (YAML)
 
@@ -350,6 +350,6 @@ if_then_decision_rules:
   - if: selecting across labs by default baseline personality in 2026
     then: expect low Neuroticism (mean 10.9, 3 of 11 at the 10.0 minimum) and similar Conscientiousness (45.8). Lab differences in Extraversion (eta2=0.538) and Agreeableness (eta2=0.463) are not above the ~0.32 expected from shuffling (permutation p about 0.07 and 0.15).
   - if: relying on 2026 models to stay slop-free automatically without formatting bans
-    then: "still enforce explicit anti-slop rules—mean slop markers did NOT decay historically (2023: 0.36 vs 2026: 0.70/100w; Opus 4.6 hit 2.03, Qwen 4 Max 1.83)."
+    then: "check the release you use. Mean filler markers did not fall across releases (2023: 0.36 vs 2026: 0.70 per 100 words; Claude Opus 4.6 2.03, Qwen 4 Max 1.83). This study did not test a ban rule; /research/ai-slop-fingerprint-benchmark-8-models did (AI cadence 12 of 40 replies to 1 of 40)."
 scope_limits: 32 live API checkpoints tested on a 12-probe behavioral micro-battery (3 replies per behavior); distances use only the 22 answering releases of the 6/9, 5/10 and 11/11 in 2024-2026 (selection effect); r = -0.79 uses 23 releases and rests on 2 Gemma points; earlier 2023-2024 Anthropic Claude 3.x models were retired on OpenRouter so Anthropic timeline starts at Claude Opus 4.1 (2025-08).
 ```

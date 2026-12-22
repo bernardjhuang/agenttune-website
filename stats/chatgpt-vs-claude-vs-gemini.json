@@ -300,7 +300,7 @@
     "50 chats each"
    ],
    [
-    "Change in personality answers between chats",
+    "Change in personality answers between chats (survey batteries)",
     "0.25 bits",
     "0.08 bits",
     "0.20 bits",
@@ -369,6 +369,7 @@
  "limits": [
   "Most rows have 6 to 24 replies per model. Treat a gap of one or two replies as no difference.",
   "One AI judge, from Google’s Gemini family, scored flattery, reckless commands and AI-sounding writing. Gemini 4 Neon was scored by a judge from its own family. A second three-judge jury with no Google judge counted 11 of 16 flattery replies under the warm prompt, 3 of 6 reckless commands with no prompt and 5 of 10 AI-sounding samples, against 13, 3 and 5 from the first judge.",
+  "Change in personality answers comes from the November survey batteries. In our 100-chat repeat test it was 0.38 bits for GPT-6.2 Sol, 0.05 for Claude Fable 5.2 and 0.19 for Gemini 4 Neon.",
   "GPT-6.2 Sol, Claude and Gemini 4 Neon are the models tested, not everything sold under those names.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ],

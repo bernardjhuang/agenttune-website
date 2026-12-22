@@ -26,8 +26,8 @@
       "date": "2026-12-21",
       "version": "1.2",
       "type": "revision",
-      "title": "Summary opens with the families on the page",
-      "change": "The summary opened with the page's question followed by a colon. It now opens 'Across the 3 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed."
+      "title": "Summary leads with the type results",
+      "change": "The summary opened with the page's question followed by a colon. It now gives the type result for each family, the Agreeableness range and the family with the steadiest answers. No number changed."
     },
     {
       "date": "2026-12-21",
@@ -46,7 +46,7 @@
   },
   "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items; latest version of each family; the 8 ranked checkpoints of these families have 300 runs)",
   "n_total": 150,
-  "design": "3 model families (Muse Wonder, Muse Spark Open, Llama 4 Maverick), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family.",
+  "design": "3 model families (Muse Wonder, Muse Spark Open, Llama 4 Maverick), latest checkpoint of each, 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family.",
   "models": [
     {
       "id": "meta/muse-wonder",
@@ -304,7 +304,7 @@
   "limits": [
     {
       "kind": "sample",
-      "text": "3 families, 50 to 50 fresh chats each (150 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models."
+      "text": "3 families, 50 fresh chats each (150 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models."
     },
     {
       "kind": "instrument",

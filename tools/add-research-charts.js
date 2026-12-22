@@ -1253,7 +1253,7 @@ updateSpec('guides/src/muse-personality.json', (spec) => {
   const dna = wrapFigure('muse-guide-dna-spectrum', charts.figure(charts.traitSpectrum({
     id: 'muse-guide-dna-spectrum',
     title: 'Meta Muse Spark 1.3 (Reported) vs. Claude & GPT-6 Personality DNA',
-    desc: 'Shows Muse Spark 1.3 scoring noticeably lower on Openness (39.5) and slightly warmer on Extraversion (33.8) and Agreeableness (44.6).',
+    desc: 'Shows Muse Spark 1.3 scoring noticeably lower on Openness (39.5), lower on Agreeableness (44.6) and slightly higher on Extraversion (33.8) than both comparison models.',
     series: [
       { name: 'Muse Spark 1.3 (rep.)', color: C.green, reported: true, values: ['O', 'C', 'E', 'A', 'N'].map((k) => septProto.supplemental.big_five[k]) },
       { name: 'Claude Opus 5.5 (Sep)', color: C.prop, values: b5Arr(septSum, 'claude-opus-5-5') },

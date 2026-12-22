@@ -57,7 +57,7 @@ Scores do not authorize installation or override explicit communication preferen
 [Source](https://openpsychometrics.org/tests/OJTS/development/OEJTS1.2.pdf). Instrument content is subject to separate publisher terms; see [third-party notices](https://agent-tune.com/resources/content/THIRD_PARTY_NOTICES.md). Operational availability does not grant unrestricted redistribution rights.
 
 - Preserves the previous AgentTune website wording, display order, keys and response anchors. This is a versioned AgentTune adaptation, not an unmodified publisher edition.
-- Item 1 retains the historical substituted second pole. Tied axes remain unresolved unless the user explicitly supplies a preference; preferences are not scored evidence.
+- Items 1 and 5 end with the same second statement, as in every version of this test we have published. Answer each one on its own first statement. Tied axes remain unresolved unless the user explicitly supplies a preference; preferences are not scored evidence.
 
 ## Result to library template
 

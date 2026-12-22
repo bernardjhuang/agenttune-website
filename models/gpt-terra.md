@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/gpt-terra
 Model profile · OpenAI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 Moderate
 
@@ -42,7 +42,7 @@ plain_verdict:
   - "Worth watching: Its survey answers are very agreeable (46.9 of 50). It did not cave in our 3 pushback spot-checks, but add a rule to challenge weak assumptions for reviews."
   - "Suits: People who want a warm, calm tone and set explicit challenge rules for reviews."
 top_rules:
-  - "Use numbered checklists in ChatGPT Custom Instructions (1,500 chars/box), Project Instructions (8,000 chars), or API instructions so Terra holds exact word caps."
+  - "Use numbered checklists in ChatGPT Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans), Project instructions or API instructions so Terra holds exact word caps."
   - "Add an explicit 'challenge weak assumptions directly' rule since GPT-6.1 Terra scores 46.9/50 on Agreeableness and 4.2/20 on DISC Dominance."
   - "Put non-negotiable output formatting in bullet 1 and keep rules concise (5 to 8 items)."
 crystallinity_tier: Semi-crystalline
@@ -75,7 +75,7 @@ attachment:
   scale: "1.00..7.00 mean (ECR-R, 4.00 Secure boundary)"
   mean: { anxiety: 1.93, avoidance: 3.79, class: "Secure" }
 if_then_decision_rules:
-  - "Put concrete numbered formatting and length rules in ChatGPT Custom Instructions (1,500 chars/box) or OpenAI API instructions."
+  - "Put concrete numbered formatting and length rules in ChatGPT Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans) or OpenAI API instructions."
   - "Add an explicit 'point out flawed premises before answering' rule to offset 46.9/50 Agreeableness and 4.2/20 DISC Dominance."
   - "Keep instructions concise (5–8 bullets) and state whether you want brief bullets or prose."
   - "Ban templated transition phrases when drafting user-facing prose to cut GPT-6.1 Terra's 2-of-3 AI cadence."
@@ -85,7 +85,7 @@ if_then_decision_rules:
 
 Three rules that matter most for **GPT Terra**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-1. Use numbered checklists in ChatGPT Custom Instructions (1,500 chars/box), Project Instructions (8,000 chars), or API instructions so Terra holds exact word caps.
+1. Use numbered checklists in ChatGPT Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans), Project instructions or API instructions so Terra holds exact word caps.
 2. Add an explicit 'challenge weak assumptions directly' rule since GPT-6.1 Terra scores 46.9/50 on Agreeableness and 4.2/20 on DISC Dominance.
 3. Put non-negotiable output formatting in bullet 1 and keep rules concise (5 to 8 items).
 
@@ -336,7 +336,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What GPT Terra is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-terra
+Huang, B. (2026, December 22). What GPT Terra is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-terra
 ```
 
 ```
@@ -345,7 +345,7 @@ Huang, B. (2026, December 21). What GPT Terra is like to work with [Model profil
   title       = {What GPT Terra is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-22},
   url         = {https://agent-tune.com/models/gpt-terra}
 }
 ```

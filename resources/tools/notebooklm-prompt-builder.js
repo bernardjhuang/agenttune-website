@@ -47,7 +47,7 @@
 
     root.textContent = '';
     root.appendChild(el('p', 'at-widget-title', 'Interactive NotebookLM Audio Overview & Chat Prompt Builder'));
-    root.appendChild(el('p', 'at-widget-sub', 'Dial in how the two Audio Overview hosts frame your uploaded PDFs, docs, or transcripts, then paste directly into NotebookLM Studio → Customize.'));
+    root.appendChild(el('p', 'at-widget-sub', 'Dial in how the two Audio Overview hosts frame your uploaded PDFs, docs, or transcripts, then paste the prompt into Studio → Audio Overview in Gemini Notebook (NotebookLM).'));
 
     var form = el('form');
     form.addEventListener('submit', function (e) { e.preventDefault(); });

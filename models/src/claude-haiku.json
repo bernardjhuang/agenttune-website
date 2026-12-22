@@ -172,7 +172,7 @@
     "Provide explicit numbered output and schema rules instead of relying on Sonnet-like structure by default.",
     "Add 1 or 2 short format examples when strict JSON or bullet layouts are required.",
     "Include clear tone guardrails when calm, steady, or empathetic replies are needed.",
-    "Keep instructions concise (4 to 6 bullets) in Claude Personal Preferences or your system prompt."
+    "Keep instructions concise (4 to 6 bullets) in Claude's Instructions box or your system prompt."
   ],
   "faq": [
     {

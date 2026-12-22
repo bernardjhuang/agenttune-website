@@ -35,7 +35,7 @@ Copy output
 
 Save file
 
-Next: [convert to another app](https://agent-tune.com/tools/instruction-converter) Too long to carry. Copy the output, then paste it into the next tool.
+Next: [convert to another app](https://agent-tune.com/tools/instruction-converter)
 
 Clear this tool’s text and history
 

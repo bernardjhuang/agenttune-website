@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/claude-haiku
 Model profile · Anthropic
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 Variable
 
@@ -338,7 +338,7 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What Claude Haiku is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-haiku
+Huang, B. (2026, December 22). What Claude Haiku is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-haiku
 ```
 
 ```
@@ -347,7 +347,7 @@ Huang, B. (2026, December 21). What Claude Haiku is like to work with [Model pro
   title       = {What Claude Haiku is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-22},
   url         = {https://agent-tune.com/models/claude-haiku}
 }
 ```

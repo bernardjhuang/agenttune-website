@@ -31,7 +31,7 @@
     {
       "id": "testing-deepseek-prompts",
       "h2": "Test your DeepSeek prompt before deploying.",
-      "html": "<p>Build a custom block in the <a href=\"/tools/custom-instructions-generator\">Custom Instructions Generator</a>, check for conflicting rules in the <a href=\"/tools/instruction-checker\">Instruction Checker</a>, or compare replies side by side in the <a href=\"/tools/instruction-test-bench\">Instruction Test Bench</a>.</p>"
+      "html": "<p>Build a custom block in the <a href=\"/tools/custom-instructions-generator\">Custom Instructions Generator</a>, check for repeated or rigid rules in the <a href=\"/tools/instruction-checker\">Instruction Checker</a>, or compare replies side by side in the <a href=\"/tools/instruction-test-bench\">Instruction Test Bench</a>.</p>"
     }
   ],
   "faq": [

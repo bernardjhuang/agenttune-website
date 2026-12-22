@@ -7,7 +7,7 @@ Source: https://agent-tune.com/guides/muse-identity-md-avatar-name
 
 Want the same avatar with a different reply style? Open [Identity → Soul](https://agent-tune.com/guides/muse-personality).
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/995796179982326/)
 
 ## What do you want to change?
 
@@ -61,7 +61,7 @@ Next step
 
 | File | Controls | Keep out |
 | --- | --- | --- |
-| `Identity.md` | Name, tagline and role. | Formatting, tone rules, and personal facts. |
+| `Identity.md` | Name, tagline and look. | Formatting, tone rules, and personal facts. |
 | `Soul.md` | Directness, prose vs. lists, pushback, and pacing. | Avatar prompts, voice, and personal history. |
 | `Memory.md` | Facts about you and active projects. | Communication style rules. |
 
@@ -98,6 +98,8 @@ Check the options under Identity in your app. The Identity.md text editor alone 
 - November 5, 2026 First published with side-by-side boundaries for Identity.md, Soul.md, and Memory.md.
 
 ## Sources
+
+- [Meta Help Center: How to customize Muse's personality and memories](https://www.meta.com/help/superintelligence/995796179982326/)
 
 - [Meta Help Center: How to manage your Muse data](https://www.meta.com/help/superintelligence/2225571704857152/)
 

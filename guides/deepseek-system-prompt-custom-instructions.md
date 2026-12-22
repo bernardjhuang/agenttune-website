@@ -108,7 +108,7 @@ DeepSeek V4 Pro stands out clearly: lowest Agreeableness (32.4 vs a 44.7 proprie
 
 ## Test your DeepSeek prompt before deploying.
 
-Build a custom block in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator), check for conflicting rules in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker), or compare replies side by side in the [Instruction Test Bench](https://agent-tune.com/tools/instruction-test-bench).
+Build a custom block in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator), check for repeated or rigid rules in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker), or compare replies side by side in the [Instruction Test Bench](https://agent-tune.com/tools/instruction-test-bench).
 
 ## Questions people ask
 

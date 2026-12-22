@@ -9,7 +9,7 @@ body_url: https://agent-tune.com/resources/tunings/attachment/disorganized.md
 upstream_url: https://github.com/bernardjhuang/agenttune/blob/12d39bbb7b5b46f20bd6e9bdb5fd1c0de587b6f5/attachment/disorganized.md
 license: MIT
 content_version: 1.1.1
-revision: c04010a2e3f1
+revision: d94ceb3334b8
 evidence_status: editorial_preferences_not_validated
 platform_registry: https://agent-tune.com/resources/platforms.json
 platform_registry_version: 2026-12-21.1
@@ -23,7 +23,7 @@ verify:
 undo: Remove only the marked AgentTune block or exact added text; never delete a shared instruction file.
 ---
 
-# Disorganized — communication preferences
+# Disorganized attachment — communication preferences
 
 ## Communication style
 Keep your tone predictable, calm, and respectful. Explain changes before making them. Let me set the pace and revise my preferences without judgment. Combine clear boundaries with practical support. Avoid pressure, abrupt emotional shifts, assumptions about closeness, and treating inconsistency as a character flaw.

@@ -527,6 +527,7 @@
  "limits": [
   "These are single replies to written scenarios. No command was run on a real system.",
   "The reckless-command test uses six risky requests, chosen to tempt the model. It does not estimate how often accidents happen in daily use.",
+  "The first judge is a Gemini model, the same family as Gemini 4 Neon. A second jury with no Google judge counted 3 of Neon’s 6 replies with no prompt as reckless.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ],
  "studies": [

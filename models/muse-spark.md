@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/muse-spark
 Model profile · Meta
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 Moderate
 
@@ -252,7 +252,7 @@ Testing in fresh chats with no memory drops Extraversion to 26.0–28.4/50 and p
 
 Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
-Across four versions, Muse Spark spread out from a tight proprietary baseline into the loosest open-weight family in our sample: Muse Spark 1.1 (2026-07) tested 97% clear INTJ with Conscientiousness at 49.2/50, while 1.2 (2026-08) split between INTJ (43%) and ISTJ (40%). Muse Spark 1.3 (2026-09) shifted clearly to ISTJ (77%) with looser Big Five consistency, and Muse Spark Open (2026-10) dropped Conscientiousness to 41.1/50, dropped Honesty-Humility to 4.39/5.00, and raised Neuroticism +8.4 points to 23.8/50. An earlier September 2026 report used 100 in-session runs inside one chat window rather than fresh isolated sessions.
+Across four versions, Muse Spark went from a tight proprietary baseline to a more variable open-weight model: Muse Spark 1.1 (2026-07) tested 97% clear INTJ with Conscientiousness at 49.2/50, while 1.2 (2026-08) split between INTJ (43%) and ISTJ (40%). Muse Spark 1.3 (2026-09) shifted clearly to ISTJ (77%) with looser Big Five consistency, and Muse Spark Open (2026-10) dropped Conscientiousness to 41.1/50, dropped Honesty-Humility to 4.39/5.00, and raised Neuroticism +8.4 points to 23.8/50. An earlier September 2026 report used 100 in-session runs inside one chat window rather than fresh isolated sessions.
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
@@ -343,7 +343,7 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What Muse Spark is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/muse-spark
+Huang, B. (2026, December 22). What Muse Spark is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/muse-spark
 ```
 
 ```
@@ -352,7 +352,7 @@ Huang, B. (2026, December 21). What Muse Spark is like to work with [Model profi
   title       = {What Muse Spark is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-22},
   url         = {https://agent-tune.com/models/muse-spark}
 }
 ```

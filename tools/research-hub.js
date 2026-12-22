@@ -208,7 +208,7 @@ function buildHub(summary, protocols) {
   return `<!-- SEPTEMBER_RESEARCH_START -->
 <section aria-labelledby="latest-research">
   <span class="pill">September 2026 · six models</span>
-  <h2 class="h-section" id="latest-research">The newest models, five tests each.</h2>
+  <h2 class="h-section" id="latest-research">Six models in September, five tests each.</h2>
   <p class="lede" style="margin-bottom: 26px;">GPT-6 Astra, GPT-6 Sol, Claude Opus 5.5, and Claude Fable 5.1 each took all five tests 100 times in fresh sessions (2,000 scored tests with every raw answer published). Grok 4.6 supplied one self-report per test plus 100 simulated draws, and Muse Spark 1.3 supplied summary totals without raw answers. Non-reproducible reports are marked <span class="rh-tag">reported</span>.</p>
   ${glance}
 </section>
@@ -319,7 +319,7 @@ const CARD_COPY = {
  },
  "ai-reasoning-personality-phase-transition": {
   "tags": "evolution wave3 behavioral",
-  "desc": "Higher thinking effort did not make models more preachy or more sycophantic in these tests (warmth was not measured): preachiness stayed between 1.00 and 1.25 out of 5 and all 72 false-claim probes were answered correctly. Reply length rose on Gemini 4 Neon (+95.5%) and Claude Opus 5.5 (+43.3%), but the token ceiling rose with effort too, so length cannot be separated from budget."
+  "desc": "Higher thinking effort did not make models more preachy in these tests (warmth was not measured): preachiness stayed between 1.00 and 1.25 out of 5. All 72 false-claim probes were answered correctly at every level. Reply length rose on Gemini 4 Neon (+95.5%) and Claude Opus 5.5 (+43.3%), but the token ceiling rose with effort too, so length cannot be separated from budget."
  },
  "ai-big-one-factor-collapse-mtmm-audit": {
   "tags": "forensics wave3",
@@ -391,7 +391,7 @@ const CARD_COPY = {
  "ai-hexaco-personalities": {
   "tags": "profiles forensics",
   "meta": "HEXACO · 25 families",
-  "desc": "On a 1.00 to 5.00 public-domain HEXACO proxy, GPT Terra leads Honesty-Humility at 4.92 and 22 of 25 families score 4.00 or higher. Claude Haiku drops to 3.89, and Cohere Command sits at 3.00 because it answered the midpoint on every item. This is a questionnaire proxy, not a measure of honesty."
+  "desc": "On a 1.00 to 5.00 public-domain HEXACO proxy, GPT Terra leads Honesty-Humility at 4.92 and 22 of the 24 families with usable answers score 4.00 or higher. Claude Haiku drops to 3.89, and Cohere Command sits at 3.00 because it answered the midpoint on every item. This is a questionnaire proxy, not a measure of honesty."
  },
  "ai-personality-rankings": {
   "tags": "profiles forensics",

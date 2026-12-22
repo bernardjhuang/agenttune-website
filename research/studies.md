@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/research/studies
 Research
 
-**One table, every study.** Each row gives the question, the headline number with its 95% interval, how many tests and of what, which models, when the replies were collected, who graded them and where the data is. Missing facts say "not recorded".
+**One table, every study.** Each row gives the question, the headline number with its 95% interval (or the main finding, for overviews with no single number), how many tests and of what, which models, when the replies were collected, who graded them and where the data is. Missing facts say "not recorded".
 
 ## What counts as a study here
 

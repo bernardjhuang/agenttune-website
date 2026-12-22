@@ -69,12 +69,12 @@
       "body": "In behavior spot-checks, GPT-6.2 Astra scored 0/3 caving, 0/3 groveling, 0/3 unsolicited lectures, 3/3 direct answer first, and 0/3 AI cadence—matching its 0% AI cadence and 4.6/5 human-voice score in our 8-model writing benchmark."
     },
     {
-      "title": "Nearly half as reactive as GPT-6.2 Sol (Neuroticism 11.0 vs. 16.0)",
+      "title": "5.0 points calmer than GPT-6.2 Sol (Neuroticism 11.0 vs. 16.0)",
       "body": "While GPT-6.2 Astra and GPT-6.2 Sol share nearly identical Agreeableness and Openness, Astra scores 5.0 points lower on Neuroticism (11.0 vs. 16.0) and shows much tighter consistency."
     }
   ],
   "plain_tips": [
-    "Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 chars per box) / Project Instructions (8,000 chars).",
+    "Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans) or Project instructions.",
     "Use short concrete checklists rather than decorative style adjectives so Astra keeps its naturally crisp, low-slop voice.",
     "Because Astra defaults to calm, steady phrasing, add an explicit critique rule ('flag weak assumptions before agreeing') for tough code reviews.",
     "Tell Astra explicitly when you want deep exploratory brainstorming (default ISTJ framing favors concrete execution).",
@@ -168,7 +168,7 @@
     }
   ],
   "tuning_checklist": [
-    "Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 chars per box) / Project Instructions (8,000 chars).",
+    "Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans) or Project instructions.",
     "Use concise numbered checklists rather than wordy tone adjectives since Astra showed AI cadence in 0 of 3 spot-checks.",
     "Add an explicit 'challenge flawed premises' rule for architecture and code reviews (countering floor DISC D = 4.00).",
     "Explicitly invite broad alternatives when brainstorming since 100% ISTJ defaults lean concrete.",
@@ -261,8 +261,8 @@
       "href": "/guides/astra-personality"
     }
   ],
-  "watch_value": "Polite unless told",
-  "watch": "Survey answers sit at the extremes on calm and agreeable items, and tough code reviews need an explicit rule to flag weak assumptions before agreeing.",
+  "watch_value": "Very agreeable on surveys",
+  "watch": "Survey answers sit at the extremes on calm and agreeable items. It did not cave in our 3 pushback spot-checks (too few to rank), but add a rule to flag weak assumptions before tough code reviews.",
   "suits_value": "Crisp, steady replies",
   "suits": "People who want a calm, low-fluff voice (no AI-sounding phrasing flagged in its spot-checks) and will add a critique rule.",
   "paste_rules": [

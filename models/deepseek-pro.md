@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/deepseek-pro
 Model profile · DeepSeek
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 Variable
 
@@ -181,7 +181,7 @@ DeepSeek V4 Pro 0813 averages 4.58 out of 5.00 on Honesty-Humility (up from 3.51
 
 ## How DeepSeek Pro compares
 
-DeepSeek V4 Pro 0813 has the widest run-to-run answer spread and, leaving out Cohere Command A's midpoint answers, the lowest Agreeableness among completed peers, scoring 8.2 to 9.7 lower on Agreeableness than Muse Spark, GPT Luna, and Kimi K3.1 Pro, and 4.6 to 12.1 lower on Extraversion.
+DeepSeek V4 Pro 0813 has the widest run-to-run answer spread and, leaving out Cohere Command A's midpoint answers, the lowest Agreeableness among completed peers, scoring 8.2 to 9.7 lower on Agreeableness than Muse Spark, GPT Luna, and Kimi K3.1 Pro, and 4.6 to 10.1 lower on Extraversion.
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -357,7 +357,7 @@ Consistent with its lower Agreeableness (35.3/50) and higher DISC Dominance (6.8
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What DeepSeek Pro is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/deepseek-pro
+Huang, B. (2026, December 22). What DeepSeek Pro is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/deepseek-pro
 ```
 
 ```
@@ -366,7 +366,7 @@ Huang, B. (2026, December 21). What DeepSeek Pro is like to work with [Model pro
   title       = {What DeepSeek Pro is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-22},
   url         = {https://agent-tune.com/models/deepseek-pro}
 }
 ```

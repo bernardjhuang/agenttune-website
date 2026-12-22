@@ -405,7 +405,7 @@ function buildRoleMarkdown(role, roleAnalysis, revision) {
     "",
     ...roleFaqFor(role).flatMap((f) => [`### ${stripRoleJargon(f.q)}`, "", stripRoleJargon(f.a), ""])
   ].join("\n");
-  return { fullMd: fm + "\n" + body + trailer, bodyOnly: body };
+  return { fullMd: fm + "\n" + body + trailer, promptMd: fm + "\n" + body, bodyOnly: body };
 }
 
 // Short editorial versions of the longer paired examples under #demo.
@@ -446,7 +446,8 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
   const filename = `${role.slug}.md`;
   const editorFilename = `Read-only template · ~/.agenttune/roles/${filename}`;
 
-  const { fullMd } = buildRoleMarkdown(role, roleAnalysis, revision);
+  // The editor gets the prompt only. The background section belongs to the .md page, not to what people paste.
+  const { promptMd } = buildRoleMarkdown(role, roleAnalysis, revision);
   const { code: editorCode, gutter } = renderEditorCode(role.templateBody);
   const opRules = extractOperatingRules(role.templateBody);
   const chartHtml = buildRoleChart(role, chartData, accent);
@@ -749,7 +750,7 @@ ${outputContract.map((rule) => `          <li>${escHtml(rule)}</li>`).join("\n")
     <details class="lib-disclosure lb-fold" id="team" open>
       <summary>Team and handoffs</summary>
       <div class="lb-fold-body">
-        <p class="lb-lede">${podLinks.length ? `This role sits in ${podLinks.map((pl) => `<a href="${pl.href}">${escHtml(pl.name)}</a>`).join(" and ")}. ` : ""}Define what this seat receives, what it hands on, and when it stops for a person, so seats do not step on each other. In Claude Code, <a href="/subagents/">install the whole pod</a>.</p>
+        <p class="lb-lede">${podLinks.length ? `This role sits in ${podLinks.map((pl) => `<a href="${pl.href}">${escHtml(pl.name)}</a>`).join(" and ")}. ` : ""}Define what this seat receives, what it hands on, and when it stops for a person, so seats do not step on each other. ${podLinks.length ? `In Claude Code, <a href="/subagents/">install the whole pod</a>.` : `This role is not part of a pod. In Claude Code, save <a href="/subagents/${role.slug}.md" download>its single file</a> in <code>.claude/agents/</code>.`}</p>
         <div class="lib-v2-cards">
           <article class="lib-v2-card">
             <div class="lib-v2-card-eyebrow">Upstream inputs</div>
@@ -886,7 +887,7 @@ ${faqHtml}
   <script src="/integrations.js"></script>
   <script>
     (function () {
-      const TUNING = ${jsonInline(fullMd)};
+      const TUNING = ${jsonInline(promptMd)};
       if (window.renderIntegrations) window.renderIntegrations(TUNING, { lazy: true, roleEditor: true });
     })();
   </script>

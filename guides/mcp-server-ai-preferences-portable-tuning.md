@@ -27,10 +27,10 @@ Next step
 
 | MCP tool | Inputs | What it returns |
 | --- | --- | --- |
-| `list_tunings` | Optional `system` (`mbti`, `enneagram`, `disc`, `attachment`, `ocean`) | All 43 MIT profiles with slugs, blurbs, revisions, and Markdown links. |
+| `list_tunings` | Optional `query`, `system` (`mbti`, `enneagram`, `disc`, `attachment`, `ocean`) and `limit` | All 43 MIT profiles with slugs, blurbs, revisions, and Markdown links. |
 | `get_tuning` | `system` + `slug` (e.g. `mbti` / `intj`) | Clean Markdown communication rules separated from install notes. |
-| `get_test_spec` | `test` (`mbti`, `enneagram`, `disc`, `attachment`, `big-five`) | Questions and scoring rules so your agent scores answers locally ([how we score](https://agent-tune.com/methods)). |
-| `list_resources` | Optional `query`, `kind` (`guide`, `research`, `model`, `role`, `hub`, `lab` or `stats`), `limit` and `offset` | Searchable list of guides, studies, model profiles, roles, interactive pages, statistics pages and hubs. |
+| `get_test_spec` | `test` (any of the 12 quizzes, for example `mbti`, `big-five`, `hexaco`, `disc`, `enneagram` or `attachment`) | Questions and scoring rules so your agent scores answers locally ([how we score](https://agent-tune.com/methods)). |
+| `list_resources` | Optional `query`, `kind` (`guide`, `research`, `model`, `role`, `hub`, `lab`, `stats`, `tool` or `test`), `limit` and `offset` | Searchable list of guides, studies, model profiles, roles, interactive pages, statistics pages and hubs. |
 | `get_resource` | `id` (e.g. `claude-personality`), optional `section` (`summary`, `data` or `full`) | Markdown text for any page in that list. |
 | `get_free_tools` | None | List of local browser tools and the `window.AgentTuneTools` JS API. |
 | `list_roles`, `get_role`, `get_pod` | Optional `group` and `query`; a role `slug` with optional `format`; a `pod` id | The 25 specialist role prompts and the 5 multi-agent pod blueprints. |
@@ -80,7 +80,7 @@ No. https://agent-tune.com/mcp is free, stateless, and requires no API keys or a
 
 ### Does AgentTune MCP store my chats, code, or quiz answers?
 
-No. The server is strictly read-only and never accepts personal text or quiz answers: get_test_spec sends the public scoring rules so your agent scores answers locally.
+No. The server is read-only and stores nothing. Three tools (check_instructions, convert_instructions and build_preferences) do receive the text you send them; it is processed in memory and discarded, so leave out anything sensitive. Quiz answers never need to be sent: get_test_spec returns the public scoring rules and your agent scores the answers locally.
 
 ### What if my AI tool doesn't support remote MCP servers yet?
 

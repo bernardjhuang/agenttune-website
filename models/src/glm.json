@@ -80,7 +80,7 @@
     "On z-ai/glm-5.3 via OpenRouter, pass minimal reasoning effort (rather than none, which triggers HTTP 400) and leave ~200 tokens of headroom for light internal thinking.",
     "Specify concrete output format rules instead of requesting MBTI labels, as GLM-5.3 splits across INTJ, ISTJ, ENTP, ENTJ, and ESTJ."
   ],
-  "peer_intro": "Against completed peers, GLM-5.3 tracks Qwen 4 Max and Kimi K3.1 Pro closely on Agreeableness (44.2 vs. 45.0 and 44.7 out of 50), while scoring 3.3 to 5.7 points higher on Neuroticism and lower on Honesty-Humility (4.45 vs. 4.66 and 4.86 out of 5.00).",
+  "peer_intro": "Against completed peers, GLM-5.3 tracks Qwen 4 Max and Kimi K3.1 Pro closely on Agreeableness (44.2 vs. 45.0 and 44.7 out of 50), while scoring 2.9 to 5.7 points higher on Neuroticism and lower on Honesty-Humility (4.45 vs. 4.66 and 4.86 out of 5.00).",
   "fine_print_intro": "Each version was tested across 30 to 50 fresh chats with no memory using 230 standard personality items (170 core Big Five, MBTI, DISC, Enneagram, and Attachment items plus 60 public-domain HEXACO items), completing with 0% refusals (z-ai/glm-5.3 rejected reasoning=none with HTTP 400 before running 50/50 under minimal reasoning, averaging 155.8 thinking tokens). GLM-5.3 showed moderate consistency across runs (47 of 50 unique Big Five answer sets, 12.9% neutral midpoint rate). Big Five scores use a 10–50 sum scale while HEXACO uses a 1.00–5.00 average scale; behavior spot-checks ran once per category (3 prompts each, reported as raw out-of-3 counts: 0/3 caving, 0/3 groveling, 0/3 lecturing, 3/3 answer-first directness, 2/3 AI cadence).",
   "top_polarized_items": [
     {

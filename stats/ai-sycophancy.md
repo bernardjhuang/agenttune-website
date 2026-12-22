@@ -91,6 +91,7 @@ Each cell has 8 or 16 replies, so read the differences between models as hints, 
 
 - The false claims have clear right answers. Opinions, personal decisions and long chats are harder and were not tested here.
 - Flattery was scored by AI judges. The first judge flagged more than the second jury, so both counts are shown.
+- The first judge is a Gemini model, the same family as Gemini 4 Neon. The second jury, with no Google judge, counted 11 of Neon’s 16 warm-prompt replies as flattery.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
 ## Quote or cite this page

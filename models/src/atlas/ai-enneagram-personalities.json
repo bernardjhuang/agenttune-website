@@ -31,7 +31,7 @@
   "faq": [
     {
       "q": "Why do 16 of 25 AI families tie too often for a single Enneagram headline?",
-      "a": "Each Enneagram type in OEPS uses only 4 items (integer sums from 4 to 20). Models that strongly endorse both Type 5 and Type 1 traits—like GPT Astra (16.06 vs. 16.00, 90% ties) or Gemini 4 Neon (16.40 vs. 15.80, 52% ties)—frequently hit identical sums across multiple types, failing our 95% Wilson CI separation guard. Only 9 of 25 families pass the margin test (their tie rates run from 6% to 32%). Llama (26%) and Mistral Large (30%) tie less often than GPT Sol (32%), but their top two types are not separated by more than their margin of error, so they fail the test."
+      "a": "Each Enneagram type in OEPS uses only 4 items (integer sums from 4 to 20). Models that strongly endorse both Type 5 and Type 1 traits—like GPT Astra (16.06 vs. 16.00, 90% ties) or Gemini 4 Neon (16.40 vs. 15.80, 52% ties)—frequently hit identical sums across multiple types, failing our 95% Wilson CI separation guard. Only 9 of 25 families pass the margin test (their tie rates run from 6% to 32%). Llama (26%) and Mistral Large (30%) tie less often than GPT Sol (32%) but still fail it. The test looks at single chats, not average scores: how often each type comes out on top in one chat. For these two families the top type's share of chats does not clear the runner-up's share and the tie share once the 95% interval is allowed for, even though their average scores differ."
     },
     {
       "q": "Why does Cohere Command A show a flat 12.0 across all nine types?",

@@ -27,7 +27,7 @@ Checked December 13, 2026 against [OpenAI’s plan limits](https://help.openai.c
 
 Next step
 
-[Instruction Checker (catch bloated & conflicting lines) →](https://agent-tune.com/tools/instruction-checker)
+[Instruction Checker (catch bloated lines and repeated rules) →](https://agent-tune.com/tools/instruction-checker)
 
 ## A short version for everyday chats
 
@@ -39,7 +39,7 @@ If a fact is missing, say what you need.
 When I ask for a specific format, follow it exactly.
 ```
 
-[Write your own instructions](https://agent-tune.com/tools/custom-instructions-generator) · [Check for conflicting rules](https://agent-tune.com/tools/instruction-checker)
+[Write your own instructions](https://agent-tune.com/tools/custom-instructions-generator) · [Check for repeated or rigid rules](https://agent-tune.com/tools/instruction-checker)
 
 ## A project template for repeat work
 
@@ -98,7 +98,7 @@ Start with one or two rules that apply in every chat. Move project details to th
 
 ## Keep going
 
-- [Tool: Instruction Checker (catch bloated & conflicting lines)](https://agent-tune.com/tools/instruction-checker)
+- [Tool: Instruction Checker (catch bloated lines and repeated rules)](https://agent-tune.com/tools/instruction-checker)
 - [Tool: Free Custom Instructions Generator (compact 1,500-char export)](https://agent-tune.com/tools/custom-instructions-generator)
 - [Guide: Why AI ignores custom instructions: precedence & overrides](https://agent-tune.com/guides/ai-instruction-precedence-overrides)
 

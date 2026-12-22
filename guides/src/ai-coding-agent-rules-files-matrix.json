@@ -30,7 +30,7 @@
     {
       "id": "windsurf-cline-templates-builder",
       "h2": "Windsurf, Cline & interactive rules builder.",
-      "html": "<p>Split Windsurf (now Devin Desktop) rules under <code>.devin/rules/*.md</code> and Cline workflows under <code>.clinerules/*.md</code>, or generate ready-to-paste files for all 7 agents here:</p><div class=\"at-widget\" id=\"at-coding-rules-builder\" data-default-target=\"cursor\" role=\"region\" aria-label=\"Interactive Coding Rules Builder\"><p class=\"tools-help\">Loading interactive coding-agent rules builder…</p></div><div class=\"guide-snippet\"># Cline Plan &amp; Act Rules\n- Plan Mode first: list exact files to edit and the test command before switching to Act Mode.\n- Run tests after the final edit and report exact pass/fail lines.\n- State blocking bugs first; skip filler intros.</div>"
+      "html": "<p>Split Windsurf (now Devin Desktop) rules under <code>.devin/rules/*.md</code> and Cline workflows under <code>.clinerules/*.md</code>, or generate ready-to-paste files for Devin Desktop, Cline, Cursor or portable AGENTS.md (which Codex and most other agents read) here:</p><div class=\"at-widget\" id=\"at-coding-rules-builder\" data-default-target=\"cursor\" role=\"region\" aria-label=\"Interactive Coding Rules Builder\"><p class=\"tools-help\">Loading interactive coding-agent rules builder…</p></div><div class=\"guide-snippet\"># Cline Plan &amp; Act Rules\n- Plan Mode first: list exact files to edit and the test command before switching to Act Mode.\n- Run tests after the final edit and report exact pass/fail lines.\n- State blocking bugs first; skip filler intros.</div>"
     },
     {
       "id": "avoiding-silent-truncation",
@@ -103,7 +103,7 @@
   "related": [
     {
       "kicker": "Generator",
-      "label": "CLAUDE.md & Coding Rules Generator (all 7 agents)",
+      "label": "CLAUDE.md & Coding Rules Generator (Devin Desktop, Cline, Cursor, AGENTS.md)",
       "href": "/tools/claude-md-generator"
     },
     {

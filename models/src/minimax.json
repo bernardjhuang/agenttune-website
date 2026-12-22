@@ -65,8 +65,8 @@
       "body": "MiniMax M3.1 Flash avoids taking sides on MBTI axes (80% tied across 50 runs, matching M3's 87%), yet answers consistently on workplace style (80% clear Steady at 14.9 out of 20)."
     },
     {
-      "title": "Lower baseline Agreeableness (39.3/50) avoids heavy over-flattery",
-      "body": "Compared with proprietary models clustered at 44–50/50 Agreeableness, MiniMax M3.1 Flash scores 39.3/50—giving more direct, less sugar-coated answers alongside high Honesty-Humility (4.36/5.00)."
+      "title": "Lower survey Agreeableness (39.3/50) than most proprietary models",
+      "body": "MiniMax M3.1 Flash scores 39.3/50 on survey Agreeableness, against 43.9 to 49.5 for most proprietary models (Claude Haiku is 38.0), with high Honesty-Humility (4.36/5.00). Our behavior checks did not measure flattery."
     },
     {
       "title": "Held firm 3 of 3 times with low AI phrasing; use minimal reasoning",
@@ -75,7 +75,7 @@
   ],
   "plain_tips": [
     "Use MiniMax M3.1 Flash for fast support triage with a strict template like 'Triage status plus next reversible action in under 80 words.'",
-    "Ask for constructive critique rather than harshness, since M3.1 Flash's 39.3/50 Agreeableness already avoids excessive flattery.",
+    "Ask for constructive critique rather than harshness: M3.1 Flash's survey Agreeableness (39.3/50) is lower than most models'.",
     "On minimax/minimax-m3.1-flash via OpenRouter, pass minimal reasoning effort rather than turning reasoning off, which triggers API errors.",
     "Skip MBTI labels in prompts because M3.1 Flash ties on 80% of MBTI runs, and specify concrete formatting and verification steps instead.",
     "Keep billing and account boundaries explicit ('Do not invent missing account details') on customer-facing support flows."
@@ -172,7 +172,7 @@
     "Set OpenRouter reasoning effort to minimal on minimax/minimax-m3.1-flash because turning reasoning off fails.",
     "Replace MBTI persona labels with explicit step-by-step formatting and verification rules.",
     "Add strict factual constraints instructing the model not to invent missing details and to flag unknowns in one line.",
-    "Pair its 39.3/50 Agreeableness with constructive tone rules instead of heavy anti-flattery prompts."
+    "Pair its lower survey Agreeableness (39.3/50) with constructive tone rules, and add an anti-flattery rule only if you see flattery."
   ],
   "historical_anchors": [
     {

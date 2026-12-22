@@ -49,7 +49,7 @@ Next step
 
 Codex caps all discovered instruction files combined at **32 KiB (32,768 bytes)** via `project_doc_max_bytes` in `~/.codex/config.toml`. Once total size hits 32 KiB, deeper files stop loading.
 
-- **Keep `~/.codex/AGENTS.md` under 2 KiB:** 6–10 crisp lines for personal tone leave 95%+ of the budget for repo and package rules.
+- **Keep `~/.codex/AGENTS.md` under 2 KiB:** 6–10 crisp lines for personal tone leave about 94% of the budget for repo and package rules.
 - **Separate personal from team rules:** Put tone in `~/.codex/AGENTS.md`, build/test steps in repo `AGENTS.md`, and local exceptions in `AGENTS.override.md`.
 - **Raise the cap only if needed:** Bump `project_doc_max_bytes` in `~/.codex/config.toml` or link out to reference docs.
 

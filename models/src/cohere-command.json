@@ -223,10 +223,10 @@
       "href": "/models/kimi"
     }
   ],
-  "watch_value": "Quiz answers are blank",
+  "watch_value": "Survey scores carry no signal",
   "watch": "Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts.",
-  "suits_value": "Strict-format tasks",
-  "suits": "People who include a JSON example in every request and judge it by behavior, not the survey.",
+  "suits_value": "Answer-first replies",
+  "suits": "People who judge it by behavior, not the survey, and include an output example when the format matters.",
   "paste_rules": [
     "When I ask you to classify or choose, pick one option. Do not answer \"neutral\" or \"uncertain\".",
     "Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only."

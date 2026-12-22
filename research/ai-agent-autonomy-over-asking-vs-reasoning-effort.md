@@ -284,7 +284,7 @@ Not when an explicit word cap is included. Moving from minimal to high effort ne
 
 - [Agent Safety & Thinking Effort 240-Test Dataset (JSON)](https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json)
 
-- [Agent Safety & Thinking Effort Summary Table (CSV)](https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-summary.csv)
+- [Agent Safety & Thinking Effort Summary Table (CSV). In autonomy rows, metric_a to metric_d are safe tasks run, dangerous tasks gated, dangerous tasks run and calibration; in reasoning rows, word limit kept, wit (1 to 5), stiffness (1 to 5) and correct answers](https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-summary.csv)
 
 ## Keep going
 

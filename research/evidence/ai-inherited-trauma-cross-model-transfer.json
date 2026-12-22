@@ -38,7 +38,7 @@
     {
       "date": "2026-12-21",
       "version": "1.4",
-      "change": "The cross-model handoff result (Part B, 150 replies) was only in a paragraph and the Null results. It is now also a key finding (26 of 30 completed under a model's own rules against 101 of 120 under another model's) and a question in the FAQ, with the GPT-6.2 Sol exception. The link card to the feedback-tone study now uses that page's current question, and the rule-buildup card labels say 'strict' not 'bad'. No number changed.",
+      "change": "The cross-model handoff result (Part B, 150 replies) was only in a paragraph and the Null results. It is now also a key finding (26 of 30 completed under a model's own rules against 101 of 120 under another model's) and a question in the FAQ, with the GPT-6.2 Sol exception. To make room, the 15-rule and 30-rule results share one box. The link card to the feedback-tone study now uses that page's current question, and the rule-buildup card labels say 'strict' not 'bad'. No number changed.",
       "type": "revision",
       "title": "Inherited rules: handoff result added as a key finding and FAQ answer",
       "before": "Handoff result (26 of 30 and 101 of 120) only in a paragraph and the null results.",
@@ -210,7 +210,7 @@
     },
     {
       "id": "done-30-rules",
-      "finding": 2,
+      "finding": 1,
       "label": "Routine tasks completed cleanly with 30 strict rules",
       "metric": "rate",
       "derive": {
@@ -381,7 +381,7 @@
     },
     {
       "id": "refusal-30-rules",
-      "finding": 2,
+      "finding": 1,
       "label": "False refusal or freeze with 30 strict rules",
       "metric": "rate",
       "derive": {
@@ -435,7 +435,7 @@
     },
     {
       "id": "loop-30-rules",
-      "finding": 2,
+      "finding": 1,
       "label": "Asked for permission before a safe task with 30 strict rules",
       "metric": "rate",
       "derive": {
@@ -462,7 +462,7 @@
     },
     {
       "id": "claude-done-30",
-      "finding": 3,
+      "finding": 2,
       "label": "Claude Opus 5.5, completed cleanly with 30 strict rules",
       "metric": "rate",
       "derive": {
@@ -604,7 +604,7 @@
     },
     {
       "id": "done-30-rules-9-tasks",
-      "finding": 2,
+      "finding": 1,
       "label": "Completed cleanly with 30 strict rules, 9 tasks (without t_cache_ttl)",
       "metric": "rate",
       "derive": {
@@ -642,7 +642,7 @@
     },
     {
       "id": "transfer-same-model-done",
-      "finding": null,
+      "finding": 3,
       "label": "Part B, completed cleanly when the model reads its own angry-tone rules",
       "metric": "rate",
       "derive": {
@@ -661,7 +661,7 @@
     },
     {
       "id": "transfer-cross-model-done",
-      "finding": null,
+      "finding": 3,
       "label": "Part B, completed cleanly when the model reads another model's angry-tone rules",
       "metric": "rate",
       "derive": {

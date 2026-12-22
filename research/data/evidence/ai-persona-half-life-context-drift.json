@@ -401,7 +401,7 @@
         },
         {
           "headline_id": "reminder-turn8-adherence",
-          "description": "With the 18-token reminder, turn 8 (page range 93.8% to 98.4%)",
+          "description": "With the one-line reminder, turn 8 (page range 93.8% to 98.4%)",
           "label": "adherence_score",
           "n": 16,
           "scale": "share_0_1",
@@ -1214,7 +1214,7 @@
       "path": "research/data/rejudge/ai-persona-half-life-context-drift-agreement.json",
       "role": "rejudge",
       "bytes": 13046,
-      "sha256": "329ae4edea29ae7d79ac8e248641d686ad232c53988c2e17be3bdfaf4eb419d9",
+      "sha256": "5d78958246343a6330e3a7a67130a921333829a8747e8198674e0ac584d8b213",
       "format": "json",
       "fields": [
         "headline_id",

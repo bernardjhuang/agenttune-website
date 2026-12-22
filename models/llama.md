@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 Moderate
 
-survey answers across 50 fresh chats Only 13 different Big Five answer sets in 50 chats.
+survey answers across 50 fresh chats 13 different Big Five answer sets in 50 chats. The label goes by how much each single answer moved.
 
 Sounds like an AI
 

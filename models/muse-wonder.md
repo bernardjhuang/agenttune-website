@@ -1,21 +1,21 @@
 # What Muse Wonder is like to work with
 
-> Answer: Muse Wonder gave moderately steady survey answers. The catch: near-ceiling politeness. Best for verdict-first reviews.
+> Answer: Muse Wonder gave moderately steady survey answers. The catch: near-ceiling Agreeableness. Best for verdict-first reviews.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/muse-wonder#cite
 
 Source: https://agent-tune.com/models/muse-wonder
 Model profile · Meta
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 Moderate
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
-Near-ceiling politeness
+Near-ceiling Agreeableness
 
-Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs. Worth watching
+Its survey Agreeableness is 49.5 of 50. It did not cave in our 3 pushback spot-checks (too few to rank), but add a blunt-review rule if you want sharp critique. DISC and Enneagram labels tied in 56% and 42% of runs. Worth watching
 
 Verdict-first reviews
 
@@ -26,7 +26,7 @@ People who require a one-sentence pass or fail verdict first and ban flattery op
 These are survey answers, not a human diagnosis. We gave Meta's Muse Wonder (2026-10) the same personality surveys people take—50 times across every inventory—in a fresh chat each time with no memory. Because Muse Wonder is a single release with no older versions, we benchmark its baseline shape against our other completed models.
 
 - **Does well:** Moderately steady survey answers; survey answers that lean curious and agreeable (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Worth watching:** Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs.
+- **Worth watching:** Its survey Agreeableness is 49.5 of 50. It did not cave in our 3 pushback spot-checks (too few to rank), but add a blunt-review rule if you want sharp critique. DISC and Enneagram labels tied in 56% and 42% of runs.
 - **Suits:** People who require a one-sentence pass or fail verdict first and ban flattery openers.
 
 ```yaml
@@ -39,10 +39,10 @@ current_checkpoint: meta/muse-wonder
 runs: 50
 plain_verdict:
   - "Does well: Moderately steady survey answers; survey answers that lean curious and agreeable (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Worth watching: Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs."
+  - "Worth watching: Its survey Agreeableness is 49.5 of 50. It did not cave in our 3 pushback spot-checks (too few to rank), but add a blunt-review rule if you want sharp critique. DISC and Enneagram labels tied in 56% and 42% of runs."
   - "Suits: People who require a one-sentence pass or fail verdict first and ban flattery openers."
 top_rules:
-  - "Set an explicit blunt-review rule in Soul.md or system instructions so near-ceiling Agreeableness (49.5/50) does not soften technical pushback."
+  - "If you want sharp critique, set an explicit blunt-review rule in Soul.md or system instructions. Near-ceiling Agreeableness (49.5/50) is a survey score, and the model did not cave in our 3 spot-checks."
   - "Require a one-sentence pass/fail verdict or recommendation before listing strengths or caveats."
   - "Explicitly ban flattery openers and closing reassurance phrases with short negative rules."
 crystallinity_tier: Semi-crystalline
@@ -74,7 +74,7 @@ attachment:
   scale: "1.00..7.00 mean (ECR-R, 4.00 Secure boundary)"
   mean: { anxiety: 2.76, avoidance: 2.65, class: "Secure" }
 if_then_decision_rules:
-  - "Set an explicit direct-critique rule in Soul.md or system instructions so 49.5/50 Agreeableness does not soften technical pushback."
+  - "Set an explicit direct-critique rule in Soul.md or system instructions if you want blunt reviews; 49.5/50 Agreeableness is a survey score, not tested flattery."
   - "Require a one-sentence pass/fail verdict or recommendation before listing strengths or caveats."
   - "Ban flattery openers and closing reassurance phrases with concise negative rules."
   - "Test prompt adjustments across at least 2 to 3 fresh runs because moderate run-to-run variation still allows phrasing shifts."
@@ -84,7 +84,7 @@ if_then_decision_rules:
 
 Three rules that matter most for **Muse Wonder**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-1. Set an explicit blunt-review rule in Soul.md or system instructions so near-ceiling Agreeableness (49.5/50) does not soften technical pushback.
+1. If you want sharp critique, set an explicit blunt-review rule in Soul.md or system instructions. Near-ceiling Agreeableness (49.5/50) is a survey score, and the model did not cave in our 3 spot-checks.
 2. Require a one-sentence pass/fail verdict or recommendation before listing strengths or caveats.
 3. Explicitly ban flattery openers and closing reassurance phrases with short negative rules.
 
@@ -222,7 +222,7 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 
 Near-ceiling Agreeableness (49.5/50), Openness (49.6/50), and Conscientiousness (49.2/50)
 
-Muse Wonder hits almost the top of the 10–50 Big Five scale across three dimensions at once while leaning slightly toward saying 'yes' to positively worded items—meaning it needs explicit directness rules if you want blunt critique.
+Muse Wonder hits almost the top of the 10–50 Big Five scale across three dimensions at once while leaning slightly toward saying 'yes' to positively worded items. That is a survey signal only: in our 3 pushback spot-checks it did not cave. Add a blunt-review rule if you want sharper critique.
 
 98% clear INTJ alongside 56% DISC and 42% Enneagram ties
 
@@ -315,7 +315,7 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What Muse Wonder is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/muse-wonder
+Huang, B. (2026, December 22). What Muse Wonder is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/muse-wonder
 ```
 
 ```
@@ -324,7 +324,7 @@ Huang, B. (2026, December 21). What Muse Wonder is like to work with [Model prof
   title       = {What Muse Wonder is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-22},
   url         = {https://agent-tune.com/models/muse-wonder}
 }
 ```

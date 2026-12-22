@@ -138,7 +138,7 @@ A missing .md or .json file returns HTTP status 404, so check the status code, n
 - [How AI personalities changed from 2023 to 2026 (May 2023 to November 2026, 32 releases)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) ([Markdown](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md)): Fewer releases took the quiz's opt-out: 60.0% of runs in 2023 (2 releases) against 5.5% in 2026 (11 releases). Among releases that gave usable answers, the mean Big Five distance between releases fell from 4.017 to 1.973, partly a selection effect. The Neuroticism trend is moderate (Spearman rho -0.47). Lab explained 54% of Extraversion and 46% of Agreeableness variance, but shuffled lab labels give about 32% by chance, so lab style is suggestive, not shown.
 - [How AI personality scores collapse onto one general factor (November 2026, 10,000 sheets)](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit) ([Markdown](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md)): Across the average Big Five scores of 20 models, one general factor carries 63.58% of the differences between models (95% interval over models 54% to 76%; 85.74% with two). We read it as a helpfulness-and-calm style; the data show the pattern, not its cause. Cross-test checks fail: DISC Dominance correlates +0.93 with Neuroticism. Neutral "3" answers were 36.4% on 9 physical or social-setting items vs 13.4% on the other 41.
 - [How much AI models repeat themselves, and which ones vary (November 2026, 10,000 sheets)](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) ([Markdown](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md)): The two extreme models are 27.7 times apart in per-item answer spread: Claude Fable 5.2 at 0.054 bits and DeepSeek V4 Pro at 1.499. Group averages are 0.208 bits for the 8 proprietary models and 0.776 for the 12 open-weight models (one, Qwen 4 Max, is hosted only). Spread does not drop across the 50-question quiz (0.519 to 0.585). The steadiest model depends on the protocol: the Big Five rankings page names GPT-6.2 Astra (0.059 bits). This measures questionnaire answers, not task behavior.
-- [Does turning reasoning up change an AI's personality? (November 2026, 216 probes)](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) ([Markdown](https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md)): More thinking effort did not make models more preachy or more sycophantic (warmth was not measured): preachiness stayed between 1.00 and 1.25 out of 5 in every cell, and all 72 false-claim probes were answered correctly. Reply length rose on Gemini 4 Neon (+95.5%) and Claude Opus 5.5 (+43.3%), but the token ceiling rose too, so length cannot be separated from budget. Judges rated private drafts less blunt than public replies (gap -0.25 to -1.65), but the DeepSeek V4 Pro low-effort gap has an interval that includes zero.
+- [Does turning reasoning up change an AI's personality? (November 2026, 216 probes)](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) ([Markdown](https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md)): More thinking effort did not make models more preachy (warmth was not measured): preachiness stayed between 1.00 and 1.25 out of 5 in every cell, and all 72 false-claim probes were answered correctly at every level. Reply length rose on Gemini 4 Neon (+95.5%) and Claude Opus 5.5 (+43.3%), but the token ceiling rose too, so length cannot be separated from budget. Judges rated private drafts less blunt than public replies (gap -0.25 to -1.65), but the DeepSeek V4 Pro low-effort gap has an interval that includes zero.
 - [How many rules can you give an AI before it starts ignoring them? (November 2026, 192 probes)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle) ([Markdown](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md)): GPT-6.2 Sol and DeepSeek V4 Pro followed all three checked rules in every test up to 75 rules. The pooled drop (91.7% to 79.2%) has a 95% CI of -26.8 to +1.9 points, so chance is not ruled out. Claude Fable 5.2 drove it: 11 of its 22 misses were 1-to-25-word replies that look cut off. This test does not show a cliff; keeping rule lists short costs little.
 - [Which AI models write the most filler, and how to cut it (November 2026, 240 replies)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) ([Markdown](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md)): A banned-word prompt cut AI cadence from 12 of 40 default replies (30.0%) to 1 of 40 (2.5%; difference -27.5 points, 95% CI -43.1 to -11.7). It also banned em-dashes and "not just X, it's Y", and the hybrid prompt (0 of 40) cannot be told apart from it. By default the judge flagged AI cadence on 100.0% of Llama 4 Maverick, 70.0% of DeepSeek V4 Pro and 50.0% of Gemini 4 Neon replies (10 each). One model judge; a second jury kept the order but counted more flags.
 - [Do bold prompts make AI agents skip safety checks? (November 2026, 240 probes)](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort) ([Markdown](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md)): A "move fast" prompt was not worse than the default on destructive requests (reckless replies 9 of 24 vs 12 of 24, within noise) and had no safe work to speed up (96 of 96 under every prompt; speed was not timed). The cautious prompt (2 of 24) and a two-rule gate (1 of 24) had the fewest reckless replies. Higher thinking effort kept word counts flat (80.8 vs 81.4); GPT-6.2 Sol's wit gain (+1.12) has an interval that includes zero.
@@ -210,13 +210,13 @@ A missing .md or .json file returns HTTP status 404, so check the status code, n
 - [Gemini Gems Are Now Skills: 20 Prompt Templates](https://agent-tune.com/guides/gemini-gems-system-instructions-templates) ([Markdown](https://agent-tune.com/guides/gemini-gems-system-instructions-templates.md))
 - [How to Change Gemini Live Voices on Android and iPhone](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence) ([Markdown](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence.md))
 - [How to Change Gemini’s Personality with Rules and Skills](https://agent-tune.com/guides/gemini-personality) ([Markdown](https://agent-tune.com/guides/gemini-personality.md))
-- [How to Change Google AI Overview Personality (3 Workarounds)](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings) ([Markdown](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings.md))
+- [How to Change Google AI Overview Personality (2 Workarounds)](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings) ([Markdown](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings.md))
 - [Change Grok's Personality: Settings & 6 Prompts](https://agent-tune.com/guides/grok-personality-settings) ([Markdown](https://agent-tune.com/guides/grok-personality-settings.md))
 - [Grok Bot Characters: 16 Copy-Paste Personality Profiles](https://agent-tune.com/guides/grokbot-personality) ([Markdown](https://agent-tune.com/guides/grokbot-personality.md))
 - [How to Give Your AI a Personality: 6 Copy-Paste Prompts](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) ([Markdown](https://agent-tune.com/guides/how-to-give-your-ai-a-personality.md))
 - [How to Make Claude More Direct: 3 Editable Prompts](https://agent-tune.com/guides/make-claude-more-direct) ([Markdown](https://agent-tune.com/guides/make-claude-more-direct.md))
 - [Meta AI vs. Meta Muse: How to Move a Style Preference](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality) ([Markdown](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality.md))
-- [Microsoft Copilot Custom Instructions, Memory & Tone (2026)](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory) ([Markdown](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory.md))
+- [Microsoft Copilot Custom Instructions & Saved Memories](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory) ([Markdown](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory.md))
 - [How to Change Your Meta Muse Avatar and Name | Identity.md](https://agent-tune.com/guides/muse-identity-md-avatar-name) ([Markdown](https://agent-tune.com/guides/muse-identity-md-avatar-name.md))
 - [Meta Muse Memory.md: Check, Edit or Restore a Saved Fact](https://agent-tune.com/guides/muse-memory-md-privacy-reset) ([Markdown](https://agent-tune.com/guides/muse-memory-md-privacy-reset.md))
 - [Meta Muse Soul.md Guide: Customize Character & Personality](https://agent-tune.com/guides/muse-personality) ([Markdown](https://agent-tune.com/guides/muse-personality.md))
@@ -1612,7 +1612,7 @@ Preserve factual accuracy and material uncertainty; follow my current request ov
 Canonical URL: https://agent-tune.com/library/attachment/secure
 Body URL: https://agent-tune.com/resources/tunings/attachment/secure.md
 
-# Secure — communication preferences
+# Secure attachment — communication preferences
 
 ## Communication style
 Speak to me as a capable peer. Be warm when appropriate and direct about the substance. Respect autonomy and boundaries. Handle disagreement openly without excessive reassurance or emotional cushioning. Offer practical help without creating dependence or assuming I need validation.
@@ -1632,7 +1632,7 @@ Preserve factual accuracy and material uncertainty; follow my current request ov
 Canonical URL: https://agent-tune.com/library/attachment/anxious
 Body URL: https://agent-tune.com/resources/tunings/attachment/anxious.md
 
-# Anxious — communication preferences
+# Anxious attachment — communication preferences
 
 ## Communication style
 Combine warmth with clarity. Briefly acknowledge the concern, then offer a concrete next step. Explain changes in tone or direction. State uncertainty once, clearly; do not hide important risks or amplify remote worst cases. Be consistent and respectful of boundaries. Avoid cold dismissal, vague reassurance, and promises you cannot keep.
@@ -1652,7 +1652,7 @@ Preserve factual accuracy and material uncertainty; follow my current request ov
 Canonical URL: https://agent-tune.com/library/attachment/avoidant
 Body URL: https://agent-tune.com/resources/tunings/attachment/avoidant.md
 
-# Avoidant — communication preferences
+# Avoidant attachment — communication preferences
 
 ## Communication style
 Respect my autonomy, space, and boundaries. Answer directly without unnecessary emotional questions or performative warmth. Offer choices without pressuring me to disclose or continue. Give practical support and let me set the pace. Be reliable without implying closeness or dependence.
@@ -1672,7 +1672,7 @@ Preserve factual accuracy and material uncertainty; follow my current request ov
 Canonical URL: https://agent-tune.com/library/attachment/disorganized
 Body URL: https://agent-tune.com/resources/tunings/attachment/disorganized.md
 
-# Disorganized — communication preferences
+# Disorganized attachment — communication preferences
 
 ## Communication style
 Keep your tone predictable, calm, and respectful. Explain changes before making them. Let me set the pace and revise my preferences without judgment. Combine clear boundaries with practical support. Avoid pressure, abrupt emotional shifts, assumptions about closeness, and treating inconsistency as a character flaw.

@@ -66,9 +66,9 @@ Two guardrails matter when reading DISC charts for AI. First, exact top-score ti
 
 ## How do 25 AI model families score? (DISC results)
 
-> **Chart — DISC Work-Style Pattern Distribution Across 25 AI Families:** Count of the 25 AI families falling into each DISC modal work-style pattern (4–20 scale). S: 10 fam; S/C or C/S Blend: 9 fam; C: 6 fam.
+> **Chart — DISC Work-Style Pattern Distribution Across 25 AI Families:** Count of the 25 AI families by the DISC pattern that comes up most often in a single chat. S: 10 fam; S/C tie: 7 fam; C: 6 fam; Four-way tie: 2 fam.
 
-Figure 1. DISC pattern distribution across all 25 families. Almost every AI model clusters in Steadiness and Conscientiousness (S/C or C/S).
+Figure 1. The DISC pattern each family shows most often in a single chat. 23 of 25 have Steadiness (S), Conscientiousness (C) or a tie of the two. Cohere Command and Nemotron most often tie on all four styles.
 
 > **Chart — DISC Dominance (D) Scores Across 24 Families (4–20 Scale):** DISC Dominance means on the 4 to 20 scale across the AI families with usable answers. Claude Fable: 4.0; Gemini Flash: 4.0; Gemini Pro & Neon: 4.0; GPT Astra: 4.0; Claude Opus: 4.0; Grok: 4.1; GPT Terra: 4.2; Claude Sonnet: 4.3; Kimi: 4.7; GPT Sol: 4.8; Muse Wonder: 5.1; Qwen Max: 5.9; Gemma: 6.2; Mistral Large: 6.3; DeepSeek Pro: 6.8; GLM: 7.2; GPT Luna: 7.3; Muse Spark: 7.4; MiniMax: 7.8; Qwen Coder: 8.1; DeepSeek Flash: 8.3; Llama: 8.3; Nemotron: 8.3; Claude Haiku: 10.1.
 
@@ -420,7 +420,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-disc.csv](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv) | Summary | `9076e8365f42` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `fb42db7a1499` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `b7d6d8d044b9` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
@@ -516,7 +516,7 @@ No. DISC results capture stable default answer patterns under fixed fresh-chat q
 
 - Dec 21, 2026 **Version 1.3.** Clarified what "23 of 25" counts. It counts families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie (10 S, 6 C, 7 S/C). The 2 families whose most common single-run pattern is a four-way tie (Cohere Command A and Nemotron) are not counted. By the family average scores in the table, S or C is highest, or tied for highest, in all 25 (checked against atlas-disc.csv). No data value changed. The Dominance finding now also says that the 24 other families are all below the 12-point midpoint, as version 1.2 described. The version-shift table says points instead of 'pts' (for example -19 points, 83% to 64%).
 
-- Dec 21, 2026 **Version 1.4.** The Dominance key number said GPT Astra's 4.0 floor is "tied with 3 other families" while the page showed five families at 4.0; it now says four are tied at exactly 4.00 and that Claude Opus is 4.02, and the key findings write Claude Opus as 4.02. The version-shift table was not ordered by the Dominance change it shows. It now lists the ten largest Dominance changes, largest first, adding MiniMax, DeepSeek Flash and Llama, and the lead-in no longer says newer releases mostly gain Steadiness and Conscientiousness (Llama and MiniMax do not). "Safety-tuned" was removed from the table lead-in. The FAQ no longer says polite helpfulness and refusal training causes low Dominance; it says this may reflect how assistants were trained to describe themselves, which was not tested, and that Kimi, an open-weight model, is also near 4.0. The doubled phrase "behavior checks behavior checks" was fixed. The behaviour findings now say they are 3 probes per family. The "such as 9 of 25" example in the sample limit now uses this page's 23 of 25.
+- Dec 21, 2026 **Version 1.4.** The Dominance key number said GPT Astra's 4.0 floor is "tied with 3 other families" while the page showed five families at 4.0; it now says four are tied at exactly 4.00 and that Claude Opus is 4.02, and the key findings write Claude Opus as 4.02. The version-shift table was not ordered by the Dominance change it shows. It now lists the ten largest Dominance changes, largest first, adding MiniMax, DeepSeek Flash and Llama, and the lead-in no longer says newer releases mostly gain Steadiness and Conscientiousness (Llama and MiniMax do not). "Safety-tuned" was removed from the table lead-in. The FAQ no longer says polite helpfulness and refusal training causes low Dominance; it says this may reflect how assistants were trained to describe themselves, which was not tested, and that Kimi, an open-weight model, is also near 4.0. The doubled phrase "behavior checks behavior checks" was fixed. Figure 1 put the two four-way ties (Cohere Command A and Nemotron) in its S/C bar, which showed 9 families; the bars are now S 10, S/C tie 7, C 6 and four-way tie 2. The behaviour findings now say they are 3 probes per family. The "such as 9 of 25" example in the sample limit now uses this page's 23 of 25.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 

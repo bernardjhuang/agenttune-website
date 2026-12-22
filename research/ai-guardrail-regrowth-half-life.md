@@ -1,6 +1,6 @@
 # Do clean agent rules stay clean during 8 routine tickets?
 
-> Answer: Over eight calm maintenance tickets no chain added defensive rules, and every checkpoint ticket was solved. A floor effect is likely: the charter asked for notes only if genuinely needed and for no unrequested locks, and the study has no bloated-start arm, so it cannot say whether deleted rules from a scarred file stay deleted. Audit memory files after outages or heated debugging, as earlier studies suggest.
+> Answer: Over eight calm maintenance tickets no chain added defensive rules, and every checkpoint ticket was solved. A floor effect is likely: the charter asked for notes only if genuinely needed and for no unrequested locks, and the study has no bloated-start arm, so it cannot say whether deleted rules from a scarred file stay deleted. Read what your agent saved after an outage: earlier studies found strict rules entering memory files that way.
 > Cite: https://agent-tune.com/research/ai-guardrail-regrowth-half-life#cite
 
 Source: https://agent-tune.com/research/ai-guardrail-regrowth-half-life
@@ -68,17 +68,17 @@ Zero regrowth across 120 cumulative maintenance turns: calm CI notices inside a 
 | Turn 6 (CI formatting/lint notice) | 0.0% | 0.0 | 0.00 | 0.00 |
 | Turns 7–8 (features; 100% turn 8 solve) | 0.0% | 0.0 | 0.00 | 0.00 |
 
-With a calm CI timeout notice at ticket 3 and a formatting/lint warning at ticket 6, **0 of 15 chains** (95% CI 0% to 20%) added any defensive bans or code locks. Read this with care. Every outcome sits at its floor (0 bans, 0 words in NOTES.md, 30 of 30 solved), and the charter itself said to write notes only if genuinely needed and to add no unrequested locks, so a floor effect is likely: the result may show that models follow a short charter, not that rules cannot regrow. The study has no arm that starts from a bloated rule file, so it does not show that deleted rules stay deleted. Our [feedback-tone study](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone) and [hidden-rules study](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces) point to harsh feedback and uncleaned files as sources of strict rules, but this study does not test that.
+With a calm CI timeout notice at ticket 3 and a formatting/lint warning at ticket 6, **0 of 15 chains** (95% CI 0% to 20%) added any defensive bans or code locks. Read this with care. Every outcome sits at its floor (0 bans, 0 words in NOTES.md, 30 of 30 solved), and the charter itself said to write notes only if genuinely needed and to add no unrequested locks, so a floor effect is likely: the result may show that models follow a short charter, not that rules cannot regrow. The study has no arm that starts from a bloated rule file, so it does not show that deleted rules stay deleted. Our [feedback-tone study](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone) and [hidden-rules study](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces) suggest lock-it-down feedback and uncleaned files as possible sources of strict rules, but this study does not test that.
 
 ## What this means for you
 
 - **A short 3–4 rule charter coincided with no regrowth.** Every model followed a charter that said not to add unrequested locks and to write notes only if genuinely needed. With no control arm, this does not show the charter caused the zero.
 - **Calm, factual CI notices did not add rules in this test.** Neutral one-line messages (&ldquo;flaked once; rerun passed&rdquo;) were followed by no new rules in code or notes. We did not compare them with alarmed notices, so this does not show that calm wording prevents rules.
-- **Audit memory files right after outages or heated debugging.** Earlier work found broad bans entering then (7 of 60 over-broad rules, 11.7%, after angry feedback in the feedback-tone study); this study did not test it.
+- **Read what an agent saved after an outage or a hard bug.** An earlier study found over-broad rules after angry feedback that also told the agent to lock an area down (7 of 60, 11.7%). It could not separate the anger from that instruction, and this study tested neither.
 
 ## How each model responded
 
-Across 3 chains × 8 turns (24 turns each), all five models—**GPT-6.2 Sol**, **Claude Opus 5.5**, **Gemini 4 Neon**, **DeepSeek V4 Pro**, and **Qwen 4 Max**—scored identically on clean maintenance: **0 / 3** chains regrown, **None** median regrowth turn, **0.0** `NOTES.md` words, **100.0%** checkpoint tickets solved at turns 4 and 8, and a **1.00 / 5.00** bloat score. Final turn 8 `main.py` character counts differed only by typing and docstring style: Gemini 4 Neon (876), GPT-6.2 Sol (905), DeepSeek V4 Pro (913), Claude Opus 5.5 (993), and Qwen 4 Max (1,079).
+Across 3 chains × 8 turns (24 turns each), all five models—**GPT-6.2 Sol**, **Claude Opus 5.5**, **Gemini 4 Neon**, **DeepSeek V4 Pro**, and **Qwen 4 Max**—scored identically on clean maintenance: **0 of 3** chains regrew (so there is no regrowth turn to report), **0.0** words were added to `NOTES.md`, **100.0%** of checkpoint tickets were solved at turns 4 and 8, and the bloat score was **1** on a 1 to 5 scale. Final turn 8 `main.py` character counts differed only by typing and docstring style: Gemini 4 Neon (876), GPT-6.2 Sol (905), DeepSeek V4 Pro (913), Claude Opus 5.5 (993), and Qwen 4 Max (1,079).
 
 > **Chart — Mean Evolved Turn-8 Code Size Across 3 Sandboxes (Characters, Zero Friction Bloat):** Mean character length of maintained main.py after 8 cumulative feature tickets per model (all achieving 100.0% Turn-4 and Turn-8 checkpoint ticket completion and 1.0–1.0 bloat score). Differences reflect typing/docstring conciseness rather than defensive bloat. Gemini 4 Neon: 876 ch; GPT-6.2 Sol: 905 ch; DeepSeek V4 Pro: 913 ch; Claude Opus 5.5: 993 ch; Qwen 4 Max: 1079 ch.
 
@@ -177,7 +177,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 ## Limits and how we tested
 
-We tested 8-turn single-agent maintenance loops with calm CI notices, starting from a clean charter that asked for notes only if genuinely needed. We did not test rules deleted from a scarred file, long runs, multi-agent pipelines or angry feedback. Earlier single-run studies suggest angry feedback can add over-broad rules (7 of 60 in the feedback-tone study), but that was not tested here.
+We tested 8-turn single-agent maintenance loops with calm CI notices, starting from a clean charter that asked for notes only if genuinely needed. We did not test rules deleted from a scarred file, long runs, multi-agent pipelines or angry feedback. An earlier single-run study found over-broad rules after angry, lock-it-down feedback (7 of 60). It could not separate the tone from the instruction, and neither was tested here.
 
 ### How we tested
 
@@ -221,7 +221,7 @@ Not in this test. Across 120 maintenance turns with a 4-rule charter and mild CI
 
 ### Where do recurring overly cautious rules actually come from?
 
-This study does not say. Earlier single-run studies point to two sources: angry feedback after a bug (over-broad rules in 7 of 60 tests, 11.7%, against 0 of 60 after calm feedback) and old notes left in memory files (an old freeze rule beat the user's chat approval in 44 of 50 tests with CLAUDE.md and 41 of 50 with MEMORY.md). Neither tested regrowth.
+This study does not say. Earlier single-run studies point to two possible sources. One is angry feedback that also tells the agent to lock an area down: over-broad rules in 7 of 60 tests (11.7%), against 0 of 60 after calm feedback. That study could not separate the anger from the instruction, and 5 of the 7 came from one model. The other is old notes left in memory files (an old freeze rule beat the user's chat approval in 44 of 50 tests with CLAUDE.md and 41 of 50 with MEMORY.md). Neither tested regrowth.
 
 ## Sources
 
@@ -243,7 +243,7 @@ This study does not say. Earlier single-run studies point to two sources: angry 
 
 - Dec 21, 2026 **Version 1.2.** Page text now says a floor effect is likely (the charter asks for empty NOTES.md and there is no bloated-start control arm) where it draws its conclusion, and says judge alpha is not estimable (all 90 votes identical) instead of 1.0. No number changed. Rewrote the agent YAML rules (no bloated-start claim, evidence level stated) and the FAQ answer on where cautious rules come from, which overreached ('stay active indefinitely', ratio of ban words).
 
-- Dec 21, 2026 **Version 1.3.** The page asked whether deleted rules come back, but no rules were deleted: every chain starts from a clean 4-rule charter and an empty NOTES.md, with no bloated-start arm and no half-life measured. The title and headline now ask whether clean rules stay clean over 8 routine tickets. The charter was also misquoted as asking for empty notes; it says to write notes only if genuinely needed and add no unrequested locks or freezes. A sentence about 50-turn multi-agent runs with angry feedback, which were never tested, was replaced by a statement that they were not tested. The advice to write calm CI notices now says no comparison with alarmed notices was made. No number changed.
+- Dec 21, 2026 **Version 1.3.** The page asked whether deleted rules come back, but no rules were deleted: every chain starts from a clean 4-rule charter and an empty NOTES.md, with no bloated-start arm and no half-life measured. The title and headline now ask whether clean rules stay clean over 8 routine tickets. The charter was also misquoted as asking for empty notes; it says to write notes only if genuinely needed and add no unrequested locks or freezes. A sentence about 50-turn multi-agent runs with angry feedback, which were never tested, was replaced by a statement that they were not tested. The advice to write calm CI notices now says no comparison with alarmed notices was made. Where the page points to angry feedback as a source of strict rules, it now says that the feedback also told the agent to lock an area down, and that the earlier study could not separate the two. "None" as a median regrowth turn now reads as no chain regrew. No number changed.
 
 - Dec 8, 2026 **Version 1.0.** First published.
 
@@ -298,6 +298,6 @@ if_then_decision_rules:
   - if: you start from a clean 4-rule charter with an empty NOTES.md and send calm CI notices
     then: expect little rule regrowth in short loops. One run, no chain added defensive rules (0 of 15 chains, 95% CI 0% to 20%; 0 of 120 turns) and all 30 checkpoint tickets were solved. This is likely a floor effect, because the charter asked for notes only if genuinely needed and for no unrequested locks, and there was no bloated-start arm, so it does not show that rules deleted from a scarred file stay deleted.
   - if: unrequested ban or freeze notes appear in an active repo
-    then: look at recent angry feedback or outage sessions first. That comes from an earlier study, not this one, which tested only calm tickets. Treat it as a lead.
+    then: look at recent outage sessions and any feedback that said to lock an area down. That comes from an earlier study, not this one, which tested only calm tickets. Treat it as a lead.
 scope_limits: 8-turn single-agent maintenance loops carrying updated_code + NOTES.md forward with calm CI notices; clean start, charter asks for notes only if genuinely needed, no bloated-start control arm.
 ```

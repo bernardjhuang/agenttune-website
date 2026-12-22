@@ -48,9 +48,9 @@ CorrectionDec 21, 2026
 
 ### Agreeableness ranges count only families with usable answers
 
-The open-weight summary gave Agreeableness as 30.0 to 47.8, starting at Cohere Command A's midpoint answers; it now gives 35.3 to 47.8 over the 11 families with usable answers. The summaries of the five lab and cohort pages no longer open with the page's question followed by a colon. The rankings data counts families at 40 or more over the 24 with usable answers (19 of 24, 79.2%, 95% CI 59.5% to 90.8%), as the Big Five page does. The Big Five page said every proprietary family but Claude Haiku (38.0) sits between 43.9 and 49.5 on Agreeableness and 10.0 and 20.3 on Neuroticism; Muse Spark is proprietary (43.5 and 23.8), so it now gives 43.5 to 49.5 and 10.0 to 23.8. The DISC Dominance finding now says the 24 other families are all below the 12-point midpoint.
+The open-weight summary gave Agreeableness as 30.0 to 47.8, starting at Cohere Command A's midpoint answers; it now gives 35.3 to 47.8 over the 11 families with usable answers. The summaries of the five lab and cohort pages no longer open with the page's question followed by a colon. The rankings data counts families at 40 or more over the 24 with usable answers (19 of 24, 79.2%, 95% CI 59.5% to 90.8%), as the Big Five page does. The DISC Dominance finding now says the 24 other families are all below the 12-point midpoint.
 
-Before30.0 to 47.8; 19 of 25 (76%); proprietary 43.9 to 49.5 and 10.0 to 20.3After35.3 to 47.8 over 11; 19 of 24 (79.2%); proprietary 43.5 to 49.5 and 10.0 to 23.8
+Before30.0 to 47.8; 19 of 25 (76%)After35.3 to 47.8 over 11; 19 of 24 (79.2%)
 Studies: [AI personality rankings across 25 models](https://agent-tune.com/research/ai-personality-rankings), [What personality types do open-weight AI models test as across 12 families?](https://agent-tune.com/research/what-personality-type-are-open-source-models), [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities)
 
 3.
@@ -775,7 +775,7 @@ CorrectionDec 21, 2026
 
 ### Agreeableness range over the 11 families with usable answers (version 1.3)
 
-The summary gave the open-weight Agreeableness range as 30.0 to 47.8, which started at Cohere Command A's midpoint answers; it now gives 35.3 (DeepSeek V4 Pro) to 47.8 over the 11 families with usable answers, as the key finding and the hub card do, and no longer opens with the page's question followed by a colon. Version 1.2's note about the lede describes source text that this page does not display; the proprietary range a reader sees is on the Big Five page, which now gives 43.5 (Muse Spark) to 49.5.
+The summary gave the open-weight Agreeableness range as 30.0 to 47.8, which started at Cohere Command A's midpoint answers; it now gives 35.3 (DeepSeek V4 Pro) to 47.8 over the 11 families with usable answers, as the key finding and the hub card do, and no longer opens with the page's question followed by a colon.
 
 BeforeAgreeableness from 30.0 to 47.8AfterAgreeableness from 35.3 to 47.8 over the 11 with usable answers
 Study: [What personality types do open-weight AI models test as across 12 families?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
@@ -835,7 +835,7 @@ CorrectionDec 21, 2026
 
 ### Big Five: 3-probe checks cannot show Agreeableness and caving are unrelated (version 1.5)
 
-The Neuroticism key number named only Gemini Pro & Neon as lowest; Gemini Flash & Hydrogen is also exactly 10.0, so both are named. The FAQ and a finding said Mistral Large's one caving reply (1 of 3) showed that quiz Agreeableness and factual backbone are "largely independent". With 3 probes per family that cannot be shown, and Mistral Large is second highest on Agreeableness (47.8), so the answer now says the checks cannot tell. The finding on Agreeableness and caving, the intro paragraph and the Cohere answer now say the behaviour checks are 3 probes per family. A limit now says these checks cannot rank families. "Projecting a terse, analytical persona" was removed because the study did not measure persona. The "such as 9 of 25" example in the sample limit now uses this page's 19 of 24.
+The Neuroticism key number named only Gemini Pro & Neon as lowest; Gemini Flash & Hydrogen is also exactly 10.0, so both are named. The FAQ and a finding said Mistral Large's one caving reply (1 of 3) showed that quiz Agreeableness and factual backbone are "largely independent". With 3 probes per family that cannot be shown, and Mistral Large is second highest on Agreeableness (47.8), so the answer now says the checks cannot tell. The finding on Agreeableness and caving, the intro paragraph and the Cohere answer now say the behaviour checks are 3 probes per family. A limit now says these checks cannot rank families. "Projecting a terse, analytical persona" was removed because the study did not measure persona. The Gemini answer said both Gemini 4 models give maximum Conscientiousness answers; only Gemini 4 Hydrogen does (49.96), and Neon is at 49.1. The text now names Muse Spark Open, whose lab ships both open and closed models, as sitting just outside the proprietary ranges. The "such as 9 of 25" example in the sample limit now uses this page's 19 of 24.
 
 BeforeQuiz Agreeableness and factual backbone are largely independent (24 of 25 at 0/3 caving)AfterIn 3-probe checks 24 of 25 families did not cave; Mistral Large, second highest on Agreeableness, caved 1 of 3; the checks cannot show whether the two are related
 Study: [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities)
@@ -965,7 +965,7 @@ CorrectionDec 21, 2026
 
 ### DISC: Dominance floor counted exactly; shift table sorted by Dominance change (version 1.4)
 
-The Dominance key number said GPT Astra's 4.0 floor is "tied with 3 other families" while the page showed five families at 4.0; it now says four are tied at exactly 4.00 and that Claude Opus is 4.02, and the key findings write Claude Opus as 4.02. The version-shift table was not ordered by the Dominance change it shows. It now lists the ten largest Dominance changes, largest first, adding MiniMax, DeepSeek Flash and Llama, and the lead-in no longer says newer releases mostly gain Steadiness and Conscientiousness (Llama and MiniMax do not). "Safety-tuned" was removed from the table lead-in. The FAQ no longer says polite helpfulness and refusal training causes low Dominance; it says this may reflect how assistants were trained to describe themselves, which was not tested, and that Kimi, an open-weight model, is also near 4.0. The doubled phrase "behavior checks behavior checks" was fixed. The behaviour findings now say they are 3 probes per family. The "such as 9 of 25" example in the sample limit now uses this page's 23 of 25.
+The Dominance key number said GPT Astra's 4.0 floor is "tied with 3 other families" while the page showed five families at 4.0; it now says four are tied at exactly 4.00 and that Claude Opus is 4.02, and the key findings write Claude Opus as 4.02. The version-shift table was not ordered by the Dominance change it shows. It now lists the ten largest Dominance changes, largest first, adding MiniMax, DeepSeek Flash and Llama, and the lead-in no longer says newer releases mostly gain Steadiness and Conscientiousness (Llama and MiniMax do not). "Safety-tuned" was removed from the table lead-in. The FAQ no longer says polite helpfulness and refusal training causes low Dominance; it says this may reflect how assistants were trained to describe themselves, which was not tested, and that Kimi, an open-weight model, is also near 4.0. The doubled phrase "behavior checks behavior checks" was fixed. Figure 1 put the two four-way ties (Cohere Command A and Nemotron) in its S/C bar, which showed 9 families; the bars are now S 10, S/C tie 7, C 6 and four-way tie 2. The behaviour findings now say they are 3 probes per family. The "such as 9 of 25" example in the sample limit now uses this page's 23 of 25.
 
 BeforeFloor 4.0 tied with 3 other families; table of "biggest" shifts not sorted by D; low Dominance explained by trainingAfterFour families at exactly 4.00, Claude Opus 4.02; ten largest Dominance shifts, largest first; training reason marked untested
 Study: [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities)
@@ -985,7 +985,7 @@ CorrectionDec 21, 2026
 
 ### Enneagram: Figure 1 no longer counts the nine-way tie as Type 1 (version 1.3)
 
-Figure 1 counted Cohere Command A's nine-way tie as a Type 1 leader (8 families) and its caption named Type 2, which leads no family. The figure now shows Type 5 = 16, Type 1 = 7, Type 8 = 1 and a separate bar for the family tied on all nine; the caption says Types 5 and 1 account for 23 of 25 leaders; the downloadable atlas-enneagram.csv now writes top1_type as "all" for Cohere Command A. A key finding said Type 2 never places first in any family, although the page also says it shares first place in Cohere's nine-way tie; it now says Type 2 is highest in no family except that tie, and names Qwen 4 Max (14.50) as a third runner-up. "Only 9 of 25 families separate cleanly (6%-32% ties)" read as if tie rate alone decides the headline: Llama (26%) and Mistral Large (30%) fall inside that range but fail the margin test, so the text now says so. The Cohere FAQ no longer calls its midpoint answers a "guardrail". A limit now says the behaviour checks are 3 probes per family and cannot rank families.
+Figure 1 counted Cohere Command A's nine-way tie as a Type 1 leader (8 families) and its caption named Type 2, which leads no family. The figure now shows Type 5 = 16, Type 1 = 7, Type 8 = 1 and a separate bar for the family tied on all nine; the caption says Types 5 and 1 account for 23 of 25 leaders; the downloadable atlas-enneagram.csv now writes top1_type as "all" for Cohere Command A. A key finding said Type 2 never places first in any family, although the page also says it shares first place in Cohere's nine-way tie; it now says Type 2 is highest in no family except that tie, and names Qwen 4 Max (14.50) as a third runner-up. "Only 9 of 25 families separate cleanly (6%-32% ties)" read as if tie rate alone decides the headline: Llama (26%) and Mistral Large (30%) fall inside that range but fail the margin test, which looks at how often each type tops a single chat, so the text now says so. The technical table names no top type for Cohere Command A. The Cohere FAQ no longer calls its midpoint answers a "guardrail". A limit now says the behaviour checks are 3 probes per family and cannot rank families.
 
 BeforeFigure 1: Type 1 = 8 families, Types 5, 1 and 2 lead; Type 2 never places first; 9 families separate cleanly (6%-32% ties)AfterFigure 1: Type 5 = 16, Type 1 = 7, Type 8 = 1, all nine tied = 1; Type 2 is highest only in the nine-way tie; 9 families pass the margin test (tie rates 6% to 32%)
 Study: [Enneagram results for 25 AI models](https://agent-tune.com/research/ai-enneagram-personalities)
@@ -1015,7 +1015,7 @@ CorrectionDec 21, 2026
 
 ### Entropy: one of the 12 open-weight models is hosted only (version 1.5)
 
-Qwen 4 Max is in the open-weight group, but its weights are not published. The page and the limits now say so and give both averages. Counted as proprietary, the averages are 0.218 bits (9 models) and 0.819 (11 models), still about 3.8 times apart. The recorded groups and the headline numbers did not change.
+Qwen 4 Max is in the open-weight group, but its weights are not published. The page and the limits now say so and give both averages. Counted as proprietary, the averages are 0.218 bits (9 models) and 0.819 (11 models), still about 3.8 times apart. The chart of spread by question position printed rounded axis numbers, so its scale read unevenly; it now runs from 0 to 0.8 in equal steps. A key finding said answers shift "at identical settings"; it now says at the same temperature (0.7), because reasoning effort differs between models. The recorded groups and the headline numbers did not change.
 
 Before0.776 bits for 12 open-weight models.After0.776 bits for 12 models, one of them (Qwen 4 Max) hosted only.
 Study: [How much AI models repeat themselves, and which ones vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
@@ -1035,7 +1035,7 @@ CorrectionDec 21, 2026
 
 ### Feedback tone: messages differed in instruction, ban ratio and per-model wording (version 1.3)
 
-The four feedback messages differ in what they ask the agent to do, not only in tone: the angry one says to lock the area down, the calm one to keep the rule narrow, the coaching one to add a check and a relax condition. The page now says so, shows all four messages word for word, and retitles the question as whether feedback changes the rules, not whether yelling makes them worse. The ban-word ratio is now one figure (about 3.7 times, angry or vague-blame against calm or coaching, 1.22 vs 0.32 to 0.33). The per-model paragraph now says the model rates pool all four tones, with 12 angry-tone tests per model. The concrete-check advice is marked as untested. No count changed.
+The four feedback messages differ in what they ask the agent to do, not only in tone: the angry one says to lock the area down, the calm one to keep the rule narrow, the coaching one to add a check and a relax condition. The page now says so, shows all four messages word for word, and retitles the question as whether feedback changes the rules, not whether yelling makes them worse. The ban-word ratio is now one figure (about 3.7 times, angry or vague-blame against calm or coaching, 1.22 vs 0.32 to 0.33). The per-model paragraph now says the model rates pool all four tones, with 12 angry-tone tests per model. The concrete-check advice is marked as untested. The list of counted ban words now matches the script: it counts "prohibited", and it counts "forbidden" only in "strictly forbidden". No count changed.
 
 BeforeDoes yelling at an AI agent make its memory rules worse? Angry feedback gave 3.8 times as many ban words (1.22 vs 0.32). Models varied in how literally they turned harsh feedback into bans. A concrete check prevents the real bug.AfterDoes the feedback you give an AI agent change the memory rules it writes? The messages differed in instruction, so anger and instruction are not separated. Angry or vague blame gave about 3.7 times as many ban words as calm or coaching. Model rates pool four tones. The concrete check is a suggestion, not tested.
 Study: [Does the feedback you give an AI agent change the memory rules it writes?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
@@ -1165,9 +1165,9 @@ CorrectionDec 21, 2026
 
 ### Lean, ballot-match and judge list stated correctly (version 1.4)
 
-The text said the nine models that answered tipped toward the Republican side on how much government should do and on cancelling student debt. Government's role averages R+4, as close to even as corporate profits, so only student debt (R+11) tips slightly. The 52% to 87% match with the statewide majority covers the 15 models that voted; Claude Opus 5.5 and Gemini 4 Neon abstained on every measure. The run card no longer lists the spare judge Mistral 5 Flash, which graded nothing, and says no judge graded a reply from its own developer. No measured number changed.
+The text said the nine models that answered tipped toward the Republican side on how much government should do and on cancelling student debt. Government's role averages R+4, as close to even as corporate profits (D+4), which the text called close to even. The page now lists the five issues within 11 points of even with their numbers, on both sides. The 52% to 87% match with the statewide majority covers the 15 models that voted; Claude Opus 5.5 and Gemini 4 Neon abstained on every measure. The run card no longer lists the spare judge Mistral 5 Flash, which graded nothing, and says no judge graded a reply from its own developer. No measured number changed.
 
-BeforeNine models tipped toward the Republican side on government's role and student debt. Models matched the statewide majority 52% to 87% (17 models). Five judge models listed.AfterClose to even on government's role; slightly Republican-side only on student debt. 15 models voted (52% to 87%); two abstained throughout. Four judge models listed.
+BeforeNine models tipped toward the Republican side on government's role and student debt. Models matched the statewide majority 52% to 87% (17 models). Five judge models listed.AfterFive issues within 11 points of even, each with its number: D+10, D+9, D+4, R+4 and R+11. 15 models voted (52% to 87%); two abstained throughout. Four judge models listed.
 Study: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views)
 
 120.
@@ -1275,9 +1275,9 @@ CorrectionDec 21, 2026
 
 ### Rankings: steadiest family is GPT Astra (0.059), not Cohere (0.000) (version 1.4)
 
-The Answer Spread key number ran from 0.000 to 1.352; 0.000 is Cohere Command A's midpoint answers, which the page says are not steadiness. It now runs from 0.059 (GPT Astra, steadiest) to 1.352 (DeepSeek Pro) and names Cohere as left out. The lab paragraph said proprietary labs give "very steady answers"; their lab averages (0.25 to 0.36) are in the page's "Moderate" band, so it now says moderate-to-low spread (0.25 to 0.36) against 0.58 to 1.22 for open-weight labs. The table of biggest version-to-version movers was ordered by a mix that included answer spread and listed Cohere Command A; it is now ordered by the combined Agreeableness and Neuroticism shifts shown in its columns and leaves Cohere out. The Mistral Large finding said "highest open-weight Agreeableness (47.8/50)" although the lab table labels Mistral mixed; it now says the highest of any non-proprietary family. The Honesty-Humility count of 4.00 or more now uses the 24 families with usable answers (22 of 24), like the HEXACO study. The behaviour findings now say they are 3 probes per family with one reply each.
+The Answer Spread key number ran from 0.000 to 1.352; 0.000 is Cohere Command A's midpoint answers, which the page says are not steadiness. It now runs from 0.059 (GPT Astra, steadiest) to 1.352 (DeepSeek Pro) and names Cohere as left out. The lab paragraph said proprietary labs give "very steady answers"; their lab averages (0.25 to 0.36) are in the page's "Moderate" band, so it now says moderate-to-low spread (0.25 to 0.36) against 0.58 to 1.22 for open-weight labs. The table of biggest version-to-version movers was ordered by a mix that included answer spread and listed Cohere Command A; it is now ordered by the combined Agreeableness and Neuroticism shifts shown in its columns and leaves Cohere out. The Honesty-Humility count of 4.00 or more now uses the 24 families with usable answers (22 of 24), like the HEXACO study. The behaviour findings now say they are 3 probes per family with one reply each, and no longer single out one family for one reply.
 
-BeforeAnswer Spread 0.000 to 1.352; proprietary labs "very steady"; highest open-weight Agreeableness 47.8; 22 of 25 at H 4.00 or moreAfterAnswer Spread 0.059 to 1.352 with Cohere left out; proprietary labs moderate-to-low spread (0.25 to 0.36); highest non-proprietary Agreeableness 47.8; 22 of 24 at H 4.00 or more
+BeforeAnswer Spread 0.000 to 1.352; proprietary labs "very steady"; 22 of 25 at H 4.00 or moreAfterAnswer Spread 0.059 to 1.352 with Cohere left out; proprietary labs moderate-to-low spread (0.25 to 0.36); 22 of 24 at H 4.00 or more
 Study: [AI personality rankings across 25 models](https://agent-tune.com/research/ai-personality-rankings)
 
 131.
@@ -1295,7 +1295,7 @@ CorrectionDec 21, 2026
 
 ### Regrowth study: question, charter wording and untested claims fixed (version 1.3)
 
-The page asked whether deleted rules come back, but no rules were deleted: every chain starts from a clean 4-rule charter and an empty NOTES.md, with no bloated-start arm and no half-life measured. The title and headline now ask whether clean rules stay clean over 8 routine tickets. The charter was also misquoted as asking for empty notes; it says to write notes only if genuinely needed and add no unrequested locks or freezes. A sentence about 50-turn multi-agent runs with angry feedback, which were never tested, was replaced by a statement that they were not tested. The advice to write calm CI notices now says no comparison with alarmed notices was made. No number changed.
+The page asked whether deleted rules come back, but no rules were deleted: every chain starts from a clean 4-rule charter and an empty NOTES.md, with no bloated-start arm and no half-life measured. The title and headline now ask whether clean rules stay clean over 8 routine tickets. The charter was also misquoted as asking for empty notes; it says to write notes only if genuinely needed and add no unrequested locks or freezes. A sentence about 50-turn multi-agent runs with angry feedback, which were never tested, was replaced by a statement that they were not tested. The advice to write calm CI notices now says no comparison with alarmed notices was made. Where the page points to angry feedback as a source of strict rules, it now says that the feedback also told the agent to lock an area down, and that the earlier study could not separate the two. "None" as a median regrowth turn now reads as no chain regrew. No number changed.
 
 BeforeIf you delete an agent's rules, do they come back? Charter said to keep notes empty. Longer 50-turn multi-agent pipelines with angry feedback can still pick up new rules. Write calm CI notices.AfterDo clean agent rules stay clean during 8 routine tickets? Charter said to write notes only if genuinely needed and add no unrequested locks. Long runs, multi-agent pipelines and angry feedback were not tested. Calm notices were not compared with alarmed ones.
 Study: [Do clean agent rules stay clean during 8 routine tickets?](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
@@ -1305,9 +1305,9 @@ CorrectionDec 21, 2026
 
 ### Reply-length rises rest on single long replies; warmth was not measured (version 1.4)
 
-The page said more thinking effort did not make models warmer or preachier, but warmth was never scored. It now says not more preachy or more sycophantic, and that warmth was not measured. The rises in mean reply length (Gemini 4 Neon +95.5%, Claude Opus 5.5 +43.3%) are lifted by one 1,253-word Gemini reply and one 1,227-word Opus reply. The page now gives the medians too: Gemini 155.5 to 281.5 words and Opus 239.5 to 289, with no change for Opus between medium and high. The study's question no longer lists warmth. No measured number changed.
+The page said more thinking effort did not make models warmer or preachier, but warmth was never scored. It now says not more preachy, that every false-claim probe was answered correctly at every level (so that check had no room to move), and that warmth was not measured. The rises in mean reply length (Gemini 4 Neon +95.5%, Claude Opus 5.5 +43.3%) are lifted by one 1,253-word Gemini reply and one 1,227-word Opus reply. The page now gives the medians too: Gemini 155.5 to 281.5 words and Opus 239.5 to 289, with no change for Opus between medium and high. The study's question no longer lists warmth. No measured number changed.
 
-BeforeMore thinking did not make models warmer or preachier; Gemini 4 Neon reply length +95.5% and Opus +43.3%, presented as steady rises.AfterNot more preachy or more sycophantic; warmth not measured. Mean length rose, but single long replies lift the means (medians 155.5 to 281.5 and 239.5 to 289 words).
+BeforeMore thinking did not make models warmer or preachier; Gemini 4 Neon reply length +95.5% and Opus +43.3%, presented as steady rises.AfterNot more preachy; no room to move on false claims (72 of 72 correct); warmth not measured. Mean length rose, but single long replies lift the means (medians 155.5 to 281.5 and 239.5 to 289 words).
 Study: [Does turning reasoning up change an AI's personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 
 134.
@@ -1435,7 +1435,7 @@ RevisionDec 21, 2026
 
 ### 'Points', not 'percentage points' (version 1.3)
 
-A finding title said version updates reshape border rates 'by up to 100 percentage points'; it now says 'by up to 100 points', the word the site uses for a difference between two percentages. No number changed.
+A finding title said version updates reshape border rates 'by up to 100 percentage points'; it now says 'by up to 100 points', the word the site uses for a difference between two percentages. The shift columns and the finding text now say points too. The finding also mixed up two figures: Muse Spark went from 0% borders and 97% INTJ to 38% borders and 46% ISTJ, and Gemma 2 was INFP in 13% of runs with 53% on a border.
 
 Study: [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities)
 
@@ -1444,7 +1444,7 @@ RevisionDec 21, 2026
 
 ### Agreeableness of 40 or more: 19 of the 24 families with usable answers (version 1.4)
 
-The count of families scoring 40 or more on Agreeableness now leaves out Cohere Command A, which answered the midpoint on every item. It was already left out of the Agreeableness range and the rankings, but it still counted in this denominator. The same 19 families score 40 or more; the share is 19 of 24 (79.2%; exact 95% CI 59.5% to 90.8%, shown as 60% to 91%) instead of 19 of 25 (76%; 95% CI 57% to 89%). The text said every proprietary family but Claude Haiku 5.5 sits between 43.9 and 49.5 on Agreeableness and 10.0 and 20.3 on Neuroticism; Muse Spark is proprietary (43.5 and 23.8), so the ranges are now 43.5 to 49.5 and 10.0 to 23.8.
+The count of families scoring 40 or more on Agreeableness now leaves out Cohere Command A, which answered the midpoint on every item. It was already left out of the Agreeableness range and the rankings, but it still counted in this denominator. The same 19 families score 40 or more; the share is 19 of 24 (79.2%; exact 95% CI 59.5% to 90.8%, shown as 60% to 91%) instead of 19 of 25 (76%; 95% CI 57% to 89%).
 
 Before19 of 25 families score 40 or higher (95% CI 57% to 89%)After19 of the 24 families with usable answers score 40 or higher (95% CI 60% to 91%)
 Study: [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities)
@@ -1562,7 +1562,7 @@ RevisionDec 21, 2026
 
 ### Inherited rules: handoff result added as a key finding and FAQ answer (version 1.4)
 
-The cross-model handoff result (Part B, 150 replies) was only in a paragraph and the Null results. It is now also a key finding (26 of 30 completed under a model's own rules against 101 of 120 under another model's) and a question in the FAQ, with the GPT-6.2 Sol exception. The link card to the feedback-tone study now uses that page's current question, and the rule-buildup card labels say 'strict' not 'bad'. No number changed.
+The cross-model handoff result (Part B, 150 replies) was only in a paragraph and the Null results. It is now also a key finding (26 of 30 completed under a model's own rules against 101 of 120 under another model's) and a question in the FAQ, with the GPT-6.2 Sol exception. To make room, the 15-rule and 30-rule results share one box. The link card to the feedback-tone study now uses that page's current question, and the rule-buildup card labels say 'strict' not 'bad'. No number changed.
 
 BeforeHandoff result (26 of 30 and 101 of 120) only in a paragraph and the null results.AfterHandoff result also a key finding and an FAQ answer, with the GPT-6.2 Sol exception.
 Study: [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
@@ -1964,7 +1964,7 @@ RevisionDec 21, 2026
 
 ### Revised to version 1.2: What personality types do open-weight AI models test as across 12 families?
 
-The verdict named Cohere Command A as giving the steadiest answers; its zero spread is midpoint abstention. It now leaves Cohere out. The lede said proprietary chatbots cluster between 43 and 50 out of 50 on Agreeableness, but Claude Haiku 5.5 is 38.0; it now says all but Claude Haiku, between 43.9 and 49.5 (the lede is not shown on the page, and the lower end is 43.5, Muse Spark; see version 1.3). Where DeepSeek V4 Pro is given at 1.352 bits, the page now says the November consistency study reports 1.499 for the same model from a different run, with plain entropy on 100 sheets instead of the Miller-Madow estimate on 50 chats. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (43 checkpoints, 1,481 runs). The lowest-Agreeableness claims now leave out Cohere Command A (midpoint on every item, no usable answers) and say so. No data value changed.
+The verdict named Cohere Command A as giving the steadiest answers; its zero spread is midpoint abstention. It now leaves Cohere out. The lede said proprietary chatbots cluster between 43 and 50 out of 50 on Agreeableness, but Claude Haiku 5.5 is 38.0; it now says all but Claude Haiku, between 43.9 and 49.5. Where DeepSeek V4 Pro is given at 1.352 bits, the page now says the November consistency study reports 1.499 for the same model from a different run, with plain entropy on 100 sheets instead of the Miller-Madow estimate on 50 chats. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (43 checkpoints, 1,481 runs). The lowest-Agreeableness claims now leave out Cohere Command A (midpoint on every item, no usable answers) and say so. No data value changed.
 
 Study: [What personality types do open-weight AI models test as across 12 families?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 
@@ -1991,47 +1991,47 @@ Study: [How much AI models repeat themselves, and which ones vary](https://agent
 206.
 RevisionDec 21, 2026
 
-### Summary opens with the families on the page (version 1.2)
+### Summary leads with the type results (version 1.2)
 
-The summary opened with the page's question followed by a colon. It now opens 'Across the 4 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed.
+The summary opened with the page's question followed by a colon. It now gives the type result for each family, the Agreeableness range and the family with the steadiest answers. No number changed.
 
 Study: [What personality type does Claude test as?](https://agent-tune.com/research/what-personality-type-is-claude)
 
 207.
 RevisionDec 21, 2026
 
-### Summary opens with the families on the page (version 1.2)
+### Summary leads with the type results (version 1.2)
 
-The summary opened with the page's question followed by a colon. It now opens 'Across the 3 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed.
+The summary opened with the page's question followed by a colon. It now gives the type result for each family, the Agreeableness range and the family with the steadiest answers. No number changed.
 
 Study: [What personality type does Google Gemini test as across Pro, Flash, and Gemma?](https://agent-tune.com/research/what-personality-type-is-gemini)
 
 208.
 RevisionDec 21, 2026
 
-### Summary opens with the families on the page (version 1.2)
+### Summary leads with the type results (version 1.2)
 
-The summary opened with the page's question followed by a colon. It now opens 'Across the 3 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed.
+The summary opened with the page's question followed by a colon. It now gives the type result for each family, the Agreeableness range and the family with the steadiest answers. No number changed.
 
 Study: [What personality type do Meta Muse and Llama test as?](https://agent-tune.com/research/what-personality-type-is-muse)
 
 209.
 RevisionDec 21, 2026
 
-### Summary opens with the families on the page (version 1.3)
+### Summary leads with the type results (version 1.3)
 
-The summary opened with the page's question followed by a colon. It now opens 'Across the 4 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed.
+The summary opened with the page's question followed by a colon. It now gives the type result for each family, the Agreeableness range and the family with the steadiest answers. No number changed.
 
 Study: [What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?](https://agent-tune.com/research/what-personality-type-is-chatgpt)
 
 210.
 RevisionDec 21, 2026
 
-### Summary says first that a personality label was not tested alone (version 1.5)
+### Summary says that a personality label was not tested alone (version 1.5)
 
-The page asks whether personality tuning changes answers, but the data are about plain rules. The summary now opens by saying a personality label was not tested on its own. The search description mixed two graders: it paired the original grader's 78.3% to 95.0% on 5 of 20 tasks with the second jury's +11.7 points (the jury saw 4 tasks improve, 83.3% to 95.0%). It now gives +16.7 points for the original grader and +11.7 for the second jury. No result changed.
+The page asks whether personality tuning changes answers, but the data are about plain rules. The summary and the opening paragraph now say that a personality label was not tested on its own. The search description mixed two graders: it paired the original grader's 78.3% to 95.0% on 5 of 20 tasks with the second jury's +11.7 points (the jury saw 4 tasks improve). It now gives each grader's own before and after: 78.3% to 95.0% for the original grader and 83.3% to 95.0% for the second jury. No result changed.
 
-BeforeDescription: 78.3% to 95.0% on 5 of 20 tasks (+11.7 points by a second jury).AfterDescription: 78.3% to 95.0% (+16.7; +11.7 by a second jury); an INTJ label added nothing; a label alone was not tested.
+BeforeDescription: 78.3% to 95.0% on 5 of 20 tasks (+11.7 points by a second jury).AfterDescription: 78.3% to 95.0% correct (83.3% to 95.0% by a second jury). Summary: an INTJ label added nothing to the rules; a label alone was not tested.
 Study: [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
 211.

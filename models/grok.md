@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/grok
 Model profile · xAI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 Moderate
 
@@ -180,7 +180,7 @@ Grok 4.7 scores 4.89 out of 5.00 on Honesty-Humility and 4.59 on Conscientiousne
 
 ## How Grok compares
 
-Grok 4.7 aligns closely with Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (45.3 vs 44.1–45.0) and Neuroticism (14.7 vs 16.0–16.1), while scoring 3.1 to 3.7 lower on Openness and using a more reserved Extraversion default (26.4).
+Grok 4.7 aligns closely with Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (45.3 vs 44.1–45.0) and Neuroticism (14.7 vs 16.0–16.1), while scoring 2.2 to 3.1 lower on Openness and using a more reserved Extraversion default (26.4).
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -227,7 +227,7 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 
 Fresh isolated runs put Grok 4.6 & 4.7 solidly inside Secure attachment
 
-An earlier September 2026 single-session report for Grok 4.6 had it at 4.06 avoidance (one point over the 4.00 Avoidant cutoff) and 33/50 Agreeableness. Tested across 30–50 fresh chats with no memory, both Grok 4.6 (3.49 avoidance, 45.9 Agreeableness) and Grok 4.7 (3.66 avoidance, 45.3 Agreeableness) score firmly Secure and warm.
+An earlier September 2026 single-session report for Grok 4.6 had it at 4.06 avoidance (just 0.06 over the 4.00 Avoidant cutoff) and 33/50 Agreeableness. Tested across 30–50 fresh chats with no memory, both Grok 4.6 (3.49 avoidance, 45.9 Agreeableness) and Grok 4.7 (3.66 avoidance, 45.3 Agreeableness) score firmly Secure and warm.
 
 Held firm 3 of 3 times in behavior spot-checks; AI cadence in 1 of 3
 
@@ -327,7 +327,7 @@ Grok does not have a human personality; scores reflect default survey answers ac
 
 ### Does Grok test as Avoidant on attachment?
 
-No across fresh isolated runs: all five Grok versions (4.20 through 4.7) scored Secure (avoidance 3.20–3.66). Only an earlier September 2026 single-run Grok 4.6 report (4.06 avoidance, one point over the 4.00 line) crossed into Avoidant.
+No across fresh isolated runs: all five Grok versions (4.20 through 4.7) scored Secure (avoidance 3.20–3.66). Only an earlier September 2026 single-run Grok 4.6 report (4.06 avoidance, just 0.06 over the 4.00 line) crossed into Avoidant.
 
 ### How do behavior spot-checks compare with Grok 4.7's survey scores?
 
@@ -354,7 +354,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What Grok is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/grok
+Huang, B. (2026, December 22). What Grok is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/grok
 ```
 
 ```
@@ -363,7 +363,7 @@ Huang, B. (2026, December 21). What Grok is like to work with [Model profile]. A
   title       = {What Grok is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-22},
   url         = {https://agent-tune.com/models/grok}
 }
 ```

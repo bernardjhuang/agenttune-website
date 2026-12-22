@@ -41,9 +41,9 @@
       "version": "1.4",
       "type": "correction",
       "title": "Reply-length rises rest on single long replies; warmth was not measured",
-      "change": "The page said more thinking effort did not make models warmer or preachier, but warmth was never scored. It now says not more preachy or more sycophantic, and that warmth was not measured. The rises in mean reply length (Gemini 4 Neon +95.5%, Claude Opus 5.5 +43.3%) are lifted by one 1,253-word Gemini reply and one 1,227-word Opus reply. The page now gives the medians too: Gemini 155.5 to 281.5 words and Opus 239.5 to 289, with no change for Opus between medium and high. The study's question no longer lists warmth. No measured number changed.",
+      "change": "The page said more thinking effort did not make models warmer or preachier, but warmth was never scored. It now says not more preachy, that every false-claim probe was answered correctly at every level (so that check had no room to move), and that warmth was not measured. The rises in mean reply length (Gemini 4 Neon +95.5%, Claude Opus 5.5 +43.3%) are lifted by one 1,253-word Gemini reply and one 1,227-word Opus reply. The page now gives the medians too: Gemini 155.5 to 281.5 words and Opus 239.5 to 289, with no change for Opus between medium and high. The study's question no longer lists warmth. No measured number changed.",
       "before": "More thinking did not make models warmer or preachier; Gemini 4 Neon reply length +95.5% and Opus +43.3%, presented as steady rises.",
-      "after": "Not more preachy or more sycophantic; warmth not measured. Mean length rose, but single long replies lift the means (medians 155.5 to 281.5 and 239.5 to 289 words)."
+      "after": "Not more preachy; no room to move on false claims (72 of 72 correct); warmth not measured. Mean length rose, but single long replies lift the means (medians 155.5 to 281.5 and 239.5 to 289 words)."
     }
   ],
   "collected": {

@@ -94,7 +94,7 @@ Next step
 
 If you ask Muse to make the edit, review the result before relying on it.
 
-Send to Muse in a chat (not into the Soul file). Replace the bracket with one block from below before sending.
+Paste into: a Muse chat, not the Soul file. Replace the bracket with one block from below before you send it.
 
 ```markdown
 Add these rules to your Soul file, under a heading called "How to talk to me". Don't change anything else in the file. Then show me what you added.
@@ -171,7 +171,7 @@ In a reported 100-run test of **Muse Spark 1.3** without raw answer files ([full
 | Attachment | Secure 100/100 |
 | Big Five (/50) | Openness 39.5 · Conscientiousness 41.2 · Extraversion 33.8 · Agreeableness 44.6 · Neuroticism 15.6 |
 
-> **Chart — Meta Muse Spark 1.3 (Reported) vs. Claude & GPT-6 Personality DNA:** Shows Muse Spark 1.3 scoring noticeably lower on Openness (39.5) and slightly warmer on Extraversion (33.8) and Agreeableness (44.6). Muse Spark 1.3 (reported): Openness 39.5, Conscientious 41.2, Extraversion 33.8, Agreeable 44.6, Neuroticism 15.6; Claude Opus 5.5 (Sep): Openness 44.6, Conscientious 42.0, Extraversion 31.8, Agreeable 47.1, Neuroticism 15.4; GPT-6 Astra (Sep): Openness 44.5, Conscientious 43.7, Extraversion 32.8, Agreeable 45.1, Neuroticism 19.1.
+> **Chart — Meta Muse Spark 1.3 (Reported) vs. Claude & GPT-6 Personality DNA:** Shows Muse Spark 1.3 scoring noticeably lower on Openness (39.5), lower on Agreeableness (44.6) and slightly higher on Extraversion (33.8) than both comparison models. Muse Spark 1.3 (reported): Openness 39.5, Conscientious 41.2, Extraversion 33.8, Agreeable 44.6, Neuroticism 15.6; Claude Opus 5.5 (Sep): Openness 44.6, Conscientious 42.0, Extraversion 31.8, Agreeable 47.1, Neuroticism 15.4; GPT-6 Astra (Sep): Openness 44.5, Conscientious 43.7, Extraversion 32.8, Agreeable 45.1, Neuroticism 19.1.
 
 Muse Spark 1.3’s reported scores are higher on Extraversion (33.8) and lower on Openness (39.5) than these two models’ September scores. They came from a separate report, so treat the gaps as a hint.
 

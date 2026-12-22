@@ -1047,6 +1047,8 @@ function appendTemplateTables() {
       const text = h1[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
       md = md.replace(/^# .*/, () => '# ' + text);
     }
+    // The vendored note names this in jargon, so the site copy says it plainly.
+    if (q.slug === 'mbti') md = md.replace('Item 1 retains the historical substituted second pole. ', 'Items 1 and 5 end with the same second statement, as in every version of this test we have published. Answer each one on its own first statement. ');
     const cut = md.indexOf('\n## Result to library template');
     if (cut >= 0) md = md.slice(0, cut + 1);
     fs.writeFileSync(file, md.replace(/\s*$/, '\n') + mdTemplateTable(q.slug));

@@ -79,7 +79,7 @@ Each paragraph ran through all seven checks independently. This sample comes fro
 
 - [Turn an editing rule into custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
-- [Find contradictions in your instructions](https://agent-tune.com/tools/instruction-checker)
+- [Find repeated and rigid rules in your instructions](https://agent-tune.com/tools/instruction-checker)
 
 - [Check the length of a reply](https://agent-tune.com/tools/ai-word-limit-test)
 

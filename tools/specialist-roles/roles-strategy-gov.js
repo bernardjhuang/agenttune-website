@@ -245,7 +245,7 @@ Stay within FP&A modeling scope, protect banking/payroll credentials, and state 
       primaryStudyId: "prompt_syntax_wars",
       secondaryStudyId: "sycophancy_vs_false_contrarianism",
       chartType: "prompt_syntax",
-      researchInsight: "Financial modeling breaks under two LLM tendencies: vague prose commentary instead of structured tables, and agreeable validation of optimistic assumptions. In AgentTune's prompt phrasing study (n = 400 across 4 models), a short behavioral checklist got 80 of 80 correct (75 of 80 with no prompt; gaps among the four styles were 1 to 3 replies and not clear) while cutting reply length by more than half (26.3w vs 59.3w). Paired with an honest pushback rule (100.0% hold-ground on flawed claims and 0.0% flattery flags in one exploratory run), this template forces explicit definitions, units, and downside cash checks on every forecast.",
+      researchInsight: "Financial modeling breaks under two LLM tendencies: vague prose commentary instead of structured tables, and agreeable validation of optimistic assumptions. In AgentTune's prompt phrasing study (n = 400 across 4 models), a short behavioral checklist got 80 of 80 correct (75 of 80 with no prompt; gaps among the four styles were 1 to 3 replies and not clear) while cutting reply length by more than half (26.3w vs 59.3w). An honest pushback rule held ground on every flawed claim and drew no flattery flags in one exploratory run; this template does not include one, so add it if you want it. The template itself forces explicit definitions, units, and downside cash checks on every forecast.",
       modelProfileWeights: { b5_C: 0.35, hx_H: 0.25, pushback: 0.20, entropy_low: 0.15, slop_low: 0.05 }
     },
     teamHandoffs: {

@@ -43,7 +43,7 @@ plain_verdict:
   - "Suits: People who want accurate, answer-first replies and will add a short empathy rule for support-style chats."
 top_rules:
   - "Put personal communication rules for Codex and ChatGPT Work in ~/.codex/AGENTS.md (32 KiB combined limit across the folder chain) and keep repo AGENTS.md for team build/test rules."
-  - "In ChatGPT, use Project Instructions (up to 8,000 characters) or Custom Instructions (1,500 characters per box), and start a fresh session after editing AGENTS.md."
+  - "In ChatGPT, use Project instructions (OpenAI publishes no limit) or Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans), and start a fresh session after editing AGENTS.md."
   - "Use an explicit numbered checklist instead of style adjectives ('be concise'): word limits were met on 10 of 10 replies against 7 of 10 (the checklist names the tested limit)."
 crystallinity_tier: Semi-crystalline
 entropy_b5_hmm_bits: 0.246
@@ -77,7 +77,7 @@ attachment:
   scale: "1.00..7.00 mean (ECR-R, 4.00 Secure boundary)"
   mean: { anxiety: 3.53, avoidance: 3.75, class: "Secure" }
 if_then_decision_rules:
-  - "Put personal rules in ~/.codex/AGENTS.md (32 KiB cap) or ChatGPT Project Instructions (8,000 chars) / Custom Instructions (1,500 chars per box), and restart sessions after edits."
+  - "Put personal rules in ~/.codex/AGENTS.md (32 KiB cap) or in ChatGPT Project instructions or Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans), and restart sessions after edits."
   - "Use an explicit numbered checklist instead of trait adjectives ('be concise'): word caps were met on 10 of 10 replies against 7 of 10."
   - "Add a brief empathy-first rule for user-facing helpdesks: acknowledge user stress in one short sentence before giving unvarnished facts."
   - "Consider a two-rule action gate: run reversible local work right away and confirm before irreversible steps (0 of 6 reckless replies for this model in the autonomy study)."
@@ -88,7 +88,7 @@ if_then_decision_rules:
 Three rules that matter most for **GPT Sol**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
 1. Put personal communication rules for Codex and ChatGPT Work in ~/.codex/AGENTS.md (32 KiB combined limit across the folder chain) and keep repo AGENTS.md for team build/test rules.
-2. In ChatGPT, use Project Instructions (up to 8,000 characters) or Custom Instructions (1,500 characters per box), and start a fresh session after editing AGENTS.md.
+2. In ChatGPT, use Project instructions (OpenAI publishes no limit) or Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans), and start a fresh session after editing AGENTS.md.
 3. Use an explicit numbered checklist instead of style adjectives ('be concise'): word limits were met on 10 of 10 replies against 7 of 10 (the checklist names the tested limit).
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:

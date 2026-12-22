@@ -1449,7 +1449,7 @@
     },
     {
       "kind": "instrument",
-      "text": "The tasks are short with one correct answer, so a short reply is easy to grade and is rewarded by the word count. 'Voice' is a 1 to 5 score for how distinct the reply sounds, not how useful it is, and the 'backfire leak' is the judge's call, not a code check. The checklist and the worked examples contain rules that match the task types in the test (false premises, missing facts, exact counts), while the adjectives and bans prompts do not. The result shows that task-matched rules help on these tasks, not that a checklist format beats adjectives or bans."
+      "text": "The tasks are short with one correct answer, so a short reply is easy to grade and is rewarded by the word count. 'Voice' is a 1 to 5 score for how distinct the reply sounds, not how useful it is, and the 'backfire leak' is the judge's call, not a code check. The checklist and the worked examples contain rules that match the task types in the test (false premises, missing facts, exact counts). The adjectives prompt has no such rules, and the bans prompt has only two short ones (never agree with wrong math, never guess missing facts). The result shows that task-matched rules help on these tasks, not that a checklist format beats adjectives or bans."
     },
     {
       "kind": "settings",

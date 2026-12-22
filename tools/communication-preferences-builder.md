@@ -41,7 +41,7 @@ Copy output
 
 Save file
 
-Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker) · [convert to another app](https://agent-tune.com/tools/instruction-converter) Too long to carry. Copy the output, then paste it into the next tool.
+Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker) · [convert to another app](https://agent-tune.com/tools/instruction-converter)
 
 Clear this tool’s text and history
 
@@ -80,5 +80,5 @@ In our 400-reply syntax study, short behavioral rules cut reply length roughly i
 | Setting | High-leverage choice | What changes in output |
 | --- | --- | --- |
 | Detail | Brief, with room to expand | Puts the answer in sentence 1 while keeping complex explanations available on demand. |
-| Feedback | Candid challenges with evidence | 14 of the 25 models score 44 or higher on Agreeableness (range 30 to 49.5 of 50). A blunt rule can backfire: in our pushback test an always-push-back rule cut acceptance of valid corrections to 84.4%. Check this setting on a real task. |
+| Feedback | Candid challenges with evidence | 14 of the 24 families with usable answers score 44 or higher on Agreeableness (range 35.3 to 49.5 of 50). A blunt rule can backfire: in our pushback test an always-push-back rule cut acceptance of valid corrections to 84.4%. Check this setting on a real task. |
 | Clarifying questions | Ask when it changes the result | Prevents both unnecessary permission loops and silent guessing on ambiguous scope. |

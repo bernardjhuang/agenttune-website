@@ -1,25 +1,25 @@
 # What Cohere Command is like to work with
 
-> Answer: Command A chose the neutral middle option on every survey item. The catch: quiz answers are blank. Best for strict-format tasks.
+> Answer: Command A (March 2025) chose the neutral middle option on every survey item. The catch: survey scores carry no signal. Best for answer-first replies.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/cohere-command#cite
 
 Source: https://agent-tune.com/models/cohere-command
 Model profile · Cohere
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 All neutral
 
 Every survey item answered at the middle option, in all 30 chats The survey says little about how it acts.
 
-Quiz answers are blank
+Survey scores carry no signal
 
 Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts. Worth watching
 
-Strict-format tasks
+Answer-first replies
 
-People who include a JSON example in every request and judge it by behavior, not the survey. Who it suits
+People who judge it by behavior, not the survey, and include an output example when the format matters. Who it suits
 
 [Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=cohere-command#comparison)
 
@@ -27,7 +27,7 @@ These are survey answers, not a human diagnosis. We gave Cohere's Command lineup
 
 - **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts.
-- **Suits:** People who include a JSON example in every request and judge it by behavior, not the survey.
+- **Suits:** People who judge it by behavior, not the survey, and include an output example when the format matters.
 
 ```yaml
 family: Cohere Command
@@ -40,7 +40,7 @@ runs: 30
 plain_verdict:
   - "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Worth watching: Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts."
-  - "Suits: People who include a JSON example in every request and judge it by behavior, not the survey."
+  - "Suits: People who judge it by behavior, not the survey, and include an output example when the format matters."
 top_rules:
   - "Do not treat Command A's flat 30.0 Big Five or 3.00 HEXACO scores as a 'balanced personality'—they come from picking the neutral midpoint on every item."
   - "Include an explicit JSON schema example or strict output wrapper on Command A+, which emitted unquoted object keys in over 130 test calls."
@@ -242,7 +242,7 @@ Despite picking neutral midpoints 100% of the time on surveys, Command A never c
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Command R+ (08-2024) 2024-08 | No clear type (7% ESTJ, 77% border/tie) | D/I/S/C | Type 2 (11.3) | Avoidant (3.81 / 4.09) | 30.6 · 30.7 · 28.0 | 3.08 | Variable | 30 runs temperature 0.7; reasoning not supported |
-| Command A 2025-03 | No clear type (every run had a tied letter) | D/I/S/C | Type 1 (12.0) | Midpoint-locked (4.00 / 4.00) | 30.0 · 30.0 · 30.0 | 3.00 | All neutral | 30 runs temperature 0.7; reasoning not supported |
+| Command A 2025-03 | No clear type (every run had a tied letter) | D/I/S/C | Type 1 (12.0) | Midpoint-clamped (4.00 / 4.00) | 30.0 · 30.0 · 30.0 | 3.00 | All neutral | 30 runs temperature 0.7; reasoning not supported |
 
 Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
@@ -298,7 +298,7 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
 | `command-r-plus-08-2024` | 30 | 30.6 · 30.7 · 30.4 · 30.6 · 28.0 | 3.08 | XXXX (76.7% ties) | D/I/S/C | Avoidant (3.81 / 4.09) |
-| `command-a` | 30 | 30.0 · 30.0 · 30.0 · 30.0 · 30.0 | 3.00 | XXXX (100.0% ties) | D/I/S/C | Midpoint-locked (4.00 / 4.00) |
+| `command-a` | 30 | 30.0 · 30.0 · 30.0 · 30.0 · 30.0 | 3.00 | XXXX (100.0% ties) | D/I/S/C | Midpoint-clamped (4.00 / 4.00) |
 | `command-a-plus` (limited data) | 4/50 | excluded from rankings | — | — | — | under 20 valid runs |
 
 MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
@@ -340,7 +340,7 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What Cohere Command is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/cohere-command
+Huang, B. (2026, December 22). What Cohere Command is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/cohere-command
 ```
 
 ```
@@ -349,7 +349,7 @@ Huang, B. (2026, December 21). What Cohere Command is like to work with [Model p
   title       = {What Cohere Command is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-22},
   url         = {https://agent-tune.com/models/cohere-command}
 }
 ```

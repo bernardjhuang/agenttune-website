@@ -43,7 +43,7 @@ Copy output
 
 Save file
 
-Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker) Too long to carry. Copy the output, then paste it into the next tool.
+Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker)
 
 Clear this tool’s text and history
 

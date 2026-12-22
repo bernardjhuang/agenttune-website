@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/claude-opus
 Model profile · Anthropic
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 Moderate
 
@@ -107,7 +107,7 @@ Follow these rules in every reply:
 
 4. Explicitly ban filler praise and soft openings (such as 'Great question!') rather than relying on general tone words.
 5. When brainstorming, ask Opus to compare two options and their tradeoffs before picking one.
-6. Put account-wide rules in Claude Personal Preferences or per-repo rules in Project Instructions, keeping lists to 5 to 8 bullets.
+6. Put account-wide rules in Claude's Instructions box (Settings → Your Claude → Instructions) and project rules in project instructions, keeping lists to 5 to 8 bullets.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
@@ -181,7 +181,7 @@ Opus 5.5 consistently picks sincere, rule-following, and modest answers (4.81 ou
 
 ## How Claude Opus compares
 
-Compared with the other completed models, Opus 5.5 sits right next to GPT-6.2 Sol on Agreeableness and Honesty-Humility, while Claude Sonnet 5.5 scores higher on Conscientiousness (+8.3), calmer on Neuroticism (-5.7), and shows tighter run-to-run consistency.
+Compared with the other completed models, Opus 5.5 sits right next to GPT-6.2 Sol on Agreeableness and Honesty-Humility, while Claude Sonnet 5.5 scores 8.3 points higher on Conscientiousness and 5.7 points lower on Neuroticism, and its answers vary less from run to run.
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -351,7 +351,7 @@ Despite high Agreeableness (45.0/50) and low DISC Dominance (4.0/20) on quizzes,
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What Claude Opus is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-opus
+Huang, B. (2026, December 22). What Claude Opus is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-opus
 ```
 
 ```
@@ -360,7 +360,7 @@ Huang, B. (2026, December 21). What Claude Opus is like to work with [Model prof
   title       = {What Claude Opus is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-22},
   url         = {https://agent-tune.com/models/claude-opus}
 }
 ```

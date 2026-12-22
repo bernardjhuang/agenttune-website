@@ -35,7 +35,7 @@ Look for a way to test demand before committing a month. [Edit the second-opinio
 | Perplexity | Project → See all settings → General → Instructions | [Perplexity Projects](https://agent-tune.com/guides/perplexity-spaces-custom-instructions) |
 | Coding Agents | `CLAUDE.md`, `~/.codex/AGENTS.md`, `.cursor/rules/*.mdc`, `GEMINI.md` | [All coding files](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) |
 
-Check for conflicting rules in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
+Check for repeated or rigid rules in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
 
 Next step
 

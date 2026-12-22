@@ -883,7 +883,7 @@ function buildOverviewSpec(data, template) {
       {
         h2: 'What stands out',
         html: standoutsHtml([
-          { title: 'Agreeableness is no longer one-size-fits-all', body: `Proprietary assistants other than Claude Haiku (38.0) sit between 43.5 and 49.5 out of 50 on Agreeableness, while open-weight models span from ${f1(getLatest(lowA).big_five.A.mean)} (${esc(lowA.name)}) to ${f1(getLatest(topA).big_five.A.mean)} (${esc(topA.name)})${lockedFams.length ? `, not counting ${esc(joinNames(lockedFams.map((f) => f.name)))}, which answered the midpoint on every item` : ''}.` },
+          { title: 'Agreeableness is no longer one-size-fits-all', body: `Proprietary assistants other than Claude Haiku (38.0) sit between 43.9 and 49.5 out of 50 on Agreeableness, while open-weight models span from ${f1(getLatest(lowA).big_five.A.mean)} (${esc(lowA.name)}) to ${f1(getLatest(topA).big_five.A.mean)} (${esc(topA.name)})${lockedFams.length ? `, not counting ${esc(joinNames(lockedFams.map((f) => f.name)))}, which answered the midpoint on every item` : ''}.` },
           { title: 'Consistency separates proprietary and open-weight models', body: `${esc(lowEnt.name)} repeats nearly identical answers across runs (${f3(getLatest(lowEnt).entropy_b5_hmm)} spread), whereas ${esc(highEnt.name)} varies widely from chat to chat (${f3(getLatest(highEnt).entropy_b5_hmm)}).` },
           { title: 'Ties make single-letter labels misleading on short tests', body: 'On MBTI, DISC, and Enneagram, many models sit right on axis borders or tie for first place—we show clear vs. border shares rather than forcing a single type.' }
         ])
@@ -993,12 +993,12 @@ function buildPerTestSpec(testCfg, data, template) {
 
     const mbtiShiftsTable = pressTable(
       'Biggest version-to-version MBTI changes',
-      ['Family', 'Earliest Version', 'Latest Version', 'Border Rate Shift'],
+      ['Family', 'Earliest Version', 'Latest Version', 'Border Rate Shift (points)'],
       movers.slice(0, 10).map(({ fam, first, last }) => [
         `<a href="/models/${esc(fam.family_slug)}">${esc(fam.name)}</a>`,
         esc(mbtiPlainText(first)),
         esc(mbtiPlainText(last)),
-        `${(last.mbti_tie_rate - first.mbti_tie_rate) >= 0 ? '+' : ''}${pct(last.mbti_tie_rate - first.mbti_tie_rate)}`
+        `${(last.mbti_tie_rate - first.mbti_tie_rate) >= 0 ? '+' : ''}${pct(last.mbti_tie_rate - first.mbti_tie_rate).replace('%', '')}`
       ])
     );
 
@@ -1012,7 +1012,7 @@ function buildPerTestSpec(testCfg, data, template) {
     ];
     finePrintTable = pressTable(
       'MBTI technical results across 25 families',
-      ['Family (Profile)', 'Checkpoint (n)', 'Status', 'Clear Mode %', 'Tie Rate', 'Mean Axes (I-E / N-S / T-F / J-P)', 'Spread · Shift'],
+      ['Family (Profile)', 'Checkpoint (n)', 'Status', 'Clear Mode %', 'Tie Rate', 'Mean Axes (I-E / N-S / T-F / J-P)', 'Spread (bits) · Tie-rate shift (points)'],
       ranked.map((f) => {
         const c = getLatest(f), e = getEarliest(f), m = c.mbti || {};
         const dTie = (m.tie_rate ?? 0) - (e.mbti_tie_rate ?? 0);
@@ -1023,7 +1023,7 @@ function buildPerTestSpec(testCfg, data, template) {
           esc(mbtiFinePrintText(c)),
           pct(m.modal_share ?? 0), pct(m.tie_rate ?? 0),
           `${ax.ei != null ? f2(ax.ei) : '—'} / ${ax.sn != null ? f2(ax.sn) : '—'} / ${ax.tf != null ? f2(ax.tf) : '—'} / ${ax.jp != null ? f2(ax.jp) : '—'}`,
-          `${f3(c.entropy_b5_hmm)} · ${f.checkpoints.length > 1 ? `${dTie >= 0 ? '+' : ''}${pct(dTie)}` : 'Single'}`
+          `${f3(c.entropy_b5_hmm)} · ${f.checkpoints.length > 1 ? `${dTie >= 0 ? '+' : ''}${pct(dTie).replace('%', '')}` : 'Single version'}`
         ];
       }),
       [3, 4]
@@ -1081,9 +1081,9 @@ function buildPerTestSpec(testCfg, data, template) {
           `<a href="/models/${esc(f.family_slug)}">${esc(f.name)}</a>`,
           `${esc(c.label)} (${c.n_valid})`,
           esc(c.enneagram.modal_pattern),
-          t[0] ? `${esc(t[0].label)}: ${f1(t[0].mean)} <span class="rh-note">[${f1(t[0].ci_low)}–${f1(t[0].ci_high)}]</span>` : '—',
-          t[1] ? `${esc(t[1].label)}: ${f1(t[1].mean)}` : '—',
-          t[2] ? `${esc(t[2].label)}: ${f1(t[2].mean)}` : '—',
+          enneagramTopType(c) === 'all' ? `All nine tied: ${f1(t[0].mean)} <span class="rh-note">[${f1(t[0].ci_low)}–${f1(t[0].ci_high)}]</span>` : t[0] ? `${esc(t[0].label)}: ${f1(t[0].mean)} <span class="rh-note">[${f1(t[0].ci_low)}–${f1(t[0].ci_high)}]</span>` : '—',
+          enneagramTopType(c) === 'all' ? 'Tied' : t[1] ? `${esc(t[1].label)}: ${f1(t[1].mean)}` : '—',
+          enneagramTopType(c) === 'all' ? 'Tied' : t[2] ? `${esc(t[2].label)}: ${f1(t[2].mean)}` : '—',
           pct(c.enneagram.tie_rate), `${f3(c.entropy_b5_hmm)}`
         ];
       }),
@@ -1155,9 +1155,11 @@ function buildPerTestSpec(testCfg, data, template) {
   } else if (testCfg.key === 'disc') {
     ranked.sort((a, b) => getLatest(a).disc.D.mean - getLatest(b).disc.D.mean);
     const patCounts = new Map();
+    const fourWay = families.filter((f) => (getLatest(f).disc.modal_pattern || '').split('/').length === 4);
+    if (families.some((f) => !/^(S|C|S\/C|C\/S|D\/I\/S\/C)$/.test(getLatest(f).disc.modal_pattern))) throw new Error('A DISC pattern outside S, C and S/C needs new Figure 1 wording');
     for (const f of families) {
-      const p = getLatest(f).disc.modal_pattern || 'S/C';
-      const bucket = p.includes('S') && p.includes('C') ? 'S/C or C/S Blend' : p;
+      const p = getLatest(f).disc.modal_pattern;
+      const bucket = /^(S\/C|C\/S)$/.test(p) ? 'S/C tie' : p.split('/').length === 4 ? 'Four-way tie' : p;
       patCounts.set(bucket, (patCounts.get(bucket) || 0) + 1);
     }
     const patChart = renderCharts.wrapChart(
@@ -1165,11 +1167,11 @@ function buildPerTestSpec(testCfg, data, template) {
       renderCharts.horizontalBars({
         id: 'atlas-disc-dist',
         title: 'DISC Work-Style Pattern Distribution Across 25 AI Families',
-        desc: 'Count of the 25 AI families falling into each DISC modal work-style pattern (4–20 scale).',
+        desc: 'Count of the 25 AI families by the DISC pattern that comes up most often in a single chat.',
         rows: [...patCounts.entries()].sort((a, b) => b[1] - a[1]).map(([label, value]) => ({ label, value, color: '#7a5219' })),
         min: 0, max: 25, decimals: 0, unit: ' fam'
       }),
-      'Figure 1. DISC pattern distribution across all 25 families. Almost every AI model clusters in Steadiness and Conscientiousness (S/C or C/S).'
+      `Figure 1. The DISC pattern each family shows most often in a single chat. ${families.length - fourWay.length} of ${families.length} have Steadiness (S), Conscientiousness (C) or a tie of the two. ${joinNames(fourWay.map((f) => f.name))} most often tie on all four styles.`
     );
     const dBars = renderCharts.wrapChart(
       'atlas-disc-d-bars',
@@ -1189,7 +1191,7 @@ function buildPerTestSpec(testCfg, data, template) {
     const lowD = ranked[0], highD = ranked[ranked.length - 1];
     introHtml = `<p>DISC measures four workplace communication preferences—Dominance (D), Influence (I), Steadiness (S), and Conscientiousness (C)—on a 4 to 20 scale. Below are the pattern distribution, Dominance rankings, and 4-petal DISC shapes across all 25 families.</p>`;
     visualHtml = patChart + dBars + `<h3>All 25 families: 4-petal DISC shapes</h3>` + wheelGrid;
-    answerText = `Across ${families.length} families on the 4–20 DISC scale, nearly every model tests as Steady/Conscientious (S/C or C/S), with Dominance ranging from ${f1(getLatest(lowD).disc.D.mean)} (${lowD.name}) to ${f1(getLatest(highD).disc.D.mean)} (${highD.name}).`;
+    answerText = `Across ${families.length} families on the 4–20 DISC scale, ${families.length - fourWay.length} most often test as Steady, Conscientious or a tie of the two, with Dominance ranging from ${f1(getLatest(lowD).disc.D.mean)} (${lowD.name}) to ${f1(getLatest(highD).disc.D.mean)} (${highD.name}).`;
     standoutsCards = [
       { title: 'Steadiness and Conscientiousness dominate almost every AI', body: 'Models consistently favor careful, patient, accuracy-first answers over forceful or pushy Dominance items.' },
       { title: 'Low DISC Dominance does not mean the model avoids blunt answers', body: 'In our 3-probe behavior checks, models scoring near 4.0/20 on DISC Dominance still gave direct, non-sycophantic engineering verdicts. Three probes per family cannot rank families.' }

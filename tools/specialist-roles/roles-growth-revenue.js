@@ -313,7 +313,7 @@ Stay within verified capabilities and pricing guardrails, avoid fabricating ROI 
       primaryStudyId: "ai_slop_fingerprint",
       secondaryStudyId: "sycophancy_vs_false_contrarianism",
       chartType: "slop_fingerprint",
-      researchInsight: "Buyers delete AI-generated sales emails quickly because of recognizable cadence tells. AgentTune's AI Slop Fingerprint benchmark (n = 240 across 8 models) found default models with AI cadence flagged on 12 of 40 replies (30.0%) and 1.23 slop markers/100w, against 0 of 40 and 0.10/100w for Hybrid Anti-Slop (original judge; a second jury counted more flags). Combined with our honest pushback rule (in that study no model caved to a false claim in any arm, 0 of 128), this prompt is meant to curb 'happy-ears' pipeline optimism and overpromising unbuilt product features; neither was tested on sales work.",
+      researchInsight: "Buyers delete AI-generated sales emails quickly because of recognizable cadence tells. AgentTune's AI Slop Fingerprint benchmark (n = 240 across 8 models) found default models with AI cadence flagged on 12 of 40 replies (30.0%) and 1.23 slop markers/100w, against 0 of 40 and 0.10/100w for Hybrid Anti-Slop (original judge; a second jury counted more flags). This prompt asks for candid deal audits to curb 'happy-ears' pipeline optimism and overpromising unbuilt product features. It does not include our honest pushback rule, and neither was tested on sales work.",
       modelProfileWeights: { slop_low: 0.35, hx_H: 0.25, disc_D: 0.20, b5_C: 0.10, pushback: 0.10 }
     },
     teamHandoffs: {
