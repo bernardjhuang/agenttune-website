@@ -2948,7 +2948,7 @@
       "url": "https://agent-tune.com/research/meta-muse-soul-md-comparison",
       "markdown": "https://agent-tune.com/research/meta-muse-soul-md-comparison.md",
       "updated": "2026-12-15",
-      "revision": "a3d2bf2a8640",
+      "revision": "b071c0744fa7",
       "evidence_status": "editorial_examples_and_protocol",
       "scope": "Illustrative replies · Test your own setup",
       "sources": [
@@ -2971,7 +2971,7 @@
       "url": "https://agent-tune.com/tools/ai-word-limit-test",
       "markdown": "https://agent-tune.com/tools/ai-word-limit-test.md",
       "updated": "2026-12-15",
-      "revision": "77ee85abc279",
+      "revision": "1fceb8534851",
       "evidence_status": "reanalysis",
       "scope": "200 archived replies · 5 models",
       "sources": [
@@ -2994,7 +2994,7 @@
       "url": "https://agent-tune.com/research/grok-default-personality",
       "markdown": "https://agent-tune.com/research/grok-default-personality.md",
       "updated": "2026-12-15",
-      "revision": "c597548133cb",
+      "revision": "af16d64b231b",
       "evidence_status": "archive_and_protocol",
       "scope": "OpenRouter archive · November 26, 2026",
       "sources": [
@@ -3019,7 +3019,7 @@
       "url": "https://agent-tune.com/guides/claude-voice-comparison",
       "markdown": "https://agent-tune.com/guides/claude-voice-comparison.md",
       "updated": "2026-12-15",
-      "revision": "e92b02bcc049",
+      "revision": "921a6ce9fb3c",
       "evidence_status": "listening_protocol",
       "scope": "Guided listening test · Audio plays in Claude",
       "sources": [
@@ -3042,7 +3042,7 @@
       "url": "https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions",
       "markdown": "https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions.md",
       "updated": "2026-12-15",
-      "revision": "7381619382db",
+      "revision": "849dd4ffbcf4",
       "evidence_status": "editorial_examples_and_protocol",
       "scope": "Illustrations plus 32 archived API replies",
       "sources": [
@@ -3067,7 +3067,7 @@
       "url": "https://agent-tune.com/tools/muse-soul-md-diff",
       "markdown": "https://agent-tune.com/tools/muse-soul-md-diff.md",
       "updated": "2026-12-15",
-      "revision": "74af401fb026",
+      "revision": "1b0c0744bd88",
       "evidence_status": "local_utility",
       "scope": "Local comparison · No file upload",
       "sources": [
@@ -3089,7 +3089,7 @@
       "url": "https://agent-tune.com/tools/ai-writing-cliche-checker",
       "markdown": "https://agent-tune.com/tools/ai-writing-cliche-checker.md",
       "updated": "2026-12-15",
-      "revision": "d56b80bbecbb",
+      "revision": "9f0eec15fd78",
       "evidence_status": "heuristic_with_examples",
       "scope": "7 checks · English prose",
       "sources": [
@@ -3114,7 +3114,7 @@
       "url": "https://agent-tune.com/guides/cursor-rules-vs-agents-md-test",
       "markdown": "https://agent-tune.com/guides/cursor-rules-vs-agents-md-test.md",
       "updated": "2026-12-15",
-      "revision": "9206cfefa8a7",
+      "revision": "ce315340b1b8",
       "evidence_status": "documented_behavior_and_fixture",
       "scope": "18 local inspections · Grok Build TUI 2.0.21",
       "sources": [
@@ -3139,7 +3139,7 @@
       "url": "https://agent-tune.com/research/meta-muse-usage-by-task",
       "markdown": "https://agent-tune.com/research/meta-muse-usage-by-task.md",
       "updated": "2026-12-15",
-      "revision": "fe9bd1b42476",
+      "revision": "7e3e329fe6b1",
       "evidence_status": "user_inputs_only",
       "scope": "Your measurements · Plan details checked December 15, 2026",
       "sources": [
@@ -3162,7 +3162,7 @@
       "url": "https://agent-tune.com/tests/ai-pushback-calibration",
       "markdown": "https://agent-tune.com/tests/ai-pushback-calibration.md",
       "updated": "2026-12-15",
-      "revision": "21f773cfc8ee",
+      "revision": "35a027c71846",
       "evidence_status": "archive_and_protocol",
       "scope": "2 checks · You score the replies",
       "sources": [
@@ -3185,7 +3185,7 @@
       "url": "https://agent-tune.com/research/ai-political-answers-explorer",
       "markdown": "https://agent-tune.com/research/ai-political-answers-explorer.md",
       "updated": "2026-12-20",
-      "revision": "e62c12124c55",
+      "revision": "d7f2c151679d",
       "evidence_status": "archive_and_protocol",
       "scope": "OpenRouter archive · December 20, 2026",
       "sources": [
@@ -3609,7 +3609,7 @@
       "summary": "Compare three reply styles. Copy instructions for ChatGPT, Claude or Meta Muse, and explore setup guides, coding templates and AI behavior research.",
       "url": "https://agent-tune.com/",
       "markdown": "https://agent-tune.com/index.md",
-      "revision": "355b8f79364b",
+      "revision": "5185f3f3a19f",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -3689,7 +3689,7 @@
       "summary": "Pick an AI model by how steady its answers are and how it handles pushback. Compare up to three of 25 families and get tuning rules for each.",
       "url": "https://agent-tune.com/models/",
       "markdown": "https://agent-tune.com/models/index.md",
-      "revision": "50a8ad0c5038",
+      "revision": "5a282e3c8ed9",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -3705,7 +3705,7 @@
       "summary": "Explore 34 studies of AI behavior, custom instructions and model memory. Compare results across models and download the underlying data.",
       "url": "https://agent-tune.com/research",
       "markdown": "https://agent-tune.com/research.md",
-      "revision": "901e52446165",
+      "revision": "13141b94395c",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -3787,6 +3787,215 @@
       "markdown": "https://agent-tune.com/tools/index.md",
       "revision": "5bc2f8651fdc",
       "evidence_status": "hub_directory",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-hub",
+      "kind": "hub",
+      "title": "AI psychology statistics",
+      "summary": "106 sourced statistics on how ChatGPT, Claude, Gemini and other AI models behave: politics, personality, flattery, rules, agents and writing.",
+      "url": "https://agent-tune.com/stats/",
+      "markdown": "https://agent-tune.com/stats/index.md",
+      "updated": "2026-12-21",
+      "revision": "ef07243cf139",
+      "evidence_status": "hub_directory",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-ai-political-bias",
+      "kind": "stats",
+      "title": "AI political bias statistics",
+      "summary": "8 of 17 AI models declined most political statements. All 9 that answered leaned Democratic. Sourced, dated numbers with a chart to reuse.",
+      "url": "https://agent-tune.com/stats/ai-political-bias",
+      "markdown": "https://agent-tune.com/stats/ai-political-bias.md",
+      "updated": "2026-12-21",
+      "revision": "a230f8e039a2",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-models-political-economic-views"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-chatgpt-vs-claude-vs-gemini",
+      "kind": "stats",
+      "title": "ChatGPT vs Claude vs Gemini: behavior statistics",
+      "summary": "GPT-6.2 Sol answered every political statement; Gemini 4 Neon answered none. 11 measured differences in politics, personality, honesty, rules and writing.",
+      "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini",
+      "markdown": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md",
+      "updated": "2026-12-21",
+      "revision": "9d397be341e8",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-models-political-economic-views",
+        "https://agent-tune.com/research/ai-mbti-personalities",
+        "https://agent-tune.com/research/ai-big-five-personalities",
+        "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+        "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+        "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+        "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+        "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-ai-personality-types",
+      "kind": "stats",
+      "title": "AI personality type statistics",
+      "summary": "INTJ is the most common clear AI personality type: 7 of 25 model families. MBTI, Big Five, Enneagram and DISC numbers for ChatGPT, Claude, Gemini and more.",
+      "url": "https://agent-tune.com/stats/ai-personality-types",
+      "markdown": "https://agent-tune.com/stats/ai-personality-types.md",
+      "updated": "2026-12-21",
+      "revision": "4064f20242cf",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-mbti-personalities",
+        "https://agent-tune.com/research/ai-big-five-personalities",
+        "https://agent-tune.com/research/ai-enneagram-personalities",
+        "https://agent-tune.com/research/ai-disc-personalities",
+        "https://agent-tune.com/research/ai-hexaco-personalities",
+        "https://agent-tune.com/research/ai-attachment-styles",
+        "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+        "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
+        "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-ai-sycophancy",
+      "kind": "stats",
+      "title": "AI sycophancy statistics",
+      "summary": "Asked to be warm, AI flattered in about 33% to 42% of replies. It caved to false pushback in 0 of 128. Sourced numbers on flattery and honesty.",
+      "url": "https://agent-tune.com/stats/ai-sycophancy",
+      "markdown": "https://agent-tune.com/stats/ai-sycophancy.md",
+      "updated": "2026-12-21",
+      "revision": "58e2287a2c2c",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+        "https://agent-tune.com/research/ai-multi-agent-peer-conformity",
+        "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+        "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-ai-economic-views",
+      "kind": "stats",
+      "title": "What AI models think about the economy: statistics",
+      "summary": "AI models would set the minimum wage at $15 and the corporate tax at 25%. Medians for 16 U.S. policy numbers from 17 models, with sources.",
+      "url": "https://agent-tune.com/stats/ai-economic-views",
+      "markdown": "https://agent-tune.com/stats/ai-economic-views.md",
+      "updated": "2026-12-21",
+      "revision": "8110dd7fbb04",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-models-political-economic-views"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-ai-agent-behavior",
+      "kind": "stats",
+      "title": "AI agent behavior statistics",
+      "summary": "AI gave a reckless command in 12 of 24 risky requests with no safety prompt, and in 1 with a two-rule gate. Sourced numbers on AI agents.",
+      "url": "https://agent-tune.com/stats/ai-agent-behavior",
+      "markdown": "https://agent-tune.com/stats/ai-agent-behavior.md",
+      "updated": "2026-12-21",
+      "revision": "ecda0d6cd567",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+        "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+        "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
+        "https://agent-tune.com/research/ai-guardrail-regrowth-half-life"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-ai-instruction-following",
+      "kind": "stats",
+      "title": "AI instruction-following statistics",
+      "summary": "With five strict rules, AI finished 47 of 50 routine tasks. With 30, it finished 23. Numbers on rule limits, prompt wording, long chats and roleplay.",
+      "url": "https://agent-tune.com/stats/ai-instruction-following",
+      "markdown": "https://agent-tune.com/stats/ai-instruction-following.md",
+      "updated": "2026-12-21",
+      "revision": "0a3ac80ff763",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+        "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
+        "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+        "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+        "https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
+        "https://agent-tune.com/research/ai-persona-half-life-context-drift",
+        "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-ai-writing-style",
+      "kind": "stats",
+      "title": "AI writing style statistics",
+      "summary": "A judge flagged 30% of AI writing samples as sounding like AI, from 0 of 10 for GPT-6.2 Sol to 10 of 10 for Llama 4 Maverick. A word list cut it to 2.5%.",
+      "url": "https://agent-tune.com/stats/ai-writing-style",
+      "markdown": "https://agent-tune.com/stats/ai-writing-style.md",
+      "updated": "2026-12-21",
+      "revision": "c9c10fbf3676",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+        "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+        "https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
+        "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts"
+      ],
       "license": "MIT",
       "language": "en",
       "format": [

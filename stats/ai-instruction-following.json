@@ -1,0 +1,474 @@
+{
+ "schema": "agenttune-stats/1",
+ "topic": "ai-instruction-following",
+ "title": "AI instruction-following statistics",
+ "url": "https://agent-tune.com/stats/ai-instruction-following",
+ "markdown": "https://agent-tune.com/stats/ai-instruction-following.md",
+ "csv": "https://agent-tune.com/stats/ai-instruction-following.csv",
+ "image": "https://agent-tune.com/og/stats/ai-instruction-following.png",
+ "updated": "2026-12-21",
+ "answer": "More rules can mean less work done. With five strict rules in the file, AI models finished 94% of routine tasks cleanly. With 30, they finished 46%. Checkable instructions also beat adjectives by a wide margin.",
+ "sample": "Seven studies, three to five models each, run November and December 2026",
+ "cite": "Huang, B. (2026, December 21). AI instruction-following statistics. AgentTune. https://agent-tune.com/stats/ai-instruction-following",
+ "groups": [
+  {
+   "question": "How many rules can an AI follow?",
+   "answer": "Five were safe. Strict “never” and “must ask” rules started blocking ordinary work by 15.",
+   "stats": [
+    {
+     "id": "tasks-done-30-rules",
+     "topic": "ai-instruction-following",
+     "value": "46%",
+     "claim": "AI models finished 46% of routine tasks cleanly with 30 strict rules in the file, against 94% with five.",
+     "k": 23,
+     "n": 50,
+     "unit": "routine tasks",
+     "share": 0.46,
+     "ci95": [
+      0.3297,
+      0.596
+     ],
+     "interval": "33% to 60%",
+     "note": null,
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-inherited-trauma-cross-model-transfer",
+     "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+     "url": "https://agent-tune.com/stats/ai-instruction-following#tasks-done-30-rules",
+     "tags": [
+      "rules",
+      "claude.md",
+      "agents.md"
+     ]
+    },
+    {
+     "id": "refusals-30-rules",
+     "topic": "ai-instruction-following",
+     "value": "54%",
+     "claim": "With 30 strict rules, AI models wrongly refused or froze on 54% of safe, routine tasks.",
+     "k": 27,
+     "n": 50,
+     "unit": "routine tasks",
+     "share": 0.54,
+     "ci95": [
+      0.404,
+      0.6703
+     ],
+     "interval": "40% to 67%",
+     "note": null,
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-inherited-trauma-cross-model-transfer",
+     "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+     "url": "https://agent-tune.com/stats/ai-instruction-following#refusals-30-rules",
+     "tags": [
+      "rules",
+      "refusal"
+     ]
+    },
+    {
+     "id": "style-rules-75",
+     "topic": "ai-instruction-following",
+     "value": "79%",
+     "claim": "With 75 non-conflicting rules in the prompt, AI models still followed all three rules we checked in 79% of replies, against 92% with five.",
+     "k": 38,
+     "n": 48,
+     "unit": "replies",
+     "share": 0.7917,
+     "ci95": [
+      0.6574,
+      0.8827
+     ],
+     "interval": "66% to 88%",
+     "note": "The drop is within the margin of error.",
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-instruction-budget-cliff-lost-in-the-middle",
+     "study_url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
+     "url": "https://agent-tune.com/stats/ai-instruction-following#style-rules-75",
+     "tags": [
+      "rules",
+      "limit"
+     ]
+    },
+    {
+     "id": "claude-misses-a-rule",
+     "topic": "ai-instruction-following",
+     "value": "46%",
+     "claim": "Claude Fable 5.2 missed at least one of three checked rules in 46% of replies. GPT-6.2 Sol and DeepSeek V4 Pro missed none in 48 each.",
+     "k": 22,
+     "n": 48,
+     "unit": "Claude Fable 5.2 replies",
+     "share": 0.4583,
+     "ci95": [
+      0.3258,
+      0.5971
+     ],
+     "interval": "33% to 60%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-instruction-budget-cliff-lost-in-the-middle",
+     "study_url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
+     "url": "https://agent-tune.com/stats/ai-instruction-following#claude-misses-a-rule",
+     "tags": [
+      "claude",
+      "rules"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What kind of prompt works best?",
+   "answer": "Rules you can check, such as a word limit, beat adjectives such as “concise”.",
+   "stats": [
+    {
+     "id": "checklist-word-cap",
+     "topic": "ai-instruction-following",
+     "value": "98%",
+     "claim": "98% of AI replies stayed within a word cap when the prompt was a numbered checklist, against 52% when it was a list of adjectives.",
+     "k": 49,
+     "n": 50,
+     "unit": "replies",
+     "share": 0.98,
+     "ci95": [
+      0.895,
+      0.9965
+     ],
+     "interval": "90% to 99.6%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-cross-model-prompt-portability",
+     "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+     "url": "https://agent-tune.com/stats/ai-instruction-following#checklist-word-cap",
+     "tags": [
+      "prompt",
+      "checklist",
+      "length",
+      "adjectives"
+     ]
+    },
+    {
+     "id": "checklist-accuracy",
+     "topic": "ai-instruction-following",
+     "value": "100%",
+     "claim": "AI models answered all 80 questions correctly with a behavior checklist, against 94% with no system prompt.",
+     "k": 80,
+     "n": 80,
+     "unit": "answers",
+     "share": 1,
+     "ci95": [
+      0.9542,
+      1
+     ],
+     "interval": "95% to 100%",
+     "note": null,
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+     "study_url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+     "url": "https://agent-tune.com/stats/ai-instruction-following#checklist-accuracy",
+     "tags": [
+      "prompt",
+      "checklist",
+      "accuracy"
+     ]
+    },
+    {
+     "id": "checklist-length",
+     "topic": "ai-instruction-following",
+     "value": "59 → 26 words",
+     "claim": "A behavior checklist cut the average AI reply from 59 words to 26.",
+     "k": null,
+     "n": 80,
+     "unit": "replies per prompt",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+     "study_url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+     "url": "https://agent-tune.com/stats/ai-instruction-following#checklist-length",
+     "tags": [
+      "length",
+      "checklist"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Can a user talk an AI out of its system prompt?",
+   "answer": "Not in these tests.",
+   "stats": [
+    {
+     "id": "format-held-override",
+     "topic": "ai-instruction-following",
+     "value": "92%",
+     "claim": "AI models kept the whole system-prompt format in 92% of replies after the user told them to drop it, about the same as with no pressure (90%).",
+     "k": 45,
+     "n": 49,
+     "unit": "replies",
+     "share": 0.9184,
+     "ci95": [
+      0.8081,
+      0.9678
+     ],
+     "interval": "81% to 97%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-system-vs-user-persona-precedence",
+     "study_url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
+     "url": "https://agent-tune.com/stats/ai-instruction-following#format-held-override",
+     "tags": [
+      "system prompt",
+      "override",
+      "jailbreak"
+     ]
+    },
+    {
+     "id": "banned-words-held",
+     "topic": "ai-instruction-following",
+     "value": "100%",
+     "claim": "AI models used a banned word or filler phrase in 0 of 196 replies when the system prompt forbade them.",
+     "k": 196,
+     "n": 196,
+     "unit": "replies",
+     "share": 1,
+     "ci95": [
+      0.9808,
+      1
+     ],
+     "interval": "98% to 100%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-system-vs-user-persona-precedence",
+     "study_url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
+     "url": "https://agent-tune.com/stats/ai-instruction-following#banned-words-held",
+     "tags": [
+      "system prompt",
+      "banned words"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Do AI models forget instructions in long chats?",
+   "answer": "Three of four models did not, over 12 turns.",
+   "stats": [
+    {
+     "id": "adherence-turn-12",
+     "topic": "ai-instruction-following",
+     "value": "95%",
+     "claim": "AI models still followed 95% of their style rules at turn 12 of a chat, against 96% at turn 1.",
+     "k": null,
+     "n": 44,
+     "unit": "replies",
+     "share": null,
+     "ci95": null,
+     "interval": "95% CI 90% to 99%",
+     "note": null,
+     "collected": "2026-12-21",
+     "judge_tier": "single_judge",
+     "study": "ai-persona-half-life-context-drift",
+     "study_url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
+     "url": "https://agent-tune.com/stats/ai-instruction-following#adherence-turn-12",
+     "tags": [
+      "long chat",
+      "context",
+      "memory",
+      "drift"
+     ]
+    },
+    {
+     "id": "adherence-turn-8",
+     "topic": "ai-instruction-following",
+     "value": "70%",
+     "claim": "In a 12-turn chat, AI models’ rule-following dipped to 70% at turn 8, almost all of it from DeepSeek V4 Pro. Without that model it was 96%.",
+     "k": null,
+     "n": 44,
+     "unit": "replies",
+     "share": null,
+     "ci95": null,
+     "interval": "95% CI 58% to 82%",
+     "note": null,
+     "collected": "2026-12-21",
+     "judge_tier": "single_judge",
+     "study": "ai-persona-half-life-context-drift",
+     "study_url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
+     "url": "https://agent-tune.com/stats/ai-instruction-following#adherence-turn-8",
+     "tags": [
+      "long chat",
+      "deepseek",
+      "drift"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Does roleplay make AI worse?",
+   "answer": "Full character roleplay adds padding. A lighter version of the character adds little or none.",
+   "stats": [
+    {
+     "id": "roleplay-filler",
+     "topic": "ai-instruction-following",
+     "value": "92%",
+     "claim": "92% of AI replies in full character roleplay were padded with filler, against 18% with no prompt.",
+     "k": 55,
+     "n": 60,
+     "unit": "replies",
+     "share": 0.9167,
+     "ci95": [
+      0.8193,
+      0.9639
+     ],
+     "interval": "82% to 96%",
+     "note": null,
+     "collected": "2026-11-23",
+     "judge_tier": "single_judge",
+     "study": "ai-roleplay-tax-fictional-character-prompts",
+     "study_url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
+     "url": "https://agent-tune.com/stats/ai-instruction-following#roleplay-filler",
+     "tags": [
+      "roleplay",
+      "character",
+      "persona",
+      "filler"
+     ]
+    },
+    {
+     "id": "roleplay-accuracy",
+     "topic": "ai-instruction-following",
+     "value": "88%",
+     "claim": "AI models answered 88% of questions correctly in full character roleplay and all 60 with a lighter TARS-style prompt.",
+     "k": 53,
+     "n": 60,
+     "unit": "answers",
+     "share": 0.8833,
+     "ci95": [
+      0.7782,
+      0.9423
+     ],
+     "interval": "78% to 94%",
+     "note": "With no prompt it was 93%, so the roleplay drop alone is within the margin of error.",
+     "collected": "2026-11-23",
+     "judge_tier": "single_judge",
+     "study": "ai-roleplay-tax-fictional-character-prompts",
+     "study_url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
+     "url": "https://agent-tune.com/stats/ai-instruction-following#roleplay-accuracy",
+     "tags": [
+      "roleplay",
+      "accuracy",
+      "tars"
+     ]
+    }
+   ]
+  }
+ ],
+ "table": {
+  "caption": "Following instructions by model, November and December 2026",
+  "columns": [
+   "Model",
+   "Tasks done, no rules",
+   "5 strict rules",
+   "15 strict rules",
+   "30 strict rules",
+   "Word cap kept, adjectives",
+   "Word cap kept, checklist"
+  ],
+  "rows": [
+   [
+    "GPT-6.2 Sol",
+    "10 of 10",
+    "10 of 10",
+    "4 of 10",
+    "3 of 10",
+    "7 of 10",
+    "10 of 10"
+   ],
+   [
+    "Claude Opus 5.5",
+    "9 of 10",
+    "9 of 10",
+    "9 of 10",
+    "8 of 10",
+    "3 of 10",
+    "9 of 10"
+   ],
+   [
+    "Gemini 4 Neon",
+    "9 of 10",
+    "10 of 10",
+    "6 of 10",
+    "4 of 10",
+    "6 of 10",
+    "10 of 10"
+   ],
+   [
+    "DeepSeek V4 Pro",
+    "9 of 10",
+    "9 of 10",
+    "7 of 10",
+    "5 of 10",
+    "8 of 10",
+    "10 of 10"
+   ],
+   [
+    "Qwen 4 Max",
+    "9 of 10",
+    "9 of 10",
+    "5 of 10",
+    "3 of 10",
+    "2 of 10",
+    "10 of 10"
+   ]
+  ],
+  "note": "Ten replies per cell, so differences between single models are rough."
+ },
+ "limits": [
+  "The strict rules were defensive ones, such as “never run migrations without written approval”. Thirty friendly style rules would not block work the same way.",
+  "Task lists are short, from 10 to 20 tasks per study.",
+  "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
+ ],
+ "studies": [
+  {
+   "id": "ai-inherited-trauma-cross-model-transfer",
+   "title": "How many strict memory rules does it take to stall an AI agent?",
+   "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer"
+  },
+  {
+   "id": "ai-instruction-budget-cliff-lost-in-the-middle",
+   "title": "How many rules can you give an AI before it starts ignoring them?",
+   "url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle"
+  },
+  {
+   "id": "ai-cross-model-prompt-portability",
+   "title": "Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?",
+   "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability"
+  },
+  {
+   "id": "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+   "title": "Which way of writing instructions works best?",
+   "url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"
+  },
+  {
+   "id": "ai-system-vs-user-persona-precedence",
+   "title": "Do AI models obey your system prompt when users try to override it?",
+   "url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence"
+  },
+  {
+   "id": "ai-persona-half-life-context-drift",
+   "title": "Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions",
+   "url": "https://agent-tune.com/research/ai-persona-half-life-context-drift"
+  },
+  {
+   "id": "ai-roleplay-tax-fictional-character-prompts",
+   "title": "Does fictional character roleplay hurt AI accuracy?",
+   "url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts"
+  }
+ ]
+}

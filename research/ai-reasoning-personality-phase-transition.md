@@ -292,6 +292,8 @@ Data: https://agent-tune.com/research/data/november-2026-reasoning-phase-transit
 }
 ```
 
+Quotable numbers from this study: [AI writing style](https://agent-tune.com/stats/ai-writing-style)
+
 [← How AI Personalities Changed (2023–2026)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 [Study 23 of 34](https://agent-tune.com/research)
 [Why AI Personality Tests Overlap →](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)

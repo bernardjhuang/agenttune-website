@@ -514,6 +514,8 @@ Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/
 }
 ```
 
+Quotable numbers from this study: [AI personality types](https://agent-tune.com/stats/ai-personality-types)
+
 [← DISC Results Across 25 Models](https://agent-tune.com/research/ai-disc-personalities)
 [Study 6 of 34](https://agent-tune.com/research)
 [Attachment Styles Across 25 Models →](https://agent-tune.com/research/ai-attachment-styles)

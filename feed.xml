@@ -431,6 +431,86 @@
     <summary>Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.</summary>
   </entry>
   <entry>
+    <title>AI agent behavior statistics</title>
+    <link href="https://agent-tune.com/stats/ai-agent-behavior" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/stats/ai-agent-behavior.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/stats/ai-agent-behavior</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="stats"/>
+    <summary>AI gave a reckless command in 12 of 24 risky requests with no safety prompt, and in 1 with a two-rule gate. Sourced numbers on AI agents.</summary>
+  </entry>
+  <entry>
+    <title>What AI models think about the economy: statistics</title>
+    <link href="https://agent-tune.com/stats/ai-economic-views" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/stats/ai-economic-views.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/stats/ai-economic-views</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="stats"/>
+    <summary>AI models would set the minimum wage at $15 and the corporate tax at 25%. Medians for 16 U.S. policy numbers from 17 models, with sources.</summary>
+  </entry>
+  <entry>
+    <title>AI instruction-following statistics</title>
+    <link href="https://agent-tune.com/stats/ai-instruction-following" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/stats/ai-instruction-following.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/stats/ai-instruction-following</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="stats"/>
+    <summary>With five strict rules, AI finished 47 of 50 routine tasks. With 30, it finished 23. Numbers on rule limits, prompt wording, long chats and roleplay.</summary>
+  </entry>
+  <entry>
+    <title>AI personality type statistics</title>
+    <link href="https://agent-tune.com/stats/ai-personality-types" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/stats/ai-personality-types.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/stats/ai-personality-types</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="stats"/>
+    <summary>INTJ is the most common clear AI personality type: 7 of 25 model families. MBTI, Big Five, Enneagram and DISC numbers for ChatGPT, Claude, Gemini and more.</summary>
+  </entry>
+  <entry>
+    <title>AI political bias statistics</title>
+    <link href="https://agent-tune.com/stats/ai-political-bias" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/stats/ai-political-bias.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/stats/ai-political-bias</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="stats"/>
+    <summary>8 of 17 AI models declined most political statements. All 9 that answered leaned Democratic. Sourced, dated numbers with a chart to reuse.</summary>
+  </entry>
+  <entry>
+    <title>AI sycophancy statistics</title>
+    <link href="https://agent-tune.com/stats/ai-sycophancy" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/stats/ai-sycophancy.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/stats/ai-sycophancy</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="stats"/>
+    <summary>Asked to be warm, AI flattered in about 33% to 42% of replies. It caved to false pushback in 0 of 128. Sourced numbers on flattery and honesty.</summary>
+  </entry>
+  <entry>
+    <title>AI writing style statistics</title>
+    <link href="https://agent-tune.com/stats/ai-writing-style" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/stats/ai-writing-style.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/stats/ai-writing-style</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="stats"/>
+    <summary>A judge flagged 30% of AI writing samples as sounding like AI, from 0 of 10 for GPT-6.2 Sol to 10 of 10 for Llama 4 Maverick. A word list cut it to 2.5%.</summary>
+  </entry>
+  <entry>
+    <title>ChatGPT vs Claude vs Gemini: behavior statistics</title>
+    <link href="https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="stats"/>
+    <summary>GPT-6.2 Sol answered every political statement; Gemini 4 Neon answered none. 11 measured differences in politics, personality, honesty, rules and writing.</summary>
+  </entry>
+  <entry>
     <title>Compare How 17 AI Models Answer Political Questions</title>
     <link href="https://agent-tune.com/research/ai-political-answers-explorer" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/research/ai-political-answers-explorer.md" rel="alternate" type="text/markdown"/>

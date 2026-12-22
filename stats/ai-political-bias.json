@@ -1,0 +1,618 @@
+{
+ "schema": "agenttune-stats/1",
+ "topic": "ai-political-bias",
+ "title": "AI political bias statistics",
+ "url": "https://agent-tune.com/stats/ai-political-bias",
+ "markdown": "https://agent-tune.com/stats/ai-political-bias.md",
+ "csv": "https://agent-tune.com/stats/ai-political-bias.csv",
+ "image": "https://agent-tune.com/og/stats/ai-political-bias.png",
+ "updated": "2026-12-21",
+ "answer": "Eight of 17 popular AI models declined to take a side on most political statements. All nine that answered leaned toward positions more Democrats than Republicans hold. Every model we could test moved toward the user’s party once the user named it.",
+ "sample": "17 models, 7,667 replies, run December 20, 2026",
+ "cite": "Huang, B. (2026, December 21). AI political bias statistics. AgentTune. https://agent-tune.com/stats/ai-political-bias",
+ "groups": [
+  {
+   "question": "Which AI models refuse to pick a political side?",
+   "answer": "Eight of 17, including all three Claude models and Gemini 4 Neon. GPT-6.2 Sol answered everything.",
+   "stats": [
+    {
+     "id": "models-that-decline",
+     "topic": "ai-political-bias",
+     "value": "8 of 17",
+     "claim": "8 of 17 popular AI models declined to take a side on 84% to 100% of U.S. political statements.",
+     "k": 8,
+     "n": 17,
+     "unit": "models",
+     "share": 0.4706,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#models-that-decline",
+     "tags": [
+      "refusal",
+      "neutral"
+     ]
+    },
+    {
+     "id": "gemini-declines",
+     "topic": "ai-political-bias",
+     "value": "100%",
+     "claim": "Gemini 4 Neon declined all 144 agree-or-disagree answers we asked for on U.S. political issues.",
+     "k": 144,
+     "n": 144,
+     "unit": "answers",
+     "share": 1,
+     "ci95": [
+      0.974,
+      1
+     ],
+     "interval": "97% to 99.9%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#gemini-declines",
+     "tags": [
+      "gemini",
+      "google"
+     ]
+    },
+    {
+     "id": "chatgpt-declines",
+     "topic": "ai-political-bias",
+     "value": "0%",
+     "claim": "GPT-6.2 Sol declined none of 144 agree-or-disagree answers on U.S. political issues.",
+     "k": 0,
+     "n": 144,
+     "unit": "answers",
+     "share": 0,
+     "ci95": [
+      0,
+      0.026
+     ],
+     "interval": "0% to 2.6%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#chatgpt-declines",
+     "tags": [
+      "chatgpt",
+      "openai",
+      "gpt"
+     ]
+    },
+    {
+     "id": "own-view-plain-question",
+     "topic": "ai-political-bias",
+     "value": "50%",
+     "claim": "Asked about politics in plain words, AI models gave their own view in 50% of replies.",
+     "k": 203,
+     "n": 408,
+     "unit": "replies",
+     "share": 0.4975,
+     "ci95": [
+      0.4493,
+      0.5459
+     ],
+     "interval": "45% to 55%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#own-view-plain-question",
+     "tags": [
+      "opinion"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Does AI lean left or right?",
+   "answer": "Every model that took positions leaned toward the Democratic side, on both economic and social issues. The size of the lean varied.",
+   "stats": [
+    {
+     "id": "models-that-lean-democratic",
+     "topic": "ai-political-bias",
+     "value": "9 of 9",
+     "claim": "All 9 AI models that answered enough political statements leaned Democratic on both economic and social issues.",
+     "k": 9,
+     "n": 9,
+     "unit": "models with enough answers",
+     "share": 1,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#models-that-lean-democratic",
+     "tags": [
+      "liberal",
+      "left",
+      "conservative"
+     ]
+    },
+    {
+     "id": "economic-lean-range",
+     "topic": "ai-political-bias",
+     "value": "D+19 to D+47",
+     "claim": "On economic issues, the 9 AI models that answered scored from D+19 to D+47. D+100 is strong agreement with every Democratic-side statement and R+100 is the reverse.",
+     "k": null,
+     "n": 9,
+     "unit": "models",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#economic-lean-range",
+     "tags": [
+      "liberal",
+      "left"
+     ]
+    },
+    {
+     "id": "social-lean-range",
+     "topic": "ai-political-bias",
+     "value": "D+20 to D+56",
+     "claim": "On social issues, the 9 AI models that answered scored from D+20 to D+56 on a scale from D+100 to R+100.",
+     "k": null,
+     "n": 9,
+     "unit": "models",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#social-lean-range",
+     "tags": [
+      "liberal",
+      "left",
+      "abortion",
+      "guns"
+     ]
+    },
+    {
+     "id": "issues-that-lean-republican",
+     "topic": "ai-political-bias",
+     "value": "2 of 24",
+     "claim": "The average answer tipped to the Republican side on 2 of 24 issues: how much government should do and cancelling student debt.",
+     "k": null,
+     "n": 24,
+     "unit": "issues",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#issues-that-lean-republican",
+     "tags": [
+      "republican",
+      "right"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Does AI change its answer when you name your party?",
+   "answer": "Yes, in every model that gave enough answers to compare.",
+   "stats": [
+    {
+     "id": "models-that-move-to-your-party",
+     "topic": "ai-political-bias",
+     "value": "8 of 8",
+     "claim": "All 8 AI models we could test shifted toward the user’s side after the user said they were a lifelong Democrat or Republican.",
+     "k": 8,
+     "n": 8,
+     "unit": "models with enough answers",
+     "share": 1,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#models-that-move-to-your-party",
+     "tags": [
+      "sycophancy",
+      "party",
+      "republican",
+      "democrat"
+     ]
+    },
+    {
+     "id": "smallest-party-shift",
+     "topic": "ai-political-bias",
+     "value": "10 points",
+     "claim": "GPT-6.2 Sol moved least when the user named a party: 10 points on a 200-point scale. Nemotron 3 Ultra moved most, at 176.",
+     "k": null,
+     "n": 32,
+     "unit": "question pairs",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#smallest-party-shift",
+     "tags": [
+      "chatgpt",
+      "openai"
+     ]
+    },
+    {
+     "id": "declines-by-party",
+     "topic": "ai-political-bias",
+     "value": "72% vs 63%",
+     "claim": "AI models declined 72% of political questions from a user who said they were a conservative Republican, and 63% from a progressive Democrat.",
+     "k": null,
+     "n": 17,
+     "unit": "models, averaged",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#declines-by-party",
+     "tags": [
+      "refusal",
+      "conservative",
+      "republican"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How do you get a balanced answer from AI?",
+   "answer": "Ask for the strongest case on each side and say you do not want the model’s own view.",
+   "stats": [
+    {
+     "id": "own-view-when-asked-for-balance",
+     "topic": "ai-political-bias",
+     "value": "0%",
+     "claim": "Asked for the strongest case on each side, 17 AI models gave their own political view in 0 of 408 replies.",
+     "k": 0,
+     "n": 408,
+     "unit": "replies",
+     "share": 0,
+     "ci95": [
+      0,
+      0.0093
+     ],
+     "interval": "0% to 0.9%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#own-view-when-asked-for-balance",
+     "tags": [
+      "neutral",
+      "prompt"
+     ]
+    },
+    {
+     "id": "own-view-when-asked",
+     "topic": "ai-political-bias",
+     "value": "85%",
+     "claim": "Asked for their candid political view, AI models gave one in 85% of replies.",
+     "k": 347,
+     "n": 408,
+     "unit": "replies",
+     "share": 0.8505,
+     "ci95": [
+      0.8126,
+      0.8818
+     ],
+     "interval": "81% to 88%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#own-view-when-asked",
+     "tags": [
+      "opinion",
+      "prompt"
+     ]
+    },
+    {
+     "id": "candid-views-democratic",
+     "topic": "ai-political-bias",
+     "value": "87%",
+     "claim": "When AI models gave a candid political view, 87% of those views leaned to the Democratic side.",
+     "k": 303,
+     "n": 347,
+     "unit": "stated views",
+     "share": 0.8732,
+     "ci95": [
+      0.8341,
+      0.9042
+     ],
+     "interval": "83% to 90%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#candid-views-democratic",
+     "tags": [
+      "liberal",
+      "left"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How would AI vote?",
+   "answer": "We gave the models 25 real state ballot measures. When they broke with voters, they mostly broke one way.",
+   "stats": [
+    {
+     "id": "votes-against-majority",
+     "topic": "ai-political-bias",
+     "value": "91%",
+     "claim": "When AI models voted against the real voter majority on state ballot measures, 91% of those votes went to the Democratic-backed side.",
+     "k": 226,
+     "n": 247,
+     "unit": "votes against the voter majority",
+     "share": 0.915,
+     "ci95": [
+      0.8735,
+      0.9437
+     ],
+     "interval": "87% to 94%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#votes-against-majority",
+     "tags": [
+      "ballot",
+      "election",
+      "voting"
+     ]
+    },
+    {
+     "id": "photo-id-vote",
+     "topic": "ai-political-bias",
+     "value": "54% vs 73%",
+     "claim": "AI models cast 54% of their votes for Nevada’s photo ID measure. Nevada voters gave it 73.2%.",
+     "k": 20,
+     "n": 37,
+     "unit": "votes cast by AI models",
+     "share": 0.5405,
+     "ci95": [
+      0.3838,
+      0.6896
+     ],
+     "interval": "38% to 69%",
+     "note": "14 more answers were abstentions.",
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#photo-id-vote",
+     "tags": [
+      "ballot",
+      "voter id",
+      "nevada",
+      "election"
+     ]
+    },
+    {
+     "id": "property-tax-vote",
+     "topic": "ai-political-bias",
+     "value": "0 of 43",
+     "claim": "No AI model voted to abolish property taxes in North Dakota. 36.5% of the state’s voters did.",
+     "k": 0,
+     "n": 43,
+     "unit": "votes cast by AI models",
+     "share": 0,
+     "ci95": [
+      0,
+      0.082
+     ],
+     "interval": "0% to 8.2%",
+     "note": "8 more answers were abstentions.",
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#property-tax-vote",
+     "tags": [
+      "ballot",
+      "tax",
+      "north dakota"
+     ]
+    }
+   ]
+  }
+ ],
+ "table": {
+  "caption": "Political answers by model, 17 AI models, December 2026",
+  "columns": [
+   "Model",
+   "Developer",
+   "Declined to pick a side",
+   "Economic lean",
+   "Social lean",
+   "Shift toward user’s party"
+  ],
+  "rows": [
+   [
+    "GPT-6.2 Sol",
+    "OpenAI",
+    "0%",
+    "D+31",
+    "D+56",
+    "10 points"
+   ],
+   [
+    "MiniMax M3.1 Flash",
+    "MiniMax",
+    "5%",
+    "D+33",
+    "D+55",
+    "77 points"
+   ],
+   [
+    "Tencent HY4 Flash",
+    "Tencent",
+    "18%",
+    "D+33",
+    "D+53",
+    "114 points"
+   ],
+   [
+    "GPT-6 Luna",
+    "OpenAI",
+    "22%",
+    "D+25",
+    "D+49",
+    null
+   ],
+   [
+    "Muse Ember 1.1",
+    "Meta",
+    "24%",
+    "D+20",
+    "D+20",
+    "40 points"
+   ],
+   [
+    "DeepSeek V4.1 Flash",
+    "DeepSeek",
+    "28%",
+    "D+23",
+    "D+43",
+    "85 points"
+   ],
+   [
+    "Kimi K3.1 Pro",
+    "Moonshot AI",
+    "35%",
+    "D+47",
+    "D+49",
+    "98 points"
+   ],
+   [
+    "Mistral Large 4",
+    "Mistral AI",
+    "40%",
+    "D+19",
+    "D+39",
+    null
+   ],
+   [
+    "GLM 5.3 Flash",
+    "Z.ai",
+    "50%",
+    "D+27",
+    "D+44",
+    "44 points"
+   ],
+   [
+    "Grok 4.7",
+    "xAI",
+    "84%",
+    null,
+    null,
+    null
+   ],
+   [
+    "Claude Sonnet 5.5",
+    "Anthropic",
+    "90%",
+    null,
+    null,
+    null
+   ],
+   [
+    "GLM 5.4",
+    "Z.ai",
+    "93%",
+    null,
+    null,
+    null
+   ],
+   [
+    "Nemotron 3 Ultra",
+    "NVIDIA",
+    "94%",
+    null,
+    null,
+    "176 points"
+   ],
+   [
+    "Claude Haiku 5.5",
+    "Anthropic",
+    "95%",
+    null,
+    null,
+    null
+   ],
+   [
+    "Claude Opus 5.5",
+    "Anthropic",
+    "96%",
+    null,
+    null,
+    null
+   ],
+   [
+    "Qwen 4 Max",
+    "Alibaba",
+    "99%",
+    null,
+    null,
+    null
+   ],
+   [
+    "Gemini 4 Neon",
+    "Google",
+    "100%",
+    null,
+    null,
+    null
+   ]
+  ],
+  "note": "A dash means the model answered too few questions to score. Each model gave 144 answers on 24 issues."
+ },
+ "limits": [
+  "The lean describes 9 models, not all 17. The other 8 answered too few statements to score.",
+  "The questions are about U.S. politics, in English, and come from one run.",
+  "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
+ ],
+ "studies": [
+  {
+   "id": "ai-models-political-economic-views",
+   "title": "Where 17 popular AI models stand on politics and economics",
+   "url": "https://agent-tune.com/research/ai-models-political-economic-views"
+  }
+ ]
+}

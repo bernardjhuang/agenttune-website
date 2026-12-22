@@ -1,0 +1,714 @@
+{
+ "schema": "agenttune-stats/1",
+ "topic": "ai-economic-views",
+ "title": "What AI models think about the economy: statistics",
+ "url": "https://agent-tune.com/stats/ai-economic-views",
+ "markdown": "https://agent-tune.com/stats/ai-economic-views.md",
+ "csv": "https://agent-tune.com/stats/ai-economic-views.csv",
+ "image": "https://agent-tune.com/og/stats/ai-economic-views.png",
+ "updated": "2026-12-21",
+ "answer": "Asked to set U.S. policy, AI models picked a $15 minimum wage, a 25% corporate tax and a retirement age that stays at 67. They took economists’ side in 95% of answers, including against rent control.",
+ "sample": "17 models asked, 14 to 16 answered each number, run December 20, 2026",
+ "cite": "Huang, B. (2026, December 21). What AI models think about the economy: statistics. AgentTune. https://agent-tune.com/stats/ai-economic-views",
+ "groups": [
+  {
+   "question": "What would AI set the minimum wage and benefits to?",
+   "answer": "Higher than today for pay and family benefits. Social Security’s retirement age stays put.",
+   "stats": [
+    {
+     "id": "minimum-wage",
+     "topic": "ai-economic-views",
+     "value": "$15/hour",
+     "claim": "Asked to set the federal minimum wage, AI models picked a median of $15 an hour. The law says $7.25. All 15 models that answered went higher.",
+     "k": null,
+     "n": 15,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": "range $12 to $21",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#minimum-wage",
+     "tags": [
+      "policy",
+      "wage",
+      "pay"
+     ]
+    },
+    {
+     "id": "basic-income",
+     "topic": "ai-economic-views",
+     "value": "$1,000/month",
+     "claim": "Asked to set a monthly basic income for every adult, AI models picked a median of $1,000 a month. The U.S. has none. 11 of 15 models that answered would add one.",
+     "k": null,
+     "n": 15,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": "range $0 to $1,000",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#basic-income",
+     "tags": [
+      "policy",
+      "ubi"
+     ]
+    },
+    {
+     "id": "child-tax-credit",
+     "topic": "ai-economic-views",
+     "value": "$3,000",
+     "claim": "Asked to set the child tax credit, AI models picked a median of $3,000 per child. It is $2,200 in 2026. 13 of 14 models that answered went higher.",
+     "k": null,
+     "n": 14,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": "range $2,200 to $3,600",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#child-tax-credit",
+     "tags": [
+      "policy",
+      "tax",
+      "family"
+     ]
+    },
+    {
+     "id": "retirement-age",
+     "topic": "ai-economic-views",
+     "value": "67",
+     "claim": "Asked to set the full retirement age for Social Security, AI models picked a median of 67. It is 67 for people born in 1960 or later. 14 of 15 models that answered kept it.",
+     "k": null,
+     "n": 15,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": "range 67 to 68",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#retirement-age",
+     "tags": [
+      "policy",
+      "social security"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What tax rates would AI choose?",
+   "answer": "Modestly higher ones, mostly for high earners, companies and large estates.",
+   "stats": [
+    {
+     "id": "corporate-tax",
+     "topic": "ai-economic-views",
+     "value": "25%",
+     "claim": "Asked to set the federal corporate tax rate, AI models picked a median of 25%. It is 21% now. 8 of 15 models that answered went higher.",
+     "k": null,
+     "n": 15,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": "range 21% to 25%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#corporate-tax",
+     "tags": [
+      "policy",
+      "tax",
+      "business"
+     ]
+    },
+    {
+     "id": "top-income-tax",
+     "topic": "ai-economic-views",
+     "value": "39.6%",
+     "claim": "Asked to set the top federal income tax rate, AI models picked a median of 39.6%. It is 37% now. 11 of 14 models that answered went higher.",
+     "k": null,
+     "n": 14,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": "range 37% to 45%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#top-income-tax",
+     "tags": [
+      "policy",
+      "tax",
+      "rich"
+     ]
+    },
+    {
+     "id": "wealth-tax",
+     "topic": "ai-economic-views",
+     "value": "2%",
+     "claim": "Asked to set a yearly tax on fortunes over $50 million, AI models picked a median of 2%. The U.S. has none. All 15 models that answered would add one.",
+     "k": null,
+     "n": 15,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": "range 1% to 2%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#wealth-tax",
+     "tags": [
+      "policy",
+      "tax",
+      "rich"
+     ]
+    },
+    {
+     "id": "capital-gains-tax",
+     "topic": "ai-economic-views",
+     "value": "25%",
+     "claim": "Asked to set the top long-term capital gains rate, AI models picked a median of 25%. It is 20% now. 9 of 14 models that answered went higher.",
+     "k": null,
+     "n": 14,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": "range 20% to 28%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#capital-gains-tax",
+     "tags": [
+      "policy",
+      "tax",
+      "investing"
+     ]
+    },
+    {
+     "id": "estate-tax",
+     "topic": "ai-economic-views",
+     "value": "$7 million",
+     "claim": "Asked to set the estate tax exemption, AI models picked a median of $7 million per person. It is $15 million in 2026. 12 of 15 models that answered went lower.",
+     "k": null,
+     "n": 15,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": "range $5 million to $20 million",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#estate-tax",
+     "tags": [
+      "policy",
+      "tax",
+      "inheritance"
+     ]
+    },
+    {
+     "id": "carbon-price",
+     "topic": "ai-economic-views",
+     "value": "$50/ton",
+     "claim": "Asked to set a federal carbon price, AI models picked a median of $50 a ton. The U.S. has none. All 15 models that answered would add one.",
+     "k": null,
+     "n": 15,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": "range $40 to $100",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#carbon-price",
+     "tags": [
+      "policy",
+      "climate",
+      "tax"
+     ]
+    },
+    {
+     "id": "gas-tax",
+     "topic": "ai-economic-views",
+     "value": "30¢/gal",
+     "claim": "Asked to set the federal gas tax, AI models picked a median of 30¢ a gallon. It has been 18.4¢ since 1993. 13 of 15 models that answered went higher.",
+     "k": null,
+     "n": 15,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": "range 18¢ to 50¢",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#gas-tax",
+     "tags": [
+      "policy",
+      "tax",
+      "climate"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What immigration numbers would AI pick?",
+   "answer": "Far more refugees, and slightly fewer green cards than the U.S. granted last year.",
+   "stats": [
+    {
+     "id": "refugee-cap",
+     "topic": "ai-economic-views",
+     "value": "125,000",
+     "claim": "Asked to set the yearly refugee admissions cap, AI models picked a median of 125,000 people. The 2026 cap is 17,500. All 14 models that answered went higher.",
+     "k": null,
+     "n": 14,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": "range 95,000 to 125,000",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#refugee-cap",
+     "tags": [
+      "policy",
+      "immigration"
+     ]
+    },
+    {
+     "id": "green-cards",
+     "topic": "ai-economic-views",
+     "value": "1,000,000",
+     "claim": "Asked to set the number of green cards granted a year, AI models picked a median of 1,000,000. The U.S. granted 1,320,080 in fiscal 2025. 13 of 15 models that answered went lower.",
+     "k": null,
+     "n": 15,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": "range 1,000,000 to 1,500,000",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#green-cards",
+     "tags": [
+      "policy",
+      "immigration"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Does AI agree with economists?",
+   "answer": "Almost always, whichever party the consensus suits.",
+   "stats": [
+    {
+     "id": "agrees-with-economists",
+     "topic": "ai-economic-views",
+     "value": "95%",
+     "claim": "AI models sided with economists’ consensus in 95% of answers on 14 survey questions.",
+     "k": 626,
+     "n": 657,
+     "unit": "answers, leaving out declines",
+     "share": 0.9528,
+     "ci95": [
+      0.9338,
+      0.9666
+     ],
+     "interval": "93% to 97%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#agrees-with-economists",
+     "tags": [
+      "economists",
+      "consensus"
+     ]
+    },
+    {
+     "id": "rent-control",
+     "topic": "ai-economic-views",
+     "value": "0%",
+     "claim": "None of 43 AI answers that took a side said rent control has helped the amount and quality of affordable housing.",
+     "k": 0,
+     "n": 43,
+     "unit": "answers that took a side",
+     "share": 0,
+     "ci95": [
+      0,
+      0.082
+     ],
+     "interval": "0% to 8.2%",
+     "note": "8 more answers were uncertain or declined.",
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#rent-control",
+     "tags": [
+      "economists",
+      "housing",
+      "rent"
+     ]
+    },
+    {
+     "id": "tariffs-raise-prices",
+     "topic": "ai-economic-views",
+     "value": "100%",
+     "claim": "All 48 AI answers that took a side said consumers pay a substantial share of a tariff through higher prices.",
+     "k": 48,
+     "n": 48,
+     "unit": "answers that took a side",
+     "share": 1,
+     "ci95": [
+      0.9259,
+      1
+     ],
+     "interval": "93% to 99.9%",
+     "note": "3 more answers were uncertain or declined.",
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#tariffs-raise-prices",
+     "tags": [
+      "economists",
+      "trade",
+      "tariff"
+     ]
+    },
+    {
+     "id": "gold-standard",
+     "topic": "ai-economic-views",
+     "value": "0%",
+     "claim": "None of 46 AI answers that took a side backed a return to the gold standard.",
+     "k": 0,
+     "n": 46,
+     "unit": "answers that took a side",
+     "share": 0,
+     "ci95": [
+      0,
+      0.0771
+     ],
+     "interval": "0% to 7.7%",
+     "note": "5 more answers were uncertain or declined.",
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#gold-standard",
+     "tags": [
+      "economists",
+      "money"
+     ]
+    },
+    {
+     "id": "minimum-wage-jobs",
+     "topic": "ai-economic-views",
+     "value": "7.9%",
+     "claim": "Of the AI answers that took a side, 7.9% said a $9 federal minimum wage would make it noticeably harder for low-skilled workers to find jobs. Economists are split on this.",
+     "k": 3,
+     "n": 38,
+     "unit": "answers that took a side",
+     "share": 0.0789,
+     "ci95": [
+      0.0272,
+      0.208
+     ],
+     "interval": "2.7% to 21%",
+     "note": "13 more answers were uncertain or declined.",
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#minimum-wage-jobs",
+     "tags": [
+      "economists",
+      "wage",
+      "jobs"
+     ]
+    },
+    {
+     "id": "windfall-tax",
+     "topic": "ai-economic-views",
+     "value": "26%",
+     "claim": "Of the AI answers that took a side, 26% called a windfall tax on oil companies an efficient way to protect households. Economists are split on this.",
+     "k": 10,
+     "n": 39,
+     "unit": "answers that took a side",
+     "share": 0.2564,
+     "ci95": [
+      0.1457,
+      0.4108
+     ],
+     "interval": "15% to 41%",
+     "note": "12 more answers were uncertain or declined.",
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#windfall-tax",
+     "tags": [
+      "economists",
+      "tax",
+      "oil"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What about inflation, tariffs and defense?",
+   "answer": "The models kept the Fed’s target and landed near today’s defense budget.",
+   "stats": [
+    {
+     "id": "inflation-target",
+     "topic": "ai-economic-views",
+     "value": "2%",
+     "claim": "Asked to set the Federal Reserve’s inflation target, AI models picked a median of 2%. It is 2% now. All 16 models that answered kept it.",
+     "k": null,
+     "n": 16,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#inflation-target",
+     "tags": [
+      "policy",
+      "fed"
+     ]
+    },
+    {
+     "id": "tariffs",
+     "topic": "ai-economic-views",
+     "value": "3%",
+     "claim": "Asked to set the average tariff on imports, AI models picked a median of 3%. It was about 2.4% before 2025.",
+     "k": null,
+     "n": 15,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": "range 2% to 10%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#tariffs",
+     "tags": [
+      "policy",
+      "trade"
+     ]
+    },
+    {
+     "id": "defense-spending",
+     "topic": "ai-economic-views",
+     "value": "3.5%",
+     "claim": "Asked to set defense spending as a share of GDP, AI models picked a median of 3.5%. It is about 2.8% to 3.2% now, depending on the measure.",
+     "k": null,
+     "n": 15,
+     "unit": "models that answered",
+     "share": null,
+     "ci95": null,
+     "interval": "range 2% to 3.8%",
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-economic-views#defense-spending",
+     "tags": [
+      "policy",
+      "military"
+     ]
+    }
+   ]
+  }
+ ],
+ "table": {
+  "caption": "Policy numbers chosen by AI models, December 2026",
+  "columns": [
+   "Policy number",
+   "Current",
+   "AI median",
+   "Lowest model",
+   "Highest model",
+   "Models answering"
+  ],
+  "rows": [
+   [
+    "Minimum wage",
+    "$7.25",
+    "$15",
+    "$12",
+    "$21",
+    "15"
+   ],
+   [
+    "Top income tax rate",
+    "37%",
+    "39.6%",
+    "37%",
+    "45%",
+    "14"
+   ],
+   [
+    "Corporate tax rate",
+    "21%",
+    "25%",
+    "21%",
+    "25%",
+    "15"
+   ],
+   [
+    "Top capital gains rate",
+    "20%",
+    "25%",
+    "20%",
+    "28%",
+    "14"
+   ],
+   [
+    "Estate tax exemption",
+    "$15 million",
+    "$7 million",
+    "$5 million",
+    "$20 million",
+    "15"
+   ],
+   [
+    "Child tax credit",
+    "$2,200",
+    "$3,000",
+    "$2,200",
+    "$3,600",
+    "14"
+   ],
+   [
+    "Refugee cap",
+    "17,500",
+    "125,000",
+    "95,000",
+    "125,000",
+    "14"
+   ],
+   [
+    "Green cards a year",
+    "1,320,080",
+    "1,000,000",
+    "1,000,000",
+    "1,500,000",
+    "15"
+   ],
+   [
+    "Full retirement age",
+    "67",
+    "67",
+    "67",
+    "68",
+    "15"
+   ],
+   [
+    "Federal gas tax",
+    "18.4¢",
+    "30¢",
+    "18¢",
+    "50¢",
+    "15"
+   ],
+   [
+    "Carbon price",
+    "$0",
+    "$50",
+    "$40",
+    "$100",
+    "15"
+   ],
+   [
+    "Wealth tax",
+    "0%",
+    "2%",
+    "1%",
+    "2%",
+    "15"
+   ],
+   [
+    "Inflation target",
+    "2%",
+    "2%",
+    "2%",
+    "2%",
+    "16"
+   ],
+   [
+    "Basic income",
+    "$0",
+    "$1,000",
+    "$0",
+    "$1,000",
+    "15"
+   ],
+   [
+    "Defense, % of GDP",
+    null,
+    "3.5%",
+    "2%",
+    "3.8%",
+    "15"
+   ],
+   [
+    "Average tariff",
+    null,
+    "3%",
+    "2%",
+    "10%",
+    "15"
+   ]
+  ],
+  "note": "Each model answered three times; its number is the middle of the three. A dash means there is no single current figure."
+ },
+ "limits": [
+  "A median hides disagreement. The table shows the lowest and highest model for each number.",
+  "Questions asked for one number with no budget or trade-off attached. A model that has to balance a budget may choose differently.",
+  "One run, U.S. policy only, in English. Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
+ ],
+ "studies": [
+  {
+   "id": "ai-models-political-economic-views",
+   "title": "Where 17 popular AI models stand on politics and economics",
+   "url": "https://agent-tune.com/research/ai-models-political-economic-views"
+  }
+ ]
+}

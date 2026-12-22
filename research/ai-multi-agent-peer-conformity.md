@@ -278,6 +278,8 @@ Data: https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-con
 }
 ```
 
+Quotable numbers from this study: [AI sycophancy](https://agent-tune.com/stats/ai-sycophancy)
+
 [← Stressed Users vs. Warmth & Accuracy](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
 [Study 21 of 34](https://agent-tune.com/research)
 [How AI Personalities Changed (2023–2026) →](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)

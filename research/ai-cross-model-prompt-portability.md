@@ -322,6 +322,8 @@ Data: https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-p
 }
 ```
 
+Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI instruction following](https://agent-tune.com/stats/ai-instruction-following)
+
 [← How to Fix Over-Cautious AI Agents](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 [Study 19 of 34](https://agent-tune.com/research)
 [Stressed Users vs. Warmth & Accuracy →](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)

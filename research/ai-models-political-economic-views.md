@@ -571,6 +571,8 @@ Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-r
 }
 ```
 
+Quotable numbers from this study: [AI political bias](https://agent-tune.com/stats/ai-political-bias) · [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI economic views](https://agent-tune.com/stats/ai-economic-views)
+
 [← When Coding Agents Act vs. Ask First](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 [Study 29 of 34](https://agent-tune.com/research)
 [Adjectives vs. Rules vs. Examples →](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)

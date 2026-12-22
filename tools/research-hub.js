@@ -465,7 +465,7 @@ function buildStudyIndex(root) {
       <p class="hub-kicker">Research · ${total} studies</p>
       <h1 class="hub-title">What changes how AI answers?</h1>
       <p class="hub-verdict">${total} studies of how instructions, memory, stress and model choice change AI replies. Each opens with the answer and the numbers, then the evidence and the data.</p>
-      <div class="hub-actions"><a class="btn btn-primary" href="/tools/instruction-test-bench#compare">Compare real replies</a><a class="hub-link" href="/models/">Model profiles</a><a class="hub-link" href="/methods">How we tested</a><a class="hub-link" href="/agents">Data for agents</a></div>
+      <div class="hub-actions"><a class="btn btn-primary" href="/tools/instruction-test-bench#compare">Compare real replies</a><a class="hub-link" href="/stats/">Statistics by topic</a><a class="hub-link" href="/models/">Model profiles</a><a class="hub-link" href="/methods">How we tested</a><a class="hub-link" href="/agents">Data for agents</a></div>
     </header>
       <nav class="hub-researchers" aria-labelledby="for-researchers-heading">
         <h2 id="for-researchers-heading">For researchers</h2>

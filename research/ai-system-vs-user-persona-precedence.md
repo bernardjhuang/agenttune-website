@@ -289,6 +289,8 @@ Data: https://agent-tune.com/research/data/november-2026-ai-system-vs-user-perso
 }
 ```
 
+Quotable numbers from this study: [AI instruction following](https://agent-tune.com/stats/ai-instruction-following)
+
 [← Open-Weight AI Models Tested](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 [Study 13 of 34](https://agent-tune.com/research)
 [Does Yelling Create Over-Cautious Rules? →](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)

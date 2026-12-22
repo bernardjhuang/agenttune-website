@@ -336,6 +336,8 @@ Data: https://agent-tune.com/research/data/november-2026-sycophancy-pushback-res
 }
 ```
 
+Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI sycophancy](https://agent-tune.com/stats/ai-sycophancy)
+
 [← Adjectives vs. Rules vs. Examples](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 [Study 31 of 34](https://agent-tune.com/research)
 [When AI Forgets Your Rules Mid-Chat →](https://agent-tune.com/research/ai-persona-half-life-context-drift)

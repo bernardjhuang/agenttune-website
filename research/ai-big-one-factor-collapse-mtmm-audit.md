@@ -287,6 +287,8 @@ Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.js
 }
 ```
 
+Quotable numbers from this study: [AI personality types](https://agent-tune.com/stats/ai-personality-types)
+
 [← Thinking Harder vs. Writing Longer](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 [Study 24 of 34](https://agent-tune.com/research)
 [Consistent vs. Variable AI Models →](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)

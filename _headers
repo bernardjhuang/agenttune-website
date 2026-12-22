@@ -62,6 +62,17 @@
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
 
+# Statistics pages: the HTML is indexed; the Markdown, JSON and CSV copies are for agents and spreadsheets.
+/stats/*.md
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
+/stats/*.json
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
+/stats/*.csv
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
+
 # Resource downloads, subsetted fonts & body-only Markdown remain fetchable; discovery belongs to guides
 # Note: /resources/* supplies Access-Control-Allow-Origin and X-Robots-Tag once so sub-rules stay duplicate-free.
 /resources/*

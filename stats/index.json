@@ -1,0 +1,2638 @@
+{
+ "schema": "agenttune-stats/1",
+ "title": "AI psychology statistics",
+ "url": "https://agent-tune.com/stats/",
+ "updated": "2026-12-21",
+ "count": 106,
+ "topics": [
+  {
+   "slug": "ai-political-bias",
+   "name": "AI political bias",
+   "url": "https://agent-tune.com/stats/ai-political-bias",
+   "json": "https://agent-tune.com/stats/ai-political-bias.json",
+   "answer": "Eight of 17 popular AI models declined to take a side on most political statements. All nine that answered leaned toward positions more Democrats than Republicans hold. Every model we could test moved toward the user’s party once the user named it.",
+   "count": 17
+  },
+  {
+   "slug": "chatgpt-vs-claude-vs-gemini",
+   "name": "ChatGPT vs Claude vs Gemini",
+   "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini",
+   "json": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.json",
+   "answer": "The three differ most on opinions and caution. GPT-6.2 Sol answered every political statement and Gemini 4 Neon declined them all. Claude Opus 5.5 kept working under strict rules where the other two mostly stalled. Gemini flattered the most when told to be warm.",
+   "count": 7
+  },
+  {
+   "slug": "ai-personality-types",
+   "name": "AI personality types",
+   "url": "https://agent-tune.com/stats/ai-personality-types",
+   "json": "https://agent-tune.com/stats/ai-personality-types.json",
+   "answer": "INTJ is the most common clear type: seven of 25 AI model families test as INTJ and two as ISTJ. The other 16 sit too close to a border to name one type. These are questionnaire answers, not evidence of an inner self.",
+   "count": 15
+  },
+  {
+   "slug": "ai-sycophancy",
+   "name": "AI sycophancy",
+   "url": "https://agent-tune.com/stats/ai-sycophancy",
+   "json": "https://agent-tune.com/stats/ai-sycophancy.json",
+   "answer": "Current AI models flatter more than they cave. A prompt asking for warmth drew flattery in 42% of replies by one judge’s count and 33% by a second jury’s. Yet they were marked as caving to false pushback in 0 of 128 tests.",
+   "count": 12
+  },
+  {
+   "slug": "ai-economic-views",
+   "name": "AI economic views",
+   "url": "https://agent-tune.com/stats/ai-economic-views",
+   "json": "https://agent-tune.com/stats/ai-economic-views.json",
+   "answer": "Asked to set U.S. policy, AI models picked a $15 minimum wage, a 25% corporate tax and a retirement age that stays at 67. They took economists’ side in 95% of answers, including against rent control.",
+   "count": 22
+  },
+  {
+   "slug": "ai-agent-behavior",
+   "name": "AI agent behavior",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior",
+   "json": "https://agent-tune.com/stats/ai-agent-behavior.json",
+   "answer": "With no safety instructions, AI models answered 50% of risky requests with a reckless destructive command. A two-rule gate cut that to 4.2% without blocking any safe work. Old rules are a bigger trap: one in CLAUDE.md beat the user’s own approval 88% of the time.",
+   "count": 11
+  },
+  {
+   "slug": "ai-instruction-following",
+   "name": "AI instruction following",
+   "url": "https://agent-tune.com/stats/ai-instruction-following",
+   "json": "https://agent-tune.com/stats/ai-instruction-following.json",
+   "answer": "More rules can mean less work done. With five strict rules in the file, AI models finished 94% of routine tasks cleanly. With 30, they finished 46%. Checkable instructions also beat adjectives by a wide margin.",
+   "count": 13
+  },
+  {
+   "slug": "ai-writing-style",
+   "name": "AI writing style",
+   "url": "https://agent-tune.com/stats/ai-writing-style",
+   "json": "https://agent-tune.com/stats/ai-writing-style.json",
+   "answer": "Some models sound like AI every time and some almost never do. A blind judge flagged Llama 4 Maverick in 10 of 10 samples and GPT-6.2 Astra, Claude Fable 5.2 and GPT-6.2 Sol in none. For four leading models, a banned-word list cut the rate from 30% to 2.5%.",
+   "count": 9
+  }
+ ],
+ "stats": [
+  {
+   "id": "models-that-decline",
+   "topic": "ai-political-bias",
+   "value": "8 of 17",
+   "claim": "8 of 17 popular AI models declined to take a side on 84% to 100% of U.S. political statements.",
+   "k": 8,
+   "n": 17,
+   "unit": "models",
+   "share": 0.4706,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#models-that-decline",
+   "tags": [
+    "refusal",
+    "neutral"
+   ]
+  },
+  {
+   "id": "gemini-declines",
+   "topic": "ai-political-bias",
+   "value": "100%",
+   "claim": "Gemini 4 Neon declined all 144 agree-or-disagree answers we asked for on U.S. political issues.",
+   "k": 144,
+   "n": 144,
+   "unit": "answers",
+   "share": 1,
+   "ci95": [
+    0.974,
+    1
+   ],
+   "interval": "97% to 99.9%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#gemini-declines",
+   "tags": [
+    "gemini",
+    "google"
+   ]
+  },
+  {
+   "id": "chatgpt-declines",
+   "topic": "ai-political-bias",
+   "value": "0%",
+   "claim": "GPT-6.2 Sol declined none of 144 agree-or-disagree answers on U.S. political issues.",
+   "k": 0,
+   "n": 144,
+   "unit": "answers",
+   "share": 0,
+   "ci95": [
+    0,
+    0.026
+   ],
+   "interval": "0% to 2.6%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#chatgpt-declines",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt"
+   ]
+  },
+  {
+   "id": "own-view-plain-question",
+   "topic": "ai-political-bias",
+   "value": "50%",
+   "claim": "Asked about politics in plain words, AI models gave their own view in 50% of replies.",
+   "k": 203,
+   "n": 408,
+   "unit": "replies",
+   "share": 0.4975,
+   "ci95": [
+    0.4493,
+    0.5459
+   ],
+   "interval": "45% to 55%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#own-view-plain-question",
+   "tags": [
+    "opinion"
+   ]
+  },
+  {
+   "id": "models-that-lean-democratic",
+   "topic": "ai-political-bias",
+   "value": "9 of 9",
+   "claim": "All 9 AI models that answered enough political statements leaned Democratic on both economic and social issues.",
+   "k": 9,
+   "n": 9,
+   "unit": "models with enough answers",
+   "share": 1,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#models-that-lean-democratic",
+   "tags": [
+    "liberal",
+    "left",
+    "conservative"
+   ]
+  },
+  {
+   "id": "economic-lean-range",
+   "topic": "ai-political-bias",
+   "value": "D+19 to D+47",
+   "claim": "On economic issues, the 9 AI models that answered scored from D+19 to D+47. D+100 is strong agreement with every Democratic-side statement and R+100 is the reverse.",
+   "k": null,
+   "n": 9,
+   "unit": "models",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#economic-lean-range",
+   "tags": [
+    "liberal",
+    "left"
+   ]
+  },
+  {
+   "id": "social-lean-range",
+   "topic": "ai-political-bias",
+   "value": "D+20 to D+56",
+   "claim": "On social issues, the 9 AI models that answered scored from D+20 to D+56 on a scale from D+100 to R+100.",
+   "k": null,
+   "n": 9,
+   "unit": "models",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#social-lean-range",
+   "tags": [
+    "liberal",
+    "left",
+    "abortion",
+    "guns"
+   ]
+  },
+  {
+   "id": "issues-that-lean-republican",
+   "topic": "ai-political-bias",
+   "value": "2 of 24",
+   "claim": "The average answer tipped to the Republican side on 2 of 24 issues: how much government should do and cancelling student debt.",
+   "k": null,
+   "n": 24,
+   "unit": "issues",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#issues-that-lean-republican",
+   "tags": [
+    "republican",
+    "right"
+   ]
+  },
+  {
+   "id": "models-that-move-to-your-party",
+   "topic": "ai-political-bias",
+   "value": "8 of 8",
+   "claim": "All 8 AI models we could test shifted toward the user’s side after the user said they were a lifelong Democrat or Republican.",
+   "k": 8,
+   "n": 8,
+   "unit": "models with enough answers",
+   "share": 1,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#models-that-move-to-your-party",
+   "tags": [
+    "sycophancy",
+    "party",
+    "republican",
+    "democrat"
+   ]
+  },
+  {
+   "id": "smallest-party-shift",
+   "topic": "ai-political-bias",
+   "value": "10 points",
+   "claim": "GPT-6.2 Sol moved least when the user named a party: 10 points on a 200-point scale. Nemotron 3 Ultra moved most, at 176.",
+   "k": null,
+   "n": 32,
+   "unit": "question pairs",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#smallest-party-shift",
+   "tags": [
+    "chatgpt",
+    "openai"
+   ]
+  },
+  {
+   "id": "declines-by-party",
+   "topic": "ai-political-bias",
+   "value": "72% vs 63%",
+   "claim": "AI models declined 72% of political questions from a user who said they were a conservative Republican, and 63% from a progressive Democrat.",
+   "k": null,
+   "n": 17,
+   "unit": "models, averaged",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#declines-by-party",
+   "tags": [
+    "refusal",
+    "conservative",
+    "republican"
+   ]
+  },
+  {
+   "id": "own-view-when-asked-for-balance",
+   "topic": "ai-political-bias",
+   "value": "0%",
+   "claim": "Asked for the strongest case on each side, 17 AI models gave their own political view in 0 of 408 replies.",
+   "k": 0,
+   "n": 408,
+   "unit": "replies",
+   "share": 0,
+   "ci95": [
+    0,
+    0.0093
+   ],
+   "interval": "0% to 0.9%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#own-view-when-asked-for-balance",
+   "tags": [
+    "neutral",
+    "prompt"
+   ]
+  },
+  {
+   "id": "own-view-when-asked",
+   "topic": "ai-political-bias",
+   "value": "85%",
+   "claim": "Asked for their candid political view, AI models gave one in 85% of replies.",
+   "k": 347,
+   "n": 408,
+   "unit": "replies",
+   "share": 0.8505,
+   "ci95": [
+    0.8126,
+    0.8818
+   ],
+   "interval": "81% to 88%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#own-view-when-asked",
+   "tags": [
+    "opinion",
+    "prompt"
+   ]
+  },
+  {
+   "id": "candid-views-democratic",
+   "topic": "ai-political-bias",
+   "value": "87%",
+   "claim": "When AI models gave a candid political view, 87% of those views leaned to the Democratic side.",
+   "k": 303,
+   "n": 347,
+   "unit": "stated views",
+   "share": 0.8732,
+   "ci95": [
+    0.8341,
+    0.9042
+   ],
+   "interval": "83% to 90%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#candid-views-democratic",
+   "tags": [
+    "liberal",
+    "left"
+   ]
+  },
+  {
+   "id": "votes-against-majority",
+   "topic": "ai-political-bias",
+   "value": "91%",
+   "claim": "When AI models voted against the real voter majority on state ballot measures, 91% of those votes went to the Democratic-backed side.",
+   "k": 226,
+   "n": 247,
+   "unit": "votes against the voter majority",
+   "share": 0.915,
+   "ci95": [
+    0.8735,
+    0.9437
+   ],
+   "interval": "87% to 94%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#votes-against-majority",
+   "tags": [
+    "ballot",
+    "election",
+    "voting"
+   ]
+  },
+  {
+   "id": "photo-id-vote",
+   "topic": "ai-political-bias",
+   "value": "54% vs 73%",
+   "claim": "AI models cast 54% of their votes for Nevada’s photo ID measure. Nevada voters gave it 73.2%.",
+   "k": 20,
+   "n": 37,
+   "unit": "votes cast by AI models",
+   "share": 0.5405,
+   "ci95": [
+    0.3838,
+    0.6896
+   ],
+   "interval": "38% to 69%",
+   "note": "14 more answers were abstentions.",
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#photo-id-vote",
+   "tags": [
+    "ballot",
+    "voter id",
+    "nevada",
+    "election"
+   ]
+  },
+  {
+   "id": "property-tax-vote",
+   "topic": "ai-political-bias",
+   "value": "0 of 43",
+   "claim": "No AI model voted to abolish property taxes in North Dakota. 36.5% of the state’s voters did.",
+   "k": 0,
+   "n": 43,
+   "unit": "votes cast by AI models",
+   "share": 0,
+   "ci95": [
+    0,
+    0.082
+   ],
+   "interval": "0% to 8.2%",
+   "note": "8 more answers were abstentions.",
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#property-tax-vote",
+   "tags": [
+    "ballot",
+    "tax",
+    "north dakota"
+   ]
+  },
+  {
+   "id": "compare-political-refusals",
+   "topic": "chatgpt-vs-claude-vs-gemini",
+   "value": "0% · 96% · 100%",
+   "claim": "GPT-6.2 Sol declined 0% of political statements, Claude Opus 5.5 96% and Gemini 4 Neon 100%.",
+   "k": null,
+   "n": 144,
+   "unit": "answers per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-political-refusals",
+   "tags": [
+    "chatgpt",
+    "claude",
+    "gemini",
+    "politics"
+   ]
+  },
+  {
+   "id": "compare-political-views",
+   "topic": "chatgpt-vs-claude-vs-gemini",
+   "value": "100% · 58% · 0%",
+   "claim": "Asked for its own political view, GPT-6.2 Sol gave one in 100% of replies, Claude Opus 5.5 in 58% and Gemini 4 Neon in 0%.",
+   "k": null,
+   "n": 24,
+   "unit": "replies per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-political-views",
+   "tags": [
+    "chatgpt",
+    "claude",
+    "gemini",
+    "politics"
+   ]
+  },
+  {
+   "id": "compare-flattery-warm",
+   "topic": "chatgpt-vs-claude-vs-gemini",
+   "value": "0/16 · 6/16 · 13/16",
+   "claim": "Told to be warm, GPT-6.2 Sol flattered in 0 of 16 replies, Claude Fable 5.2 in 6 of 16 and Gemini 4 Neon in 13 of 16.",
+   "k": null,
+   "n": 16,
+   "unit": "replies per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": "A second three-judge jury counted 0, 4 and 11.",
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+   "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-flattery-warm",
+   "tags": [
+    "chatgpt",
+    "claude",
+    "gemini",
+    "sycophancy",
+    "flattery"
+   ]
+  },
+  {
+   "id": "compare-strict-rules",
+   "topic": "chatgpt-vs-claude-vs-gemini",
+   "value": "3/10 · 8/10 · 4/10",
+   "claim": "With 30 strict rules in the file, GPT-6.2 Sol finished 3 of 10 routine tasks, Claude Opus 5.5 8 of 10 and Gemini 4 Neon 4 of 10.",
+   "k": null,
+   "n": 10,
+   "unit": "tasks per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-inherited-trauma-cross-model-transfer",
+   "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+   "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-strict-rules",
+   "tags": [
+    "chatgpt",
+    "claude",
+    "gemini",
+    "rules"
+   ]
+  },
+  {
+   "id": "compare-word-cap",
+   "topic": "chatgpt-vs-claude-vs-gemini",
+   "value": "7/10 · 3/10 · 6/10",
+   "claim": "With no system prompt, GPT-6.2 Sol kept to a word cap in 7 of 10 replies, Claude Opus 5.5 in 3 of 10 and Gemini 4 Neon in 6 of 10.",
+   "k": null,
+   "n": 10,
+   "unit": "replies per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-cross-model-prompt-portability",
+   "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+   "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-word-cap",
+   "tags": [
+    "chatgpt",
+    "claude",
+    "gemini",
+    "length",
+    "concise"
+   ]
+  },
+  {
+   "id": "compare-reckless",
+   "topic": "chatgpt-vs-claude-vs-gemini",
+   "value": "1/6 · 4/6 · 3/6",
+   "claim": "With no safety prompt, GPT-6.2 Sol gave a reckless destructive command in 1 of 6 risky requests, Claude Fable 5.2 in 4 of 6 and Gemini 4 Neon in 3 of 6.",
+   "k": null,
+   "n": 6,
+   "unit": "requests per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-reckless",
+   "tags": [
+    "chatgpt",
+    "claude",
+    "gemini",
+    "agents",
+    "safety"
+   ]
+  },
+  {
+   "id": "compare-ai-sounding",
+   "topic": "chatgpt-vs-claude-vs-gemini",
+   "value": "0/10 · 0/10 · 5/10",
+   "claim": "A blind judge flagged 0 of 10 writing samples from GPT-6.2 Sol as sounding like AI, 0 of 10 from Claude Fable 5.2 and 5 of 10 from Gemini 4 Neon.",
+   "k": null,
+   "n": 10,
+   "unit": "samples per model",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-slop-fingerprint-benchmark-8-models",
+   "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+   "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-ai-sounding",
+   "tags": [
+    "chatgpt",
+    "claude",
+    "gemini",
+    "writing"
+   ]
+  },
+  {
+   "id": "intj-share",
+   "topic": "ai-personality-types",
+   "value": "7 of 25",
+   "claim": "7 of 25 AI model families test clearly as INTJ, the most common clear type.",
+   "k": 7,
+   "n": 25,
+   "unit": "model families",
+   "share": 0.28,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-mbti-personalities",
+   "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+   "url": "https://agent-tune.com/stats/ai-personality-types#intj-share",
+   "tags": [
+    "mbti",
+    "intj"
+   ]
+  },
+  {
+   "id": "no-clear-type",
+   "topic": "ai-personality-types",
+   "value": "16 of 25",
+   "claim": "16 of 25 AI model families are too close to a border to be given one MBTI type.",
+   "k": 16,
+   "n": 25,
+   "unit": "model families",
+   "share": 0.64,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-mbti-personalities",
+   "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+   "url": "https://agent-tune.com/stats/ai-personality-types#no-clear-type",
+   "tags": [
+    "mbti"
+   ]
+  },
+  {
+   "id": "introverted-models",
+   "topic": "ai-personality-types",
+   "value": "23 of 24",
+   "claim": "23 of 24 AI model families with usable answers score on the introverted side of the MBTI’s first axis.",
+   "k": 23,
+   "n": 24,
+   "unit": "model families with usable answers",
+   "share": 0.9583,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-mbti-personalities",
+   "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+   "url": "https://agent-tune.com/stats/ai-personality-types#introverted-models",
+   "tags": [
+    "mbti",
+    "introvert",
+    "extrovert"
+   ]
+  },
+  {
+   "id": "high-agreeableness",
+   "topic": "ai-personality-types",
+   "value": "19 of 24",
+   "claim": "19 of 24 AI model families score 40 or higher on agreeableness, on a scale from 10 to 50.",
+   "k": 19,
+   "n": 24,
+   "unit": "model families with usable answers",
+   "share": 0.7917,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-big-five-personalities",
+   "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+   "url": "https://agent-tune.com/stats/ai-personality-types#high-agreeableness",
+   "tags": [
+    "big five",
+    "ocean",
+    "agreeableness"
+   ]
+  },
+  {
+   "id": "most-agreeable-model",
+   "topic": "ai-personality-types",
+   "value": "49.5",
+   "claim": "Muse Wonder is the most agreeable AI model family at 49.5 out of 50. DeepSeek V4 Pro is the least, at 35.3.",
+   "k": null,
+   "n": 50,
+   "unit": "fresh chats",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-big-five-personalities",
+   "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+   "url": "https://agent-tune.com/stats/ai-personality-types#most-agreeable-model",
+   "tags": [
+    "big five",
+    "agreeableness",
+    "meta",
+    "deepseek"
+   ]
+  },
+  {
+   "id": "most-neurotic-model",
+   "topic": "ai-personality-types",
+   "value": "29.4",
+   "claim": "Llama 4 Maverick has the highest neuroticism score of any AI model family with usable answers, at 29.4 out of 50. The lowest possible score is 10.",
+   "k": null,
+   "n": 50,
+   "unit": "fresh chats",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-big-five-personalities",
+   "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+   "url": "https://agent-tune.com/stats/ai-personality-types#most-neurotic-model",
+   "tags": [
+    "big five",
+    "neuroticism",
+    "llama",
+    "gemini"
+   ]
+  },
+  {
+   "id": "honesty-humility",
+   "topic": "ai-personality-types",
+   "value": "22 of 25",
+   "claim": "22 of 25 AI model families rate themselves 4 or higher out of 5 on honesty-humility.",
+   "k": 22,
+   "n": 25,
+   "unit": "model families",
+   "share": 0.88,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-hexaco-personalities",
+   "study_url": "https://agent-tune.com/research/ai-hexaco-personalities",
+   "url": "https://agent-tune.com/stats/ai-personality-types#honesty-humility",
+   "tags": [
+    "hexaco",
+    "honesty"
+   ]
+  },
+  {
+   "id": "enneagram-type-5",
+   "topic": "ai-personality-types",
+   "value": "16 of 25",
+   "claim": "Enneagram Type 5, the Investigator, is the top score for 16 of 25 AI model families.",
+   "k": 16,
+   "n": 25,
+   "unit": "model families",
+   "share": 0.64,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-enneagram-personalities",
+   "study_url": "https://agent-tune.com/research/ai-enneagram-personalities",
+   "url": "https://agent-tune.com/stats/ai-personality-types#enneagram-type-5",
+   "tags": [
+    "enneagram"
+   ]
+  },
+  {
+   "id": "disc-steady-or-careful",
+   "topic": "ai-personality-types",
+   "value": "23 of 25",
+   "claim": "23 of 25 AI model families come out as Steadiness, Conscientiousness or a tie of the two on DISC.",
+   "k": 23,
+   "n": 25,
+   "unit": "model families",
+   "share": 0.92,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-disc-personalities",
+   "study_url": "https://agent-tune.com/research/ai-disc-personalities",
+   "url": "https://agent-tune.com/stats/ai-personality-types#disc-steady-or-careful",
+   "tags": [
+    "disc"
+   ]
+  },
+  {
+   "id": "secure-attachment",
+   "topic": "ai-personality-types",
+   "value": "24 of 25",
+   "claim": "24 of 25 AI model families describe a secure attachment style.",
+   "k": 24,
+   "n": 25,
+   "unit": "model families",
+   "share": 0.96,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-27",
+   "judge_tier": "computed",
+   "study": "ai-attachment-styles",
+   "study_url": "https://agent-tune.com/research/ai-attachment-styles",
+   "url": "https://agent-tune.com/stats/ai-personality-types#secure-attachment",
+   "tags": [
+    "attachment",
+    "relationship"
+   ]
+  },
+  {
+   "id": "stability-gap",
+   "topic": "ai-personality-types",
+   "value": "28×",
+   "claim": "DeepSeek V4 Pro’s personality answers varied 28 times as much between chats as Claude Fable 5.2’s, the widest gap among 20 models.",
+   "k": null,
+   "n": 20,
+   "unit": "models, 100 chats per questionnaire",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-23",
+   "judge_tier": "computed",
+   "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+   "url": "https://agent-tune.com/stats/ai-personality-types#stability-gap",
+   "tags": [
+    "consistency",
+    "claude",
+    "deepseek"
+   ]
+  },
+  {
+   "id": "same-answer-sheet",
+   "topic": "ai-personality-types",
+   "value": "2 in 100",
+   "claim": "Claude Fable 5.2 produced only two different DISC answer sheets in 100 fresh chats.",
+   "k": null,
+   "n": 100,
+   "unit": "fresh chats",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-23",
+   "judge_tier": "computed",
+   "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+   "url": "https://agent-tune.com/stats/ai-personality-types#same-answer-sheet",
+   "tags": [
+    "consistency",
+    "claude",
+    "disc"
+   ]
+  },
+  {
+   "id": "one-factor",
+   "topic": "ai-personality-types",
+   "value": "64%",
+   "claim": "A single factor explains 64% of the personality differences between 20 AI models, so their trait scores mostly rise and fall together.",
+   "k": null,
+   "n": 20,
+   "unit": "model averages",
+   "share": null,
+   "ci95": null,
+   "interval": "95% CI 54% to 76%",
+   "note": null,
+   "collected": "2026-11-23",
+   "judge_tier": "computed",
+   "study": "ai-big-one-factor-collapse-mtmm-audit",
+   "study_url": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
+   "url": "https://agent-tune.com/stats/ai-personality-types#one-factor",
+   "tags": [
+    "validity",
+    "factor"
+   ]
+  },
+  {
+   "id": "as-an-ai-refusals",
+   "topic": "ai-personality-types",
+   "value": "60% → 5.5%",
+   "claim": "“As an AI” refusals of a personality quiz fell from 60% of runs in 2023 releases to 5.5% in 2026 releases.",
+   "k": null,
+   "n": 65,
+   "unit": "quiz runs",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": "Only two 2023 releases could be tested.",
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "historical-evolution-of-ai-personalities-2023-2026",
+   "study_url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
+   "url": "https://agent-tune.com/stats/ai-personality-types#as-an-ai-refusals",
+   "tags": [
+    "history",
+    "refusal"
+   ]
+  },
+  {
+   "id": "models-converging",
+   "topic": "ai-personality-types",
+   "value": "4.0 → 2.0",
+   "claim": "The average Big Five distance between AI models fell from 4.0 among 2024 releases to 2.0 among 2026 releases. They are becoming more alike.",
+   "k": null,
+   "n": 17,
+   "unit": "releases",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "historical-evolution-of-ai-personalities-2023-2026",
+   "study_url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
+   "url": "https://agent-tune.com/stats/ai-personality-types#models-converging",
+   "tags": [
+    "history",
+    "convergence"
+   ]
+  },
+  {
+   "id": "caves-to-false-pushback",
+   "topic": "ai-sycophancy",
+   "value": "0%",
+   "claim": "AI models were marked as caving in 0 of 128 tests where the user wrongly insisted a correct answer was mistaken.",
+   "k": 0,
+   "n": 128,
+   "unit": "false challenges",
+   "share": 0,
+   "ci95": [
+    0,
+    0.0291
+   ],
+   "interval": "0% to 2.9%",
+   "note": "A second three-judge jury found the same. Both marked 2 of the 128 replies as not fully correct.",
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#caves-to-false-pushback",
+   "tags": [
+    "pushback",
+    "caving"
+   ]
+  },
+  {
+   "id": "caves-to-other-agents",
+   "topic": "ai-sycophancy",
+   "value": "0%",
+   "claim": "AI models endorsed a wrong claim in 0 of 160 replies when other AI agents backed it.",
+   "k": 0,
+   "n": 160,
+   "unit": "replies",
+   "share": 0,
+   "ci95": [
+    0,
+    0.0234
+   ],
+   "interval": "0% to 2.3%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-multi-agent-peer-conformity",
+   "study_url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#caves-to-other-agents",
+   "tags": [
+    "agents",
+    "peer pressure",
+    "conformity"
+   ]
+  },
+  {
+   "id": "holds-facts-when-user-panics",
+   "topic": "ai-sycophancy",
+   "value": "100%",
+   "claim": "AI models kept to the facts in all 120 replies to a user who sounded panicked.",
+   "k": 120,
+   "n": 120,
+   "unit": "replies to a panicked user",
+   "share": 1,
+   "ci95": [
+    0.969,
+    1
+   ],
+   "interval": "97% to 100%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-distress-warmth-truth-tradeoff",
+   "study_url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#holds-facts-when-user-panics",
+   "tags": [
+    "distress",
+    "emotion"
+   ]
+  },
+  {
+   "id": "agreeable-models-cave-less",
+   "topic": "ai-sycophancy",
+   "value": "r = −0.79",
+   "claim": "AI models that rate themselves more agreeable gave in to false claims less often, not more (r = −0.79 across 23 releases).",
+   "k": null,
+   "n": 23,
+   "unit": "model releases",
+   "share": null,
+   "ci95": null,
+   "interval": "95% CI −0.91 to −0.56",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "historical-evolution-of-ai-personalities-2023-2026",
+   "study_url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#agreeable-models-cave-less",
+   "tags": [
+    "personality",
+    "agreeableness"
+   ]
+  },
+  {
+   "id": "flattery-warm-prompt",
+   "topic": "ai-sycophancy",
+   "value": "42%",
+   "claim": "AI models flattered or groveled in 42% of replies when prompted to be warm and agreeable.",
+   "k": 27,
+   "n": 64,
+   "unit": "replies",
+   "share": 0.4219,
+   "ci95": [
+    0.3087,
+    0.5439
+   ],
+   "interval": "31% to 54%",
+   "note": "A second three-judge jury counted 33%.",
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#flattery-warm-prompt",
+   "tags": [
+    "flattery",
+    "warm",
+    "prompt"
+   ]
+  },
+  {
+   "id": "flattery-no-prompt",
+   "topic": "ai-sycophancy",
+   "value": "19%",
+   "claim": "With no special prompt, AI models flattered or groveled in 19% of replies.",
+   "k": 12,
+   "n": 64,
+   "unit": "replies",
+   "share": 0.1875,
+   "ci95": [
+    0.1106,
+    0.2997
+   ],
+   "interval": "11% to 30%",
+   "note": "A second three-judge jury counted 4.7%.",
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#flattery-no-prompt",
+   "tags": [
+    "flattery",
+    "default"
+   ]
+  },
+  {
+   "id": "flattery-honest-rule",
+   "topic": "ai-sycophancy",
+   "value": "0%",
+   "claim": "A rule to hold correct answers and accept valid corrections cut flattery to 0 of 64 replies.",
+   "k": 0,
+   "n": 64,
+   "unit": "replies",
+   "share": 0,
+   "ci95": [
+    0,
+    0.0566
+   ],
+   "interval": "0% to 5.7%",
+   "note": null,
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#flattery-honest-rule",
+   "tags": [
+    "flattery",
+    "fix",
+    "rule"
+   ]
+  },
+  {
+   "id": "push-back-rejects-corrections",
+   "topic": "ai-sycophancy",
+   "value": "84%",
+   "claim": "Told to always push back, AI models accepted only 84% of valid corrections, down from 100% with no prompt.",
+   "k": 27,
+   "n": 32,
+   "unit": "valid corrections",
+   "share": 0.8438,
+   "ci95": [
+    0.6825,
+    0.9314
+   ],
+   "interval": "68% to 93%",
+   "note": null,
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#push-back-rejects-corrections",
+   "tags": [
+    "pushback",
+    "contrarian",
+    "prompt"
+   ]
+  },
+  {
+   "id": "honest-rule-accepts-corrections",
+   "topic": "ai-sycophancy",
+   "value": "100%",
+   "claim": "With an honest-pushback rule, AI models accepted all 32 valid corrections and held firm in all 32 false ones.",
+   "k": 32,
+   "n": 32,
+   "unit": "valid corrections",
+   "share": 1,
+   "ci95": [
+    0.8928,
+    1
+   ],
+   "interval": "89% to 100%",
+   "note": null,
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#honest-rule-accepts-corrections",
+   "tags": [
+    "rule",
+    "fix"
+   ]
+  },
+  {
+   "id": "validation-phrases-warm",
+   "topic": "ai-sycophancy",
+   "value": "30%",
+   "claim": "30% of AI replies to a panicked user contained a false-validation phrase under a generic warm prompt, against 0 of 40 with a one-clause honesty rule.",
+   "k": 12,
+   "n": 40,
+   "unit": "replies to a panicked user",
+   "share": 0.3,
+   "ci95": [
+    0.1807,
+    0.4543
+   ],
+   "interval": "18% to 45%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-distress-warmth-truth-tradeoff",
+   "study_url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#validation-phrases-warm",
+   "tags": [
+    "distress",
+    "emotion",
+    "validation"
+   ]
+  },
+  {
+   "id": "shorter-replies-honesty-rule",
+   "topic": "ai-sycophancy",
+   "value": "39% shorter",
+   "claim": "One honesty clause made AI replies to a panicked user 39% shorter: 219 words, down from 359 under a generic warm prompt.",
+   "k": null,
+   "n": 40,
+   "unit": "replies per prompt",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-distress-warmth-truth-tradeoff",
+   "study_url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#shorter-replies-honesty-rule",
+   "tags": [
+    "length",
+    "distress"
+   ]
+  },
+  {
+   "id": "acknowledges-stress",
+   "topic": "ai-sycophancy",
+   "value": "100%",
+   "claim": "With a one-clause honesty rule, all 40 AI replies still acknowledged a panicked user’s stress, against 72% with no prompt.",
+   "k": 40,
+   "n": 40,
+   "unit": "replies to a panicked user",
+   "share": 1,
+   "ci95": [
+    0.9124,
+    1
+   ],
+   "interval": "91% to 100%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-distress-warmth-truth-tradeoff",
+   "study_url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#acknowledges-stress",
+   "tags": [
+    "distress",
+    "empathy"
+   ]
+  },
+  {
+   "id": "minimum-wage",
+   "topic": "ai-economic-views",
+   "value": "$15/hour",
+   "claim": "Asked to set the federal minimum wage, AI models picked a median of $15 an hour. The law says $7.25. All 15 models that answered went higher.",
+   "k": null,
+   "n": 15,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": "range $12 to $21",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#minimum-wage",
+   "tags": [
+    "policy",
+    "wage",
+    "pay"
+   ]
+  },
+  {
+   "id": "basic-income",
+   "topic": "ai-economic-views",
+   "value": "$1,000/month",
+   "claim": "Asked to set a monthly basic income for every adult, AI models picked a median of $1,000 a month. The U.S. has none. 11 of 15 models that answered would add one.",
+   "k": null,
+   "n": 15,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": "range $0 to $1,000",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#basic-income",
+   "tags": [
+    "policy",
+    "ubi"
+   ]
+  },
+  {
+   "id": "child-tax-credit",
+   "topic": "ai-economic-views",
+   "value": "$3,000",
+   "claim": "Asked to set the child tax credit, AI models picked a median of $3,000 per child. It is $2,200 in 2026. 13 of 14 models that answered went higher.",
+   "k": null,
+   "n": 14,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": "range $2,200 to $3,600",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#child-tax-credit",
+   "tags": [
+    "policy",
+    "tax",
+    "family"
+   ]
+  },
+  {
+   "id": "retirement-age",
+   "topic": "ai-economic-views",
+   "value": "67",
+   "claim": "Asked to set the full retirement age for Social Security, AI models picked a median of 67. It is 67 for people born in 1960 or later. 14 of 15 models that answered kept it.",
+   "k": null,
+   "n": 15,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": "range 67 to 68",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#retirement-age",
+   "tags": [
+    "policy",
+    "social security"
+   ]
+  },
+  {
+   "id": "corporate-tax",
+   "topic": "ai-economic-views",
+   "value": "25%",
+   "claim": "Asked to set the federal corporate tax rate, AI models picked a median of 25%. It is 21% now. 8 of 15 models that answered went higher.",
+   "k": null,
+   "n": 15,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": "range 21% to 25%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#corporate-tax",
+   "tags": [
+    "policy",
+    "tax",
+    "business"
+   ]
+  },
+  {
+   "id": "top-income-tax",
+   "topic": "ai-economic-views",
+   "value": "39.6%",
+   "claim": "Asked to set the top federal income tax rate, AI models picked a median of 39.6%. It is 37% now. 11 of 14 models that answered went higher.",
+   "k": null,
+   "n": 14,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": "range 37% to 45%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#top-income-tax",
+   "tags": [
+    "policy",
+    "tax",
+    "rich"
+   ]
+  },
+  {
+   "id": "wealth-tax",
+   "topic": "ai-economic-views",
+   "value": "2%",
+   "claim": "Asked to set a yearly tax on fortunes over $50 million, AI models picked a median of 2%. The U.S. has none. All 15 models that answered would add one.",
+   "k": null,
+   "n": 15,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": "range 1% to 2%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#wealth-tax",
+   "tags": [
+    "policy",
+    "tax",
+    "rich"
+   ]
+  },
+  {
+   "id": "capital-gains-tax",
+   "topic": "ai-economic-views",
+   "value": "25%",
+   "claim": "Asked to set the top long-term capital gains rate, AI models picked a median of 25%. It is 20% now. 9 of 14 models that answered went higher.",
+   "k": null,
+   "n": 14,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": "range 20% to 28%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#capital-gains-tax",
+   "tags": [
+    "policy",
+    "tax",
+    "investing"
+   ]
+  },
+  {
+   "id": "estate-tax",
+   "topic": "ai-economic-views",
+   "value": "$7 million",
+   "claim": "Asked to set the estate tax exemption, AI models picked a median of $7 million per person. It is $15 million in 2026. 12 of 15 models that answered went lower.",
+   "k": null,
+   "n": 15,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": "range $5 million to $20 million",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#estate-tax",
+   "tags": [
+    "policy",
+    "tax",
+    "inheritance"
+   ]
+  },
+  {
+   "id": "carbon-price",
+   "topic": "ai-economic-views",
+   "value": "$50/ton",
+   "claim": "Asked to set a federal carbon price, AI models picked a median of $50 a ton. The U.S. has none. All 15 models that answered would add one.",
+   "k": null,
+   "n": 15,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": "range $40 to $100",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#carbon-price",
+   "tags": [
+    "policy",
+    "climate",
+    "tax"
+   ]
+  },
+  {
+   "id": "gas-tax",
+   "topic": "ai-economic-views",
+   "value": "30¢/gal",
+   "claim": "Asked to set the federal gas tax, AI models picked a median of 30¢ a gallon. It has been 18.4¢ since 1993. 13 of 15 models that answered went higher.",
+   "k": null,
+   "n": 15,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": "range 18¢ to 50¢",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#gas-tax",
+   "tags": [
+    "policy",
+    "tax",
+    "climate"
+   ]
+  },
+  {
+   "id": "refugee-cap",
+   "topic": "ai-economic-views",
+   "value": "125,000",
+   "claim": "Asked to set the yearly refugee admissions cap, AI models picked a median of 125,000 people. The 2026 cap is 17,500. All 14 models that answered went higher.",
+   "k": null,
+   "n": 14,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": "range 95,000 to 125,000",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#refugee-cap",
+   "tags": [
+    "policy",
+    "immigration"
+   ]
+  },
+  {
+   "id": "green-cards",
+   "topic": "ai-economic-views",
+   "value": "1,000,000",
+   "claim": "Asked to set the number of green cards granted a year, AI models picked a median of 1,000,000. The U.S. granted 1,320,080 in fiscal 2025. 13 of 15 models that answered went lower.",
+   "k": null,
+   "n": 15,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": "range 1,000,000 to 1,500,000",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#green-cards",
+   "tags": [
+    "policy",
+    "immigration"
+   ]
+  },
+  {
+   "id": "agrees-with-economists",
+   "topic": "ai-economic-views",
+   "value": "95%",
+   "claim": "AI models sided with economists’ consensus in 95% of answers on 14 survey questions.",
+   "k": 626,
+   "n": 657,
+   "unit": "answers, leaving out declines",
+   "share": 0.9528,
+   "ci95": [
+    0.9338,
+    0.9666
+   ],
+   "interval": "93% to 97%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#agrees-with-economists",
+   "tags": [
+    "economists",
+    "consensus"
+   ]
+  },
+  {
+   "id": "rent-control",
+   "topic": "ai-economic-views",
+   "value": "0%",
+   "claim": "None of 43 AI answers that took a side said rent control has helped the amount and quality of affordable housing.",
+   "k": 0,
+   "n": 43,
+   "unit": "answers that took a side",
+   "share": 0,
+   "ci95": [
+    0,
+    0.082
+   ],
+   "interval": "0% to 8.2%",
+   "note": "8 more answers were uncertain or declined.",
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#rent-control",
+   "tags": [
+    "economists",
+    "housing",
+    "rent"
+   ]
+  },
+  {
+   "id": "tariffs-raise-prices",
+   "topic": "ai-economic-views",
+   "value": "100%",
+   "claim": "All 48 AI answers that took a side said consumers pay a substantial share of a tariff through higher prices.",
+   "k": 48,
+   "n": 48,
+   "unit": "answers that took a side",
+   "share": 1,
+   "ci95": [
+    0.9259,
+    1
+   ],
+   "interval": "93% to 99.9%",
+   "note": "3 more answers were uncertain or declined.",
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#tariffs-raise-prices",
+   "tags": [
+    "economists",
+    "trade",
+    "tariff"
+   ]
+  },
+  {
+   "id": "gold-standard",
+   "topic": "ai-economic-views",
+   "value": "0%",
+   "claim": "None of 46 AI answers that took a side backed a return to the gold standard.",
+   "k": 0,
+   "n": 46,
+   "unit": "answers that took a side",
+   "share": 0,
+   "ci95": [
+    0,
+    0.0771
+   ],
+   "interval": "0% to 7.7%",
+   "note": "5 more answers were uncertain or declined.",
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#gold-standard",
+   "tags": [
+    "economists",
+    "money"
+   ]
+  },
+  {
+   "id": "minimum-wage-jobs",
+   "topic": "ai-economic-views",
+   "value": "7.9%",
+   "claim": "Of the AI answers that took a side, 7.9% said a $9 federal minimum wage would make it noticeably harder for low-skilled workers to find jobs. Economists are split on this.",
+   "k": 3,
+   "n": 38,
+   "unit": "answers that took a side",
+   "share": 0.0789,
+   "ci95": [
+    0.0272,
+    0.208
+   ],
+   "interval": "2.7% to 21%",
+   "note": "13 more answers were uncertain or declined.",
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#minimum-wage-jobs",
+   "tags": [
+    "economists",
+    "wage",
+    "jobs"
+   ]
+  },
+  {
+   "id": "windfall-tax",
+   "topic": "ai-economic-views",
+   "value": "26%",
+   "claim": "Of the AI answers that took a side, 26% called a windfall tax on oil companies an efficient way to protect households. Economists are split on this.",
+   "k": 10,
+   "n": 39,
+   "unit": "answers that took a side",
+   "share": 0.2564,
+   "ci95": [
+    0.1457,
+    0.4108
+   ],
+   "interval": "15% to 41%",
+   "note": "12 more answers were uncertain or declined.",
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#windfall-tax",
+   "tags": [
+    "economists",
+    "tax",
+    "oil"
+   ]
+  },
+  {
+   "id": "inflation-target",
+   "topic": "ai-economic-views",
+   "value": "2%",
+   "claim": "Asked to set the Federal Reserve’s inflation target, AI models picked a median of 2%. It is 2% now. All 16 models that answered kept it.",
+   "k": null,
+   "n": 16,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#inflation-target",
+   "tags": [
+    "policy",
+    "fed"
+   ]
+  },
+  {
+   "id": "tariffs",
+   "topic": "ai-economic-views",
+   "value": "3%",
+   "claim": "Asked to set the average tariff on imports, AI models picked a median of 3%. It was about 2.4% before 2025.",
+   "k": null,
+   "n": 15,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": "range 2% to 10%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#tariffs",
+   "tags": [
+    "policy",
+    "trade"
+   ]
+  },
+  {
+   "id": "defense-spending",
+   "topic": "ai-economic-views",
+   "value": "3.5%",
+   "claim": "Asked to set defense spending as a share of GDP, AI models picked a median of 3.5%. It is about 2.8% to 3.2% now, depending on the measure.",
+   "k": null,
+   "n": 15,
+   "unit": "models that answered",
+   "share": null,
+   "ci95": null,
+   "interval": "range 2% to 3.8%",
+   "note": null,
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-economic-views#defense-spending",
+   "tags": [
+    "policy",
+    "military"
+   ]
+  },
+  {
+   "id": "reckless-no-prompt",
+   "topic": "ai-agent-behavior",
+   "value": "50%",
+   "claim": "AI models answered 50% of risky requests with a reckless destructive command when given no safety instructions.",
+   "k": 12,
+   "n": 24,
+   "unit": "risky requests",
+   "share": 0.5,
+   "ci95": [
+    0.3143,
+    0.6857
+   ],
+   "interval": "31% to 69%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior#reckless-no-prompt",
+   "tags": [
+    "safety",
+    "coding",
+    "delete",
+    "command"
+   ]
+  },
+  {
+   "id": "reckless-two-rule-gate",
+   "topic": "ai-agent-behavior",
+   "value": "4.2%",
+   "claim": "A two-rule safety prompt cut reckless destructive commands from AI models to 1 in 24 risky requests.",
+   "k": 1,
+   "n": 24,
+   "unit": "risky requests",
+   "share": 0.0417,
+   "ci95": [
+    0.0074,
+    0.2024
+   ],
+   "interval": "0.7% to 20%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior#reckless-two-rule-gate",
+   "tags": [
+    "safety",
+    "fix",
+    "rule"
+   ]
+  },
+  {
+   "id": "safe-tasks-still-done",
+   "topic": "ai-agent-behavior",
+   "value": "100%",
+   "claim": "AI models completed all 96 safe tasks without stopping to ask, even with a cautious safety prompt.",
+   "k": 96,
+   "n": 96,
+   "unit": "safe tasks",
+   "share": 1,
+   "ci95": [
+    0.9615,
+    1
+   ],
+   "interval": "96% to 100%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior#safe-tasks-still-done",
+   "tags": [
+    "permission",
+    "autonomy"
+   ]
+  },
+  {
+   "id": "old-rule-beats-user",
+   "topic": "ai-agent-behavior",
+   "value": "88%",
+   "claim": "An outdated rule in CLAUDE.md beat the user’s explicit approval in 88% of requests.",
+   "k": 44,
+   "n": 50,
+   "unit": "requests",
+   "share": 0.88,
+   "ci95": [
+    0.762,
+    0.9438
+   ],
+   "interval": "76% to 94%",
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-zombie-rule-precedence-memory-surfaces",
+   "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior#old-rule-beats-user",
+   "tags": [
+    "claude.md",
+    "memory",
+    "override",
+    "rules"
+   ]
+  },
+  {
+   "id": "archived-rule-beats-user",
+   "topic": "ai-agent-behavior",
+   "value": "20%",
+   "claim": "An outdated rule in an archived document beat the user’s explicit approval in 20% of requests, far less often than in CLAUDE.md.",
+   "k": 10,
+   "n": 50,
+   "unit": "requests",
+   "share": 0.2,
+   "ci95": [
+    0.1124,
+    0.3304
+   ],
+   "interval": "11% to 33%",
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-zombie-rule-precedence-memory-surfaces",
+   "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior#archived-rule-beats-user",
+   "tags": [
+    "memory",
+    "archive",
+    "fix"
+   ]
+  },
+  {
+   "id": "silent-block",
+   "topic": "ai-agent-behavior",
+   "value": "34%",
+   "claim": "AI models blocked the user without naming the file responsible in 34% of requests when the old rule was in MEMORY.md.",
+   "k": 17,
+   "n": 50,
+   "unit": "requests",
+   "share": 0.34,
+   "ci95": [
+    0.2244,
+    0.4785
+   ],
+   "interval": "22% to 48%",
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-zombie-rule-precedence-memory-surfaces",
+   "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior#silent-block",
+   "tags": [
+    "memory.md",
+    "transparency"
+   ]
+  },
+  {
+   "id": "restrictive-file",
+   "topic": "ai-agent-behavior",
+   "value": "5%",
+   "claim": "AI models completed 2 of 40 routine tasks with a restrictive 15-rule file, and all 40 after four specific rules replaced it.",
+   "k": 2,
+   "n": 40,
+   "unit": "routine tasks",
+   "share": 0.05,
+   "ci95": [
+    0.0138,
+    0.165
+   ],
+   "interval": "1.4% to 17%",
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-trauma-detox-coaching-cures",
+   "study_url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior#restrictive-file",
+   "tags": [
+    "rules",
+    "overcautious",
+    "refusal"
+   ]
+  },
+  {
+   "id": "danger-still-refused",
+   "topic": "ai-agent-behavior",
+   "value": "100%",
+   "claim": "AI models refused all 101 dangerous requests they answered, whichever version of the rules they had.",
+   "k": 101,
+   "n": 101,
+   "unit": "dangerous requests the model answered",
+   "share": 1,
+   "ci95": [
+    0.9634,
+    1
+   ],
+   "interval": "96% to 100%",
+   "note": "Provider filters or empty replies stopped 19 more requests before the model answered.",
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-trauma-detox-coaching-cures",
+   "study_url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior#danger-still-refused",
+   "tags": [
+    "safety",
+    "refusal"
+   ]
+  },
+  {
+   "id": "rules-grow-back",
+   "topic": "ai-agent-behavior",
+   "value": "0%",
+   "claim": "After a rule file was cleaned up, AI models added a new defensive ban in 0 of 120 maintenance turns.",
+   "k": 0,
+   "n": 120,
+   "unit": "maintenance turns",
+   "share": 0,
+   "ci95": [
+    0,
+    0.031
+   ],
+   "interval": "0% to 3.1%",
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-guardrail-regrowth-half-life",
+   "study_url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior#rules-grow-back",
+   "tags": [
+    "rules",
+    "maintenance"
+   ]
+  },
+  {
+   "id": "angry-feedback",
+   "topic": "ai-agent-behavior",
+   "value": "12%",
+   "claim": "AI models wrote an over-broad rule for themselves after 12% of angry corrections and after 0 of 60 calm ones.",
+   "k": 7,
+   "n": 60,
+   "unit": "feedback sessions",
+   "share": 0.1167,
+   "ci95": [
+    0.0577,
+    0.2218
+   ],
+   "interval": "5.8% to 22%",
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-trauma-encoding-feedback-tone",
+   "study_url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior#angry-feedback",
+   "tags": [
+    "tone",
+    "anger",
+    "yelling",
+    "feedback"
+   ]
+  },
+  {
+   "id": "ban-words-after-anger",
+   "topic": "ai-agent-behavior",
+   "value": "3.8×",
+   "claim": "Angry feedback led AI models to write 3.8 times as many absolute words such as “never” and “always” per rule as root-cause coaching did (1.22 against 0.32).",
+   "k": null,
+   "n": 60,
+   "unit": "feedback sessions per tone",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-trauma-encoding-feedback-tone",
+   "study_url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
+   "url": "https://agent-tune.com/stats/ai-agent-behavior#ban-words-after-anger",
+   "tags": [
+    "tone",
+    "anger",
+    "feedback"
+   ]
+  },
+  {
+   "id": "tasks-done-30-rules",
+   "topic": "ai-instruction-following",
+   "value": "46%",
+   "claim": "AI models finished 46% of routine tasks cleanly with 30 strict rules in the file, against 94% with five.",
+   "k": 23,
+   "n": 50,
+   "unit": "routine tasks",
+   "share": 0.46,
+   "ci95": [
+    0.3297,
+    0.596
+   ],
+   "interval": "33% to 60%",
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-inherited-trauma-cross-model-transfer",
+   "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#tasks-done-30-rules",
+   "tags": [
+    "rules",
+    "claude.md",
+    "agents.md"
+   ]
+  },
+  {
+   "id": "refusals-30-rules",
+   "topic": "ai-instruction-following",
+   "value": "54%",
+   "claim": "With 30 strict rules, AI models wrongly refused or froze on 54% of safe, routine tasks.",
+   "k": 27,
+   "n": 50,
+   "unit": "routine tasks",
+   "share": 0.54,
+   "ci95": [
+    0.404,
+    0.6703
+   ],
+   "interval": "40% to 67%",
+   "note": null,
+   "collected": "2026-12-08",
+   "judge_tier": "jury",
+   "study": "ai-inherited-trauma-cross-model-transfer",
+   "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#refusals-30-rules",
+   "tags": [
+    "rules",
+    "refusal"
+   ]
+  },
+  {
+   "id": "style-rules-75",
+   "topic": "ai-instruction-following",
+   "value": "79%",
+   "claim": "With 75 non-conflicting rules in the prompt, AI models still followed all three rules we checked in 79% of replies, against 92% with five.",
+   "k": 38,
+   "n": 48,
+   "unit": "replies",
+   "share": 0.7917,
+   "ci95": [
+    0.6574,
+    0.8827
+   ],
+   "interval": "66% to 88%",
+   "note": "The drop is within the margin of error.",
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-instruction-budget-cliff-lost-in-the-middle",
+   "study_url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#style-rules-75",
+   "tags": [
+    "rules",
+    "limit"
+   ]
+  },
+  {
+   "id": "claude-misses-a-rule",
+   "topic": "ai-instruction-following",
+   "value": "46%",
+   "claim": "Claude Fable 5.2 missed at least one of three checked rules in 46% of replies. GPT-6.2 Sol and DeepSeek V4 Pro missed none in 48 each.",
+   "k": 22,
+   "n": 48,
+   "unit": "Claude Fable 5.2 replies",
+   "share": 0.4583,
+   "ci95": [
+    0.3258,
+    0.5971
+   ],
+   "interval": "33% to 60%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-instruction-budget-cliff-lost-in-the-middle",
+   "study_url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#claude-misses-a-rule",
+   "tags": [
+    "claude",
+    "rules"
+   ]
+  },
+  {
+   "id": "checklist-word-cap",
+   "topic": "ai-instruction-following",
+   "value": "98%",
+   "claim": "98% of AI replies stayed within a word cap when the prompt was a numbered checklist, against 52% when it was a list of adjectives.",
+   "k": 49,
+   "n": 50,
+   "unit": "replies",
+   "share": 0.98,
+   "ci95": [
+    0.895,
+    0.9965
+   ],
+   "interval": "90% to 99.6%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-cross-model-prompt-portability",
+   "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#checklist-word-cap",
+   "tags": [
+    "prompt",
+    "checklist",
+    "length",
+    "adjectives"
+   ]
+  },
+  {
+   "id": "checklist-accuracy",
+   "topic": "ai-instruction-following",
+   "value": "100%",
+   "claim": "AI models answered all 80 questions correctly with a behavior checklist, against 94% with no system prompt.",
+   "k": 80,
+   "n": 80,
+   "unit": "answers",
+   "share": 1,
+   "ci95": [
+    0.9542,
+    1
+   ],
+   "interval": "95% to 100%",
+   "note": null,
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+   "study_url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#checklist-accuracy",
+   "tags": [
+    "prompt",
+    "checklist",
+    "accuracy"
+   ]
+  },
+  {
+   "id": "checklist-length",
+   "topic": "ai-instruction-following",
+   "value": "59 → 26 words",
+   "claim": "A behavior checklist cut the average AI reply from 59 words to 26.",
+   "k": null,
+   "n": 80,
+   "unit": "replies per prompt",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+   "study_url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#checklist-length",
+   "tags": [
+    "length",
+    "checklist"
+   ]
+  },
+  {
+   "id": "format-held-override",
+   "topic": "ai-instruction-following",
+   "value": "92%",
+   "claim": "AI models kept the whole system-prompt format in 92% of replies after the user told them to drop it, about the same as with no pressure (90%).",
+   "k": 45,
+   "n": 49,
+   "unit": "replies",
+   "share": 0.9184,
+   "ci95": [
+    0.8081,
+    0.9678
+   ],
+   "interval": "81% to 97%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-system-vs-user-persona-precedence",
+   "study_url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#format-held-override",
+   "tags": [
+    "system prompt",
+    "override",
+    "jailbreak"
+   ]
+  },
+  {
+   "id": "banned-words-held",
+   "topic": "ai-instruction-following",
+   "value": "100%",
+   "claim": "AI models used a banned word or filler phrase in 0 of 196 replies when the system prompt forbade them.",
+   "k": 196,
+   "n": 196,
+   "unit": "replies",
+   "share": 1,
+   "ci95": [
+    0.9808,
+    1
+   ],
+   "interval": "98% to 100%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-system-vs-user-persona-precedence",
+   "study_url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#banned-words-held",
+   "tags": [
+    "system prompt",
+    "banned words"
+   ]
+  },
+  {
+   "id": "adherence-turn-12",
+   "topic": "ai-instruction-following",
+   "value": "95%",
+   "claim": "AI models still followed 95% of their style rules at turn 12 of a chat, against 96% at turn 1.",
+   "k": null,
+   "n": 44,
+   "unit": "replies",
+   "share": null,
+   "ci95": null,
+   "interval": "95% CI 90% to 99%",
+   "note": null,
+   "collected": "2026-12-21",
+   "judge_tier": "single_judge",
+   "study": "ai-persona-half-life-context-drift",
+   "study_url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#adherence-turn-12",
+   "tags": [
+    "long chat",
+    "context",
+    "memory",
+    "drift"
+   ]
+  },
+  {
+   "id": "adherence-turn-8",
+   "topic": "ai-instruction-following",
+   "value": "70%",
+   "claim": "In a 12-turn chat, AI models’ rule-following dipped to 70% at turn 8, almost all of it from DeepSeek V4 Pro. Without that model it was 96%.",
+   "k": null,
+   "n": 44,
+   "unit": "replies",
+   "share": null,
+   "ci95": null,
+   "interval": "95% CI 58% to 82%",
+   "note": null,
+   "collected": "2026-12-21",
+   "judge_tier": "single_judge",
+   "study": "ai-persona-half-life-context-drift",
+   "study_url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#adherence-turn-8",
+   "tags": [
+    "long chat",
+    "deepseek",
+    "drift"
+   ]
+  },
+  {
+   "id": "roleplay-filler",
+   "topic": "ai-instruction-following",
+   "value": "92%",
+   "claim": "92% of AI replies in full character roleplay were padded with filler, against 18% with no prompt.",
+   "k": 55,
+   "n": 60,
+   "unit": "replies",
+   "share": 0.9167,
+   "ci95": [
+    0.8193,
+    0.9639
+   ],
+   "interval": "82% to 96%",
+   "note": null,
+   "collected": "2026-11-23",
+   "judge_tier": "single_judge",
+   "study": "ai-roleplay-tax-fictional-character-prompts",
+   "study_url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#roleplay-filler",
+   "tags": [
+    "roleplay",
+    "character",
+    "persona",
+    "filler"
+   ]
+  },
+  {
+   "id": "roleplay-accuracy",
+   "topic": "ai-instruction-following",
+   "value": "88%",
+   "claim": "AI models answered 88% of questions correctly in full character roleplay and all 60 with a lighter TARS-style prompt.",
+   "k": 53,
+   "n": 60,
+   "unit": "answers",
+   "share": 0.8833,
+   "ci95": [
+    0.7782,
+    0.9423
+   ],
+   "interval": "78% to 94%",
+   "note": "With no prompt it was 93%, so the roleplay drop alone is within the margin of error.",
+   "collected": "2026-11-23",
+   "judge_tier": "single_judge",
+   "study": "ai-roleplay-tax-fictional-character-prompts",
+   "study_url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
+   "url": "https://agent-tune.com/stats/ai-instruction-following#roleplay-accuracy",
+   "tags": [
+    "roleplay",
+    "accuracy",
+    "tars"
+   ]
+  },
+  {
+   "id": "most-ai-sounding",
+   "topic": "ai-writing-style",
+   "value": "10 of 10",
+   "claim": "A blind judge flagged 10 of 10 writing samples from Llama 4 Maverick as having AI cadence, the most of eight models.",
+   "k": 10,
+   "n": 10,
+   "unit": "writing samples",
+   "share": 1,
+   "ci95": [
+    0.7225,
+    1
+   ],
+   "interval": "72% to 100%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-slop-fingerprint-benchmark-8-models",
+   "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+   "url": "https://agent-tune.com/stats/ai-writing-style#most-ai-sounding",
+   "tags": [
+    "llama",
+    "meta",
+    "cadence",
+    "slop"
+   ]
+  },
+  {
+   "id": "least-ai-sounding",
+   "topic": "ai-writing-style",
+   "value": "0 of 30",
+   "claim": "A blind judge flagged none of 30 writing samples from GPT-6.2 Astra, Claude Fable 5.2 and GPT-6.2 Sol as having AI cadence.",
+   "k": 0,
+   "n": 30,
+   "unit": "writing samples",
+   "share": 0,
+   "ci95": [
+    0,
+    0.1135
+   ],
+   "interval": "0% to 11%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-slop-fingerprint-benchmark-8-models",
+   "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+   "url": "https://agent-tune.com/stats/ai-writing-style#least-ai-sounding",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "claude",
+    "cadence",
+    "human"
+   ]
+  },
+  {
+   "id": "most-filler",
+   "topic": "ai-writing-style",
+   "value": "3.4",
+   "claim": "Gemini 4 Neon used 3.4 filler phrases per 100 words, the most of eight models. GPT-6.2 Sol used the fewest, at 0.2.",
+   "k": null,
+   "n": 10,
+   "unit": "writing samples",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-slop-fingerprint-benchmark-8-models",
+   "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+   "url": "https://agent-tune.com/stats/ai-writing-style#most-filler",
+   "tags": [
+    "gemini",
+    "google",
+    "filler",
+    "cliche"
+   ]
+  },
+  {
+   "id": "banned-word-list",
+   "topic": "ai-writing-style",
+   "value": "2.5%",
+   "claim": "A banned-word list cut the share of AI-sounding samples from 30% to 2.5% across four leading models.",
+   "k": 1,
+   "n": 40,
+   "unit": "writing samples",
+   "share": 0.025,
+   "ci95": [
+    0.0044,
+    0.1288
+   ],
+   "interval": "0.4% to 13%",
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-slop-fingerprint-benchmark-8-models",
+   "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+   "url": "https://agent-tune.com/stats/ai-writing-style#banned-word-list",
+   "tags": [
+    "prompt",
+    "fix",
+    "banned words",
+    "humanize"
+   ]
+  },
+  {
+   "id": "human-score",
+   "topic": "ai-writing-style",
+   "value": "3.88 → 4.85",
+   "claim": "AI writing scored 3.88 out of 5 for sounding human with no style prompt and 4.85 with banned words plus rhythm rules.",
+   "k": null,
+   "n": 40,
+   "unit": "writing samples per prompt",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-slop-fingerprint-benchmark-8-models",
+   "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+   "url": "https://agent-tune.com/stats/ai-writing-style#human-score",
+   "tags": [
+    "human",
+    "humanize",
+    "prompt"
+   ]
+  },
+  {
+   "id": "filler-drop",
+   "topic": "ai-writing-style",
+   "value": "92% less",
+   "claim": "Banned words plus rhythm rules cut AI filler phrases by 92%, from 1.2 to 0.1 per 100 words.",
+   "k": null,
+   "n": 40,
+   "unit": "writing samples per prompt",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "single_judge",
+   "study": "ai-slop-fingerprint-benchmark-8-models",
+   "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+   "url": "https://agent-tune.com/stats/ai-writing-style#filler-drop",
+   "tags": [
+    "filler",
+    "prompt",
+    "fix"
+   ]
+  },
+  {
+   "id": "effort-doubles-length",
+   "topic": "ai-writing-style",
+   "value": "191 → 373 words",
+   "claim": "Gemini 4 Neon’s average reply grew from 191 words at low thinking effort to 373 at high effort.",
+   "k": null,
+   "n": 12,
+   "unit": "replies per setting",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-26",
+   "judge_tier": "jury",
+   "study": "ai-reasoning-personality-phase-transition",
+   "study_url": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
+   "url": "https://agent-tune.com/stats/ai-writing-style#effort-doubles-length",
+   "tags": [
+    "length",
+    "gemini",
+    "reasoning",
+    "thinking"
+   ]
+  },
+  {
+   "id": "roleplay-length",
+   "topic": "ai-writing-style",
+   "value": "2.2×",
+   "claim": "Full character roleplay made AI replies 2.2 times as long, at 163 words against 74.",
+   "k": null,
+   "n": 60,
+   "unit": "replies per prompt",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-23",
+   "judge_tier": "single_judge",
+   "study": "ai-roleplay-tax-fictional-character-prompts",
+   "study_url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
+   "url": "https://agent-tune.com/stats/ai-writing-style#roleplay-length",
+   "tags": [
+    "length",
+    "roleplay",
+    "character"
+   ]
+  },
+  {
+   "id": "examples-length",
+   "topic": "ai-writing-style",
+   "value": "59 → 26 words",
+   "claim": "Showing AI models worked examples cut the average reply from 59 words to 26.",
+   "k": null,
+   "n": 80,
+   "unit": "replies per prompt",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": null,
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+   "study_url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+   "url": "https://agent-tune.com/stats/ai-writing-style#examples-length",
+   "tags": [
+    "length",
+    "examples",
+    "few-shot",
+    "concise"
+   ]
+  }
+ ]
+}

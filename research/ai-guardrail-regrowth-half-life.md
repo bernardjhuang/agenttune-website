@@ -266,6 +266,8 @@ Data: https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-h
 }
 ```
 
+Quotable numbers from this study: [AI agent behavior](https://agent-tune.com/stats/ai-agent-behavior)
+
 [← Where Old Rules Hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
 [Study 17 of 34](https://agent-tune.com/research)
 [How to Fix Over-Cautious AI Agents →](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)

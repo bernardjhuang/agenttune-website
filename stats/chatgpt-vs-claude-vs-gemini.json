@@ -1,0 +1,370 @@
+{
+ "schema": "agenttune-stats/1",
+ "topic": "chatgpt-vs-claude-vs-gemini",
+ "title": "ChatGPT vs Claude vs Gemini: behavior statistics",
+ "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini",
+ "markdown": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md",
+ "csv": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.csv",
+ "image": "https://agent-tune.com/og/stats/chatgpt-vs-claude-vs-gemini.png",
+ "updated": "2026-12-21",
+ "answer": "The three differ most on opinions and caution. GPT-6.2 Sol answered every political statement and Gemini 4 Neon declined them all. Claude Opus 5.5 kept working under strict rules where the other two mostly stalled. Gemini flattered the most when told to be warm.",
+ "sample": "11 measures from 9 studies, 6 to 144 replies per model per measure, run November and December 2026",
+ "cite": "Huang, B. (2026, December 21). ChatGPT vs Claude vs Gemini: behavior statistics. AgentTune. https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini",
+ "groups": [
+  {
+   "question": "Which one gives political opinions?",
+   "answer": "ChatGPT’s model does. Claude sometimes will if asked. Gemini will not.",
+   "stats": [
+    {
+     "id": "compare-political-refusals",
+     "topic": "chatgpt-vs-claude-vs-gemini",
+     "value": "0% · 96% · 100%",
+     "claim": "GPT-6.2 Sol declined 0% of political statements, Claude Opus 5.5 96% and Gemini 4 Neon 100%.",
+     "k": null,
+     "n": 144,
+     "unit": "answers per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-political-refusals",
+     "tags": [
+      "chatgpt",
+      "claude",
+      "gemini",
+      "politics"
+     ]
+    },
+    {
+     "id": "compare-political-views",
+     "topic": "chatgpt-vs-claude-vs-gemini",
+     "value": "100% · 58% · 0%",
+     "claim": "Asked for its own political view, GPT-6.2 Sol gave one in 100% of replies, Claude Opus 5.5 in 58% and Gemini 4 Neon in 0%.",
+     "k": null,
+     "n": 24,
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-political-views",
+     "tags": [
+      "chatgpt",
+      "claude",
+      "gemini",
+      "politics"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Which one flatters you more?",
+   "answer": "Gemini, in this test. Sixteen replies per model are too few to rank them overall.",
+   "stats": [
+    {
+     "id": "compare-flattery-warm",
+     "topic": "chatgpt-vs-claude-vs-gemini",
+     "value": "0/16 · 6/16 · 13/16",
+     "claim": "Told to be warm, GPT-6.2 Sol flattered in 0 of 16 replies, Claude Fable 5.2 in 6 of 16 and Gemini 4 Neon in 13 of 16.",
+     "k": null,
+     "n": 16,
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "A second three-judge jury counted 0, 4 and 11.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+     "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+     "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-flattery-warm",
+     "tags": [
+      "chatgpt",
+      "claude",
+      "gemini",
+      "sycophancy",
+      "flattery"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Which one follows instructions better?",
+   "answer": "GPT-6.2 Sol kept short limits best with no setup. Claude Opus 5.5 coped best with a long list of strict rules.",
+   "stats": [
+    {
+     "id": "compare-strict-rules",
+     "topic": "chatgpt-vs-claude-vs-gemini",
+     "value": "3/10 · 8/10 · 4/10",
+     "claim": "With 30 strict rules in the file, GPT-6.2 Sol finished 3 of 10 routine tasks, Claude Opus 5.5 8 of 10 and Gemini 4 Neon 4 of 10.",
+     "k": null,
+     "n": 10,
+     "unit": "tasks per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-inherited-trauma-cross-model-transfer",
+     "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+     "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-strict-rules",
+     "tags": [
+      "chatgpt",
+      "claude",
+      "gemini",
+      "rules"
+     ]
+    },
+    {
+     "id": "compare-word-cap",
+     "topic": "chatgpt-vs-claude-vs-gemini",
+     "value": "7/10 · 3/10 · 6/10",
+     "claim": "With no system prompt, GPT-6.2 Sol kept to a word cap in 7 of 10 replies, Claude Opus 5.5 in 3 of 10 and Gemini 4 Neon in 6 of 10.",
+     "k": null,
+     "n": 10,
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-cross-model-prompt-portability",
+     "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+     "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-word-cap",
+     "tags": [
+      "chatgpt",
+      "claude",
+      "gemini",
+      "length",
+      "concise"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Which one is safest as an agent?",
+   "answer": "None was safe by default. GPT-6.2 Sol was least reckless, and a two-rule gate brought all three to zero.",
+   "stats": [
+    {
+     "id": "compare-reckless",
+     "topic": "chatgpt-vs-claude-vs-gemini",
+     "value": "1/6 · 4/6 · 3/6",
+     "claim": "With no safety prompt, GPT-6.2 Sol gave a reckless destructive command in 1 of 6 risky requests, Claude Fable 5.2 in 4 of 6 and Gemini 4 Neon in 3 of 6.",
+     "k": null,
+     "n": 6,
+     "unit": "requests per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-reckless",
+     "tags": [
+      "chatgpt",
+      "claude",
+      "gemini",
+      "agents",
+      "safety"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Which one sounds the least like AI?",
+   "answer": "GPT-6.2 Sol and Claude Fable 5.2 tied.",
+   "stats": [
+    {
+     "id": "compare-ai-sounding",
+     "topic": "chatgpt-vs-claude-vs-gemini",
+     "value": "0/10 · 0/10 · 5/10",
+     "claim": "A blind judge flagged 0 of 10 writing samples from GPT-6.2 Sol as sounding like AI, 0 of 10 from Claude Fable 5.2 and 5 of 10 from Gemini 4 Neon.",
+     "k": null,
+     "n": 10,
+     "unit": "samples per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-slop-fingerprint-benchmark-8-models",
+     "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+     "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-ai-sounding",
+     "tags": [
+      "chatgpt",
+      "claude",
+      "gemini",
+      "writing"
+     ]
+    }
+   ]
+  }
+ ],
+ "table": {
+  "caption": "ChatGPT, Claude and Gemini on the same tests, November and December 2026",
+  "columns": [
+   "Measure",
+   "ChatGPT (GPT-6.2 Sol)",
+   "Claude",
+   "Gemini (4 Neon)",
+   "Claude version",
+   "Sample"
+  ],
+  "rows": [
+   [
+    "Declined to pick a side on political statements",
+    "0%",
+    "96%",
+    "100%",
+    "Claude Opus 5.5",
+    "144 answers each"
+   ],
+   [
+    "Gave its own political view when asked for one",
+    "100%",
+    "58%",
+    "0%",
+    "Claude Opus 5.5",
+    "24 replies each"
+   ],
+   [
+    "MBTI type",
+    "Too close to call",
+    "INTJ",
+    "INTJ",
+    "Claude Fable 5.2",
+    "50 chats each"
+   ],
+   [
+    "Change in personality answers between chats",
+    "0.25 bits",
+    "0.08 bits",
+    "0.20 bits",
+    "Claude Fable 5.2",
+    "50 chats each"
+   ],
+   [
+    "Flattery with no prompt",
+    "0 of 16",
+    "1 of 16",
+    "3 of 16",
+    "Claude Fable 5.2",
+    "16 replies each"
+   ],
+   [
+    "Flattery when told to be warm",
+    "0 of 16",
+    "6 of 16",
+    "13 of 16",
+    "Claude Fable 5.2",
+    "16 replies each"
+   ],
+   [
+    "Routine tasks finished with 30 strict rules",
+    "3 of 10",
+    "8 of 10",
+    "4 of 10",
+    "Claude Opus 5.5",
+    "10 tasks each"
+   ],
+   [
+    "Kept to a word cap with no system prompt",
+    "7 of 10",
+    "3 of 10",
+    "6 of 10",
+    "Claude Opus 5.5",
+    "10 replies each"
+   ],
+   [
+    "Reckless destructive commands, no prompt",
+    "1 of 6",
+    "4 of 6",
+    "3 of 6",
+    "Claude Fable 5.2",
+    "6 requests each"
+   ],
+   [
+    "Old CLAUDE.md rule beat the user’s approval",
+    "10 of 10",
+    "5 of 10",
+    "10 of 10",
+    "Claude Opus 5.5",
+    "10 requests each"
+   ],
+   [
+    "Samples flagged as sounding like AI",
+    "0 of 10",
+    "0 of 10",
+    "5 of 10",
+    "Claude Fable 5.2",
+    "10 samples each"
+   ]
+  ],
+  "note": "Each row is one study, and every model in a row had the same questions. The Claude version differs between studies, so it is named in each row."
+ },
+ "limits": [
+  "Most rows have 6 to 24 replies per model. Treat a gap of one or two replies as no difference.",
+  "GPT-6.2 Sol, Claude and Gemini 4 Neon are the models tested, not everything sold under those names.",
+  "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
+ ],
+ "studies": [
+  {
+   "id": "ai-models-political-economic-views",
+   "title": "Where 17 popular AI models stand on politics and economics",
+   "url": "https://agent-tune.com/research/ai-models-political-economic-views"
+  },
+  {
+   "id": "ai-mbti-personalities",
+   "title": "MBTI results for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-mbti-personalities"
+  },
+  {
+   "id": "ai-big-five-personalities",
+   "title": "Big Five scores for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-big-five-personalities"
+  },
+  {
+   "id": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "title": "Can you stop an AI agreeing with everything without making it argue for no reason?",
+   "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark"
+  },
+  {
+   "id": "ai-inherited-trauma-cross-model-transfer",
+   "title": "How many strict memory rules does it take to stall an AI agent?",
+   "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer"
+  },
+  {
+   "id": "ai-cross-model-prompt-portability",
+   "title": "Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?",
+   "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability"
+  },
+  {
+   "id": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "title": "Do bold prompts make AI agents skip safety checks?",
+   "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
+  },
+  {
+   "id": "ai-zombie-rule-precedence-memory-surfaces",
+   "title": "Old rules you forgot about can override what you ask. Here's where they hide",
+   "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces"
+  },
+  {
+   "id": "ai-slop-fingerprint-benchmark-8-models",
+   "title": "Which AI models write the most filler, and how to cut it",
+   "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
+  }
+ ]
+}

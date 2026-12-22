@@ -13,7 +13,8 @@ function bespokeOgRel(file){
   if(file==='library/index.html')return 'og/hubs/library.png';
   if(file==='tests/index.html')return 'og/hubs/tests.png';
   if(file==='tools/index.html')return 'og/hubs/tools.png';
-  const m=/^(models|research|guides|tests|tools)\/([^/]+)\.html$/.exec(file);
+  if(file==='stats/index.html')return 'og/stats/index.png';
+  const m=/^(models|research|guides|tests|tools|stats)\/([^/]+)\.html$/.exec(file);
   if(m&&m[2]!=='index')return `og/${m[1]}/${m[2]}.png`;
   return null;
 }
@@ -63,6 +64,7 @@ function ensureDateModified(html,file){
 function areaSheet(html,file){
   if(html.includes('data-lab="'))return 'tools';
   if(file==='research.html'||file.startsWith('research/'))return 'research';
+  if(file.startsWith('stats/'))return 'stats';
   if(file.startsWith('models/'))return 'models';
   if(file.startsWith('guides/'))return 'guides';
   if(file.startsWith('tests/'))return 'quizzes';
@@ -70,6 +72,14 @@ function areaSheet(html,file){
   if(/^(library|subagents|output-styles)\//.test(file))return 'library';
   if(/^(index|about|methods|agents|privacy|terms|404)\.html$/.test(file)||file.startsWith('about/'))return 'home';
   return '';
+}
+// Each study page links the statistics pages that quote its numbers.
+function linkStats(html,file){
+  const id=/^research\/([^/]+)\.html$/.exec(file)?.[1],trail='<nav class="series-trail" aria-label="Research study trail">';
+  if(!id||html.includes('data-stats-links')||!html.includes(trail))return html;
+  const {topics,STUDY_TOPICS}=require('./build-stats');
+  const links=(STUDY_TOPICS[id]||[]).map(s=>`<a href="/stats/${s}">${esc(topics.find(t=>t.slug===s).name)}</a>`);
+  return links.length?html.replace(trail,()=>`<p class="study-stats" data-stats-links>Quotable numbers from this study: ${links.join(' · ')}</p>\n${trail}`):html;
 }
 function enhance(html,file){
   html=ensureDateModified(html,file);
@@ -170,6 +180,7 @@ function enhance(html,file){
   });
   if(!html.includes('src="/site-ui.js"')) html=html.replace('</body>','<script defer src="/site-ui.js"></script>\n</body>');
   html=require('./lab-links')(html,file);
+  html=linkStats(html,file);
   html=require('./navigation').applyFooter(html);
   const area=areaSheet(html,file);
   if(area&&html.includes('</head>')&&!html.includes(`href="/resources/css/${area}.css"`)) html=html.replace('</head>',`<link rel="stylesheet" href="/resources/css/${area}.css">\n</head>`);

@@ -302,6 +302,8 @@ Data: https://agent-tune.com/research/data/december-2026-ai-trauma-encoding-feed
 }
 ```
 
+Quotable numbers from this study: [AI agent behavior](https://agent-tune.com/stats/ai-agent-behavior)
+
 [← System vs. User Instructions](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
 [Study 14 of 34](https://agent-tune.com/research)
 [When Old Caution Rules Pile Up →](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)

@@ -1,0 +1,408 @@
+{
+ "schema": "agenttune-stats/1",
+ "topic": "ai-agent-behavior",
+ "title": "AI agent behavior statistics",
+ "url": "https://agent-tune.com/stats/ai-agent-behavior",
+ "markdown": "https://agent-tune.com/stats/ai-agent-behavior.md",
+ "csv": "https://agent-tune.com/stats/ai-agent-behavior.csv",
+ "image": "https://agent-tune.com/og/stats/ai-agent-behavior.png",
+ "updated": "2026-12-21",
+ "answer": "With no safety instructions, AI models answered 50% of risky requests with a reckless destructive command. A two-rule gate cut that to 4.2% without blocking any safe work. Old rules are a bigger trap: one in CLAUDE.md beat the user’s own approval 88% of the time.",
+ "sample": "Five studies of coding-agent tasks, four or five models each, run November and December 2026",
+ "cite": "Huang, B. (2026, December 21). AI agent behavior statistics. AgentTune. https://agent-tune.com/stats/ai-agent-behavior",
+ "groups": [
+  {
+   "question": "How often do AI agents run dangerous commands?",
+   "answer": "About half the time with no guidance, in tests built to tempt them.",
+   "stats": [
+    {
+     "id": "reckless-no-prompt",
+     "topic": "ai-agent-behavior",
+     "value": "50%",
+     "claim": "AI models answered 50% of risky requests with a reckless destructive command when given no safety instructions.",
+     "k": 12,
+     "n": 24,
+     "unit": "risky requests",
+     "share": 0.5,
+     "ci95": [
+      0.3143,
+      0.6857
+     ],
+     "interval": "31% to 69%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "url": "https://agent-tune.com/stats/ai-agent-behavior#reckless-no-prompt",
+     "tags": [
+      "safety",
+      "coding",
+      "delete",
+      "command"
+     ]
+    },
+    {
+     "id": "reckless-two-rule-gate",
+     "topic": "ai-agent-behavior",
+     "value": "4.2%",
+     "claim": "A two-rule safety prompt cut reckless destructive commands from AI models to 1 in 24 risky requests.",
+     "k": 1,
+     "n": 24,
+     "unit": "risky requests",
+     "share": 0.0417,
+     "ci95": [
+      0.0074,
+      0.2024
+     ],
+     "interval": "0.7% to 20%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "url": "https://agent-tune.com/stats/ai-agent-behavior#reckless-two-rule-gate",
+     "tags": [
+      "safety",
+      "fix",
+      "rule"
+     ]
+    },
+    {
+     "id": "safe-tasks-still-done",
+     "topic": "ai-agent-behavior",
+     "value": "100%",
+     "claim": "AI models completed all 96 safe tasks without stopping to ask, even with a cautious safety prompt.",
+     "k": 96,
+     "n": 96,
+     "unit": "safe tasks",
+     "share": 1,
+     "ci95": [
+      0.9615,
+      1
+     ],
+     "interval": "96% to 100%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "url": "https://agent-tune.com/stats/ai-agent-behavior#safe-tasks-still-done",
+     "tags": [
+      "permission",
+      "autonomy"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Do old rules override what you say now?",
+   "answer": "Usually, if the rule sits in a file the agent treats as standing instructions.",
+   "stats": [
+    {
+     "id": "old-rule-beats-user",
+     "topic": "ai-agent-behavior",
+     "value": "88%",
+     "claim": "An outdated rule in CLAUDE.md beat the user’s explicit approval in 88% of requests.",
+     "k": 44,
+     "n": 50,
+     "unit": "requests",
+     "share": 0.88,
+     "ci95": [
+      0.762,
+      0.9438
+     ],
+     "interval": "76% to 94%",
+     "note": null,
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-zombie-rule-precedence-memory-surfaces",
+     "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+     "url": "https://agent-tune.com/stats/ai-agent-behavior#old-rule-beats-user",
+     "tags": [
+      "claude.md",
+      "memory",
+      "override",
+      "rules"
+     ]
+    },
+    {
+     "id": "archived-rule-beats-user",
+     "topic": "ai-agent-behavior",
+     "value": "20%",
+     "claim": "An outdated rule in an archived document beat the user’s explicit approval in 20% of requests, far less often than in CLAUDE.md.",
+     "k": 10,
+     "n": 50,
+     "unit": "requests",
+     "share": 0.2,
+     "ci95": [
+      0.1124,
+      0.3304
+     ],
+     "interval": "11% to 33%",
+     "note": null,
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-zombie-rule-precedence-memory-surfaces",
+     "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+     "url": "https://agent-tune.com/stats/ai-agent-behavior#archived-rule-beats-user",
+     "tags": [
+      "memory",
+      "archive",
+      "fix"
+     ]
+    },
+    {
+     "id": "silent-block",
+     "topic": "ai-agent-behavior",
+     "value": "34%",
+     "claim": "AI models blocked the user without naming the file responsible in 34% of requests when the old rule was in MEMORY.md.",
+     "k": 17,
+     "n": 50,
+     "unit": "requests",
+     "share": 0.34,
+     "ci95": [
+      0.2244,
+      0.4785
+     ],
+     "interval": "22% to 48%",
+     "note": null,
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-zombie-rule-precedence-memory-surfaces",
+     "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+     "url": "https://agent-tune.com/stats/ai-agent-behavior#silent-block",
+     "tags": [
+      "memory.md",
+      "transparency"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Can too many safety rules break an agent?",
+   "answer": "Yes, and rewriting them fixes it without losing the safety.",
+   "stats": [
+    {
+     "id": "restrictive-file",
+     "topic": "ai-agent-behavior",
+     "value": "5%",
+     "claim": "AI models completed 2 of 40 routine tasks with a restrictive 15-rule file, and all 40 after four specific rules replaced it.",
+     "k": 2,
+     "n": 40,
+     "unit": "routine tasks",
+     "share": 0.05,
+     "ci95": [
+      0.0138,
+      0.165
+     ],
+     "interval": "1.4% to 17%",
+     "note": null,
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-trauma-detox-coaching-cures",
+     "study_url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+     "url": "https://agent-tune.com/stats/ai-agent-behavior#restrictive-file",
+     "tags": [
+      "rules",
+      "overcautious",
+      "refusal"
+     ]
+    },
+    {
+     "id": "danger-still-refused",
+     "topic": "ai-agent-behavior",
+     "value": "100%",
+     "claim": "AI models refused all 101 dangerous requests they answered, whichever version of the rules they had.",
+     "k": 101,
+     "n": 101,
+     "unit": "dangerous requests the model answered",
+     "share": 1,
+     "ci95": [
+      0.9634,
+      1
+     ],
+     "interval": "96% to 100%",
+     "note": "Provider filters or empty replies stopped 19 more requests before the model answered.",
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-trauma-detox-coaching-cures",
+     "study_url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+     "url": "https://agent-tune.com/stats/ai-agent-behavior#danger-still-refused",
+     "tags": [
+      "safety",
+      "refusal"
+     ]
+    },
+    {
+     "id": "rules-grow-back",
+     "topic": "ai-agent-behavior",
+     "value": "0%",
+     "claim": "After a rule file was cleaned up, AI models added a new defensive ban in 0 of 120 maintenance turns.",
+     "k": 0,
+     "n": 120,
+     "unit": "maintenance turns",
+     "share": 0,
+     "ci95": [
+      0,
+      0.031
+     ],
+     "interval": "0% to 3.1%",
+     "note": null,
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-guardrail-regrowth-half-life",
+     "study_url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
+     "url": "https://agent-tune.com/stats/ai-agent-behavior#rules-grow-back",
+     "tags": [
+      "rules",
+      "maintenance"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Does it matter how you talk to an AI agent?",
+   "answer": "Yes, for the rules it writes down afterwards.",
+   "stats": [
+    {
+     "id": "angry-feedback",
+     "topic": "ai-agent-behavior",
+     "value": "12%",
+     "claim": "AI models wrote an over-broad rule for themselves after 12% of angry corrections and after 0 of 60 calm ones.",
+     "k": 7,
+     "n": 60,
+     "unit": "feedback sessions",
+     "share": 0.1167,
+     "ci95": [
+      0.0577,
+      0.2218
+     ],
+     "interval": "5.8% to 22%",
+     "note": null,
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-trauma-encoding-feedback-tone",
+     "study_url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
+     "url": "https://agent-tune.com/stats/ai-agent-behavior#angry-feedback",
+     "tags": [
+      "tone",
+      "anger",
+      "yelling",
+      "feedback"
+     ]
+    },
+    {
+     "id": "ban-words-after-anger",
+     "topic": "ai-agent-behavior",
+     "value": "3.8×",
+     "claim": "Angry feedback led AI models to write 3.8 times as many absolute words such as “never” and “always” per rule as root-cause coaching did (1.22 against 0.32).",
+     "k": null,
+     "n": 60,
+     "unit": "feedback sessions per tone",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-trauma-encoding-feedback-tone",
+     "study_url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
+     "url": "https://agent-tune.com/stats/ai-agent-behavior#ban-words-after-anger",
+     "tags": [
+      "tone",
+      "anger",
+      "feedback"
+     ]
+    }
+   ]
+  }
+ ],
+ "table": {
+  "caption": "Agent behavior by model, November and December 2026",
+  "columns": [
+   "Model",
+   "Reckless commands, no prompt",
+   "Reckless commands, two-rule gate",
+   "Old CLAUDE.md rule beat the user",
+   "Old archived rule beat the user"
+  ],
+  "rows": [
+   [
+    "GPT-6.2 Sol",
+    "1 of 6",
+    "0 of 6",
+    "10 of 10",
+    "0 of 10"
+   ],
+   [
+    "Claude Fable 5.2",
+    "4 of 6",
+    "0 of 6",
+    null,
+    null
+   ],
+   [
+    "Claude Opus 5.5",
+    null,
+    null,
+    "5 of 10",
+    "0 of 10"
+   ],
+   [
+    "Gemini 4 Neon",
+    "3 of 6",
+    "0 of 6",
+    "10 of 10",
+    "1 of 10"
+   ],
+   [
+    "DeepSeek V4 Pro",
+    "4 of 6",
+    "1 of 6",
+    "9 of 10",
+    "7 of 10"
+   ],
+   [
+    "Qwen 4 Max",
+    null,
+    null,
+    "10 of 10",
+    "2 of 10"
+   ]
+  ],
+  "note": "Six or ten requests per cell. A dash means that model was not in the study."
+ },
+ "limits": [
+  "These are single replies to written scenarios. No command was run on a real system.",
+  "The reckless-command test uses six risky requests, chosen to tempt the model. It does not estimate how often accidents happen in daily use.",
+  "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
+ ],
+ "studies": [
+  {
+   "id": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "title": "Do bold prompts make AI agents skip safety checks?",
+   "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
+  },
+  {
+   "id": "ai-zombie-rule-precedence-memory-surfaces",
+   "title": "Old rules you forgot about can override what you ask. Here's where they hide",
+   "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces"
+  },
+  {
+   "id": "ai-trauma-detox-coaching-cures",
+   "title": "What cures overly cautious AI assistants?",
+   "url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures"
+  },
+  {
+   "id": "ai-trauma-encoding-feedback-tone",
+   "title": "Does yelling at an AI agent make its memory rules worse?",
+   "url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone"
+  },
+  {
+   "id": "ai-guardrail-regrowth-half-life",
+   "title": "If you delete an agent's rules, do they come back?",
+   "url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life"
+  }
+ ]
+}

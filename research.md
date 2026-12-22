@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/research
 Research · 34 studies
 
-[Compare real replies](https://agent-tune.com/tools/instruction-test-bench#compare)[Model profiles](https://agent-tune.com/models/)[How we tested](https://agent-tune.com/methods)[Data for agents](https://agent-tune.com/agents)
+[Compare real replies](https://agent-tune.com/tools/instruction-test-bench#compare)[Statistics by topic](https://agent-tune.com/stats/)[Model profiles](https://agent-tune.com/models/)[How we tested](https://agent-tune.com/methods)[Data for agents](https://agent-tune.com/agents)
 
 ## For researchers
 

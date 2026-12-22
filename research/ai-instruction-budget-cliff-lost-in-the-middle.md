@@ -308,6 +308,8 @@ Data: https://agent-tune.com/research/data/november-2026-instruction-budget-clif
 }
 ```
 
+Quotable numbers from this study: [AI instruction following](https://agent-tune.com/stats/ai-instruction-following)
+
 [← Consistent vs. Variable AI Models](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 [Study 26 of 34](https://agent-tune.com/research)
 [Spotting & Removing AI Writing Clichés →](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)

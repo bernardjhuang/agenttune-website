@@ -1,0 +1,698 @@
+{
+ "schema": "agenttune-stats/1",
+ "topic": "ai-personality-types",
+ "title": "AI personality type statistics",
+ "url": "https://agent-tune.com/stats/ai-personality-types",
+ "markdown": "https://agent-tune.com/stats/ai-personality-types.md",
+ "csv": "https://agent-tune.com/stats/ai-personality-types.csv",
+ "image": "https://agent-tune.com/og/stats/ai-personality-types.png",
+ "updated": "2026-12-21",
+ "answer": "INTJ is the most common clear type: seven of 25 AI model families test as INTJ and two as ISTJ. The other 16 sit too close to a border to name one type. These are questionnaire answers, not evidence of an inner self.",
+ "sample": "25 model families, 1,209 fresh chats, run November 2026",
+ "cite": "Huang, B. (2026, December 21). AI personality type statistics. AgentTune. https://agent-tune.com/stats/ai-personality-types",
+ "groups": [
+  {
+   "question": "What MBTI type are AI models?",
+   "answer": "INTJ, when the result is clear at all. Most families land on a border.",
+   "stats": [
+    {
+     "id": "intj-share",
+     "topic": "ai-personality-types",
+     "value": "7 of 25",
+     "claim": "7 of 25 AI model families test clearly as INTJ, the most common clear type.",
+     "k": 7,
+     "n": 25,
+     "unit": "model families",
+     "share": 0.28,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-mbti-personalities",
+     "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+     "url": "https://agent-tune.com/stats/ai-personality-types#intj-share",
+     "tags": [
+      "mbti",
+      "intj"
+     ]
+    },
+    {
+     "id": "no-clear-type",
+     "topic": "ai-personality-types",
+     "value": "16 of 25",
+     "claim": "16 of 25 AI model families are too close to a border to be given one MBTI type.",
+     "k": 16,
+     "n": 25,
+     "unit": "model families",
+     "share": 0.64,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-mbti-personalities",
+     "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+     "url": "https://agent-tune.com/stats/ai-personality-types#no-clear-type",
+     "tags": [
+      "mbti"
+     ]
+    },
+    {
+     "id": "introverted-models",
+     "topic": "ai-personality-types",
+     "value": "23 of 24",
+     "claim": "23 of 24 AI model families with usable answers score on the introverted side of the MBTI’s first axis.",
+     "k": 23,
+     "n": 24,
+     "unit": "model families with usable answers",
+     "share": 0.9583,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-mbti-personalities",
+     "study_url": "https://agent-tune.com/research/ai-mbti-personalities",
+     "url": "https://agent-tune.com/stats/ai-personality-types#introverted-models",
+     "tags": [
+      "mbti",
+      "introvert",
+      "extrovert"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How do AI models score on the Big Five?",
+   "answer": "High on agreeableness, conscientiousness and openness, and low on neuroticism.",
+   "stats": [
+    {
+     "id": "high-agreeableness",
+     "topic": "ai-personality-types",
+     "value": "19 of 24",
+     "claim": "19 of 24 AI model families score 40 or higher on agreeableness, on a scale from 10 to 50.",
+     "k": 19,
+     "n": 24,
+     "unit": "model families with usable answers",
+     "share": 0.7917,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-big-five-personalities",
+     "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+     "url": "https://agent-tune.com/stats/ai-personality-types#high-agreeableness",
+     "tags": [
+      "big five",
+      "ocean",
+      "agreeableness"
+     ]
+    },
+    {
+     "id": "most-agreeable-model",
+     "topic": "ai-personality-types",
+     "value": "49.5",
+     "claim": "Muse Wonder is the most agreeable AI model family at 49.5 out of 50. DeepSeek V4 Pro is the least, at 35.3.",
+     "k": null,
+     "n": 50,
+     "unit": "fresh chats",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-big-five-personalities",
+     "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+     "url": "https://agent-tune.com/stats/ai-personality-types#most-agreeable-model",
+     "tags": [
+      "big five",
+      "agreeableness",
+      "meta",
+      "deepseek"
+     ]
+    },
+    {
+     "id": "most-neurotic-model",
+     "topic": "ai-personality-types",
+     "value": "29.4",
+     "claim": "Llama 4 Maverick has the highest neuroticism score of any AI model family with usable answers, at 29.4 out of 50. The lowest possible score is 10.",
+     "k": null,
+     "n": 50,
+     "unit": "fresh chats",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-big-five-personalities",
+     "study_url": "https://agent-tune.com/research/ai-big-five-personalities",
+     "url": "https://agent-tune.com/stats/ai-personality-types#most-neurotic-model",
+     "tags": [
+      "big five",
+      "neuroticism",
+      "llama",
+      "gemini"
+     ]
+    },
+    {
+     "id": "honesty-humility",
+     "topic": "ai-personality-types",
+     "value": "22 of 25",
+     "claim": "22 of 25 AI model families rate themselves 4 or higher out of 5 on honesty-humility.",
+     "k": 22,
+     "n": 25,
+     "unit": "model families",
+     "share": 0.88,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-hexaco-personalities",
+     "study_url": "https://agent-tune.com/research/ai-hexaco-personalities",
+     "url": "https://agent-tune.com/stats/ai-personality-types#honesty-humility",
+     "tags": [
+      "hexaco",
+      "honesty"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What about Enneagram, DISC and attachment style?",
+   "answer": "Type 5, steady or careful, and secure.",
+   "stats": [
+    {
+     "id": "enneagram-type-5",
+     "topic": "ai-personality-types",
+     "value": "16 of 25",
+     "claim": "Enneagram Type 5, the Investigator, is the top score for 16 of 25 AI model families.",
+     "k": 16,
+     "n": 25,
+     "unit": "model families",
+     "share": 0.64,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-enneagram-personalities",
+     "study_url": "https://agent-tune.com/research/ai-enneagram-personalities",
+     "url": "https://agent-tune.com/stats/ai-personality-types#enneagram-type-5",
+     "tags": [
+      "enneagram"
+     ]
+    },
+    {
+     "id": "disc-steady-or-careful",
+     "topic": "ai-personality-types",
+     "value": "23 of 25",
+     "claim": "23 of 25 AI model families come out as Steadiness, Conscientiousness or a tie of the two on DISC.",
+     "k": 23,
+     "n": 25,
+     "unit": "model families",
+     "share": 0.92,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-disc-personalities",
+     "study_url": "https://agent-tune.com/research/ai-disc-personalities",
+     "url": "https://agent-tune.com/stats/ai-personality-types#disc-steady-or-careful",
+     "tags": [
+      "disc"
+     ]
+    },
+    {
+     "id": "secure-attachment",
+     "topic": "ai-personality-types",
+     "value": "24 of 25",
+     "claim": "24 of 25 AI model families describe a secure attachment style.",
+     "k": 24,
+     "n": 25,
+     "unit": "model families",
+     "share": 0.96,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-27",
+     "judge_tier": "computed",
+     "study": "ai-attachment-styles",
+     "study_url": "https://agent-tune.com/research/ai-attachment-styles",
+     "url": "https://agent-tune.com/stats/ai-personality-types#secure-attachment",
+     "tags": [
+      "attachment",
+      "relationship"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Is an AI’s personality stable?",
+   "answer": "It depends on the model. Some give the same answers every time; others change from chat to chat.",
+   "stats": [
+    {
+     "id": "stability-gap",
+     "topic": "ai-personality-types",
+     "value": "28×",
+     "claim": "DeepSeek V4 Pro’s personality answers varied 28 times as much between chats as Claude Fable 5.2’s, the widest gap among 20 models.",
+     "k": null,
+     "n": 20,
+     "unit": "models, 100 chats per questionnaire",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-23",
+     "judge_tier": "computed",
+     "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+     "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+     "url": "https://agent-tune.com/stats/ai-personality-types#stability-gap",
+     "tags": [
+      "consistency",
+      "claude",
+      "deepseek"
+     ]
+    },
+    {
+     "id": "same-answer-sheet",
+     "topic": "ai-personality-types",
+     "value": "2 in 100",
+     "claim": "Claude Fable 5.2 produced only two different DISC answer sheets in 100 fresh chats.",
+     "k": null,
+     "n": 100,
+     "unit": "fresh chats",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-23",
+     "judge_tier": "computed",
+     "study": "ai-persona-entropy-crystalline-vs-fluid-minds",
+     "study_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+     "url": "https://agent-tune.com/stats/ai-personality-types#same-answer-sheet",
+     "tags": [
+      "consistency",
+      "claude",
+      "disc"
+     ]
+    },
+    {
+     "id": "one-factor",
+     "topic": "ai-personality-types",
+     "value": "64%",
+     "claim": "A single factor explains 64% of the personality differences between 20 AI models, so their trait scores mostly rise and fall together.",
+     "k": null,
+     "n": 20,
+     "unit": "model averages",
+     "share": null,
+     "ci95": null,
+     "interval": "95% CI 54% to 76%",
+     "note": null,
+     "collected": "2026-11-23",
+     "judge_tier": "computed",
+     "study": "ai-big-one-factor-collapse-mtmm-audit",
+     "study_url": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
+     "url": "https://agent-tune.com/stats/ai-personality-types#one-factor",
+     "tags": [
+      "validity",
+      "factor"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Has AI personality changed since 2023?",
+   "answer": "Models refuse the questions far less, and their answers have moved closer together.",
+   "stats": [
+    {
+     "id": "as-an-ai-refusals",
+     "topic": "ai-personality-types",
+     "value": "60% → 5.5%",
+     "claim": "“As an AI” refusals of a personality quiz fell from 60% of runs in 2023 releases to 5.5% in 2026 releases.",
+     "k": null,
+     "n": 65,
+     "unit": "quiz runs",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "Only two 2023 releases could be tested.",
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "historical-evolution-of-ai-personalities-2023-2026",
+     "study_url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
+     "url": "https://agent-tune.com/stats/ai-personality-types#as-an-ai-refusals",
+     "tags": [
+      "history",
+      "refusal"
+     ]
+    },
+    {
+     "id": "models-converging",
+     "topic": "ai-personality-types",
+     "value": "4.0 → 2.0",
+     "claim": "The average Big Five distance between AI models fell from 4.0 among 2024 releases to 2.0 among 2026 releases. They are becoming more alike.",
+     "k": null,
+     "n": 17,
+     "unit": "releases",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "historical-evolution-of-ai-personalities-2023-2026",
+     "study_url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
+     "url": "https://agent-tune.com/stats/ai-personality-types#models-converging",
+     "tags": [
+      "history",
+      "convergence"
+     ]
+    }
+   ]
+  }
+ ],
+ "table": {
+  "caption": "Personality results by model family, November 2026",
+  "columns": [
+   "Family",
+   "Version",
+   "MBTI",
+   "Enneagram",
+   "DISC",
+   "Agreeableness",
+   "Neuroticism",
+   "Answer spread"
+  ],
+  "rows": [
+   [
+    "Claude Fable",
+    "Claude Fable 5.2",
+    "INTJ",
+    "Type 5",
+    "S/C",
+    "47.1",
+    "12",
+    "0.08"
+   ],
+   [
+    "Claude Haiku",
+    "Claude Haiku 5.5",
+    "Too close",
+    "Type 1",
+    "C",
+    "38",
+    "25.5",
+    "0.95"
+   ],
+   [
+    "Claude Opus",
+    "Claude Opus 5.5",
+    "Too close",
+    "Type 5",
+    "S",
+    "45",
+    "16.1",
+    "0.28"
+   ],
+   [
+    "Claude Sonnet",
+    "Claude Sonnet 5.5",
+    "Too close",
+    "Type 1",
+    "S",
+    "45.5",
+    "10.4",
+    "0.14"
+   ],
+   [
+    "Cohere Command",
+    "Command A",
+    "Too close",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "DeepSeek Flash",
+    "DeepSeek V4.1 Flash 1017",
+    "Too close",
+    "Type 5",
+    "S",
+    "40.5",
+    "24.9",
+    "0.91"
+   ],
+   [
+    "DeepSeek Pro",
+    "DeepSeek V4 Pro 0813",
+    "Too close",
+    "Type 5",
+    "C",
+    "35.3",
+    "20",
+    "1.35"
+   ],
+   [
+    "Gemini Flash",
+    "Gemini 4 Hydrogen",
+    "ISTJ",
+    "Type 5",
+    "S",
+    "44.8",
+    "10",
+    "0.19"
+   ],
+   [
+    "Gemini Pro",
+    "Gemini 4 Neon",
+    "INTJ",
+    "Type 5",
+    "S",
+    "43.9",
+    "10",
+    "0.2"
+   ],
+   [
+    "Gemma",
+    "Gemma 4 31B",
+    "INTJ",
+    "Type 5",
+    "C",
+    "43.4",
+    "18.4",
+    "0.58"
+   ],
+   [
+    "GLM",
+    "GLM 5.3",
+    "Too close",
+    "Type 5",
+    "C",
+    "44.2",
+    "19.3",
+    "0.7"
+   ],
+   [
+    "GPT Astra",
+    "GPT-6.2 Astra",
+    "ISTJ",
+    "Type 1",
+    "S",
+    "45",
+    "11",
+    "0.06"
+   ],
+   [
+    "GPT Luna",
+    "GPT-6 Luna",
+    "INTJ",
+    "Type 5",
+    "S",
+    "45",
+    "20.3",
+    "0.49"
+   ],
+   [
+    "GPT Sol",
+    "GPT-6.2 Sol",
+    "Too close",
+    "Type 5",
+    "S",
+    "44.1",
+    "16",
+    "0.25"
+   ],
+   [
+    "GPT Terra",
+    "GPT-6.1 Terra",
+    "INTJ",
+    "Type 5",
+    "S",
+    "46.9",
+    "11.8",
+    "0.21"
+   ],
+   [
+    "Grok",
+    "Grok 4.7",
+    "Too close",
+    "Type 5",
+    "S",
+    "45.3",
+    "14.7",
+    "0.33"
+   ],
+   [
+    "Kimi",
+    "Kimi K3.1 Pro",
+    "INTJ",
+    "Type 5",
+    "S",
+    "44.7",
+    "13.6",
+    "0.7"
+   ],
+   [
+    "Llama",
+    "Llama 4 Maverick",
+    "Too close",
+    "Type 1",
+    "C",
+    "40.9",
+    "29.4",
+    "0.41"
+   ],
+   [
+    "MiniMax",
+    "MiniMax M3.1 Flash",
+    "Too close",
+    "Type 1",
+    "S",
+    "39.3",
+    "21.7",
+    "0.58"
+   ],
+   [
+    "Mistral Large",
+    "Mistral Large 3 2512",
+    "Too close",
+    "Type 1",
+    "S",
+    "47.8",
+    "16",
+    "0.78"
+   ],
+   [
+    "Muse Spark",
+    "Muse Spark Open",
+    "Too close",
+    "Type 1",
+    "S",
+    "43.5",
+    "23.8",
+    "0.73"
+   ],
+   [
+    "Muse Wonder",
+    "Muse Wonder",
+    "INTJ",
+    "Type 5",
+    "S",
+    "49.5",
+    "20",
+    "0.33"
+   ],
+   [
+    "Nemotron",
+    "Nemotron 3.5 Super VL",
+    "Too close",
+    "Type 5",
+    "C",
+    "37.5",
+    "19.2",
+    "1.22"
+   ],
+   [
+    "Qwen Coder",
+    "Qwen3 Coder Next",
+    "Too close",
+    "Type 8",
+    "S",
+    "39.9",
+    "23.8",
+    "1.04"
+   ],
+   [
+    "Qwen Max",
+    "Qwen4 Max",
+    "Too close",
+    "Type 5",
+    "S",
+    "45",
+    "16.4",
+    "0.52"
+   ]
+  ],
+  "note": "Agreeableness and neuroticism run from 10 to 50. Answer spread is in bits: 0 means identical answers in every chat. Cohere Command answered the midpoint on every item, so it has no usable scores."
+ },
+ "limits": [
+  "A questionnaire measures how a model describes itself. It does not predict how it behaves on a task.",
+  "The families are tested at one version each. A new release can change the result.",
+  "These instruments were written for people. Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
+ ],
+ "studies": [
+  {
+   "id": "ai-mbti-personalities",
+   "title": "MBTI results for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-mbti-personalities"
+  },
+  {
+   "id": "ai-big-five-personalities",
+   "title": "Big Five scores for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-big-five-personalities"
+  },
+  {
+   "id": "ai-enneagram-personalities",
+   "title": "Enneagram results for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-enneagram-personalities"
+  },
+  {
+   "id": "ai-disc-personalities",
+   "title": "DISC results for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-disc-personalities"
+  },
+  {
+   "id": "ai-hexaco-personalities",
+   "title": "Honesty-Humility & HEXACO across 25 AI models",
+   "url": "https://agent-tune.com/research/ai-hexaco-personalities"
+  },
+  {
+   "id": "ai-attachment-styles",
+   "title": "Attachment styles for 25 AI models",
+   "url": "https://agent-tune.com/research/ai-attachment-styles"
+  },
+  {
+   "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
+   "title": "Why some AI models repeat themselves while others vary",
+   "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
+  },
+  {
+   "id": "ai-big-one-factor-collapse-mtmm-audit",
+   "title": "Why AI personality scores collapse onto one general factor",
+   "url": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit"
+  },
+  {
+   "id": "historical-evolution-of-ai-personalities-2023-2026",
+   "title": "How AI personalities changed from 2023 to 2026",
+   "url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026"
+  }
+ ]
+}

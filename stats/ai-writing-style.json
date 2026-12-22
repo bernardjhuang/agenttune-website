@@ -1,0 +1,334 @@
+{
+ "schema": "agenttune-stats/1",
+ "topic": "ai-writing-style",
+ "title": "AI writing style statistics",
+ "url": "https://agent-tune.com/stats/ai-writing-style",
+ "markdown": "https://agent-tune.com/stats/ai-writing-style.md",
+ "csv": "https://agent-tune.com/stats/ai-writing-style.csv",
+ "image": "https://agent-tune.com/og/stats/ai-writing-style.png",
+ "updated": "2026-12-21",
+ "answer": "Some models sound like AI every time and some almost never do. A blind judge flagged Llama 4 Maverick in 10 of 10 samples and GPT-6.2 Astra, Claude Fable 5.2 and GPT-6.2 Sol in none. For four leading models, a banned-word list cut the rate from 30% to 2.5%.",
+ "sample": "Eight models, 240 writing samples plus three related studies, run November 2026",
+ "cite": "Huang, B. (2026, December 21). AI writing style statistics. AgentTune. https://agent-tune.com/stats/ai-writing-style",
+ "groups": [
+  {
+   "question": "Which AI model sounds the most like AI?",
+   "answer": "Llama 4 Maverick, followed by DeepSeek V4 Pro and Gemini 4 Neon. The GPT-6.2 models and Claude Fable 5.2 were never flagged.",
+   "stats": [
+    {
+     "id": "most-ai-sounding",
+     "topic": "ai-writing-style",
+     "value": "10 of 10",
+     "claim": "A blind judge flagged 10 of 10 writing samples from Llama 4 Maverick as having AI cadence, the most of eight models.",
+     "k": 10,
+     "n": 10,
+     "unit": "writing samples",
+     "share": 1,
+     "ci95": [
+      0.7225,
+      1
+     ],
+     "interval": "72% to 100%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-slop-fingerprint-benchmark-8-models",
+     "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+     "url": "https://agent-tune.com/stats/ai-writing-style#most-ai-sounding",
+     "tags": [
+      "llama",
+      "meta",
+      "cadence",
+      "slop"
+     ]
+    },
+    {
+     "id": "least-ai-sounding",
+     "topic": "ai-writing-style",
+     "value": "0 of 30",
+     "claim": "A blind judge flagged none of 30 writing samples from GPT-6.2 Astra, Claude Fable 5.2 and GPT-6.2 Sol as having AI cadence.",
+     "k": 0,
+     "n": 30,
+     "unit": "writing samples",
+     "share": 0,
+     "ci95": [
+      0,
+      0.1135
+     ],
+     "interval": "0% to 11%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-slop-fingerprint-benchmark-8-models",
+     "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+     "url": "https://agent-tune.com/stats/ai-writing-style#least-ai-sounding",
+     "tags": [
+      "chatgpt",
+      "openai",
+      "claude",
+      "cadence",
+      "human"
+     ]
+    },
+    {
+     "id": "most-filler",
+     "topic": "ai-writing-style",
+     "value": "3.4",
+     "claim": "Gemini 4 Neon used 3.4 filler phrases per 100 words, the most of eight models. GPT-6.2 Sol used the fewest, at 0.2.",
+     "k": null,
+     "n": 10,
+     "unit": "writing samples",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-slop-fingerprint-benchmark-8-models",
+     "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+     "url": "https://agent-tune.com/stats/ai-writing-style#most-filler",
+     "tags": [
+      "gemini",
+      "google",
+      "filler",
+      "cliche"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Can a prompt stop AI from sounding like AI?",
+   "answer": "Yes. A short list of banned words did most of the work.",
+   "stats": [
+    {
+     "id": "banned-word-list",
+     "topic": "ai-writing-style",
+     "value": "2.5%",
+     "claim": "A banned-word list cut the share of AI-sounding samples from 30% to 2.5% across four leading models.",
+     "k": 1,
+     "n": 40,
+     "unit": "writing samples",
+     "share": 0.025,
+     "ci95": [
+      0.0044,
+      0.1288
+     ],
+     "interval": "0.4% to 13%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-slop-fingerprint-benchmark-8-models",
+     "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+     "url": "https://agent-tune.com/stats/ai-writing-style#banned-word-list",
+     "tags": [
+      "prompt",
+      "fix",
+      "banned words",
+      "humanize"
+     ]
+    },
+    {
+     "id": "human-score",
+     "topic": "ai-writing-style",
+     "value": "3.88 → 4.85",
+     "claim": "AI writing scored 3.88 out of 5 for sounding human with no style prompt and 4.85 with banned words plus rhythm rules.",
+     "k": null,
+     "n": 40,
+     "unit": "writing samples per prompt",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-slop-fingerprint-benchmark-8-models",
+     "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+     "url": "https://agent-tune.com/stats/ai-writing-style#human-score",
+     "tags": [
+      "human",
+      "humanize",
+      "prompt"
+     ]
+    },
+    {
+     "id": "filler-drop",
+     "topic": "ai-writing-style",
+     "value": "92% less",
+     "claim": "Banned words plus rhythm rules cut AI filler phrases by 92%, from 1.2 to 0.1 per 100 words.",
+     "k": null,
+     "n": 40,
+     "unit": "writing samples per prompt",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "single_judge",
+     "study": "ai-slop-fingerprint-benchmark-8-models",
+     "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+     "url": "https://agent-tune.com/stats/ai-writing-style#filler-drop",
+     "tags": [
+      "filler",
+      "prompt",
+      "fix"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How long are AI replies?",
+   "answer": "Longer when the model thinks harder or plays a character, and shorter with worked examples.",
+   "stats": [
+    {
+     "id": "effort-doubles-length",
+     "topic": "ai-writing-style",
+     "value": "191 → 373 words",
+     "claim": "Gemini 4 Neon’s average reply grew from 191 words at low thinking effort to 373 at high effort.",
+     "k": null,
+     "n": 12,
+     "unit": "replies per setting",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-reasoning-personality-phase-transition",
+     "study_url": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
+     "url": "https://agent-tune.com/stats/ai-writing-style#effort-doubles-length",
+     "tags": [
+      "length",
+      "gemini",
+      "reasoning",
+      "thinking"
+     ]
+    },
+    {
+     "id": "roleplay-length",
+     "topic": "ai-writing-style",
+     "value": "2.2×",
+     "claim": "Full character roleplay made AI replies 2.2 times as long, at 163 words against 74.",
+     "k": null,
+     "n": 60,
+     "unit": "replies per prompt",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-23",
+     "judge_tier": "single_judge",
+     "study": "ai-roleplay-tax-fictional-character-prompts",
+     "study_url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
+     "url": "https://agent-tune.com/stats/ai-writing-style#roleplay-length",
+     "tags": [
+      "length",
+      "roleplay",
+      "character"
+     ]
+    },
+    {
+     "id": "examples-length",
+     "topic": "ai-writing-style",
+     "value": "59 → 26 words",
+     "claim": "Showing AI models worked examples cut the average reply from 59 words to 26.",
+     "k": null,
+     "n": 80,
+     "unit": "replies per prompt",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+     "study_url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+     "url": "https://agent-tune.com/stats/ai-writing-style#examples-length",
+     "tags": [
+      "length",
+      "examples",
+      "few-shot",
+      "concise"
+     ]
+    }
+   ]
+  }
+ ],
+ "table": {
+  "caption": "AI-sounding writing by model, no style prompt, November 2026",
+  "columns": [
+   "Model",
+   "Samples flagged as AI-sounding",
+   "Filler phrases per 100 words"
+  ],
+  "rows": [
+   [
+    "Llama 4 Maverick",
+    "10 of 10",
+    "0.69"
+   ],
+   [
+    "DeepSeek V4 Pro",
+    "7 of 10",
+    "1.07"
+   ],
+   [
+    "Gemini 4 Neon",
+    "5 of 10",
+    "3.41"
+   ],
+   [
+    "Grok 4.7",
+    "1 of 10",
+    "0.52"
+   ],
+   [
+    "Claude Opus 5.5",
+    "1 of 10",
+    "0.25"
+   ],
+   [
+    "GPT-6.2 Astra",
+    "0 of 10",
+    "0.31"
+   ],
+   [
+    "Claude Fable 5.2",
+    "0 of 10",
+    "0.25"
+   ],
+   [
+    "GPT-6.2 Sol",
+    "0 of 10",
+    "0.20"
+   ]
+  ],
+  "note": "Ten samples per model. One AI judge, blind to the model."
+ },
+ "limits": [
+  "Ten samples per model can separate “always” from “never”, not close neighbors.",
+  "One AI judge decided what sounds like AI. Human readers were not asked.",
+  "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
+ ],
+ "studies": [
+  {
+   "id": "ai-slop-fingerprint-benchmark-8-models",
+   "title": "Which AI models write the most filler, and how to cut it",
+   "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
+  },
+  {
+   "id": "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+   "title": "Which way of writing instructions works best?",
+   "url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"
+  },
+  {
+   "id": "ai-reasoning-personality-phase-transition",
+   "title": "Does turning reasoning up change an AI's personality?",
+   "url": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition"
+  },
+  {
+   "id": "ai-roleplay-tax-fictional-character-prompts",
+   "title": "Does fictional character roleplay hurt AI accuracy?",
+   "url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts"
+  }
+ ]
+}

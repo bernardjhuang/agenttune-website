@@ -421,6 +421,8 @@ Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/
 }
 ```
 
+Quotable numbers from this study: [AI personality types](https://agent-tune.com/stats/ai-personality-types)
+
 [← Honesty-Humility & HEXACO Across 25 Models](https://agent-tune.com/research/ai-hexaco-personalities)
 [Study 7 of 34](https://agent-tune.com/research)
 [What Personality Type Is Claude? →](https://agent-tune.com/research/what-personality-type-is-claude)

@@ -339,6 +339,8 @@ Data: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.js
 }
 ```
 
+Quotable numbers from this study: [AI instruction following](https://agent-tune.com/stats/ai-instruction-following) · [AI writing style](https://agent-tune.com/stats/ai-writing-style)
+
 [← When AI Forgets Your Rules Mid-Chat](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 [Study 33 of 34](https://agent-tune.com/research)
 [Does Changing Tone Hurt Accuracy? →](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)

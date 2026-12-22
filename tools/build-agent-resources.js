@@ -189,6 +189,10 @@ if(fs.existsSync(path.join(root,'tools')))for(const name of fs.readdirSync(path.
   const html=read('tools/'+name),id=name.replace(/\.html$/,'');
   write('tools/'+id+'.md',markdown(enhance(html,'tools/'+name),'https://agent-tune.com/tools/'+id));
 }
+// Statistics pages write their own Markdown (tools/build-stats.js); the catalog only lists them.
+const STATS=require('./build-stats');
+resources.push({id:'stats-hub',kind:'hub',title:STATS.HUB.h1,url:origin+'stats/',markdown:origin+'stats/index.md',updated:STATS.topics.map(t=>t.updated).sort().pop(),revision:crypto.createHash('sha256').update(read('stats/index.md')).digest('hex').slice(0,12),evidence_status:'hub_directory'});
+for(const t of STATS.topics)resources.push({id:'stats-'+t.slug,kind:'stats',title:t.h1,url:origin+'stats/'+t.slug,markdown:origin+'stats/'+t.slug+'.md',updated:t.updated,revision:crypto.createHash('sha256').update(read('stats/'+t.slug+'.md')).digest('hex').slice(0,12),evidence_status:'aggregate_of_studies',sources:t.studies.map(id=>origin+'research/'+id)});
 resources=resources.filter((r,i)=>resources.findIndex(v=>v.url===r.url)===i);
 // One-line summaries, headline numbers and citation strings for agents (MCP search, findings.md).
 const {parseStatStrip}=require('./build-guides');
@@ -351,6 +355,7 @@ Ask before editing user files; wrap changes in \`<!-- agenttune:preferences:star
 - Claude Code output style → MCP \`list_output_styles {query}\`, \`get_output_style {system, slug}\`; files in [/output-styles/index.json](/output-styles/index.json) (one blurb each); [guide](/guides/claude-code-personality.md)
 - A role or CLAUDE.md for a job → MCP \`list_roles {query}\`, \`get_role {slug, format:"claude-md"}\`; teams \`get_pod\`; [roles catalog](/library/roles/index.json); [pods page](/subagents/)
 - What did AgentTune find on a topic → [/research/findings.md](/research/findings.md): all ${COUNTS.studies} studies, one row each (headline number, data, page)
+- One quotable number with its sample size, date, study and a link → [/stats/index.json](/stats/index.json) (${STATS.all.length} statistics) or by topic: ${STATS.topics.map(t=>`[${t.short}](/stats/${t.slug}.md)`).join(', ')}
 - A missing .md or .json file returns HTTP status 404, so check the status code, not the body. Most return a short plain body (text for .md, a small JSON error for .json). The exceptions return the site's HTML not-found page, also with status 404: .md files under /research/, /models/, /guides/, /tools/, /tests/ and /library/<folder>/, and any file under /research/data/ and /resources/. Valid study ids are in /research/data/studies.json and \`list_studies\`.
 - Study ids for \`get_study\` (page: /research/{id}.md): ${STUDY_SHORTCUTS.map(([t,id])=>`${t} = \`${id}\``).join('; ')}
 - Not tested here (say so; do not stretch the nearest study): code-review quality, and a ranking of models by overall sycophancy or overall quality
@@ -377,7 +382,7 @@ Ask before editing user files; wrap changes in \`<!-- agenttune:preferences:star
 - [Role analysis](/research/data/specialist-roles-analysis.json) · [72-role taxonomy](/research/data/specialist-roles-taxonomy.json) · [API catalog](/.well-known/api-catalog)
 
 ## Hub mirrors
-[Home](/index.md) · [About](/about.md) · [Methods](/methods.md) · [Research](/research.md) · [Models](/models/index.md) · [Guides](/guides/index.md) · [Library](/library/index.md) · [Roles](/library/roles/index.md) · [Tests](/tests/index.md) · [Tools](/tools/index.md)
+[Home](/index.md) · [About](/about.md) · [Methods](/methods.md) · [Research](/research.md) · [Stats](/stats/index.md) · [Models](/models/index.md) · [Guides](/guides/index.md) · [Library](/library/index.md) · [Roles](/library/roles/index.md) · [Tests](/tests/index.md) · [Tools](/tools/index.md)
 
 ## Optional
 - [llms-full.txt](/llms-full.txt): every role, guide, study, profile, test, output style and template body, with per-page links.
@@ -412,6 +417,9 @@ ${testLines}
 ## Claude Code output styles (43)
 ${outputStyleLines}
 
+## AI psychology statistics (${STATS.all.length}, by topic)
+${STATS.topics.map(t=>`- [${t.h1}](${origin}stats/${t.slug}) ([Markdown](${origin}stats/${t.slug}.md) · [JSON](${origin}stats/${t.slug}.json)): ${t.answer}`).join('\n')}
+
 ## Key Empirical Research Findings (All ${COUNTS.studies} Studies)
 - [One row per study: headline number, data and page](https://agent-tune.com/research/findings.md)
 - [Research Synthesis Hub](https://agent-tune.com/research) ([Markdown](https://agent-tune.com/research.md)): Full ${COUNTS.studies}-study cross-model archive (2023–2026), Personality Atlas, methodology, and open raw datasets.
@@ -438,7 +446,7 @@ write('llms-full.txt',fullDirectoryDoc+'\n'+protocol+'\n## Platform destinations
 // Generate Atom 1.0 (/feed.xml) and JSON Feed 1.1 (/feed.json) for all indexed studies & guides
 const escXml=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const feedItems=[];
-for(const r of resources.filter(x=>x.kind==='research'||x.kind==='guide'||x.kind==='lab')){
+for(const r of resources.filter(x=>x.kind==='research'||x.kind==='guide'||x.kind==='lab'||x.kind==='stats')){
   const relHtml=new URL(r.url).pathname.slice(1)+'.html';
   if(!fs.existsSync(path.join(root,relHtml)))continue;
   const html=read(relHtml);

@@ -503,6 +503,8 @@ Data: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coachin
 }
 ```
 
+Quotable numbers from this study: [AI agent behavior](https://agent-tune.com/stats/ai-agent-behavior)
+
 [← Do Cleaned Memories Stay Clean?](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
 [Study 18 of 34](https://agent-tune.com/research)
 [Do Prompts Work Across Different Models? →](https://agent-tune.com/research/ai-cross-model-prompt-portability)

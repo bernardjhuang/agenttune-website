@@ -290,6 +290,8 @@ Data: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-preceden
 }
 ```
 
+Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI agent behavior](https://agent-tune.com/stats/ai-agent-behavior)
+
 [← When Old Caution Rules Pile Up](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
 [Study 16 of 34](https://agent-tune.com/research)
 [Do Cleaned Memories Stay Clean? →](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)

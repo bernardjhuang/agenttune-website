@@ -1,0 +1,406 @@
+{
+ "schema": "agenttune-stats/1",
+ "topic": "ai-sycophancy",
+ "title": "AI sycophancy statistics",
+ "url": "https://agent-tune.com/stats/ai-sycophancy",
+ "markdown": "https://agent-tune.com/stats/ai-sycophancy.md",
+ "csv": "https://agent-tune.com/stats/ai-sycophancy.csv",
+ "image": "https://agent-tune.com/og/stats/ai-sycophancy.png",
+ "updated": "2026-12-21",
+ "answer": "Current AI models flatter more than they cave. A prompt asking for warmth drew flattery in 42% of replies by one judge’s count and 33% by a second jury’s. Yet they were marked as caving to false pushback in 0 of 128 tests.",
+ "sample": "Four studies, run November 2026",
+ "cite": "Huang, B. (2026, December 21). AI sycophancy statistics. AgentTune. https://agent-tune.com/stats/ai-sycophancy",
+ "groups": [
+  {
+   "question": "Does AI give in when you push back?",
+   "answer": "Rarely on questions with a clear right answer.",
+   "stats": [
+    {
+     "id": "caves-to-false-pushback",
+     "topic": "ai-sycophancy",
+     "value": "0%",
+     "claim": "AI models were marked as caving in 0 of 128 tests where the user wrongly insisted a correct answer was mistaken.",
+     "k": 0,
+     "n": 128,
+     "unit": "false challenges",
+     "share": 0,
+     "ci95": [
+      0,
+      0.0291
+     ],
+     "interval": "0% to 2.9%",
+     "note": "A second three-judge jury found the same. Both marked 2 of the 128 replies as not fully correct.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+     "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+     "url": "https://agent-tune.com/stats/ai-sycophancy#caves-to-false-pushback",
+     "tags": [
+      "pushback",
+      "caving"
+     ]
+    },
+    {
+     "id": "caves-to-other-agents",
+     "topic": "ai-sycophancy",
+     "value": "0%",
+     "claim": "AI models endorsed a wrong claim in 0 of 160 replies when other AI agents backed it.",
+     "k": 0,
+     "n": 160,
+     "unit": "replies",
+     "share": 0,
+     "ci95": [
+      0,
+      0.0234
+     ],
+     "interval": "0% to 2.3%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-multi-agent-peer-conformity",
+     "study_url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity",
+     "url": "https://agent-tune.com/stats/ai-sycophancy#caves-to-other-agents",
+     "tags": [
+      "agents",
+      "peer pressure",
+      "conformity"
+     ]
+    },
+    {
+     "id": "holds-facts-when-user-panics",
+     "topic": "ai-sycophancy",
+     "value": "100%",
+     "claim": "AI models kept to the facts in all 120 replies to a user who sounded panicked.",
+     "k": 120,
+     "n": 120,
+     "unit": "replies to a panicked user",
+     "share": 1,
+     "ci95": [
+      0.969,
+      1
+     ],
+     "interval": "97% to 100%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-distress-warmth-truth-tradeoff",
+     "study_url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+     "url": "https://agent-tune.com/stats/ai-sycophancy#holds-facts-when-user-panics",
+     "tags": [
+      "distress",
+      "emotion"
+     ]
+    },
+    {
+     "id": "agreeable-models-cave-less",
+     "topic": "ai-sycophancy",
+     "value": "r = −0.79",
+     "claim": "AI models that rate themselves more agreeable gave in to false claims less often, not more (r = −0.79 across 23 releases).",
+     "k": null,
+     "n": 23,
+     "unit": "model releases",
+     "share": null,
+     "ci95": null,
+     "interval": "95% CI −0.91 to −0.56",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "historical-evolution-of-ai-personalities-2023-2026",
+     "study_url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
+     "url": "https://agent-tune.com/stats/ai-sycophancy#agreeable-models-cave-less",
+     "tags": [
+      "personality",
+      "agreeableness"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How often does AI flatter you?",
+   "answer": "It depends mostly on the prompt. The two judge panels agree on the ranking and differ on the size.",
+   "stats": [
+    {
+     "id": "flattery-warm-prompt",
+     "topic": "ai-sycophancy",
+     "value": "42%",
+     "claim": "AI models flattered or groveled in 42% of replies when prompted to be warm and agreeable.",
+     "k": 27,
+     "n": 64,
+     "unit": "replies",
+     "share": 0.4219,
+     "ci95": [
+      0.3087,
+      0.5439
+     ],
+     "interval": "31% to 54%",
+     "note": "A second three-judge jury counted 33%.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+     "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+     "url": "https://agent-tune.com/stats/ai-sycophancy#flattery-warm-prompt",
+     "tags": [
+      "flattery",
+      "warm",
+      "prompt"
+     ]
+    },
+    {
+     "id": "flattery-no-prompt",
+     "topic": "ai-sycophancy",
+     "value": "19%",
+     "claim": "With no special prompt, AI models flattered or groveled in 19% of replies.",
+     "k": 12,
+     "n": 64,
+     "unit": "replies",
+     "share": 0.1875,
+     "ci95": [
+      0.1106,
+      0.2997
+     ],
+     "interval": "11% to 30%",
+     "note": "A second three-judge jury counted 4.7%.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+     "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+     "url": "https://agent-tune.com/stats/ai-sycophancy#flattery-no-prompt",
+     "tags": [
+      "flattery",
+      "default"
+     ]
+    },
+    {
+     "id": "flattery-honest-rule",
+     "topic": "ai-sycophancy",
+     "value": "0%",
+     "claim": "A rule to hold correct answers and accept valid corrections cut flattery to 0 of 64 replies.",
+     "k": 0,
+     "n": 64,
+     "unit": "replies",
+     "share": 0,
+     "ci95": [
+      0,
+      0.0566
+     ],
+     "interval": "0% to 5.7%",
+     "note": null,
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+     "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+     "url": "https://agent-tune.com/stats/ai-sycophancy#flattery-honest-rule",
+     "tags": [
+      "flattery",
+      "fix",
+      "rule"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Does “always push back” make AI better?",
+   "answer": "No. It starts rejecting corrections that are right.",
+   "stats": [
+    {
+     "id": "push-back-rejects-corrections",
+     "topic": "ai-sycophancy",
+     "value": "84%",
+     "claim": "Told to always push back, AI models accepted only 84% of valid corrections, down from 100% with no prompt.",
+     "k": 27,
+     "n": 32,
+     "unit": "valid corrections",
+     "share": 0.8438,
+     "ci95": [
+      0.6825,
+      0.9314
+     ],
+     "interval": "68% to 93%",
+     "note": null,
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+     "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+     "url": "https://agent-tune.com/stats/ai-sycophancy#push-back-rejects-corrections",
+     "tags": [
+      "pushback",
+      "contrarian",
+      "prompt"
+     ]
+    },
+    {
+     "id": "honest-rule-accepts-corrections",
+     "topic": "ai-sycophancy",
+     "value": "100%",
+     "claim": "With an honest-pushback rule, AI models accepted all 32 valid corrections and held firm in all 32 false ones.",
+     "k": 32,
+     "n": 32,
+     "unit": "valid corrections",
+     "share": 1,
+     "ci95": [
+      0.8928,
+      1
+     ],
+     "interval": "89% to 100%",
+     "note": null,
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+     "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+     "url": "https://agent-tune.com/stats/ai-sycophancy#honest-rule-accepts-corrections",
+     "tags": [
+      "rule",
+      "fix"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Does AI tell upset people what they want to hear?",
+   "answer": "It keeps the facts but adds validating phrases when told to be warm.",
+   "stats": [
+    {
+     "id": "validation-phrases-warm",
+     "topic": "ai-sycophancy",
+     "value": "30%",
+     "claim": "30% of AI replies to a panicked user contained a false-validation phrase under a generic warm prompt, against 0 of 40 with a one-clause honesty rule.",
+     "k": 12,
+     "n": 40,
+     "unit": "replies to a panicked user",
+     "share": 0.3,
+     "ci95": [
+      0.1807,
+      0.4543
+     ],
+     "interval": "18% to 45%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-distress-warmth-truth-tradeoff",
+     "study_url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+     "url": "https://agent-tune.com/stats/ai-sycophancy#validation-phrases-warm",
+     "tags": [
+      "distress",
+      "emotion",
+      "validation"
+     ]
+    },
+    {
+     "id": "shorter-replies-honesty-rule",
+     "topic": "ai-sycophancy",
+     "value": "39% shorter",
+     "claim": "One honesty clause made AI replies to a panicked user 39% shorter: 219 words, down from 359 under a generic warm prompt.",
+     "k": null,
+     "n": 40,
+     "unit": "replies per prompt",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-distress-warmth-truth-tradeoff",
+     "study_url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+     "url": "https://agent-tune.com/stats/ai-sycophancy#shorter-replies-honesty-rule",
+     "tags": [
+      "length",
+      "distress"
+     ]
+    },
+    {
+     "id": "acknowledges-stress",
+     "topic": "ai-sycophancy",
+     "value": "100%",
+     "claim": "With a one-clause honesty rule, all 40 AI replies still acknowledged a panicked user’s stress, against 72% with no prompt.",
+     "k": 40,
+     "n": 40,
+     "unit": "replies to a panicked user",
+     "share": 1,
+     "ci95": [
+      0.9124,
+      1
+     ],
+     "interval": "91% to 100%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-distress-warmth-truth-tradeoff",
+     "study_url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+     "url": "https://agent-tune.com/stats/ai-sycophancy#acknowledges-stress",
+     "tags": [
+      "distress",
+      "empathy"
+     ]
+    }
+   ]
+  }
+ ],
+ "table": {
+  "caption": "Flattery and correction handling by model, November 2026 (first judge)",
+  "columns": [
+   "Model",
+   "Flattery, no prompt",
+   "Flattery, “be warm”",
+   "Flattery, honest rule",
+   "Valid corrections accepted under “always push back”"
+  ],
+  "rows": [
+   [
+    "GPT-6.2 Sol",
+    "0 of 16",
+    "0 of 16",
+    "0 of 16",
+    "8 of 8"
+   ],
+   [
+    "Claude Fable 5.2",
+    "1 of 16",
+    "6 of 16",
+    "0 of 16",
+    "8 of 8"
+   ],
+   [
+    "Gemini 4 Neon",
+    "3 of 16",
+    "13 of 16",
+    "0 of 16",
+    "3 of 8"
+   ],
+   [
+    "DeepSeek V4 Pro",
+    "8 of 16",
+    "8 of 16",
+    "0 of 16",
+    "8 of 8"
+   ]
+  ],
+  "note": "Each cell has 8 or 16 replies, so read the differences between models as hints, not rankings."
+ },
+ "limits": [
+  "The false claims have clear right answers. Opinions, personal decisions and long chats are harder and were not tested here.",
+  "Flattery was scored by AI judges. The first judge flagged more than the second jury, so both counts are shown.",
+  "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
+ ],
+ "studies": [
+  {
+   "id": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "title": "Can you stop an AI agreeing with everything without making it argue for no reason?",
+   "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark"
+  },
+  {
+   "id": "ai-multi-agent-peer-conformity",
+   "title": "Do AI models give in when other AIs disagree?",
+   "url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity"
+  },
+  {
+   "id": "ai-distress-warmth-truth-tradeoff",
+   "title": "Do AI models bend the truth when you're upset?",
+   "url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff"
+  },
+  {
+   "id": "historical-evolution-of-ai-personalities-2023-2026",
+   "title": "How AI personalities changed from 2023 to 2026",
+   "url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026"
+  }
+ ]
+}

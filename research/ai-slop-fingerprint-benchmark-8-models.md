@@ -338,6 +338,8 @@ Data: https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-res
 }
 ```
 
+Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI writing style](https://agent-tune.com/stats/ai-writing-style)
+
 [← How Many Rules Fit Before an AI Drops Them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 [Study 27 of 34](https://agent-tune.com/research)
 [When Coding Agents Act vs. Ask First →](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)

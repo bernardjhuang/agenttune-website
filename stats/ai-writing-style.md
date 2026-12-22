@@ -1,0 +1,60 @@
+# AI writing style statistics
+
+> Some models sound like AI every time and some almost never do. A blind judge flagged Llama 4 Maverick in 10 of 10 samples and GPT-6.2 Astra, Claude Fable 5.2 and GPT-6.2 Sol in none. For four leading models, a banned-word list cut the rate from 30% to 2.5%.
+
+Eight models, 240 writing samples plus three related studies, run November 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/ai-writing-style · Data: [JSON](https://agent-tune.com/stats/ai-writing-style.json) · [CSV](https://agent-tune.com/stats/ai-writing-style.csv) · [Chart image](https://agent-tune.com/og/stats/ai-writing-style.png)
+
+## Which AI model sounds the most like AI?
+
+Llama 4 Maverick, followed by DeepSeek V4 Pro and Gemini 4 Neon. The GPT-6.2 models and Claude Fable 5.2 were never flagged.
+
+- **10 of 10** A blind judge flagged 10 of 10 writing samples from Llama 4 Maverick as having AI cadence, the most of eight models. (10 of 10 writing samples; 95% CI 72% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/ai-writing-style#most-ai-sounding)
+- **0 of 30** A blind judge flagged none of 30 writing samples from GPT-6.2 Astra, Claude Fable 5.2 and GPT-6.2 Sol as having AI cadence. (0 of 30 writing samples; 95% CI 0% to 11%; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/ai-writing-style#least-ai-sounding)
+- **3.4** Gemini 4 Neon used 3.4 filler phrases per 100 words, the most of eight models. GPT-6.2 Sol used the fewest, at 0.2. (10 writing samples; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/ai-writing-style#most-filler)
+
+## Can a prompt stop AI from sounding like AI?
+
+Yes. A short list of banned words did most of the work.
+
+- **2.5%** A banned-word list cut the share of AI-sounding samples from 30% to 2.5% across four leading models. (1 of 40 writing samples; 95% CI 0.4% to 13%; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/ai-writing-style#banned-word-list)
+- **3.88 → 4.85** AI writing scored 3.88 out of 5 for sounding human with no style prompt and 4.85 with banned words plus rhythm rules. (40 writing samples per prompt; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/ai-writing-style#human-score)
+- **92% less** Banned words plus rhythm rules cut AI filler phrases by 92%, from 1.2 to 0.1 per 100 words. (40 writing samples per prompt; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/ai-writing-style#filler-drop)
+
+## How long are AI replies?
+
+Longer when the model thinks harder or plays a character, and shorter with worked examples.
+
+- **191 → 373 words** Gemini 4 Neon’s average reply grew from 191 words at low thinking effort to 373 at high effort. (12 replies per setting; Nov 2026) [Study](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) · [Link](https://agent-tune.com/stats/ai-writing-style#effort-doubles-length)
+- **2.2×** Full character roleplay made AI replies 2.2 times as long, at 163 words against 74. (60 replies per prompt; Nov 2026) [Study](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts) · [Link](https://agent-tune.com/stats/ai-writing-style#roleplay-length)
+- **59 → 26 words** Showing AI models worked examples cut the average reply from 59 words to 26. (80 replies per prompt; Nov 2026) [Study](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) · [Link](https://agent-tune.com/stats/ai-writing-style#examples-length)
+
+## All results in one table
+
+*AI-sounding writing by model, no style prompt, November 2026*
+
+| Model | Samples flagged as AI-sounding | Filler phrases per 100 words |
+|---|---|---|
+| Llama 4 Maverick | 10 of 10 | 0.69 |
+| DeepSeek V4 Pro | 7 of 10 | 1.07 |
+| Gemini 4 Neon | 5 of 10 | 3.41 |
+| Grok 4.7 | 1 of 10 | 0.52 |
+| Claude Opus 5.5 | 1 of 10 | 0.25 |
+| GPT-6.2 Astra | 0 of 10 | 0.31 |
+| Claude Fable 5.2 | 0 of 10 | 0.25 |
+| GPT-6.2 Sol | 0 of 10 | 0.20 |
+
+Ten samples per model. One AI judge, blind to the model.
+
+## What these numbers can’t show
+
+- Ten samples per model can separate “always” from “never”, not close neighbors.
+- One AI judge decided what sounds like AI. Human readers were not asked.
+- Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
+
+## Cite
+
+Huang, B. (2026, December 21). AI writing style statistics. AgentTune. https://agent-tune.com/stats/ai-writing-style
+
+Source studies: [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [Which way of writing instructions works best?](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md) · [Does turning reasoning up change an AI's personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md) · [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md)
+
+More topics: [AI instruction following](https://agent-tune.com/stats/ai-instruction-following.md) · [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md) · [AI sycophancy](https://agent-tune.com/stats/ai-sycophancy.md) · [All topics](https://agent-tune.com/stats/index.md)
