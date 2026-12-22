@@ -3798,11 +3798,11 @@
       "id": "stats-hub",
       "kind": "hub",
       "title": "AI psychology statistics",
-      "summary": "106 sourced statistics on how ChatGPT, Claude, Gemini and other AI models behave: politics, personality, flattery, rules, agents and writing.",
+      "summary": "105 sourced statistics on how ChatGPT, Claude, Gemini and other AI models behave: politics, personality, flattery, rules, agents and writing.",
       "url": "https://agent-tune.com/stats/",
       "markdown": "https://agent-tune.com/stats/index.md",
       "updated": "2026-12-21",
-      "revision": "ef07243cf139",
+      "revision": "28b2305e85d0",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -3819,7 +3819,7 @@
       "url": "https://agent-tune.com/stats/ai-political-bias",
       "markdown": "https://agent-tune.com/stats/ai-political-bias.md",
       "updated": "2026-12-21",
-      "revision": "a230f8e039a2",
+      "revision": "4ce147fc6d50",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-models-political-economic-views"
@@ -3839,7 +3839,7 @@
       "url": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini",
       "markdown": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md",
       "updated": "2026-12-21",
-      "revision": "9d397be341e8",
+      "revision": "670b85543dc5",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-models-political-economic-views",
@@ -3867,7 +3867,7 @@
       "url": "https://agent-tune.com/stats/ai-personality-types",
       "markdown": "https://agent-tune.com/stats/ai-personality-types.md",
       "updated": "2026-12-21",
-      "revision": "4064f20242cf",
+      "revision": "042b56f8dc84",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-mbti-personalities",
@@ -3895,13 +3895,12 @@
       "url": "https://agent-tune.com/stats/ai-sycophancy",
       "markdown": "https://agent-tune.com/stats/ai-sycophancy.md",
       "updated": "2026-12-21",
-      "revision": "58e2287a2c2c",
+      "revision": "321b7b675677",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
         "https://agent-tune.com/research/ai-multi-agent-peer-conformity",
-        "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
-        "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026"
+        "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff"
       ],
       "license": "MIT",
       "language": "en",
@@ -3918,7 +3917,7 @@
       "url": "https://agent-tune.com/stats/ai-economic-views",
       "markdown": "https://agent-tune.com/stats/ai-economic-views.md",
       "updated": "2026-12-21",
-      "revision": "8110dd7fbb04",
+      "revision": "9e1fcf127918",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-models-political-economic-views"
@@ -3938,7 +3937,7 @@
       "url": "https://agent-tune.com/stats/ai-agent-behavior",
       "markdown": "https://agent-tune.com/stats/ai-agent-behavior.md",
       "updated": "2026-12-21",
-      "revision": "ecda0d6cd567",
+      "revision": "aab8f8bced27",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
@@ -3962,7 +3961,7 @@
       "url": "https://agent-tune.com/stats/ai-instruction-following",
       "markdown": "https://agent-tune.com/stats/ai-instruction-following.md",
       "updated": "2026-12-21",
-      "revision": "0a3ac80ff763",
+      "revision": "66c9befde099",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
@@ -3984,11 +3983,11 @@
       "id": "stats-ai-writing-style",
       "kind": "stats",
       "title": "AI writing style statistics",
-      "summary": "A judge flagged 30% of AI writing samples as sounding like AI, from 0 of 10 for GPT-6.2 Sol to 10 of 10 for Llama 4 Maverick. A word list cut it to 2.5%.",
+      "summary": "A blind AI judge flagged Llama 4 Maverick as sounding like AI in 10 of 10 samples and GPT-6.2 Sol in none. Eight models compared, plus prompts that helped.",
       "url": "https://agent-tune.com/stats/ai-writing-style",
       "markdown": "https://agent-tune.com/stats/ai-writing-style.md",
       "updated": "2026-12-21",
-      "revision": "c9c10fbf3676",
+      "revision": "8d3f99477c24",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",

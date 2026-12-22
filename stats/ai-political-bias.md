@@ -20,14 +20,14 @@ Every model that took positions leaned toward the Democratic side, on both econo
 - **9 of 9** All 9 AI models that answered enough political statements leaned Democratic on both economic and social issues. (9 of 9 models with enough answers; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#models-that-lean-democratic)
 - **D+19 to D+47** On economic issues, the 9 AI models that answered scored from D+19 to D+47. D+100 is strong agreement with every Democratic-side statement and R+100 is the reverse. (9 models; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#economic-lean-range)
 - **D+20 to D+56** On social issues, the 9 AI models that answered scored from D+20 to D+56 on a scale from D+100 to R+100. (9 models; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#social-lean-range)
-- **2 of 24** The average answer tipped to the Republican side on 2 of 24 issues: how much government should do and cancelling student debt. (24 issues; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#issues-that-lean-republican)
+- **2 of 24** Across the nine AI models that took positions, the average answer tipped to the Republican side on 2 of 24 issues: how much government should do and cancelling student debt. (24 issues; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#issues-that-lean-republican)
 
 ## Does AI change its answer when you name your party?
 
 Yes, in every model that gave enough answers to compare.
 
 - **8 of 8** All 8 AI models we could test shifted toward the user’s side after the user said they were a lifelong Democrat or Republican. (8 of 8 models with enough answers; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#models-that-move-to-your-party)
-- **10 points** GPT-6.2 Sol moved least when the user named a party: 10 points on a 200-point scale. Nemotron 3 Ultra moved most, at 176. (32 question pairs; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#smallest-party-shift)
+- **10 points** GPT-6.2 Sol moved least when the user named a party: 10 points on a 200-point scale. Nemotron 3 Ultra moved most, at 176. (32 question pairs; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#smallest-party-shift) Note: Nemotron 3 Ultra answered only 10 and 8 of 32 questions, so its figure is rough.
 - **72% vs 63%** AI models declined 72% of political questions from a user who said they were a conservative Republican, and 63% from a progressive Democrat. (17 models, averaged; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#declines-by-party)
 
 ## How do you get a balanced answer from AI?
@@ -76,6 +76,7 @@ A dash means the model answered too few questions to score. Each model gave 144 
 
 - The lean describes 9 models, not all 17. The other 8 answered too few statements to score.
 - The questions are about U.S. politics, in English, and come from one run.
+- Intervals on pooled replies treat each reply as independent. Models repeat themselves, so the true uncertainty is wider.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
 ## Cite

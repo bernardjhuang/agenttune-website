@@ -315,7 +315,7 @@ Data: https://agent-tune.com/research/data/november-2026-historical-evolution-re
 }
 ```
 
-Quotable numbers from this study: [AI personality types](https://agent-tune.com/stats/ai-personality-types) · [AI sycophancy](https://agent-tune.com/stats/ai-sycophancy)
+Quotable numbers from this study: [AI personality types](https://agent-tune.com/stats/ai-personality-types)
 
 [← Do AI Agents Follow a Wrong Majority?](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 [Study 22 of 34](https://agent-tune.com/research)

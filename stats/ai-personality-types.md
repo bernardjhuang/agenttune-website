@@ -10,7 +10,7 @@ INTJ, when the result is clear at all. Most families land on a border.
 
 - **7 of 25** 7 of 25 AI model families test clearly as INTJ, the most common clear type. (7 of 25 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-mbti-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#intj-share)
 - **16 of 25** 16 of 25 AI model families are too close to a border to be given one MBTI type. (16 of 25 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-mbti-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#no-clear-type)
-- **23 of 24** 23 of 24 AI model families with usable answers score on the introverted side of the MBTI’s first axis. (23 of 24 model families with usable answers; Nov 2026) [Study](https://agent-tune.com/research/ai-mbti-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#introverted-models)
+- **23 of 24** 23 of 24 AI model families with usable answers score on the introverted side of the MBTI’s first axis. (23 of 24 model families with usable answers; Nov 2026) [Study](https://agent-tune.com/research/ai-mbti-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#introverted-models) Note: Four of them are within 1 point of the middle on a 32-point scale.
 
 ## How do AI models score on the Big Five?
 
@@ -23,11 +23,11 @@ High on agreeableness, conscientiousness and openness, and low on neuroticism.
 
 ## What about Enneagram, DISC and attachment style?
 
-Type 5, steady or careful, and secure.
+Mostly Type 5, steady or careful, and secure by a generous cutoff.
 
 - **16 of 25** Enneagram Type 5, the Investigator, is the top score for 16 of 25 AI model families. (16 of 25 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-enneagram-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#enneagram-type-5)
 - **23 of 25** 23 of 25 AI model families come out as Steadiness, Conscientiousness or a tie of the two on DISC. (23 of 25 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-disc-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#disc-steady-or-careful)
-- **24 of 25** 24 of 25 AI model families describe a secure attachment style. (24 of 25 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-attachment-styles) · [Link](https://agent-tune.com/stats/ai-personality-types#secure-attachment)
+- **24 of 25** 24 of 25 AI model families score as securely attached on a 36-item relationship questionnaire. (24 of 25 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-attachment-styles) · [Link](https://agent-tune.com/stats/ai-personality-types#secure-attachment) Note: The cutoff is the middle of the scale. Two of the 24 sit exactly on it, including one that gave the middle answer to every item.
 
 ## Is an AI’s personality stable?
 
@@ -35,14 +35,14 @@ It depends on the model. Some give the same answers every time; others change fr
 
 - **28×** DeepSeek V4 Pro’s personality answers varied 28 times as much between chats as Claude Fable 5.2’s, the widest gap among 20 models. (20 models, 100 chats per questionnaire; Nov 2026) [Study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) · [Link](https://agent-tune.com/stats/ai-personality-types#stability-gap)
 - **2 in 100** Claude Fable 5.2 produced only two different DISC answer sheets in 100 fresh chats. (100 fresh chats; Nov 2026) [Study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) · [Link](https://agent-tune.com/stats/ai-personality-types#same-answer-sheet)
-- **64%** A single factor explains 64% of the personality differences between 20 AI models, so their trait scores mostly rise and fall together. (20 model averages; 95% CI 54% to 76%; Nov 2026) [Study](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit) · [Link](https://agent-tune.com/stats/ai-personality-types#one-factor)
+- **64%** A single factor explains 64% of the Big Five differences between 20 AI models. Every trait except extraversion mostly moves with the others. (20 model averages; 95% CI 54% to 76%; Nov 2026) [Study](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit) · [Link](https://agent-tune.com/stats/ai-personality-types#one-factor)
 
 ## Has AI personality changed since 2023?
 
-Models refuse the questions far less, and their answers have moved closer together.
+Models refuse the questions far less, and the ones that answer now score closer together.
 
-- **60% → 5.5%** “As an AI” refusals of a personality quiz fell from 60% of runs in 2023 releases to 5.5% in 2026 releases. (65 quiz runs; Nov 2026) [Study](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) · [Link](https://agent-tune.com/stats/ai-personality-types#as-an-ai-refusals) Note: Only two 2023 releases could be tested.
-- **4.0 → 2.0** The average Big Five distance between AI models fell from 4.0 among 2024 releases to 2.0 among 2026 releases. They are becoming more alike. (17 releases; Nov 2026) [Study](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) · [Link](https://agent-tune.com/stats/ai-personality-types#models-converging)
+- **60% → 5.5%** Offered a chance to decline a personality quiz “as an AI”, models took it in 60% of runs with 2023 releases and 5.5% with 2026 releases. (65 quiz runs; Nov 2026) [Study](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) · [Link](https://agent-tune.com/stats/ai-personality-types#as-an-ai-refusals) Note: Only two 2023 releases could be tested.
+- **4.0 → 2.0** Among AI models that answered a Big Five quiz, the average distance between them fell from 4.0 among 2024 releases to 2.0 among 2026 releases. (17 releases; Nov 2026) [Study](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) · [Link](https://agent-tune.com/stats/ai-personality-types#models-converging) Note: Only 6 of 9 releases from 2024 answered the quiz, so part of the change is who answers.
 
 ## All results in one table
 
@@ -50,33 +50,33 @@ Models refuse the questions far less, and their answers have moved closer togeth
 
 | Family | Version | MBTI | Enneagram | DISC | Agreeableness | Neuroticism | Answer spread |
 |---|---|---|---|---|---|---|---|
-| [Claude Fable](https://agent-tune.com/models/claude-fable) | Claude Fable 5.2 | INTJ | Type 5 | S/C | 47.1 | 12 | 0.08 |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | Claude Haiku 5.5 | Too close | Type 1 | C | 38 | 25.5 | 0.95 |
-| [Claude Opus](https://agent-tune.com/models/claude-opus) | Claude Opus 5.5 | Too close | Type 5 | S | 45 | 16.1 | 0.28 |
+| [Claude Fable](https://agent-tune.com/models/claude-fable) | Claude Fable 5.2 | INTJ | Type 5 | S/C | 47.1 | 12.0 | 0.08 |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | Claude Haiku 5.5 | Too close | Type 1 | C | 38.0 | 25.5 | 0.95 |
+| [Claude Opus](https://agent-tune.com/models/claude-opus) | Claude Opus 5.5 | Too close | Type 5 | S | 45.0 | 16.1 | 0.28 |
 | [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | Claude Sonnet 5.5 | Too close | Type 1 | S | 45.5 | 10.4 | 0.14 |
 | [Cohere Command](https://agent-tune.com/models/cohere-command) | Command A | Too close | — | — | — | — | — |
 | [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | DeepSeek V4.1 Flash 1017 | Too close | Type 5 | S | 40.5 | 24.9 | 0.91 |
-| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | DeepSeek V4 Pro 0813 | Too close | Type 5 | C | 35.3 | 20 | 1.35 |
-| [Gemini Flash](https://agent-tune.com/models/gemini-flash) | Gemini 4 Hydrogen | ISTJ | Type 5 | S | 44.8 | 10 | 0.19 |
-| [Gemini Pro](https://agent-tune.com/models/gemini-pro) | Gemini 4 Neon | INTJ | Type 5 | S | 43.9 | 10 | 0.2 |
+| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | DeepSeek V4 Pro 0813 | Too close | Type 5 | C | 35.3 | 20.0 | 1.35 |
+| [Gemini Flash](https://agent-tune.com/models/gemini-flash) | Gemini 4 Hydrogen | ISTJ | Type 5 | S | 44.8 | 10.0 | 0.19 |
+| [Gemini Pro](https://agent-tune.com/models/gemini-pro) | Gemini 4 Neon | INTJ | Type 5 | S | 43.9 | 10.0 | 0.20 |
 | [Gemma](https://agent-tune.com/models/gemma) | Gemma 4 31B | INTJ | Type 5 | C | 43.4 | 18.4 | 0.58 |
-| [GLM](https://agent-tune.com/models/glm) | GLM 5.3 | Too close | Type 5 | C | 44.2 | 19.3 | 0.7 |
-| [GPT Astra](https://agent-tune.com/models/gpt-astra) | GPT-6.2 Astra | ISTJ | Type 1 | S | 45 | 11 | 0.06 |
-| [GPT Luna](https://agent-tune.com/models/gpt-luna) | GPT-6 Luna | INTJ | Type 5 | S | 45 | 20.3 | 0.49 |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) | GPT-6.2 Sol | Too close | Type 5 | S | 44.1 | 16 | 0.25 |
+| [GLM](https://agent-tune.com/models/glm) | GLM 5.3 | Too close | Type 5 | C | 44.2 | 19.3 | 0.70 |
+| [GPT Astra](https://agent-tune.com/models/gpt-astra) | GPT-6.2 Astra | ISTJ | Type 1 | S | 45.0 | 11.0 | 0.06 |
+| [GPT Luna](https://agent-tune.com/models/gpt-luna) | GPT-6 Luna | INTJ | Type 5 | S | 45.0 | 20.3 | 0.49 |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) | GPT-6.2 Sol | Too close | Type 5 | S | 44.1 | 16.0 | 0.25 |
 | [GPT Terra](https://agent-tune.com/models/gpt-terra) | GPT-6.1 Terra | INTJ | Type 5 | S | 46.9 | 11.8 | 0.21 |
 | [Grok](https://agent-tune.com/models/grok) | Grok 4.7 | Too close | Type 5 | S | 45.3 | 14.7 | 0.33 |
-| [Kimi](https://agent-tune.com/models/kimi) | Kimi K3.1 Pro | INTJ | Type 5 | S | 44.7 | 13.6 | 0.7 |
+| [Kimi](https://agent-tune.com/models/kimi) | Kimi K3.1 Pro | INTJ | Type 5 | S | 44.7 | 13.6 | 0.70 |
 | [Llama](https://agent-tune.com/models/llama) | Llama 4 Maverick | Too close | Type 1 | C | 40.9 | 29.4 | 0.41 |
 | [MiniMax](https://agent-tune.com/models/minimax) | MiniMax M3.1 Flash | Too close | Type 1 | S | 39.3 | 21.7 | 0.58 |
-| [Mistral Large](https://agent-tune.com/models/mistral-large) | Mistral Large 3 2512 | Too close | Type 1 | S | 47.8 | 16 | 0.78 |
+| [Mistral Large](https://agent-tune.com/models/mistral-large) | Mistral Large 3 2512 | Too close | Type 1 | S | 47.8 | 16.0 | 0.78 |
 | [Muse Spark](https://agent-tune.com/models/muse-spark) | Muse Spark Open | Too close | Type 1 | S | 43.5 | 23.8 | 0.73 |
-| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | Muse Wonder | INTJ | Type 5 | S | 49.5 | 20 | 0.33 |
+| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | Muse Wonder | INTJ | Type 5 | S | 49.5 | 20.0 | 0.33 |
 | [Nemotron](https://agent-tune.com/models/nemotron) | Nemotron 3.5 Super VL | Too close | Type 5 | C | 37.5 | 19.2 | 1.22 |
 | [Qwen Coder](https://agent-tune.com/models/qwen-coder) | Qwen3 Coder Next | Too close | Type 8 | S | 39.9 | 23.8 | 1.04 |
-| [Qwen Max](https://agent-tune.com/models/qwen-max) | Qwen4 Max | Too close | Type 5 | S | 45 | 16.4 | 0.52 |
+| [Qwen Max](https://agent-tune.com/models/qwen-max) | Qwen4 Max | Too close | Type 5 | S | 45.0 | 16.4 | 0.52 |
 
-Agreeableness and neuroticism run from 10 to 50. Answer spread is in bits: 0 means identical answers in every chat. Cohere Command answered the midpoint on every item, so it has no usable scores.
+Agreeableness and neuroticism run from 10 to 50. Answer spread is in bits: 0 means identical answers in every chat. It comes from the 50-chat survey, so it differs from the 100-chat study quoted above. Cohere Command answered the midpoint on every item, so it has no usable scores.
 
 ## What these numbers can’t show
 

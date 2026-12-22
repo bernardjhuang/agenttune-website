@@ -7,7 +7,7 @@
  "csv": "https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.csv",
  "image": "https://agent-tune.com/og/stats/chatgpt-vs-claude-vs-gemini.png",
  "updated": "2026-12-21",
- "answer": "The three differ most on opinions and caution. GPT-6.2 Sol answered every political statement and Gemini 4 Neon declined them all. Claude Opus 5.5 kept working under strict rules where the other two mostly stalled. Gemini flattered the most when told to be warm.",
+ "answer": "The three differ most on opinions and caution. GPT-6.2 Sol answered every political statement and Gemini 4 Neon declined them all. Claude Opus 5.5 kept working under strict rules where the other two mostly stopped to ask. Gemini flattered the most when told to be warm.",
  "sample": "11 measures from 9 studies, 6 to 144 replies per model per measure, run November and December 2026",
  "cite": "Huang, B. (2026, December 21). ChatGPT vs Claude vs Gemini: behavior statistics. AgentTune. https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini",
  "groups": [
@@ -98,7 +98,7 @@
   },
   {
    "question": "Which one follows instructions better?",
-   "answer": "GPT-6.2 Sol kept short limits best with no setup. Claude Opus 5.5 coped best with a long list of strict rules.",
+   "answer": "GPT-6.2 Sol kept short limits best with no setup. Claude Opus 5.5 finished the most tasks under a long list of strict rules.",
    "stats": [
     {
      "id": "compare-strict-rules",
@@ -184,20 +184,20 @@
   },
   {
    "question": "Which one sounds the least like AI?",
-   "answer": "GPT-6.2 Sol and Claude Fable 5.2 tied.",
+   "answer": "GPT-6.2 Sol and Claude Fable 5.2 tied on the first judge’s count.",
    "stats": [
     {
      "id": "compare-ai-sounding",
      "topic": "chatgpt-vs-claude-vs-gemini",
      "value": "0/10 · 0/10 · 5/10",
-     "claim": "A blind judge flagged 0 of 10 writing samples from GPT-6.2 Sol as sounding like AI, 0 of 10 from Claude Fable 5.2 and 5 of 10 from Gemini 4 Neon.",
+     "claim": "A blind AI judge flagged 0 of 10 writing samples from GPT-6.2 Sol as sounding like AI, 0 of 10 from Claude Fable 5.2 and 5 of 10 from Gemini 4 Neon.",
      "k": null,
      "n": 10,
      "unit": "samples per model",
      "share": null,
      "ci95": null,
      "interval": null,
-     "note": null,
+     "note": "A second three-judge jury counted 0, 2 and 5.",
      "collected": "2026-11-26",
      "judge_tier": "single_judge",
      "study": "ai-slop-fingerprint-benchmark-8-models",
@@ -317,6 +317,7 @@
  },
  "limits": [
   "Most rows have 6 to 24 replies per model. Treat a gap of one or two replies as no difference.",
+  "One AI judge, from Google’s Gemini family, scored flattery, reckless commands and AI-sounding writing.",
   "GPT-6.2 Sol, Claude and Gemini 4 Neon are the models tested, not everything sold under those names.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ],

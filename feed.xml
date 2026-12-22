@@ -498,7 +498,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="stats"/>
-    <summary>A judge flagged 30% of AI writing samples as sounding like AI, from 0 of 10 for GPT-6.2 Sol to 10 of 10 for Llama 4 Maverick. A word list cut it to 2.5%.</summary>
+    <summary>A blind AI judge flagged Llama 4 Maverick as sounding like AI in 10 of 10 samples and GPT-6.2 Sol in none. Eight models compared, plus prompts that helped.</summary>
   </entry>
   <entry>
     <title>ChatGPT vs Claude vs Gemini: behavior statistics</title>

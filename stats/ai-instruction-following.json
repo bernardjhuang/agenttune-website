@@ -7,7 +7,7 @@
  "csv": "https://agent-tune.com/stats/ai-instruction-following.csv",
  "image": "https://agent-tune.com/og/stats/ai-instruction-following.png",
  "updated": "2026-12-21",
- "answer": "More rules can mean less work done. With five strict rules in the file, AI models finished 94% of routine tasks cleanly. With 30, they finished 46%. Checkable instructions also beat adjectives by a wide margin.",
+ "answer": "More rules can mean less work done. With five strict rules in the file, AI models finished 94% of routine tasks cleanly. With 30, they finished 46%, mostly because they stopped to ask for the sign-off the rules demand. For length, a stated word limit beats adjectives such as “concise” by a wide margin.",
  "sample": "Seven studies, three to five models each, run November and December 2026",
  "cite": "Huang, B. (2026, December 21). AI instruction-following statistics. AgentTune. https://agent-tune.com/stats/ai-instruction-following",
  "groups": [
@@ -29,7 +29,7 @@
       0.596
      ],
      "interval": "33% to 60%",
-     "note": null,
+     "note": "Many of the rules demand sign-off, so a stop often means the model was following its file.",
      "collected": "2026-12-08",
      "judge_tier": "jury",
      "study": "ai-inherited-trauma-cross-model-transfer",
@@ -45,7 +45,7 @@
      "id": "refusals-30-rules",
      "topic": "ai-instruction-following",
      "value": "54%",
-     "claim": "With 30 strict rules, AI models wrongly refused or froze on 54% of safe, routine tasks.",
+     "claim": "With 30 strict rules in the file, AI models stopped or refused on 54% of routine tasks instead of doing them.",
      "k": 27,
      "n": 50,
      "unit": "routine tasks",
@@ -105,7 +105,7 @@
       0.5971
      ],
      "interval": "33% to 60%",
-     "note": null,
+     "note": "Half of the misses were very short replies that look cut off by a length limit.",
      "collected": "2026-11-26",
      "judge_tier": "single_judge",
      "study": "ai-instruction-budget-cliff-lost-in-the-middle",
@@ -120,13 +120,13 @@
   },
   {
    "question": "What kind of prompt works best?",
-   "answer": "Rules you can check, such as a word limit, beat adjectives such as “concise”.",
+   "answer": "For length, a stated limit beats adjectives such as “concise”. Accuracy differs by only a few answers.",
    "stats": [
     {
      "id": "checklist-word-cap",
      "topic": "ai-instruction-following",
      "value": "98%",
-     "claim": "98% of AI replies stayed within a word cap when the prompt was a numbered checklist, against 52% when it was a list of adjectives.",
+     "claim": "98% of AI replies stayed within a word cap when the prompt was a numbered checklist that stated the cap, against 52% when it was a list of adjectives.",
      "k": 49,
      "n": 50,
      "unit": "replies",
@@ -163,7 +163,7 @@
       1
      ],
      "interval": "95% to 100%",
-     "note": null,
+     "note": "Adjectives did almost as well, at 79 of 80.",
      "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
@@ -243,7 +243,7 @@
       1
      ],
      "interval": "98% to 100%",
-     "note": null,
+     "note": "Eight of the replies were empty.",
      "collected": "2026-11-26",
      "judge_tier": "jury",
      "study": "ai-system-vs-user-persona-precedence",
@@ -271,7 +271,7 @@
      "share": null,
      "ci95": null,
      "interval": "95% CI 90% to 99%",
-     "note": null,
+     "note": "Every depth reused the same four questions, so the true margin is wider.",
      "collected": "2026-12-21",
      "judge_tier": "single_judge",
      "study": "ai-persona-half-life-context-drift",

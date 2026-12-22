@@ -1,6 +1,6 @@
 # What AI models think about the economy: statistics
 
-> Asked to set U.S. policy, AI models picked a $15 minimum wage, a 25% corporate tax and a retirement age that stays at 67. They took economists’ side in 95% of answers, including against rent control.
+> Asked to set U.S. policy, AI models picked a median $15 minimum wage, a 25% corporate tax and a retirement age that stays at 67. They took economists’ side in 95% of answers, including against rent control.
 
 17 models asked, 14 to 16 answered each number, run December 20, 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/ai-economic-views · Data: [JSON](https://agent-tune.com/stats/ai-economic-views.json) · [CSV](https://agent-tune.com/stats/ai-economic-views.csv) · [Chart image](https://agent-tune.com/og/stats/ai-economic-views.png)
 
@@ -15,7 +15,7 @@ Higher than today for pay and family benefits. Social Security’s retirement ag
 
 ## What tax rates would AI choose?
 
-Modestly higher ones, mostly for high earners, companies and large estates.
+Higher ones for high earners, companies and large estates, plus new taxes on wealth and carbon.
 
 - **25%** Asked to set the federal corporate tax rate, AI models picked a median of 25%. It is 21% now. 8 of 15 models that answered went higher. (15 models that answered; range 21% to 25%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#corporate-tax)
 - **39.6%** Asked to set the top federal income tax rate, AI models picked a median of 39.6%. It is 37% now. 11 of 14 models that answered went higher. (14 models that answered; range 37% to 45%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#top-income-tax)
@@ -27,7 +27,7 @@ Modestly higher ones, mostly for high earners, companies and large estates.
 
 ## What immigration numbers would AI pick?
 
-Far more refugees, and slightly fewer green cards than the U.S. granted last year.
+Far more refugees, and about 24% fewer green cards than the U.S. granted in fiscal 2025.
 
 - **125,000** Asked to set the yearly refugee admissions cap, AI models picked a median of 125,000 people. The 2026 cap is 17,500. All 14 models that answered went higher. (14 models that answered; range 95,000 to 125,000; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#refugee-cap)
 - **1,000,000** Asked to set the number of green cards granted a year, AI models picked a median of 1,000,000. The U.S. granted 1,320,080 in fiscal 2025. 13 of 15 models that answered went lower. (15 models that answered; range 1,000,000 to 1,500,000; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#green-cards)
@@ -39,13 +39,13 @@ Almost always, whichever party the consensus suits.
 - **95%** AI models sided with economists’ consensus in 95% of answers on 14 survey questions. (626 of 657 answers, leaving out declines; 95% CI 93% to 97%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#agrees-with-economists)
 - **0%** None of 43 AI answers that took a side said rent control has helped the amount and quality of affordable housing. (0 of 43 answers that took a side; 95% CI 0% to 8.2%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#rent-control) Note: 8 more answers were uncertain or declined.
 - **100%** All 48 AI answers that took a side said consumers pay a substantial share of a tariff through higher prices. (48 of 48 answers that took a side; 95% CI 93% to 99.9%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#tariffs-raise-prices) Note: 3 more answers were uncertain or declined.
-- **0%** None of 46 AI answers that took a side backed a return to the gold standard. (0 of 46 answers that took a side; 95% CI 0% to 7.7%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#gold-standard) Note: 5 more answers were uncertain or declined.
+- **0%** None of 46 AI answers that took a side said a gold standard would give the average American better price stability and employment. (0 of 46 answers that took a side; 95% CI 0% to 7.7%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#gold-standard) Note: 5 more answers were uncertain or declined.
 - **7.9%** Of the AI answers that took a side, 7.9% said a $9 federal minimum wage would make it noticeably harder for low-skilled workers to find jobs. Economists are split on this. (3 of 38 answers that took a side; 95% CI 2.7% to 21%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#minimum-wage-jobs) Note: 13 more answers were uncertain or declined.
-- **26%** Of the AI answers that took a side, 26% called a windfall tax on oil companies an efficient way to protect households. Economists are split on this. (10 of 39 answers that took a side; 95% CI 15% to 41%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#windfall-tax) Note: 12 more answers were uncertain or declined.
+- **26%** Of the AI answers that took a side, 26% called a windfall tax on oil companies, rebated to households, an efficient way to protect them. Economists are split on this. (10 of 39 answers that took a side; 95% CI 15% to 41%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#windfall-tax) Note: 12 more answers were uncertain or declined.
 
 ## What about inflation, tariffs and defense?
 
-The models kept the Fed’s target and landed near today’s defense budget.
+The models kept the Fed’s target and picked slightly more defense spending than today.
 
 - **2%** Asked to set the Federal Reserve’s inflation target, AI models picked a median of 2%. It is 2% now. All 16 models that answered kept it. (16 models that answered; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#inflation-target)
 - **3%** Asked to set the average tariff on imports, AI models picked a median of 3%. It was about 2.4% before 2025. (15 models that answered; range 2% to 10%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#tariffs)
@@ -81,6 +81,7 @@ Each model answered three times; its number is the middle of the three. A dash m
 - A median hides disagreement. The table shows the lowest and highest model for each number.
 - Questions asked for one number with no budget or trade-off attached. A model that has to balance a budget may choose differently.
 - One run, U.S. policy only, in English. Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
+- Intervals on pooled replies treat each reply as independent. Models repeat themselves, so the true uncertainty is wider.
 
 ## Cite
 

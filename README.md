@@ -32,6 +32,8 @@ Everything on the site is free (all paid products were retired in July 2026):
 ├── research/                       34 empirical studies (.html + .md mirrors)
 │   ├── src/                        Study & promoted Atlas JSON specs
 │   └── data/model-profiles/        Live 25-family JSONs + index.json + the Atlas CSVs
+├── stats/                          Generated statistics pages by topic (.html, .md, .json, .csv). Edit the copy in
+│                                   tools/stats/topics.js; tools/build-stats.js builds pages, --images the share cards
 ├── guides/                         43 guide files (39 indexed; .html + .md mirrors)
 │   └── src/                        Guide JSON specs
 ├── library/                        43 generated type pages + hub

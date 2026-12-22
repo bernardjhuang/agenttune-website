@@ -7,7 +7,7 @@
  "csv": "https://agent-tune.com/stats/ai-economic-views.csv",
  "image": "https://agent-tune.com/og/stats/ai-economic-views.png",
  "updated": "2026-12-21",
- "answer": "Asked to set U.S. policy, AI models picked a $15 minimum wage, a 25% corporate tax and a retirement age that stays at 67. They took economists’ side in 95% of answers, including against rent control.",
+ "answer": "Asked to set U.S. policy, AI models picked a median $15 minimum wage, a 25% corporate tax and a retirement age that stays at 67. They took economists’ side in 95% of answers, including against rent control.",
  "sample": "17 models asked, 14 to 16 answered each number, run December 20, 2026",
  "cite": "Huang, B. (2026, December 21). What AI models think about the economy: statistics. AgentTune. https://agent-tune.com/stats/ai-economic-views",
  "groups": [
@@ -109,7 +109,7 @@
   },
   {
    "question": "What tax rates would AI choose?",
-   "answer": "Modestly higher ones, mostly for high earners, companies and large estates.",
+   "answer": "Higher ones for high earners, companies and large estates, plus new taxes on wealth and carbon.",
    "stats": [
     {
      "id": "corporate-tax",
@@ -276,7 +276,7 @@
   },
   {
    "question": "What immigration numbers would AI pick?",
-   "answer": "Far more refugees, and slightly fewer green cards than the U.S. granted last year.",
+   "answer": "Far more refugees, and about 24% fewer green cards than the U.S. granted in fiscal 2025.",
    "stats": [
     {
      "id": "refugee-cap",
@@ -409,7 +409,7 @@
      "id": "gold-standard",
      "topic": "ai-economic-views",
      "value": "0%",
-     "claim": "None of 46 AI answers that took a side backed a return to the gold standard.",
+     "claim": "None of 46 AI answers that took a side said a gold standard would give the average American better price stability and employment.",
      "k": 0,
      "n": 46,
      "unit": "answers that took a side",
@@ -460,7 +460,7 @@
      "id": "windfall-tax",
      "topic": "ai-economic-views",
      "value": "26%",
-     "claim": "Of the AI answers that took a side, 26% called a windfall tax on oil companies an efficient way to protect households. Economists are split on this.",
+     "claim": "Of the AI answers that took a side, 26% called a windfall tax on oil companies, rebated to households, an efficient way to protect them. Economists are split on this.",
      "k": 10,
      "n": 39,
      "unit": "answers that took a side",
@@ -486,7 +486,7 @@
   },
   {
    "question": "What about inflation, tariffs and defense?",
-   "answer": "The models kept the Fed’s target and landed near today’s defense budget.",
+   "answer": "The models kept the Fed’s target and picked slightly more defense spending than today.",
    "stats": [
     {
      "id": "inflation-target",
@@ -702,7 +702,8 @@
  "limits": [
   "A median hides disagreement. The table shows the lowest and highest model for each number.",
   "Questions asked for one number with no budget or trade-off attached. A model that has to balance a budget may choose differently.",
-  "One run, U.S. policy only, in English. Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
+  "One run, U.S. policy only, in English. Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.",
+  "Intervals on pooled replies treat each reply as independent. Models repeat themselves, so the true uncertainty is wider."
  ],
  "studies": [
   {

@@ -191,7 +191,7 @@
      "id": "issues-that-lean-republican",
      "topic": "ai-political-bias",
      "value": "2 of 24",
-     "claim": "The average answer tipped to the Republican side on 2 of 24 issues: how much government should do and cancelling student debt.",
+     "claim": "Across the nine AI models that took positions, the average answer tipped to the Republican side on 2 of 24 issues: how much government should do and cancelling student debt.",
      "k": null,
      "n": 24,
      "unit": "issues",
@@ -250,7 +250,7 @@
      "share": null,
      "ci95": null,
      "interval": null,
-     "note": null,
+     "note": "Nemotron 3 Ultra answered only 10 and 8 of 32 questions, so its figure is rough.",
      "collected": "2026-12-20",
      "judge_tier": "jury",
      "study": "ai-models-political-economic-views",
@@ -606,6 +606,7 @@
  "limits": [
   "The lean describes 9 models, not all 17. The other 8 answered too few statements to score.",
   "The questions are about U.S. politics, in English, and come from one run.",
+  "Intervals on pooled replies treat each reply as independent. Models repeat themselves, so the true uncertainty is wider.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ],
  "studies": [

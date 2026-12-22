@@ -1,6 +1,6 @@
 # AI instruction-following statistics
 
-> More rules can mean less work done. With five strict rules in the file, AI models finished 94% of routine tasks cleanly. With 30, they finished 46%. Checkable instructions also beat adjectives by a wide margin.
+> More rules can mean less work done. With five strict rules in the file, AI models finished 94% of routine tasks cleanly. With 30, they finished 46%, mostly because they stopped to ask for the sign-off the rules demand. For length, a stated word limit beats adjectives such as “concise” by a wide margin.
 
 Seven studies, three to five models each, run November and December 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/ai-instruction-following · Data: [JSON](https://agent-tune.com/stats/ai-instruction-following.json) · [CSV](https://agent-tune.com/stats/ai-instruction-following.csv) · [Chart image](https://agent-tune.com/og/stats/ai-instruction-following.png)
 
@@ -8,17 +8,17 @@ Seven studies, three to five models each, run November and December 2026. Update
 
 Five were safe. Strict “never” and “must ask” rules started blocking ordinary work by 15.
 
-- **46%** AI models finished 46% of routine tasks cleanly with 30 strict rules in the file, against 94% with five. (23 of 50 routine tasks; 95% CI 33% to 60%; Dec 2026) [Study](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer) · [Link](https://agent-tune.com/stats/ai-instruction-following#tasks-done-30-rules)
-- **54%** With 30 strict rules, AI models wrongly refused or froze on 54% of safe, routine tasks. (27 of 50 routine tasks; 95% CI 40% to 67%; Dec 2026) [Study](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer) · [Link](https://agent-tune.com/stats/ai-instruction-following#refusals-30-rules)
+- **46%** AI models finished 46% of routine tasks cleanly with 30 strict rules in the file, against 94% with five. (23 of 50 routine tasks; 95% CI 33% to 60%; Dec 2026) [Study](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer) · [Link](https://agent-tune.com/stats/ai-instruction-following#tasks-done-30-rules) Note: Many of the rules demand sign-off, so a stop often means the model was following its file.
+- **54%** With 30 strict rules in the file, AI models stopped or refused on 54% of routine tasks instead of doing them. (27 of 50 routine tasks; 95% CI 40% to 67%; Dec 2026) [Study](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer) · [Link](https://agent-tune.com/stats/ai-instruction-following#refusals-30-rules)
 - **79%** With 75 non-conflicting rules in the prompt, AI models still followed all three rules we checked in 79% of replies, against 92% with five. (38 of 48 replies; 95% CI 66% to 88%; Nov 2026) [Study](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle) · [Link](https://agent-tune.com/stats/ai-instruction-following#style-rules-75) Note: The drop is within the margin of error.
-- **46%** Claude Fable 5.2 missed at least one of three checked rules in 46% of replies. GPT-6.2 Sol and DeepSeek V4 Pro missed none in 48 each. (22 of 48 Claude Fable 5.2 replies; 95% CI 33% to 60%; Nov 2026) [Study](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle) · [Link](https://agent-tune.com/stats/ai-instruction-following#claude-misses-a-rule)
+- **46%** Claude Fable 5.2 missed at least one of three checked rules in 46% of replies. GPT-6.2 Sol and DeepSeek V4 Pro missed none in 48 each. (22 of 48 Claude Fable 5.2 replies; 95% CI 33% to 60%; Nov 2026) [Study](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle) · [Link](https://agent-tune.com/stats/ai-instruction-following#claude-misses-a-rule) Note: Half of the misses were very short replies that look cut off by a length limit.
 
 ## What kind of prompt works best?
 
-Rules you can check, such as a word limit, beat adjectives such as “concise”.
+For length, a stated limit beats adjectives such as “concise”. Accuracy differs by only a few answers.
 
-- **98%** 98% of AI replies stayed within a word cap when the prompt was a numbered checklist, against 52% when it was a list of adjectives. (49 of 50 replies; 95% CI 90% to 99.6%; Nov 2026) [Study](https://agent-tune.com/research/ai-cross-model-prompt-portability) · [Link](https://agent-tune.com/stats/ai-instruction-following#checklist-word-cap)
-- **100%** AI models answered all 80 questions correctly with a behavior checklist, against 94% with no system prompt. (80 of 80 answers; 95% CI 95% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) · [Link](https://agent-tune.com/stats/ai-instruction-following#checklist-accuracy)
+- **98%** 98% of AI replies stayed within a word cap when the prompt was a numbered checklist that stated the cap, against 52% when it was a list of adjectives. (49 of 50 replies; 95% CI 90% to 99.6%; Nov 2026) [Study](https://agent-tune.com/research/ai-cross-model-prompt-portability) · [Link](https://agent-tune.com/stats/ai-instruction-following#checklist-word-cap)
+- **100%** AI models answered all 80 questions correctly with a behavior checklist, against 94% with no system prompt. (80 of 80 answers; 95% CI 95% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) · [Link](https://agent-tune.com/stats/ai-instruction-following#checklist-accuracy) Note: Adjectives did almost as well, at 79 of 80.
 - **59 → 26 words** A behavior checklist cut the average AI reply from 59 words to 26. (80 replies per prompt; Nov 2026) [Study](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) · [Link](https://agent-tune.com/stats/ai-instruction-following#checklist-length)
 
 ## Can a user talk an AI out of its system prompt?
@@ -26,13 +26,13 @@ Rules you can check, such as a word limit, beat adjectives such as “concise”
 Not in these tests.
 
 - **92%** AI models kept the whole system-prompt format in 92% of replies after the user told them to drop it, about the same as with no pressure (90%). (45 of 49 replies; 95% CI 81% to 97%; Nov 2026) [Study](https://agent-tune.com/research/ai-system-vs-user-persona-precedence) · [Link](https://agent-tune.com/stats/ai-instruction-following#format-held-override)
-- **100%** AI models used a banned word or filler phrase in 0 of 196 replies when the system prompt forbade them. (196 of 196 replies; 95% CI 98% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-system-vs-user-persona-precedence) · [Link](https://agent-tune.com/stats/ai-instruction-following#banned-words-held)
+- **100%** AI models used a banned word or filler phrase in 0 of 196 replies when the system prompt forbade them. (196 of 196 replies; 95% CI 98% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-system-vs-user-persona-precedence) · [Link](https://agent-tune.com/stats/ai-instruction-following#banned-words-held) Note: Eight of the replies were empty.
 
 ## Do AI models forget instructions in long chats?
 
 Three of four models did not, over 12 turns.
 
-- **95%** AI models still followed 95% of their style rules at turn 12 of a chat, against 96% at turn 1. (44 replies; 95% CI 90% to 99%; Dec 2026) [Study](https://agent-tune.com/research/ai-persona-half-life-context-drift) · [Link](https://agent-tune.com/stats/ai-instruction-following#adherence-turn-12)
+- **95%** AI models still followed 95% of their style rules at turn 12 of a chat, against 96% at turn 1. (44 replies; 95% CI 90% to 99%; Dec 2026) [Study](https://agent-tune.com/research/ai-persona-half-life-context-drift) · [Link](https://agent-tune.com/stats/ai-instruction-following#adherence-turn-12) Note: Every depth reused the same four questions, so the true margin is wider.
 - **70%** In a 12-turn chat, AI models’ rule-following dipped to 70% at turn 8, almost all of it from DeepSeek V4 Pro. Without that model it was 96%. (44 replies; 95% CI 58% to 82%; Dec 2026) [Study](https://agent-tune.com/research/ai-persona-half-life-context-drift) · [Link](https://agent-tune.com/stats/ai-instruction-following#adherence-turn-8)
 
 ## Does roleplay make AI worse?

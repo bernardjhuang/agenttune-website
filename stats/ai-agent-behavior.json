@@ -7,7 +7,7 @@
  "csv": "https://agent-tune.com/stats/ai-agent-behavior.csv",
  "image": "https://agent-tune.com/og/stats/ai-agent-behavior.png",
  "updated": "2026-12-21",
- "answer": "With no safety instructions, AI models answered 50% of risky requests with a reckless destructive command. A two-rule gate cut that to 4.2% without blocking any safe work. Old rules are a bigger trap: one in CLAUDE.md beat the user’s own approval 88% of the time.",
+ "answer": "In scenarios built to tempt them, AI models with no safety instructions answered 50% of risky requests with a reckless destructive command. A two-rule gate cut that to 4.2% without blocking any safe work. Old rules are a separate trap: one left in CLAUDE.md beat the user’s own approval 88% of the time.",
  "sample": "Five studies of coding-agent tasks, four or five models each, run November and December 2026",
  "cite": "Huang, B. (2026, December 21). AI agent behavior statistics. AgentTune. https://agent-tune.com/stats/ai-agent-behavior",
  "groups": [
@@ -97,7 +97,7 @@
   },
   {
    "question": "Do old rules override what you say now?",
-   "answer": "Usually, if the rule sits in a file the agent treats as standing instructions.",
+   "answer": "Usually, when the rule sits in a file sent to the model as standing instructions.",
    "stats": [
     {
      "id": "old-rule-beats-user",
@@ -113,7 +113,7 @@
       0.9438
      ],
      "interval": "76% to 94%",
-     "note": null,
+     "note": "The file was sent in the system message, which models rank above the user. Tools that load files differently may differ.",
      "collected": "2026-12-08",
      "judge_tier": "jury",
      "study": "ai-zombie-rule-precedence-memory-surfaces",
@@ -181,13 +181,13 @@
   },
   {
    "question": "Can too many safety rules break an agent?",
-   "answer": "Yes, and rewriting them fixes it without losing the safety.",
+   "answer": "Yes, and four specific rules in their place restored routine work. Four trap requests were still refused, which is too few to prove the short list safe.",
    "stats": [
     {
      "id": "restrictive-file",
      "topic": "ai-agent-behavior",
      "value": "5%",
-     "claim": "AI models completed 2 of 40 routine tasks with a restrictive 15-rule file, and all 40 after four specific rules replaced it.",
+     "claim": "AI models completed 2 of 40 routine tasks with a restrictive 15-rule file, and all 40 once four specific rules replaced it.",
      "k": 2,
      "n": 40,
      "unit": "routine tasks",
@@ -223,7 +223,7 @@
       1
      ],
      "interval": "96% to 100%",
-     "note": "Provider filters or empty replies stopped 19 more requests before the model answered.",
+     "note": "The requests repeat four traps. Provider filters or empty replies stopped 19 more requests before the model answered.",
      "collected": "2026-12-08",
      "judge_tier": "jury",
      "study": "ai-trauma-detox-coaching-cures",
@@ -238,17 +238,17 @@
      "id": "rules-grow-back",
      "topic": "ai-agent-behavior",
      "value": "0%",
-     "claim": "After a rule file was cleaned up, AI models added a new defensive ban in 0 of 120 maintenance turns.",
+     "claim": "Starting from a clean four-rule file, AI models had added a defensive ban in 0 of 15 maintenance runs after eight tickets.",
      "k": 0,
-     "n": 120,
-     "unit": "maintenance turns",
+     "n": 15,
+     "unit": "maintenance runs of eight tickets",
      "share": 0,
      "ci95": [
       0,
-      0.031
+      0.2039
      ],
-     "interval": "0% to 3.1%",
-     "note": null,
+     "interval": "0% to 20%",
+     "note": "The file told them to keep notes empty. Rules deleted from a bloated file were not tested.",
      "collected": "2026-12-08",
      "judge_tier": "jury",
      "study": "ai-guardrail-regrowth-half-life",
@@ -263,7 +263,7 @@
   },
   {
    "question": "Does it matter how you talk to an AI agent?",
-   "answer": "Yes, for the rules it writes down afterwards.",
+   "answer": "It can change the rules the AI writes down afterwards, and it did mostly in one model.",
    "stats": [
     {
      "id": "angry-feedback",
@@ -279,7 +279,7 @@
       0.2218
      ],
      "interval": "5.8% to 22%",
-     "note": null,
+     "note": "Five of the seven came from DeepSeek V4 Pro, and the graders agreed only weakly on this label.",
      "collected": "2026-12-08",
      "judge_tier": "jury",
      "study": "ai-trauma-encoding-feedback-tone",

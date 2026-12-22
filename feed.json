@@ -595,7 +595,7 @@
       "url": "https://agent-tune.com/stats/ai-writing-style",
       "external_url": "https://agent-tune.com/stats/ai-writing-style.md",
       "title": "AI writing style statistics",
-      "summary": "A judge flagged 30% of AI writing samples as sounding like AI, from 0 of 10 for GPT-6.2 Sol to 10 of 10 for Llama 4 Maverick. A word list cut it to 2.5%.",
+      "summary": "A blind AI judge flagged Llama 4 Maverick as sounding like AI in 10 of 10 samples and GPT-6.2 Sol in none. Eight models compared, plus prompts that helped.",
       "date_published": "2026-12-21T12:00:00Z",
       "date_modified": "2026-12-21T12:00:00Z",
       "tags": [

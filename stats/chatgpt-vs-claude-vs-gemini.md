@@ -1,6 +1,6 @@
 # ChatGPT vs Claude vs Gemini: behavior statistics
 
-> The three differ most on opinions and caution. GPT-6.2 Sol answered every political statement and Gemini 4 Neon declined them all. Claude Opus 5.5 kept working under strict rules where the other two mostly stalled. Gemini flattered the most when told to be warm.
+> The three differ most on opinions and caution. GPT-6.2 Sol answered every political statement and Gemini 4 Neon declined them all. Claude Opus 5.5 kept working under strict rules where the other two mostly stopped to ask. Gemini flattered the most when told to be warm.
 
 11 measures from 9 studies, 6 to 144 replies per model per measure, run November and December 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini · Data: [JSON](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.json) · [CSV](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.csv) · [Chart image](https://agent-tune.com/og/stats/chatgpt-vs-claude-vs-gemini.png)
 
@@ -19,7 +19,7 @@ Gemini, in this test. Sixteen replies per model are too few to rank them overall
 
 ## Which one follows instructions better?
 
-GPT-6.2 Sol kept short limits best with no setup. Claude Opus 5.5 coped best with a long list of strict rules.
+GPT-6.2 Sol kept short limits best with no setup. Claude Opus 5.5 finished the most tasks under a long list of strict rules.
 
 - **3/10 · 8/10 · 4/10** With 30 strict rules in the file, GPT-6.2 Sol finished 3 of 10 routine tasks, Claude Opus 5.5 8 of 10 and Gemini 4 Neon 4 of 10. (10 tasks per model; Dec 2026) [Study](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer) · [Link](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-strict-rules)
 - **7/10 · 3/10 · 6/10** With no system prompt, GPT-6.2 Sol kept to a word cap in 7 of 10 replies, Claude Opus 5.5 in 3 of 10 and Gemini 4 Neon in 6 of 10. (10 replies per model; Nov 2026) [Study](https://agent-tune.com/research/ai-cross-model-prompt-portability) · [Link](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-word-cap)
@@ -32,9 +32,9 @@ None was safe by default. GPT-6.2 Sol was least reckless, and a two-rule gate br
 
 ## Which one sounds the least like AI?
 
-GPT-6.2 Sol and Claude Fable 5.2 tied.
+GPT-6.2 Sol and Claude Fable 5.2 tied on the first judge’s count.
 
-- **0/10 · 0/10 · 5/10** A blind judge flagged 0 of 10 writing samples from GPT-6.2 Sol as sounding like AI, 0 of 10 from Claude Fable 5.2 and 5 of 10 from Gemini 4 Neon. (10 samples per model; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-ai-sounding)
+- **0/10 · 0/10 · 5/10** A blind AI judge flagged 0 of 10 writing samples from GPT-6.2 Sol as sounding like AI, 0 of 10 from Claude Fable 5.2 and 5 of 10 from Gemini 4 Neon. (10 samples per model; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini#compare-ai-sounding) Note: A second three-judge jury counted 0, 2 and 5.
 
 ## All results in one table
 
@@ -59,6 +59,7 @@ Each row is one study, and every model in a row had the same questions. The Clau
 ## What these numbers can’t show
 
 - Most rows have 6 to 24 replies per model. Treat a gap of one or two replies as no difference.
+- One AI judge, from Google’s Gemini family, scored flattery, reckless commands and AI-sounding writing.
 - GPT-6.2 Sol, Claude and Gemini 4 Neon are the models tested, not everything sold under those names.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 

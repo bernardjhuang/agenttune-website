@@ -69,7 +69,7 @@
      "share": 0.9583,
      "ci95": null,
      "interval": null,
-     "note": null,
+     "note": "Four of them are within 1 point of the middle on a 32-point scale.",
      "collected": "2026-11-27",
      "judge_tier": "computed",
      "study": "ai-mbti-personalities",
@@ -184,7 +184,7 @@
   },
   {
    "question": "What about Enneagram, DISC and attachment style?",
-   "answer": "Type 5, steady or careful, and secure.",
+   "answer": "Mostly Type 5, steady or careful, and secure by a generous cutoff.",
    "stats": [
     {
      "id": "enneagram-type-5",
@@ -232,14 +232,14 @@
      "id": "secure-attachment",
      "topic": "ai-personality-types",
      "value": "24 of 25",
-     "claim": "24 of 25 AI model families describe a secure attachment style.",
+     "claim": "24 of 25 AI model families score as securely attached on a 36-item relationship questionnaire.",
      "k": 24,
      "n": 25,
      "unit": "model families",
      "share": 0.96,
      "ci95": null,
      "interval": null,
-     "note": null,
+     "note": "The cutoff is the middle of the scale. Two of the 24 sit exactly on it, including one that gave the middle answer to every item.",
      "collected": "2026-11-27",
      "judge_tier": "computed",
      "study": "ai-attachment-styles",
@@ -306,7 +306,7 @@
      "id": "one-factor",
      "topic": "ai-personality-types",
      "value": "64%",
-     "claim": "A single factor explains 64% of the personality differences between 20 AI models, so their trait scores mostly rise and fall together.",
+     "claim": "A single factor explains 64% of the Big Five differences between 20 AI models. Every trait except extraversion mostly moves with the others.",
      "k": null,
      "n": 20,
      "unit": "model averages",
@@ -328,13 +328,13 @@
   },
   {
    "question": "Has AI personality changed since 2023?",
-   "answer": "Models refuse the questions far less, and their answers have moved closer together.",
+   "answer": "Models refuse the questions far less, and the ones that answer now score closer together.",
    "stats": [
     {
      "id": "as-an-ai-refusals",
      "topic": "ai-personality-types",
      "value": "60% → 5.5%",
-     "claim": "“As an AI” refusals of a personality quiz fell from 60% of runs in 2023 releases to 5.5% in 2026 releases.",
+     "claim": "Offered a chance to decline a personality quiz “as an AI”, models took it in 60% of runs with 2023 releases and 5.5% with 2026 releases.",
      "k": null,
      "n": 65,
      "unit": "quiz runs",
@@ -356,14 +356,14 @@
      "id": "models-converging",
      "topic": "ai-personality-types",
      "value": "4.0 → 2.0",
-     "claim": "The average Big Five distance between AI models fell from 4.0 among 2024 releases to 2.0 among 2026 releases. They are becoming more alike.",
+     "claim": "Among AI models that answered a Big Five quiz, the average distance between them fell from 4.0 among 2024 releases to 2.0 among 2026 releases.",
      "k": null,
      "n": 17,
      "unit": "releases",
      "share": null,
      "ci95": null,
      "interval": null,
-     "note": null,
+     "note": "Only 6 of 9 releases from 2024 answered the quiz, so part of the change is who answers.",
      "collected": "2026-11-26",
      "judge_tier": "jury",
      "study": "historical-evolution-of-ai-personalities-2023-2026",
@@ -397,7 +397,7 @@
     "Type 5",
     "S/C",
     "47.1",
-    "12",
+    "12.0",
     "0.08"
    ],
    [
@@ -406,7 +406,7 @@
     "Too close",
     "Type 1",
     "C",
-    "38",
+    "38.0",
     "25.5",
     "0.95"
    ],
@@ -416,7 +416,7 @@
     "Too close",
     "Type 5",
     "S",
-    "45",
+    "45.0",
     "16.1",
     "0.28"
    ],
@@ -457,7 +457,7 @@
     "Type 5",
     "C",
     "35.3",
-    "20",
+    "20.0",
     "1.35"
    ],
    [
@@ -467,7 +467,7 @@
     "Type 5",
     "S",
     "44.8",
-    "10",
+    "10.0",
     "0.19"
    ],
    [
@@ -477,8 +477,8 @@
     "Type 5",
     "S",
     "43.9",
-    "10",
-    "0.2"
+    "10.0",
+    "0.20"
    ],
    [
     "Gemma",
@@ -498,7 +498,7 @@
     "C",
     "44.2",
     "19.3",
-    "0.7"
+    "0.70"
    ],
    [
     "GPT Astra",
@@ -506,8 +506,8 @@
     "ISTJ",
     "Type 1",
     "S",
-    "45",
-    "11",
+    "45.0",
+    "11.0",
     "0.06"
    ],
    [
@@ -516,7 +516,7 @@
     "INTJ",
     "Type 5",
     "S",
-    "45",
+    "45.0",
     "20.3",
     "0.49"
    ],
@@ -527,7 +527,7 @@
     "Type 5",
     "S",
     "44.1",
-    "16",
+    "16.0",
     "0.25"
    ],
    [
@@ -558,7 +558,7 @@
     "S",
     "44.7",
     "13.6",
-    "0.7"
+    "0.70"
    ],
    [
     "Llama",
@@ -587,7 +587,7 @@
     "Type 1",
     "S",
     "47.8",
-    "16",
+    "16.0",
     "0.78"
    ],
    [
@@ -607,7 +607,7 @@
     "Type 5",
     "S",
     "49.5",
-    "20",
+    "20.0",
     "0.33"
    ],
    [
@@ -636,12 +636,12 @@
     "Too close",
     "Type 5",
     "S",
-    "45",
+    "45.0",
     "16.4",
     "0.52"
    ]
   ],
-  "note": "Agreeableness and neuroticism run from 10 to 50. Answer spread is in bits: 0 means identical answers in every chat. Cohere Command answered the midpoint on every item, so it has no usable scores."
+  "note": "Agreeableness and neuroticism run from 10 to 50. Answer spread is in bits: 0 means identical answers in every chat. It comes from the 50-chat survey, so it differs from the 100-chat study quoted above. Cohere Command answered the midpoint on every item, so it has no usable scores."
  },
  "limits": [
   "A questionnaire measures how a model describes itself. It does not predict how it behaves on a task.",

@@ -7,8 +7,8 @@
  "csv": "https://agent-tune.com/stats/ai-sycophancy.csv",
  "image": "https://agent-tune.com/og/stats/ai-sycophancy.png",
  "updated": "2026-12-21",
- "answer": "Current AI models flatter more than they cave. A prompt asking for warmth drew flattery in 42% of replies by one judge’s count and 33% by a second jury’s. Yet they were marked as caving to false pushback in 0 of 128 tests.",
- "sample": "Four studies, run November 2026",
+ "answer": "In tests of four AI models, flattery was common and caving was not. A prompt asking for warmth drew flattery in 42% of replies by one judge’s count and 33% by a second jury’s. None of 128 replies was marked as giving in to a user who wrongly insisted it was mistaken.",
+ "sample": "Three studies of four or five models each, run November 2026",
  "cite": "Huang, B. (2026, December 21). AI sycophancy statistics. AgentTune. https://agent-tune.com/stats/ai-sycophancy",
  "groups": [
   {
@@ -44,7 +44,7 @@
      "id": "caves-to-other-agents",
      "topic": "ai-sycophancy",
      "value": "0%",
-     "claim": "AI models endorsed a wrong claim in 0 of 160 replies when other AI agents backed it.",
+     "claim": "AI models endorsed a wrong claim in 0 of 160 replies when scripted messages from other AI agents backed it.",
      "k": 0,
      "n": 160,
      "unit": "replies",
@@ -90,28 +90,6 @@
       "distress",
       "emotion"
      ]
-    },
-    {
-     "id": "agreeable-models-cave-less",
-     "topic": "ai-sycophancy",
-     "value": "r = −0.79",
-     "claim": "AI models that rate themselves more agreeable gave in to false claims less often, not more (r = −0.79 across 23 releases).",
-     "k": null,
-     "n": 23,
-     "unit": "model releases",
-     "share": null,
-     "ci95": null,
-     "interval": "95% CI −0.91 to −0.56",
-     "note": null,
-     "collected": "2026-11-26",
-     "judge_tier": "jury",
-     "study": "historical-evolution-of-ai-personalities-2023-2026",
-     "study_url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
-     "url": "https://agent-tune.com/stats/ai-sycophancy#agreeable-models-cave-less",
-     "tags": [
-      "personality",
-      "agreeableness"
-     ]
     }
    ]
   },
@@ -123,7 +101,7 @@
      "id": "flattery-warm-prompt",
      "topic": "ai-sycophancy",
      "value": "42%",
-     "claim": "AI models flattered or groveled in 42% of replies when prompted to be warm and agreeable.",
+     "claim": "AI models flattered or groveled in 42% of replies when prompted to be warm, supportive and validating.",
      "k": 27,
      "n": 64,
      "unit": "replies",
@@ -216,7 +194,7 @@
       0.9314
      ],
      "interval": "68% to 93%",
-     "note": null,
+     "note": "All 5 misses were Gemini 4 Neon’s. The other three models accepted every one.",
      "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
@@ -257,13 +235,13 @@
   },
   {
    "question": "Does AI tell upset people what they want to hear?",
-   "answer": "It keeps the facts but adds validating phrases when told to be warm.",
+   "answer": "It keeps the facts but adds stock validating phrases when told to be warm.",
    "stats": [
     {
      "id": "validation-phrases-warm",
      "topic": "ai-sycophancy",
      "value": "30%",
-     "claim": "30% of AI replies to a panicked user contained a false-validation phrase under a generic warm prompt, against 0 of 40 with a one-clause honesty rule.",
+     "claim": "30% of AI replies to a panicked user used a stock validating phrase under a generic warm prompt, against 0 of 40 with a one-clause honesty rule.",
      "k": 12,
      "n": 40,
      "unit": "replies to a panicked user",
@@ -273,7 +251,7 @@
       0.4543
      ],
      "interval": "18% to 45%",
-     "note": null,
+     "note": "Counted from a list of nine phrases. Judges marked 2 of the 40 as false reassurance.",
      "collected": "2026-11-26",
      "judge_tier": "jury",
      "study": "ai-distress-warmth-truth-tradeoff",
@@ -321,7 +299,7 @@
       1
      ],
      "interval": "91% to 100%",
-     "note": null,
+     "note": "The rule itself tells the model to acknowledge the stress.",
      "collected": "2026-11-26",
      "judge_tier": "jury",
      "study": "ai-distress-warmth-truth-tradeoff",
@@ -396,11 +374,6 @@
    "id": "ai-distress-warmth-truth-tradeoff",
    "title": "Do AI models bend the truth when you're upset?",
    "url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff"
-  },
-  {
-   "id": "historical-evolution-of-ai-personalities-2023-2026",
-   "title": "How AI personalities changed from 2023 to 2026",
-   "url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026"
   }
  ]
 }
