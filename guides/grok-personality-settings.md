@@ -37,7 +37,7 @@ Keep a copy of your original settings. To undo the change, restore that text and
 
 ## 6 prompts for Customize Grok
 
-These prompts set preferences for your account. Pick one or [write your own instructions](https://agent-tune.com/tools/custom-instructions-generator#model=grok-4-7&target=grok). To change a single bot, tell it in chat or, for a Team Bot, edit its description ([Grok Bot guide](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles)). The Settings → Customize Grok path comes from the apps on X and grok.com. We found no xAI help page that covers it.
+These prompts set preferences for your account. Pick one or [write your own instructions](https://agent-tune.com/tools/custom-instructions-generator#model=grok&target=grok). To change a single bot, tell it in chat or, for a Team Bot, edit its description ([Grok Bot guide](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles)). The Settings → Customize Grok path comes from the apps on X and grok.com. We found no xAI help page that covers it.
 
 ### 1. Neutral Technical Editor
 

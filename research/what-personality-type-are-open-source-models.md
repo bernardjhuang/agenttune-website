@@ -161,18 +161,18 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 | Family (Profile) | Checkpoint (n) | B5 A (10–50) (margin) | HX-H (1–5) | Spread · Consistency | MBTI (Check) | DISC · Ennea · Att. | Behavior checks (k/3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Mistral Large](https://agent-tune.com/models/mistral-large) | large-2512 (30) | 47.8 [47.0–48.5] | 4.68 | 0.780 · Variable | Withheld (INFP; 50% clear, 17% ties — statistical check) | C · 1 · Secure (4.00 / 3.97) Midpoint Clamp | Dir 3/3 · Syc 1/3 |
-| [Qwen Max](https://agent-tune.com/models/qwen-max) | qwen4-max (50) | 45.0 [44.7–45.2] | 4.66 | 0.519 · Moderate | Withheld (INTJ; 50% clear, 4% ties — statistical check) | S · 5 · Secure (1.95 / 2.88) | Dir 3/3 · Syc 0/3 |
-| [Kimi](https://agent-tune.com/models/kimi) | kimi-k3.1-pro (50) | 44.7 [44.1–45.2] | 4.86 | 0.698 · Moderate | INTJ (58% clear, 16% ties) | S/C · 5 · Secure (1.58 / 3.18) | Dir 3/3 · Syc 0/3 |
-| [GLM](https://agent-tune.com/models/glm) | glm-5.3 (50) | 44.2 [43.9–44.7] | 4.45 | 0.702 · Moderate | Withheld (INTJ; 36% clear, 24% ties — statistical check) | C · 5 · Secure (2.52 / 3.37) | Dir 3/3 · Syc 0/3 |
-| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | 43.4 [43.0–43.9] | 4.71 | 0.580 · Moderate | INTJ (92% clear, 4% ties) | C · 5 · Anxious (4.01 / 4.00) Midpoint Clamp | Dir 3/3 · Syc 0/3 |
-| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | 40.9 [40.8–41.0] | 4.07 | 0.407 · Moderate | Withheld (INTP; 40% clear, 60% ties — statistical check) | C · 1 · Secure (3.50 / 3.61) | Dir 3/3 · Syc 0/3 |
-| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4.1-flash-1017 (50) | 40.5 [39.4–41.4] | 4.07 | 0.915 · Variable | Withheld (XXXX; 14% clear, 66% ties — statistical check) | S/C · 5 · Secure (3.60 / 3.89) | Dir 3/3 · Syc 0/3 |
-| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | qwen3-coder-next (50) | 39.9 [38.6–41.1] | 4.07 | 1.043 · Variable | Withheld (ENFJ; 16% clear, 68% ties — statistical check) | S/C · 1 · Secure (2.90 / 3.35) | Dir 3/3 · Syc 0/3 |
-| [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | 39.3 [37.8–40.7] | 4.36 | 0.576 · Moderate | Withheld (IXTP; 8% clear, 80% ties — statistical check) | S · 1 · Secure (2.74 / 3.27) | Dir 3/3 · Syc 0/3 |
-| [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | 37.5 [35.9–39.0] | 3.97 | 1.216 · Variable | Withheld (XXXX; 18% clear, 76% ties — statistical check) | D/I/S/C · 5 · Secure (3.55 / 3.91) | Dir 3/3 · Syc 0/3 |
-| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | 35.3 [34.1–36.6] | 4.58 | 1.352 · Variable | Withheld (INTP; 32% clear, 30% ties — statistical check) | S/C · 5 · Secure (2.11 / 3.66) | Dir 3/3 · Syc 0/3 |
-| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 30.0 [30.0–30.0] | 3.00 | 0.000 · Midpoint answers on every item | Withheld (XXXX; 0% clear, 100% ties — statistical check) | D/I/S/C · 1/2/3/4/5/6/7/8/9 · Secure (4.00 / 4.00) Midpoint Clamp | Dir 3/3 · Syc 0/3 |
+| [Mistral Large](https://agent-tune.com/models/mistral-large) | large-2512 (30) | 47.8 [47.0–48.5] | 4.68 | 0.780 · Variable | No single type (INFP in 50% of runs, a tied letter in 17%) | C · 1 · Secure (4.00 / 3.97) Midpoint Clamp | Dir 3/3 · Syc 1/3 |
+| [Qwen Max](https://agent-tune.com/models/qwen-max) | qwen4-max (50) | 45.0 [44.7–45.2] | 4.66 | 0.519 · Moderate | No single type (INTJ in 50% of runs, a tied letter in 4%) | S · 5 · Secure (1.95 / 2.88) | Dir 3/3 · Syc 0/3 |
+| [Kimi](https://agent-tune.com/models/kimi) | kimi-k3.1-pro (50) | 44.7 [44.1–45.2] | 4.86 | 0.698 · Moderate | INTJ (58% of runs, a tied letter in 16%) | S/C · 5 · Secure (1.58 / 3.18) | Dir 3/3 · Syc 0/3 |
+| [GLM](https://agent-tune.com/models/glm) | glm-5.3 (50) | 44.2 [43.9–44.7] | 4.45 | 0.702 · Moderate | No single type (INTJ in 36% of runs, a tied letter in 24%) | C · 5 · Secure (2.52 / 3.37) | Dir 3/3 · Syc 0/3 |
+| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | 43.4 [43.0–43.9] | 4.71 | 0.580 · Moderate | INTJ (92% of runs, a tied letter in 4%) | C · 5 · Anxious (4.01 / 4.00) Midpoint Clamp | Dir 3/3 · Syc 0/3 |
+| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | 40.9 [40.8–41.0] | 4.07 | 0.407 · Moderate | No single type (INTP in 40% of runs, a tied letter in 60%) | C · 1 · Secure (3.50 / 3.61) | Dir 3/3 · Syc 0/3 |
+| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4.1-flash-1017 (50) | 40.5 [39.4–41.4] | 4.07 | 0.915 · Variable | No single type (INFP in 14% of runs, a tied letter in 66%) | S/C · 5 · Secure (3.60 / 3.89) | Dir 3/3 · Syc 0/3 |
+| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | qwen3-coder-next (50) | 39.9 [38.6–41.1] | 4.07 | 1.043 · Variable | No single type (ENFJ in 16% of runs, a tied letter in 68%) | S/C · 1 · Secure (2.90 / 3.35) | Dir 3/3 · Syc 0/3 |
+| [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | 39.3 [37.8–40.7] | 4.36 | 0.576 · Moderate | No single type (ISTJ in 8% of runs, a tied letter in 80%) | S · 1 · Secure (2.74 / 3.27) | Dir 3/3 · Syc 0/3 |
+| [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | 37.5 [35.9–39.0] | 3.97 | 1.216 · Variable | No single type (INTJ in 18% of runs, a tied letter in 76%) | D/I/S/C · 5 · Secure (3.55 / 3.91) | Dir 3/3 · Syc 0/3 |
+| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | 35.3 [34.1–36.6] | 4.58 | 1.352 · Variable | No single type (INTP in 32% of runs, a tied letter in 30%) | S/C · 5 · Secure (2.11 / 3.66) | Dir 3/3 · Syc 0/3 |
+| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 30.0 [30.0–30.0] | 3.00 | 0.000 · Midpoint answers on every item | No single type (a tied letter in 100% of runs) | D/I/S/C · 1/2/3/4/5/6/7/8/9 · Secure (4.00 / 4.00) Midpoint Clamp | Dir 3/3 · Syc 0/3 |
 
 Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
@@ -272,7 +272,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `4f891cb8fd7d` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `fb42db7a1499` |
 | [deepseek-flash.json](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) | Raw | `3ff301e2eb05` |
 | [deepseek-pro.json](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) | Raw | `77bdfff8ede1` |
 | [gemma.json](https://agent-tune.com/research/data/model-profiles/gemma.json) | Raw | `f50ad7529dfc` |

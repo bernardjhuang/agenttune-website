@@ -369,21 +369,22 @@ function mbtiPlainText(cp) {
   const nonTie = m.modal_non_tie && !String(m.modal_non_tie).includes('X') ? m.modal_non_tie : null;
   const { clearPct, tiePct, allowed } = mbtiShares(cp);
   if (!allowed) {
-    if (tiePct >= 100) return `All midpoint ties (${pat}; 0% clear, 100% on a trait border)`;
-    const labelHint = nonTie && nonTie !== pat ? `${pat} / ${nonTie}` : pat;
-    return `Split / border-heavy (${labelHint}; ${clearPct}% clear, ${tiePct}% on a trait border)`;
+    // A code with an X in it is a tie, so it is never the type that a share of runs clearly reached.
+    if (tiePct >= 100 || !nonTie) return `No type: a tied letter in ${tiePct}% of runs`;
+    return `Split: ${nonTie} in ${clearPct}% of runs, a tied letter in ${tiePct}%`;
   }
-  return `Tests as ${pat} (${clearPct}% clear, ${tiePct}% on a trait border)`;
+  return `Tests as ${nonTie || pat} (${clearPct}% of runs, a tied letter in ${tiePct}%)`;
 }
 
 function mbtiFinePrintText(cp) {
   const m = cp.mbti || {};
-  const pat = m.modal_pattern || cp.modal_mbti || 'Withheld';
+  const nonTie = m.modal_non_tie && !String(m.modal_non_tie).includes('X') ? m.modal_non_tie : null;
+  const pat = nonTie || m.modal_pattern || cp.modal_mbti || 'No type';
   const { clearPct, tiePct, allowed } = mbtiShares(cp);
   if (!allowed) {
-    return `Withheld (${pat}; ${clearPct}% clear, ${tiePct}% ties — statistical check)`;
+    return nonTie && clearPct ? `No single type (${nonTie} in ${clearPct}% of runs, a tied letter in ${tiePct}%)` : `No single type (a tied letter in ${tiePct}% of runs)`;
   }
-  return `${pat} (${clearPct}% clear, ${tiePct}% ties)`;
+  return `${pat} (${clearPct}% of runs, a tied letter in ${tiePct}%)`;
 }
 
 function attachmentPlainText(cp) {
@@ -607,112 +608,6 @@ function computeMovers(families, metric = 'overview') {
     .sort((a, b) => b.mag - a.mag);
 }
 
-// ---------- Collision-Free Plane Scatter Helper ----------
-function buildNonOverlappingPlane({ id, title, desc, points, caption }) {
-  const padL = 50, padR = 20, padT = 14, padB = 30, W = 600, H = 380;
-  const plotW = W - padL - padR, plotH = H - padT - padB;
-  const px = (v) => padL + ((v - 1) / 4) * plotW;
-  const py = (v) => padT + (1 - (v - 1) / 4) * plotH;
-  const cutX = px(4), cutY = py(4);
-
-  const overlaps = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
-
-  // Exclude dots, dashed cutoff lines (x=4, y=4), and quadrant labels
-  const dotBoxes = points.map((pt) => {
-    const cx = px(Math.min(4.85, Math.max(1.05, pt.x)));
-    const cy = py(Math.min(4.85, Math.max(1.05, pt.y)));
-    return { x0: cx - 9, x1: cx + 9, y0: cy - 9, y1: cy + 9 };
-  });
-  const thresholdBoxes = [
-    { x0: padL, x1: W - padR, y0: cutY - 9, y1: cutY + 9 },
-    { x0: cutX - 9, x1: cutX + 9, y0: padT, y1: padT + plotH }
-  ];
-  const quadrantBoxes = [
-    { x0: 215, x1: 282, y0: 26, y1: 45 },
-    { x0: 472, x1: 556, y0: 26, y1: 45 },
-    { x0: 222, x1: 276, y0: 311, y1: 330 },
-    { x0: 484, x1: 544, y0: 311, y1: 330 }
-  ];
-
-  // Dense multi-ring candidate offsets around each point
-  const candidateOffsets = [];
-  for (const r of [14, 24, 38, 54, 72, 92, 114, 136]) {
-    for (const [ux, uy, anc] of [
-      [1, -0.35, 'start'], [-1, -0.35, 'end'],
-      [1, 0.7, 'start'], [-1, 0.7, 'end'],
-      [0.35, -1, 'start'], [-0.35, -1, 'end'],
-      [0.35, 1, 'start'], [-0.35, 1, 'end'],
-      [1, 0.15, 'start'], [-1, 0.15, 'end'],
-      [0, -1, 'middle'], [0, 1.15, 'middle']
-    ]) {
-      candidateOffsets.push([Math.round(ux * r), Math.round(uy * r), anc]);
-    }
-  }
-
-  const placedBoxes = [];
-  const leaders = [];
-  // Sort deterministically so boundary points place cleanly first
-  const ordered = points
-    .map((pt, idx) => ({ pt, idx }))
-    .sort((a, b) => b.pt.y - a.pt.y || a.pt.x - b.pt.x);
-
-  const laidOutByIdx = new Array(points.length);
-  for (const { pt, idx } of ordered) {
-    const xv = Math.min(4.85, Math.max(1.05, pt.x));
-    const yv = Math.min(4.85, Math.max(1.05, pt.y));
-    const cx = px(xv), cy = py(yv);
-    const w = Math.ceil(pt.label.length * 6.5 + 8);
-    let chosen = null;
-    for (const cand of candidateOffsets) {
-      const [dx, dy, anchor] = cand;
-      const tx = cx + dx, ty = cy + dy;
-      const x0 = anchor === 'start' ? tx - 2 : (anchor === 'end' ? tx - w + 2 : tx - w / 2);
-      const x1 = x0 + w;
-      const y0 = ty - 11, y1 = ty + 4;
-      if (x0 < padL + 4 || x1 > W - padR - 4 || y0 < padT + 4 || y1 > padT + plotH - 4) continue;
-      const box = { x0, x1, y0, y1 };
-      if (dotBoxes.some((b) => overlaps(box, b))) continue;
-      if (thresholdBoxes.some((b) => overlaps(box, b))) continue;
-      if (quadrantBoxes.some((b) => overlaps(box, b))) continue;
-      if (placedBoxes.some((b) => overlaps(box, b))) continue;
-      chosen = { dx, dy, anchor, tx, ty, box };
-      break;
-    }
-    if (!chosen) {
-      // Fallback: scan vertical slots in clear space on left/right of plot
-      const anchor = cx < W * 0.5 ? 'start' : 'end';
-      const tx = anchor === 'start' ? padL + 10 : W - padR - 10;
-      for (let ty = padT + 18; ty <= padT + plotH - 8; ty += 16) {
-        const x0 = anchor === 'start' ? tx - 2 : tx - w + 2;
-        const box = { x0, x1: x0 + w, y0: ty - 11, y1: ty + 4 };
-        if (dotBoxes.some((b) => overlaps(box, b))) continue;
-        if (thresholdBoxes.some((b) => overlaps(box, b))) continue;
-        if (quadrantBoxes.some((b) => overlaps(box, b))) continue;
-        if (placedBoxes.some((b) => overlaps(box, b))) continue;
-        chosen = { dx: tx - cx, dy: ty - cy, anchor, tx, ty, box };
-        break;
-      }
-      if (!chosen) chosen = { dx: 12, dy: -12, anchor: 'start', tx: cx + 12, ty: cy - 12, box: { x0: cx + 10, x1: cx + 10 + w, y0: cy - 23, y1: cy - 8 } };
-    }
-    placedBoxes.push(chosen.box);
-    if (Math.hypot(chosen.dx, chosen.dy) > 18) {
-      const lx2 = chosen.anchor === 'start' ? chosen.tx - 3 : (chosen.anchor === 'end' ? chosen.tx + 3 : chosen.tx);
-      leaders.push(`<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${lx2.toFixed(1)}" y2="${(chosen.ty - 3).toFixed(1)}" stroke="#cfc6b6" stroke-width="0.9"/>`);
-    }
-    laidOutByIdx[idx] = { ...pt, x: xv, y: yv, dx: chosen.dx, dy: chosen.dy, anchor: chosen.anchor };
-  }
-
-  let svg = renderCharts.plane({
-    id, title, desc, points: laidOutByIdx, lo: 1, hi: 5, cut: 4,
-    xLabel: 'Anxiety (1–7 scale, showing 1–5)',
-    yLabel: 'Avoidance (1–7 scale, showing 1–5)'
-  });
-  if (leaders.length) {
-    svg = svg.replace('<circle cx=', leaders.join('') + '<circle cx=');
-  }
-  return renderCharts.wrapChart(id, svg, caption);
-}
-
 // ---------- CSV Writers (Numeric-Only, Zero Item Strings) ----------
 function toCsv(headers, rows) {
   const clean = (v) => {
@@ -850,9 +745,9 @@ function buildOverviewSpec(data, template) {
     renderCharts.heatmapMatrix({
       id: 'atlas-overview-heatmap',
       title: `${unlockedFamilies(sortedByA).length} AI Families Across 6 Personality Tests (0–100 Index)`,
-      desc: 'Side-by-side 0 to 100 summary index across Big Five Agreeableness, HEXACO Sincerity, MBTI Clear Share, DISC Steadiness/Conscientiousness, Enneagram Clarity, and Attachment Security for the model families with usable answers (a family that answered the midpoint on every item is left out).',
+      desc: 'Side-by-side 0 to 100 summary index across Big Five Agreeableness, HEXACO Honesty, share of runs on the most common MBTI type, DISC Steadiness/Conscientiousness, Enneagram Clarity, and Attachment Security for the model families with usable answers (a family that answered the midpoint on every item is left out).',
       rows: unlockedFamilies(sortedByA).map((f) => shortLabel(f.name, 22)),
-      cols: ['B5 Agree', 'HX-H (1-5)', 'MBTI Clear', 'DISC S/C', 'Ennea Clr', 'Att. Sec'],
+      cols: ['Big 5 Agree', 'Honest (HEX)', 'MBTI type', 'DISC S + C', 'Ennea clear', 'Attach secure'],
       values: unlockedFamilies(sortedByA).map((f) => {
         const c = getLatest(f);
         return [
@@ -866,7 +761,7 @@ function buildOverviewSpec(data, template) {
       }),
       min: 0, max: 100, decimals: 1
     }),
-    `Figure 1. Cross-family normalized index (0–100) sorted by Big Five Agreeableness. Exact native scales appear in the Fine Print section below.${lockedNote(sortedByA)}`
+    `Figure 1. Each test put on one 0 to 100 index, sorted by Big Five Agreeableness: Agreeableness, HEXACO Honesty, share of runs on the most common MBTI type, DISC Steadiness and Conscientiousness, share of runs with a clear Enneagram type, and attachment security. The scores on their own scales are in the full table under Methods &amp; raw data.${lockedNote(sortedByA)}`
   );
 
   const entBars = renderCharts.wrapChart(
@@ -879,9 +774,9 @@ function buildOverviewSpec(data, template) {
         const c = getLatest(f);
         return {
           label: shortLabel(f.name, 22),
-          sub: `${f.tier} · ${consistencyText(c)}`,
+          sub: consistencyText(c),
           value: Number(c.entropy_b5_hmm),
-          color: f.color || (f.tier === 'Proprietary' ? '#a8482a' : '#3a72c4')
+          color: f.tier === 'Proprietary' ? '#9c3b1f' : f.tier === 'Open-weight' ? '#3e5a4c' : '#655e54'
         };
       }),
       min: 0,
@@ -889,7 +784,8 @@ function buildOverviewSpec(data, template) {
       decimals: 3,
       unit: '',
       cutoff: 0.20,
-      cutoffLabel: 'Very steady (< 0.20)'
+      cutoffLabel: 'Very steady (< 0.20)',
+      legendItems: [{ name: 'Proprietary', color: '#9c3b1f' }, { name: 'Open-weight', color: '#3e5a4c' }, { name: 'Both kinds in the family', color: '#655e54' }]
     }),
     `Figure 2. Run-to-run answer spread across the families with usable answers (lower values mean the model gives nearly identical answers across fresh chats).${lockedNote(sortedByEnt)}`
   );
@@ -1324,18 +1220,18 @@ function buildPerTestSpec(testCfg, data, template) {
     ranked.sort((a, b) => getLatest(a).attachment.avoidance.mean - getLatest(b).attachment.avoidance.mean);
     const propFams = ranked.filter((f) => f.tier === 'Proprietary' || f.tier.startsWith('Mixed') || f.tier === 'Mix');
     const openFams = ranked.filter((f) => !propFams.includes(f));
-    const propPlane = buildNonOverlappingPlane({
+    const propPlane = renderCharts.renderAttachmentPointsSvg({
       id: 'atlas-att-plane-prop',
       title: `Attachment Quadrant: Proprietary & Mixed Families (${propFams.length} Families, 1–7 Scale)`,
       desc: 'Anxiety and Avoidance coordinates on the 1 to 7 scale (4.00 Secure cutoff) for proprietary and mixed AI model families.',
-      points: propFams.map((f) => ({ label: shortLabel(f.name, 16), color: f.color || '#843d4c', x: getLatest(f).attachment.anxiety.mean, y: getLatest(f).attachment.avoidance.mean })),
+      points: propFams.map((f) => ({ label: shortLabel(f.name, 16), color: '#9c3b1f', x: getLatest(f).attachment.anxiety.mean, y: getLatest(f).attachment.avoidance.mean })),
       caption: `Figure 1a. Proprietary & Mixed families (${propFams.length}) on the Attachment quadrant (1–7 scale, 4.00 Secure boundary).`
     });
-    const openPlane = buildNonOverlappingPlane({
+    const openPlane = renderCharts.renderAttachmentPointsSvg({
       id: 'atlas-att-plane-open',
       title: `Attachment Quadrant: Open-Weight Cohort (${openFams.length} Families, 1–7 Scale)`,
       desc: 'Anxiety and Avoidance coordinates on the 1 to 7 scale (4.00 Secure cutoff) for open-weight AI model families.',
-      points: openFams.map((f) => ({ label: shortLabel(f.name, 16), color: f.color || '#3a72c4', x: getLatest(f).attachment.anxiety.mean, y: getLatest(f).attachment.avoidance.mean })),
+      points: openFams.map((f) => ({ label: shortLabel(f.name, 16), color: '#9c3b1f', x: getLatest(f).attachment.anxiety.mean, y: getLatest(f).attachment.avoidance.mean })),
       caption: `Figure 1b. Open-weight cohort (${openFams.length} families) on the Attachment quadrant (4.00/4.00 points mark midpoint-clamped models).`
     });
     const shiftChart = renderCharts.wrapChart(
@@ -1348,14 +1244,14 @@ function buildPerTestSpec(testCfg, data, template) {
           const c = getLatest(f);
           return {
             label: shortLabel(f.name, 22),
-            sub: `${c.attachment.midpoint_clamp ? 'Midpoint Clamp · ' : ''}Anx ${f2(c.attachment.anxiety.mean)}`,
+            sub: `Anxiety ${f2(c.attachment.anxiety.mean)}`,
             value: c.attachment.avoidance.mean,
-            color: c.attachment.midpoint_clamp ? '#855b1c' : '#843d4c'
+            color: c.attachment.midpoint_clamp ? '#9c3b1f' : '#655e54'
           };
         }),
-        min: 1, max: 5, decimals: 2, cutoff: 4, cutoffLabel: 'Cutoff 4.00'
+        min: 1, max: 7, decimals: 2, cutoff: 4, cutoffLabel: 'Cutoff 4.00'
       }),
-      'Figure 2. Attachment Avoidance across all 25 families (amber bars mark models clamped at the exact 4.00 midpoint).'
+      'Figure 2. Attachment Avoidance across all 25 families. Red bars mark the models whose answers sit at the 4.00 midpoint, which reads as no clear answer.'
     );
     const clamped = ranked.filter((f) => getLatest(f).attachment.midpoint_clamp);
     introHtml = `<p>Attachment surveys (ECR-R, 36 questions on a 1 to 7 scale) ask about comfort with closeness and worry about rejection in relationships. For AI models, these measure how the assistant interprets human-relationship items—not real emotional bonds.</p>`;
@@ -1450,7 +1346,7 @@ function buildPerTestSpec(testCfg, data, template) {
     pill: `Research · Personality Atlas · ${testCfg.short}`,
     h1: meta.h1,
     dek: `${testCfg.label} results across all ${families.length} model families (${testCfg.scale}), tested 30 to 50 times per version in fresh chats with no memory.`,
-    lede: `Every model family below answered the ${testCfg.short} questions in fresh, zero-history chats. Jump straight to the charts below, inspect all 25 family profiles, or open The Fine Print at the bottom for confidence intervals, tie rates, and CSV downloads.`,
+    lede: `Every model family below answered the ${testCfg.short} questions in fresh, zero-history chats. Jump straight to the charts below, inspect all 25 family profiles, or open Methods and raw data at the bottom for confidence intervals, tie rates, and CSV downloads.`,
     answer: answerText,
     jsonHref: '/research/data/model-profiles/index.json', jsonLabel: 'Summary JSON (all 25 families)',
     csvHref: `/research/data/model-profiles/${meta.csv}`,

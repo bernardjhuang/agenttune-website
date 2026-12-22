@@ -150,7 +150,7 @@ Public role prompts often fail because they lean on theatrical roleplay or bloat
 
 > **Chart — Why All 25 Specialist Roles Stay Compact (7.2 Mean Rules):** From AgentTune's instruction-count study (n = 192): pooled all-3 compliance was 91.7% at 5 rules, 83.3% at 15 and 79.2% at 75, and task correctness was 97.9%, 93.8% and 89.6%. The 5-to-75 compliance drop has a 95% CI of -26.8 to +1.9 points, so chance is not ruled out, and Claude Fable 5.2 drove it. Short lists cost little. Every AgentTune Specialist Role averages 7.2 rules (1299.8 chars). All-3 Compliance %: 5 Rules 91.7, 15 Rules 83.3, 35 Rules 81.3, 75 Rules 79.2; Task Correctness %: 5 Rules 97.9, 15 Rules 93.8, 35 Rules 91.7, 75 Rules 89.6.
 
-Every Specialist Role template averages 7.2 active rules (1299.8 characters, ~325.1 tokens, 0 lint findings), a short list that costs little in our instruction-count study (n = 192; no cliff was shown).
+The 25 role templates average 7.2 rules and about 1,300 characters. Lists that short cost little in our instruction-count study (n = 192), which showed no sudden drop.
 
 Comprehensive mapping · 72 roles
 

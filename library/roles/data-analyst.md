@@ -58,6 +58,7 @@ Quantitative prompts suffer from vague instructions ('be rigorous and analytical
 - Primary evidence: [Which Way of Writing AI Instructions Works Best?](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) (n = 400)
 - Secondary evidence: [How AI Personality Scores Collapse Onto One General Factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit) (n = 10,000)
 - Template length: 1,229 characters and 7 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
+- Model comparison: the [role page](https://agent-tune.com/library/roles/data-analyst) ranks model families for this role by a weighted estimate from their questionnaire scores. It does not measure job performance. Numbers: [specialist-roles-analysis.json](https://agent-tune.com/research/data/specialist-roles-analysis.json).
 
 ## FAQ
 

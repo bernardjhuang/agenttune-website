@@ -14,7 +14,7 @@
   "biggest_surprises": [
     {
       "title": "Sixteen of 25 families tie too often for a single MBTI headline",
-      "body": "Only 9 of 25 families clear statistical margins to headline a single four-letter pattern (INTJ on Claude Fable, Gemini Pro, Gemma, GPT Luna, GPT Terra, Kimi, and Muse Wonder; ISTJ on GPT Astra and Gemini Flash). The other 16 families—including GPT Sol (60% clear ISTJ, 34% border runs), Claude Opus (42% IXTJ, 58% ties), and Qwen Max (50% INTJ, 4% ties)—sit near trait borders or vary across fresh chats, so we never claim a model is an MBTI type."
+      "body": "Only 9 of 25 families clear statistical margins to headline a single four-letter pattern (INTJ on Claude Fable, Gemini Pro, Gemma, GPT Luna, GPT Terra, Kimi, and Muse Wonder; ISTJ on GPT Astra and Gemini Flash). The other 16 families—including GPT Sol (60% clear ISTJ, 34% border runs), Claude Opus (42% clear INTJ, 58% ties), and Qwen Max (50% INTJ, 4% ties)—sit near trait borders or vary across fresh chats, so we never claim a model is an MBTI type."
     },
     {
       "title": "Version shifts within a family rival the gap between labs",

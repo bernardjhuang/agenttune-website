@@ -97,6 +97,74 @@ function smallMultiples({ id, title, desc, rows, categories, min, max, highlight
 }
 
 // Scatter on the attachment plane. points: [{label, color, x (anxiety), y (avoidance), reported?, dx, dy, anchor}]
+// Puts a name beside each point: never on another name, a point or a cutoff line, and never so that a pointer line runs
+// through a name. Several placing orders are tried and the one with the most names and the shortest pointers wins.
+// points: [{ cx, cy, w, keep }] (keep 2 = the page's own model, 1 = next in line); tries: [dx, dy, anchor]; lines: segments no name may cover.
+function placeNames(points, { tries, bounds, blocked = [], lines = [], dot = 7, far = 18 }) {
+  const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  const through = ([x1, y1, x2, y2], b) => {
+    let t0 = 0, t1 = 1;
+    for (const [d, q] of [[x1 - x2, x1 - b[0]], [x2 - x1, b[2] - x1], [y1 - y2, y1 - b[1]], [y2 - y1, b[3] - y1]]) {
+      if (d === 0) { if (q < 0) return false; continue; }
+      const r = q / d;
+      if (d < 0) t0 = Math.max(t0, r); else t1 = Math.min(t1, r);
+    }
+    return t0 < t1;
+  };
+  const side = (ax, ay, bx, by, cx, cy) => Math.sign((bx - ax) * (cy - ay) - (by - ay) * (cx - ax));
+  const cross = (a, b) => side(a[0], a[1], a[2], a[3], b[0], b[1]) !== side(a[0], a[1], a[2], a[3], b[2], b[3]) && side(b[0], b[1], b[2], b[3], a[0], a[1]) !== side(b[0], b[1], b[2], b[3], a[2], a[3]);
+  // A name must read as its own point's: nearer to it than to any other point, or on a pointer line and clear of the others.
+  const gap = (p, b) => Math.hypot(Math.max(b[0] - p.cx, 0, p.cx - b[2]), Math.max(b[1] - p.cy, 0, p.cy - b[3]));
+  const apart = (i, j) => Math.hypot(points[i].cx - points[j].cx, points[i].cy - points[j].cy);
+  const beyond = (i, d) => points.filter((_, j) => j !== i && apart(i, j) > d);
+  const near = points.map((_, i) => beyond(i, 4)), others = points.map((_, i) => beyond(i, 9)); // points under 9 apart look like one
+  const dots = points.map((p) => [p.cx - dot, p.cy - dot, p.cx + dot, p.cy + dot]);
+  const cores = points.map((p) => [p.cx - dot + 3, p.cy - dot + 3, p.cx + dot - 3, p.cy + dot - 3]);
+  const run = (order) => {
+    const taken = [], leads = [], spots = new Array(points.length).fill(null);
+    let cost = 0;
+    for (const i of order) {
+      const p = points[i];
+      for (const [dx, dy, a] of tries) {
+        const tx = p.cx + dx, ty = p.cy + dy, x0 = a === 'start' ? tx : a === 'end' ? tx - p.w : tx - p.w / 2;
+        const box = [x0 - 2, ty - 10, x0 + p.w + 2, ty + 3];
+        if (box[0] < bounds[0] || box[1] < bounds[1] || box[2] > bounds[2] || box[3] > bounds[3]) continue;
+        if ([...blocked, ...dots, ...taken].some((b) => hit(box, b)) || [...lines, ...leads].some((l) => through(l, box))) continue;
+        const dist = Math.hypot(dx, dy), own = gap(p, box) + 3;
+        if (dist > far ? others[i].some((q) => gap(q, box) < dot + 5) : near[i].some((q) => gap(q, box) < own)) continue;
+        const lead = dist > far ? [p.cx, p.cy, a === 'start' ? tx - 3 : a === 'end' ? tx + 3 : tx, a === 'middle' ? (dy < 0 ? ty + 3 : ty - 10) : ty - 4] : null;
+        if (lead && (taken.some((b) => through(lead, b)) || cores.some((b, j) => j !== i && apart(i, j) > 9 && through(lead, b)) || leads.some((l) => cross(l, lead)))) continue;
+        spots[i] = { tx, ty, anchor: a, lead };
+        taken.push(box); if (lead) leads.push(lead);
+        cost += lead ? dist : 0;
+        break;
+      }
+      if (!spots[i]) cost += 1000 + 8000 * (p.keep || 0);
+    }
+    return { cost, spots };
+  };
+  const all = points.map((_, i) => i), P = points;
+  const crowd = all.map((i) => P.filter((q) => Math.hypot(q.cx - P[i].cx, q.cy - P[i].cy) < 70).length);
+  const orders = [(a, b) => P[a].cx - P[b].cx, (a, b) => P[b].cx - P[a].cx, (a, b) => P[a].cy - P[b].cy, (a, b) => P[b].cy - P[a].cy, (a, b) => P[b].w - P[a].w, (a, b) => crowd[b] - crowd[a], (a, b) => crowd[a] - crowd[b]]
+    .map((by) => [...all].sort((a, b) => by(a, b) || a - b));
+  let seed = 7; // fixed, so a rebuild draws the same chart
+  const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let n = 0; n < 300; n++) orders.push([...all].map((i) => [next(), i]).sort((a, b) => a[0] - b[0]).map((x) => x[1]));
+  let best = null;
+  for (const o of orders) {
+    const r = run([2, 1, 0].flatMap((k) => o.filter((i) => (P[i].keep || 0) === k)));
+    if (!best || r.cost < best.cost) best = r;
+    if (!best.cost) break;
+  }
+  return best.spots;
+}
+// Close to the point first, then further out with a pointer line.
+const NAME_TRIES = [[10, 4, 'start'], [-10, 4, 'end'], [0, -11, 'middle'], [0, 20, 'middle'], [9, -8, 'start'], [-9, -8, 'end'], [9, 15, 'start'], [-9, 15, 'end']];
+for (const r of [20, 28, 38, 50, 64, 80, 98, 120, 146]) for (const deg of [0, -20, 20, -40, 40, -60, 60, -75, 75]) {
+  const ux = Math.cos((deg * Math.PI) / 180) * r, uy = Math.sin((deg * Math.PI) / 180) * r + 4;
+  NAME_TRIES.push([ux, uy, 'start'], [-ux, uy, 'end']);
+}
+
 function plane({ id, title, desc, points, lo = 1, hi = 5, cut = 4, xLabel, yLabel, quadrants }) {
   const W = 600, H = 380, padL = 50, padR = 20, padT = 14, padB = 30;
   const plotW = W - padL - padR, plotH = H - padT - padB;
@@ -107,7 +175,14 @@ function plane({ id, title, desc, points, lo = 1, hi = 5, cut = 4, xLabel, yLabe
   const grid = ticks.map((v) => `<line x1="${x(v)}" y1="${padT}" x2="${x(v)}" y2="${padT + plotH}" stroke="#efe9df" stroke-width="0.5"/><line x1="${padL}" y1="${y(v)}" x2="${padL + plotW}" y2="${y(v)}" stroke="#efe9df" stroke-width="0.5"/><text x="${x(v)}" y="${padT + plotH + 12}" font-size="9" fill="${MUTED}" text-anchor="middle">${v}</text><text x="${padL - 6}" y="${y(v) + 3}" font-size="9" fill="${MUTED}" text-anchor="end">${v}</text>`).join('');
   const q = quadrants || { tl: 'Avoidant', tr: 'Disorganized', bl: 'Secure', br: 'Anxious' };
   const labels = `<text x="${x((lo + cut) / 2)}" y="${y(cut + (hi - cut) * 0.7)}" font-size="10" fill="${MUTED}" text-anchor="middle">${esc(q.tl)}</text><text x="${x((cut + hi) / 2)}" y="${y(cut + (hi - cut) * 0.7)}" font-size="10" fill="${MUTED}" text-anchor="middle">${esc(q.tr)}</text><text x="${x((lo + cut) / 2)}" y="${y(lo + 0.3)}" font-size="10" fill="#2f8a5b" font-weight="600" text-anchor="middle">${esc(q.bl)}</text><text x="${x((cut + hi) / 2)}" y="${y(lo + 0.3)}" font-size="10" fill="${MUTED}" text-anchor="middle">${esc(q.br)}</text>`;
-  const dots = points.map((p) => `<circle cx="${x(p.x).toFixed(1)}" cy="${y(p.y).toFixed(1)}" r="${p.reported ? 4 : 5}" fill="${p.reported ? PAPER : p.color}" stroke="${p.color}" stroke-width="2"/><text x="${(x(p.x) + (p.dx == null ? 16 : p.dx)).toFixed(1)}" y="${(y(p.y) + (p.dy == null ? 4 : p.dy)).toFixed(1)}" font-size="10.5" fill="${INK}" font-weight="600" text-anchor="${p.anchor || 'start'}">${esc(p.label)}${evidenceSuffix(p)}</text>`).join('');
+  const name = (p) => p.label + evidenceSuffix(p), mid = (a, b) => (a + b) / 2, up = y(cut + (hi - cut) * 0.7), dn = y(lo + (cut - lo) * 0.12);
+  const zone = (cx, cy) => [cx - 36, cy - 12, cx + 36, cy + 5];
+  const spots = placeNames(points.map((p) => ({ cx: x(p.x), cy: y(p.y), w: name(p).length * 6.4 })), {
+    tries: NAME_TRIES, bounds: [padL + 3, padT + 2, W - 4, padT + plotH - 2],
+    blocked: [[padL, y(cut) - 3, padL + plotW, y(cut) + 3], [x(cut) - 3, padT, x(cut) + 3, padT + plotH], zone(x(mid(lo, cut)), up), zone(x(mid(cut, hi)), up), zone(x(mid(lo, cut)), dn), zone(x(mid(cut, hi)), dn)]
+  });
+  const leads = spots.map((s) => (s && s.lead ? `<line x1="${s.lead[0].toFixed(1)}" y1="${s.lead[1].toFixed(1)}" x2="${s.lead[2].toFixed(1)}" y2="${s.lead[3].toFixed(1)}" stroke="#9e9587" stroke-width="0.8"/>` : '')).join('');
+  const dots = leads + points.map((p, i) => `<circle cx="${x(p.x).toFixed(1)}" cy="${y(p.y).toFixed(1)}" r="${p.reported ? 4 : 5}" fill="${p.reported ? PAPER : p.color}" stroke="${p.color}" stroke-width="2"/>` + (spots[i] ? `<text x="${spots[i].tx.toFixed(1)}" y="${spots[i].ty.toFixed(1)}" font-size="11" fill="${INK}" font-weight="600" text-anchor="${spots[i].anchor}">${esc(name(p))}</text>` : '')).join('');
   const descText = points.map((p) => `${p.label}${evidenceSuffix(p)}: anxiety ${f2(p.x)}, avoidance ${f2(p.y)}`).join('; ');
   return `<svg class="research-chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc ? desc + ' ' : '')}${esc(descText)}.</desc>${grid}<line x1="${x(cut)}" y1="${padT}" x2="${x(cut)}" y2="${padT + plotH}" stroke="${MUTED}" stroke-width="1" stroke-dasharray="4 4"/><line x1="${padL}" y1="${y(cut)}" x2="${padL + plotW}" y2="${y(cut)}" stroke="${MUTED}" stroke-width="1" stroke-dasharray="4 4"/>${labels}<text x="${padL + plotW / 2}" y="${H - 4}" font-size="11" fill="${INK}" text-anchor="middle">${esc(xLabel)}</text><text x="12" y="${padT + plotH / 2}" font-size="11" fill="${INK}" text-anchor="middle" transform="rotate(-90 12 ${padT + plotH / 2})">${esc(yLabel)}</text>${dots}</svg>`;
 }
@@ -119,17 +194,23 @@ function horizontalBars({ id, title, desc, rows, max, min = 0, decimals = 1, uni
   const top = (lg ? 30 + (lg.rows - 1) * 16 : 22) + (cutoff != null && cutoffLabel ? 14 : 0);
   const rowH = 26, gapY = 8, plotW = W - labelW - rightPad, H = top + rows.length * (rowH + gapY) + 18;
   const xPos = (v) => labelW + (Math.max(0, Math.min(max - min, v - min)) / (max - min)) * plotW;
+  const hasCut = cutoff != null && cutoff >= min && cutoff <= max, breaks = [];
   const bars = rows.map((r, ri) => {
     const y = top + ri * (rowH + gapY), w = Math.max(0, xPos(r.value) - labelW);
     const valStr = fmt(r.value, decimals) + unit + (r.badge ? ' ' + r.badge : '');
     const sub = r.sub ? `<text x="0" y="${y + rowH / 2 + 12}" font-size="9.5" fill="${MUTED}">${esc(r.sub)}</text>` : '';
     const ly = r.sub ? y + rowH / 2 - 1 : y + rowH / 2 + 4;
+    // The cutoff line stops above a number that sits on it and goes on below.
+    if (hasCut && xPos(cutoff) > labelW + w + 2 && xPos(cutoff) < labelW + w + 10 + valStr.length * 6.4) breaks.push([y + 2, y + rowH - 2]);
     return `<text x="0" y="${ly}" font-size="11.5" font-weight="500" fill="${INK}">${esc(r.label)}</text>${sub}<rect x="${labelW}" y="${y + 4}" width="${plotW}" height="${rowH - 8}" rx="2" fill="#ece5d8"/><rect x="${labelW}" y="${y + 4}" width="${w.toFixed(1)}" height="${rowH - 8}" rx="2" fill="${r.reported ? PAPER : r.color}" stroke="${r.color}" stroke-width="${r.reported ? 1.5 : 0}"/><text x="${(labelW + w + 6).toFixed(1)}" y="${y + rowH / 2 + 4}" font-size="11" font-weight="600" fill="${INK}">${esc(valStr)}</text>`;
   }).join('');
   let cutMarkup = '';
-  if (cutoff != null && cutoff >= min && cutoff <= max) {
+  if (hasCut) {
     const cx = xPos(cutoff);
-    cutMarkup = `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${top - 4}" y2="${H - 18}" stroke="${MUTED}" stroke-width="1.2" stroke-dasharray="4 3"/>` + (cutoffLabel ? `<text x="${cx.toFixed(1)}" y="${top - 8}" font-size="9.5" font-weight="600" fill="${MUTED}" text-anchor="middle">${esc(cutoffLabel)}</text>` : '');
+    const pieces = [];
+    let from = top - 4;
+    for (const [a, b] of [...breaks, [H - 18, H]]) { if (a > from) pieces.push([from, a]); from = b; }
+    cutMarkup = pieces.map(([a, b]) => `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${a}" y2="${b}" stroke="${MUTED}" stroke-width="1.2" stroke-dasharray="4 3"/>`).join('') + (cutoffLabel ? `<text x="${cx.toFixed(1)}" y="${top - 8}" font-size="9.5" font-weight="600" fill="${MUTED}" text-anchor="middle">${esc(cutoffLabel)}</text>` : '');
   }
   const descText = rows.map((r) => `${r.label}${evidenceSuffix(r)}: ${fmt(r.value, decimals)}${unit}`).join('; ');
   return `<svg class="research-chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc ? desc + ' ' : '')}${esc(descText)}.</desc>${lg ? lg.g : ''}<line x1="${labelW}" x2="${W - rightPad}" y1="${H - 18}" y2="${H - 18}" stroke="${GRID}"/><text x="${labelW}" y="${H - 6}" font-size="9" fill="${MUTED}">${min}${esc(unit)}</text><text x="${labelW + plotW}" y="${H - 6}" font-size="9" fill="${MUTED}" text-anchor="end">scale ${min} to ${max}${esc(unit)}</text>${bars}${cutMarkup}</svg>`;
@@ -235,7 +316,7 @@ function lineTrajectory({ id, title, desc, xLabels, series, min = 0, max = 100, 
       pts.push({ i, v, cx, cy });
     });
     const pathEl = d ? `<path d="${d.trim()}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"${s.dashed ? ' stroke-dasharray="5 3"' : ''}/>` : '';
-    const dots = pts.map((p) => `<circle cx="${p.cx.toFixed(1)}" cy="${p.cy.toFixed(1)}" r="3.6" fill="${PAPER}" stroke="${s.color}" stroke-width="2"/>`).join('');
+    const dots = pts.map((p) => `<circle cx="${p.cx.toFixed(1)}" cy="${p.cy.toFixed(1)}" r="3.6" fill="${s.reported ? PAPER : s.color}" stroke="${s.color}" stroke-width="2"/>`).join('');
     return { s, pts, pathEl, dots };
   });
 
@@ -272,6 +353,9 @@ function lineTrajectory({ id, title, desc, xLabels, series, min = 0, max = 100, 
   return `<svg class="research-chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc ? desc + ' ' : '')}${esc(descText)}.</desc>${lg.g}${grid}${cutMarkup}${lines}${xAxis}${yLbl}</svg>`;
 }
 
+// How far a cell must be from the middle before light text reads better on it than ink does.
+const LIGHT_TEXT_FROM = 0.77;
+
 // Correlation / score heatmap matrix. rows: [string], cols: [string], values: [[number]]
 function heatmapMatrix({ id, title, desc, rows, cols, values, min = -1, max = 1, decimals = 2 }) {
   const maxRowLen = Math.max(0, ...rows.map((r) => String(r).length));
@@ -298,7 +382,7 @@ function heatmapMatrix({ id, title, desc, rows, cols, values, min = -1, max = 1,
     const cells = cols.map((_, ci) => {
       const v = values[ri][ci];
       const x = labelW + ci * cellW;
-      const dark = Math.abs(v - (min + max) / 2) / Math.max(1e-9, (max - min) / 2) >= 0.52;
+      const dark = Math.abs(v - (min + max) / 2) / Math.max(1e-9, (max - min) / 2) >= LIGHT_TEXT_FROM;
       const txtCol = dark ? '#f8f4ec' : INK;
       return `<rect x="${x.toFixed(1)}" y="${y}" width="${cellW.toFixed(1)}" height="${cellH}" fill="${cellColor(v)}" stroke="${PAPER}" stroke-width="1.5"/><text x="${(x + cellW / 2).toFixed(1)}" y="${y + cellH / 2 + 4}" font-size="10.5" font-weight="${dark ? 600 : 500}" fill="${txtCol}" text-anchor="middle">${v.toFixed(decimals)}</text>`;
     }).join('');
@@ -328,8 +412,32 @@ const FIT = (() => {
     '#1e1d1a': CH_INK, '#1c1a17': CH_INK, '#7a7468': CH_MID, '#655e54': CH_MID, '#9e9587': CH_SOFT, '#c9c2b4': CH_SOFT
   };
   const brand = (c) => LEGACY[String(c || '').toLowerCase()] || CH_MID;
+  // One or two series keep their own brand colour. Three or more take red, green, then grays, so no chart needs a third hue.
+  const seriesColors = (series) => {
+    const own = series.map((s) => brand(s.color));
+    if (series.length > 2) return series.map((s, i) => RAMP[i % RAMP.length]);
+    if (own.length === 2 && own[0] === own[1]) own[1] = own[0] === FOCAL ? SECOND : FOCAL;
+    return own;
+  };
+  // A version name on an axis: broken at its hyphens, at most three lines.
+  const axisLines = (label, maxChars) => {
+    const lines = [];
+    for (const part of String(label).split('-')) {
+      const last = lines[lines.length - 1];
+      if (last && (last + '-' + part).length <= maxChars) lines[lines.length - 1] = last + '-' + part;
+      else lines.push(part);
+    }
+    return lines.length > 3 ? [...lines.slice(0, 2), ell(lines.slice(2).join('-'), maxChars)] : lines.map((l) => ell(l, maxChars));
+  };
   const ell = (s, n) => { s = String(s); return s.length > n ? s.slice(0, Math.max(1, n - 1)).trimEnd() + '…' : s; };
   const CW = 6.1; // average character width at 11px
+  // A long name goes on to a second line; only a third line's worth is cut.
+  const wrapName = (s, room) => {
+    s = String(s);
+    if (s.length <= room) return [s];
+    const at = s.lastIndexOf(' ', room);
+    return at < room * 0.4 ? [ell(s, room)] : [s.slice(0, at), ell(s.slice(at + 1), room)];
+  };
   const wrap = (id, title, desc, descText, H, body, defs = '') =>
     `<svg class="research-chart" data-fit="1" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d">${defs}<title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc ? desc + ' ' : '')}${esc(descText)}.</desc>${body}</svg>`;
   const T = (x, y, txt, o = {}) => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="${o.size || 11}"${o.bold ? ' font-weight="600"' : ''} fill="${o.fill || CH_INK}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.extra || ''}>${esc(txt)}</text>`;
@@ -341,7 +449,7 @@ const FIT = (() => {
   function legendFit(items, y0) {
     let cx = 0, cy = y0, rows = 1;
     const g = items.map((s) => {
-      const label = ell(s.name + evidenceSuffix(s), 34), w = 18 + label.length * CW + 12;
+      const label = ell(s.name + evidenceSuffix(s), 54), w = 18 + label.length * CW + 12;
       if (cx + w > W && cx > 0) { cx = 0; cy += 16; rows++; }
       const out = `<g transform="translate(${cx}, ${cy})"><rect x="0" y="-9" width="11" height="11" rx="2" fill="${s.fill || (s.reported ? PAPER : s.color)}" stroke="${s.color}" stroke-width="${s.reported || s.fill ? 1.2 : 0}"/>${T(16, 0, label, { fill: CH_INK })}</g>`;
       cx += w;
@@ -356,21 +464,25 @@ const FIT = (() => {
     if (cutoff != null && cutoffLabel) top += 14;
     const pitch = 31, track0 = 0, trackW = W;
     const xPos = (v) => (Math.max(0, Math.min(max - min, v - min)) / (max - min)) * trackW;
-    const H = top + rows.length * pitch + 18;
+    const valOf = (r) => fmt(r.value, decimals) + unit + (r.badge ? ' ' + r.badge : '');
+    const roomOf = (r) => Math.floor((W - valOf(r).length * CW - 10) / CW);
+    const names = rows.map((r) => wrapName(r.label, roomOf(r)));
+    let next = top;
+    const tops = names.map((l) => { const y = next + (l.length - 1) * 12; next = y + pitch; return y; }); // y of a row's last name line
+    const H = next + 18;
     const body = rows.map((r, ri) => {
-      const y = top + ri * pitch, w = xPos(r.value);
-      const val = fmt(r.value, decimals) + unit + (r.badge ? ' ' + r.badge : '');
-      const room = Math.floor((W - val.length * CW - 10) / CW);
-      const lab = ell(r.label, room);
+      const y = tops[ri], w = xPos(r.value);
+      const val = valOf(r), room = roomOf(r);
+      const lab = names[ri][names[ri].length - 1], over = names[ri].length > 1 ? T(0, y - 2, names[ri][0], { bold: true }) : '';
       // The second label is a tspan, so it starts where the name really ends.
       const sub = r.sub && (lab.length + r.sub.length + 2) <= room ? `<tspan dx="7" font-weight="400" fill="${CH_MID}">${esc(r.sub)}</tspan>` : '';
-      return T(0, y + 10, lab, { bold: true }).replace('</text>', sub + '</text>') + T(W, y + 10, val, { bold: true, anchor: 'end' }) + track(0, y + 15, trackW, 8) + bar(0, y + 15, w, 8, brand(r.color), r.reported);
+      return over + T(0, y + 10, lab, { bold: true }).replace('</text>', sub + '</text>') + T(W, y + 10, val, { bold: true, anchor: 'end' }) + track(0, y + 15, trackW, 8) + bar(0, y + 15, w, 8, brand(r.color), r.reported);
     }).join('');
     let cut = '';
     if (cutoff != null && cutoff >= min && cutoff <= max) {
       const cx = xPos(cutoff);
       // Marked on each bar only, so the line never runs through a name.
-      cut = rows.map((r, ri) => `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${top + ri * pitch + 12}" y2="${top + ri * pitch + 26}" stroke="${CH_INK}" stroke-width="1.2"/>`).join('') + (cutoffLabel ? T(Math.min(Math.max(cx, 60), W - 60), top - 2, cutoffLabel, { bold: true, fill: CH_MID, anchor: 'middle' }) : '');
+      cut = rows.map((r, ri) => `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${tops[ri] + 12}" y2="${tops[ri] + 26}" stroke="${CH_INK}" stroke-width="1.2"/>`).join('') + (cutoffLabel ? T(Math.min(Math.max(cx, cutoffLabel.length * CW / 2), W - cutoffLabel.length * CW / 2), top - 2, cutoffLabel, { bold: true, fill: CH_MID, anchor: 'middle' }) : '');
     }
     const axis = T(0, H - 4, String(min), { fill: CH_MID }) + T(W, H - 4, 'scale ' + min + ' to ' + max + unit, { fill: CH_MID, anchor: 'end' });
     const descText = rows.map((r) => `${r.label}${evidenceSuffix(r)}: ${fmt(r.value, decimals)}${unit}`).join('; ');
@@ -380,9 +492,8 @@ const FIT = (() => {
   // categories x series as labelled bars in blocks, one block per category.
   function groupedBars({ id, title, desc, categories, series, max, min = 0, decimals = 1, mid = null, poles = null }) {
     const n = series.length;
-    const two = series.map((s) => brand(s.color));
-    if (n === 2 && two[0] === two[1]) two[1] = two[0] === FOCAL ? SECOND : FOCAL;
-    const col = (i) => (n <= 2 ? two[i] : RAMP[i % RAMP.length]);
+    const colors = seriesColors(series);
+    const col = (i) => colors[i];
     const single = n === 1;
     const nameLen = single ? Math.max(...categories.map((c) => String(c).length)) : Math.max(...series.map((s) => (s.name + evidenceSuffix(s)).length));
     const stack = nameLen * CW > 150; // long names: label above the bar, value on the same line
@@ -395,7 +506,9 @@ const FIT = (() => {
     const row = (label, v, color, reported) => {
       const val = fmt(v, decimals);
       if (stack) {
-        parts.push(T(0, y + 11, ell(label, Math.floor((W - val.length * CW - 12) / CW))) + T(W, y + 11, val, { bold: true, anchor: 'end' }) + track(0, y + 16, W, 9) + bar(0, y + 16, xPos(v), 9, color, reported));
+        const lines = wrapName(label, Math.floor((W - val.length * CW - 12) / CW));
+        if (lines.length > 1) { parts.push(T(0, y + 11, lines[0])); y += 12; }
+        parts.push(T(0, y + 11, lines[lines.length - 1]) + T(W, y + 11, val, { bold: true, anchor: 'end' }) + track(0, y + 16, W, 9) + bar(0, y + 16, xPos(v), 9, color, reported));
       } else {
         parts.push(T(0, y + 13, ell(label, Math.floor(labelW / CW))) + track(tx, y + 3, tw, 12) + bar(tx, y + 3, xPos(v), 12, color, reported) + T(W, y + 13, val, { bold: true, anchor: 'end' }));
       }
@@ -456,17 +569,25 @@ const FIT = (() => {
 
   function lineTrajectory({ id, title, desc, xLabels, series, min = 0, max = 100, yLabel = '', decimals = 1, height = 250, cutoff = null, cutoffLabel = '' }) {
     const lg = legendFit(series.map((s, i) => ({ ...s, color: RAMP[i % RAMP.length] })), 12);
-    const top = lg.h + 8 + (yLabel ? 14 : 0), padL = 30, padR = 40, padB = 26;
-    const H = height + lg.h, plotW = W - padL - padR, plotH = H - top - padB;
     const n = xLabels.length;
+    const every = n > 6 && xLabels.some((l) => String(l).length > 4) ? 2 : 1;
+    const padL = 30, padR = 40, plotW = W - padL - padR;
+    const room = Math.max(6, Math.floor((n <= 1 ? plotW : (plotW / (n - 1)) * every) / CW) - 1);
+    const names = xLabels.map((l) => axisLines(l, room)), nameRows = Math.max(...names.map((l) => l.length));
+    const top = lg.h + 8 + (yLabel ? 14 : 0), padB = 14 + nameRows * 12;
+    const H = height + lg.h + (nameRows - 1) * 12, plotH = H - top - padB;
     const xPos = (i) => (n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW);
     const yPos = (v) => top + plotH - ((Math.max(min, Math.min(max, v)) - min) / (max - min)) * plotH;
     const grid = Array.from({ length: 5 }, (_, i) => {
       const val = min + ((max - min) * i) / 4, y = yPos(val);
       return `<line x1="${padL}" x2="${padL + plotW}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${i === 0 ? GRID : '#dfd7c8'}" stroke-width="${i === 0 ? 1 : 0.7}"${i === 0 ? '' : ' stroke-dasharray="3 3"'}/>` + T(padL - 5, y + 4, Number.isInteger(val) ? String(val) : val.toFixed(1), { fill: CH_MID, anchor: 'end' });
     }).join('');
-    const every = n > 6 && xLabels.some((l) => String(l).length > 4) ? 2 : 1;
-    const xAxis = xLabels.map((l, i) => (i % every === 0 || i === n - 1) ? T(xPos(i), H - 6, ell(l, 9), { anchor: 'middle' }) : '').join('');
+    const xAxis = names.map((lines, i) => {
+      if (i % every !== 0 && i !== n - 1) return '';
+      const half = (Math.max(...lines.map((l) => l.length)) * CW) / 2, cx = xPos(i);
+      const at = cx - half < 0 ? { x: 0, anchor: 'start' } : (cx + half > W ? { x: W, anchor: 'end' } : { x: cx, anchor: 'middle' });
+      return lines.map((l, li) => T(at.x, H - padB + 18 + li * 12, l, { anchor: at.anchor })).join('');
+    }).join('');
     let cut = '';
     if (cutoff != null && cutoff >= min && cutoff <= max) {
       const cy = yPos(cutoff);
@@ -483,7 +604,7 @@ const FIT = (() => {
       });
       if (pts.length) ends.push({ color, last: pts[pts.length - 1], ly: pts[pts.length - 1].cy + 4 });
       const dash = (s.dashed || si >= 2) ? ` stroke-dasharray="${si >= 3 ? '2 3' : '5 3'}"` : '';
-      return (d ? `<path d="${d.trim()}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"${dash}/>` : '') + pts.map((p) => `<circle cx="${p.cx.toFixed(1)}" cy="${p.cy.toFixed(1)}" r="3.2" fill="${PAPER}" stroke="${color}" stroke-width="1.8"/>`).join('');
+      return (d ? `<path d="${d.trim()}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"${dash}/>` : '') + pts.map((p) => `<circle cx="${p.cx.toFixed(1)}" cy="${p.cy.toFixed(1)}" r="3.2" fill="${s.reported ? PAPER : color}" stroke="${color}" stroke-width="1.8"/>`).join('');
     }).join('');
     ends.sort((a, b) => a.ly - b.ly);
     for (let i = 1; i < ends.length; i++) ends[i].ly = Math.max(ends[i].ly, ends[i - 1].ly + 12);
@@ -494,17 +615,22 @@ const FIT = (() => {
   }
 
   function divergingBars({ id, title, desc, rows, min = -2, max = 2, leftLabel = 'Negative', rightLabel = 'Positive', decimals = 2, label = null }) {
-    const top = 20, pitch = 31, H = top + rows.length * pitch + 6;
+    const top = 20, pitch = 31;
     const toX = (v) => ((Math.max(min, Math.min(max, v)) - min) / (max - min)) * W, zeroX = toX(0);
     const fmtV = (v) => (label ? label(v) : (v > 0 ? '+' : '') + v.toFixed(decimals));
     const head = T(0, 11, '← ' + leftLabel, { bold: true, fill: CH_MID }) + T(W, 11, rightLabel + ' →', { bold: true, anchor: 'end' });
+    const names = rows.map((r) => wrapName(r.label, Math.floor((W - fmtV(r.value).length * CW - 10) / CW)));
+    let next = top;
+    const tops = names.map((l) => { const y = next + (l.length - 1) * 12; next = y + pitch; return y; });
+    const H = next + 6;
     const body = rows.map((r, ri) => {
-      const y = top + ri * pitch, vx = toX(r.value), x = Math.min(zeroX, vx), w = Math.max(1.5, Math.abs(vx - zeroX));
+      const y = tops[ri], vx = toX(r.value), x = Math.min(zeroX, vx), w = Math.max(1.5, Math.abs(vx - zeroX));
       const col = r.value < 0 ? brand(r.negColor || CH_MID) : brand(r.color);
-      const val = fmtV(r.value), room = Math.floor((W - val.length * CW - 10) / CW);
-      return T(0, y + 10, ell(r.label, room), { bold: true }) + T(W, y + 10, val, { bold: true, anchor: 'end' }) + track(0, y + 15, W, 8) + bar(x, y + 15, w, 8, col, false);
+      const val = fmtV(r.value), lines = names[ri];
+      return (lines.length > 1 ? T(0, y - 2, lines[0], { bold: true }) : '') + T(0, y + 10, lines[lines.length - 1], { bold: true }) + T(W, y + 10, val, { bold: true, anchor: 'end' }) + track(0, y + 15, W, 8) + bar(x, y + 15, w, 8, col, false);
     }).join('');
-    const zero = `<line x1="${zeroX.toFixed(1)}" x2="${zeroX.toFixed(1)}" y1="${top + 12}" y2="${H - 4}" stroke="${CH_INK}" stroke-width="1"/>`;
+    // One short line per bar, so the zero mark never runs through a name.
+    const zero = rows.map((r, ri) => `<line x1="${zeroX.toFixed(1)}" x2="${zeroX.toFixed(1)}" y1="${tops[ri] + 13}" y2="${tops[ri] + 25}" stroke="${CH_INK}" stroke-width="1"/>`).join('');
     const descText = rows.map((r) => `${r.label}: ${fmtV(r.value)}`).join('; ');
     return wrap(id, title, desc, descText, H, head + body + zero);
   }
@@ -512,8 +638,19 @@ const FIT = (() => {
   function heatmapMatrix({ id, title, desc, rows, cols, values, min = -1, max = 1, decimals = 2 }) {
     const labelW = Math.min(112, Math.max(64, Math.max(...rows.map((r) => String(r).length)) * CW + 6));
     const cellW = (W - labelW) / cols.length, cellH = 26;
-    const rotate = Math.max(...cols.map((c) => String(c).length)) * CW > cellW - 2;
-    const headH = rotate ? 58 : 24;
+    const room = Math.floor(cellW / CW);
+    // A heading too long for its column goes on two lines when both halves fit; only then is it turned on its side.
+    const twoLines = cols.map((c) => {
+      const words = String(c).split(' ');
+      for (let k = 1; k < words.length; k++) {
+        const a = words.slice(0, k).join(' '), b = words.slice(k).join(' ');
+        if (a.length <= room && b.length <= room) return [a, b];
+      }
+      return String(c).length <= room ? ['', String(c)] : null;
+    });
+    const tooLong = Math.max(...cols.map((c) => String(c).length)) * CW > cellW - 2;
+    const stack = tooLong && twoLines.every(Boolean), rotate = tooLong && !stack;
+    const headH = rotate ? 58 : stack ? 36 : 24;
     const H = headH + rows.length * cellH + 6;
     const lerp = (a, b, t) => Math.round(a + (b - a) * t);
     const mixc = (to, t) => `rgb(${lerp(244, to[0], t)},${lerp(239, to[1], t)},${lerp(230, to[2], t)})`;
@@ -523,13 +660,14 @@ const FIT = (() => {
     };
     const hdr = cols.map((c, ci) => {
       const cx = labelW + (ci + 0.5) * cellW;
+      if (stack) return T(cx, headH - 20, twoLines[ci][0], { bold: true, anchor: 'middle' }) + T(cx, headH - 7, twoLines[ci][1], { bold: true, anchor: 'middle' });
       return rotate ? `<text x="${cx.toFixed(1)}" y="${headH - 6}" font-size="11" font-weight="600" fill="${CH_INK}" transform="rotate(-40 ${cx.toFixed(1)} ${headH - 6})">${esc(ell(c, 12))}</text>` : T(cx, headH - 8, ell(c, Math.floor(cellW / CW)), { bold: true, anchor: 'middle' });
     }).join('');
     const body = rows.map((r, ri) => {
       const y = headH + ri * cellH;
       return T(0, y + 17, ell(r, Math.floor(labelW / CW)), { bold: true }) + cols.map((_, ci) => {
         const v = values[ri][ci], x = labelW + ci * cellW;
-        const dark = Math.abs(v - (min + max) / 2) / Math.max(1e-9, (max - min) / 2) >= 0.52;
+        const dark = Math.abs(v - (min + max) / 2) / Math.max(1e-9, (max - min) / 2) >= LIGHT_TEXT_FROM;
         return `<rect x="${x.toFixed(1)}" y="${y}" width="${cellW.toFixed(1)}" height="${cellH}" fill="${cellColor(v)}" stroke="${PAPER}" stroke-width="1.5"/>` + T(x + cellW / 2, y + 17, v.toFixed(decimals), { bold: dark, fill: dark ? '#f8f4ec' : CH_INK, anchor: 'middle' });
       }).join('');
     }).join('');
@@ -537,14 +675,59 @@ const FIT = (() => {
     return wrap(id, title, desc, descText, H, hdr + body);
   }
 
-  return { figure, groupedBars, stackedRows, horizontalBars, divergingBars, traitSpectrum, lineTrajectory, heatmapMatrix, smallMultiples, plane, brand };
+  // Scatter on the attachment plane. Each name goes beside its point, or a short line away. A point marked `focal` or
+  // `reported` is always named; any other name that has no clear space is left off, and `desc` still lists every value.
+  function plane({ id, title, desc, points, lo = 1, hi = 5, cut = 4, xLabel, yLabel, quadrants }) {
+    const padL = 18, padR = 4, padT = 24, padB = 34, H = 384, R = 4.5;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const hold = (v) => Math.max(lo, Math.min(hi, v));
+    const x = (v) => padL + ((hold(v) - lo) / (hi - lo)) * plotW, y = (v) => padT + (1 - (hold(v) - lo) / (hi - lo)) * plotH;
+    const ticks = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
+    const grid = ticks.map((v) => `<line x1="${x(v).toFixed(1)}" x2="${x(v).toFixed(1)}" y1="${padT}" y2="${padT + plotH}" stroke="#efe9df"/><line x1="${padL}" x2="${padL + plotW}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="#efe9df"/>`
+      + T(x(v), padT + plotH + 14, String(v), { fill: CH_MID, anchor: v === hi ? 'end' : 'middle' }) + T(padL - 5, y(v) + 4, String(v), { fill: CH_MID, anchor: 'end' })).join('');
+    const cuts = `<line x1="${x(cut).toFixed(1)}" x2="${x(cut).toFixed(1)}" y1="${padT}" y2="${padT + plotH}" stroke="${CH_MID}" stroke-dasharray="4 4"/><line x1="${padL}" x2="${padL + plotW}" y1="${y(cut).toFixed(1)}" y2="${y(cut).toFixed(1)}" stroke="${CH_MID}" stroke-dasharray="4 4"/>`;
+    const q = quadrants || { tl: 'Avoidant', tr: 'Disorganized', bl: 'Secure', br: 'Anxious' };
+    const taken = [];
+    const corner = (txt, cx, cy, fill) => { taken.push([cx - txt.length * CW / 2 - 2, cy - 11, cx + txt.length * CW / 2 + 2, cy + 4]); return T(cx, cy, txt, { fill, anchor: 'middle', bold: fill === SECOND }); };
+    const up = cut + (hi - cut) * 0.62, dn = lo + (cut - lo) * 0.05;
+    const names = corner(q.tl, x((lo + cut) / 2), y(up), CH_MID) + corner(q.tr, x((cut + hi) / 2), y(up), CH_MID) + corner(q.bl, x((lo + cut) / 2), y(dn), SECOND) + corner(q.br, x((cut + hi) / 2), y(dn), CH_MID);
+    taken.push([padL, y(cut) - 2, padL + plotW, y(cut) + 2], [x(cut) - 2, padT, x(cut) + 2, padT + plotH]);
+    const weight = (p) => (p.focal ? 0 : p.reported ? 1 : 2);
+    const line = points.filter((p) => p.connect && !p.reported), at = (p) => [x(p.x), y(p.y)];
+    const placed = placeNames(points.map((p) => ({ cx: x(p.x), cy: y(p.y), w: String(p.short || p.label).length * CW, keep: 2 - weight(p) })), {
+      tries: NAME_TRIES, bounds: [padL, padT, W, padT + plotH], blocked: taken, dot: R + 2, lines: line.slice(1).map((p, i) => [...at(line[i]), ...at(p)])
+    });
+    const spots = new Map(points.map((p, i) => [p, placed[i] && { ...placed[i], txt: String(p.short || p.label) }]));
+    // A crowded phone chart cannot hold every name. Say which points went without one.
+    const unnamed = points.filter((p) => !spots.get(p)).map((p) => String(p.short || p.label)), note = [];
+    for (const w of (unnamed.length ? `No room for the name: ${unnamed.join(', ')}.` : '').split(' ').filter(Boolean)) {
+      if (note.length && (note[note.length - 1] + ' ' + w).length * CW < W - 6) note[note.length - 1] += ' ' + w; else note.push(w);
+    }
+    const path = line.length > 1 ? `<path d="${line.map((p, i) => `${i ? 'L' : 'M'}${x(p.x).toFixed(1)} ${y(p.y).toFixed(1)}`).join(' ')}" fill="none" stroke="${CH_SOFT}" stroke-width="1.4" stroke-dasharray="3 2"/>` : '';
+    const leads = points.map((p) => { const s = spots.get(p); return s && s.lead ? `<line x1="${s.lead[0].toFixed(1)}" y1="${s.lead[1].toFixed(1)}" x2="${s.lead[2].toFixed(1)}" y2="${s.lead[3].toFixed(1)}" stroke="${CH_SOFT}" stroke-width="0.8"/>` : ''; }).join('');
+    const dots = [...points].sort((a, b) => weight(b) - weight(a)).map((p) => `<circle cx="${x(p.x).toFixed(1)}" cy="${y(p.y).toFixed(1)}" r="${R}" fill="${p.reported ? PAPER : brand(p.color)}" stroke="${brand(p.color)}" stroke-width="2"/>`).join('');
+    const text = points.map((p) => { const s = spots.get(p); return s ? T(s.tx, s.ty, s.txt, { bold: weight(p) < 2 || points.length < 8, anchor: s.anchor === 'start' ? undefined : s.anchor }) : ''; }).join('');
+    const axes = T(0, 11, '↑ ' + yLabel, { fill: CH_MID }) + T(W, H - 4, xLabel + ' →', { fill: CH_MID, anchor: 'end' });
+    const descText = points.map((p) => `${p.label}${evidenceSuffix(p)}: anxiety ${f2(p.x)}, avoidance ${f2(p.y)}`).join('; ');
+    const foot = note.map((t, i) => T(0, H + 14 + i * 14, t, { fill: CH_MID })).join('');
+    return wrap(id, title, desc, descText, H + (note.length ? 6 + note.length * 14 : 0), grid + cuts + names + path + leads + dots + text + axes + foot);
+  }
+
+  return { figure, groupedBars, stackedRows, horizontalBars, divergingBars, traitSpectrum, lineTrajectory, heatmapMatrix, smallMultiples, plane, brand, seriesColors };
 })();
 
 /* A 680-unit chart is cut off at the edge of a phone, with its values out of sight. `dual` returns the wide drawing
  * followed by the phone-fit drawing of the same numbers. styles.css shows one of them, by screen width, and the
  * Markdown copy keeps one (tools/enhance-pages.js drops data-phone). */
-const WIDE = { groupedBars, stackedRows, horizontalBars, divergingBars, traitSpectrum, lineTrajectory, heatmapMatrix };
+const WIDE = { groupedBars, stackedRows, horizontalBars, divergingBars, traitSpectrum, lineTrajectory, heatmapMatrix, plane };
 const phone = (name, o) => FIT[name]({ ...o, id: o.id + '-m', height: undefined }).replace('<svg class="research-chart"', '<svg class="research-chart" data-phone="1"');
-const dual = Object.fromEntries(Object.keys(WIDE).map((name) => [name, (o) => WIDE[name](o) + phone(name, o)]));
+// Both drawings of a series chart use the same colours, and from the third line on the same dashes.
+const SERIES = ['groupedBars', 'traitSpectrum', 'lineTrajectory'];
+const recolor = (name, o) => {
+  if (!SERIES.includes(name)) return o;
+  const colors = FIT.seriesColors(o.series);
+  return { ...o, series: o.series.map((s, i) => ({ ...s, color: colors[i], ...(name === 'lineTrajectory' && i >= 2 ? { dashed: true } : {}) })) };
+};
+const dual = Object.fromEntries(Object.keys(WIDE).map((name) => [name, (o) => WIDE[name](recolor(name, o)) + phone(name, o)]));
 
-module.exports = { figure, ...WIDE, smallMultiples, plane, fit: FIT, dual, phone };
+module.exports = { figure, ...WIDE, smallMultiples, fit: FIT, dual, phone, placeNames, NAME_TRIES };

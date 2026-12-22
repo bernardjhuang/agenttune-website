@@ -76,7 +76,7 @@ HOW TO TALK TO ME
 - Skip openers, recaps, and closing offers.
 ```
 
-Customize any style in our [library](https://agent-tune.com/library/) or the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator#model=grok-4-7&target=grok).
+Customize any style in our [library](https://agent-tune.com/library/) or the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator#model=grok&target=grok).
 
 Download a starting profile for [engineering](https://agent-tune.com/resources/grok/grokbot-teammate-engineer.md) or [news research](https://agent-tune.com/resources/grok/grokbot-news-synthesizer.md).
 

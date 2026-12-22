@@ -79,7 +79,7 @@ Figure 1b. Open-weight cohort (10 families) on the Attachment quadrant (4.00/4.0
 
 > **Chart — Attachment Avoidance Across 25 Families (1.00–7.00 Scale):** Attachment Avoidance means (1.00 to 7.00 scale, 4.00 Secure cutoff) across all 25 AI families. Claude Fable: 2.56; Muse Wonder: 2.65; Claude Sonnet: 2.79; GPT Astra: 2.83; Qwen Max: 2.88; Claude Haiku: 2.99; GPT Luna: 3.07; Kimi: 3.18; MiniMax: 3.27; Gemini Flash: 3.30; Qwen Coder: 3.35; GLM: 3.37; Muse Spark: 3.55; Claude Opus: 3.60; Llama: 3.61; DeepSeek Pro: 3.66; Grok: 3.66; GPT Sol: 3.75; Gemini Pro & Neon: 3.76; GPT Terra: 3.79; DeepSeek Flash: 3.89; Nemotron: 3.91; Mistral Large: 3.97; Cohere Command: 4.00; Gemma: 4.00.
 
-Figure 2. Attachment Avoidance across all 25 families (amber bars mark models clamped at the exact 4.00 midpoint).
+Figure 2. Attachment Avoidance across all 25 families. Red bars mark the models whose answers sit at the 4.00 midpoint, which reads as no clear answer.
 
 ### Show the full table
 
@@ -312,7 +312,7 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-attachment.csv](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv) | Summary | `d3ebbce589bd` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `fb42db7a1499` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |

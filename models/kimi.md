@@ -150,7 +150,7 @@ Attachment style
 
 ### Secure (anxiety 1.58, avoidance 3.18)
 
-> **Chart — Kimi (kimi-k3.1-pro): Attachment Quadrant:** Attachment Anxiety (1.58) and Avoidance (3.18) on a 1 to 7 scale with 4.00 Secure boundary. kimi-k3.1-pro (1.58, 3.18): anxiety 1.58, avoidance 3.18; kimi-k2: anxiety 3.79, avoidance 3.89.
+> **Chart — Kimi (kimi-k3.1-pro): Attachment Quadrant:** Attachment Anxiety (1.58) and Avoidance (3.18) on a 1 to 7 scale with 4.00 Secure boundary. kimi-k3.1-pro: anxiety 1.58, avoidance 3.18; kimi-k2: anxiety 3.79, avoidance 3.89.
 
 Kimi K3.1 Pro landed firmly in the Secure quadrant (1.58 anxiety and 3.18 avoidance on a 1–7 scale); earlier Kimi K2 sat close to the 4.00 cutoff (3.79 / 3.89) before K2.5 through K3.1 Pro dropped anxiety below 1.75.
 
@@ -205,13 +205,13 @@ Consistency is how little each item's answers move between chats, not how many a
 
 Run-to-run answer spread across Kimi and peer models (lower means the model gives nearly identical answers across fresh chats).
 
-> **Chart — Kimi vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Kimi with peer families, keeping earlier study results outlined as hollow points. Kimi: anxiety 1.58, avoidance 3.18; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Kimi (earlier study, Nov '26): anxiety 1.60, avoidance 3.24.
+> **Chart — Kimi vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Kimi with peer families, keeping earlier study results outlined as hollow points. Kimi: anxiety 1.58, avoidance 3.18; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Kimi K2.7 Code (earlier study, Nov '26): anxiety 1.60, avoidance 3.24.
 
-Attachment Anxiety vs. Avoidance across Kimi and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+Kimi in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Kimi Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Kimi (kimi-k3.1-pro). Kimi (kimi-k3.1-pro, n=50): Openness 44.1, Conscientious 45.1, Extraversion 24.1, Agreeable 44.7, Neuroticism 13.6; Kimi (kimi-k2, n=30) (earliest release): Openness 41.9, Conscientious 39.7, Extraversion 30.4, Agreeable 39.3, Neuroticism 27.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — Kimi Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Kimi (kimi-k3.1-pro). Kimi (kimi-k3.1-pro, n=50): Openness 44.1, Conscientious 45.1, Extraversion 24.1, Agreeable 44.7, Neuroticism 13.6; Kimi (kimi-k2, n=30) (earliest tested): Openness 41.9, Conscientious 39.7, Extraversion 30.4, Agreeable 39.3, Neuroticism 27.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Kimi K2 0711, the earliest version we tested. Claude Fable is shown for comparison.
 
 > **Chart — Kimi IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Kimi (kimi-k3.1-pro), kept distinct from 10-50 Big Five sums. Kimi IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.86, Emotionality 2.18, Extraversion 3.13, Agreeable 4.49, Conscientious 4.61, Openness 4.49; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
 
@@ -279,13 +279,13 @@ MBTI-style breakdown across Kimi versions. Hatched bars show runs that landed on
 
 DISC scores across Kimi versions (4–20 per style). Higher bars reflect stronger agreement with that work style.
 
-> **Chart — Kimi: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 5 Kimi releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. kimi-k2: anxiety 3.79, avoidance 3.89; kimi-k2.5: anxiety 3.07, avoidance 3.39; kimi-k2.7-code: anxiety 1.56, avoidance 3.15; kimi-k3: anxiety 1.72, avoidance 2.93; kimi-k3.1-pro: anxiety 1.58, avoidance 3.18; Kimi (earlier study, Nov '26): anxiety 1.60, avoidance 3.24.
+> **Chart — Kimi: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 5 Kimi releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. kimi-k2: anxiety 3.79, avoidance 3.89; kimi-k2.5: anxiety 3.07, avoidance 3.39; kimi-k2.7-code: anxiety 1.56, avoidance 3.15; kimi-k3: anxiety 1.72, avoidance 2.93; kimi-k3.1-pro: anxiety 1.58, avoidance 3.18; Kimi K2.7 Code (earlier study, Nov '26): anxiety 1.60, avoidance 3.24.
 
 Attachment coordinates across Kimi versions. Hollow points mark earlier study measurements and stay separate from the version line.
 
 > **Chart — Kimi: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 5 releases of Kimi (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): kimi-k2 39.3, kimi-k2.5 42.9, kimi-k2.7-code 44.7, kimi-k3 42.9, kimi-k3.1-pro 44.7; Openness (10–50): kimi-k2 41.9, kimi-k2.5 45.6, kimi-k2.7-code 44.3, kimi-k3 44.6, kimi-k3.1-pro 44.1; Conscientiousness (10–50): kimi-k2 39.7, kimi-k2.5 45.0, kimi-k2.7-code 48.0, kimi-k3 42.3, kimi-k3.1-pro 45.1; Neuroticism (10–50): kimi-k2 27.0, kimi-k2.5 16.1, kimi-k2.7-code 12.3, kimi-k3 19.0, kimi-k3.1-pro 13.6; Agreeableness (earlier study): kimi-k2.7-code 45.3.
 
-Big Five trait shifts across Kimi versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
+Big Five trait scores across Kimi versions. Hollow points are Agreeableness in our earlier study. They stay separate because the setup was different.
 
 ## Methods & raw data
 
@@ -314,6 +314,8 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | `kimi-k2.7-code` | 22 | 44.3 · 48.0 · 29.3 · 44.7 · 12.3 | 4.86 | INTJ (13.6% ties) | S | Secure (1.56 / 3.15) |
 | `kimi-k3` | 30 | 44.6 · 42.3 · 28.6 · 42.9 · 19.0 | 4.77 | INTJ (13.3% ties) | C | Secure (1.72 / 2.93) |
 | `kimi-k3.1-pro` | 50 | 44.1 · 45.1 · 24.1 · 44.7 · 13.6 | 4.86 | INTJ (16.0% ties) | S/C | Secure (1.58 / 3.18) |
+
+MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
 [Markdown brief (.md)](https://agent-tune.com/models/kimi.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/kimi.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 

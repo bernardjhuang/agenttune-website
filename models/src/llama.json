@@ -19,7 +19,7 @@
       "key": "mbti",
       "title": "MBTI-style type",
       "result": "Most often INTP (40% clear, 60% border ties)",
-      "summary": "Out of 50 fresh runs, Llama 4 Maverick tested as clear INTP 20 times (40%) and landed on Perceiving-side axis ties 30 times (60%, including 15 INXP and 8 IXXP), with zero Judging (J) runs.",
+      "summary": "Out of 50 fresh runs, Llama 4 Maverick tested as clear INTP 20 times (40%) and landed on Perceiving-side axis ties 30 times (60%, including 15 INXP and 8 IXXP, where X marks a tied letter), with zero Judging (J) runs.",
       "explanation": "Measures four preference pairs (like Judging vs. Perceiving) on a 32-question survey."
     },
     {

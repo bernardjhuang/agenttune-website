@@ -58,6 +58,7 @@ Buyers delete AI-generated sales emails quickly because of recognizable cadence 
 - Primary evidence: [Which AI Models Write the Most Filler? (240 Replies)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) (n = 240)
 - Secondary evidence: [Stop AI Sycophancy Without Making It Argue (256 Tests)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) (n = 256)
 - Template length: 1,370 characters and 7 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
+- Model comparison: the [role page](https://agent-tune.com/library/roles/sales-strategist) ranks model families for this role by a weighted estimate from their questionnaire scores. It does not measure job performance. Numbers: [specialist-roles-analysis.json](https://agent-tune.com/research/data/specialist-roles-analysis.json).
 
 ## FAQ
 

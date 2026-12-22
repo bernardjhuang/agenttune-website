@@ -200,7 +200,7 @@ Deterministic correlations and factor analysis over 10,000 frozen sheets from 20
 
 We computed correlations, factor variance and question-level spread deterministically across 10,000 frozen OpenRouter test sheets from 20 models. Correlations and factors use the 20 model averages (the 2,000 Big Five sheets are a pooled check). All five tests were answered in one prompt, so a shared answering style could produce part of any cross-test link; full math and scope limits appear on [how we tested](https://agent-tune.com/methods). Raw 50-item CSVs and agent briefs are available via our [agent endpoints](https://agent-tune.com/agents).
 
-> **Chart — Top 8 Most Discriminating IPIP-50 Items Across 20 Models (Item SD):** Ranks the IPIP-50 items with the highest spread across the 20 model averages on 1-to-5 ratings. #26 (E) Have little to say.: 0.930; #49 (N) Often feel blue.: 0.713; #2 (A) Feel little concern for ot…: 0.686; #8 (C) Leave my belongings around…: 0.657; #29 (N) Get upset easily.: 0.657; #34 (N) Change my mood a lot.: 0.654; #39 (N) Have frequent mood swings.: 0.650; #44 (N) Get irritated easily.: 0.646.
+> **Chart — Top 8 Most Discriminating IPIP-50 Items Across 20 Models (Item SD):** Ranks the IPIP-50 items with the highest spread across the 20 model averages on 1-to-5 ratings. #26 (E) Have little to say.: 0.930; #49 (N) Often feel blue.: 0.713; #2 (A) Feel little concern for others.: 0.686; #8 (C) Leave my belongings around.: 0.657; #29 (N) Get upset easily.: 0.657; #34 (N) Change my mood a lot.: 0.654; #39 (N) Have frequent mood swings.: 0.650; #44 (N) Get irritated easily.: 0.646.
 
 Item #26 ("Have little to say", SD = 0.930) and Neuroticism items (#49, #29, #34) have the widest spread across the 20 model averages.
 

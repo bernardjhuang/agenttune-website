@@ -58,6 +58,7 @@ Two common failure modes in AI project plans are verbosity bloat and watermelon 
 - Primary evidence: [How Many Rules Can an AI Follow Before Dropping Them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle) (n = 192)
 - Secondary evidence: [Stop AI Sycophancy Without Making It Argue (256 Tests)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) (n = 256)
 - Template length: 1,292 characters and 7 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
+- Model comparison: the [role page](https://agent-tune.com/library/roles/project-manager) ranks model families for this role by a weighted estimate from their questionnaire scores. It does not measure job performance. Numbers: [specialist-roles-analysis.json](https://agent-tune.com/research/data/specialist-roles-analysis.json).
 
 ## FAQ
 

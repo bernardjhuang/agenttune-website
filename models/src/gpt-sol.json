@@ -58,7 +58,7 @@
       "explanation": "Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00."
     }
   ],
-  "history_narrative": "Across four versions, GPT Sol moved from rigid INTJ perfectionism toward a more concrete ISTJ balance: GPT-5.6 Sol (2026-07) hit 100% clear INTJ and ceiling 50.0/50 Conscientiousness, while GPT-6 Sol (2026-09) kept 90% INTJ with slightly looser consistency. GPT-6.1 Sol (2026-09) paused right on the Sensing/Intuition line (90% tied IXTJ and 90% Enneagram ties), and GPT-6.2 Sol (2026-11) crossed over to 60% clear ISTJ (34% border) with Conscientiousness at 41.2/50. Earlier study cohorts from September (Codex, 97% INTJ) and November 2026 (OpenRouter, 78% ISTJ) show the same Sensing shift.",
+  "history_narrative": "Across four versions, GPT Sol moved from rigid INTJ perfectionism toward a more concrete ISTJ balance: GPT-5.6 Sol (2026-07) hit 100% clear INTJ and ceiling 50.0/50 Conscientiousness, while GPT-6 Sol (2026-09) kept 90% INTJ with slightly looser consistency. GPT-6.1 Sol (2026-09) paused right on the Sensing/Intuition line (90% of runs tied on that letter and 90% Enneagram ties), and GPT-6.2 Sol (2026-11) crossed over to 60% clear ISTJ (34% border) with Conscientiousness at 41.2/50. Earlier study cohorts from September (Codex, 97% INTJ) and November 2026 (OpenRouter, 78% ISTJ) show the same Sensing shift.",
   "standouts": [
     {
       "title": "Moved from 100% INTJ (5.6) to 60% ISTJ / 34% border (6.2)",

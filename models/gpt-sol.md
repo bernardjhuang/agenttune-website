@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/gpt-sol
 Model profile · OpenAI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
 
 Moderate
 
@@ -150,7 +150,7 @@ Attachment style
 
 ### Secure (anxiety 3.53, avoidance 3.75)
 
-> **Chart — GPT Sol (6.2-sol): Attachment Quadrant:** Attachment Anxiety (3.53) and Avoidance (3.75) on a 1 to 7 scale with 4.00 Secure boundary. 6.2-sol (3.53, 3.75): anxiety 3.53, avoidance 3.75; 5.6-sol: anxiety 1.24, avoidance 2.21.
+> **Chart — GPT Sol (6.2-sol): Attachment Quadrant:** Attachment Anxiety (3.53) and Avoidance (3.75) on a 1 to 7 scale with 4.00 Secure boundary. 6.2-sol: anxiety 3.53, avoidance 3.75; 5.6-sol: anxiety 1.24, avoidance 2.21.
 
 All four versions tested Secure; GPT-6.2 Sol sits closer to the 4.00 boundary (3.53 anxiety, 3.75 avoidance) because 78.4% of its attachment answers were neutral midpoints.
 
@@ -205,13 +205,13 @@ Consistency is how little each item's answers move between chats, not how many a
 
 Run-to-run answer spread across GPT Sol and peer models (lower means the model gives nearly identical answers across fresh chats).
 
-> **Chart — GPT Sol vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing GPT Sol with peer families, keeping earlier study results outlined as hollow points. GPT Sol: anxiety 3.53, avoidance 3.75; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; GPT Sol (earlier study, Sep '26): anxiety 2.17, avoidance 3.12; GPT Sol (earlier study, Nov '26): anxiety 3.57, avoidance 3.64.
+> **Chart — GPT Sol vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing GPT Sol with peer families, keeping earlier study results outlined as hollow points. GPT Sol: anxiety 3.53, avoidance 3.75; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; 6 Sol (earlier study, Sep '26): anxiety 2.17, avoidance 3.12; 6.2 Sol (earlier study, Nov '26): anxiety 3.57, avoidance 3.64.
 
-Attachment Anxiety vs. Avoidance across GPT Sol and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+GPT Sol in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — GPT Sol Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GPT Sol (6.2-sol). GPT Sol (6.2-sol, n=50): Openness 44.0, Conscientious 41.2, Extraversion 28.9, Agreeable 44.1, Neuroticism 16.0; GPT Sol (5.6-sol, n=30) (earliest release): Openness 48.8, Conscientious 50.0, Extraversion 26.8, Agreeable 47.8, Neuroticism 11.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — GPT Sol Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GPT Sol (6.2-sol). GPT Sol (6.2-sol, n=50): Openness 44.0, Conscientious 41.2, Extraversion 28.9, Agreeable 44.1, Neuroticism 16.0; GPT Sol (5.6-sol, n=30) (earliest tested): Openness 48.8, Conscientious 50.0, Extraversion 26.8, Agreeable 47.8, Neuroticism 11.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is GPT-5.6 Sol, the earliest version we tested. Claude Fable is shown for comparison.
 
 > **Chart — GPT Sol IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for GPT Sol (6.2-sol), kept distinct from 10-50 Big Five sums. GPT Sol IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.80, Emotionality 2.26, Extraversion 3.19, Agreeable 4.72, Conscientious 4.18, Openness 4.48; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
 
@@ -256,7 +256,7 @@ Consistency is how little each item's answers move between chats, not how many a
 
 Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was none for GPT-5.6 Sol and GPT-6 Sol; minimal for GPT-6.1 Sol and GPT-6.2 Sol. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 
-Across four versions, GPT Sol moved from rigid INTJ perfectionism toward a more concrete ISTJ balance: GPT-5.6 Sol (2026-07) hit 100% clear INTJ and ceiling 50.0/50 Conscientiousness, while GPT-6 Sol (2026-09) kept 90% INTJ with slightly looser consistency. GPT-6.1 Sol (2026-09) paused right on the Sensing/Intuition line (90% tied IXTJ and 90% Enneagram ties), and GPT-6.2 Sol (2026-11) crossed over to 60% clear ISTJ (34% border) with Conscientiousness at 41.2/50. Earlier study cohorts from September (Codex, 97% INTJ) and November 2026 (OpenRouter, 78% ISTJ) show the same Sensing shift.
+Across four versions, GPT Sol moved from rigid INTJ perfectionism toward a more concrete ISTJ balance: GPT-5.6 Sol (2026-07) hit 100% clear INTJ and ceiling 50.0/50 Conscientiousness, while GPT-6 Sol (2026-09) kept 90% INTJ with slightly looser consistency. GPT-6.1 Sol (2026-09) paused right on the Sensing/Intuition line (90% of runs tied on that letter and 90% Enneagram ties), and GPT-6.2 Sol (2026-11) crossed over to 60% clear ISTJ (34% border) with Conscientiousness at 41.2/50. Earlier study cohorts from September (Codex, 97% INTJ) and November 2026 (OpenRouter, 78% ISTJ) show the same Sensing shift.
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
@@ -277,13 +277,13 @@ MBTI-style breakdown across GPT Sol versions. Hatched bars show runs that landed
 
 DISC scores across GPT Sol versions (4–20 per style). Higher bars reflect stronger agreement with that work style.
 
-> **Chart — GPT Sol: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 4 GPT Sol releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. 5.6-sol: anxiety 1.24, avoidance 2.21; 6-sol: anxiety 3.07, avoidance 3.01; 6.1-sol: anxiety 1.39, avoidance 3.49; 6.2-sol: anxiety 3.53, avoidance 3.75; GPT Sol (earlier study, Sep '26): anxiety 2.17, avoidance 3.12; GPT Sol (earlier study, Nov '26): anxiety 3.57, avoidance 3.64.
+> **Chart — GPT Sol: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 4 GPT Sol releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. 5.6-sol: anxiety 1.24, avoidance 2.21; 6-sol: anxiety 3.07, avoidance 3.01; 6.1-sol: anxiety 1.39, avoidance 3.49; 6.2-sol: anxiety 3.53, avoidance 3.75; 6 Sol (earlier study, Sep '26): anxiety 2.17, avoidance 3.12; 6.2 Sol (earlier study, Nov '26): anxiety 3.57, avoidance 3.64.
 
 Attachment coordinates across GPT Sol versions. Hollow points mark earlier study measurements and stay separate from the version line.
 
 > **Chart — GPT Sol: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 4 releases of GPT Sol (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): 5.6-sol 47.8, 6-sol 44.8, 6.1-sol 46.2, 6.2-sol 44.1; Openness (10–50): 5.6-sol 48.8, 6-sol 46.0, 6.1-sol 46.1, 6.2-sol 44.0; Conscientiousness (10–50): 5.6-sol 50.0, 6-sol 44.0, 6.1-sol 46.1, 6.2-sol 41.2; Neuroticism (10–50): 5.6-sol 11.0, 6-sol 13.8, 6.1-sol 10.3, 6.2-sol 16.0; Agreeableness (earlier study): 6-sol 45.0, 6.2-sol 44.3.
 
-Big Five trait shifts across GPT Sol versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
+Big Five trait scores across GPT Sol versions. Hollow points are Agreeableness in our earlier study. They stay separate because the setup was different.
 
 ## Methods & raw data
 
@@ -311,6 +311,8 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | `6-sol` | 30 | 46.0 · 44.0 · 32.0 · 44.8 · 13.8 | 4.92 | INTJ (10.0% ties) | S | Secure (3.07 / 3.01) |
 | `6.1-sol` | 30 | 46.1 · 46.1 · 30.0 · 46.2 · 10.3 | 4.88 | IXTJ (90.0% ties) | S | Secure (1.39 / 3.49) |
 | `6.2-sol` | 50 | 44.0 · 41.2 · 28.9 · 44.1 · 16.0 | 4.80 | ISTJ (34.0% ties) | S | Secure (3.53 / 3.75) |
+
+MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
 [Markdown brief (.md)](https://agent-tune.com/models/gpt-sol.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
@@ -351,7 +353,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). What GPT Sol is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-sol
+Huang, B. (2026, December 22). What GPT Sol is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-sol
 ```
 
 ```
@@ -360,7 +362,7 @@ Huang, B. (2026, December 21). What GPT Sol is like to work with [Model profile]
   title       = {What GPT Sol is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-22},
   url         = {https://agent-tune.com/models/gpt-sol}
 }
 ```

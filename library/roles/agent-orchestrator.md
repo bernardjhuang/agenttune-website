@@ -58,6 +58,7 @@ AgentTune's Multi-Agent Peer Conformity study (n = 240, scripted peers, one run)
 - Primary evidence: [Do AI Models Give In When Other AIs Disagree?](https://agent-tune.com/research/ai-multi-agent-peer-conformity) (n = 240)
 - Secondary evidence: [Do Custom Instructions Slip in a Long AI Chat? (368 Tests)](https://agent-tune.com/research/ai-persona-half-life-context-drift) (n = 192)
 - Template length: 1,332 characters and 7 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
+- Model comparison: the [role page](https://agent-tune.com/library/roles/agent-orchestrator) ranks model families for this role by a weighted estimate from their questionnaire scores. It does not measure job performance. Numbers: [specialist-roles-analysis.json](https://agent-tune.com/research/data/specialist-roles-analysis.json).
 
 ## FAQ
 

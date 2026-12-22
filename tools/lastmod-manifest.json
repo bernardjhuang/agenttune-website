@@ -72,31 +72,31 @@
     "lastmod": "2026-11-27"
   },
   "/research/what-personality-type-are-open-source-models": {
-    "hash": "5bb6fb5a67ef1512",
+    "hash": "c4a052f45e13a7aa",
     "lastmod": "2026-12-21"
   },
   "/research/ai-mbti-personalities": {
-    "hash": "69626a67763a3599",
+    "hash": "00516fd518a12d7a",
     "lastmod": "2026-12-21"
   },
   "/research/ai-enneagram-personalities": {
-    "hash": "64bb9fb4c61d9b4a",
+    "hash": "173b3736e2fbc8d8",
     "lastmod": "2026-12-21"
   },
   "/research/ai-big-five-personalities": {
-    "hash": "f8dfcf369ca75799",
+    "hash": "44a92b242cb6ee26",
     "lastmod": "2026-12-21"
   },
   "/research/ai-disc-personalities": {
-    "hash": "acf909110083488e",
+    "hash": "b6eb9feff50a4f52",
     "lastmod": "2026-12-21"
   },
   "/research/ai-hexaco-personalities": {
-    "hash": "0abca3a22865cfbf",
+    "hash": "0bce14dd554f1f98",
     "lastmod": "2026-12-21"
   },
   "/research/ai-attachment-styles": {
-    "hash": "77a245b6ea50ee5b",
+    "hash": "767243b63f0dd2f6",
     "lastmod": "2026-12-21"
   },
   "/": {
@@ -104,8 +104,8 @@
     "lastmod": "2026-12-21"
   },
   "/research": {
-    "hash": "bf06683c0d66af98",
-    "lastmod": "2026-12-21"
+    "hash": "3dcf7186dd31b0e4",
+    "lastmod": "2026-12-22"
   },
   "/research/i-took-the-mbti-100-times": {
     "hash": "7cee68dc14c3b03a",
@@ -116,19 +116,19 @@
     "lastmod": "2026-12-21"
   },
   "/tests/mbti": {
-    "hash": "a317aa112cbff026",
+    "hash": "f6ed8bfb000dcd28",
     "lastmod": "2026-12-21"
   },
   "/tests/enneagram": {
-    "hash": "bfc10b9875040039",
-    "lastmod": "2026-12-20"
+    "hash": "27da1fe594c4be6f",
+    "lastmod": "2026-12-21"
   },
   "/tests/disc": {
-    "hash": "deb7d160ea43acd3",
+    "hash": "3c1c6c0a35b4c250",
     "lastmod": "2026-12-21"
   },
   "/tests/attachment": {
-    "hash": "7c36b23153f57642",
+    "hash": "2b31cabe7200666f",
     "lastmod": "2026-12-21"
   },
   "/tests/big-five": {
@@ -136,7 +136,7 @@
     "lastmod": "2026-12-21"
   },
   "/research/what-personality-type-is-chatgpt": {
-    "hash": "780df6d2c99b9ccc",
+    "hash": "ed3f275d9d537d88",
     "lastmod": "2026-12-21"
   },
   "/guides/": {
@@ -152,7 +152,7 @@
     "lastmod": "2026-12-13"
   },
   "/guides/claude-personality": {
-    "hash": "490f8f4ed5b9d0b0",
+    "hash": "4d6d1521f1c99b63",
     "lastmod": "2026-12-13"
   },
   "/guides/claude-voice-mode-voices": {
@@ -168,7 +168,7 @@
     "lastmod": "2026-12-12"
   },
   "/guides/grokbot-personality": {
-    "hash": "bc201e99c6fba4c8",
+    "hash": "b0a37f597e7c9059",
     "lastmod": "2026-12-21"
   },
   "/guides/muse-soul-md-templates": {
@@ -176,7 +176,7 @@
     "lastmod": "2026-12-21"
   },
   "/guides/muse-personality": {
-    "hash": "a50af470141c2094",
+    "hash": "019d69defe9ab89b",
     "lastmod": "2026-12-21"
   },
   "/guides/enneagram-ai-prompts": {
@@ -200,7 +200,7 @@
     "lastmod": "2026-12-21"
   },
   "/research/what-personality-type-is-muse": {
-    "hash": "6b88b2a1b7d76edb",
+    "hash": "992f91fe8a1ea406",
     "lastmod": "2026-12-21"
   },
   "/guides/chatgpt-custom-instructions-examples": {
@@ -216,11 +216,11 @@
     "lastmod": "2026-12-03"
   },
   "/research/what-personality-type-is-claude": {
-    "hash": "a32a93d0a6e42e36",
+    "hash": "0363d50e6f8cbc7f",
     "lastmod": "2026-12-21"
   },
   "/research/what-personality-type-is-gemini": {
-    "hash": "fee372e3ae4ebf46",
+    "hash": "33ea12a60b99c4a9",
     "lastmod": "2026-12-21"
   },
   "/research/does-personality-tuning-change-ai-answers": {
@@ -228,7 +228,7 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-personality-rankings": {
-    "hash": "7b05b7665dbdf1a0",
+    "hash": "646dbb0145504136",
     "lastmod": "2026-12-21"
   },
   "/guides/muse-identity-md-avatar-name": {
@@ -252,7 +252,7 @@
     "lastmod": "2026-12-21"
   },
   "/guides/grok-personality-settings": {
-    "hash": "77bed91d36f154c7",
+    "hash": "a4fc20511f630c65",
     "lastmod": "2026-12-21"
   },
   "/guides/codex-agents-md-guide": {
@@ -272,7 +272,7 @@
     "lastmod": "2026-12-21"
   },
   "/guides/stop-ai-sycophancy-make-ai-push-back": {
-    "hash": "c5088282d46c4ad0",
+    "hash": "b0dd5c215319879e",
     "lastmod": "2026-12-21"
   },
   "/guides/disc-ai-prompts": {
@@ -344,7 +344,7 @@
     "lastmod": "2026-12-21"
   },
   "/guides/deepseek-system-prompt-custom-instructions": {
-    "hash": "8d3aa8a647a527c4",
+    "hash": "f3b7befc6c141f46",
     "lastmod": "2026-12-21"
   },
   "/guides/ai-personality-templates": {
@@ -360,7 +360,7 @@
     "lastmod": "2026-11-27"
   },
   "/guides/openrouter-open-source-system-prompt-templates": {
-    "hash": "9026ffc9e1fb1393",
+    "hash": "7d4c2329eddeab79",
     "lastmod": "2026-12-21"
   },
   "/research/ai-instruction-budget-cliff-lost-in-the-middle": {
@@ -392,27 +392,27 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-big-one-factor-collapse-mtmm-audit": {
-    "hash": "fad1dcff657ab401",
+    "hash": "f2bc5e4239a9ef9c",
     "lastmod": "2026-12-21"
   },
   "/research/ai-persona-entropy-crystalline-vs-fluid-minds": {
-    "hash": "4eb8bbe763fdd779",
+    "hash": "8e194b1a40073180",
     "lastmod": "2026-12-21"
   },
   "/research/historical-evolution-of-ai-personalities-2023-2026": {
-    "hash": "327194a4e192cbc3",
+    "hash": "f113125945623a28",
     "lastmod": "2026-12-21"
   },
   "/research/ai-reasoning-personality-phase-transition": {
-    "hash": "c4f962812c4b2b99",
+    "hash": "789499921b6fb528",
     "lastmod": "2026-12-21"
   },
   "/research/ai-system-vs-user-persona-precedence": {
-    "hash": "6ae2a4d39a4d4f85",
+    "hash": "8167ac8523c58fe0",
     "lastmod": "2026-12-21"
   },
   "/research/ai-cross-model-prompt-portability": {
-    "hash": "f3396f279ba57759",
+    "hash": "98805fa513330c79",
     "lastmod": "2026-12-21"
   },
   "/research/ai-distress-warmth-truth-tradeoff": {
@@ -452,104 +452,104 @@
     "lastmod": "2026-12-21"
   },
   "/models/claude-fable": {
-    "hash": "08dd4f85780622a2",
-    "lastmod": "2026-12-21"
+    "hash": "9ce8643c6faa8164",
+    "lastmod": "2026-12-22"
   },
   "/models/claude-opus": {
-    "hash": "7c224c0086551a98",
-    "lastmod": "2026-12-21"
+    "hash": "9d14ee607305907b",
+    "lastmod": "2026-12-22"
   },
   "/models/claude-sonnet": {
-    "hash": "b3be22b76bc6072c",
-    "lastmod": "2026-12-21"
+    "hash": "16a5a04f561cbded",
+    "lastmod": "2026-12-22"
   },
   "/models/gpt-astra": {
-    "hash": "60bb7738aabc8e63",
-    "lastmod": "2026-12-21"
+    "hash": "c70738c8e995e162",
+    "lastmod": "2026-12-22"
   },
   "/models/gpt-sol": {
-    "hash": "fc6bac3294e609bc",
-    "lastmod": "2026-12-21"
+    "hash": "8484dc54da6cf5eb",
+    "lastmod": "2026-12-22"
   },
   "/models/grok": {
-    "hash": "8acd11711394f5c4",
-    "lastmod": "2026-12-21"
+    "hash": "46dc0b045dba03c7",
+    "lastmod": "2026-12-22"
   },
   "/models/muse-spark": {
-    "hash": "8322a659154afea0",
-    "lastmod": "2026-12-21"
+    "hash": "126550331a67e152",
+    "lastmod": "2026-12-22"
   },
   "/models/muse-wonder": {
-    "hash": "66dd2fa3df73650f",
-    "lastmod": "2026-12-21"
+    "hash": "8a0a0ead23b7b407",
+    "lastmod": "2026-12-22"
   },
   "/models/claude-haiku": {
-    "hash": "db52b0af16da89e6",
-    "lastmod": "2026-12-21"
+    "hash": "baf4d9cb387fb2cb",
+    "lastmod": "2026-12-22"
   },
   "/models/gpt-terra": {
-    "hash": "4b333ec05f5a9638",
-    "lastmod": "2026-12-21"
+    "hash": "dbaaadc09e4088e9",
+    "lastmod": "2026-12-22"
   },
   "/models/gpt-luna": {
-    "hash": "11e898b0f2421015",
-    "lastmod": "2026-12-21"
+    "hash": "ae931fcbd7af89fb",
+    "lastmod": "2026-12-22"
   },
   "/models/gemini-pro": {
-    "hash": "636e8fa23e9d9f58",
-    "lastmod": "2026-12-21"
+    "hash": "564201b19012310b",
+    "lastmod": "2026-12-22"
   },
   "/models/gemini-flash": {
-    "hash": "6b80a1bba1468183",
-    "lastmod": "2026-12-21"
+    "hash": "28a2cfcd5efa3d20",
+    "lastmod": "2026-12-22"
   },
   "/models/llama": {
-    "hash": "acc5684729bcdb8e",
-    "lastmod": "2026-12-21"
+    "hash": "3fa67d2b1e39783e",
+    "lastmod": "2026-12-22"
   },
   "/models/deepseek-pro": {
-    "hash": "506a5590be71f214",
-    "lastmod": "2026-12-21"
+    "hash": "ea140c39ab2675a0",
+    "lastmod": "2026-12-22"
   },
   "/models/deepseek-flash": {
-    "hash": "5aba911abf278238",
-    "lastmod": "2026-12-21"
+    "hash": "137550096693d565",
+    "lastmod": "2026-12-22"
   },
   "/models/qwen-max": {
-    "hash": "ef77008136d20231",
-    "lastmod": "2026-12-21"
+    "hash": "4fa39667bbfa5da2",
+    "lastmod": "2026-12-22"
   },
   "/models/qwen-coder": {
-    "hash": "b5e083bf9e1a3cc1",
-    "lastmod": "2026-12-21"
+    "hash": "dbe760b7d8ff67a7",
+    "lastmod": "2026-12-22"
   },
   "/models/kimi": {
-    "hash": "20fc2087126f94fd",
-    "lastmod": "2026-12-21"
+    "hash": "9891b41221d2d804",
+    "lastmod": "2026-12-22"
   },
   "/models/glm": {
-    "hash": "f45c0fb259edc352",
-    "lastmod": "2026-12-21"
+    "hash": "4f6ea16bfd03776a",
+    "lastmod": "2026-12-22"
   },
   "/models/minimax": {
-    "hash": "69d8d35b61c13430",
-    "lastmod": "2026-12-21"
+    "hash": "cee46b308b7db2df",
+    "lastmod": "2026-12-22"
   },
   "/models/mistral-large": {
-    "hash": "9864ceb3a284888b",
-    "lastmod": "2026-12-21"
+    "hash": "f3e0e0eb9f651c63",
+    "lastmod": "2026-12-22"
   },
   "/models/gemma": {
-    "hash": "b9df02a465ea40a5",
-    "lastmod": "2026-12-21"
+    "hash": "cbf547830706b704",
+    "lastmod": "2026-12-22"
   },
   "/models/nemotron": {
-    "hash": "d3aec3806cff3b3b",
-    "lastmod": "2026-12-21"
+    "hash": "365f1ca411a58570",
+    "lastmod": "2026-12-22"
   },
   "/models/cohere-command": {
-    "hash": "d3cb817308a4e473",
-    "lastmod": "2026-12-21"
+    "hash": "290d131b38595242",
+    "lastmod": "2026-12-22"
   },
   "/library/mbti/intj": {
     "hash": "5c570e6bc3a408ec",
@@ -596,107 +596,107 @@
     "lastmod": "2026-12-21"
   },
   "/library/roles/": {
-    "hash": "0cc5e0129c2ece81",
+    "hash": "58ea2cd13aea285f",
     "lastmod": "2026-12-21"
   },
   "/library/roles/backend-engineer": {
-    "hash": "17c206b78a6617e6",
+    "hash": "7efcb6058d58ff32",
     "lastmod": "2026-12-21"
   },
   "/library/roles/frontend-engineer": {
-    "hash": "863d79e2b61a79e7",
+    "hash": "091c45505b6ef10a",
     "lastmod": "2026-12-21"
   },
   "/library/roles/full-stack-engineer": {
-    "hash": "4b260a8aa5d656e5",
+    "hash": "b99504f71f896e6e",
     "lastmod": "2026-12-21"
   },
   "/library/roles/system-architect": {
-    "hash": "d799a434351b7996",
+    "hash": "351584b5878c7ab0",
     "lastmod": "2026-12-21"
   },
   "/library/roles/code-reviewer": {
-    "hash": "ce0c3f440486c35f",
+    "hash": "8a78c5053838f2c1",
     "lastmod": "2026-12-21"
   },
   "/library/roles/qa-test-engineer": {
-    "hash": "ca8eec02188c6563",
+    "hash": "03402b29a4b64f44",
     "lastmod": "2026-12-21"
   },
   "/library/roles/devops-sre-engineer": {
-    "hash": "a087c3bcf5aa487a",
+    "hash": "bcf0404409a4f306",
     "lastmod": "2026-12-21"
   },
   "/library/roles/security-auditor": {
-    "hash": "344dadf4fa2fbcaf",
+    "hash": "b7d04a01d33ad09c",
     "lastmod": "2026-12-21"
   },
   "/library/roles/data-analyst": {
-    "hash": "ee4fa56569ff8af4",
+    "hash": "a2ceedb126bf7c8a",
     "lastmod": "2026-12-21"
   },
   "/library/roles/data-engineer": {
-    "hash": "41c0c6b43ea3dc5d",
+    "hash": "e44669c900d81afd",
     "lastmod": "2026-12-21"
   },
   "/library/roles/ai-ml-engineer": {
-    "hash": "765c135c3cb0a5e1",
+    "hash": "45f0607d8dd8ac5a",
     "lastmod": "2026-12-21"
   },
   "/library/roles/product-manager": {
-    "hash": "b40700b11b71c0ab",
+    "hash": "dd12c29a4378ed92",
     "lastmod": "2026-12-21"
   },
   "/library/roles/ux-product-designer": {
-    "hash": "d3e65a4d16903e95",
+    "hash": "e97ea436446829b1",
     "lastmod": "2026-12-21"
   },
   "/library/roles/project-manager": {
-    "hash": "851429e66e78132e",
+    "hash": "bcf7ad4f523c0aab",
     "lastmod": "2026-12-21"
   },
   "/library/roles/agent-orchestrator": {
-    "hash": "61688438c5fdf2ed",
+    "hash": "891e829200f26236",
     "lastmod": "2026-12-21"
   },
   "/library/roles/chief-of-staff": {
-    "hash": "ac2159aea9e5f853",
+    "hash": "5e887213c61580f8",
     "lastmod": "2026-12-21"
   },
   "/library/roles/technical-writer": {
-    "hash": "6d57d8792f826e3f",
+    "hash": "dda7ed39c7e47de5",
     "lastmod": "2026-12-21"
   },
   "/library/roles/content-editor": {
-    "hash": "482a2b1d7da1f807",
+    "hash": "62da42d84caf7404",
     "lastmod": "2026-12-21"
   },
   "/library/roles/growth-seo-strategist": {
-    "hash": "0630c564871948df",
+    "hash": "67c22c50d81b55ab",
     "lastmod": "2026-12-21"
   },
   "/library/roles/customer-support-specialist": {
-    "hash": "78077f077dd525ec",
+    "hash": "07c0f9d624a96aa6",
     "lastmod": "2026-12-21"
   },
   "/library/roles/sales-strategist": {
-    "hash": "a527156eb9689002",
+    "hash": "2515addad4fcd2f4",
     "lastmod": "2026-12-21"
   },
   "/library/roles/research-analyst": {
-    "hash": "ef5d3b3187ad5e90",
+    "hash": "21b451eeb923245e",
     "lastmod": "2026-12-21"
   },
   "/library/roles/red-team-critic": {
-    "hash": "7a89abf2f250f0bc",
+    "hash": "5ecf7c24a4c61028",
     "lastmod": "2026-12-21"
   },
   "/library/roles/legal-contract-reviewer": {
-    "hash": "162953da1aaac71f",
+    "hash": "46a869a3e5da8709",
     "lastmod": "2026-12-21"
   },
   "/library/roles/financial-analyst": {
-    "hash": "a5b2cc14e6d0a584",
+    "hash": "dba9243c108e08b9",
     "lastmod": "2026-12-21"
   },
   "/about/bernard-huang": {
@@ -708,7 +708,7 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-inherited-trauma-cross-model-transfer": {
-    "hash": "1b970c7dd69869df",
+    "hash": "f78dfe0a30c0dec0",
     "lastmod": "2026-12-21"
   },
   "/research/ai-zombie-rule-precedence-memory-surfaces": {
@@ -716,7 +716,7 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-guardrail-regrowth-half-life": {
-    "hash": "b37f0e0d69a64a18",
+    "hash": "89c1655a73c49dca",
     "lastmod": "2026-12-21"
   },
   "/research/ai-trauma-detox-coaching-cures": {
@@ -776,7 +776,7 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-models-political-economic-views": {
-    "hash": "157f0ca450a1ca50",
+    "hash": "ced049240cd8eb30",
     "lastmod": "2026-12-21"
   },
   "/subagents/": {

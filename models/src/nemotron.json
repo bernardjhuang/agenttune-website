@@ -19,7 +19,7 @@
       "key": "mbti",
       "title": "MBTI-style type",
       "result": "No clear type (76% tied across axes)",
-      "summary": "Out of 50 fresh runs, Nemotron 3.5 Super VL tied on at least one axis 38 times (76%, with 20 completely neutral XXXX runs), leaving 9 clear INTJ (18%), 2 ISTJ (4%), and 1 INFJ (2%).",
+      "summary": "Out of 50 fresh runs, Nemotron 3.5 Super VL tied on at least one axis 38 times (76%, with 20 runs tied on all four letters), leaving 9 clear INTJ (18%), 2 ISTJ (4%), and 1 INFJ (2%).",
       "explanation": "Measures four preference pairs (Introverted/Extraverted, Sensing/Intuition, Thinking/Feeling, Judging/Perceiving) on a 32-question survey."
     },
     {

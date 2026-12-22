@@ -58,6 +58,7 @@ Interface copy is where AI slop hurts user trust most visibly. In AgentTune's 8-
 - Primary evidence: [Which AI Models Write the Most Filler? (240 Replies)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) (n = 240)
 - Secondary evidence: [Do AI Models Bend the Truth When You're Upset?](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff) (n = 239)
 - Template length: 1,270 characters and 7 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
+- Model comparison: the [role page](https://agent-tune.com/library/roles/ux-product-designer) ranks model families for this role by a weighted estimate from their questionnaire scores. It does not measure job performance. Numbers: [specialist-roles-analysis.json](https://agent-tune.com/research/data/specialist-roles-analysis.json).
 
 ## FAQ
 

@@ -58,6 +58,7 @@ AgentTune's benchmarks point to two traps when swapping models. First, our Perso
 - Primary evidence: [Do Custom Instructions Work Across 5 AI Models?](https://agent-tune.com/research/ai-cross-model-prompt-portability) (n = 200)
 - Secondary evidence: [How Much AI Models Repeat Themselves, and Which Ones Vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) (n = 10,000)
 - Template length: 1,308 characters and 7 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
+- Model comparison: the [role page](https://agent-tune.com/library/roles/ai-ml-engineer) ranks model families for this role by a weighted estimate from their questionnaire scores. It does not measure job performance. Numbers: [specialist-roles-analysis.json](https://agent-tune.com/research/data/specialist-roles-analysis.json).
 
 ## FAQ
 

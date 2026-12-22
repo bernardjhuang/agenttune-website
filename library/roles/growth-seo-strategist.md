@@ -58,6 +58,7 @@ Thin, AI-sounding SEO pages fail both readers and search quality systems. AgentT
 - Primary evidence: [Which AI Models Write the Most Filler? (240 Replies)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) (n = 240)
 - Secondary evidence: [Do Custom Instructions Work Across 5 AI Models?](https://agent-tune.com/research/ai-cross-model-prompt-portability) (n = 200)
 - Template length: 1,367 characters and 7 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
+- Model comparison: the [role page](https://agent-tune.com/library/roles/growth-seo-strategist) ranks model families for this role by a weighted estimate from their questionnaire scores. It does not measure job performance. Numbers: [specialist-roles-analysis.json](https://agent-tune.com/research/data/specialist-roles-analysis.json).
 
 ## FAQ
 

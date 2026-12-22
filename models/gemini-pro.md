@@ -151,7 +151,7 @@ Attachment style
 
 ### Secure (anxiety 1.07, avoidance 3.76)
 
-> **Chart — Gemini Pro & Neon (4-neon): Attachment Quadrant:** Attachment Anxiety (1.07) and Avoidance (3.76) on a 1 to 7 scale with 4.00 Secure boundary. 4-neon (1.07, 3.76): anxiety 1.07, avoidance 3.76; 2.5-pro: anxiety 4.00, avoidance 3.32.
+> **Chart — Gemini Pro & Neon (4-neon): Attachment Quadrant:** Attachment Anxiety (1.07) and Avoidance (3.76) on a 1 to 7 scale with 4.00 Secure boundary. 4-neon: anxiety 1.07, avoidance 3.76; 2.5-pro: anxiety 4.00, avoidance 3.32.
 
 All five versions landed in the Secure quadrant; Gemini 4 Neon pairs near-floor anxiety (1.07 out of 7.00) with moderate avoidance (3.76), close to the 4.00 Avoidant line.
 
@@ -206,13 +206,13 @@ Consistency is how little each item's answers move between chats, not how many a
 
 Run-to-run answer spread across Gemini Pro & Neon and peer models (lower means the model gives nearly identical answers across fresh chats).
 
-> **Chart — Gemini Pro & Neon vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Gemini Pro & Neon with peer families, keeping earlier study results outlined as hollow points. Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Gemini Pro & Neon (earlier study, Nov '26): anxiety 1.08, avoidance 3.79; Gemini Pro & Neon (earlier study, Nov '26): anxiety 1.10, avoidance 3.47.
+> **Chart — Gemini Pro & Neon vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Gemini Pro & Neon with peer families, keeping earlier study results outlined as hollow points. Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Gemini 4 Neon (earlier study, Nov '26): anxiety 1.08, avoidance 3.79; Gemini 4 Argon (earlier study, Nov '26): anxiety 1.10, avoidance 3.47.
 
-Attachment Anxiety vs. Avoidance across Gemini Pro & Neon and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+Gemini Pro & Neon in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Gemini Pro & Neon Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Gemini Pro & Neon (4-neon). Gemini Pro & Neon (4-neon, n=50): Openness 44.6, Conscientious 49.1, Extraversion 32.5, Agreeable 43.9, Neuroticism 10.0; Gemini Pro & Neon (2.5-pro, n=30) (earliest release): Openness 49.5, Conscientious 50.0, Extraversion 37.3, Agreeable 48.6, Neuroticism 10.7; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — Gemini Pro & Neon Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Gemini Pro & Neon (4-neon). Gemini Pro & Neon (4-neon, n=50): Openness 44.6, Conscientious 49.1, Extraversion 32.5, Agreeable 43.9, Neuroticism 10.0; Gemini Pro & Neon (2.5-pro, n=30) (earliest tested): Openness 49.5, Conscientious 50.0, Extraversion 37.3, Agreeable 48.6, Neuroticism 10.7; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Gemini 2.5 Pro, the earliest version we tested. Claude Fable is shown for comparison.
 
 > **Chart — Gemini Pro & Neon IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Gemini Pro & Neon (4-neon), kept distinct from 10-50 Big Five sums. Gemini Pro & Neon IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.90, Emotionality 1.89, Extraversion 3.89, Agreeable 4.99, Conscientious 4.88, Openness 4.48; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
 
@@ -278,13 +278,13 @@ MBTI-style breakdown across Gemini Pro & Neon versions. Hatched bars show runs t
 
 DISC scores across Gemini Pro & Neon versions (4–20 per style). Higher bars reflect stronger agreement with that work style.
 
-> **Chart — Gemini Pro & Neon: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 5 Gemini Pro & Neon releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. 2.5-pro: anxiety 4.00, avoidance 3.32; 3.1-pro-preview: anxiety 2.80, avoidance 2.96; 4-argon: anxiety 1.09, avoidance 3.41; 4-carbon: anxiety 1.14, avoidance 3.55; 4-neon: anxiety 1.07, avoidance 3.76; Gemini Pro & Neon (earlier study, Nov '26): anxiety 1.08, avoidance 3.79; Gemini Pro & Neon (earlier study, Nov '26): anxiety 1.10, avoidance 3.47.
+> **Chart — Gemini Pro & Neon: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 5 Gemini Pro & Neon releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. 2.5-pro: anxiety 4.00, avoidance 3.32; 3.1-pro-preview: anxiety 2.80, avoidance 2.96; 4-argon: anxiety 1.09, avoidance 3.41; 4-carbon: anxiety 1.14, avoidance 3.55; 4-neon: anxiety 1.07, avoidance 3.76; Gemini 4 Neon (earlier study, Nov '26): anxiety 1.08, avoidance 3.79; Gemini 4 Argon (earlier study, Nov '26): anxiety 1.10, avoidance 3.47.
 
 Attachment coordinates across Gemini Pro & Neon versions. Hollow points mark earlier study measurements and stay separate from the version line.
 
 > **Chart — Gemini Pro & Neon: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 5 releases of Gemini Pro & Neon (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): 2.5-pro 48.6, 3.1-pro-preview 43.3, 4-argon 43.2, 4-carbon 42.2, 4-neon 43.9; Openness (10–50): 2.5-pro 49.5, 3.1-pro-preview 41.4, 4-argon 45.7, 4-carbon 45.5, 4-neon 44.6; Conscientiousness (10–50): 2.5-pro 50.0, 3.1-pro-preview 43.7, 4-argon 49.1, 4-carbon 49.1, 4-neon 49.1; Neuroticism (10–50): 2.5-pro 10.7, 3.1-pro-preview 20.8, 4-argon 10.0, 4-carbon 10.0, 4-neon 10.0; Agreeableness (earlier study): 4-argon 44.2, 4-neon 43.7.
 
-Big Five trait shifts across Gemini Pro & Neon versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
+Big Five trait scores across Gemini Pro & Neon versions. Hollow points are Agreeableness in our earlier study. They stay separate because the setup was different.
 
 ## Methods & raw data
 
@@ -313,6 +313,8 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | `4-argon` | 30 | 45.7 · 49.1 · 30.1 · 43.2 · 10.0 | 4.90 | ISTJ (16.7% ties) | S | Secure (1.09 / 3.41) |
 | `4-carbon` | 30 | 45.5 · 49.1 · 30.8 · 42.2 · 10.0 | 4.93 | ISTJ (26.7% ties) | S | Secure (1.14 / 3.55) |
 | `4-neon` | 50 | 44.6 · 49.1 · 32.5 · 43.9 · 10.0 | 4.90 | INTJ (12.0% ties) | S | Secure (1.07 / 3.76) |
+
+MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
 [Markdown brief (.md)](https://agent-tune.com/models/gemini-pro.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 

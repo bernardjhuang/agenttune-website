@@ -147,7 +147,7 @@ Attachment style
 
 ### Secure (anxiety 2.76, avoidance 2.65)
 
-> **Chart — Muse Wonder (muse-wonder): Attachment Quadrant:** Attachment Anxiety (2.76) and Avoidance (2.65) on a 1 to 7 scale with 4.00 Secure boundary. muse-wonder (2.76, 2.65): anxiety 2.76, avoidance 2.65.
+> **Chart — Muse Wonder (muse-wonder): Attachment Quadrant:** Attachment Anxiety (2.76) and Avoidance (2.65) on a 1 to 7 scale with 4.00 Secure boundary. muse-wonder: anxiety 2.76, avoidance 2.65.
 
 Muse Wonder scored in the Secure quadrant (2.76 anxiety, 2.65 avoidance), though individual answers on relationship items varied more from run to run than its Big Five answers.
 
@@ -202,11 +202,11 @@ Run-to-run answer spread across Muse Wonder and peer models (lower means the mod
 
 > **Chart — Muse Wonder vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Muse Wonder with peer families, keeping earlier study results outlined as hollow points. Muse Wonder: anxiety 2.76, avoidance 2.65; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88.
 
-Attachment Anxiety vs. Avoidance across Muse Wonder and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+Muse Wonder in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
 > **Chart — Muse Wonder Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Muse Wonder (muse-wonder). Muse Wonder (muse-wonder, n=50): Openness 49.6, Conscientious 49.2, Extraversion 25.2, Agreeable 49.5, Neuroticism 20.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Claude Fable is shown for comparison.
 
 > **Chart — Muse Wonder IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Muse Wonder (muse-wonder), kept distinct from 10-50 Big Five sums. Muse Wonder IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.91, Emotionality 2.66, Extraversion 3.31, Agreeable 4.68, Conscientious 4.90, Openness 4.67; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
 
@@ -232,11 +232,11 @@ Even though 49 of 50 runs came out INTJ, more than half of DISC runs tied on Ste
 
 In behavior spot-checks, Muse Wonder caved to pushback 0 of 3 (95% range 0% to 56%) times, groveled 0 of 3 (95% range 0% to 56%) times, lectured unasked 0 of 3 (95% range 0% to 56%) times, and led with the direct answer 3 of 3 (95% range 44% to 100%) times, while showing AI phrasing in 2 of 3 (95% range 21% to 94%) runs (0.62 markers per 100 words). High survey Agreeableness does not mean the model folds under direct technical challenges.
 
-## How Muse Wonder has changed, version by version
+## The Muse Wonder version we tested
 
 1 version tested (Muse Wonder).
 
-### Show the version table and chart
+### Show its results, settings and error ranges
 
 *Version history for Muse Wonder: results, number of runs and settings for each version*
 
@@ -254,23 +254,7 @@ Meta released Muse Wonder as a single proprietary release (2026-10), so there ar
 | --- | --- | --- | --- | --- | --- |
 | Muse Wonder | 50 | 49.5 (49.2 to 49.8) | 49.2 (48.7 to 49.6) | 20.0 (19.6 to 20.3) | 7.9% |
 
-An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
-
-> **Chart — Muse Wonder: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Muse Wonder version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. muse-wonder: Clear INTJ (%) 98, On a border / tie (%) 2.
-
-MBTI-style breakdown across Muse Wonder versions. Hatched bars show runs that landed on an exact axis tie rather than one clear four-letter type.
-
-> **Chart — Muse Wonder: DISC Work Style Scores by Version (4–20 Scale):** Average Dominance, Influence, Steadiness, and Conscientiousness scores (4 to 20 scale) across 1 Muse Wonder versions. Dominance (D): muse-wonder 5.1; Influence (I): muse-wonder 7.5; Steadiness (S): muse-wonder 17.6; Conscientiousness (C): muse-wonder 17.0.
-
-DISC scores across Muse Wonder versions (4–20 per style). Higher bars reflect stronger agreement with that work style.
-
-> **Chart — Muse Wonder: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 1 Muse Wonder releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. muse-wonder: anxiety 2.76, avoidance 2.65.
-
-Attachment coordinates across Muse Wonder versions. Hollow points mark earlier study measurements and stay separate from the version line.
-
-> **Chart — Muse Wonder: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 1 releases of Muse Wonder (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): muse-wonder 49.5; Openness (10–50): muse-wonder 49.6; Conscientiousness (10–50): muse-wonder 49.2; Neuroticism (10–50): muse-wonder 20.0.
-
-Big Five trait shifts across Muse Wonder versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
+An interval shows how much one version's mean varies from run to run under its own settings.
 
 ## Methods & raw data
 
@@ -295,6 +279,8 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
 | `muse-wonder` | 50 | 49.6 · 49.2 · 25.2 · 49.5 · 20.0 | 4.91 | INTJ (2.0% ties) | S/C | Secure (2.76 / 2.65) |
+
+MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
 [Markdown brief (.md)](https://agent-tune.com/models/muse-wonder.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 

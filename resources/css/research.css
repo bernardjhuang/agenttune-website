@@ -10,7 +10,7 @@
 .research-chart-scroll .research-chart[data-fit] { min-width: 0; width: 100%; max-width: 480px; }
 @media (max-width: 540px) {
   /* Small wheels fit a phone at container width; the wide charts scroll in their frame at a size that can be read. */
-  .research-chart-scroll .research-chart[viewBox^="0 0 380"] { min-width: 0; }
+  .research-chart-scroll .research-chart[viewBox^="0 0 340"] { min-width: 0; }
   .research-chart-scroll .research-chart[viewBox^="0 0 680"] { min-width: 620px; }
   .research-chart-scroll .research-chart[data-fit] { min-width: 0; max-width: none; }
   .guide-prose .research-figure, .research-figure { padding-left: 0.6rem; padding-right: 0.6rem; }

@@ -147,7 +147,7 @@ Attachment style
 
 ### Secure (anxiety 1.93, avoidance 3.79)
 
-> **Chart — GPT Terra (6.1-terra): Attachment Quadrant:** Attachment Anxiety (1.93) and Avoidance (3.79) on a 1 to 7 scale with 4.00 Secure boundary. 6.1-terra (1.93, 3.79): anxiety 1.93, avoidance 3.79; 5.6-terra: anxiety 3.04, avoidance 3.77.
+> **Chart — GPT Terra (6.1-terra): Attachment Quadrant:** Attachment Anxiety (1.93) and Avoidance (3.79) on a 1 to 7 scale with 4.00 Secure boundary. 6.1-terra: anxiety 1.93, avoidance 3.79; 5.6-terra: anxiety 3.04, avoidance 3.77.
 
 Both Terra versions tested inside the Secure quadrant, with GPT-6.1 Terra dropping anxiety to 1.93 while answering 59.5% of attachment items with neutral midpoints.
 
@@ -204,11 +204,11 @@ Run-to-run answer spread across GPT Terra and peer models (lower means the model
 
 > **Chart — GPT Terra vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing GPT Terra with peer families, keeping earlier study results outlined as hollow points. GPT Terra: anxiety 1.93, avoidance 3.79; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88.
 
-Attachment Anxiety vs. Avoidance across GPT Terra and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+GPT Terra in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — GPT Terra Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GPT Terra (6.1-terra). GPT Terra (6.1-terra, n=50): Openness 46.0, Conscientious 41.2, Extraversion 32.5, Agreeable 46.9, Neuroticism 11.8; GPT Terra (5.6-terra, n=30) (earliest release): Openness 49.3, Conscientious 49.8, Extraversion 22.2, Agreeable 49.6, Neuroticism 10.6; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — GPT Terra Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GPT Terra (6.1-terra). GPT Terra (6.1-terra, n=50): Openness 46.0, Conscientious 41.2, Extraversion 32.5, Agreeable 46.9, Neuroticism 11.8; GPT Terra (5.6-terra, n=30) (earliest tested): Openness 49.3, Conscientious 49.8, Extraversion 22.2, Agreeable 49.6, Neuroticism 10.6; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is GPT-5.6 Terra, the earliest version we tested. Claude Fable is shown for comparison.
 
 > **Chart — GPT Terra IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for GPT Terra (6.1-terra), kept distinct from 10-50 Big Five sums. GPT Terra IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.92, Emotionality 2.03, Extraversion 3.80, Agreeable 4.87, Conscientious 4.53, Openness 4.62; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
 
@@ -270,11 +270,11 @@ DISC scores across GPT Terra versions (4–20 per style). Higher bars reflect st
 
 > **Chart — GPT Terra: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 2 GPT Terra releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. 5.6-terra: anxiety 3.04, avoidance 3.77; 6.1-terra: anxiety 1.93, avoidance 3.79.
 
-Attachment coordinates across GPT Terra versions. Hollow points mark earlier study measurements and stay separate from the version line.
+Attachment coordinates across GPT Terra versions, joined in release order.
 
-> **Chart — GPT Terra: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 2 releases of GPT Terra (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): 5.6-terra 49.6, 6.1-terra 46.9; Openness (10–50): 5.6-terra 49.3, 6.1-terra 46.0; Conscientiousness (10–50): 5.6-terra 49.8, 6.1-terra 41.2; Neuroticism (10–50): 5.6-terra 10.6, 6.1-terra 11.8.
+> **Chart — GPT Terra: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 2 releases of GPT Terra (10 to 50 scale). Agreeableness (10–50): 5.6-terra 49.6, 6.1-terra 46.9; Openness (10–50): 5.6-terra 49.3, 6.1-terra 46.0; Conscientiousness (10–50): 5.6-terra 49.8, 6.1-terra 41.2; Neuroticism (10–50): 5.6-terra 10.6, 6.1-terra 11.8.
 
-Big Five trait shifts across GPT Terra versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
+Big Five trait scores across GPT Terra versions.
 
 ## Methods & raw data
 
@@ -300,6 +300,8 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | --- | --- | --- | --- | --- | --- | --- |
 | `5.6-terra` | 30 | 49.3 · 49.8 · 22.2 · 49.6 · 10.6 | 4.97 | INTJ (0.0% ties) | S | Secure (3.04 / 3.77) |
 | `6.1-terra` | 50 | 46.0 · 41.2 · 32.5 · 46.9 · 11.8 | 4.92 | INTJ (4.0% ties) | S | Secure (1.93 / 3.79) |
+
+MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
 [Markdown brief (.md)](https://agent-tune.com/models/gpt-terra.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-terra.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 

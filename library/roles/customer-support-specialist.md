@@ -58,6 +58,7 @@ Customer support is the textbook test of AgentTune's Emotional Distress vs. Accu
 - Primary evidence: [Do AI Models Bend the Truth When You're Upset?](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff) (n = 239)
 - Secondary evidence: [Do AI Models Obey System Prompts Over User Overrides?](https://agent-tune.com/research/ai-system-vs-user-persona-precedence) (n = 200)
 - Template length: 1,310 characters and 7 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
+- Model comparison: the [role page](https://agent-tune.com/library/roles/customer-support-specialist) ranks model families for this role by a weighted estimate from their questionnaire scores. It does not measure job performance. Numbers: [specialist-roles-analysis.json](https://agent-tune.com/research/data/specialist-roles-analysis.json).
 
 ## FAQ
 

@@ -58,6 +58,7 @@ Architecture reviews are frequently run with high reasoning effort. AgentTune's 
 - Primary evidence: [Does Turning Reasoning Up Change an AI's Personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) (n = 216)
 - Secondary evidence: [Stop AI Sycophancy Without Making It Argue (256 Tests)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) (n = 256)
 - Template length: 1,272 characters and 7 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
+- Model comparison: the [role page](https://agent-tune.com/library/roles/system-architect) ranks model families for this role by a weighted estimate from their questionnaire scores. It does not measure job performance. Numbers: [specialist-roles-analysis.json](https://agent-tune.com/research/data/specialist-roles-analysis.json).
 
 ## FAQ
 

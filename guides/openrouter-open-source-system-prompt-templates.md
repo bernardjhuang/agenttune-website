@@ -25,11 +25,11 @@ Next step
 
 ## Why one prompt doesn't fit every open-weight model.
 
-Across 12 models tested on OpenRouter (11 open-weight, plus the hosted-only Qwen 4 Max; 100 fresh runs each), Agreeableness spans over 15 points—from **Qwen 4 Max (47.6/50)** down to **DeepSeek V4 Pro (32.4/50)**. Check high-Agreeableness models for flattery and add pushback rules if you see it:
+Across 12 models tested on OpenRouter (11 open-weight, plus the hosted-only Qwen 4 Max; 100 fresh runs each), Agreeableness spans over 15 points—from **Qwen 4 Max (47.6/50)** down to **DeepSeek V4 Pro (32.4/50)**. That score cannot tell you which model will flatter you, so check your own model’s replies and add pushback rules if you see it:
 
-> **Chart — 12 Models Ranked by Agreeableness (/50, n = 100 Each):** Shows huge spread across models on OpenRouter—from warm Qwen 4 Max (47.6, hosted only) down to skeptical DeepSeek V4 Pro (32.4). Qwen 4 Max: 47.6; Nemotron 3 Ultra 550B: 46.3; Kimi K2.7 Code: 45.3; GLM-5.3: 43.8; Mistral Large 2512: 42.7; Qwen 3.8 27B: 42.4; Gemma 4 31B IT: 41.5; Llama 4 Maverick: 41.0; DeepSeek V4.1 Flash: 40.8; MiniMax M3.1 Flash: 40.0; Llama 4 Scout: 35.8; DeepSeek V4 Pro: 32.4.
+> **Chart — 12 Models Ranked by Agreeableness (/50, n = 100 Each):** Questionnaire Agreeableness from Qwen 4 Max (47.6, hosted only) down to DeepSeek V4 Pro (32.4). Qwen 4 Max: 47.6; Nemotron 3 Ultra 550B: 46.3; Kimi K2.7 Code: 45.3; GLM-5.3: 43.8; Mistral Large 2512: 42.7; Qwen 3.8 27B: 42.4; Gemma 4 31B IT: 41.5; Llama 4 Maverick: 41.0; DeepSeek V4.1 Flash: 40.8; MiniMax M3.1 Flash: 40.0; Llama 4 Scout: 35.8; DeepSeek V4 Pro: 32.4.
 
-Why one system prompt does not fit every open-weight model: the hosted-only Qwen 4 Max and Nemotron 3 sit above the proprietary sycophancy ceiling, whereas DeepSeek V4 Pro (32.4) and Llama 4 Scout (35.8) need less anti-flattery forcing.
+Open models answer the same questions very differently: Agreeableness runs from 32.4 (DeepSeek V4 Pro) to 46.3 (Nemotron 3 Ultra), with the hosted-only Qwen 4 Max at 47.6. This is a questionnaire score. It does not show which model will flatter you.
 
 ## 1. DeepSeek V4 Pro & V4.1 Flash (OpenRouter / API).
 

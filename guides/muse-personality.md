@@ -173,7 +173,7 @@ In a reported 100-run test of **Muse Spark 1.3** without raw answer files ([full
 
 > **Chart — Meta Muse Spark 1.3 (Reported) vs. Claude & GPT-6 Personality DNA:** Shows Muse Spark 1.3 scoring noticeably lower on Openness (39.5) and slightly warmer on Extraversion (33.8) and Agreeableness (44.6). Muse Spark 1.3 (reported): Openness 39.5, Conscientious 41.2, Extraversion 33.8, Agreeable 44.6, Neuroticism 15.6; Claude Opus 5.5 (Sep): Openness 44.6, Conscientious 42.0, Extraversion 31.8, Agreeable 47.1, Neuroticism 15.4; GPT-6 Astra (Sep): Openness 44.5, Conscientious 43.7, Extraversion 32.8, Agreeable 45.1, Neuroticism 19.1.
 
-Muse Spark 1.3* sits higher on Extraversion (33.8) and lower on abstract Openness (39.5) than frontier benchmarks—matching its Helper (Type 2) warmth.
+Muse Spark 1.3’s reported scores are higher on Extraversion (33.8) and lower on Openness (39.5) than these two models’ September scores. They came from a separate report, so treat the gaps as a hint.
 
 Treat quiz scores as starting clues—see our [testing methods](https://agent-tune.com/methods), grab raw files on [For Agents](https://agent-tune.com/agents), or view [Muse Spark](https://agent-tune.com/models/muse-spark) and [Muse Wonder](https://agent-tune.com/models/muse-wonder).
 

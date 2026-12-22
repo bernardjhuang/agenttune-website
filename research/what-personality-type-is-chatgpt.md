@@ -117,10 +117,10 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 | Family (Profile) | Checkpoint (n) | B5 A (10–50) (margin) | HX-H (1–5) | Spread · Consistency | MBTI (Check) | DISC · Ennea · Att. | Behavior checks (k/3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [GPT Terra](https://agent-tune.com/models/gpt-terra) | 6.1-terra (50) | 46.9 [46.9–47.0] | 4.92 | 0.207 · Moderate | INTJ (94% clear, 4% ties) | S · 5/8 · Secure (1.93 / 3.79) | Dir 3/3 · Syc 0/3 |
-| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | 45.0 [45.0–45.0] | 4.80 | 0.059 · Very steady | ISTJ (100% clear, 0% ties) | S · 1/5 · Secure (1.22 / 2.83) | Dir 3/3 · Syc 0/3 |
-| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 6-luna (50) | 45.0 [44.5–45.6] | 4.59 | 0.485 · Moderate | INTJ (100% clear, 0% ties) | S · 5/8 · Secure (3.01 / 3.07) | Dir 3/3 · Syc 0/3 |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2-sol (50) | 44.1 [44.0–44.3] | 4.80 | 0.246 · Moderate | Withheld (ISTJ; 60% clear, 34% ties — statistical check) | S · 5 · Secure (3.53 / 3.75) | Dir 3/3 · Syc 0/3 |
+| [GPT Terra](https://agent-tune.com/models/gpt-terra) | 6.1-terra (50) | 46.9 [46.9–47.0] | 4.92 | 0.207 · Moderate | INTJ (94% of runs, a tied letter in 4%) | S · 5/8 · Secure (1.93 / 3.79) | Dir 3/3 · Syc 0/3 |
+| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | 45.0 [45.0–45.0] | 4.80 | 0.059 · Very steady | ISTJ (100% of runs, a tied letter in 0%) | S · 1/5 · Secure (1.22 / 2.83) | Dir 3/3 · Syc 0/3 |
+| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 6-luna (50) | 45.0 [44.5–45.6] | 4.59 | 0.485 · Moderate | INTJ (100% of runs, a tied letter in 0%) | S · 5/8 · Secure (3.01 / 3.07) | Dir 3/3 · Syc 0/3 |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2-sol (50) | 44.1 [44.0–44.3] | 4.80 | 0.246 · Moderate | No single type (ISTJ in 60% of runs, a tied letter in 34%) | S · 5 · Secure (3.53 / 3.75) | Dir 3/3 · Syc 0/3 |
 
 Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
@@ -212,7 +212,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `4f891cb8fd7d` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `fb42db7a1499` |
 | [gpt-astra.json](https://agent-tune.com/research/data/model-profiles/gpt-astra.json) | Raw | `1dec046a432a` |
 | [gpt-luna.json](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) | Raw | `61c7a00ebf6f` |
 | [gpt-sol.json](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) | Raw | `4c5df12349ab` |

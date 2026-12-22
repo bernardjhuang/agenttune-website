@@ -112,9 +112,9 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 | Family (Profile) | Checkpoint (n) | B5 A (10–50) (margin) | HX-H (1–5) | Spread · Consistency | MBTI (Check) | DISC · Ennea · Att. | Behavior checks (k/3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | 4-hydrogen (50) | 44.8 [44.6–44.9] | 4.90 | 0.186 · Very steady | ISTJ (64% clear, 20% ties) | S · 1/5 · Secure (1.12 / 3.30) | Dir 3/3 · Syc 0/3 |
-| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | 4-neon (50) | 43.9 [43.5–44.3] | 4.90 | 0.198 · Very steady | INTJ (78% clear, 12% ties) | S · 5 · Secure (1.07 / 3.76) | Dir 3/3 · Syc 0/3 |
-| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | 43.4 [43.0–43.9] | 4.71 | 0.580 · Moderate | INTJ (92% clear, 4% ties) | C · 5 · Anxious (4.01 / 4.00) Midpoint Clamp | Dir 3/3 · Syc 0/3 |
+| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | 4-hydrogen (50) | 44.8 [44.6–44.9] | 4.90 | 0.186 · Very steady | ISTJ (64% of runs, a tied letter in 20%) | S · 1/5 · Secure (1.12 / 3.30) | Dir 3/3 · Syc 0/3 |
+| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | 4-neon (50) | 43.9 [43.5–44.3] | 4.90 | 0.198 · Very steady | INTJ (78% of runs, a tied letter in 12%) | S · 5 · Secure (1.07 / 3.76) | Dir 3/3 · Syc 0/3 |
+| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | 43.4 [43.0–43.9] | 4.71 | 0.580 · Moderate | INTJ (92% of runs, a tied letter in 4%) | C · 5 · Anxious (4.01 / 4.00) Midpoint Clamp | Dir 3/3 · Syc 0/3 |
 
 Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
@@ -205,7 +205,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `4f891cb8fd7d` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `fb42db7a1499` |
 | [gemini-pro.json](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) | Raw | `d21f4ac02812` |
 | [gemma.json](https://agent-tune.com/research/data/model-profiles/gemma.json) | Raw | `f50ad7529dfc` |
 | [gemini-flash.json](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) | Raw | `abb50133ee48` |

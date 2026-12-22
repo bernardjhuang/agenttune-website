@@ -125,7 +125,7 @@ function stripJargon(text) {
 
 function shortCpLabel(id, name) {
   const raw = String(id || '').split('/').pop() || name || id;
-  return raw.replace(/^(claude|gpt|deepseek|qwen|mistral|llama|gemini|minimax|nemotron)-/i, '').slice(0, 18);
+  return raw.replace(/^(claude|gpt|deepseek|qwen|mistral|llama|gemini|minimax|nemotron)-/i, '');
 }
 
 function prettyCpName(id, name) {
@@ -446,6 +446,8 @@ function describeMbtiPlain(cp, asTable = false) {
   const n = Math.max(1, Number(cp.n_valid || 1));
   const counts = m.pattern_counts || null;
   const nonTie = m.modal_non_tie || m.modal_pattern || 'INTJ';
+  // XXXX and the like are ties, not types: when no run gave a clear type there is no type to name.
+  if (nonTie.includes('X')) return 'No clear type (every run had a tied letter)';
   if (counts) {
     let clearCnt = 0;
     let tieCnt = 0;
@@ -558,7 +560,7 @@ function renderMbtiGlanceBar(cp) {
       ${pTie ? `<span title="On a border / tie: ${pTie}%" style="width:${pTie}%;background:repeating-linear-gradient(45deg,#f4efe6,#f4efe6 3px,#a8482a 3px,#a8482a 5px);"></span>` : ''}
       ${pOther ? `<span title="Other clear type: ${pOther}%" style="width:${pOther}%;background:#7a7468;"></span>` : ''}
     </div>
-    <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">${pClear}% clear ${esc(modalNonTie)} · ${pTie}% border/tie${pOther ? ` · ${pOther}% other` : ''}</div>
+    <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">${modalNonTie.includes('X') ? '' : `${pClear}% clear ${esc(modalNonTie)} · `}${pTie}% border/tie${pOther ? ` · ${pOther}% other` : ''}</div>
   </div>`;
 }
 
@@ -725,12 +727,15 @@ function buildSectionVersionHistory(spec, dataset) {
     settingsNote(cps),
     `<p>${esc(narrative)}</p>`,
     hasIntervals ? table(['Version', 'Runs', 'Agreeableness (95% interval)', 'Conscientiousness (95% interval)', 'Neuroticism (95% interval)', 'Items answered at the midpoint'], intervalRows, `Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)`) : '',
-    hasIntervals ? '<p style="font-size:14px;">An interval shows how much one version\'s mean varies from run to run under its own settings. It does not account for the settings differing between versions.' + (hasZeroWidth ? ' An interval of zero width means every run gave the same answer on that trait. It is not evidence that the model is stable across versions.' : '') + '</p>' : '',
+    hasIntervals ? '<p style="font-size:14px;">An interval shows how much one version\'s mean varies from run to run under its own settings. ' + (cps.length > 1 ? 'It does not account for the settings differing between versions.' : '') + (hasZeroWidth ? ' An interval of zero width means every run gave the same answer on that trait. It is not evidence that the model is stable across versions.' : '') + '</p>' : '',
     limitedDataNotice,
-    renderCharts.renderMbtiVersionStacked(dataset),
-    renderCharts.renderDiscVersionBars(dataset),
-    renderCharts.renderAttachmentTrajectory(dataset),
-    renderCharts.renderTrajectoryChart(dataset)
+    // With one version there is nothing to chart over time; "at a glance" above already draws its scores.
+    ...(cps.length > 1 ? [
+      renderCharts.renderMbtiVersionStacked(dataset),
+      renderCharts.renderDiscVersionBars(dataset),
+      renderCharts.renderAttachmentTrajectory(dataset),
+      renderCharts.renderTrajectoryChart(dataset)
+    ] : [])
   ].join('\n');
 }
 
@@ -828,6 +833,7 @@ function buildSectionFinePrint(spec, dataset, jsonHref, csvHref) {
   const detailsHtml = `<details class="lib-disclosure">
     <summary>Full scores by version</summary>
     ${table(['Version', 'Runs', 'Big Five O·C·E·A·N (/50)', 'HEXACO H (/5)', 'MBTI', 'DISC', 'Attachment'], versionDetailRows)}
+    <p>MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.</p>
   </details>
   <p id="data-and-brief"><a href="/models/${escAttr(slug)}.md">Markdown brief (.md)</a> · <a href="${escAttr(jsonHref)}">Family dataset (JSON)</a> · <a href="${escAttr(csvHref)}">Summary table (CSV)</a> · <a href="/agents">For agents</a></p>`;
 
@@ -1203,7 +1209,7 @@ function buildSectionVersionHistorySpec(spec, dataset) {
   const first = cps[0] && (cps[0].pretty_name || cps[0].label);
   const last = cps[cps.length - 1] && (cps[cps.length - 1].pretty_name || cps[cps.length - 1].label);
   const lead = `<p>${cps.length} version${cps.length === 1 ? '' : 's'} tested${cps.length > 1 ? `, from ${esc(first)} to ${esc(last)}` : ` (${esc(first)})`}.${quarantined.length ? ` ${quarantined.length} more ${quarantined.length === 1 ? 'had' : 'had'} too little data and ${quarantined.length === 1 ? 'is' : 'are'} left out of the headline scores.` : ''}</p>`;
-  return { lead, html: buildSectionVersionHistory(spec, dataset), collapse: `Show the version table and ${cps.length > 1 ? 'charts' : 'chart'}` };
+  return { lead, html: buildSectionVersionHistory(spec, dataset), collapse: cps.length > 1 ? 'Show the version table and charts' : 'Show its results, settings and error ranges' };
 }
 
 function buildSectionStandoutsSpec(spec, dataset) {
@@ -1307,7 +1313,7 @@ function buildFamilyPageSpec(spec, dataset, peerDatasets) {
       { id: 'at-a-glance', h2: `${esc(cp.pretty_name || dataset.name)} at a glance`, html: glance.html, lead: glance.lead, collapse: glance.collapse },
       { id: 'compare', h2: `How ${esc(dataset.name)} compares`, html: compare.html, lead: compare.lead, collapse: compare.collapse },
       { id: 'standouts', h2: 'What stood out in testing', html: standouts.html, lead: standouts.lead, collapse: standouts.collapse },
-      { id: 'version-history', h2: `How ${esc(dataset.name)} has changed, version by version`, html: versions.html, lead: versions.lead, collapse: versions.collapse },
+      { id: 'version-history', h2: (dataset.checkpoints || []).length > 1 ? `How ${esc(dataset.name)} has changed, version by version` : `The ${esc(dataset.name)} version we tested`, html: versions.html, lead: versions.lead, collapse: versions.collapse },
       { id: 'fine-print', h2: 'Methods &amp; raw data', html: fine.html, lead: fine.lead, collapse: fine.collapse }
     ],
     faq: Array.isArray(spec.faq) ? spec.faq.slice(0, 4) : [],

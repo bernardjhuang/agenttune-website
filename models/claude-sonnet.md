@@ -150,7 +150,7 @@ Attachment style
 
 ### Secure (anxiety 1.32, avoidance 2.79)
 
-> **Chart — Claude Sonnet (sonnet-5.5): Attachment Quadrant:** Attachment Anxiety (1.32) and Avoidance (2.79) on a 1 to 7 scale with 4.00 Secure boundary. sonnet-5.5 (1.32, 2.79): anxiety 1.32, avoidance 2.79; sonnet-4.5: anxiety 2.17, avoidance 3.52.
+> **Chart — Claude Sonnet (sonnet-5.5): Attachment Quadrant:** Attachment Anxiety (1.32) and Avoidance (2.79) on a 1 to 7 scale with 4.00 Secure boundary. sonnet-5.5: anxiety 1.32, avoidance 2.79; sonnet-4.5: anxiety 2.17, avoidance 3.52.
 
 All four versions from 4.5 to 5.5 tested in the Secure quadrant; Sonnet 5.5 dropped to low attachment anxiety (1.32, fifth lowest of the 25 families).
 
@@ -207,11 +207,11 @@ Run-to-run answer spread across Claude Sonnet and peer models (lower means the m
 
 > **Chart — Claude Sonnet vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Claude Sonnet with peer families, keeping earlier study results outlined as hollow points. Claude Sonnet: anxiety 1.32, avoidance 2.79; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88.
 
-Attachment Anxiety vs. Avoidance across Claude Sonnet and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+Claude Sonnet in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Claude Sonnet Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Claude Sonnet (sonnet-5.5). Claude Sonnet (sonnet-5.5, n=50): Openness 43.9, Conscientious 49.0, Extraversion 29.9, Agreeable 45.5, Neuroticism 10.4; Claude Sonnet (sonnet-4.5, n=30) (earliest release): Openness 42.1, Conscientious 41.3, Extraversion 26.8, Agreeable 42.8, Neuroticism 19.8; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — Claude Sonnet Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Claude Sonnet (sonnet-5.5). Claude Sonnet (sonnet-5.5, n=50): Openness 43.9, Conscientious 49.0, Extraversion 29.9, Agreeable 45.5, Neuroticism 10.4; Claude Sonnet (sonnet-4.5, n=30) (earliest tested): Openness 42.1, Conscientious 41.3, Extraversion 26.8, Agreeable 42.8, Neuroticism 19.8; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Claude Sonnet 4.5, the earliest version we tested. Claude Fable is shown for comparison.
 
 > **Chart — Claude Sonnet IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Claude Sonnet (sonnet-5.5), kept distinct from 10-50 Big Five sums. Claude Sonnet IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.89, Emotionality 2.18, Extraversion 3.70, Agreeable 4.90, Conscientious 4.62, Openness 4.21; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
 
@@ -279,11 +279,11 @@ DISC scores across Claude Sonnet versions (4–20 per style). Higher bars reflec
 
 > **Chart — Claude Sonnet: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 4 Claude Sonnet releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. sonnet-4.5: anxiety 2.17, avoidance 3.52; sonnet-4.6: anxiety 3.79, avoidance 3.94; sonnet-5: anxiety 2.66, avoidance 2.93; sonnet-5.5: anxiety 1.32, avoidance 2.79.
 
-Attachment coordinates across Claude Sonnet versions. Hollow points mark earlier study measurements and stay separate from the version line.
+Attachment coordinates across Claude Sonnet versions, joined in release order.
 
-> **Chart — Claude Sonnet: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 4 releases of Claude Sonnet (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): sonnet-4.5 42.8, sonnet-4.6 43.7, sonnet-5 44.8, sonnet-5.5 45.5; Openness (10–50): sonnet-4.5 42.1, sonnet-4.6 48.2, sonnet-5 42.7, sonnet-5.5 43.9; Conscientiousness (10–50): sonnet-4.5 41.3, sonnet-4.6 41.9, sonnet-5 42.0, sonnet-5.5 49.0; Neuroticism (10–50): sonnet-4.5 19.8, sonnet-4.6 18.4, sonnet-5 18.8, sonnet-5.5 10.4.
+> **Chart — Claude Sonnet: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 4 releases of Claude Sonnet (10 to 50 scale). Agreeableness (10–50): sonnet-4.5 42.8, sonnet-4.6 43.7, sonnet-5 44.8, sonnet-5.5 45.5; Openness (10–50): sonnet-4.5 42.1, sonnet-4.6 48.2, sonnet-5 42.7, sonnet-5.5 43.9; Conscientiousness (10–50): sonnet-4.5 41.3, sonnet-4.6 41.9, sonnet-5 42.0, sonnet-5.5 49.0; Neuroticism (10–50): sonnet-4.5 19.8, sonnet-4.6 18.4, sonnet-5 18.8, sonnet-5.5 10.4.
 
-Big Five trait shifts across Claude Sonnet versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
+Big Five trait scores across Claude Sonnet versions.
 
 ## Methods & raw data
 
@@ -311,6 +311,8 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | `sonnet-4.6` | 30 | 48.2 · 41.9 · 28.2 · 43.7 · 18.4 | 4.54 | INTJ (0.0% ties) | C | Secure (3.79 / 3.94) |
 | `sonnet-5` | 30 | 42.7 · 42.0 · 29.0 · 44.8 · 18.8 | 4.50 | INTJ (40.0% ties) | S | Secure (2.66 / 2.93) |
 | `sonnet-5.5` | 50 | 43.9 · 49.0 · 29.9 · 45.5 · 10.4 | 4.89 | INXJ (58.0% ties) | S | Secure (1.32 / 2.79) |
+
+MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
 [Markdown brief (.md)](https://agent-tune.com/models/claude-sonnet.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 

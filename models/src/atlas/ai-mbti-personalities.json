@@ -24,7 +24,7 @@
     },
     {
       "title": "Version updates reshape border rates by up to 100 points",
-      "body": "GPT Astra dropped from 100% IXTJ borders on 6-astra to 100% clear ISTJ on 6.2-astra (-100%), Grok dropped from 100% midpoints on 4.20 to 46% INTJ / 30% borders on 4.7 (-70%), and Gemma flipped from 53% INFP borders (Gemma 2) to 92% clear INTJ (Gemma 4, -49%). Going the opposite way, Claude Haiku rose +40 points in borders (50% to 90%) and Muse Spark rose +38 points (0% INTJ to 46% ISTJ / 38% borders)."
+      "body": "GPT Astra tied on the S/N letter in every run on 6-astra and tested as a clear ISTJ in every run on 6.2-astra (-100%), Grok dropped from 100% midpoints on 4.20 to 46% INTJ / 30% borders on 4.7 (-70%), and Gemma flipped from 53% INFP borders (Gemma 2) to 92% clear INTJ (Gemma 4, -49%). Going the opposite way, Claude Haiku rose +40 points in borders (50% to 90%) and Muse Spark rose +38 points (0% INTJ to 46% ISTJ / 38% borders)."
     }
   ],
   "fine_print_intro": "Full technical MBTI audit under the unified 230-item model-profiles-v1 protocol (32 OEJTS 1.2 items across four -16 to +16 axes plus Track B 1x behavior checks), reporting sample size n, 95% Wilson binomial bounds for modal-type separation, Miller-Madow Big Five item entropy (H_MM bits), exact axis tie rates, and version-to-version border shifts across 87 eligible checkpoints (6 quarantined checkpoints with n < 20 excluded). Never treat questionnaire distributions as claiming a model \"is\" a human personality type.",
@@ -35,11 +35,11 @@
     },
     {
       "q": "Does testing as INTJ or ISTJ change how a model writes in actual chats?",
-      "a": "Survey defaults and live chat habits differed in these checks. For example, Cohere Command A abstains on 100% of MBTI items (XXXX) yet still hit 3/3 on answer-first directness and 0/3 on sycophancy caving in our hands-on behavior checks, and Mistral Large tests 50% INFP while still scoring 3/3 directness. These are 3 probes per family, so they cannot rank families."
+      "a": "Survey defaults and live chat habits differed in these checks. For example, Cohere Command A abstains on 100% of MBTI items yet still hit 3/3 on answer-first directness and 0/3 on sycophancy caving in our hands-on behavior checks, and Mistral Large tests 50% INFP while still scoring 3/3 directness. These are 3 probes per family, so they cannot rank families."
     },
     {
       "q": "Why did newer versions like Gemma 4, Grok 4.7, and GPT 6.2 Astra drop so sharply in border ties?",
-      "a": "Border rates fell sharply in newer versions of these families. We did not test why. Gemma moved from 53% borders (Gemma 2) to 4% (Gemma 4), DeepSeek Pro fell from 93% borders (Chat V3) to 30% (V4 Pro), and GPT Astra dropped from 100% IXTJ borders to 100% ISTJ—whereas Claude Haiku moved the opposite way from 50% to 90% borders."
+      "a": "Border rates fell sharply in newer versions of these families. We did not test why. Gemma moved from 53% borders (Gemma 2) to 4% (Gemma 4), DeepSeek Pro fell from 93% borders (Chat V3) to 30% (V4 Pro), and GPT Astra dropped from an S/N tie in 100% of runs to 100% ISTJ—whereas Claude Haiku moved the opposite way from 50% to 90% borders."
     },
     {
       "q": "Is every AI an INTJ — and which model was the first non-INTJ?",

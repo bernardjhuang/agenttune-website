@@ -153,11 +153,10 @@ function buildLegacy() {
     }
 
     function attachmentPlaneSvg(models) {
-      return charts.figure(charts.plane({id: 'may-plane', title: 'Attachment coordinates, May 2026',
+      return charts.figure(charts.dual.plane({id: 'may-plane', title: 'Attachment coordinates, May 2026',
         desc: 'Reported aggregate coordinates from mixed setups. Points are not uncertainty intervals.',
         lo: 1, hi: 7, xLabel: 'Anxiety (1 to 7)', yLabel: 'Avoidance (1 to 7)',
-        points: models.map((m, i) => ({label:m.name, color:m.color, x:m.anxiety, y:m.avoidance,
-          dx: i === 1 ? -12 : 12, dy: i < 2 ? -10 : i === 2 ? 16 : 4, anchor: i === 1 ? 'end' : 'start'}))
+        points: models.map((m) => ({label:m.name, color:'#9c3b1f', x:m.anxiety, y:m.avoidance}))
       }), 'May 2026 reported coordinates. The cards below give the figures and collection caveats.');
     }
     function renderBigFiveChart(data) {

@@ -58,6 +58,7 @@ Research prompts are routinely run with high reasoning effort. AgentTune's reaso
 - Primary evidence: [Does Turning Reasoning Up Change an AI's Personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) (n = 216)
 - Secondary evidence: [Does Character Roleplay Hurt AI Accuracy? (300 Runs)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts) (n = 300)
 - Template length: 1,359 characters and 7 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
+- Model comparison: the [role page](https://agent-tune.com/library/roles/research-analyst) ranks model families for this role by a weighted estimate from their questionnaire scores. It does not measure job performance. Numbers: [specialist-roles-analysis.json](https://agent-tune.com/research/data/specialist-roles-analysis.json).
 
 ## FAQ
 

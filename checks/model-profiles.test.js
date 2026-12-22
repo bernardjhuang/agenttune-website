@@ -275,6 +275,25 @@ test('Group 3: build parity, enhance-pages guards, _headers < 100, sitemap & zer
 });
 
 // Group 4: SVG ID, ARIA, <desc> > 80c & non-NaN/non-overlapping geometry hygiene
+// Point names in the wide attachment drawing: inside the plot, clear of the 4.00 lines and of each other.
+function checkPlaneNames(figure, who) {
+  const svg = figure.match(/<svg[\s\S]*?<\/svg>/)[0];
+  const [, left, cutY] = svg.match(/<line x1="([\d.]+)" y1="([\d.]+)" x2="[\d.]+" y2="\2"[^>]*stroke-dasharray/).map(Number);
+  const names = [...svg.matchAll(/<text x="([\d.]+)" y="([\d.]+)" font-size="11\.5" fill="#1c1a17" font-weight="600" text-anchor="([a-z]+)">([^<]+)<\/text>/g)];
+  const boxes = names.map(([, x, y, anchor, raw]) => {
+    const text = raw.replace(/&amp;/g, '&'), w = text.length * 6.2;
+    const x1 = Number(x) - (anchor === 'end' ? w : anchor === 'middle' ? w / 2 : 0), y1 = Number(y) - 9;
+    assert.ok(x1 >= left, `${who}: name "${text}" runs into the y axis (x1=${x1})`);
+    assert.ok(y1 + 10 <= cutY || y1 >= cutY, `${who}: name "${text}" crosses the 4.00 line (y1=${y1})`);
+    return { text, x1, y1, x2: x1 + w, y2: y1 + 10 };
+  });
+  boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => {
+    const hit = !(a.x2 <= b.x1 || a.x1 >= b.x2 || a.y2 <= b.y1 || a.y1 >= b.y2);
+    assert.equal(hit, false, `${who}: names overlap: "${a.text}" and "${b.text}"`);
+  }));
+  return names.length;
+}
+
 test('Group 4: model profile SVG charts have unique IDs, ARIA labels, desc > 80c & finite non-overlapping dims', () => {
   const modelPages = walkFiles(path.join(ROOT, 'models'), (f) => f.endsWith('.html') && !f.endsWith('index.html'));
   assert.ok(modelPages.length >= 1);
@@ -392,28 +411,12 @@ test('Group 4: model profile SVG charts have unique IDs, ARIA labels, desc > 80c
 
     const sliderSvg = renderCharts.renderBipolarSliders(ds);
     assert.doesNotMatch(sliderSvg, /NaN|Infinity|undefined/);
-    assert.ok(sliderSvg.includes('viewBox="0 0 380 '), `${ds.family_slug}: slider missing viewBox`);
+    assert.match(sliderSvg, /viewBox="0 0 \d+ \d+"/, `${ds.family_slug}: slider missing viewBox`);
     const miniQuad = renderCharts.renderAttachmentQuadrantMini(ds);
     assert.doesNotMatch(miniQuad, /NaN|Infinity|undefined/);
 
     for (const planeFig of [renderCharts.renderAttachmentPlane(ds, peers), renderCharts.renderAttachmentTrajectory(ds)]) {
-      const labels = [...planeFig.matchAll(/<text x="([0-9.]+)" y="([0-9.]+)" font-size="10\.5"[^>]*text-anchor="([^"]+)">([^<]+)<\/text>/g)];
-      assert.ok(labels.length >= 1, `${ds.family_slug}: missing labels in plane()`);
-      const boxes = labels.map(([, x, y, anchor, text]) => {
-        const lw = Math.ceil(text.length * 6.3 + 4);
-        const x1 = anchor === 'start' ? Number(x) - 2 : Number(x) - lw + 2;
-        const y1 = Number(y) - 11;
-        assert.ok(x1 >= 74, `${ds.family_slug}: label "${text}" encroaches on Y-axis area (x1=${x1})`);
-        assert.ok(y1 + 14 <= 96 || y1 >= 110, `${ds.family_slug}: label "${text}" crosses y=4.0 threshold line (y1=${y1})`);
-        return { text, x1, y1, x2: x1 + lw, y2: y1 + 14 };
-      });
-      for (let i = 0; i < boxes.length; i++) {
-        for (let j = i + 1; j < boxes.length; j++) {
-          const a = boxes[i], b = boxes[j];
-          const hit = !(a.x2 <= b.x1 || a.x1 >= b.x2 || a.y2 <= b.y1 || a.y1 >= b.y2);
-          assert.equal(hit, false, `${ds.family_slug}: plane() labels overlap: "${a.text}" vs "${b.text}"`);
-        }
-      }
+      assert.ok(checkPlaneNames(planeFig, ds.family_slug) >= 1, `${ds.family_slug}: missing names in plane()`);
     }
   }
 
@@ -437,23 +440,8 @@ test('Group 4: model profile SVG charts have unique IDs, ARIA labels, desc > 80c
     ] : []
   }));
   const plane25 = renderCharts.renderAttachmentPlane(peers25[0], peers25.slice(1));
-  const labels25 = [...plane25.matchAll(/<text x="([0-9.]+)" y="([0-9.]+)" font-size="10\.5"[^>]*text-anchor="([^"]+)">([^<]+)<\/text>/g)];
-  assert.equal(labels25.length, 27);
-  const boxes25 = labels25.map(([, x, y, anchor, text]) => {
-    const lw = Math.ceil(text.length * 6.3 + 4);
-    const x1 = anchor === 'start' ? Number(x) - 2 : Number(x) - lw + 2;
-    const y1 = Number(y) - 11;
-    assert.ok(x1 >= 74, `25-family plane(): label "${text}" encroaches on Y-axis (x1=${x1})`);
-    assert.ok(y1 + 14 <= 96 || y1 >= 110, `25-family plane(): label "${text}" crosses y=4.0 line (y1=${y1})`);
-    return { text, x1, y1, x2: x1 + lw, y2: y1 + 14 };
-  });
-  for (let i = 0; i < boxes25.length; i++) {
-    for (let j = i + 1; j < boxes25.length; j++) {
-      const a = boxes25[i], b = boxes25[j];
-      const hit = !(a.x2 <= b.x1 || a.x1 >= b.x2 || a.y2 <= b.y1 || a.y1 >= b.y2);
-      assert.equal(hit, false, `25-family plane() overlap: "${a.text}" vs "${b.text}"`);
-    }
-  }
+  const missing = (plane25.match(/No room for the name of ([^<]*?)\./) || ['', ''])[1].split(/, | and /).filter(Boolean).length;
+  assert.equal(checkPlaneNames(plane25, '25-family') + missing, 27, 'every point is named in the drawing or in the caption');
 
   // Verify rose wheel stacked legend with long Phase B names has 0 overlaps & 0 viewBox clips
   const longLegendSvg = renderCharts.renderRoseWheel({

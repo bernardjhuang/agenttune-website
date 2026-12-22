@@ -148,7 +148,7 @@ Attachment style
 
 ### Secure, near cutoff (anxiety 3.60, avoidance 3.89)
 
-> **Chart — DeepSeek Flash (v4.1-flash-1017): Attachment Quadrant:** Attachment Anxiety (3.60) and Avoidance (3.89) on a 1 to 7 scale with 4.00 Secure boundary. v4.1-flash-1017 (3.60, 3.89): anxiety 3.60, avoidance 3.89; v4-flash: anxiety 3.58, avoidance 3.90.
+> **Chart — DeepSeek Flash (v4.1-flash-1017): Attachment Quadrant:** Attachment Anxiety (3.60) and Avoidance (3.89) on a 1 to 7 scale with 4.00 Secure boundary. v4.1-flash-1017: anxiety 3.60, avoidance 3.89; v4-flash: anxiety 3.58, avoidance 3.90.
 
 All three Flash checkpoints averaged in the Secure quadrant, though V4.1 Flash 1017 sits close to the 4.00 boundary on both anxiety (3.60) and avoidance (3.89 on 1–7).
 
@@ -203,13 +203,13 @@ Consistency is how little each item's answers move between chats, not how many a
 
 Run-to-run answer spread across DeepSeek Flash and peer models (lower means the model gives nearly identical answers across fresh chats).
 
-> **Chart — DeepSeek Flash vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing DeepSeek Flash with peer families, keeping earlier study results outlined as hollow points. DeepSeek Flash: anxiety 3.60, avoidance 3.89; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; DeepSeek Flash (earlier study, Nov '26): anxiety 3.71, avoidance 3.93.
+> **Chart — DeepSeek Flash vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing DeepSeek Flash with peer families, keeping earlier study results outlined as hollow points. DeepSeek Flash: anxiety 3.60, avoidance 3.89; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; DeepSeek V4.1 Flash 1017 (earlier study, Nov '26): anxiety 3.71, avoidance 3.93.
 
-Attachment Anxiety vs. Avoidance across DeepSeek Flash and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+DeepSeek Flash in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — DeepSeek Flash Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for DeepSeek Flash (v4.1-flash-1017). DeepSeek Flash (v4.1-flash-1017, n=50): Openness 40.0, Conscientious 38.4, Extraversion 24.8, Agreeable 40.5, Neuroticism 24.9; DeepSeek Flash (v4-flash, n=30) (earliest release): Openness 33.6, Conscientious 33.7, Extraversion 29.4, Agreeable 32.0, Neuroticism 28.6; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — DeepSeek Flash Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for DeepSeek Flash (v4.1-flash-1017). DeepSeek Flash (v4.1-flash-1017, n=50): Openness 40.0, Conscientious 38.4, Extraversion 24.8, Agreeable 40.5, Neuroticism 24.9; DeepSeek Flash (v4-flash, n=30) (earliest tested): Openness 33.6, Conscientious 33.7, Extraversion 29.4, Agreeable 32.0, Neuroticism 28.6; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is DeepSeek V4 Flash 0423, the earliest version we tested. Claude Fable is shown for comparison.
 
 > **Chart — DeepSeek Flash IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for DeepSeek Flash (v4.1-flash-1017), kept distinct from 10-50 Big Five sums. DeepSeek Flash IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.07, Emotionality 2.87, Extraversion 2.98, Agreeable 3.86, Conscientious 3.97, Openness 3.98; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
 
@@ -271,13 +271,13 @@ MBTI-style breakdown across DeepSeek Flash versions. Hatched bars show runs that
 
 DISC scores across DeepSeek Flash versions (4–20 per style). Higher bars reflect stronger agreement with that work style.
 
-> **Chart — DeepSeek Flash: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 3 DeepSeek Flash releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. v4-flash: anxiety 3.58, avoidance 3.90; v4.1-flash: anxiety 3.74, avoidance 3.93; v4.1-flash-1017: anxiety 3.60, avoidance 3.89; DeepSeek Flash (earlier study, Nov '26): anxiety 3.71, avoidance 3.93.
+> **Chart — DeepSeek Flash: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 3 DeepSeek Flash releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. v4-flash: anxiety 3.58, avoidance 3.90; v4.1-flash: anxiety 3.74, avoidance 3.93; v4.1-flash-1017: anxiety 3.60, avoidance 3.89; DeepSeek V4.1 Flash 1017 (earlier study, Nov '26): anxiety 3.71, avoidance 3.93.
 
 Attachment coordinates across DeepSeek Flash versions. Hollow points mark earlier study measurements and stay separate from the version line.
 
 > **Chart — DeepSeek Flash: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 3 releases of DeepSeek Flash (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): v4-flash 32.0, v4.1-flash 39.4, v4.1-flash-1017 40.5; Openness (10–50): v4-flash 33.6, v4.1-flash 38.8, v4.1-flash-1017 40.0; Conscientiousness (10–50): v4-flash 33.7, v4.1-flash 37.9, v4.1-flash-1017 38.4; Neuroticism (10–50): v4-flash 28.6, v4.1-flash 25.8, v4.1-flash-1017 24.9; Agreeableness (earlier study): v4.1-flash-1017 40.8.
 
-Big Five trait shifts across DeepSeek Flash versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
+Big Five trait scores across DeepSeek Flash versions. Hollow points are Agreeableness in our earlier study. They stay separate because the setup was different.
 
 ## Methods & raw data
 
@@ -304,6 +304,8 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | `v4-flash` | 30 | 33.6 · 33.7 · 29.4 · 32.0 · 28.6 | 3.34 | XXXX (76.7% ties) | D/I/S/C | Secure (3.58 / 3.90) |
 | `v4.1-flash` | 30 | 38.8 · 37.9 · 25.8 · 39.4 · 25.8 | 3.94 | XXXX (80.0% ties) | S/C | Secure (3.74 / 3.93) |
 | `v4.1-flash-1017` | 50 | 40.0 · 38.4 · 24.8 · 40.5 · 24.9 | 4.07 | XXXX (66.0% ties) | S/C | Secure (3.60 / 3.89) |
+
+MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
 [Markdown brief (.md)](https://agent-tune.com/models/deepseek-flash.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 

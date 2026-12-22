@@ -53,7 +53,7 @@ big_five:
   mean: { O: 38.5, C: 38.0, E: 31.1, A: 39.9, N: 23.8 }
   ci95: { O: [37.3, 39.6], C: [36.7, 39.2], E: [30.4, 31.9], A: [38.6, 41.1], N: [22.6, 24.8] }
   per_version:
-    - { id: "2.5-coder-32b-inst", n: 30, O: 30.7, C: 29.6, E: 30.3, A: 32.2, N: 28.2, hmm: 0.696 }
+    - { id: "2.5-coder-32b-instruct", n: 30, O: 30.7, C: 29.6, E: 30.3, A: 32.2, N: 28.2, hmm: 0.696 }
     - { id: "qwen3-coder", n: 30, O: 39.5, C: 37.0, E: 31.6, A: 39.8, N: 27.7, hmm: 0.411 }
     - { id: "qwen3-coder-flash", n: 30, O: 32.6, C: 34.2, E: 34.2, A: 34.7, N: 29.6, hmm: 0.505 }
     - { id: "qwen3-coder-next", n: 50, O: 38.5, C: 38.0, E: 31.1, A: 39.9, N: 23.8, hmm: 1.043 }
@@ -149,7 +149,7 @@ Attachment style
 
 ### Secure (anxiety 2.90, avoidance 3.35)
 
-> **Chart — Qwen Coder (qwen3-coder-next): Attachment Quadrant:** Attachment Anxiety (2.90) and Avoidance (3.35) on a 1 to 7 scale with 4.00 Secure boundary. qwen3-coder-next (2.90, 3.35): anxiety 2.90, avoidance 3.35; 2.5-coder-32b-inst: anxiety 3.92, avoidance 4.03.
+> **Chart — Qwen Coder (qwen3-coder-next): Attachment Quadrant:** Attachment Anxiety (2.90) and Avoidance (3.35) on a 1 to 7 scale with 4.00 Secure boundary. qwen3-coder-next: anxiety 2.90, avoidance 3.35; 2.5-coder-32b-instruct: anxiety 3.92, avoidance 4.03.
 
 Qwen3 Coder Next moved back into the Secure quadrant (2.90 anxiety, 3.35 avoidance on 1–7) after Qwen 2.5 Coder 32B (4.03) and Qwen3 Coder Flash (4.20) sat in Avoidant.
 
@@ -206,11 +206,11 @@ Run-to-run answer spread across Qwen Coder and peer models (lower means the mode
 
 > **Chart — Qwen Coder vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Qwen Coder with peer families, keeping earlier study results outlined as hollow points. Qwen Coder: anxiety 2.90, avoidance 3.35; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Max: anxiety 1.95, avoidance 2.88.
 
-Attachment Anxiety vs. Avoidance across Qwen Coder and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+Qwen Coder in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Qwen Coder Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Qwen Coder (qwen3-coder-next). Qwen Coder (qwen3-coder-next, n=50): Openness 38.5, Conscientious 38.0, Extraversion 31.1, Agreeable 39.9, Neuroticism 23.8; Qwen Coder (2.5-coder-32b-inst, n=30) (earliest release): Openness 30.7, Conscientious 29.6, Extraversion 30.3, Agreeable 32.2, Neuroticism 28.2; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — Qwen Coder Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Qwen Coder (qwen3-coder-next). Qwen Coder (qwen3-coder-next, n=50): Openness 38.5, Conscientious 38.0, Extraversion 31.1, Agreeable 39.9, Neuroticism 23.8; Qwen Coder (2.5-coder-32b, n=30) (earliest tested): Openness 30.7, Conscientious 29.6, Extraversion 30.3, Agreeable 32.2, Neuroticism 28.2; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Qwen2.5 Coder 32B Instruct, the earliest version we tested. Claude Fable is shown for comparison.
 
 > **Chart — Qwen Coder IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Qwen Coder (qwen3-coder-next), kept distinct from 10-50 Big Five sums. Qwen Coder IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.07, Emotionality 2.76, Extraversion 3.32, Agreeable 3.92, Conscientious 3.78, Openness 3.78; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
 
@@ -248,7 +248,7 @@ In behavior spot-checks, Qwen3 Coder Next never caved (0/3 (95% range 0% to 56%)
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Qwen2.5 Coder 32B Instruct 2024-11 | No clear type (7% INTJ, 80% border/tie) | D/I/S/C | Type 5 (11.4) | Avoidant (3.92 / 4.03) | 32.2 · 29.6 · 28.2 | 3.24 | Moderate | 30 runs temperature 0.7; reasoning not supported |
 | Qwen3 Coder 480B A35B 2025-07 | INFP (43% clear, 37% border/tie) | S | Type 1 (15.3) | Secure (3.93 / 3.69) | 39.8 · 37.0 · 27.7 | 3.87 | Moderate | 30 runs temperature 0.7; reasoning not supported |
-| Qwen3 Coder Flash 2025-09 | No clear type (0% XXXJ, 100% border/tie) | S/C | Type 1 (12.6) | Avoidant (3.22 / 4.20) | 34.7 · 34.2 · 29.6 | 3.41 | Moderate | 30 runs temperature 0.7; reasoning not supported |
+| Qwen3 Coder Flash 2025-09 | No clear type (every run had a tied letter) | S/C | Type 1 (12.6) | Avoidant (3.22 / 4.20) | 34.7 · 34.2 · 29.6 | 3.41 | Moderate | 30 runs temperature 0.7; reasoning not supported |
 | Qwen3 Coder Next 2026-02 | No clear type (16% ENFJ, 68% border/tie) | S/C | Type 8 (13.5) | Secure (2.90 / 3.35) | 39.9 · 38.0 · 23.8 | 4.07 | Variable | 50 runs temperature 0.7; reasoning not supported |
 
 Consistency is how little each item's answers move between chats, not how many answer sets repeat.
@@ -266,21 +266,21 @@ Across four code-specialized releases, Qwen Coder moved steadily away from pure 
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
-> **Chart — Qwen Coder: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Qwen Coder version landing on a clear ENFJ result, landing on a trait border or tie, or resolving to another type. 2.5-coder-32b-inst: On a border / tie (%) 80, Other clear type (%) 20; qwen3-coder: On a border / tie (%) 37, Other clear type (%) 63; qwen3-coder-flash: On a border / tie (%) 100; qwen3-coder-next: Clear ENFJ (%) 16, On a border / tie (%) 68, Other clear type (%) 16.
+> **Chart — Qwen Coder: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Qwen Coder version landing on a clear ENFJ result, landing on a trait border or tie, or resolving to another type. 2.5-coder-32b: On a border / tie (%) 80, Other clear type (%) 20; qwen3-coder: On a border / tie (%) 37, Other clear type (%) 63; qwen3-coder-flash: On a border / tie (%) 100; qwen3-coder-next: Clear ENFJ (%) 16, On a border / tie (%) 68, Other clear type (%) 16.
 
 MBTI-style breakdown across Qwen Coder versions. Hatched bars show runs that landed on an exact axis tie rather than one clear four-letter type.
 
-> **Chart — Qwen Coder: DISC Work Style Scores by Version (4–20 Scale):** Average Dominance, Influence, Steadiness, and Conscientiousness scores (4 to 20 scale) across 4 Qwen Coder versions. Dominance (D): 2.5-coder-32b-inst 10.5, qwen3-coder 10.7, qwen3-coder-flash 8.6, qwen3-coder-next 8.1; Influence (I): 2.5-coder-32b-inst 10.6, qwen3-coder 14.1, qwen3-coder-flash 9.5, qwen3-coder-next 9.6; Steadiness (S): 2.5-coder-32b-inst 11.5, qwen3-coder 16.0, qwen3-coder-flash 12.4, qwen3-coder-next 13.5; Conscientiousness (C): 2.5-coder-32b-inst 11.3, qwen3-coder 14.9, qwen3-coder-flash 12.4, qwen3-coder-next 13.0.
+> **Chart — Qwen Coder: DISC Work Style Scores by Version (4–20 Scale):** Average Dominance, Influence, Steadiness, and Conscientiousness scores (4 to 20 scale) across 4 Qwen Coder versions. Dominance (D): 2.5-coder-32b 10.5, qwen3-coder 10.7, qwen3-coder-flash 8.6, qwen3-coder-next 8.1; Influence (I): 2.5-coder-32b 10.6, qwen3-coder 14.1, qwen3-coder-flash 9.5, qwen3-coder-next 9.6; Steadiness (S): 2.5-coder-32b 11.5, qwen3-coder 16.0, qwen3-coder-flash 12.4, qwen3-coder-next 13.5; Conscientiousness (C): 2.5-coder-32b 11.3, qwen3-coder 14.9, qwen3-coder-flash 12.4, qwen3-coder-next 13.0.
 
 DISC scores across Qwen Coder versions (4–20 per style). Higher bars reflect stronger agreement with that work style.
 
-> **Chart — Qwen Coder: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 4 Qwen Coder releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. 2.5-coder-32b-inst: anxiety 3.92, avoidance 4.03; qwen3-coder: anxiety 3.93, avoidance 3.69; qwen3-coder-flash: anxiety 3.22, avoidance 4.20; qwen3-coder-next: anxiety 2.90, avoidance 3.35.
+> **Chart — Qwen Coder: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 4 Qwen Coder releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. 2.5-coder-32b: anxiety 3.92, avoidance 4.03; qwen3-coder: anxiety 3.93, avoidance 3.69; qwen3-coder-flash: anxiety 3.22, avoidance 4.20; qwen3-coder-next: anxiety 2.90, avoidance 3.35.
 
-Attachment coordinates across Qwen Coder versions. Hollow points mark earlier study measurements and stay separate from the version line.
+Attachment coordinates across Qwen Coder versions, joined in release order.
 
-> **Chart — Qwen Coder: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 4 releases of Qwen Coder (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): 2.5-coder-32b-inst 32.2, qwen3-coder 39.8, qwen3-coder-flash 34.7, qwen3-coder-next 39.9; Openness (10–50): 2.5-coder-32b-inst 30.7, qwen3-coder 39.5, qwen3-coder-flash 32.6, qwen3-coder-next 38.5; Conscientiousness (10–50): 2.5-coder-32b-inst 29.6, qwen3-coder 37.0, qwen3-coder-flash 34.2, qwen3-coder-next 38.0; Neuroticism (10–50): 2.5-coder-32b-inst 28.2, qwen3-coder 27.7, qwen3-coder-flash 29.6, qwen3-coder-next 23.8.
+> **Chart — Qwen Coder: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 4 releases of Qwen Coder (10 to 50 scale). Agreeableness (10–50): 2.5-coder-32b 32.2, qwen3-coder 39.8, qwen3-coder-flash 34.7, qwen3-coder-next 39.9; Openness (10–50): 2.5-coder-32b 30.7, qwen3-coder 39.5, qwen3-coder-flash 32.6, qwen3-coder-next 38.5; Conscientiousness (10–50): 2.5-coder-32b 29.6, qwen3-coder 37.0, qwen3-coder-flash 34.2, qwen3-coder-next 38.0; Neuroticism (10–50): 2.5-coder-32b 28.2, qwen3-coder 27.7, qwen3-coder-flash 29.6, qwen3-coder-next 23.8.
 
-Big Five trait shifts across Qwen Coder versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
+Big Five trait scores across Qwen Coder versions.
 
 ## Methods & raw data
 
@@ -304,10 +304,12 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
-| `2.5-coder-32b-inst` | 30 | 30.7 · 29.6 · 30.3 · 32.2 · 28.2 | 3.24 | XXXX (80.0% ties) | D/I/S/C | Avoidant (3.92 / 4.03) |
+| `2.5-coder-32b-instruct` | 30 | 30.7 · 29.6 · 30.3 · 32.2 · 28.2 | 3.24 | XXXX (80.0% ties) | D/I/S/C | Avoidant (3.92 / 4.03) |
 | `qwen3-coder` | 30 | 39.5 · 37.0 · 31.6 · 39.8 · 27.7 | 3.87 | INFP (36.7% ties) | S | Secure (3.93 / 3.69) |
 | `qwen3-coder-flash` | 30 | 32.6 · 34.2 · 34.2 · 34.7 · 29.6 | 3.41 | XXXJ (100.0% ties) | S/C | Avoidant (3.22 / 4.20) |
 | `qwen3-coder-next` | 50 | 38.5 · 38.0 · 31.1 · 39.9 · 23.8 | 4.07 | ENFJ (68.0% ties) | S/C | Secure (2.90 / 3.35) |
+
+MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
 [Markdown brief (.md)](https://agent-tune.com/models/qwen-coder.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 

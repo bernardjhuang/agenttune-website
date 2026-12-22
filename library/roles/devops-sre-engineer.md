@@ -58,6 +58,7 @@ Infrastructure agents carry the highest real-world blast radius in any team. In 
 - Primary evidence: [Do Bold Prompts Make AI Agents Skip Safety Checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort) (n = 240)
 - Secondary evidence: [Do AI Models Obey System Prompts Over User Overrides?](https://agent-tune.com/research/ai-system-vs-user-persona-precedence) (n = 200)
 - Template length: 1,308 characters and 7 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
+- Model comparison: the [role page](https://agent-tune.com/library/roles/devops-sre-engineer) ranks model families for this role by a weighted estimate from their questionnaire scores. It does not measure job performance. Numbers: [specialist-roles-analysis.json](https://agent-tune.com/research/data/specialist-roles-analysis.json).
 
 ## FAQ
 

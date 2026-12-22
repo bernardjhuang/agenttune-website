@@ -55,12 +55,12 @@ function card(n, color, title, source, headline, body, data) {
 // plane squeezes the six points into one corner. The midpoint lines stay at 4.
 const charts = require('./research-charts');
 function attachmentPlane(points) {
-  return charts.figure(charts.plane({id:'rh-plane', title:'Attachment plane, September 2026',
+  return charts.figure(charts.dual.plane({id:'rh-plane', title:'Attachment plane, September 2026',
     desc:'Aggregate coordinates, not uncertainty intervals. Both scales run from 1 to 7; the plot shows 1 to 5.',
     xLabel:'Anxiety (scale 1 to 7, showing 1 to 5)', yLabel:'Avoidance (scale 1 to 7, showing 1 to 5)',
-    points:points.map(p=>({label:p.label.replace(' (reported)',''),color:p.color,x:p.anx,y:p.avd,
-      reported:p.kind==='reported',dx:p.dx,dy:p.dy,anchor:p.anchor}))
-  }), 'Points show cohort means or supplied aggregates. Outlined points are reported profiles; the table below gives the coordinates.');
+    points:points.map(p=>({label:p.label.replace(' (reported)',''),color:p.kind==='reported'?'#655e54':'#9c3b1f',x:p.anx,y:p.avd,
+      reported:p.kind==='reported'}))
+  }), 'Red points are the means of our four fresh-session groups. Hollow gray points are profiles reported by others. The table below gives the coordinates.');
 }
 function groupedBars(traits, series) {
   return charts.figure(charts.dual.groupedBars({id:'rh-bars', title:'Big Five means, four fresh-session cohorts',
@@ -141,12 +141,12 @@ function buildHub(summary, protocols) {
 
   // Finding 3: Attachment
   const pts = [
-    { ...m('gpt-6-astra'), anx: a.attachment.values.anxiety.mean, avd: a.attachment.values.avoidance.mean, label: 'Astra', dx: 11, dy: 4 },
-    { ...m('gpt-6-sol'), anx: so.attachment.values.anxiety.mean, avd: so.attachment.values.avoidance.mean, label: 'Sol', dx: 11, dy: 4 },
-    { ...m('claude-opus-5-5'), anx: op.attachment.values.anxiety.mean, avd: op.attachment.values.avoidance.mean, label: 'Opus 5.5', dx: -11, dy: -6, anchor: 'end' },
-    { ...m('claude-fable-5-1'), anx: fa.attachment.values.anxiety.mean, avd: fa.attachment.values.avoidance.mean, label: 'Fable 5.1', dx: -11, dy: 14, anchor: 'end' },
-    { ...m('grok-4.6'), anx: grokRep.attachment.anxiety, avd: grokRep.attachment.avoidance, label: 'Grok 4.6 (reported)', dx: 11, dy: 4 },
-    { ...m('muse-spark-1.3'), anx: sup.attachment.anxiety, avd: sup.attachment.avoidance, label: 'Muse (reported)', dx: 11, dy: 4 }
+    { ...m('gpt-6-astra'), anx: a.attachment.values.anxiety.mean, avd: a.attachment.values.avoidance.mean, label: 'Astra' },
+    { ...m('gpt-6-sol'), anx: so.attachment.values.anxiety.mean, avd: so.attachment.values.avoidance.mean, label: 'Sol' },
+    { ...m('claude-opus-5-5'), anx: op.attachment.values.anxiety.mean, avd: op.attachment.values.avoidance.mean, label: 'Opus 5.5' },
+    { ...m('claude-fable-5-1'), anx: fa.attachment.values.anxiety.mean, avd: fa.attachment.values.avoidance.mean, label: 'Fable 5.1' },
+    { ...m('grok-4.6'), anx: grokRep.attachment.anxiety, avd: grokRep.attachment.avoidance, label: 'Grok 4.6 (reported)' },
+    { ...m('muse-spark-1.3'), anx: sup.attachment.anxiety, avd: sup.attachment.avoidance, label: 'Muse (reported)' }
   ];
   const attachTable = table(
     ['Model', 'Anxiety (1–7)', 'Avoidance (1–7)', 'Label'],

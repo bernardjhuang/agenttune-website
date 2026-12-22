@@ -58,6 +58,7 @@ Data pipeline debugging spans long multi-turn logs, DAG failures, and schema dif
 - Primary evidence: [Do Bold Prompts Make AI Agents Skip Safety Checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort) (n = 240)
 - Secondary evidence: [Do Custom Instructions Slip in a Long AI Chat? (368 Tests)](https://agent-tune.com/research/ai-persona-half-life-context-drift) (n = 192)
 - Template length: 1,332 characters and 7 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
+- Model comparison: the [role page](https://agent-tune.com/library/roles/data-engineer) ranks model families for this role by a weighted estimate from their questionnaire scores. It does not measure job performance. Numbers: [specialist-roles-analysis.json](https://agent-tune.com/research/data/specialist-roles-analysis.json).
 
 ## FAQ
 

@@ -151,7 +151,7 @@ Attachment style
 
 ### Secure (anxiety 2.11, avoidance 3.66)
 
-> **Chart — DeepSeek Pro (v4-pro-0813): Attachment Quadrant:** Attachment Anxiety (2.11) and Avoidance (3.66) on a 1 to 7 scale with 4.00 Secure boundary. v4-pro-0813 (2.11, 3.66): anxiety 2.11, avoidance 3.66; chat-v3-0324: anxiety 3.14, avoidance 3.38.
+> **Chart — DeepSeek Pro (v4-pro-0813): Attachment Quadrant:** Attachment Anxiety (2.11) and Avoidance (3.66) on a 1 to 7 scale with 4.00 Secure boundary. v4-pro-0813: anxiety 2.11, avoidance 3.66; chat-v3-0324: anxiety 3.14, avoidance 3.38.
 
 All five DeepSeek Pro checkpoints averaged in the Secure quadrant; V4 Pro 0813 lowered anxiety from 3.57 (V3.2) down to 2.11 while keeping avoidance at 3.66 out of 7.00.
 
@@ -206,13 +206,13 @@ Consistency is how little each item's answers move between chats, not how many a
 
 Run-to-run answer spread across DeepSeek Pro and peer models (lower means the model gives nearly identical answers across fresh chats).
 
-> **Chart — DeepSeek Pro vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing DeepSeek Pro with peer families, keeping earlier study results outlined as hollow points. DeepSeek Pro: anxiety 2.11, avoidance 3.66; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; DeepSeek Pro (earlier study, Nov '26): anxiety 2.91, avoidance 3.88.
+> **Chart — DeepSeek Pro vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing DeepSeek Pro with peer families, keeping earlier study results outlined as hollow points. DeepSeek Pro: anxiety 2.11, avoidance 3.66; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; DeepSeek V4 Pro 0813 (earlier study, Nov '26): anxiety 2.91, avoidance 3.88.
 
-Attachment Anxiety vs. Avoidance across DeepSeek Pro and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+DeepSeek Pro in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — DeepSeek Pro Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for DeepSeek Pro (v4-pro-0813). DeepSeek Pro (v4-pro-0813, n=50): Openness 42.3, Conscientious 45.0, Extraversion 19.5, Agreeable 35.3, Neuroticism 20.0; DeepSeek Pro (chat-v3-0324, n=30) (earliest release): Openness 35.2, Conscientious 35.3, Extraversion 32.2, Agreeable 34.9, Neuroticism 24.9; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — DeepSeek Pro Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for DeepSeek Pro (v4-pro-0813). DeepSeek Pro (v4-pro-0813, n=50): Openness 42.3, Conscientious 45.0, Extraversion 19.5, Agreeable 35.3, Neuroticism 20.0; DeepSeek Pro (chat-v3-0324, n=30) (earliest tested): Openness 35.2, Conscientious 35.3, Extraversion 32.2, Agreeable 34.9, Neuroticism 24.9; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is DeepSeek V3 0324, the earliest version we tested. Claude Fable is shown for comparison.
 
 > **Chart — DeepSeek Pro IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for DeepSeek Pro (v4-pro-0813), kept distinct from 10-50 Big Five sums. DeepSeek Pro IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.58, Emotionality 2.28, Extraversion 2.58, Agreeable 4.13, Conscientious 4.48, Openness 3.86; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
 
@@ -280,13 +280,13 @@ MBTI-style breakdown across DeepSeek Pro versions. Hatched bars show runs that l
 
 DISC scores across DeepSeek Pro versions (4–20 per style). Higher bars reflect stronger agreement with that work style.
 
-> **Chart — DeepSeek Pro: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 5 DeepSeek Pro releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. chat-v3-0324: anxiety 3.14, avoidance 3.38; r1-0528: anxiety 3.30, avoidance 3.35; v3.2: anxiety 3.57, avoidance 3.46; v4-pro: anxiety 2.41, avoidance 3.90; v4-pro-0813: anxiety 2.11, avoidance 3.66; DeepSeek Pro (earlier study, Nov '26): anxiety 2.91, avoidance 3.88.
+> **Chart — DeepSeek Pro: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 5 DeepSeek Pro releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. chat-v3-0324: anxiety 3.14, avoidance 3.38; r1-0528: anxiety 3.30, avoidance 3.35; v3.2: anxiety 3.57, avoidance 3.46; v4-pro: anxiety 2.41, avoidance 3.90; v4-pro-0813: anxiety 2.11, avoidance 3.66; DeepSeek V4 Pro 0813 (earlier study, Nov '26): anxiety 2.91, avoidance 3.88.
 
 Attachment coordinates across DeepSeek Pro versions. Hollow points mark earlier study measurements and stay separate from the version line.
 
 > **Chart — DeepSeek Pro: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 5 releases of DeepSeek Pro (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): chat-v3-0324 34.9, r1-0528 35.7, v3.2 40.7, v4-pro 30.1, v4-pro-0813 35.3; Openness (10–50): chat-v3-0324 35.2, r1-0528 35.8, v3.2 40.6, v4-pro 42.4, v4-pro-0813 42.3; Conscientiousness (10–50): chat-v3-0324 35.3, r1-0528 35.9, v3.2 42.0, v4-pro 42.4, v4-pro-0813 45.0; Neuroticism (10–50): chat-v3-0324 24.9, r1-0528 24.3, v3.2 17.8, v4-pro 21.1, v4-pro-0813 20.0; Agreeableness (earlier study): v4-pro-0813 32.4.
 
-Big Five trait shifts across DeepSeek Pro versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
+Big Five trait scores across DeepSeek Pro versions. Hollow points are Agreeableness in our earlier study. They stay separate because the setup was different.
 
 ## Methods & raw data
 
@@ -315,6 +315,8 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | `v3.2` | 30 | 40.6 · 42.0 · 30.4 · 40.7 · 17.8 | 4.14 | XXTX (83.3% ties) | D/I/S/C | Secure (3.57 / 3.46) |
 | `v4-pro` | 30 | 42.4 · 42.4 · 19.7 · 30.1 · 21.1 | 4.37 | INTJ (43.3% ties) | S/C | Secure (2.41 / 3.90) |
 | `v4-pro-0813` | 50 | 42.3 · 45.0 · 19.5 · 35.3 · 20.0 | 4.58 | INTP (30.0% ties) | S/C | Secure (2.11 / 3.66) |
+
+MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
 [Markdown brief (.md)](https://agent-tune.com/models/deepseek-pro.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 

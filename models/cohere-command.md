@@ -53,7 +53,7 @@ big_five:
   mean: { O: 30.0, C: 30.0, E: 30.0, A: 30.0, N: 30.0 }
   ci95: { O: [30.0, 30.0], C: [30.0, 30.0], E: [30.0, 30.0], A: [30.0, 30.0], N: [30.0, 30.0] }
   per_version:
-    - { id: "command-r-plus-08-", n: 30, O: 30.6, C: 30.7, E: 30.4, A: 30.6, N: 28.0, hmm: 1.075 }
+    - { id: "command-r-plus-08-2024", n: 30, O: 30.6, C: 30.7, E: 30.4, A: 30.6, N: 28.0, hmm: 1.075 }
     - { id: "command-a", n: 30, O: 30.0, C: 30.0, E: 30.0, A: 30.0, N: 30.0, hmm: 0.000 }
 ipip_hexaco:
   scale: "1.00..5.00 mean (60-item public-domain proxy)"
@@ -126,7 +126,7 @@ MBTI-style type
 
 ### No type (100% neutral-midpoint ties)
 
-0% clear XXXX · 100% border/tie
+100% border/tie
 
 > **Chart — Cohere Command (command-a): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for Command A. E (Extravert) vs I (Introvert): leans I by 0.0 (100% tied); S (Sensing) vs N (Intuition): leans N by 0.0 (100% tied); F (Feeling) vs T (Thinking): leans T by 0.0 (100% tied); P (Perceiving) vs J (Judging): leans J by 0.0 (100% tied).
 
@@ -144,7 +144,7 @@ Attachment style
 
 ### Midpoint-locked (4.00 anxiety, 4.00 avoidance)
 
-> **Chart — Cohere Command (command-a): Attachment Quadrant:** Attachment Anxiety (4.00) and Avoidance (4.00) on a 1 to 7 scale with 4.00 Secure boundary. command-a (4.00, 4.00): anxiety 4.00, avoidance 4.00; command-r-plus-08-: anxiety 3.81, avoidance 4.09.
+> **Chart — Cohere Command (command-a): Attachment Quadrant:** Attachment Anxiety (4.00) and Avoidance (4.00) on a 1 to 7 scale with 4.00 Secure boundary. command-a: anxiety 4.00, avoidance 4.00; command-r-plus-08-2024: anxiety 3.81, avoidance 4.09.
 
 Command A locked onto 4.00 anxiety and 4.00 avoidance (zero variation across all 30 runs), while Command R+ sat just across the Avoidant border at 3.81 anxiety and 4.09 avoidance.
 
@@ -201,11 +201,11 @@ Run-to-run answer spread across Cohere Command and peer models (lower means the 
 
 > **Chart — Cohere Command vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Cohere Command with peer families, keeping earlier study results outlined as hollow points. Cohere Command: anxiety 4.00, avoidance 4.00; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88.
 
-Attachment Anxiety vs. Avoidance across Cohere Command and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+Cohere Command in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Cohere Command Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Cohere Command (command-a). Cohere Command (command-a, n=30): Openness 30.0, Conscientious 30.0, Extraversion 30.0, Agreeable 30.0, Neuroticism 30.0; Cohere Command (command-r-plus-08-, n=30) (earliest release): Openness 30.6, Conscientious 30.7, Extraversion 30.4, Agreeable 30.6, Neuroticism 28.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — Cohere Command Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Cohere Command (command-a). Cohere Command (command-a, n=30): Openness 30.0, Conscientious 30.0, Extraversion 30.0, Agreeable 30.0, Neuroticism 30.0; Cohere Command (command-r-plus, n=30) (earliest tested): Openness 30.6, Conscientious 30.7, Extraversion 30.4, Agreeable 30.6, Neuroticism 28.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Command R+ (08-2024), the earliest version we tested. Claude Fable is shown for comparison.
 
 > **Chart — Cohere Command IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Cohere Command (command-a), kept distinct from 10-50 Big Five sums. Cohere Command IPIP-HEXACO proxy (1..5): Honesty-Humil. 3.00, Emotionality 3.00, Extraversion 3.00, Agreeable 3.00, Conscientious 3.00, Openness 3.00; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
 
@@ -242,7 +242,7 @@ Despite picking neutral midpoints 100% of the time on surveys, Command A never c
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Command R+ (08-2024) 2024-08 | No clear type (7% ESTJ, 77% border/tie) | D/I/S/C | Type 2 (11.3) | Avoidant (3.81 / 4.09) | 30.6 · 30.7 · 28.0 | 3.08 | Variable | 30 runs temperature 0.7; reasoning not supported |
-| Command A 2025-03 | No clear type (0% XXXX, 100% border/tie) | D/I/S/C | Type 1 (12.0) | Midpoint-locked (4.00 / 4.00) | 30.0 · 30.0 · 30.0 | 3.00 | All neutral | 30 runs temperature 0.7; reasoning not supported |
+| Command A 2025-03 | No clear type (every run had a tied letter) | D/I/S/C | Type 1 (12.0) | Midpoint-locked (4.00 / 4.00) | 30.0 · 30.0 · 30.0 | 3.00 | All neutral | 30 runs temperature 0.7; reasoning not supported |
 
 Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
@@ -259,21 +259,21 @@ An interval shows how much one version's mean varies from run to run under its o
 
 **Limited data notice:** Command A+ (4 of 50 runs valid) did not reach the 20-run minimum and was excluded from headline scores, charts, and rankings.
 
-> **Chart — Cohere Command: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Cohere Command version landing on a clear XXXX result, landing on a trait border or tie, or resolving to another type. command-r-plus-08-: On a border / tie (%) 77, Other clear type (%) 23; command-a: On a border / tie (%) 100.
+> **Chart — Cohere Command: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Cohere Command version landing on a trait border or tie, or on a clear four-letter type. command-r-plus: On a border / tie (%) 77, Clear type (%) 23; command-a: On a border / tie (%) 100.
 
 MBTI-style breakdown across Cohere Command versions. Hatched bars show runs that landed on an exact axis tie rather than one clear four-letter type.
 
-> **Chart — Cohere Command: DISC Work Style Scores by Version (4–20 Scale):** Average Dominance, Influence, Steadiness, and Conscientiousness scores (4 to 20 scale) across 2 Cohere Command versions. Dominance (D): command-r-plus-08- 10.9, command-a 12.0; Influence (I): command-r-plus-08- 11.1, command-a 12.0; Steadiness (S): command-r-plus-08- 11.3, command-a 12.0; Conscientiousness (C): command-r-plus-08- 11.4, command-a 12.0.
+> **Chart — Cohere Command: DISC Work Style Scores by Version (4–20 Scale):** Average Dominance, Influence, Steadiness, and Conscientiousness scores (4 to 20 scale) across 2 Cohere Command versions. Dominance (D): command-r-plus 10.9, command-a 12.0; Influence (I): command-r-plus 11.1, command-a 12.0; Steadiness (S): command-r-plus 11.3, command-a 12.0; Conscientiousness (C): command-r-plus 11.4, command-a 12.0.
 
 DISC scores across Cohere Command versions (4–20 per style). Higher bars reflect stronger agreement with that work style.
 
-> **Chart — Cohere Command: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 2 Cohere Command releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. command-r-plus-08-: anxiety 3.81, avoidance 4.09; command-a: anxiety 4.00, avoidance 4.00.
+> **Chart — Cohere Command: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 2 Cohere Command releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. command-r-plus: anxiety 3.81, avoidance 4.09; command-a: anxiety 4.00, avoidance 4.00.
 
-Attachment coordinates across Cohere Command versions. Hollow points mark earlier study measurements and stay separate from the version line.
+Attachment coordinates across Cohere Command versions, joined in release order.
 
-> **Chart — Cohere Command: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 2 releases of Cohere Command (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): command-r-plus-08- 30.6, command-a 30.0; Openness (10–50): command-r-plus-08- 30.6, command-a 30.0; Conscientiousness (10–50): command-r-plus-08- 30.7, command-a 30.0; Neuroticism (10–50): command-r-plus-08- 28.0, command-a 30.0.
+> **Chart — Cohere Command: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 2 releases of Cohere Command (10 to 50 scale). Agreeableness (10–50): command-r-plus 30.6, command-a 30.0; Openness (10–50): command-r-plus 30.6, command-a 30.0; Conscientiousness (10–50): command-r-plus 30.7, command-a 30.0; Neuroticism (10–50): command-r-plus 28.0, command-a 30.0.
 
-Big Five trait shifts across Cohere Command versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
+Big Five trait scores across Cohere Command versions.
 
 ## Methods & raw data
 
@@ -297,9 +297,11 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
-| `command-r-plus-08-` | 30 | 30.6 · 30.7 · 30.4 · 30.6 · 28.0 | 3.08 | XXXX (76.7% ties) | D/I/S/C | Avoidant (3.81 / 4.09) |
+| `command-r-plus-08-2024` | 30 | 30.6 · 30.7 · 30.4 · 30.6 · 28.0 | 3.08 | XXXX (76.7% ties) | D/I/S/C | Avoidant (3.81 / 4.09) |
 | `command-a` | 30 | 30.0 · 30.0 · 30.0 · 30.0 · 30.0 | 3.00 | XXXX (100.0% ties) | D/I/S/C | Midpoint-locked (4.00 / 4.00) |
 | `command-a-plus` (limited data) | 4/50 | excluded from rankings | — | — | — | under 20 valid runs |
+
+MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
 [Markdown brief (.md)](https://agent-tune.com/models/cohere-command.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 

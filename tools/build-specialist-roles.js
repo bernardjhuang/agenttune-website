@@ -335,7 +335,7 @@ function buildHubBudgetChart(analysis) {
   });
   return charts.figure(
     svg,
-    `Every Specialist Role template averages ${analysis.summary.mean_active_rules} active rules (${analysis.summary.mean_characters} characters, ~${analysis.summary.mean_approx_tokens} tokens, 0 lint findings), a short list that costs little in our instruction-count study (n = 192; no cliff was shown).`
+    `The ${ROLES.length} role templates average ${analysis.summary.mean_active_rules} rules and about ${(Math.round(analysis.summary.mean_characters / 100) * 100).toLocaleString("en-US")} characters. Lists that short cost little in our instruction-count study (n = 192), which showed no sudden drop.`
   );
 }
 
@@ -399,6 +399,7 @@ function buildRoleMarkdown(role, roleAnalysis, revision) {
     `- ${studyLine("Primary evidence", roleAnalysis.primary_study)}`,
     `- ${studyLine("Secondary evidence", roleAnalysis.secondary_study)}`,
     `- Template length: ${tel.characters.toLocaleString("en-US")} characters and ${tel.active_rules} rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.`,
+    `- Model comparison: the [role page](https://agent-tune.com/library/roles/${role.slug}) ranks model families for this role by a weighted estimate from their questionnaire scores. It does not measure job performance. Numbers: [specialist-roles-analysis.json](https://agent-tune.com/research/data/specialist-roles-analysis.json).`,
     "",
     "## FAQ",
     "",

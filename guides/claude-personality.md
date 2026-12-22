@@ -199,7 +199,7 @@ We recorded 100 fresh OpenRouter runs per model in November 2026. A later run of
 
 Claude models sit high on Conscientiousness (42–47.2) and Agreeableness (44.5–46.7) with very calm Neuroticism (10.4–15.0).
 
-> **Chart — Claude MBTI Labels vs. Tied Axes (100 Fresh Runs per Model):** Compares resolved INTJ runs vs tie-broken INTJ counts across Claude Fable 5.2, Opus 5.5, Sonnet 5.5 (Nov 2026), and Opus 5.5 (Sept 2026). Fable 5.2 (Nov): Resolved INTJ 100; Opus 5.5 (Nov): Resolved INTJ 58, Tie-rule INTJ (IXTJ / INXJ) 42; Sonnet 5.5 (Nov): Resolved INTJ 52, Tie-rule INTJ (IXTJ / INXJ) 48; Opus 5.5 (Sep): Resolved INTJ 84, Tie-rule INTJ (IXTJ / INXJ) 10, INFJ / ENTJ 6.
+> **Chart — Clear MBTI Type or a Tied Letter, by Claude Version (%):** Share of 100 fresh chats per model that gave a clear INTJ, gave INTJ only after breaking a tie on one letter, or gave another type. Fable 5.2 (Nov): Clear INTJ 100; Opus 5.5 (Nov): Clear INTJ 58, Tied on a letter 42; Sonnet 5.5 (Nov): Clear INTJ 52, Tied on a letter 48; Opus 5.5 (Sep): Clear INTJ 84, Tied on a letter 10, INFJ or ENTJ 6.
 
 Opus tied on Sensing versus Intuition in 42 runs. Sonnet tied on Thinking versus Feeling in 48.
 

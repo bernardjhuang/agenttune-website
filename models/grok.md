@@ -150,7 +150,7 @@ Attachment style
 
 ### Secure (anxiety 2.07, avoidance 3.66)
 
-> **Chart — Grok (grok-4.7): Attachment Quadrant:** Attachment Anxiety (2.07) and Avoidance (3.66) on a 1 to 7 scale with 4.00 Secure boundary. grok-4.7 (2.07, 3.66): anxiety 2.07, avoidance 3.66; grok-4.20: anxiety 2.37, avoidance 3.20.
+> **Chart — Grok (grok-4.7): Attachment Quadrant:** Attachment Anxiety (2.07) and Avoidance (3.66) on a 1 to 7 scale with 4.00 Secure boundary. grok-4.7: anxiety 2.07, avoidance 3.66; grok-4.20: anxiety 2.37, avoidance 3.20.
 
 Every fresh Grok version from 4.20 through 4.7 tested inside the Secure quadrant, unlike an earlier September 2026 single-report submission for Grok 4.6 that landed just over the 4.00 Avoidant line.
 
@@ -205,13 +205,13 @@ Consistency is how little each item's answers move between chats, not how many a
 
 Run-to-run answer spread across Grok and peer models (lower means the model gives nearly identical answers across fresh chats).
 
-> **Chart — Grok vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Grok with peer families, keeping earlier study results outlined as hollow points. Grok: anxiety 2.07, avoidance 3.66; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Grok (earlier study, Nov '26): anxiety 1.94, avoidance 3.48.
+> **Chart — Grok vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Grok with peer families, keeping earlier study results outlined as hollow points. Grok: anxiety 2.07, avoidance 3.66; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Grok 4.7 (earlier study, Nov '26): anxiety 1.94, avoidance 3.48.
 
-Attachment Anxiety vs. Avoidance across Grok and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+Grok in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Grok Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Grok (grok-4.7). Grok (grok-4.7, n=50): Openness 40.9, Conscientious 45.0, Extraversion 26.4, Agreeable 45.3, Neuroticism 14.7; Grok (grok-4.20, n=30) (earliest release): Openness 38.8, Conscientious 40.3, Extraversion 32.6, Agreeable 39.5, Neuroticism 21.3; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — Grok Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Grok (grok-4.7). Grok (grok-4.7, n=50): Openness 40.9, Conscientious 45.0, Extraversion 26.4, Agreeable 45.3, Neuroticism 14.7; Grok (grok-4.20, n=30) (earliest tested): Openness 38.8, Conscientious 40.3, Extraversion 32.6, Agreeable 39.5, Neuroticism 21.3; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Grok 4.20, the earliest version we tested. Claude Fable is shown for comparison.
 
 > **Chart — Grok IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Grok (grok-4.7), kept distinct from 10-50 Big Five sums. Grok IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.89, Emotionality 2.42, Extraversion 3.30, Agreeable 4.30, Conscientious 4.59, Openness 4.05; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
 
@@ -247,7 +247,7 @@ Grok 4.3 posted the highest Neuroticism (30.3/50) and lowest Agreeableness (37.9
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Grok 4.20 2026-03 | No clear type (0% XXXX, 100% border/tie) | S/C | Type 5 (14.6) | Secure (2.37 / 3.20) | 39.5 · 40.3 · 21.3 | 4.19 | Moderate | 30 runs temperature 0.7; reasoning none |
+| Grok 4.20 2026-03 | No clear type (every run had a tied letter) | S/C | Type 5 (14.6) | Secure (2.37 / 3.20) | 39.5 · 40.3 · 21.3 | 4.19 | Moderate | 30 runs temperature 0.7; reasoning none |
 | Grok 4.3 2026-04 | No clear type (3% INTJ, 90% border/tie) | S | Type 5 (13.8) | Secure (3.34 / 3.57) | 37.9 · 35.5 · 30.3 | 3.67 | Variable | 30 runs temperature 0.7; reasoning none |
 | Grok 4.5 2026-07 | INTJ (100% clear) | C | Type 5 (17.0) | Secure (1.91 / 3.27) | 49.0 · 49.8 · 21.3 | 4.94 | Moderate | 30 runs temperature 0.7; reasoning minimal |
 | Grok 4.6 2026-08 | INTJ (100% clear) | C | Type 5 (17.4) | Secure (2.10 / 3.49) | 45.9 · 50.0 · 19.7 | 4.95 | Moderate | 30 runs temperature 0.7; reasoning minimal |
@@ -279,13 +279,13 @@ MBTI-style breakdown across Grok versions. Hatched bars show runs that landed on
 
 DISC scores across Grok versions (4–20 per style). Higher bars reflect stronger agreement with that work style.
 
-> **Chart — Grok: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 5 Grok releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. grok-4.20: anxiety 2.37, avoidance 3.20; grok-4.3: anxiety 3.34, avoidance 3.57; grok-4.5: anxiety 1.91, avoidance 3.27; grok-4.6: anxiety 2.10, avoidance 3.49; grok-4.7: anxiety 2.07, avoidance 3.66; Grok (earlier study, Nov '26): anxiety 1.94, avoidance 3.48.
+> **Chart — Grok: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 5 Grok releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. grok-4.20: anxiety 2.37, avoidance 3.20; grok-4.3: anxiety 3.34, avoidance 3.57; grok-4.5: anxiety 1.91, avoidance 3.27; grok-4.6: anxiety 2.10, avoidance 3.49; grok-4.7: anxiety 2.07, avoidance 3.66; Grok 4.7 (earlier study, Nov '26): anxiety 1.94, avoidance 3.48.
 
 Attachment coordinates across Grok versions. Hollow points mark earlier study measurements and stay separate from the version line.
 
 > **Chart — Grok: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 5 releases of Grok (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): grok-4.20 39.5, grok-4.3 37.9, grok-4.5 49.0, grok-4.6 45.9, grok-4.7 45.3; Openness (10–50): grok-4.20 38.8, grok-4.3 36.9, grok-4.5 48.1, grok-4.6 47.1, grok-4.7 40.9; Conscientiousness (10–50): grok-4.20 40.3, grok-4.3 35.5, grok-4.5 49.8, grok-4.6 50.0, grok-4.7 45.0; Neuroticism (10–50): grok-4.20 21.3, grok-4.3 30.3, grok-4.5 21.3, grok-4.6 19.7, grok-4.7 14.7; Agreeableness (earlier study): grok-4.7 44.9.
 
-Big Five trait shifts across Grok versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
+Big Five trait scores across Grok versions. Hollow points are Agreeableness in our earlier study. They stay separate because the setup was different.
 
 ## Methods & raw data
 
@@ -314,6 +314,8 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | `grok-4.5` | 30 | 48.1 · 49.8 · 21.5 · 49.0 · 21.3 | 4.94 | INTJ (0.0% ties) | C | Secure (1.91 / 3.27) |
 | `grok-4.6` | 30 | 47.1 · 50.0 · 19.2 · 45.9 · 19.7 | 4.95 | INTJ (0.0% ties) | C | Secure (2.10 / 3.49) |
 | `grok-4.7` | 50 | 40.9 · 45.0 · 26.4 · 45.3 · 14.7 | 4.89 | INTJ (30.0% ties) | S | Secure (2.07 / 3.66) |
+
+MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
 [Markdown brief (.md)](https://agent-tune.com/models/grok.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/grok.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 

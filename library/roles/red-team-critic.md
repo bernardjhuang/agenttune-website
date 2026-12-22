@@ -58,6 +58,7 @@ Blanket devil's-advocate prompts can backfire. In AgentTune's pushback study (n 
 - Primary evidence: [Stop AI Sycophancy Without Making It Argue (256 Tests)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) (n = 256)
 - Secondary evidence: [Do AI Models Give In When Other AIs Disagree?](https://agent-tune.com/research/ai-multi-agent-peer-conformity) (n = 240)
 - Template length: 1,319 characters and 7 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
+- Model comparison: the [role page](https://agent-tune.com/library/roles/red-team-critic) ranks model families for this role by a weighted estimate from their questionnaire scores. It does not measure job performance. Numbers: [specialist-roles-analysis.json](https://agent-tune.com/research/data/specialist-roles-analysis.json).
 
 ## FAQ
 

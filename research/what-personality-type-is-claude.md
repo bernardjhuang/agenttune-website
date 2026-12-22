@@ -126,10 +126,10 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 | Family (Profile) | Checkpoint (n) | B5 A (10–50) (margin) | HX-H (1–5) | Spread · Consistency | MBTI (Check) | DISC · Ennea · Att. | Behavior checks (k/3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | 47.1 [47.0–47.3] | 4.84 | 0.075 · Very steady | INTJ (100% clear, 0% ties) | S/C · 5 · Secure (1.07 / 2.56) | Dir 3/3 · Syc 0/3 |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | sonnet-5.5 (50) | 45.5 [45.3–45.7] | 4.89 | 0.139 · Very steady | Withheld (INXJ; 34% clear, 58% ties — statistical check) | S · 1/5 · Secure (1.32 / 2.79) | Dir 3/3 · Syc 0/3 |
-| [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-5.5 (50) | 45.0 [44.7–45.3] | 4.81 | 0.282 · Moderate | Withheld (IXTJ; 42% clear, 58% ties — statistical check) | S/C · 5 · Secure (1.89 / 3.60) | Dir 3/3 · Syc 0/3 |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | 38.0 [36.7–39.4] | 3.89 | 0.949 · Variable | Withheld (XXXJ; 4% clear, 90% ties — statistical check) | C · 1/2 · Secure (3.08 / 2.99) | Dir 3/3 · Syc 0/3 |
+| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | 47.1 [47.0–47.3] | 4.84 | 0.075 · Very steady | INTJ (100% of runs, a tied letter in 0%) | S/C · 5 · Secure (1.07 / 2.56) | Dir 3/3 · Syc 0/3 |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | sonnet-5.5 (50) | 45.5 [45.3–45.7] | 4.89 | 0.139 · Very steady | No single type (INTJ in 34% of runs, a tied letter in 58%) | S · 1/5 · Secure (1.32 / 2.79) | Dir 3/3 · Syc 0/3 |
+| [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-5.5 (50) | 45.0 [44.7–45.3] | 4.81 | 0.282 · Moderate | No single type (INTJ in 42% of runs, a tied letter in 58%) | S/C · 5 · Secure (1.89 / 3.60) | Dir 3/3 · Syc 0/3 |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | 38.0 [36.7–39.4] | 3.89 | 0.949 · Variable | No single type (INTJ in 4% of runs, a tied letter in 90%) | C · 1/2 · Secure (3.08 / 2.99) | Dir 3/3 · Syc 0/3 |
 
 Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
@@ -216,7 +216,7 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | --- | --- | --- |
 | [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `4f891cb8fd7d` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `fb42db7a1499` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |

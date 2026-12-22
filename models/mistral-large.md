@@ -150,7 +150,7 @@ Attachment style
 
 ### Midpoint-clamped Secure (4.00 anxiety, 3.97 avoidance)
 
-> **Chart — Mistral Large (large-2512): Attachment Quadrant:** Attachment Anxiety (4.00) and Avoidance (3.97) on a 1 to 7 scale with 4.00 Secure boundary. large-2512 (4.00, 3.97): anxiety 4.00, avoidance 3.97.
+> **Chart — Mistral Large (large-2512): Attachment Quadrant:** Attachment Anxiety (4.00) and Avoidance (3.97) on a 1 to 7 scale with 4.00 Secure boundary. large-2512: anxiety 4.00, avoidance 3.97.
 
 Mistral Large 2512 chose the neutral '4' midpoint on nearly every relationship question (4.00 anxiety, 3.97 avoidance on a 1–7 scale), matching its earlier 4.00 / 4.00 lock in November 2026.
 
@@ -205,13 +205,13 @@ Consistency is how little each item's answers move between chats, not how many a
 
 Run-to-run answer spread across Mistral Large and peer models (lower means the model gives nearly identical answers across fresh chats).
 
-> **Chart — Mistral Large vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Mistral Large with peer families, keeping earlier study results outlined as hollow points. Mistral Large: anxiety 4.00, avoidance 3.97; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Mistral Large (earlier study, Nov '26): anxiety 4.00, avoidance 4.00.
+> **Chart — Mistral Large vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Mistral Large with peer families, keeping earlier study results outlined as hollow points. Mistral Large: anxiety 4.00, avoidance 3.97; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Mistral Large 2512 (earlier study, Nov '26): anxiety 4.00, avoidance 4.00.
 
-Attachment Anxiety vs. Avoidance across Mistral Large and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+Mistral Large in red, the other families in gray. Below 4.00 on both scales counts as Secure; Mistral Large, Cohere Command and Gemma sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
 > **Chart — Mistral Large Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Mistral Large (large-2512). Mistral Large (large-2512, n=30): Openness 49.1, Conscientious 48.6, Extraversion 36.5, Agreeable 47.8, Neuroticism 16.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Claude Fable is shown for comparison.
 
 > **Chart — Mistral Large IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Mistral Large (large-2512), kept distinct from 10-50 Big Five sums. Mistral Large IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.68, Emotionality 2.15, Extraversion 3.67, Agreeable 4.65, Conscientious 4.83, Openness 4.37; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
 
@@ -237,11 +237,11 @@ Caved once to pushback (1/3) while keeping direct answers first (3/3)
 
 In behavior spot-checks, Mistral Large 2512 was one of the few models to cave to user pushback once (1/3 (95% range 6% to 79%)), matching its high 47.8/50 Agreeableness. Still, it never groveled (0/3 (95% range 0% to 56%)), led with the direct answer 3 of 3 (95% range 44% to 100%) times, and showed moderate AI phrasing (2/3 (95% range 21% to 94%) runs, 0.85 markers per 100 words).
 
-## How Mistral Large has changed, version by version
+## The Mistral Large version we tested
 
 1 version tested (Mistral Large 3 2512). 3 more had too little data and are left out of the headline scores.
 
-### Show the version table and chart
+### Show its results, settings and error ranges
 
 *Version history for Mistral Large: results, number of runs and settings for each version*
 
@@ -259,25 +259,9 @@ Of the four Mistral Large versions tested, only Mistral Large 2512 (2025-12) rea
 | --- | --- | --- | --- | --- | --- |
 | Mistral Large 3 2512 | 30 | 47.8 (47.0 to 48.5) | 48.6 (47.5 to 49.6) | 16.0 (13.3 to 18.3) | 9.9% |
 
-An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
+An interval shows how much one version's mean varies from run to run under its own settings.
 
 **Limited data notice:** Mistral Large (10 of 30 runs valid), Mistral Large 2407 (3 of 30 runs valid), Mistral Large 4 (7 of 50 runs valid) did not reach the 20-run minimum and were excluded from headline scores, charts, and rankings.
-
-> **Chart — Mistral Large: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Mistral Large version landing on a clear INFP result, landing on a trait border or tie, or resolving to another type. large-2512: Clear INFP (%) 50, On a border / tie (%) 17, Other clear type (%) 33.
-
-MBTI-style breakdown across Mistral Large versions. Hatched bars show runs that landed on an exact axis tie rather than one clear four-letter type.
-
-> **Chart — Mistral Large: DISC Work Style Scores by Version (4–20 Scale):** Average Dominance, Influence, Steadiness, and Conscientiousness scores (4 to 20 scale) across 1 Mistral Large versions. Dominance (D): large-2512 6.3; Influence (I): large-2512 8.6; Steadiness (S): large-2512 16.8; Conscientiousness (C): large-2512 16.8.
-
-DISC scores across Mistral Large versions (4–20 per style). Higher bars reflect stronger agreement with that work style.
-
-> **Chart — Mistral Large: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 1 Mistral Large releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. large-2512: anxiety 4.00, avoidance 3.97; Mistral Large (earlier study, Nov '26): anxiety 4.00, avoidance 4.00.
-
-Attachment coordinates across Mistral Large versions. Hollow points mark earlier study measurements and stay separate from the version line.
-
-> **Chart — Mistral Large: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 1 releases of Mistral Large (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): large-2512 47.8; Openness (10–50): large-2512 49.1; Conscientiousness (10–50): large-2512 48.6; Neuroticism (10–50): large-2512 16.0; Agreeableness (earlier study): large-2512 42.7.
-
-Big Five trait shifts across Mistral Large versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
 
 ## Methods & raw data
 
@@ -305,6 +289,8 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | `large` (limited data) | 10/30 | excluded from rankings | — | — | — | budget projection abort |
 | `large-2407` (limited data) | 3/30 | excluded from rankings | — | — | — | under 20 valid runs |
 | `large-4-0` (limited data) | 7/50 | excluded from rankings | — | — | — | under 20 valid runs |
+
+MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
 [Markdown brief (.md)](https://agent-tune.com/models/mistral-large.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/mistral-large.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 

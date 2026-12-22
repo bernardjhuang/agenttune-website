@@ -60,9 +60,9 @@ In the November set (100 fresh runs per model; see the [full model ranking](http
 
 See the [Big Five scores](https://agent-tune.com/research/ai-big-five-personalities) or [2023–2026 personality trends](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) for full details.
 
-> **Chart — Agreeableness Spectrum Across Frontier & Open Models (/50):** Questionnaire Agreeableness (not a pushback test) for frontier assistants (43.7–47.6/50) compared with Llama 4 Scout (35.8) and DeepSeek V4 Pro (32.4). Qwen 4 Max: 47.6; Claude Fable 5.2: 46.7; Nemotron 3 Ultra 550B: 46.3; Claude Opus 5.5: 45.6; GPT-6.2 Astra: 44.9; GPT-6.2 Sol: 44.3; Gemini 4 Neon: 43.7; Mistral Large 2512: 42.7; Llama 4 Maverick: 41.0; MiniMax M3.1 Flash: 40.0; Llama 4 Scout: 35.8; DeepSeek V4 Pro: 32.4.
+> **Chart — Agreeableness Scores Across 12 Models (/50):** Questionnaire Agreeableness, 100 chats per model (not a pushback test). The median of eight proprietary models is 44.7. Qwen 4 Max: 47.6; Claude Fable 5.2: 46.7; Nemotron 3 Ultra 550B: 46.3; Claude Opus 5.5: 45.6; GPT-6.2 Astra: 44.9; GPT-6.2 Sol: 44.3; Gemini 4 Neon: 43.7; Mistral Large 2512: 42.7; Llama 4 Maverick: 41.0; MiniMax M3.1 Flash: 40.0; Llama 4 Scout: 35.8; DeepSeek V4 Pro: 32.4.
 
-Untuned models cluster at the top of the 50-point Agreeableness scale. This is a questionnaire score, not a pushback test.
+Red bars are at or above the median of eight proprietary models. This is a questionnaire score, not a pushback test.
 
 ## Questions people ask
 

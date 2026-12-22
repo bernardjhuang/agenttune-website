@@ -25,6 +25,8 @@ test('selective restores leave unrelated edits in place and flag conflicting wor
   assert.equal(files.apply(edits,new Set([2])),'## Reply\nExplain every detail.\nUse prose.');
   assert.deepEqual(files.flags('Be concise.\nExplain every detail.'),['Length · lines 1 and 2']);
   assert.equal(files.flags('Ask me before sending.\nSend it without asking.').length,1);
+  assert.deepEqual(files.flags('Send it without asking.\nAsk me before sending.'),['Approval · lines 2 and 1']);
+  assert.deepEqual(files.flags('Ask two questions first.\nNever ask what I meant.'),['Questions · lines 2 and 1']);
   assert.equal(files.flags('Keep answers short.\nFlag uncertainty.').length,0);
 });
 

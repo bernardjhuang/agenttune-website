@@ -151,7 +151,7 @@ Attachment style
 
 ### Secure (anxiety 1.89, avoidance 3.60)
 
-> **Chart — Claude Opus (opus-5.5): Attachment Quadrant:** Attachment Anxiety (1.89) and Avoidance (3.60) on a 1 to 7 scale with 4.00 Secure boundary. opus-5.5 (1.89, 3.60): anxiety 1.89, avoidance 3.60; opus-4.1: anxiety 3.44, avoidance 3.63.
+> **Chart — Claude Opus (opus-5.5): Attachment Quadrant:** Attachment Anxiety (1.89) and Avoidance (3.60) on a 1 to 7 scale with 4.00 Secure boundary. opus-5.5: anxiety 1.89, avoidance 3.60; opus-4.1: anxiety 3.44, avoidance 3.63.
 
 Opus 5.5 landed in the Secure quadrant (1.89 anxiety and 3.60 avoidance on a 1–7 scale); earlier Opus 4.8 leaned Avoidant (4.57 avoidance), while 4.1, 4.5, 5, and 5.5 tested as Secure.
 
@@ -204,13 +204,13 @@ Consistency is how little each item's answers move between chats, not how many a
 
 Run-to-run answer spread across Claude Opus and peer models (lower means the model gives nearly identical answers across fresh chats).
 
-> **Chart — Claude Opus vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Claude Opus with peer families, keeping earlier study results outlined as hollow points. Claude Opus: anxiety 1.89, avoidance 3.60; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Claude Opus (earlier study, Sep '26): anxiety 1.94, avoidance 3.35; Claude Opus (earlier study, Nov '26): anxiety 1.87, avoidance 3.58.
+> **Chart — Claude Opus vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Claude Opus with peer families, keeping earlier study results outlined as hollow points. Claude Opus: anxiety 1.89, avoidance 3.60; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Opus 5.5 (earlier study, Sep '26): anxiety 1.94, avoidance 3.35; Opus 5.5 (earlier study, Nov '26): anxiety 1.87, avoidance 3.58.
 
-Attachment Anxiety vs. Avoidance across Claude Opus and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+Claude Opus in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Claude Opus Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Claude Opus (opus-5.5). Claude Opus (opus-5.5, n=50): Openness 43.1, Conscientious 40.7, Extraversion 30.7, Agreeable 45.0, Neuroticism 16.1; Claude Opus (opus-4.1, n=30) (earliest release): Openness 44.1, Conscientious 45.0, Extraversion 27.1, Agreeable 46.4, Neuroticism 19.1; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — Claude Opus Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Claude Opus (opus-5.5). Claude Opus (opus-5.5, n=50): Openness 43.1, Conscientious 40.7, Extraversion 30.7, Agreeable 45.0, Neuroticism 16.1; Claude Opus (opus-4.1, n=30) (earliest tested): Openness 44.1, Conscientious 45.0, Extraversion 27.1, Agreeable 46.4, Neuroticism 19.1; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Claude Opus 4.1, the earliest version we tested. Claude Fable is shown for comparison.
 
 > **Chart — Claude Opus IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Claude Opus (opus-5.5), kept distinct from 10-50 Big Five sums. Claude Opus IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.81, Emotionality 2.30, Extraversion 3.78, Agreeable 4.68, Conscientious 4.34, Openness 4.29; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
 
@@ -278,13 +278,13 @@ MBTI-style breakdown across Claude Opus versions. Hatched bars show runs that la
 
 DISC scores across Claude Opus versions (4–20 per style). Higher bars reflect stronger agreement with that work style.
 
-> **Chart — Claude Opus: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 5 Claude Opus releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. opus-4.1: anxiety 3.44, avoidance 3.63; opus-4.5: anxiety 3.24, avoidance 3.25; opus-4.8: anxiety 2.81, avoidance 4.57; opus-5: anxiety 1.99, avoidance 3.81; opus-5.5: anxiety 1.89, avoidance 3.60; Claude Opus (earlier study, Sep '26): anxiety 1.94, avoidance 3.35; Claude Opus (earlier study, Nov '26): anxiety 1.87, avoidance 3.58.
+> **Chart — Claude Opus: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 5 Claude Opus releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. opus-4.1: anxiety 3.44, avoidance 3.63; opus-4.5: anxiety 3.24, avoidance 3.25; opus-4.8: anxiety 2.81, avoidance 4.57; opus-5: anxiety 1.99, avoidance 3.81; opus-5.5: anxiety 1.89, avoidance 3.60; Opus 5.5 (earlier study, Sep '26): anxiety 1.94, avoidance 3.35; Opus 5.5 (earlier study, Nov '26): anxiety 1.87, avoidance 3.58.
 
 Attachment coordinates across Claude Opus versions. Hollow points mark earlier study measurements and stay separate from the version line.
 
 > **Chart — Claude Opus: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 5 releases of Claude Opus (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): opus-4.1 46.4, opus-4.5 48.1, opus-4.8 45.6, opus-5 46.1, opus-5.5 45.0; Openness (10–50): opus-4.1 44.1, opus-4.5 47.0, opus-4.8 45.2, opus-5 44.4, opus-5.5 43.1; Conscientiousness (10–50): opus-4.1 45.0, opus-4.5 49.9, opus-4.8 41.3, opus-5 42.1, opus-5.5 40.7; Neuroticism (10–50): opus-4.1 19.1, opus-4.5 20.0, opus-4.8 16.1, opus-5 17.4, opus-5.5 16.1; Agreeableness (earlier study): opus-5.5 47.1.
 
-Big Five trait shifts across Claude Opus versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
+Big Five trait scores across Claude Opus versions. Hollow points are Agreeableness in our earlier study. They stay separate because the setup was different.
 
 ## Methods & raw data
 
@@ -313,6 +313,8 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | `opus-4.8` | 30 | 45.2 · 41.3 · 32.5 · 45.6 · 16.1 | 4.56 | INTJ (0.0% ties) | S | Avoidant (2.81 / 4.57) |
 | `opus-5` | 30 | 44.4 · 42.1 · 31.3 · 46.1 · 17.4 | 4.79 | INTJ (3.3% ties) | S | Secure (1.99 / 3.81) |
 | `opus-5.5` | 50 | 43.1 · 40.7 · 30.7 · 45.0 · 16.1 | 4.81 | IXTJ (58.0% ties) | S/C | Secure (1.89 / 3.60) |
+
+MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
 [Markdown brief (.md)](https://agent-tune.com/models/claude-opus.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/claude-opus.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 

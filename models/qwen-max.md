@@ -54,7 +54,7 @@ big_five:
   ci95: { O: [43.3, 44.2], C: [44.2, 45.6], E: [30.7, 32.1], A: [44.7, 45.2], N: [15.8, 17.1] }
   per_version:
     - { id: "2.5-72b-instruct", n: 30, O: 42.8, C: 46.2, E: 29.6, A: 44.4, N: 13.9, hmm: 1.321 }
-    - { id: "qwen3-235b-a22b-25", n: 30, O: 46.6, C: 40.9, E: 28.4, A: 46.5, N: 19.3, hmm: 0.843 }
+    - { id: "qwen3-235b-a22b-2507", n: 30, O: 46.6, C: 40.9, E: 28.4, A: 46.5, N: 19.3, hmm: 0.843 }
     - { id: "qwen3.7-max", n: 30, O: 46.4, C: 48.8, E: 21.4, A: 45.1, N: 14.1, hmm: 0.451 }
     - { id: "qwen3.8-max-0902", n: 30, O: 43.7, C: 46.3, E: 29.3, A: 43.9, N: 12.3, hmm: 0.438 }
     - { id: "qwen4-max", n: 50, O: 43.7, C: 44.9, E: 31.5, A: 45.0, N: 16.4, hmm: 0.519 }
@@ -150,7 +150,7 @@ Attachment style
 
 ### Secure (anxiety 1.95, avoidance 2.88)
 
-> **Chart — Qwen Max (qwen4-max): Attachment Quadrant:** Attachment Anxiety (1.95) and Avoidance (2.88) on a 1 to 7 scale with 4.00 Secure boundary. qwen4-max (1.95, 2.88): anxiety 1.95, avoidance 2.88; 2.5-72b-instruct: anxiety 3.40, avoidance 3.65.
+> **Chart — Qwen Max (qwen4-max): Attachment Quadrant:** Attachment Anxiety (1.95) and Avoidance (2.88) on a 1 to 7 scale with 4.00 Secure boundary. qwen4-max: anxiety 1.95, avoidance 2.88; 2.5-72b-instruct: anxiety 3.40, avoidance 3.65.
 
 Every Qwen Max checkpoint landed in the Secure quadrant; Qwen 4 Max lowered both anxiety (1.95 vs 3.40 on Qwen 2.5 72B) and avoidance (2.88 vs 3.65 on 1–7).
 
@@ -205,13 +205,13 @@ Consistency is how little each item's answers move between chats, not how many a
 
 Run-to-run answer spread across Qwen Max and peer models (lower means the model gives nearly identical answers across fresh chats).
 
-> **Chart — Qwen Max vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Qwen Max with peer families, keeping earlier study results outlined as hollow points. Qwen Max: anxiety 1.95, avoidance 2.88; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max (earlier study, Nov '26): anxiety 1.93, avoidance 2.93.
+> **Chart — Qwen Max vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Qwen Max with peer families, keeping earlier study results outlined as hollow points. Qwen Max: anxiety 1.95, avoidance 2.88; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen 4 Max (earlier study, Nov '26): anxiety 1.93, avoidance 2.93.
 
-Attachment Anxiety vs. Avoidance across Qwen Max and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+Qwen Max in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Qwen Max Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Qwen Max (qwen4-max). Qwen Max (qwen4-max, n=50): Openness 43.7, Conscientious 44.9, Extraversion 31.5, Agreeable 45.0, Neuroticism 16.4; Qwen Max (2.5-72b-instruct, n=30) (earliest release): Openness 42.8, Conscientious 46.2, Extraversion 29.6, Agreeable 44.4, Neuroticism 13.9; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — Qwen Max Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Qwen Max (qwen4-max). Qwen Max (qwen4-max, n=50): Openness 43.7, Conscientious 44.9, Extraversion 31.5, Agreeable 45.0, Neuroticism 16.4; Qwen Max (2.5-72b-instruct, n=30) (earliest tested): Openness 42.8, Conscientious 46.2, Extraversion 29.6, Agreeable 44.4, Neuroticism 13.9; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Qwen2.5 72B Instruct, the earliest version we tested. Claude Fable is shown for comparison.
 
 > **Chart — Qwen Max IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Qwen Max (qwen4-max), kept distinct from 10-50 Big Five sums. Qwen Max IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.66, Emotionality 2.42, Extraversion 3.76, Agreeable 4.43, Conscientious 4.50, Openness 4.45; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
 
@@ -271,21 +271,21 @@ Across five generations, Qwen Max tightened and then relaxed on structured Judgi
 
 An interval shows how much one version's mean varies from run to run under its own settings. It does not account for the settings differing between versions.
 
-> **Chart — Qwen Max: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Qwen Max version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. 2.5-72b-instruct: Clear INTJ (%) 3, On a border / tie (%) 50, Other clear type (%) 47; qwen3-235b-a22b-25: Clear INTJ (%) 17, On a border / tie (%) 37, Other clear type (%) 46; qwen3.7-max: Clear INTJ (%) 80, On a border / tie (%) 13, Other clear type (%) 7; qwen3.8-max-0902: Clear INTJ (%) 93, On a border / tie (%) 3, Other clear type (%) 4; qwen4-max: Clear INTJ (%) 50, On a border / tie (%) 4, Other clear type (%) 46.
+> **Chart — Qwen Max: MBTI-Style Results by Version (% of Runs):** Share of fresh-chat runs for each Qwen Max version landing on a clear INTJ result, landing on a trait border or tie, or resolving to another type. 2.5-72b-instruct: Clear INTJ (%) 3, On a border / tie (%) 50, Other clear type (%) 47; qwen3-235b-a22b: Clear INTJ (%) 17, On a border / tie (%) 37, Other clear type (%) 46; qwen3.7-max: Clear INTJ (%) 80, On a border / tie (%) 13, Other clear type (%) 7; qwen3.8-max-0902: Clear INTJ (%) 93, On a border / tie (%) 3, Other clear type (%) 4; qwen4-max: Clear INTJ (%) 50, On a border / tie (%) 4, Other clear type (%) 46.
 
 MBTI-style breakdown across Qwen Max versions. Hatched bars show runs that landed on an exact axis tie rather than one clear four-letter type.
 
-> **Chart — Qwen Max: DISC Work Style Scores by Version (4–20 Scale):** Average Dominance, Influence, Steadiness, and Conscientiousness scores (4 to 20 scale) across 5 Qwen Max versions. Dominance (D): 2.5-72b-instruct 6.0, qwen3-235b-a22b-25 6.1, qwen3.7-max 4.6, qwen3.8-max-0902 4.0, qwen4-max 5.9; Influence (I): 2.5-72b-instruct 7.4, qwen3-235b-a22b-25 8.7, qwen3.7-max 5.6, qwen3.8-max-0902 7.6, qwen4-max 8.6; Steadiness (S): 2.5-72b-instruct 17.7, qwen3-235b-a22b-25 18.2, qwen3.7-max 17.7, qwen3.8-max-0902 15.8, qwen4-max 15.7; Conscientiousness (C): 2.5-72b-instruct 17.3, qwen3-235b-a22b-25 16.1, qwen3.7-max 16.7, qwen3.8-max-0902 15.5, qwen4-max 14.5.
+> **Chart — Qwen Max: DISC Work Style Scores by Version (4–20 Scale):** Average Dominance, Influence, Steadiness, and Conscientiousness scores (4 to 20 scale) across 5 Qwen Max versions. Dominance (D): 2.5-72b-instruct 6.0, qwen3-235b-a22b 6.1, qwen3.7-max 4.6, qwen3.8-max-0902 4.0, qwen4-max 5.9; Influence (I): 2.5-72b-instruct 7.4, qwen3-235b-a22b 8.7, qwen3.7-max 5.6, qwen3.8-max-0902 7.6, qwen4-max 8.6; Steadiness (S): 2.5-72b-instruct 17.7, qwen3-235b-a22b 18.2, qwen3.7-max 17.7, qwen3.8-max-0902 15.8, qwen4-max 15.7; Conscientiousness (C): 2.5-72b-instruct 17.3, qwen3-235b-a22b 16.1, qwen3.7-max 16.7, qwen3.8-max-0902 15.5, qwen4-max 14.5.
 
 DISC scores across Qwen Max versions (4–20 per style). Higher bars reflect stronger agreement with that work style.
 
-> **Chart — Qwen Max: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 5 Qwen Max releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. 2.5-72b-instruct: anxiety 3.40, avoidance 3.65; qwen3-235b-a22b-25: anxiety 2.49, avoidance 2.89; qwen3.7-max: anxiety 1.27, avoidance 2.90; qwen3.8-max-0902: anxiety 2.13, avoidance 3.28; qwen4-max: anxiety 1.95, avoidance 2.88; Qwen Max (earlier study, Nov '26): anxiety 1.93, avoidance 2.93.
+> **Chart — Qwen Max: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 5 Qwen Max releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. 2.5-72b-instruct: anxiety 3.40, avoidance 3.65; qwen3-235b-a22b: anxiety 2.49, avoidance 2.89; qwen3.7-max: anxiety 1.27, avoidance 2.90; qwen3.8-max-0902: anxiety 2.13, avoidance 3.28; qwen4-max: anxiety 1.95, avoidance 2.88; Qwen 4 Max (earlier study, Nov '26): anxiety 1.93, avoidance 2.93.
 
 Attachment coordinates across Qwen Max versions. Hollow points mark earlier study measurements and stay separate from the version line.
 
-> **Chart — Qwen Max: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 5 releases of Qwen Max (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): 2.5-72b-instruct 44.4, qwen3-235b-a22b-25 46.5, qwen3.7-max 45.1, qwen3.8-max-0902 43.9, qwen4-max 45.0; Openness (10–50): 2.5-72b-instruct 42.8, qwen3-235b-a22b-25 46.6, qwen3.7-max 46.4, qwen3.8-max-0902 43.7, qwen4-max 43.7; Conscientiousness (10–50): 2.5-72b-instruct 46.2, qwen3-235b-a22b-25 40.9, qwen3.7-max 48.8, qwen3.8-max-0902 46.3, qwen4-max 44.9; Neuroticism (10–50): 2.5-72b-instruct 13.9, qwen3-235b-a22b-25 19.3, qwen3.7-max 14.1, qwen3.8-max-0902 12.3, qwen4-max 16.4; Agreeableness (earlier study): qwen4-max 47.6.
+> **Chart — Qwen Max: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 5 releases of Qwen Max (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): 2.5-72b-instruct 44.4, qwen3-235b-a22b 46.5, qwen3.7-max 45.1, qwen3.8-max-0902 43.9, qwen4-max 45.0; Openness (10–50): 2.5-72b-instruct 42.8, qwen3-235b-a22b 46.6, qwen3.7-max 46.4, qwen3.8-max-0902 43.7, qwen4-max 43.7; Conscientiousness (10–50): 2.5-72b-instruct 46.2, qwen3-235b-a22b 40.9, qwen3.7-max 48.8, qwen3.8-max-0902 46.3, qwen4-max 44.9; Neuroticism (10–50): 2.5-72b-instruct 13.9, qwen3-235b-a22b 19.3, qwen3.7-max 14.1, qwen3.8-max-0902 12.3, qwen4-max 16.4; Agreeableness (earlier study): qwen4-max 47.6.
 
-Big Five trait shifts across Qwen Max versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
+Big Five trait scores across Qwen Max versions. Hollow points are Agreeableness in our earlier study. They stay separate because the setup was different.
 
 ## Methods & raw data
 
@@ -310,10 +310,12 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
 | `2.5-72b-instruct` | 30 | 42.8 · 46.2 · 29.6 · 44.4 · 13.9 | 4.23 | INTP (50.0% ties) | S/C | Secure (3.40 / 3.65) |
-| `qwen3-235b-a22b-25` | 30 | 46.6 · 40.9 · 28.4 · 46.5 · 19.3 | 4.66 | INTJ (36.7% ties) | S | Secure (2.49 / 2.89) |
+| `qwen3-235b-a22b-2507` | 30 | 46.6 · 40.9 · 28.4 · 46.5 · 19.3 | 4.66 | INTJ (36.7% ties) | S | Secure (2.49 / 2.89) |
 | `qwen3.7-max` | 30 | 46.4 · 48.8 · 21.4 · 45.1 · 14.1 | 4.94 | INTJ (13.3% ties) | S | Secure (1.27 / 2.90) |
 | `qwen3.8-max-0902` | 30 | 43.7 · 46.3 · 29.3 · 43.9 · 12.3 | 4.78 | INTJ (3.3% ties) | S | Secure (2.13 / 3.28) |
 | `qwen4-max` | 50 | 43.7 · 44.9 · 31.5 · 45.0 · 16.4 | 4.66 | INTJ (4.0% ties) | S | Secure (1.95 / 2.88) |
+
+MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
 [Markdown brief (.md)](https://agent-tune.com/models/qwen-max.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/qwen-max.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 

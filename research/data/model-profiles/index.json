@@ -2,7 +2,7 @@
   "schema_version": "model-profiles-index-v1",
   "data_status": "live-openrouter-v1",
   "protocol_id": "model-profiles-v1",
-  "generated_utc": "2026-12-22T04:53:34Z",
+  "generated_utc": "2026-12-22T05:03:45Z",
   "total_families": 25,
   "total_checkpoints": 87,
   "primary_checkpoints": 87,
@@ -6594,7 +6594,7 @@
       "checkpoints": [
         {
           "checkpoint_id": "cohere/command-r-plus-08-2024",
-          "label": "command-r-plus-08-",
+          "label": "command-r-plus-08-2024",
           "pretty_name": "Command R+ (08-2024)",
           "release": "2024-08",
           "canonical_slug": "cohere/command-r-plus-08-2024",
@@ -38769,7 +38769,7 @@
       "checkpoints": [
         {
           "checkpoint_id": "qwen/qwen-2.5-coder-32b-instruct",
-          "label": "2.5-coder-32b-inst",
+          "label": "2.5-coder-32b-instruct",
           "pretty_name": "Qwen2.5 Coder 32B Instruct",
           "release": "2024-11",
           "canonical_slug": "qwen/qwen-2.5-coder-32b-instruct",
@@ -41081,7 +41081,7 @@
         },
         {
           "checkpoint_id": "qwen/qwen3-235b-a22b-2507",
-          "label": "qwen3-235b-a22b-25",
+          "label": "qwen3-235b-a22b-2507",
           "pretty_name": "Qwen3 235B A22B Instruct 2507",
           "release": "2025-07",
           "canonical_slug": "qwen/qwen3-235b-a22b-07-25",

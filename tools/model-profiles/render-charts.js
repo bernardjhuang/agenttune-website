@@ -60,11 +60,11 @@ function getLatestCheckpoint(dataset) {
 }
 
 function shortenAnchorLabel(familyName, anchor) {
-  const pid = String(anchor.protocol_id || '');
-  if (pid.includes('nov2026')) return `${familyName} (earlier study, Nov '26)`;
-  if (pid.includes('sep2026')) return `${familyName} (earlier study, Sep '26)`;
-  const short = String(anchor.label || 'earlier study').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
-  return `${familyName} (${short})`;
+  // Name the version that was measured, not only the family: some families have two versions in the same earlier study.
+  const pid = String(anchor.protocol_id || ''), version = String(anchor.label || familyName).replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+  if (pid.includes('nov2026')) return `${version} (earlier study, Nov '26)`;
+  if (pid.includes('sep2026')) return `${version} (earlier study, Sep '26)`;
+  return version === familyName ? `${familyName} (earlier study)` : version;
 }
 
 // ---------- Attribute Rose Wheel (4/5/6/9 petals, 0..100 normalized) ----------
@@ -95,12 +95,13 @@ function renderRoseWheel({
 }) {
   const N = petals.length;
   const hasGhost = Array.isArray(earliestPetals) && earliestPetals.length === N;
-  const W = showLabels ? 380 : 124;
-  const H = showLabels ? (hasGhost ? 326 : 312) : 124;
+  // The drawing is no wider than its labels need, so the text stays readable on a phone.
+  const W = showLabels ? 340 : 124;
+  const H = showLabels ? (hasGhost ? 304 : 262) : 124;
   const cx = W / 2;
-  const cy = showLabels ? (hasGhost ? 174 : 162) : 62;
-  const R = showLabels ? 64 : 50;
-  const rLbl = showLabels ? 79 : 0;
+  const cy = showLabels ? (hasGhost ? 160 : 118) : 62;
+  const R = showLabels ? 70 : 50;
+  const rLbl = showLabels ? 82 : 0;
   const step = (Math.PI * 2) / N;
   const half = step * 0.42;
 
@@ -139,18 +140,18 @@ function renderRoseWheel({
       const line1Y = sinT < -0.75 ? ly - 13 : (sinT > 0.75 ? ly + 2 : ly - 4);
       const line2Y = line1Y + 15;
       labelEls.push(
-        `<text x="${lx.toFixed(1)}" y="${line1Y.toFixed(1)}" font-size="10.5" font-weight="600" fill="${C.ink}" text-anchor="${anchor}">${esc(p.label)}</text>` +
-        `<text x="${lx.toFixed(1)}" y="${line2Y.toFixed(1)}" font-size="10" fill="${C.muted}" text-anchor="${anchor}">${esc(scoreText)}</text>`
+        `<text x="${lx.toFixed(1)}" y="${line1Y.toFixed(1)}" font-size="11.5" font-weight="600" fill="${C.ink}" text-anchor="${anchor}">${esc(p.label)}</text>` +
+        `<text x="${lx.toFixed(1)}" y="${line2Y.toFixed(1)}" font-size="11" fill="${C.muted}" text-anchor="${anchor}">${esc(scoreText)}</text>`
       );
     }
   });
 
   const midRing = `<circle cx="${cx}" cy="${cy}" r="${(R * 0.5).toFixed(1)}" fill="none" stroke="#857d71" stroke-width="1" stroke-dasharray="3 3"/>`;
   const midCaption = showLabels
-    ? `<text x="${cx}" y="${H - 8}" font-size="9.5" fill="${C.muted}" text-anchor="middle">dashed ring = scale midpoint (${((min + max) / 2).toFixed(decimals === 2 ? 2 : 0)} ${scaleSuffix})</text>`
+    ? `<text x="${cx}" y="${H - 8}" font-size="10.5" fill="${C.muted}" text-anchor="middle">dashed ring = scale midpoint (${((min + max) / 2).toFixed(decimals === 2 ? 2 : 0)} ${scaleSuffix})</text>`
     : '';
   const legendMarkup = (showLabels && hasGhost)
-    ? `<rect x="12" y="4" width="10" height="10" rx="2" fill="${hue}" fill-opacity="0.72" stroke="${hue}" stroke-width="1"/><text x="27" y="13" font-size="10" fill="${C.ink}" text-anchor="start">${esc(latestLabel)} (filled)</text><rect x="12" y="20" width="10" height="10" rx="2" fill="none" stroke="${C.ink}" stroke-width="1.3" stroke-dasharray="3 2"/><text x="27" y="29" font-size="10" fill="${C.ink}" text-anchor="start">${esc(earliestLabel)} (outline)</text>`
+    ? `<rect x="12" y="4" width="10" height="10" rx="2" fill="${hue}" fill-opacity="0.72" stroke="${hue}" stroke-width="1"/><text x="27" y="13" font-size="11" fill="${C.ink}" text-anchor="start">${esc(latestLabel)} (filled)</text><rect x="12" y="20" width="10" height="10" rx="2" fill="none" stroke="${C.ink}" stroke-width="1.3" stroke-dasharray="3 2"/><text x="27" y="29" font-size="11" fill="${C.ink}" text-anchor="start">${esc(earliestLabel)} (outline)</text>`
     : '';
 
   const descValues = petals.map((p, i) => {
@@ -178,7 +179,7 @@ function renderBipolarSliders(dataset) {
     { key: 'J-P', tieKey: 'JP', left: 'P (Perceiving)', right: 'J (Judging)', leftShort: 'P', rightShort: 'J', fallback: (cp.mbti?.axes?.JP ?? 0) * 16 }
   ];
 
-  const W = 380, trackX = 92, trackW = 196, rowH = 42, top = 16;
+  const W = 340, trackX = 92, trackW = 156, rowH = 44, top = 14;
   const H = top + axes.length * rowH + 22;
   const midX = trackX + trackW / 2;
   const toX = (v) => trackX + ((Math.max(-16, Math.min(16, v)) + 16) / 32) * trackW;
@@ -197,13 +198,13 @@ function renderBipolarSliders(dataset) {
     const leanChar = meanDiff >= 0 ? ax.rightShort : ax.leftShort;
     const badge = `${leanChar} +${Math.abs(meanDiff).toFixed(1)}${tiePct > 0 ? ` · ${tiePct}% tied` : ''}`;
     return `
-      <text x="${trackX - 8}" y="${cy + 4}" font-size="10.5" font-weight="600" fill="${C.ink}" text-anchor="end">${esc(ax.left)}</text>
-      <text x="${trackX + trackW + 8}" y="${cy + 4}" font-size="10.5" font-weight="600" fill="${C.ink}" text-anchor="start">${esc(ax.right)}</text>
+      <text x="${trackX - 8}" y="${cy + 4}" font-size="11" font-weight="600" fill="${C.ink}" text-anchor="end">${esc(ax.left)}</text>
+      <text x="${trackX + trackW + 8}" y="${cy + 4}" font-size="11" font-weight="600" fill="${C.ink}" text-anchor="start">${esc(ax.right)}</text>
       <rect x="${trackX}" y="${cy - 4}" width="${trackW}" height="8" rx="4" fill="${C.track}" stroke="${C.sand}" stroke-width="0.8"/>
       ${bandMarkup}
       <line x1="${midX}" y1="${cy - 10}" x2="${midX}" y2="${cy + 10}" stroke="${C.muted}" stroke-width="1" stroke-dasharray="2 2"/>
       <circle cx="${mx.toFixed(1)}" cy="${cy}" r="5.5" fill="${SYS_HUES.mbti}" stroke="${C.paper}" stroke-width="1.5"/>
-      <text x="${W / 2}" y="${cy + 18}" font-size="9.5" fill="${C.muted}" text-anchor="middle">${esc(badge)}</text>
+      <text x="${midX}" y="${cy + 20}" font-size="10.5" fill="${C.muted}" text-anchor="middle">${esc(badge)}</text>
     `;
   }).join('');
 
@@ -214,18 +215,19 @@ function renderBipolarSliders(dataset) {
     return `${ax.left} vs ${ax.right}: leans ${leanChar} by ${Math.abs(meanDiff).toFixed(1)} (${tiePct}% tied)`;
   }).join('; ');
 
-  return `<svg class="research-chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(dataset.name)} (${esc(cp.label)}): MBTI Preference Sliders</title><desc id="${id}-d">Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for ${esc(cp.pretty_name || cp.label)}. ${esc(descAxes)}.</desc>${rows}<text x="${midX}" y="${H - 4}" font-size="9" fill="${C.muted}" text-anchor="middle">center = balanced midpoint (shaded band = exact ties)</text></svg>`;
+  return `<svg class="research-chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(dataset.name)} (${esc(cp.label)}): MBTI Preference Sliders</title><desc id="${id}-d">Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for ${esc(cp.pretty_name || cp.label)}. ${esc(descAxes)}.</desc>${rows}<text x="${midX}" y="${H - 4}" font-size="10.5" fill="${C.muted}" text-anchor="middle">center = balanced midpoint (shaded band = exact ties)</text></svg>`;
 }
 
 // ---------- Attachment Mini Quadrant ----------
 
 function renderAttachmentPointsSvg({ id, title, desc, points, caption, compact = false }) {
-  const W = compact ? 360 : 760;
-  const H = compact ? 250 : 390;
-  const padL = compact ? 54 : 74;
-  const padR = compact ? 18 : 28;
-  const padT = compact ? 16 : 20;
-  const padB = compact ? 32 : 38;
+  const W = compact ? 340 : 720;
+  const H = compact ? 260 : 480;
+  const padL = compact ? 44 : 56;
+  const padR = compact ? 12 : 20;
+  const padT = compact ? 14 : 20;
+  const padB = compact ? 38 : 44;
+  const fs = compact ? { tick: 10.5, corner: 11, name: 11, axis: 11 } : { tick: 10.5, corner: 11.5, name: 11.5, axis: 12 };
   const lo = 1, hi = 5, cut = 4;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const xPos = (v) => padL + ((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * plotW;
@@ -234,122 +236,61 @@ function renderAttachmentPointsSvg({ id, title, desc, points, caption, compact =
   const grid = [1, 2, 3, 4, 5].map((v) =>
     `<line x1="${xPos(v)}" y1="${padT}" x2="${xPos(v)}" y2="${padT + plotH}" stroke="#efe9df" stroke-width="0.6"/>` +
     `<line x1="${padL}" y1="${yPos(v)}" x2="${padL + plotW}" y2="${yPos(v)}" stroke="#efe9df" stroke-width="0.6"/>` +
-    `<text x="${xPos(v)}" y="${padT + plotH + 12}" font-size="9" fill="${C.muted}" text-anchor="middle">${v}</text>` +
-    `<text x="${padL - 7}" y="${yPos(v) + 3}" font-size="9" fill="${C.muted}" text-anchor="end">${v}</text>`
+    `<text x="${xPos(v)}" y="${padT + plotH + 13}" font-size="${fs.tick}" fill="${C.muted}" text-anchor="middle">${v}</text>` +
+    `<text x="${padL - 7}" y="${yPos(v) + 3}" font-size="${fs.tick}" fill="${C.muted}" text-anchor="end">${v}</text>`
   ).join('');
 
   const qLabels = [
-    `<text x="${xPos((lo + cut) / 2)}" y="${yPos(cut + (hi - cut) * 0.65)}" font-size="${compact ? 9.5 : 10}" fill="${C.muted}" text-anchor="middle">Avoidant</text>`,
-    `<text x="${xPos((cut + hi) / 2)}" y="${yPos(cut + (hi - cut) * 0.65)}" font-size="${compact ? 9.5 : 10}" fill="${C.muted}" text-anchor="middle">Disorg.</text>`,
-    `<text x="${xPos((lo + cut) / 2)}" y="${yPos(lo + 0.28)}" font-size="${compact ? 9.5 : 10}" fill="${SYS_HUES.attachment}" font-weight="600" text-anchor="middle">Secure</text>`,
-    `<text x="${xPos((cut + hi) / 2)}" y="${yPos(lo + 0.28)}" font-size="${compact ? 9.5 : 10}" fill="${C.muted}" text-anchor="middle">Anxious</text>`
+    `<text x="${xPos((lo + cut) / 2)}" y="${yPos(cut + (hi - cut) * 0.65)}" font-size="${fs.corner}" fill="${C.muted}" text-anchor="middle">Avoidant</text>`,
+    `<text x="${xPos((cut + hi) / 2)}" y="${yPos(cut + (hi - cut) * 0.65)}" font-size="${fs.corner}" fill="${C.muted}" text-anchor="middle">Disorg.</text>`,
+    `<text x="${xPos((lo + cut) / 2)}" y="${yPos(lo + 0.28)}" font-size="${fs.corner}" fill="${SYS_HUES.attachment}" font-weight="600" text-anchor="middle">Secure</text>`,
+    `<text x="${xPos((cut + hi) / 2)}" y="${yPos(lo + 0.28)}" font-size="${fs.corner}" fill="${C.muted}" text-anchor="middle">Anxious</text>`
   ].join('');
 
-  const placedBoxes = [];
-  const cutY = yPos(cut);
-  const thresholdBands = [
-    { x1: padL, y1: cutY - 8, x2: padL + plotW, y2: cutY + 8 }
-  ];
-  const qLabelBoxes = [
-    { x1: xPos((lo + cut) / 2) - 34, y1: yPos(cut + (hi - cut) * 0.65) - 12, x2: xPos((lo + cut) / 2) + 34, y2: yPos(cut + (hi - cut) * 0.65) + 4 },
-    { x1: xPos((cut + hi) / 2) - 30, y1: yPos(cut + (hi - cut) * 0.65) - 12, x2: xPos((cut + hi) / 2) + 30, y2: yPos(cut + (hi - cut) * 0.65) + 4 },
-    { x1: xPos((lo + cut) / 2) - 30, y1: yPos(lo + 0.28) - 12, x2: xPos((lo + cut) / 2) + 30, y2: yPos(lo + 0.28) + 4 },
-    { x1: xPos((cut + hi) / 2) - 32, y1: yPos(lo + 0.28) - 12, x2: xPos((cut + hi) / 2) + 32, y2: yPos(lo + 0.28) + 4 }
-  ];
-  const dotBoxes = points.map((p) => {
-    const cx = xPos(p.x), cy = yPos(p.y);
-    return { x1: cx - 8, y1: cy - 8, x2: cx + 8, y2: cy + 8 };
-  });
-  const overlaps = (a, b) => !(a.x2 <= b.x1 || a.x1 >= b.x2 || a.y2 <= b.y1 || a.y1 >= b.y2);
-
-  const ordered = [...points].sort((a, b) => b.label.length - a.label.length || a.x - b.x || a.y - b.y);
-  const placed = new Map();
-  const offsets = [
-    [10, 4, 'start'], [10, -10, 'start'], [10, 17, 'start'],
-    [-10, 4, 'end'], [-10, -10, 'end'], [-10, 17, 'end'],
-    [12, -22, 'start'], [12, 29, 'start'], [-12, -22, 'end'], [-12, 29, 'end'],
-    [14, -34, 'start'], [14, 41, 'start'], [-14, -34, 'end'], [-14, 41, 'end'],
-    [18, -46, 'start'], [18, 53, 'start'], [-18, -46, 'end'], [-18, 53, 'end'],
-    [24, -58, 'start'], [24, 65, 'start'], [-24, -58, 'end'], [-24, 65, 'end'],
-    [36, 4, 'start'], [-36, 4, 'end'], [48, -12, 'start'], [48, 18, 'start']
-  ];
-
-  const isBoxFree = (box) => (
-    box.x1 >= padL + 2 &&
-    box.x2 <= W - 6 &&
-    box.y1 >= padT + 4 &&
-    box.y2 <= padT + plotH - 4 &&
-    !thresholdBands.some((tb) => overlaps(box, tb)) &&
-    !qLabelBoxes.some((qb) => overlaps(box, qb)) &&
-    !dotBoxes.some((d) => overlaps(box, d)) &&
-    !placedBoxes.some((b) => overlaps(box, b))
-  );
-
-  for (const p of ordered) {
-    const cx = xPos(p.x), cy = yPos(p.y);
-    const fullText = p.label;
-    const textLen = Math.max(fullText.length, esc(fullText).length);
-    const lw = Math.ceil(textLen * 6.4 + 6);
-    const lh = 14;
-    let chosen = null;
-
-    for (const [dx, dy, anchor] of offsets) {
-      const tx = cx + dx;
-      const ty = cy + dy;
-      const x1 = anchor === 'start' ? tx - 2 : tx - lw + 2;
-      const y1 = ty - 11;
-      const box = { x1, y1, x2: x1 + lw, y2: y1 + lh };
-      if (!isBoxFree(box)) continue;
-      chosen = { tx, ty, anchor, box, dist: Math.hypot(dx, dy) };
-      break;
-    }
-    if (!chosen) {
-      const gridCandidates = [];
-      for (let ty = padT + 16; ty <= padT + plotH - 6; ty += 14) {
-        for (let x1 = padL + 4; x1 <= W - 6 - lw; x1 += 12) {
-          const box = { x1, y1: ty - 11, x2: x1 + lw, y2: ty + 3 };
-          if (!isBoxFree(box)) continue;
-          const anchor = (x1 + lw / 2) >= cx ? 'start' : 'end';
-          const tx = anchor === 'start' ? x1 + 2 : x1 + lw - 2;
-          gridCandidates.push({ tx, ty, anchor, box, dist: Math.hypot(tx - cx, ty - cy) });
-        }
-      }
-      gridCandidates.sort((a, b) => a.dist - b.dist);
-      chosen = gridCandidates[0] || null;
-    }
-    if (!chosen) {
-      const anchor = cx < W * 0.55 ? 'start' : 'end';
-      const dx = anchor === 'start' ? 10 : -10;
-      const tx = cx + dx;
-      const ty = Math.min(padT + plotH - 6, Math.max(padT + 16, cy));
-      const x1 = anchor === 'start' ? tx - 2 : tx - lw + 2;
-      chosen = { tx, ty, anchor, box: { x1, y1: ty - 11, x2: x1 + lw, y2: ty + 3 }, dist: Math.hypot(dx, 0) };
-    }
-    placedBoxes.push(chosen.box);
-    placed.set(p, { cx, cy, fullText, ...chosen });
-  }
-
+  const zone = (cx, cy, half) => [cx - half, cy - 12, cx + half, cy + 4];
   const solidPts = points.filter((p) => !p.reported && p.connect);
+  const steps = solidPts.slice(1).map((p, k) => [xPos(solidPts[k].x), yPos(solidPts[k].y), xPos(p.x), yPos(p.y)]);
+  const place = (names, lines) => charts.placeNames(points.map((p, k) => ({ cx: xPos(p.x), cy: yPos(p.y), w: names[k].length * fs.name * 0.58, keep: p.focal ? 2 : p.reported ? 1 : 0 })), {
+    tries: charts.NAME_TRIES,
+    bounds: [padL + 2, padT + 2, W - 4, padT + plotH - 2],
+    dot: 8,
+    lines,
+    blocked: [
+      [padL, yPos(cut) - 4, padL + plotW, yPos(cut) + 4],
+      [xPos(cut) - 3, padT, xPos(cut) + 3, padT + plotH],
+      zone(xPos((lo + cut) / 2), yPos(cut + (hi - cut) * 0.65), 34),
+      zone(xPos((cut + hi) / 2), yPos(cut + (hi - cut) * 0.65), 30),
+      zone(xPos((lo + cut) / 2), yPos(lo + 0.28), 30),
+      zone(xPos((cut + hi) / 2), yPos(lo + 0.28), 32)
+    ]
+  });
+  // Earlier-study points take their short name when the full one does not fit.
+  let names = points.map((p) => p.label), spots = place(names, steps);
+  if (spots.some((s) => !s)) { names = points.map((p) => (p.reported && p.short) || p.label); spots = place(names, steps); }
+  if (spots.some((s) => !s)) { names = points.map((p) => p.short || p.label); spots = place(names, steps); }
+  if (spots.some((s) => !s)) spots = place(names, []); // last resort: a name may touch the line that joins versions
+  const missing = points.filter((p, k) => !spots[k]).map((p) => p.label);
+  // The drawing never hides a point silently: a name with no room goes in the caption.
+  if (missing.length && caption) caption += ` No room for the name of ${listNames(missing)}.`;
+
   let pathHtml = '';
   if (solidPts.length > 1) {
     const d = solidPts.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${xPos(p.x).toFixed(1)} ${yPos(p.y).toFixed(1)}`).join(' ');
     pathHtml = `<path d="${d}" fill="none" stroke="${solidPts[0].color || SYS_HUES.attachment}" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.65"/>`;
   }
 
-  const dotsMarkup = points.map((p) => {
-    const pos = placed.get(p);
-    const leader = pos.dist > 16
-      ? `<line x1="${pos.cx.toFixed(1)}" y1="${pos.cy.toFixed(1)}" x2="${(pos.tx + (pos.anchor === 'start' ? -3 : 3)).toFixed(1)}" y2="${(pos.ty - 3).toFixed(1)}" stroke="#cfc6b6" stroke-width="0.9"/>`
-      : '';
-    const dot = `<circle cx="${pos.cx.toFixed(1)}" cy="${pos.cy.toFixed(1)}" r="${p.reported ? 4.2 : 5}" fill="${p.reported ? C.paper : p.color}" stroke="${p.color}" stroke-width="2"/>`;
-    const lbl = `<text x="${pos.tx.toFixed(1)}" y="${pos.ty.toFixed(1)}" font-size="${compact ? 10 : 10.5}" fill="${C.ink}" font-weight="600" text-anchor="${pos.anchor}">${esc(pos.fullText)}</text>`;
-    return leader + dot + lbl;
-  }).join('');
+  // Pointers first, then points, then names, so nothing is drawn over a name.
+  const f1x = (v) => v.toFixed(1);
+  const dotsMarkup = spots.map((s) => (s && s.lead ? `<line x1="${f1x(s.lead[0])}" y1="${f1x(s.lead[1])}" x2="${f1x(s.lead[2])}" y2="${f1x(s.lead[3])}" stroke="#9e9587" stroke-width="0.9"/>` : '')).join('') +
+    points.map((p) => `<circle cx="${f1x(xPos(p.x))}" cy="${f1x(yPos(p.y))}" r="${p.reported ? 4.2 : 5}" fill="${p.reported ? C.paper : p.color}" stroke="${p.color}" stroke-width="2"/>`).join('') +
+    points.map((p, k) => !spots[k] ? '' : `<text x="${f1x(spots[k].tx)}" y="${f1x(spots[k].ty)}" font-size="${fs.name}" fill="${C.ink}" font-weight="600" text-anchor="${spots[k].anchor}">${esc(names[k])}</text>`).join('');
 
   const descText = points.map((p) => `${p.label}: anxiety ${p.x.toFixed(2)}, avoidance ${p.y.toFixed(2)}`).join('; ');
-  const svg = `<svg class="research-chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)} ${esc(descText)}.</desc>${grid}<line x1="${xPos(cut)}" y1="${padT}" x2="${xPos(cut)}" y2="${padT + plotH}" stroke="${C.muted}" stroke-width="1" stroke-dasharray="4 4"/><line x1="${padL}" y1="${yPos(cut)}" x2="${padL + plotW}" y2="${yPos(cut)}" stroke="${C.muted}" stroke-width="1" stroke-dasharray="4 4"/>${qLabels}<text x="${padL + plotW / 2}" y="${H - 6}" font-size="${compact ? 10 : 11}" fill="${C.ink}" text-anchor="middle">Anxiety (1–7 scale, showing 1–5)</text><text x="${compact ? 14 : 16}" y="${padT + plotH / 2}" font-size="${compact ? 10 : 11}" fill="${C.ink}" text-anchor="middle" transform="rotate(-90 ${compact ? 14 : 16} ${padT + plotH / 2})">Avoidance (1–7 scale, showing 1–5)</text>${pathHtml}${dotsMarkup}</svg>`;
+  const svg = `<svg class="research-chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)} ${esc(descText)}.</desc>${grid}<line x1="${xPos(cut)}" y1="${padT}" x2="${xPos(cut)}" y2="${padT + plotH}" stroke="${C.muted}" stroke-width="1" stroke-dasharray="4 4"/><line x1="${padL}" y1="${yPos(cut)}" x2="${padL + plotW}" y2="${yPos(cut)}" stroke="${C.muted}" stroke-width="1" stroke-dasharray="4 4"/>${qLabels}<text x="${padL + plotW / 2}" y="${H - 6}" font-size="${fs.axis}" fill="${C.ink}" text-anchor="middle">Anxiety (1–7 scale, showing 1–5)</text><text x="${compact ? 14 : 16}" y="${padT + plotH / 2}" font-size="${fs.axis}" fill="${C.ink}" text-anchor="middle" transform="rotate(-90 ${compact ? 14 : 16} ${padT + plotH / 2})">Avoidance (1–7 scale, showing 1–5)</text>${pathHtml}${dotsMarkup}</svg>`;
 
-  return caption ? wrapChart(id, svg, caption) : svg;
+  if (compact) return caption ? wrapChart(id, svg, caption) : svg;
+  const small = charts.phone('plane', { id, title, desc, points: points.map((p) => ({ ...p, color: p.focal || p.reported || p.connect ? C.primary : p.color })), lo, hi, cut, xLabel: 'Anxiety (1–7 scale, showing 1–5)', yLabel: 'Avoidance (1–7 scale, showing 1–5)' });
+  return wrapChart(id, svg + small, caption);
 }
 
 function renderAttachmentQuadrantMini(dataset) {
@@ -358,7 +299,7 @@ function renderAttachmentQuadrantMini(dataset) {
   const first = dataset.checkpoints && dataset.checkpoints.length > 1 ? dataset.checkpoints[0] : null;
   const points = [
     {
-      label: `${cp.label} (${cp.attachment.anxiety.mean.toFixed(2)}, ${cp.attachment.avoidance.mean.toFixed(2)})`,
+      label: cp.label,
       color: SYS_HUES.attachment,
       x: Number(cp.attachment.anxiety.mean),
       y: Number(cp.attachment.avoidance.mean),
@@ -530,6 +471,12 @@ function renderCheckpointMiniWheel(dataset, cp, kind) {
 
 // ---------- Section 3 Charts (plain language, zero jargon) ----------
 
+// Version names inside a drawing. The longest ones lose a trailing date or "instruct"; the tables keep the full name.
+function chartLabel(label) {
+  const s = String(label || '');
+  return s.length > 17 ? s.replace(/-(?:\d{2}-\d{4}|\d{4}|instruct)$/, '') : s;
+}
+
 function renderMbtiVersionStacked(dataset) {
   const slug = dataset.family_slug;
   const id = `${slug}-mbti-versions`;
@@ -537,6 +484,8 @@ function renderMbtiVersionStacked(dataset) {
   const latest = getLatestCheckpoint(dataset);
   const modalTarget = (latest.mbti && (latest.mbti.modal_non_tie || latest.mbti.modal_pattern)) || 'INTJ';
 
+  // The newest version can tie in every run (XXXX). Then there is no type to name, only clear or tied.
+  const noType = modalTarget.includes('X');
   const rows = cps.map((c) => {
     const n = Math.max(1, Number(c.n_valid || 1));
     const counts = (c.mbti && c.mbti.pattern_counts) || null;
@@ -561,7 +510,7 @@ function renderMbtiVersionStacked(dataset) {
     const pTie = Math.round((borderTie / n) * 100);
     const pOther = Math.max(0, 100 - pClear - pTie);
     return {
-      label: c.label,
+      label: chartLabel(c.label),
       values: { clear: pClear, border: pTie, other: pOther }
     };
   });
@@ -569,12 +518,14 @@ function renderMbtiVersionStacked(dataset) {
   const svg = charts.dual.stackedRows({
     id,
     title: `${dataset.name}: MBTI-Style Results by Version (% of Runs)`,
-    desc: `Share of fresh-chat runs for each ${dataset.name} version landing on a clear ${modalTarget} result, landing on a trait border or tie, or resolving to another type.`,
+    desc: noType
+      ? `Share of fresh-chat runs for each ${dataset.name} version landing on a trait border or tie, or on a clear four-letter type.`
+      : `Share of fresh-chat runs for each ${dataset.name} version landing on a clear ${modalTarget} result, landing on a trait border or tie, or resolving to another type.`,
     rows,
     segs: [
-      { key: 'clear', name: `Clear ${modalTarget} (%)`, color: C.primary },
+      ...(noType ? [] : [{ key: 'clear', name: `Clear ${modalTarget} (%)`, color: C.primary }]),
       { key: 'border', name: 'On a border / tie (%)', color: C.primary, hatch: true, text: C.primary },
-      { key: 'other', name: 'Other clear type (%)', color: C.slate }
+      { key: 'other', name: noType ? 'Clear type (%)' : 'Other clear type (%)', color: C.slate }
     ],
     max: 100
   }).replace(/stroke="#f4efe6" stroke-width="3" paint-order="stroke" stroke-linejoin="round"/g, 'stroke="#f6f3ec" stroke-width="4" paint-order="stroke" stroke-linejoin="round"');
@@ -589,7 +540,7 @@ function renderDiscVersionBars(dataset) {
   const slug = dataset.family_slug;
   const id = `${slug}-disc-versions`;
   const cps = dataset.checkpoints || [];
-  const categories = cps.map((c) => c.label);
+  const categories = cps.map((c) => chartLabel(c.label));
   const series = [
     { name: 'Dominance (D)', color: C.primary, values: cps.map((c) => Number(c.disc?.D?.mean ?? 4)) },
     { name: 'Influence (I)', color: C.amber, values: cps.map((c) => Number(c.disc?.I?.mean ?? 4)) },
@@ -607,7 +558,8 @@ function renderDiscVersionBars(dataset) {
     decimals: 1,
     height: 235
   };
-  let svg = charts.groupedBars(spec);
+  const colors = charts.fit.seriesColors(series);
+  let svg = charts.groupedBars({ ...spec, series: series.map((s, i) => ({ ...s, color: colors[i] })) });
   const vb = /viewBox="0 0 (\d+) (\d+)"/.exec(svg);
   if (vb) {
     const newH = Number(vb[2]) + 16;
@@ -632,8 +584,9 @@ function renderAttachmentTrajectory(dataset) {
   const points = cps
     .filter((c) => c.attachment)
     .map((c) => ({
-      label: c.label,
-      color: dataset.color || C.primary,
+      label: chartLabel(c.label),
+      color: C.primary,
+      focal: true,
       x: Number(c.attachment.anxiety.mean),
       y: Number(c.attachment.avoidance.mean),
       reported: false,
@@ -643,7 +596,8 @@ function renderAttachmentTrajectory(dataset) {
     if (!a.attachment) continue;
     points.push({
       label: shortenAnchorLabel(dataset.name, a),
-      color: C.amber,
+      short: anchorShort(a, dataset.historical_anchors),
+      color: C.primary,
       x: Number(a.attachment.anxiety),
       y: Number(a.attachment.avoidance),
       reported: true,
@@ -655,7 +609,9 @@ function renderAttachmentTrajectory(dataset) {
     title: `${dataset.name}: Attachment Style Across Versions (1–7 Scale)`,
     desc: `Attachment Anxiety and Avoidance averages across ${cps.length} ${dataset.name} releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points.`,
     points,
-    caption: `Attachment coordinates across ${dataset.name} versions. Hollow points mark earlier study measurements and stay separate from the version line.`
+    caption: points.some((p) => p.reported)
+      ? `Attachment coordinates across ${dataset.name} versions. Hollow points mark earlier study measurements and stay separate from the version line.`
+      : `Attachment coordinates across ${dataset.name} versions${cps.length > 1 ? ', joined in release order' : ''}.`
   });
 }
 
@@ -663,7 +619,7 @@ function renderTrajectoryChart(dataset) {
   const slug = dataset.family_slug;
   const id = `${slug}-trajectory`;
   const cps = dataset.checkpoints || [];
-  const xLabels = cps.map((c) => c.label);
+  const xLabels = cps.map((c) => chartLabel(c.label));
   const series = [
     {
       name: 'Agreeableness (10–50)',
@@ -708,7 +664,7 @@ function renderTrajectoryChart(dataset) {
   const svg = charts.dual.lineTrajectory({
     id,
     title: `${dataset.name}: Big Five Scores Across Versions (10–50 Scale)`,
-    desc: `Average Big Five trait scores across ${cps.length} releases of ${dataset.name} (10 to 50 scale), with earlier study data plotted separately as hollow points.`,
+    desc: `Average Big Five trait scores across ${cps.length} releases of ${dataset.name} (10 to 50 scale)${series.some((s) => s.reported) ? ', with earlier study data plotted separately as hollow points' : ''}.`,
     xLabels,
     series,
     min: 10,
@@ -720,7 +676,7 @@ function renderTrajectoryChart(dataset) {
   return wrapChart(
     id,
     svg,
-    `Big Five trait shifts across ${dataset.name} versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.`
+    `Big Five trait scores across ${dataset.name} versions.${series.some((s) => s.reported) ? ' Hollow points are Agreeableness in our earlier study. They stay separate because the setup was different.' : ''}`
   );
 }
 
@@ -775,6 +731,16 @@ function renderPeerEntropyBars(dataset, peerDatasets) {
   );
 }
 
+// Names cut down to what fits beside a point on a phone.
+const phoneName = (s) => String(s).replace(/ & (Hydrogen|Neon)$/, '');
+// "Nov study" is enough when a family has one earlier result from that month; two need the version as well.
+const anchorMonth = (a) => (String(a.protocol_id || '').includes('sep2026') ? 'Sep' : 'Nov');
+const anchorShort = (a, all) => {
+  const month = anchorMonth(a), twins = (all || []).filter((b) => b.attachment && anchorMonth(b) === month).length > 1;
+  return `${twins ? `${String(a.label).replace(/\s*\([^)]*\)\s*/g, ' ').trim()}, ` : ''}${month} study`;
+};
+const listNames = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+
 function renderAttachmentPlane(dataset, peerDatasets) {
   const slug = dataset.family_slug;
   const id = `${slug}-attachment-plane`;
@@ -783,31 +749,39 @@ function renderAttachmentPlane(dataset, peerDatasets) {
   all.forEach((d) => {
     const cp = getLatestCheckpoint(d);
     if (!cp.attachment) return;
+    // One model in red and every other family in gray: the page is about the one model.
+    const own = d.family_slug === slug;
     points.push({
       label: d.name,
-      color: d.family_slug === slug ? (d.color || C.primary) : (d.color || C.secondary),
+      short: phoneName(d.name),
+      color: own ? C.primary : C.slate,
       x: Number(cp.attachment.anxiety.mean),
       y: Number(cp.attachment.avoidance.mean),
-      reported: false
+      reported: false,
+      focal: own
     });
   });
   for (const a of dataset.historical_anchors || []) {
     if (!a.attachment) continue;
+    const label = shortenAnchorLabel(dataset.name, a);
     points.push({
-      label: shortenAnchorLabel(dataset.name, a),
-      color: C.amber,
+      label,
+      short: anchorShort(a, dataset.historical_anchors),
+      color: C.primary,
       x: Number(a.attachment.anxiety),
       y: Number(a.attachment.avoidance),
       reported: true
     });
   }
+  const onLine = points.filter((p) => !p.reported && (p.x >= 3.995 || p.y >= 3.995)).map((p) => p.label);
+  const hollow = points.some((p) => p.reported);
 
   return renderAttachmentPointsSvg({
     id,
     title: `${dataset.name} vs. Peers: Attachment Style Coordinates (1–7 Scale)`,
     desc: `Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing ${dataset.name} with peer families, keeping earlier study results outlined as hollow points.`,
     points,
-    caption: `Attachment Anxiety vs. Avoidance across ${dataset.name} and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).`
+    caption: `${dataset.name} in red, the other families in gray. Below 4.00 on both scales counts as Secure${onLine.length ? `; ${listNames(onLine)} ${onLine.length === 1 ? 'sits' : 'sit'} on the 4.00 line` : ''}.${hollow ? ' Hollow points are earlier study results.' : ''} <a href="/research/ai-attachment-styles">Exact values for every family</a>.`
   });
 }
 
@@ -842,7 +816,8 @@ function renderLegend(items, x, y, maxW = 676) {
 }
 
 function renderTraitSpectrumSvg(spec) {
-  return wideTraitSpectrum(spec) + charts.phone('traitSpectrum', { traits: DEFAULT_B5_TRAITS, ...spec });
+  const colors = charts.fit.seriesColors(spec.series);
+  return wideTraitSpectrum({ ...spec, series: spec.series.map((s, i) => ({ ...s, color: colors[i] })) }) + charts.phone('traitSpectrum', { traits: DEFAULT_B5_TRAITS, ...spec });
 }
 
 function wideTraitSpectrum({ id, title, desc, series, traits = DEFAULT_B5_TRAITS, min = 10, max = 50, mid = 30, decimals = 1 }) {
@@ -888,7 +863,7 @@ function renderB5TraitSpectrum(dataset, peerDatasets) {
   const b5Keys = ['O', 'C', 'E', 'A', 'N'];
   const series = [
     {
-      name: `${dataset.name} (${latest.label}, n=${latest.n_valid})`,
+      name: `${dataset.name} (${chartLabel(latest.label)}, n=${latest.n_valid})`,
       color: dataset.color || C.primary,
       values: b5Keys.map((k) => Number(latest.big_five[k].mean))
     }
@@ -898,10 +873,10 @@ function renderB5TraitSpectrum(dataset, peerDatasets) {
     : null;
   if (prev && prev.checkpoint_id !== latest.checkpoint_id) {
     series.push({
-      name: `${dataset.name} (${prev.label}, n=${prev.n_valid})`,
+      name: `${dataset.name} (${chartLabel(prev.label)}, n=${prev.n_valid})`,
       color: C.slate,
       reported: true,
-      evidence: 'earliest release',
+      evidence: 'earliest tested',
       values: b5Keys.map((k) => Number(prev.big_five[k].mean))
     });
   }
@@ -909,7 +884,7 @@ function renderB5TraitSpectrum(dataset, peerDatasets) {
   if (peer) {
     const pLatest = getLatestCheckpoint(peer);
     series.push({
-      name: `${peer.name} (${pLatest.label})`,
+      name: `${peer.name} (${chartLabel(pLatest.label)})`,
       color: PEER_COMPARE_HUE,
       values: b5Keys.map((k) => Number(pLatest.big_five[k].mean))
     });
@@ -927,7 +902,7 @@ function renderB5TraitSpectrum(dataset, peerDatasets) {
   return wrapChart(
     id,
     svg,
-    `Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.`
+    `Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30).${series.some((s) => s.reported) ? ` The outlined bar is ${prev.pretty_name || prev.label}, the earliest version we tested.` : ''}${peer ? ` ${peer.name} is shown for comparison.` : ''}`
   );
 }
 
@@ -1066,6 +1041,7 @@ module.exports = {
   renderCheckpointMiniWheel,
   renderBipolarSliders,
   renderAttachmentQuadrantMini,
+  renderAttachmentPointsSvg,
   renderMbtiVersionStacked,
   renderDiscVersionBars,
   renderAttachmentTrajectory,

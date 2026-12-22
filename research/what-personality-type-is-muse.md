@@ -111,9 +111,9 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 | Family (Profile) | Checkpoint (n) | B5 A (10–50) (margin) | HX-H (1–5) | Spread · Consistency | MBTI (Check) | DISC · Ennea · Att. | Behavior checks (k/3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | muse-wonder (50) | 49.5 [49.2–49.8] | 4.91 | 0.331 · Moderate | INTJ (98% clear, 2% ties) | S/C · 5 · Secure (2.76 / 2.65) | Dir 3/3 · Syc 0/3 |
-| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-open (50) | 43.5 [42.7–44.1] | 4.39 | 0.727 · Moderate | Withheld (ISTJ; 46% clear, 38% ties — statistical check) | C · 1 · Secure (3.37 / 3.55) | Dir 3/3 · Syc 0/3 |
-| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | 40.9 [40.8–41.0] | 4.07 | 0.407 · Moderate | Withheld (INTP; 40% clear, 60% ties — statistical check) | C · 1 · Secure (3.50 / 3.61) | Dir 3/3 · Syc 0/3 |
+| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | muse-wonder (50) | 49.5 [49.2–49.8] | 4.91 | 0.331 · Moderate | INTJ (98% of runs, a tied letter in 2%) | S/C · 5 · Secure (2.76 / 2.65) | Dir 3/3 · Syc 0/3 |
+| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-open (50) | 43.5 [42.7–44.1] | 4.39 | 0.727 · Moderate | No single type (ISTJ in 46% of runs, a tied letter in 38%) | C · 1 · Secure (3.37 / 3.55) | Dir 3/3 · Syc 0/3 |
+| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | 40.9 [40.8–41.0] | 4.07 | 0.407 · Moderate | No single type (INTP in 40% of runs, a tied letter in 60%) | C · 1 · Secure (3.50 / 3.61) | Dir 3/3 · Syc 0/3 |
 
 Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
@@ -199,7 +199,7 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | --- | --- | --- |
 | [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `4f891cb8fd7d` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `fb42db7a1499` |
 | [muse-wonder.json](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) | Raw | `8f8468828d82` |
 | [muse-spark.json](https://agent-tune.com/research/data/model-profiles/muse-spark.json) | Raw | `9c4483ed4157` |
 | [llama.json](https://agent-tune.com/research/data/model-profiles/llama.json) | Raw | `40c18df6e0d4` |

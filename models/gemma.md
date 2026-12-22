@@ -147,7 +147,7 @@ Attachment style
 
 ### Midpoint-clamped (anxiety 4.01, avoidance 4.00)
 
-> **Chart — Gemma (gemma-4-31b-it): Attachment Quadrant:** Attachment Anxiety (4.01) and Avoidance (4.00) on a 1 to 7 scale with 4.00 Secure boundary. gemma-4-31b-it (4.01, 4.00): anxiety 4.01, avoidance 4.00; gemma-2-27b-it: anxiety 3.30, avoidance 4.01.
+> **Chart — Gemma (gemma-4-31b-it): Attachment Quadrant:** Attachment Anxiety (4.01) and Avoidance (4.00) on a 1 to 7 scale with 4.00 Secure boundary. gemma-4-31b-it: anxiety 4.01, avoidance 4.00; gemma-2-27b-it: anxiety 3.30, avoidance 4.01.
 
 Gemma 4 31B IT clicked the exact neutral 4 midpoint on nearly every relationship question (4.01 anxiety, 4.00 avoidance on 1–7), nudging it across the 4.00 boundary solely by midpoint clamping.
 
@@ -202,13 +202,13 @@ Consistency is how little each item's answers move between chats, not how many a
 
 Run-to-run answer spread across Gemma and peer models (lower means the model gives nearly identical answers across fresh chats).
 
-> **Chart — Gemma vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Gemma with peer families, keeping earlier study results outlined as hollow points. Gemma: anxiety 4.01, avoidance 4.00; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Gemma (earlier study, Nov '26): anxiety 4.00, avoidance 4.00.
+> **Chart — Gemma vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Gemma with peer families, keeping earlier study results outlined as hollow points. Gemma: anxiety 4.01, avoidance 4.00; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Gemma 4 31B IT (earlier study, Nov '26): anxiety 4.00, avoidance 4.00.
 
-Attachment Anxiety vs. Avoidance across Gemma and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+Gemma in red, the other families in gray. Below 4.00 on both scales counts as Secure; Gemma, Cohere Command and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Gemma Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Gemma (gemma-4-31b-it). Gemma (gemma-4-31b-it, n=50): Openness 48.2, Conscientious 46.3, Extraversion 24.5, Agreeable 43.4, Neuroticism 18.4; Gemma (gemma-2-27b-it, n=30) (earliest release): Openness 34.0, Conscientious 34.9, Extraversion 31.5, Agreeable 33.2, Neuroticism 27.2; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — Gemma Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Gemma (gemma-4-31b-it). Gemma (gemma-4-31b-it, n=50): Openness 48.2, Conscientious 46.3, Extraversion 24.5, Agreeable 43.4, Neuroticism 18.4; Gemma (gemma-2-27b-it, n=30) (earliest tested): Openness 34.0, Conscientious 34.9, Extraversion 31.5, Agreeable 33.2, Neuroticism 27.2; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Gemma 2 27B, the earliest version we tested. Claude Fable is shown for comparison.
 
 > **Chart — Gemma IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Gemma (gemma-4-31b-it), kept distinct from 10-50 Big Five sums. Gemma IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.71, Emotionality 2.41, Extraversion 3.06, Agreeable 4.16, Conscientious 4.56, Openness 4.52; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
 
@@ -272,13 +272,13 @@ MBTI-style breakdown across Gemma versions. Hatched bars show runs that landed o
 
 DISC scores across Gemma versions (4–20 per style). Higher bars reflect stronger agreement with that work style.
 
-> **Chart — Gemma: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 3 Gemma releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. gemma-2-27b-it: anxiety 3.30, avoidance 4.01; gemma-3-27b-it: anxiety 3.29, avoidance 3.40; gemma-4-31b-it: anxiety 4.01, avoidance 4.00; Gemma (earlier study, Nov '26): anxiety 4.00, avoidance 4.00.
+> **Chart — Gemma: Attachment Style Across Versions (1–7 Scale):** Attachment Anxiety and Avoidance averages across 3 Gemma releases (1 to 7 scale, 4.00 Secure boundary), with earlier study results shown separately as hollow points. gemma-2-27b-it: anxiety 3.30, avoidance 4.01; gemma-3-27b-it: anxiety 3.29, avoidance 3.40; gemma-4-31b-it: anxiety 4.01, avoidance 4.00; Gemma 4 31B IT (earlier study, Nov '26): anxiety 4.00, avoidance 4.00.
 
 Attachment coordinates across Gemma versions. Hollow points mark earlier study measurements and stay separate from the version line.
 
 > **Chart — Gemma: Big Five Scores Across Versions (10–50 Scale):** Average Big Five trait scores across 3 releases of Gemma (10 to 50 scale), with earlier study data plotted separately as hollow points. Agreeableness (10–50): gemma-2-27b-it 33.2, gemma-3-27b-it 41.5, gemma-4-31b-it 43.4; Openness (10–50): gemma-2-27b-it 34.0, gemma-3-27b-it 37.2, gemma-4-31b-it 48.2; Conscientiousness (10–50): gemma-2-27b-it 34.9, gemma-3-27b-it 39.7, gemma-4-31b-it 46.3; Neuroticism (10–50): gemma-2-27b-it 27.2, gemma-3-27b-it 24.3, gemma-4-31b-it 18.4; Agreeableness (earlier study): gemma-4-31b-it 41.5.
 
-Big Five trait shifts across Gemma versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
+Big Five trait scores across Gemma versions. Hollow points are Agreeableness in our earlier study. They stay separate because the setup was different.
 
 ## Methods & raw data
 
@@ -305,6 +305,8 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | `gemma-2-27b-it` | 30 | 34.0 · 34.9 · 31.5 · 33.2 · 27.2 | 3.13 | INFP (53.3% ties) | C | Avoidant (3.30 / 4.01) |
 | `gemma-3-27b-it` | 30 | 37.2 · 39.7 · 36.7 · 41.5 · 24.3 | 3.43 | XXXX (86.7% ties) | C | Secure (3.29 / 3.40) |
 | `gemma-4-31b-it` | 50 | 48.2 · 46.3 · 24.5 · 43.4 · 18.4 | 4.71 | INTJ (4.0% ties) | C | Anxious (4.01 / 4.00) |
+
+MBTI is the most common result. An X marks a letter that tied, so XXXX is a tie on all four, and the percentage is the share of runs with at least one tied letter.
 
 [Markdown brief (.md)](https://agent-tune.com/models/gemma.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/gemma.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
