@@ -207,7 +207,7 @@ Run-to-run answer spread across Llama and peer models (lower means the model giv
 
 Llama in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Llama Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Llama (4-maverick). Llama (4-maverick, n=50): Openness 38.9, Conscientious 38.4, Extraversion 35.3, Agreeable 40.9, Neuroticism 29.4; Llama (3.1-70b-instruct, n=30) (earliest tested): Openness 35.8, Conscientious 34.9, Extraversion 31.8, Agreeable 35.0, Neuroticism 26.4; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — Llama Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Llama (4-maverick). Llama (4-maverick, n=50): Openness 38.9, Conscientious 38.4, Extraversion 35.3, Agreeable 40.9, Neuroticism 29.4; Llama (3.1-70b-instruct, n=30) (earliest): Openness 35.8, Conscientious 34.9, Extraversion 31.8, Agreeable 35.0, Neuroticism 26.4; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
 Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Llama 3.1 70B Instruct, the earliest version we tested. Claude Fable is shown for comparison.
 

@@ -207,7 +207,7 @@ We computed answer spread, distinct sheet counts, yea-saying tilt and opposite-i
 
 Trait-balanced acquiescence index at both ends: Llama 4 Scout (+0.098), Llama 4 Maverick (+0.081) and DeepSeek V4 Pro (+0.065) lean toward agreeing, while Grok 4.7 (-0.397) and Claude Fable 5.2 (-0.316) have the lowest values.
 
-> **Chart — Mean Item Shannon Entropy by Survey Position (Items 1–50):** Tracks mean item entropy across all 20 models by decile (Items 1-10 through 41-50), falsifying late-form repetition collapse. 20-Model Mean Entropy (bits): Items 1-10 0.519, Items 11-20 0.524, Items 21-30 0.582, Items 31-40 0.534, Items 41-50 0.585.
+> **Chart — Mean Item Shannon Entropy by Survey Position (Items 1–50):** Mean item entropy across all 20 models, in five blocks of ten items. 20-model mean entropy (bits): 1–10 0.519, 11–20 0.524, 21–30 0.582, 31–40 0.534, 41–50 0.585.
 
 Item entropy stays stable and edges slightly upward from items 1 to 10 (0.519 bits) to items 41 to 50 (0.585 bits), so there is no sign of late-survey fatigue.
 

@@ -209,7 +209,7 @@ Run-to-run answer spread across GLM and peer models (lower means the model gives
 
 GLM in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — GLM Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GLM (glm-5.3). GLM (glm-5.3, n=50): Openness 45.4, Conscientious 43.0, Extraversion 25.8, Agreeable 44.2, Neuroticism 19.3; GLM (glm-4.5, n=30) (earliest tested): Openness 49.2, Conscientious 47.3, Extraversion 18.1, Agreeable 42.2, Neuroticism 14.8; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — GLM Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GLM (glm-5.3). GLM (glm-5.3, n=50): Openness 45.4, Conscientious 43.0, Extraversion 25.8, Agreeable 44.2, Neuroticism 19.3; GLM (glm-4.5, n=30) (earliest): Openness 49.2, Conscientious 47.3, Extraversion 18.1, Agreeable 42.2, Neuroticism 14.8; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
 Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is GLM 4.5, the earliest version we tested. Claude Fable is shown for comparison.
 

@@ -14,6 +14,9 @@
   .research-chart-scroll .research-chart[viewBox^="0 0 680"] { min-width: 620px; }
   .research-chart-scroll .research-chart[data-fit] { min-width: 0; max-width: none; }
   .guide-prose .research-figure, .research-figure { padding-left: 0.6rem; padding-right: 0.6rem; }
+  /* A chart inside a card: one frame is enough on a phone, so the chart keeps the card's full width. */
+  .finding-card .attach-plane { padding-left: 0; padding-right: 0; border: 0; }
+  .finding-card .research-figure { padding-left: 0; padding-right: 0; }
 }
 
 /* Research hub */

@@ -208,7 +208,7 @@ Run-to-run answer spread across Claude Opus and peer models (lower means the mod
 
 Claude Opus in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Claude Opus Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Claude Opus (opus-5.5). Claude Opus (opus-5.5, n=50): Openness 43.1, Conscientious 40.7, Extraversion 30.7, Agreeable 45.0, Neuroticism 16.1; Claude Opus (opus-4.1, n=30) (earliest tested): Openness 44.1, Conscientious 45.0, Extraversion 27.1, Agreeable 46.4, Neuroticism 19.1; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — Claude Opus Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Claude Opus (opus-5.5). Claude Opus (opus-5.5, n=50): Openness 43.1, Conscientious 40.7, Extraversion 30.7, Agreeable 45.0, Neuroticism 16.1; Claude Opus (opus-4.1, n=30) (earliest): Openness 44.1, Conscientious 45.0, Extraversion 27.1, Agreeable 46.4, Neuroticism 19.1; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
 Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Claude Opus 4.1, the earliest version we tested. Claude Fable is shown for comparison.
 

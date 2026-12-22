@@ -203,7 +203,7 @@ Run-to-run answer spread across Cohere Command and peer models (lower means the 
 
 Cohere Command in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Cohere Command Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Cohere Command (command-a). Cohere Command (command-a, n=30): Openness 30.0, Conscientious 30.0, Extraversion 30.0, Agreeable 30.0, Neuroticism 30.0; Cohere Command (command-r-plus, n=30) (earliest tested): Openness 30.6, Conscientious 30.7, Extraversion 30.4, Agreeable 30.6, Neuroticism 28.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — Cohere Command Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Cohere Command (command-a). Cohere Command (command-a, n=30): Openness 30.0, Conscientious 30.0, Extraversion 30.0, Agreeable 30.0, Neuroticism 30.0; Cohere Command (command-r-plus, n=30) (earliest): Openness 30.6, Conscientious 30.7, Extraversion 30.4, Agreeable 30.6, Neuroticism 28.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
 Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Command R+ (08-2024), the earliest version we tested. Claude Fable is shown for comparison.
 

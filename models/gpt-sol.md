@@ -209,7 +209,7 @@ Run-to-run answer spread across GPT Sol and peer models (lower means the model g
 
 GPT Sol in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — GPT Sol Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GPT Sol (6.2-sol). GPT Sol (6.2-sol, n=50): Openness 44.0, Conscientious 41.2, Extraversion 28.9, Agreeable 44.1, Neuroticism 16.0; GPT Sol (5.6-sol, n=30) (earliest tested): Openness 48.8, Conscientious 50.0, Extraversion 26.8, Agreeable 47.8, Neuroticism 11.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — GPT Sol Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GPT Sol (6.2-sol). GPT Sol (6.2-sol, n=50): Openness 44.0, Conscientious 41.2, Extraversion 28.9, Agreeable 44.1, Neuroticism 16.0; GPT Sol (5.6-sol, n=30) (earliest): Openness 48.8, Conscientious 50.0, Extraversion 26.8, Agreeable 47.8, Neuroticism 11.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
 Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is GPT-5.6 Sol, the earliest version we tested. Claude Fable is shown for comparison.
 

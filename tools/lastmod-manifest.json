@@ -396,19 +396,19 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-persona-entropy-crystalline-vs-fluid-minds": {
-    "hash": "8e194b1a40073180",
+    "hash": "49816d91875c55fb",
     "lastmod": "2026-12-21"
   },
   "/research/historical-evolution-of-ai-personalities-2023-2026": {
-    "hash": "f113125945623a28",
+    "hash": "055ce933f28f1057",
     "lastmod": "2026-12-21"
   },
   "/research/ai-reasoning-personality-phase-transition": {
-    "hash": "789499921b6fb528",
+    "hash": "742ec4578de4086a",
     "lastmod": "2026-12-21"
   },
   "/research/ai-system-vs-user-persona-precedence": {
-    "hash": "8167ac8523c58fe0",
+    "hash": "49245e8c26830754",
     "lastmod": "2026-12-21"
   },
   "/research/ai-cross-model-prompt-portability": {
@@ -452,31 +452,31 @@
     "lastmod": "2026-12-21"
   },
   "/models/claude-fable": {
-    "hash": "9ce8643c6faa8164",
+    "hash": "bad5e925257bd17a",
     "lastmod": "2026-12-22"
   },
   "/models/claude-opus": {
-    "hash": "9d14ee607305907b",
+    "hash": "3492d1e7b1fef1a1",
     "lastmod": "2026-12-22"
   },
   "/models/claude-sonnet": {
-    "hash": "16a5a04f561cbded",
+    "hash": "a3fe92c57b55c89f",
     "lastmod": "2026-12-22"
   },
   "/models/gpt-astra": {
-    "hash": "c70738c8e995e162",
+    "hash": "2b68d0809f98b981",
     "lastmod": "2026-12-22"
   },
   "/models/gpt-sol": {
-    "hash": "8484dc54da6cf5eb",
+    "hash": "dea011491f5841ff",
     "lastmod": "2026-12-22"
   },
   "/models/grok": {
-    "hash": "46dc0b045dba03c7",
+    "hash": "b2b38e0499d9f992",
     "lastmod": "2026-12-22"
   },
   "/models/muse-spark": {
-    "hash": "126550331a67e152",
+    "hash": "c6b31cdb97714d39",
     "lastmod": "2026-12-22"
   },
   "/models/muse-wonder": {
@@ -484,55 +484,55 @@
     "lastmod": "2026-12-22"
   },
   "/models/claude-haiku": {
-    "hash": "baf4d9cb387fb2cb",
+    "hash": "7eea10604d43b1ab",
     "lastmod": "2026-12-22"
   },
   "/models/gpt-terra": {
-    "hash": "dbaaadc09e4088e9",
+    "hash": "bcc244e4780e36ff",
     "lastmod": "2026-12-22"
   },
   "/models/gpt-luna": {
-    "hash": "ae931fcbd7af89fb",
+    "hash": "b6bd348d4119a606",
     "lastmod": "2026-12-22"
   },
   "/models/gemini-pro": {
-    "hash": "564201b19012310b",
+    "hash": "4be49a05b5dabf45",
     "lastmod": "2026-12-22"
   },
   "/models/gemini-flash": {
-    "hash": "28a2cfcd5efa3d20",
+    "hash": "f6b362bebeb2c0fd",
     "lastmod": "2026-12-22"
   },
   "/models/llama": {
-    "hash": "3fa67d2b1e39783e",
+    "hash": "9f94be9476a0dfc3",
     "lastmod": "2026-12-22"
   },
   "/models/deepseek-pro": {
-    "hash": "ea140c39ab2675a0",
+    "hash": "f3726692b4d8db9a",
     "lastmod": "2026-12-22"
   },
   "/models/deepseek-flash": {
-    "hash": "137550096693d565",
+    "hash": "c5c0bba8ad6c17cd",
     "lastmod": "2026-12-22"
   },
   "/models/qwen-max": {
-    "hash": "4fa39667bbfa5da2",
+    "hash": "add31719966f295d",
     "lastmod": "2026-12-22"
   },
   "/models/qwen-coder": {
-    "hash": "dbe760b7d8ff67a7",
+    "hash": "ee0b797c5170afce",
     "lastmod": "2026-12-22"
   },
   "/models/kimi": {
-    "hash": "9891b41221d2d804",
+    "hash": "39318bc106e35a16",
     "lastmod": "2026-12-22"
   },
   "/models/glm": {
-    "hash": "4f6ea16bfd03776a",
+    "hash": "86389f615a637711",
     "lastmod": "2026-12-22"
   },
   "/models/minimax": {
-    "hash": "cee46b308b7db2df",
+    "hash": "d71beed465732291",
     "lastmod": "2026-12-22"
   },
   "/models/mistral-large": {
@@ -540,15 +540,15 @@
     "lastmod": "2026-12-22"
   },
   "/models/gemma": {
-    "hash": "cbf547830706b704",
+    "hash": "e887fc83b971a999",
     "lastmod": "2026-12-22"
   },
   "/models/nemotron": {
-    "hash": "365f1ca411a58570",
+    "hash": "063e5a1798e66860",
     "lastmod": "2026-12-22"
   },
   "/models/cohere-command": {
-    "hash": "290d131b38595242",
+    "hash": "2667bc2392a144d2",
     "lastmod": "2026-12-22"
   },
   "/library/mbti/intj": {

@@ -206,7 +206,7 @@ Run-to-run answer spread across Claude Fable and peer models (lower means the mo
 
 Claude Fable in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Claude Fable Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Claude Fable (fable-5.2). Claude Fable (fable-5.2, n=50): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0; Claude Fable (fable-5, n=30) (earliest tested): Openness 41.4, Conscientious 45.7, Extraversion 28.9, Agreeable 44.1, Neuroticism 14.6; Claude Haiku (haiku-5.5): Openness 37.2, Conscientious 36.5, Extraversion 31.6, Agreeable 38.0, Neuroticism 25.5.
+> **Chart — Claude Fable Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Claude Fable (fable-5.2). Claude Fable (fable-5.2, n=50): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0; Claude Fable (fable-5, n=30) (earliest): Openness 41.4, Conscientious 45.7, Extraversion 28.9, Agreeable 44.1, Neuroticism 14.6; Claude Haiku (haiku-5.5): Openness 37.2, Conscientious 36.5, Extraversion 31.6, Agreeable 38.0, Neuroticism 25.5.
 
 Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Claude Fable 5, the earliest version we tested. Claude Haiku is shown for comparison.
 

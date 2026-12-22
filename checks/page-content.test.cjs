@@ -103,6 +103,17 @@ test('no name in a chart is cut short', () => {
   }
 });
 
+test('the numbers on a line chart axis are evenly spaced, so none is a rounded-off tick', () => {
+  for (const { route, html } of pages) {
+    for (const svg of charts(html)) {
+      const ticks = [...svg.matchAll(/<text x="25\.0" y="([\d.]+)"[^>]*text-anchor="end">(-?[\d.]+)<\/text>/g)].map((m) => [+m[1], +m[2]]).sort((a, b) => b[0] - a[0]);
+      if (ticks.length < 4) continue;
+      const steps = ticks.slice(1).map((t, i) => t[1] - ticks[i][1]), step = steps.reduce((a, b) => a + b, 0) / steps.length;
+      assert.ok(step > 0 && steps.every((x) => Math.abs(x - step) <= step * 0.05), `${route}: ${title(svg)} axis reads ${ticks.map((t) => t[1]).join(', ')}`);
+    }
+  }
+});
+
 test('no two entries of a chart legend look the same', () => {
   for (const { route, html } of pages) {
     for (const svg of charts(html)) {

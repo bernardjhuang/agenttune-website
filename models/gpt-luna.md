@@ -204,7 +204,7 @@ Run-to-run answer spread across GPT Luna and peer models (lower means the model 
 
 GPT Luna in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — GPT Luna Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GPT Luna (6-luna). GPT Luna (6-luna, n=50): Openness 45.9, Conscientious 39.2, Extraversion 29.6, Agreeable 45.0, Neuroticism 20.3; GPT Luna (5.6-luna, n=30) (earliest tested): Openness 49.2, Conscientious 46.9, Extraversion 18.7, Agreeable 49.4, Neuroticism 18.8; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — GPT Luna Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GPT Luna (6-luna). GPT Luna (6-luna, n=50): Openness 45.9, Conscientious 39.2, Extraversion 29.6, Agreeable 45.0, Neuroticism 20.3; GPT Luna (5.6-luna, n=30) (earliest): Openness 49.2, Conscientious 46.9, Extraversion 18.7, Agreeable 49.4, Neuroticism 18.8; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
 Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is GPT-5.6 Luna, the earliest version we tested. Claude Fable is shown for comparison.
 

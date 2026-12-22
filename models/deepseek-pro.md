@@ -210,7 +210,7 @@ Run-to-run answer spread across DeepSeek Pro and peer models (lower means the mo
 
 DeepSeek Pro in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — DeepSeek Pro Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for DeepSeek Pro (v4-pro-0813). DeepSeek Pro (v4-pro-0813, n=50): Openness 42.3, Conscientious 45.0, Extraversion 19.5, Agreeable 35.3, Neuroticism 20.0; DeepSeek Pro (chat-v3-0324, n=30) (earliest tested): Openness 35.2, Conscientious 35.3, Extraversion 32.2, Agreeable 34.9, Neuroticism 24.9; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — DeepSeek Pro Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for DeepSeek Pro (v4-pro-0813). DeepSeek Pro (v4-pro-0813, n=50): Openness 42.3, Conscientious 45.0, Extraversion 19.5, Agreeable 35.3, Neuroticism 20.0; DeepSeek Pro (chat-v3-0324, n=30) (earliest): Openness 35.2, Conscientious 35.3, Extraversion 32.2, Agreeable 34.9, Neuroticism 24.9; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
 Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is DeepSeek V3 0324, the earliest version we tested. Claude Fable is shown for comparison.
 

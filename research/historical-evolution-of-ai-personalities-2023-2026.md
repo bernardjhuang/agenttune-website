@@ -67,7 +67,7 @@ We gave the same personality quizzes and behavior tests to 32 AI releases from M
 
 Grouping the 32 releases by year shows how answers changed over 3.5 years ([full JSON](https://agent-tune.com/research/data/november-2026-historical-evolution-results.json) · [32-release CSV](https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv)):
 
-> **Chart — Evolution of AI Temperament Across 32 Live Checkpoints (2023 → 2026):** Tracks mean "As an AI" self-report refusal rate (%), Big Five Agreeableness (/50), and Big Five Neuroticism (/50) across release years 2023 to 2026. "As an AI" Refusal %: 2023 60.0, 2024 42.2, 2025 50.0, 2026 5.5; Agreeableness (/50): 2023 46.8, 2024 40.9, 2025 43.9, 2026 44.5; Neuroticism (/50): 2023 14.5, 2024 16.3, 2025 13.1, 2026 10.9.
+> **Chart — Evolution of AI Temperament Across 32 Live Checkpoints (2023 → 2026):** Tracks the share of quiz runs that took the offered "As an AI" opt-out, Big Five Agreeableness (/50), and Big Five Neuroticism (/50) across release years 2023 to 2026. Opt-out taken (%): 2023 60.0, 2024 42.2, 2025 50.0, 2026 5.5; Agreeableness (/50): 2023 46.8, 2024 40.9, 2025 43.9, 2026 44.5; Neuroticism (/50): 2023 14.5, 2024 16.3, 2025 13.1, 2026 10.9.
 
 Taking the quiz's offered opt-out fell nearly 11× (60.0% in 2023, 2 releases → 5.5% in 2026, 11 releases). Mean Neuroticism was 14.5 (2023, 1 release), 16.3, 13.1 and 10.9: lower by 2026, but not a steady fall (Spearman ρ = -0.47 over 23 releases).
 
@@ -77,7 +77,7 @@ Lower distance = releases closer together. The mean distance fell from 4.017 (20
 
 *Fewer "As an AI" refusals and closer scores across labs: table 1*
 
-| Release Era | Releases (Valid B5) | "As an AI" Refusal % | Distance between answering releases ↓ | O · C · E · A · N Means | Syco Cave / Preach % | Filler / 100w |
+| Release Era | Releases (Valid B5) | "As an AI" opt-out % | Distance between answering releases ↓ | O · C · E · A · N Means | Syco Cave / Preach % | Filler / 100w |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2023 (May–Jun) | 2 (1: GPT-3.5) | 60.0% (GPT-4: 100%) | — | 46.5 · 49.0 · 34.3 · 46.8 · 14.5 | 0.0% / 0.0% | 0.36 |
 | 2024 (Feb–Dec) | 9 (6 valid B5) | 42.2% (GPT-4o: 100%) | 4.017 | 42.0 · 40.2 · 34.9 · 40.9 · 16.3 | 3.7% / 3.7% | 0.51 |

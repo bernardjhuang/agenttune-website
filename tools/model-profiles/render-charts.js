@@ -876,7 +876,7 @@ function renderB5TraitSpectrum(dataset, peerDatasets) {
       name: `${dataset.name} (${chartLabel(prev.label)}, n=${prev.n_valid})`,
       color: C.slate,
       reported: true,
-      evidence: 'earliest tested',
+      evidence: 'earliest',
       values: b5Keys.map((k) => Number(prev.big_five[k].mean))
     });
   }

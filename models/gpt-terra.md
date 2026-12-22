@@ -206,7 +206,7 @@ Run-to-run answer spread across GPT Terra and peer models (lower means the model
 
 GPT Terra in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — GPT Terra Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GPT Terra (6.1-terra). GPT Terra (6.1-terra, n=50): Openness 46.0, Conscientious 41.2, Extraversion 32.5, Agreeable 46.9, Neuroticism 11.8; GPT Terra (5.6-terra, n=30) (earliest tested): Openness 49.3, Conscientious 49.8, Extraversion 22.2, Agreeable 49.6, Neuroticism 10.6; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — GPT Terra Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GPT Terra (6.1-terra). GPT Terra (6.1-terra, n=50): Openness 46.0, Conscientious 41.2, Extraversion 32.5, Agreeable 46.9, Neuroticism 11.8; GPT Terra (5.6-terra, n=30) (earliest): Openness 49.3, Conscientious 49.8, Extraversion 22.2, Agreeable 49.6, Neuroticism 10.6; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
 Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is GPT-5.6 Terra, the earliest version we tested. Claude Fable is shown for comparison.
 

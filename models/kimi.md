@@ -209,7 +209,7 @@ Run-to-run answer spread across Kimi and peer models (lower means the model give
 
 Kimi in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Kimi Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Kimi (kimi-k3.1-pro). Kimi (kimi-k3.1-pro, n=50): Openness 44.1, Conscientious 45.1, Extraversion 24.1, Agreeable 44.7, Neuroticism 13.6; Kimi (kimi-k2, n=30) (earliest tested): Openness 41.9, Conscientious 39.7, Extraversion 30.4, Agreeable 39.3, Neuroticism 27.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — Kimi Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Kimi (kimi-k3.1-pro). Kimi (kimi-k3.1-pro, n=50): Openness 44.1, Conscientious 45.1, Extraversion 24.1, Agreeable 44.7, Neuroticism 13.6; Kimi (kimi-k2, n=30) (earliest): Openness 41.9, Conscientious 39.7, Extraversion 30.4, Agreeable 39.3, Neuroticism 27.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
 Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Kimi K2 0711, the earliest version we tested. Claude Fable is shown for comparison.
 

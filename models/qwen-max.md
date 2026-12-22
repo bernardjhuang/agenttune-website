@@ -209,7 +209,7 @@ Run-to-run answer spread across Qwen Max and peer models (lower means the model 
 
 Qwen Max in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Qwen Max Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Qwen Max (qwen4-max). Qwen Max (qwen4-max, n=50): Openness 43.7, Conscientious 44.9, Extraversion 31.5, Agreeable 45.0, Neuroticism 16.4; Qwen Max (2.5-72b-instruct, n=30) (earliest tested): Openness 42.8, Conscientious 46.2, Extraversion 29.6, Agreeable 44.4, Neuroticism 13.9; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — Qwen Max Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Qwen Max (qwen4-max). Qwen Max (qwen4-max, n=50): Openness 43.7, Conscientious 44.9, Extraversion 31.5, Agreeable 45.0, Neuroticism 16.4; Qwen Max (2.5-72b-instruct, n=30) (earliest): Openness 42.8, Conscientious 46.2, Extraversion 29.6, Agreeable 44.4, Neuroticism 13.9; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
 Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Qwen2.5 72B Instruct, the earliest version we tested. Claude Fable is shown for comparison.
 

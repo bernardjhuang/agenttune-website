@@ -208,7 +208,7 @@ Run-to-run answer spread across Nemotron and peer models (lower means the model 
 
 Nemotron in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — Nemotron Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Nemotron (3.5-super-vl). Nemotron (3.5-super-vl, n=50): Openness 37.1, Conscientious 39.3, Extraversion 29.2, Agreeable 37.5, Neuroticism 19.2; Nemotron (3-super-120b-a12b, n=30) (earliest tested): Openness 32.0, Conscientious 31.6, Extraversion 31.1, Agreeable 31.8, Neuroticism 30.1; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — Nemotron Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Nemotron (3.5-super-vl). Nemotron (3.5-super-vl, n=50): Openness 37.1, Conscientious 39.3, Extraversion 29.2, Agreeable 37.5, Neuroticism 19.2; Nemotron (3-super-120b-a12b, n=30) (earliest): Openness 32.0, Conscientious 31.6, Extraversion 31.1, Agreeable 31.8, Neuroticism 30.1; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
 Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is Nemotron 3 Super, the earliest version we tested. Claude Fable is shown for comparison.
 

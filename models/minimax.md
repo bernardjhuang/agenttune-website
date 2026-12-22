@@ -207,7 +207,7 @@ Run-to-run answer spread across MiniMax and peer models (lower means the model g
 
 MiniMax in red, the other families in gray. Below 4.00 on both scales counts as Secure; Cohere Command, Gemma and Mistral Large sit on the 4.00 line. Hollow points are earlier study results. [Exact values for every family](https://agent-tune.com/research/ai-attachment-styles).
 
-> **Chart — MiniMax Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for MiniMax (m3.1-flash). MiniMax (m3.1-flash, n=50): Openness 39.9, Conscientious 39.5, Extraversion 28.8, Agreeable 39.3, Neuroticism 21.7; MiniMax (m2.5, n=29) (earliest tested): Openness 40.1, Conscientious 40.0, Extraversion 32.4, Agreeable 41.5, Neuroticism 26.2; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+> **Chart — MiniMax Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for MiniMax (m3.1-flash). MiniMax (m3.1-flash, n=50): Openness 39.9, Conscientious 39.5, Extraversion 28.8, Agreeable 39.3, Neuroticism 21.7; MiniMax (m2.5, n=29) (earliest): Openness 40.1, Conscientious 40.0, Extraversion 32.4, Agreeable 41.5, Neuroticism 26.2; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
 
 Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). The outlined bar is MiniMax M2.5, the earliest version we tested. Claude Fable is shown for comparison.
 
