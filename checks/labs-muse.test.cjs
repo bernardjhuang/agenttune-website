@@ -102,6 +102,20 @@ test('each worksheet covers four questions and three repeats per version, with n
   assert.throws(()=>trial.decode(data));
 });
 
+test('the usage worksheet never mixes its made-up sample week with a visitor\'s own readings',()=>{
+  const {fixture}=require('./browser-fixture.cjs');
+  const page=fs.readFileSync(path.join(__dirname,'../research/meta-muse-usage-by-task.html'),'utf8');
+  const f=fixture(page),$=id=>f.ctx.document.getElementById('mw-'+id);
+  for(const id of ['n-0','n-1','n-2','n-3','before','after','batch','custom'])Object.defineProperty($(id),'valueAsNumber',{get(){return this.value===''?NaN:Number(this.value);}});
+  Object.assign($('direction'),{value:'down'});Object.assign($('task'),{value:'0'});Object.assign($('batch'),{value:'1'});$('unit').value='percent';$('plan').value='custom';
+  f.ctx.confirm=()=>{throw Error('asked before clearing a sample');};
+  f.run('resources/labs/meta-muse-usage-by-task.js');
+  assert.equal($('rows').children.length,4);assert.equal($('save').disabled,true);assert.match($('log-note').textContent,/^Sample readings/);
+  $('before').value='60';$('after').value='58';$('form').onsubmit({preventDefault(){}});
+  assert.equal($('rows').children.length,1);assert.equal($('save').disabled,false);assert.equal(+$('n-0').value,0);
+  assert.match($('feedback').textContent,/^Sample cleared\. Recorded 2% per task/);assert.doesNotMatch($('log-note').textContent,/Sample/);
+});
+
 test('private Muse tools keep entered text away from persistent browser storage, URLs and network requests',()=>{
   for(const slug of ['muse-soul-md-diff','meta-muse-usage-by-task','meta-muse-soul-md-comparison']){
     const source=fs.readFileSync(path.join(__dirname,'../resources/labs',slug+'.js'),'utf8');

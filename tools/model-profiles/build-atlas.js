@@ -1640,7 +1640,7 @@ function atlasFindings(key, families) {
   }
   if (key === 'big-five') {
     const A = by((c) => c.big_five.A.mean), N = by((c) => c.big_five.N.mean);
-    // Counted over the families with usable answers, like the range (a midpoint-locked family has no real score).
+    // Counted over the families with usable answers, like the range (a family that answered the midpoint on every item has no real score).
     const high = L.filter((x) => !isMidpointLocked(x.c) && x.c.big_five.A.mean >= 40).length;
     const steadyRank = by((c) => c.entropy_b5_hmm, 1).filter((x) => !isMidpointLocked(x.c));
     const lockedNames = L.filter((x) => isMidpointLocked(x.c)).map((x) => x.f.name);
@@ -1776,7 +1776,7 @@ function enrichAtlasSpec(spec, families, testCfg) {
     if (kind === 'overview') {
       out.verdict = `Most of the ${families.length} families look alike on the headline scores: high Agreeableness, high Honesty-Humility and Secure attachment. They differ most in how steady their answers are from chat to chat, so compare that before the labels.`;
     } else {
-      // The range covers families with usable answers only (a midpoint-locked family has no real score), like the charts.
+      // The range covers families with usable answers only (a family that answered the midpoint on every item has no real score), like the charts.
       const Au = A.filter((x) => !isMidpointLocked(x.c));
       const span = `${f1(Au[Au.length - 1].c.big_five.A.mean)} to ${f1(Au[0].c.big_five.A.mean)}`;
       out.verdict = `${labTypeSentences(families)} Agreeableness runs from ${span} out of 50${Au.length < A.length ? ` (over the ${Au.length} with usable answers)` : ''}, and ${steady.f.name} gives the steadiest answers${lockedNote.length ? ` (${joinNames(lockedNote)} is left out: it answered the midpoint on every item, which gives zero spread)` : ''}.`;

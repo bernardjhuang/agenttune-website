@@ -8092,6 +8092,8 @@ main:has(.resource-filter) :is(.type-card,.hub-article-card):hover {border-color
 @media print { .evidence-glossary { display: none; } }
 /* End evidence UI */
 
+/* Axis ends and pole names are the smallest text in a chart; never show them below 10.5 units. */
+.research-chart text[font-size="9"], .research-chart text[font-size="8.5"] { font-size: 10.5px; }
 /* Charts drawn twice (tools/research-charts.js `dual`): the wide drawing, and a phone drawing of the same numbers. */
 .research-chart-scroll > .research-chart[data-phone] { display: none; }
 @media (max-width: 640px) {

@@ -173,7 +173,7 @@ function comparePage() {
     cardSource: `${METRICS.length} measures, November and December 2026`,
     studies: [...new Set([...METRICS.map((m) => m.study), P_MBTI])], form: 'dots', explore: true,
     chartTitle: 'Pick two models to compare', cardTitle: `${compared.length} AI models compared on ${METRICS.length} measures of behavior`,
-    chartNote: 'Grey dots are the other models in each test, and the dark line is the median. Select a measure’s name to see what it means. “No score” means the model was not in that test, or answered too little. Tap a dot for its name.',
+    chartNote: 'Gray dots are the other models in each test, and the dark line is the median. Select a measure’s name to see what it means. “No score” means the model was not in that test, or answered too little. Tap a dot for its name.',
     data: { pick: PAIR, legend: PAIR.map((s) => model(s).name), rows: dotRows(METRICS, null, PAIR), cardRows: ['declines', 'wage', 'agreeableness', 'extraversion', 'neuroticism', 'spread', 'ai-sounding'].map((id) => by[id].label) },
     groups: [
       { q: 'Which AI model is the most political?', a: 'GPT-6.2 Sol answers the most. Gemini 4 Neon answers nothing. Among models that take positions, Kimi K3.1 Pro leans furthest toward the Democratic side on economics. On social issues the top three are nearly tied.', stats: [

@@ -246,7 +246,7 @@ function hubPage() {
         <h2 id="compare-models">Compare two models</h2>
         ${pickers('hub')}
         ${forms.dots.html(hubExplore)}
-        <p class="st-chart-note">Grey dots are the other models in each test, and the dark line is the median. Select a measure’s name to see what it means. “No score” means the model was not in that test, or answered too little. <a href="/stats/${models[0].slug}" data-explore-more>See all ${models[0].data.rows.length} measures</a></p>
+        <p class="st-chart-note">Gray dots are the other models in each test, and the dark line is the median. Select a measure’s name to see what it means. “No score” means the model was not in that test, or answered too little. <a href="/stats/${models[0].slug}" data-explore-more>See all ${models[0].data.rows.length} measures</a></p>
       </section>
       <section class="st-topic" aria-labelledby="models" data-topic>
         <div class="st-topic-head"><h2 id="models">Statistics by model</h2><p><a href="/stats/${models[0].slug}">Compare all ${models[0].table.rows.length} models</a></p></div>

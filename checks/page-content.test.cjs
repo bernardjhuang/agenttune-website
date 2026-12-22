@@ -158,13 +158,31 @@ test('the MCP guide lists every tool the server has, and says how many', () => {
   assert.ok(md.includes(`${counts.mcp_tools} read-only tools`));
 });
 
-test('a model page draws its own model in red on both trait charts', () => {
+test('a model page draws its own model in red', () => {
   for (const f of families) {
     const { html } = pages.find((p) => p.route === `/models/${f.family_slug}`);
     for (const id of [`${f.family_slug}-b5-spectrum`, `${f.family_slug}-hexaco-spectrum`]) {
       const svg = charts(html.slice(html.indexOf(`"${id}"`)))[0];
       const bars = [...svg.matchAll(/<rect [^>]*fill="(#[0-9a-f]{6})"/gi)].map((m) => m[1].toLowerCase());
       assert.equal(bars[0], '#9c3b1f', `${f.family_slug}: ${id}`);
+    }
+    // In the answer-spread chart exactly one bar is red, and it is the row with the model's own name.
+    const spread = charts(html.slice(html.indexOf(`data-chart-id="${f.family_slug}-peer-consistency"`)))[0];
+    const rows = [...spread.matchAll(/<text x="0" y="([\d.]+)" font-size="[\d.]+"[^>]*>([^<]*) \([^<]*\)<\/text>/g)].map((m) => [+m[1], decode(m[2])]);
+    const red = [...spread.matchAll(/<rect [^>]*y="([\d.]+)"[^>]*fill="#9c3b1f"/g)].map((m) => +m[1]);
+    assert.equal(rows.length, families.length, `${f.name}: spread rows`);
+    if (!red.length) { assert.equal(f.family_slug, 'cohere-command', `${f.name}: no red bar`); continue; }
+    assert.equal(red.length, 1, `${f.name}: red bars`);
+    const nearest = rows.reduce((a, b) => (Math.abs(b[0] - red[0] - 9) < Math.abs(a[0] - red[0] - 9) ? b : a));
+    assert.equal(nearest[1], f.name);
+  }
+});
+
+test('a chart in percent never has a scale that runs past 100', () => {
+  for (const { route, html } of pages) {
+    for (const svg of charts(html)) {
+      const top = svg.match(/>scale 0 to ([\d.]+)%?</);
+      if (top && /%|percent|share of/i.test(title(svg))) assert.ok(+top[1] <= 100, `${route}: ${title(svg)} runs to ${top[1]}`);
     }
   }
 });

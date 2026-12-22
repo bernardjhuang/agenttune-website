@@ -43,7 +43,7 @@
   }
   if(typeof module!=='undefined'&&module.exports){module.exports={summary,reading,decode};return;}
   const $=id=>document.getElementById('mw-'+id);
-  let rows=[],unit='percent';
+  let rows=[],unit='percent',ownCounts=false;
   const counts=()=>names.map((_,i)=>$('n-'+i).valueAsNumber);
   function fmt(n){
     if(n>0&&n<0.0001)return '<0.0001';
@@ -51,14 +51,22 @@
   }
   const unitText=()=>unit==='percent'?'%':' tokens';
   const range=(a,b,suffix)=>fmt(a)+(a===b?'':'–'+fmt(b))+suffix;
+  // The page opens on made-up readings. They never mix with a visitor's own: the first real reading clears them.
+  const sampleOn=()=>rows.some(x=>x.sample);
+  function dropSample(){
+    if(!sampleOn())return false;
+    rows=rows.filter(x=>!x.sample);
+    if(!ownCounts)names.forEach((_,i)=>$('n-'+i).value=0);
+    return true;
+  }
   function render(){
     $('token-controls').hidden=unit!=='tokens';
     $('custom-label').hidden=$('plan').value!=='custom';
     $('log').hidden=!rows.length;
-    $('save').disabled=!rows.length;
-    $('unit').disabled=Boolean(rows.length);
+    $('save').disabled=!rows.length||sampleOn();
+    $('unit').disabled=Boolean(rows.length)&&!sampleOn();
     document.querySelectorAll('.mw-unit-label').forEach(el=>el.textContent=unit==='percent'?'(%)':'(tokens)');
-    $('log-note').textContent=(rows.some(x=>x.sample)?'Sample readings, not Muse data. Choose Start over to enter your own. ':'')+'One unit per worksheet. Save and start over to change units. Dates use UTC.';
+    $('log-note').textContent=sampleOn()?'Sample readings, not Muse data. They clear when you add your own.':'One unit per worksheet. Save and start over to change units. Dates use UTC.';
     $('rows').replaceChildren();
     rows.forEach(({task,before,after,batch,date,rate,sample},i)=>{
       const li=document.createElement('li'),span=document.createElement('span'),btn=document.createElement('button');
@@ -98,20 +106,23 @@
       checked(rows.length<500,'Save this worksheet and start a new one for more than 500 readings.');
       const r=reading({task:Number($('task').value),batch:$('batch').valueAsNumber,direction:$('direction').value,
         before:$('before').valueAsNumber,after:$('after').valueAsNumber,date:new Date().toISOString().slice(0,10)},unit);
+      const cleared=dropSample();
       rows.push(r);
-      $('feedback').textContent='Recorded '+fmt(r.rate)+unitText()+' per task. Set the weekly count to include it.';
+      $('feedback').textContent=(cleared?'Sample cleared. ':'')+'Recorded '+fmt(r.rate)+unitText()+' per task. Set the weekly count to include it.';
       $('before').value=$('after').value='';
       render();
     }catch(err){$('feedback').textContent=err.message;}
   };
   $('plan').onchange=render;
   $('unit').onchange=()=>{
-    if(rows.length){$('unit').value=unit;return;}
+    if(rows.length&&!sampleOn()){$('unit').value=unit;return;}
+    dropSample();
     unit=$('unit').value;
     $('before').value=$('after').value=$('feedback').textContent='';
     render();
   };
   ['custom','mix'].forEach(i=>$(i).addEventListener('input',estimate));
+  $('mix').addEventListener('input',()=>{ownCounts=true;});
   $('save').onclick=()=>{
     try{
       const custom=unit==='tokens'&&$('plan').value==='custom'&&$('custom').value?$('custom').valueAsNumber:null;
@@ -123,8 +134,9 @@
     }catch{ $('file-status').textContent='Check the weekly counts and allowance before saving.'; }
   };
   function restore(data){
-    if((rows.length||counts().some(Boolean)||$('before').value||$('after').value)&&!confirm('Replace this worksheet and its current readings?'))return;
-    rows=data.rows;unit=$('unit').value=data.unit;$('plan').value=data.plan;
+    const own=sampleOn()?ownCounts:rows.length||counts().some(Boolean);
+    if((own||$('before').value||$('after').value)&&!confirm('Replace this worksheet and its current readings?'))return;
+    rows=data.rows;ownCounts=false;unit=$('unit').value=data.unit;$('plan').value=data.plan;
     $('custom').value=data.custom??'';
     data.counts.forEach((n,i)=>$('n-'+i).value=n);
     $('direction').value=rows.at(-1)?.direction||'down';
@@ -143,9 +155,9 @@
   };
   $('reset').onclick=()=>restore({rows:[],counts:[0,0,0,0],plan:'custom',unit:'percent'});
   document.getElementById('muse-week').hidden=false;
-  // Open on a sample week so the estimate is visible at once. Reset clears it.
+  // Open on a sample week so the estimate is visible at once. A real reading or Start over clears it.
   rows=[[0,82,81.5,5],[0,76,75,8],[1,81.5,80,3],[2,80,76,2]].map(([task,before,after,batch])=>reading({task,before,after,batch,direction:'down',date:'2026-12-15'},'percent')).map(x=>({...x,sample:true}));
   [20,6,4,0].forEach((n,i)=>$('n-'+i).value=n);
   render();
-  $('feedback').textContent='Sample week loaded: made-up readings and a weekly mix, not Muse data. Choose Start over to enter your own.';
+  $('feedback').textContent='Sample week loaded: made-up readings and a weekly mix, not Muse data. Add your own reading and the sample clears.';
 })();

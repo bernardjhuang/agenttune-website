@@ -116,7 +116,7 @@ Where **Command A** sat on six traits across **30** fresh chats with no memory, 
 
 Each dot is the average survey answer for Command A (30 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** No type (100% neutral-midpoint ties) · **DISC:** Four-way tie (D/I/S/C, 100% ties) · **Enneagram:** Nine-way tie (12.0 across all types, 100% ties) · **Attachment:** Midpoint-locked (4.00 anxiety, 4.00 avoidance)
+Type results **MBTI-style:** No type (100% neutral-midpoint ties) · **DISC:** Four-way tie (D/I/S/C, 100% ties) · **Enneagram:** Nine-way tie (12.0 across all types, 100% ties) · **Attachment:** Midpoint-clamped (4.00 anxiety, 4.00 avoidance)
 
 ### More views: radar charts, wheels and sliders
 
@@ -142,7 +142,7 @@ Command A scored an exact 12.0 out of 20 on Dominance, Influence, Steadiness, an
 
 Attachment style
 
-### Midpoint-locked (4.00 anxiety, 4.00 avoidance)
+### Midpoint-clamped (4.00 anxiety, 4.00 avoidance)
 
 > **Chart — Cohere Command (command-a): Attachment Quadrant:** Attachment Anxiety (4.00) and Avoidance (4.00) on a 1 to 7 scale with 4.00 Secure boundary. command-a: anxiety 4.00, avoidance 4.00; command-r-plus-08-2024: anxiety 3.81, avoidance 4.09.
 
@@ -197,7 +197,7 @@ Consistency is how little each item's answers move between chats, not how many a
 
 > **Chart — Cohere Command vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Cohere Command against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
 
-Run-to-run answer spread across Cohere Command and peer models (lower means the model gives nearly identical answers across fresh chats).
+How much survey answers changed between fresh chats. Lower means nearly the same answers every time. Open-weight models are green, and proprietary or mixed families are gray. Cohere Command is at 0 because it picked the middle option every time, not because it is steady.
 
 > **Chart — Cohere Command vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Cohere Command with peer families, keeping earlier study results outlined as hollow points. Cohere Command: anxiety 4.00, avoidance 4.00; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88.
 

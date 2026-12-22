@@ -706,11 +706,12 @@ function renderPeerEntropyBars(dataset, peerDatasets) {
         label: `${d.name} (${cp.label})`,
         sub: `${d.tier} · ${consistencyLabelFor(cp)}`,
         value: Number(cp.entropy_b5_hmm),
-        color: d.family_slug === slug ? (d.color || C.primary) : (d.tier === 'Open-weight' ? C.secondary : C.slate)
+        color: d.family_slug === slug ? C.primary : (d.tier === 'Open-weight' ? C.secondary : C.slate)
       };
     })
     .sort((a, b) => a.value - b.value);
 
+  const neutral = list.filter((d) => consistencyLabelFor(getLatestCheckpoint(d)) === 'All neutral').map((d) => d.name).join(' and ');
   const maxVal = Math.max(1.0, ...rows.map((r) => Math.ceil((r.value + 0.15) * 10) / 10));
   const svg = charts.dual.horizontalBars({
     id,
@@ -727,7 +728,7 @@ function renderPeerEntropyBars(dataset, peerDatasets) {
   return wrapChart(
     id,
     svg,
-    `Run-to-run answer spread across ${dataset.name} and peer models (lower means the model gives nearly identical answers across fresh chats).`
+    `How much survey answers changed between fresh chats. Lower means nearly the same answers every time. ${rows.find((r) => r.color === C.primary).value > 0 ? `${dataset.name} is red, open-weight models are green` : 'Open-weight models are green'}, and proprietary or mixed families are gray.${neutral ? ` ${neutral} is at 0 because it picked the middle option every time, not because it is steady.` : ''}`
   );
 }
 

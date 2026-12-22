@@ -68,9 +68,9 @@ Across **100 fresh chats each** on Gemini 4 Neon and Gemini 4 Argon ([full Gemin
 | Big Five: Neuroticism /50 | 10.00 (calm floor) | 10.00 | 10.10 |
 | Enneagram & DISC | Type 1 (42) · 100 SC · 100 Secure | Type 5w6 (91) · 98 SC · 100 Secure | Type 1/5 · DISC C · Secure |
 
-> **Chart — Google Gemini Personality DNA (Gemini 4 Neon, Argon & 3.1 Pro):** IPIP-50 trait spectrum highlighting Gemini 4’s near-ceiling Conscientiousness (49.1–49.4) and flat 10.0 Neuroticism floor. Gemini 4 Neon (Nov): Openness 44.7, Conscientious 49.3, Extraversion 32.0, Agreeable 43.7, Neuroticism 10.0; Gemini 4 Argon (Nov): Openness 45.1, Conscientious 49.0, Extraversion 32.5, Agreeable 44.2, Neuroticism 10.0; Gemini 3.1 Pro (May) (reported): Openness 46.0, Conscientious 48.3, Extraversion 32.5, Agreeable 42.4, Neuroticism 10.1.
+> **Chart — Google Gemini Personality DNA (Gemini 4 Neon, Argon & 3.1 Pro):** IPIP-50 trait spectrum highlighting Gemini 4’s near-ceiling Conscientiousness (49.0–49.3) and flat 10.0 Neuroticism floor. Gemini 4 Neon (Nov): Openness 44.7, Conscientious 49.3, Extraversion 32.0, Agreeable 43.7, Neuroticism 10.0; Gemini 4 Argon (Nov): Openness 45.1, Conscientious 49.0, Extraversion 32.5, Agreeable 44.2, Neuroticism 10.0; Gemini 3.1 Pro (May) (reported): Openness 46.0, Conscientious 48.3, Extraversion 32.5, Agreeable 42.4, Neuroticism 10.1.
 
-Gemini pairs high structure (48.3–49.4/50 Conscientiousness) with steady calm (10.0 Neuroticism).
+Gemini pairs high structure (48.3–49.3/50 Conscientiousness) with steady calm (10.0–10.1 Neuroticism).
 
 ## Questions people ask
 

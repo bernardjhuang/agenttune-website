@@ -250,7 +250,8 @@ const DEFAULT_B5_TRAITS = [
 function traitSpectrum({ id, title, desc, series, traits = DEFAULT_B5_TRAITS, min = 10, max = 50, mid = 30, decimals = 1 }) {
   const W = 680, labelW = 136, plotX = 144, plotW = 468, lg = legend(series, 4, 14);
   const top = 30 + (lg.rows - 1) * 16;
-  const barH = series.length >= 4 ? 5 : (series.length === 3 ? 6 : 8), barGap = 2;
+  // Three or more bars per trait need room between them, or the numbers at their ends touch.
+  const barH = series.length >= 3 ? 6 : 8, barGap = series.length >= 3 ? 5 : 2;
   const bandH = series.length * (barH + barGap) - barGap + 8;
   const rowH = Math.max(38, bandH + 10);
   const H = top + traits.length * rowH + 22;

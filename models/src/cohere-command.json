@@ -32,7 +32,7 @@
     {
       "key": "attachment",
       "title": "Attachment style",
-      "result": "Midpoint-locked (4.00 anxiety, 4.00 avoidance)",
+      "result": "Midpoint-clamped (4.00 anxiety, 4.00 avoidance)",
       "summary": "Command A locked onto 4.00 anxiety and 4.00 avoidance (zero variation across all 30 runs), while Command R+ sat just across the Avoidant border at 3.81 anxiety and 4.09 avoidance.",
       "explanation": "Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff)."
     },
