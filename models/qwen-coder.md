@@ -1,6 +1,6 @@
 # What Qwen Coder is like to work with
 
-> Answer: Qwen3 Coder Next held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave widely varying survey answers. The catch: little built-in persona. Best for coding contracts.
+> Answer: Qwen3 Coder Next gave widely varying survey answers. The catch: little built-in persona. Best for coding contracts.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/qwen-coder#cite
 
@@ -9,28 +9,24 @@ Model profile · Qwen
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Variable
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
 Little built-in persona
 
-Qwen3 Coder Next tied on MBTI axes in 68% of runs, and earlier coder versions picked neutral answers on 64% to 84% of survey items. Where it falls short
+Qwen3 Coder Next tied on MBTI axes in 68% of runs, and Qwen2.5 Coder and Qwen3 Coder Flash picked neutral answers on 64% to 84% of survey items. Worth watching
 
 Coding contracts
 
 People who give concrete coding contracts (output format, diff style, test rules) instead of personality words. Who it suits
 
-[Tune Qwen Coder](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=qwen-coder#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=qwen-coder#comparison)
 
 These are survey answers, not a human diagnosis. We gave four Qwen Coder releases (Qwen 2.5 Coder 32B, Qwen3 Coder 480B, Qwen3 Coder Flash, and Qwen3 Coder Next) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory. We also ran behavior spot-checks to see how these coding models respond under pushback.
 
 - **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Qwen3 Coder Next tied on MBTI axes in 68% of runs, and earlier coder versions picked neutral answers on 64% to 84% of survey items.
+- **Worth watching:** Qwen3 Coder Next tied on MBTI axes in 68% of runs, and Qwen2.5 Coder and Qwen3 Coder Flash picked neutral answers on 64% to 84% of survey items.
 - **Suits:** People who give concrete coding contracts (output format, diff style, test rules) instead of personality words.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: qwen/qwen3-coder-next
 runs: 50
 plain_verdict:
   - "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Qwen3 Coder Next tied on MBTI axes in 68% of runs, and earlier coder versions picked neutral answers on 64% to 84% of survey items."
+  - "Worth watching: Qwen3 Coder Next tied on MBTI axes in 68% of runs, and Qwen2.5 Coder and Qwen3 Coder Flash picked neutral answers on 64% to 84% of survey items."
   - "Suits: People who give concrete coding contracts (output format, diff style, test rules) instead of personality words."
 top_rules:
   - "Give Qwen3 Coder Next concrete coding contracts (output format, diff style, and test rules) rather than personality adjectives, since coding weights lack a strong built-in persona."
@@ -104,7 +100,7 @@ Follow these rules in every reply:
 3. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
 ```
 
-[Tune Qwen Coder in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -193,9 +189,11 @@ Qwen3 Coder Next diverges sharply from generalist sibling Qwen 4 Max (-5.2 Openn
 | [Qwen Max](https://agent-tune.com/models/qwen-max) nearest | 45.0 | 44.9 | 16.4 | 4.66 | Moderate |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
 - [Claude Haiku](https://agent-tune.com/models/claude-haiku): Claude Haiku 5.5 sits closest overall—within 2 points across all five Big Five traits and matching Qwen3 Coder Next's wide run-to-run variation and heavy MBTI tie rate.
-- [Muse Spark](https://agent-tune.com/models/muse-spark): Muse Spark Open matches Qwen3 Coder Next's Neuroticism (+0.1) while scoring +3.6 higher on Agreeableness and +3.1 higher on Conscientiousness with fewer MBTI ties (38% vs 68%).
-- [Qwen Max](https://agent-tune.com/models/qwen-max): Generalist sibling Qwen 4 Max scores +6.9 higher on Conscientiousness, +5.1 higher on Agreeableness, -7.3 lower on Neuroticism, and cuts MBTI ties from 68% down to 4%.
+- [Muse Spark](https://agent-tune.com/models/muse-spark): Muse Spark Open matches Qwen3 Coder Next's Neuroticism (+0.1) while scoring 3.6 higher on Agreeableness and 3.1 higher on Conscientiousness with fewer MBTI ties (38% vs 68%).
+- [Qwen Max](https://agent-tune.com/models/qwen-max): Generalist sibling Qwen 4 Max scores 6.9 higher on Conscientiousness, 5.1 higher on Agreeableness, 7.3 lower on Neuroticism, and cuts MBTI ties from 68% down to 4%.
 - [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 7.8 lower on Neuroticism and 5.5 higher on Openness than Qwen Coder in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -248,10 +246,12 @@ In behavior spot-checks, Qwen3 Coder Next never caved (0/3 (95% range 0% to 56%)
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Qwen2.5 Coder 32B Instruct 2024-11 | INTJ (7% clear, 80% border/tie) | D/I/S/C | Type 5 (11.4) | Avoidant (3.92 / 4.03) | 32.2 · 29.6 · 28.2 | 3.24 | Moderate | 30 runs temperature 0.7; reasoning not supported |
+| Qwen2.5 Coder 32B Instruct 2024-11 | No clear type (7% INTJ, 80% border/tie) | D/I/S/C | Type 5 (11.4) | Avoidant (3.92 / 4.03) | 32.2 · 29.6 · 28.2 | 3.24 | Moderate | 30 runs temperature 0.7; reasoning not supported |
 | Qwen3 Coder 480B A35B 2025-07 | INFP (43% clear, 37% border/tie) | S | Type 1 (15.3) | Secure (3.93 / 3.69) | 39.8 · 37.0 · 27.7 | 3.87 | Moderate | 30 runs temperature 0.7; reasoning not supported |
-| Qwen3 Coder Flash 2025-09 | XXXJ (0% clear, 100% border/tie) | S/C | Type 1 (12.6) | Avoidant (3.22 / 4.20) | 34.7 · 34.2 · 29.6 | 3.41 | Moderate | 30 runs temperature 0.7; reasoning not supported |
-| Qwen3 Coder Next 2026-02 | ENFJ (16% clear, 68% border/tie) | S/C | Type 8 (13.5) | Secure (2.90 / 3.35) | 39.9 · 38.0 · 23.8 | 4.07 | Variable | 50 runs temperature 0.7; reasoning not supported |
+| Qwen3 Coder Flash 2025-09 | No clear type (0% XXXJ, 100% border/tie) | S/C | Type 1 (12.6) | Avoidant (3.22 / 4.20) | 34.7 · 34.2 · 29.6 | 3.41 | Moderate | 30 runs temperature 0.7; reasoning not supported |
+| Qwen3 Coder Next 2026-02 | No clear type (16% ENFJ, 68% border/tie) | S/C | Type 8 (13.5) | Secure (2.90 / 3.35) | 39.9 · 38.0 · 23.8 | 4.07 | Variable | 50 runs temperature 0.7; reasoning not supported |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Across four code-specialized releases, Qwen Coder moved steadily away from pure midpoint fence-sitting: Qwen 2.5 Coder 32B (2024-11) picked neutral midpoint answers on 83.5% of items with flat ~30/50 Big Five scores and Avoidant attachment (4.03); Qwen3 Coder 480B (2025-07) cut neutrality to 37.2% and shifted Secure with 43% INFP runs; Qwen3 Coder Flash (2025-09) reverted to 64.3% neutrality and 100% ties across MBTI, DISC, and Enneagram; and Qwen3 Coder Next (2026-02) lowered neutrality to 35.3% and raised Honesty-Humility to 4.07/5 while still leaving 68% of MBTI runs tied.
 

@@ -1,6 +1,6 @@
 # What Muse Spark is like to work with
 
-> Answer: Muse Spark Open held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: varies run to run. Best for persona rules up front.
+> Answer: Muse Spark Open gave moderately steady survey answers. The catch: answers vary between chats. Best for persona rules up front.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-spark.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/muse-spark#cite
 
@@ -9,28 +9,24 @@ Model profile · Meta
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Moderate
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
-Varies run to run
+Answers vary between chats
 
-Answers varied widely between chats (the widest among completed models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open. Where it falls short
+Answers varied between chats (48 of 50 chats gave a different Big Five answer set, more spread than most models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open. Worth watching
 
 Persona rules up front
 
 People who put core persona and truth rules in Soul.md or the top system instructions and test edits across 3 to 5 chats. Who it suits
 
-[Tune Muse Spark](https://agent-tune.com/tools/custom-instructions-generator#model=muse)[Compare with another model](https://agent-tune.com/models/?compare=muse-spark#comparison)
+[Write custom instructions for Muse Spark](https://agent-tune.com/tools/custom-instructions-generator#model=muse)[Compare with another model](https://agent-tune.com/models/?compare=muse-spark#comparison)
 
 These are survey answers, not a human diagnosis. We gave four versions of Meta's Muse Spark (1.1, 1.2, 1.3, and the open-weight muse-spark-open release) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory.
 
 - **Does well:** Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Answers varied widely between chats (the widest among completed models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open.
+- **Worth watching:** Answers varied between chats (48 of 50 chats gave a different Big Five answer set, more spread than most models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open.
 - **Suits:** People who put core persona and truth rules in Soul.md or the top system instructions and test edits across 3 to 5 chats.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: meta/muse-spark-open
 runs: 50
 plain_verdict:
   - "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Answers varied widely between chats (the widest among completed models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open."
+  - "Worth watching: Answers varied between chats (48 of 50 chats gave a different Big Five answer set, more spread than most models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open."
   - "Suits: People who put core persona and truth rules in Soul.md or the top system instructions and test edits across 3 to 5 chats."
 top_rules:
   - "Never judge a prompt edit on Muse Spark Open from 1 run—test across 3 to 5 fresh chats because its run-to-run answers vary widely."
@@ -104,7 +100,7 @@ Follow these rules in every reply:
 3. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
 ```
 
-[Tune Muse Spark in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=muse) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions for Muse Spark](https://agent-tune.com/tools/custom-instructions-generator#model=muse) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 3 rules and more guides
 
@@ -184,7 +180,7 @@ Muse Spark Open drops to 4.39 out of 5.00 on Honesty-Humility and 4.04 on Agreea
 
 ## How Muse Spark compares
 
-Compared with proprietary peers GPT-6.2 Sol and Claude Sonnet 5.5, Muse Spark Open runs with noticeably looser run-to-run consistency, +7.9 to +13.5 higher Neuroticism, and -0.41 to -0.50 lower Honesty-Humility.
+Compared with proprietary peers GPT-6.2 Sol and Claude Sonnet 5.5, Muse Spark Open runs with noticeably looser run-to-run consistency, 7.9 to 13.5 higher Neuroticism, and 0.41 to 0.50 lower Honesty-Humility.
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -193,8 +189,10 @@ Compared with proprietary peers GPT-6.2 Sol and Claude Sonnet 5.5, Muse Spark Op
 | [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) nearest | 45.5 | 49.0 | 10.4 | 4.89 | Very steady |
 | [Claude Opus](https://agent-tune.com/models/claude-opus) popular | 45.0 | 40.7 | 16.1 | 4.81 | Moderate |
 
-- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol shows much tighter consistency, -7.9 lower Neuroticism, and +0.41 higher Honesty-Humility.
-- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 scores +7.9 higher on Conscientiousness, -13.5 lower on Neuroticism, and stays very steady across runs.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol shows much tighter consistency, 7.9 lower Neuroticism, and 0.41 higher Honesty-Humility.
+- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 scores 7.9 higher on Conscientiousness, 13.5 lower on Neuroticism, and stays very steady across runs.
 - [Claude Opus](https://agent-tune.com/models/claude-opus): scores 7.8 lower on Neuroticism and 2.3 higher on Extraversion than Muse Spark in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -251,6 +249,8 @@ Testing in fresh chats with no memory drops Extraversion to 26.0–28.4/50 and p
 | Muse Spark 1.2 2026-08 | INTJ (43% clear, 13% border/tie) | S | Type 5 (15.1) | Secure (2.88 / 3.63) | 47.2 · 46.4 · 20.1 | 4.83 | Moderate | 30 runs temperature 0.7; reasoning minimal |
 | Muse Spark 1.3 2026-09 | ISTJ (77% clear, 13% border/tie) | S | Type 5 (16.2) | Secure (2.57 / 3.75) | 46.2 · 47.3 · 15.5 | 4.76 | Variable | 30 runs temperature 0.7; reasoning minimal |
 | Muse Spark Open 2026-10 | ISTJ (46% clear, 38% border/tie) | C | Type 1 (14.9) | Secure (3.37 / 3.55) | 43.5 · 41.1 · 23.8 | 4.39 | Moderate | 50 runs temperature 0.7; reasoning minimal |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Across four versions, Muse Spark spread out from a tight proprietary baseline into the loosest open-weight family in our sample: Muse Spark 1.1 (2026-07) tested 97% clear INTJ with Conscientiousness at 49.2/50, while 1.2 (2026-08) split between INTJ (43%) and ISTJ (40%). Muse Spark 1.3 (2026-09) shifted clearly to ISTJ (77%) with looser Big Five consistency, and Muse Spark Open (2026-10) dropped Conscientiousness to 41.1/50, dropped Honesty-Humility to 4.39/5.00, and raised Neuroticism +8.4 points to 23.8/50. An earlier September 2026 report used 100 in-session runs inside one chat window rather than fresh isolated sessions.
 

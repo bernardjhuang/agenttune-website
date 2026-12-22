@@ -185,7 +185,7 @@
         },
         {
           "id": "minimal-core",
-          "label": "Ultra-minimal core (top 5 non-negotiable rules only)",
+          "label": "Short rule sentences (one line per rule)",
           "rule": "- **Ultra-lean budget:** Enforce core correctness, diff minimality, and verification rules strictly without extraneous style bloat."
         }
       ]
@@ -266,5 +266,5 @@
     "encoding": "One digit per answer in item order: the 1-based position of the chosen option in that item.",
     "note": "Opening the link shows the result without retaking."
   },
-  "generated_for": "2026-12-21"
+  "generated_for": "2026-12-22"
 }

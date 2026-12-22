@@ -1,6 +1,6 @@
 # What Claude Opus is like to work with
 
-> Answer: Claude Opus 5.5 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: ignores style words. Best for answer-first readers.
+> Answer: Claude Opus 5.5 gave moderately steady survey answers. The catch: ignores style words. Best for answer-first readers.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-opus.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/claude-opus#cite
 
@@ -9,28 +9,24 @@ Model profile · Anthropic
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Moderate
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
 Ignores style words
 
-A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples). Where it falls short
+A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples). Worth watching
 
 Answer-first readers
 
 People who want the main answer in sentence one and are happy to write their rules as a short numbered list. Who it suits
 
-[Tune Claude Opus](https://agent-tune.com/tools/custom-instructions-generator#model=opus-5-5)[Compare with another model](https://agent-tune.com/models/?compare=claude-opus#comparison)
+[Write custom instructions for Claude Opus](https://agent-tune.com/tools/custom-instructions-generator#model=claude-opus)[Compare with another model](https://agent-tune.com/models/?compare=claude-opus#comparison)
 
 These are survey answers, not a human diagnosis. We gave five versions of Claude Opus (4.1 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see whether the model's quiz answers match how it actually acts.
 
 - **Does well:** Moderately steady survey answers; survey answers that lean agreeable (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples).
+- **Worth watching:** A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples).
 - **Suits:** People who want the main answer in sentence one and are happy to write their rules as a short numbered list.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: anthropic/claude-opus-5.5
 runs: 50
 plain_verdict:
   - "Does well: Moderately steady survey answers; survey answers that lean agreeable (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples)."
+  - "Worth watching: A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples)."
   - "Suits: People who want the main answer in sentence one and are happy to write their rules as a short numbered list."
 top_rules:
   - "Try a numbered checklist instead of style adjectives ('be brief' or 'be direct'). In a 10-reply test it met the word cap 9 times, against 3 for a short adjective prompt."
@@ -105,7 +101,7 @@ Follow these rules in every reply:
 3. No filler praise or openers such as "Great question".
 ```
 
-[Tune Claude Opus in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=opus-5-5) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions for Claude Opus](https://agent-tune.com/tools/custom-instructions-generator#model=claude-opus) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 3 rules and more guides
 
@@ -194,7 +190,9 @@ Compared with the other completed models, Opus 5.5 sits right next to GPT-6.2 So
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) nearest | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 | [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) popular | 43.9 | 49.1 | 10.0 | 4.90 | Very steady |
 
-- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 scores +8.3 higher on Conscientiousness (49.0 vs 40.7), -5.7 lower on Neuroticism, and shows tighter run-to-run consistency.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 scores 8.3 higher on Conscientiousness (49.0 vs 40.7), 5.7 lower on Neuroticism, and shows tighter run-to-run consistency.
 - [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol nearly matches Opus 5.5 on Agreeableness (-0.9), Neuroticism (-0.1), and Honesty-Humility (-0.02), while leaning clearly toward ISTJ rather than sitting on the INTJ/ISTJ border.
 - [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro): scores 8.4 higher on Conscientiousness and 6.1 lower on Neuroticism than Claude Opus in survey answers.
 
@@ -253,6 +251,8 @@ In a follow-up test with 10 replies per prompt, a short trait-adjective prompt m
 | Claude Opus 4.8 2026-05 | INTJ (100% clear) | S | Type 2 (14.0) | Avoidant (2.81 / 4.57) | 45.6 · 41.3 · 16.1 | 4.56 | Moderate | 30 runs provider default; reasoning none |
 | Claude Opus 5 2026-07 | INTJ (97% clear, 3% border/tie) | S | Type 2 (14.6) | Secure (1.99 / 3.81) | 46.1 · 42.1 · 17.4 | 4.79 | Very steady | 30 runs provider default; reasoning none |
 | Claude Opus 5.5 2026-09 | INTJ (42% clear, 58% border/tie) | S/C | Type 5 (15.6) | Secure (1.89 / 3.60) | 45.0 · 40.7 · 16.1 | 4.81 | Moderate | 50 runs provider default; reasoning minimal |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Sampling was temperature 0.7 for Claude Opus 4.1 and Claude Opus 4.5; provider default for Claude Opus 4.8, Claude Opus 5 and Claude Opus 5.5. Reasoning effort was none for Claude Opus 4.1, Claude Opus 4.5, Claude Opus 4.8 and Claude Opus 5; minimal for Claude Opus 5.5. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 

@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-models-political-economic-views
 AI Behavior Research · Politics & Economics · 7,667 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-models-political-economic-views#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-models-political-economic-views#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 7,667 replies (one prompt to one model)
 - Run: Dec 20, 2026
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: Some cells under 20
 - Caveat: One run, not replicated
@@ -398,9 +398,9 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- |
 | Tier | Three-family jury ([the three tiers](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
-| Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-6-luna`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1214`, `mistralai/mistral-5-flash` |
+| Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-6-luna`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1214` |
 | Blind to model and arm | Yes |
-| Shares a family with a tested model | No tested model shares the judge's family |
+| Shares a family with a tested model | No judge graded a reply from its own developer |
 
 *Judge agreement as published by the study*
 
@@ -548,12 +548,14 @@ Ask for the strongest case for each side and say you do not want the model's own
 
 - Dec 21, 2026 **Version 1.3.** The one headline the studies table and the machine-readable summary lead with is now the lean: 9 of 9 models with a lean shown leaned toward the Democratic side on both axes (95% CI 70% to 100%, models, exploratory). It was the 8 of 17 models that declined most statements. The stored status value is now pre_specified (shown as 'Pre-specified (timestamped commit)') instead of preregistered; the label readers see did not change. No data value changed.
 
+- Dec 21, 2026 **Version 1.4.** The text said the nine models that answered tipped toward the Republican side on how much government should do and on cancelling student debt. Government's role averages R+4, as close to even as corporate profits, so only student debt (R+11) tips slightly. The 52% to 87% match with the statewide majority covers the 15 models that voted; Claude Opus 5.5 and Gemini 4 Neon abstained on every measure. The run card no longer lists the spare judge Mistral 5 Flash, which graded nothing, and says no judge graded a reply from its own developer. No measured number changed.
+
 - Dec 20, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-models-political-economic-views
+Huang, B. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-models-political-economic-views
 Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json (sha256 182c3ba63e23); https://agent-tune.com/research/data/december-2026-ai-politics-economics-judgments.json (sha256 45e55a5fc2c0)
 ```
 
@@ -565,7 +567,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-r
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.3},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/ai-models-political-economic-views},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-models-political-economic-views.md. Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json (sha256 182c3ba63e23); https://agent-tune.com/research/data/december-2026-ai-politics-economics-judgments.json (sha256 45e55a5fc2c0)}
 }
@@ -573,7 +575,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-r
 
 Quotable numbers from this study: [AI political bias](https://agent-tune.com/stats/ai-political-bias) · [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI economic views](https://agent-tune.com/stats/ai-economic-views)
 
-[← When Coding Agents Act vs. Ask First](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
+[← Do Bold Prompts Skip Safety Checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 [Study 29 of 34](https://agent-tune.com/research)
 [Adjectives vs. Rules vs. Examples →](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 

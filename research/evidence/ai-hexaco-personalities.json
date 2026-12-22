@@ -379,25 +379,6 @@
       ],
       "ci_method": "bootstrap",
       "small_n": false
-    },
-    {
-      "id": "h-haiku",
-      "model": "anthropic/claude-haiku-5.5",
-      "finding": null,
-      "label": "Honesty-Humility, Claude Haiku 5.5",
-      "metric": "mean",
-      "derive": {
-        "external": "research/data/model-profiles/index.json",
-        "note": "research/data/model-profiles/index.json families[family_slug=claude-haiku] current checkpoint anthropic/claude-haiku-5.5, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
-      },
-      "n": 49,
-      "value": 3.8939,
-      "ci95": [
-        3.7531,
-        4.0224
-      ],
-      "ci_method": "bootstrap",
-      "small_n": false
     }
   ],
   "nulls": [

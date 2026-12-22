@@ -480,7 +480,7 @@
         window.AgentTuneModelMatch.loadBaselines().then(models => {
           if (!models.length) return;
           window.AgentTuneModelMatch.renderComparisonPanel($("ai-model-match-slot"), window.AgentTuneModelMatch.compareEnneagram(r.scores, models), {
-            heading: "Your Enneagram scores vs. 25 tested AI model families",
+            heading: "Your Enneagram scores vs. {n} ranked AI model families",
             atlasLabel: "AI Enneagram Atlas",
             atlasHref: "/research/ai-enneagram-personalities"
           });

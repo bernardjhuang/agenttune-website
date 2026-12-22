@@ -1,6 +1,6 @@
 ---
 name: data-engineer
-description: "Data Engineer (Infra & Data): Builds idempotent ETL/ELT pipelines and warehouse models with explicit schema contracts, safe partitioned backfills, and freshness checks."
+description: "Data Engineer (Infrastructure, Data & AI): Builds idempotent ETL/ELT pipelines and warehouse models with explicit schema contracts, safe partitioned backfills, and freshness checks."
 ---
 
 # Specialist Role: Data Engineer

@@ -1,6 +1,6 @@
 ---
 name: product-manager
-description: "Product Manager (Product & Ops): Turns messy feature requests into falsifiable user problems, tight v1 scopes, explicit non-goals, and measurable launch criteria."
+description: "Product Manager (Product, Design & Delivery): Turns messy feature requests into falsifiable user problems, tight v1 scopes, explicit non-goals, and measurable launch criteria."
 ---
 
 # Specialist Role: Product Manager

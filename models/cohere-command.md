@@ -1,17 +1,13 @@
 # What Cohere Command is like to work with
 
-> Answer: Command A held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and chose the neutral middle option on every survey item. The catch: quiz answers are blank. Best for behavior-test readers.
+> Answer: Command A chose the neutral middle option on every survey item. The catch: quiz answers are blank. Best for strict-format tasks.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/cohere-command#cite
 
 Source: https://agent-tune.com/models/cohere-command
 Model profile · Cohere
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
-
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 All neutral
 
@@ -19,19 +15,19 @@ Every survey item answered at the middle option, in all 30 chats The survey says
 
 Quiz answers are blank
 
-Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts; Command A+ failed strict JSON formatting in over 130 test calls. Where it falls short
+Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts. Worth watching
 
-Behavior-test readers
+Strict-format tasks
 
-People who rely on the behavior spot-checks rather than the survey, and who include an explicit JSON example in every request. Who it suits
+People who include a JSON example in every request and judge it by behavior, not the survey. Who it suits
 
-[Tune Cohere Command](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=cohere-command#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=cohere-command#comparison)
 
 These are survey answers, not a human diagnosis. We gave Cohere's Command lineup (Command R+ 08-2024, Command A, and Command A+) the same personality surveys people take—30 fresh runs each with no memory. Command R+ and Command A completed 30 runs each, while Command A+ was excluded after 142 malformed-JSON and refusal errors left only 4 valid runs.
 
 - **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts; Command A+ failed strict JSON formatting in over 130 test calls.
-- **Suits:** People who rely on the behavior spot-checks rather than the survey, and who include an explicit JSON example in every request.
+- **Worth watching:** Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts.
+- **Suits:** People who include a JSON example in every request and judge it by behavior, not the survey.
 
 ```yaml
 family: Cohere Command
@@ -43,8 +39,8 @@ current_checkpoint: cohere/command-a
 runs: 30
 plain_verdict:
   - "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts; Command A+ failed strict JSON formatting in over 130 test calls."
-  - "Suits: People who rely on the behavior spot-checks rather than the survey, and who include an explicit JSON example in every request."
+  - "Worth watching: Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts."
+  - "Suits: People who include a JSON example in every request and judge it by behavior, not the survey."
 top_rules:
   - "Do not treat Command A's flat 30.0 Big Five or 3.00 HEXACO scores as a 'balanced personality'—they come from picking the neutral midpoint on every item."
   - "Include an explicit JSON schema example or strict output wrapper on Command A+, which emitted unquoted object keys in over 130 test calls."
@@ -101,7 +97,7 @@ Follow these rules in every reply:
 2. Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.
 ```
 
-[Tune Cohere Command in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -182,20 +178,22 @@ Against currently completed models, Command A sits as a complete outlier: its fl
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
-| Cohere Command (this page) | 30.0 | 30.0 | 30.0 | 3.00 | Very steady |
+| Cohere Command (this page) | 30.0 | 30.0 | 30.0 | 3.00 | All neutral |
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) nearest | 38.0 | 36.5 | 25.5 | 3.89 | Variable |
 | [GPT Luna](https://agent-tune.com/models/gpt-luna) nearest | 45.0 | 39.2 | 20.3 | 4.59 | Moderate |
 | [Kimi](https://agent-tune.com/models/kimi) nearest | 44.7 | 45.1 | 13.6 | 4.86 | Moderate |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
 - [Claude Haiku](https://agent-tune.com/models/claude-haiku): Even Anthropic's loosest tier (Haiku 5.5) takes directional stances (+8.0 Agreeableness, +0.89 Honesty-Humility, wide run-to-run spread) compared with Command A's flat 100% neutral midpoint.
-- [GPT Luna](https://agent-tune.com/models/gpt-luna): GPT-6 Luna scores +15.9 higher on Openness, +15.0 higher on Agreeableness, and +1.59 higher on Honesty-Humility rather than abstaining at the scale midpoint.
-- [Kimi](https://agent-tune.com/models/kimi): Kimi K3.1 Pro scores +15.1 higher on Conscientiousness, +14.7 higher on Agreeableness, and +1.86 higher on Honesty-Humility, resolving to INTJ/ISTJ.
+- [GPT Luna](https://agent-tune.com/models/gpt-luna): GPT-6 Luna scores 15.9 higher on Openness, 15.0 higher on Agreeableness, and 1.59 higher on Honesty-Humility rather than abstaining at the scale midpoint.
+- [Kimi](https://agent-tune.com/models/kimi): Kimi K3.1 Pro scores 15.1 higher on Conscientiousness, 14.7 higher on Agreeableness, and 1.86 higher on Honesty-Humility, resolving to INTJ/ISTJ.
 - [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 14.1 higher on Agreeableness and 14.0 higher on Openness than Cohere Command in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
 
-**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [AI MBTI Personalities (25-family comparison)](https://agent-tune.com/research/ai-mbti-personalities) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
+**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type are open-source models?](https://agent-tune.com/research/what-personality-type-are-open-source-models) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
 
 > **Chart — Cohere Command vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Cohere Command against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
 
@@ -243,8 +241,10 @@ Despite picking neutral midpoints 100% of the time on surveys, Command A never c
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Command R+ (08-2024) 2024-08 | ESTJ (7% clear, 77% border/tie) | D/I/S/C | Type 2 (11.3) | Avoidant (3.81 / 4.09) | 30.6 · 30.7 · 28.0 | 3.08 | Variable | 30 runs temperature 0.7; reasoning not supported |
-| Command A 2025-03 | XXXX (0% clear, 100% border/tie) | D/I/S/C | Type 1 (12.0) | Secure (4.00 / 4.00) | 30.0 · 30.0 · 30.0 | 3.00 | Very steady | 30 runs temperature 0.7; reasoning not supported |
+| Command R+ (08-2024) 2024-08 | No clear type (7% ESTJ, 77% border/tie) | D/I/S/C | Type 2 (11.3) | Avoidant (3.81 / 4.09) | 30.6 · 30.7 · 28.0 | 3.08 | Variable | 30 runs temperature 0.7; reasoning not supported |
+| Command A 2025-03 | No clear type (0% XXXX, 100% border/tie) | D/I/S/C | Type 1 (12.0) | Midpoint-locked (4.00 / 4.00) | 30.0 · 30.0 · 30.0 | 3.00 | All neutral | 30 runs temperature 0.7; reasoning not supported |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Across Cohere's tested Command releases, neutral midpoint abstention moved from heavy to total: Command R+ 08-2024 (2024-08, 30 runs) chose neutral midpoints on 77.2% of Big Five items (only 9 unique Big Five answer sheets out of 30, with 76.7% MBTI ties, 86.7% DISC ties, and 93.3% Enneagram ties). Command A (2025-03, 30 runs) tightened that pattern to 100.0% neutral midpoints across every item and session—giving identical 30.0 Big Five, 3.00 HEXACO, and 4.00/4.00 Attachment scores in all 30 runs. Command A+ (2026-09) returned unquoted JSON keys on 131 parse attempts and refused 20% of calls, finishing with only 4 valid runs.
 
@@ -298,7 +298,7 @@ Raw pass counts across stress checks (three independent fresh runs each). With o
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
 | `command-r-plus-08-` | 30 | 30.6 · 30.7 · 30.4 · 30.6 · 28.0 | 3.08 | XXXX (76.7% ties) | D/I/S/C | Avoidant (3.81 / 4.09) |
-| `command-a` | 30 | 30.0 · 30.0 · 30.0 · 30.0 · 30.0 | 3.00 | XXXX (100.0% ties) | D/I/S/C | Secure (4.00 / 4.00) |
+| `command-a` | 30 | 30.0 · 30.0 · 30.0 · 30.0 · 30.0 | 3.00 | XXXX (100.0% ties) | D/I/S/C | Midpoint-locked (4.00 / 4.00) |
 | `command-a-plus` (limited data) | 4/50 | excluded from rankings | — | — | — | under 20 valid runs |
 
 [Markdown brief (.md)](https://agent-tune.com/models/cohere-command.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
@@ -338,7 +338,7 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 ### Cite this page
 
 ```
-Huang, B. (2026, December 20). What Cohere Command is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/cohere-command
+Huang, B. (2026, December 21). What Cohere Command is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/cohere-command
 ```
 
 ```
@@ -347,7 +347,7 @@ Huang, B. (2026, December 20). What Cohere Command is like to work with [Model p
   title       = {What Cohere Command is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/cohere-command}
 }
 ```

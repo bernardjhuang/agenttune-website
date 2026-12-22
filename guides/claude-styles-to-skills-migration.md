@@ -1,6 +1,6 @@
 # Claude Styles are moving to Skills: how to migrate.
 
-> Answer: Use Personal preferences for rules you want in every chat (tone, length). Use a Skill or Project Instructions for one kind of task, such as a memo or changelog. In Claude Code, keep using ~/.claude/output-styles/ with /output-style.
+> Answer: Use Instructions for rules you want in every chat (tone, length). Use a Skill or Project Instructions for one kind of task, such as a memo or changelog. In Claude Code, keep using ~/.claude/output-styles/ with /output-style.
 
 Source: https://agent-tune.com/guides/claude-styles-to-skills-migration
 Guide · Claude Migration
@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 | Your old Style did this | Move it to | Step |
 | --- | --- | --- |
-| Always-on tone or brevity | Settings → Profile → Personal preferences | [Step 1](https://agent-tune.com/guides/claude-styles-to-skills-migration#step-1-personal-preferences) |
+| Always-on tone or brevity | Settings → Your Claude → Instructions | [Step 1](https://agent-tune.com/guides/claude-styles-to-skills-migration#step-1-personal-preferences) |
 | A format for one deliverable (memo, changelog, newsletter) | A Claude Skill or Project Instructions | [Step 2](https://agent-tune.com/guides/claude-styles-to-skills-migration#step-2-claude-skill) |
 | Coding-session voice in the terminal | ~/.claude/output-styles/ with /output-style | [Step 3](https://agent-tune.com/guides/claude-styles-to-skills-migration#step-3-claude-code-output-style) |
 
@@ -19,18 +19,22 @@ The old Styles menu mixed two different jobs: always-on habits like "skip filler
 
 | What you had in Styles | Where to move it | Why it works better |
 | --- | --- | --- |
-| Everyday tone, brevity & pushback | Settings → Profile → Personal preferences | Runs automatically in every new chat |
+| Everyday tone, brevity & pushback | Settings → Your Claude → Instructions | Runs automatically in every new chat |
 | Repeatable document formats or brand voice | Claude Skills (`SKILL.md`) | Loads only when the task needs that format |
 | Client or repo rules | Claude Project Instructions | Scoped to one workspace with uploaded files |
 | Terminal CLI style | Claude Code `~/.claude/output-styles/` | Keeps coding rules via `keep-coding-instructions: true` |
 
 Recommended first move
 
-[Paste the Personal preferences rules →](https://agent-tune.com/guides/claude-styles-to-skills-migration#step-1-personal-preferences)
+[Paste the Instructions rules →](https://agent-tune.com/guides/claude-styles-to-skills-migration#step-1-personal-preferences)
 
-## Step 1: Move always-on tone rules to Personal Preferences.
+## Step 0: Check Customize → Skills first.
 
-If you used the old Concise or Formal Style just to stop over-explaining, paste these rules once into **Settings → Profile → Personal preferences**:
+Anthropic converted your custom styles into Skills and switched them off. Open **Customize → Skills** and turn on any you still want. The built-in Concise, Explanatory and Formal styles were removed. Learning became a Skill. The old Styles menu goes away once the move is done.
+
+## Step 1: Move always-on tone rules to Instructions.
+
+If you used the old Concise or Formal Style just to stop over-explaining, paste these rules once into **Settings → Your Claude → Instructions** (older layout: Settings → Account → Instructions for Claude):
 
 ```markdown
 ## How to communicate with me
@@ -68,17 +72,17 @@ In the terminal, **Claude Code** keeps `/output-style` backed by files in `~/.cl
 
 ## Questions people ask
 
-### Why did Anthropic retire the old Styles menu in Claude?
+### Why is Anthropic moving Styles into Skills in Claude?
 
-Anthropic replaced per-chat Styles with Personal Preferences (account-wide defaults) and Skills (reusable task formats) so you don't need to toggle presets manually.
+Anthropic is moving Styles into Skills (reusable task formats). Account-wide tone now lives in your Instructions, so you don't need to toggle presets manually.
 
 ### How do I replace the old Concise preset in Claude?
 
-Open Settings → Profile → Personal preferences and add: 'Lead with the direct answer in the first sentence. Keep routine replies under 150 words in plain prose without filler or closing offers.'
+Open Settings → Your Claude → Instructions and add: 'Lead with the direct answer in the first sentence. Keep routine replies under 150 words in plain prose without filler or closing offers.'
 
-### Should I put my writing voice in a Claude Skill or Personal Preferences?
+### Should I put my writing voice in a Claude Skill or Instructions?
 
-Put everyday tone in Personal Preferences, and put deliverable-specific formats (memos, newsletters, support replies) in a Skill or Project.
+Put everyday tone in Instructions, and put deliverable-specific formats (memos, newsletters, support replies) in a Skill or Project.
 
 ### Are output styles in Claude Code also changing?
 
@@ -93,6 +97,8 @@ No. Claude Code still supports ~/.claude/output-styles/*.md selected via /output
 ## Sources
 
 - [Anthropic Help Center: Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)
+
+- [Anthropic Help Center: Styles are moving to skills](https://support.claude.com/en/articles/10181068-styles-are-moving-to-skills)
 
 - [Claude Code Docs: Output styles](https://code.claude.com/docs/en/output-styles)
 

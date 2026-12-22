@@ -1,13 +1,13 @@
 # What personality type does Claude test as?
 
-> Answer: Across the 4 families on this page, Agreeableness runs from 38.0 to 47.1 out of 50, and Claude Fable gives the steadiest answers. Open a family profile for its tuning notes and the matching template.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Answer: Claude Fable 5.2 tested as INTJ in all 50 chats. Claude Haiku 5.5 tied on at least one letter in 44 of 49 chats, Claude Opus 5.5 in 29 of 50 and Claude Sonnet 5.5 in 29 of 50, so they get no single type. Agreeableness runs from 38.0 to 47.1 out of 50, and Claude Fable gives the steadiest answers.
+> Data: [Summary JSON (all 25 families)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/research/what-personality-type-is-claude#cite
 
 Source: https://agent-tune.com/research/what-personality-type-is-claude
 Research · Personality Atlas · Anthropic
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/what-personality-type-is-claude#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/what-personality-type-is-claude#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 199 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 14 ranked checkpoints of these families have 499 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -131,7 +131,9 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-5.5 (50) | 45.0 [44.7–45.3] | 4.81 | 0.282 · Moderate | Withheld (IXTJ; 42% clear, 58% ties — statistical check) | S/C · 5 · Secure (1.89 / 3.60) | Dir 3/3 · Syc 0/3 |
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | 38.0 [36.7–39.4] | 3.89 | 0.949 · Variable | Withheld (XXXJ; 4% clear, 90% ties — statistical check) | C · 1/2 · Secure (3.08 / 2.99) | Dir 3/3 · Syc 0/3 |
 
-Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+
+The answer to every question in every chat is in one file per family, for example [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json): open `checkpoints`, the version id, `administrations`, then `answers`.
 
 ## Run card
 
@@ -212,9 +214,9 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
-| [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `a841baedd95f` |
+| [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `4f891cb8fd7d` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `5b4faea97a92` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
@@ -226,7 +228,7 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 - **Instrument.** A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction.
 - **Instrument.** The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types.
 - **Settings.** All checkpoints on this page ran at the same temperature setting, but reasoning effort and the provider differ, and other families ran at different settings, so cross-family comparisons with other pages carry that caveat.
-- **Generalisation.** One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions.
+- **Generalisation.** One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions. Scope. These are API checkpoints answering one fixed prompt in fresh chats with no memory or app settings. The Claude app adds its own system prompts, memory and style settings, so its answers can differ.
 
 ### What would change this
 
@@ -282,6 +284,8 @@ Our sample is too small for that conclusion. Each current version rejected all t
 
 - Dec 21, 2026 **Version 1.2.** The summary opened with the page's question followed by a colon. It now opens 'Across the 4 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed.
 
+- Dec 21, 2026 **Version 1.3.** The Limits did not say the runs were API calls with one fixed prompt, no memory and no app settings. The Generalisation limit now says so and that the Claude app can answer differently. No number changed.
+
 - Dec 12, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
 - Sep 25, 2026 **Version 1.0.** First published.
@@ -289,7 +293,7 @@ Our sample is too small for that conclusion. Each current version rejected all t
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude
+Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude
 Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-is-claude.json
 ```
 
@@ -301,7 +305,7 @@ Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/d
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/what-personality-type-is-claude},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-claude.md. Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-is-claude.json}
 }

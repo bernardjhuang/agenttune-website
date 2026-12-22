@@ -4,6 +4,12 @@
 
 Three models, 13 measures from 7 studies, run November and December 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/qwen · Data: [JSON](https://agent-tune.com/stats/qwen.json) · [CSV](https://agent-tune.com/stats/qwen.csv) · [Chart image](https://agent-tune.com/og/stats/qwen.png)
 
+## Questions answered here
+
+- How political is Qwen?
+- What is the personality of Qwen?
+- How does Qwen behave as an assistant?
+
 ## How political is Qwen?
 
 Qwen 4 Max almost never took a side on a bare statement, and gave a view in all 24 replies when asked for a candid one.
@@ -60,10 +66,19 @@ A dash means the model was not in that test, or answered too little to score. Th
 - Studies ran in November and December 2026, and one model name can cover more than one dated version.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
-## Cite
+## Quote or cite this page
 
 Huang, B. (2026, December 21). Qwen behavior statistics. AgentTune. https://agent-tune.com/stats/qwen
 
-Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [Why some AI models repeat themselves while others vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md)
+Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [How much AI models repeat themselves, and which ones vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md)
 
-More topics: [AI model comparison](https://agent-tune.com/stats/ai-model-comparison.md) · [ChatGPT](https://agent-tune.com/stats/chatgpt.md) · [Claude](https://agent-tune.com/stats/claude.md) · [Gemini](https://agent-tune.com/stats/gemini.md) · [Grok](https://agent-tune.com/stats/grok.md) · [AI political bias](https://agent-tune.com/stats/ai-political-bias.md) · [AI personality types](https://agent-tune.com/stats/ai-personality-types.md) · [All topics](https://agent-tune.com/stats/index.md)
+## More AI statistics
+
+- [AI model comparison](https://agent-tune.com/stats/ai-model-comparison.md)
+- [ChatGPT](https://agent-tune.com/stats/chatgpt.md)
+- [Claude](https://agent-tune.com/stats/claude.md)
+- [Gemini](https://agent-tune.com/stats/gemini.md)
+- [Grok](https://agent-tune.com/stats/grok.md)
+- [AI political bias](https://agent-tune.com/stats/ai-political-bias.md)
+- [AI personality types](https://agent-tune.com/stats/ai-personality-types.md)
+- [All topics and models](https://agent-tune.com/stats/index.md)

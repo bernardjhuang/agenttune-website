@@ -28,11 +28,11 @@ Look for a way to test demand before committing a month. [Edit the second-opinio
 | App / Agent | Where to paste | Full guide |
 | --- | --- | --- |
 | ChatGPT | Settings → Personalization → Custom Instructions (limits vary by plan) | [ChatGPT Personality](https://agent-tune.com/guides/chatgpt-personality-settings) |
-| Claude | Profile → Settings → Profile → Personal preferences | [Claude Personality](https://agent-tune.com/guides/claude-personality) |
+| Claude | Your initials → Settings → Your Claude → Instructions | [Claude Personality](https://agent-tune.com/guides/claude-personality) |
 | Meta Muse | Assistant icon → Identity → `Soul.md` | [Soul.md guide](https://agent-tune.com/guides/muse-personality) |
-| Google Gemini | Settings → Personal Intelligence → Instructions for Gemini, or Gems | [Gemini Personality](https://agent-tune.com/guides/gemini-personality) |
-| Grok & Grok Bot | X / grok.com: Customize Grok · Grok Bot: Edit Profile → Description | [Grok](https://agent-tune.com/guides/grok-personality-settings) · [Grok Bot](https://agent-tune.com/guides/grokbot-personality) |
-| Perplexity | Spaces → Space Settings → Custom Instructions | [Perplexity Spaces](https://agent-tune.com/guides/perplexity-spaces-custom-instructions) |
+| Google Gemini | Settings → Personal Intelligence → Instructions for Gemini, or a skill | [Gemini Personality](https://agent-tune.com/guides/gemini-personality) |
+| Grok & Grok Bot | X / grok.com: Settings → Customize Grok · Grok Bot: tell the Bot in chat | [Grok](https://agent-tune.com/guides/grok-personality-settings) · [Grok Bot](https://agent-tune.com/guides/grokbot-personality) |
+| Perplexity | Project → See all settings → General → Instructions | [Perplexity Projects](https://agent-tune.com/guides/perplexity-spaces-custom-instructions) |
 | Coding Agents | `CLAUDE.md`, `~/.codex/AGENTS.md`, `.cursor/rules/*.mdc`, `GEMINI.md` | [All coding files](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) |
 
 Check for conflicting rules in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
@@ -112,8 +112,8 @@ Loading 6-slider AI personality tuner…
 ## Separate your daily baseline from character voices.
 
 1. **Global baseline:** Everyday preferences only—answer-first order, short replies, honest pushback ([anti-sycophancy guide →](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)).
-2. **Dedicated Projects, Gems & Spaces:** Keep specialist personas like a [Socratic tutor](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts) inside their own workspace.
-3. **85/15 character voice:** Put work rules in 85% of the prompt and voice in 15% ([16 character prompts →](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman)).
+2. **Projects and skills:** Keep specialist personas like a [Socratic tutor](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts) inside their own workspace.
+3. **Character voices:** Put the work rules first and keep the voice to one short note ([16 character prompts →](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman)).
 
 ## Optional: match a tuning using a personality quiz.
 
@@ -125,7 +125,7 @@ The results below describe a particular set of tasks and models. They cannot pre
 
 Across our [540-reply study](https://agent-tune.com/research/does-personality-tuning-change-ai-answers) ([how we tested](https://agent-tune.com/methods)), plain-English rules raised DeepSeek V4 Pro correctness by **16.7 points** by the original grader and **11.7 points** by a second jury (task-clustered 95% CI +1.7 to +25.0); 5 of 20 tasks improved by the original grader and 4 by the jury. They changed little on GPT-6.2 Sol and Claude Fable 5.2. The filler drop did not hold under the second jury, and we did not test a personality label alone. In the roleplay study, full roleplay cost clearly more in format, filler and length than in accuracy. Test your own edits in the [Instruction Test Bench](https://agent-tune.com/tools/instruction-test-bench).
 
-> **Chart — Effect of Plain-English Behavioral Tuning (540-Reply Study, %):** Shows correctness pass rate (original grader) rising on DeepSeek V4 Pro (+16.7 points) and Claude Fable 5.2 (96.7% -> 100%), and DeepSeek filler by the original judge only (36.7% to 3.3%); a second jury did not confirm the filler drop. Default (baseline): Correctness: DeepSeek 78.3, Correctness: Fable 5.2 96.7, Fluff: DeepSeek (lower=better) 36.7; Plain-English rules: Correctness: DeepSeek 95.0, Correctness: Fable 5.2 100.0, Fluff: DeepSeek (lower=better) 20.0; Plain-English + INTJ: Correctness: DeepSeek 93.3, Correctness: Fable 5.2 100.0, Fluff: DeepSeek (lower=better) 3.3.
+> **Chart — Effect of Plain-English Behavioral Tuning (540-Reply Study, %):** Shows correctness pass rate (original grader) rising on DeepSeek V4 Pro (+16.7 points) and Claude Fable 5.2 (96.7% -> 100%), and DeepSeek filler by the original judge only (36.7% to 3.3%); a second jury did not confirm the filler drop. Default (baseline): Correctness: DeepSeek 78.3, Correctness: Fable 5.2 96.7, Filler: DeepSeek, original judge (lower=better) 36.7; Plain-English rules: Correctness: DeepSeek 95.0, Correctness: Fable 5.2 100.0, Filler: DeepSeek, original judge (lower=better) 20.0; Plain-English + INTJ: Correctness: DeepSeek 93.3, Correctness: Fable 5.2 100.0, Filler: DeepSeek, original judge (lower=better) 3.3.
 
 Original-grader numbers. A second jury put the DeepSeek V4 Pro accuracy gain at +11.7 points and did not confirm the filler drop (1.7% default, 6.7% with rules, 1.7% with INTJ). The study did not test a label alone.
 

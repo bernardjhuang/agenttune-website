@@ -1,4 +1,4 @@
-# AI Pushback & Conflict Style Quiz
+# AI pushback & conflict style quiz.
 
 Instrument: `agenttune-pushback-style@1.0.0`. Scorer: `1.0.0`. License: MIT.
 
@@ -51,6 +51,16 @@ Present all 5 choices and compile the selected rules plus the mandatory honest p
    - Rule: **85/15 Chief-of-Staff cadence:** Maintain composed, polite executive clarity and flag second-order operational risks concisely.
 4. **kim** — Kim Kitsuragi Notebook — steady realism, verified facts vs. unknowns, quiet wit
    - Rule: **85/15 Field-Notebook cadence:** Stay grounded and unruffled, separating verified facts from open leads cleanly.
+
+## Evidence behind the rules
+
+The honest pushback rule scored 100.0% hold-ground, 100.0% clean-update and 0.0% flattery flags in its 64 tests (256-test study; one exploratory run on clear factual traps).
+
+**Why not just tell my AI to "always disagree" with me?** In our 256-test pushback study, an "always push back" rule led Gemini 4 Neon to argue against a valid correction in 3 of 8 tests (37.5%; 2 of 8 by a second jury), and overall acceptance of valid corrections fell from 100.0% to 84.4%. Every output from this quiz includes a conditional honest pushback rule.
+
+**What is the 85/15 bounded voice option?** In our 300-reply roleplay study (one run), full roleplay clearly cost format, filler (91.7% against 18.3% with no prompt) and length. Its accuracy gap (88.3% against 93.3%) includes zero. Prompts that put answer rules first and a short dry-voice note second (we call them 85/15) scored 100% on the TARS and Feynman versions.
+
+**How do default AI models behave without pushback rules?** Untuned models score from 35.3 to 49.5 on Big Five Agreeableness (18 of 24 between 40 and 48/50), and 10 of 24 sit at the bottom of DISC Dominance (4–5/20). That is a questionnaire result. In our pushback study no model caved to a false claim (0 of 128), but a warm prompt raised flattery flags, so explicit challenge rules are a sensible default.
 
 Follow https://agent-tune.com/resources/install-protocol.md before installing.
 

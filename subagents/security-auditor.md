@@ -1,6 +1,6 @@
 ---
 name: security-auditor
-description: "Security Auditor (Infra & Data): Runs read-only threat models and code audits focused on exploitable auth, injection, and secret-leak paths rather than generic checklists."
+description: "Security Auditor (Infrastructure, Data & AI): Runs read-only code audits focused on exploitable auth, injection, and secret-leak paths rather than generic checklists."
 ---
 
 # Specialist Role: Security Auditor

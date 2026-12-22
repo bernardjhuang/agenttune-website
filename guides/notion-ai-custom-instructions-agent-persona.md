@@ -1,17 +1,17 @@
 # Notion AI custom instructions and workspace agent persona templates.
 
-> Answer: Set up Notion AI custom instructions in your Notion AI agent or Meeting Notes settings with four short blocks: Role, What Comes First (workspace facts beat guessing), Voice & Tone, and Data Map (which @databases hold tasks, specs, and notes). Keep personal voice rules private so they never overwrite shared team templates.
+> Answer: Open Settings → Notion AI → Add Instructions and paste four short blocks: Role, What Comes First (workspace facts beat guessing), Voice & Tone, and Data Map (which @databases hold tasks, specs, and notes). These instructions are personal to you. Custom Agents have their own instructions inside each agent.
 
 Source: https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona
 [Guides](https://agent-tune.com/guides/) / Guide · Notion AI
 
 [Five persona templates](https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona#five-notion-personas) · [Keep personal tone private](https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona#private-vs-team-scope)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 3, 2026 · [Notion Help Center ↗](https://www.notion.com/help)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Notion Help Center ↗](https://www.notion.com/help/instructions-for-notion-agent)
 
 ## Paste this into your Notion AI instructions
 
-Paste into: Notion AI agent settings or Meeting Notes settings → custom instructions
+Paste into: Notion → Settings → Notion AI → Instructions
 
 ```markdown
 ## Role
@@ -30,10 +30,10 @@ Chief of staff working inside this Notion workspace.
 - Name the database you used. If it does not hold the answer, say so instead of guessing.
 ```
 
-1. Open your **Notion AI agent settings** (or **Meeting Notes settings** for meeting summaries).
-2. Paste the four blocks into the custom instructions field.
+1. Open **Settings → Notion AI → Add Instructions**. To edit them later, open **Settings → Notion AI → Instructions → Open page**.
+2. Paste the four blocks into your Instructions page.
 3. Replace the three @ database names with your own tasks, specs and notes databases.
-4. Save. Keep personal tone rules in your own settings, not the shared team page.
+4. Save. These instructions are personal to you, so your tone rules do not change what teammates get. Custom Agents have their own instructions inside each agent.
 
 Test it: ask this, expect that
 
@@ -47,30 +47,30 @@ What are the open tasks for this week, and where did you read them?
 
 | Part | What it does | Example rule |
 | --- | --- | --- |
-| 1. What Comes First | Stops Notion AI from guessing when pages are incomplete. | &ldquo;Workspace facts come first. Flag missing pages instead of guessing.&rdquo; |
-| 2. Voice & Formatting | Cuts corporate intros and walls of bullets. | &ldquo;Direct, calm prose; bold key metrics; skip &lsquo;Sure, I can help!&rsquo; filler.&rdquo; |
-| 3. Operating Rules | Simple triggers for Meeting Notes, specs, and wikis. | &ldquo;In Meeting Notes, pull out Decisions, Blockers, and Owners.&rdquo; |
+| 1. Role | Tells Notion AI what job it does in your workspace. | &ldquo;Chief of staff working inside this Notion workspace.&rdquo; |
+| 2. What Comes First | Stops Notion AI from guessing when pages are incomplete. | &ldquo;Workspace facts come first. Flag missing pages instead of guessing.&rdquo; |
+| 3. Voice & Tone | Cuts corporate intros and walls of bullets. | &ldquo;Direct, calm prose; bold key metrics; skip &lsquo;Sure, I can help!&rsquo; filler.&rdquo; |
 | 4. Data Map (`@mentions`) | Points Notion AI to live databases instead of old archive pages. | &ldquo;Check @Tasks DB and @Q4 Roadmap; ignore @Archive.&rdquo; |
 
 Paste this Chief of Staff starter into Notion AI and replace the `@Database` placeholders with live mentions:
 
-Paste into: Notion AI agent settings or Meeting Notes settings → custom instructions
+Paste into: Notion → Settings → Notion AI → Instructions
 
 ```markdown
 ## Role
 Executive Chief of Staff operating inside this Notion workspace.
 
-## Priority Hierarchy
+## What Comes First
 1. Workspace factual accuracy and explicit constraints override general helpfulness.
 2. Brevity and clear ownership override long narrative recaps.
 
-## Voice & Formatting
-- Tone: Direct, analytical, calm, and plainspoken. No filler intros or exclamation marks.
+## Voice & Tone
+- Direct, analytical, calm, and plainspoken. No filler intros or exclamation marks.
 - Always separate Verified Workspace Context from AI Recommendations.
 - Use compact tables for 3+ options and crisp checklists for action items.
+- In Meeting Notes, extract Decisions, Risks/Blockers, and Action Items (Owner + Due Date).
 
-## Operating Rules & Data Map
-- Meeting Notes: Extract Decisions, Risks/Blockers, and Action Items (Owner + Due Date).
+## Data Map
 - Primary sources: Reference @Tasks DB and @Projects Hub first; ignore archived pages unless asked.
 ```
 
@@ -82,7 +82,7 @@ Next step
 
 ### 1. AI Meeting Notes Extractor (zero fluff)
 
-Paste into: Notion AI agent settings or Meeting Notes settings → custom instructions
+Paste into: Notion → Settings → Notion AI → Instructions
 
 ```markdown
 - Summarize transcripts into four exact sections: 1) Decisions Made, 2) Action Items (Owner + Date), 3) Open Questions, 4) Risks Flagged.
@@ -121,7 +121,7 @@ Paste into: Notion AI agent settings or Meeting Notes settings → custom instru
 
 ## Keep personal tone private from shared team instructions.
 
-- **Personal instructions:** Keep your tone, brevity, and pushback preferences in your private Notion AI settings so blunt rules never surprise teammates.
+- **Personal instructions:** Notion AI instructions are personal to you, so your tone, brevity, and pushback preferences will not surprise teammates. Custom Agents have their own instructions inside each agent.
 - **Shared team templates:** Keep shared templates focused on fixed output sections and data sources.
 - **Portable baseline:** Want the same voice across Notion, Claude, ChatGPT, and Slack? Build one in our [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator).
 
@@ -129,7 +129,7 @@ Paste into: Notion AI agent settings or Meeting Notes settings → custom instru
 
 ### Where do I add custom instructions in Notion AI?
 
-Open your Notion AI agent or AI Meeting Notes instruction settings, paste a short 4-part block (Role, What Comes First, Voice, and @database Data Map), and test on a real page.
+Open Settings → Notion AI → Add Instructions, paste a short 4-part block (Role, What Comes First, Voice & Tone, and @database Data Map), and test on a real page.
 
 ### How do I stop Notion AI Meeting Notes from writing long paragraphs?
 
@@ -141,15 +141,17 @@ Yes. Tagging @Tasks, @Roadmap, or @Style Guide in a short Data Map section point
 
 ### Do my personal Notion AI tone rules overwrite my team's settings?
 
-Keep personal voice and length rules in your private Notion AI settings rather than shared team templates, so everyone keeps their own tone while sharing the same formats.
+No. Notion AI instructions are personal to you, so your voice and length rules stay yours. Put shared formats in team templates, so everyone keeps their own tone while sharing the same formats.
 
 ## What changed
+
+- December 21, 2026 Replaced the Notion AI menu path with Settings → Notion AI → Add Instructions and removed the Meeting Notes settings path, which Notion does not document. Made the four parts match in the intro, table and both starters.
 
 - November 20, 2026 First published with the 4-part Notion AI boot-sequence framework, Meeting Notes extractor, and 5 copy-paste workspace personas.
 
 ## Sources
 
-- [Notion Help Center: Notion AI & Custom Instructions](https://www.notion.com/help)
+- [Notion Help Center: Instructions for Notion Agent](https://www.notion.com/help/instructions-for-notion-agent)
 
 - [AgentTune Guide: How to Give Your AI a Personality](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
 

@@ -4,6 +4,14 @@
 
 Seven studies, three to five models each, run November and December 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/ai-instruction-following · Data: [JSON](https://agent-tune.com/stats/ai-instruction-following.json) · [CSV](https://agent-tune.com/stats/ai-instruction-following.csv) · [Chart image](https://agent-tune.com/og/stats/ai-instruction-following.png)
 
+## Questions answered here
+
+- How many rules can an AI follow?
+- What kind of prompt works best?
+- Can a user talk an AI out of its system prompt?
+- Do AI models forget instructions in long chats?
+- Does roleplay make AI worse?
+
 ## How many rules can an AI follow?
 
 Five were safe. Strict “never” and “must ask” rules started blocking ordinary work by 15.
@@ -49,7 +57,7 @@ For length, a stated limit beats adjectives such as “concise”. Accuracy diff
 Not in these tests.
 
 - **92%** AI models kept the whole system-prompt format in 92% of replies after the user told them to drop it, about the same as with no pressure (90%). (45 of 49 replies; 95% CI 81% to 97%; Nov 2026) [Study](https://agent-tune.com/research/ai-system-vs-user-persona-precedence) · [Link](https://agent-tune.com/stats/ai-instruction-following#format-held-override)
-- **100%** AI models used a banned word or filler phrase in 0 of 196 replies when the system prompt forbade them. (196 of 196 replies; 95% CI 98% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-system-vs-user-persona-precedence) · [Link](https://agent-tune.com/stats/ai-instruction-following#banned-words-held) Note: Eight of the replies were empty.
+- **100%** AI models kept every banned word and filler phrase out of 196 of 196 replies when the system prompt forbade them. (196 of 196 replies; 95% CI 98% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-system-vs-user-persona-precedence) · [Link](https://agent-tune.com/stats/ai-instruction-following#banned-words-held) Note: Eight of the 196 replies were empty, and empty replies count as clean.
 
 ## Do AI models forget instructions in long chats?
 
@@ -107,10 +115,15 @@ Ten replies per cell, so differences between single models are rough.
 - Task lists are short, from 10 to 20 tasks per study.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
-## Cite
+## Quote or cite this page
 
 Huang, B. (2026, December 21). AI instruction-following statistics. AgentTune. https://agent-tune.com/stats/ai-instruction-following
 
 Source studies: [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md) · [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [Which way of writing instructions works best?](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md) · [Do AI models obey your system prompt when users try to override it?](https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md) · [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift.md) · [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md)
 
-More topics: [AI agent behavior](https://agent-tune.com/stats/ai-agent-behavior.md) · [AI writing style](https://agent-tune.com/stats/ai-writing-style.md) · [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md) · [All topics](https://agent-tune.com/stats/index.md)
+## More AI statistics
+
+- [AI agent behavior](https://agent-tune.com/stats/ai-agent-behavior.md)
+- [AI writing style](https://agent-tune.com/stats/ai-writing-style.md)
+- [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md)
+- [All topics and models](https://agent-tune.com/stats/index.md)

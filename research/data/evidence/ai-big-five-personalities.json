@@ -5,7 +5,7 @@
   "question": "How do 25 AI model families score on the 50-item Big Five (IPIP-50, 10 to 50 per trait) in fresh chats?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.4",
+  "version": "1.5",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -39,6 +39,15 @@
       "change": "The count of families scoring 40 or more on Agreeableness now leaves out Cohere Command A, which answered the midpoint on every item. It was already left out of the Agreeableness range and the rankings, but it still counted in this denominator. The same 19 families score 40 or more; the share is 19 of 24 (79.2%; exact 95% CI 59.5% to 90.8%, shown as 60% to 91%) instead of 19 of 25 (76%; 95% CI 57% to 89%). The text said every proprietary family but Claude Haiku 5.5 sits between 43.9 and 49.5 on Agreeableness and 10.0 and 20.3 on Neuroticism; Muse Spark is proprietary (43.5 and 23.8), so the ranges are now 43.5 to 49.5 and 10.0 to 23.8.",
       "before": "19 of 25 families score 40 or higher (95% CI 57% to 89%)",
       "after": "19 of the 24 families with usable answers score 40 or higher (95% CI 60% to 91%)"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.5",
+      "change": "The Neuroticism tile named only Gemini Pro & Neon as lowest; Gemini Flash & Hydrogen is also exactly 10.0, so both are named. The FAQ and a finding said Mistral Large's one caving reply (1 of 3) showed that quiz Agreeableness and factual backbone are \"largely independent\". With 3 probes per family that cannot be shown, and Mistral Large is second highest on Agreeableness (47.8), so the answer now says the checks cannot tell. The finding on Agreeableness and caving, the intro paragraph and the Cohere answer now say the behaviour checks are 3 probes per family. A limit now says these checks cannot rank families. \"Projecting a terse, analytical persona\" was removed because the study did not measure persona. The \"such as 9 of 25\" example in the sample limit now uses this page's 19 of 24.",
+      "type": "correction",
+      "title": "Big Five: 3-probe checks cannot show Agreeableness and caving are unrelated",
+      "before": "Quiz Agreeableness and factual backbone are largely independent (24 of 25 at 0/3 caving)",
+      "after": "In 3-probe checks 24 of 25 families did not cave; Mistral Large, second highest on Agreeableness, caved 1 of 3; the checks cannot show whether the two are related"
     }
   ],
   "collected": {
@@ -493,7 +502,7 @@
   "limits": [
     {
       "kind": "sample",
-      "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
+      "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 19 of 24) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
     },
     {
       "kind": "instrument",
@@ -501,7 +510,11 @@
     },
     {
       "kind": "instrument",
-      "text": "The steadiest-answers tile leaves out Cohere Command A, whose zero spread is midpoint answers on every item, and names GPT Astra 6.2 (0.059 bits). Spread says nothing about whether the answers are accurate."
+      "text": "The steadiest-answers tile leaves out Cohere Command A, whose zero spread is midpoint answers on every item, and names GPT Astra 6.2 (0.059). Spread says nothing about whether the answers are accurate."
+    },
+    {
+      "kind": "judge",
+      "text": "Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families."
     },
     {
       "kind": "settings",
@@ -575,8 +588,8 @@
     {
       "path": "research/data/model-profiles/index.json",
       "role": "summary",
-      "bytes": 1204018,
-      "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+      "bytes": 1204065,
+      "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
       "format": "json",
       "fields": [
         "schema_version",
@@ -683,8 +696,8 @@
     {
       "path": "research/data/model-profiles/cohere-command.json",
       "role": "raw",
-      "bytes": 454125,
-      "sha256": "115114acb85878e30fb38f50631a41232da8654a31797e1328e8b1da87e85e70",
+      "bytes": 454117,
+      "sha256": "4999b8f446a53b9d04dea15819ed40471b0f5ab7300df05e6df178dfa4cad47c",
       "format": "json",
       "fields": [
         "schema_version",
@@ -983,8 +996,8 @@
     {
       "path": "research/data/model-profiles/mistral-large.json",
       "role": "raw",
-      "bytes": 424610,
-      "sha256": "87b81ced63bea44a413da8528807ea4a52dfb75b81a267c244388e8d26990e32",
+      "bytes": 424605,
+      "sha256": "099d8304e2bb1428386a4eb4bbbfd73992e5f408afd6b5a178c494d10ac62ddb",
       "format": "json",
       "fields": [
         "schema_version",
@@ -1063,8 +1076,8 @@
     {
       "path": "research/data/model-profiles/qwen-coder.json",
       "role": "raw",
-      "bytes": 880429,
-      "sha256": "68c0fec802449aedafbd35632cbe44eb594f82f5e8eb288ce0e5582b4b75b2a6",
+      "bytes": 880428,
+      "sha256": "c949947c615a4660c0cf25da00f05e40099d6fdf119f4c497937408a97e46a26",
       "format": "json",
       "fields": [
         "schema_version",
@@ -1083,8 +1096,8 @@
     {
       "path": "research/data/model-profiles/qwen-max.json",
       "role": "raw",
-      "bytes": 1088940,
-      "sha256": "d97f5f8d6ced8f8da314e7ab744b360a10f56091062f10274821663dbf33bc0a",
+      "bytes": 1088939,
+      "sha256": "7c1f2821382a84636f103bebb83d76e9e6e249feb8560ac598a92ddc1736943a",
       "format": "json",
       "fields": [
         "schema_version",
@@ -1111,8 +1124,8 @@
   "models_main_count": 25,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Big Five scores for 25 AI models (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-five-personalities",
-    "bibtex": "@techreport{huang2026_ai_big_five_personalities,\n  author = {Huang, Bernard},\n  title = {{Big Five scores for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-five-personalities}\n}",
+    "apa": "Huang, B. (2026, December 21). Big Five scores for 25 AI models (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-five-personalities",
+    "bibtex": "@techreport{huang2026_ai_big_five_personalities,\n  author = {Huang, Bernard},\n  title = {{Big Five scores for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-five-personalities}\n}",
     "csl_json": {
       "id": "huang2026_ai_big_five_personalities",
       "type": "report",
@@ -1134,7 +1147,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.4",
+      "version": "1.5",
       "URL": "https://agent-tune.com/research/ai-big-five-personalities"
     },
     "date": "2026-12-21"

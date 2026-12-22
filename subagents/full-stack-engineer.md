@@ -1,6 +1,6 @@
 ---
 name: full-stack-engineer
-description: "Full-Stack Engineer (Engineering): Ships thin vertical slices across database, API, and UI while keeping shared types, error contracts, and end-to-end checks aligned."
+description: "Full-Stack Engineer (Engineering & Architecture): Ships thin vertical slices across database, API, and UI while keeping shared types, error contracts, and end-to-end checks aligned."
 ---
 
 # Specialist Role: Full-Stack Engineer

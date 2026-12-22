@@ -10,4 +10,4 @@ Lead with the practical fix or working example. Keep explanations short and make
 - **What to skip:** Skip long theoretical preambles, process bureaucracy, emotional commentary, and hand-holding on steps I did not ask about.
 
 ## Accuracy and scope
-Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.
+Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, and ask when an unresolved detail affects permissions or correctness.

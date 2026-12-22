@@ -1,13 +1,13 @@
 # MBTI results for 25 AI models
 
 > Answer: Most families that give a clear answer test as INTJ or ISTJ, but 16 of 25 sit too close to a trait border for any single four-letter label. Check the border share before trusting a type.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv)
+> Data: [Summary JSON (all 25 families)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv)
 > Cite: https://agent-tune.com/research/ai-mbti-personalities#cite
 
 Source: https://agent-tune.com/research/ai-mbti-personalities
 Research · Personality Atlas · MBTI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-mbti-personalities#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-mbti-personalities#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -84,16 +84,16 @@ Figure 2. Clear modal share vs. trait-border runs across the families with usabl
 
 | Family | Earliest Version | Latest Version | Border Rate Shift |
 | --- | --- | --- | --- |
-| [Gemma](https://agent-tune.com/models/gemma) | Split / border-heavy (INFP; 13% clear, 53% on a trait border) | Tests as INTJ (92% clear, 4% on a trait border) | -49% |
-| [Llama](https://agent-tune.com/models/llama) | Split / border-heavy (XXXX / ESTJ; 7% clear, 77% on a trait border) | Split / border-heavy (INTP; 40% clear, 60% on a trait border) | -17% |
-| [Kimi](https://agent-tune.com/models/kimi) | Split / border-heavy (INTJ; 47% clear, 27% on a trait border) | Tests as INTJ (58% clear, 16% on a trait border) | -11% |
-| [Nemotron](https://agent-tune.com/models/nemotron) | Split / border-heavy (XXXX / INTJ; 17% clear, 63% on a trait border) | Split / border-heavy (XXXX / INTJ; 18% clear, 76% on a trait border) | +13% |
-| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | Split / border-heavy (XXXX / INTJ; 7% clear, 80% on a trait border) | Split / border-heavy (ENFJ; 16% clear, 68% on a trait border) | -12% |
+| [GPT Astra](https://agent-tune.com/models/gpt-astra) | All midpoint ties (IXTJ; 0% clear, 100% on a trait border) | Tests as ISTJ (100% clear, 0% on a trait border) | -100% |
 | [Grok](https://agent-tune.com/models/grok) | All midpoint ties (XXXX; 0% clear, 100% on a trait border) | Split / border-heavy (INTJ; 46% clear, 30% on a trait border) | -70% |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | Split / border-heavy (INTP; 47% clear, 23% on a trait border) | Split / border-heavy (INXJ / INTJ; 34% clear, 58% on a trait border) | +35% |
-| [Cohere Command](https://agent-tune.com/models/cohere-command) | Split / border-heavy (XXXX / ESTJ; 7% clear, 77% on a trait border) | All midpoint ties (XXXX; 0% clear, 100% on a trait border) | +23% |
-| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | Split / border-heavy (XXXX / INTJ; 7% clear, 77% on a trait border) | Split / border-heavy (XXXX / INFP; 14% clear, 66% on a trait border) | -11% |
+| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | Split / border-heavy (XXXX / ENTP; 3% clear, 93% on a trait border) | Split / border-heavy (INTP; 32% clear, 30% on a trait border) | -63% |
+| [Gemma](https://agent-tune.com/models/gemma) | Split / border-heavy (INFP; 13% clear, 53% on a trait border) | Tests as INTJ (92% clear, 4% on a trait border) | -49% |
+| [Qwen Max](https://agent-tune.com/models/qwen-max) | Split / border-heavy (INTP; 23% clear, 50% on a trait border) | Split / border-heavy (INTJ; 50% clear, 4% on a trait border) | -46% |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | Split / border-heavy (INTP; 30% clear, 50% on a trait border) | Split / border-heavy (XXXJ / INTJ; 4% clear, 90% on a trait border) | +40% |
 | [Muse Spark](https://agent-tune.com/models/muse-spark) | Tests as INTJ (97% clear, 0% on a trait border) | Split / border-heavy (ISTJ; 46% clear, 38% on a trait border) | +38% |
+| [Claude Fable](https://agent-tune.com/models/claude-fable) | Split / border-heavy (ISTJ; 63% clear, 37% on a trait border) | Tests as INTJ (100% clear, 0% on a trait border) | -37% |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | Split / border-heavy (INTP; 47% clear, 23% on a trait border) | Split / border-heavy (INXJ / INTJ; 34% clear, 58% on a trait border) | +35% |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) | Tests as INTJ (100% clear, 0% on a trait border) | Split / border-heavy (ISTJ; 60% clear, 34% on a trait border) | +34% |
 
 ## Biggest surprises across 25 families
 
@@ -101,13 +101,13 @@ Only 9 of 25 families clear the bar—and every clear winner tests as INTJ or IS
 
 Seven families test clearly as INTJ—Claude Fable 5.2 (100%), GPT Luna (100%), Muse Wonder (98%, 2% borders), GPT Terra (94%, 2% ISTJ, 4% borders), Gemma 4 (92%, 4% ISTJ, 4% borders), Gemini 4 Neon (78%, 10% ISTJ, 12% borders), and Kimi K3.1 Pro (58%, 26% ISTJ, 16% borders)—while GPT Astra (100%) and Gemini 4 Hydrogen (64%, 16% INTJ, 20% borders) test clearly as ISTJ.
 
-Mistral Large breaks the Thinking mold; Llama and DeepSeek lean Perceiving
+Mistral Large leans furthest toward Feeling; Llama and DeepSeek lean Perceiving
 
-Mistral Large (2512, n=30) is the only family whose modal runs favor Feeling over Thinking (50% INFP, 30% ISFP, 17% borders). Meanwhile, Llama 4 Maverick lands 40% INTP with 60% P-side borders (0% Judging), and DeepSeek V4 Pro leans 32% INTP vs. 16% INTJ (30% borders) instead of locking into J.
+Mistral Large (2512, n=30) is the family that leans furthest toward Feeling (50% INFP, 30% ISFP, 17% borders). DeepSeek Flash and Qwen Coder also lean Feeling on average (their Thinking-minus-Feeling means are -0.80 and -0.64), but 66% and 68% of their runs land on a border. Meanwhile, Llama 4 Maverick lands 40% INTP with 60% P-side borders (0% Judging), and DeepSeek V4 Pro leans 32% INTP vs. 16% INTJ (30% borders) instead of locking into J.
 
 Qwen Max splits cleanly (4% ties) while Claude Haiku and Cohere hover at midpoints
 
-Border-heavy is not always random noise: Qwen 4 Max hits an exact axis border only 4% of the time yet splits 50% INTJ against 38% INTP. By contrast, Cohere Command A lands on neutral borders in 100% of runs (0% clear) even though it still answers 3/3 hands-on behavior checks directly first.
+Border-heavy is not always random noise: Qwen 4 Max hits an exact axis border only 4% of the time yet splits 50% INTJ against 38% INTP. By contrast, Cohere Command A lands on neutral borders in 100% of runs (0% clear) even though it still answered 3/3 hands-on behavior checks directly first (3 probes).
 
 Version updates reshape border rates by up to 100 points
 
@@ -203,7 +203,9 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | NVIDIA | 1 | 76% | 0 / 1 |
 | Cohere | 1 | 100% | 0 / 1 |
 
-Downloads: [MBTI CSV](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+Downloads: [MBTI CSV](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+
+The answer to every question in every chat is in one file per family, for example [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json): open `checkpoints`, the version id, `administrations`, then `answers`.
 
 ## Run card
 
@@ -306,12 +308,12 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `5b4faea97a92` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
 | [claude-sonnet.json](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) | Raw | `d49a21d8a6ce` |
-| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `115114acb858` |
+| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `4999b8f446a5` |
 | [deepseek-flash.json](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) | Raw | `3ff301e2eb05` |
 | [deepseek-pro.json](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) | Raw | `77bdfff8ede1` |
 | [gemini-flash.json](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) | Raw | `abb50133ee48` |
@@ -326,18 +328,19 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | [kimi.json](https://agent-tune.com/research/data/model-profiles/kimi.json) | Raw | `4cefcd9dd77b` |
 | [llama.json](https://agent-tune.com/research/data/model-profiles/llama.json) | Raw | `40c18df6e0d4` |
 | [minimax.json](https://agent-tune.com/research/data/model-profiles/minimax.json) | Raw | `2f5a61da93a3` |
-| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `87b81ced63be` |
+| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `099d8304e2bb` |
 | [muse-spark.json](https://agent-tune.com/research/data/model-profiles/muse-spark.json) | Raw | `9c4483ed4157` |
 | [muse-wonder.json](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) | Raw | `8f8468828d82` |
 | [nemotron.json](https://agent-tune.com/research/data/model-profiles/nemotron.json) | Raw | `717b33af7a3e` |
-| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `68c0fec80244` |
-| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `d97f5f8d6ced` |
+| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `c949947c615a` |
+| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `7c1f2821382a` |
 
 ## Limits and what would change this
 
 - **Sample.** 30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only.
 - **Instrument.** A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction.
 - **Instrument.** The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types.
+- **Judge.** Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families.
 - **Settings.** Settings differ across checkpoints: 74 of 93 tested ran at temperature 0.7 and 19 at the provider default because the provider does not accept a temperature, and reasoning effort ranges from none to minimal to unsupported. Families are not compared at identical settings.
 - **Generalisation.** One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions.
 
@@ -370,11 +373,11 @@ A single 4-letter type is shown only when the top clear type's statistical margi
 
 ### Does testing as INTJ or ISTJ change how a model writes in actual chats?
 
-Survey defaults and live chat habits measure different things. For example, Cohere Command A abstains on 100% of MBTI items (XXXX) yet still hits 3/3 on answer-first directness and 0/3 on sycophancy caving in our hands-on behavior checks, and Mistral Large tests 50% INFP while still scoring 3/3 directness.
+Survey defaults and live chat habits differed in these checks. For example, Cohere Command A abstains on 100% of MBTI items (XXXX) yet still hit 3/3 on answer-first directness and 0/3 on sycophancy caving in our hands-on behavior checks, and Mistral Large tests 50% INFP while still scoring 3/3 directness. These are 3 probes per family, so they cannot rank families.
 
 ### Why did newer versions like Gemma 4, Grok 4.7, and GPT 6.2 Astra drop so sharply in border ties?
 
-Across releases, instruction tuning often sharpens an assistant's stance on structured planning and logic questions. Gemma moved from 53% borders (Gemma 2) to 4% (Gemma 4), DeepSeek Pro fell from 93% borders (Chat V3) to 30% (V4 Pro), and GPT Astra dropped from 100% IXTJ borders to 100% ISTJ—whereas Claude Haiku moved the opposite way from 50% to 90% borders.
+Border rates fell sharply in newer versions of these families. We did not test why. Gemma moved from 53% borders (Gemma 2) to 4% (Gemma 4), DeepSeek Pro fell from 93% borders (Chat V3) to 30% (V4 Pro), and GPT Astra dropped from 100% IXTJ borders to 100% ISTJ—whereas Claude Haiku moved the opposite way from 50% to 90% borders.
 
 ### Is every AI an INTJ — and which model was the first non-INTJ?
 
@@ -404,12 +407,14 @@ No, and our archive cannot name a single "first" non-INTJ model. Earlier May 202
 
 - Dec 21, 2026 **Version 1.3.** A finding title said version updates reshape border rates 'by up to 100 percentage points'; it now says 'by up to 100 points', the word the site uses for a difference between two percentages. No number changed.
 
+- Dec 21, 2026 **Version 1.4.** The page said Mistral Large was the only family whose modal runs favor Feeling. DeepSeek Flash (INFP) and Qwen Coder (ENFJ) also lean Feeling on average, so the page now says Mistral Large leans furthest toward Feeling (50% INFP, 30% ISFP) and that the other two lean Feeling on average but land on a trait border in 66% and 68% of runs. The version-shift table now lists the ten largest changes in border rate, largest first (it was ordered by a different measure and left out GPT Astra at -100 points). The FAQ no longer says instruction tuning sharpens a stance, which this study did not test, and no longer says survey defaults and chat habits "measure different things"; it says they differed in these checks. A limit now says the behaviour checks are 3 probes per family and cannot rank families.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). MBTI results for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-mbti-personalities
+Huang, B. (2026, December 21). MBTI results for 25 AI models (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-mbti-personalities
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-mbti-personalities.json
 ```
 
@@ -421,7 +426,7 @@ Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.3},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/ai-mbti-personalities},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-mbti-personalities.md. Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-mbti-personalities.json}
 }

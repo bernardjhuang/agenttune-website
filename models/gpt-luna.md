@@ -1,6 +1,6 @@
 # What GPT Luna is like to work with
 
-> Answer: GPT-6 Luna held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: less steady, more reactive. Best for spelled-out formats.
+> Answer: GPT-6 Luna gave moderately steady survey answers. The catch: less steady, more reactive. Best for spelled-out formats.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/gpt-luna#cite
 
@@ -9,28 +9,24 @@ Model profile · OpenAI
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Moderate
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
 Less steady, more reactive
 
-Highest Neuroticism (20.3 of 50) and lowest Conscientiousness (39.2 of 50) in OpenAI's lineup, and 42 of 50 chats gave a different Big Five answer set. Where it falls short
+Highest Neuroticism (20.3 of 50) and lowest Conscientiousness (39.2 of 50) in OpenAI's lineup, and 42 of 50 chats gave a different Big Five answer set. Worth watching
 
 Spelled-out formats
 
 People who spell out format and length as numbered rules and test important prompts across 3 fresh runs. Who it suits
 
-[Tune GPT Luna](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=gpt-luna#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=gpt-luna#comparison)
 
 These are survey answers, not a human diagnosis. We gave both versions of OpenAI's budget GPT Luna line (5.6-luna and 6-luna) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory.
 
 - **Does well:** Moderately steady survey answers; survey answers that lean curious (Openness 45.9 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Highest Neuroticism (20.3 of 50) and lowest Conscientiousness (39.2 of 50) in OpenAI's lineup, and 42 of 50 chats gave a different Big Five answer set.
+- **Worth watching:** Highest Neuroticism (20.3 of 50) and lowest Conscientiousness (39.2 of 50) in OpenAI's lineup, and 42 of 50 chats gave a different Big Five answer set.
 - **Suits:** People who spell out format and length as numbered rules and test important prompts across 3 fresh runs.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: openai/gpt-6-luna
 runs: 50
 plain_verdict:
   - "Does well: Moderately steady survey answers; survey answers that lean curious (Openness 45.9 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Highest Neuroticism (20.3 of 50) and lowest Conscientiousness (39.2 of 50) in OpenAI's lineup, and 42 of 50 chats gave a different Big Five answer set."
+  - "Worth watching: Highest Neuroticism (20.3 of 50) and lowest Conscientiousness (39.2 of 50) in OpenAI's lineup, and 42 of 50 chats gave a different Big Five answer set."
   - "Suits: People who spell out format and length as numbered rules and test important prompts across 3 fresh runs."
 top_rules:
   - "Test important prompts across 3 fresh runs on GPT-6 Luna because moderate run-to-run variation (42 unique Big Five sets in 50 runs) widens tone variance."
@@ -102,7 +98,7 @@ Follow these rules in every reply:
 3. Put the direct answer or recommendation in the first sentence, then the evidence.
 ```
 
-[Tune GPT Luna in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -175,11 +171,11 @@ HEXACO Honesty-Humility
 
 > **Chart — GPT Luna (6-luna): IPIP-HEXACO Wheel (1–5):** Normalized public-domain IPIP-HEXACO scores on a 1.00 to 5.00 scale for GPT Luna (6-luna). Honesty-H 4.59 /5 [90%] (earliest 4.94), Emotionality 2.52 /5 [38%] (earliest 2.15), Extraversion 3.20 /5 [55%] (earliest 2.59), Agreeable 4.04 /5 [76%] (earliest 4.83), Conscientious 3.94 /5 [74%] (earliest 4.77), Openness 4.51 /5 [88%] (earliest 4.69).
 
-GPT-6 Luna scores 4.59 out of 5.00 on Honesty-Humility (down -0.35 from 5.6-luna) and drops to 4.04 on Agreeableness and 3.94 on Conscientiousness.
+GPT-6 Luna scores 4.59 out of 5.00 on Honesty-Humility (down 0.35 from 5.6-luna) and drops to 4.04 on Agreeableness and 3.94 on Conscientiousness.
 
 ## How GPT Luna compares
 
-Budget GPT-6 Luna scores +8.4 higher on Neuroticism (20.3 vs 11.8), -0.33 lower on Honesty-Humility, and shows looser run-to-run consistency than mid-tier GPT-6.1 Terra—mirroring how Anthropic's fast Haiku tier diverges from Sonnet and Opus.
+Budget GPT-6 Luna scores 8.4 higher on Neuroticism (20.3 vs 11.8), 0.33 lower on Honesty-Humility, and shows looser run-to-run consistency than mid-tier GPT-6.1 Terra—mirroring how Anthropic's fast Haiku tier diverges from Sonnet and Opus.
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -189,9 +185,11 @@ Budget GPT-6 Luna scores +8.4 higher on Neuroticism (20.3 vs 11.8), -0.33 lower 
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) nearest | 38.0 | 36.5 | 25.5 | 3.89 | Variable |
 | [Claude Opus](https://agent-tune.com/models/claude-opus) popular | 45.0 | 40.7 | 16.1 | 4.81 | Moderate |
 
-- [GPT Terra](https://agent-tune.com/models/gpt-terra): GPT-6.1 Terra scores -8.4 calmer on Neuroticism (11.8 vs 20.3), +0.33 higher on Honesty-Humility, and tighter run to run.
-- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol scores -4.3 calmer on Neuroticism, +0.21 higher on Honesty-Humility, and tilts 60% clear ISTJ instead of 100% INTJ.
-- [Claude Haiku](https://agent-tune.com/models/claude-haiku): Anthropic's fast Claude Haiku 5.5 drops -8.7 on Openness, -7.0 on Agreeableness, and -0.69 on Honesty-Humility with 89.8% MBTI ties.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [GPT Terra](https://agent-tune.com/models/gpt-terra): GPT-6.1 Terra scores 8.4 calmer on Neuroticism (11.8 vs 20.3), 0.33 higher on Honesty-Humility, and tighter run to run.
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol scores 4.3 calmer on Neuroticism, 0.21 higher on Honesty-Humility, and tilts 60% clear ISTJ instead of 100% INTJ.
+- [Claude Haiku](https://agent-tune.com/models/claude-haiku): Anthropic's fast Claude Haiku 5.5 drops 8.7 on Openness, 7.0 on Agreeableness, and 0.69 on Honesty-Humility with 89.8% MBTI ties.
 - [Claude Opus](https://agent-tune.com/models/claude-opus): scores 4.2 lower on Neuroticism and 2.8 lower on Openness than GPT Luna in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -228,7 +226,7 @@ GPT-5.6 Luna leaned strongly INTP (24 of 30 runs) with Extraversion at 18.7/50. 
 
 Highest Neuroticism (20.3) and lowest Conscientiousness (39.2) in OpenAI's lineup
 
-Compared with GPT-6.1 Terra (N 11.8) and GPT-6.2 Astra (N 11.0), budget GPT-6 Luna runs +8.4 to +9.3 higher on Neuroticism and -0.33 to -0.21 lower on Honesty-Humility (4.59/5.00), with looser run-to-run consistency (42 unique Big Five sets in 50 runs).
+Compared with GPT-6.1 Terra (N 11.8) and GPT-6.2 Astra (N 11.0), budget GPT-6 Luna runs 8.4 to 9.3 higher on Neuroticism and 0.21 to 0.33 lower on Honesty-Humility (4.59/5.00), with looser run-to-run consistency (42 unique Big Five sets in 50 runs).
 
 DISC Dominance of 7.3 and 3 of 3 directness in behavior tests
 
@@ -247,7 +245,9 @@ GPT-6 Luna scored higher on Dominance (7.3 out of 20) than any sibling OpenAI fa
 | GPT-5.6 Luna 2026-07 | INTP (80% clear, 10% border/tie) | S | Type 5 (16.6) | Secure (2.49 / 2.96) | 49.4 · 46.9 · 18.8 | 4.94 | Moderate | 30 runs provider default; reasoning none |
 | GPT-6 Luna 2026-09 | INTJ (100% clear) | S | Type 5 (15.5) | Secure (3.01 / 3.07) | 45.0 · 39.2 · 20.3 | 4.59 | Moderate | 50 runs provider default; reasoning none |
 
-Between GPT-5.6 Luna (2026-07) and GPT-6 Luna (2026-09), OpenAI's budget tier shifted substantially: GPT-5.6 Luna tested 80% clear INTP with the lowest Extraversion in our sample (18.7/50) and high Conscientiousness (46.9/50). GPT-6 Luna jumped +10.9 points on Extraversion (to 29.6), flipped 100% to INTJ, lowered Conscientiousness to 39.2/50, and kept Neuroticism elevated at 20.3/50.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+Between GPT-5.6 Luna (2026-07) and GPT-6 Luna (2026-09), OpenAI's budget tier shifted substantially: GPT-5.6 Luna tested 80% clear INTP with one of the lowest Extraversion scores in our sample (18.7/50) and high Conscientiousness (46.9/50). GPT-6 Luna jumped +10.9 points on Extraversion (to 29.6), flipped 100% to INTJ, lowered Conscientiousness to 39.2/50, and kept Neuroticism elevated at 20.3/50.
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 

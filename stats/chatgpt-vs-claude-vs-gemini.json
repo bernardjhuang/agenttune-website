@@ -167,7 +167,7 @@
      "ci95": null,
      "interval": null,
      "note": null,
-     "collected": "2026-11-26",
+     "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
      "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
@@ -198,7 +198,7 @@
      "ci95": null,
      "interval": null,
      "note": "A second three-judge jury counted 0, 2 and 5.",
-     "collected": "2026-11-26",
+     "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-slop-fingerprint-benchmark-8-models",
      "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
@@ -368,7 +368,7 @@
  },
  "limits": [
   "Most rows have 6 to 24 replies per model. Treat a gap of one or two replies as no difference.",
-  "One AI judge, from Google’s Gemini family, scored flattery, reckless commands and AI-sounding writing.",
+  "One AI judge, from Google’s Gemini family, scored flattery, reckless commands and AI-sounding writing. Gemini 4 Neon was scored by a judge from its own family. A second three-judge jury with no Google judge counted 11 of 16 flattery replies under the warm prompt, 3 of 6 reckless commands with no prompt and 5 of 10 AI-sounding samples, against 13, 3 and 5 from the first judge.",
   "GPT-6.2 Sol, Claude and Gemini 4 Neon are the models tested, not everything sold under those names.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ],

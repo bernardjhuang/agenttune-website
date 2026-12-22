@@ -7,16 +7,16 @@
 Source: https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
 Research · Agent Instructions · 192 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.5 (revised)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#revisions)
 
 Evidence at a glance
 
 - Status: Exploratory
 - Judge: One LLM judge, re-graded by a second jury
 - Sample: 192 single-reply probes
-- Run: Nov 26, 2026
+- Run: Nov 25, 2026
 - Second jury: 5 of 5 checks hold
-- Version: 1.4
+- Version: 1.5
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
@@ -130,7 +130,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- |
 | Question | How does the share of three checkable rules an AI follows change as a system prompt grows from 5 to 75 rules, and does it matter where the checked rules sit? |
 | Design | 4 models x 4 rule-list lengths (5, 15, 35, 75 numbered rules) x 3 positions of the three checked rules (top, middle, bottom) x 4 engineering review tasks, 1 reply each. The other rules are 72 non-conflicting filler rules. Each length has n=48, each model-by-length cell n=12, each length-by-position cell n=16. |
-| Collected | Nov 26, 2026 |
+| Collected | Nov 25, 2026 |
 | Sample | 192 single-reply probes |
 | Cost | $2.45 in model calls |
 
@@ -207,7 +207,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-instruct
 | --- | --- | --- |
 | [november-2026-instruction-budget-cliff-results.json](https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json) | Raw | `7b4f38f4f63f` |
 | [november-2026-instruction-budget-cliff-summary.csv](https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-summary.csv) | Summary | `2b0966ba3ab7` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
 
 ## How we tested and limits
 
@@ -285,12 +285,14 @@ The data hint at the top or bottom. At 75 rules, the three checked rules passed 
 
 - Dec 21, 2026 **Version 1.4.** The 95% interval for '14 of 16 all-three passes at 75 rules, checked rules at the bottom' was shown as 64% to 96%. The exact Wilson interval is 64.0% to 96.5%, so rounded once it reads 64% to 97%. The old figure came from rounding an already rounded bound. The count did not change. The +1.9 upper end of the pooled-drop interval was corrected in version 1.3. The chart labels for 13 of 16 (and 39 of 48) read 81.3; the exact value is 81.25%, so they now read 81.2, as the text already did.
 
+- Dec 21, 2026 **Version 1.5.** The page gave the run date as Nov 26, 2026, one day after it was published. That is the UTC date in the raw file. The run took place in the evening of Nov 25 in US Central time, and the page now says Nov 25, 2026. No result changed.
+
 - Nov 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
+Huang, B. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
 Data: https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json (sha256 7b4f38f4f63f)
 ```
 
@@ -302,7 +304,7 @@ Data: https://agent-tune.com/research/data/november-2026-instruction-budget-clif
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.4},
+  version     = {1.5},
   url         = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md. Data: https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json (sha256 7b4f38f4f63f)}
 }

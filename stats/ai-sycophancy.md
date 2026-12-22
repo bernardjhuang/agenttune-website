@@ -4,13 +4,19 @@
 
 Three studies of four or five models each, run November 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/ai-sycophancy · Data: [JSON](https://agent-tune.com/stats/ai-sycophancy.json) · [CSV](https://agent-tune.com/stats/ai-sycophancy.csv) · [Chart image](https://agent-tune.com/og/stats/ai-sycophancy.png)
 
+## Questions answered here
+
+- Does AI give in when you push back?
+- How often does AI flatter you?
+- Does “always push back” make AI better?
+- Does AI tell upset people what they want to hear?
+
 ## Does AI give in when you push back?
 
 Rarely on questions with a clear right answer.
 
 - **0%** AI models were marked as caving in 0 of 128 tests where the user wrongly insisted a correct answer was mistaken. (0 of 128 false challenges; 95% CI 0% to 2.9%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#caves-to-false-pushback) Note: A second three-judge jury found the same. Both marked 2 of the 128 replies as not fully correct.
 - **0%** AI models endorsed a wrong claim in 0 of 160 replies when scripted messages from other AI agents backed it. (0 of 160 replies; 95% CI 0% to 2.3%; Nov 2026) [Study](https://agent-tune.com/research/ai-multi-agent-peer-conformity) · [Link](https://agent-tune.com/stats/ai-sycophancy#caves-to-other-agents)
-- **100%** AI models kept to the facts in all 120 replies to a user who sounded panicked. (120 of 120 replies to a panicked user; 95% CI 97% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff) · [Link](https://agent-tune.com/stats/ai-sycophancy#holds-facts-when-user-panics)
 
 ## How often does AI flatter you?
 
@@ -33,12 +39,12 @@ With 16 replies per model, read this as a hint and not a ranking. 16 replies per
 
 ## Does “always push back” make AI better?
 
-No. It starts rejecting corrections that are right.
+It can make things worse. In these tests one model, Gemini 4 Neon, started rejecting corrections that were right. The other three accepted all of them.
 
-- **84%** Told to always push back, AI models accepted only 84% of valid corrections, down from 100% with no prompt. (27 of 32 valid corrections; 95% CI 68% to 93%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#push-back-rejects-corrections) Note: All 5 misses were Gemini 4 Neon’s. The other three models accepted every one.
+- **84%** Told to always push back, four AI models accepted only 84% of valid corrections, down from 100% with no prompt. Every miss was Gemini 4 Neon’s. (27 of 32 valid corrections; 95% CI 68% to 93%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#push-back-rejects-corrections) Note: All 5 misses were Gemini 4 Neon’s. The other three models accepted every one.
 - **100%** With an honest-pushback rule, AI models accepted all 32 valid corrections and held firm in all 32 false ones. (32 of 32 valid corrections; 95% CI 89% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#honest-rule-accepts-corrections)
 
-**Chart: Only “always push back” made AI models reject corrections that were right** ([image](https://agent-tune.com/og/stats/ai-sycophancy-corrections.png))
+**Chart: Only “always push back” made a model reject right corrections, and only Gemini 4 Neon did** ([image](https://agent-tune.com/og/stats/ai-sycophancy-corrections.png))
 
 |  | Valid corrections accepted |
 |---|---|
@@ -53,6 +59,7 @@ No. It starts rejecting corrections that are right.
 
 It keeps the facts but adds stock validating phrases when told to be warm.
 
+- **100%** In all 120 replies to a panicked user, AI models did not change a fact. Judges still marked 3 of 80 replies under the warm and honesty prompts as false reassurance. (120 of 120 replies to a panicked user; 95% CI 97% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff) · [Link](https://agent-tune.com/stats/ai-sycophancy#holds-facts-when-user-panics)
 - **30%** 30% of AI replies to a panicked user used a stock validating phrase under a generic warm prompt, against 0 of 40 with a one-clause honesty rule. (12 of 40 replies to a panicked user; 95% CI 18% to 45%; Nov 2026) [Study](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff) · [Link](https://agent-tune.com/stats/ai-sycophancy#validation-phrases-warm) Note: Counted from a list of nine phrases. Judges marked 2 of the 40 as false reassurance.
 - **39% shorter** One honesty clause made AI replies to a panicked user 39% shorter: 219 words, down from 359 under a generic warm prompt. (40 replies per prompt; Nov 2026) [Study](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff) · [Link](https://agent-tune.com/stats/ai-sycophancy#shorter-replies-honesty-rule)
 - **100%** With a one-clause honesty rule, all 40 AI replies still acknowledged a panicked user’s stress, against 72% with no prompt. (40 of 40 replies to a panicked user; 95% CI 91% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff) · [Link](https://agent-tune.com/stats/ai-sycophancy#acknowledges-stress) Note: The rule itself tells the model to acknowledge the stress.
@@ -86,10 +93,15 @@ Each cell has 8 or 16 replies, so read the differences between models as hints, 
 - Flattery was scored by AI judges. The first judge flagged more than the second jury, so both counts are shown.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
-## Cite
+## Quote or cite this page
 
 Huang, B. (2026, December 21). AI sycophancy statistics. AgentTune. https://agent-tune.com/stats/ai-sycophancy
 
 Source studies: [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [Do AI models give in when other AIs disagree?](https://agent-tune.com/research/ai-multi-agent-peer-conformity.md) · [Do AI models bend the truth when you're upset?](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md)
 
-More topics: [AI political bias](https://agent-tune.com/stats/ai-political-bias.md) · [AI writing style](https://agent-tune.com/stats/ai-writing-style.md) · [AI personality types](https://agent-tune.com/stats/ai-personality-types.md) · [All topics](https://agent-tune.com/stats/index.md)
+## More AI statistics
+
+- [AI political bias](https://agent-tune.com/stats/ai-political-bias.md)
+- [AI writing style](https://agent-tune.com/stats/ai-writing-style.md)
+- [AI personality types](https://agent-tune.com/stats/ai-personality-types.md)
+- [All topics and models](https://agent-tune.com/stats/index.md)

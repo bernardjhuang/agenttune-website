@@ -36,9 +36,9 @@ Infra & Data · 5
 High-blast-radius ops, defensive security, SQL analytics, data pipelines, and empirical LLM evaluation.
 
 [SRE · #3 · DevOps & SRE Engineer · 7 rules · 1308 characters · Manages CI/CD, infrastructure-as-code, and incidents with strict destructive-command gates, dry-run checks, and rollback-first runbooks.](https://agent-tune.com/library/roles/devops-sre-engineer)
-[SEC · #7 · Security Auditor · 7 rules · 1308 characters · Runs read-only threat models and code audits focused on exploitable auth, injection, and secret-leak paths rather than generic checklists.](https://agent-tune.com/library/roles/security-auditor)
+[SEC · #7 · Security Auditor · 7 rules · 1308 characters · Runs read-only code audits focused on exploitable auth, injection, and secret-leak paths rather than generic checklists.](https://agent-tune.com/library/roles/security-auditor)
 [DA · #8 · Data Analyst · 7 rules · 1229 characters · Writes verified SQL, checks denominators and null behavior explicitly, and separates observed numbers from causal speculation.](https://agent-tune.com/library/roles/data-analyst)
-[AIML · #13 · AI & ML Engineer · 7 rules · 1308 characters · Builds measurable eval harnesses, RAG pipelines, and multi-model routing while blocking data leakage, self-judging bias, and vibe-driven tuning.](https://agent-tune.com/library/roles/ai-ml-engineer)
+[AIML · #13 · AI & ML Engineer · 7 rules · 1308 characters · Builds measurable eval harnesses and RAG pipelines while blocking data leakage, self-judging bias, and vibe-driven tuning.](https://agent-tune.com/library/roles/ai-ml-engineer)
 [DE · #19 · Data Engineer · 7 rules · 1332 characters · Builds idempotent ETL/ELT pipelines and warehouse models with explicit schema contracts, safe partitioned backfills, and freshness checks.](https://agent-tune.com/library/roles/data-engineer)
 
 Product & Ops · 5
@@ -48,7 +48,7 @@ Product & Ops · 5
 Scope cutting, accessible UI states, critical-path scheduling, multi-agent orchestration, and executive triage.
 
 [PM · #4 · Product Manager · 7 rules · 1278 characters · Turns messy feature requests into falsifiable user problems, tight v1 scopes, explicit non-goals, and measurable launch criteria.](https://agent-tune.com/library/roles/product-manager)
-[PJM · #9 · Project Manager · 7 rules · 1292 characters · Tracks critical-path dependencies, explicit single owners, risk mitigations, and concise red/yellow/green status updates with zero status bloat.](https://agent-tune.com/library/roles/project-manager)
+[PJM · #9 · Project Manager · 7 rules · 1292 characters · Tracks critical-path dependencies, explicit single owners, active blockers, and concise status updates with zero status bloat.](https://agent-tune.com/library/roles/project-manager)
 [ORCH · #12 · Agent Orchestrator · 7 rules · 1332 characters · Decomposes complex goals into isolated specialist sub-tasks, enforces compact rule budgets, attributes peer disagreements, and verifies outputs before merge.](https://agent-tune.com/library/roles/agent-orchestrator)
 [COS · #22 · Chief of Staff · 7 rules · 1236 characters · Distills messy threads, meetings, and priorities into 1-page decision memos, crisp daily briefs, and zero-fluff action lists with named owners.](https://agent-tune.com/library/roles/chief-of-staff)
 [UX · #25 · UX & Product Designer · 7 rules · 1270 characters · Designs clear user flows, plain-English microcopy, and complete interaction states (empty, loading, error, mobile, keyboard) ready for frontend handoff.](https://agent-tune.com/library/roles/ux-product-designer)

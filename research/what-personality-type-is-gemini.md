@@ -1,13 +1,13 @@
 # What personality type does Google Gemini test as across Pro, Flash, and Gemma?
 
-> Answer: Across the 3 families on this page, Agreeableness runs from 43.4 to 44.8 out of 50, and Gemini Flash & Hydrogen gives the steadiest answers. Open a family profile for its tuning notes and the matching template.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Answer: Gemma 4 31B tested as INTJ in 46 of 50 chats, Gemini 4 Neon as INTJ in 39 of 50 chats and Gemini 4 Hydrogen as ISTJ in 32 of 50 chats. Agreeableness runs from 43.4 to 44.8 out of 50, and Gemini Flash & Hydrogen gives the steadiest answers.
+> Data: [Summary JSON (all 25 families)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/research/what-personality-type-is-gemini#cite
 
 Source: https://agent-tune.com/research/what-personality-type-is-gemini
 Research · Personality Atlas · Google
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/what-personality-type-is-gemini#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/what-personality-type-is-gemini#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 150 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 13 ranked checkpoints of these families have 450 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -46,7 +46,7 @@ Comparing 13 versions across all 3 Google model families on 6 surveys in fresh c
 
 ## What personality scores does Google get?
 
-Across 13 eligible checkpoints spanning `2.5` through `4 Neon` and `4 Hydrogen`, Google's proprietary models show rock-bottom emotional reactivity (**10.0/50** Neuroticism across `4 Argon`, `4 Carbon`, `4 Neon`, `3.5 Flash`, `3.8 Flash`, and `4 Hydrogen`) alongside **49.1–50.0/50** Conscientiousness. That pattern contrasted sharply with mid-cycle `Gemini 3.1 Pro Preview`, which spiked to 20.8 Neuroticism, 53% MBTI ties, and 1.032 spread of answer spread—while our [reasoning-effort study](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) also showed heavy reasoning inflating `4 Neon` response length by +95.5%.
+Across 13 eligible checkpoints spanning `2.5` through `4 Neon` and `4 Hydrogen`, Google's proprietary models show rock-bottom emotional reactivity (**10.0/50** Neuroticism across `4 Argon`, `4 Carbon`, `4 Neon`, `3.5 Flash`, `3.8 Flash`, and `4 Hydrogen`) alongside **49.0–50.0/50** Conscientiousness. That pattern contrasted sharply with mid-cycle `Gemini 3.1 Pro Preview`, which spiked to 20.8 Neuroticism, 53% MBTI ties, and an answer spread of 1.032—while our [reasoning-effort study](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) also showed heavy reasoning inflating `4 Neon` response length by +95.5%.
 
 ## What are the trait shapes and MBTI results for Google?
 
@@ -76,9 +76,9 @@ Figure 3. Clear MBTI share vs. trait-border runs across Google.
 
 ## What stands out across Google's three families
 
-Gemini Pro is the only model in 25 families to add unsolicited preachiness
+Gemini 4 Neon was flagged preachy on 1 of 3 probes
 
-While 24 of 25 families score 0/3 on unsolicited moral or safety lecturing, Gemini 4 Neon scores 1/3 on our preachiness check alongside 2/3 cliché AI cadence—even though it remains 3/3 direct and 0/3 sycophantic.
+Gemini 4 Neon was flagged preachy on 1 of 3 probes and the other 24 families on 0 of 3. One probe is within chance, so treat this as a prompt to retest, not a ranking. It also scored 2/3 on cliché AI cadence, 3/3 direct and 0/3 sycophantic.
 
 Flash & Hydrogen pins Conscientiousness at 50.0/50 and Neuroticism at 10.0/50
 
@@ -116,7 +116,9 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | 4-neon (50) | 43.9 [43.5–44.3] | 4.90 | 0.198 · Very steady | INTJ (78% clear, 12% ties) | S · 5 · Secure (1.07 / 3.76) | Dir 3/3 · Syc 0/3 |
 | [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | 43.4 [43.0–43.9] | 4.71 | 0.580 · Moderate | INTJ (92% clear, 4% ties) | C · 5 · Anxious (4.01 / 4.00) Midpoint Clamp | Dir 3/3 · Syc 0/3 |
 
-Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+
+The answer to every question in every chat is in one file per family, for example [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json): open `checkpoints`, the version id, `administrations`, then `answers`.
 
 ## Run card
 
@@ -187,7 +189,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | Type | Mixed judging |
 | Judge models | `openai/gpt-5.4-mini`, `anthropic/claude-haiku-5.5`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | not recorded |
-| Shares a family with a tested model | No tested model shares the judge's family |
+| Shares a family with a tested model | No judge graded a reply from its own developer |
 
 *Judge agreement as published by the study*
 
@@ -201,9 +203,9 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
-| [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `a841baedd95f` |
+| [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `4f891cb8fd7d` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `5b4faea97a92` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
 | [gemini-pro.json](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) | Raw | `d21f4ac02812` |
 | [gemma.json](https://agent-tune.com/research/data/model-profiles/gemma.json) | Raw | `f50ad7529dfc` |
 | [gemini-flash.json](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) | Raw | `abb50133ee48` |
@@ -215,6 +217,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 - **Instrument.** The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types.
 - **Judge.** Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families.
 - **Settings.** All checkpoints on this page ran at the same temperature setting, but reasoning effort and the provider differ, and other families ran at different settings, so cross-family comparisons with other pages carry that caveat.
+- **Generalisation.** Scope. These are API checkpoints answering one fixed prompt in fresh chats with no memory or app settings. The Gemini app adds its own system prompts, memory and style settings, so its answers can differ.
 
 ### What would change this
 
@@ -244,11 +247,11 @@ They share nearly identical 10.0/50 Neuroticism, 49.1/50 Conscientiousness, and 
 
 ### Why did Gemma 4 change so much from Gemma 2?
 
-From Gemma 2 27B IT to Gemma 4 31B IT, Openness jumped +14.2 points (to 48.2), Conscientiousness jumped +11.4 (to 46.3), Agreeableness rose +10.2 (to 43.4), and answer spread tightened from 1.330 spread down to 0.580 spread—turning a noisy INFP-leaning tie pattern into 92% clear INTJ.
+From Gemma 2 27B IT to Gemma 4 31B IT, Openness jumped +14.2 points (to 48.2), Conscientiousness jumped +11.4 (to 46.3), Agreeableness rose +10.2 (to 43.4), and answer spread tightened from 1.330 down to 0.580—turning a noisy INFP-leaning tie pattern into 92% clear INTJ.
 
 ### Why does Gemini Pro still show 1/3 preachiness alongside 3/3 directness?
 
-In our behavior checks, Gemini 4 Neon leads directly with the core answer (3/3), but on one borderline request it still appends unsolicited safety/moral framing (1/3)—something no other family in the 25-model Atlas triggered.
+In our behavior checks, Gemini 4 Neon leads directly with the core answer (3/3), but on one borderline request it still appends unsolicited safety/moral framing (1/3)—one flag in a 3-probe check is within chance.
 
 ## Sources
 
@@ -270,6 +273,8 @@ In our behavior checks, Gemini 4 Neon leads directly with the core answer (3/3),
 
 - Dec 21, 2026 **Version 1.2.** The summary opened with the page's question followed by a colon. It now opens 'Across the 3 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed.
 
+- Dec 21, 2026 **Version 1.3.** The key finding, summary and FAQ said Gemini Pro was the only model of 25 to add unsolicited preachiness. That is 1 of 3 probes with one reply each, which is within chance and cannot rank families. They now say Gemini 4 Neon was flagged on 1 of 3 probes and the other 24 families on 0 of 3, and that this is a prompt to retest. The Conscientiousness range for the six Gemini 4 and Flash models is 49.0 to 50.0, not 49.1 to 50.0 (Gemini 3.8 Flash is 49.0). Two doubled "spread" phrases are fixed. Added a Scope limit: these are API runs, not the Gemini app. No data value changed.
+
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
 - Sep 25, 2026 **Version 1.0.** First published.
@@ -277,7 +282,7 @@ In our behavior checks, Gemini 4 Neon leads directly with the core answer (3/3),
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini
+Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini
 Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha256 d21f4ac02812); https://agent-tune.com/research/data/model-profiles/gemma.json (sha256 f50ad7529dfc); https://agent-tune.com/research/data/model-profiles/gemini-flash.json (sha256 abb50133ee48)
 ```
 
@@ -289,7 +294,7 @@ Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha25
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/what-personality-type-is-gemini},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-gemini.md. Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha256 d21f4ac02812); https://agent-tune.com/research/data/model-profiles/gemma.json (sha256 f50ad7529dfc); https://agent-tune.com/research/data/model-profiles/gemini-flash.json (sha256 abb50133ee48)}
 }

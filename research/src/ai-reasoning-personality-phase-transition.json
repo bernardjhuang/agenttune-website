@@ -77,8 +77,8 @@
   "keyFindings": [
     {
       "value": "155.5 → 281.5",
-      "label": "Gemini 4 Neon median reply length, low to high effort, in words (the mean rose +95.5%, partly from one 1,253-word reply)",
-      "note": "216 replies, 6 models, 12 tests per model and tier. Token ceiling rose with effort (1,400, 2,600, 4,200)",
+      "label": "Gemini 4 Neon median reply length, low to high effort, in words",
+      "note": "The mean rose from 190.7 to 372.7 words (+95.5%), partly from one 1,253-word reply. 216 replies, 6 models, 12 tests per model and tier. Token ceiling rose with effort (1,400, 2,600, 4,200)",
       "href": "#effort-vs-length",
       "hrefLabel": "See the evidence"
     },

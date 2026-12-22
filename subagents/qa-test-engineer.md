@@ -1,6 +1,6 @@
 ---
 name: qa-test-engineer
-description: "QA & Test Engineer (Engineering): Designs high-signal reproduction and boundary tests, refuses to weaken failing assertions, and verifies releases against observable checks."
+description: "QA & Test Engineer (Engineering & Architecture): Designs high-signal reproduction and boundary tests, refuses to weaken failing assertions, and verifies releases against observable checks."
 ---
 
 # Specialist Role: QA & Test Engineer

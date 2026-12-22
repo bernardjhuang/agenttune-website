@@ -23,7 +23,7 @@ Counting happens in your browser.
 
 Checked December 13, 2026 against [OpenAI’s plan limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions) and the [Codex file guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
 
-**Using another field?** Custom GPTs, Projects, Claude, Perplexity, Gemini, Muse, Grok and Cursor have different editors. Choose “My own limit” and enter the character count shown in that editor. If you see no limit, try the short template below before adding rules.
+**Using another field?** Custom GPTs, Projects, Claude, Perplexity, Gemini, Muse, Grok and Cursor have different editors. Perplexity Projects (formerly Spaces) allow up to 8,000 characters under Project settings → General. Choose “My own limit” and enter the character count shown in that editor. If you see no limit, try the short template below before adding rules.
 
 Next step
 
@@ -74,17 +74,17 @@ Check the counter in the project or GPT editor. The plan limits above apply to t
 
 The default combined limit is 32,768 UTF-8 bytes. Check project_doc_max_bytes for an override and include all the active files when estimating usage.
 
-### How long should Claude Personal Preferences or Meta Muse Soul.md be?
+### How long should Claude Instructions or Meta Muse Soul.md be?
 
 Start with one or two rules that apply in every chat. Move project details to the relevant project or conversation.
 
 ## What changed
 
-- December 13, 2026 Added a local counter, separated plan limits from custom fields and replaced unsupported estimates.
+- December 13, 2026 Added a local counter and separated plan limits from custom fields. Removed the multi-assistant limits table because the other apps publish no limit we could verify. Kept the ChatGPT and Codex limits.
 
-- December 3, 2026 Consolidated the Custom GPT & Project skeleton and Perplexity Spaces 4,000-char limit into the reference table.
+- December 3, 2026 Consolidated the Custom GPT and Project skeleton into this page.
 
-- November 5, 2026 First published with 2026 character and byte limits across ChatGPT, Codex, Claude, Muse, Gemini, Cursor, and Grok.
+- November 5, 2026 First published.
 
 ## Sources
 
@@ -94,7 +94,7 @@ Start with one or two rules that apply in every chat. Move project details to th
 
 - [Anthropic Help Center: Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)
 
-- [Meta Help Center: Personalize your assistant in Meta Muse](https://www.meta.com/help/artificial-intelligence/2225571704857152/)
+- [Meta Help Center: Personalize your assistant in Meta Muse](https://www.meta.com/help/superintelligence/2225571704857152/)
 
 ## Keep going
 

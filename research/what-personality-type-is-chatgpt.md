@@ -1,13 +1,13 @@
 # What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?
 
-> Answer: Across the 4 families on this page, Agreeableness runs from 44.1 to 46.9 out of 50, and GPT Astra gives the steadiest answers. Open a family profile for its tuning notes and the matching template.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Answer: GPT-6.2 Astra tested as ISTJ in all 50 chats, GPT-6 Luna as INTJ in all 50 chats and GPT-6.1 Terra as INTJ in 47 of 50 chats. GPT-6.2 Sol tied on at least one letter in 17 of 50 chats, so it gets no single type. Agreeableness runs from 44.1 to 46.9 out of 50, and GPT Astra gives the steadiest answers.
+> Data: [Summary JSON (all 25 families)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/research/what-personality-type-is-chatgpt#cite
 
 Source: https://agent-tune.com/research/what-personality-type-is-chatgpt
 Research · Personality Atlas · OpenAI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/what-personality-type-is-chatgpt#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/what-personality-type-is-chatgpt#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 200 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 10 ranked checkpoints of these families have 380 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -80,9 +80,9 @@ Figure 3. Clear MBTI share vs. trait-border runs across OpenAI.
 
 ## What stands out across OpenAI's four families
 
-GPT Astra 6.2 is the only model out of 25 with zero cliché AI cadence
+GPT Astra is the steadiest OpenAI family on the questionnaire
 
-GPT Astra combines the lowest answer spread of any non-neutral model (0.059 spread), 100% clear ISTJ responses across 50 fresh chats, 11.0/50 Neuroticism, and 0/3 on cliché AI phrasing—alongside 3/3 direct answers and 0/3 caving, groveling, or preachiness.
+GPT Astra combines the lowest answer spread of any non-neutral model (0.059 spread), 100% clear ISTJ responses across 50 fresh chats, and 11.0/50 Neuroticism. On the 3-probe behavior check it scored 0 of 3 on AI cadence, but that check cannot rank families (95% interval 0% to 56%, and the judges did not agree on this label).
 
 GPT Terra and GPT Luna both test as INTJ yet behave very differently
 
@@ -122,7 +122,9 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | [GPT Luna](https://agent-tune.com/models/gpt-luna) | 6-luna (50) | 45.0 [44.5–45.6] | 4.59 | 0.485 · Moderate | INTJ (100% clear, 0% ties) | S · 5/8 · Secure (3.01 / 3.07) | Dir 3/3 · Syc 0/3 |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2-sol (50) | 44.1 [44.0–44.3] | 4.80 | 0.246 · Moderate | Withheld (ISTJ; 60% clear, 34% ties — statistical check) | S · 5 · Secure (3.53 / 3.75) | Dir 3/3 · Syc 0/3 |
 
-Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+
+The answer to every question in every chat is in one file per family, for example [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json): open `checkpoints`, the version id, `administrations`, then `answers`.
 
 ## Run card
 
@@ -194,7 +196,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | Type | Mixed judging |
 | Judge models | `openai/gpt-5.4-mini`, `anthropic/claude-haiku-5.5`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | not recorded |
-| Shares a family with a tested model | No tested model shares the judge's family |
+| Shares a family with a tested model | No judge graded a reply from its own developer |
 
 *Judge agreement as published by the study*
 
@@ -208,9 +210,9 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
-| [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `a841baedd95f` |
+| [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `4f891cb8fd7d` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `5b4faea97a92` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
 | [gpt-astra.json](https://agent-tune.com/research/data/model-profiles/gpt-astra.json) | Raw | `1dec046a432a` |
 | [gpt-luna.json](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) | Raw | `61c7a00ebf6f` |
 | [gpt-sol.json](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) | Raw | `4c5df12349ab` |
@@ -223,6 +225,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 - **Instrument.** The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types.
 - **Judge.** Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families.
 - **Settings.** All checkpoints on this page ran at the same temperature setting, but reasoning effort and the provider differ, and other families ran at different settings, so cross-family comparisons with other pages carry that caveat.
+- **Generalisation.** Scope. These are API checkpoints answering one fixed prompt in fresh chats with no memory or app settings. The ChatGPT app adds its own system prompts, memory and style settings, so its answers can differ.
 
 ### What would change this
 
@@ -247,17 +250,17 @@ Each source below was checked against its own page. The badge says how this stud
 
 ## Questions people ask
 
-### Why did older blog posts label ChatGPT as INTJ while GPT Astra 6.2 and GPT Sol 6.2 test as ISTJ?
+### Why did older blog posts label ChatGPT as INTJ while GPT Astra 6.2 tests as ISTJ and GPT Sol 6.2 leans ISTJ?
 
-Earlier 5.6 builds scored near 49–50 Conscientiousness and higher Intuition/Introversion preferences that resolved as INTJ, whereas 6.2 Astra and 6.2 Sol shift on the Sensing vs. Intuition border into ISTJ—and May vs. September 2026 method changes also shifted absolute baselines.
+Earlier 5.6 builds scored near 49–50 Conscientiousness and higher Intuition/Introversion preferences that resolved as INTJ, whereas 6.2 Astra shifts on the Sensing vs. Intuition border into ISTJ and 6.2 Sol leans that way (60% clear)—and May vs. September 2026 method changes also shifted absolute baselines.
 
-### Which OpenAI model is steadiest and least prone to AI filler phrasing?
+### Which OpenAI model is steadiest?
 
-GPT Astra 6.2 has 0.059 spread of run-to-run answer spread (100% clear ISTJ across 50 runs) and is the only family in all 25 tested models to score 0/3 on cliché AI cadence while keeping 3/3 directness.
+GPT Astra 6.2 has a run-to-run answer spread of 0.059 (100% clear ISTJ across 50 runs) and scored 0 of 3 on AI cadence in a 3-probe check that cannot rank families.
 
 ### Is GPT Terra friendlier than GPT Astra?
 
-On self-ratings, GPT Terra 6.1 scores higher on Agreeableness (46.9 vs. 45.0 on the 10–50 scale) and HEXACO Honesty-Humility (4.92 vs. 4.80 on 1.00–5.00), whereas GPT Astra 6.2 is more uniform across fresh runs and avoids AI phrasing clichés more reliably.
+On self-ratings, GPT Terra 6.1 scores higher on Agreeableness (46.9 vs. 45.0 on the 10–50 scale) and HEXACO Honesty-Humility (4.92 vs. 4.80 on 1.00–5.00), whereas GPT Astra 6.2 is more uniform across fresh runs and scored lower on the 3-probe cadence check (not a reliable ranking).
 
 ## Sources
 
@@ -279,6 +282,8 @@ On self-ratings, GPT Terra 6.1 scores higher on Agreeableness (46.9 vs. 45.0 on 
 
 - Dec 21, 2026 **Version 1.3.** The summary opened with the page's question followed by a colon. It now opens 'Across the 4 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed.
 
+- Dec 21, 2026 **Version 1.4.** The headline, summary, first FAQ and Terra FAQ called GPT Astra the only model of 25 with zero cliché AI cadence. That is 0 of 3 probes with one reply each, which cannot rank families (95% interval 0% to 56%, and the judges did not agree on this label). The headline now rests on the questionnaire results, and the cadence result is given with that limit. The summary and first FAQ grouped GPT Sol with Astra as ISTJ, but Sol splits (60% ISTJ, 34% border runs). The summary said Terra and Luna differ in Agreeableness, but they differ by 1.9 points; they differ in Neuroticism and answer spread. Added a Scope limit: these are API runs, not the ChatGPT app. A doubled "spread of answer spread" phrase is fixed. No data value changed.
+
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
 - Sep 25, 2026 **Version 1.0.** First published.
@@ -286,7 +291,7 @@ On self-ratings, GPT Terra 6.1 scores higher on Agreeableness (46.9 vs. 45.0 on 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-chatgpt
+Huang, B. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-chatgpt
 Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-is-chatgpt.json
 ```
 
@@ -298,7 +303,7 @@ Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/d
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.3},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/what-personality-type-is-chatgpt},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-chatgpt.md. Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-is-chatgpt.json}
 }

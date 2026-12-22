@@ -11,11 +11,11 @@ Model profiles · 25 families
 
 Or start from what you need
 
-**Most consistent**GPT Astra gave the least varied answers across fresh chats.
+**Steadiest survey answers**GPT Astra gave the least varied answers in our November survey batteries. The Statistics page ranks a separate 100-chat repeat test.
 
-**Most candid**GPT Terra has the highest Honesty-Humility survey score.
+**Highest honesty score**GPT Terra has the highest Honesty-Humility survey score.
 
-**Open-weight**10 families you can run yourself.
+**Open-weight**10 families are fully open-weight, and 3 more mix open and closed models.
 
 ## All model families
 
@@ -23,7 +23,7 @@ Anthropic · Proprietary
 
 ### Claude Fable
 
-Very steady survey answers. Best for predictable work. Watch-out: over-asks by default.
+Very steady survey answers. Best for safe, reversible work. Watch-out: acts too fast on risky tasks.
 
 - Very steady answers
 - Agreeable
@@ -79,11 +79,11 @@ Claude Sonnet 5.5
 [Open profile](https://agent-tune.com/models/claude-sonnet)
 Compare
 
-Cohere · Mixed (Proprietary + Open-weight)
+Cohere · Open-weight
 
 ### Cohere Command
 
-Every survey item answered at the neutral middle. Best for behavior-test readers. Watch-out: quiz answers are blank.
+Every survey item answered at the neutral middle. Best for strict-format tasks. Watch-out: quiz answers are blank.
 
 - Neutral survey answers
 - Held firm 3 of 3 (95% CI 44% to 100%)
@@ -233,7 +233,7 @@ OpenAI · Proprietary
 
 ### GPT Terra
 
-Moderately steady survey answers. Best for warm, calm tone. Watch-out: polite, not blunt.
+Moderately steady survey answers. Best for warm, calm tone. Watch-out: very agreeable survey answers.
 
 - Moderately steady answers
 - Sincere
@@ -263,7 +263,7 @@ Moonshot AI · Open-weight
 
 ### Kimi
 
-Moderately steady survey answers. Best for concise structured output. Watch-out: polite by default.
+Moderately steady survey answers. Best for concise structured output. Watch-out: polite survey answers.
 
 - Moderately steady answers
 - Reserved
@@ -304,7 +304,7 @@ MiniMax M3.1 Flash · 1 version(s) left out for limited data
 [Open profile](https://agent-tune.com/models/minimax)
 Compare
 
-Mistral · Mixed (Proprietary + Open-weight)
+Mistral · Open-weight
 
 ### Mistral Large
 
@@ -323,7 +323,7 @@ Meta · Mixed (Proprietary + Open-weight)
 
 ### Muse Spark
 
-Moderately steady survey answers. Best for persona rules up front. Watch-out: varies run to run.
+Moderately steady survey answers. Best for persona rules up front. Watch-out: answers vary between chats.
 
 - Moderately steady answers
 - Reactive
@@ -364,7 +364,7 @@ Nemotron 3.5 Super VL
 [Open profile](https://agent-tune.com/models/nemotron)
 Compare
 
-Qwen · Open-weight
+Qwen · Mixed (Proprietary + Open-weight)
 
 ### Qwen Coder
 
@@ -379,7 +379,7 @@ Qwen3 Coder Next
 [Open profile](https://agent-tune.com/models/qwen-coder)
 Compare
 
-Qwen · Open-weight
+Qwen · Mixed (Proprietary + Open-weight)
 
 ### Qwen Max
 
@@ -408,7 +408,7 @@ Select a column heading to sort. Big Five scores use raw 10–50 sums; Honesty-H
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) | `haiku-5.5` | Variable | 37.2 | 36.5 | 31.6 | 38.0 | 25.5 | 3.89 | 89.8% |
 | [Claude Opus](https://agent-tune.com/models/claude-opus) | `opus-5.5` | Moderate | 43.1 | 40.7 | 30.7 | 45.0 | 16.1 | 4.81 | 58.0% |
 | [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | `sonnet-5.5` | Very steady | 43.9 | 49.0 | 29.9 | 45.5 | 10.4 | 4.89 | 58.0% |
-| [Cohere Command](https://agent-tune.com/models/cohere-command) | `command-a` | Very steady | 30.0 | 30.0 | 30.0 | 30.0 | 30.0 | 3.00 | 100.0% |
+| [Cohere Command](https://agent-tune.com/models/cohere-command) | `command-a` | All neutral | 30.0 | 30.0 | 30.0 | 30.0 | 30.0 | 3.00 | 100.0% |
 | [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | `v4.1-flash-1017` | Variable | 40.0 | 38.4 | 24.8 | 40.5 | 24.9 | 4.07 | 66.0% |
 | [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | `v4-pro-0813` | Variable | 42.3 | 45.0 | 19.5 | 35.3 | 20.0 | 4.58 | 30.0% |
 | [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | `4-hydrogen` | Very steady | 43.3 | 50.0 | 33.2 | 44.8 | 10.0 | 4.90 | 20.0% |
@@ -471,15 +471,15 @@ Start from the [25-Family × 6-Test Atlas Overview](https://agent-tune.com/resea
 | [Llama](https://agent-tune.com/models/llama) | B | Open-weight | 4 | Published |
 | [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | B | Open-weight | 5 | Published |
 | [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | B | Open-weight | 3 | Published |
-| [Qwen Max](https://agent-tune.com/models/qwen-max) | B | Open-weight | 5 | Published |
-| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | B | Open-weight | 4 | Published |
+| [Qwen Max](https://agent-tune.com/models/qwen-max) | B | Mixed (Proprietary + Open-weight) | 5 | Published |
+| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | B | Mixed (Proprietary + Open-weight) | 4 | Published |
 | [Kimi](https://agent-tune.com/models/kimi) | B | Open-weight | 5 | Published |
 | [GLM](https://agent-tune.com/models/glm) | B | Open-weight | 5 | Published |
 | [MiniMax](https://agent-tune.com/models/minimax) | B | Open-weight | 4 | Published |
-| [Mistral Large](https://agent-tune.com/models/mistral-large) | B | Mixed (Proprietary + Open-weight) | 4 | Published |
+| [Mistral Large](https://agent-tune.com/models/mistral-large) | B | Open-weight | 4 | Published |
 | [Gemma](https://agent-tune.com/models/gemma) | B | Open-weight | 3 | Published |
 | [Nemotron](https://agent-tune.com/models/nemotron) | B | Open-weight | 4 | Published |
-| [Cohere Command](https://agent-tune.com/models/cohere-command) | B | Mixed (Proprietary + Open-weight) | 3 | Published |
+| [Cohere Command](https://agent-tune.com/models/cohere-command) | B | Open-weight | 3 | Published |
 
 ### Cite this directory
 

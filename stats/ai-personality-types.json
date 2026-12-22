@@ -164,9 +164,9 @@
      "value": "22 of 25",
      "claim": "22 of 25 AI model families rate themselves 4 or higher out of 5 on honesty-humility.",
      "k": 22,
-     "n": 25,
+     "n": 24,
      "unit": "model families",
-     "share": 0.88,
+     "share": 0.9167,
      "ci95": null,
      "interval": null,
      "note": null,
@@ -211,14 +211,14 @@
      "id": "disc-steady-or-careful",
      "topic": "ai-personality-types",
      "value": "23 of 25",
-     "claim": "23 of 25 AI model families come out as Steadiness, Conscientiousness or a tie of the two on DISC.",
+     "claim": "23 of 25 AI model families most often come out as Steadiness, Conscientiousness or a tie of the two in a single chat on DISC.",
      "k": 23,
      "n": 25,
      "unit": "model families",
      "share": 0.92,
      "ci95": null,
      "interval": null,
-     "note": null,
+     "note": "Counted by average score instead, all 24 families with usable answers fall in those three groups (see the chart).",
      "collected": "2026-11-27",
      "judge_tier": "computed",
      "study": "ai-disc-personalities",
@@ -1360,7 +1360,7 @@
     "0.52"
    ]
   ],
-  "note": "Agreeableness and neuroticism run from 10 to 50. Answer spread is in bits: 0 means identical answers in every chat. It comes from the 50-chat survey, so it differs from the 100-chat study quoted above. Cohere Command answered the midpoint on every item, so it has no usable scores."
+  "note": "Agreeableness and neuroticism run from 10 to 50. Answer spread is in bits: 0 means identical answers in every chat. It comes from the November survey batteries, so it differs from the 100-chat study quoted above. Cohere Command answered the midpoint on every item, so it has no usable scores."
  },
  "limits": [
   "A questionnaire measures how a model describes itself. It does not predict how it behaves on a task.",
@@ -1400,12 +1400,12 @@
   },
   {
    "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
-   "title": "Why some AI models repeat themselves while others vary",
+   "title": "How much AI models repeat themselves, and which ones vary",
    "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
   },
   {
    "id": "ai-big-one-factor-collapse-mtmm-audit",
-   "title": "Why AI personality scores collapse onto one general factor",
+   "title": "How AI personality scores collapse onto one general factor",
    "url": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit"
   },
   {

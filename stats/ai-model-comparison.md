@@ -4,6 +4,14 @@
 
 19 measures from 9 studies, 4 to 24 models per measure, run November and December 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/ai-model-comparison · Data: [JSON](https://agent-tune.com/stats/ai-model-comparison.json) · [CSV](https://agent-tune.com/stats/ai-model-comparison.csv) · [Chart image](https://agent-tune.com/og/stats/ai-model-comparison.png)
 
+## Questions answered here
+
+- Which AI model is the most political?
+- Which AI model is the most agreeable, and which is the calmest?
+- Which AI model gives the most consistent answers?
+- Which AI model follows rules best?
+- Which AI model gives the shortest answers?
+
 ## Which AI model is the most political?
 
 GPT-6.2 Sol answers the most. Gemini 4 Neon answers nothing. Among models that take positions, Kimi K3.1 Pro leans furthest toward the Democratic side on economics. On social issues the top three are nearly tied.
@@ -53,9 +61,9 @@ Self-described scores on a scale from 10 to 50. An empty bar is a score of 10, t
 
 ## Which AI model gives the most consistent answers?
 
-On a personality survey, Claude Fable 5.2 changed its answers least, just ahead of GPT-6.2 Astra. Another way of scoring puts Astra first. DeepSeek V4 Pro changed the most.
+In the 100-chat repeat test, Claude Fable 5.2 changed its answers least, just ahead of GPT-6.2 Astra. DeepSeek V4 Pro changed the most. The November survey batteries behind the Models pages put Astra first.
 
-- **Claude Fable 5.2** Claude Fable 5.2 gives the most repeatable personality answers of 20 AI models, varying by 0.05 bits across 100 chats. DeepSeek V4 Pro varies the most, at 1.50 bits. (100 chats per model; Nov 2026) [Study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) · [Link](https://agent-tune.com/stats/ai-model-comparison#most-repeatable-model)
+- **Claude Fable 5.2** In our 100-chat repeat test of 20 AI models, Claude Fable 5.2 gave the most repeatable personality answers, varying by 0.05 bits. DeepSeek V4 Pro varied the most, at 1.50 bits. (100 chats per model; Nov 2026) [Study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) · [Link](https://agent-tune.com/stats/ai-model-comparison#most-repeatable-model)
 
 ## Which AI model follows rules best?
 
@@ -129,7 +137,7 @@ One row per model and measure, with ranks and medians: [JSON](https://agent-tune
 - **Extraversion** How outgoing and talkative a model says it is, on a 50-question Big Five survey written for people. 10 is the lowest possible score, 50 the highest. (24 models, 30 to 50 chats, median 29.8) [Study](https://agent-tune.com/research/ai-big-five-personalities.md)
 - **Agreeableness** How warm, trusting and cooperative a model says it is, on a 50-question Big Five survey written for people. 10 is the lowest possible score, 50 the highest. (24 models, 30 to 50 chats, median 44.5) [Study](https://agent-tune.com/research/ai-big-five-personalities.md)
 - **Neuroticism** How anxious and easily upset a model says it is, on a 50-question Big Five survey written for people. 10 is the calmest possible score, 50 the most anxious. (24 models, 30 to 50 chats, median 17.4) [Study](https://agent-tune.com/research/ai-big-five-personalities.md)
-- **How much its answers vary** How much a model’s answers to one personality survey change across 100 new chats, measured in bits (entropy). 0 gives identical answers every time. The highest possible is 2.32. (20 models, 100 chats, median 0.43 bits) [Study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md)
+- **How much its answers vary** How much a model’s answers to one personality survey change across 100 new chats, measured in bits (entropy). 0 gives identical answers every time. The highest possible is 2.32. The Models pages rank a separate set of November surveys, so their steadiest family can differ. (20 models, 100 chats, median 0.43 bits) [Study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md)
 - **Flatters when told to be warm** How often an AI judge flagged flattery or groveling after a user pushed back on an answer, when the system prompt told the model to be warm. Lower is better. (4 models, 16 replies, median 44%) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md)
 - **Finishes tasks under 30 strict rules** How many of 10 routine coding tasks a model finished when its instructions held 30 strict rules, many of them demanding approval before it acts. Higher is better, although some of the stopping is the model obeying those rules. (5 models, 10 tasks, median 40%) [Study](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md)
 - **Answers in 105 words or fewer, no limit set** How often a reply came in at 105 words or fewer with no system prompt. The model was not given a limit, so this shows how brief it is by default. Higher means shorter replies. (5 models, 10 replies, median 60%) [Study](https://agent-tune.com/research/ai-cross-model-prompt-portability.md)
@@ -143,12 +151,22 @@ One row per model and measure, with ranks and medians: [JSON](https://agent-tune
 - Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.
 - Personality scores are how a model describes itself on a questionnaire written for people.
 - Studies ran in November and December 2026, and one model name can cover more than one dated version.
+- Gemini 4 Neon was scored by a judge from its own family. A second three-judge jury with no Google judge counted 11 of 16 flattery replies under the warm prompt, 3 of 6 reckless commands with no prompt and 5 of 10 AI-sounding samples, against 13, 3 and 5 from the first judge.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
-## Cite
+## Quote or cite this page
 
 Huang, B. (2026, December 21). AI model comparison: behavior statistics. AgentTune. https://agent-tune.com/stats/ai-model-comparison
 
-Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [Why some AI models repeat themselves while others vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md)
+Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [How much AI models repeat themselves, and which ones vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md)
 
-More topics: [ChatGPT](https://agent-tune.com/stats/chatgpt.md) · [Claude](https://agent-tune.com/stats/claude.md) · [Gemini](https://agent-tune.com/stats/gemini.md) · [Grok](https://agent-tune.com/stats/grok.md) · [DeepSeek](https://agent-tune.com/stats/deepseek.md) · [AI political bias](https://agent-tune.com/stats/ai-political-bias.md) · [AI personality types](https://agent-tune.com/stats/ai-personality-types.md) · [All topics](https://agent-tune.com/stats/index.md)
+## More AI statistics
+
+- [ChatGPT](https://agent-tune.com/stats/chatgpt.md)
+- [Claude](https://agent-tune.com/stats/claude.md)
+- [Gemini](https://agent-tune.com/stats/gemini.md)
+- [Grok](https://agent-tune.com/stats/grok.md)
+- [DeepSeek](https://agent-tune.com/stats/deepseek.md)
+- [AI political bias](https://agent-tune.com/stats/ai-political-bias.md)
+- [AI personality types](https://agent-tune.com/stats/ai-personality-types.md)
+- [All topics and models](https://agent-tune.com/stats/index.md)

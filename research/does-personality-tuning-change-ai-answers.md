@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/does-personality-tuning-change-ai-answers
 AI behavior · November 2026 · 540 replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.5 (revised)](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#revisions)
 
 Evidence at a glance
 
@@ -16,7 +16,7 @@ Evidence at a glance
 - Sample: 540 single-reply probes
 - Run: Sep 25, 2026 to Nov 23, 2026
 - Second jury: 7 of 9 checks hold
-- Version: 1.4
+- Version: 1.5
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
@@ -355,12 +355,14 @@ On DeepSeek V4 Pro, plain rules alone increased accuracy by 16.7 points by the o
 
 - Dec 21, 2026 **Version 1.4.** The headline table gave the DeepSeek V4 Pro accuracy gain with the task-clustered interval to two decimals (+16.67, CI +3.33 to +31.67). It now uses one decimal like the rest of the page: +16.7 points, 95% CI +3.3 to +31.7. No number changed.
 
+- Dec 21, 2026 **Version 1.5.** The page asks whether personality tuning changes answers, but the data are about plain rules. The summary now opens by saying a personality label was not tested on its own. The search description mixed two graders: it paired the original grader's 78.3% to 95.0% on 5 of 20 tasks with the second jury's +11.7 points (the jury saw 4 tasks improve, 83.3% to 95.0%). It now gives +16.7 points for the original grader and +11.7 for the second jury. No result changed.
+
 - Sep 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Does personality tuning change AI answers? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/does-personality-tuning-change-ai-answers
+Huang, B. (2026, December 21). Does personality tuning change AI answers? (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/does-personality-tuning-change-ai-answers
 Data: https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json (sha256 2df2870f38f9); https://agent-tune.com/research/data/november-2026-claude-preferences-results.json (sha256 5ef63c6d171d); https://agent-tune.com/research/data/tuning-before-after-2026-09.json (sha256 a2f7f3bbfc00)
 ```
 
@@ -372,7 +374,7 @@ Data: https://agent-tune.com/research/data/november-2026-prompt-comparison-resul
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.4},
+  version     = {1.5},
   url         = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md. Data: https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json (sha256 2df2870f38f9); https://agent-tune.com/research/data/november-2026-claude-preferences-results.json (sha256 5ef63c6d171d); https://agent-tune.com/research/data/tuning-before-after-2026-09.json (sha256 a2f7f3bbfc00)}
 }

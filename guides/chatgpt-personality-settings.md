@@ -39,7 +39,7 @@ Should I rewrite our small internal app in Rust?
 | --- | --- |
 | A friendlier or more direct tone | Choose a preset in Base style and tone. Fine-tune warmth, lists or emoji in Characteristics. |
 | An answer before the explanation | Save a concrete rule in Custom Instructions. Try the [straight answers example](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#anyone-straight-answers). |
-| A workflow for one project | Use [project instructions](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters). They override your general rules inside that project. |
+| A workflow for one project | Use [project instructions](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters). They override your general rules inside that project. Find them under ••• → Project settings → Instructions. |
 | A different speaking voice | Open Settings → Voice and [compare voice options](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices). |
 
 Pick the setting that matches the change. The starter rules to paste are in the first block above.
@@ -80,9 +80,9 @@ Paste into: ChatGPT → Settings → Personalization → Custom instructions · 
 
 For more options, [choose by role](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks), [choose by MBTI type](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#jump-to-your-mbti-type) or [write your own rules](https://agent-tune.com/tools/custom-instructions-generator#target=chatgpt-custom).
 
-## Nine ChatGPT voices to compare
+## The nine main ChatGPT voices
 
-Open **Settings → Voice → Voice** to hear the options in your account. These are examples. Available voices vary by region and account.
+Open **Settings → Voice → Voice** to hear the options in your account. OpenAI also lists extra voices by language, and says more are rolling out. Available voices vary by region and account.
 
 | Voice | Style | Try it for |
 | --- | --- | --- |
@@ -131,7 +131,7 @@ Yes. A preset sets the general tone. Use a written rule for specific habits. If 
 
 ### Which ChatGPT voices sound British?
 
-Try Arbor and Vale if they appear in your account. Listen to the samples to judge the accent and pitch for yourself.
+OpenAI does not label any voice as British. It says more English voices, including UK, are rolling out. Open Settings → Voice → Voice, play each sample and choose by ear. Availability varies by account and region.
 
 ### How do I stop the follow-up question at the end?
 

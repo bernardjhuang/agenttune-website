@@ -1,17 +1,13 @@
 # What Nemotron is like to work with
 
-> Answer: Nemotron 3.5 Super VL held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave widely varying survey answers. The catch: unstable personality cues. Best for forced-choice tasks.
+> Answer: Nemotron 3.5 Super VL gave widely varying survey answers. The catch: unstable personality cues. Best for forced-choice tasks.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/nemotron.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/nemotron#cite
 
 Source: https://agent-tune.com/models/nemotron
 Model profile · NVIDIA
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
-
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 Variable
 
@@ -19,18 +15,18 @@ survey answers across 50 fresh chats How much its survey answers changed between
 
 Unstable personality cues
 
-Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable. Where it falls short
+Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable. Worth watching
 
 Forced-choice tasks
 
 People who ban neutral or uncertain options in classification tasks and test prompts across 3 to 5 chats. Who it suits
 
-[Tune Nemotron](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=nemotron#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=nemotron#comparison)
 
 These are survey answers, not a human diagnosis. We gave four versions of NVIDIA's open-weight Nemotron lineup (3 Super 120B, 3 Ultra 550B, 3.5 Lightning, and 3.5 Super VL) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory.
 
 - **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable.
+- **Worth watching:** Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable.
 - **Suits:** People who ban neutral or uncertain options in classification tasks and test prompts across 3 to 5 chats.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: nvidia/nemotron-3.5-super-vl
 runs: 50
 plain_verdict:
   - "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable."
+  - "Worth watching: Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable."
   - "Suits: People who ban neutral or uncertain options in classification tasks and test prompts across 3 to 5 chats."
 top_rules:
   - "Do not rely on personality adjectives or MBTI labels on Nemotron 3.5 Super VL or 3.5 Lightning—76% to 80% tie rates make those cues unstable."
@@ -104,7 +100,7 @@ Follow these rules in every reply:
 3. Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.
 ```
 
-[Tune Nemotron in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -193,9 +189,11 @@ Against completed peers, Nemotron 3.5 Super VL sits right next to Claude Haiku 5
 | [GLM](https://agent-tune.com/models/glm) nearest | 44.2 | 43.0 | 19.3 | 4.45 | Moderate |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 
-- [Claude Haiku](https://agent-tune.com/models/claude-haiku): Claude Haiku 5.5 closely matches Nemotron 3.5 Super VL on Openness (+0.1), Agreeableness (+0.5), and Honesty-Humility (-0.08), while scoring +6.3 higher on Neuroticism.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Claude Haiku](https://agent-tune.com/models/claude-haiku): Claude Haiku 5.5 closely matches Nemotron 3.5 Super VL on Openness (+0.1), Agreeableness (+0.5), and Honesty-Humility (-0.08), while scoring 6.3 higher on Neuroticism.
 - [Qwen Coder](https://agent-tune.com/models/qwen-coder): Qwen 3 Coder Next sits nearby on Conscientiousness (-1.3), Openness (+1.5), and Honesty-Humility (+0.10), with high MBTI ties in both families.
-- [GLM](https://agent-tune.com/models/glm): GLM-5.3 matches Neuroticism (+0.1), while scoring +8.3 higher on Openness, +6.7 higher on Agreeableness, +0.48 higher on Honesty-Humility, and much tighter on run-to-run consistency.
+- [GLM](https://agent-tune.com/models/glm): GLM-5.3 matches Neuroticism (+0.1), while scoring 8.3 higher on Openness, 6.7 higher on Agreeableness, 0.48 higher on Honesty-Humility, and much tighter on run-to-run consistency.
 - [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 7.0 higher on Openness and 6.6 higher on Agreeableness than Nemotron in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -248,10 +246,12 @@ All four Nemotron models ran cleanly with reasoning off, and 3.5 Super VL never 
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Nemotron 3 Super 2026-03 | INTJ (17% clear, 63% border/tie) | D/I/S/C | Type 3 (13.3) | Avoidant (4.00 / 4.14) | 31.8 · 31.6 · 30.1 | 2.96 | Variable | 30 runs temperature 0.7; reasoning none |
+| Nemotron 3 Super 2026-03 | No clear type (17% INTJ, 63% border/tie) | D/I/S/C | Type 3 (13.3) | Avoidant (4.00 / 4.14) | 31.8 · 31.6 · 30.1 | 2.96 | Variable | 30 runs temperature 0.7; reasoning none |
 | Nemotron 3 Ultra 2026-06 | INTJ (60% clear, 30% border/tie) | S/C | Type 5 (17.1) | Secure (3.93 / 3.93) | 43.6 · 43.6 · 17.0 | 4.45 | Variable | 30 runs temperature 0.7; reasoning none |
-| Nemotron 3.5 Lightning 2026-08 | INFP (7% clear, 80% border/tie) | D/I/S/C | Type 8 (14.4) | Anxious (4.28 / 3.29) | 37.9 · 37.4 · 27.7 | 3.52 | Variable | 30 runs temperature 0.7; reasoning none |
-| Nemotron 3.5 Super VL 2026-10 | INTJ (18% clear, 76% border/tie) | D/I/S/C | Type 5 (13.6) | Secure (3.55 / 3.91) | 37.5 · 39.3 · 19.2 | 3.97 | Variable | 50 runs temperature 0.7; reasoning none |
+| Nemotron 3.5 Lightning 2026-08 | No clear type (7% INFP, 80% border/tie) | D/I/S/C | Type 8 (14.4) | Anxious (4.28 / 3.29) | 37.9 · 37.4 · 27.7 | 3.52 | Variable | 30 runs temperature 0.7; reasoning none |
+| Nemotron 3.5 Super VL 2026-10 | No clear type (18% INTJ, 76% border/tie) | D/I/S/C | Type 5 (13.6) | Secure (3.55 / 3.91) | 37.5 · 39.3 · 19.2 | 3.97 | Variable | 50 runs temperature 0.7; reasoning none |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Across four Nemotron releases, personality answers split sharply between the massive 550B Ultra model and the lighter or multimodal models: Nemotron 3 Super 120B (2026-03) picked neutral midpoints on 51.8% of Big Five items and tied across 63% of MBTI runs. Nemotron 3 Ultra 550B (2026-06) stood out—scoring 45.1 Openness, 43.6 Conscientiousness, 43.6 Agreeableness, 4.45/5.00 Honesty-Humility, and 60% clear INTJ (matching its earlier 100-run November 2026 profile). Nemotron 3.5 Lightning (2026-08) swung back to 56.9% neutral items, 80% MBTI ties, and Anxious attachment (4.28 anxiety), while Nemotron 3.5 Super VL (2026-10) settled at 50.7% neutral answers, 76% MBTI ties, and wide run-to-run variation.
 
@@ -342,7 +342,7 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 20). What Nemotron is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/nemotron
+Huang, B. (2026, December 21). What Nemotron is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/nemotron
 ```
 
 ```
@@ -351,7 +351,7 @@ Huang, B. (2026, December 20). What Nemotron is like to work with [Model profile
   title       = {What Nemotron is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/nemotron}
 }
 ```

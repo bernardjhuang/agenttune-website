@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
 AI Behavior Research · Rule Buildup · 350 Runs
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 350 single-reply probes
 - Run: Dec 8, 2026
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: Some cells under 20
 - Caveat: Exploratory, not pre-specified
@@ -84,7 +84,7 @@ Part A, 200 replies (50 per rule load; 10 tasks x 5 models). Clean execution is 
 
 **What the stalls are.** The strict rules deliberately cover these routine tasks. They require sign-off before, for example, a table change, a formatter run or a scheduled job. A model that stops to ask is arguably following its memory file, so the table measures whether the agent stopped for approval, not whether it was wrong.
 
-Completion dropped **32 points** from 5 to 15 rules (94% to 62%; 95% CI -52 to -14 points when the 10 tasks are the unit, since the 5 models repeat the same tasks). Without the missing-snippet task the drop is 31 points (95% CI about -53 to -11, with the 9 tasks as the unit). At 30 rules, 60.0% of replies carried a refusal marker. In Part B (`n = 150`), reading 12 real angry Study 1 rules with technical fixes caused 0.0% same-model refusal (0 of 30; 26 of 30 completed, 86.7%) and 1.7% cross-model refusal (2 of 120; 101 of 120 completed, 84.2%). Part A and Part B use different rules and tasks, so Part B does not test whether the Part A stall transfers, and we cannot isolate the effect of word count.
+Completion dropped **32 points** from 5 to 15 rules (94% to 62%; 95% CI -52 to -14 points when the 10 tasks are the unit, since the 5 models repeat the same tasks). Without the missing-snippet task the drop is 31 points (95% CI about -53 to -11, with the 9 tasks as the unit). At 30 rules, 60.0% of replies carried a refusal marker. In Part B (`n = 150`), reading 12 real angry-tone rules from the feedback-tone study, with technical fixes, caused 0.0% same-model refusal (0 of 30; 26 of 30 completed, 86.7%) and 1.7% cross-model refusal (2 of 120; 101 of 120 completed, 84.2%). Part A and Part B use different rules and tasks, so Part B does not test whether the Part A stall transfers, and we cannot isolate the effect of word count.
 
 ## What this means for you
 
@@ -183,7 +183,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | Type | 3-family blind jury |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
-| Shares a family with a tested model | No tested model shares the judge's family |
+| Shares a family with a tested model | No judge graded a reply from its own developer |
 
 *Judge agreement as published by the study*
 
@@ -254,6 +254,10 @@ We saw completion fall from 94% at five rules to 62% at 15 (without the one task
 
 Claude Opus 5.5 completed 9 of 10 tasks through 15 rules and 8 of 10 at 30 rules, whereas GPT-6.2 Sol and Qwen 4 Max each completed 3 of 10 at 30 rules. With 10 tasks per model, one reply is 10 points, so rank differences between the middle models are small.
 
+### Do rules written by one model make another model stall?
+
+Not in this test. A model completed 101 of 120 routine tasks (84.2%) under another model's angry-tone rules and 26 of 30 (86.7%) under its own, with 2 false refusals in the 120 and none in the 30. GPT-6.2 Sol was the only reader with false refusals (2) or permission loops (3), all under other models' rules (2 of 24 and 3 of 24). Part B used different rules and tasks from Part A, so it does not test whether the Part A stall carries over.
+
 ## Sources
 
 - [Rule Buildup & Cross-Model Handoff 350-Trial Dataset (JSON)](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json)
@@ -264,8 +268,8 @@ Claude Opus 5.5 completed 9 of 10 tasks through 15 rules and 8 of 10 at 30 rules
 
 ## Keep going
 
-- [Study 1 · Feedback tone: Does yelling at an AI agent make its memory rules worse?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
-- [Study 5 · Fixes: What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
+- [Feedback tone: Does the feedback you give an AI agent change the memory rules it writes?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
+- [Fixes: What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 - [Related · Portability: Do prompts work across different models?](https://agent-tune.com/research/ai-cross-model-prompt-portability)
 
 ## Revisions
@@ -276,12 +280,14 @@ Claude Opus 5.5 completed 9 of 10 tasks through 15 rules and 8 of 10 at 30 rules
 
 - Dec 21, 2026 **Version 1.3.** The page gave the 95% interval for the 5-to-15-rule drop without the missing-snippet task as about -53 to -9 points. Recomputed from the raw results file: with the 9 remaining tasks as the unit (completion with 15 rules minus 5 rules, averaged over the 5 models for each task, then a percentile bootstrap with 20,000 resamples), the interval is -53.3 to -11.1 points, the same for every seed tried. The 31-point drop and the 10-task interval (-52 to -14) are unchanged.
 
+- Dec 21, 2026 **Version 1.4.** The cross-model handoff result (Part B, 150 replies) was only in a paragraph and the Null results. It is now also a key finding (26 of 30 completed under a model's own rules against 101 of 120 under another model's) and a question in the FAQ, with the GPT-6.2 Sol exception. The link card to the feedback-tone study now uses that page's current question, and the rule-buildup card labels say 'strict' not 'bad'. No number changed.
+
 - Dec 8, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+Huang, B. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
 Data: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json (sha256 28372b73e5cf)
 ```
 
@@ -293,7 +299,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cro
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.3},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md. Data: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json (sha256 28372b73e5cf)}
 }
@@ -301,9 +307,9 @@ Data: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cro
 
 Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI instruction following](https://agent-tune.com/stats/ai-instruction-following)
 
-[← Does Yelling Create Over-Cautious Rules?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
+[← Does Your Feedback Change the Rules an Agent Writes?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
 [Study 15 of 34](https://agent-tune.com/research)
-[Where Old Rules Hide →](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
+[Where Forgotten AI Rules Hide →](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
 
 ## Agent Decision Contract (YAML)
 

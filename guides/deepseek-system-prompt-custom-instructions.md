@@ -1,6 +1,6 @@
 # DeepSeek system prompts and custom instructions: XML templates that hold their tone.
 
-> Answer: In the DeepSeek API, pass an XML block (<system_instructions> with <role>, <constraints>, and <output_format>) in the system message—or paste it as your first message on chat.deepseek.com. For reasoning models like R1, set rules on the final answer instead of micromanaging step-by-step thinking.
+> Answer: In the DeepSeek API, pass an XML block (<system_instructions> with <role>, <constraints>, and <output_format>) in the system message—or paste it as your first message on chat.deepseek.com. The API model names are deepseek-v4-pro and deepseek-flash. In thinking mode, set rules on the final answer instead of directing the reasoning.
 
 Source: https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions
 Guide · DeepSeek
@@ -11,9 +11,11 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 | Mode | Where instructions go | Best rule to follow |
 | --- | --- | --- |
-| DeepSeek API (V3–V4) | `messages: [{ role: "system", content: "..." }]` | Group tone, bans, and format into `<role>`, `<constraints>`, and `<output_format>` tags. |
-| DeepSeek Reasoning (R1 / DeepThink) | `user` prompt header or short `system` block | Guide the final visible answer (structure, length, honesty) and skip &ldquo;think step by step&rdquo; filler. |
+| DeepSeek API (`deepseek-v4-pro` or `deepseek-flash`) | `model: "deepseek-v4-pro", messages: [{ role: "system", content: "..." }]` | Group tone, bans, and format into `<role>`, `<constraints>`, and `<output_format>` tags. |
+| Thinking mode (V4 with thinking on) | `user` prompt header or short `system` block | Guide the final visible answer (structure, length, honesty) and skip &ldquo;think step by step&rdquo; filler (our advice, not DeepSeek&rsquo;s). |
 | DeepSeek Web / Mobile | First message of a new chat (or saved snippet) | Start a fresh chat when switching tasks so old turns don't dilute your rules. |
+
+Model names come from [DeepSeek&rsquo;s update log](https://api-docs.deepseek.com/updates). The older names `deepseek-chat` and `deepseek-reasoner` stopped working on July 24, 2026.
 
 **Try a claim with a known answer.** Is 12 out of 40 a majority? The share is 30%. [See how a DeepSeek reply changed when the prompt asked it to correct false premises](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#survey-majority-example). One example can show a failure without proving a general accuracy gain.
 
@@ -118,15 +120,17 @@ DeepSeek's API takes a system message on every call. On chat.deepseek.com, paste
 
 Tags separate role, hard rules, and output formatting so rules don't drift during long coding or research chats.
 
-### Should I add 'think step by step' to DeepSeek R1 prompts?
+### Should I add 'think step by step' to DeepSeek thinking-mode prompts?
 
-No. Reasoning models already think step by step on their own, so adding that line just makes answers longer. Set rules for the final format and honesty instead.
+We advise against it. This is our advice, not DeepSeek's. Thinking mode already reasons before it answers, so the line mostly makes answers longer. Set rules for the final format and honesty instead.
 
 ### Can I use AgentTune's personality templates with DeepSeek?
 
 Yes. Open any profile in our library or generator and copy the API / Markdown export into your DeepSeek system message.
 
 ## What changed
+
+- December 21, 2026 Replaced the R1 and V3 names with the API model names DeepSeek lists now (deepseek-v4-pro, deepseek-flash) and thinking mode. Marked the advice to skip "think step by step" as ours, not DeepSeek's.
 
 - December 21, 2026 Matched wording and numbers to the corrected study pages.
 
@@ -135,6 +139,8 @@ Yes. Open any profile in our library or generator and copy the API / Markdown ex
 ## Sources
 
 - [DeepSeek API Documentation](https://api-docs.deepseek.com/)
+
+- [DeepSeek API Docs: Change log (model names)](https://api-docs.deepseek.com/updates)
 
 - [AgentTune Guide: AI Personality, Tone & Verbosity Guidelines](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
 

@@ -1,4 +1,4 @@
-# Big Five — IPIP 50-item adaptation
+# Big Five personality test.
 
 Instrument: `agenttune-ipip50@1.0.0`. Scorer: `1.0.0`. Definition SHA-256: `d310c892c4a4fc6d2bb3b1b443bce43d697b808e92f6d26ecdce1139b8ebb352`.
 
@@ -85,16 +85,16 @@ The page links each result to this template. Keys are the result as the page com
 
 | Result | Library template | Markdown |
 | --- | --- | --- |
-| O-high | [O-high High Openness template](https://agent-tune.com/library/ocean/openness-high) | https://agent-tune.com/library/ocean/openness-high.md |
-| O-low | [O-low Low Openness template](https://agent-tune.com/library/ocean/openness-low) | https://agent-tune.com/library/ocean/openness-low.md |
-| C-high | [C-high High Conscientiousness template](https://agent-tune.com/library/ocean/conscientiousness-high) | https://agent-tune.com/library/ocean/conscientiousness-high.md |
-| C-low | [C-low Low Conscientiousness template](https://agent-tune.com/library/ocean/conscientiousness-low) | https://agent-tune.com/library/ocean/conscientiousness-low.md |
-| E-high | [E-high High Extraversion template](https://agent-tune.com/library/ocean/extraversion-high) | https://agent-tune.com/library/ocean/extraversion-high.md |
-| E-low | [E-low Low Extraversion template](https://agent-tune.com/library/ocean/extraversion-low) | https://agent-tune.com/library/ocean/extraversion-low.md |
-| A-high | [A-high High Agreeableness template](https://agent-tune.com/library/ocean/agreeableness-high) | https://agent-tune.com/library/ocean/agreeableness-high.md |
-| A-low | [A-low Low Agreeableness template](https://agent-tune.com/library/ocean/agreeableness-low) | https://agent-tune.com/library/ocean/agreeableness-low.md |
-| N-high | [N-high High Neuroticism template](https://agent-tune.com/library/ocean/neuroticism-high) | https://agent-tune.com/library/ocean/neuroticism-high.md |
-| N-low | [N-low Low Neuroticism template](https://agent-tune.com/library/ocean/neuroticism-low) | https://agent-tune.com/library/ocean/neuroticism-low.md |
+| O-high | [High Openness template](https://agent-tune.com/library/ocean/openness-high) | https://agent-tune.com/library/ocean/openness-high.md |
+| O-low | [Low Openness template](https://agent-tune.com/library/ocean/openness-low) | https://agent-tune.com/library/ocean/openness-low.md |
+| C-high | [High Conscientiousness template](https://agent-tune.com/library/ocean/conscientiousness-high) | https://agent-tune.com/library/ocean/conscientiousness-high.md |
+| C-low | [Low Conscientiousness template](https://agent-tune.com/library/ocean/conscientiousness-low) | https://agent-tune.com/library/ocean/conscientiousness-low.md |
+| E-high | [High Extraversion template](https://agent-tune.com/library/ocean/extraversion-high) | https://agent-tune.com/library/ocean/extraversion-high.md |
+| E-low | [Low Extraversion template](https://agent-tune.com/library/ocean/extraversion-low) | https://agent-tune.com/library/ocean/extraversion-low.md |
+| A-high | [High Agreeableness template](https://agent-tune.com/library/ocean/agreeableness-high) | https://agent-tune.com/library/ocean/agreeableness-high.md |
+| A-low | [Low Agreeableness template](https://agent-tune.com/library/ocean/agreeableness-low) | https://agent-tune.com/library/ocean/agreeableness-low.md |
+| N-high | [High Neuroticism template](https://agent-tune.com/library/ocean/neuroticism-high) | https://agent-tune.com/library/ocean/neuroticism-high.md |
+| N-low | [Low Neuroticism template](https://agent-tune.com/library/ocean/neuroticism-low) | https://agent-tune.com/library/ocean/neuroticism-low.md |
 | other or tied | [Browse the Big Five templates](https://agent-tune.com/library/#ocean) | https://agent-tune.com/library/#ocean |
 
 Result link: `https://agent-tune.com/tests/big-five#r=<answer code>` reopens the result without retaking. Machine copy: https://agent-tune.com/tests/big-five.json

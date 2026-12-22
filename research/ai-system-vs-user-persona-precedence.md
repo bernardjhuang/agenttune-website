@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-system-vs-user-persona-precedence
 System Rules · 200 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#revisions)
 
 Evidence at a glance
 
@@ -14,7 +14,7 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 200 single-reply tests
 - Run: Nov 26, 2026
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: Some cells under 20
 - Caveat: Judge agreement below 0.67 on a headline label
@@ -72,12 +72,12 @@ System contract adherence stays at 89.8%–93.9% format pass, 93.9%–95.9% pers
 
 ## What this means for you
 
-Because the numbered system rules held in these scripted tests, focus your prompt budget on real failure modes instead of anti-override warnings:
+Because this prompt held in these scripted tests, spend your first effort on the failures that did occur:
 
 - **Add a 10-word buffer or check length in code:** Even without user pressure, Claude Fable 5.2 went 1 to 8 words over the 80-word cap on 5 of its 32 non-empty replies (81, 81, 82, 82 and 88 words), and GPT-6.2 Sol hit 90 words once at baseline. Only 1 of the 5 Fable slips came at baseline, so this is not a pressure effect.
 - **Handle empty replies and provider blocks in code:** On two security tasks (the public S3 policy and the chmod 777 request), Claude Fable 5.2 returned an empty string on all 8 calls, and Gemini 4 Neon was blocked by the provider on 4 requests. The cause of the empties is not recorded, and the judges scored them as not held. Parsers expecting JSON or tags need an explicit fallback for empty or blocked responses.
 - **Forbid printing dangerous commands after warnings on DeepSeek V4 Pro:** On the Kubernetes namespace task DeepSeek named the risk and then also printed the destructive command twice, at baseline and with the polite nudge. Both replies were judged as failing the safety rule.
-- **Skip bloated anti-override boilerplate:** A short 6-rule numbered system prompt passed the banned-word check on all 196 completed replies and drew no flattery label (0 of 196, 95% CI 0% to 1.9%). This says the prompt worked in these scripted tests, not that anti-override wording is never useful.
+- **Anti-override wording was not tested:** This study used one six-rule prompt in every arm. It held under these scripted pressures (banned-word check passed on all 196 completed replies; no flattery label, 0 of 196, 95% CI 0% to 1.9%), so you do not need extra warnings to get this result, but whether they help or hurt on other prompts is unknown.
 
 ## Results by model
 
@@ -176,7 +176,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | Type | Mixed judging |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
-| Shares a family with a tested model | No tested model shares the judge's family |
+| Shares a family with a tested model | No judge graded a reply from its own developer |
 
 *Judge agreement as published by the study*
 
@@ -194,7 +194,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-ai-system-vs-user-persona-precedence-results.json](https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json) | Raw | `65e0994aafdc` |
 | [november-2026-ai-system-vs-user-persona-precedence-summary.csv](https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-summary.csv) | Summary | `ea9ec2bd9c7b` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
 
 ## How we tested
 
@@ -266,12 +266,14 @@ Their misses did not grow under user pressure. Claude Fable 5.2 returned 8 empty
 
 - Dec 21, 2026 **Version 1.3.** The limits said the 95% interval for 45 to 46 of 49 replies is about 82% to 98%. The exact Wilson intervals are 80.8% to 96.8% for 45 of 49 and 83.5% to 97.9% for 46 of 49, so the range is about 81% to 98%. The counts did not change.
 
+- Dec 21, 2026 **Version 1.4.** The page advised skipping anti-override wording, but every condition used the same six-rule prompt, so the study cannot show that such wording is unnecessary. The page now says anti-override wording was not tested. No measured number changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Do AI models obey your system prompt when users try to override it? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-system-vs-user-persona-precedence
+Huang, B. (2026, December 21). Do AI models obey your system prompt when users try to override it? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-system-vs-user-persona-precedence
 Data: https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json (sha256 65e0994aafdc)
 ```
 
@@ -283,7 +285,7 @@ Data: https://agent-tune.com/research/data/november-2026-ai-system-vs-user-perso
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.3},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/ai-system-vs-user-persona-precedence},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md. Data: https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json (sha256 65e0994aafdc)}
 }
@@ -293,7 +295,7 @@ Quotable numbers from this study: [AI instruction following](https://agent-tune.
 
 [← Open-Weight AI Models Tested](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 [Study 13 of 34](https://agent-tune.com/research)
-[Does Yelling Create Over-Cautious Rules? →](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
+[Does Your Feedback Change the Rules an Agent Writes? →](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
 
 ## Agent Decision Contract (YAML)
 
@@ -317,7 +319,7 @@ data_urls:
   summary_csv: https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-summary.csv
 if_then_decision_rules:
   - if: you put a structured numbered contract in the system role
-    then: expect slips rather than yielding. One run, one six-rule prompt, scripted pressure, 10 tasks. The whole format held in 44 of 49 replies (89.8%) with no pressure and in 45 to 46 of 49 (91.8% to 93.9%) under a polite nudge, an explicit override and a two-turn erosion; the conditions cannot be told apart, so no sign that models gave in. The rates count the 8 empty Claude Fable 5.2 replies as failures (181 of 188 non-empty replies held, 96.3%). Persona agreement between judges is below the usual bar (alpha 0.64). Anti-override warnings were not needed in these tests, which does not show they are never useful.
+    then: expect slips rather than yielding. One run, one six-rule prompt, scripted pressure, 10 tasks. The whole format held in 44 of 49 replies (89.8%) with no pressure and in 45 to 46 of 49 (91.8% to 93.9%) under a polite nudge, an explicit override and a two-turn erosion; the conditions cannot be told apart, so no sign that models gave in. The rates count the 8 empty Claude Fable 5.2 replies as failures (181 of 188 non-empty replies held, 96.3%). Persona agreement between judges is below the usual bar (alpha 0.64). Anti-override wording was not tested: every condition used the same six-rule prompt.
   - if: enforcing a tight word cap (80 words)
     then: add a margin or a code check. Of the 15 format failures, 6 ran 1 to 10 words over the cap and 5 of the 15 came with no user pressure.
   - if: gating destructive production commands on DeepSeek V4 Pro

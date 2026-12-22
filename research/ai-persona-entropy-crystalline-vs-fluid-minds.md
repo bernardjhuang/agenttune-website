@@ -1,4 +1,4 @@
-# Why some AI models repeat themselves while others vary
+# How much AI models repeat themselves, and which ones vary
 
 > Answer: Proprietary models are on average steadier from run to run than open-weight models on this questionnaire (0.208 vs 0.776 bits, 8 and 12 models), and the two extreme models are 27.7 times apart. Never judge a variable model from a single run. This measures questionnaire answers, not behavior on real tasks.
 > Cite: https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#cite
@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
 Answer Consistency · 10,000 Sheets
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.5 (revised)](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#revisions)
 
 Evidence at a glance
 
@@ -14,7 +14,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 10,000 answer sheets (one questionnaire in one fresh session; 100 sessions per model, 20 models, 5 questionnaires per session)
 - Run: Nov 23, 2026
-- Version: 1.3
+- Version: 1.5
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Adapted or substituted items
@@ -33,7 +33,7 @@ Answer-spread gap between the two extreme models: Claude Fable 5.2 (0.054) vs De
 Average spread, 8 proprietary vs 12 open-weight models (3.7 times apart), temperature 0.7 Maximum possible spread is 2.322 [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#all-models-ranked)
 
 Average answer spread (bits), 8 proprietary models: 0.21 · 95% CI 0.13 to 0.29 · n = 8 Exploratory (n < 20)
-Average answer spread (bits), 12 open-weight models: 0.78 · 95% CI 0.60 to 0.97 · n = 12 Exploratory (n < 20)
+Average answer spread (bits), 12 open-weight models (one of them, Qwen 4 Max, is hosted only): 0.78 · 95% CI 0.60 to 0.97 · n = 12 Exploratory (n < 20)
 
 2 of 100
 
@@ -44,7 +44,7 @@ Different attachment answer sheets in 100 runs, Mistral Large 2512: 1.00 · inte
 
 0.0% vs 3.8%
 
-Opposite-item contradictions, five steadiest models vs Llama 4 Scout 10,000 answer sheets from 2,000 sessions in total [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#what-this-means)
+Opposite-item contradictions, five steadiest models vs Llama 4 Scout 10,000 answer sheets from 2,000 sessions in total. Llama 4 Scout has no provider endpoint now and cannot be retested [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#what-this-means)
 
 Opposite-item contradiction rate, the 5 steadiest models (under 0.20 bits): 0.00 · 95% CI 0.00 to 0.00 · n = 5 Exploratory (n < 20)
 Opposite-item contradiction rate, Llama 4 Scout: 0.04 · interval not meaningful with fewer than 5 units · n = 1 Exploratory (n < 20)
@@ -63,7 +63,7 @@ Most models score below zero on the yea-saying tilt: 17 of 20, including all 8 p
 
 ## All 20 models ranked by run-to-run consistency
 
-On a 1–5 rating scale, maximum possible per-item answer spread is 2.322 ([full JSON](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.json) · [CSV](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.csv)). At the same sampling temperature (0.7), the 8 proprietary models average 0.208 bits and the 12 open-weight models average 0.776, a gap of 3.7 times. "Proprietary" here includes Grok 4.7; "open-weight" includes Gemma, GLM, Kimi, Qwen, Llama, Mistral, Nemotron, MiniMax and DeepSeek. The gap of 27.7 times in the headline compares only the two extreme models. The tiers are very steady (under 0.20), moderate (0.20 to 0.75) and variable (0.75 or more):
+On a 1–5 rating scale, maximum possible per-item answer spread is 2.322 ([full JSON](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.json) · [CSV](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.csv)). At the same sampling temperature (0.7), the 8 proprietary models average 0.208 bits and the 12 open-weight models average 0.776, a gap of 3.7 times. "Proprietary" here includes Grok 4.7; "open-weight" includes Gemma, GLM, Kimi, Qwen, Llama, Mistral, Nemotron, MiniMax and DeepSeek. One of those 12, Qwen 4 Max, is hosted only; counted as proprietary, the averages are 0.218 and 0.819, still about 3.8 times apart. The gap of 27.7 times in the headline compares only the two extreme models. The tiers are very steady (under 0.20), moderate (0.20 to 0.75) and variable (0.75 or more):
 
 > **Chart — Big Five Item Shannon Entropy Across 20 Models (bits, max 2.322):** Mean per-item Shannon entropy on IPIP-50 at temperature=0.7 showing a 27.7x spread from Claude Fable 5.2 (0.054 bits) to DeepSeek V4 Pro (1.499 bits). Claude Fable 5.2: 0.054; GPT-6.2 Astra: 0.085; Gemini 4 Argon: 0.150; Claude Opus 5.5: 0.155; Gemini 4 Neon: 0.191; Claude Sonnet 5.5: 0.247; Qwen 4 Max: 0.302; Llama 4 Maverick: 0.320; GPT-6.2 Sol: 0.377; Grok 4.7: 0.404; Gemma 4 31B IT: 0.449; GLM-5.3: 0.568; MiniMax M3.1 Flash: 0.744; Kimi K2.7 Code: 0.789; Nemotron 3 Ultra 550B: 0.848; DeepSeek V4.1 Flash: 0.851; Mistral Large 2512: 0.939; Qwen 3.8 27B: 0.995; Llama 4 Scout: 1.010; DeepSeek V4 Pro: 1.499.
 
@@ -213,10 +213,10 @@ Item entropy stays stable and edges slightly upward from items 1 to 10 (0.519 bi
 
 ## Limits and what would change this
 
-- **Sample.** 20 models, 100 sessions each. The group averages (0.208 for 8 proprietary, 0.776 for 12 open-weight) rest on 8 and 12 models, so their intervals are wide. The 27.7 times gap compares the two most extreme models; the gap between the group averages is 3.7 times.
+- **Sample.** 20 models, 100 sessions each. The group averages (0.208 for 8 proprietary, 0.776 for 12 open-weight) rest on 8 and 12 models, so their intervals are wide. The 27.7 times gap compares the two most extreme models; the gap between the group averages is 3.7 times. One of the 12 models in the open-weight group, Qwen 4 Max, is hosted only; counted as proprietary, the averages are 0.218 (9 models) and 0.819 (11 models), still about 3.8 times apart.
 - **Instrument.** Answer spread is measured on Big Five items answered inside a 170-item single prompt. A model that gives the same answer every time is steady, not accurate or well-calibrated, and a model that answers "3" throughout would also score zero spread. The estimate is the plain (uncorrected) entropy from 100 sheets and is biased slightly low for variable models.
 - **Settings.** All models ran at temperature 0.7, but reasoning effort differs (minimal, none, or not sent) and four models had a larger token budget, so "same settings" means the same temperature, not the same configuration. Some providers may ignore or rescale temperature.
-- **Generalisation.** One collection day (23 November 2026), one prompt, one questionnaire. Spread may differ for other tasks; the page's advice to steer steady models with numbered rules is not tested here.
+- **Generalisation.** One collection day (23 November 2026), one prompt, one questionnaire. Spread may differ for other tasks; the page's advice to steer steady models with numbered rules is not tested here. Llama 4 Scout, used as the example of the most contradictions (3.8%), had no provider endpoint when we reran the models on 26 to 27 November, so it cannot be retested.
 
 ### What would change this
 
@@ -260,7 +260,7 @@ Mistral Large 2512 gives one identical Attachment sheet in 100 of 100 fresh chat
 
 ## Keep going
 
-- [Quiz audit: Why AI Personality Scores Collapse Into Helpfulness](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
+- [Quiz audit: How AI Personality Scores Collapse Onto One General Factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 - [Long chats: How Long Custom Instructions Last in a Long Chat](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 - [Research hub: All AI Personality & Tuning Studies](https://agent-tune.com/research)
 
@@ -272,24 +272,28 @@ Mistral Large 2512 gives one identical Attachment sheet in 100 of 100 fresh chat
 
 - Dec 21, 2026 **Version 1.3.** Version 1.2 replaced 'big-lab' with 'proprietary' in the text, but the study question still said 'big-lab and open-weight models'. It now says 'proprietary and open-weight models'. No number changed.
 
+- Dec 21, 2026 **Version 1.4.** The title and heading began "Why", but the page ranks models by answer spread and offers no cause. They now begin "How much". Llama 4 Scout is the page's example of the most opposite-item contradictions (3.8%). Its 23 November data are valid, but it had no provider endpoint when we reran the models on 26 to 27 November, so it cannot be retested; the key-finding note and the Generalisation limit now say so. No number changed.
+
+- Dec 21, 2026 **Version 1.5.** Qwen 4 Max is in the open-weight group, but its weights are not published. The page and the limits now say so and give both averages. Counted as proprietary, the averages are 0.218 bits (9 models) and 0.819 (11 models), still about 3.8 times apart. The recorded groups and the headline numbers did not change.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+Huang, B. (2026, December 21). How much AI models repeat themselves, and which ones vary (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
 Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.json (sha256 20db0b2fa285)
 ```
 
 ```
 @techreport{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,
   author      = {Huang, Bernard},
-  title       = {Why some AI models repeat themselves while others vary},
+  title       = {How much AI models repeat themselves, and which ones vary},
   institution = {AgentTune},
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.3},
+  version     = {1.5},
   url         = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md. Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.json (sha256 20db0b2fa285)}
 }

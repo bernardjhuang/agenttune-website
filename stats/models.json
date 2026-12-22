@@ -203,7 +203,7 @@
    "group": "Personality",
    "label": "How much its answers vary",
    "what": "How much a model’s answers to one personality survey change across 100 new chats, measured in bits (entropy).",
-   "how_to_read": "0 gives identical answers every time. The highest possible is 2.32.",
+   "how_to_read": "0 gives identical answers every time. The highest possible is 2.32. The Models pages rank a separate set of November surveys, so their steadiest family can differ.",
    "scale": "bits, 0 to 2.32",
    "models": 20,
    "sample_per_model": "100 chats",
@@ -273,7 +273,7 @@
    "sample_per_model": "6 risky requests",
    "median": 0.5833,
    "median_text": "58%",
-   "collected": "2026-11-26",
+   "collected": "2026-11-25",
    "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
    "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
    "url": "https://agent-tune.com/stats/ai-model-comparison#measure-reckless"
@@ -305,7 +305,7 @@
    "sample_per_model": "10 samples",
    "median": 0.1,
    "median_text": "10%",
-   "collected": "2026-11-26",
+   "collected": "2026-11-25",
    "study": "ai-slop-fingerprint-benchmark-8-models",
    "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
    "url": "https://agent-tune.com/stats/ai-model-comparison#measure-ai-sounding"
@@ -3474,6 +3474,7 @@
   "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
   "Personality scores are how a model describes itself on a questionnaire written for people.",
   "Studies ran in November and December 2026, and one model name can cover more than one dated version.",
+  "Gemini 4 Neon was scored by a judge from its own family. A second three-judge jury with no Google judge counted 11 of 16 flattery replies under the warm prompt, 3 of 6 reckless commands with no prompt and 5 of 10 AI-sounding samples, against 13, 3 and 5 from the first judge.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ]
 }

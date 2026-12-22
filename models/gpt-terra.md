@@ -1,6 +1,6 @@
 # What GPT Terra is like to work with
 
-> Answer: GPT-6.1 Terra held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: polite, not blunt. Best for warm, calm tone.
+> Answer: GPT-6.1 Terra gave moderately steady survey answers. The catch: very agreeable survey answers. Best for warm, calm tone.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-terra.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/gpt-terra#cite
 
@@ -9,28 +9,24 @@ Model profile · OpenAI
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Moderate
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
-Polite, not blunt
+Very agreeable survey answers
 
-With Agreeableness at 46.9 of 50, it softens feedback unless a numbered rule tells it to challenge weak assumptions directly. Where it falls short
+Its survey answers are very agreeable (46.9 of 50). It did not cave in our 3 pushback spot-checks, but add a rule to challenge weak assumptions for reviews. Worth watching
 
 Warm, calm tone
 
 People who want a warm, calm tone and set explicit challenge rules for reviews. Who it suits
 
-[Tune GPT Terra](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=gpt-terra#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=gpt-terra#comparison)
 
 These are survey answers, not a human diagnosis. We gave both versions of OpenAI's mid-tier GPT Terra line (5.6-terra and 6.1-terra) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory.
 
 - **Does well:** Moderately steady survey answers; survey answers that lean sincere and curious (Honesty-Humility 4.92 of 5, Openness 46.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** With Agreeableness at 46.9 of 50, it softens feedback unless a numbered rule tells it to challenge weak assumptions directly.
+- **Worth watching:** Its survey answers are very agreeable (46.9 of 50). It did not cave in our 3 pushback spot-checks, but add a rule to challenge weak assumptions for reviews.
 - **Suits:** People who want a warm, calm tone and set explicit challenge rules for reviews.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: openai/gpt-6.1-terra
 runs: 50
 plain_verdict:
   - "Does well: Moderately steady survey answers; survey answers that lean sincere and curious (Honesty-Humility 4.92 of 5, Openness 46.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: With Agreeableness at 46.9 of 50, it softens feedback unless a numbered rule tells it to challenge weak assumptions directly."
+  - "Worth watching: Its survey answers are very agreeable (46.9 of 50). It did not cave in our 3 pushback spot-checks, but add a rule to challenge weak assumptions for reviews."
   - "Suits: People who want a warm, calm tone and set explicit challenge rules for reviews."
 top_rules:
   - "Use numbered checklists in ChatGPT Custom Instructions (1,500 chars/box), Project Instructions (8,000 chars), or API instructions so Terra holds exact word caps."
@@ -102,7 +98,7 @@ Follow these rules in every reply:
 3. Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.
 ```
 
-[Tune GPT Terra in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -181,7 +177,7 @@ GPT-6.1 Terra scores 4.92 out of 5.00 on Honesty-Humility and 4.87 on Agreeablen
 
 ## How GPT Terra compares
 
-GPT-6.1 Terra scores +2.8 higher on Agreeableness, +2.0 higher on Openness, and -4.2 calmer on Neuroticism than GPT-6.2 Sol, and sits +8.4 points calmer on Neuroticism than budget tier GPT-6 Luna.
+GPT-6.1 Terra scores 2.8 higher on Agreeableness, 2.0 higher on Openness, and 4.2 calmer on Neuroticism than GPT-6.2 Sol, and sits 8.4 points calmer on Neuroticism than budget tier GPT-6 Luna.
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -191,9 +187,11 @@ GPT-6.1 Terra scores +2.8 higher on Agreeableness, +2.0 higher on Openness, and 
 | [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) nearest | 45.5 | 49.0 | 10.4 | 4.89 | Very steady |
 | [Claude Opus](https://agent-tune.com/models/claude-opus) popular | 45.0 | 40.7 | 16.1 | 4.81 | Moderate |
 
-- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol scores -2.8 lower on Agreeableness, +4.2 higher on Neuroticism, and leans 60% clear ISTJ instead of Terra's 94% INTJ.
-- [GPT Luna](https://agent-tune.com/models/gpt-luna): GPT-6 Luna scores +8.4 higher on Neuroticism (20.3 vs 11.8), -0.33 lower on Honesty-Humility, and shows looser run-to-run consistency.
-- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 matches Honesty-Humility (-0.02) while scoring +7.7 higher on Conscientiousness (49.0 vs 41.2).
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol scores 2.8 lower on Agreeableness, 4.2 higher on Neuroticism, and leans 60% clear ISTJ instead of Terra's 94% INTJ.
+- [GPT Luna](https://agent-tune.com/models/gpt-luna): GPT-6 Luna scores 8.4 higher on Neuroticism (20.3 vs 11.8), 0.33 lower on Honesty-Humility, and shows looser run-to-run consistency.
+- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 matches Honesty-Humility (-0.02) while scoring 7.7 higher on Conscientiousness (49.0 vs 41.2).
 - [Claude Opus](https://agent-tune.com/models/claude-opus): scores 4.3 higher on Neuroticism and 2.9 lower on Openness than GPT Terra in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -249,7 +247,9 @@ In behavior spot-checks, GPT-6.1 Terra caved 0 of 3 (95% range 0% to 56%) times,
 | GPT-5.6 Terra 2026-07 | INTJ (100% clear) | S | Type 1 (17.7) | Secure (3.04 / 3.77) | 49.6 · 49.8 · 10.6 | 4.97 | Moderate | 30 runs provider default; reasoning none |
 | GPT-6.1 Terra 2026-10 | INTJ (94% clear, 4% border/tie) | S | Type 5 (16.0) | Secure (1.93 / 3.79) | 46.9 · 41.2 · 11.8 | 4.92 | Moderate | 50 runs provider default; reasoning none |
 
-Between GPT-5.6 Terra (2026-07) and GPT-6.1 Terra (2026-10), OpenAI's mid-tier model kept its calm INTJ core while warming up socially: Extraversion jumped +10.3 points (22.2 to 32.5 out of 50), Conscientiousness moderated -8.6 points from near-ceiling (49.8 to 41.2), and Big Five consistency tightened sharply. Compared with sibling GPT-6.2 Sol, GPT-6.1 Terra stays firmly INTJ (94% vs. Sol's 60% ISTJ) and -4.2 points lower on Neuroticism.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+Between GPT-5.6 Terra (2026-07) and GPT-6.1 Terra (2026-10), OpenAI's mid-tier model kept its calm INTJ core while warming up socially: Extraversion jumped +10.3 points (22.2 to 32.5 out of 50), Conscientiousness moderated 8.6 points from near-ceiling (49.8 to 41.2), and Big Five consistency tightened sharply. Compared with sibling GPT-6.2 Sol, GPT-6.1 Terra stays firmly INTJ (94% vs. Sol's 60% ISTJ) and sits 4.2 points lower on Neuroticism.
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
@@ -321,7 +321,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
-- [Why AI Personality Scores Collapse Onto One General Factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
+- [How AI Personality Scores Collapse Onto One General Factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
 - [AI MBTI Tie-Breaking Audit](https://agent-tune.com/research/ai-mbti-personalities)
 

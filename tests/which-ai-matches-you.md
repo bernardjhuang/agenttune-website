@@ -1,4 +1,4 @@
-# Which AI Model Matches Your Style? — AgentTune 10-Item Atlas Matcher
+# Which AI model matches your style?
 
 Instrument: `agenttune-ai-match@1.0.0`. Scorer: `1.0.0`. License: MIT.
 

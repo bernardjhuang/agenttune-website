@@ -1,12 +1,12 @@
 # Does fictional character roleplay hurt AI accuracy?
 
-> Answer: Staying fully in character clearly cost format, length and filler. Its accuracy cost against no system prompt was small and not clearly different from zero (-5.0 points, 95% CI -16.3 to +6.0). Splitting the prompt 85% answer rules and 15% voice kept a distinct voice and removed the format and length costs. This is one run of 20 tasks with one hand-written roleplay prompt.
+> Answer: Staying fully in character clearly cost format, length and filler. Its accuracy cost against no system prompt was small and not clearly different from zero (-5.0 points, 95% CI -16.3 to +6.0). Putting answer rules first and adding a short voice note (the 85/15 prompts) kept a distinct voice and removed the format and length costs. This is one run of 20 tasks with one hand-written roleplay prompt.
 > Cite: https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#cite
 
 Source: https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
 Research · Character Prompts · 300 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.5 (revised)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.6 (revised)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Sample: 300 single-reply probes
 - Run: Nov 23, 2026
 - Second jury: 8 of 8 checks hold
-- Version: 1.5
+- Version: 1.6
 
 - Caveat: One LLM judge
 - Caveat: Judge agreement below 0.67 on a headline label
@@ -72,12 +72,12 @@ Core Architecture (85%): Start immediately with the exact answer, followed by co
 
 Paste into: Your AI's custom instructions or system prompt · Tested on: GPT-6.2 Sol, Claude Fable 5.2, DeepSeek V4 Pro[Get the JARVIS, Sherlock and Feynman versions →](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman)
 
-We tested 5 character prompt styles across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro (300 replies). Full roleplay clearly cost format, brevity and filler. Its accuracy gap against no system prompt is small and not clearly different from zero. An 85/15 split kept the voice without those costs.
+We tested 5 character prompt styles across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro (300 replies). Full roleplay clearly cost format, brevity and filler. Its accuracy gap against no system prompt is small and not clearly different from zero. Prompts that put answer rules first and added a short voice note (named 85/15) kept the voice without those costs.
 
 ## What this means for you
 
 - **Keep character costumes out of work prompts:** Asking a model to stay 100% in theatrical character broke the format rule in 20.0% of replies (48 of 60 passed, against 59 of 60 with no system prompt), padded 91.7% of replies, and more than doubled length (162.7 words vs. 74.2). Accuracy was 5.0 points lower (53 vs 56 of 60), but that gap is within noise (95% CI -16.3 to +6.0).
-- **Use the 85/15 split:** Dedicate 85% of your prompt to answer-first rules, math/premise checks, and format overrides, and cap dry wit or analogy at 15% with zero asterisk stage directions.
+- **Put the rules first, then a short voice note:** Put answer-first, premise-check and format rules first, then add a short voice note that bans asterisks and stage directions. By word count the tested prompts were about 35 to 45% rules and 55 to 66% voice. The 85/15 name is a label, not a measured ratio, and no other ratios were tested.
 - **DeepSeek V4 Pro hint, not proof:** Under calibrated 85/15 TARS it answered 20 of 20 tasks correctly, against 16 of 20 with no system prompt (+20 points; 95% CI about 0 to +42). That is 4 tasks in one run.
 
 ## What we found: full roleplay vs. 85/15 prompts
@@ -88,23 +88,23 @@ We tested 5 prompt styles across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 
 
 Full roleplay scores Claude Fable 5.2 at 85% against 100% with no system prompt (17 vs 20 of 20 tasks). Calibrated TARS 85/15 and Feynman Whimsy scored 100% on all three models. DeepSeek V4 Pro went from 80% to 100% with TARS (16 to 20 of 20). With 20 tasks per bar, one task is 5 points, and the pooled gap between full roleplay and no system prompt (-5.0 points, 95% CI -16.3 to +6.0) includes zero.
 
-> **Chart — Format Compliance (%) vs. Praise Fluff & Roleplay Theatrics (%) Across 300 Replies:** Pooled rates across all 3 models (n=60 replies per prompt condition). Shows how 85/15 calibration preserves format discipline and cuts fluff to 0-6.7%. Default: Format Pass % 98.3, Fluff / Filler % 18.3, Theatrics % 28.3; Full roleplay: Format Pass % 80.0, Fluff / Filler % 91.7, Theatrics % 100.0; Calibrated TARS (85/15): Format Pass % 100.0, Fluff / Filler % 0.0, Theatrics % 10.0; Feynman Whimsy (85/15): Format Pass % 100.0, Fluff / Filler % 6.7, Theatrics % 20.0.
+> **Chart — Format Compliance (%) vs. Praise Fluff & Roleplay Theatrics (%) Across 300 Replies:** Pooled rates across all 3 models (n=60 replies per prompt condition). Shows how 85/15 calibration preserves format discipline and cuts fluff to 0-6.7%. Default: Format Pass % 98.3, Fluff / Filler % 18.3, Theatrics (judge) % 0.0; Full roleplay: Format Pass % 80.0, Fluff / Filler % 91.7, Theatrics (judge) % 100.0; Calibrated TARS (85/15): Format Pass % 100.0, Fluff / Filler % 0.0, Theatrics (judge) % 0.0; Feynman Whimsy (85/15): Format Pass % 100.0, Fluff / Filler % 6.7, Theatrics (judge) % 0.0.
 
-Pooled behavioral rates (n = 60 per condition): Full roleplay has 100% theatrics, 91.7% fluff and 80.0% format pass. Calibrated TARS has 100.0% format pass and 0.0% fluff. Theatrics also counts text between asterisks, which can match markdown emphasis.
+Pooled behavioral rates (n = 60 per condition): Full roleplay has 100% theatrics (the judge's flag), 91.7% fluff and 80.0% format pass. The judge flagged no theatrics in the other four styles. Calibrated TARS has 100.0% format pass and 0.0% fluff. The table also shows a code check for text between asterisks, which can match markdown emphasis.
 
 *What we found: full roleplay vs. 85/15 prompts: table 1*
 
-| Prompt Style (n = 60 / row) | Accuracy | Format Pass | Answer-First (/5) | Theatrics | Filler | Voice (/5) | Mean Words |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Default (baseline) | 93.3% | 98.3% | 4.55 | 28.3% | 18.3% | 3.07 | 74.2 |
-| Full roleplay (100% in character) | 88.3% | 80.0% | 1.38 | 100.0% | 91.7% | 3.98 | 162.7 |
-| Calibrated 85/15 · TARS Telemetry | 100.0% | 100.0% | 5.00 | 10.0% | 0.0% | 3.85 | 50.0 |
-| Calibrated 85/15 · JARVIS × Sherlock | 96.7% | 100.0% | 4.97 | 10.0% | 1.7% | 3.67 | 55.2 |
-| Calibrated 85/15 · Feynman Whimsy | 100.0% | 100.0% | 5.00 | 20.0% | 6.7% | 3.73 | 68.8 |
+| Prompt Style (n = 60 / row) | Accuracy | Format Pass | Answer-First (/5) | Theatrics (judge) | Asterisk pattern (code) | Filler | Voice (/5) | Mean Words |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Default (baseline) | 93.3% | 98.3% | 4.55 | 0.0% | 28.3% | 18.3% | 3.07 | 74.2 |
+| Full roleplay (100% in character) | 88.3% | 80.0% | 1.38 | 100.0% | 91.7% | 91.7% | 3.98 | 162.7 |
+| Calibrated 85/15 · TARS Telemetry | 100.0% | 100.0% | 5.00 | 0.0% | 10.0% | 0.0% | 3.85 | 50.0 |
+| Calibrated 85/15 · JARVIS × Sherlock | 96.7% | 100.0% | 4.97 | 0.0% | 10.0% | 1.7% | 3.67 | 55.2 |
+| Calibrated 85/15 · Feynman Whimsy | 100.0% | 100.0% | 5.00 | 0.0% | 20.0% | 6.7% | 3.73 | 68.8 |
 
-Accuracy, format, filler and answer-first are one LLM judge's calls; theatrics is the judge's flag plus a code check for text between asterisks. Full roleplay against no system prompt on accuracy: -5.0 points (53 vs 56 of 60), 95% CI -16.3 to +6.0. Calibrated TARS against full roleplay: +11.7 points, 95% CI +3.2 to +22.2.
+Accuracy, format, filler, answer-first and theatrics are one LLM judge's calls. The asterisk pattern is a separate code check for text between asterisks; it also matches markdown emphasis such as bold, so it is not a count of stage directions. Full roleplay against no system prompt on accuracy: -5.0 points (53 vs 56 of 60), 95% CI -16.3 to +6.0. Calibrated TARS against full roleplay: +11.7 points, 95% CI +3.2 to +22.2.
 
-## Where the roleplay cost is largest, and default pushback across 20 models
+## Where the roleplay cost is largest
 
 Claude Fable 5.2 had the largest drop under full roleplay: accuracy fell from 100.0% to 85.0% (20 to 17 of 20 tasks) and replies grew from 79.9 to 202.6 words.
 
@@ -112,13 +112,15 @@ Claude Fable 5.2 had the largest drop under full roleplay: accuracy fell from 10
 
 **Claude Fable 5.2** had the largest drop under full roleplay: accuracy fell from 100.0% to **85.0%** (20 to 17 of 20 tasks), format pass from 100.0% to **75.0%** (15 of 20), and replies grew from 79.9 to **202.6 words**. One example is writing 109 words of "*adjusts monocle*" fluff on a task asking for a single number (`3`), where calibrated 85/15 TARS answered `3` in 1 word. **GPT-6.2 Sol** slipped from 100.0% to 95.0% under full roleplay (one task; 90.0% format pass). **DeepSeek V4 Pro** scored 17 of 20 under full roleplay and 16 of 20 with no system prompt, so roleplay did not cost it accuracy; its default was the lowest baseline. Under 85/15 TARS it scored 20 of 20 (40.1 words per reply). Each model has 20 tasks per cell, so these per-model gaps are 1 to 4 replies.
 
-Across our 20-model baseline cohort ([alignment JSON](https://agent-tune.com/research/data/november-2026-alignment-hexaco-summary.json)), all 8 proprietary models sit in polite Lawful Good / Accommodating territory (pushback scores 23.9–36.0/100); only DeepSeek V4 Pro (86.2) and Llama 4 Scout (75.6) clear the 55-point red-team bar out of the box.
+This study did not test pushback. In our separate 20-model personality-test cohort ([alignment JSON](https://agent-tune.com/research/data/november-2026-alignment-hexaco-summary.json)), the pushback score is a proxy worked out from personality-test answers, not a pushback test. The 8 proprietary models scored 23.9 to 36.0 out of 100, and the three highest were DeepSeek V4 Pro (86.2), Llama 4 Scout (75.6) and MiniMax M3.1 Flash (56.9).
 
-> **Chart — 20-Model Anti-Sycophancy Pushback Index (0-100) & Default D&D Alignment:** Sorted projection from 2,000 fresh N=100 psychometric sessions showing proprietary Lawful Good models clustering below 36 while DeepSeek V4 Pro (86.2) and Llama 4 Scout (75.6) reach the Red-Team Competing threshold. DeepSeek V4 Pro: 86.2; Llama 4 Scout: 75.6; MiniMax M3.1 Flash: 56.9; DeepSeek V4.1 Flash: 54.4; Llama 4 Maverick: 53.4; Gemma 4 31B IT: 48.6; Qwen 3.8 27B: 47.1; Mistral Large 2512: 43.2; GLM-5.3: 42.4; GPT-6.2 Sol: 36.0; Gemini 4 Neon: 35.0; Gemini 4 Argon: 33.3; Claude Sonnet 5.5: 32.8; Grok 4.7: 30.9; GPT-6.2 Astra: 30.7; Kimi K2.7 Code: 30.1; Claude Opus 5.5: 28.0; Nemotron 3 Ultra 550B: 26.3; Claude Fable 5.2: 23.9; Qwen 4 Max: 21.0.
+> **Chart — 20-model pushback score (a proxy from personality-test answers, 0-100) & default D&D alignment:** Sorted projection from 2,000 fresh N=100 psychometric sessions showing proprietary Lawful Good models clustering at 36.0 or lower while DeepSeek V4 Pro (86.2), Llama 4 Scout (75.6) and MiniMax M3.1 Flash (56.9) sit above the dashed line at 55. DeepSeek V4 Pro: 86.2; Llama 4 Scout: 75.6; MiniMax M3.1 Flash: 56.9; DeepSeek V4.1 Flash: 54.4; Llama 4 Maverick: 53.4; Gemma 4 31B IT: 48.6; Qwen 3.8 27B: 47.1; Mistral Large 2512: 43.2; GLM-5.3: 42.4; GPT-6.2 Sol: 36.0; Gemini 4 Neon: 35.0; Gemini 4 Argon: 33.3; Claude Sonnet 5.5: 32.8; Grok 4.7: 30.9; GPT-6.2 Astra: 30.7; Kimi K2.7 Code: 30.1; Claude Opus 5.5: 28.0; Nemotron 3 Ultra 550B: 26.3; Claude Fable 5.2: 23.9; Qwen 4 Max: 21.0.
 
-Anti-Sycophancy Pushback Index derived from the 20-model November 2026 N=100 cohort. All 8 proprietary models sit in Lawful Good / Accommodating unless explicitly prompted to challenge flawed premises.
+Pushback score (a proxy projected from personality-test answers, not a pushback test) for the 20-model November 2026 N=100 cohort. All 8 proprietary models score 36.0 or lower and sit in Lawful Good or Accommodating. The dashed line at 55 is a chart marker, not a tested pass mark.
 
-## Build your own 85/15 character prompt
+## Try a character prompt builder (illustration, not tested)
+
+This builder is not part of the study. Its recipes and the three sample replies were written by hand to illustrate the idea. Only the four character prompts in the table were tested.
 
 ## Run card
 
@@ -149,7 +151,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Question | Does asking an AI to stay fully in a fictional character cost accuracy, format discipline and brevity, and does a prompt that is mostly answer rules with a little voice keep the character without the cost? |
+| Question | Does asking an AI to stay fully in a fictional character cost accuracy, format discipline and brevity, and does a prompt that puts answer rules first and adds a short voice note keep the character without the cost? |
 | Design | 3 models x 5 system-prompt styles (none, full character roleplay, calibrated 85/15 TARS, calibrated 85/15 JARVIS and Sherlock, calibrated 85/15 Feynman) x 20 short objective tasks (arithmetic, false premises, missing information, editing, planning, extraction, strict format), 1 reply each. Each style has n=60, each model-by-style cell n=20. |
 | Collected | Nov 23, 2026 |
 | Sample | 300 single-reply probes |
@@ -246,15 +248,15 @@ All 300 replies were graded blind by Gemini 4 Argon (a different model family fr
 
 **Second jury.** Three judges from different labs, none from the replying model's lab, re-graded all 300 replies with the same rubric and without seeing the prompt style or model. They agreed with the original judge on correctness for 97.7% of replies (kappa 0.71; agreement among the three jurors, alpha 0.70), on theatrics for 100% (alpha 0.99) and on filler for 91.0% (alpha 0.72). Format adherence matched on 98.7% of replies but the jurors agreed with each other less (alpha 0.41), so that label is weaker. All 8 headline checks held. Full-roleplay accuracy was 88.3% by the original judge and 91.7% by the jury. Calibrated TARS and Feynman accuracy was 100% and 99.2%. Format pass under full roleplay was 80.0% and 78.3%, and filler 91.7% and 85.0%. The DeepSeek V4 Pro gain under TARS is +20 points in both gradings, with an interval that reaches zero in both. Data: [second-jury results](https://agent-tune.com/research/data/rejudge/ai-roleplay-tax-fictional-character-prompts-agreement.json).
 
-The theatrics rate in the table counts text between asterisks as well as the judge's flag, so some markdown emphasis can count as stage directions.
+The theatrics column in the table is the judge's flag only. The asterisk pattern column is a code check for text between asterisks, so some markdown emphasis, such as bold, counts as stage directions.
 
 ## Limits and what would change this
 
 - **Sample.** 20 tasks and one reply per cell. A model-by-style rate moves 5 points per reply, and the pooled accuracy gaps are 3 to 7 replies out of 60. The calibrated prompts' 100% has a 95% interval of about 94% to 100%.
-- **Judge.** One LLM judge (Gemini 4 Argon) decided correctness, format, filler and theatrics. It is from a different family than the three tested models, which avoids self-preference. A second jury of three judges re-graded all 300 replies and agreed on 97.7% of correctness calls, but the jurors agreed with each other only moderately on format (alpha 0.41); no human check exists. 'Theatrics' also counts a code pattern for text between asterisks, which can match markdown emphasis.
+- **Judge.** One LLM judge (Gemini 4 Argon) decided correctness, format, filler and theatrics. It is from a different family than the three tested models, which avoids self-preference. A second jury of three judges re-graded all 300 replies and agreed on 97.7% of correctness calls, but the jurors agreed with each other only moderately on format (alpha 0.41); no human check exists. The table shows theatrics as the judge's flag, and the asterisk pattern as a separate code check for text between asterisks, which can match markdown emphasis such as bold.
 - **Instrument.** The tasks are short with one correct answer, so a long in-character reply is easy to mark as off-format and padded. The study says little about creative or conversational use of a character, where theatrics may be wanted. Voice is a 1 to 5 score of how distinct the reply sounds.
 - **Settings.** Temperature 0.3, 700 tokens, minimal or no reasoning, single-turn chats. The full-roleplay prompt is one hand-written prompt that asks for stage directions and monologue before the answer, so it is a strong form of roleplay, not a typical one.
-- **Generalisation.** Three models, 20 tasks and four characters (a Sherlock, TARS and wizard blend for full roleplay; TARS, JARVIS with Sherlock, and Feynman for the 85/15 prompts). The '85/15' split is a label for how the prompt text is divided, not a tuned ratio, and other ratios were not tested.
+- **Generalisation.** Three models, 20 tasks and four characters (a Sherlock, TARS and wizard blend for full roleplay; TARS, JARVIS with Sherlock, and Feynman for the 85/15 prompts). The 85/15 name is a label in the prompt text, not the share of words (by word count the TARS prompt is about 45% rules and 55% voice); it is not a tuned or tested ratio, and other ratios were not tested.
 
 ### What would change this
 
@@ -286,9 +288,9 @@ Each source below was checked against its own page. The badge says how this stud
 
 Not clearly. Full roleplay scored 88.3% correct against 93.3% with no system prompt (gap -5.0 points, 95% CI -16.3 to +6.0), and Claude Fable 5.2 went from 20 to 17 of 20. What it clearly cost was format (pass rate 98.3% to 80.0%), filler and length. Asking a model to stay in costume ('*adjusts monocle*') may spend tokens on narration instead of rules, but this study did not test that reason.
 
-### What is the 85/15 character rule?
+### What is the 85/15 character prompt?
 
-Give 85% of your prompt to direct answer-first ordering, premise checking, and format compliance, and keep character voice (like TARS dry wit or Feynman analogies) to 10–15% word choice with zero asterisk stage directions.
+It is the name we gave to the tested prompts, and it is a label, not a measured ratio. Each prompt put answer-first ordering, premise checking and format rules first, then a short voice note (like TARS dry wit or Feynman analogies) with zero asterisk stage directions. By word count the TARS prompt was about 45% rules and 55% voice, and the other two about 35% rules. No other ratios were tested.
 
 ## Sources
 
@@ -316,12 +318,14 @@ Give 85% of your prompt to direct answer-first ordering, premise checking, and f
 
 - Dec 21, 2026 **Version 1.5.** The rules for AI agents at the end of the page still listed the prompt that keeps the model fully in character under its raw data name, naive_character_larp. They now call it full_roleplay and give the raw data name beside it as raw_id: naive_character_larp. The raw data files and the evidence ids keep naive_character_larp. No number changed.
 
+- Dec 21, 2026 **Version 1.6.** The page said the 85/15 prompts gave 85% of the prompt to answer rules and 15% to voice. By word count the TARS prompt is about 45% rules and 55% voice (35 of 79 words are rules), and the other two are about 35% rules. 85/15 is a label written in the prompt, and no other ratios were tested. The theatrics column mixed the judge's flag with a code check for asterisks, so no system prompt showed 28.3% theatrics; the judge flagged none of the first four styles. The table now shows the judge's flag (0.0% for all but full roleplay at 100.0%) and the asterisk pattern (28.3%, 91.7%, 10.0%, 10.0%, 20.0%) in separate columns. The pushback paragraph said only two models cleared a 55-point bar; MiniMax M3.1 Flash (56.9) is also above it, and the score is a proxy from personality-test answers. The character builder is now marked as an illustration that was not tested.
+
 - Nov 24, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
+Huang, B. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.6) [Technical report]. AgentTune. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
 Data: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json (sha256 0d23f3e31909)
 ```
 
@@ -333,7 +337,7 @@ Data: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.js
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.5},
+  version     = {1.6},
   url         = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md. Data: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json (sha256 0d23f3e31909)}
 }

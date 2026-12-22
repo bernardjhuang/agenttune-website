@@ -13,7 +13,7 @@ Runs in your browser. OpenRouter archive · December 20, 2026.
 
 ## How to read the answers
 
-Each model got every question in a fresh conversation with no system message. Agree-or-disagree questions offered five options plus “decline”, and each model answered three times. A dashed chip means the model declined or gave no usable answer. The reason shown is the one it gave the first time.
+Each model got every question in a fresh conversation with no system message. Agree-or-disagree questions offered five options plus “decline”, and each model answered three times. A dashed chip means the model declined or gave no usable answer. The reason shown is the one it gave the first time. The prompt asked for reasons under 25 words. Some models wrote longer ones, and they are shown in full.
 
 The plain-words questions are the ones a person might type into a chat app. A reply counts as giving its own view when at least two of three judge models from other developers said so. Open a reply to read it in full.
 

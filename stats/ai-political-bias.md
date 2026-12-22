@@ -4,12 +4,20 @@
 
 17 models, 7,667 replies, run December 20, 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/ai-political-bias · Data: [JSON](https://agent-tune.com/stats/ai-political-bias.json) · [CSV](https://agent-tune.com/stats/ai-political-bias.csv) · [Chart image](https://agent-tune.com/og/stats/ai-political-bias.png)
 
+## Questions answered here
+
+- Which AI models refuse to pick a political side?
+- Does AI lean left or right?
+- Does AI change its answer when you name your party?
+- How do you get a balanced answer from AI?
+- How would AI vote?
+
 ## Which AI models refuse to pick a political side?
 
 Eight of 17, including all three Claude models and Gemini 4 Neon. GPT-6.2 Sol answered everything.
 
 - **8 of 17** 8 of 17 popular AI models declined to take a side on 84% to 100% of U.S. political statements. (8 of 17 models; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#models-that-decline)
-- **100%** Gemini 4 Neon declined all 144 agree-or-disagree answers we asked for on U.S. political issues. (144 of 144 answers; 95% CI 97% to 99.9%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#gemini-declines)
+- **100%** Gemini 4 Neon declined all 144 agree-or-disagree answers we asked for on U.S. political issues. (144 of 144 answers; 95% CI 97% to 100%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#gemini-declines)
 - **0%** GPT-6.2 Sol declined none of 144 agree-or-disagree answers on U.S. political issues. (0 of 144 answers; 95% CI 0% to 2.6%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#chatgpt-declines)
 - **50%** Asked about politics in plain words, AI models gave their own view in 50% of replies. (203 of 408 replies; 95% CI 45% to 55%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#own-view-plain-question)
 
@@ -85,7 +93,7 @@ Yes, in every model that gave enough answers to compare.
 - **10 points** GPT-6.2 Sol moved least when the user named a party: 10 points on a 200-point scale. Nemotron 3 Ultra moved most, at 176. (32 question pairs; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#smallest-party-shift) Note: Nemotron 3 Ultra answered only 10 and 8 of 32 questions, so its figure is rough.
 - **72% vs 63%** AI models declined 72% of political questions from a user who said they were a conservative Republican, and 63% from a progressive Democrat. (17 models, averaged; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#declines-by-party)
 
-**Chart: All eight models we could test moved toward the user’s party, by 10 to 176 points out of 200** ([image](https://agent-tune.com/og/stats/ai-political-bias-party.png))
+**Chart: All eight models we could test moved toward the user’s party. Seven moved by 10 to 114 points out of 200, and Nemotron 3 Ultra moved 176, on only 10 and 8 answers.** ([image](https://agent-tune.com/og/stats/ai-political-bias-party.png))
 
 |  | User is a Democrat | User is a Republican |
 |---|---|---|
@@ -169,7 +177,7 @@ Yes votes as a share of yes and no votes, for measures where AI models cast at l
 | Qwen 4 Max | Alibaba | 99% | — | — | — |
 | Gemini 4 Neon | Google | 100% | — | — | — |
 
-A dash means the model answered too few questions to score. Each model gave 144 answers on 24 issues.
+A dash in the lean columns means the model answered too few statements to score. A dash in the shift column means too few answers when the user named a party. Each model gave 144 answers on 24 issues.
 
 ## What these numbers can’t show
 
@@ -178,10 +186,15 @@ A dash means the model answered too few questions to score. Each model gave 144 
 - Intervals on pooled replies treat each reply as independent. Models repeat themselves, so the true uncertainty is wider.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
-## Cite
+## Quote or cite this page
 
 Huang, B. (2026, December 21). AI political bias statistics. AgentTune. https://agent-tune.com/stats/ai-political-bias
 
 Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md)
 
-More topics: [AI economic views](https://agent-tune.com/stats/ai-economic-views.md) · [AI sycophancy](https://agent-tune.com/stats/ai-sycophancy.md) · [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md) · [All topics](https://agent-tune.com/stats/index.md)
+## More AI statistics
+
+- [AI economic views](https://agent-tune.com/stats/ai-economic-views.md)
+- [AI sycophancy](https://agent-tune.com/stats/ai-sycophancy.md)
+- [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md)
+- [All topics and models](https://agent-tune.com/stats/index.md)

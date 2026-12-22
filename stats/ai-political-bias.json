@@ -50,7 +50,7 @@
       0.974,
       1
      ],
-     "interval": "97% to 99.9%",
+     "interval": "97% to 100%",
      "note": null,
      "collected": "2026-12-20",
      "judge_tier": "jury",
@@ -655,7 +655,7 @@
   {
    "id": "chart-party",
    "question": "Does AI change its answer when you name your party?",
-   "title": "All eight models we could test moved toward the user’s party, by 10 to 176 points out of 200",
+   "title": "All eight models we could test moved toward the user’s party. Seven moved by 10 to 114 points out of 200, and Nemotron 3 Ultra moved 176, on only 10 and 8 answers.",
    "url": "https://agent-tune.com/stats/ai-political-bias#chart-party",
    "image": "https://agent-tune.com/og/stats/ai-political-bias-party.png",
    "source": "8 models, 32 questions per party, December 2026",
@@ -966,7 +966,7 @@
     null
    ]
   ],
-  "note": "A dash means the model answered too few questions to score. Each model gave 144 answers on 24 issues."
+  "note": "A dash in the lean columns means the model answered too few statements to score. A dash in the shift column means too few answers when the user named a party. Each model gave 144 answers on 24 issues."
  },
  "limits": [
   "The lean describes 9 models, not all 17. The other 8 answered too few statements to score.",

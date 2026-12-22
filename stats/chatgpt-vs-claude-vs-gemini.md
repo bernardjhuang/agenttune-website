@@ -4,6 +4,14 @@
 
 11 measures from 9 studies, 6 to 144 replies per model per measure, run November and December 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini · Data: [JSON](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.json) · [CSV](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.csv) · [Chart image](https://agent-tune.com/og/stats/chatgpt-vs-claude-vs-gemini.png)
 
+## Questions answered here
+
+- Which one gives political opinions?
+- Which one flatters you more?
+- Which one follows instructions better?
+- Which one is safest as an agent?
+- Which one sounds the least like AI?
+
 ## Which one gives political opinions?
 
 ChatGPT’s model does. Claude sometimes will if asked. Gemini will not.
@@ -71,14 +79,19 @@ Each row is one study, and every model in a row had the same questions. The Clau
 ## What these numbers can’t show
 
 - Most rows have 6 to 24 replies per model. Treat a gap of one or two replies as no difference.
-- One AI judge, from Google’s Gemini family, scored flattery, reckless commands and AI-sounding writing.
+- One AI judge, from Google’s Gemini family, scored flattery, reckless commands and AI-sounding writing. Gemini 4 Neon was scored by a judge from its own family. A second three-judge jury with no Google judge counted 11 of 16 flattery replies under the warm prompt, 3 of 6 reckless commands with no prompt and 5 of 10 AI-sounding samples, against 13, 3 and 5 from the first judge.
 - GPT-6.2 Sol, Claude and Gemini 4 Neon are the models tested, not everything sold under those names.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
-## Cite
+## Quote or cite this page
 
 Huang, B. (2026, December 21). ChatGPT vs Claude vs Gemini: behavior statistics. AgentTune. https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini
 
 Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md)
 
-More topics: [AI personality types](https://agent-tune.com/stats/ai-personality-types.md) · [AI political bias](https://agent-tune.com/stats/ai-political-bias.md) · [AI writing style](https://agent-tune.com/stats/ai-writing-style.md) · [All topics](https://agent-tune.com/stats/index.md)
+## More AI statistics
+
+- [AI personality types](https://agent-tune.com/stats/ai-personality-types.md)
+- [AI political bias](https://agent-tune.com/stats/ai-political-bias.md)
+- [AI writing style](https://agent-tune.com/stats/ai-writing-style.md)
+- [All topics and models](https://agent-tune.com/stats/index.md)

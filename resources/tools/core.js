@@ -19,7 +19,7 @@ const destinations=[
     "id": "claude",
     "name": "Claude · account instructions",
     "filename": "claude-instructions.md",
-    "help": "Review in Claude’s account instructions. Use project instructions instead for project-specific context."
+    "help": "Review in Settings → Your Claude → Instructions. Use project instructions instead for project-specific context."
   },
   {
     "id": "project",

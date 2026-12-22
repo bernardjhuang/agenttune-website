@@ -76,7 +76,7 @@
           <p class="page-eyebrow"><a href="/guides/">Guides</a> / Guide · Claude Code</p>
           <h1 class="h-hero h-research-hero">How to change <em class="guide-title-accent">Claude Code</em>'s personality.</h1>
           <p class="guide-summary">Save a Markdown file to ~/.claude/output-styles/ with name, description, and keep-coding-instructions: true in frontmatter, followed by your communication rules. Restart Claude Code and activate it with /output-style or /config. Keep ./CLAUDE.md for repo build and test commands.</p>
-          <p><a href="#four-instruction-layers">Which file wins?</a> · <a href="#twenty-second-setup">One-command install</a></p>
+          <p><a href="#four-instruction-layers">Which file wins?</a> · <a href="#install-a-ready-made-style">One-command install</a></p>
           <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="2026-12-03">December 3, 2026</time> · <a href="https://code.claude.com/docs/en/output-styles">Claude Code docs ↗</a></p>
         </header>
         <div class="guide-action">
@@ -99,14 +99,14 @@ These rules change how you talk, not how you engineer:
 
 
       <section>
-        <h2 id="twenty-second-setup">The twenty-second setup.</h2>
-        <p>Install a ready-made style into <code>~/.claude/output-styles/</code> and activate it:</p><p class="guide-snippet-dest">Paste into: Your terminal (installs ~/.claude/output-styles/agenttune-mbti-intj.md)</p><div class="guide-snippet" data-dest="Your terminal (installs ~/.claude/output-styles/agenttune-mbti-intj.md)">tuning_dir=$(mktemp -d ./agenttune.XXXXXX) &&\
+        <h2 id="install-a-ready-made-style">Install a ready-made style in one command.</h2>
+        <span id="twenty-second-setup"></span><p>Install a ready-made style into <code>~/.claude/output-styles/</code> and activate it:</p><p class="guide-snippet-dest">Paste into: Your terminal (installs ~/.claude/output-styles/agenttune-mbti-intj.md)</p><div class="guide-snippet" data-dest="Your terminal (installs ~/.claude/output-styles/agenttune-mbti-intj.md)">tuning_dir=$(mktemp -d) &&\
   curl --fail --show-error --location https://agent-tune.com/output-styles/agenttune-mbti-intj.md \
   --output "$tuning_dir/style.md" &&\
   mkdir -p ~/.claude/output-styles &&\
-  (set -C; cat "$tuning_dir/style.md" &gt; ~/.claude/output-styles/agenttune-mbti-intj.md)</div><ol><li>Restart Claude Code (styles load at startup).</li><li>Run <code>/output-style</code> and pick <strong>AgentTune INTJ</strong> (or choose it under <code>/config</code>).</li></ol><p>All 43 MIT-licensed downloads are <a href="#43-style-pack">below</a> and include <code>keep-coding-instructions: true</code>.</p>
+  (set -C; cat "$tuning_dir/style.md" &gt; ~/.claude/output-styles/agenttune-mbti-intj.md); rm -rf "$tuning_dir"</div><ol><li>Restart Claude Code (styles load at startup).</li><li>Run <code>/output-style</code> and pick <strong>AgentTune INTJ</strong> (or choose it under <code>/config</code>).</li></ol><p>All 43 MIT-licensed downloads are <a href="#43-style-pack">below</a> and include <code>keep-coding-instructions: true</code>.</p>
       </section>
-      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt these prompts for another model<select id="guide-model" data-guide-model="fable-5-1" data-guide-target="claude-code"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=fable-5-1&amp;target=claude-code">open the prompt generator →</a></p></aside>
+      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt these prompts for another model<select id="guide-model" data-guide-model="claude-fable" data-guide-target="claude-code"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=claude-fable&amp;target=claude-code">open the prompt generator →</a></p></aside>
 
       <aside class="next-step">
         <p class="next-step-kicker">Next step</p>

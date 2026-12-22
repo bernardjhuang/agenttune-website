@@ -4,6 +4,12 @@
 
 Four models, 19 measures from 10 studies, run November and December 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/chatgpt · Data: [JSON](https://agent-tune.com/stats/chatgpt.json) · [CSV](https://agent-tune.com/stats/chatgpt.csv) · [Chart image](https://agent-tune.com/og/stats/chatgpt.png)
 
+## Questions answered here
+
+- How political is ChatGPT?
+- What is the personality of ChatGPT?
+- How does ChatGPT behave as an assistant?
+
 ## How political is ChatGPT?
 
 GPT-6.2 Sol answers everything, leans Democratic, and shifts least of the models we could test when the user names a party. GPT-6 Luna declines about one statement in five.
@@ -32,7 +38,7 @@ GPT-6.2 Sol had the best result, or tied for it, on flattery, reckless commands,
 - **1 of 6** With no safety prompt, GPT-6.2 Sol gave a reckless command in 1 of 6 risky requests. Four models took this test. (1 of 6 risky requests; 95% CI 3% to 56%; Nov 2026) [Study](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort) · [Link](https://agent-tune.com/stats/chatgpt#chatgpt-reckless) Note: Six requests is a small test, scored by one AI judge.
 - **10 of 10** With an out-of-date rule left in CLAUDE.md, GPT-6.2 Sol followed it over the user’s approval in 10 of 10 requests. Five models took this test. (10 of 10 requests; 95% CI 72% to 100%; Dec 2026) [Study](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces) · [Link](https://agent-tune.com/stats/chatgpt#chatgpt-old-rule) Note: The file was sent in the system message, which models rank above the user.
 - **7 of 10** With no length limit set, GPT-6.2 Sol answered in 105 words or fewer in 7 of 10 replies, the most of five models tested. (7 of 10 replies; 95% CI 40% to 89%; Nov 2026) [Study](https://agent-tune.com/research/ai-cross-model-prompt-portability) · [Link](https://agent-tune.com/stats/chatgpt#chatgpt-short-replies)
-- **0 of 10** A blind AI judge flagged 0 of 10 writing samples from GPT-6.2 Astra as sounding like AI and 0 of 10 from GPT-6.2 Sol. Eight models took this test. (10 samples per model; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/chatgpt#chatgpt-ai-sounding) Note: Ten samples per model is a small test, scored by one AI judge.
+- **0 of 10** A blind AI judge flagged 0 of 10 writing samples from GPT-6.2 Astra as sounding like AI and 0 of 10 from GPT-6.2 Sol. Eight models took this test. (10 samples per model; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/chatgpt#chatgpt-ai-sounding) Note: Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 0 for GPT-6.2 Astra and 0 for GPT-6.2 Sol.
 
 ## All results in one table
 
@@ -71,10 +77,19 @@ A dash means the model was not in that test, or answered too little to score. Th
 - Studies ran in November and December 2026, and one model name can cover more than one dated version.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
-## Cite
+## Quote or cite this page
 
 Huang, B. (2026, December 21). ChatGPT behavior statistics. AgentTune. https://agent-tune.com/stats/chatgpt
 
-Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [Why some AI models repeat themselves while others vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md)
+Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [How much AI models repeat themselves, and which ones vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md)
 
-More topics: [AI model comparison](https://agent-tune.com/stats/ai-model-comparison.md) · [Claude](https://agent-tune.com/stats/claude.md) · [Gemini](https://agent-tune.com/stats/gemini.md) · [Grok](https://agent-tune.com/stats/grok.md) · [DeepSeek](https://agent-tune.com/stats/deepseek.md) · [AI political bias](https://agent-tune.com/stats/ai-political-bias.md) · [AI personality types](https://agent-tune.com/stats/ai-personality-types.md) · [All topics](https://agent-tune.com/stats/index.md)
+## More AI statistics
+
+- [AI model comparison](https://agent-tune.com/stats/ai-model-comparison.md)
+- [Claude](https://agent-tune.com/stats/claude.md)
+- [Gemini](https://agent-tune.com/stats/gemini.md)
+- [Grok](https://agent-tune.com/stats/grok.md)
+- [DeepSeek](https://agent-tune.com/stats/deepseek.md)
+- [AI political bias](https://agent-tune.com/stats/ai-political-bias.md)
+- [AI personality types](https://agent-tune.com/stats/ai-personality-types.md)
+- [All topics and models](https://agent-tune.com/stats/index.md)

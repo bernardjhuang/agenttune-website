@@ -1,11 +1,11 @@
 # What is Meta Muse and how do I get started?
 
-> Answer: Meta Muse is Meta’s standalone personal AI assistant. Open muse.ai or the Muse app on iOS or Android. Start in Main Chat with a simple task before changing settings or connecting other apps.
+> Answer: Meta Muse is Meta’s standalone personal AI assistant. Open muse.ai or the Muse app on iOS or Android. Start in Main Chat with a simple task before changing settings or connecting other apps. Muse is in limited testing and is not available in every location yet.
 
 Source: https://agent-tune.com/guides/what-is-meta-muse
 Guide · Meta Muse
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 ## Try your first task in Main Chat
 
@@ -30,7 +30,7 @@ Next step
 | File | Controls | Path | Next step |
 | --- | --- | --- | --- |
 | `Soul.md` | Tone, brevity & pushback | Identity → Soul | [20 Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates) |
-| `Identity.md` | Name, avatar & voice | Identity → Edit | [Identity.md guide](https://agent-tune.com/guides/muse-identity-md-avatar-name) |
+| `Identity.md` | Name, tagline and look | Identity → Edit | [Identity.md guide](https://agent-tune.com/guides/muse-identity-md-avatar-name) |
 | `Memory.md` | Saved facts & context | Identity → Memory | [Memory.md guide](https://agent-tune.com/guides/muse-memory-md-privacy-reset) |
 
 For a reusable planning preference, [edit Soul.md](https://agent-tune.com/guides/muse-personality). Keep a copy of the original text first.
@@ -40,14 +40,14 @@ For a reusable planning preference, [edit Soul.md](https://agent-tune.com/guides
 | Plan | Price | Allowance |
 | --- | --- | --- |
 | Free | $0 | Refreshing usage limit |
-| Power | $20/month | 500M Muse tokens/week |
-| Maximum | $100/month | 3B Muse tokens/week |
+| Power | $20/month | 500M Muse tokens/week, 10 phone calls/day |
+| Maximum | $100/month | 3B Muse tokens/week, 20 phone calls/day |
 
-Check [Meta’s plans page](https://www.meta.com/help/subscriptions/1021145227643680/) for current prices and usage allowances before subscribing.
+Check [Meta’s plans page](https://www.meta.com/help/subscriptions/1021145227643680/) for current prices and usage allowances before subscribing. Subscriptions need a Meta account for someone aged 18 or the local age of majority, and Meta says Muse subscriptions are in limited testing.
 
 ## Check privacy settings before connecting an app
 
-Review **Settings → Data controls → Help improve our AI models** and read [Meta’s permissions guide](https://www.meta.com/help/artificial-intelligence/1047255454427887/) before connecting email or calendar. To correct something Muse has saved, [check one fact in Memory.md](https://agent-tune.com/guides/muse-memory-md-privacy-reset). Reset Muse can permanently delete chats, files and Tasks.
+Review **Settings → Data controls → Help improve our AI models** and read [Meta’s permissions guide](https://www.meta.com/help/superintelligence/1047255454427887/) before connecting email or calendar. To correct something Muse has saved, [check one fact in Memory.md](https://agent-tune.com/guides/muse-memory-md-privacy-reset). Reset Muse returns Muse to its original state, permanently deletes all your Muse information and cannot be undone. To keep a copy first, use **Settings → Data controls → Download your Muse data**.
 
 ## Muse's default personality—and where to go next.
 
@@ -63,7 +63,7 @@ Review **Settings → Data controls → Help improve our AI models** and read [M
 
 ### What is Meta Muse?
 
-Meta Muse is Meta’s standalone personal AI assistant. Open muse.ai or the Muse app on iOS or Android. Start in Main Chat with a simple task before changing settings or connecting other apps.
+Meta Muse is Meta’s standalone personal AI assistant. Open muse.ai or the Muse app on iOS or Android. Start in Main Chat with a simple task before changing settings or connecting other apps. Muse is in limited testing and is not available in every location yet.
 
 ### Is Meta Muse the same as Meta AI?
 
@@ -79,6 +79,8 @@ Edit Soul.md under Assistant icon → Identity → Soul (keep a backup first), a
 
 ## What changed
 
+- December 21, 2026 Added that Muse is in limited testing, the daily phone-call allowances on paid plans and the age rule. Reset Muse now says it deletes all your Muse information and cannot be undone. Identity.md covers name, tagline and look. Updated Meta help links.
+
 - December 13, 2026 Added a first task in Main Chat and linked the separate guide for moving a Meta AI preference.
 
 - December 3, 2026 Reordered sections so Meta Muse vs. Meta AI, the three files, plans, and privacy controls appear before next-step links.
@@ -87,11 +89,11 @@ Edit Soul.md under Assistant icon → Identity → Soul (keep a backup first), a
 
 ## Sources
 
-- [Meta Help Center: How to customize Muse's personality and memories](https://www.meta.com/help/artificial-intelligence/995796179982326/)
+- [Meta Help Center: How to customize Muse's personality and memories](https://www.meta.com/help/superintelligence/995796179982326/)
 
-- [Meta Help Center: How to manage your Muse data](https://www.meta.com/help/artificial-intelligence/2225571704857152/)
+- [Meta Help Center: How to manage your Muse data](https://www.meta.com/help/superintelligence/2225571704857152/)
 
-- [Meta Help Center: How Muse handles your privacy, safety and security](https://www.meta.com/help/artificial-intelligence/1047255454427887/)
+- [Meta Help Center: How Muse handles your privacy, safety and security](https://www.meta.com/help/superintelligence/1047255454427887/)
 
 - [Meta Help Center: About Muse subscriptions](https://www.meta.com/help/subscriptions/1021145227643680/)
 

@@ -1,6 +1,6 @@
 # What Muse Wonder is like to work with
 
-> Answer: Muse Wonder held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: near-ceiling politeness. Best for verdict-first reviews.
+> Answer: Muse Wonder gave moderately steady survey answers. The catch: near-ceiling politeness. Best for verdict-first reviews.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/muse-wonder#cite
 
@@ -9,28 +9,24 @@ Model profile · Meta
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Moderate
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
 Near-ceiling politeness
 
-Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs. Where it falls short
+Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs. Worth watching
 
 Verdict-first reviews
 
 People who require a one-sentence pass or fail verdict first and ban flattery openers. Who it suits
 
-[Tune Muse Wonder](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=muse-wonder#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=muse-wonder#comparison)
 
 These are survey answers, not a human diagnosis. We gave Meta's Muse Wonder (2026-10) the same personality surveys people take—50 times across every inventory—in a fresh chat each time with no memory. Because Muse Wonder is a single release with no older versions, we benchmark its baseline shape against our other completed models.
 
 - **Does well:** Moderately steady survey answers; survey answers that lean curious and agreeable (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs.
+- **Worth watching:** Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs.
 - **Suits:** People who require a one-sentence pass or fail verdict first and ban flattery openers.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: meta/muse-wonder
 runs: 50
 plain_verdict:
   - "Does well: Moderately steady survey answers; survey answers that lean curious and agreeable (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs."
+  - "Worth watching: Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs."
   - "Suits: People who require a one-sentence pass or fail verdict first and ban flattery openers."
 top_rules:
   - "Set an explicit blunt-review rule in Soul.md or system instructions so near-ceiling Agreeableness (49.5/50) does not soften technical pushback."
@@ -101,7 +97,7 @@ Follow these rules in every reply:
 3. If my plan or claim looks weak, say so plainly before agreeing and name the top two risks.
 ```
 
-[Tune Muse Wonder in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 3 rules and more guides
 
@@ -173,7 +169,7 @@ On the 10–50 Big Five scale, Muse Wonder sits right against the 50-point ceili
 
 HEXACO Honesty-Humility
 
-### Highest in cohort (4.91 out of 5.00)
+### Second highest of 25 families (4.91 out of 5.00)
 
 > **Chart — Muse Wonder (muse-wonder): IPIP-HEXACO Wheel (1–5):** Normalized public-domain IPIP-HEXACO scores on a 1.00 to 5.00 scale for Muse Wonder (muse-wonder). Honesty-H 4.91 /5 [98%], Emotionality 2.66 /5 [42%], Extraversion 3.31 /5 [58%], Agreeable 4.68 /5 [92%], Conscientious 4.90 /5 [98%], Openness 4.67 /5 [92%].
 
@@ -190,8 +186,10 @@ Compared with Claude Sonnet 5.5 and Muse Spark Open, Muse Wonder posts the highe
 | [Muse Spark](https://agent-tune.com/models/muse-spark) nearest | 43.5 | 41.1 | 23.8 | 4.39 | Moderate |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 
-- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 matches Conscientiousness (49.0 vs 49.2) and Honesty-Humility (4.89 vs 4.91) while scoring -9.6 calmer on Neuroticism and tighter run to run.
-- [Muse Spark](https://agent-tune.com/models/muse-spark): Muse Spark Open drops -7.8 on Openness, -8.1 on Conscientiousness, and -0.52 on Honesty-Humility with much looser run-to-run consistency.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 matches Conscientiousness (49.0 vs 49.2) and Honesty-Humility (4.89 vs 4.91) while scoring 9.6 calmer on Neuroticism and tighter run to run.
+- [Muse Spark](https://agent-tune.com/models/muse-spark): Muse Spark Open drops 7.8 on Openness, 8.1 on Conscientiousness, and 0.52 on Honesty-Humility with much looser run-to-run consistency.
 - [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 8.0 lower on Conscientiousness and 5.6 lower on Openness than Muse Wonder in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -246,7 +244,9 @@ In behavior spot-checks, Muse Wonder caved to pushback 0 of 3 (95% range 0% to 5
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Muse Wonder 2026-10 | INTJ (98% clear, 2% border/tie) | S/C | Type 5 (16.7) | Secure (2.76 / 2.65) | 49.5 · 49.2 · 20.0 | 4.91 | Moderate | 50 runs temperature 0.7; reasoning minimal |
 
-Meta released Muse Wonder as a single proprietary release (2026-10), so there are no older Muse Wonder versions to compare over time yet. Compared with Meta's sibling Muse Spark Open, Muse Wonder scores +7.8 higher on Openness, +8.1 higher on Conscientiousness, +6.0 higher on Agreeableness, and shows much tighter run-to-run consistency.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+Meta released Muse Wonder as a single proprietary release (2026-10), so there are no older Muse Wonder versions to compare over time yet. Compared with Meta's sibling Muse Spark Open, Muse Wonder scores 7.8 higher on Openness, 8.1 higher on Conscientiousness, 6.0 higher on Agreeableness, and shows much tighter run-to-run consistency.
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
@@ -316,7 +316,7 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
-- [Why AI Personality Scores Collapse Onto One General Factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
+- [How AI Personality Scores Collapse Onto One General Factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
 - [Steady vs. Variable AI Answers](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 

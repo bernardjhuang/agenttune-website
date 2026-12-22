@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/claude-code-personality
 [Guides](https://agent-tune.com/guides/) / Guide · Claude Code
 
-[Which file wins?](https://agent-tune.com/guides/claude-code-personality#four-instruction-layers) · [One-command install](https://agent-tune.com/guides/claude-code-personality#twenty-second-setup)
+[Which file wins?](https://agent-tune.com/guides/claude-code-personality#four-instruction-layers) · [One-command install](https://agent-tune.com/guides/claude-code-personality#install-a-ready-made-style)
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 3, 2026 · [Claude Code docs ↗](https://code.claude.com/docs/en/output-styles)
 
@@ -42,18 +42,18 @@ Should we split this repo into two packages?
 
 **Expect:** one recommendation in the first line, no "I think" or "it depends", and no closing offer. If the style did not load, restart and run /output-style again.
 
-## The twenty-second setup.
+## Install a ready-made style in one command.
 
 Install a ready-made style into `~/.claude/output-styles/` and activate it:
 
 Paste into: Your terminal (installs ~/.claude/output-styles/agenttune-mbti-intj.md)
 
 ```markdown
-tuning_dir=$(mktemp -d ./agenttune.XXXXXX) &&\
+tuning_dir=$(mktemp -d) &&\
   curl --fail --show-error --location https://agent-tune.com/output-styles/agenttune-mbti-intj.md \
   --output "$tuning_dir/style.md" &&\
   mkdir -p ~/.claude/output-styles &&\
-  (set -C; cat "$tuning_dir/style.md" > ~/.claude/output-styles/agenttune-mbti-intj.md)
+  (set -C; cat "$tuning_dir/style.md" > ~/.claude/output-styles/agenttune-mbti-intj.md); rm -rf "$tuning_dir"
 ```
 
 1. Restart Claude Code (styles load at startup).

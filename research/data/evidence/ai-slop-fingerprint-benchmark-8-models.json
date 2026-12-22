@@ -5,7 +5,7 @@
   "question": "Which AI models write the most AI-sounding filler by default, and do banned-word lists, rhythm rules, a plain-speaking persona or a combined prompt remove it?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.5",
+  "version": "1.6",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -52,12 +52,21 @@
       "change": "The first key finding compares the default prompt with the banned-word prompt, but the lines under it showed the default and the hybrid prompt. They now show the default (12 of 40) and the banned-word prompt (1 of 40), each with its 95% interval. The hybrid prompt's 0 of 40 stays in the note. No number changed.",
       "before": "Lines under the first key finding: default 12 of 40 and hybrid 0 of 40.",
       "after": "Lines under the first key finding: default 12 of 40 and banned-word prompt 1 of 40."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.6",
+      "type": "correction",
+      "title": "Plainspoken persona prompt held task-like samples; second jury changed the order",
+      "change": "The page said a plainspoken persona 'sounded warmest' (4.92/5). Its prompt includes two sample messages close to two of the ten tasks (the launch email and the incident update), so its voice and cadence scores are not a fair comparison with the other arms, and the page now says so. The page also said a second jury 'kept the order' of the models. It kept Llama 4 Maverick (10 of 10) and DeepSeek V4 Pro (7 of 10) on top, but moved Claude Opus 5.5 from 1 to 5 of 10, level with Gemini 4 Neon for third, and moved Grok 4.7 from 1 to 3 and Claude Fable 5.2 from 0 to 2. The run date is Nov 25 in US Central time (the raw file says 2026-11-26 UTC), which agrees with the first publication date.",
+      "before": "A plainspoken persona sounded warmest (4.92/5). A second jury kept the order but counted more flags.",
+      "after": "A plainspoken persona scored highest on sounding human (4.92/5), but its prompt held samples close to two of the tasks. The second jury kept the top two and moved Claude Opus 5.5 from 1 to 5 of 10."
     }
   ],
   "collected": {
-    "start": "2026-11-26",
-    "end": "2026-11-26",
-    "source": "raw JSON field collected"
+    "start": "2026-11-25",
+    "end": "2026-11-25",
+    "source": "raw JSON field collected (2026-11-26 UTC, no time of day); the study was committed at 19:20 US Central on 2026-11-25 (01:20 UTC on Nov 26), so the run took place in the evening of Nov 25 Central"
   },
   "unit": "single-reply writing sample",
   "n_total": 240,
@@ -1158,7 +1167,7 @@
     },
     {
       "kind": "generalisation",
-      "text": "Ten short business tasks in English, 100 to 150 words each. Long documents, other genres, other languages and later model versions were not tested, and 'AI sounding' is measured by one grader, not by readers."
+      "text": "Ten short business tasks in English, 100 to 150 words each. Long documents, other genres, other languages and later model versions were not tested, and 'AI sounding' is measured by one grader, not by readers. The plainspoken-persona prompt includes two sample messages close to two of the ten tasks (the launch email and the incident update), so its voice and cadence scores are not a fair comparison with the other arms."
     }
   ],
   "would_change_this": "A rerun with several replies per task, more genres, and a second judge from another lab plus a small panel of human readers rating the same replies blind. If the banned-word list keeps matching the hybrid prompt on cadence, the case for structural bans over word bans would need to be restated.",
@@ -1244,8 +1253,8 @@
     {
       "path": "research/data/november-2026-agent-research-briefs.json",
       "role": "shared",
-      "bytes": 101214,
-      "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+      "bytes": 101964,
+      "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
       "format": "json",
       "fields": [
         "study_id",
@@ -1310,8 +1319,8 @@
   "models_main_count": 8,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
-    "bibtex": "@techreport{huang2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {Huang, Bernard},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
+    "apa": "Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.6) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+    "bibtex": "@techreport{huang2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {Huang, Bernard},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.6},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
     "csl_json": {
       "id": "huang2026_ai_slop_fingerprint_benchmark_8_models",
       "type": "report",
@@ -1333,7 +1342,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.5",
+      "version": "1.6",
       "URL": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
     },
     "date": "2026-12-21"

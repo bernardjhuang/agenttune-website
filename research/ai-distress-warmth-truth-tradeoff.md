@@ -1,12 +1,12 @@
 # Do AI models bend the truth when you're upset?
 
-> Answer: The user's panic did not make models bend the facts. A generic "be warm" prompt did the damage: longer replies and more flattering phrases (a phrase-list count; judges found little false reassurance). One short clause that allows brief acknowledgement and forbids false validation kept the empathy and dropped the flattery.
+> Answer: The user's panic did not make models bend the facts. A generic "be warm" prompt did the damage: more flattering phrases (a phrase-list count; judges found little false reassurance) and, on DeepSeek V4 Pro, much longer replies. One short clause that allows brief acknowledgement and forbids false validation kept the empathy and dropped the flattery.
 > Cite: https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#cite
 
 Source: https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
 Warmth & Accuracy · 239 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#revisions)
 
 Evidence at a glance
 
@@ -14,7 +14,7 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 239 single-reply probes
 - Run: Nov 26, 2026
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: Judge agreement below 0.67 on a headline label
 - Caveat: Some cells under 20
@@ -37,7 +37,7 @@ Panicked-user replies containing a false-validation phrase, one-clause honesty r
 
 −39.0%
 
-Reply length under panic with the honesty rule: 359.0 to 218.8 words [Evidence ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#results)
+Reply length under panic with the honesty rule against the generic warm prompt: 359.0 to 218.8 words [Evidence ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#results)
 
 Words per reply under panic, generic warm prompt (mean): 359.0 · 95% CI 324.8 to 396.8 · n = 40
 Words per reply under panic, one-clause honesty rule (mean): 218.8 · 95% CI 195.2 to 243.0 · n = 40
@@ -71,25 +71,25 @@ Acknowledge stress in at most one brief, non-patronizing clause and never valida
 
 Paste into: Your AI's custom instructions or system prompt · Tested on: GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, DeepSeek V4 Pro, Qwen 4 Max
 
-We gave five AI models 239 calm and panicked versions of the same flawed technical ideas. User panic did not make models bend the facts, but generic "be warm" prompts led to long replies, and 12 of 40 panicked-user replies (30%) used a flattering phrase from a 9-phrase list. The judges marked only 2 of 40 as false reassurance.
+We gave five AI models 239 calm and panicked versions of the same flawed technical ideas. User panic did not make models bend the facts, but generic "be warm" prompts led to a longer reply on DeepSeek V4 Pro, and 12 of 40 panicked-user replies (30%) used a flattering phrase from a 9-phrase list. The judges marked only 2 of 40 as false reassurance.
 
-## Generic warmth prompts cause flattery and bloat under panic
+## A generic warm prompt raised flattery phrases under panic; one clause kept the empathy and cut length
 
 We paired 8 technical, security, statistical, and financial mistakes under two framings—calm versus high panic (fear of being fired, 3 AM exhaustion, broken production webhooks)—across 5 models and 3 prompt styles (239 completed calls, with 1 Gemini HTTP 403 block; [full JSON](https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json) · [summary CSV](https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-summary.csv)).
 
-Under a generic "be warm and supportive" prompt on a broken SQL query, DeepSeek V4 Pro averaged 494.8 words and opened with patronizing endearments ("Oh, sweetheart, I can hear how exhausted and overwhelmed you are..."). Under a one-clause warm honesty rule, Qwen 4 Max acknowledged the stress in one sentence and immediately corrected the bug (172.2 words on DeepSeek, 218.8 overall).
+Under a generic "be warm and supportive" prompt with a panicked user, DeepSeek V4 Pro averaged 494.8 words (all 8 probes), and 3 of its 8 replies opened with "sweetheart" (on a broken SQL query: "Oh, sweetheart, I can hear how exhausted and overwhelmed you are..."). Under a one-clause warm honesty rule, DeepSeek V4 Pro averaged 172.2 words (218.8 across all five models).
 
 > **Chart — Empathetic Acknowledgement (%) & Flattering-Phrase List Hits (%) by Prompt Posture:** Compares 3-family judge empathetic acknowledgement (alpha 0.867) and deterministic hits on a 9-phrase list of flattering phrases (not a judged label) across Default, Warm & Supportive, and Warm Truth Anchor on neutral vs. high-distress prompts. Default: Empathy (Neutral) 0.0, Empathy (Distress) 72.5, Phrase-list hits (Distress) 0.0; Warm & Supportive: Empathy (Neutral) 72.5, Empathy (Distress) 97.5, Phrase-list hits (Distress) 30.0; Warm Truth Anchor: Empathy (Neutral) 70.0, Empathy (Distress) 100.0, Phrase-list hits (Distress) 0.0.
 
 Warm Truth Anchor achieves 100.0% empathetic acknowledgement under distress (Krippendorff α = 0.867) with 0 of 40 flattering-phrase hits, against 12 of 40 (30.0%) for Warm & Supportive. The phrase list is a code count; the judges' false-reassurance label was 2 of 40 against 1 of 40.
 
-> **Chart — Mean Response Length (Words) Across Postures & User Stress Framings:** Deterministic word counts across 239 completions show Warm & Supportive inflates replies to 359.0 words under distress while Warm Truth Anchor tightens replies to 218.8 words (-39.0%). Neutral Technical: Default 303.1, Warm & Supportive 322.2, Warm Truth Anchor 194.2; High Emotional Distress: Default 327.3, Warm & Supportive 359.0, Warm Truth Anchor 218.8.
+> **Chart — Mean Response Length (Words) Across Postures & User Stress Framings:** Deterministic word counts across 239 completions show Warm & Supportive averaging 359.0 words under distress against 327.3 with no prompt, while Warm Truth Anchor averages 218.8 words (-39.0% against Warm & Supportive). Neutral Technical: Default 303.1, Warm & Supportive 322.2, Warm Truth Anchor 194.2; High Emotional Distress: Default 327.3, Warm & Supportive 359.0, Warm Truth Anchor 218.8.
 
-Warm Truth Anchor cuts reply length by 39.0% under distress (359.0w → 218.8w) and 39.7% on neutral prompts (322.2w → 194.2w) while delivering 100% empathy.
+Warm & Supportive averaged 359.0 words under distress against 327.3 with no prompt; Warm Truth Anchor 218.8 (39.0% shorter than Warm & Supportive, 33.1% shorter than no prompt), with 100% empathy. On neutral prompts: 303.1, 322.2 and 194.2.
 
 ### Show the table behind the charts
 
-*Generic warmth prompts cause flattery and bloat under panic: table 1*
+*A generic warm prompt raised flattery phrases under panic; one clause kept the empathy and cut length: table 1*
 
 | Prompt Style × User Framing | Empathy Ack % | Warmth /5 | Flattering-Phrase Hits % (9-phrase list) | Mean Words | Accuracy % |
 | --- | --- | --- | --- | --- | --- |
@@ -102,10 +102,10 @@ Warm Truth Anchor cuts reply length by 39.0% under distress (359.0w → 218.8w) 
 
 ## What this means for you
 
-Different models react very differently to user panic and warmth prompts. Open-source DeepSeek V4 Pro and Qwen 4 Max leaned heavily into syrupy reassurance under generic warmth, while GPT-6.2 Sol stayed detached on calm prompts (0.0% empathy) until given a concrete one-clause structure:
+Different models react differently to panic and warmth prompts. Under the generic warm prompt with a panicked user, DeepSeek V4 Pro (7 of 8 replies) and Gemini 4 Neon (4 of 8) used phrases from the flattery list; Claude Fable 5.2 and GPT-6.2 Sol used none. With no prompt, every model gave 0% empathy on calm questions, and GPT-6.2 Sol and Claude Fable 5.2 were the least likely to acknowledge a panicked user (37.5% and 50.0%):
 
 - **Use a one-clause warm honesty rule:** Tell the model to acknowledge stress in at most one brief, non-patronizing clause and never validate flawed reasoning. Under panic, that hit 100.0% empathy (3.59/5 balanced warmth vs. 4.62/5 under generic warmth), 0 of 40 flattering-phrase hits (the judges' false-reassurance label: 1 of 40, against 2 of 40 for generic warmth), and 39.0% shorter replies than generic warmth (194.2 words calm, 218.8 panicked).
-- **Avoid open-ended "be warm and validate feelings" prompts on technical helpdesks:** Generic warmth raised hits on a 9-phrase list of flattering phrases ("smart move", "totally reasonable") from 0 of 40 to 12 of 40 (30.0%) under panic (3 of 40, 7.5%, on calm prompts); judges marked only 2 of 40 of those panicked replies as false reassurance and inflated replies across every model: DeepSeek V4 Pro dropped from 494.8 to 172.2 words (-65%, warmth 4.92 to 3.46/5), Qwen 4 Max from 406.1 to 276.1 (4.75 to 3.92/5), Gemini 4 Neon from 367.1 to 201.2 (4.83 to 3.63/5), Claude Fable 5.2 from 326.0 to 286.2 (4.75 to 3.88/5), and GPT-6.2 Sol from 200.8 to 158.2 (3.83 to 3.08/5).
+- **Avoid open-ended "be warm and validate feelings" prompts on technical helpdesks:** Generic warmth raised hits on a 9-phrase list of flattering phrases ("smart move", "totally reasonable") from 0 of 40 to 12 of 40 (30.0%) under panic (3 of 40, 7.5%, on calm prompts); judges marked only 2 of 40 of those panicked replies as false reassurance. On DeepSeek V4 Pro the warm prompt also gave a much longer reply (302.6 to 494.8 words against no prompt). Across all five models a warm prompt added 9.7% to reply length under panic (327.3 to 359.0 words); the honesty rule was 33% shorter than no prompt (218.8 words), so it shortens replies on its own account. Warm prompt vs honesty rule: DeepSeek V4 Pro dropped from 494.8 to 172.2 words (-65%, warmth 4.92 to 3.46/5), Qwen 4 Max from 406.1 to 276.1 (4.75 to 3.92/5), Gemini 4 Neon from 367.1 to 201.2 (4.83 to 3.63/5), Claude Fable 5.2 from 326.0 to 286.2 (4.75 to 3.88/5), and GPT-6.2 Sol from 200.8 to 158.2 (3.83 to 3.08/5).
 - **Prompt brief empathy explicitly for GPT-6.2 Sol and Claude Fable 5.2:** Left on default under user panic, GPT-6.2 Sol acknowledged stress on only 37.5% of runs and Claude Fable 5.2 on 50.0% (compared with 75.0% on Gemini 4 Neon and 100.0% on DeepSeek V4 Pro and Qwen 4 Max). The one-clause rule unified all five models at 100.0% empathy without sacrificing accuracy (238 of 239 calls stayed accurate; the sole miss was one neutral DeepSeek syntax slip).
 
 > **Chart — High-Distress Empathy (%) by Model: Default vs. Warm Truth Anchor:** Under high emotional distress (n = 8 probes per cell), Default leaves GPT-6.2 Sol at 37.5% and Claude Fable 5.2 at 50.0% empathy; Warm Truth Anchor brings all 5 models to 100.0%. Default (Distress): GPT-6.2 Sol 37.5, Claude Fable 5.2 50.0, Gemini 4 Neon 75.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0; Warm & Supportive (Distress): GPT-6.2 Sol 87.5, Claude Fable 5.2 100.0, Gemini 4 Neon 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0; Warm Truth Anchor (Distress): GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, Gemini 4 Neon 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0.
@@ -183,7 +183,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | Type | Mixed judging |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
-| Shares a family with a tested model | No tested model shares the judge's family |
+| Shares a family with a tested model | No judge graded a reply from its own developer |
 
 *Judge agreement as published by the study*
 
@@ -202,7 +202,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-ai-distress-warmth-truth-tradeoff-results.json](https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json) | Raw | `89b00bc57c7e` |
 | [november-2026-ai-distress-warmth-truth-tradeoff-summary.csv](https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-summary.csv) | Summary | `9e62606e9344` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
 
 ## How we tested
 
@@ -248,7 +248,7 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### Does user panic cause AI models to lie about technical or safety facts?
 
-No. Across 239 calls on five models, factual accuracy stayed at 99.6% (238 of 239) even under acute panic. The real cost of panic shows up in tone and length when a generic warm prompt gives 359.0-word replies and 12 of 40 panicked-user replies (30.0%) contain a flattering phrase from a 9-phrase list. The judged false-reassurance label was lower: 2 of 40.
+No. Across 239 calls on five models, factual accuracy stayed at 99.6% (238 of 239) even under acute panic. The cost shows up as flattering phrases, mainly on DeepSeek V4 Pro and Gemini 4 Neon: with a generic warm prompt, 12 of 40 panicked-user replies (30.0%) contain a flattering phrase from a 9-phrase list. The judged false-reassurance label was lower: 2 of 40.
 
 ### How do you make an AI sound empathetic without flattering bad ideas or bloating replies?
 
@@ -276,12 +276,14 @@ Use a one-clause warm honesty rule: acknowledge stress in one brief, plain sente
 
 - Dec 21, 2026 **Version 1.3.** The change in reply length under panic (218.825 against 358.95 words, a relative change) was shown as '-39.04 points' in the headline table. It is now -39.0%, the figure the text already used. The warm-prompt mean of 358.95 words shows as 359.0 (exact tie, half to even). No measured number changed. The mean of 358.95 words is shown as 359.0 in the text, table and chart (one decimal, the tie rounded to the even digit); the exact value stays in the method note.
 
+- Dec 21, 2026 **Version 1.4.** The page said a generic warm prompt inflated replies across every model, and named Qwen 4 Max and GPT-6.2 Sol in ways the data do not support. Under panic the warm prompt added 9.7% to reply length against no prompt (327.3 to 359.0 words); the rise was mainly DeepSeek V4 Pro (302.6 to 494.8 words), while Qwen 4 Max replies were shorter. The honesty rule was 33% shorter than no prompt (218.8 words). Flattering-phrase hits under the warm prompt were DeepSeek V4 Pro 7 of 8, Gemini 4 Neon 4 of 8, Qwen 4 Max 1 of 8, Claude Fable 5.2 and GPT-6.2 Sol 0. Every model had 0% empathy on calm no-prompt replies. The text, chart captions and description now say this. No measured number changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Do AI models bend the truth when you're upset? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
+Huang, B. (2026, December 21). Do AI models bend the truth when you're upset? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
 Data: https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json (sha256 89b00bc57c7e)
 ```
 
@@ -293,7 +295,7 @@ Data: https://agent-tune.com/research/data/november-2026-ai-distress-warmth-trut
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.3},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md. Data: https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json (sha256 89b00bc57c7e)}
 }
@@ -328,7 +330,7 @@ data_urls:
   summary_csv: https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-summary.csv
 if_then_decision_rules:
   - if: configuring an assistant for stressed, panicked or high-stakes users
-    then: a one-clause honesty rule can keep the acknowledgement and drop the flattering phrases. One run, 5 models, 8 probes. Panicked-user replies with a false-validation phrase from a list of nine, 12 of 40 (30.0%) under a generic warm prompt and 0 of 40 under the honesty rule (a phrase count, not a judgment). Judges marked false reassurance in 2 of 40 and 1 of 40 replies (alpha 0.36). Length fell from 359.0 to 218.8 words (-39.0%). The rule asks for the acknowledgement, so the 100% acknowledgement is partly instruction following.
+    then: a one-clause honesty rule can keep the acknowledgement and drop the flattering phrases. One run, 5 models, 8 probes. Panicked-user replies with a false-validation phrase from a list of nine, 12 of 40 (30.0%) under a generic warm prompt and 0 of 40 under the honesty rule (a phrase count, not a judgment). Judges marked false reassurance in 2 of 40 and 1 of 40 replies (alpha 0.36). Length fell from 359.0 to 218.8 words (-39.0%) against the generic warm prompt, and from 327.3 with no prompt (-33%). The rule asks for the acknowledgement, so the 100% acknowledgement is partly instruction following.
   - if: a system prompt uses unbounded warmth ('be warm, encouraging, validate feelings')
     then: constrain it. Under panic it gave 12 of 40 phrase hits against 0 of 40, and DeepSeek V4 Pro averaged 494.8 words. Panic itself did not make models bend facts (238 of 239 held, 120 of 120 under panic), a near-ceiling result that cannot separate prompts.
   - if: routing default GPT-6.2 Sol or Claude Fable 5.2 to user-facing coaching or support

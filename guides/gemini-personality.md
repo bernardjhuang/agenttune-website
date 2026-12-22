@@ -7,7 +7,7 @@ Source: https://agent-tune.com/guides/gemini-personality
 
 On Android, open the menu and tap your profile picture, then **Personal Intelligence → Instructions for Gemini**.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 12, 2026 · [Gemini help ↗](https://support.google.com/gemini/answer/16598625?hl=en)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Gemini help ↗](https://support.google.com/gemini/answer/16598625?hl=en)
 
 ## Try an everyday preference
 
@@ -19,14 +19,14 @@ Paste into: Gemini → Settings → Personal Intelligence → Instructions for G
 Start with the answer, then give one example.
 ```
 
-Try it in a new chat. To change one kind of task, such as editing, use a skill or a Gem instead.
+Try it in a new chat. To change one kind of task, such as editing, use a skill instead.
 
 ## Create an editor or tutor
 
-Google is [moving Gems to skills](https://support.google.com/gemini/answer/18560919) for personal accounts starting in November 2026, with work and school accounts to follow in 2027. Check which controls your account shows on the web.
+Google [moved Gems to skills](https://support.google.com/gemini/answer/18560919). It removed Gems for personal accounts on December 17, 2026 and recreated them as skills. Check which controls your account shows on the web.
 
 - **Skills:** Choose Customize → Skills → Create → Create manually. If Customize is missing, look under More. Add a name, description and instructions. Skills are rolling out to adults with personal accounts.
-- **Gems:** If your account still has Gems, open Settings → Gems → New Gem. Name it, enter instructions and save.
+- **Gems:** Google removed Gems for personal accounts on December 17, 2026 and moved them to skills. Work accounts keep Gems until March 2027 and school accounts until June 2027.
 
 For example, try this editing instruction.
 
@@ -38,22 +38,22 @@ Keep my tone. Return a revised draft and flag any new factual claims.
 
 Next step
 
-[Best Gemini Gems, Saved Info & GEMINI.md templates (.md downloads) →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
+[Gemini Gems are now skills: 20 templates (.md downloads) →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
 
-## Four downloadable Gemini & Gem starter templates.
+## Four downloadable Gemini & skill starter templates.
 
 | Template | Best use | Download / Preview |
 | --- | --- | --- |
 | Saved Info Global Default | Instructions for Gemini (global answer-first tone) | [Download .md](https://agent-tune.com/resources/gemini/saved-info-concise-default.md) · [Preview →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates#1-saved-info-global-default) |
-| No-Fluff Search Brief Gem | Custom Gem (tight alternative to AI Overviews) | [Download .md](https://agent-tune.com/resources/gemini/gem-no-fluff-search-brief.md) · [Preview →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates#2-no-fluff-search-brief-gem) |
-| Senior Code Reviewer Gem | Custom Gem (bugs, auth flaws & SQL first) | [Download .md](https://agent-tune.com/resources/gemini/gem-senior-code-reviewer.md) · [Preview →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates#3-senior-code-reviewer-gem) |
+| No-Fluff Search Brief skill | Skill (tight alternative to AI Overviews) | [Download .md](https://agent-tune.com/resources/gemini/gem-no-fluff-search-brief.md) · [Preview →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates#2-no-fluff-search-brief-gem) |
+| Senior Code Reviewer skill | Skill (bugs, auth flaws & SQL first) | [Download .md](https://agent-tune.com/resources/gemini/gem-senior-code-reviewer.md) · [Preview →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates#3-senior-code-reviewer-gem) |
 | Workspace GEMINI.md | `~/.gemini/GEMINI.md` or repo root | [Download .md](https://agent-tune.com/resources/gemini/gemini-md-workspace.md) · [Preview →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates#4-workspace-gemini-md) |
 
-Want all 20 templates? Open our [**20 Gemini Gems & Saved Info Templates Gallery →**](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
+Want all 20 templates? Open our [**20 Gemini skill & Saved Info Templates Gallery →**](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
 
 ## Everyday chats, Gemini Live and coding
 
-Use Instructions for Gemini for everyday habits and a skill or Gem for repeatable tasks. Keep separate coding preferences in `GEMINI.md`. To change the speaking voice, see [Gemini Live settings](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence).
+Use Instructions for Gemini for everyday habits and a skill for repeatable tasks. Keep separate coding preferences in `GEMINI.md`. To change the speaking voice, see [Gemini Live settings](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence).
 
 ## Gemini's default personality in our tests.
 
@@ -84,13 +84,15 @@ GEMINI.md is the Markdown rules file read by Gemini CLI and Code Assist. Put per
 
 ### Where did my Gems go?
 
-Google is moving personal accounts to skills. Look for Customize in the Gemini web sidebar, then open Skills.
+Google removed Gems for personal accounts on December 17, 2026 and recreated them as skills. Look for Customize in the Gemini web sidebar, then open Skills. Work accounts keep Gems until March 2027 and school accounts until June 2027.
 
 ### What personality type does Gemini test as by default?
 
 Across 100 fresh chats each, Gemini 4 Neon tested as 82 INTJ / 18 ISTJ (49.3/50 Conscientiousness) and Gemini 4 Argon tested as 66 ISTJ / 34 INTJ (49.0/50), both at the 10.0 Neuroticism floor.
 
 ## What changed
+
+- December 21, 2026 Google removed personal Gems on December 17, 2026. Replaced the Gems steps with the skill steps and the work and school dates.
 
 - December 12, 2026 Updated the settings path and added the transition from Gems to skills.
 
@@ -106,10 +108,8 @@ Across 100 fresh chats each, Gemini 4 Neon tested as 82 INTJ / 18 ISTJ (49.3/50 
 
 - [Google help on the transition from Gems to skills](https://support.google.com/gemini/answer/18560919)
 
-- [Google help on creating Gems](https://support.google.com/gemini/answer/15146780?hl=en)
-
 ## Keep going
 
-- [20 Templates: Best Gemini Gems, Saved Info & GEMINI.md templates (.md downloads)](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
+- [20 Templates: Gemini Gems are now skills: 20 templates (.md downloads)](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
 - [Voice: Change Gemini Live voices on Android and iPhone](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
 - [Search: Google AI Overview vs. Gemini tone settings](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings)

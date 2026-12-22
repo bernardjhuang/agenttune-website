@@ -1,11 +1,11 @@
 # AgentTune MCP & portable AI preferences across every agent.
 
-> Answer: Add https://agent-tune.com/mcp as a remote HTTP MCP server in Claude Code ('claude mcp add --transport http agenttune https://agent-tune.com/mcp'), Claude Connectors, or Cursor—no API key needed. Your agent gets six read-only tools (list_tunings, get_tuning, get_test_spec, list_resources, get_resource, get_free_tools) to pull all 43 MIT tunings, score quizzes locally, and merge rules safely into CLAUDE.md or AGENTS.md.
+> Answer: Add https://agent-tune.com/mcp as a remote HTTP MCP server in Claude Code ('claude mcp add --transport http agenttune https://agent-tune.com/mcp'), Claude Connectors, or Cursor—no API key needed. Your agent gets 22 read-only tools (server v1.13.0), including list_tunings, get_tuning, get_test_spec, get_resource, find, check_instructions, convert_instructions and get_model_profile, to pull all 43 MIT tunings, score quizzes locally, and merge rules safely into CLAUDE.md or AGENTS.md.
 
 Source: https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning
 Guide · MCP & Agent-First
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 17, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 ## One-command setup across Claude Code, Claude Web, Cursor, and Codex.
 
@@ -23,18 +23,24 @@ Next step
 
 [Instruction Converter — bounded marker merges across 7 formats →](https://agent-tune.com/tools/instruction-converter)
 
-## What the 6 MCP tools and JSON endpoints give you.
+## What the MCP tools and JSON endpoints give you.
 
 | MCP tool | Inputs | What it returns |
 | --- | --- | --- |
 | `list_tunings` | Optional `system` (`mbti`, `enneagram`, `disc`, `attachment`, `ocean`) | All 43 MIT profiles with slugs, blurbs, revisions, and Markdown links. |
 | `get_tuning` | `system` + `slug` (e.g. `mbti` / `intj`) | Clean Markdown communication rules separated from install notes. |
 | `get_test_spec` | `test` (`mbti`, `enneagram`, `disc`, `attachment`, `big-five`) | Questions and scoring rules so your agent scores answers locally ([how we score](https://agent-tune.com/methods)). |
-| `list_resources` | Optional `kind` (`guide` or `research`) and `query` | Searchable list of all setup guides and research studies. |
-| `get_resource` | `id` (e.g. `claude-personality`) | Full Markdown text for any guide or study. |
+| `list_resources` | Optional `query`, `kind` (`guide`, `research`, `model`, `role`, `hub`, `lab` or `stats`), `limit` and `offset` | Searchable list of guides, studies, model profiles, roles, interactive pages, statistics pages and hubs. |
+| `get_resource` | `id` (e.g. `claude-personality`), optional `section` (`summary`, `data` or `full`) | Markdown text for any page in that list. |
 | `get_free_tools` | None | List of local browser tools and the `window.AgentTuneTools` JS API. |
+| `list_roles`, `get_role`, `get_pod` | Optional `group` and `query`; a role `slug` with optional `format`; a `pod` id | The 25 specialist role prompts and the 5 multi-agent pod blueprints. |
+| `get_study`, `list_studies`, `get_changes`, `find_statistics` | A study `id` or `query`; filters such as `kind` and `judge_tier`; a `since` date; a statistics `query`, `model` or `measure` | Study answers with sample sizes and 95% intervals, one table of every study, the research changelog, and quotable statistics. |
+| `list_output_styles`, `get_output_style` | Optional `query` and `system`; a `system` + `slug` | Claude Code output style files, one per tuning. |
+| `find` | `intent` in plain words | The top 5 matching pages or tools, each with the next call to make. |
+| `check_instructions`, `convert_instructions`, `build_preferences` | Your instruction `text`; a `destination`; or length, tone, format, challenge and question choices | A lint report, a merge into a destination format, or new preference Markdown. Nothing is stored. |
+| `get_model_profile`, `compare_models`, `recommend_rules` | A `model` family; a list of 2 to 8 `models`; a `goal` | Measured personality profiles for tested model families, side-by-side comparisons, and rules from our research briefs. |
 
-Full JSON and Markdown endpoints are listed on [/agents](https://agent-tune.com/agents), including `/.well-known/mcp/server-card.json`, [`/SKILL.md`](https://agent-tune.com/SKILL.md), [`/llms.txt`](https://agent-tune.com/llms.txt), and [`/library/index.json`](https://agent-tune.com/library/index.json).
+The server may add tools over time; ask it for `tools/list` to see the current set. Full JSON and Markdown endpoints are listed on [/agents](https://agent-tune.com/agents), including `/.well-known/mcp/server-card.json`, [`/SKILL.md`](https://agent-tune.com/SKILL.md), [`/llms.txt`](https://agent-tune.com/llms.txt), and [`/library/index.json`](https://agent-tune.com/library/index.json).
 
 ## Safe installation with bounded markers.
 
@@ -87,6 +93,8 @@ No. When merged inside <!-- agenttune:preferences:start --> and <!-- agenttune:p
 ## What changed
 
 - November 11, 2026 Published covering remote Streamable HTTP MCP setup (v1.3.0), SKILL.md discovery, and bounded marker merges.
+
+- December 21, 2026 Corrected the tool count. The server has 22 read-only tools, not six. The table now covers all of them.
 
 ## Sources
 

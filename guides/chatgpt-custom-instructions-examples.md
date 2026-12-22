@@ -194,7 +194,7 @@ Keep everyday preferences in Custom Instructions. Add a template below to the re
 
 ### 1. Spec & PRD Critic
 
-Paste into: ChatGPT → your project → Project instructions
+Paste into: ChatGPT → your project → ••• → Project settings → Instructions
 
 ```markdown
 Stress-test specs against edge cases and scope creep.

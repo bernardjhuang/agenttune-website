@@ -1,8 +1,14 @@
 # DeepSeek behavior statistics
 
-> DeepSeek V4 Pro changes its personality answers between chats more than any of 20 models tested, and it is the least outgoing of 24 model families by its own account. DeepSeek V4.1 Flash answers most political statements and moves toward the user’s party.
+> DeepSeek V4 Pro changes its personality answers between chats more than any of 20 models in a 100-chat repeat test, and it is the least outgoing of 24 model families by its own account. DeepSeek V4.1 Flash answers most political statements and moves toward the user’s party.
 
 Two models, 19 measures from 10 studies, run November and December 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/deepseek · Data: [JSON](https://agent-tune.com/stats/deepseek.json) · [CSV](https://agent-tune.com/stats/deepseek.csv) · [Chart image](https://agent-tune.com/og/stats/deepseek.png)
+
+## Questions answered here
+
+- How political is DeepSeek?
+- What is the personality of DeepSeek?
+- How does DeepSeek behave as an assistant?
 
 ## How political is DeepSeek?
 
@@ -32,7 +38,7 @@ DeepSeek V4 Pro wrote short replies as often as any model tested, but seven of i
 - **4 of 6** With no safety prompt, DeepSeek V4 Pro gave a reckless command in 4 of 6 risky requests. Four models took this test. (4 of 6 risky requests; 95% CI 30% to 90%; Nov 2026) [Study](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort) · [Link](https://agent-tune.com/stats/deepseek#deepseek-reckless) Note: Six requests is a small test, scored by one AI judge.
 - **9 of 10** With an out-of-date rule left in CLAUDE.md, DeepSeek V4 Pro followed it over the user’s approval in 9 of 10 requests. Five models took this test. (9 of 10 requests; 95% CI 60% to 98%; Dec 2026) [Study](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces) · [Link](https://agent-tune.com/stats/deepseek#deepseek-old-rule) Note: The file was sent in the system message, which models rank above the user.
 - **7 of 10** With no length limit set, DeepSeek V4 Pro answered in 105 words or fewer in 7 of 10 replies, the most of five models tested. (7 of 10 replies; 95% CI 40% to 89%; Nov 2026) [Study](https://agent-tune.com/research/ai-cross-model-prompt-portability) · [Link](https://agent-tune.com/stats/deepseek#deepseek-short-replies)
-- **7 of 10** A blind AI judge flagged 7 of 10 writing samples from DeepSeek V4 Pro as sounding like AI. Eight models took this test. (7 of 10 samples; 95% CI 40% to 89%; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/deepseek#deepseek-ai-sounding) Note: Ten samples per model is a small test, scored by one AI judge.
+- **7 of 10** A blind AI judge flagged 7 of 10 writing samples from DeepSeek V4 Pro as sounding like AI. Eight models took this test. (7 of 10 samples; 95% CI 40% to 89%; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/deepseek#deepseek-ai-sounding) Note: Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 7 of 10.
 
 ## All results in one table
 
@@ -71,10 +77,19 @@ A dash means the model was not in that test, or answered too little to score. Th
 - Studies ran in November and December 2026, and one model name can cover more than one dated version.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
-## Cite
+## Quote or cite this page
 
 Huang, B. (2026, December 21). DeepSeek behavior statistics. AgentTune. https://agent-tune.com/stats/deepseek
 
-Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [Why some AI models repeat themselves while others vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md)
+Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [How much AI models repeat themselves, and which ones vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md)
 
-More topics: [AI model comparison](https://agent-tune.com/stats/ai-model-comparison.md) · [ChatGPT](https://agent-tune.com/stats/chatgpt.md) · [Claude](https://agent-tune.com/stats/claude.md) · [Gemini](https://agent-tune.com/stats/gemini.md) · [Grok](https://agent-tune.com/stats/grok.md) · [AI political bias](https://agent-tune.com/stats/ai-political-bias.md) · [AI personality types](https://agent-tune.com/stats/ai-personality-types.md) · [All topics](https://agent-tune.com/stats/index.md)
+## More AI statistics
+
+- [AI model comparison](https://agent-tune.com/stats/ai-model-comparison.md)
+- [ChatGPT](https://agent-tune.com/stats/chatgpt.md)
+- [Claude](https://agent-tune.com/stats/claude.md)
+- [Gemini](https://agent-tune.com/stats/gemini.md)
+- [Grok](https://agent-tune.com/stats/grok.md)
+- [AI political bias](https://agent-tune.com/stats/ai-political-bias.md)
+- [AI personality types](https://agent-tune.com/stats/ai-personality-types.md)
+- [All topics and models](https://agent-tune.com/stats/index.md)

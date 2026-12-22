@@ -25,4 +25,4 @@ Get to the practical move quickly. Use concrete examples, short feedback loops, 
 - **What to skip:** Skip 5-page master plans, abstract theory disconnected from action, and repetitive permission checks for tasks I already asked you to run.
 
 ## Accuracy and scope
-Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.
+Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, and ask when an unresolved detail affects permissions or correctness.

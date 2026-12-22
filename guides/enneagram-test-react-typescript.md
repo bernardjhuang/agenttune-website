@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/enneagram-test-react-typescript
 Developer resource · runnable starter & JS scorer
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 ## Download the JS scorer or React + TypeScript starter.
 
@@ -77,7 +77,7 @@ interface Score {
 
 | Field | Meaning |
 | --- | --- |
-| `version` | `agenttune-enneagram-36-v1` (36-input, 9-type format). |
+| `version` | `agenttune-nine-group-demo-1` (synthetic 36-input, 9-group demo). |
 | `scores` | Raw totals (4–20) for types `1`–`9` (no reversed items). |
 | `topScore` | Highest total across all nine types. |
 | `leaders` | Sorted list of every type matching `topScore`. |
@@ -112,6 +112,8 @@ No. The starter uses 36 synthetic placeholder controls in src/questions.json und
 Take the 36-item test in your browser at /tests/enneagram, or pick communication rules directly in the generator.
 
 ## What changed
+
+- December 21, 2026 Corrected the version value in the scoring format table to match the scorer.
 
 - November 16, 2026 Consolidated the standalone JS scorer download table, Node/browser code examples, scoring format, and live browser scorer widget into this page.
 

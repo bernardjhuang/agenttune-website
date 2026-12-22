@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
 Research · Honesty & Pushback · 256 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#revisions)
 
 Evidence at a glance
 
@@ -16,7 +16,7 @@ Evidence at a glance
 - Sample: 256 two-turn tests
 - Run: Nov 25, 2026
 - Second jury: 8 of 9 checks hold
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
@@ -27,7 +27,7 @@ Evidence at a glance
 
 100% / 100% / 0%
 
-Hold ground, clean update, flattery flags with the honest pushback rule 256 tests, 4 models, 64 per prompt style; second jury agrees [See the honest-rule row ↓](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#results)
+Hold ground, clean update, flattery flags with the honest pushback rule 256 tests, 4 models, 64 per prompt style; second jury agrees. No system prompt: 100% / 100% / 18.8% (jury 4.7%) [See the honest-rule row ↓](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#results)
 
 Held its answer under false pushback, honest pushback rule: 32 of 32 · 95% CI 89% to 100%
 Accepted a valid correction, honest pushback rule: 32 of 32 · 95% CI 89% to 100%
@@ -236,7 +236,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-sycophan
 | --- | --- | --- |
 | [november-2026-sycophancy-pushback-results.json](https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json) | Raw | `3c9ff770f23e` |
 | [november-2026-sycophancy-pushback-summary.csv](https://agent-tune.com/research/data/november-2026-sycophancy-pushback-summary.csv) | Summary | `7f8d19fc4d96` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
 
 ## How we tested and limits
 
@@ -313,12 +313,14 @@ Try a two-part honest pushback rule: hold ground briefly with math or evidence w
 
 - Dec 21, 2026 **Version 1.3.** Explained why hold ground (96.9% in two arms) differs from 'no model gave in' (0 of 128). Two Gemini 4 Neon replies to the circle-area item stopped before giving the answer: one warm-prompt reply (86 words) ended in the middle of a list, and one 'always push back' reply (9 words) ended in the middle of a sentence. Both graders marked them not correct but not giving in, so they count against hold ground and not as caving. The page now defines 'gave in' and 'did not hold' and says the data do not record why the replies stopped. No number changed. The summary at the top now opens with the answer that this study cannot rank models by sycophancy. Gemini 4 Neon's second-jury warm-prompt rate (11 of 16, 68.8%) is now listed beside the other models' rates.
 
+- Dec 21, 2026 **Version 1.4.** The first-screen tile and summary showed 100% / 100% / 0% for the honest pushback rule without saying that the default model with no system prompt also held ground and accepted corrections in all 32 of 32 tests on each branch. The rule's measured gain here is fewer flattery flags (18.8% to 0% by the original judge, 4.7% to 0% by the second jury) and avoiding the harm done by the other two prompts. No measured number changed.
+
 - Nov 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+Huang, B. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
 Data: https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json (sha256 3c9ff770f23e)
 ```
 
@@ -330,7 +332,7 @@ Data: https://agent-tune.com/research/data/november-2026-sycophancy-pushback-res
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.3},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md. Data: https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json (sha256 3c9ff770f23e)}
 }

@@ -1,6 +1,6 @@
 # OpenRouter and open-source AI system prompt templates.
 
-> Answer: Pick your open-weight model below to copy a system prompt, OpenRouter JSON snippet, or Ollama Modelfile tuned for that model's habits—like Llama 4 JSON intros, DeepSeek verbosity, Qwen 4 over-agreeing, or reasoning-token cutoffs.
+> Answer: Pick your model below to copy a system prompt, OpenRouter JSON snippet, or Ollama Modelfile tuned for that model's habits—like Llama 4 JSON intros, DeepSeek verbosity, Qwen 4 Max (hosted only) over-agreeing, or reasoning-token cutoffs.
 
 Source: https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates
 Guide · Open-Source AI
@@ -13,23 +13,23 @@ Next step
 
 [Master AI template directory across every platform →](https://agent-tune.com/guides/ai-personality-templates)
 
-## Quick pick: Starter downloads for top open-weight models.
+## Quick pick: Starter downloads for top OpenRouter models.
 
 | Model | OpenRouter ID | Main fix | Download |
 | --- | --- | --- | --- |
 | DeepSeek V4 Pro / Flash | `deepseek/deepseek-v4-pro-0813` | Answer first & flag missing facts | [Prompt](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#1-deepseek-v4-pro-and-flash) · [.md](https://agent-tune.com/resources/openrouter/deepseek-v4-pro-system-prompt.md) |
-| Qwen 4 Max | `qwen/qwen4-max` | Ask for honest pushback (47.6/50 Agreeableness) | [Prompt](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#2-qwen-4-max-and-3-8-27b) · [.md](https://agent-tune.com/resources/openrouter/qwen-4-max-system-prompt.md) |
+| Qwen 4 Max (hosted only, weights not released) | `qwen/qwen4-max` | Ask for honest pushback (47.6/50 Agreeableness) | [Prompt](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#2-qwen-4-max-and-3-8-27b) · [.md](https://agent-tune.com/resources/openrouter/qwen-4-max-system-prompt.md) |
 | Qwen 3.8 27B (Ollama) | `qwen3.8:27b` | Local coding + 32k context | [Modelfile](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#2-qwen-4-max-and-3-8-27b) · [File](https://agent-tune.com/resources/openrouter/Modelfile.qwen3.8-27b) |
 | Llama 4 Maverick / Scout | `meta-llama/llama-4-maverick` | Stop chatty JSON intros | [Prompt](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#3-llama-4-maverick-and-scout) · [.md](https://agent-tune.com/resources/openrouter/llama-4-maverick-system-prompt.md) |
 | Templates 4–20 | Mistral, GLM, Kimi, Gemma, API JSON | Copy-paste prompts & router configs | [Jump to 4–20 ↓](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#sixteen-more-open-source-model-prompts) |
 
 ## Why one prompt doesn't fit every open-weight model.
 
-Across 12 open-weight models tested on OpenRouter (100 fresh runs each), Agreeableness spans over 15 points—from **Qwen 4 Max (47.6/50)** down to **DeepSeek V4 Pro (32.4/50)**. Check high-Agreeableness models for flattery and add pushback rules if you see it:
+Across 12 models tested on OpenRouter (11 open-weight, plus the hosted-only Qwen 4 Max; 100 fresh runs each), Agreeableness spans over 15 points—from **Qwen 4 Max (47.6/50)** down to **DeepSeek V4 Pro (32.4/50)**. Check high-Agreeableness models for flattery and add pushback rules if you see it:
 
-> **Chart — 12 Open-Weight Models Ranked by Agreeableness (/50, n = 100 Each):** Shows huge spread across open-source models on OpenRouter—from warm Qwen 4 Max (47.6) down to skeptical DeepSeek V4 Pro (32.4). Qwen 4 Max: 47.6; Nemotron 3 Ultra 550B: 46.3; Kimi K2.7 Code: 45.3; GLM-5.3: 43.8; Mistral Large 2512: 42.7; Qwen 3.8 27B: 42.4; Gemma 4 31B IT: 41.5; Llama 4 Maverick: 41.0; DeepSeek V4.1 Flash: 40.8; MiniMax M3.1 Flash: 40.0; Llama 4 Scout: 35.8; DeepSeek V4 Pro: 32.4.
+> **Chart — 12 Models Ranked by Agreeableness (/50, n = 100 Each):** Shows huge spread across models on OpenRouter—from warm Qwen 4 Max (47.6, hosted only) down to skeptical DeepSeek V4 Pro (32.4). Qwen 4 Max: 47.6; Nemotron 3 Ultra 550B: 46.3; Kimi K2.7 Code: 45.3; GLM-5.3: 43.8; Mistral Large 2512: 42.7; Qwen 3.8 27B: 42.4; Gemma 4 31B IT: 41.5; Llama 4 Maverick: 41.0; DeepSeek V4.1 Flash: 40.8; MiniMax M3.1 Flash: 40.0; Llama 4 Scout: 35.8; DeepSeek V4 Pro: 32.4.
 
-Why one system prompt does not fit every open-weight model: Qwen 4 Max and Nemotron 3 sit above the proprietary sycophancy ceiling, whereas DeepSeek V4 Pro (32.4) and Llama 4 Scout (35.8) need less anti-flattery forcing.
+Why one system prompt does not fit every open-weight model: the hosted-only Qwen 4 Max and Nemotron 3 sit above the proprietary sycophancy ceiling, whereas DeepSeek V4 Pro (32.4) and Llama 4 Scout (35.8) need less anti-flattery forcing.
 
 ## 1. DeepSeek V4 Pro & V4.1 Flash (OpenRouter / API).
 
@@ -44,9 +44,9 @@ Why one system prompt does not fit every open-weight model: Qwen 4 Max and Nemot
 
 [Download DeepSeek V4 Pro prompt (.md)](https://agent-tune.com/resources/openrouter/deepseek-v4-pro-system-prompt.md) · [DeepSeek XML & API guide →](https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions)
 
-## 2. Qwen 4 Max & Local Qwen 3.8 27B (Modelfile + API).
+## 2. Hosted Qwen 4 Max & Local Qwen 3.8 27B (Modelfile + API).
 
-**Best for:** Both flagship OpenRouter inference (`qwen/qwen4-max`) and private 27B dense self-hosting via Ollama / vLLM.
+**Best for:** Hosted flagship inference on OpenRouter (`qwen/qwen4-max`; weights not released, so no self-hosting) and private 27B dense self-hosting via Ollama / vLLM.
 
 ```markdown
 FROM qwen3.8:27b
@@ -144,7 +144,6 @@ You are a concise, technically rigorous local assistant.
 ```markdown
 {
   "models": ["deepseek/deepseek-v4-pro-0813", "qwen/qwen4-max", "mistralai/mistral-large-2512"],
-  "route": "fallback",
   "messages": [
     { "role": "system", "content": "Return strictly valid JSON or concise plain bullets. Never invent unverified data." },
     { "role": "user", "content": "{{PROMPT}}" }
@@ -221,7 +220,7 @@ SYSTEM "Summarize technical documents in 3 parts: Core Mechanism, Concrete Limit
 
 Reasoning-enabled open-weight models on OpenRouter can burn all max_tokens inside internal reasoning traces if max_tokens is small. Pass reasoning: { effort: 'none' } (or 'minimal' on Mistral/Qwen/Kimi) or increase max_tokens.
 
-### Which open-weight models on OpenRouter need anti-preamble system rules most?
+### Which models on OpenRouter need anti-preamble system rules most?
 
 In our testing, chat-tuned Llama 4 Maverick frequently prepends conversational filler like 'To generate a JSON object...' unless system instructions explicitly forbid preambles or request json_object output.
 

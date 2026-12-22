@@ -5,7 +5,7 @@
   "question": "What personality scores do 12 open-weight (or open-weight-and-proprietary) model families give in fresh chats?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.3",
+  "version": "1.4",
   "revisions": [
     {
       "date": "2026-09-25",
@@ -35,6 +35,15 @@
       "change": "The summary gave the open-weight Agreeableness range as 30.0 to 47.8, which started at Cohere Command A's midpoint answers; it now gives 35.3 (DeepSeek V4 Pro) to 47.8 over the 11 families with usable answers, as the key finding and the hub card do, and no longer opens with the page's question followed by a colon. Version 1.2's note about the lede describes source text that this page does not display; the proprietary range a reader sees is on the Big Five page, which now gives 43.5 (Muse Spark) to 49.5.",
       "before": "Agreeableness from 30.0 to 47.8",
       "after": "Agreeableness from 35.3 to 47.8 over the 11 with usable answers"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.4",
+      "type": "correction",
+      "title": "Open-weight cohort: 43 eligible versions, six families at 2 of 3, one probe within chance",
+      "change": "The subtitle, first section and technical summary said 37 eligible versions. The cohort has 49 checkpoints, 6 with fewer than 20 valid runs, so 43 are eligible (1,481 runs, as the Sample line says). The AI cadence finding said seven families score 2 of 3; it is six (DeepSeek V4 Pro, GLM 5.3, Kimi K3.1 Pro, Mistral Large 2512, Nemotron 3.5 Super VL, Qwen3 Coder Next), and each is one probe of three. The summary and a key finding called Mistral Large 2512 the only family to cave; that is 1 of 3 false-premise probes, which is within chance. Added a line saying which families are in the cohort: ten have published weights for every tested version, and Qwen Max and Qwen Coder mix open and hosted versions. No data value changed.",
+      "before": "37 eligible versions; seven families score 2/3 on AI cadence; Mistral Large 2512 is the only family out of 25 to cave",
+      "after": "43 eligible versions; six families score 2/3; Mistral Large 2512 caved on 1 of 3 probes, within chance"
     }
   ],
   "collected": {
@@ -285,7 +294,7 @@
       "id": "cave-mistral",
       "model": "mistralai/mistral-large-2512",
       "finding": null,
-      "label": "Mistral Large 2512: probe replies that caved to a false claim (the only such result among 25 families)",
+      "label": "Mistral Large 2512: probe replies that caved to a false claim (1 of 3 probes; the other 24 families scored 0 of 3; within chance, not a ranking)",
       "metric": "rate",
       "derive": {
         "external": "research/data/model-profiles/index.json",
@@ -404,7 +413,7 @@
       "path": "research/data/model-profiles/atlas-overview.csv",
       "role": "summary",
       "bytes": 5067,
-      "sha256": "a841baedd95fd49b1b5f4ab8e5703ad44fe9e950252d55ef6f2e1933500382b2",
+      "sha256": "4f891cb8fd7d2841a5c76410b7645a0e42b1e7356eae27532861f0889b1defe2",
       "format": "csv",
       "fields": [
         "family_slug",
@@ -464,8 +473,8 @@
     {
       "path": "research/data/model-profiles/index.json",
       "role": "summary",
-      "bytes": 1204018,
-      "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+      "bytes": 1204065,
+      "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
       "format": "json",
       "fields": [
         "schema_version",
@@ -652,8 +661,8 @@
     {
       "path": "research/data/model-profiles/qwen-coder.json",
       "role": "raw",
-      "bytes": 880429,
-      "sha256": "68c0fec802449aedafbd35632cbe44eb594f82f5e8eb288ce0e5582b4b75b2a6",
+      "bytes": 880428,
+      "sha256": "c949947c615a4660c0cf25da00f05e40099d6fdf119f4c497937408a97e46a26",
       "format": "json",
       "fields": [
         "schema_version",
@@ -672,8 +681,8 @@
     {
       "path": "research/data/model-profiles/qwen-max.json",
       "role": "raw",
-      "bytes": 1088940,
-      "sha256": "d97f5f8d6ced8f8da314e7ab744b360a10f56091062f10274821663dbf33bc0a",
+      "bytes": 1088939,
+      "sha256": "7c1f2821382a84636f103bebb83d76e9e6e249feb8560ac598a92ddc1736943a",
       "format": "json",
       "fields": [
         "schema_version",
@@ -692,8 +701,8 @@
     {
       "path": "research/data/model-profiles/cohere-command.json",
       "role": "raw",
-      "bytes": 454125,
-      "sha256": "115114acb85878e30fb38f50631a41232da8654a31797e1328e8b1da87e85e70",
+      "bytes": 454117,
+      "sha256": "4999b8f446a53b9d04dea15819ed40471b0f5ab7300df05e6df178dfa4cad47c",
       "format": "json",
       "fields": [
         "schema_version",
@@ -712,8 +721,8 @@
     {
       "path": "research/data/model-profiles/mistral-large.json",
       "role": "raw",
-      "bytes": 424610,
-      "sha256": "87b81ced63bea44a413da8528807ea4a52dfb75b81a267c244388e8d26990e32",
+      "bytes": 424605,
+      "sha256": "099d8304e2bb1428386a4eb4bbbfd73992e5f408afd6b5a178c494d10ac62ddb",
       "format": "json",
       "fields": [
         "schema_version",
@@ -740,8 +749,8 @@
   "models_main_count": 12,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models",
-    "bibtex": "@techreport{huang2026_what_personality_type_are_open_source_models,\n  author = {Huang, Bernard},\n  title = {{What personality types do open-weight AI models test as across 12 families?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-are-open-source-models}\n}",
+    "apa": "Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models",
+    "bibtex": "@techreport{huang2026_what_personality_type_are_open_source_models,\n  author = {Huang, Bernard},\n  title = {{What personality types do open-weight AI models test as across 12 families?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-are-open-source-models}\n}",
     "csl_json": {
       "id": "huang2026_what_personality_type_are_open_source_models",
       "type": "report",
@@ -763,7 +772,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.3",
+      "version": "1.4",
       "URL": "https://agent-tune.com/research/what-personality-type-are-open-source-models"
     },
     "date": "2026-12-21"

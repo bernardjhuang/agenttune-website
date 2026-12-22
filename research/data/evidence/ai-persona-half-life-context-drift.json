@@ -5,7 +5,7 @@
   "question": "Do custom instructions set once at the start of a chat keep working after thousands of tokens of unrelated logs and code, and does a short reminder help?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.5",
+  "version": "1.6",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -52,6 +52,15 @@
       "change": "DeepSeek V4 Pro's turn-8 adherence in the original run (5 of 16 rule checks) is exactly 31.25%. The first key finding's note, the DeepSeek paragraph, a chart caption, the FAQ, the rules for AI agents and the limits printed 31.25%, while the tables printed 31.2%. All now print 31.2%, the site's rounding for an exact tie. The count did not change.",
       "before": "31.25% (5 of 16) in the text; 31.2% in the tables.",
       "after": "31.2% (5 of 16) everywhere."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.6",
+      "type": "correction",
+      "title": "The reminder is a one-line footer, not 18 tokens",
+      "change": "The page called the reminder footer an 18-token reminder. By the study's own prompt-token counts the reminder setup carries 25 to 44 more tokens than the checklist setup (25 for GPT-6.2 Sol, 27 for Gemini 4 Neon and DeepSeek V4 Pro, 44 for Claude Fable 5.2), so it now says a one-line reminder (about 25 to 45 tokens). The page also compared the reminder setup (checklist plus footer) with prose rules as if the footer alone made the difference. It now gives the three turn-8 scores (93.8% with the reminder, 84.4% for the same checklist alone, 78.1% for prose rules) and says only the 9.4 point gap to the checklist isolates the footer, in one run. No measured number changed.",
+      "before": "An 18-token reminder scored 93.8% at turn 8 against 78.1% for prose rules.",
+      "after": "A one-line reminder (about 25 to 45 tokens) scored 93.8% at turn 8, against 84.4% for the same checklist alone and 78.1% for prose rules; only the gap to the checklist isolates the footer."
     }
   ],
   "collected": {
@@ -61,7 +70,7 @@
   },
   "unit": "single-reply probe (192 original, 176 replication)",
   "n_total": 368,
-  "design": "Original run (2026-11-25): 4 models x 4 conversation depths (turn 1, 4, 8, 12; 0, 3, 7 or 11 filler Q&A turns) x 3 instruction arms (prose rules, compact checklist, checklist plus an 18-token reminder on the final user turn) x 4 coding probes, 1 reply each, 192 replies. Every row pooled over models has n=16; every model cell has n=4. Replication (2026-12-21): the same probes, filler, depths and models, system prose arm only, 3 repeats per cell (2 for Gemini 4 Neon), 44 replies per turn pooled (12 per model cell, 8 for Gemini 4 Neon), 176 replies in all. Repeats reuse the same four probes, so they are not independent. Sample: 368 single-reply probes, 192 original and 176 replication.",
+  "design": "Original run (2026-11-25): 4 models x 4 conversation depths (turn 1, 4, 8, 12; 0, 3, 7 or 11 filler Q&A turns) x 3 instruction arms (prose rules, compact checklist, checklist plus a one-line reminder (about 25 to 45 tokens) on the final user turn) x 4 coding probes, 1 reply each, 192 replies. Every row pooled over models has n=16; every model cell has n=4. Replication (2026-12-21): the same probes, filler, depths and models, system prose arm only, 3 repeats per cell (2 for Gemini 4 Neon), 44 replies per turn pooled (12 per model cell, 8 for Gemini 4 Neon), 176 replies in all. Repeats reuse the same four probes, so they are not independent. Sample: 368 single-reply probes, 192 original and 176 replication.",
   "models": [
     {
       "id": "openai/gpt-6.2-sol",
@@ -571,7 +580,7 @@
     {
       "id": "reminder-turn-1",
       "finding": 3,
-      "label": "System rules plus 18-token reminder: adherence at turn 1",
+      "label": "System rules plus one-line reminder: adherence at turn 1",
       "metric": "mean",
       "derive": {
         "file": "research/data/november-2026-persona-halflife-results.json",
@@ -598,7 +607,7 @@
     {
       "id": "reminder-turn-4",
       "finding": null,
-      "label": "System rules plus 18-token reminder: adherence at turn 4",
+      "label": "System rules plus one-line reminder: adherence at turn 4",
       "metric": "mean",
       "derive": {
         "file": "research/data/november-2026-persona-halflife-results.json",
@@ -625,7 +634,7 @@
     {
       "id": "reminder-turn-8",
       "finding": 3,
-      "label": "System rules plus 18-token reminder: adherence at turn 8",
+      "label": "System rules plus one-line reminder: adherence at turn 8",
       "metric": "mean",
       "derive": {
         "file": "research/data/november-2026-persona-halflife-results.json",
@@ -652,7 +661,7 @@
     {
       "id": "reminder-turn-12",
       "finding": 3,
-      "label": "System rules plus 18-token reminder: adherence at turn 12",
+      "label": "System rules plus one-line reminder: adherence at turn 12",
       "metric": "mean",
       "derive": {
         "file": "research/data/november-2026-persona-halflife-results.json",
@@ -987,7 +996,7 @@
   "nulls": [
     "The curve is not a steady fade. Original: pooled prose adherence 96.9% at turns 1 and 4, 78.1% at turn 8 and 96.9% at turn 12 (n=16 per row). Replication: 96.0%, 98.3%, 70.5% and 94.9% (n=44 per row). Turn 12 is back near turn 1 in both runs, so these data do not show a half-life.",
     "The turn-8 dip is carried by one model. DeepSeek V4 Pro scored 31.2% at turn 8 in the original (n=4) and 2.1% in the replication (n=12; all 12 replies opened with a greeting and none started with [VERDICT]). Without it, replication adherence at turn 8 was 96.1% (n=32), a gap of about -2 points against turns 4 and 12 (95% CI -5 to +2). GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held at every depth (89.6% to 100% per model; 94% to 98% pooled without DeepSeek V4 Pro). DeepSeek V4 Pro only partly recovered at turn 12 (85.4%).",
-    "With the 18-token reminder, no pooled row fell below 93.8% in the original run, so there is little room to show a difference between the reminder and the plain rules at that sample size. The reminder was not part of the replication."
+    "With the one-line reminder, no pooled row fell below 93.8% in the original run, so there is little room to show a difference between the reminder and the plain rules at that sample size. The reminder setup also differs from the prose setup in using a checklist; only the gap to the checklist alone (93.8% against 84.4% at turn 8, 9.4 points) isolates the footer. The reminder was not part of the replication."
   ],
   "limits": [
     {
@@ -1098,8 +1107,8 @@
     {
       "path": "research/data/november-2026-agent-research-briefs.json",
       "role": "shared",
-      "bytes": 101214,
-      "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+      "bytes": 101964,
+      "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
       "format": "json",
       "fields": [
         "study_id",
@@ -1241,7 +1250,7 @@
     }
   ],
   "title": "Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions",
-  "seo_title": "One Model Failed at Turn 8 in Both Runs, Same 4 Questions",
+  "seo_title": "Do Custom Instructions Slip in a Long AI Chat? (368 Tests)",
   "url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
   "markdown_url": "https://agent-tune.com/research/ai-persona-half-life-context-drift.md",
   "published": "2026-11-25",
@@ -1250,8 +1259,8 @@
   "models_main_count": 4,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift",
-    "bibtex": "@techreport{huang2026_ai_persona_half_life_context_drift,\n  author = {Huang, Bernard},\n  title = {{Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
+    "apa": "Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.6) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift",
+    "bibtex": "@techreport{huang2026_ai_persona_half_life_context_drift,\n  author = {Huang, Bernard},\n  title = {{Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.6},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
     "csl_json": {
       "id": "huang2026_ai_persona_half_life_context_drift",
       "type": "report",
@@ -1273,7 +1282,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.5",
+      "version": "1.6",
       "URL": "https://agent-tune.com/research/ai-persona-half-life-context-drift"
     },
     "date": "2026-12-21"

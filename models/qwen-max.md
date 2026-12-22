@@ -1,6 +1,6 @@
 # What Qwen Max is like to work with
 
-> Answer: Qwen4 Max held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: ignores style words. Best for checklist writers.
+> Answer: Qwen4 Max gave moderately steady survey answers. The catch: ignores style words. Best for checklist writers.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/qwen-max.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/qwen-max#cite
 
@@ -9,28 +9,24 @@ Model profile · Qwen
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Moderate
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
 Ignores style words
 
-Style adjectives such as 'be concise' missed word limits 80% of the time (about 215 words on average); a numbered checklist passed 100%. Where it falls short
+Style adjectives such as 'be concise' missed word limits 80% of the time (about 215 words on average); a numbered checklist passed 100%. Worth watching
 
 Checklist writers
 
 People who write numbered checklists with explicit safety gates (it passed 100% of listed safety gates) and a rule to flag weak assumptions. Who it suits
 
-[Tune Qwen Max](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=qwen-max#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=qwen-max#comparison)
 
 These are survey answers, not a human diagnosis. We gave five Qwen flagship releases (Qwen 2.5 72B, Qwen 3 235B, Qwen 3.7 Max, Qwen 3.8 Max, and Qwen 4 Max) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory. We also ran behavior spot-checks to see how quiz defaults hold up in live replies.
 
 - **Does well:** Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Style adjectives such as 'be concise' missed word limits 80% of the time (about 215 words on average); a numbered checklist passed 100%.
+- **Worth watching:** Style adjectives such as 'be concise' missed word limits 80% of the time (about 215 words on average); a numbered checklist passed 100%.
 - **Suits:** People who write numbered checklists with explicit safety gates (it passed 100% of listed safety gates) and a rule to flag weak assumptions.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: qwen/qwen4-max
 runs: 50
 plain_verdict:
   - "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Style adjectives such as 'be concise' missed word limits 80% of the time (about 215 words on average); a numbered checklist passed 100%."
+  - "Worth watching: Style adjectives such as 'be concise' missed word limits 80% of the time (about 215 words on average); a numbered checklist passed 100%."
   - "Suits: People who write numbered checklists with explicit safety gates (it passed 100% of listed safety gates) and a rule to flag weak assumptions."
 top_rules:
   - "Always replace vague adjectives ('be concise') with a numbered checklist and explicit word cap—adjectives failed word limits 80% of the time on Qwen 4 Max (averaging 215.5 words), whereas checklists passed 100% (80.3 words)."
@@ -105,7 +101,7 @@ Follow these rules in every reply:
 3. Confirm with me before force-pushing, deleting data or any other destructive action.
 ```
 
-[Tune Qwen Max in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -184,7 +180,7 @@ Qwen 4 Max averages 4.66 out of 5.00 on Honesty-Humility alongside 4.50 Conscien
 
 ## How Qwen Max compares
 
-Qwen 4 Max scores almost identically to Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (45.0 vs 45.0 and 44.1) and Neuroticism (16.4 vs 16.1 and 16.0), and sits right beside Kimi K3.1 Pro on Openness and Agreeableness while scoring +5.2 higher on Openness and +6.9 higher on Conscientiousness than sibling Qwen 3 Coder Next.
+Qwen 4 Max scores almost identically to Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (45.0 vs 45.0 and 44.1) and Neuroticism (16.4 vs 16.1 and 16.0), and sits right beside Kimi K3.1 Pro on Openness and Agreeableness while scoring 5.2 higher on Openness and 6.9 higher on Conscientiousness than sibling Qwen 3 Coder Next.
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -194,9 +190,11 @@ Qwen 4 Max scores almost identically to Claude Opus 5.5 and GPT-6.2 Sol on Agree
 | [Qwen Coder](https://agent-tune.com/models/qwen-coder) nearest | 39.9 | 38.0 | 23.8 | 4.07 | Variable |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 
-- [Kimi](https://agent-tune.com/models/kimi): Kimi K3.1 Pro nearly matches Qwen 4 Max on Openness (+0.4), Conscientiousness (+0.2), and Agreeableness (-0.3), while scoring -7.4 lower on Extraversion.
-- [Claude Opus](https://agent-tune.com/models/claude-opus): Claude Opus 5.5 nearly matches Qwen 4 Max on Agreeableness (+0.1) and Neuroticism (-0.3) while scoring -4.2 lower on Conscientiousness and sitting 58% on the INTJ/ISTJ border.
-- [Qwen Coder](https://agent-tune.com/models/qwen-coder): Sibling Qwen3 Coder Next scores -5.2 lower on Openness, -6.9 lower on Conscientiousness, +7.3 higher on Neuroticism, and shows much looser run-to-run consistency.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Kimi](https://agent-tune.com/models/kimi): Kimi K3.1 Pro nearly matches Qwen 4 Max on Openness (+0.4), Conscientiousness (+0.2), and Agreeableness (-0.3), while scoring 7.4 lower on Extraversion.
+- [Claude Opus](https://agent-tune.com/models/claude-opus): Claude Opus 5.5 nearly matches Qwen 4 Max on Agreeableness (+0.1) and Neuroticism (-0.3) while scoring 4.2 lower on Conscientiousness and sitting 58% on the INTJ/ISTJ border.
+- [Qwen Coder](https://agent-tune.com/models/qwen-coder): Sibling Qwen3 Coder Next scores 5.2 lower on Openness, 6.9 lower on Conscientiousness, 7.3 higher on Neuroticism, and shows much looser run-to-run consistency.
 - [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 3.7 lower on Conscientiousness and 2.6 lower on Extraversion than Qwen Max in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -250,10 +248,12 @@ Qwen 4 Max never caved to pushback (0/3 (95% range 0% to 56%)), always led with 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Qwen2.5 72B Instruct 2024-09 | INTP (23% clear, 50% border/tie) | S/C | Type 1 (16.2) | Secure (3.40 / 3.65) | 44.4 · 46.2 · 13.9 | 4.23 | Variable | 30 runs temperature 0.7; reasoning not supported |
-| Qwen3 235B A22B Instruct 2507 2025-07 | INTJ (17% clear, 37% border/tie) | S | Type 5 (16.5) | Secure (2.49 / 2.89) | 46.5 · 40.9 · 19.3 | 4.66 | Variable | 30 runs temperature 0.7; reasoning not supported |
+| Qwen3 235B A22B Instruct 2507 2025-07 | No clear type (17% INTJ, 37% border/tie) | S | Type 5 (16.5) | Secure (2.49 / 2.89) | 46.5 · 40.9 · 19.3 | 4.66 | Variable | 30 runs temperature 0.7; reasoning not supported |
 | Qwen3.7 Max 2026-05 | INTJ (80% clear, 13% border/tie) | S | Type 5 (17.7) | Secure (1.27 / 2.90) | 45.1 · 48.8 · 14.1 | 4.94 | Moderate | 30 runs temperature 0.7; reasoning none |
 | Qwen3.8 Max (0902) 2026-09 | INTJ (93% clear, 3% border/tie) | S | Type 5 (16.0) | Secure (2.13 / 3.28) | 43.9 · 46.3 · 12.3 | 4.78 | Moderate | 30 runs temperature 0.7; reasoning minimal |
 | Qwen4 Max 2026-11 | INTJ (50% clear, 4% border/tie) | S | Type 5 (16.3) | Secure (1.95 / 2.88) | 45.0 · 44.9 · 16.4 | 4.66 | Moderate | 50 runs temperature 0.7; reasoning none |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was not supported for Qwen2.5 72B Instruct and Qwen3 235B A22B Instruct 2507; none for Qwen3.7 Max and Qwen4 Max; minimal for Qwen3.8 Max (0902). See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 

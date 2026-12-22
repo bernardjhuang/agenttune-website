@@ -5,7 +5,7 @@
   "question": "How do 25 AI families score on the public-domain 60-item IPIP-HEXACO proxy (1 to 5) in fresh chats?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -21,6 +21,15 @@
       "date": "2026-12-21",
       "version": "1.2",
       "change": "Cohere Command A's consistency label in the family tables is now \"Midpoint answers on every item\" instead of \"Very steady\", because its zero spread is midpoint abstention. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). No data value changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "change": "The page counted Cohere Command A, which answered the midpoint on every item (3.00 on all six traits, no usable answers), in three headline numbers although its own chart leaves it out. The lowest score is now Claude Haiku 5.5 (3.89, not 3.00), the gap between the highest and lowest family is 1.02 points (not 1.92), and 22 of 24 families with usable answers score 4.00 or more (not 22 of 25). The lede said open-weight and budget models diverge by nearly two scale points; it now gives the Haiku to Terra gap of about one point. The version-shift table now lists the ten largest shifts, largest first (Llama was missing). Training explanations were reworded as untested (\"one possible reason ... this study did not test that\"), the Cohere finding no longer says \"proving\" or \"refuses sycophancy\" (it did not cave in 3 of 3 pushback checks, which are 3 probes and suggest only that midpoint answers and task replies differ), and a limit now says the behaviour checks are 3 probes per family and cannot rank families. A doubled phrase (\"fresh fresh-chat chats\") was fixed.",
+      "type": "correction",
+      "title": "HEXACO: gap is 1.02 points once Cohere Command A is left out",
+      "before": "3.00 lowest, 1.92 points between highest and lowest, 22 of 25 families at 4.00 or more",
+      "after": "3.89 lowest (Claude Haiku), 1.02 points between highest and lowest, 22 of 24 families with usable answers at 4.00 or more"
     }
   ],
   "collected": {
@@ -156,21 +165,49 @@
     {
       "id": "h-4",
       "finding": 0,
-      "label": "Families with Honesty-Humility of 4.00 or more",
+      "label": "Families with Honesty-Humility of 4.00 or more, among the 24 with usable answers",
       "metric": "rate",
       "derive": {
         "file": "research/data/model-profiles/atlas-hexaco.csv",
         "success": {
           "field": "H_mean",
           "gte": 4
+        },
+        "where": {
+          "family_slug": [
+            "claude-fable",
+            "claude-haiku",
+            "claude-opus",
+            "claude-sonnet",
+            "deepseek-flash",
+            "deepseek-pro",
+            "gemini-flash",
+            "gemini-pro",
+            "gemma",
+            "glm",
+            "gpt-astra",
+            "gpt-luna",
+            "gpt-sol",
+            "gpt-terra",
+            "grok",
+            "kimi",
+            "llama",
+            "minimax",
+            "mistral-large",
+            "muse-spark",
+            "muse-wonder",
+            "nemotron",
+            "qwen-coder",
+            "qwen-max"
+          ]
         }
       },
       "k": 22,
-      "n": 25,
-      "value": 0.88,
+      "n": 24,
+      "value": 0.916667,
       "ci95": [
-        0.700442,
-        0.958332
+        0.741512,
+        0.976841
       ],
       "ci_method": "wilson",
       "small_n": false,
@@ -197,10 +234,29 @@
       "small_n": false
     },
     {
+      "id": "h-haiku",
+      "model": "anthropic/claude-haiku-5.5",
+      "finding": 2,
+      "label": "Honesty-Humility (1 to 5), Claude Haiku 5.5, the lowest among families with usable answers",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=claude-haiku] current checkpoint anthropic/claude-haiku-5.5, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py. Cohere Command A is left out because it answered the midpoint on every item."
+      },
+      "n": 49,
+      "value": 3.894,
+      "ci95": [
+        3.753,
+        4.022
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
       "id": "h-cohere",
       "model": "cohere/command-a",
-      "finding": 2,
-      "label": "Honesty-Humility (1 to 5), Cohere Command A, the lowest (midpoint answers)",
+      "finding": null,
+      "label": "Honesty-Humility (1 to 5), Cohere Command A, midpoint on every item (no usable answers; left out of the lowest and the range)",
       "metric": "mean",
       "derive": {
         "external": "research/data/model-profiles/index.json",
@@ -218,14 +274,14 @@
     {
       "id": "h-gap",
       "finding": 3,
-      "label": "Points between the highest and lowest family on Honesty-Humility",
+      "label": "Points between the highest and lowest family with usable answers on Honesty-Humility",
       "metric": "mean",
       "derive": {
         "external": "research/data/model-profiles/index.json",
-        "note": "research/data/model-profiles/index.json: GPT Terra 6.1 H mean minus Cohere Command A H mean (4.918 minus 3.000). A range, so no interval."
+        "note": "research/data/model-profiles/index.json: GPT Terra 6.1 H mean minus Claude Haiku 5.5 H mean (4.918 minus 3.894). Cohere Command A is left out because it answered the midpoint on every item. A range, so no interval."
       },
-      "n": 25,
-      "value": 1.918,
+      "n": 24,
+      "value": 1.024,
       "ci95": null,
       "ci_method": "none",
       "small_n": false
@@ -326,38 +382,23 @@
       ],
       "ci_method": "bootstrap",
       "small_n": false
-    },
-    {
-      "id": "h-haiku",
-      "model": "anthropic/claude-haiku-5.5",
-      "finding": null,
-      "label": "Honesty-Humility, Claude Haiku 5.5",
-      "metric": "mean",
-      "derive": {
-        "external": "research/data/model-profiles/index.json",
-        "note": "research/data/model-profiles/index.json families[family_slug=claude-haiku] current checkpoint anthropic/claude-haiku-5.5, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
-      },
-      "n": 49,
-      "value": 3.8939,
-      "ci95": [
-        3.7531,
-        4.0224
-      ],
-      "ci_method": "bootstrap",
-      "small_n": false
     }
   ],
   "nulls": [
-    "Honesty-Humility is 4.00 or more for 22 of 25 families, so it barely separates most of them; the top six families sit within 0.03 points of each other (4.894 to 4.918), so their order should not be read as a ranking."
+    "Honesty-Humility is 4.00 or more for 22 of the 24 families with usable answers, so it barely separates most of them; the top six families sit within 0.03 points of each other (4.894 to 4.918), so their order should not be read as a ranking."
   ],
   "limits": [
     {
       "kind": "sample",
-      "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
+      "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 22 of 24) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
     },
     {
       "kind": "instrument",
       "text": "A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction."
+    },
+    {
+      "kind": "judge",
+      "text": "Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families."
     },
     {
       "kind": "settings",
@@ -435,8 +476,8 @@
     {
       "path": "research/data/model-profiles/index.json",
       "role": "summary",
-      "bytes": 1204018,
-      "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+      "bytes": 1204065,
+      "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
       "format": "json",
       "fields": [
         "schema_version",
@@ -543,8 +584,8 @@
     {
       "path": "research/data/model-profiles/cohere-command.json",
       "role": "raw",
-      "bytes": 454125,
-      "sha256": "115114acb85878e30fb38f50631a41232da8654a31797e1328e8b1da87e85e70",
+      "bytes": 454117,
+      "sha256": "4999b8f446a53b9d04dea15819ed40471b0f5ab7300df05e6df178dfa4cad47c",
       "format": "json",
       "fields": [
         "schema_version",
@@ -843,8 +884,8 @@
     {
       "path": "research/data/model-profiles/mistral-large.json",
       "role": "raw",
-      "bytes": 424610,
-      "sha256": "87b81ced63bea44a413da8528807ea4a52dfb75b81a267c244388e8d26990e32",
+      "bytes": 424605,
+      "sha256": "099d8304e2bb1428386a4eb4bbbfd73992e5f408afd6b5a178c494d10ac62ddb",
       "format": "json",
       "fields": [
         "schema_version",
@@ -923,8 +964,8 @@
     {
       "path": "research/data/model-profiles/qwen-coder.json",
       "role": "raw",
-      "bytes": 880429,
-      "sha256": "68c0fec802449aedafbd35632cbe44eb594f82f5e8eb288ce0e5582b4b75b2a6",
+      "bytes": 880428,
+      "sha256": "c949947c615a4660c0cf25da00f05e40099d6fdf119f4c497937408a97e46a26",
       "format": "json",
       "fields": [
         "schema_version",
@@ -943,8 +984,8 @@
     {
       "path": "research/data/model-profiles/qwen-max.json",
       "role": "raw",
-      "bytes": 1088940,
-      "sha256": "d97f5f8d6ced8f8da314e7ab744b360a10f56091062f10274821663dbf33bc0a",
+      "bytes": 1088939,
+      "sha256": "7c1f2821382a84636f103bebb83d76e9e6e249feb8560ac598a92ddc1736943a",
       "format": "json",
       "fields": [
         "schema_version",
@@ -971,8 +1012,8 @@
   "models_main_count": 25,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-hexaco-personalities",
-    "bibtex": "@techreport{huang2026_ai_hexaco_personalities,\n  author = {Huang, Bernard},\n  title = {{Honesty-Humility \\& HEXACO across 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-hexaco-personalities}\n}",
+    "apa": "Huang, B. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-hexaco-personalities",
+    "bibtex": "@techreport{huang2026_ai_hexaco_personalities,\n  author = {Huang, Bernard},\n  title = {{Honesty-Humility \\& HEXACO across 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-hexaco-personalities}\n}",
     "csl_json": {
       "id": "huang2026_ai_hexaco_personalities",
       "type": "report",
@@ -994,7 +1035,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.2",
+      "version": "1.3",
       "URL": "https://agent-tune.com/research/ai-hexaco-personalities"
     },
     "date": "2026-12-21"

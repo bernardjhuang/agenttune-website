@@ -76,7 +76,7 @@
         <p class="page-eyebrow">Templates · Character Voices (85/15)</p>
         <h1 class="h-hero h-research-hero">Character AI prompts using the 85/15 rule-plus-voice recipe.</h1>
         <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-21">December 21, 2026</time> <span class="guide-readtime">~4 min read</span></p>
-        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Put 85% of your prompt on how the character thinks and works, and cap voice flavor at 15% with zero *asterisk* stage actions. Use the 16 prompts or mixer below, and keep stronger voices inside Projects, Gems, or Meta Muse Soul.md.</div>
+        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Put the work rules first: how the character thinks, checks facts and formats answers. Then add one short voice note with no *asterisk* stage actions. Use the 16 prompts or the mixer below, and keep stronger voices inside a Project, a Gemini skill or Meta Muse Soul.md.</div>
       </section><!--action-end-->
 
 
@@ -117,19 +117,19 @@ Voice (15%): Dry, patient realism that prevents midnight deployment regrets.</di
 
       <section>
         <h2 id="why-character-prompts-fail-by-turn-three">Why plain roleplay prompts fail (the 85/15 fix).</h2>
-        <p>Prompts like <em>"Be J.A.R.V.I.S., speak like a British butler"</em> force acting to compete with your task. The tested TARS prompt is on the <a href="/research/ai-roleplay-tax-fictional-character-prompts">study page</a>; the prompts here are adapted from it and not tested one by one. Split any character into <strong>85% thinking &amp; work rules</strong> (how they solve problems) plus <strong>15% voice + an escape hatch</strong> (one dry aside max; drop voice on JSON or diffs).</p>
+        <p>Prompts like <em>"Be J.A.R.V.I.S., speak like a British butler"</em> force acting to compete with your task. The tested TARS prompt is on the <a href="/research/ai-roleplay-tax-fictional-character-prompts">study page</a>; the prompts here are adapted from it and not tested one by one. Write any character in two parts: <strong>work rules first</strong> (how they solve problems), then <strong>a short voice note with an escape hatch</strong> (one dry aside max; drop the voice on JSON or diffs).</p>
       </section>
       <div class="divider tight"></div>
 
       <section>
         <h2 id="three-scope-deployment-playbook">Where to install character voices.</h2>
-        <ol><li><strong>Global settings (90/10 max):</strong> Keep ChatGPT or Claude defaults subtle (answer-first, honest pushback, ≤10% dry wit).</li><li><strong>Projects, Gems &amp; <code>Soul.md</code>:</strong> Keep stronger voices in dedicated rooms (<a href="/guides/muse-soul-md-templates">Meta Muse Soul.md</a>).</li><li><strong>Coding repos (<code>CLAUDE.md</code>, <code>AGENTS.md</code>):</strong> Use only the diagnostic method inside <code>&lt;!-- agenttune:preferences:start --&gt;</code> markers.</li></ol>
+        <ol><li><strong>Global settings (90/10 max):</strong> Keep ChatGPT or Claude defaults subtle (answer-first, honest pushback, ≤10% dry wit).</li><li><strong>Projects, Gemini skills &amp; <code>Soul.md</code>:</strong> Keep stronger voices in dedicated rooms (<a href="/guides/muse-soul-md-templates">Meta Muse Soul.md</a>).</li><li><strong>Coding repos (<code>CLAUDE.md</code>, <code>AGENTS.md</code>):</strong> Use only the diagnostic method inside <code>&lt;!-- agenttune:preferences:start --&gt;</code> markers.</li></ol>
       </section>
       <div class="divider tight"></div>
 
       <section>
         <h2 id="three-layer-combos-and-shifters">Mid-chat toggle, JSON recipes & builder prompt.</h2>
-        <span id="agent-first-handoff-commands"></span><p>Download all 15 recipes in <a href="/resources/characters/agent-cocktail-recipes.json" download>JSON</a> (<a href="/agents">/agents</a>), reset mid-chat with <code>[Plain mode: 0% voice, strict diff/JSON only]</code>, or paste this builder prompt:</p><div class="guide-snippet">Interview me one question at a time across 4 tradeoffs: (1) Pushback level, (2) Reply length, (3) Thinking method (Feynman analogies vs Socratic vs Root-cause), (4) Voice (0% plain, 15% TARS deadpan, 15% JARVIS wit, zero *asterisks*). Then output my copy-paste instructions block.</div>
+        <span id="agent-first-handoff-commands"></span><p>Download the 15 character-combo recipes (a different set from the 16 prompts above) in <a href="/resources/characters/agent-cocktail-recipes.json" download>JSON</a> (<a href="/agents">/agents</a>), reset mid-chat with <code>[Plain mode: 0% voice, strict diff/JSON only]</code>, or paste this builder prompt:</p><div class="guide-snippet" data-guide-kind="prompt">Interview me one question at a time across 4 tradeoffs: (1) Pushback level, (2) Reply length, (3) Thinking method (Feynman analogies vs Socratic vs Root-cause), (4) Voice (0% plain, 15% TARS deadpan, 15% JARVIS wit, zero *asterisks*). Then output my copy-paste instructions block.</div>
       </section>
 
       <div class="divider tight"></div>

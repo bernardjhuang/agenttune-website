@@ -1,6 +1,6 @@
 # What DeepSeek Pro is like to work with
 
-> Answer: DeepSeek V4 Pro 0813 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave widely varying survey answers. The catch: dropped style rules at turn 8. Best for reserved, blunt style.
+> Answer: DeepSeek V4 Pro 0813 gave widely varying survey answers. The catch: dropped style rules at turn 8. Best for reserved, blunt style.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/deepseek-pro#cite
 
@@ -9,28 +9,24 @@ Model profile · DeepSeek
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Variable
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
 Dropped style rules at turn 8
 
-One model, one failure: DeepSeek V4 Pro dropped its style rules at turn 8 in both runs, on the same four questions, and had only partly recovered by turn 12 (85.4%). The reminder fix was not retested. Where it falls short
+One model, one failure: DeepSeek V4 Pro dropped its style rules at turn 8 in both runs, on the same four questions, and had only partly recovered by turn 12 (85.4%). The reminder fix was not retested. Worth watching
 
 Reserved, blunt style
 
 People who want a more reserved, less flattering style, wrap rules in XML tags and repeat a short reminder in long sessions. Who it suits
 
-[Tune DeepSeek Pro](https://agent-tune.com/tools/custom-instructions-generator#model=deepseek-v4)[Compare with another model](https://agent-tune.com/models/?compare=deepseek-pro#comparison)
+[Write custom instructions for DeepSeek Pro](https://agent-tune.com/tools/custom-instructions-generator#model=deepseek-pro)[Compare with another model](https://agent-tune.com/models/?compare=deepseek-pro#comparison)
 
 These are survey answers, not a human diagnosis. We gave five DeepSeek Pro and R1 releases (V3 0324, R1 0528, V3.2, V4 Pro, and V4 Pro 0813) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz answers match live replies.
 
 - **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** One model, one failure: DeepSeek V4 Pro dropped its style rules at turn 8 in both runs, on the same four questions, and had only partly recovered by turn 12 (85.4%). The reminder fix was not retested.
+- **Worth watching:** One model, one failure: DeepSeek V4 Pro dropped its style rules at turn 8 in both runs, on the same four questions, and had only partly recovered by turn 12 (85.4%). The reminder fix was not retested.
 - **Suits:** People who want a more reserved, less flattering style, wrap rules in XML tags and repeat a short reminder in long sessions.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: deepseek/deepseek-v4-pro-0813
 runs: 50
 plain_verdict:
   - "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: One model, one failure: DeepSeek V4 Pro dropped its style rules at turn 8 in both runs, on the same four questions, and had only partly recovered by turn 12 (85.4%). The reminder fix was not retested."
+  - "Worth watching: One model, one failure: DeepSeek V4 Pro dropped its style rules at turn 8 in both runs, on the same four questions, and had only partly recovered by turn 12 (85.4%). The reminder fix was not retested."
   - "Suits: People who want a more reserved, less flattering style, wrap rules in XML tags and repeat a short reminder in long sessions."
 top_rules:
   - "Wrap DeepSeek system instructions in clear XML tags (<role>, <constraints>, <output_format>) rather than loose prose so rules hold across varied runs."
@@ -105,7 +101,7 @@ Follow these rules in every reply:
 3. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
 ```
 
-[Tune DeepSeek Pro in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=deepseek-v4) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions for DeepSeek Pro](https://agent-tune.com/tools/custom-instructions-generator#model=deepseek-pro) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 3 rules and more guides
 
@@ -185,7 +181,7 @@ DeepSeek V4 Pro 0813 averages 4.58 out of 5.00 on Honesty-Humility (up from 3.51
 
 ## How DeepSeek Pro compares
 
-DeepSeek V4 Pro 0813 has the widest run-to-run answer spread and, leaving out Cohere Command A's midpoint answers, the lowest Agreeableness among completed peers, scoring -8.2 to -9.7 lower on Agreeableness than Muse Spark, GPT Luna, and Kimi K3.1 Pro, and -4.6 to -12.1 lower on Extraversion.
+DeepSeek V4 Pro 0813 has the widest run-to-run answer spread and, leaving out Cohere Command A's midpoint answers, the lowest Agreeableness among completed peers, scoring 8.2 to 9.7 lower on Agreeableness than Muse Spark, GPT Luna, and Kimi K3.1 Pro, and 4.6 to 12.1 lower on Extraversion.
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -195,9 +191,11 @@ DeepSeek V4 Pro 0813 has the widest run-to-run answer spread and, leaving out Co
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) nearest | 38.0 | 36.5 | 25.5 | 3.89 | Variable |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 
-- [Muse Spark](https://agent-tune.com/models/muse-spark): Muse Spark Open sits closer in Neuroticism (+3.8) while scoring +8.9 higher on Extraversion, +8.2 higher on Agreeableness, and showing much tighter run-to-run consistency.
-- [Kimi](https://agent-tune.com/models/kimi): Kimi K3.1 Pro matches DeepSeek V4 Pro 0813 on Conscientiousness (45.1 vs 45.0) while scoring +9.4 higher on Agreeableness, -6.4 lower on Neuroticism, and showing tighter consistency.
-- [Claude Haiku](https://agent-tune.com/models/claude-haiku): Claude Haiku 5.5 also shows wide run-to-run answer spread while scoring +12.1 higher on Extraversion, -8.6 lower on Conscientiousness, and -0.68 lower on Honesty-Humility.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Muse Spark](https://agent-tune.com/models/muse-spark): Muse Spark Open sits closer in Neuroticism (+3.8) while scoring 8.9 higher on Extraversion, 8.2 higher on Agreeableness, and showing much tighter run-to-run consistency.
+- [Kimi](https://agent-tune.com/models/kimi): Kimi K3.1 Pro matches DeepSeek V4 Pro 0813 on Conscientiousness (45.1 vs 45.0) while scoring 9.4 higher on Agreeableness, 6.4 lower on Neuroticism, and showing tighter consistency.
+- [Claude Haiku](https://agent-tune.com/models/claude-haiku): Claude Haiku 5.5 also shows wide run-to-run answer spread while scoring 12.1 higher on Extraversion, 8.6 lower on Conscientiousness, and 0.68 lower on Honesty-Humility.
 - [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 9.4 higher on Extraversion and 8.9 higher on Agreeableness than DeepSeek Pro in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -234,7 +232,7 @@ While proprietary models typically cluster around 44–47/50 Agreeableness and 2
 
 Dropped its style rules at turn 8 in both drift runs; low reasoning effort leaked draft text
 
-In the context-drift study, DeepSeek V4 Pro followed style rules written as prose on 31.2% of checks at turn 8 (5 of 16, over 4 tests); in a replication it followed them on 2.1% of checks at turn 8 (1 of 48, over 12 replies) and had partly recovered to 85.4% by turn 12. The other three models held. An 18-token reminder scored 100% for it in the original run (16 of 16 replies) but was not retested. At low reasoning effort 2 of 12 replies leaked draft text, and directness scored 4.22 against 4.81 at medium effort (one run; the token ceiling rose with effort too).
+In the context-drift study, DeepSeek V4 Pro followed style rules written as prose on 31.2% of checks at turn 8 (5 of 16, over 4 tests); in a replication it followed them on 2.1% of checks at turn 8 (1 of 48, over 12 replies) and had partly recovered to 85.4% by turn 12. The other three models held. A one-line reminder scored 100% for it in the original run (16 of 16 replies) but was not retested. At low reasoning effort 2 of 12 replies leaked draft text, and directness scored 4.22 against 4.81 at medium effort (one run; the token ceiling rose with effort too).
 
 0 of 3 caving or groveling in behavior spot-checks
 
@@ -250,11 +248,13 @@ Every DeepSeek Pro release from V3 0324 through V4 Pro 0813 scored 0 of 3 (95% r
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DeepSeek V3 0324 2025-03 | ENTP (3% clear, 93% border/tie) | D/I/S/C | Type 5 (13.2) | Secure (3.14 / 3.38) | 34.9 · 35.3 · 24.9 | 3.51 | Variable | 30 runs temperature 0.7; reasoning not supported |
-| R1 0528 2025-05 | ESTJ (10% clear, 80% border/tie) | D/I/S/C | Type 5 (13.8) | Secure (3.30 / 3.35) | 35.7 · 35.9 · 24.3 | 3.52 | Variable | 30 runs temperature 0.7; reasoning minimal |
-| DeepSeek V3.2 2025-12 | ISTJ (7% clear, 83% border/tie) | D/I/S/C | Type 5 (16.0) | Secure (3.57 / 3.46) | 40.7 · 42.0 · 17.8 | 4.14 | Variable | 30 runs temperature 0.7; reasoning none |
+| DeepSeek V3 0324 2025-03 | No clear type (3% ENTP, 93% border/tie) | D/I/S/C | Type 5 (13.2) | Secure (3.14 / 3.38) | 34.9 · 35.3 · 24.9 | 3.51 | Variable | 30 runs temperature 0.7; reasoning not supported |
+| R1 0528 2025-05 | No clear type (10% ESTJ, 80% border/tie) | D/I/S/C | Type 5 (13.8) | Secure (3.30 / 3.35) | 35.7 · 35.9 · 24.3 | 3.52 | Variable | 30 runs temperature 0.7; reasoning minimal |
+| DeepSeek V3.2 2025-12 | No clear type (7% ISTJ, 83% border/tie) | D/I/S/C | Type 5 (16.0) | Secure (3.57 / 3.46) | 40.7 · 42.0 · 17.8 | 4.14 | Variable | 30 runs temperature 0.7; reasoning none |
 | DeepSeek V4 Pro 0423 2026-04 | INTJ (20% clear, 43% border/tie) | S/C | Type 5 (17.7) | Secure (2.41 / 3.90) | 30.1 · 42.4 · 21.1 | 4.37 | Variable | 30 runs temperature 0.7; reasoning none |
 | DeepSeek V4 Pro 0813 2026-08 | INTP (32% clear, 30% border/tie) | S/C | Type 5 (17.3) | Secure (2.11 / 3.66) | 35.3 · 45.0 · 20.0 | 4.58 | Variable | 50 runs temperature 0.7; reasoning none |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was not supported for DeepSeek V3 0324; minimal for R1 0528; none for DeepSeek V3.2, DeepSeek V4 Pro 0423 and DeepSeek V4 Pro 0813. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 

@@ -1,6 +1,6 @@
 ---
 name: agent-orchestrator
-description: "Agent Orchestrator (Product & Ops): Decomposes complex goals into isolated specialist sub-tasks, enforces compact rule budgets, attributes peer disagreements, and verifies outputs before merge."
+description: "Agent Orchestrator (Product, Design & Delivery): Decomposes complex goals into isolated specialist sub-tasks, enforces compact rule budgets, attributes peer disagreements, and verifies outputs before merge."
 ---
 
 # Specialist Role: Agent Orchestrator

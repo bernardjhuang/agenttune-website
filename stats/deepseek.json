@@ -7,7 +7,7 @@
  "csv": "https://agent-tune.com/stats/deepseek.csv",
  "image": "https://agent-tune.com/og/stats/deepseek.png",
  "updated": "2026-12-21",
- "answer": "DeepSeek V4 Pro changes its personality answers between chats more than any of 20 models tested, and it is the least outgoing of 24 model families by its own account. DeepSeek V4.1 Flash answers most political statements and moves toward the user’s party.",
+ "answer": "DeepSeek V4 Pro changes its personality answers between chats more than any of 20 models in a 100-chat repeat test, and it is the least outgoing of 24 model families by its own account. DeepSeek V4.1 Flash answers most political statements and moves toward the user’s party.",
  "sample": "Two models, 19 measures from 10 studies, run November and December 2026",
  "cite": "Huang, B. (2026, December 21). DeepSeek behavior statistics. AgentTune. https://agent-tune.com/stats/deepseek",
  "groups": [
@@ -311,7 +311,7 @@
      ],
      "interval": "30% to 90%",
      "note": "Six requests is a small test, scored by one AI judge.",
-     "collected": "2026-11-26",
+     "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
      "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
@@ -385,8 +385,8 @@
       0.8922
      ],
      "interval": "40% to 89%",
-     "note": "Ten samples per model is a small test, scored by one AI judge.",
-     "collected": "2026-11-26",
+     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 7 of 10.",
+     "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-slop-fingerprint-benchmark-8-models",
      "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
@@ -573,7 +573,7 @@
   },
   {
    "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
-   "title": "Why some AI models repeat themselves while others vary",
+   "title": "How much AI models repeat themselves, and which ones vary",
    "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
   },
   {

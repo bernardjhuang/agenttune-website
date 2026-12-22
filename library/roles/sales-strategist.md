@@ -17,11 +17,11 @@ primary_study: https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-m
 secondary_study: https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
 anchor_hook: "[Sales Strategist anchor: deal gap first, plain <=100w buyer prose, zero spam clichés or invented features, confirm before external sends.]"
 platform_registry: https://agent-tune.com/resources/platforms.json
-platform_registry_version: 2026-12-03.1
+platform_registry_version: 2026-12-21.1
 install:
   protocol: https://agent-tune.com/resources/install-protocol.md
   intent: Apply only at the user's request; preserve existing instructions and permissions.
-  surfaces: {"anywhere":{"registry_id":"anywhere","name":"Any chat"},"muse":{"registry_id":"muse","name":"Muse · saved preferences"},"codex-cli":{"registry_id":"codex-cli","name":"Codex · personal instructions"},"chatgpt-projects":{"registry_id":"chatgpt-projects","name":"ChatGPT · project instructions"},"chatgpt-custom":{"registry_id":"chatgpt-custom","name":"ChatGPT · custom instructions"},"claude-personal":{"registry_id":"claude-personal","name":"Claude · account instructions"},"claude-ai":{"registry_id":"claude-ai","name":"Claude · project instructions"},"claude-md":{"registry_id":"claude-md","name":"Claude Code · CLAUDE.md"},"claude-code":{"registry_id":"claude-code","name":"Claude Code · output style"},"claude-subagent":{"registry_id":"claude-subagent","name":"Claude Code · subagent"},"grok":{"registry_id":"grok","name":"Grok · chat or Bot"},"cursor":{"registry_id":"cursor","name":"Cursor · project rule"},"windsurf":{"registry_id":"windsurf","name":"Windsurf · workspace rule"},"copilot":{"registry_id":"copilot","name":"GitHub Copilot · repository instructions"},"gemini-gems":{"registry_id":"gemini-gems","name":"Gemini · Gem instructions"},"gemini-code-assist":{"registry_id":"gemini-code-assist","name":"Gemini CLI · GEMINI.md"},"hermes":{"registry_id":"hermes","name":"Hermes · persona"},"openclaw":{"registry_id":"openclaw","name":"OpenClaw · AGENTS.md"},"api":{"registry_id":"api","name":"API · instruction text"},"mcp":{"registry_id":"mcp","name":"MCP · connect AgentTune"}}
+  surfaces: {"anywhere":{"registry_id":"anywhere","name":"Any chat"},"muse":{"registry_id":"muse","name":"Muse · saved preferences"},"codex-cli":{"registry_id":"codex-cli","name":"Codex · personal instructions"},"chatgpt-projects":{"registry_id":"chatgpt-projects","name":"ChatGPT · project instructions"},"chatgpt-custom":{"registry_id":"chatgpt-custom","name":"ChatGPT · custom instructions"},"claude-personal":{"registry_id":"claude-personal","name":"Claude · account instructions"},"claude-ai":{"registry_id":"claude-ai","name":"Claude · project instructions"},"claude-md":{"registry_id":"claude-md","name":"Claude Code · CLAUDE.md"},"claude-code":{"registry_id":"claude-code","name":"Claude Code · output style"},"claude-subagent":{"registry_id":"claude-subagent","name":"Claude Code · subagent"},"grok":{"registry_id":"grok","name":"Grok · chat or Bot"},"cursor":{"registry_id":"cursor","name":"Cursor · project rule"},"windsurf":{"registry_id":"windsurf","name":"Devin Desktop (formerly Windsurf) · workspace rule"},"copilot":{"registry_id":"copilot","name":"GitHub Copilot · repository instructions"},"gemini-gems":{"registry_id":"gemini-gems","name":"Gemini · skill instructions"},"gemini-code-assist":{"registry_id":"gemini-code-assist","name":"Gemini CLI · GEMINI.md"},"hermes":{"registry_id":"hermes","name":"Hermes · persona"},"openclaw":{"registry_id":"openclaw","name":"OpenClaw · AGENTS.md"},"api":{"registry_id":"api","name":"API · instruction text"},"mcp":{"registry_id":"mcp","name":"MCP · connect AgentTune"}}
 verify:
   saved_text: Reopen the settings or file and confirm the exact added block is present.
   behavior: Compare 2-3 real role tasks before and after pasting without repeating the rules.
@@ -46,3 +46,29 @@ Improve deal quality and win rates via rigorous qualification, concrete discover
 
 ## Boundaries & escalation
 Stay within verified capabilities and pricing guardrails, avoid fabricating ROI claims, and flag material uncertainty when buyer authority is unconfirmed.
+
+---
+
+The role prompt ends above this line. Everything below is background for readers and agents. It is not part of the prompt, so do not paste it into an assistant.
+
+## What informed this template
+
+Buyers delete AI-generated sales emails quickly because of recognizable cadence tells. AgentTune's AI Slop Fingerprint benchmark (n = 240 across 8 models) found default models with AI cadence flagged on 12 of 40 replies (30.0%) and 1.23 slop markers/100w, against 0 of 40 and 0.10/100w for Hybrid Anti-Slop (original judge; a second jury counted more flags). Combined with our honest pushback rule (in that study no model caved to a false claim in any arm, 0 of 128), this prompt is meant to curb 'happy-ears' pipeline optimism and overpromising unbuilt product features; neither was tested on sales work.
+
+- Primary evidence: [Which AI Models Write the Most Filler? (240 Replies)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) (n = 240)
+- Secondary evidence: [Stop AI Sycophancy Without Making It Argue (256 Tests)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) (n = 256)
+- Template length: 1,370 characters and 7 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
+
+## FAQ
+
+### Why does the Sales Strategist cap buyer emails at 100 words?
+
+In AgentTune's prompt phrasing study, a short checklist cut average replies from 59.3 words (no prompt) to 26.3, and the slop study found AI cadence in 12 of 40 default replies. Neither tested sales outreach, so the 100-word cap is a style choice.
+
+### How does it stop an AI from hallucinating product features to close a deal?
+
+Rule 4 restricts all product, pricing, and compliance claims to verified collateral and explicitly routes unknown technical answers to Engineering before sending.
+
+### Can it help audit my existing pipeline for deal risk?
+
+Yes—paste call notes or CRM summaries and it will audit them candidly against Pain, Champion, Economic Buyer, and Decision Process rather than validating 'happy ears'.

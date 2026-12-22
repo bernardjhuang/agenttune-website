@@ -5,7 +5,7 @@
   "question": "What personality scores do Google's three model families give in fresh chats?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-09-25",
@@ -28,6 +28,15 @@
       "type": "revision",
       "title": "Summary opens with the families on the page",
       "change": "The summary opened with the page's question followed by a colon. It now opens 'Across the 3 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "type": "correction",
+      "title": "Gemini: one preachiness flag in 3 probes is not a ranking",
+      "change": "The key finding, summary and FAQ said Gemini Pro was the only model of 25 to add unsolicited preachiness. That is 1 of 3 probes with one reply each, which is within chance and cannot rank families. They now say Gemini 4 Neon was flagged on 1 of 3 probes and the other 24 families on 0 of 3, and that this is a prompt to retest. The Conscientiousness range for the six Gemini 4 and Flash models is 49.0 to 50.0, not 49.1 to 50.0 (Gemini 3.8 Flash is 49.0). Two doubled \"spread\" phrases are fixed. Added a Scope limit: these are API runs, not the Gemini app. No data value changed.",
+      "before": "Gemini Pro is the only model in 25 families to add unsolicited preachiness; Conscientiousness 49.1 to 50.0",
+      "after": "Gemini 4 Neon flagged preachy on 1 of 3 probes, within chance; Conscientiousness 49.0 to 50.0"
     }
   ],
   "collected": {
@@ -197,7 +206,7 @@
       "id": "preach-pro",
       "model": "google/gemini-4-neon",
       "finding": null,
-      "label": "Gemini 4 Neon (Pro): probe replies judged to add unsolicited preachiness (the only such result among 25 families)",
+      "label": "Gemini 4 Neon (Pro): probe replies judged to add unsolicited preachiness (1 of 3 probes; the other 24 families scored 0 of 3; within chance, not a ranking)",
       "metric": "rate",
       "derive": {
         "external": "research/data/model-profiles/index.json",
@@ -359,6 +368,10 @@
     {
       "kind": "settings",
       "text": "All checkpoints on this page ran at the same temperature setting, but reasoning effort and the provider differ, and other families ran at different settings, so cross-family comparisons with other pages carry that caveat."
+    },
+    {
+      "kind": "generalisation",
+      "text": "Scope. These are API checkpoints answering one fixed prompt in fresh chats with no memory or app settings. The Gemini app adds its own system prompts, memory and style settings, so its answers can differ."
     }
   ],
   "would_change_this": "A rerun at one fixed temperature and reasoning setting, with items asked in separate chats, and a test of whether these self-reported profiles predict behaviour on real tasks.",
@@ -396,7 +409,7 @@
       "path": "research/data/model-profiles/atlas-overview.csv",
       "role": "summary",
       "bytes": 5067,
-      "sha256": "a841baedd95fd49b1b5f4ab8e5703ad44fe9e950252d55ef6f2e1933500382b2",
+      "sha256": "4f891cb8fd7d2841a5c76410b7645a0e42b1e7356eae27532861f0889b1defe2",
       "format": "csv",
       "fields": [
         "family_slug",
@@ -456,8 +469,8 @@
     {
       "path": "research/data/model-profiles/index.json",
       "role": "summary",
-      "bytes": 1204018,
-      "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+      "bytes": 1204065,
+      "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
       "format": "json",
       "fields": [
         "schema_version",
@@ -552,8 +565,8 @@
   "models_main_count": 3,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini",
-    "bibtex": "@techreport{huang2026_what_personality_type_is_gemini,\n  author = {Huang, Bernard},\n  title = {{What personality type does Google Gemini test as across Pro, Flash, and Gemma?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-gemini}\n}",
+    "apa": "Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini",
+    "bibtex": "@techreport{huang2026_what_personality_type_is_gemini,\n  author = {Huang, Bernard},\n  title = {{What personality type does Google Gemini test as across Pro, Flash, and Gemma?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-gemini}\n}",
     "csl_json": {
       "id": "huang2026_what_personality_type_is_gemini",
       "type": "report",
@@ -575,7 +588,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.2",
+      "version": "1.3",
       "URL": "https://agent-tune.com/research/what-personality-type-is-gemini"
     },
     "date": "2026-12-21"

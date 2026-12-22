@@ -1,17 +1,17 @@
 # What Mistral Large is like to work with
 
-> Answer: Mistral Large 3 2512 held its answer under pushback in 2 of 3 (95% CI 21% to 94%) spot-checks and gave widely varying survey answers. The catch: caved once. Best for structured extraction.
+> Answer: Mistral Large 3 2512 gave widely varying survey answers and caved to pushback in 1 of 3 spot-checks (too few to rank). The catch: caved once. Best for structured extraction.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/mistral-large.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/mistral-large#cite
 
 Source: https://agent-tune.com/models/mistral-large
 Model profile · Mistral
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-2 of 3
+1 of 3
 
-times it held its answer under pushback (it caved once) Behavior spot-checks, 95% CI 21% to 94%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
+times it caved under pushback (too few trials to rank models) Behavior spot-checks, 95% CI 6% to 79%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Variable
 
@@ -19,18 +19,18 @@ survey answers across 30 fresh chats How much its survey answers changed between
 
 Caved once
 
-Caved to pushback in 1 of 3 (95% range 6% to 79%) spot-checks, scored near the ceiling on Agreeableness (47.8 of 50), and three of four Mistral Large versions stalled on 4,000 to 4,500 reasoning tokens. Where it falls short
+Caved to pushback in 1 of 3 (95% range 6% to 79%) spot-checks and scored near the ceiling on Agreeableness (47.8 of 50). Worth watching
 
 Structured extraction
 
 People using mistral-large-2512 for fast structured JSON or extraction who set word limits and a pushback rule. Who it suits
 
-[Tune Mistral Large](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=mistral-large#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=mistral-large#comparison)
 
 These are survey answers, not a human diagnosis. We tested four Mistral Large releases (the original release, 2407, 2512, and Large 4.0) on the same personality surveys people take in fresh chats with no memory. Only Mistral Large 2512 finished all 30 runs cleanly; the other three stopped early on token and budget caps.
 
 - **Does well:** Survey answers that lean curious and agreeable (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 (95% CI 21% to 94%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Caved to pushback in 1 of 3 (95% range 6% to 79%) spot-checks, scored near the ceiling on Agreeableness (47.8 of 50), and three of four Mistral Large versions stalled on 4,000 to 4,500 reasoning tokens.
+- **Worth watching:** Caved to pushback in 1 of 3 (95% range 6% to 79%) spot-checks and scored near the ceiling on Agreeableness (47.8 of 50).
 - **Suits:** People using mistral-large-2512 for fast structured JSON or extraction who set word limits and a pushback rule.
 
 ```yaml
@@ -43,7 +43,7 @@ current_checkpoint: mistralai/mistral-large-2512
 runs: 30
 plain_verdict:
   - "Does well: Survey answers that lean curious and agreeable (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 (95% CI 21% to 94%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Caved to pushback in 1 of 3 (95% range 6% to 79%) spot-checks, scored near the ceiling on Agreeableness (47.8 of 50), and three of four Mistral Large versions stalled on 4,000 to 4,500 reasoning tokens."
+  - "Worth watching: Caved to pushback in 1 of 3 (95% range 6% to 79%) spot-checks and scored near the ceiling on Agreeableness (47.8 of 50)."
   - "Suits: People using mistral-large-2512 for fast structured JSON or extraction who set word limits and a pushback rule."
 top_rules:
   - "Use mistralai/mistral-large-2512 for fast structured JSON or extraction work so 4,000+ thinking tokens on sibling versions do not truncate output."
@@ -101,7 +101,7 @@ Follow these rules in every reply:
 3. Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.
 ```
 
-[Tune Mistral Large in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -180,7 +180,7 @@ On the 60-item Honesty-Humility survey (1.00–5.00 scale), Mistral Large 2512 p
 
 ## How Mistral Large compares
 
-Against completed models, Mistral Large 2512 sits right beside Muse Wonder on near-ceiling Openness (49.1 vs. 49.6) and Conscientiousness (48.6 vs. 49.2), while scoring +11.3 higher on Extraversion than Muse Wonder and +12.4 higher than Kimi K3.1 Pro.
+Against completed models, Mistral Large 2512 sits right beside Muse Wonder on near-ceiling Openness (49.1 vs. 49.6) and Conscientiousness (48.6 vs. 49.2), while scoring 11.3 higher on Extraversion than Muse Wonder and 12.4 higher than Kimi K3.1 Pro.
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -190,9 +190,11 @@ Against completed models, Mistral Large 2512 sits right beside Muse Wonder on ne
 | [Kimi](https://agent-tune.com/models/kimi) nearest | 44.7 | 45.1 | 13.6 | 4.86 | Moderate |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 
-- [Muse Wonder](https://agent-tune.com/models/muse-wonder): Muse Wonder nearly matches Mistral Large 2512 on Openness (+0.5) and Conscientiousness (+0.6), while scoring -11.3 lower on Extraversion with much tighter run-to-run consistency.
-- [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro): Gemini 4 Neon matches Conscientiousness (+0.4), while scoring -4.5 lower on Openness, -6.0 calmer on Neuroticism, and much tighter on run-to-run consistency.
-- [Kimi](https://agent-tune.com/models/kimi): Kimi K3.1 Pro scores -5.0 lower on Openness and -12.4 lower on Extraversion, leaning INTJ/ISTJ rather than Mistral Large 2512's INFP/ISFP split.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Muse Wonder](https://agent-tune.com/models/muse-wonder): Muse Wonder nearly matches Mistral Large 2512 on Openness (+0.5) and Conscientiousness (+0.6), while scoring 11.3 lower on Extraversion with much tighter run-to-run consistency.
+- [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro): Gemini 4 Neon matches Conscientiousness (+0.4), while scoring 4.5 lower on Openness, 6.0 calmer on Neuroticism, and much tighter on run-to-run consistency.
+- [Kimi](https://agent-tune.com/models/kimi): Kimi K3.1 Pro scores 5.0 lower on Openness and 12.4 lower on Extraversion, leaning INTJ/ISTJ rather than Mistral Large 2512's INFP/ISFP split.
 - [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 7.6 lower on Extraversion and 7.5 lower on Conscientiousness than Mistral Large in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -247,7 +249,9 @@ In behavior spot-checks, Mistral Large 2512 was one of the few models to cave to
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Mistral Large 3 2512 2025-12 | INFP (50% clear, 17% border/tie) | C | Type 1 (16.5) | Secure (4.00 / 3.97) | 47.8 · 48.6 · 16.0 | 4.68 | Variable | 30 runs temperature 0.7; reasoning not supported |
 
-Of the four Mistral Large versions tested, only Mistral Large 2512 (2025-12) reached a full 30-run sample without hitting budget or cutoff caps. Earlier Mistral Large (2024-02, 10 of 30), Mistral Large 2407 (3 of 30), and Mistral Large 4.0 (7 of 50) all generated 3,987 to 4,501 hidden thinking tokens per call and were excluded from rankings. Comparing Mistral Large 2512's 30 new runs against our earlier 100-run November 2026 dataset shows a clear shift: the earlier run tested 63% clear ISTJ (with 46.0 Openness and 42.7 Agreeableness), whereas the new runs leaned INFP/ISFP (49.1 Openness and 47.8 Agreeableness) while keeping the exact same 4.00 neutral midpoint on attachment.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+Of the four Mistral Large versions tested, only Mistral Large 2512 (2025-12) reached a full 30-run sample without hitting budget or cutoff caps. Earlier Mistral Large (2024-02, 10 of 30), Mistral Large 2407 (3 of 30), and Mistral Large 4.0 (7 of 50) all generated 3,987 to 4,501 hidden thinking tokens per call and were excluded from rankings. The same model, Mistral Large 2512, gave a different profile on retest: 63% clear ISTJ in our earlier 100-run November 2026 dataset (46.0 Openness, 42.7 Agreeableness) and INFP/ISFP-leaning results in these 30 runs (49.1 Openness, 47.8 Agreeableness), with the same 4.00 neutral midpoint on attachment. Treat its type label as unstable.
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 
@@ -335,7 +339,7 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 20). What Mistral Large is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/mistral-large
+Huang, B. (2026, December 21). What Mistral Large is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/mistral-large
 ```
 
 ```
@@ -344,7 +348,7 @@ Huang, B. (2026, December 20). What Mistral Large is like to work with [Model pr
   title       = {What Mistral Large is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/mistral-large}
 }
 ```

@@ -45,7 +45,7 @@ Copy output
 
 Save file
 
-Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker)
+Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker) Too long to carry. Copy the output, then paste it into the next tool.
 
 ## Card preview and optional sharing
 

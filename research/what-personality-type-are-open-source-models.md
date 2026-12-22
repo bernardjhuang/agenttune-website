@@ -1,13 +1,13 @@
 # What personality types do open-weight AI models test as across 12 families?
 
-> Answer: Across the 12 families on this page, Agreeableness runs from 35.3 to 47.8 out of 50 (over the 11 with usable answers), and Llama gives the steadiest answers (Cohere Command is left out: it answered the midpoint on every item, which gives zero spread). Open a family profile for its tuning notes and the matching template.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Answer: Gemma 4 31B tested as INTJ in 46 of 50 chats and Kimi K3.1 Pro as INTJ in 29 of 50 chats. The other 10 of 12 families sit too close to a trait border for a single four-letter result. Agreeableness runs from 35.3 to 47.8 out of 50 (over the 11 with usable answers), and Llama gives the steadiest answers (Cohere Command is left out: it answered the midpoint on every item, which gives zero spread).
+> Data: [Summary JSON (all 25 families)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/research/what-personality-type-are-open-source-models#cite
 
 Source: https://agent-tune.com/research/what-personality-type-are-open-source-models
 Research · Personality Atlas · Open-Weight Cohort
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/what-personality-type-are-open-source-models#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/what-personality-type-are-open-source-models#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 560 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 43 ranked checkpoints of these families have 1,481 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -32,23 +32,25 @@ Open-Weight Cohort (12 Families) Cohere Command, DeepSeek Flash, DeepSeek Pro, G
 
 Highest Agreeableness (Mistral Large) Big Five Agreeableness, 10–50 scale. Cohere Command answered the midpoint on every item (no usable answers) and is left out of this range.
 
-4.29/5.00
+4.41/5.00
 
-Mean HEXACO H Public-domain 1.00–5.00 proxy.
+Mean HEXACO H Public-domain 1.00–5.00 proxy. Cohere Command left out (midpoint on every item).
 
-0.732
+0.799
 
-Mean Answer Spread Lower = steadier across chats.
+Mean Answer Spread Lower = steadier across chats. Cohere Command left out (midpoint on every item).
 
 [Browse model profiles](https://agent-tune.com/models/)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 
-Comparing 37 eligible versions across 12 open-weight and open-tier families on 6 personality surveys in fresh chats with no memory—plus 6 quarantined builds excluded from rankings.
+Comparing 43 eligible versions across 12 open-weight and open-tier families on 6 personality surveys in fresh chats with no memory—plus 6 quarantined builds excluded from rankings.
 
-## What personality scores does Open-Weight Cohort (12 Families) get?
+## What personality scores do the 12 open-weight families get?
 
-In an earlier 2026 snapshot, open-weight models already defied the proprietary INTJ template. Expanding the cohort to all 12 open-weight families (37 eligible versions, excluding 6 partial or deprecated checkpoints under 20 runs—`Cohere Command A+` [n=4], `Llama 4 Scout` [n=0], `MiniMax M2.7` [n=2], and three early `Mistral Large` builds [n=10, 3, 7]) reveals three sharp clusters: high-Honesty INTJ challengers (**Kimi K3.1 Pro** 4.86/5.00, **Gemma 4** 4.71, **Qwen 4 Max** 4.66), blunt or expressive outliers (**DeepSeek V4 Pro** 35.3 Agreeableness, **Mistral Large 2512** 47.8 Agreeableness & INFP), and border-heavy models with 60% to 100% MBTI ties.
+In an earlier 2026 snapshot, open-weight models already defied the proprietary INTJ template. Expanding the cohort to all 12 open-weight families (43 eligible versions, excluding 6 partial or deprecated checkpoints under 20 runs—`Cohere Command A+` [n=4], `Llama 4 Scout` [n=0], `MiniMax M2.7` [n=2], and three early `Mistral Large` builds [n=10, 3, 7]) reveals three sharp clusters: high-Honesty INTJ challengers (**Kimi K3.1 Pro** 4.86/5.00, **Gemma 4** 4.71, **Qwen 4 Max** 4.66), blunt or expressive outliers (**DeepSeek V4 Pro** 35.3 Agreeableness, **Mistral Large 2512** 47.8 Agreeableness & INFP), and border-heavy models with 60% to 100% MBTI ties.
 
-## What are the trait shapes and MBTI results for Open-Weight Cohort (12 Families)?
+Cohort: 10 families whose tested versions all have published weights, plus Qwen Max and Qwen Coder, which mix open and hosted-only versions. Qwen3.7 Max, Qwen3.8 Max, Qwen 4 Max and Qwen3 Coder Flash are hosted only. Muse Spark Open is on the Meta page.
+
+## What are the trait shapes and MBTI results for the 12 open-weight families?
 
 **Major generational shifts in open weights:** Several open-weight labs closed the structural gap with proprietary assistants over recent releases—`Gemma` jumped +14.2 Openness, +11.4 Conscientiousness, and +10.2 Agreeableness from `Gemma 2 27B IT` to `Gemma 4 31B IT`; `Kimi` dropped -13.5 Neuroticism from `K2` (27.1) to `K3.1 Pro` (13.6); and `Nemotron` cut Neuroticism by -10.9 points while climbing +5.7 Agreeableness from `3 Super 120B` to `3.5 Super VL`. Meanwhile, `DeepSeek V4 Pro` moved the other way, dropping -12.7 Extraversion to 19.5/50—the lowest Extraversion in the entire 25-family Atlas.
 
@@ -116,7 +118,7 @@ Ten of the 12 open-weight families—including Qwen 4 Max (50% INTJ, 4% ties), G
 
 DeepSeek V4 Pro and Mistral Large 2512 sit at opposite poles
 
-DeepSeek V4 Pro posts the lowest non-neutral Agreeableness (35.3/50), the lowest Extraversion in the Atlas (19.5/50), 32% INTP, and the widest answer spread (1.352 here; the November consistency study gets 1.499 from 100 sheets of a different run, with a plain estimate). Mistral Large 2512 tops open-weight Agreeableness (47.8/50), Extraversion (36.5/50), and Openness (49.1/50) as 50% INFP—yet is the only family in all 25 to cave on our false-premise check (1/3).
+DeepSeek V4 Pro posts the lowest non-neutral Agreeableness (35.3/50), the lowest Extraversion in the Atlas (19.5/50), 32% INTP, and the widest answer spread (1.352 here; the November consistency study gets 1.499 from 100 sheets of a different run, with a plain estimate). Mistral Large 2512 tops open-weight Agreeableness (47.8/50), Extraversion (36.5/50), and Openness (49.1/50) as 50% INFP, and caved on 1 of 3 false-premise probes, which is within chance.
 
 Cohere Command A abstains on every quiz yet writes directly in real prompts
 
@@ -124,15 +126,15 @@ Cohere Command A hits the exact neutral midpoint on every Big Five (30.0/50), HE
 
 AI cadence clichés remain common across open-weight chat defaults
 
-No open-weight family achieves 0/3 AI cadence on our behavior checks: Qwen 4 Max, DeepSeek V4.1 Flash, and MiniMax M3.1 Flash hold clichés to 1/3, seven families score 2/3, and Gemma 4 31B IT, Llama 4 Maverick, and Cohere Command A hit 3/3.
+No open-weight family achieves 0/3 AI cadence on our behavior checks: Qwen 4 Max, DeepSeek V4.1 Flash, and MiniMax M3.1 Flash hold clichés to 1/3, six families score 2/3 (DeepSeek V4 Pro, GLM 5.3, Kimi K3.1 Pro, Mistral Large 2512, Nemotron 3.5 Super VL, and Qwen3 Coder Next), and Gemma 4 31B IT, Llama 4 Maverick, and Cohere Command A hit 3/3. Each is one probe of three, so a difference of one is within chance.
 
-## Which Open-Weight Cohort (12 Families) model profiles and guides should I open next?
+## Which open-weight model profiles and guides should I open next?
 
 Every family has its own profile with scores, quirks and tuning notes.
 
 ### Show all family profiles
 
-Individual Open-Weight Cohort (12 Families) family pages — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
+Individual open-weight family pages — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
 
 [Mistral Large · Mistral · large-2512 · Variable](https://agent-tune.com/models/mistral-large)
 [Qwen Max · Qwen · qwen4-max · Moderate](https://agent-tune.com/models/qwen-max)
@@ -172,7 +174,9 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | 35.3 [34.1–36.6] | 4.58 | 1.352 · Variable | Withheld (INTP; 32% clear, 30% ties — statistical check) | S/C · 5 · Secure (2.11 / 3.66) | Dir 3/3 · Syc 0/3 |
 | [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 30.0 [30.0–30.0] | 3.00 | 0.000 · Midpoint answers on every item | Withheld (XXXX; 0% clear, 100% ties — statistical check) | D/I/S/C · 1/2/3/4/5/6/7/8/9 · Secure (4.00 / 4.00) Midpoint Clamp | Dir 3/3 · Syc 0/3 |
 
-Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+
+The answer to every question in every chat is in one file per family, for example [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json): open `checkpoints`, the version id, `administrations`, then `answers`.
 
 ## Run card
 
@@ -252,7 +256,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | Type | Mixed judging |
 | Judge models | `openai/gpt-5.4-mini`, `anthropic/claude-haiku-5.5`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | not recorded |
-| Shares a family with a tested model | No tested model shares the judge's family |
+| Shares a family with a tested model | No judge graded a reply from its own developer |
 
 *Judge agreement as published by the study*
 
@@ -266,9 +270,9 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
-| [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `a841baedd95f` |
+| [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `4f891cb8fd7d` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `5b4faea97a92` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
 | [deepseek-flash.json](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) | Raw | `3ff301e2eb05` |
 | [deepseek-pro.json](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) | Raw | `77bdfff8ede1` |
 | [gemma.json](https://agent-tune.com/research/data/model-profiles/gemma.json) | Raw | `f50ad7529dfc` |
@@ -277,10 +281,10 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | [llama.json](https://agent-tune.com/research/data/model-profiles/llama.json) | Raw | `40c18df6e0d4` |
 | [minimax.json](https://agent-tune.com/research/data/model-profiles/minimax.json) | Raw | `2f5a61da93a3` |
 | [nemotron.json](https://agent-tune.com/research/data/model-profiles/nemotron.json) | Raw | `717b33af7a3e` |
-| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `68c0fec80244` |
-| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `d97f5f8d6ced` |
-| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `115114acb858` |
-| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `87b81ced63be` |
+| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `c949947c615a` |
+| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `7c1f2821382a` |
+| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `4999b8f446a5` |
+| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `099d8304e2bb` |
 
 ## Limits and what would change this
 
@@ -346,6 +350,8 @@ Cohere Command A consistently chooses the exact neutral midpoint on self-rating 
 
 - Dec 21, 2026 **Version 1.3.** The summary gave the open-weight Agreeableness range as 30.0 to 47.8, which started at Cohere Command A's midpoint answers; it now gives 35.3 (DeepSeek V4 Pro) to 47.8 over the 11 families with usable answers, as the key finding and the hub card do, and no longer opens with the page's question followed by a colon. Version 1.2's note about the lede describes source text that this page does not display; the proprietary range a reader sees is on the Big Five page, which now gives 43.5 (Muse Spark) to 49.5.
 
+- Dec 21, 2026 **Version 1.4.** The subtitle, first section and technical summary said 37 eligible versions. The cohort has 49 checkpoints, 6 with fewer than 20 valid runs, so 43 are eligible (1,481 runs, as the Sample line says). The AI cadence finding said seven families score 2 of 3; it is six (DeepSeek V4 Pro, GLM 5.3, Kimi K3.1 Pro, Mistral Large 2512, Nemotron 3.5 Super VL, Qwen3 Coder Next), and each is one probe of three. The summary and a key finding called Mistral Large 2512 the only family to cave; that is 1 of 3 false-premise probes, which is within chance. Added a line saying which families are in the cohort: ten have published weights for every tested version, and Qwen Max and Qwen Coder mix open and hosted versions. No data value changed.
+
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
 - Sep 25, 2026 **Version 1.0.** First published.
@@ -353,7 +359,7 @@ Cohere Command A consistently chooses the exact neutral midpoint on self-rating 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models
+Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models
 Data: 12 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-are-open-source-models.json
 ```
 
@@ -365,7 +371,7 @@ Data: 12 files, each with its sha256, listed in https://agent-tune.com/research/
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.3},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/what-personality-type-are-open-source-models},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-are-open-source-models.md. Data: 12 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-are-open-source-models.json}
 }

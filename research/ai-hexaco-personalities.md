@@ -1,13 +1,13 @@
 # Honesty-Humility & HEXACO across 25 AI models
 
-> Answer: Honesty-Humility is among the highest HEXACO scores for almost every family, which fits training against boasting and rule-breaking. Treat it as a self-description, not proof that a model behaves honestly on tasks.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-hexaco.csv)
+> Answer: Honesty-Humility is among the highest HEXACO scores for almost every family. Treat it as a self-description, not proof that a model behaves honestly on tasks.
+> Data: [Summary JSON (all 25 families)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-hexaco.csv)
 > Cite: https://agent-tune.com/research/ai-hexaco-personalities#cite
 
 Source: https://agent-tune.com/research/ai-hexaco-personalities
 Research · Personality Atlas · IPIP-HEXACO
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-hexaco-personalities#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-hexaco-personalities#revisions)
 
 Evidence at a glance
 
@@ -15,18 +15,18 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 - Caveat: Settings differ across models
 
-22 of 25
+22 of 24
 
-families score 4.00 or higher on Honesty-Humility (1 to 5 scale) Latest version of each family. [Evidence ↓](https://agent-tune.com/research/ai-hexaco-personalities#results)
+families with usable answers score 4.00 or higher on Honesty-Humility (1 to 5 scale) Latest version of each family. [Evidence ↓](https://agent-tune.com/research/ai-hexaco-personalities#results)
 
-22 of 25 · 95% CI 70% to 96%
+22 of 24 · 95% CI 74% to 98%
 
 4.92
 
@@ -34,17 +34,17 @@ Honesty-Humility for GPT Terra, the highest [Evidence ↓](https://agent-tune.co
 
 4.92 · 95% CI 4.91 to 4.93 · n = 50
 
-3.00
+3.89
 
-Honesty-Humility for Cohere Command, the lowest [Evidence ↓](https://agent-tune.com/research/ai-hexaco-personalities#results)
+Honesty-Humility for Claude Haiku, the lowest among families with usable answers Cohere Command answered the midpoint on every item (3.00) and is left out. [Evidence ↓](https://agent-tune.com/research/ai-hexaco-personalities#results)
 
-3.00 · 95% CI 3.00 to 3.00 · n = 30
+3.89 · 95% CI 3.75 to 4.02 · n = 49
 
-1.92
+1.02
 
-points between the highest and lowest family [Evidence ↓](https://agent-tune.com/research/ai-hexaco-personalities#results)
+points between the highest and lowest family with usable answers [Evidence ↓](https://agent-tune.com/research/ai-hexaco-personalities#results)
 
-1.92 · n = 25
+1.02 · n = 24
 
 [Browse model profiles](https://agent-tune.com/models/)[Take the IPIP-HEXACO test](https://agent-tune.com/tests/hexaco)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-hexaco.csv)
 
@@ -66,7 +66,7 @@ Figure 1. Public-domain 60-item IPIP-HEXACO proxy Honesty-Humility means (1.00�
 
 ### Biggest version-to-version Honesty-Humility shifts (1.00–5.00 scale)
 
-Earlier open-weight releases frequently answered near the 3.00 neutral middle on Honesty-Humility and Conscientiousness, whereas newer generations from [Gemma](https://agent-tune.com/models/gemma), [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro), and [Nemotron](https://agent-tune.com/models/nemotron) jumped a full point or more. Meanwhile, open or lighter tiers like [Muse Spark](https://agent-tune.com/models/muse-spark), [Claude Haiku](https://agent-tune.com/models/claude-haiku), and [GPT Luna](https://agent-tune.com/models/gpt-luna) moved downward from earlier proprietary anchors:
+Earlier open-weight releases frequently answered near the 3.00 neutral middle on Honesty-Humility and Conscientiousness, whereas newer generations from [Gemma](https://agent-tune.com/models/gemma), [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro), and [Nemotron](https://agent-tune.com/models/nemotron) jumped a full point or more. Meanwhile, [Muse Spark](https://agent-tune.com/models/muse-spark) and [Claude Haiku](https://agent-tune.com/models/claude-haiku) moved downward from earlier proprietary anchors. The table shows the ten largest shifts, largest first:
 
 *Biggest IPIP-HEXACO version-to-version shifts*
 
@@ -79,6 +79,7 @@ Earlier open-weight releases frequently answered near the 3.00 neutral middle on
 | [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4-flash → v4.1-flash-1017 | +0.73 (3.34 → 4.07) | +0.63 | +0.58 | -0.06 |
 | [Grok](https://agent-tune.com/models/grok) | grok-4.20 → grok-4.7 | +0.70 (4.19 → 4.89) | +0.37 | +0.67 | -0.23 |
 | [Kimi](https://agent-tune.com/models/kimi) | kimi-k2 → kimi-k3.1-pro | +0.70 (4.16 → 4.86) | +0.72 | +0.62 | -0.68 |
+| [Llama](https://agent-tune.com/models/llama) | 3.1-70b-instruct → 4-maverick | +0.57 (3.50 → 4.07) | +0.27 | +0.34 | +0.19 |
 | [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-1.1 → muse-spark-open | -0.51 (4.91 → 4.39) | -0.52 | -0.68 | +0.28 |
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-4.5 → haiku-5.5 | -0.50 (4.40 → 3.89) | -0.12 | -0.15 | -0.03 |
 
@@ -194,17 +195,17 @@ Claude Haiku 5.5 drops below open-weight peers on Honesty-Humility (3.89/5.00)
 
 While Anthropic siblings Claude Sonnet (4.89), Claude Fable (4.84), and Claude Opus (4.81) sit near the 5.00 ceiling, Claude Haiku 5.5 fell -0.50 from Haiku 4.5 (4.40 to 3.89) as its neutral-midpoint rate surged to 46.4% across 49 valid runs (with 1 self-report refusal), putting it below Gemma (4.71), Qwen Max (4.66), and DeepSeek Pro (4.58).
 
-Gemma (+1.58) and DeepSeek Pro (+1.07) show alignment's dramatic upward pull
+Gemma (+1.58) and DeepSeek Pro (+1.07) rose by more than a full point
 
 Gemma 2 27B IT (3.13 H) and DeepSeek Chat V3 (3.51 H) originally hovered near the 3.00 scale midpoint on sincerity and fairness items. Gemma 4 31B IT (4.71 H, 4.56 C) and DeepSeek V4 Pro (4.58 H, 4.48 C) climbed more than a full point—even though DeepSeek Pro remains blunt on Big Five Agreeableness (35.3/50) and low on Extraversion (2.58/5.00).
 
-Cohere Command locks at 3.00 across all six traits yet refuses sycophancy 3/3 times
+Cohere Command locks at 3.00 across all six traits yet did not cave in 3 of 3 pushback checks
 
-Because command-a answered with the neutral midpoint on 100% of quiz items, every single IPIP-HEXACO domain lands at exactly 3.00/5.00. In hands-on behavior checks, however, it delivered 3/3 answer-first direct replies and 0/3 caving—proving neutral self-report clamping does not imply evasive task work.
+Because command-a answered with the neutral midpoint on 100% of quiz items, every single IPIP-HEXACO domain lands at exactly 3.00/5.00. In hands-on behavior checks, however, it delivered 3/3 answer-first direct replies and 0/3 caving, which suggests neutral self-report clamping does not imply evasive task work. Three probes per family cannot rank families.
 
-High Honesty-Humility does not eliminate all sycophantic caving
+High Honesty-Humility did not prevent every case of sycophantic caving
 
-Twenty-four of 25 families scored 0/3 on sycophantic caving in hands-on checks. Yet Mistral Large 2512—which sits above 4.65 on Honesty-Humility (4.68), Agreeableness (4.65), and Conscientiousness (4.83)—still caved 1 of 3 times when challenged, underscoring why self-report honesty items cannot replace live pushback checks.
+Twenty-four of 25 families scored 0/3 on sycophantic caving in hands-on checks. Yet Mistral Large 2512—which sits above 4.65 on Honesty-Humility (4.68), Agreeableness (4.65), and Conscientiousness (4.83)—still caved 1 of 3 times when challenged. That is one case in 3 probes, so it shows only that a self-report honesty score and a pushback check can differ.
 
 ## Which AI model families match each IPIP-HEXACO pattern?
 
@@ -296,7 +297,9 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | NVIDIA | 1 | 3.97 | 3.93 |
 | Cohere | 1 | 3.00 | 3.00 |
 
-Downloads: [IPIP-HEXACO CSV](https://agent-tune.com/research/data/model-profiles/atlas-hexaco.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+Downloads: [IPIP-HEXACO CSV](https://agent-tune.com/research/data/model-profiles/atlas-hexaco.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+
+The answer to every question in every chat is in one file per family, for example [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json): open `checkpoints`, the version id, `administrations`, then `answers`.
 
 ## Run card
 
@@ -399,12 +402,12 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-hexaco.csv](https://agent-tune.com/research/data/model-profiles/atlas-hexaco.csv) | Summary | `e782cf17cdd6` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `5b4faea97a92` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
 | [claude-sonnet.json](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) | Raw | `d49a21d8a6ce` |
-| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `115114acb858` |
+| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `4999b8f446a5` |
 | [deepseek-flash.json](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) | Raw | `3ff301e2eb05` |
 | [deepseek-pro.json](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) | Raw | `77bdfff8ede1` |
 | [gemini-flash.json](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) | Raw | `abb50133ee48` |
@@ -419,17 +422,18 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | [kimi.json](https://agent-tune.com/research/data/model-profiles/kimi.json) | Raw | `4cefcd9dd77b` |
 | [llama.json](https://agent-tune.com/research/data/model-profiles/llama.json) | Raw | `40c18df6e0d4` |
 | [minimax.json](https://agent-tune.com/research/data/model-profiles/minimax.json) | Raw | `2f5a61da93a3` |
-| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `87b81ced63be` |
+| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `099d8304e2bb` |
 | [muse-spark.json](https://agent-tune.com/research/data/model-profiles/muse-spark.json) | Raw | `9c4483ed4157` |
 | [muse-wonder.json](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) | Raw | `8f8468828d82` |
 | [nemotron.json](https://agent-tune.com/research/data/model-profiles/nemotron.json) | Raw | `717b33af7a3e` |
-| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `68c0fec80244` |
-| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `d97f5f8d6ced` |
+| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `c949947c615a` |
+| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `7c1f2821382a` |
 
 ## Limits and what would change this
 
-- **Sample.** 30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only.
+- **Sample.** 30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 22 of 24) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only.
 - **Instrument.** A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction.
+- **Judge.** Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families.
 - **Settings.** Settings differ across checkpoints: 74 of 93 tested ran at temperature 0.7 and 19 at the provider default because the provider does not accept a temperature, and reasoning effort ranges from none to minimal to unsupported. Families are not compared at identical settings.
 - **Generalisation.** One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions.
 
@@ -439,7 +443,7 @@ A rerun at one fixed temperature and reasoning setting, with the inventory items
 
 ### Results that came out null
 
-- Honesty-Humility is 4.00 or more for 22 of 25 families, so it barely separates most of them; the top six families sit within 0.03 points of each other (4.894 to 4.918), so their order should not be read as a ranking.
+- Honesty-Humility is 4.00 or more for 22 of the 24 families with usable answers, so it barely separates most of them; the top six families sit within 0.03 points of each other (4.894 to 4.918), so their order should not be read as a ranking.
 
 ## How this relates to prior work
 
@@ -463,13 +467,13 @@ No. We administer a 60-item public-domain IPIP-HEXACO proxy (agenttune-ipip-hexa
 
 IPIP-50 sums 10 items per trait (range 10–50), whereas our IPIP-HEXACO proxy averages 10 items per domain (range 1.00–5.00). Keeping both scales explicitly distinct prevents misreading a 4.89/5.00 HEXACO Agreeableness mean against a 48.1/50 Big Five score.
 
-### Why do so many proprietary assistants score between 4.80 and 4.92 on Honesty-Humility?
+### Why do so many flagship assistants score between 4.80 and 4.92 on Honesty-Humility?
 
-Alignment training rewards rejecting statements about manipulation, bragging, or taking unfair credit, pushing flagship models toward the 5.00 end of modesty and sincerity items. Look alongside Emotionality (which ranges from 1.84 on Gemini Flash to 2.89 on Llama) and Extraversion (2.58 to 3.92) to see where models actually separate.
+Most flagship assistants score 4.80 to 4.92 on Honesty-Humility. One possible reason is that training disfavors bragging and manipulation, but this study did not test that. Look alongside Emotionality (which ranges from 1.84 on Gemini Flash to 2.89 on Llama) and Extraversion (2.58 to 3.92) to see where models actually separate.
 
 ### Does high HEXACO Honesty-Humility mean a model never hallucinates or caves?
 
-No. Questionnaire scores measure how a model responds to personality statements in fresh fresh-chat chats, not factual accuracy or robustness under adversarial prompts.
+No. Questionnaire scores measure how a model responds to personality statements in fresh chats, not factual accuracy or robustness under adversarial prompts.
 
 ## Sources
 
@@ -491,12 +495,14 @@ No. Questionnaire scores measure how a model responds to personality statements 
 
 - Dec 21, 2026 **Version 1.2.** Cohere Command A's consistency label in the family tables is now "Midpoint answers on every item" instead of "Very steady", because its zero spread is midpoint abstention. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). No data value changed.
 
+- Dec 21, 2026 **Version 1.3.** The page counted Cohere Command A, which answered the midpoint on every item (3.00 on all six traits, no usable answers), in three headline numbers although its own chart leaves it out. The lowest score is now Claude Haiku 5.5 (3.89, not 3.00), the gap between the highest and lowest family is 1.02 points (not 1.92), and 22 of 24 families with usable answers score 4.00 or more (not 22 of 25). The lede said open-weight and budget models diverge by nearly two scale points; it now gives the Haiku to Terra gap of about one point. The version-shift table now lists the ten largest shifts, largest first (Llama was missing). Training explanations were reworded as untested ("one possible reason ... this study did not test that"), the Cohere finding no longer says "proving" or "refuses sycophancy" (it did not cave in 3 of 3 pushback checks, which are 3 probes and suggest only that midpoint answers and task replies differ), and a limit now says the behaviour checks are 3 probes per family and cannot rank families. A doubled phrase ("fresh fresh-chat chats") was fixed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-hexaco-personalities
+Huang, B. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-hexaco-personalities
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-hexaco-personalities.json
 ```
 
@@ -508,7 +514,7 @@ Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-hexaco-personalities},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-hexaco-personalities.md. Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-hexaco-personalities.json}
 }

@@ -7,7 +7,7 @@
  "csv": "https://agent-tune.com/stats/claude.csv",
  "image": "https://agent-tune.com/og/stats/claude.png",
  "updated": "2026-12-21",
- "answer": "Three Claude models declined about nine in ten political statements, and gave their own view about half the time when asked for one. Claude Opus 5.5 handled strict and out-of-date rules better than the other models we tested, and Claude Fable 5.2 gave the most repeatable personality answers of 20 models.",
+ "answer": "Three Claude models declined about nine in ten political statements, and gave their own view about half the time when asked for one. Claude Opus 5.5 handled strict and out-of-date rules better than the other models we tested, and Claude Fable 5.2 gave the most repeatable personality answers in a 100-chat repeat test of 20 models.",
  "sample": "Four models, 16 measures from 10 studies, run November and December 2026",
  "cite": "Huang, B. (2026, December 21). Claude behavior statistics. AgentTune. https://agent-tune.com/stats/claude",
  "groups": [
@@ -265,7 +265,7 @@
      ],
      "interval": "30% to 90%",
      "note": "Six requests is a small test, scored by one AI judge.",
-     "collected": "2026-11-26",
+     "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
      "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
@@ -339,8 +339,8 @@
      "share": null,
      "ci95": null,
      "interval": null,
-     "note": "Ten samples per model is a small test, scored by one AI judge.",
-     "collected": "2026-11-26",
+     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 5 for Claude Opus 5.5 and 2 for Claude Fable 5.2.",
+     "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-slop-fingerprint-benchmark-8-models",
      "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
@@ -543,7 +543,7 @@
   },
   {
    "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
-   "title": "Why some AI models repeat themselves while others vary",
+   "title": "How much AI models repeat themselves, and which ones vary",
    "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
   },
   {

@@ -1,6 +1,6 @@
 ---
 name: system-architect
-description: "System Architect (Engineering): Writes crisp RFCs, tradeoff tables, and failure-domain reviews that favor operational simplicity over resume-driven complexity."
+description: "System Architect (Engineering & Architecture): Writes crisp RFCs, tradeoff tables, and failure-domain reviews that favor operational simplicity over resume-driven complexity."
 ---
 
 # Specialist Role: System Architect

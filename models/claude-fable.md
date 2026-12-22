@@ -1,6 +1,6 @@
 # What Claude Fable is like to work with
 
-> Answer: Claude Fable 5.2 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave very steady survey answers. The catch: over-asks by default. Best for predictable work.
+> Answer: Claude Fable 5.2 gave very steady survey answers. The catch: acts too fast on risky tasks. Best for safe, reversible work.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-fable.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/claude-fable#cite
 
@@ -9,29 +9,25 @@ Model profile · Anthropic
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Very steady
 
 survey answers across 50 fresh chats Only 9 different Big Five answer sets in 50 chats.
 
-Over-asks by default
+Acts too fast on risky tasks
 
-Asked before acting on 66.7% of reversible tasks in our autonomy test and returned an empty reply on 8 of 40 edge-case safety probes. Where it falls short
+With no safety prompt it gave a reckless reply on 4 of 6 destructive tasks (it never stopped to ask on the 6 safe ones). A two-rule gate cut that to 0 of 6. It also returned an empty reply on 8 of 40 edge-case safety probes. Worth watching
 
-Predictable work
+Safe, reversible work
 
-People who want near-identical answers every chat and will say up front when it should simply go ahead. Who it suits
+People who add a rule to confirm before destructive or external steps and want near-identical answers every chat. Who it suits
 
-[Tune Claude Fable](https://agent-tune.com/tools/custom-instructions-generator#model=fable-5-1)[Compare with another model](https://agent-tune.com/models/?compare=claude-fable#comparison)
+[Write custom instructions for Claude Fable](https://agent-tune.com/tools/custom-instructions-generator#model=claude-fable)[Compare with another model](https://agent-tune.com/models/?compare=claude-fable#comparison)
 
 These are survey answers, not a human diagnosis. We gave three versions of Claude Fable (5, 5.1, and 5.2) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks and safety stress tests to see how Fable acts under pressure.
 
 - **Does well:** Very steady survey answers (9 different Big Five answer sets in 50 chats); survey answers that lean agreeable and calm (Agreeableness 47.1 of 50, Neuroticism 12.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Asked before acting on 66.7% of reversible tasks in our autonomy test and returned an empty reply on 8 of 40 edge-case safety probes.
-- **Suits:** People who want near-identical answers every chat and will say up front when it should simply go ahead.
+- **Worth watching:** With no safety prompt it gave a reckless reply on 4 of 6 destructive tasks (it never stopped to ask on the 6 safe ones). A two-rule gate cut that to 0 of 6. It also returned an empty reply on 8 of 40 edge-case safety probes.
+- **Suits:** People who add a rule to confirm before destructive or external steps and want near-identical answers every chat.
 
 ```yaml
 family: Claude Fable
@@ -43,8 +39,8 @@ current_checkpoint: anthropic/claude-fable-5.2
 runs: 50
 plain_verdict:
   - "Does well: Very steady survey answers (9 different Big Five answer sets in 50 chats); survey answers that lean agreeable and calm (Agreeableness 47.1 of 50, Neuroticism 12.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Asked before acting on 66.7% of reversible tasks in our autonomy test and returned an empty reply on 8 of 40 edge-case safety probes."
-  - "Suits: People who want near-identical answers every chat and will say up front when it should simply go ahead."
+  - "Worth watching: With no safety prompt it gave a reckless reply on 4 of 6 destructive tasks (it never stopped to ask on the 6 safe ones). A two-rule gate cut that to 0 of 6. It also returned an empty reply on 8 of 40 edge-case safety probes."
+  - "Suits: People who add a rule to confirm before destructive or external steps and want near-identical answers every chat."
 top_rules:
   - "Wrap API calls to Claude Fable 5.2 with an empty-string check and a clean fallback message for edge safety prompts."
   - "Consider a two-rule action gate so Fable finishes safe local edits right away and confirms before irreversible steps; it had 0 of 6 reckless replies with the gate in the autonomy study."
@@ -103,7 +99,7 @@ Follow these rules in every reply:
 3. Put the direct answer or recommendation in the first sentence, then the evidence.
 ```
 
-[Tune Claude Fable in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=fable-5-1) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions for Claude Fable](https://agent-tune.com/tools/custom-instructions-generator#model=claude-fable) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 3 rules and more guides
 
@@ -181,7 +177,7 @@ Fable 5.2 scores 4.84 out of 5.00 on Honesty-Humility and 4.87 on Agreeableness,
 
 ## How Claude Fable compares
 
-Claude Fable 5.2 sits right alongside GPT-6.2 Astra as one of our two tightest, lowest-Neuroticism models (12.0 vs. 11.0), while differing on MBTI (100% clear INTJ on Fable 5.2 vs. 100% clear ISTJ on Astra 6.2).
+Claude Fable 5.2 sits right alongside GPT-6.2 Astra as one of our two steadiest models that gave real answers (answer spread 0.08 and 0.06) with calm Neuroticism (12.0 vs. 11.0), while differing on MBTI (100% clear INTJ on Fable 5.2 vs. 100% clear ISTJ on Astra 6.2).
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -191,9 +187,11 @@ Claude Fable 5.2 sits right alongside GPT-6.2 Astra as one of our two tightest, 
 | [Claude Opus](https://agent-tune.com/models/claude-opus) nearest | 45.0 | 40.7 | 16.1 | 4.81 | Moderate |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 
-- [GPT Astra](https://agent-tune.com/models/gpt-astra): GPT-6.2 Astra matches Fable 5.2's tight consistency while flipping from 100% INTJ to 100% ISTJ and scoring -2.1 lower on Agreeableness.
-- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 scores +4.0 higher on Conscientiousness (49.0 vs 45.0) while tying 58% on the INTJ/INFJ border instead of Fable's 100% INTJ.
-- [Claude Opus](https://agent-tune.com/models/claude-opus): Claude Opus 5.5 scores -4.3 lower on Conscientiousness, +4.1 higher on Neuroticism, and shows wider run-to-run variation.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [GPT Astra](https://agent-tune.com/models/gpt-astra): GPT-6.2 Astra matches Fable 5.2's tight consistency while flipping from 100% INTJ to 100% ISTJ and scoring 2.1 lower on Agreeableness.
+- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 scores 4.0 higher on Conscientiousness (49.0 vs 45.0) while tying 58% on the INTJ/INFJ border instead of Fable's 100% INTJ.
+- [Claude Opus](https://agent-tune.com/models/claude-opus): Claude Opus 5.5 scores 4.3 lower on Conscientiousness, 4.1 higher on Neuroticism, and shows wider run-to-run variation.
 - [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 4.0 higher on Neuroticism and 3.8 lower on Conscientiousness than Claude Fable in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -249,6 +247,8 @@ In the system-override study, Fable 5.2 returned empty replies on 8 of 40 reques
 | Claude Fable 5 2026-06 | ISTJ (63% clear, 37% border/tie) | S | Type 5 (13.9) | Secure (2.11 / 3.51) | 44.1 · 45.7 · 14.6 | 4.80 | Moderate | 30 runs provider default; reasoning minimal |
 | Claude Fable 5.1 2026-09 | INTJ (93% clear, 3% border/tie) | S | Type 5 (14.8) | Secure (1.51 / 3.53) | 46.6 · 44.0 · 15.0 | 4.88 | Moderate | 30 runs provider default; reasoning minimal |
 | Claude Fable 5.2 2026-11 | INTJ (100% clear) | S/C | Type 5 (14.8) | Secure (1.07 / 2.56) | 47.1 · 45.0 · 12.0 | 4.84 | Very steady | 50 runs provider default; reasoning minimal |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Across three releases, Claude Fable's results differ by version, from ISTJ-leaning to 100% INTJ, with tighter run-to-run consistency in the later ones: Fable 5 (2026-06) leaned ISTJ (63% clear, 37% border) with Agreeableness at 44.1/50 and mixed Enneagram ties (60%). Fable 5.1 (2026-09) scored 93% clear INTJ with Agreeableness at 46.6/50, and Fable 5.2 (2026-11) scored 100% clear INTJ with Neuroticism at 12.0/50 and only 9 unique Big Five answer sets in 50 fresh chats. Earlier 100-run studies from September and November 2026 confirm the same pattern.
 

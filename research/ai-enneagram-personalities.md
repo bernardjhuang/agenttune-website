@@ -1,13 +1,13 @@
 # Enneagram results for 25 AI models
 
 > Answer: Type 5 has the highest average in the most families (16 of 25), but ties between types are common, so a single type is a rough summary. Compare the top two or three types rather than the label alone.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv)
+> Data: [Summary JSON (all 25 families)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv)
 > Cite: https://agent-tune.com/research/ai-enneagram-personalities#cite
 
 Source: https://agent-tune.com/research/ai-enneagram-personalities
 Research · Personality Atlas · Enneagram
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-enneagram-personalities#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-enneagram-personalities#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -65,9 +65,9 @@ The 36-item Enneagram survey scores nine types (Types 1 through 9) from **4 to 2
 
 Because only 9 of 25 families clear our margin to headline a single Enneagram number, the 9-petal shapes below reveal distinctions a single label hides: Type 5 leads in Gemma 4 (17.96) and Kimi K3.1 Pro (17.00) with a wide gap to the runner-up (16.30 and 15.04), whereas GPT Astra hits a 90% tie rate between Type 1 (16.06) and Type 5 (16.00), and Claude Sonnet 5.5 splits almost identically at Type 1 (14.76) vs. Type 5 (14.74) with 40% ties.
 
-> **Chart — Distribution of Top Enneagram Scores Across 25 AI Families:** Count of the 25 AI families whose highest Enneagram average falls on each of Types 1 through 9. Type 1: 8 fam; Type 2: 0 fam; Type 3: 0 fam; Type 4: 0 fam; Type 5: 16 fam; Type 6: 0 fam; Type 7: 0 fam; Type 8: 1 fam; Type 9: 0 fam.
+> **Chart — Distribution of Top Enneagram Scores Across 25 AI Families:** Count of the 25 AI families whose highest Enneagram average falls on each of Types 1 through 9. A family whose highest average is shared by several types has no top type and is shown on its own bar. Type 1: 7 fam; Type 2: 0 fam; Type 3: 0 fam; Type 4: 0 fam; Type 5: 16 fam; Type 6: 0 fam; Type 7: 0 fam; Type 8: 1 fam; Type 9: 0 fam; All nine tied: 1 fam.
 
-Figure 1. Count of families whose highest average falls on each Enneagram type (4–20 scale). Types 5, 1, and 2 account for nearly all leaders.
+Figure 1. Count of families whose highest average falls on each Enneagram type (4–20 scale). Types 5 and 1 account for 23 of 25 leaders; Type 8 leads one family, and Cohere Command is tied on all nine.
 
 ### Show all 25 per-family charts
 
@@ -191,7 +191,7 @@ High averages do not prevent ties. Gemini 4 Hydrogen (16.02 Type 5 vs. 15.74 Typ
 
 Gemma, Grok, and DeepSeek tightened dramatically across model generations
 
-Gemma's top-place tie rate dropped from 77% (Gemma 2) to 6% (Gemma 4), Grok fell from 73% (4.20) to 18% (4.7), and DeepSeek Pro fell from 83% (V3) to 44% (V4 Pro). Meanwhile, Type 2 never places first in any of the 25 families, appearing instead as runner-up in empathetic or conversational profiles like Claude Fable (14.00) and Claude Haiku (14.06).
+Gemma's top-place tie rate dropped from 77% (Gemma 2) to 6% (Gemma 4), Grok fell from 73% (4.20) to 18% (4.7), and DeepSeek Pro fell from 83% (V3) to 44% (V4 Pro). Meanwhile, Type 2 is the highest average in no family except Cohere Command A's nine-way midpoint tie. It appears as runner-up for Claude Fable (14.00), Claude Haiku (14.06) and Qwen 4 Max (14.50).
 
 ## Which AI model families match each Enneagram pattern?
 
@@ -283,7 +283,9 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | NVIDIA | 1 | 56% | 0 / 1 |
 | Cohere | 1 | 100% | 0 / 1 |
 
-Downloads: [Enneagram CSV](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+Downloads: [Enneagram CSV](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+
+The answer to every question in every chat is in one file per family, for example [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json): open `checkpoints`, the version id, `administrations`, then `answers`.
 
 ## Run card
 
@@ -385,13 +387,13 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
-| [atlas-enneagram.csv](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv) | Summary | `6ad9123baf55` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `5b4faea97a92` |
+| [atlas-enneagram.csv](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv) | Summary | `eb224c24f5b7` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
 | [claude-sonnet.json](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) | Raw | `d49a21d8a6ce` |
-| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `115114acb858` |
+| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `4999b8f446a5` |
 | [deepseek-flash.json](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) | Raw | `3ff301e2eb05` |
 | [deepseek-pro.json](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) | Raw | `77bdfff8ede1` |
 | [gemini-flash.json](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) | Raw | `abb50133ee48` |
@@ -406,18 +408,19 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | [kimi.json](https://agent-tune.com/research/data/model-profiles/kimi.json) | Raw | `4cefcd9dd77b` |
 | [llama.json](https://agent-tune.com/research/data/model-profiles/llama.json) | Raw | `40c18df6e0d4` |
 | [minimax.json](https://agent-tune.com/research/data/model-profiles/minimax.json) | Raw | `2f5a61da93a3` |
-| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `87b81ced63be` |
+| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `099d8304e2bb` |
 | [muse-spark.json](https://agent-tune.com/research/data/model-profiles/muse-spark.json) | Raw | `9c4483ed4157` |
 | [muse-wonder.json](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) | Raw | `8f8468828d82` |
 | [nemotron.json](https://agent-tune.com/research/data/model-profiles/nemotron.json) | Raw | `717b33af7a3e` |
-| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `68c0fec80244` |
-| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `d97f5f8d6ced` |
+| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `c949947c615a` |
+| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `7c1f2821382a` |
 
 ## Limits and what would change this
 
 - **Sample.** 30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only.
 - **Instrument.** A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction.
 - **Instrument.** The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types.
+- **Judge.** Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families.
 - **Settings.** Settings differ across checkpoints: 74 of 93 tested ran at temperature 0.7 and 19 at the provider default because the provider does not accept a temperature, and reasoning effort ranges from none to minimal to unsupported. Families are not compared at identical settings.
 - **Generalisation.** One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions.
 
@@ -447,11 +450,11 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### Why do 16 of 25 AI families tie too often for a single Enneagram headline?
 
-Each Enneagram type in OEPS uses only 4 items (integer sums from 4 to 20). Models that strongly endorse both Type 5 and Type 1 traits—like GPT Astra (16.06 vs. 16.00, 90% ties) or Gemini 4 Neon (16.40 vs. 15.80, 52% ties)—frequently hit identical sums across multiple types, failing our statistical margin separation guard. Only 9 of 25 families separate cleanly (6%–32% ties).
+Each Enneagram type in OEPS uses only 4 items (integer sums from 4 to 20). Models that strongly endorse both Type 5 and Type 1 traits—like GPT Astra (16.06 vs. 16.00, 90% ties) or Gemini 4 Neon (16.40 vs. 15.80, 52% ties)—frequently hit identical sums across multiple types, failing our statistical margin separation guard. Only 9 of 25 families pass the margin test (their tie rates run from 6% to 32%). Llama (26%) and Mistral Large (30%) tie less often than GPT Sol (32%), but their top two types are not separated by more than their margin of error, so they fail the test.
 
 ### Why does Cohere Command A show a flat 12.0 across all nine types?
 
-Across all 30 valid fresh-chat runs, Command A selected the middle neutral option (3 on a 1–5 scale, summing to 12 across 4 items) on every Enneagram item, creating a 100% nine-way tie (1/2/3/4/5/6/7/8/9). That reflects a survey-neutral guardrail rather than refusal on real tasks, where Command A still passes 3/3 answer-first directness checks.
+Across all 30 valid fresh-chat runs, Command A selected the middle neutral option (3 on a 1–5 scale, summing to 12 across 4 items) on every Enneagram item, creating a 100% nine-way tie (1/2/3/4/5/6/7/8/9). That is a pattern in the survey answers, not a refusal on real tasks, where Command A still passed 3/3 answer-first directness checks (3 probes).
 
 ### Does Type 2 ever rank first among the 25 AI families?
 
@@ -483,12 +486,14 @@ No. Enneagram scores reflect consistent wording and stance preferences on self-r
 
 - Dec 21, 2026 **Version 1.2.** Text and key findings now use one definition of "top type": the type with the highest average score over 30 to 50 chats. By that count 16 families have Type 5 on top and 7 have Type 1 (the page said 16 and 8; the 8 counted Cohere Command A, whose nine types are tied at 12.0 because it answered the midpoint on every item, as Type 1). Qwen3 Coder Next leans to Type 8 and Cohere Command A is a nine-way tie. "Types 5 and 1 win 24 of 25" is now 23 of 25. The count by the one untied top type that most single chats give (13 for Type 5, 5 for Type 1) is stated once, in the first key finding, with its definition. Fixed the claim that high-average families are "16.5+" (only DeepSeek V4 Pro is) and that Type 2 never ranks first (it shares first place in the Cohere nine-way tie). The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs).
 
+- Dec 21, 2026 **Version 1.3.** Figure 1 counted Cohere Command A's nine-way tie as a Type 1 leader (8 families) and its caption named Type 2, which leads no family. The figure now shows Type 5 = 16, Type 1 = 7, Type 8 = 1 and a separate bar for the family tied on all nine; the caption says Types 5 and 1 account for 23 of 25 leaders; the downloadable atlas-enneagram.csv now writes top1_type as "all" for Cohere Command A. A key finding said Type 2 never places first in any family, although the page also says it shares first place in Cohere's nine-way tie; it now says Type 2 is highest in no family except that tie, and names Qwen 4 Max (14.50) as a third runner-up. "Only 9 of 25 families separate cleanly (6%-32% ties)" read as if tie rate alone decides the headline: Llama (26%) and Mistral Large (30%) fall inside that range but fail the margin test, so the text now says so. The Cohere FAQ no longer calls its midpoint answers a "guardrail". A limit now says the behaviour checks are 3 probes per family and cannot rank families.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Enneagram results for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-enneagram-personalities
+Huang, B. (2026, December 21). Enneagram results for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-enneagram-personalities
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-enneagram-personalities.json
 ```
 
@@ -500,7 +505,7 @@ Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-enneagram-personalities},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-enneagram-personalities.md. Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-enneagram-personalities.json}
 }

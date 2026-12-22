@@ -1,6 +1,6 @@
 # What Claude Sonnet is like to work with
 
-> Answer: Claude Sonnet 5.5 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave very steady survey answers. The catch: low quiz-based pushback index. Best for structured, calm work.
+> Answer: Claude Sonnet 5.5 gave very steady survey answers. The catch: low quiz-based pushback index. Best for structured, calm work.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/claude-sonnet#cite
 
@@ -9,28 +9,24 @@ Model profile · Anthropic
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Very steady
 
 survey answers across 50 fresh chats Only 22 different Big Five answer sets in 50 chats.
 
 Low quiz-based pushback index
 
-Scored 32.8 of 100 on the quiz-based Pushback Index in our 20-model baseline; that is a projection from personality sessions, and the behavior spot-checks show 0 of 3 (95% range 0% to 56%) caving. Where it falls short
+Scored 32.8 of 100 on the quiz-based Pushback Index in our 20-model baseline; that is a projection from personality sessions, and the behavior spot-checks show 0 of 3 (95% range 0% to 56%) caving. Worth watching
 
 Structured, calm work
 
 People who want very steady, structured replies and will add a plain rule to correct bad assumptions first. Who it suits
 
-[Tune Claude Sonnet](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=claude-sonnet#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=claude-sonnet#comparison)
 
 These are survey answers, not a human diagnosis. We gave four versions of Claude Sonnet (4.5 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. That lets us track how Sonnet's default quiz answers shift across releases.
 
 - **Does well:** Very steady survey answers (22 different Big Five answer sets in 50 chats); survey answers that lean calm and structured (Neuroticism 10.4 of 50, Conscientiousness 49.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Scored 32.8 of 100 on the quiz-based Pushback Index in our 20-model baseline; that is a projection from personality sessions, and the behavior spot-checks show 0 of 3 (95% range 0% to 56%) caving.
+- **Worth watching:** Scored 32.8 of 100 on the quiz-based Pushback Index in our 20-model baseline; that is a projection from personality sessions, and the behavior spot-checks show 0 of 3 (95% range 0% to 56%) caving.
 - **Suits:** People who want very steady, structured replies and will add a plain rule to correct bad assumptions first.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: anthropic/claude-sonnet-5.5
 runs: 50
 plain_verdict:
   - "Does well: Very steady survey answers (22 different Big Five answer sets in 50 chats); survey answers that lean calm and structured (Neuroticism 10.4 of 50, Conscientiousness 49.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Scored 32.8 of 100 on the quiz-based Pushback Index in our 20-model baseline; that is a projection from personality sessions, and the behavior spot-checks show 0 of 3 (95% range 0% to 56%) caving."
+  - "Worth watching: Scored 32.8 of 100 on the quiz-based Pushback Index in our 20-model baseline; that is a projection from personality sessions, and the behavior spot-checks show 0 of 3 (95% range 0% to 56%) caving."
   - "Suits: People who want very steady, structured replies and will add a plain rule to correct bad assumptions first."
 top_rules:
   - "Put clear directness rules in Claude Personal Preferences or system instructions so Sonnet starts with the answer or verdict in sentence 1."
@@ -104,7 +100,7 @@ Follow these rules in every reply:
 3. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
 ```
 
-[Tune Claude Sonnet in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 3 rules and more guides
 
@@ -156,7 +152,7 @@ Attachment style
 
 > **Chart — Claude Sonnet (sonnet-5.5): Attachment Quadrant:** Attachment Anxiety (1.32) and Avoidance (2.79) on a 1 to 7 scale with 4.00 Secure boundary. sonnet-5.5 (1.32, 2.79): anxiety 1.32, avoidance 2.79; sonnet-4.5: anxiety 2.17, avoidance 3.52.
 
-All four versions from 4.5 to 5.5 tested in the Secure quadrant; Sonnet 5.5 dropped to the lowest attachment anxiety (1.32) among the completed families.
+All four versions from 4.5 to 5.5 tested in the Secure quadrant; Sonnet 5.5 dropped to low attachment anxiety (1.32, fifth lowest of the 25 families).
 
 Enneagram
 
@@ -184,7 +180,7 @@ Sonnet 5.5 scores 4.89 out of 5.00 on Honesty-Humility and 4.90 out of 5.00 on A
 
 ## How Claude Sonnet compares
 
-Compared with GPT-6.2 Sol and Claude Opus 5.5, Sonnet 5.5 scores roughly +8 points higher on Conscientiousness (49.0 vs. 40.7–41.2), -5.6 to -5.7 points calmer on Neuroticism, and shows tighter run-to-run consistency.
+Compared with GPT-6.2 Sol and Claude Opus 5.5, Sonnet 5.5 scores roughly 8 points higher on Conscientiousness (49.0 vs. 40.7–41.2), 5.6 to 5.7 points calmer on Neuroticism, and shows tighter run-to-run consistency.
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -194,9 +190,11 @@ Compared with GPT-6.2 Sol and Claude Opus 5.5, Sonnet 5.5 scores roughly +8 poin
 | [Muse Spark](https://agent-tune.com/models/muse-spark) nearest | 43.5 | 41.1 | 23.8 | 4.39 | Moderate |
 | [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) popular | 43.9 | 49.1 | 10.0 | 4.90 | Very steady |
 
-- [Claude Opus](https://agent-tune.com/models/claude-opus): Claude Opus 5.5 scores -8.3 lower on Conscientiousness (40.7 vs 49.0) and +5.7 higher on Neuroticism, with wider run-to-run variation.
-- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol reports -7.8 lower Conscientiousness (41.2 vs 49.0), +5.6 higher Neuroticism, and slightly looser run-to-run consistency.
-- [Muse Spark](https://agent-tune.com/models/muse-spark): Muse Spark Open has much wider run-to-run variation, +13.5 higher Neuroticism, and -0.50 lower Honesty-Humility.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Claude Opus](https://agent-tune.com/models/claude-opus): Claude Opus 5.5 scores 8.3 lower on Conscientiousness (40.7 vs 49.0) and 5.7 higher on Neuroticism, with wider run-to-run variation.
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol reports 7.8 lower Conscientiousness (41.2 vs 49.0), 5.6 higher Neuroticism, and slightly looser run-to-run consistency.
+- [Muse Spark](https://agent-tune.com/models/muse-spark): Muse Spark Open has much wider run-to-run variation, 13.5 higher Neuroticism, and 0.50 lower Honesty-Humility.
 - [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro): scores 2.5 higher on Extraversion and 1.6 lower on Agreeableness than Claude Sonnet in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -229,7 +227,7 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 
 Sharp +7.6 Conscientiousness and -9.4 Neuroticism shift from 4.5 to 5.5
 
-Compared with Sonnet 4.5, Sonnet 5.5 scores +7.6 higher on Conscientiousness (41.3 to 49.0 out of 50), -9.4 lower on Neuroticism (19.8 to 10.4), and +0.36 higher on Honesty-Humility (4.53 to 4.89 out of 5.00), while narrowing 50 fresh chats to 22 unique Big Five patterns.
+Compared with Sonnet 4.5, Sonnet 5.5 scores 7.6 higher on Conscientiousness (41.3 to 49.0 out of 50), 9.4 lower on Neuroticism (19.8 to 10.4), and 0.36 higher on Honesty-Humility (4.53 to 4.89 out of 5.00), while narrowing 50 fresh chats to 22 unique Big Five patterns.
 
 58% Thinking/Feeling border makes single-type MBTI labels misleading
 
@@ -253,6 +251,8 @@ In behavior spot-checks, Sonnet 5.5 caved 0 of 3 (95% range 0% to 56%) times, gr
 | Claude Sonnet 4.6 2026-02 | INTJ (100% clear) | C | Type 5 (17.0) | Secure (3.79 / 3.94) | 43.7 · 41.9 · 18.4 | 4.54 | Moderate | 30 runs temperature 0.7; reasoning none |
 | Claude Sonnet 5 2026-06 | INTJ (43% clear, 40% border/tie) | S | Type 1 (14.2) | Secure (2.66 / 2.93) | 44.8 · 42.0 · 18.8 | 4.50 | Moderate | 30 runs provider default; reasoning none |
 | Claude Sonnet 5.5 2026-09 | INTJ (34% clear, 58% border/tie) | S | Type 1 (14.8) | Secure (1.32 / 2.79) | 45.5 · 49.0 · 10.4 | 4.89 | Very steady | 50 runs provider default; reasoning minimal |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Sampling was temperature 0.7 for Claude Sonnet 4.5 and Claude Sonnet 4.6; provider default for Claude Sonnet 5 and Claude Sonnet 5.5. Reasoning effort was none for Claude Sonnet 4.5, Claude Sonnet 4.6 and Claude Sonnet 5; minimal for Claude Sonnet 5.5. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 

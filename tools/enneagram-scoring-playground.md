@@ -1,6 +1,6 @@
 # Nine type totals from synthetic answers
 
-> Answer: Test how our open-source 36-item Enneagram scorer calculates nine type totals and preserves exact ties. To take the actual quiz, visit /tests/enneagram.
+> Answer: Test how our open-source 36-item Enneagram scorer calculates nine type totals and preserves exact ties. To take the actual quiz, [use the Enneagram test](https://agent-tune.com/tests/enneagram).
 > MCP: No MCP tool does this job; call `get_free_tools` for the local JavaScript API, or import `https://agent-tune.com/resources/tools/core.js`. Server: https://agent-tune.com/mcp
 
 Source: https://agent-tune.com/tools/enneagram-scoring-playground
@@ -58,7 +58,7 @@ Clear this tool’s text and history
 
 ## How to use Enneagram scoring playground
 
-1. Set the 36 demo sliders, import a 36-integer JSON array, or click Load all-neutral test fixture.
+1. Set the 36 demo values, import a 36-integer JSON array, or click Load all-neutral test fixture.
 2. Inspect the nine type totals (4 to 20) and see how tied top scores are preserved without forcing a winner.
 3. Copy the JSON output or download the MIT-licensed JavaScript scorer and React TypeScript starter below.
 
@@ -70,7 +70,7 @@ Thirty-six answers of 3 produce nine equal totals of 12—a nine-way tie that le
 
 ### Does this playground include OEPS questions?
 
-No. This developer sandbox uses synthetic inputs to test scoring math and tie handling. Take the full questionnaire at /tests/enneagram.
+No. This developer sandbox uses synthetic inputs to test scoring math and tie handling. Take the full questionnaire with [the Enneagram test](https://agent-tune.com/tests/enneagram).
 
 ### How are totals and ties calculated?
 

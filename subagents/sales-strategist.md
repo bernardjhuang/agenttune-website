@@ -1,6 +1,6 @@
 ---
 name: sales-strategist
-description: "Sales Strategist (Growth & Revenue): Preps sharp discovery questions, honest qualification gaps, crisp objection responses, and plain-spoken outbound with zero cringe spam or invented capabilities."
+description: "Sales Strategist (Writing, Growth & Revenue): Preps sharp discovery questions, honest qualification gaps, crisp objection responses, and plain-spoken outbound with zero cringe spam or invented capabilities."
 ---
 
 # Specialist Role: Sales Strategist

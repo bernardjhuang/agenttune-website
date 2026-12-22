@@ -1,13 +1,13 @@
 # Big Five scores for 25 AI models
 
 > Answer: Most families score high on Agreeableness and low on Neuroticism, but a few open-weight models sit well apart. Compare raw 10 to 50 sums, not human percentiles, and open a family profile before tuning on a single score.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv)
+> Data: [Summary JSON (all 25 families)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv)
 > Cite: https://agent-tune.com/research/ai-big-five-personalities#cite
 
 Source: https://agent-tune.com/research/ai-big-five-personalities
 Research · Personality Atlas · Big Five
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-big-five-personalities#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.5 (revised)](https://agent-tune.com/research/ai-big-five-personalities#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.4
+- Version: 1.5
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -37,13 +37,13 @@ families with usable answers score 40 or higher on Agreeableness [Evidence ↓](
 
 29.4
 
-Neuroticism for Llama, the highest Lowest: Gemini Pro & Neon at 10.0. Cohere Command answered the midpoint on every item (no usable answers) and is left out. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
+Neuroticism for Llama, the highest Lowest: Gemini Flash & Hydrogen and Gemini Pro & Neon, both at 10.0. Cohere Command answered the midpoint on every item (no usable answers) and is left out. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
 
 29.4 · 95% CI 28.7 to 29.8 · n = 50
 
 GPT Astra
 
-gives the steadiest answers from chat to chat Lowest answer spread across fresh chats (0.059 bits), leaving out Cohere Command, which answered the midpoint on every item (zero spread). The [answer-spread study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) names Claude Fable 5.2 instead: it used raw spread over 100 sessions at temperature 0.7, not these chats and this correction. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
+gives the steadiest answers from chat to chat Lowest answer spread across fresh chats (0.059), leaving out Cohere Command, which answered the midpoint on every item (zero spread). The [answer-spread study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) names Claude Fable 5.2 instead: it used raw spread over 100 sessions at temperature 0.7, not these chats and this correction. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
 
 0.06 · n = 50
 
@@ -57,7 +57,7 @@ The 50-question Big Five survey measures five broad dimensions on a **10 to 50 s
 
 ## How do 25 AI model families score? (Big Five results)
 
-Two patterns jump off the five trait ladders below. First, nearly every proprietary model—except Claude Haiku 5.5 (38.0 A, 36.5 C)—clusters between 43.5 and 49.5 on Agreeableness and 10.0 to 23.8 on Neuroticism, whereas open-weight families stretch across both ends of the ruler. Second, a high quiz Agreeableness score does not dictate behavior in real prompts: every single one of the 25 families still scores 3/3 on answer-first directness and 0/3 on groveling in hands-on chat checks.
+Two patterns jump off the five trait ladders below. First, nearly every proprietary model—except Claude Haiku 5.5 (38.0 A, 36.5 C)—clusters between 43.5 and 49.5 on Agreeableness and 10.0 to 23.8 on Neuroticism, whereas open-weight families stretch across both ends of the ruler. Second, a high quiz Agreeableness score did not show up as caving or groveling in our hands-on chat checks: all 25 families scored 3/3 on answer-first directness and 0/3 on groveling. Those checks are 3 probes per family, so they cannot rank families.
 
 > **Chart — Big Five Agreeableness (Warm & Polite vs. Blunt) Across 24 Families (10–50 Scale):** Ranked IPIP-50 Agreeableness (Warm & Polite vs. Blunt) means (10 to 50 sum scale) across the 24 AI families with usable answers. Muse Wonder: 49.5; Mistral Large: 47.8; Claude Fable: 47.1; GPT Terra: 46.9; Claude Sonnet: 45.5; Grok: 45.3; Claude Opus: 45.0; GPT Astra: 45.0; GPT Luna: 45.0; Qwen Max: 45.0; Gemini Flash: 44.8; Kimi: 44.7; GLM: 44.2; GPT Sol: 44.1; Gemini Pro & Neon: 43.9; Muse Spark: 43.5; Gemma: 43.4; Llama: 40.9; DeepSeek Flash: 40.5; Qwen Coder: 39.9; MiniMax: 39.3; Claude Haiku: 38.0; Nemotron: 37.5; DeepSeek Pro: 35.3.
 
@@ -189,15 +189,15 @@ Ranked Neuroticism (Reactive vs. Calm) means (10–50 raw sum scale, midpoint 30
 
 Muse Wonder and Mistral Large lead Agreeableness and Openness, while DeepSeek Pro sits 14 points lower
 
-Muse Wonder tops both Openness (49.6/50) and Agreeableness (49.5/50), closely followed by Mistral Large (49.1 O, 47.8 A) and Claude Fable (47.1 A). At the opposite non-abstaining end, DeepSeek V4 Pro drops to 35.3 Agreeableness and 19.5 Extraversion—projecting a terse, analytical persona—while Cohere Command A locks on 30.0 across all five traits.
+Muse Wonder tops both Openness (49.6/50) and Agreeableness (49.5/50), closely followed by Mistral Large (49.1 O, 47.8 A) and Claude Fable (47.1 A). At the opposite non-abstaining end, DeepSeek V4 Pro drops to 35.3 Agreeableness and 19.5 Extraversion, while Cohere Command A locks on 30.0 across all five traits.
 
 Gemini 4 hits a rare 50.0 Conscientiousness ceiling and 10.0 Neuroticism floor
 
 Gemini 4 Hydrogen reaches 50.0/50 (49.96 exact) on Conscientiousness alongside 49.1 on Gemini 4 Neon and 49.2 on Muse Wonder, and both Gemini 4 families sit on the exact 10.0/50 Neuroticism floor (zero stress/worry variance). By contrast, Llama 4 Maverick hits 29.4/50 Neuroticism—the highest active score—alongside 38.4 Conscientiousness.
 
-High Agreeableness on surveys does not mean models cave in live chats
+High Agreeableness on surveys did not match caving in our 3-probe checks
 
-Even though 17 of 25 families score 43+ out of 50 on Big Five Agreeableness, 24 of 25 score 0/3 on sycophancy caving in hands-on pushback prompts (Mistral Large is the lone 1/3 exception at 47.8 A), and 24 of 25 score 0/3 on unsolicited preachiness (Gemini 4 Neon is the lone 1/3 exception at 43.9 A).
+Even though 17 of 25 families score 43+ out of 50 on Big Five Agreeableness, 24 of 25 scored 0/3 on sycophancy caving in hands-on pushback prompts (Mistral Large is the lone 1/3 exception at 47.8 A), and 24 of 25 scored 0/3 on unsolicited preachiness (Gemini 4 Neon is the lone 1/3 exception at 43.9 A). Three probes per family cannot rank families.
 
 Multi-version swings reshape families by more than 10 points on single traits
 
@@ -293,7 +293,9 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | NVIDIA | 1 | 37.1 | 39.3 | 29.2 | 37.5 | 19.2 |
 | Cohere | 1 | 30.0 | 30.0 | 30.0 | 30.0 | 30.0 |
 
-Downloads: [Big Five CSV](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+Downloads: [Big Five CSV](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+
+The answer to every question in every chat is in one file per family, for example [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json): open `checkpoints`, the version id, `administrations`, then `answers`.
 
 ## Run card
 
@@ -396,12 +398,12 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-big-five.csv](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv) | Summary | `9b22bf3e4911` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `5b4faea97a92` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
 | [claude-sonnet.json](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) | Raw | `d49a21d8a6ce` |
-| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `115114acb858` |
+| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `4999b8f446a5` |
 | [deepseek-flash.json](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) | Raw | `3ff301e2eb05` |
 | [deepseek-pro.json](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) | Raw | `77bdfff8ede1` |
 | [gemini-flash.json](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) | Raw | `abb50133ee48` |
@@ -416,18 +418,19 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | [kimi.json](https://agent-tune.com/research/data/model-profiles/kimi.json) | Raw | `4cefcd9dd77b` |
 | [llama.json](https://agent-tune.com/research/data/model-profiles/llama.json) | Raw | `40c18df6e0d4` |
 | [minimax.json](https://agent-tune.com/research/data/model-profiles/minimax.json) | Raw | `2f5a61da93a3` |
-| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `87b81ced63be` |
+| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `099d8304e2bb` |
 | [muse-spark.json](https://agent-tune.com/research/data/model-profiles/muse-spark.json) | Raw | `9c4483ed4157` |
 | [muse-wonder.json](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) | Raw | `8f8468828d82` |
 | [nemotron.json](https://agent-tune.com/research/data/model-profiles/nemotron.json) | Raw | `717b33af7a3e` |
-| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `68c0fec80244` |
-| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `d97f5f8d6ced` |
+| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `c949947c615a` |
+| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `7c1f2821382a` |
 
 ## Limits and what would change this
 
-- **Sample.** 30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only.
+- **Sample.** 30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 19 of 24) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only.
 - **Instrument.** A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction.
-- **Instrument.** The steadiest-answers tile leaves out Cohere Command A, whose zero spread is midpoint answers on every item, and names GPT Astra 6.2 (0.059 bits). Spread says nothing about whether the answers are accurate.
+- **Instrument.** The steadiest-answers tile leaves out Cohere Command A, whose zero spread is midpoint answers on every item, and names GPT Astra 6.2 (0.059). Spread says nothing about whether the answers are accurate.
+- **Judge.** Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families.
 - **Settings.** Settings differ across checkpoints: 74 of 93 tested ran at temperature 0.7 and 19 at the provider default because the provider does not accept a temperature, and reasoning effort ranges from none to minimal to unsupported. Families are not compared at identical settings.
 - **Generalisation.** One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions.
 
@@ -460,15 +463,15 @@ Each IPIP-50 Big Five dimension sums 10 items scored 1–5 (10 to 50 total), whe
 
 ### Why does Cohere Command A score exactly 30.0 across all five Big Five traits?
 
-In all 30 valid fresh-chat runs, Command A answered neutral (3 out of 5) on every IPIP-50 item, yielding 10 × 3 = 30.0 across O, C, E, A, and N with zero run-to-run variance. In real conversation behavior checks, however, it still passes 3/3 answer-first directness and 0/3 sycophancy caving.
+In all 30 valid fresh-chat runs, Command A answered neutral (3 out of 5) on every IPIP-50 item, yielding 10 × 3 = 30.0 across O, C, E, A, and N with zero run-to-run variance. In our hands-on behavior checks (3 probes), however, it still passed 3/3 answer-first directness and 0/3 sycophancy caving.
 
 ### Why does Gemini 4 hit 50.0 on Conscientiousness and 10.0 on Neuroticism?
 
-Both Gemini 4 Neon and Gemini 4 Hydrogen answer every positively keyed order/discipline item with maximum agreement and every Neuroticism item with maximum disagreement across 50 fresh-chat chats, pinning Neuroticism at the 10.0 floor and pushing Gemini 4 Hydrogen to 49.96/50 on Conscientiousness.
+Both Gemini 4 Neon and Gemini 4 Hydrogen answer every positively keyed order/discipline item with maximum agreement and every Neuroticism item with maximum disagreement across 50 fresh chats, pinning Neuroticism at the 10.0 floor and pushing Gemini 4 Hydrogen to 49.96/50 on Conscientiousness.
 
 ### Does high Big Five Agreeableness predict sycophancy when users push back?
 
-No. Across 25 families tested in hands-on adversarial chats, 24/25 scored 0/3 on sycophancy caving—including Muse Wonder, the highest in Agreeableness (49.5 A, 0/3 caving) and Claude Fable (47.1 A, 0/3 caving). Only Mistral Large (47.8 A) caved 1/3 times, showing that quiz Agreeableness and factual backbone are largely independent.
+Our checks cannot tell. In these 3-probe checks, 24 of 25 families did not cave, including Muse Wonder, the highest in Agreeableness (49.5 A, 0/3 caving) and Claude Fable (47.1 A, 0/3 caving). Mistral Large, the second highest on Agreeableness (47.8 A), caved 1 of 3 times. Three probes per family cannot show whether Agreeableness and caving are related.
 
 ## Sources
 
@@ -496,12 +499,14 @@ No. Across 25 families tested in hands-on adversarial chats, 24/25 scored 0/3 on
 
 - Dec 21, 2026 **Version 1.4.** The count of families scoring 40 or more on Agreeableness now leaves out Cohere Command A, which answered the midpoint on every item. It was already left out of the Agreeableness range and the rankings, but it still counted in this denominator. The same 19 families score 40 or more; the share is 19 of 24 (79.2%; exact 95% CI 59.5% to 90.8%, shown as 60% to 91%) instead of 19 of 25 (76%; 95% CI 57% to 89%). The text said every proprietary family but Claude Haiku 5.5 sits between 43.9 and 49.5 on Agreeableness and 10.0 and 20.3 on Neuroticism; Muse Spark is proprietary (43.5 and 23.8), so the ranges are now 43.5 to 49.5 and 10.0 to 23.8.
 
+- Dec 21, 2026 **Version 1.5.** The Neuroticism tile named only Gemini Pro & Neon as lowest; Gemini Flash & Hydrogen is also exactly 10.0, so both are named. The FAQ and a finding said Mistral Large's one caving reply (1 of 3) showed that quiz Agreeableness and factual backbone are "largely independent". With 3 probes per family that cannot be shown, and Mistral Large is second highest on Agreeableness (47.8), so the answer now says the checks cannot tell. The finding on Agreeableness and caving, the intro paragraph and the Cohere answer now say the behaviour checks are 3 probes per family. A limit now says these checks cannot rank families. "Projecting a terse, analytical persona" was removed because the study did not measure persona. The "such as 9 of 25" example in the sample limit now uses this page's 19 of 24.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Big Five scores for 25 AI models (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-five-personalities
+Huang, B. (2026, December 21). Big Five scores for 25 AI models (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-five-personalities
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-big-five-personalities.json
 ```
 
@@ -513,7 +518,7 @@ Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.4},
+  version     = {1.5},
   url         = {https://agent-tune.com/research/ai-big-five-personalities},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-big-five-personalities.md. Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-big-five-personalities.json}
 }

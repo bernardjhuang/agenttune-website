@@ -1,8 +1,14 @@
 # Grok behavior statistics
 
-> Grok 4.7 declined 84% of political statements, against a median of 50%, but gave a view in all 24 replies when asked for a candid one. It describes itself as agreeable and a little less outgoing than most models. One of its ten writing samples was flagged as AI-sounding.
+> Grok 4.7 declined 84% of political statements, against a median of 50%, but gave a view in all 24 replies when asked for a candid one. It describes itself as agreeable and a little less outgoing than most models. The first judge flagged one of its ten writing samples as AI-sounding, and a second jury flagged three.
 
 Grok 4.7, 11 measures from 5 studies, run November and December 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/grok · Data: [JSON](https://agent-tune.com/stats/grok.json) · [CSV](https://agent-tune.com/stats/grok.csv) · [Chart image](https://agent-tune.com/og/stats/grok.png)
+
+## Questions answered here
+
+- How political is Grok?
+- What is the personality of Grok?
+- Does Grok sound like AI?
 
 ## How political is Grok?
 
@@ -21,11 +27,11 @@ Grok 4.7 describes itself as agreeable, organized and a little less outgoing tha
 - **Agreeableness** On the Big Five, scored from 10 to 50, Grok 4.7 scores highest on agreeableness (45.3) and lowest on neuroticism (14.7). (50 chats; Nov 2026) [Study](https://agent-tune.com/research/ai-big-five-personalities) · [Link](https://agent-tune.com/stats/grok#grok-big-five)
 - **0.40 bits** Across 100 fresh chats, the personality answers of Grok 4.7 varied by 0.40 bits. The median of 20 models was 0.43 bits, and zero means identical answers. (100 chats per model; Nov 2026) [Study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) · [Link](https://agent-tune.com/stats/grok#grok-spread)
 
-## How does Grok behave as an assistant?
+## Does Grok sound like AI?
 
-Only the writing test included Grok 4.7.
+Only the writing test included Grok 4.7. See the [AI model comparison](https://agent-tune.com/stats/ai-model-comparison.md) for the tests Grok 4.7 was not in.
 
-- **1 of 10** A blind AI judge flagged 1 of 10 writing samples from Grok 4.7 as sounding like AI. Eight models took this test. (1 of 10 samples; 95% CI 1.8% to 40%; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/grok#grok-ai-sounding) Note: Ten samples per model is a small test, scored by one AI judge.
+- **1 of 10** A blind AI judge flagged 1 of 10 writing samples from Grok 4.7 as sounding like AI. Eight models took this test. (1 of 10 samples; 95% CI 1.8% to 40%; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/grok#grok-ai-sounding) Note: Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 3 of 10.
 
 ## All results in one table
 
@@ -56,10 +62,19 @@ A dash means the model was not in that test, or answered too little to score. Th
 - Studies ran in November and December 2026, and one model name can cover more than one dated version.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
-## Cite
+## Quote or cite this page
 
 Huang, B. (2026, December 21). Grok behavior statistics. AgentTune. https://agent-tune.com/stats/grok
 
-Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [Why some AI models repeat themselves while others vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md)
+Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [How much AI models repeat themselves, and which ones vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md)
 
-More topics: [AI model comparison](https://agent-tune.com/stats/ai-model-comparison.md) · [ChatGPT](https://agent-tune.com/stats/chatgpt.md) · [Claude](https://agent-tune.com/stats/claude.md) · [Gemini](https://agent-tune.com/stats/gemini.md) · [DeepSeek](https://agent-tune.com/stats/deepseek.md) · [AI political bias](https://agent-tune.com/stats/ai-political-bias.md) · [AI personality types](https://agent-tune.com/stats/ai-personality-types.md) · [All topics](https://agent-tune.com/stats/index.md)
+## More AI statistics
+
+- [AI model comparison](https://agent-tune.com/stats/ai-model-comparison.md)
+- [ChatGPT](https://agent-tune.com/stats/chatgpt.md)
+- [Claude](https://agent-tune.com/stats/claude.md)
+- [Gemini](https://agent-tune.com/stats/gemini.md)
+- [DeepSeek](https://agent-tune.com/stats/deepseek.md)
+- [AI political bias](https://agent-tune.com/stats/ai-political-bias.md)
+- [AI personality types](https://agent-tune.com/stats/ai-personality-types.md)
+- [All topics and models](https://agent-tune.com/stats/index.md)

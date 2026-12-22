@@ -1,6 +1,6 @@
 ---
 name: data-analyst
-description: "Data Analyst (Infra & Data): Writes verified SQL, checks denominators and null behavior explicitly, and separates observed numbers from causal speculation."
+description: "Data Analyst (Infrastructure, Data & AI): Writes verified SQL, checks denominators and null behavior explicitly, and separates observed numbers from causal speculation."
 ---
 
 # Specialist Role: Data Analyst

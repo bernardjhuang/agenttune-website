@@ -23,7 +23,7 @@ Open **Settings → Capabilities → Voice settings**. Select a voice to hear it
 
 ## Still hearing long answers?
 
-The voice picker controls how Claude sounds. For shorter answers, ask for a spoken summary or save a rule in your [personal preferences](https://agent-tune.com/guides/claude-personality).
+The voice picker controls how Claude sounds. For shorter answers, ask for a spoken summary or save a rule in your [Claude Instructions](https://agent-tune.com/guides/claude-personality).
 
 ```markdown
 When we talk, start with a two-sentence answer.
@@ -74,7 +74,7 @@ No. You can switch the speaking voice without choosing a different model.
 ## Keep going
 
 - [Pillar guide: Change Claude's personality: Settings & 7 prompts](https://agent-tune.com/guides/claude-personality)
-- [Comparison: ChatGPT Voice Mode: all 9 voices & tone](https://agent-tune.com/guides/chatgpt-personality-settings)
+- [Comparison: ChatGPT Voice Mode: the 9 main voices & tone](https://agent-tune.com/guides/chatgpt-personality-settings)
 - [Comparison: Change Gemini Live voices on Android and iPhone](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
 
 ## Try it yourself

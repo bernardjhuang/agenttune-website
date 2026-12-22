@@ -6,17 +6,17 @@ Source: https://agent-tune.com/tests/
 Tests · 12 quizzes and 1 interactive test
 
 [An AI model · Which model writes the way I like? · 2 min · 10 questions](https://agent-tune.com/tests/which-ai-matches-you)
-[A reply style · How should my assistant talk to me? · 3 min · 12 reply pairs](https://agent-tune.com/tests/ai-communication-style)
+[A reply style · How should my assistant talk to me? · 5 min · 12 reply pairs](https://agent-tune.com/tests/ai-communication-style)
 [A Muse personality · Build a Soul.md for Meta Muse. · 2 min · 8 questions](https://agent-tune.com/tests/muse-soul-quiz)
 [Coding rules · Set rules for my coding agent. · 2 min · 10 scenarios](https://agent-tune.com/tests/coding-agent-style)
 
 ## Quick quizzes
 
-One to three minutes. You leave with rules to paste.
+One to five minutes. You leave with rules to paste.
 
 - [Which AI Model Matches You? · 2 min · 10 questions · Answer ten questions about how you like replies written. See which assistants write most like that. · **You get:** Your three closest AI models, plus rules to copy into the assistant you already use.](https://agent-tune.com/tests/which-ai-matches-you)
 
-- [AI Communication Style · 3 min · 12 reply pairs · Pick the reply you would rather get, twelve times. A tie stays a tie. · **You get:** Six reply habits, with rules to paste into ChatGPT, Claude or Muse.](https://agent-tune.com/tests/ai-communication-style)
+- [AI Communication Style · 5 min · 12 reply pairs · Pick the reply you would rather get, twelve times. A tie stays a tie. · **You get:** Six reply habits, with rules to paste into ChatGPT, Claude or Muse.](https://agent-tune.com/tests/ai-communication-style)
 
 - [Meta Muse Soul.md Quiz · 2 min · 8 questions · Choose how you want Muse to open, push back, ask and keep private things private. · **You get:** A Soul.md draft for Meta Muse or OpenClaw.](https://agent-tune.com/tests/muse-soul-quiz)
 
@@ -24,7 +24,7 @@ One to three minutes. You leave with rules to paste.
 
 - [Pushback & Conflict Style · 1 min · 5 questions · Decide how hard your assistant should push back, without turning it into an argumentative one. · **You get:** Rules for how directly your AI should disagree with you.](https://agent-tune.com/tests/pushback-conflict-style)
 
-- [AI Slop & Sycophancy Challenge · 3 min · 8 rounds · Eight questions about how assistants really behave, each checked against our test results. · **You get:** A score out of 8, the study behind each answer, and fixes for the ones you missed.](https://agent-tune.com/tests/ai-slop-sycophancy-challenge)
+- [AI Slop & Sycophancy Challenge · 5 min · 8 rounds · Eight questions about how assistants really behave, each checked against our test results. · **You get:** A score out of 8, the study behind each answer, and fixes for the ones you missed.](https://agent-tune.com/tests/ai-slop-sycophancy-challenge)
 
 ## Personality tests
 

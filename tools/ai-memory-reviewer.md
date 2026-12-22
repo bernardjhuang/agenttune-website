@@ -1,6 +1,6 @@
-# A cleaned memory file, ready to move
+# A cleaned, grouped memory file
 
-> Answer: Clean up a ChatGPT, Claude, or Meta Muse memory export locally in your browser. Uncheck duplicates, redact emails or API keys, and export only what you want to keep.
+> Answer: Clean up a ChatGPT, Claude, or Meta Muse memory export locally in your browser. Uncheck duplicates, redact emails, phone-style numbers and keys that start sk-, ghp_ or github_pat_, and export only what you want to keep.
 > MCP: No MCP tool does this job; call `get_free_tools` for the local JavaScript API, or import `https://agent-tune.com/resources/tools/core.js`. Server: https://agent-tune.com/mcp
 
 Source: https://agent-tune.com/tools/ai-memory-reviewer
@@ -25,6 +25,8 @@ Uncheck exact duplicates
 
 Redact common patterns
 
+Group by category (adds headings)
+
 Prepare selected entries
 
 ## Your cleaned memory
@@ -41,14 +43,14 @@ Copy output
 
 Save file
 
-Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker)
+Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker) Too long to carry. Copy the output, then paste it into the next tool.
 
 Clear this tool’s text and history
 
 ## How to use AI memory export reviewer
 
 1. Paste or import a text, Markdown, or JSON memory file (up to 500 entries).
-2. Uncheck duplicate or outdated facts, edit wording inline, and click Redact common patterns to mask emails and keys.
+2. Uncheck duplicate or outdated facts, edit wording inline, and click Redact common patterns to mask emails, phone-style numbers and some keys.
 3. Click Prepare selected entries, review the clean text, and copy or download it.
 
 ## Example
@@ -63,11 +65,11 @@ No. Parsing, deduplication, and redaction happen entirely inside your browser ta
 
 ### Can redaction find every private detail?
 
-No. Pattern redaction catches emails, common token formats, and long digit strings, but it cannot catch every name, street address, or confidential project detail. Always read the final output before saving it elsewhere.
+No. Pattern redaction catches emails, keys that start with sk-, ghp_ or github_pat_, and phone-style or long digit strings (which can include dates and version numbers). It does not catch AWS, Google, Slack or Stripe keys, JWTs or passwords, and it cannot catch every name, street address, or confidential project detail. Always read the final output before saving it elsewhere.
 
 ### Does JSON import preserve an export’s original structure?
 
-No. It extracts text values into a flat checklist so you can curate a clean Markdown or plain-text memory file.
+No. It extracts every text, number and true/false value into a flat checklist. Uncheck IDs, dates and flags you do not want.
 
 ## Keep going
 

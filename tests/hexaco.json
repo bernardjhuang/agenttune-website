@@ -630,49 +630,49 @@
   "results": {
     "template_map": {
       "O-high": {
-        "label": "O-high High Openness template",
+        "label": "High Openness template",
         "url": "/library/ocean/openness-high",
         "md": "/library/ocean/openness-high.md",
         "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
       },
       "O-low": {
-        "label": "O-low Low Openness template",
+        "label": "Low Openness template",
         "url": "/library/ocean/openness-low",
         "md": "/library/ocean/openness-low.md",
         "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
       },
       "C-high": {
-        "label": "C-high High Conscientiousness template",
+        "label": "High Conscientiousness template",
         "url": "/library/ocean/conscientiousness-high",
         "md": "/library/ocean/conscientiousness-high.md",
         "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
       },
       "C-low": {
-        "label": "C-low Low Conscientiousness template",
+        "label": "Low Conscientiousness template",
         "url": "/library/ocean/conscientiousness-low",
         "md": "/library/ocean/conscientiousness-low.md",
         "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
       },
       "X-high": {
-        "label": "E-high High Extraversion template",
+        "label": "High Extraversion template",
         "url": "/library/ocean/extraversion-high",
         "md": "/library/ocean/extraversion-high.md",
         "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
       },
       "X-low": {
-        "label": "E-low Low Extraversion template",
+        "label": "Low Extraversion template",
         "url": "/library/ocean/extraversion-low",
         "md": "/library/ocean/extraversion-low.md",
         "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
       },
       "A-high": {
-        "label": "A-high High Agreeableness template",
+        "label": "High Agreeableness template",
         "url": "/library/ocean/agreeableness-high",
         "md": "/library/ocean/agreeableness-high.md",
         "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
       },
       "A-low": {
-        "label": "A-low Low Agreeableness template",
+        "label": "Low Agreeableness template",
         "url": "/library/ocean/agreeableness-low",
         "md": "/library/ocean/agreeableness-low.md",
         "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
@@ -701,5 +701,5 @@
     "encoding": "One digit per answer in item order (the response value).",
     "note": "Opening the link shows the result without retaking."
   },
-  "generated_for": "2026-12-21"
+  "generated_for": "2026-12-22"
 }

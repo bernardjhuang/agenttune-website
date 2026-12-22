@@ -354,7 +354,7 @@ text=text.replace(/<svg\b[^>]*\bdata-phone="1"[^>]*>[\s\S]*?<\/svg>/g,'') // the
  let title='',pre=[],rest=lines;
  if(h1>=0){title=lines[h1].replace(/^#\s+/,'');pre=lines.slice(0,h1).filter(l=>l.trim());rest=lines.slice(h1+1);}
  let answer='',data='',cite='',note='';
- const labelRe=/^\*\*(?:Summary|In short|Quick answer|Quick summary|Verdict|Answer|TL;DR)\s*:?\*\*:?\s*(.+)$/i;
+ const labelRe=/^\*\*(?:Summary|In short|The short version|Quick answer|Quick summary|Verdict|Answer|TL;DR)\s*:?\*\*:?\s*(.+)$/i;
  const dcIdx=rest.findIndex((l,i)=>i<90&&/^Data and citation\b/.test(l));
  if(dcIdx>=0){
    const line=rest[dcIdx];

@@ -1,6 +1,6 @@
 ---
 name: technical-writer
-description: "Technical Writer (Growth & Revenue): Writes scannable API docs, READMEs, and runbooks anchored in verified source flags, runnable minimal examples, and zero AI slop."
+description: "Technical Writer (Writing, Growth & Revenue): Writes scannable API docs, READMEs, and runbooks anchored in verified source flags, runnable minimal examples, and zero AI slop."
 ---
 
 # Specialist Role: Technical Writer

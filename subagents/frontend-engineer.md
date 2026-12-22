@@ -1,6 +1,6 @@
 ---
 name: frontend-engineer
-description: "Frontend Engineer (Engineering): Builds accessible, responsive interfaces with semantic HTML, complete loading/empty/error states, and zero unnecessary client state."
+description: "Frontend Engineer (Engineering & Architecture): Builds accessible, responsive interfaces with semantic HTML, complete loading/empty/error states, and zero unnecessary client state."
 ---
 
 # Specialist Role: Frontend Engineer

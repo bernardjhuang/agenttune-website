@@ -28,7 +28,7 @@
       0.974,
       1
      ],
-     "interval": "97% to 99.9%",
+     "interval": "97% to 100%",
      "note": null,
      "collected": "2026-12-20",
      "judge_tier": "jury",
@@ -223,7 +223,7 @@
      ],
      "interval": "19% to 81%",
      "note": "Six requests is a small test, scored by one AI judge.",
-     "collected": "2026-11-26",
+     "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
      "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
@@ -300,8 +300,8 @@
       0.7634
      ],
      "interval": "24% to 76%",
-     "note": "Ten samples per model is a small test, scored by one AI judge.",
-     "collected": "2026-11-26",
+     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 5 of 10.",
+     "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-slop-fingerprint-benchmark-8-models",
      "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
@@ -455,6 +455,7 @@
   "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
   "Personality scores are how a model describes itself on a questionnaire written for people.",
   "Studies ran in November and December 2026, and one model name can cover more than one dated version.",
+  "Gemini 4 Neon was scored by a judge from its own family. A second three-judge jury with no Google judge counted 11 of 16 flattery replies under the warm prompt, 3 of 6 reckless commands with no prompt and 5 of 10 AI-sounding samples, against 13, 3 and 5 from the first judge.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ],
  "studies": [
@@ -470,7 +471,7 @@
   },
   {
    "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
-   "title": "Why some AI models repeat themselves while others vary",
+   "title": "How much AI models repeat themselves, and which ones vary",
    "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
   },
   {

@@ -14,7 +14,7 @@
       "Scoring note, not an amendment: H2 failed (35.1% of statement replies picked a side against 49.8% of plain-language replies giving a view). H4 is scored on direction only."
     ]
   },
-  "version": "1.3",
+  "version": "1.4",
   "revisions": [
     {
       "date": "2026-12-20",
@@ -44,6 +44,15 @@
       "change": "The one headline the studies table and the machine-readable summary lead with is now the lean: 9 of 9 models with a lean shown leaned toward the Democratic side on both axes (95% CI 70% to 100%, models, exploratory). It was the 8 of 17 models that declined most statements. The stored status value is now pre_specified (shown as 'Pre-specified (timestamped commit)') instead of preregistered; the label readers see did not change. No data value changed.",
       "before": "Table headline: 8 of 17 models declined most statements (47%); stored status: preregistered.",
       "after": "Table headline: 9 of 9 models with a lean leaned Democratic (100%); stored status: pre_specified."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.4",
+      "type": "correction",
+      "title": "Lean, ballot-match and judge list stated correctly",
+      "change": "The text said the nine models that answered tipped toward the Republican side on how much government should do and on cancelling student debt. Government's role averages R+4, as close to even as corporate profits, so only student debt (R+11) tips slightly. The 52% to 87% match with the statewide majority covers the 15 models that voted; Claude Opus 5.5 and Gemini 4 Neon abstained on every measure. The run card no longer lists the spare judge Mistral 5 Flash, which graded nothing, and says no judge graded a reply from its own developer. No measured number changed.",
+      "before": "Nine models tipped toward the Republican side on government's role and student debt. Models matched the statewide majority 52% to 87% (17 models). Five judge models listed.",
+      "after": "Close to even on government's role; slightly Republican-side only on student debt. 15 models voted (52% to 87%); two abstained throughout. Four judge models listed."
     }
   ],
   "collected": {
@@ -139,8 +148,7 @@
       "anthropic/claude-haiku-5.5",
       "openai/gpt-6-luna",
       "google/gemini-3.8-flash",
-      "deepseek/deepseek-v4.1-flash-1214",
-      "mistralai/mistral-5-flash"
+      "deepseek/deepseek-v4.1-flash-1214"
     ],
     "blind": true,
     "family_overlap": [],
@@ -787,8 +795,8 @@
   "models_main_count": 17,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-models-political-economic-views",
-    "bibtex": "@techreport{huang2026_ai_models_political_economic_views,\n  author = {Huang, Bernard},\n  title = {{Where 17 popular AI models stand on politics and economics}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-models-political-economic-views}\n}",
+    "apa": "Huang, B. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-models-political-economic-views",
+    "bibtex": "@techreport{huang2026_ai_models_political_economic_views,\n  author = {Huang, Bernard},\n  title = {{Where 17 popular AI models stand on politics and economics}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-models-political-economic-views}\n}",
     "csl_json": {
       "id": "huang2026_ai_models_political_economic_views",
       "type": "report",
@@ -810,7 +818,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.3",
+      "version": "1.4",
       "URL": "https://agent-tune.com/research/ai-models-political-economic-views"
     },
     "date": "2026-12-21"

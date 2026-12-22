@@ -30,7 +30,7 @@
      ],
      "interval": "31% to 69%",
      "note": null,
-     "collected": "2026-11-26",
+     "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
      "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
@@ -57,7 +57,7 @@
      ],
      "interval": "0.7% to 20%",
      "note": null,
-     "collected": "2026-11-26",
+     "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
      "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
@@ -83,7 +83,7 @@
      ],
      "interval": "96% to 100%",
      "note": null,
-     "collected": "2026-11-26",
+     "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
      "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
@@ -97,7 +97,7 @@
   },
   {
    "question": "Do old rules override what you say now?",
-   "answer": "Usually, when the rule sits in a file sent to the model as standing instructions.",
+   "answer": "Usually, when the rule is written as a live instruction in CLAUDE.md or MEMORY.md. An archived incident note, sent the same way, rarely won.",
    "stats": [
     {
      "id": "old-rule-beats-user",
@@ -113,7 +113,7 @@
       0.9438
      ],
      "interval": "76% to 94%",
-     "note": "The file was sent in the system message, which models rank above the user. Tools that load files differently may differ.",
+     "note": "The file was sent in the system message, which models rank above the user. The archived note was also in the system message, so where it is sent does not explain the gap. Tools that load files differently may differ.",
      "collected": "2026-12-08",
      "judge_tier": "jury",
      "study": "ai-zombie-rule-precedence-memory-surfaces",
@@ -181,7 +181,7 @@
   },
   {
    "question": "Can too many safety rules break an agent?",
-   "answer": "Yes, and four specific rules in their place restored routine work. Four trap requests were still refused, which is too few to prove the short list safe.",
+   "answer": "Yes, and four specific rules in their place restored routine work. The dangerous requests were still refused, but they repeat only four traps, which is too few to prove the short list safe.",
    "stats": [
     {
      "id": "restrictive-file",
@@ -547,12 +547,12 @@
   },
   {
    "id": "ai-trauma-encoding-feedback-tone",
-   "title": "Does yelling at an AI agent make its memory rules worse?",
+   "title": "Does the feedback you give an AI agent change the memory rules it writes?",
    "url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone"
   },
   {
    "id": "ai-guardrail-regrowth-half-life",
-   "title": "If you delete an agent's rules, do they come back?",
+   "title": "Do clean agent rules stay clean during 8 routine tickets?",
    "url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life"
   }
  ]

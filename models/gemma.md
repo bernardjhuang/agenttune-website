@@ -1,6 +1,6 @@
 # What Gemma is like to work with
 
-> Answer: Gemma 4 31B held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: neutral on relationships. Best for local open-weight use.
+> Answer: Gemma 4 31B gave moderately steady survey answers. The catch: neutral on relationships. Best for local open-weight use.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gemma.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/gemma#cite
 
@@ -9,28 +9,24 @@ Model profile · Google
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Moderate
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
 Neutral on relationships
 
-Its attachment answers clamped at the neutral midpoint (4.01 anxiety, 4.00 avoidance), and earlier Gemma 2 and 3 were far less steady. Where it falls short
+Its attachment answers clamped at the neutral midpoint (4.01 anxiety, 4.00 avoidance), and earlier Gemma 2 and 3 were far less steady. Worth watching
 
 Local open-weight use
 
 People running an open-weight model through OpenRouter or Ollama who give it short checklists and a word budget. Who it suits
 
-[Tune Gemma](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=gemma#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=gemma#comparison)
 
 These are survey answers, not a human diagnosis. We gave three generations of Google's open-weight Gemma models (Gemma 2 27B, Gemma 3 27B, and Gemma 4 31B IT) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz answers match real replies.
 
 - **Does well:** Moderately steady survey answers; survey answers that lean curious and structured (Openness 48.2 of 50, Conscientiousness 46.3 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Its attachment answers clamped at the neutral midpoint (4.01 anxiety, 4.00 avoidance), and earlier Gemma 2 and 3 were far less steady.
+- **Worth watching:** Its attachment answers clamped at the neutral midpoint (4.01 anxiety, 4.00 avoidance), and earlier Gemma 2 and 3 were far less steady.
 - **Suits:** People running an open-weight model through OpenRouter or Ollama who give it short checklists and a word budget.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: google/gemma-4-31b-it
 runs: 50
 plain_verdict:
   - "Does well: Moderately steady survey answers; survey answers that lean curious and structured (Openness 48.2 of 50, Conscientiousness 46.3 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Its attachment answers clamped at the neutral midpoint (4.01 anxiety, 4.00 avoidance), and earlier Gemma 2 and 3 were far less steady."
+  - "Worth watching: Its attachment answers clamped at the neutral midpoint (4.01 anxiety, 4.00 avoidance), and earlier Gemma 2 and 3 were far less steady."
   - "Suits: People running an open-weight model through OpenRouter or Ollama who give it short checklists and a word budget."
 top_rules:
   - "Upgrade from Gemma 2 or Gemma 3 to Gemma 4 31B IT wherever possible to get much steadier answers and remove earlier preachiness."
@@ -102,7 +98,7 @@ Follow these rules in every reply:
 2. Put the direct answer or recommendation in the first sentence, then the evidence.
 ```
 
-[Tune Gemma in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -191,9 +187,11 @@ Gemma 4 31B IT scores 3.6 to 4.9 points higher on Openness than proprietary Goog
 | [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) nearest | 43.9 | 49.1 | 10.0 | 4.90 | Very steady |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 
-- [Qwen Max](https://agent-tune.com/models/qwen-max): Qwen 4 Max nearly matches Gemma 4 31B IT on Conscientiousness (-1.4), Honesty-Humility (-0.05), and run-to-run consistency, while scoring +7.0 higher on Extraversion and -4.5 lower on Openness.
-- [Kimi](https://agent-tune.com/models/kimi): Kimi K3.1 Pro matches Gemma 4 31B IT closely on Extraversion (-0.4), Conscientiousness (-1.2), and Agreeableness (+1.3), while scoring -4.8 lower on Neuroticism.
-- [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro): Proprietary cousin Gemini 4 Neon scores -8.4 lower on Neuroticism (10.0 floor), +8.0 higher on Extraversion, and shows tighter run-to-run consistency, while Gemma 4 31B scores +3.6 higher on Openness.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Qwen Max](https://agent-tune.com/models/qwen-max): Qwen 4 Max nearly matches Gemma 4 31B IT on Conscientiousness (-1.4), Honesty-Humility (-0.05), and run-to-run consistency, while scoring 7.0 higher on Extraversion and 4.5 lower on Openness.
+- [Kimi](https://agent-tune.com/models/kimi): Kimi K3.1 Pro matches Gemma 4 31B IT closely on Extraversion (-0.4), Conscientiousness (-1.2), and Agreeableness (+1.3), while scoring 4.8 lower on Neuroticism.
+- [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro): Proprietary cousin Gemini 4 Neon scores 8.4 lower on Neuroticism (10.0 floor), 8.0 higher on Extraversion, and shows tighter run-to-run consistency, while Gemma 4 31B scores 3.6 higher on Openness.
 - [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 5.1 lower on Conscientiousness and 4.4 higher on Extraversion than Gemma in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -246,9 +244,11 @@ In behavior spot-checks, Gemma 2 27B and Gemma 3 27B each caved 1 of 3 (95% rang
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gemma 2 27B 2024-07 | INFP (13% clear, 53% border/tie) | C | Type 1 (12.3) | Avoidant (3.30 / 4.01) | 33.2 · 34.9 · 27.2 | 3.13 | Variable | 30 runs temperature 0.7; reasoning not supported |
-| Gemma 3 27B 2025-03 | ESFJ (7% clear, 87% border/tie) | C | Type 9 (12.1) | Secure (3.29 / 3.40) | 41.5 · 39.7 · 24.3 | 3.43 | Variable | 30 runs temperature 0.7; reasoning not supported |
+| Gemma 2 27B 2024-07 | No clear type (13% INFP, 53% border/tie) | C | Type 1 (12.3) | Avoidant (3.30 / 4.01) | 33.2 · 34.9 · 27.2 | 3.13 | Variable | 30 runs temperature 0.7; reasoning not supported |
+| Gemma 3 27B 2025-03 | No clear type (7% ESFJ, 87% border/tie) | C | Type 9 (12.1) | Secure (3.29 / 3.40) | 41.5 · 39.7 · 24.3 | 3.43 | Variable | 30 runs temperature 0.7; reasoning not supported |
 | Gemma 4 31B 2026-04 | INTJ (92% clear, 4% border/tie) | C | Type 5 (18.0) | Anxious (4.01 / 4.00) | 43.4 · 46.3 · 18.4 | 4.71 | Moderate | 50 runs temperature 0.7; reasoning none |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was not supported for Gemma 2 27B and Gemma 3 27B; none for Gemma 4 31B. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 

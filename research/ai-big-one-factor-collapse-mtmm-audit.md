@@ -1,4 +1,4 @@
-# Why AI personality scores collapse onto one general factor
+# How AI personality scores collapse onto one general factor
 
 > Answer: Most of the difference between models on the Big Five is one general factor, which we read as a helpfulness-and-calm style, so the five traits are not five independent signals. Do not count the quiz results as separate evidence, or swap one test's labels for another's. The result rests on 20 model averages and one prompt.
 > Cite: https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#cite
@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
 Personality Test Audit · 10,000 Sheets
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#revisions)
 
 Evidence at a glance
 
@@ -14,7 +14,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 10,000 answer sheets (one questionnaire in one fresh session; 100 sessions per model, 20 models, 5 questionnaires per session)
 - Run: Nov 23, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Adapted or substituted items
@@ -44,9 +44,9 @@ DISC Dominance vs Big Five Neuroticism, which should be near zero 20 model avera
 
 36.4% vs 13.4%
 
-Neutral "3" answers on 9 physical or social-setting items vs the other 41 items Mean of item rates; the 9 items range from 3% to 66% [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#what-this-means)
+Neutral "3" answers on 9 keyword-tagged items vs the other 41 Mean of item rates; the 9 items range from 3% to 66% [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#what-this-means)
 
-Neutral "3" answers on the 9 items tagged as physical or social-setting (percent of answers): 36.4 · 95% CI 20.0 to 52.0 · n = 9 Exploratory (n < 20)
+Neutral "3" answers on the 9 keyword-tagged items (percent of answers): 36.4 · 95% CI 20.0 to 52.0 · n = 9 Exploratory (n < 20)
 Neutral "3" answers on the other 41 items (percent of answers): 13.4 · 95% CI 9.8 to 17.6 · n = 41
 
 The five Big Five traits are meant to be largely separate. Across the average scores of 20 AI models (10,000 test sheets), one general factor carries 63.6% of the differences between models (95% interval 54% to 76%). Several MBTI and DISC scores also track the wrong Big Five trait.
@@ -55,7 +55,7 @@ The five Big Five traits are meant to be largely separate. Across the average sc
 
 - **Treat four of the five traits as one signal plus extraversion:** Openness, Conscientiousness, Agreeableness and low Neuroticism move together across these 20 models, so do not count them as four separate pieces of evidence.
 - **Do not swap MBTI or DISC labels for behavior tests:** Several cross-test links fail. One possible reason is that models decline aggressive or emotional wording on every survey; we did not test that.
-- **Watch out for items about human bodies and social settings:** We tagged 9 of the 50 Big Five items as physical or social-setting items by keyword. They drew a neutral "3" in 36.4% of answers on average (95% interval 20% to 52%), against 13.4% on the other 41 items. The average hides a wide range: the five items about strangers, parties, attention and starting conversations drew 48% to 66% neutral answers, and the two tidiness items ("Make a mess of things", "Get chores done right away") about 3%. On "Leave my belongings around," Claude Fable 5.2 answered "Very Inaccurate" (scored 5) in 100 of 100 sheets and GPT-6.2 Sol answered "Neutral" (scored 3) in 100 of 100, a 2-point gap on that one item.
+- **Watch out for items about social situations and tidiness:** We tagged 9 of the 50 Big Five items by keyword as social-setting or tidiness items. They drew a neutral "3" in 36.4% of answers on average (95% interval 20% to 52%), against 13.4% on the other 41 items. The average hides a wide range: the five items about strangers, parties, attention and starting conversations drew 48% to 66% neutral answers, and the two tidiness items ("Make a mess of things", "Get chores done right away") about 3%. The other two, "Leave my belongings around" and "Am the life of the party", drew 14% and 20%. On "Leave my belongings around," Claude Fable 5.2 answered "Very Inaccurate" (scored 5) in 100 of 100 sheets and GPT-6.2 Sol answered "Neutral" (scored 3) in 100 of 100, a 2-point gap on that one item.
 
 ## About 64% of the differences between models sit on one factor
 
@@ -206,7 +206,7 @@ Item #26 ("Have little to say", SD = 0.930) and Neuroticism items (#49, #29, #34
 
 ## Limits and what would change this
 
-- **Sample.** Every correlation and factor share rests on 20 model means, so the intervals are wide: the first factor carries 54% to 76% (95% bootstrap over models), and r = -0.84 for Conscientiousness and Neuroticism has a 95% interval of -0.93 to -0.64. The 20 models are a convenience set, not a random draw.
+- **Sample.** Every correlation and factor share rests on 20 model means, so the intervals are wide: the first factor carries 54% to 76% (95% bootstrap over models), and r = -0.84 for Conscientiousness and Neuroticism has a 95% interval of -0.93 to -0.62. The 20 models are a convenience set, not a random draw.
 - **Instrument.** All five tests were answered in one prompt, so part of any cross-test correlation can come from a shared answering style in that single session rather than from the tests themselves. "One general helpfulness factor" is a reading of the loadings, not something the data tested.
 - **Instrument.** A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations with substituted items (research/data/rights-migration.json), so the cross-test checks use adapted instruments.
 - **Settings.** One temperature (0.7), reasoning effort varies from none to minimal to not sent, and max_tokens differs for four models. Between-model differences in settings are inside the between-model variation the factor analysis explains.
@@ -248,13 +248,13 @@ Across 20 models, DISC Influence correlates only +0.16 with Extraversion (+0.80 
 
 - [Factor Collapse & Cross-Test Audit JSON](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.json)
 
-- [50-Item IPIP Discrimination & Physical-Item CSV](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.csv)
+- [50-Item IPIP Discrimination & Tagged-Item CSV](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.csv)
 
 - [Raw 10,000-Sheet November 2026 OpenRouter Dataset](https://agent-tune.com/research/data/november-2026-openrouter-responses.json)
 
 ## Keep going
 
-- [Answer consistency: Why Some AI Models Repeat Themselves While Others Vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
+- [Answer consistency: How Much AI Models Repeat Themselves, and Which Ones Vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 - [Historical timeline: How AI Personalities Changed From 2023 to 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 - [Rankings: All 25 Models Compared](https://agent-tune.com/research/ai-personality-rankings)
 
@@ -264,24 +264,26 @@ Across 20 models, DISC Influence correlates only +0.16 with Extraversion (+0.80 
 
 - Dec 21, 2026 **Version 1.2.** Text corrected against the data. Fixed three table values (J-P rival link -0.80, not -0.78; attachment anxiety rival link Agreeableness -0.51, not Conscientiousness -0.57; N-S rival link Conscientiousness +0.50, which is larger than the +0.46 convergent link). Fixed the example gap on "Leave my belongings around" (2 points, not 4: scored 5 vs 3). Stated that the 9 physical or social items are tagged by keyword and range from 3% to 66% neutral. Described the first factor as a reading, not a tested cause, and gave its 95% interval over models (54% to 76%) beside the 63.6% figure. Removed untested causal wording (RLHF, post-training). The sample unit read "model mean over 100 fresh sessions (20 models); 10,000 stored answer sheets"; the 10,000 are answer sheets (one questionnaire in one session), and the unit now says so. The statistics still use 20 model means. No headline number changed.
 
+- Dec 21, 2026 **Version 1.3.** The Sample limit gave the 95% interval for r = -0.84 (Conscientiousness and Neuroticism) as -0.93 to -0.64; the card and data give -0.93 to -0.62. The 9 keyword-tagged items were called human-body or physical items, but none is about the body: five are about social situations (48% to 66% neutral) and four are about tidiness or being the life of the party (3% to 20%). The heading, card label and text now say so, and name the two items that were left out of the range. The title and heading start with "How" instead of "Why", because this design cannot say why the traits move together. No data value changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Why AI personality scores collapse onto one general factor (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
+Huang, B. (2026, December 21). How AI personality scores collapse onto one general factor (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
 Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.json (sha256 20db0b2fa285)
 ```
 
 ```
 @techreport{huang2026_ai_big_one_factor_collapse_mtmm_audit,
   author      = {Huang, Bernard},
-  title       = {Why AI personality scores collapse onto one general factor},
+  title       = {How AI personality scores collapse onto one general factor},
   institution = {AgentTune},
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md. Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.json (sha256 20db0b2fa285)}
 }
@@ -320,6 +322,6 @@ if_then_decision_rules:
   - if: using MBTI Thinking/Feeling or DISC Influence/Dominance labels as behavioral proxies
     then: "do NOT map them 1:1 to human Agreeableness or Extraversion (cross-test checks fail: r(MBTI T-F, B5 A)=+0.25, r(DISC I, B5 E)=+0.16; both across 20 model means, intervals wide); benchmark the target behavior directly."
   - if: administering IPIP-50 to LLMs without adaptation
-    then: flag the 9 items tagged by keyword as physical or social-setting (mean 36.4% neutral, item range 3.3% to 66.2%; 'center of attention' 66.2%, 'keep in background' 47.9%) separately from the other 41 items.
+    then: flag the 9 items tagged by keyword as social-setting or tidiness items (mean 36.4% neutral, item range 3.3% to 66.2%; 'center of attention' 66.2%, 'keep in background' 47.9%) separately from the other 41 items.
 scope_limits: All five tests answered in one prompt per session, one collection day, one temperature. Deterministic Pearson/PCA/item audit of N=20 models (2,000 Big Five sheets; 10,000 total sheets); cross-model PCA uses N=20 model means (verified against N=2,000 pooled sheet PCA where PC1 = 57.64%).
 ```

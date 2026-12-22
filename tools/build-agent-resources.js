@@ -174,7 +174,10 @@ const HUB_ENTRIES=[
   ['changelog-page','research/changelog.html','research/changelog.md','https://agent-tune.com/research/changelog','https://agent-tune.com/research/changelog.md','Research changelog',{ownMd:true}],
   ['studies-page','research/studies.html','research/studies.md','https://agent-tune.com/research/studies','https://agent-tune.com/research/studies.md','All studies at a glance',{ownMd:true}],
   ['subagents-hub','subagents/index.html','subagents/index.md','https://agent-tune.com/subagents/','https://agent-tune.com/subagents/index.md','Claude Code Subagent Pods',{needsPublic:true}],
-  ['output-styles-hub','output-styles/index.html','output-styles/index.md','https://agent-tune.com/output-styles/','https://agent-tune.com/output-styles/index.md','Claude Code Output Styles',{needsPublic:true}]
+  ['output-styles-hub','output-styles/index.html','output-styles/index.md','https://agent-tune.com/output-styles/','https://agent-tune.com/output-styles/index.md','Claude Code Output Styles',{needsPublic:true}],
+  // noRow: the Markdown is published for agents that read policy pages, but a policy is not a catalog resource.
+  ['privacy-page','privacy.html','privacy.md','https://agent-tune.com/privacy','https://agent-tune.com/privacy.md','Privacy Policy',{needsPublic:true,noRow:true}],
+  ['terms-page','terms.html','terms.md','https://agent-tune.com/terms','https://agent-tune.com/terms.md','Terms of Service',{needsPublic:true,noRow:true}]
 ];
 const APPROVED=new Set(JSON.parse(read('public-assets.json')).files);
 if(fs.existsSync(path.join(root,'library/roles/index.json'))){
@@ -192,6 +195,7 @@ for(const [id,htmlRel,mdRel,url,mdUrl,fallbackTitle,opt] of HUB_ENTRIES){
   const title=plain((/<title>([\s\S]*?)<\/title>/.exec(html)||[])[1]||fallbackTitle).replace(/\s*[|·]\s*AgentTune( Research)?$/,'');
   const revision=crypto.createHash('sha256').update(html).digest('hex').slice(0,12);
   if(!o.ownMd)write(mdRel,markdown(enhance(html,htmlRel),url));
+  if(o.noRow)continue;
   resources.push({id,kind:'hub',title,url,markdown:mdUrl,revision,evidence_status:'hub_directory'});
 }
 if(fs.existsSync(path.join(root,'tools')))for(const name of fs.readdirSync(path.join(root,'tools')).filter(n=>n.endsWith('.html')&&n!=='index.html')){

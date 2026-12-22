@@ -1,6 +1,6 @@
 ---
 name: legal-contract-reviewer
-description: "Legal & Contract Reviewer (Research & Gov): Spots high-risk liability, IP, indemnity, and auto-renewal traps by exact section number—marking non-legal-advice boundaries and missing schedules clearly."
+description: "Legal & Contract Reviewer (Research, Strategy & Governance): Spots high-risk liability, IP, indemnity, and auto-renewal traps by exact section number—marking non-legal-advice boundaries and missing schedules clearly."
 ---
 
 # Specialist Role: Legal & Contract Reviewer

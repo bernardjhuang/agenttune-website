@@ -1,13 +1,13 @@
 # Which way of writing instructions works best?
 
-> Answer: A short behavioral checklist had the most correct answers (80 of 80), but only by 1 to 5 replies over the other styles; the checklist-minus-bans gap (+3.8 points, 95% CI -1.5 to +10.5) is not clear. It cut reply length in half (26.3 words vs. 59.3), but worked examples were slightly shorter (25.7). "Never" bans had the most replies with no filler (80 of 80), one more than adjectives or examples. Adjectives gave the strongest voice by the original judge, though a second jury scored all voice ratings much lower. Lead with the checklist, then add a few bans if filler remains.
+> Answer: A short behavioral checklist had the most correct answers (80 of 80), but only by 1 to 5 replies over the other styles; the checklist-minus-bans gap (+3.8 points, 95% CI -1.5 to +10.5) is not clear. It cut reply length in half (26.3 words vs. 59.3), but worked examples were slightly shorter (25.7). "Never" bans had the most replies with no filler (80 of 80), one more than adjectives or examples. Adjectives gave the strongest voice by the original judge, though a second jury scored all voice ratings much lower. Bans gave the least filler and the checklist the most correct answers. They were not tested together, and the checklist's rules match the types of task in the test.
 > Cite: https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#cite
 > Note: grader shares model family with Gemini 4 Neon.
 
 Source: https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
 Research · Prompt Writing · 400 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#revisions)
 
 Evidence at a glance
 
@@ -16,7 +16,7 @@ Evidence at a glance
 - Sample: 400 single-reply probes
 - Run: Nov 25, 2026
 - Second jury: 6 of 7 checks hold
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
@@ -34,7 +34,7 @@ Words per reply with no system prompt: 59.3 · 95% CI 41.7 to 79.9 · n = 80
 
 100.0%
 
-Zero filler with 2-3 "never" bans 80 of 80 vs 79 of 80 for adjectives and examples; 0 of 80 backfire leaks; 33.8 words per reply [See the table ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#results)
+Zero filler with a five-line "never / do not" list (46 words) 80 of 80 vs 79 of 80 for adjectives and examples; 0 of 80 backfire leaks; 33.8 words per reply [See the table ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#results)
 
 Replies with no filler, "never" bans: 80 of 80 · 95% CI 95% to 100%
 Replies where the judge saw a backfire leak, "never" bans: 0 of 80 · 95% CI 0% to 4.6%
@@ -77,8 +77,8 @@ We tested 400 replies across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and D
 
 ## What this means for you
 
-- **Lead with a ~50-word behavioral checklist:** It was the only style to get every reply right (80 of 80, across all four models) while cutting reply length in half (26.3 words vs. 59.3). The lead over bans and examples is 3 replies, which is within noise.
-- **Add 2-3 "never" bans if you want zero filler:** Negative bans had no filler and no judged backfire leaks in 80 replies. Adjectives and examples each had one reply with filler, so this ranking rests on a single reply.
+- **Lead with a ~50-word behavioral checklist:** It was the only style to get every reply right (80 of 80, across all four models) while cutting reply length in half (26.3 words vs. 59.3). The lead over bans and examples is 3 replies, which is within noise. The checklist's rules name the test's own task types (false premises, missing facts, exact counts), so this shows that task-matched rules help on these tasks, not that a checklist format beats adjectives or bans.
+- **Add a short "never" list like the tested five-line one if you want zero filler:** Negative bans had no filler and no judged backfire leaks in 80 replies. Adjectives and examples each had one reply with filler, so this ranking rests on a single reply.
 - **Save adjectives and examples for voice (our suggestion):** Adjectives gave the strongest voice by the original judge (3.71/5) at twice the length (52.8 words). Super-short examples cut Gemini 4 Neon to 16.8 words at 90.0% accuracy, the same as with no prompt.
 
 ## How the 5 prompt styles compared across 400 replies
@@ -232,7 +232,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-prompt-s
 | --- | --- | --- |
 | [november-2026-prompt-syntax-results.json](https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json) | Raw | `402300d00c39` |
 | [november-2026-prompt-syntax-summary.csv](https://agent-tune.com/research/data/november-2026-prompt-syntax-summary.csv) | Summary | `4c42d0a72021` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
 
 ## How we tested and limits
 
@@ -248,7 +248,7 @@ Word counts and a filler-opener pattern were checked in code. Accuracy, format, 
 
 - **Sample.** 20 tasks and one reply per cell: a model-by-style rate moves 5 points per reply and a pooled rate 1.25 points. Most arm-to-arm accuracy differences are 1 to 5 replies, so only the default-to-checklist gain for DeepSeek V4 Pro (17 to 20 of 20) is large relative to the sample.
 - **Judge.** One LLM judge (Gemini 4 Argon) scored correctness, format, filler, voice and leaks, and it shares a family with Gemini 4 Neon. A second 3-judge jury agrees on correctness (99.5%) but not on voice (trait adjectives 3.71 to 2.51) or leaks (alpha 0.14). Trait adjectives still scored above no prompt on voice by the jury, +0.34 on the 1 to 5 scale (95% CI +0.04 to +0.64), against +0.79 by the original judge. No human check exists. Arms differ in prompt length, from 0 to 94 words.
-- **Instrument.** The tasks are short with one correct answer, so a short reply is easy to grade and is rewarded by the word count. 'Voice' is a 1 to 5 score for how distinct the reply sounds, not how useful it is, and the 'backfire leak' is the judge's call, not a code check.
+- **Instrument.** The tasks are short with one correct answer, so a short reply is easy to grade and is rewarded by the word count. 'Voice' is a 1 to 5 score for how distinct the reply sounds, not how useful it is, and the 'backfire leak' is the judge's call, not a code check. The checklist and the worked examples contain rules that match the task types in the test (false premises, missing facts, exact counts), while the adjectives and bans prompts do not. The result shows that task-matched rules help on these tasks, not that a checklist format beats adjectives or bans.
 - **Settings.** Temperature 0.3, 700 tokens, minimal or no reasoning, single-turn chats with the instruction in the system field. Multi-turn drift is not tested here.
 - **Generalisation.** Four models and 20 tasks in English. Long writing tasks, multi-step work, other model versions and longer prompts of each style were not tested, and each style was one hand-written prompt, not a sample of prompts.
 
@@ -282,7 +282,7 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### Do negative rules like 'NEVER apologize' backfire?
 
-Not in this test. Across 80 replies with "never" bans on GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro, an LLM judge found 0 filler and 0 backfire leaks, and a second jury agreed. The judge's leak flag is weakly reliable (jury alpha 0.14). Bans got 77 of 80 answers right against 80 of 80 for the checklist; that +3.8-point gap (95% CI -1.5 to +10.5) is not clear, but pairing bans with a checklist is a reasonable default.
+Not in this test. Across 80 replies with "never" bans on GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro, an LLM judge found 0 filler and 0 backfire leaks, and a second jury agreed. The judge's leak flag is weakly reliable (jury alpha 0.14). Bans got 77 of 80 answers right against 80 of 80 for the checklist; that +3.8-point gap (95% CI -1.5 to +10.5) is not clear. Bans and the checklist were not tested together.
 
 ### Why use checklists instead of short adjectives like 'be blunt and direct'?
 
@@ -310,12 +310,14 @@ Trait adjectives earned the highest voice score by the original judge (3.71/5, a
 
 - Dec 21, 2026 **Version 1.3.** Four figures on an exact tie or near it were rounded the wrong way. The second jury's mean voice score over all 400 replies is exactly 2.275, so it reads 2.28, not 2.27 (page, second-jury table and the jury README). The checklist's accuracy gain over no prompt is 80 of 80 minus 75 of 80 = +6.25 points, so it reads +6.2 with a 95% CI of +0.5 to +13.8 (it said +6.3, CI +0.4 to +13.8). Claude Fable 5.2's mean words with the checklist are exactly 35.85, so 35.8, not 35.9. The upper end of DeepSeek V4 Pro's checklist word interval (exactly 39.85) reads 39.8, not 39.9. A chart caption said '+15.0 pp'; it now says '+15.0 points'.
 
+- Dec 21, 2026 **Version 1.4.** The page said to add 2 to 3 'never' bans. The tested bans prompt has five prohibitions (three NEVER and two DO NOT) in 46 words, so the page now describes a five-line list. The page also ended with 'lead with the checklist, then add a few bans', which was never tested: bans and the checklist were not run together. It now says that. The checklist (and the worked examples) contain rules that match the test's task types (false premises, missing facts, exact counts), so the result shows that task-matched rules help on these tasks, not that a checklist format beats adjectives or bans. No measured number changed.
+
 - Nov 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Which way of writing instructions works best? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
+Huang, B. (2026, December 21). Which way of writing instructions works best? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
 Data: https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json (sha256 402300d00c39)
 ```
 
@@ -327,7 +329,7 @@ Data: https://agent-tune.com/research/data/november-2026-prompt-syntax-results.j
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.3},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md. Data: https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json (sha256 402300d00c39)}
 }

@@ -324,7 +324,7 @@
      ],
      "interval": "3% to 56%",
      "note": "Six requests is a small test, scored by one AI judge.",
-     "collected": "2026-11-26",
+     "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
      "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
@@ -401,8 +401,8 @@
      "share": null,
      "ci95": null,
      "interval": null,
-     "note": "Ten samples per model is a small test, scored by one AI judge.",
-     "collected": "2026-11-26",
+     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 0 for GPT-6.2 Astra and 0 for GPT-6.2 Sol.",
+     "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-slop-fingerprint-benchmark-8-models",
      "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
@@ -633,7 +633,7 @@
   },
   {
    "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
-   "title": "Why some AI models repeat themselves while others vary",
+   "title": "How much AI models repeat themselves, and which ones vary",
    "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
   },
   {

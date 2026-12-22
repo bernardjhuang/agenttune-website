@@ -1,17 +1,19 @@
-# Perplexity Spaces custom instructions: setup, citation rules & 5 templates.
+# Perplexity Projects (formerly Spaces) custom instructions: setup, citation rules & 5 templates.
 
-> Answer: Put everyday tone and formatting rules in Perplexity Settings → AI Profile, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) inside each Space's Instructions box (up to 4,000 characters).
+> Answer: Put everyday tone and formatting rules in Perplexity Settings → Personalization → Custom instructions, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) in a Project's instructions: open the project, then See all settings → General → Instructions (up to 8,000…
 
 Source: https://agent-tune.com/guides/perplexity-spaces-custom-instructions
-[Guides](https://agent-tune.com/guides/) / Guide · Perplexity Spaces
+[Guides](https://agent-tune.com/guides/) / Guide · Perplexity Projects
 
-[Profile or Space?](https://agent-tune.com/guides/perplexity-spaces-custom-instructions#profile-vs-spaces) · [Five Space templates](https://agent-tune.com/guides/perplexity-spaces-custom-instructions#five-space-templates)
+Put everyday tone and formatting rules in Perplexity Settings → Personalization → Custom instructions, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) in a Project's instructions: open the project, then See all settings → General → Instructions (up to 8,000 characters). Perplexity used to call Projects Spaces.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 3, 2026 · [AgentTune ↗](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
+[Personal or Project?](https://agent-tune.com/guides/perplexity-spaces-custom-instructions#profile-vs-spaces) · [Five Project templates](https://agent-tune.com/guides/perplexity-spaces-custom-instructions#five-space-templates)
 
-## Paste this into a Perplexity Space
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [AgentTune ↗](https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects)
 
-Paste into: Perplexity → Spaces → [Your Space] → Instructions · limit 4,000 characters
+## Paste this into a Perplexity Project
+
+Paste into: Perplexity → Projects → [Your Project] → Settings → General → Instructions · limit 8,000 characters
 
 ```markdown
 ## Search & Synthesis Rules
@@ -22,10 +24,10 @@ Paste into: Perplexity → Spaces → [Your Space] → Instructions · limit 4,0
 - When sources disagree or evidence is missing, state the conflict instead of forcing agreement.
 ```
 
-1. Open **Spaces → [Your Space] → Instructions**.
-2. Paste the rules. A Space allows up to 4,000 characters.
-3. Save. Everyday tone and formatting rules go in **Settings → AI Profile** instead.
-4. Open a new thread inside that Space.
+1. Open the project, then **See all settings → General → Instructions**.
+2. Paste the rules. A Project allows up to 8,000 characters.
+3. Save. Everyday tone and formatting rules go in **Settings → Personalization → Custom instructions** instead.
+4. Open a new thread inside that Project.
 
 Test it: ask this, expect that
 
@@ -35,13 +37,13 @@ What changed in the most recent release of a library I use? Cite your sources.
 
 **Expect:** a two-sentence verdict first, a date beside each claim, and any source conflict stated.
 
-## Global AI Profile vs. Perplexity Spaces instructions.
+## Personal custom instructions vs. Perplexity Project instructions.
 
 | Setting location | Where to find it | Scope & limit | What works best here |
 | --- | --- | --- | --- |
-| Global AI Profile | Settings → AI Profile | Account-wide across general searches | Role context, plain prose preference, citation density, and no filler intros |
-| Space Custom Instructions | Spaces → [Your Space] → Instructions | Threads inside that Space (≤4,000 chars) | Source authority rules, date filters, and comparison table schemas |
-| Space Files & Web toggle | Space sidebar (Files & Web toggles) | Retrieval mix inside that Space | Restricting answers to uploaded PDFs/notes or blending with live web search |
+| Personal custom instructions | Settings → Personalization → Custom instructions | Account-wide across general searches | Role context, plain prose preference, citation density, and no filler intros |
+| Project instructions | Project → See all settings → General → Instructions | Threads inside that Project (≤8,000 chars) | Source authority rules, date filters, and comparison table schemas |
+| Project Files & Web toggle | Project sidebar (Files & Web toggles) | Retrieval mix inside that Project | Restricting answers to uploaded PDFs/notes or blending with live web search |
 
 Because Perplexity synthesizes live search snippets, rules that tell it how to handle conflicting or missing sources improve answers far more than vague tone adjectives.
 
@@ -49,11 +51,11 @@ Next step
 
 [Instruction Checker (catch conflicting rules) →](https://agent-tune.com/tools/instruction-checker)
 
-## 5 copy-paste Perplexity Space Custom Instructions templates.
+## 5 copy-paste Perplexity Project instruction templates.
 
-### 1. Verified Evidence & Citation-First Baseline (Great for AI Profile too)
+### 1. Verified Evidence & Citation-First Baseline (Great for personal custom instructions too)
 
-Paste into: Perplexity → Spaces → [Your Space] → Instructions · limit 4,000 characters
+Paste into: Perplexity → Projects → [Your Project] → Settings → General → Instructions · limit 8,000 characters
 
 ```markdown
 ## Search & Synthesis Rules
@@ -94,12 +96,12 @@ Paste into: Perplexity → Spaces → [Your Space] → Instructions · limit 4,0
 - Never extrapolate animal or in-vitro findings into human clinical advice.
 ```
 
-### 5. Local Code & File-Grounded Space
+### 5. Local Code & File-Grounded Project
 
 ```markdown
 ## File-First Grounding
 
-- Check uploaded Space files before pulling external web context.
+- Check uploaded Project files before pulling external web context.
 - Quote file names or headings when referencing internal policies, briefs, or research exports.
 - Ask for clarification before assuming missing figures across uploaded tables.
 ```
@@ -112,13 +114,13 @@ Paste into: Perplexity → Spaces → [Your Space] → Instructions · limit 4,0
 
 ## Questions people ask
 
-### Where do I put custom instructions in Perplexity Spaces?
+### Where do I put custom instructions in Perplexity Projects (formerly Spaces)?
 
-Open any Space, open its Instructions box (up to 4,000 characters), and paste your source and format rules. They apply to new threads in that Space.
+Open a project, choose See all settings → General, and paste your source and format rules into Instructions (up to 8,000 characters). They apply to new threads in that Project.
 
-### Do Space instructions override my global AI Profile?
+### Do Project instructions override my personal custom instructions?
 
-Space instructions narrow how a specific Space searches and formats answers, while your AI Profile sets your general background and default tone.
+Project instructions narrow how a specific Project searches and formats answers, while your personal custom instructions set your general background and default tone.
 
 ### How do I stop Perplexity from citing thin SEO blogs?
 
@@ -126,15 +128,21 @@ Add a source rule prioritizing official docs, standards, filings, and peer-revie
 
 ### Can I use MBTI, DISC, or Enneagram tunings in Perplexity?
 
-Yes—pair any short style block from our library with Space citation rules so you control both writing cadence and source quality.
+Yes—pair any short style block from our library with Project citation rules so you control both writing cadence and source quality.
 
 ## What changed
+
+- December 21, 2026 Perplexity renamed Spaces to Projects. Raised the instructions limit from 4,000 to 8,000 characters, replaced the AI Profile path with Settings → Personalization → Custom instructions, and added Perplexity's help pages as sources.
 
 - December 3, 2026 Added the 4,000-character Space instructions cap to the setup table and updated tool links.
 
 - November 16, 2026 First published covering Perplexity Profile AI vs Space Custom Instructions and 5 templates tuned for primary-source retrieval.
 
 ## Sources
+
+- [Perplexity Help Center: What are Projects?](https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects)
+
+- [Perplexity Help Center: Account settings](https://www.perplexity.ai/help-center/en/articles/10352993-account-settings)
 
 - [AgentTune: How to Give Your AI a Personality](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
 

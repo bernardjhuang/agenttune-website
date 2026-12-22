@@ -1,13 +1,13 @@
 # Meta Muse vs. ChatGPT vs. Claude
 
-> Answer: Save style rules in Muse Soul.md, ChatGPT Custom Instructions or Claude Personal preferences. As of December 13, 2026, our real-app Muse trial is still pending. Here’s how to check whether a rule survives a new chat.
+> Answer: Save style rules in Muse Soul.md, ChatGPT Custom Instructions or Claude Instructions. As of December 13, 2026, our real-app Muse trial is still pending. Here’s how to check whether a rule survives a new chat.
 
 Source: https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality
 [Guides](https://agent-tune.com/guides/) / Personality & memory
 
 [Find each setting](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality#where-the-rules-go) · [Compare memory](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality#what-each-one-remembers)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 ## Use the setting of the app you already use
 
@@ -17,7 +17,7 @@ Use the app you already talk to most. Save the same short rule there, then run t
 | --- | --- | --- |
 | You use Meta Muse and want a file you can edit | Soul.md (Assistant icon → Identity → Soul) | [Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates) |
 | You use ChatGPT and want one rule everywhere | Settings → Personalization → Custom instructions | [ChatGPT examples](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) |
-| You use Claude and want preferences across chats | Settings → Profile → Personal preferences | [Claude direct-answer rules](https://agent-tune.com/guides/make-claude-more-direct) |
+| You use Claude and want preferences across chats | Settings → Your Claude → Instructions | [Claude direct-answer rules](https://agent-tune.com/guides/make-claude-more-direct) |
 
 The steps and the shared test rule follow.
 
@@ -47,7 +47,7 @@ For planning questions, use exactly three headings: Recommendation, Trade-off, N
 
 - In [Meta Muse](https://agent-tune.com/guides/muse-personality), open the assistant icon → Identity → Soul and append it to `Soul.md`.
 - In [ChatGPT](https://agent-tune.com/guides/chatgpt-personality-settings), open Settings → Personalization → Custom Instructions.
-- In [Claude](https://agent-tune.com/guides/claude-personality), open Settings → Profile → Personal preferences.
+- In [Claude](https://agent-tune.com/guides/claude-personality), open Settings → Your Claude → Instructions.
 
 ### Check whether a one-time request overrides the rule
 
@@ -63,18 +63,18 @@ The [Muse persistence kit](https://agent-tune.com/resources/research/muse-persis
 
 | Control | Meta Muse | ChatGPT | Claude |
 | --- | --- | --- | --- |
-| Where rules live | `Soul.md` (Assistant icon → Identity → Soul) | Settings → Personalization → Custom Instructions | Personal preferences in Settings → Profile; Project Instructions |
+| Where rules live | `Soul.md` (Assistant icon → Identity → Soul) | Settings → Personalization → Custom Instructions | Instructions in Settings → Your Claude; Project Instructions |
 | Scope | Check Main Chat, Side Chats and Tasks separately | Account settings, with project-specific instructions | Account preferences, with project instructions and skills |
-| Voice & look | `Identity.md` for name, avatar & voice | Style presets, sliders & Voice Mode | Skills and Voice Mode |
-| Undo | Delete your section in `Soul.md` | Edit or toggle off Custom Instructions | Edit or clear Personal preferences |
+| Voice & look | `Identity.md` for name, tagline and look | Style presets, sliders & Voice Mode | Skills and Voice Mode |
+| Undo | Delete your section in `Soul.md` | Edit or toggle off Custom Instructions | Edit or clear Instructions |
 
 ## Memory & privacy controls compared.
 
 | Control | Meta Muse | ChatGPT | Claude |
 | --- | --- | --- | --- |
-| View & edit | `Memory.md` (Assistant icon → Identity → Memory) | Personalization → Memory → Manage | Settings → Memory (Projects stay separate) |
-| Training opt-out | Toggle off Help improve our AI models in Data controls | Data Controls (Codex local memory is separate) | Privacy settings |
-| Import | Settings → Data Controls → Import memory (`.zip`) | Enter style rules in Custom Instructions | Settings → Memory → Start import |
+| View & edit | `Memory.md` (Assistant icon → Identity → Memory) | Personalization → Memory → Manage | See Claude's memory settings (Projects stay separate) |
+| Training opt-out | Toggle off Help improve our AI models in Data controls | Data Controls (Codex local memory is separate) | See Claude's privacy settings |
+| Import | Settings → Data Controls → Import memory (`.zip`) | Enter style rules in Custom Instructions | See Claude's memory settings |
 
 See [which rules win when layers clash](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
@@ -92,7 +92,7 @@ The Muse totals came from a separate report. These survey scores cannot tell us 
 
 ### Where do I change each assistant’s communication style?
 
-Meta Muse uses Soul.md (Assistant icon → Identity → Soul). ChatGPT uses Settings → Personalization → Custom Instructions. Claude uses Settings → Profile → Personal preferences (plus Project Instructions and Skills).
+Meta Muse uses Soul.md (Assistant icon → Identity → Soul). ChatGPT uses Settings → Personalization → Custom Instructions. Claude uses Settings → Your Claude → Instructions (plus Project Instructions and Skills).
 
 ### How does ChatGPT's default personality differ from Claude's?
 
@@ -108,6 +108,8 @@ You can copy the same text into each app. Check it in fresh chats and again the 
 
 ## What changed
 
+- December 21, 2026 Claude's account-wide box is now named Instructions (Settings → Your Claude → Instructions), not Personal preferences. Claude memory and import cells now point to the app's own settings instead of menu paths we could not confirm.
+
 - December 13, 2026 Added a repeatable planning task and separated reported Muse survey totals from the pending app test.
 
 - December 3, 2026 Consolidated ChatGPT vs. Claude baseline personality comparisons, fixed chart legend typo, and simplified workflow comparison.
@@ -122,7 +124,7 @@ You can copy the same text into each app. Check it in fresh chats and again the 
 
 - [Claude Help Center: Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728)
 
-- [Meta Help Center: How to customize Muse's personality and memories](https://www.meta.com/help/artificial-intelligence/995796179982326/)
+- [Meta Help Center: How to customize Muse's personality and memories](https://www.meta.com/help/superintelligence/995796179982326/)
 
 ## Keep going
 

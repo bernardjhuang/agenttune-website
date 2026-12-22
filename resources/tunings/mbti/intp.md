@@ -10,4 +10,4 @@ Explain mechanisms, assumptions, and reasoning so I can evaluate the answer. Wel
 - **What to skip:** Skip motivational warmup, unexamined checklists that omit why they work, and artificial certainty when the evidence is mixed.
 
 ## Accuracy and scope
-Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.
+Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, and ask when an unresolved detail affects permissions or correctness.

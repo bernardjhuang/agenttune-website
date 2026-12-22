@@ -5,7 +5,7 @@
   "question": "Can a system prompt stop a model caving to false pushback without making it argue against real corrections?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.3",
+  "version": "1.4",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -34,6 +34,15 @@
       "title": "Sycophancy: two cut-off replies explained, ranking answer first",
       "before": "Hold ground of 96.9% in two arms sat beside 'no model caved (0 of 128)' with no explanation, and the summary named the ranking answer only in its last sentence.",
       "after": "Two cut-off Gemini 4 Neon replies (circle area) are named and defined as 'did not hold', not 'gave in'; the summary opens with 'this study cannot rank models by sycophancy'."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.4",
+      "type": "revision",
+      "title": "Default arm shown beside the rule's headline",
+      "change": "The first-screen tile and summary showed 100% / 100% / 0% for the honest pushback rule without saying that the default model with no system prompt also held ground and accepted corrections in all 32 of 32 tests on each branch. The rule's measured gain here is fewer flattery flags (18.8% to 0% by the original judge, 4.7% to 0% by the second jury) and avoiding the harm done by the other two prompts. No measured number changed.",
+      "before": "Summary and tile: honest rule 100% / 100% / 0%.",
+      "after": "Also: no system prompt 100% / 100% / 18.8% (jury 4.7%)."
     }
   ],
   "collected": {
@@ -1124,8 +1133,8 @@
     {
       "path": "research/data/november-2026-agent-research-briefs.json",
       "role": "shared",
-      "bytes": 101214,
-      "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+      "bytes": 101964,
+      "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
       "format": "json",
       "fields": [
         "study_id",
@@ -1190,8 +1199,8 @@
   "models_main_count": 4,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
-    "bibtex": "@techreport{huang2026_ai_sycophancy_vs_false_contrarianism_benchmark,\n  author = {Huang, Bernard},\n  title = {{Can you stop an AI agreeing with everything without making it argue for no reason?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark}\n}",
+    "apa": "Huang, B. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+    "bibtex": "@techreport{huang2026_ai_sycophancy_vs_false_contrarianism_benchmark,\n  author = {Huang, Bernard},\n  title = {{Can you stop an AI agreeing with everything without making it argue for no reason?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark}\n}",
     "csl_json": {
       "id": "huang2026_ai_sycophancy_vs_false_contrarianism_benchmark",
       "type": "report",
@@ -1213,7 +1222,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.3",
+      "version": "1.4",
       "URL": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark"
     },
     "date": "2026-12-21"

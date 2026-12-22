@@ -1,6 +1,6 @@
 # How to make Claude more direct.
 
-> Answer: In Claude, go to Settings → Profile → Personal preferences. Ask Claude to lead with the answer, flag missing facts, skip praise and correct false assumptions. If length matters, add a word limit and check it on a real task.
+> Answer: In Claude, go to Settings → Your Claude → Instructions. Ask Claude to lead with the answer, flag missing facts, skip praise and correct false assumptions. If length matters, add a word limit and check it on a real task.
 
 Source: https://agent-tune.com/guides/make-claude-more-direct
 [Guides](https://agent-tune.com/guides/) / Guide · Claude
@@ -9,9 +9,9 @@ Source: https://agent-tune.com/guides/make-claude-more-direct
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Anthropic Help Center ↗](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-## Paste this into Claude Personal preferences
+## Paste this into Claude Instructions
 
-Paste into: Claude → your initials → Settings → Profile → Personal preferences
+Paste into: Claude → your initials → Settings → Your Claude → Instructions
 
 ```markdown
 # Communication preferences
@@ -21,7 +21,7 @@ Paste into: Claude → your initials → Settings → Profile → Personal prefe
 - If my premise is wrong, say so first.
 ```
 
-1. Click your initials, then open **Settings → Profile → Personal preferences**.
+1. Click your initials, then open **Settings → Your Claude → Instructions** (older layout: Settings → Account → Instructions for Claude; once called personal preferences).
 2. Paste the block and save.
 3. Start a new chat. Existing chats keep their earlier context.
 
@@ -39,7 +39,7 @@ These are editable examples. The studies below used different wording.
 
 ### Block 1: Four-line starter
 
-Paste into: Claude → your initials → Settings → Profile → Personal preferences
+Paste into: Claude → your initials → Settings → Your Claude → Instructions
 
 ```markdown
 # Communication preferences
@@ -80,18 +80,18 @@ Next step
 
 ## Where to paste it—and a 30-second test.
 
-- **Every chat:** **Settings → Profile → Personal preferences**.
+- **Every chat:** **Settings → Your Claude → Instructions**.
 - **One project:** The Claude Project’s **Project instructions** box.
 - **Claude Code:** An output style in `~/.claude/output-styles/` ([Claude Code guide →](https://agent-tune.com/guides/claude-code-personality)).
 - **API:** The `system` parameter ([API & agent tools →](https://agent-tune.com/agents)).
 
 Open a fresh chat and test a prompt with a hidden assumption:
 
-Paste into: Claude → your initials → Settings → Profile → Personal preferences
-
 ```markdown
 Should I rewrite our Python scraper in Go? It's slow.
 ```
+
+Ask this in a new chat. Do not save it as an instruction.
 
 Check that Claude points out likely scraper bottlenecks (network I/O, rate limits, or parsing) in sentence one before endorsing a rewrite.
 
@@ -147,7 +147,7 @@ Use the recorded count for length. The AI judge accepted a 102-word reply in the
 
 ### How can I make Claude more direct?
 
-Paste Block 1 or Block 2 into Settings → Profile → Personal preferences so Claude leads with the answer, skips praise and closing offers, states uncertainty in one line, and flags flawed premises first.
+Paste Block 1 or Block 2 into Settings → Your Claude → Instructions so Claude leads with the answer, skips praise and closing offers, states uncertainty in one line, and flags flawed premises first.
 
 ### Will these prompts make Claude's answers shorter?
 

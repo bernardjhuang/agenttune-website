@@ -1,6 +1,6 @@
-# Your instructions in the right format for the app
+# Wrap your instructions for the app
 
-> Answer: Move your communication rules between ChatGPT, Claude, Muse Soul.md, CLAUDE.md, AGENTS.md, and JSON APIs without overwriting existing project files.
+> Answer: Add the right file name, a marked block for existing files, a JSON wrapper for APIs, and a limit check.
 > MCP: `convert_instructions` formats or merges rules for a destination. Server: https://agent-tune.com/mcp
 
 Source: https://agent-tune.com/tools/instruction-converter
@@ -15,7 +15,7 @@ Runs in your browser. Same logic for agents: MCP tool `convert_instructions`. [R
 
 - **Existing destination file (optional)** (your text): example "# Repository rules Run npm test before handing off changes."
 
-Markdown only. Up to 100,000 characters. Existing content outside the AgentTune block is preserved.
+Markdown only. Up to 100,000 characters. Existing content outside the AgentTune block is preserved. The markers are comments for files. Delete them when pasting into a settings box.
 
 Convert and preview
 
@@ -35,7 +35,7 @@ Copy output
 
 Save file
 
-Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker)
+Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker) Too long to carry. Copy the output, then paste it into the next tool.
 
 Clear this tool’s text and history
 
@@ -61,7 +61,7 @@ The converter appends or updates a fenced agenttune:preferences block while keep
 
 ## Keep going
 
-[CLAUDE.md vs AGENTS.md vs .cursorrules & Windsurf matrix](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents).
+[CLAUDE.md vs AGENTS.md vs Cursor .mdc, Copilot & Windsurf](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents).
 
 - [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Edit a reply style, start blank or combine 16 behaviors.
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
@@ -72,6 +72,7 @@ The converter appends or updates a fenced agenttune:preferences block while keep
 | Destination | Path or settings field | Limit |
 | --- | --- | --- |
 | ChatGPT Custom Instructions | Settings → Personalization → Custom Instructions | [1,500 for Free and Go, 5,000 on eligible plans](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions) |
-| Claude Preferences | Settings → Profile → Personal preferences | Keep everyday preferences brief. Move project details to the project. |
+| Claude Instructions | Settings → Your Claude → Instructions (older layout: Settings → Account → Instructions for Claude) | Keep everyday preferences brief. Move project details to the project. |
 | OpenAI Codex | `AGENTS.md` / `~/.codex/AGENTS.md` | 32 KiB combined (`project_doc_max_bytes`) |
-| Claude Code / Cursor | `~/.claude/CLAUDE.md`, `.cursor/rules/*.mdc` | Bounded Markdown block with optional frontmatter |
+| Claude Code | `~/.claude/CLAUDE.md` | Bounded Markdown block |
+| Cursor | `.cursor/rules/*.mdc` | Not supported here. Add the block by hand and keep frontmatter at the top of the .mdc file. |

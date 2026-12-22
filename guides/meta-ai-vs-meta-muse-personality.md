@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality
 Guide · Meta AI & Meta Muse
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 ## Meta AI vs. Meta Muse: which one are you using?
 
@@ -20,7 +20,7 @@ New to the standalone app? [Start with your first Muse task](https://agent-tune.
 | Feature | Meta AI (WhatsApp, Instagram, web) | Meta Muse (`muse.ai` & Muse app) |
 | --- | --- | --- |
 | Persistent style file | Chat prompts or saved memory where available | Editable `Soul.md` under Assistant icon → Identity → Soul |
-| Custom name & avatar | Fixed Meta AI identity + preset voices | Editable `Identity.md` for name, avatar, and voice |
+| Custom name & avatar | Fixed Meta AI identity + preset voices | Editable `Identity.md` for name, tagline, and look |
 | Memory | Account memory in app settings | Editable `Memory.md` notebook |
 | Example to try | Short 5-line chat block or saved memory rule | `Soul.md` section ([Soul.md Editor →](https://agent-tune.com/tools/muse-soul-md-editor)) |
 
@@ -81,6 +81,8 @@ No. Voice presets only change spoken audio, not how the assistant writes or form
 
 ## What changed
 
+- December 21, 2026 Updated the Meta help link and described Identity.md as name, tagline and look.
+
 - December 13, 2026 Added a manual way to move and check one style preference using the same question in both apps.
 
 - December 3, 2026 Put Meta AI messaging/web setup directly after the comparison table and trimmed tangential related links.
@@ -89,7 +91,7 @@ No. Voice presets only change spoken audio, not how the assistant writes or form
 
 ## Sources
 
-- [Meta Help Center: Customize Muse’s personality and memories](https://www.meta.com/help/artificial-intelligence/995796179982326/)
+- [Meta Help Center: Customize Muse’s personality and memories](https://www.meta.com/help/superintelligence/995796179982326/)
 
 - [AgentTune: How to give Meta Muse a personality](https://agent-tune.com/guides/muse-personality)
 

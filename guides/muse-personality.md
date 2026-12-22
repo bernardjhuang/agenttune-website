@@ -9,7 +9,7 @@ Source: https://agent-tune.com/guides/muse-personality
 
 Back up the file. Paste one set of rules at the bottom, keep the original text and save.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
 
 ## Pick a reply style
 
@@ -89,12 +89,12 @@ Next step
 | File | Where | Put this in it |
 | --- | --- | --- |
 | `Soul.md` | Identity → Soul | Tone, formatting, and pushback rules (keep starter truths intact). |
-| `Identity.md` | Identity → Edit | Name, voice, and avatar ([Identity.md guide](https://agent-tune.com/guides/muse-identity-md-avatar-name)). |
+| `Identity.md` | Identity → Edit | Name, tagline, and look ([Identity.md guide](https://agent-tune.com/guides/muse-identity-md-avatar-name)). |
 | `Memory.md` | Identity → Memory | Saved facts about you ([Memory.md guide](https://agent-tune.com/guides/muse-memory-md-privacy-reset)). |
 
 If you ask Muse to make the edit, review the result before relying on it.
 
-Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
+Send to Muse in a chat (not into the Soul file). Replace the bracket with one block from below before sending.
 
 ```markdown
 Add these rules to your Soul file, under a heading called "How to talk to me". Don't change anything else in the file. Then show me what you added.
@@ -189,13 +189,15 @@ Tap your Assistant icon → Identity → Soul to edit Soul.md directly, or ask M
 
 ### What is the difference between Soul.md, Identity.md, and Memory.md?
 
-Soul.md sets how Muse communicates and pushes back. Identity.md sets its name, avatar, and voice. Memory.md saves facts about you and your projects.
+Soul.md sets how Muse communicates and pushes back. Identity.md sets its name, tagline, and look. Memory.md saves facts about you and your projects.
 
 ### How do I undo a change to Muse’s personality?
 
 Remove the section you added to Soul.md. If you edited the existing text, restore your saved copy. A full account reset can delete other data.
 
 ## What changed
+
+- December 21, 2026 The Soul-file prompt is now labelled as a chat message to send to Muse, not text to paste into Soul.md. Identity.md is described as name, tagline and look. Updated Meta links.
 
 - December 12, 2026 Added three short styles, matching test questions and a way to undo changes.
 
@@ -207,15 +209,15 @@ Remove the section you added to Soul.md. If you edited the existing text, restor
 
 - [Meta help](https://www.meta.com/help/superintelligence/2225571704857152/)
 
-- [Meta Help Center: How to customize Muse's personality and memories](https://www.meta.com/help/artificial-intelligence/995796179982326/)
+- [Meta Help Center: How to customize Muse's personality and memories](https://www.meta.com/help/superintelligence/995796179982326/)
 
-- [Meta Help Center: Muse privacy, safety and security](https://www.meta.com/help/artificial-intelligence/1047255454427887/)
+- [Meta Help Center: Muse privacy, safety and security](https://www.meta.com/help/superintelligence/1047255454427887/)
 
 - [Meta Help Center: Muse subscriptions](https://www.meta.com/help/subscriptions/1021145227643680/)
 
 - [Meta Newsroom: Introducing Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)
 
-- [Meta: How we designed Muse](https://introducing.muse.ai/)
+- [Meta: How we designed Muse](https://muse.ai/blog/how-we-designed-muse)
 
 ## Keep going
 

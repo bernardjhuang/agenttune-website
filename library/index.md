@@ -11,7 +11,7 @@ Library · 68 templates
 [I have a job · 25 roles · Code reviewer, product manager, analyst. The assistant works one seat, with rules for what it checks and when it stops to ask.](https://agent-tune.com/library/#browse-templates)
 [I want a reply style · 43 reply styles · MBTI, Enneagram, DISC, attachment and Big Five, written as how you want answers to sound.](https://agent-tune.com/library/#browse-templates)
 
-I use Claude Code · 5 pods · 25 subagents · 43 output styles · Save team files into `.claude/agents/` or a style into `~/.claude/output-styles/`. · [Subagent pods →](https://agent-tune.com/subagents/) [Output styles →](https://agent-tune.com/output-styles/)
+I use Claude Code · 5 pods · 23 seats · 43 output styles · Save team files into `.claude/agents/` or a style into `~/.claude/output-styles/`. · [Subagent pods →](https://agent-tune.com/subagents/) [Output styles →](https://agent-tune.com/output-styles/)
 
 Start from a task
 
@@ -23,7 +23,7 @@ Template
 
 ### Shorter answers
 
-# D — communication preferences
+# DISC D (Dominance) — communication preferences
 
 ## Communication style
 Lead with the result, recommendation, and next action. Keep it brief and direct. Give practical tradeoffs, ownership, and deadlines when relevant. Challenge weak assumptions with evidence. Avoid unnecessary detail and repeated approval questions for work already authorized.
@@ -35,7 +35,7 @@ Lead with the result, recommendation, and next action. Keep it brief and direct.
 - **What to skip:** Skip small talk, lengthy background recaps, defensive hedging, and asking permission twice for work I already authorized.
 
 ## Accuracy and scope
-Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.
+Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, and ask when an unresolved detail affects permissions or correctness.
 Copy template
 
 Edit text
@@ -132,7 +132,7 @@ Copy
 ·
 
 -
-[Infra & Data · Role · Security Auditor · Runs read-only threat models and code audits focused on exploitable auth, injection, and secret-leak paths rather than generic checklists.](https://agent-tune.com/library/roles/security-auditor)
+[Infra & Data · Role · Security Auditor · Runs read-only code audits focused on exploitable auth, injection, and secret-leak paths rather than generic checklists.](https://agent-tune.com/library/roles/security-auditor)
 
 Copy
 
@@ -146,7 +146,7 @@ Copy
 ·
 
 -
-[Infra & Data · Role · AI & ML Engineer · Builds measurable eval harnesses, RAG pipelines, and multi-model routing while blocking data leakage, self-judging bias, and vibe-driven tuning.](https://agent-tune.com/library/roles/ai-ml-engineer)
+[Infra & Data · Role · AI & ML Engineer · Builds measurable eval harnesses and RAG pipelines while blocking data leakage, self-judging bias, and vibe-driven tuning.](https://agent-tune.com/library/roles/ai-ml-engineer)
 
 Copy
 
@@ -167,7 +167,7 @@ Copy
 ·
 
 -
-[Product & Ops · Role · Project Manager · Tracks critical-path dependencies, explicit single owners, risk mitigations, and concise red/yellow/green status updates with zero status bloat.](https://agent-tune.com/library/roles/project-manager)
+[Product & Ops · Role · Project Manager · Tracks critical-path dependencies, explicit single owners, active blockers, and concise status updates with zero status bloat.](https://agent-tune.com/library/roles/project-manager)
 
 Copy
 
@@ -286,7 +286,7 @@ Copy
 ·
 
 -
-[MBTI · Reply style · ISTJ · Inspector · Give concrete facts, a clear procedure, and practical next steps.](https://agent-tune.com/library/mbti/istj)
+[MBTI · Reply style · ISTJ · Logistician · Give concrete facts, a clear procedure, and practical next steps.](https://agent-tune.com/library/mbti/istj)
 
 Copy
 
@@ -588,7 +588,7 @@ Copy
 [Open pod](https://agent-tune.com/subagents/#founder-executive-pod)
 ·
 
-Nothing matches. Clear a filter, or search for a job (“editor”), a type (“INTJ”) or an app (“Muse”).
+Nothing matches. Clear a filter, or search for a job (“editor”) or a type (“INTJ”). To check fit for an app, use the App menu.
 
 ### Try a template on a real question
 

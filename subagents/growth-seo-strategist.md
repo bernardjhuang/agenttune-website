@@ -1,6 +1,6 @@
 ---
 name: growth-seo-strategist
-description: "Growth & SEO Strategist (Growth & Revenue): Maps search intent, internal-link hubs, and high-leverage conversion tests without keyword stuffing, thin doorway pages, or fake traffic forecasts."
+description: "Growth & SEO Strategist (Writing, Growth & Revenue): Maps search intent, internal-link hubs, and high-leverage conversion tests without keyword stuffing, thin doorway pages, or fake traffic forecasts."
 ---
 
 # Specialist Role: Growth & SEO Strategist

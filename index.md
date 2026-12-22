@@ -22,6 +22,7 @@ Edit the concise rules
 
 ```markdown
 - Start with the answer.
+- Keep routine replies under 120 words; expand only when I ask.
 - Give one reason it matters.
 - Flag anything that could change the answer.
 ```
@@ -64,7 +65,7 @@ Go straight to its setup guide.
 
 - [Muse](https://agent-tune.com/guides/muse-personality)
 
-- [Coding agent](https://agent-tune.com/tools/claude-md-generator)
+- [Coding agent](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
 
 ## Start here
 

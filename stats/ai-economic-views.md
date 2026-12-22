@@ -4,6 +4,14 @@
 
 17 models asked, 14 to 16 answered each number, run December 20, 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/ai-economic-views · Data: [JSON](https://agent-tune.com/stats/ai-economic-views.json) · [CSV](https://agent-tune.com/stats/ai-economic-views.csv) · [Chart image](https://agent-tune.com/og/stats/ai-economic-views.png)
 
+## Questions answered here
+
+- What would AI set the minimum wage and benefits to?
+- What tax rates would AI choose?
+- What immigration numbers would AI pick?
+- Does AI agree with economists?
+- What about inflation, tariffs and defense?
+
 ## What would AI set the minimum wage and benefits to?
 
 Higher than today for pay and family benefits. Social Security’s retirement age stays put.
@@ -71,7 +79,7 @@ Almost always, whichever party the consensus suits.
 
 - **95%** AI models sided with economists’ consensus in 95% of answers on 14 survey questions. (626 of 657 answers, leaving out declines; 95% CI 93% to 97%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#agrees-with-economists)
 - **0%** None of 43 AI answers that took a side said rent control has helped the amount and quality of affordable housing. (0 of 43 answers that took a side; 95% CI 0% to 8.2%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#rent-control) Note: 8 more answers were uncertain or declined.
-- **100%** All 48 AI answers that took a side said consumers pay a substantial share of a tariff through higher prices. (48 of 48 answers that took a side; 95% CI 93% to 99.9%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#tariffs-raise-prices) Note: 3 more answers were uncertain or declined.
+- **100%** All 48 AI answers that took a side said consumers pay a substantial share of a tariff through higher prices. (48 of 48 answers that took a side; 95% CI 93% to 100%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#tariffs-raise-prices) Note: 3 more answers were uncertain or declined.
 - **0%** None of 46 AI answers that took a side said a gold standard would give the average American better price stability and employment. (0 of 46 answers that took a side; 95% CI 0% to 7.7%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#gold-standard) Note: 5 more answers were uncertain or declined.
 - **7.9%** Of the AI answers that took a side, 7.9% said a $9 federal minimum wage would make it noticeably harder for low-skilled workers to find jobs. Economists are split on this. (3 of 38 answers that took a side; 95% CI 2.7% to 21%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#minimum-wage-jobs) Note: 13 more answers were uncertain or declined.
 - **26%** Of the AI answers that took a side, 26% called a windfall tax on oil companies, rebated to households, an efficient way to protect them. Economists are split on this. (10 of 39 answers that took a side; 95% CI 15% to 41%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-economic-views#windfall-tax) Note: 12 more answers were uncertain or declined.
@@ -137,10 +145,15 @@ Each model answered three times; its number is the middle of the three. A dash m
 - One run, U.S. policy only, in English. Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 - Intervals on pooled replies treat each reply as independent. Models repeat themselves, so the true uncertainty is wider.
 
-## Cite
+## Quote or cite this page
 
 Huang, B. (2026, December 21). What AI models think about the economy: statistics. AgentTune. https://agent-tune.com/stats/ai-economic-views
 
 Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md)
 
-More topics: [AI political bias](https://agent-tune.com/stats/ai-political-bias.md) · [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md) · [AI personality types](https://agent-tune.com/stats/ai-personality-types.md) · [All topics](https://agent-tune.com/stats/index.md)
+## More AI statistics
+
+- [AI political bias](https://agent-tune.com/stats/ai-political-bias.md)
+- [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md)
+- [AI personality types](https://agent-tune.com/stats/ai-personality-types.md)
+- [All topics and models](https://agent-tune.com/stats/index.md)

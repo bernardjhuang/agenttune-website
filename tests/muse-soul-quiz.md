@@ -1,4 +1,4 @@
-# Meta Muse & OpenClaw Soul.md Persona Quiz
+# Meta Muse Soul.md persona quiz.
 
 Instrument: `agenttune-muse-soul@1.0.0`. Scorer: `1.0.0`. License: MIT.
 

@@ -9,7 +9,7 @@ Source: https://agent-tune.com/guides/grok-personality-settings
 
 For a character with a specific job, [create a Grok Bot](https://agent-tune.com/guides/grokbot-personality).
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Grok Bot guide ↗](https://agent-tune.com/guides/grokbot-personality)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Grok Bot guide ↗](https://agent-tune.com/guides/grokbot-personality)
 
 ## Pick a tone
 
@@ -37,7 +37,7 @@ Keep a copy of your original settings. To undo the change, restore that text and
 
 ## 6 prompts for Customize Grok
 
-These prompts set preferences for your account. Pick one or [write your own instructions](https://agent-tune.com/tools/custom-instructions-generator#model=grok-4-7&target=grok). To change a single bot, edit its [profile description](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles).
+These prompts set preferences for your account. Pick one or [write your own instructions](https://agent-tune.com/tools/custom-instructions-generator#model=grok-4-7&target=grok). To change a single bot, tell it in chat or, for a Team Bot, edit its description ([Grok Bot guide](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles)). The Settings → Customize Grok path comes from the apps on X and grok.com. We found no xAI help page that covers it.
 
 ### 1. Neutral Technical Editor
 
@@ -128,7 +128,7 @@ Open Settings → Customize Grok on grok.com or X to set account-wide rules, or 
 
 ### What is the difference between Grok settings and a Grok Bot?
 
-Settings → Customize Grok shapes how standard Grok replies across everyday chats. A Grok Bot is a saved cloud assistant with its own name and Description.
+Settings → Customize Grok shapes how standard Grok replies across everyday chats. A Grok Bot is a saved cloud assistant with its own name and standing instructions.
 
 ### How do I make Grok stop using slang or sarcasm?
 
@@ -139,6 +139,8 @@ Add one line: 'Use plain, neutral prose. Skip jokes, slang, and banter, and lead
 In its September 2026 self-report, Grok 4.6 scored 4.06 on a 1-to-7 avoidance scale where 4.00 is the cutoff—one point over the line.
 
 ## What changed
+
+- December 21, 2026 Added the missing paste destination to prompt 2, said where the Customize Grok path comes from, and fixed the Grok Bot link text: a personal Bot has no profile description.
 
 - December 13, 2026 Separated account preferences, Voice Mode and Grok Bot characters. Added direct links to all six prompts.
 

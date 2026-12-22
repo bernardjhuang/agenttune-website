@@ -25,7 +25,7 @@ Save original .md
 
 ## Your new rules
 
-- **How should Muse reply?** (your text): example "## How to reply to me - Start with the answer. - Give one reason it matters. - Flag anything that could change the answer."
+- **How should Muse reply?** (your text): example "## How to reply to me - Start with the answer. - Keep routine replies under 120 words; expand only when I ask. - Give one reason it matters. - Flag anything that could change the answer."
 
 Markers in the preview let you update the section later.
 

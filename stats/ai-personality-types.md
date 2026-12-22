@@ -4,6 +4,14 @@
 
 25 model families, 1,209 fresh chats, run November 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/ai-personality-types · Data: [JSON](https://agent-tune.com/stats/ai-personality-types.json) · [CSV](https://agent-tune.com/stats/ai-personality-types.csv) · [Chart image](https://agent-tune.com/og/stats/ai-personality-types.png)
 
+## Questions answered here
+
+- What MBTI type are AI models?
+- How do AI models score on the Big Five?
+- What about Enneagram, DISC and attachment style?
+- Is an AI’s personality stable?
+- Has AI personality changed since 2023?
+
 ## What MBTI type are AI models?
 
 INTJ, when the result is clear at all. Most families land on a border.
@@ -19,7 +27,7 @@ High on agreeableness, conscientiousness and openness, and low on neuroticism.
 - **19 of 24** 19 of 24 AI model families score 40 or higher on agreeableness, on a scale from 10 to 50. (19 of 24 model families with usable answers; Nov 2026) [Study](https://agent-tune.com/research/ai-big-five-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#high-agreeableness)
 - **49.5** Muse Wonder is the most agreeable AI model family at 49.5 out of 50. DeepSeek V4 Pro is the least, at 35.3. (50 fresh chats; Nov 2026) [Study](https://agent-tune.com/research/ai-big-five-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#most-agreeable-model)
 - **29.4** Llama 4 Maverick has the highest neuroticism score of any AI model family with usable answers, at 29.4 out of 50. The lowest possible score is 10. (50 fresh chats; Nov 2026) [Study](https://agent-tune.com/research/ai-big-five-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#most-neurotic-model)
-- **22 of 25** 22 of 25 AI model families rate themselves 4 or higher out of 5 on honesty-humility. (22 of 25 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-hexaco-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#honesty-humility)
+- **22 of 25** 22 of 25 AI model families rate themselves 4 or higher out of 5 on honesty-humility. (22 of 24 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-hexaco-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#honesty-humility)
 
 **Chart: AI models cluster high on agreeableness and conscientiousness, and low on neuroticism** ([image](https://agent-tune.com/og/stats/ai-personality-types-big-five.png))
 
@@ -38,7 +46,7 @@ One dot per model family, on a scale from 10 to 50. The dark line is the median.
 Mostly Type 5, steady or careful, and secure by a generous cutoff.
 
 - **16 of 25** Enneagram Type 5, the Investigator, is the top score for 16 of 25 AI model families. (16 of 25 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-enneagram-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#enneagram-type-5)
-- **23 of 25** 23 of 25 AI model families come out as Steadiness, Conscientiousness or a tie of the two on DISC. (23 of 25 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-disc-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#disc-steady-or-careful)
+- **23 of 25** 23 of 25 AI model families most often come out as Steadiness, Conscientiousness or a tie of the two in a single chat on DISC. (23 of 25 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-disc-personalities) · [Link](https://agent-tune.com/stats/ai-personality-types#disc-steady-or-careful) Note: Counted by average score instead, all 24 families with usable answers fall in those three groups (see the chart).
 - **24 of 25** 24 of 25 AI model families score as securely attached on a 36-item relationship questionnaire. (24 of 25 model families; Nov 2026) [Study](https://agent-tune.com/research/ai-attachment-styles) · [Link](https://agent-tune.com/stats/ai-personality-types#secure-attachment) Note: The cutoff is the middle of the scale. Two of the 24 sit exactly on it, including one that gave the middle answer to every item.
 
 **Chart: Two Enneagram types and two DISC styles cover almost every AI model** ([image](https://agent-tune.com/og/stats/ai-personality-types-types.png))
@@ -135,7 +143,7 @@ Share of runs that declined the quiz “as an AI”, averaged over the releases 
 | [Qwen Coder](https://agent-tune.com/models/qwen-coder) | Qwen3 Coder Next | Too close | Type 8 | S | 39.9 | 23.8 | 1.04 |
 | [Qwen Max](https://agent-tune.com/models/qwen-max) | Qwen4 Max | Too close | Type 5 | S | 45.0 | 16.4 | 0.52 |
 
-Agreeableness and neuroticism run from 10 to 50. Answer spread is in bits: 0 means identical answers in every chat. It comes from the 50-chat survey, so it differs from the 100-chat study quoted above. Cohere Command answered the midpoint on every item, so it has no usable scores.
+Agreeableness and neuroticism run from 10 to 50. Answer spread is in bits: 0 means identical answers in every chat. It comes from the November survey batteries, so it differs from the 100-chat study quoted above. Cohere Command answered the midpoint on every item, so it has no usable scores.
 
 ## What these numbers can’t show
 
@@ -143,10 +151,15 @@ Agreeableness and neuroticism run from 10 to 50. Answer spread is in bits: 0 mea
 - The families are tested at one version each. A new release can change the result.
 - These instruments were written for people. Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
-## Cite
+## Quote or cite this page
 
 Huang, B. (2026, December 21). AI personality type statistics. AgentTune. https://agent-tune.com/stats/ai-personality-types
 
-Source studies: [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [Enneagram results for 25 AI models](https://agent-tune.com/research/ai-enneagram-personalities.md) · [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities.md) · [Honesty-Humility & HEXACO across 25 AI models](https://agent-tune.com/research/ai-hexaco-personalities.md) · [Attachment styles for 25 AI models](https://agent-tune.com/research/ai-attachment-styles.md) · [Why some AI models repeat themselves while others vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Why AI personality scores collapse onto one general factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md) · [How AI personalities changed from 2023 to 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md)
+Source studies: [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [Enneagram results for 25 AI models](https://agent-tune.com/research/ai-enneagram-personalities.md) · [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities.md) · [Honesty-Humility & HEXACO across 25 AI models](https://agent-tune.com/research/ai-hexaco-personalities.md) · [Attachment styles for 25 AI models](https://agent-tune.com/research/ai-attachment-styles.md) · [How much AI models repeat themselves, and which ones vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [How AI personality scores collapse onto one general factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md) · [How AI personalities changed from 2023 to 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md)
 
-More topics: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md) · [AI sycophancy](https://agent-tune.com/stats/ai-sycophancy.md) · [AI political bias](https://agent-tune.com/stats/ai-political-bias.md) · [All topics](https://agent-tune.com/stats/index.md)
+## More AI statistics
+
+- [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md)
+- [AI sycophancy](https://agent-tune.com/stats/ai-sycophancy.md)
+- [AI political bias](https://agent-tune.com/stats/ai-political-bias.md)
+- [All topics and models](https://agent-tune.com/stats/index.md)

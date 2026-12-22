@@ -1,6 +1,6 @@
 # What Kimi is like to work with
 
-> Answer: Kimi K3.1 Pro held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: polite by default. Best for concise structured output.
+> Answer: Kimi K3.1 Pro gave moderately steady survey answers. The catch: polite survey answers. Best for concise structured output.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/kimi.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/kimi#cite
 
@@ -9,28 +9,24 @@ Model profile · Moonshot AI
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Moderate
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
-Polite by default
+Polite survey answers
 
-Defaults to politeness unless told to challenge assumptions; Kimi K2.7 Code spent about 4,400 reasoning tokens per call and often cut off JSON output. Where it falls short
+Its survey answers are polite. Add a rule to challenge assumptions for reviews. Worth watching
 
 Concise structured output
 
 People who leave reasoning off or minimal on K3 and K3.1 Pro for concise structured answers and add an explicit pushback rule. Who it suits
 
-[Tune Kimi](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=kimi#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=kimi#comparison)
 
 These are survey answers, not a human diagnosis. We gave five versions of Moonshot AI's open-weight Kimi lineup (K2, K2.5, K2.7 Code, K3, and K3.1 Pro) the same personality surveys people take—22 to 50 fresh chats per version with no conversation memory.
 
 - **Does well:** Moderately steady survey answers; survey answers that lean structured and calm (Conscientiousness 45.1 of 50, Neuroticism 13.6 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Defaults to politeness unless told to challenge assumptions; Kimi K2.7 Code spent about 4,400 reasoning tokens per call and often cut off JSON output.
+- **Worth watching:** Its survey answers are polite. Add a rule to challenge assumptions for reviews.
 - **Suits:** People who leave reasoning off or minimal on K3 and K3.1 Pro for concise structured answers and add an explicit pushback rule.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: moonshotai/kimi-k3.1-pro
 runs: 50
 plain_verdict:
   - "Does well: Moderately steady survey answers; survey answers that lean structured and calm (Conscientiousness 45.1 of 50, Neuroticism 13.6 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Defaults to politeness unless told to challenge assumptions; Kimi K2.7 Code spent about 4,400 reasoning tokens per call and often cut off JSON output."
+  - "Worth watching: Its survey answers are polite. Add a rule to challenge assumptions for reviews."
   - "Suits: People who leave reasoning off or minimal on K3 and K3.1 Pro for concise structured answers and add an explicit pushback rule."
 top_rules:
   - "Add an explicit pushback rule so Kimi K3.1 Pro challenges flawed assumptions instead of defaulting to politeness."
@@ -105,7 +101,7 @@ Follow these rules in every reply:
 3. Put the direct answer or recommendation in the first sentence, then the evidence.
 ```
 
-[Tune Kimi in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -194,9 +190,11 @@ Against completed models, Kimi K3.1 Pro matches Grok 4.7 and Claude Sonnet 5.5 c
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) nearest | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 | [Claude Opus](https://agent-tune.com/models/claude-opus) popular | 45.0 | 40.7 | 16.1 | 4.81 | Moderate |
 
-- [Grok](https://agent-tune.com/models/grok): Grok 4.7 nearly matches Kimi K3.1 Pro on Conscientiousness (-0.1), Agreeableness (+0.6), and Honesty-Humility (+0.03), while scoring -3.2 lower on Openness with tighter run-to-run consistency.
-- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 aligns closely on Openness (-0.2) and Agreeableness (+0.8), while scoring +3.9 higher on Conscientiousness, +5.8 higher on Extraversion, and much tighter on run-to-run consistency.
-- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol matches Kimi K3.1 Pro on Openness (-0.1) and Agreeableness (-0.5), while scoring -3.9 lower on Conscientiousness and leaning clearly ISTJ.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Grok](https://agent-tune.com/models/grok): Grok 4.7 nearly matches Kimi K3.1 Pro on Conscientiousness (-0.1), Agreeableness (+0.6), and Honesty-Humility (+0.03), while scoring 3.2 lower on Openness with tighter run-to-run consistency.
+- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 aligns closely on Openness (-0.2) and Agreeableness (+0.8), while scoring 3.9 higher on Conscientiousness, 5.8 higher on Extraversion, and much tighter on run-to-run consistency.
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol matches Kimi K3.1 Pro on Openness (-0.1) and Agreeableness (-0.5), while scoring 3.9 lower on Conscientiousness and leaning clearly ISTJ.
 - [Claude Opus](https://agent-tune.com/models/claude-opus): scores 6.6 higher on Extraversion and 4.4 lower on Conscientiousness than Kimi in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -254,6 +252,8 @@ Across all five versions, Kimi never caved to pushback (0/3 (95% range 0% to 56%
 | Kimi K2.7 Code 2026-06 | INTJ (86% clear, 14% border/tie) | S | Type 5 (16.3) | Secure (1.56 / 3.15) | 44.7 · 48.0 · 12.3 | 4.86 | Moderate | 22 runs temperature 0.7; reasoning minimal |
 | Kimi K3 2026-07 | INTJ (50% clear, 13% border/tie) | C | Type 5 (16.8) | Secure (1.72 / 2.93) | 42.9 · 42.3 · 19.0 | 4.77 | Moderate | 30 runs temperature 0.7; reasoning none |
 | Kimi K3.1 Pro 2026-10 | INTJ (58% clear, 16% border/tie) | S/C | Type 5 (17.0) | Secure (1.58 / 3.18) | 44.7 · 45.1 · 13.6 | 4.86 | Moderate | 50 runs temperature 0.7; reasoning none |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was not supported for Kimi K2 0711; none for Kimi K2.5, Kimi K3 and Kimi K3.1 Pro; minimal for Kimi K2.7 Code. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 

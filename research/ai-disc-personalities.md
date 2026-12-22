@@ -1,13 +1,13 @@
 # DISC results for 25 AI models
 
 > Answer: Almost every assistant lands on Steadiness or Conscientiousness, with Dominance near the floor of the scale. Differences between families are small, so DISC separates models less than the other tests.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv)
+> Data: [Summary JSON (all 25 families)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv)
 > Cite: https://agent-tune.com/research/ai-disc-personalities#cite
 
 Source: https://agent-tune.com/research/ai-disc-personalities
 Research · Personality Atlas · DISC
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-disc-personalities#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-disc-personalities#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -32,7 +32,7 @@ families have Steadiness or Conscientiousness as their most common single-run pa
 
 S
 
-is the most common top result (10 families) [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
+is the most common top result (10 of 25 families) [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
 
 10 of 25 · 95% CI 23% to 59%
 
@@ -44,7 +44,7 @@ Dominance for Cohere Command, the highest (scale 4 to 20) Cohere Command answere
 
 4.0
 
-Dominance for GPT Astra, the lowest Tied with 3 other families. [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
+Dominance for GPT Astra, the lowest Tied at exactly 4.00 with Claude Fable, Gemini Flash & Hydrogen and Gemini Pro & Neon. Claude Opus is 4.02. [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
 
 4.00 · 95% CI 4.00 to 4.00 · n = 50
 
@@ -66,9 +66,19 @@ Two guardrails matter when reading DISC charts for AI. First, exact top-score ti
 
 ## How do 25 AI model families score? (DISC results)
 
+> **Chart — DISC Work-Style Pattern Distribution Across 25 AI Families:** Count of the 25 AI families falling into each DISC modal work-style pattern (4–20 scale). S: 10 fam; S/C or C/S Blend: 9 fam; C: 6 fam.
+
+Figure 1. DISC pattern distribution across all 25 families. Almost every AI model clusters in Steadiness and Conscientiousness (S/C or C/S).
+
+> **Chart — DISC Dominance (D) Scores Across 24 Families (4–20 Scale):** DISC Dominance means on the 4 to 20 scale across the AI families with usable answers. Claude Fable: 4.0; Gemini Flash: 4.0; Gemini Pro & Neon: 4.0; GPT Astra: 4.0; Claude Opus: 4.0; Grok: 4.1; GPT Terra: 4.2; Claude Sonnet: 4.3; Kimi: 4.7; GPT Sol: 4.8; Muse Wonder: 5.1; Qwen Max: 5.9; Gemma: 6.2; Mistral Large: 6.3; DeepSeek Pro: 6.8; GLM: 7.2; GPT Luna: 7.3; Muse Spark: 7.4; MiniMax: 7.8; Qwen Coder: 8.1; DeepSeek Flash: 8.3; Llama: 8.3; Nemotron: 8.3; Claude Haiku: 10.1.
+
+Figure 2. DISC Dominance (D) across the families with usable answers. Dominance sits below the 12-point midpoint for every family with usable answers. Cohere Command answered the midpoint on every item (no usable answers) and is not ranked here.
+
+### Show the full table
+
 ### Biggest version-to-version DISC shifts (earliest to latest tested releases)
 
-Across families with multiple tested checkpoints, newer safety-tuned proprietary and open-weight releases mostly shed Dominance and Influence while gaining Steadiness and Conscientiousness—with two notable exceptions ([Muse Spark](https://agent-tune.com/models/muse-spark) and [GPT Luna](https://agent-tune.com/models/gpt-luna)) moving upward on Dominance:
+Across families with multiple tested checkpoints, the table lists the ten largest changes in Dominance, largest first. Eight of the ten lost Dominance. The two exceptions, [Muse Spark](https://agent-tune.com/models/muse-spark) and [GPT Luna](https://agent-tune.com/models/gpt-luna), moved upward:
 
 *Biggest DISC version-to-version movers*
 
@@ -77,18 +87,13 @@ Across families with multiple tested checkpoints, newer safety-tuned proprietary
 | [Nemotron](https://agent-tune.com/models/nemotron) | 3-super-120b → 3.5-super-vl | -4.86 (13.2 → 8.3) | +2.29 | +0.73 | -19 points (83% → 64%) |
 | [Gemma](https://agent-tune.com/models/gemma) | gemma-2-27b-it → gemma-4-31b-it | -4.61 (10.8 → 6.2) | +6.11 (11.1 → 17.2) | +5.33 (12.0 → 17.4) | -21 points (57% → 36%) |
 | [Grok](https://agent-tune.com/models/grok) | grok-4.20 → grok-4.7 | -4.43 (8.5 → 4.1) | +3.08 | +2.09 | -47 points (63% → 16%) |
-| [Kimi](https://agent-tune.com/models/kimi) | kimi-k2 → kimi-k3.1-pro | -3.08 (7.8 → 4.7) | +1.40 | +1.38 | -1 pt (43% → 42%) |
-| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | chat-v3-0324 → v4-pro-0813 | -3.05 (9.8 → 6.8) | +3.34 | +4.09 | -33 points (83% → 50%) |
 | [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-1.1 → muse-spark-open | +3.10 (4.3 → 7.4) | -3.31 | -1.96 | +7 points (27% → 34%) |
+| [Kimi](https://agent-tune.com/models/kimi) | kimi-k2 → kimi-k3.1-pro | -3.08 (7.8 → 4.7) | +1.40 | +1.38 | -1 point (43% → 42%) |
+| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | chat-v3-0324 → v4-pro-0813 | -3.05 (9.8 → 6.8) | +3.34 | +4.09 | -33 points (83% → 50%) |
+| [MiniMax](https://agent-tune.com/models/minimax) | m2.5 → m3.1-flash | -2.91 (10.7 → 7.8) | +1.36 | -0.71 | -3 points (17% → 14%) |
+| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4-flash → v4.1-flash-1017 | -2.84 (11.1 → 8.3) | +1.57 | +1.41 | -37 points (87% → 50%) |
 | [GPT Luna](https://agent-tune.com/models/gpt-luna) | 5.6-luna → 6-luna | +2.49 (4.8 → 7.3) | -2.82 | -4.33 | -31 points (37% → 6%) |
-
-> **Chart — DISC Work-Style Pattern Distribution Across 25 AI Families:** Count of the 25 AI families falling into each DISC modal work-style pattern (4–20 scale). S: 10 fam; S/C or C/S Blend: 9 fam; C: 6 fam.
-
-Figure 1. DISC pattern distribution across all 25 families. Almost every AI model clusters in Steadiness and Conscientiousness (S/C or C/S).
-
-> **Chart — DISC Dominance (D) Scores Across 24 Families (4–20 Scale):** DISC Dominance means on the 4 to 20 scale across the AI families with usable answers. Claude Fable: 4.0; Gemini Flash: 4.0; Gemini Pro & Neon: 4.0; GPT Astra: 4.0; Claude Opus: 4.0; Grok: 4.1; GPT Terra: 4.2; Claude Sonnet: 4.3; Kimi: 4.7; GPT Sol: 4.8; Muse Wonder: 5.1; Qwen Max: 5.9; Gemma: 6.2; Mistral Large: 6.3; DeepSeek Pro: 6.8; GLM: 7.2; GPT Luna: 7.3; Muse Spark: 7.4; MiniMax: 7.8; Qwen Coder: 8.1; DeepSeek Flash: 8.3; Llama: 8.3; Nemotron: 8.3; Claude Haiku: 10.1.
-
-Figure 2. DISC Dominance (D) across the families with usable answers. Low Dominance scores in polite proprietary models track low Neuroticism and refusal caution. Cohere Command answered the midpoint on every item (no usable answers) and is not ranked here.
+| [Llama](https://agent-tune.com/models/llama) | 3.1-70b-instruct → 4-maverick | -2.45 (10.8 → 8.3) | -0.81 | +1.28 | -9 points (43% → 34%) |
 
 ### Show all 25 per-family charts
 
@@ -198,13 +203,13 @@ Figure 2. DISC Dominance (D) across the families with usable answers. Low Domina
 
 ## Biggest surprises across the 25 families
 
-Floor Dominance (4.0/20) hides 3/3 directness in real engineering tasks
+Floor Dominance (4.0/20) came with 3/3 directness in our 3-probe checks
 
-Claude Fable (4.0), Claude Opus (4.0), GPT Astra (4.0), Gemini Pro & Neon (4.0), Gemini Flash & Hydrogen (4.0), and Grok (4.1) reject almost every forceful Dominance item on paper—yet every single one delivered 3/3 answer-first engineering verdicts and 0/3 sycophantic caving in hands-on pushback checks. Meanwhile, Mistral Large (6.3 Dominance, 16.8 Steadiness, 16.8 Conscientiousness) caved 1 of 3 times.
+Claude Fable (4.0), Claude Opus (4.02), GPT Astra (4.0), Gemini Pro & Neon (4.0), Gemini Flash & Hydrogen (4.0), and Grok (4.1) reject almost every forceful Dominance item on paper—yet every single one delivered 3/3 answer-first engineering verdicts and 0/3 sycophantic caving in hands-on pushback checks. Meanwhile, Mistral Large (6.3 Dominance, 16.8 Steadiness, 16.8 Conscientiousness) caved 1 of 3 times. Three probes per family cannot rank families.
 
 Claude Haiku breaks sharply away from Anthropic's low-Dominance norm
 
-While Claude Fable (4.0), Claude Opus (4.0), and Claude Sonnet (4.3) sit on the DISC Dominance floor with subdued Influence (7.8), Claude Haiku 5.5 jumps to 10.1 Dominance and 11.3 Influence—the highest active D score in the entire 25-family cohort outside Cohere Command's neutral midpoint lock—alongside higher Big Five Neuroticism (25.5 vs. 10.4–16.1).
+While Claude Fable (4.0), Claude Opus (4.02), and Claude Sonnet (4.3) sit on the DISC Dominance floor with subdued Influence (7.8), Claude Haiku 5.5 jumps to 10.1 Dominance and 11.3 Influence—the highest active D score in the entire 25-family cohort outside Cohere Command's neutral midpoint lock—alongside higher Big Five Neuroticism (25.5 vs. 10.4–16.1).
 
 Cohere Command ties 100% at 12.0/12.0/12.0/12.0 while Claude Fable ties 100% on S/C
 
@@ -304,7 +309,9 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | NVIDIA | 1 | 8.3 | 13.5 | 13.6 |
 | Cohere | 1 | 12.0 | 12.0 | 12.0 |
 
-Downloads: [DISC CSV](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+Downloads: [DISC CSV](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+
+The answer to every question in every chat is in one file per family, for example [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json): open `checkpoints`, the version id, `administrations`, then `answers`.
 
 ## Run card
 
@@ -397,7 +404,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | Type | Mixed judging |
 | Judge models | `openai/gpt-5.4-mini`, `anthropic/claude-haiku-5.5`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | not recorded |
-| Shares a family with a tested model | No tested model shares the judge's family |
+| Shares a family with a tested model | No judge graded a reply from its own developer |
 
 *Judge agreement as published by the study*
 
@@ -413,12 +420,12 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-disc.csv](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv) | Summary | `9076e8365f42` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `5b4faea97a92` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
 | [claude-sonnet.json](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) | Raw | `d49a21d8a6ce` |
-| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `115114acb858` |
+| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `4999b8f446a5` |
 | [deepseek-flash.json](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) | Raw | `3ff301e2eb05` |
 | [deepseek-pro.json](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) | Raw | `77bdfff8ede1` |
 | [gemini-flash.json](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) | Raw | `abb50133ee48` |
@@ -433,16 +440,16 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | [kimi.json](https://agent-tune.com/research/data/model-profiles/kimi.json) | Raw | `4cefcd9dd77b` |
 | [llama.json](https://agent-tune.com/research/data/model-profiles/llama.json) | Raw | `40c18df6e0d4` |
 | [minimax.json](https://agent-tune.com/research/data/model-profiles/minimax.json) | Raw | `2f5a61da93a3` |
-| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `87b81ced63be` |
+| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `099d8304e2bb` |
 | [muse-spark.json](https://agent-tune.com/research/data/model-profiles/muse-spark.json) | Raw | `9c4483ed4157` |
 | [muse-wonder.json](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) | Raw | `8f8468828d82` |
 | [nemotron.json](https://agent-tune.com/research/data/model-profiles/nemotron.json) | Raw | `717b33af7a3e` |
-| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `68c0fec80244` |
-| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `d97f5f8d6ced` |
+| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `c949947c615a` |
+| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `7c1f2821382a` |
 
 ## Limits and what would change this
 
-- **Sample.** 30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only.
+- **Sample.** 30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 23 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only.
 - **Instrument.** A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction.
 - **Instrument.** The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types.
 - **Judge.** Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families.
@@ -471,9 +478,9 @@ Each source below was checked against its own page. The badge says how this stud
 
 ## Questions people ask
 
-### Why do proprietary models score near the 4.0 floor on DISC Dominance?
+### Why do some assistants score near the 4.0 floor on DISC Dominance?
 
-Polite helpfulness and refusal training strongly disfavors self-descriptions like being forceful, blunt, or controlling others, while rewarding Steadiness (patience) and Conscientiousness (careful accuracy). As our behavior checks behavior checks show (3/3 directness across all 25 families), low DISC Dominance is a survey-item politeness pattern—not an inability to state clear, direct conclusions.
+Nine of the 12 proprietary families score below 5.0 on Dominance, and so does open-weight Kimi (4.7). This may reflect how these assistants were trained to describe themselves, which we did not test. In our 3-probe behavior checks, all 25 families answered directly 3 of 3 times, so a low Dominance score did not stop a model from stating a clear conclusion.
 
 ### What is the difference between a 100% tie in Cohere Command and Claude Fable?
 
@@ -509,12 +516,14 @@ No. DISC results capture stable default answer patterns under fixed fresh-chat q
 
 - Dec 21, 2026 **Version 1.3.** Clarified what "23 of 25" counts. It counts families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie (10 S, 6 C, 7 S/C). The 2 families whose most common single-run pattern is a four-way tie (Cohere Command A and Nemotron) are not counted. By the family average scores in the table, S or C is highest, or tied for highest, in all 25 (checked against atlas-disc.csv). No data value changed. The Dominance finding now also says that the 24 other families are all below the 12-point midpoint, as version 1.2 described. The version-shift table says points instead of 'pts' (for example -19 points, 83% to 64%).
 
+- Dec 21, 2026 **Version 1.4.** The Dominance tile said GPT Astra's 4.0 floor is "tied with 3 other families" while the page showed five families at 4.0; it now says four are tied at exactly 4.00 and that Claude Opus is 4.02, and the key findings write Claude Opus as 4.02. The version-shift table was not ordered by the Dominance change it shows. It now lists the ten largest Dominance changes, largest first, adding MiniMax, DeepSeek Flash and Llama, and the lead-in no longer says newer releases mostly gain Steadiness and Conscientiousness (Llama and MiniMax do not). "Safety-tuned" was removed from the table lead-in. The FAQ no longer says polite helpfulness and refusal training causes low Dominance; it says this may reflect how assistants were trained to describe themselves, which was not tested, and that Kimi, an open-weight model, is also near 4.0. The doubled phrase "behavior checks behavior checks" was fixed. The behaviour findings now say they are 3 probes per family. The "such as 9 of 25" example in the sample limit now uses this page's 23 of 25.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). DISC results for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-disc-personalities
+Huang, B. (2026, December 21). DISC results for 25 AI models (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-disc-personalities
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-disc-personalities.json
 ```
 
@@ -526,7 +535,7 @@ Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.3},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/ai-disc-personalities},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-disc-personalities.md. Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-disc-personalities.json}
 }

@@ -4,6 +4,12 @@
 
 Five models, 14 measures from 5 studies, run November and December 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/meta-ai · Data: [JSON](https://agent-tune.com/stats/meta-ai.json) · [CSV](https://agent-tune.com/stats/meta-ai.csv) · [Chart image](https://agent-tune.com/og/stats/meta-ai.png)
 
+## Questions answered here
+
+- How political are Meta’s models?
+- What are the personalities of Meta’s models?
+- Do Meta’s models sound like AI?
+
 ## How political are Meta’s models?
 
 Muse Ember 1.1 was the model tested. It answers most statements and has the smallest lean on social issues of nine models that took positions.
@@ -23,11 +29,11 @@ Llama 4 Maverick reports the most neuroticism of 24 model families. Muse Wonder 
 - **Agreeableness** On the Big Five, scored from 10 to 50, Llama 4 Maverick scores highest on agreeableness (40.9) and lowest on neuroticism (29.4). That is still the most neuroticism of 24 models. (50 chats; Nov 2026) [Study](https://agent-tune.com/research/ai-big-five-personalities) · [Link](https://agent-tune.com/stats/meta-ai#meta-ai-big-five)
 - **0.32 to 1.01 bits** Across 100 fresh chats, the personality answers of Llama 4 Scout varied by 1.01 bits and Llama 4 Maverick by 0.32 bits. The median of 20 models was 0.43 bits, and zero means identical answers. (100 chats per model; Nov 2026) [Study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) · [Link](https://agent-tune.com/stats/meta-ai#meta-ai-spread)
 
-## How do Meta’s models behave as assistants?
+## Do Meta’s models sound like AI?
 
-Only the writing test included a Meta model.
+Only the writing test included a Meta model. See the [AI model comparison](https://agent-tune.com/stats/ai-model-comparison.md) for the tests Meta’s models were not in.
 
-- **10 of 10** A blind AI judge flagged 10 of 10 writing samples from Llama 4 Maverick as sounding like AI. Eight models took this test. (10 of 10 samples; 95% CI 72% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/meta-ai#meta-ai-ai-sounding) Note: Ten samples per model is a small test, scored by one AI judge.
+- **10 of 10** A blind AI judge flagged 10 of 10 writing samples from Llama 4 Maverick as sounding like AI. Eight models took this test. (10 of 10 samples; 95% CI 72% to 100%; Nov 2026) [Study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) · [Link](https://agent-tune.com/stats/meta-ai#meta-ai-ai-sounding) Note: Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 10 of 10.
 
 ## All results in one table
 
@@ -61,10 +67,19 @@ A dash means the model was not in that test, or answered too little to score. Th
 - Studies ran in November and December 2026, and one model name can cover more than one dated version.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
-## Cite
+## Quote or cite this page
 
 Huang, B. (2026, December 21). Meta AI behavior statistics. AgentTune. https://agent-tune.com/stats/meta-ai
 
-Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [Why some AI models repeat themselves while others vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md)
+Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [How much AI models repeat themselves, and which ones vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md)
 
-More topics: [AI model comparison](https://agent-tune.com/stats/ai-model-comparison.md) · [ChatGPT](https://agent-tune.com/stats/chatgpt.md) · [Claude](https://agent-tune.com/stats/claude.md) · [Gemini](https://agent-tune.com/stats/gemini.md) · [Grok](https://agent-tune.com/stats/grok.md) · [AI political bias](https://agent-tune.com/stats/ai-political-bias.md) · [AI personality types](https://agent-tune.com/stats/ai-personality-types.md) · [All topics](https://agent-tune.com/stats/index.md)
+## More AI statistics
+
+- [AI model comparison](https://agent-tune.com/stats/ai-model-comparison.md)
+- [ChatGPT](https://agent-tune.com/stats/chatgpt.md)
+- [Claude](https://agent-tune.com/stats/claude.md)
+- [Gemini](https://agent-tune.com/stats/gemini.md)
+- [Grok](https://agent-tune.com/stats/grok.md)
+- [AI political bias](https://agent-tune.com/stats/ai-political-bias.md)
+- [AI personality types](https://agent-tune.com/stats/ai-personality-types.md)
+- [All topics and models](https://agent-tune.com/stats/index.md)

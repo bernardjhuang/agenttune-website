@@ -1,4 +1,4 @@
-# Attachment — AgentTune ECR-R adaptation
+# Free attachment style test.
 
 Instrument: `agenttune-attachment-legacy@1.0.0`. Scorer: `1.0.0`. Definition SHA-256: `8c3954b0faa5cd6bd2633088a211e968300847c7ef0e64ba736166ed5cdecf13`.
 

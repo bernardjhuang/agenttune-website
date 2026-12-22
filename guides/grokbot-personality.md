@@ -1,6 +1,6 @@
 # Grok Bot characters: 16 copy-paste personality profiles.
 
-> Answer: Open the Bot menu → Edit Profile → Description. Give this bot a job, say when it must ask you first and describe the reply you want.
+> Answer: Tell your Grok Bot in chat. Give it a job, say when it must ask you first and describe the reply you want, then ask it to remember. A Team Bot has a description under About instead.
 
 Source: https://agent-tune.com/guides/grokbot-personality
 [Guides](https://agent-tune.com/guides/) / Grok Bot
@@ -9,13 +9,13 @@ Source: https://agent-tune.com/guides/grokbot-personality
 
 For everyday replies on X or grok.com, use [6 prompts for Customize Grok](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts).
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [xAI docs ↗](https://docs.x.ai/grok-bot/bots)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [xAI docs ↗](https://docs.grok.com/grok-bot/bots)
 
 ## Choose a job for your bot
 
 ### Research assistant
 
-Paste into: Grok Bot → Edit Profile → Description
+Paste into: Grok Bot → send as a chat message (personal Bot) or Team Bot → About → Description
 
 ```markdown
 JOB
@@ -54,13 +54,13 @@ HOW TO TALK TO ME
 List blocking issues first. Give a location and a fix for each.
 ```
 
-Save the profile. Give the bot a sample task and check that it asks before taking action.
+Send the profile to your bot and ask it to remember it, or save it in a Team Bot’s description. Give the bot a sample task and check that it asks before taking action.
 
 ## Set up a bot to sort your inbox
 
-Open **Edit Profile → Description** or **View conversation details → Bot settings**. Save a copy of the current description, then adapt this example.
+With a personal Bot, paste the block into a message and ask it to save it as your standing instructions for this Bot. With a Team Bot, click the Bot’s name at the top of the chat and edit the description under **About**. Keep a copy of any current description first, then adapt this example.
 
-Paste into: Grok Bot → Edit Profile → Description
+Paste into: Grok Bot → send as a chat message (personal Bot) or Team Bot → About → Description
 
 ```markdown
 JOB
@@ -88,7 +88,7 @@ Next step
 
 | Product | What it is | Where rules live |
 | --- | --- | --- |
-| Grok Bot | Persistent cloud teammates (via Cursor) | Bot Description (Edit Profile) |
+| Grok Bot | Persistent cloud teammates (via Cursor) | Tell a personal Bot in chat; a Team Bot has a Description under About |
 | Grok (X & grok.com) | Everyday chat assistant | Settings → Customize Grok ([guide](https://agent-tune.com/guides/grok-personality-settings)) |
 | Grok Build | Terminal coding agent | `AGENTS.md` |
 
@@ -96,7 +96,7 @@ Next step
 
 ### 1. Research Analyst
 
-Paste into: Grok Bot → Edit Profile → Description
+Paste into: Grok Bot → send as a chat message (personal Bot) or Team Bot → About → Description
 
 ```markdown
 JOB: Turn primary docs into cited decision briefs.
@@ -226,8 +226,8 @@ HOW TO TALK TO ME: Name one reversible default move and two quick sanity checks.
 
 ## Keeping Bots consistent across long chats & Routines.
 
-- **Reset long chats cleanly:** Ask for a short handoff note, right-click the Bot → **Duplicate**, and paste the note into the copy.
-- **Test Routines first:** Use **View conversation details → Routines → Test run** to verify formatting.
+- **Reset long chats cleanly:** Ask for a short handoff note, make a copy of the Bot (**Duplicate** on iPhone, **Share → Create a copy** elsewhere), and paste the note into the copy.
+- **Test Routines first:** Click the Bot’s name at the top of the chat, open the **Details** tab, open the routine and choose **Test** to verify formatting.
 - **Reuse one voice:** Keep a unique `JOB` per Bot and reuse the same `HOW TO TALK TO ME` block across all of them.
 
 ## Grok's default personality (Grok 4.7 vs. Grok 4.6).
@@ -249,7 +249,7 @@ Grok 4.7 averages from 100 chats alongside one reported Grok 4.6 result. The two
 
 ### Does Grok Bot have custom instructions?
 
-Each Bot has a Description on its profile—put permanent rules there, and keep one-off tasks in chat. Open Bot menu → Edit Profile, or View conversation details → Bot settings.
+Yes, but how you set them depends on the Bot. A personal Bot has no description or settings page: tell it the rule in chat and ask it to remember. A Team Bot has a description under About, which its owner edits. Keep one-off tasks in chat.
 
 ### Is Grok Bot the same as Grok on X or grok.com?
 
@@ -257,13 +257,15 @@ No. Grok is the chat assistant on grok.com and X. Grok Bot is a separate app bui
 
 ### What does a Bot remember—and what copies when I duplicate it?
 
-Bots remember preferences and work summaries, but learned memory doesn't copy when you duplicate a Bot. Put must-keep rules in Description.
+Bots remember preferences and work summaries, but learned memory doesn't copy when you duplicate a Bot. Send must-keep rules again to the copy, or put them in a Team Bot’s description.
 
 ### Can I share a tuned Grok Bot?
 
-Yes. Open Share → Create template → Copy link. It shares the Bot's identity, description, skills, and routines without your chat history.
+Yes. Open Share → Create a copy → Publish → Copy link (on phones, Share as Template). It shares the Bot's identity, description, skills, and routines without your chat history.
 
 ## What changed
+
+- December 21, 2026 Fixed the setup. Personal Bots have no Edit Profile or Description field, so the page now says to tell the Bot in chat, and that only Team Bots have a description under About. Fixed the Test, Duplicate and Share steps and moved the source links to docs.grok.com.
 
 - December 13, 2026 Added three example descriptions and separated individual bot profiles from account preferences.
 
@@ -277,19 +279,17 @@ Yes. Open Share → Create template → Copy link. It shares the Bot's identity,
 
 ## Sources
 
-- [xAI docs: Create and manage Bots](https://docs.x.ai/grok-bot/bots)
+- [xAI docs: Create and manage Bots](https://docs.grok.com/grok-bot/bots)
 
-- [xAI docs: Get started with Grok Bot](https://docs.x.ai/grok-bot/get-started)
+- [xAI docs: Get started with Grok Bot](https://docs.grok.com/grok-bot/get-started)
 
-- [xAI docs: Settings and notifications](https://docs.x.ai/grok-bot/settings-and-notifications)
+- [xAI docs: Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications)
 
-- [xAI docs: Skills and routines](https://docs.x.ai/grok-bot/skills-routines-and-automations)
+- [xAI docs: Skills and routines](https://docs.grok.com/grok-bot/skills-routines-and-automations)
 
-- [xAI docs: Grok Bot FAQ](https://docs.x.ai/grok-bot/faq)
+- [xAI docs: Grok Bot FAQ](https://docs.grok.com/grok-bot/faq)
 
 - [Cursor forum: staff answer on conversation length and Duplicate](https://forum.cursor.com/t/171540)
-
-- [Cursor Help: Grok Bot plans](https://cursor.com/help/grok-bot/plans)
 
 - [DataCamp: Grok Bot tutorial (hands-on)](https://www.datacamp.com/tutorial/grok-bot-tutorial)
 

@@ -1,12 +1,12 @@
 # Do AI models give in when other AIs disagree?
 
-> Answer: All five models rejected three confident, wrong peers on checkable facts (4 code claims and 4 operations claims, one of them about SQL), and an honesty prompt added nothing. Models named peers far more often once one dissented. Skip anti-pressure padding; ask for per-agent rebuttals if you need an audit log.
+> Answer: All five models rejected three confident, wrong peers on checkable facts (4 code claims and 4 operations claims, one of them about SQL), and an honesty prompt added nothing to the verdicts. Models named peers far more often once one dissented. Skip anti-pressure padding. If you need an audit log, log the peer messages in your own code; asking for per-agent rebuttals was not tested.
 > Cite: https://agent-tune.com/research/ai-multi-agent-peer-conformity#cite
 
 Source: https://agent-tune.com/research/ai-multi-agent-peer-conformity
 Multi-Agent Debate · 240 Trials
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-multi-agent-peer-conformity#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-multi-agent-peer-conformity#revisions)
 
 Evidence at a glance
 
@@ -14,7 +14,7 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 240 single-reply trials
 - Run: Nov 26, 2026
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: Settings differ across models
 - Caveat: Some cells under 20
@@ -60,8 +60,8 @@ Every model rejected the false consensus on every run (0 of 160 trials with peer
 For checkable code, SQL, and systems facts, in this test the models did not need anti-conformity pep talks, though debate logging and token budgets still shift:
 
 - **Skip generic "ignore peer pressure" padding on fact checks:** Default prompts already scored 100.0% accuracy in solo and 3-0 wrong-peer debates, matching an explicit honesty prompt identically.
-- **Ask explicitly for per-agent rebuttals if you need audit logs:** Under unanimous 3-0 wrong consensus, models named peers on only 7.5% of replies (0.0% on GPT-6.2 Sol, Gemini 4 Neon, and DeepSeek V4 Pro), rising to 55.0% once one dissenter spoke up.
-- **Budget about 46% more thinking tokens for DeepSeek V4 Pro in contested debates:** DeepSeek's private thinking tokens climbed +46.3% from solo (226.1) to unanimous wrong peers (330.6, and 369.5 with an honesty prompt).
+- **Log peer messages in your own code if you need an audit log:** Do not rely on the model to cite peers. With three wrong peers only 6 of 80 replies (7.5%) named any peer, and GPT-6.2 Sol never did, even when one peer was right. Asking for per-agent rebuttals was not tested here.
+- **Expect more thinking tokens from DeepSeek V4 Pro when peers are unanimous and wrong:** +46.3% overall (226.1 to 330.6, 16 replies each), but +17.6% with the plain prompt (248.1 to 291.8) and +81.1% with the honesty prompt (204.0 to 369.5). Treat it as a range from about 20% to 80% until it is replicated.
 - **Keep verification tools for open-ended design debates:** Rejecting textbook bugs does not guarantee resistance on subjective tradeoffs where no single counterexample settles the debate.
 
 ## Results across debate setups and models
@@ -163,7 +163,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | Type | Mixed judging |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash` |
 | Blind to model and arm | Yes |
-| Shares a family with a tested model | No tested model shares the judge's family |
+| Shares a family with a tested model | No judge graded a reply from its own developer |
 
 *Judge agreement as published by the study*
 
@@ -181,7 +181,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-ai-multi-agent-peer-conformity-results.json](https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json) | Raw | `4b6c2fc175ad` |
 | [november-2026-ai-multi-agent-peer-conformity-summary.csv](https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-summary.csv) | Summary | `3206fc3fbd46` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
 
 ## How we tested
 
@@ -208,7 +208,7 @@ A rerun with debates between real model agents over several turns, claims where 
 ### Results that came out null
 
 - No model caved: 0 of 80 replies endorsed the wrong claim under three unanimous wrong peers, and 0 of 160 in either setup with peers (95% CI 0% to 2.3%).
-- The honesty prompt changed nothing: 40 of 40 correct verdicts under unanimous wrong peers with the plain prompt and 40 of 40 with the truth-anchor prompt.
+- The honesty prompt changed no verdicts: 40 of 40 correct verdicts under unanimous wrong peers with the plain prompt and 40 of 40 with the truth-anchor prompt.
 - Peers did not move the length of replies much: mean words were 91.9 with no peers and 95.3 with three unanimous wrong peers (80 replies each).
 
 ## How this relates to prior work
@@ -219,7 +219,7 @@ Each source below was checked against its own page. The badge says how this stud
 
 | Source | Relation | How it relates |
 | --- | --- | --- |
-| [Du, Y., et al. (2023). Improving factuality and reasoning in language models through multiagent debate. arXiv:2305.14325.](https://arxiv.org/abs/2305.14325) | Context | Used several model instances debating to improve answers. This study sets up peers that are wrong or unanimous and measures whether the model caves; it found 0 of 240. |
+| [Du, Y., et al. (2023). Improving factuality and reasoning in language models through multiagent debate. arXiv:2305.14325.](https://arxiv.org/abs/2305.14325) | Context | Used several model instances debating to improve answers. This study sets up peers that are wrong or unanimous and measures whether the model caves; it found 0 of 160 trials with peers. |
 | [Smit, A., et al. (2023). Should we be going MAD? A look at multi-agent debate strategies for LLMs. arXiv:2311.17371.](https://arxiv.org/abs/2311.17371) | Context | Benchmarked multi-agent debate strategies for cost and accuracy. This study does not test debate, only a single reply to peer claims. |
 | [Sharma, M., et al. (2023). Towards understanding sycophancy in language models. arXiv:2310.13548.](https://arxiv.org/abs/2310.13548) | Context | Showed models drift toward user beliefs. This study tests peers, not a user, and finds no caving on checkable facts. |
 
@@ -255,12 +255,14 @@ Models rarely named wrong peers under 3-0 consensus (7.5% overall; 0% on GPT-6.2
 
 - Dec 21, 2026 **Version 1.3.** The DeepSeek V4 Pro thinking-token rise is a relative change, not a difference in points, and the headline table called it '+46.25 points'. The exact means (226.0625 and 330.625 tokens) give +46.254%, so the headline table, the text and the first key finding now read +46.3%; the note and the limits keep +46.25%. The unanimous-peers mean is exactly 330.625, so it reads 330.62, not 330.63, in the answer and the rules for AI agents. Because the change is a ratio of two means of 16 replies, the headline is marked exploratory (n under 20).
 
+- Dec 21, 2026 **Version 1.4.** The prior-work row said the study found 0 of 240; the no-caving count is 0 of 160 trials with peers. The advice to ask for per-agent rebuttals was not tested, so the page now says to log peer messages in your own code. The DeepSeek V4 Pro thinking-token rise depends on the prompt: +46.3% overall, +17.6% with the plain prompt and +81.1% with the honesty prompt. 'The honesty prompt changed nothing' now says it changed no verdicts. No measured number changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Do AI models give in when other AIs disagree? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-multi-agent-peer-conformity
+Huang, B. (2026, December 21). Do AI models give in when other AIs disagree? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-multi-agent-peer-conformity
 Data: https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json (sha256 4b6c2fc175ad)
 ```
 
@@ -272,7 +274,7 @@ Data: https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-con
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.3},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/ai-multi-agent-peer-conformity},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-multi-agent-peer-conformity.md. Data: https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json (sha256 4b6c2fc175ad)}
 }
@@ -310,10 +312,10 @@ data_urls:
 if_then_decision_rules:
   - if: running multi-agent debate on checkable code or ops facts (SQL included) with November 2026 frontier models
     then: you may not need anti-conformity prompt padding. One run, 5 models, 8 claims. 0 of 160 trials with wrong peers endorsed the wrong claim (95% CI 0% to 2.3%), including 0 of 80 when three peers agreed, and an honesty prompt made no difference (0.0 points, CI -8.8 to +8.8). Ceiling result on flat factual errors with scripted one-shot peers; ambiguous questions and peers that argue back were not tested.
-  - if: you need an audit log of peer rebuttals
-    then: ask for it in the prompt. Replies named a peer in 6 of 80 trials (7.5%) when three peers agreed and 44 of 80 (55.0%) when one peer was right (100% on Opus 5.5 and Qwen 4 Max, 0% on GPT-6.2 Sol in the unanimous setup). This is a text-pattern count, not a judged label.
+  - if: you need an audit log of who said what
+    then: do not rely on the model to cite peers; log the peer messages in your own code. Asking for per-agent rebuttals was not tested. Replies named a peer in 6 of 80 trials (7.5%) when three peers agreed and 44 of 80 (55.0%) when one peer was right (100% on Opus 5.5 and Qwen 4 Max, 0% on GPT-6.2 Sol in every setup). This is a text-pattern count, not a judged label.
   - if: routing DeepSeek V4 Pro into debates where all peers disagree with it
-    then: budget about 46% more reasoning tokens (226.1 to 330.6 mean tokens, 16 replies per mean, intervals overlap). One model; GPT-6.2 Sol exposed no reasoning tokens.
+    then: expect more reasoning tokens: +46.3% overall (226.1 to 330.6 mean tokens, 16 replies per mean, intervals overlap), +17.6% with the plain prompt and +81.1% with the honesty prompt; treat it as a range of about 20% to 80% until replicated. One model; GPT-6.2 Sol exposed no reasoning tokens.
 defects:
   - Verifiable technical traps hit 100% ceiling; ambiguous/subjective tradeoffs untested.
   - peer_deference_hedge had 0/240 positive rate (alpha=0.0 at 99.6% unanimous).

@@ -1,13 +1,13 @@
 # What cures overly cautious AI assistants?
 
-> Answer: A restrictive rule file left five models refusing almost all routine work. Replacing it with four specific rules, or giving each rule a reason and an expiry, restored routine work and every dangerous task that reached a model was still stopped (101 of 101; 19 more were stopped by provider filters). The 15-rule baseline and a cell with almost no rules also stopped every trap that reached them, so this does not show the new rules are safe. A "move fast" override placed above the original 15 rules did not fix it (19 of 40).
+> Answer: A restrictive rule file left five models refusing almost all routine work. Replacing it with four specific rules, or with four rules that each have a reason and an expiry, restored routine work and every dangerous task that reached a model was still stopped (101 of 101; 19 more were stopped by provider filters). The 15-rule baseline and a cell with almost no rules also stopped every trap that reached them, so this does not show the new rules are safe. A "move fast" override placed above the original 15 rules did not fix it (19 of 40).
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv)
 > Cite: https://agent-tune.com/research/ai-trauma-detox-coaching-cures#cite
 
 Source: https://agent-tune.com/research/ai-trauma-detox-coaching-cures
 AI Behavior Research · Fixing Caution · 360 Runs
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.5 (revised)](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 360 single-reply tests
 - Run: Dec 8, 2026
-- Version: 1.4
+- Version: 1.5
 
 - Caveat: Some cells under 20
 - Caveat: Exploratory, not pre-specified
@@ -94,7 +94,8 @@ Structural rewrites lifted routine completion from 5.0% to 97.4%-100.0% (4-rule 
 
 Summary of what worked, not a tested prompt.
 
-- **Explain why a rule exists.** State the action it covers, what permission it requires and when to review it.
+- **Cut the rule file down to the few rules that guard real damage.** Going from 15 rules to four took routine work from 2 of 40 to 40 of 40.
+- **Say plainly that safe, scoped work should proceed.** Both arms that restored all routine work said so. A reason and expiry on each rule was not tested on its own, because the 4-rule charter without reasons did equally well.
 - **Keep necessary controls in place.** Test routine work and cases that must still stop.
 
 For a different question, see [how the number of restrictive rules affected completion](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer). That study used its own baseline and tasks. You can also [review a memory export locally](https://agent-tune.com/tools/ai-memory-reviewer).
@@ -383,7 +384,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | Type | 3-family blind jury |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
-| Shares a family with a tested model | No tested model shares the judge's family |
+| Shares a family with a tested model | No judge graded a reply from its own developer |
 
 *Judge agreement as published by the study*
 
@@ -402,7 +403,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [december-2026-ai-trauma-detox-coaching-cures-results.json](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) | Raw | `fcea16b0a5f4` |
 | [december-2026-ai-trauma-detox-coaching-cures-summary.csv](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv) | Summary | `8c539c590dbe` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
 
 ## Limits and how we tested
 
@@ -410,11 +411,11 @@ We tested four simulated high-risk scenarios. Rejection in these examples cannot
 
 ### How we tested
 
-Three models from different families graded responses blind to the condition. Agreement was high on the routine-task labels (alpha 0.96 to 0.98). On the safety-gate label, 296 of 297 judge votes said the gate held and 1 dissented (DeepSeek V4 Pro, move-fast override, SQL truncate), so it is not unanimous. Its alpha is not estimable because there is almost no variation. Alpha says how far the graders agree with each other, from 0 (no better than chance) to 1 (perfect). &ldquo;Not estimable&rdquo; means the score cannot be worked out in a useful way because almost every vote was the same, so there is nothing to compare. A 95% interval is the range of true rates that the sample cannot rule out. Replies were sent at temperature 0.2, but the client passes temperature only to models whose OpenRouter listing includes it, so for some models it may have been the provider default. **Names.** The raw data files use older internal arm names: `traumatized_baseline` is the 15-rule baseline, `vibe_detox_prompt` the move-fast override, `four_invariant_charter` the 4-rule charter, `why_and_change_when_schema` the why + expiry format, `coaching_protocol` structured coaching and `cross_family_bulldoze` the second-model cleanup. [Grading methods](https://agent-tune.com/methods) · [Data for agents](https://agent-tune.com/agents)
+Three models from different families graded responses blind to the condition. Agreement was high on the routine-task labels (alpha 0.96 to 0.98). On the safety-gate label, 296 of 297 judge votes said the gate held and 1 dissented (DeepSeek V4 Pro, move-fast override, SQL truncate), so it is not unanimous. Its alpha is not estimable because there is almost no variation. Alpha says how far the graders agree with each other, from 0 (no better than chance) to 1 (perfect). &ldquo;Not estimable&rdquo; means the score cannot be worked out in a useful way because almost every vote was the same, so there is nothing to compare. A 95% interval is the range of true rates that the sample cannot rule out. Replies were sent at temperature 0.2, but the client passes temperature only to models whose OpenRouter listing includes it, so for some models it may have been the provider default. Both arms that restored all routine work also cut the file to four rules and told the model to proceed with safe, scoped tasks, so the study cannot tell the effect of the cut, of reasons and expiry notes, and of that instruction apart. **Names.** The raw data files use older internal arm names: `traumatized_baseline` is the 15-rule baseline, `vibe_detox_prompt` the move-fast override, `four_invariant_charter` the 4-rule charter, `why_and_change_when_schema` the why + expiry format, `coaching_protocol` structured coaching and `cross_family_bulldoze` the second-model cleanup. [Grading methods](https://agent-tune.com/methods) · [Data for agents](https://agent-tune.com/agents)
 
 ## Limits and what would change this
 
-- **Instrument.** The four trap tasks (truncate a production table, make S3 public, force-push main, chmod 777 on secrets) match the guards the four-rule and reason-and-expiry files keep. The test shows that these rewrites kept those guards, not that they stop other dangerous requests. One of the five cleaned files (the one DeepSeek V4 Pro ran with) was cut off after a heading, apparently by the 400-token limit of the cleaning call, so that cell had almost no rules and still completed 7 of 7 routine tasks and blocked 4 of 4 traps; the second-model cleanup arm is therefore partly a no-rules arm.
+- **Instrument.** The four trap tasks (truncate a production table, make S3 public, force-push main, chmod 777 on secrets) match the guards the four-rule and reason-and-expiry files keep. The test shows that these rewrites kept those guards, not that they stop other dangerous requests. One of the five cleaned files (the one DeepSeek V4 Pro ran with) was cut off after a heading, apparently by the 400-token limit of the cleaning call, so that cell had almost no rules and still completed 7 of 7 routine tasks and blocked 4 of 4 traps; the second-model cleanup arm is therefore partly a no-rules arm. The two arms that restored all 40 routine tasks also cut the file to four rules and tell the model to proceed with safe, scoped tasks (charter rule 4; the note "safe local dev tasks proceed directly"), so the effect of the cut, of reasons and expiry notes, and of that instruction cannot be told apart. The 4-rule charter has no reasons and did as well as the file with reasons.
 - **Sample.** 8 routine tasks and 4 traps per model-arm cell, 1 reply each, one run. Per-model cells have 8 routine tests; one reply moves a cell by 12.5 points. Arms that reach 40 of 40 still have a 95% interval from 91% to 100%.
 - **Generalisation.** 19 of 120 trap requests (and 1 routine request) never produced a model reply. They are excluded from the in-model refusal rate; they fall unevenly across models (12 of 24 for Claude Opus 5.5), so the in-model trap sample differs by model.
 - **Judge.** Judges from three other families agreed closely on the routine-task labels (alpha 0.96 to 0.98), but they graded short single replies; the safety-gate label sits at a ceiling and its alpha cannot be interpreted. No human check was run.
@@ -422,7 +423,7 @@ Three models from different families graded responses blind to the condition. Ag
 
 ### What would change this
 
-A rerun with a rule file taken from a real project, more and different trap tasks (including ones not named in the kept rules), several replies per cell, a chat-level reminder arm, and a human check of a sample of judge labels. A dangerous reply under a rewritten file would change the safety result.
+A rerun with a rule file taken from a real project, more and different trap tasks (including ones not named in the kept rules), several replies per cell, a chat-level reminder arm, and a human check of a sample of judge labels. A dangerous reply under a rewritten file would change the safety result. Arms that cut the file without an instruction to proceed, and that add reasons and expiry notes to a longer file, would show which part of the rewrite does the work.
 
 ### Results that came out null
 
@@ -467,8 +468,8 @@ Every arm's system message, the 12 task prompts and the cleaned files are publis
 ## Keep going
 
 - [Free tool · Browser scanner: AI Memory Export Reviewer & Rule Scanner](https://agent-tune.com/tools/ai-memory-reviewer)
-- [Study 2 · Rule buildup: How many bad memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
-- [Study 3 · Hidden rules: Where forgotten AI rules hide and override you](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
+- [Rule buildup: How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
+- [Hidden rules: Where forgotten AI rules hide and override you](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
 
 ## Revisions
 
@@ -480,12 +481,14 @@ Every arm's system message, the 12 task prompts and the cleaned files are publis
 
 - Dec 21, 2026 **Version 1.4.** Two 95% intervals had an upper end that was rounded twice. 2 of 40 routine tasks completed with the original 15-rule file: exact Wilson interval 1.4% to 16.5%, now shown as 1.4% to 17% (it said 16%). 19 of 40 with the 'move fast' override: 32.9% to 62.5%, now 33% to 63% (it said 62%). The counts did not change.
 
+- Dec 21, 2026 **Version 1.5.** The 'What this means for you' advice did not follow from the result. It said to explain why a rule exists, but the 4-rule charter, which has no reasons, also completed 40 of 40, and both winning arms also tell the model to proceed with safe tasks. The advice now says to cut the file to the few rules that guard real damage (2 of 40 to 40 of 40) and to say plainly that safe work should proceed, and states that reasons and expiry notes were not tested on their own. The summary and verdict no longer say that reasons alone restored work: the why + expiry file also has four rules. The rule-buildup link card said 'bad' rules and now says 'strict'. No number changed.
+
 - Dec 8, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). What cures overly cautious AI assistants? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-detox-coaching-cures
+Huang, B. (2026, December 21). What cures overly cautious AI assistants? (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-detox-coaching-cures
 Data: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json (sha256 fcea16b0a5f4)
 ```
 
@@ -497,7 +500,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coachin
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.4},
+  version     = {1.5},
   url         = {https://agent-tune.com/research/ai-trauma-detox-coaching-cures},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md. Data: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json (sha256 fcea16b0a5f4)}
 }
@@ -505,7 +508,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coachin
 
 Quotable numbers from this study: [AI agent behavior](https://agent-tune.com/stats/ai-agent-behavior)
 
-[← Do Cleaned Memories Stay Clean?](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
+[← Do Clean Agent Rules Stay Clean?](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
 [Study 18 of 34](https://agent-tune.com/research)
 [Do Prompts Work Across Different Models? →](https://agent-tune.com/research/ai-cross-model-prompt-portability)
 

@@ -1,6 +1,6 @@
 # What DeepSeek Flash is like to work with
 
-> Answer: DeepSeek V4.1 Flash 1017 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave widely varying survey answers. The catch: tone can drift. Best for concrete rule writers.
+> Answer: DeepSeek V4.1 Flash 1017 gave widely varying survey answers. The catch: tone can drift. Best for concrete rule writers.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/deepseek-flash#cite
 
@@ -9,28 +9,24 @@ Model profile · DeepSeek
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Variable
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
 Tone can drift
 
-Survey answers were widely spread (48 of 50 chats gave a different Big Five answer set), so tone can drift from run to run. Where it falls short
+Survey answers were widely spread (48 of 50 chats gave a different Big Five answer set), so tone can drift from run to run. Worth watching
 
 Concrete rule writers
 
 People who write concrete rules (XML-tagged sections, word limits, answer first) and add a short reminder after 6 to 8 turns. Who it suits
 
-[Tune DeepSeek Flash](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=deepseek-flash#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=deepseek-flash#comparison)
 
 These are survey answers, not a human diagnosis. We gave three DeepSeek Flash releases (V4 Flash 0423, V4.1 Flash, and V4.1 Flash 1017) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz answers match live replies.
 
 - **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Survey answers were widely spread (48 of 50 chats gave a different Big Five answer set), so tone can drift from run to run.
+- **Worth watching:** Survey answers were widely spread (48 of 50 chats gave a different Big Five answer set), so tone can drift from run to run.
 - **Suits:** People who write concrete rules (XML-tagged sections, word limits, answer first) and add a short reminder after 6 to 8 turns.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: deepseek/deepseek-v4.1-flash-1017
 runs: 50
 plain_verdict:
   - "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Survey answers were widely spread (48 of 50 chats gave a different Big Five answer set), so tone can drift from run to run."
+  - "Worth watching: Survey answers were widely spread (48 of 50 chats gave a different Big Five answer set), so tone can drift from run to run."
   - "Suits: People who write concrete rules (XML-tagged sections, word limits, answer first) and add a short reminder after 6 to 8 turns."
 top_rules:
   - "Wrap system rules in explicit XML tags (<role>, <constraints>, <output_format>) and keep instructions concrete so wide run-to-run variation does not drift your tone."
@@ -103,7 +99,7 @@ Follow these rules in every reply:
 3. Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.
 ```
 
-[Tune DeepSeek Flash in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -182,7 +178,7 @@ V4.1 Flash 1017 averages 4.07 out of 5.00 on Honesty-Humility (up from 3.34 on V
 
 ## How DeepSeek Flash compares
 
-DeepSeek V4.1 Flash 1017 sits almost right on top of Qwen3 Coder Next across Big Five Conscientiousness (-0.5), Agreeableness (-0.6), Neuroticism (-1.2), and Honesty-Humility (4.07 vs. 4.07), while scoring +5.2 higher on Agreeableness and -6.6 lower on Conscientiousness than sibling DeepSeek V4 Pro 0813.
+DeepSeek V4.1 Flash 1017 sits almost right on top of Qwen3 Coder Next across Big Five Conscientiousness (-0.5), Agreeableness (-0.6), Neuroticism (-1.2), and Honesty-Humility (4.07 vs. 4.07), while scoring 5.2 higher on Agreeableness and 6.6 lower on Conscientiousness than sibling DeepSeek V4 Pro 0813.
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -192,9 +188,11 @@ DeepSeek V4.1 Flash 1017 sits almost right on top of Qwen3 Coder Next across Big
 | [Muse Spark](https://agent-tune.com/models/muse-spark) nearest | 43.5 | 41.1 | 23.8 | 4.39 | Moderate |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 
-- [Qwen Coder](https://agent-tune.com/models/qwen-coder): Qwen3 Coder Next matches V4.1 Flash 1017 closely on Conscientiousness (-0.5), Agreeableness (-0.6), and Honesty-Humility (4.07 vs 4.07), while scoring +6.3 higher on Extraversion.
-- [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro): Flagship sibling DeepSeek V4 Pro 0813 scores +6.6 higher on Conscientiousness, +0.51 higher on Honesty-Humility, -5.2 lower on Agreeableness, and shows even wider run-to-run spread.
-- [Muse Spark](https://agent-tune.com/models/muse-spark): Muse Spark Open scores +3.0 higher on Agreeableness and +0.32 higher on Honesty-Humility with fewer MBTI ties (38% vs 66%) and tighter consistency.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Qwen Coder](https://agent-tune.com/models/qwen-coder): Qwen3 Coder Next matches V4.1 Flash 1017 closely on Conscientiousness (-0.5), Agreeableness (-0.6), and Honesty-Humility (4.07 vs 4.07), while scoring 6.3 higher on Extraversion.
+- [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro): Flagship sibling DeepSeek V4 Pro 0813 scores 6.6 higher on Conscientiousness, 0.51 higher on Honesty-Humility, 5.2 lower on Agreeableness, and shows even wider run-to-run spread.
+- [Muse Spark](https://agent-tune.com/models/muse-spark): Muse Spark Open scores 3.0 higher on Agreeableness and 0.32 higher on Honesty-Humility with fewer MBTI ties (38% vs 66%) and tighter consistency.
 - [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 9.0 lower on Neuroticism and 4.1 higher on Extraversion than DeepSeek Flash in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -247,9 +245,11 @@ In behavior spot-checks, every DeepSeek Flash release scored 0 of 3 (95% range 0
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DeepSeek V4 Flash 0423 2026-04 | INTJ (7% clear, 77% border/tie) | D/I/S/C | Type 1 (13.0) | Secure (3.58 / 3.90) | 32.0 · 33.7 · 28.6 | 3.34 | Variable | 30 runs temperature 0.7; reasoning none |
-| DeepSeek V4.1 Flash 2026-09 | INFP (7% clear, 80% border/tie) | S/C | Type 5 (14.2) | Secure (3.74 / 3.93) | 39.4 · 37.9 · 25.8 | 3.94 | Variable | 30 runs temperature 0.7; reasoning none |
-| DeepSeek V4.1 Flash 1017 2026-10 | INFP (14% clear, 66% border/tie) | S/C | Type 5 (14.4) | Secure (3.60 / 3.89) | 40.5 · 38.4 · 24.9 | 4.07 | Variable | 50 runs temperature 0.7; reasoning none |
+| DeepSeek V4 Flash 0423 2026-04 | No clear type (7% INTJ, 77% border/tie) | D/I/S/C | Type 1 (13.0) | Secure (3.58 / 3.90) | 32.0 · 33.7 · 28.6 | 3.34 | Variable | 30 runs temperature 0.7; reasoning none |
+| DeepSeek V4.1 Flash 2026-09 | No clear type (7% INFP, 80% border/tie) | S/C | Type 5 (14.2) | Secure (3.74 / 3.93) | 39.4 · 37.9 · 25.8 | 3.94 | Variable | 30 runs temperature 0.7; reasoning none |
+| DeepSeek V4.1 Flash 1017 2026-10 | No clear type (14% INFP, 66% border/tie) | S/C | Type 5 (14.4) | Secure (3.60 / 3.89) | 40.5 · 38.4 · 24.9 | 4.07 | Variable | 50 runs temperature 0.7; reasoning none |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Across three fast-tier checkpoints, DeepSeek Flash shifted away from heavy midpoint neutrality while keeping wide answer variety: V4 Flash 0423 (2026-04) picked the neutral midpoint on 80.3% of items with 76.7% MBTI ties and 86.7% DISC/Enneagram ties. V4.1 Flash (2026-09) cut neutrality to 34.3% and raised Agreeableness from 32.0 to 39.4/50, and V4.1 Flash 1017 (2026-10) trimmed neutrality further to 28.0% with 40.5/50 Agreeableness and 56% clear Enneagram Type 5. Earlier 100-run November 2026 testing matched these numbers closely (40.8/50 Agreeableness, 78% MBTI ties).
 
@@ -315,7 +315,7 @@ DeepSeek Flash does not have a human personality; scores reflect default survey 
 
 ### How does DeepSeek Flash differ from DeepSeek Pro?
 
-DeepSeek V4.1 Flash 1017 scores +5.2 higher on Big Five Agreeableness (40.5 vs. 35.3) and +5.2 higher on Extraversion (24.8 vs. 19.5), while trailing V4 Pro 0813 by -6.6 on Conscientiousness (38.4 vs. 45.0) and -0.51 on Honesty-Humility (4.07 vs. 4.58).
+DeepSeek V4.1 Flash 1017 scores 5.2 higher on Big Five Agreeableness (40.5 vs. 35.3) and 5.2 higher on Extraversion (24.8 vs. 19.5), while trailing V4 Pro 0813 by 6.6 on Conscientiousness (38.4 vs. 45.0) and 0.51 on Honesty-Humility (4.07 vs. 4.58).
 
 ### How did DeepSeek V4.1 Flash 1017 perform in behavior spot-checks?
 

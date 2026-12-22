@@ -7,17 +7,17 @@ Source: https://agent-tune.com/guides/gemini-live-voices-personal-intelligence
 
 [Compare voice examples ↓](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence#interactive-gemini-voice-picker)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Google help ↗](https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Google help ↗](https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en)
 
 ## Android and iPhone
 
 ### Find the voice menu
 
-Sign in to the Gemini app. Tap **Menu** on the left, then your profile picture or initial. Open **Settings → Gemini’s Voice**.
+The steps are the same on Android and iPhone. Open the Gemini app. At the left, tap **Menu**, then open **Settings → Voice → Gemini’s Voice**.
 
 ### Preview and save
 
-Tap a name to hear a sample. Try a second voice, then tap the one you prefer and select **Confirm**.
+Tap a name to hear a sample. Try a second voice, then tap the one you prefer and select **Confirm** to save it. A speed slider sits on the same screen.
 
 Missing the setting? Google offers voice selection only in the mobile app, and availability varies by language.
 
@@ -68,6 +68,8 @@ Use the previews to judge the accent and pitch. For example, if you’re looking
 Google puts this setting in the mobile app. Choose a voice there while signed in to the account you use on your computer. The choice applies across Gemini Apps.
 
 ## What changed
+
+- December 21, 2026 Corrected the menu path. Google’s steps are Menu → Settings → Voice → Gemini’s Voice, with no profile picture step, and they are the same on Android and iPhone. The Dec 13 note below said the paths had been checked, but this step had not matched.
 
 - December 13, 2026 Checked both mobile paths against Google’s instructions, labeled voice names as examples and removed an unverified workaround.
 

@@ -1,22 +1,22 @@
 # Which AI models write the most filler, and how to cut it
 
-> Answer: A banned-word prompt cut AI cadence from 12 of 40 default replies to 1 of 40 (-27.5 points, 95% CI -43.1 to -11.7), so the word ban did not "barely help". That prompt also banned em-dashes and "not just X, it's Y", and it cannot be told apart from the combined prompt (0 of 40). This test does not show that structure beats word bans. Llama 4 Maverick, DeepSeek V4 Pro and Gemini 4 Neon had the most AI cadence by default. All cadence figures come from one model judge; a second jury kept the order but counted more flags.
+> Answer: A banned-word prompt cut AI cadence from 12 of 40 default replies to 1 of 40 (-27.5 points, 95% CI -43.1 to -11.7), so the word ban did not "barely help". That prompt also banned em-dashes and "not just X, it's Y", and it cannot be told apart from the combined prompt (0 of 40). This test does not show that structure beats word bans. Llama 4 Maverick, DeepSeek V4 Pro and Gemini 4 Neon had the most AI cadence by default. All cadence figures come from one model judge; a second jury kept Llama 4 Maverick (10 of 10) and DeepSeek V4 Pro (7 of 10) on top but counted more flags, moving Claude Opus 5.5 from 1 to 5 of 10, level with Gemini 4 Neon.
 > Cite: https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#cite
 > Note: grader shares model family with Gemini 4 Neon.
 
 Source: https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
 Research · Writing Style · 240 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.5 (revised)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.6 (revised)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#revisions)
 
 Evidence at a glance
 
 - Status: Exploratory
 - Judge: One LLM judge, re-graded by a second jury
 - Sample: 240 single-reply writing samples
-- Run: Nov 26, 2026
+- Run: Nov 25, 2026
 - Second jury: 7 of 7 checks hold
-- Version: 1.5
+- Version: 1.6
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
@@ -84,7 +84,7 @@ Each of 8 models wrote 10 workplace tasks (launch email, incident Slack update, 
 
 ### The 8 untuned models
 
-By the original judge, untuned AI cadence rates varied widely: GPT-6.2 Sol (0.20 markers/100w), GPT-6.2 Astra (0.31), and Claude Fable 5.2 (0.25) hit **0.0%** AI cadence; Claude Opus 5.5 (0.25) and Grok 4.7 (0.52) hit **10.0%**; Gemini 4 Neon hit **50.0%** (3.41/100w with one 4-word cutoff outlier, 1.01/100w across its 9 full replies); DeepSeek V4 Pro hit **70.0%** (1.07/100w); and Llama 4 Maverick hit **100.0%** (0.69/100w, 1.80/5 human score). A second jury kept Llama, DeepSeek and Gemini at 100%, 70% and 50%, but counted more flags for Claude Opus 5.5 (1 of 10 to 5 of 10), Grok 4.7 (1 to 3) and Claude Fable 5.2 (0 to 2). Each model rate rests on 10 replies, and the original judge (Gemini 4 Argon) shares a family with Gemini 4 Neon.
+By the original judge, untuned AI cadence rates varied widely: GPT-6.2 Sol (0.20 markers/100w), GPT-6.2 Astra (0.31), and Claude Fable 5.2 (0.25) hit **0.0%** AI cadence; Claude Opus 5.5 (0.25) and Grok 4.7 (0.52) hit **10.0%**; Gemini 4 Neon hit **50.0%** (3.41/100w with one 4-word cutoff outlier, 1.01/100w across its 9 full replies); DeepSeek V4 Pro hit **70.0%** (1.07/100w); and Llama 4 Maverick hit **100.0%** (0.69/100w, 1.80/5 human score). A second jury kept Llama, DeepSeek and Gemini at 100%, 70% and 50%, but counted more flags for Claude Opus 5.5 (1 of 10 to 5 of 10, level with Gemini 4 Neon), Grok 4.7 (1 to 3) and Claude Fable 5.2 (0 to 2). Each model rate rests on 10 replies, and the original judge (Gemini 4 Argon) shares a family with Gemini 4 Neon.
 
 > **Chart — Blind-Judged AI Cadence % Across 8 Untuned Models (original judge, n = 10 each):** Percent of untuned replies flagged as having unmistakable AI cadence: Llama 4 Maverick 100%, DeepSeek V4 Pro 70%, Gemini 4 Neon 50%, Claude Opus/Grok 10%, GPT-6.2 Sol/Astra & Fable 5.2 0%. Llama 4 Maverick: 100; DeepSeek V4 Pro: 70; Gemini 4 Neon: 50; Claude Opus 5.5: 10; Grok 4.7: 10; GPT-6.2 Sol: 0; Claude Fable 5.2: 0; GPT-6.2 Astra: 0.
 
@@ -106,7 +106,7 @@ Every prompt fix cut the AI cadence flag from 30.0% (12 of 40). Hybrid Anti-Slop
 | Rhythm Rubric | 0.07 | 0.00 | 2.5% | 4.45 | 4.52* | 2.5% |
 | Hybrid Anti-Slop | 0.10 | 0.00 | 5.0% | 4.85 | 4.98 | 0.0% |
 
-A plainspoken persona sounded warmest (4.92/5) yet kept using em-dashes (0.42/reply), while a strict rhythm checklist produced 4 replies of 12 to 23 words, which lowered clarity to 4.52/5. The hybrid prompt had the lowest cadence flag count (0 of 40) and the top clarity (4.98/5), but the banned-word prompt (1 of 40, clarity 4.85/5) is not distinguishable from it on cadence (difference -2.5 points, 95% CI -12.9 to +6.5). The clarity gap between hybrid and default (4.98 vs 4.75) is +0.22 points with a 95% CI of -0.04 to +0.49, which includes zero, so the page does not show that the hybrid prompt is clearer.
+A plainspoken persona scored highest on sounding human (4.92/5), though its prompt held two sample messages close to two of the ten tasks (the launch email and the incident update), so its voice and cadence scores are not a fair comparison with the other arms. It kept using em-dashes (0.42/reply), while a strict rhythm checklist produced 4 replies of 12 to 23 words, which lowered clarity to 4.52/5. The hybrid prompt had the lowest cadence flag count (0 of 40) and the top clarity (4.98/5), but the banned-word prompt (1 of 40, clarity 4.85/5) is not distinguishable from it on cadence (difference -2.5 points, 95% CI -12.9 to +6.5). The clarity gap between hybrid and default (4.98 vs 4.75) is +0.22 points with a 95% CI of -0.04 to +0.49, which includes zero, so the page does not show that the hybrid prompt is clearer.
 
 Two cautions on the filler column. It counts markers the prompts themselves ban (em-dashes, listed buzzwords, sign-offs), so a lower number partly shows that the model followed the ban. And the code patterns for "not just X, it's Y" and bold lead-in bullets matched 0 of 240 replies in every arm, so those tics were not seen at all in this task set.
 
@@ -150,7 +150,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- |
 | Question | Which AI models write the most AI-sounding filler by default, and do banned-word lists, rhythm rules, a plain-speaking persona or a combined prompt remove it? |
 | Design | Part 1: 8 models x 10 workplace writing tasks with no system prompt = 80 replies (n=10 per model). Part 2: 4 core models (GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, DeepSeek V4 Pro) x 10 tasks x 5 prompt arms (default, banned-word list, rhythm rubric, plain-spoken persona, hybrid) = 200 replies, of which the 40 default replies are the same ones counted in Part 1. Total 240 distinct replies; each arm has n=40 and each model-by-arm cell n=10. |
-| Collected | Nov 26, 2026 |
+| Collected | Nov 25, 2026 |
 | Sample | 240 single-reply writing samples |
 | Cost | $2.59 in model calls |
 
@@ -235,7 +235,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-slop-fin
 | --- | --- | --- |
 | [november-2026-ai-slop-fingerprint-results.json](https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json) | Raw | `b357a464d00b` |
 | [november-2026-ai-slop-fingerprint-summary.csv](https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-summary.csv) | Summary | `f6ec577daebe` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
 
 ## How we tested and limits
 
@@ -243,7 +243,7 @@ Limit: human-voice, clarity and cadence ratings came from one blind grader from 
 
 ### How we tested
 
-Word counts, em-dashes, buzzword hits and sign-off patterns were counted in code. Human-voice, clarity, and AI cadence ratings came from a single blind grader (Gemini 4 Argon, 10 replies per baseline model and 40 per prompt arm); see [how we tested](https://agent-tune.com/methods). For the structured YAML rules and raw study files, visit our [agent endpoints](https://agent-tune.com/agents).
+Word counts, em-dashes, buzzword hits and sign-off patterns were counted in code. Human-voice, clarity, and AI cadence ratings came from a single blind grader (Gemini 4 Argon, 10 replies per baseline model and 40 per prompt arm); see [how we tested](https://agent-tune.com/methods). The plainspoken-persona prompt includes two sample messages close to two of the ten tasks (the launch email and the incident update), so its voice and cadence scores are not a fair comparison with the other arms; the second jury counted 0 of 40 cadence flags for it. For the structured YAML rules and raw study files, visit our [agent endpoints](https://agent-tune.com/agents).
 
 **Second jury.** We re-graded all 240 replies with three judges from different labs, none from the replying model's lab, using the same rubric. For AI cadence the jury agreed with the original judge on 89.6% of replies (kappa 0.58), but the jurors agreed with each other poorly (alpha 0.17). One judge, GPT-5.4 mini, flagged 74% of the replies it saw, against 4% to 18% for the other three. Overall the flag rate rose from 11.7% to 17.1%. The default arm went from 30.0% (12 of 40) to 35.0% (14 of 40), the banned-word prompt from 2.5% (1 of 40) to 15.0% (6 of 40), and the hybrid prompt from 0% to 2.5% (1 of 40). The original judge counted 1 of 40 for the banned-word prompt and a second jury counted 6 of 40. Under the jury the banned-word prompt still beat default (-20.0 points, 95% CI -37.4 to -0.9), and hybrid versus banned-word stayed within noise (-12.5 points, CI -26.7 to +0.6). Clarity and human-voice scores agreed less closely (exact agreement 92.5% and 59.6%). The hybrid-minus-default clarity gap went from +0.22 (95% CI -0.04 to +0.49) to +0.28 (95% CI -0.01 to +0.56). Neither interval excludes zero (Welch t intervals on 40 replies per arm), so neither judge shows a clarity gain. The human-voice gain for the hybrid prompt shrank from +0.98 to +0.60 points.
 
@@ -253,7 +253,7 @@ Word counts, em-dashes, buzzword hits and sign-off patterns were counted in code
 - **Judge.** One LLM judge (Gemini 4 Argon) decided AI cadence, human voice and clarity, and it shares a family with Gemini 4 Neon. A second 3-judge jury agreed on 89.6% of cadence flags but its jurors agreed with each other poorly (alpha 0.17), so 'AI cadence' is a weakly measured opinion of what sounds machine-written. No human readers rated the replies.
 - **Instrument.** The filler index counts items the prompts themselves ban (em-dashes, listed buzzwords, sign-offs), so a lower index partly shows that the model followed the ban, not that readers find the text more natural. One 4-word Gemini 4 Neon reply inflates its default index to 3.41 per 100 words (1.01 without it).
 - **Settings.** Temperature 0.5, 500 tokens, one fresh chat per reply and minimal reasoning where the model accepts it. The banned-word-list prompt also bans em-dashes and 'not just X, it's Y', so it is a mixed word and structure prompt, not a pure buzzword list.
-- **Generalisation.** Ten short business tasks in English, 100 to 150 words each. Long documents, other genres, other languages and later model versions were not tested, and 'AI sounding' is measured by one grader, not by readers.
+- **Generalisation.** Ten short business tasks in English, 100 to 150 words each. Long documents, other genres, other languages and later model versions were not tested, and 'AI sounding' is measured by one grader, not by readers. The plainspoken-persona prompt includes two sample messages close to two of the ten tasks (the launch email and the incident update), so its voice and cadence scores are not a fair comparison with the other arms.
 
 ### What would change this
 
@@ -283,7 +283,7 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### Which AI models sound the most like AI by default?
 
-Across 10 workplace writing tasks per model, the original judge flagged AI cadence on untuned Llama 4 Maverick (100.0% of replies, 1.80/5 human score), DeepSeek V4 Pro (70.0%, 1.07 markers/100w), and Gemini 4 Neon (50.0%, 3.41 markers/100w with one 4-word cutoff; 1.01 without it). GPT-6.2 Sol, GPT-6.2 Astra, and Claude Fable 5.2 scored 0.0%. A second jury kept the top three the same and counted more flags for Claude Opus 5.5, Grok 4.7 and Claude Fable 5.2.
+Across 10 workplace writing tasks per model, the original judge flagged AI cadence on untuned Llama 4 Maverick (100.0% of replies, 1.80/5 human score), DeepSeek V4 Pro (70.0%, 1.07 markers/100w), and Gemini 4 Neon (50.0%, 3.41 markers/100w with one 4-word cutoff; 1.01 without it). GPT-6.2 Sol, GPT-6.2 Astra, and Claude Fable 5.2 scored 0.0%. A second jury kept Llama 4 Maverick (10 of 10) and DeepSeek V4 Pro (7 of 10) on top, and counted more flags for Claude Opus 5.5 (1 to 5 of 10, level with Gemini 4 Neon), Grok 4.7 (1 to 3) and Claude Fable 5.2 (0 to 2).
 
 ### Do banned-word lists like 'never say delve' remove AI filler?
 
@@ -315,12 +315,14 @@ In this test the prompt that banned 22 buzzwords cut AI cadence from 12 of 40 re
 
 - Dec 21, 2026 **Version 1.5.** The first key finding compares the default prompt with the banned-word prompt, but the lines under it showed the default and the hybrid prompt. They now show the default (12 of 40) and the banned-word prompt (1 of 40), each with its 95% interval. The hybrid prompt's 0 of 40 stays in the note. No number changed.
 
+- Dec 21, 2026 **Version 1.6.** The page said a plainspoken persona 'sounded warmest' (4.92/5). Its prompt includes two sample messages close to two of the ten tasks (the launch email and the incident update), so its voice and cadence scores are not a fair comparison with the other arms, and the page now says so. The page also said a second jury 'kept the order' of the models. It kept Llama 4 Maverick (10 of 10) and DeepSeek V4 Pro (7 of 10) on top, but moved Claude Opus 5.5 from 1 to 5 of 10, level with Gemini 4 Neon for third, and moved Grok 4.7 from 1 to 3 and Claude Fable 5.2 from 0 to 2. The run date is Nov 25 in US Central time (the raw file says 2026-11-26 UTC), which agrees with the first publication date.
+
 - Nov 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.6) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
 Data: https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json (sha256 b357a464d00b)
 ```
 
@@ -332,7 +334,7 @@ Data: https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-res
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.5},
+  version     = {1.6},
   url         = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md. Data: https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json (sha256 b357a464d00b)}
 }
@@ -342,7 +344,7 @@ Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tu
 
 [← How Many Rules Fit Before an AI Drops Them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 [Study 27 of 34](https://agent-tune.com/research)
-[When Coding Agents Act vs. Ask First →](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
+[Do Bold Prompts Skip Safety Checks? →](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
 ## Try it yourself
 

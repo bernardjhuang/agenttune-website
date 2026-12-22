@@ -1,4 +1,4 @@
-# MBTI-style — AgentTune OEJTS adaptation
+# Free 16-type (MBTI-style) test.
 
 Instrument: `agenttune-mbti-legacy@1.0.0`. Scorer: `1.0.0`. Definition SHA-256: `f6a4a50959c1a27c15274360f14b54b16c848408de96b6964b286262e65aed07`.
 
@@ -69,7 +69,7 @@ The page links each result to this template. Keys are the result as the page com
 | INTP | [INTP Logician template](https://agent-tune.com/library/mbti/intp) | https://agent-tune.com/library/mbti/intp.md |
 | INFJ | [INFJ Advocate template](https://agent-tune.com/library/mbti/infj) | https://agent-tune.com/library/mbti/infj.md |
 | INFP | [INFP Mediator template](https://agent-tune.com/library/mbti/infp) | https://agent-tune.com/library/mbti/infp.md |
-| ISTJ | [ISTJ Inspector template](https://agent-tune.com/library/mbti/istj) | https://agent-tune.com/library/mbti/istj.md |
+| ISTJ | [ISTJ Logistician template](https://agent-tune.com/library/mbti/istj) | https://agent-tune.com/library/mbti/istj.md |
 | ISTP | [ISTP Virtuoso template](https://agent-tune.com/library/mbti/istp) | https://agent-tune.com/library/mbti/istp.md |
 | ISFJ | [ISFJ Defender template](https://agent-tune.com/library/mbti/isfj) | https://agent-tune.com/library/mbti/isfj.md |
 | ISFP | [ISFP Adventurer template](https://agent-tune.com/library/mbti/isfp) | https://agent-tune.com/library/mbti/isfp.md |

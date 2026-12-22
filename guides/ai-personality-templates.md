@@ -28,12 +28,12 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2
 | [25 Specialist Agent Roles](https://agent-tune.com/library/roles/) | `CLAUDE.md`, `AGENTS.md`, Projects | 25 MIT role starters (Backend, PM, Reviewer, SRE) |
 | [Meta Muse Soul.md](https://agent-tune.com/guides/muse-soul-md-templates) | Identity → Soul | 20 templates · 4 `.md` files · [Safe Merge Editor](https://agent-tune.com/tools/muse-soul-md-editor) |
 | [Meta Muse Identity.md](https://agent-tune.com/guides/muse-identity-md-avatar-name) | Identity → Edit | 3-file kit builder · 4 `.md` starters |
-| [Claude Personal Preferences](https://agent-tune.com/guides/claude-personality) | Settings → Profile → Personal preferences | 7 prompts · Project starters · Voice setup |
+| [Claude Instructions](https://agent-tune.com/guides/claude-personality) | Settings → Your Claude → Instructions | 7 prompts · Project starters · Voice setup |
 | [ChatGPT Box 1 + Box 2](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) | Personalization → Custom Instructions | 20 role pairs · 3 Project templates · 4 `.md` files |
-| [Grok](https://agent-tune.com/guides/grok-personality-settings) & [Grok Bot](https://agent-tune.com/guides/grokbot-personality) | Customize Grok & Bot Description | 6 Grok prompts · Grok Bot 3-part format |
-| [Gemini Gems & Saved Info](https://agent-tune.com/guides/gemini-gems-system-instructions-templates) | Personal Intelligence, Gems & `GEMINI.md` | 20 templates · 4 `.md` downloads |
+| [Grok](https://agent-tune.com/guides/grok-personality-settings) & [Grok Bot](https://agent-tune.com/guides/grokbot-personality) | Customize Grok, or tell your Grok Bot in chat | 6 Grok prompts · Grok Bot 3-part format |
+| [Gemini skills & everyday rules](https://agent-tune.com/guides/gemini-gems-system-instructions-templates) | Personal Intelligence, skills & `GEMINI.md` | 20 templates · 4 `.md` downloads |
 | [Codex AGENTS.md](https://agent-tune.com/guides/codex-agents-md-guide) & [CLAUDE.md](https://agent-tune.com/guides/claude-code-personality) | Repo `AGENTS.md` & `CLAUDE.md` | 6 stack starters · 43 output styles |
-| [OpenRouter & Open-Source](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates) | API system prompt or Ollama `Modelfile` | 20 model-tuned configs · Interactive Matcher |
+| [OpenRouter & open-weight models](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates) | API system prompt or Ollama `Modelfile` | 20 model-tuned configs · Interactive Matcher |
 | [Character Voices (85/15)](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman) | `Soul.md` / Projects / `CLAUDE.md` | 16 prompts (TARS, JARVIS, Sherlock, Feynman) |
 | [Anti-Sycophancy & Pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) | Any AI app | 12 pushback prompts · [Pushback Quiz](https://agent-tune.com/tests/pushback-conflict-style) |
 | [Socratic & Feynman Tutors](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts) | Projects, Gems & Study Rooms | 14 tutoring & debugging templates |
@@ -67,14 +67,14 @@ If you only paste one portable block across ChatGPT, Claude, Meta Muse, Gemini, 
 ## Three habits that keep templates working.
 
 1. **Keep global rules short (5–8 bullets):** Put everyday directness in global settings; save character voices for dedicated rooms.
-2. **Keep specialist roles in Projects, Gems & Spaces:** Isolate tutors or code reviewers so they do not spill into everyday chats.
+2. **Keep specialist roles in Projects or skills:** Isolate tutors or code reviewers so they do not spill into everyday chats.
 3. **Use marker comments in repos:** Wrap personal rules in `<!-- agenttune:preferences:start -->` in shared repo files so team build steps stay untouched.
 
 ## Questions people ask
 
 ### Which AI personality templates make the biggest difference first?
 
-Start with Meta Muse Soul.md, Claude Personal Preferences, or ChatGPT Custom Instructions. Rules for answer-first order, honest pushback, and admitting unknowns improve almost every chat.
+Start with Meta Muse Soul.md, Claude Instructions, or ChatGPT Custom Instructions. Rules for answer-first order, honest pushback, and admitting unknowns improve almost every chat.
 
 ### Should I overwrite my entire Soul.md or CLAUDE.md when adding a template?
 

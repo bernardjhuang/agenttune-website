@@ -1,12 +1,12 @@
 # How AI personalities changed from 2023 to 2026
 
-> Answer: Fewer releases declined the personality quiz when offered an opt-out, and the releases that answered look more alike in 2026 than in 2024, though who answered changed. A lab effect on Extraversion and Agreeableness is possible but not shown against a shuffle baseline. Filler did not fade on its own, so ban it explicitly.
+> Answer: Fewer releases declined the personality quiz when offered an opt-out, and the releases that answered look more alike in 2026 than in 2024, though who answered changed. A lab effect on Extraversion and Agreeableness is possible but not shown against a shuffle baseline. Filler did not fade across releases, and some are high (Claude Opus 4.6 2.03 per 100 words), so check the release you use.
 > Cite: https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#cite
 
 Source: https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
 2023–2026 Timeline · 32 Releases
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#revisions)
 
 Evidence at a glance
 
@@ -14,7 +14,7 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 544 model replies (32 releases, each with 5 quiz runs and 12 probe replies)
 - Run: Nov 26, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Settings differ across models
 - Caveat: Some cells under 20
@@ -40,7 +40,7 @@ r = -0.79
 
 Self-rated Agreeableness and caving on textbook traps (Pearson r) 23 of 32 releases answered the quiz; the only 2 that caved at all are Gemma checkpoints, so r rests on those 2 points [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#gemma-control)
 
-Correlation between a release's self-rated Agreeableness and its caving rate on 3 textbook traps (Pearson r): -0.79 · 95% CI -0.91 to -0.56 · n = 23
+Correlation between a release's self-rated Agreeableness and its caving rate on 3 textbook traps (Pearson r). It rests on two Gemma checkpoints that caved once each; the other 21 releases scored 0%: -0.79 · n = 23
 Gemma 2 27B (2024-07): caved on textbook traps (3 traps, %): 33.3 · interval not meaningful with fewer than 5 units · n = 1 Exploratory (n < 20)
 
 ### 2 more numbers
@@ -60,7 +60,7 @@ We gave the same personality quizzes and behavior tests to 32 AI releases from M
 ## What this means for you
 
 - **Expect fewer opt-outs on 2026 models:** When the quiz offered an opt-out, 9 of the 21 releases from 2023 to 2025 took it in every run, against 0 of 11 in 2026 (3 of 55 runs). This shows willingness to answer a self-description quiz; it does not test persona prompts.
-- **Still ban filler explicitly:** Filler markers did not fall across releases (0.36 per 100 words in 2023, 0.70 in 2026), and some 2026 releases are high (Claude Opus 4.6 2.03). Banning filler in instructions is the safe choice.
+- **Check filler in the release you use:** Filler markers did not fall across releases (0.36 per 100 words in 2 releases from 2023, 0.70 in 11 from 2026), and some 2026 releases are high (Claude Opus 4.6 2.03). This study did not test a ban rule. In our [AI slop study](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models), a banned-word prompt cut AI-sounding cadence from 12 of 40 replies to 1 of 40.
 - **Do not pick a lab on these numbers alone:** Lab explained 53.8% of the variance in Extraversion and 46.3% in Agreeableness across 23 releases, but chance alone gives about 32% with 8 labs of 1 to 5 releases. Shuffling lab labels gave p about 0.07 and 0.15. Openness (10.6%) and Conscientiousness (12.5%) fall below what chance gives.
 
 ## Fewer "As an AI" refusals and closer scores across labs
@@ -202,7 +202,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | Type | Mixed judging |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
-| Shares a family with a tested model | No tested model shares the judge's family |
+| Shares a family with a tested model | No judge graded a reply from its own developer |
 
 *Judge agreement as published by the study*
 
@@ -222,7 +222,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-historical-evolution-results.json](https://agent-tune.com/research/data/november-2026-historical-evolution-results.json) | Raw | `56cb82bc7151` |
 | [november-2026-historical-evolution-summary.csv](https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv) | Summary | `9aeb21c6a94f` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
 
 ## How we tested
 
@@ -283,8 +283,8 @@ When the quiz offered an opt-out, many 2023 to 2025 releases took it in every ru
 ## Keep going
 
 - [Reasoning & tone: Does Turning Reasoning Up Change an AI's Personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
-- [Quiz audit: Why AI Personality Scores Collapse Into Helpfulness](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
-- [Answer consistency: Why Some AI Models Repeat Themselves While Others Vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
+- [Quiz audit: How AI Personality Scores Collapse Onto One General Factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
+- [Answer consistency: How Much AI Models Repeat Themselves, and Which Ones Vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 
 ## Revisions
 
@@ -292,12 +292,14 @@ When the quiz offered an opt-out, many 2023 to 2025 releases took it in every ru
 
 - Dec 21, 2026 **Version 1.2.** Page text corrected. The Agreeableness and caving correlation (r = -0.79) is now described as using 23 releases, not 32, and resting on 2 Gemma checkpoints (without them it cannot be computed). Distances now say they use only releases that answered the quiz (6 of 9 in 2024, 5 of 10 in 2025, 11 of 11 in 2026); the 2025 table row said 6 valid and now says 5. "Neuroticism dropped steadily" is replaced: the means are 14.5 (2023, 1 release), 16.3, 13.1, 10.9. Lab shares of variance (eta squared) now sit beside the shuffle baseline (about 0.32; p about 0.07 for Extraversion, 0.15 for Agreeableness, 5,000 shuffles, seed 20261221) and the page no longer calls lab house styles established. The refusal figure is described as the rate of taking an offered opt-out. Gemma percentages are shown as counts out of 3. The sample unit read "544 releases (one checkpoint: 5 quiz runs and 12 probe replies)"; the 544 are model replies (160 quiz runs and 384 probe replies) over 32 releases, and the unit now says so. Means over 2 releases (the 2023 opt-out rate and filler) and over 1 release (2023 Neuroticism) are labelled as having no meaningful interval. No data value changed.
 
+- Dec 21, 2026 **Version 1.3.** The summary and first section said to ban filler explicitly. This study measured filler in replies with no system prompt and did not test a ban rule, and its filler means rest on 2 releases in 2023 and 11 in 2026. The text now says to check the release you use, says no ban rule was tested, and points to the AI slop study, where a banned-word prompt cut AI-sounding cadence from 12 of 40 replies to 1 of 40. The correlation card (r = -0.79) no longer prints a 95% interval, because it treats 23 releases as informative when only two Gemma checkpoints caved; its label now says so. The related-study labels use the studies' current titles. No data value changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). How AI personalities changed from 2023 to 2026 (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
+Huang, B. (2026, December 21). How AI personalities changed from 2023 to 2026 (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
 Data: https://agent-tune.com/research/data/november-2026-historical-evolution-results.json (sha256 56cb82bc7151)
 ```
 
@@ -309,7 +311,7 @@ Data: https://agent-tune.com/research/data/november-2026-historical-evolution-re
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md. Data: https://agent-tune.com/research/data/november-2026-historical-evolution-results.json (sha256 56cb82bc7151)}
 }

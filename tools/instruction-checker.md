@@ -1,6 +1,6 @@
-# A conflict report for your instructions
+# A report on duplicates and rigid rules in your instructions
 
-> Answer: Spot duplicate lines, contradictions, and rigid always/never rules in your prompt files. Every flag shows the exact line and rule that triggered it.
+> Answer: Spot exact duplicate lines, rigid always/never rules and one common clash, brevity against full detail, in your prompt files. Every flag shows the line and the rule that triggered it.
 > MCP: `check_instructions` runs the same lint on pasted text. Server: https://agent-tune.com/mcp
 
 Source: https://agent-tune.com/tools/instruction-checker
@@ -35,7 +35,7 @@ Copy output
 
 Save file
 
-Next: [convert to another app](https://agent-tune.com/tools/instruction-converter)
+Next: [convert to another app](https://agent-tune.com/tools/instruction-converter) Too long to carry. Copy the output, then paste it into the next tool.
 
 Clear this tool’s text and history
 
@@ -53,7 +53,7 @@ Clear this tool’s text and history
 
 ### What does the instruction checker detect?
 
-It flags duplicate lines, blanket always/never rules, requests to hide uncertainty or bypass safety checks, paragraphs over 400 characters, and clashes like “always be brief” vs “explain every detail.”
+It flags duplicate lines, blanket always/never rules, requests to hide uncertainty or bypass safety checks, paragraphs over 400 characters, and one common clash: brevity words such as “concise” against “exhaustive”, “comprehensive” or “every detail.” It does not find other contradictions.
 
 ### Is a clean result proof that a prompt is safe or effective?
 

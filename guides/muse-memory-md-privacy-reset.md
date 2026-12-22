@@ -1,11 +1,11 @@
 # How to check and restore a fact in Muse Memory.md
 
-> Answer: Open the assistant icon → Identity → Memory. Copy the original line somewhere private before editing one fact. Reopen Memory.md to verify the change. Avoid Reset Muse for a single correction because it can permanently delete chats, files and Tasks.
+> Answer: Open the assistant icon → Identity → Memory. Copy the original line somewhere private before editing one fact. Reopen Memory.md to verify the change. Avoid Reset Muse for a single correction because it resets Muse to its original state and cannot be undone.
 
 Source: https://agent-tune.com/guides/muse-memory-md-privacy-reset
 Guide · Meta Muse
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 ## Check one saved fact and undo the edit
 
@@ -27,10 +27,10 @@ Next step
 
 | Action | Where | What it does |
 | --- | --- | --- |
-| Opt out of training | Settings → Data controls → Help improve our AI models | Switch off to opt out. This leaves your saved files in place. |
+| Opt out of training | Settings → Data controls → Help improve our AI models | Switch off to opt out. This leaves your saved files in place. Meta says the setting applies if you use Muse with a secure virtual machine. |
 | Forget a topic | Ask in chat or edit `Memory.md` | Check the saved entry afterward. Other conversations may still mention it. |
 | Side Chats | Open a Side Chat for throwaway work | Keeps one-off threads out of Main Chat. |
-| Full Reset Muse | Settings → Data Controls → Reset Muse | Permanently deletes Main Chat, files, and Tasks. Back up first under Data Controls. |
+| Full Reset Muse | Settings → Data Controls → Reset Muse | Resets Muse to its original state and permanently deletes all your Muse information, including chat history, files and active tasks. It cannot be undone. To keep a copy first, use Settings → Data controls → Download your Muse data. |
 
 ## What belongs in Memory.md vs. Soul.md.
 
@@ -77,7 +77,7 @@ Open the assistant icon → Identity → Memory to review saved facts in Memory.
 
 ### Does clearing Memory.md delete my Soul.md personality?
 
-Editing a line in Memory.md leaves the separate Soul.md and Identity.md files in place. Reset Muse is a wider, destructive action.
+Editing a line in Memory.md leaves the separate Soul.md and Identity.md files in place. Reset Muse is much wider. Meta says it deletes all your Muse information, so it may remove Soul.md, Identity.md and Memory.md too. It cannot be undone.
 
 ### How do I stop Meta from training on my Muse chats?
 
@@ -89,6 +89,8 @@ Remove finished projects from Memory.md, and add a line in Soul.md telling Muse 
 
 ## What changed
 
+- December 21, 2026 Corrected the Reset Muse warning: Meta says it resets Muse to its original state, deletes all your Muse information and cannot be undone. Named the Download your Muse data control. The Soul.md rules block now says to paste into Soul.md, not Memory. Updated Meta help links.
+
 - December 13, 2026 Replaced the bulk cleanup prompt with a reversible edit and a check of one saved fact.
 
 - December 3, 2026 Added Meta Muse model-training opt-out path, Reset Muse destructive warning table, and put audit/reset steps first.
@@ -97,9 +99,9 @@ Remove finished projects from Memory.md, and add a line in Soul.md telling Muse 
 
 ## Sources
 
-- [Meta Help Center: Manage Muse data](https://www.meta.com/help/artificial-intelligence/2225571704857152/)
+- [Meta Help Center: Manage Muse data](https://www.meta.com/help/superintelligence/2225571704857152/)
 
-- [Meta Help Center: Customize Muse’s personality and memories](https://www.meta.com/help/artificial-intelligence/995796179982326/)
+- [Meta Help Center: Customize Muse’s personality and memories](https://www.meta.com/help/superintelligence/995796179982326/)
 
 - [AgentTune: How to give Meta Muse a personality](https://agent-tune.com/guides/muse-personality)
 

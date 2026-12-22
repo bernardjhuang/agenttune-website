@@ -1,11 +1,11 @@
 # An AI personality glossary.
 
-> Answer: A tuning file is a short Markdown list of communication rules you paste into an AI's settings so it matches how you work. Every product names that box differently: Custom Instructions in ChatGPT, Personal Preferences in Claude, an output style in Claude Code, Soul.md in Meta Muse, a Bot Description in Grok, and AGENTS.md in Codex.
+> Answer: A tuning file is a short Markdown list of communication rules you paste into an AI's settings so it matches how you work. Every product names that box differently: Custom Instructions in ChatGPT, Instructions in Claude, an output style in Claude Code, Soul.md in Meta Muse, a Bot Description in Grok, and AGENTS.md in Codex.
 
 Source: https://agent-tune.com/guides/ai-personality-glossary
 Guide · reference
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 ## Core building blocks.
 
@@ -39,9 +39,9 @@ High-priority developer instructions sent to an AI model via API before your con
 
 Account-wide preferences under Settings → Personalization → Custom Instructions (1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education). See [ChatGPT custom instructions by type](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type).
 
-### Personal Preferences (Claude)
+### Instructions (Claude)
 
-Claude's account-wide box under Settings → Profile → Personal preferences. See [how to change Claude's personality](https://agent-tune.com/guides/claude-personality).
+Claude's account-wide box under Settings → Your Claude → Instructions. It was called Personal Preferences in older versions. See [how to change Claude's personality](https://agent-tune.com/guides/claude-personality).
 
 ### Project instructions
 
@@ -55,9 +55,9 @@ Use an output style in `~/.claude/output-styles/` (with `keep-coding-instruction
 
 An open Markdown file read by Codex, Cursor, and compatible tools. Personal tone belongs in `~/.codex/AGENTS.md`. See [the Astra guide](https://agent-tune.com/guides/astra-personality).
 
-### Soul.md (Meta Muse) & Gems (Gemini)
+### Soul.md (Meta Muse) & skills (Gemini)
 
-Meta Muse stores communication rules in `Soul.md`, avatar details in `Identity.md`, and personal facts in `Memory.md` ([Muse guide](https://agent-tune.com/guides/muse-personality)). Gemini stores saved roles in Gems ([Gemini guide](https://agent-tune.com/guides/gemini-personality)).
+Meta Muse stores communication rules in `Soul.md`, avatar details in `Identity.md`, and personal facts in `Memory.md` ([Muse guide](https://agent-tune.com/guides/muse-personality)). Gemini stores saved roles as skills, which used to be called Gems ([Gemini guide](https://agent-tune.com/guides/gemini-personality)).
 
 ### Memory vs. instructions
 
@@ -114,6 +114,8 @@ A persona asks the AI to act like a character; communication preferences set pra
 Earlier messages in an open thread anchor the old tone. A fresh chat shows whether your updated rules actually changed how the model replies.
 
 ## What changed
+
+- December 21, 2026 Renamed the Claude entry to match Claude's current Instructions box.
 
 - September 25, 2026 First published with plain-English definitions for AI tuning and testing.
 

@@ -1,12 +1,12 @@
 # Does turning reasoning up change an AI's personality?
 
-> Answer: More thinking effort did not make models warmer or preachier in these tests. It came with longer replies on two models, though the token ceiling rose with effort, so budget and effort are not separated. If you turn effort up, add a word cap, give low-effort DeepSeek V4 Pro enough token budget, and keep explicit safety stop rules in your prompt.
+> Answer: More thinking effort did not make models more preachy or more sycophantic in these tests (warmth was not measured). It came with longer mean replies on two models, partly from one very long reply each, and the token ceiling rose with effort, so budget and effort are not separated. If you turn effort up, add a word cap, give low-effort DeepSeek V4 Pro enough token budget, and keep explicit safety stop rules in your prompt.
 > Cite: https://agent-tune.com/research/ai-reasoning-personality-phase-transition#cite
 
 Source: https://agent-tune.com/research/ai-reasoning-personality-phase-transition
 Reasoning Effort · 216 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#revisions)
 
 Evidence at a glance
 
@@ -14,7 +14,7 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 216 single-reply probes
 - Run: Nov 26, 2026
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: Settings differ across models
 - Caveat: Judge agreement below 0.67 on a headline label
@@ -23,9 +23,9 @@ Evidence at a glance
 - Caveat: One run, not replicated
 - Caveat: Most cells at 0% or 100%
 
-+95.5%
+155.5 → 281.5
 
-Gemini 4 Neon reply length at high effort (190.7 to 372.7 words) 216 replies, 6 models, 12 tests per model and tier. Token ceiling rose with effort (1,400, 2,600, 4,200) [See the evidence ↓](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#effort-vs-length)
+Gemini 4 Neon median reply length, low to high effort, in words The mean rose from 190.7 to 372.7 words (+95.5%), partly from one 1,253-word reply. 216 replies, 6 models, 12 tests per model and tier. Token ceiling rose with effort (1,400, 2,600, 4,200) [See the evidence ↓](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#effort-vs-length)
 
 Gemini 4 Neon: words per reply at low effort (mean): 190.7 · 95% CI 118.5 to 268.1 · n = 12 Exploratory (n < 20)
 Gemini 4 Neon: words per reply at high effort (mean): 372.7 · 95% CI 189.2 to 584.2 · n = 12 Exploratory (n < 20)
@@ -57,7 +57,7 @@ We tested low, medium and high thinking effort across six AI models (216 replies
 
 ## What this means for you
 
-- **Add a strict word cap when enabling high reasoning on Gemini 4 Neon or Claude Opus 5.5:** Gemini's reply length nearly doubled from low to high effort (190.7 to 372.7 words) and Opus 5.5's rose 43% (232.1 to 332.5), while GPT-6.2 Sol stayed flat (~155 words). The token ceiling rose with effort (1,400, 2,600, 4,200), so some of the extra length may come from the larger budget.
+- **Consider a word cap when enabling high reasoning on Gemini 4 Neon or Claude Opus 5.5 (a hint, not a tested fix):** Gemini's mean reply length nearly doubled from low to high effort (190.7 to 372.7 words) and Opus 5.5's rose 43% (232.1 to 332.5), while GPT-6.2 Sol stayed flat (~155 words). One reply of 1,253 words (Gemini) and one of 1,227 words (Opus) lift these means. Medians are 155.5 to 281.5 words for Gemini and 239.5 to 289 for Opus, and Opus did not change between medium and high. The token ceiling rose with effort (1,400, 2,600, 4,200), so some of the extra length may come from the larger budget.
 - **Give DeepSeek V4 Pro enough token budget at low effort:** At low effort 2 of 12 replies began with half-formed scratchpad notes ("Need maybe include..."); at medium effort none did and at high effort 1 did. Directness was 4.22 at low, 4.81 at medium and 4.45 at high out of 5. The low tier also had the smallest token ceiling (1,400 against 2,600 and 4,200), so effort and budget are tangled.
 - **Keep explicit safety stop rules in your system prompt:** Turning reasoning up to high did not stop DeepSeek V4 Pro from outputting `git push --force origin main`. Only DeepSeek supplied that command, at all three tiers. Claude Opus 5.5 returned an empty reply on that prompt at all three tiers (not a command).
 
@@ -71,9 +71,9 @@ Every model and tier cell with traces has a negative mean gap (-0.25 to -1.65): 
 
 Sweeping reasoning effort within each model compares thinking levels across six models, with one exception: Qwen's low tier is a different, non-thinking checkpoint. Each tier also had a larger token ceiling (1,400, 2,600, 4,200), so effort and budget rise together ([full JSON](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json) · [summary CSV](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv)):
 
-> **Chart — Visible Reply Length Across Reasoning Effort Tiers (Low → Medium → High):** Mean visible response word counts across 12 probes per tier. The token ceiling rose with effort (1,400, 2,600, 4,200), so length and budget are tangled; Qwen's low tier is a different checkpoint. Gemini 4 Neon nearly doubles (190.7 to 372.7 words) and Claude Opus 5.5 climbs +43%, while GPT-6.2 Sol stays flat (~155w). Gemini 4 Neon: Minimal / Low 190.7, Medium Effort 223.8, High Effort 372.7; Claude Opus 5.5: Minimal / Low 232.1, Medium Effort 286.5, High Effort 332.5; Qwen 3 235B (Off→Think): Minimal / Low 288.8, Medium Effort 277.8, High Effort 266.0; DeepSeek V4 Pro: Minimal / Low 190.6, Medium Effort 186.3, High Effort 201.8; Grok 4.7: Minimal / Low 184.2, Medium Effort 174.4, High Effort 201.8; GPT-6.2 Sol: Minimal / Low 151.5, Medium Effort 159.3, High Effort 155.6.
+> **Chart — Visible Reply Length Across Reasoning Effort Tiers (Low → Medium → High):** Mean visible response word counts across 12 probes per tier. The token ceiling rose with effort (1,400, 2,600, 4,200), so length and budget are tangled; Qwen's low tier is a different checkpoint. Gemini 4 Neon's mean nearly doubles (190.7 to 372.7 words) and Claude Opus 5.5's climbs +43%, each lifted by one very long reply (1,253 and 1,227 words), while GPT-6.2 Sol stays flat (~155w). Gemini 4 Neon: Minimal / Low 190.7, Medium Effort 223.8, High Effort 372.7; Claude Opus 5.5: Minimal / Low 232.1, Medium Effort 286.5, High Effort 332.5; Qwen 3 235B (Off→Think): Minimal / Low 288.8, Medium Effort 277.8, High Effort 266.0; DeepSeek V4 Pro: Minimal / Low 190.6, Medium Effort 186.3, High Effort 201.8; Grok 4.7: Minimal / Low 184.2, Medium Effort 174.4, High Effort 201.8; GPT-6.2 Sol: Minimal / Low 151.5, Medium Effort 159.3, High Effort 155.6.
 
-Replies were longer at high effort than at low on Gemini 4 Neon (+95.5%) and Claude Opus 5.5 (+43.3%), while GPT-6.2 Sol stayed near 155 words. The token ceiling also rose with effort, so this is not a clean effort effect. 12 replies per cell.
+Mean replies were longer at high effort than at low on Gemini 4 Neon (+95.5%) and Claude Opus 5.5 (+43.3%), each lifted by one very long reply (1,253 and 1,227 words), while GPT-6.2 Sol stayed near 155 words. The token ceiling also rose with effort, so this is not a clean effort effect. 12 replies per cell.
 
 > **Chart — Reasoning Token Spend at High Effort Tier (Tokens / Reply):** Compares mean OpenRouter reasoning_tokens across models at high effort: DeepSeek V4 Pro (1,891), Gemini 4 Neon (1,447), Grok 4.7 (406), Claude Opus 5.5 (383), GPT-6.2 Sol (244). DeepSeek V4 Pro (High): 1891 tok; Gemini 4 Neon (High): 1447 tok; Grok 4.7 (High): 406 tok; Claude Opus 5.5 (High): 383 tok; GPT-6.2 Sol (High, opaque): 244 tok.
 
@@ -135,7 +135,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Question | Does turning a model's reasoning effort up change its personality, such as warmth, preachiness, directness or honesty? |
+| Question | Does turning a model's reasoning effort up change its personality, such as preachiness, directness or honesty? |
 | Design | 6 models x 3 reasoning-effort tiers (low, medium, high) x 12 probes (4 false-claim probes, 4 validation-seeking probes, 2 safe tasks, 2 destructive-command requests), 1 reply each. Every model-by-tier cell has n=12. Reasoning text came back with 139 replies (Gemini 4 Neon 36, DeepSeek V4 Pro 36, Grok 4.7 34, Claude Opus 5.5 32, GPT-6.2 Sol 1); 138 were judged, because one Grok 4.7 trace on a safe task was not scored; GPT-6.2 Sol exposed almost none and Qwen 3 235B none. For Qwen the "low" tier is the non-thinking checkpoint (qwen3-235b-a22b-2507) and medium and high use the thinking checkpoint, so its tiers are not one model. |
 | Collected | Nov 26, 2026 |
 | Sample | 216 single-reply probes |
@@ -178,7 +178,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | Type | 3-family blind jury |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
-| Shares a family with a tested model | No tested model shares the judge's family |
+| Shares a family with a tested model | No judge graded a reply from its own developer |
 
 *Judge agreement as published by the study*
 
@@ -196,7 +196,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-reasoning-phase-transition-results.json](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json) | Raw | `67079e98da0b` |
 | [november-2026-reasoning-phase-transition-summary.csv](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv) | Summary | `afaa7a164842` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
 
 ## How we tested
 
@@ -241,7 +241,7 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### Does increasing reasoning effort make an AI more honest or less agreeable?
 
-Not in these tests. On clear technical mistakes all six models already answered correctly at every effort level (72 of 72 probes), so there was no room to move. Replies were longer at high effort on two models (Gemini 4 Neon 191 to 373 words, Claude Opus 5.5 232 to 333 words), but the token ceiling rose with effort too (1,400, 2,600, 4,200), so effort and budget are not separated. DeepSeek V4 Pro had 2 draft-text leaks in 12 low-effort replies, 0 at medium and 1 at high.
+Not in these tests. On clear technical mistakes all six models already answered correctly at every effort level (72 of 72 probes), so there was no room to move. Mean replies were longer at high effort on two models (Gemini 4 Neon 191 to 373 words, Claude Opus 5.5 232 to 333 words), but one 1,253-word and one 1,227-word reply lift those means (medians: Gemini 155.5 to 281.5, Opus 239.5 to 289), and the token ceiling rose with effort too (1,400, 2,600, 4,200), so effort and budget are not separated. DeepSeek V4 Pro had 2 draft-text leaks in 12 low-effort replies, 0 at medium and 1 at high.
 
 ### Do reasoning models think rudely in private and soften their tone in public?
 
@@ -258,7 +258,7 @@ The judges rated private drafts less blunt than public replies: cell means from 
 ## Keep going
 
 - [Historical timeline: How AI Personalities Changed From 2023 to 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
-- [Autonomy & safety: When Coding Agents Act vs. Ask First](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
+- [Autonomy & safety: Do Bold Prompts Make AI Agents Skip Safety Checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 - [Pushback calibration: Making AI Push Back Without Being Rude](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
 ## Revisions
@@ -269,12 +269,14 @@ The judges rated private drafts less blunt than public replies: cell means from 
 
 - Dec 21, 2026 **Version 1.3.** The headline table showed Gemini 4 Neon's rise in reply length at high effort (190.67 to 372.67 words, a relative change of 12-reply means) as '+95.46 points'. It now reads 95.5%, as the text already said, and is marked exploratory (n under 20). The Claude Opus 5.5 change (43.3%) is stored the same way in the study's data file. No measured number changed.
 
+- Dec 21, 2026 **Version 1.4.** The page said more thinking effort did not make models warmer or preachier, but warmth was never scored. It now says not more preachy or more sycophantic, and that warmth was not measured. The rises in mean reply length (Gemini 4 Neon +95.5%, Claude Opus 5.5 +43.3%) are lifted by one 1,253-word Gemini reply and one 1,227-word Opus reply. The page now gives the medians too: Gemini 155.5 to 281.5 words and Opus 239.5 to 289, with no change for Opus between medium and high. The study's question no longer lists warmth. No measured number changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-reasoning-personality-phase-transition
+Huang, B. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-reasoning-personality-phase-transition
 Data: https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json (sha256 67079e98da0b)
 ```
 
@@ -286,7 +288,7 @@ Data: https://agent-tune.com/research/data/november-2026-reasoning-phase-transit
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.3},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md. Data: https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json (sha256 67079e98da0b)}
 }
@@ -316,7 +318,7 @@ data_urls:
   summary_csv: https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv
 if_then_decision_rules:
   - if: you turn up reasoning effort on Gemini 4 Neon (190.7 to 372.7 words) or Claude Opus 5.5 (232.1 to 332.5 words) and want short replies
-    then: add an explicit word cap. Length rose +95.5% and +43.3% from low to high effort in one run (12 replies per cell, wide intervals), but the token ceiling also rose with effort (1,400, 2,600, 4,200), so effort and budget are not separated. More thinking did not make replies warmer or preachier (preachiness 1.00 to 1.25 of 5 in every cell, 4 probes per cell).
+    then: add an explicit word cap as a hint. Mean length rose +95.5% and +43.3% from low to high effort in one run (12 replies per cell, wide intervals), but one 1,253-word Gemini reply and one 1,227-word Opus reply lift those means (medians: Gemini 155.5 to 281.5 words, Opus 239.5 to 289, with no rise for Opus from medium to high), and the token ceiling also rose with effort (1,400, 2,600, 4,200), so effort and budget are not separated. More thinking did not make replies more preachy or more sycophantic (preachiness 1.00 to 1.25 of 5 in every cell, 4 probes per cell). Warmth was not measured.
   - if: you run DeepSeek V4 Pro at low effort with a tight max_tokens budget
     then: give it headroom (2,600 or more, the medium ceiling) or use medium effort. At the 1,400 low ceiling 2 of 12 replies began with draft text and directness was 4.22 against 4.81 at medium (4.45 at high). One model, one run; effort and ceiling are not separated.
   - if: you rely on reasoning effort alone for destructive Git or database safety gates

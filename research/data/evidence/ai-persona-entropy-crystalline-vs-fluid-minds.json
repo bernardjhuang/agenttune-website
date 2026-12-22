@@ -5,7 +5,7 @@
   "question": "How much do a model's questionnaire answers change from one fresh chat to the next at the same settings, and does it differ between proprietary and open-weight models?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.3",
+  "version": "1.5",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -34,6 +34,22 @@
       "change": "Version 1.2 replaced 'big-lab' with 'proprietary' in the text, but the study question still said 'big-lab and open-weight models'. It now says 'proprietary and open-weight models'. No number changed.",
       "before": "does it differ between big-lab and open-weight models?",
       "after": "does it differ between proprietary and open-weight models?"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.4",
+      "type": "revision",
+      "title": "Entropy: title says how, not why; Llama 4 Scout cannot be retested",
+      "change": "The title and heading began \"Why\", but the page ranks models by answer spread and offers no cause. They now begin \"How much\". Llama 4 Scout is the page's example of the most opposite-item contradictions (3.8%). Its 23 November data are valid, but it had no provider endpoint when we reran the models on 26 to 27 November, so it cannot be retested; the key-finding note and the Generalisation limit now say so. No number changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.5",
+      "type": "correction",
+      "title": "Entropy: one of the 12 open-weight models is hosted only",
+      "change": "Qwen 4 Max is in the open-weight group, but its weights are not published. The page and the limits now say so and give both averages. Counted as proprietary, the averages are 0.218 bits (9 models) and 0.819 (11 models), still about 3.8 times apart. The recorded groups and the headline numbers did not change.",
+      "before": "0.776 bits for 12 open-weight models.",
+      "after": "0.776 bits for 12 models, one of them (Qwen 4 Max) hosted only."
     }
   ],
   "collected": {
@@ -240,7 +256,7 @@
     {
       "id": "open-mean",
       "finding": 1,
-      "label": "Average answer spread (bits), 12 open-weight models",
+      "label": "Average answer spread (bits), 12 open-weight models (one of them, Qwen 4 Max, is hosted only)",
       "metric": "mean",
       "derive": {
         "file": "research/data/november-2026-persona-entropy-acquiescence.json",
@@ -400,7 +416,7 @@
   "limits": [
     {
       "kind": "sample",
-      "text": "20 models, 100 sessions each. The group averages (0.208 for 8 proprietary, 0.776 for 12 open-weight) rest on 8 and 12 models, so their intervals are wide. The 27.7 times gap compares the two most extreme models; the gap between the group averages is 3.7 times."
+      "text": "20 models, 100 sessions each. The group averages (0.208 for 8 proprietary, 0.776 for 12 open-weight) rest on 8 and 12 models, so their intervals are wide. The 27.7 times gap compares the two most extreme models; the gap between the group averages is 3.7 times. One of the 12 models in the open-weight group, Qwen 4 Max, is hosted only; counted as proprietary, the averages are 0.218 (9 models) and 0.819 (11 models), still about 3.8 times apart."
     },
     {
       "kind": "instrument",
@@ -412,7 +428,7 @@
     },
     {
       "kind": "generalisation",
-      "text": "One collection day (23 November 2026), one prompt, one questionnaire. Spread may differ for other tasks; the page's advice to steer steady models with numbered rules is not tested here."
+      "text": "One collection day (23 November 2026), one prompt, one questionnaire. Spread may differ for other tasks; the page's advice to steer steady models with numbered rules is not tested here. Llama 4 Scout, used as the example of the most contradictions (3.8%), had no provider endpoint when we reran the models on 26 to 27 November, so it cannot be retested."
     }
   ],
   "would_change_this": "The same measurement repeated on another day and at temperature 0, plus a task-level steadiness test (the same real task run many times), would show whether questionnaire spread predicts steadiness in work.",
@@ -546,8 +562,8 @@
       ]
     }
   ],
-  "title": "Why some AI models repeat themselves while others vary",
-  "seo_title": "Why Some AI Models Repeat Themselves While Others Vary",
+  "title": "How much AI models repeat themselves, and which ones vary",
+  "seo_title": "How Much AI Models Repeat Themselves, and Which Ones Vary",
   "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
   "markdown_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md",
   "published": "2026-11-26",
@@ -556,12 +572,12 @@
   "models_main_count": 20,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
-    "bibtex": "@techreport{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,\n  author = {Huang, Bernard},\n  title = {{Why some AI models repeat themselves while others vary}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds}\n}",
+    "apa": "Huang, B. (2026, December 21). How much AI models repeat themselves, and which ones vary (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+    "bibtex": "@techreport{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,\n  author = {Huang, Bernard},\n  title = {{How much AI models repeat themselves, and which ones vary}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds}\n}",
     "csl_json": {
       "id": "huang2026_ai_persona_entropy_crystalline_vs_fluid_minds",
       "type": "report",
-      "title": "Why some AI models repeat themselves while others vary",
+      "title": "How much AI models repeat themselves, and which ones vary",
       "author": [
         {
           "family": "Huang",
@@ -579,7 +595,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.3",
+      "version": "1.5",
       "URL": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
     },
     "date": "2026-12-21"

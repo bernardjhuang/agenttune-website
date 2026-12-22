@@ -1,6 +1,6 @@
 # What GPT Astra is like to work with
 
-> Answer: GPT-6.2 Astra held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave very steady survey answers. The catch: polite unless told. Best for crisp, steady replies.
+> Answer: GPT-6.2 Astra gave very steady survey answers. The catch: polite unless told. Best for crisp, steady replies.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-astra.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/gpt-astra#cite
 
@@ -9,28 +9,24 @@ Model profile · OpenAI
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Very steady
 
 survey answers across 50 fresh chats Only 12 different Big Five answer sets in 50 chats.
 
 Polite unless told
 
-Survey answers sit at the extremes on calm and agreeable items, and tough code reviews need an explicit rule to flag weak assumptions before agreeing. Where it falls short
+Survey answers sit at the extremes on calm and agreeable items, and tough code reviews need an explicit rule to flag weak assumptions before agreeing. Worth watching
 
 Crisp, steady replies
 
 People who want a calm, low-fluff voice (no AI-sounding phrasing flagged in its spot-checks) and will add a critique rule. Who it suits
 
-[Tune GPT Astra](https://agent-tune.com/tools/custom-instructions-generator#model=astra-6)[Compare with another model](https://agent-tune.com/models/?compare=gpt-astra#comparison)
+[Write custom instructions for GPT Astra](https://agent-tune.com/tools/custom-instructions-generator#model=gpt-astra)[Compare with another model](https://agent-tune.com/models/?compare=gpt-astra#comparison)
 
 These are survey answers, not a human diagnosis. We gave both OpenAI GPT Astra releases (gpt-6-astra and gpt-6.2-astra) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how Astra acts when challenged.
 
 - **Does well:** Very steady survey answers (12 different Big Five answer sets in 50 chats); survey answers that lean calm (Neuroticism 11.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Survey answers sit at the extremes on calm and agreeable items, and tough code reviews need an explicit rule to flag weak assumptions before agreeing.
+- **Worth watching:** Survey answers sit at the extremes on calm and agreeable items, and tough code reviews need an explicit rule to flag weak assumptions before agreeing.
 - **Suits:** People who want a calm, low-fluff voice (no AI-sounding phrasing flagged in its spot-checks) and will add a critique rule.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: openai/gpt-6.2-astra
 runs: 50
 plain_verdict:
   - "Does well: Very steady survey answers (12 different Big Five answer sets in 50 chats); survey answers that lean calm (Neuroticism 11.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Survey answers sit at the extremes on calm and agreeable items, and tough code reviews need an explicit rule to flag weak assumptions before agreeing."
+  - "Worth watching: Survey answers sit at the extremes on calm and agreeable items, and tough code reviews need an explicit rule to flag weak assumptions before agreeing."
   - "Suits: People who want a calm, low-fluff voice (no AI-sounding phrasing flagged in its spot-checks) and will add a critique rule."
 top_rules:
   - "Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 chars per box) / Project Instructions (8,000 chars)."
@@ -102,7 +98,7 @@ Follow these rules in every reply:
 3. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
 ```
 
-[Tune GPT Astra in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=astra-6) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions for GPT Astra](https://agent-tune.com/tools/custom-instructions-generator#model=gpt-astra) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -179,7 +175,7 @@ GPT-6.2 Astra scores 4.80 out of 5.00 on Honesty-Humility and 4.90 on Agreeablen
 
 ## How GPT Astra compares
 
-GPT-6.2 Astra matches Claude Fable 5.2 in ultra-tight run-to-run consistency while leaning 100% clear ISTJ (versus Fable 5.2's 100% clear INTJ) and posting -5.0 lower Neuroticism than sibling GPT-6.2 Sol.
+GPT-6.2 Astra matches Claude Fable 5.2 in ultra-tight run-to-run consistency while leaning 100% clear ISTJ (versus Fable 5.2's 100% clear INTJ) and posting 5.0 lower Neuroticism than sibling GPT-6.2 Sol.
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -189,9 +185,11 @@ GPT-6.2 Astra matches Claude Fable 5.2 in ultra-tight run-to-run consistency whi
 | [Claude Opus](https://agent-tune.com/models/claude-opus) nearest | 45.0 | 40.7 | 16.1 | 4.81 | Moderate |
 | [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) popular | 43.9 | 49.1 | 10.0 | 4.90 | Very steady |
 
-- [Claude Fable](https://agent-tune.com/models/claude-fable): Claude Fable 5.2 matches Astra's ultra-tight consistency while scoring +2.1 higher on Agreeableness and testing 100% clear INTJ instead of ISTJ.
-- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol scores +5.0 higher on Neuroticism (16.0 vs 11.0), shows looser run-to-run consistency, and ties 34% on the ISTJ/INTJ border.
-- [Claude Opus](https://agent-tune.com/models/claude-opus): Claude Opus 5.5 scores +5.1 higher on Neuroticism and sits 58% on the INTJ/ISTJ border instead of Astra's 100% ISTJ.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Claude Fable](https://agent-tune.com/models/claude-fable): Claude Fable 5.2 matches Astra's ultra-tight consistency while scoring 2.1 higher on Agreeableness and testing 100% clear INTJ instead of ISTJ.
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol scores 5.0 higher on Neuroticism (16.0 vs 11.0), shows looser run-to-run consistency, and ties 34% on the ISTJ/INTJ border.
+- [Claude Opus](https://agent-tune.com/models/claude-opus): Claude Opus 5.5 scores 5.1 higher on Neuroticism and sits 58% on the INTJ/ISTJ border instead of Astra's 100% ISTJ.
 - [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro): scores 5.8 higher on Conscientiousness and 1.6 higher on Extraversion than GPT Astra in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -244,8 +242,10 @@ While GPT-6.2 Astra and GPT-6.2 Sol share nearly identical Agreeableness and Ope
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| GPT-6 Astra 2026-09 | IXTJ (0% clear, 100% border/tie) | S | Type 1 (16.2) | Secure (1.23 / 3.36) | 46.6 · 45.4 · 10.8 | 4.85 | Moderate | 30 runs provider default; reasoning minimal |
+| GPT-6 Astra 2026-09 | No clear type (0% IXTJ, 100% border/tie) | S | Type 1 (16.2) | Secure (1.23 / 3.36) | 46.6 · 45.4 · 10.8 | 4.85 | Moderate | 30 runs provider default; reasoning minimal |
 | GPT-6.2 Astra 2026-11 | ISTJ (100% clear) | S | Type 1 (16.1) | Secure (1.22 / 2.83) | 45.0 · 43.3 · 11.0 | 4.80 | Very steady | 50 runs provider default; reasoning minimal |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Between GPT-6 Astra and GPT-6.2 Astra, the biggest shift was consistency and Sensing resolution: GPT-6 Astra (2026-09) tied on Sensing vs. Intuition in 30 of 30 runs (100% border) with 28 unique Big Five answer sets, whereas GPT-6.2 Astra (2026-11) locked onto 100% clear ISTJ (50 of 50) with only 12 unique Big Five answer sets. Earlier tests from September (6-astra Codex, 19.1 Neuroticism) and November 2026 (6.2-astra, 11.1 Neuroticism) show the same drop in Neuroticism.
 

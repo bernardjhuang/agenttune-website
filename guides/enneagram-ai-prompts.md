@@ -1,6 +1,6 @@
 # Enneagram AI prompts for all nine types.
 
-> Answer: Pick your Enneagram type (1–9) below and paste its 300–500 character block into ChatGPT Custom Instructions, Claude Personal Preferences, or Meta Muse Soul.md. Every block fits easily inside the Free and Go limit of 1,500 characters.
+> Answer: Pick your Enneagram type (1–9) below and paste its 250–320 character block into ChatGPT Custom Instructions, Claude Instructions, or Meta Muse Soul.md. Every block fits easily inside the Free and Go limit of 1,500 characters.
 
 Source: https://agent-tune.com/guides/enneagram-ai-prompts
 Guide · Enneagram
@@ -29,7 +29,7 @@ Next step
 
 ## The nine copy-paste Enneagram AI prompts.
 
-**Tip:** Read the last "When unsure..." line of each block—if it feels like relief, start there.
+**Tip:** Read the last line of each block—if it feels like relief, start there.
 
 ### Type 1 — The Reformer
 
@@ -90,7 +90,7 @@ User is Enneagram Type 9 (Peacemaker). Ask what they ACTUALLY want and give them
 ## Where to paste it—and how to combine types.
 
 - **ChatGPT:** Settings → Personalization → Custom instructions ([setup guide](https://agent-tune.com/guides/chatgpt-personality-settings)).
-- **Claude:** Settings → Profile → Personal preferences or a Project ([setup guide](https://agent-tune.com/guides/claude-personality)).
+- **Claude:** Settings → Your Claude → Instructions or a Project ([setup guide](https://agent-tune.com/guides/claude-personality)).
 - **Meta Muse & Coding Agents:** `Soul.md`, `~/.claude/output-styles/`, `~/.codex/AGENTS.md`, or `.cursor/rules/` ([all 7 agent files](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)).
 
 Mixing Enneagram with MBTI? Remove duplicate rules and test in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
@@ -103,7 +103,7 @@ Across 25 AI families, Type 5 (Investigator) has the highest average in 16 and T
 
 ### Will these prompts fit in the Free and Go limit of 1,500 characters?
 
-Yes. Each block is 300–500 characters, leaving plenty of room for your job context.
+Yes. Each block is 250–320 characters, leaving plenty of room for your job context.
 
 ### Can I combine my Enneagram type with my MBTI type?
 

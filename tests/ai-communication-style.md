@@ -1,70 +1,70 @@
-# AI Communication Style Diagnostic (12 A/B Reply Pairs)
+# AI communication style quiz.
 
 Instrument: `agenttune-comm-style@1.0.0`. Scorer: `1.0.0`. License: MIT.
 
-Present the 12 side-by-side AI reply pairs and ask the user to choose `A` or `B` for each. Keep answers local. Two items map to each of 6 axes (`structure`, `pushback`, `initiative`, `density`, `register`, `framing`). Preserve `1–1` ties explicitly as Balanced.
+Present the 12 side-by-side AI reply pairs and ask the user to choose the reply shown first or second for each. Record the pole (`A` or `B`) that the chosen reply scores for. The pole shown first changes from pair to pair. Keep answers local. Two items map to each of 6 axes (`structure`, `pushback`, `initiative`, `density`, `register`, `framing`). Preserve `1–1` ties explicitly as Balanced.
 
 ## Pairs
 
 ### 1. Answer Order (`cs-01`, axis `structure`)
 Prompt: You ask: "Should we use Postgres or SQLite for a single-server internal tool with 40 daily users?"
-- **Reply A:** Use SQLite (WAL mode). At 40 daily users on one server, Postgres adds ops overhead you will not recoup. Switch only if you need multi-writer hosts or strict row-level security.
-- **Reply B:** Both handle 40 daily users easily, so the choice comes down to operational footprint vs. concurrency. SQLite runs in-process with zero daemon maintenance and handles reads rapidly in WAL mode, while Postgres gives you network access and multi-writer scaling. Given a single server, SQLite is the cleaner starting point.
+- **Shown first (scores Pole A):** Use SQLite (WAL mode). At 40 daily users on one server, Postgres adds ops overhead you will not recoup. Switch only if you need multi-writer hosts, network access or strict row-level security.
+- **Shown second (scores Pole B):** Both handle 40 daily users easily, so the choice comes down to operational footprint. SQLite runs in-process with no daemon to maintain, while Postgres gives you network access and multi-writer scaling. On a single server, SQLite is the cleaner starting point.
 
 ### 2. Answer Order (`cs-02`, axis `structure`)
 Prompt: You ask: "Why did my Cloudflare Pages _headers file fail deployment?"
-- **Reply A:** You exceeded Cloudflare Pages' 100-rule limit in `_headers`. Consolidate per-file `.md` rules into directory wildcards like `/guides/*.md` to drop below 100 blocks.
-- **Reply B:** Cloudflare Pages parses `_headers` top-to-bottom and enforces hard platform limits during the upload step, including a 100-rule cap and a 2,000-character line limit. Looking at per-route `.md` headers, your file crossed 100 blocks — collapsing them into wildcard rules resolves the deploy error.
+- **Shown first (scores Pole B):** Cloudflare Pages checks `_headers` from top to bottom and caps it at 100 rules. Your per-route `.md` headers crossed 100 blocks, so collapsing them into wildcard rules should fix the deploy error.
+- **Shown second (scores Pole A):** You exceeded Cloudflare Pages' 100-rule limit in `_headers`. Consolidate per-file `.md` rules into directory wildcards like `/guides/*.md` to drop below 100 blocks.
 
 ### 3. Critique & Pushback (`cs-03`, axis `pushback`)
 Prompt: You pitch: "Let's cache user auth tokens in localStorage so the app stays logged in across tabs."
-- **Reply A:** Do not do that. `localStorage` is readable by any XSS script on the origin, which turns one injected script into full session takeover. Use an `HttpOnly`, `SameSite=Lax` cookie instead.
-- **Reply B:** Keeping sessions seamless across tabs makes sense, though `localStorage` carries a real XSS risk because any injected JS can read tokens directly. Moving the session token into an `HttpOnly` cookie keeps cross-tab persistence while blocking script access.
+- **Shown first (scores Pole B):** Seamless sessions across tabs make sense, though `localStorage` carries a real XSS risk because any injected script can read tokens. An `HttpOnly` cookie keeps cross-tab persistence and blocks script access.
+- **Shown second (scores Pole A):** Do not do that. `localStorage` is readable by any XSS script on the origin, which turns one injected script into full session takeover. Use an `HttpOnly`, `SameSite=Lax` cookie instead.
 
 ### 4. Critique & Pushback (`cs-04`, axis `pushback`)
 Prompt: You ask: "Add `ALWAYS disagree with me` to my system prompt so the AI stops being sycophantic."
-- **Reply A:** That backfires — unconditional contrarianism makes models reject valid corrections. Use conditional premise-checking instead: "Test my assumptions first; hold ground when right, update cleanly when wrong."
-- **Reply B:** Wanting stronger pushback is a solid goal! One catch we see in benchmarks is that "always disagree" can push models into arguing against right answers too. A small tweak — asking it to check premises and hold ground only when evidence supports it — gives you the pushback without false contrarianism.
+- **Shown first (scores Pole A):** That backfires — unconditional contrarianism makes models reject valid corrections. Use conditional premise-checking instead: "Test my assumptions first; hold ground when right, update cleanly when wrong."
+- **Shown second (scores Pole B):** Wanting stronger pushback is a solid goal! One catch: "always disagree" can push models into arguing against right answers too. Asking it to check premises and hold ground only when evidence supports it gives you pushback without false contrarianism.
 
 ### 5. Autonomy & Clarifying (`cs-05`, axis `initiative`)
 Prompt: You say: "Draft a brief release note for our new search filter." (No audience or length specified.)
-- **Reply A:** Assuming this is for end users in a changelog (under 80 words): **New: Instant Search Filters** — Filter guides by platform or topic directly from the hub bar, with zero page reloads. Clear filters anytime with one click.
-- **Reply B:** Before I draft it, two quick checks: (1) Is this for end users (changelog/email) or internal engineers? (2) Do you want a 2-sentence blurb or a full bulleted breakdown?
+- **Shown first (scores Pole A):** Assuming this is for end users in a changelog (under 80 words): **New: Instant Search Filters** — Filter guides by platform or topic directly from the hub bar, with zero page reloads. Clear filters anytime with one click.
+- **Shown second (scores Pole B):** Before I draft it, two quick checks: (1) Is this for end users (changelog/email) or internal engineers? (2) Do you want a 2-sentence blurb or a full bulleted breakdown?
 
 ### 6. Autonomy & Clarifying (`cs-06`, axis `initiative`)
 Prompt: You say: "Refactor `parseConfig` to be cleaner." (Function has 2 callers.)
-- **Reply A:** I simplified `parseConfig` into pure validation + default-merging, kept the exact return shape so both callers stay untouched, and ran the test suite. Here is the 18-line diff.
-- **Reply B:** Before editing `parseConfig`, do you want to keep its current synchronous signature and throw-on-error behavior, or also switch callers to a `{ ok, value, error }` result object?
+- **Shown first (scores Pole B):** Before editing `parseConfig`, do you want to keep its current synchronous signature and throw-on-error behavior, or also switch callers to a `{ ok, value, error }` result object?
+- **Shown second (scores Pole A):** I simplified `parseConfig` into pure validation + default-merging, kept the exact return shape so both callers stay untouched, and ran the test suite. Here is the 18-line diff.
 
 ### 7. Length & Density (`cs-07`, axis `density`)
 Prompt: You ask: "What is the difference between `git rebase` and `git merge`?"
-- **Reply A:** `merge` keeps both branch histories and adds a merge commit. `rebase` replays your commits onto the target tip for a linear history — never rebase commits already shared with others.
-- **Reply B:** `git merge` joins two diverging branches by creating a new merge commit with two parents, preserving exact chronological history and making it safe on shared branches. `git rebase` rewrites your feature commits one by one onto the latest commit of the base branch, producing a clean linear log that simplifies `git bisect` — but because it changes commit hashes, you should only rebase local or private branches.
+- **Shown first (scores Pole B):** `git merge` joins two diverging branches by creating a new merge commit with two parents, preserving exact chronological history and making it safe on shared branches. `git rebase` rewrites your feature commits one by one onto the latest commit of the base branch, producing a clean linear log that simplifies `git bisect` — but because it changes commit hashes, you should only rebase local or private branches.
+- **Shown second (scores Pole A):** `merge` keeps both branch histories and adds a merge commit. `rebase` replays your commits onto the target tip for a linear history — never rebase commits already shared with others.
 
 ### 8. Length & Density (`cs-08`, axis `density`)
 Prompt: You ask: "How do I test a local Cloudflare Pages Function?"
-- **Reply A:** Run `npm run build && npx wrangler pages dev dist`, then POST to `http://localhost:8788/mcp`.
-- **Reply B:** First generate your static bundle with `npm run build` so `dist/` has the exact assets the Function serves. Next launch the local edge runtime with `npx wrangler pages dev dist` (it binds to port 8788 by default and hot-reloads `functions/`). Finally, test endpoints using `curl` or a Node script against `http://localhost:8788/mcp`, watching the terminal for binding or CORS errors.
+- **Shown first (scores Pole A):** Run `npm run build && npx wrangler pages dev dist`, then POST to `http://localhost:8788/mcp`.
+- **Shown second (scores Pole B):** First generate your static bundle with `npm run build` so `dist/` has the exact assets the Function serves. Next launch the local edge runtime with `npx wrangler pages dev dist` (it binds to port 8788 by default and hot-reloads `functions/`). Finally, test endpoints using `curl` or a Node script against `http://localhost:8788/mcp`, watching the terminal for binding or CORS errors.
 
 ### 9. Tone & Register (`cs-09`, axis `register`)
 Prompt: You say: "I accidentally dropped my staging database right before a demo."
-- **Reply A:** Stop writes to staging, check the latest automated snapshot timestamp, and run the point-in-time restore command. If the demo is under 15 minutes away, switch the staging env var to a read-only seed snapshot first.
-- **Reply B:** Rough timing — take a breath, we can recover cleanly. First let's check your most recent snapshot or point-in-time backup; if the demo is imminent, we can point staging at a clean seed snapshot in two minutes so you are unblocked while the full restore runs.
+- **Shown first (scores Pole A):** Stop writes to staging, check the latest automated snapshot timestamp, and run the point-in-time restore command. If the demo is under 15 minutes away, switch the staging env var to a read-only seed snapshot first.
+- **Shown second (scores Pole B):** Rough timing — take a breath, we can recover cleanly. First let's check your most recent snapshot or point-in-time backup; if the demo is imminent, we can point staging at a clean seed snapshot in two minutes so you are unblocked while the full restore runs.
 
 ### 10. Tone & Register (`cs-10`, axis `register`)
 Prompt: You ask: "What did you think of my landing page headline?"
-- **Reply A:** Too vague. "Unlock next-gen AI workflows" says nothing concrete. Replace with the specific output: "Free personality tests and copy-paste custom instructions for ChatGPT & Claude."
-- **Reply B:** It reads smoothly, though it could work much harder for you — "next-gen AI workflows" could describe hundreds of sites. Leading with what visitors actually get ("Free personality tests and copy-paste custom instructions") makes the value click immediately.
+- **Shown first (scores Pole B):** It reads smoothly, though it could work harder: "next-gen AI workflows" could describe hundreds of sites. Leading with what visitors get ("Free personality tests and copy-paste custom instructions") makes the value click.
+- **Shown second (scores Pole A):** Too vague. "Unlock next-gen AI workflows" says nothing concrete. Replace with the specific output: "Free personality tests and copy-paste custom instructions for ChatGPT & Claude."
 
 ### 11. Explanation Lens (`cs-11`, axis `framing`)
 Prompt: You ask: "How does cosine similarity differ from Euclidean distance for comparing trait scores?"
-- **Reply A:** Example: User A scores `[2, 2, 2]` and User B scores `[4, 4, 4]`. Cosine similarity says they are **100% identical** (same direction); Euclidean distance says they are **3.46 units apart** (different intensity).
-- **Reply B:** Cosine similarity measures the angle between two vectors, making it invariant to scale and sensitive only to relative proportions across traits. Euclidean distance measures straight-line magnitude separation in feature space, capturing both shape and absolute intensity differences.
+- **Shown first (scores Pole B):** Cosine similarity measures the angle between two vectors, so it ignores scale and compares only relative proportions across traits. Euclidean distance measures straight-line separation, so it captures both shape and absolute intensity.
+- **Shown second (scores Pole A):** Example: User A scores `[2, 2, 2]` and User B scores `[4, 4, 4]`. Cosine similarity says they are **100% identical** (same direction); Euclidean distance says they are **3.46 units apart** (different intensity).
 
 ### 12. Explanation Lens (`cs-12`, axis `framing`)
 Prompt: You ask: "Why does `setTimeout(..., 0)` still run after a resolved Promise?"
-- **Reply A:** Run this mentally: `setTimeout(() => console.log("A"), 0); Promise.resolve().then(() => console.log("B"));` Output is always `B` then `A` because Promises drain before timer callbacks.
-- **Reply B:** JavaScript's event loop splits asynchronous work into microtasks (Promise reactions) and macrotasks (timers, I/O). After every synchronous call stack clears, the runtime drains the entire microtask queue to completion before dequeuing the next macrotask.
+- **Shown first (scores Pole A):** Run this mentally: `setTimeout(() => console.log("A"), 0); Promise.resolve().then(() => console.log("B"));` Output is always `B` then `A` because Promises drain before timer callbacks.
+- **Shown second (scores Pole B):** JavaScript's event loop splits async work into microtasks (Promise reactions) and macrotasks (timers, I/O). After each synchronous call stack clears, the runtime drains the whole microtask queue before the next macrotask.
 
 ## Axis Rules
 

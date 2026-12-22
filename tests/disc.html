@@ -94,7 +94,7 @@
       <!-- WHAT DISC MEASURES -->
       <div class="quiz-intro-chart">
         <h2 class="quiz-intro-chart-h">What DISC measures</h2>
-        <p class="quiz-intro-chart-sub">Active or Reserved × Task-focused or People-focused. The dominant quadrant becomes your primary letter; the second-highest score becomes your blend (DI, CS, etc.).</p>
+        <p class="quiz-intro-chart-sub">Active or Reserved × Task-focused or People-focused. The dominant quadrant becomes your primary letter. If the second-highest score is within 2 points, it becomes your blend (DI, CS, etc.).</p>
         <svg aria-hidden="true" focusable="false" viewBox="0 0 500 500" style="width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; font-family: var(--font-sans);">
           <text x="250" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#1e1d1a">Active · Outgoing</text>
           <text x="250" y="490" text-anchor="middle" font-size="13" font-weight="600" fill="#1e1d1a">Reserved · Cautious</text>
@@ -389,7 +389,7 @@
         window.AgentTuneModelMatch.loadBaselines().then(models => {
           if (!models.length) return;
           window.AgentTuneModelMatch.renderComparisonPanel($("ai-model-match-slot"), window.AgentTuneModelMatch.compareDisc(r.scores, models), {
-            heading: "Your DISC scores vs. 25 tested AI model families",
+            heading: "Your DISC scores vs. {n} ranked AI model families",
             atlasLabel: "AI DISC Atlas",
             atlasHref: "/research/ai-disc-personalities"
           });

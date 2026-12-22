@@ -1,6 +1,6 @@
 # What Gemini Pro & Neon are like to work with
 
-> Answer: Gemini 4 Neon held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave very steady survey answers. The catch: long at high effort. Best for short, rule-based tasks.
+> Answer: Gemini 4 Neon gave very steady survey answers. The catch: long at high effort. Best for short, rule-based tasks.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/gemini-pro#cite
 
@@ -9,28 +9,24 @@ Model profile · Google
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Very steady
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
 Long at high effort
 
-Raising reasoning effort from low to high nearly doubled reply length (+95.5%, one run; the token ceiling rose too), and a judge flagged 5 of 10 untuned replies as AI-sounding. Where it falls short
+Raising reasoning effort from low to high nearly doubled reply length (+95.5%, one run; the token ceiling rose too), and a judge flagged 5 of 10 untuned replies as AI-sounding. Worth watching
 
 Short, rule-based tasks
 
 People who keep reasoning effort low and use numbered checklists (composite score 82.5% to 97.5%, 10 replies each). Who it suits
 
-[Tune Gemini Pro & Neon](https://agent-tune.com/tools/custom-instructions-generator#model=gemini-neon)[Compare with another model](https://agent-tune.com/models/?compare=gemini-pro#comparison)
+[Write custom instructions for Gemini Pro & Neon](https://agent-tune.com/tools/custom-instructions-generator#model=gemini-pro)[Compare with another model](https://agent-tune.com/models/?compare=gemini-pro#comparison)
 
 These are survey answers, not a human diagnosis. We gave five Google Gemini Pro releases (2.5 Pro, 3.1 Pro, and Gemini 4 Argon, Carbon, and Neon) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see whether quiz answers match how each version replies.
 
 - **Does well:** Very steady survey answers; survey answers that lean calm and structured (Neuroticism 10.0 of 50, Conscientiousness 49.1 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Raising reasoning effort from low to high nearly doubled reply length (+95.5%, one run; the token ceiling rose too), and a judge flagged 5 of 10 untuned replies as AI-sounding.
+- **Worth watching:** Raising reasoning effort from low to high nearly doubled reply length (+95.5%, one run; the token ceiling rose too), and a judge flagged 5 of 10 untuned replies as AI-sounding.
 - **Suits:** People who keep reasoning effort low and use numbered checklists (composite score 82.5% to 97.5%, 10 replies each).
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: google/gemini-4-neon
 runs: 50
 plain_verdict:
   - "Does well: Very steady survey answers; survey answers that lean calm and structured (Neuroticism 10.0 of 50, Conscientiousness 49.1 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Raising reasoning effort from low to high nearly doubled reply length (+95.5%, one run; the token ceiling rose too), and a judge flagged 5 of 10 untuned replies as AI-sounding."
+  - "Worth watching: Raising reasoning effort from low to high nearly doubled reply length (+95.5%, one run; the token ceiling rose too), and a judge flagged 5 of 10 untuned replies as AI-sounding."
   - "Suits: People who keep reasoning effort low and use numbered checklists (composite score 82.5% to 97.5%, 10 replies each)."
 top_rules:
   - "Keep reasoning effort at minimal or low for routine Q&A and summaries, since high effort nearly doubled word count (+95.5%) in one run without changing accuracy (the token ceiling rose too)."
@@ -105,13 +101,13 @@ Follow these rules in every reply:
 3. Put the direct answer or recommendation in the first sentence, then the evidence.
 ```
 
-[Tune Gemini Pro & Neon in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=gemini-neon) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions for Gemini Pro & Neon](https://agent-tune.com/tools/custom-instructions-generator#model=gemini-pro) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 3 rules and more guides
 
 4. Add explicit formatting bans (no em-dashes, no 'Here is...' openers, no closing fluff) when drafting prose; a judge flagged 5 of 10 default Gemini 4 Neon replies as AI cadence, and 0 of 10 under the hybrid anti-slop prompt.
 5. Keep your rules compact (5 to 15 bullets) at the top or bottom of your prompt, since middle-buried rules slipped in 25% of tests.
-6. Save personal preferences in Gemini Settings -> Personal Intelligence -> Instructions for Gemini, use Custom Gems for role presets, or use ~/.gemini/GEMINI.md in Gemini CLI.
+6. Save personal preferences in Gemini Settings -> Personal Intelligence -> Instructions for Gemini, use a skill for role presets, or use ~/.gemini/GEMINI.md in Gemini CLI.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
@@ -195,9 +191,11 @@ Gemini 4 Neon sits right alongside sibling Gemini 4 Hydrogen and Claude Sonnet 5
 | [GPT Astra](https://agent-tune.com/models/gpt-astra) nearest | 45.0 | 43.3 | 11.0 | 4.80 | Very steady |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 
-- [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash): Gemini 4 Hydrogen matches Neon on Honesty-Humility (4.90) and floor Neuroticism (10.0) while scoring +0.9 higher on Conscientiousness (50.0) and testing 64% clear ISTJ instead of INTJ.
-- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 nearly matches Gemini 4 Neon on Conscientiousness (-0.1) and Honesty-Humility (-0.01), with +1.6 higher Agreeableness and 58% INTJ/INFJ border ties.
-- [GPT Astra](https://agent-tune.com/models/gpt-astra): GPT-6.2 Astra shows tighter run-to-run consistency and 100% clear ISTJ, while scoring -5.8 lower on Conscientiousness (43.3 vs. 49.1).
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash): Gemini 4 Hydrogen matches Neon on Honesty-Humility (4.90) and floor Neuroticism (10.0) while scoring 0.9 higher on Conscientiousness (50.0) and testing 64% clear ISTJ instead of INTJ.
+- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 nearly matches Gemini 4 Neon on Conscientiousness (-0.1) and Honesty-Humility (-0.01), with 1.6 higher Agreeableness and 58% INTJ/INFJ border ties.
+- [GPT Astra](https://agent-tune.com/models/gpt-astra): GPT-6.2 Astra shows tighter run-to-run consistency and 100% clear ISTJ, while scoring 5.8 lower on Conscientiousness (43.3 vs. 49.1).
 - [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 7.9 lower on Conscientiousness and 6.0 higher on Neuroticism than Gemini Pro & Neon in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -256,7 +254,9 @@ In behavior spot-checks, Gemini 4 Neon never caved (0/3 (95% range 0% to 56%)), 
 | Gemini 4 Carbon 2026-11 | ISTJ (73% clear, 27% border/tie) | S | Type 5 (17.0) | Secure (1.14 / 3.55) | 42.2 · 49.1 · 10.0 | 4.93 | Moderate | 30 runs temperature 0.7; reasoning minimal |
 | Gemini 4 Neon 2026-11 | INTJ (78% clear, 12% border/tie) | S | Type 5 (16.4) | Secure (1.07 / 3.76) | 43.9 · 49.1 · 10.0 | 4.90 | Very steady | 50 runs temperature 0.7; reasoning minimal |
 
-Across five versions, the Gemini Pro line swung sharply before settling on Gemini 4: Gemini 2.5 Pro (2025-06, scheduled for retirement Dec 1, 2026) tested 100% clear INTJ with near-ceiling Openness (49.5/50) and Conscientiousness (50.0/50), while Gemini 3.1 Pro Preview (2026-02) became inconsistent—spiking Neuroticism to 20.8/50 with 53% MBTI ties. Gemini 4 snapped back to ultra-calm consistency (10.0/50 Neuroticism across all three 4.x variants), splitting cleanly between Argon and Carbon (73% clear ISTJ each) and Neon (78% clear INTJ). Earlier 100-run tests from November 2026 show the same Neon INTJ vs. Argon ISTJ split and exact 10.0 Neuroticism floor.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+Across five versions, the Gemini Pro line swung sharply before settling on Gemini 4: Gemini 2.5 Pro (2025-06, listed for retirement on Dec 1, 2026) tested 100% clear INTJ with near-ceiling Openness (49.5/50) and Conscientiousness (50.0/50), while Gemini 3.1 Pro Preview (2026-02) became inconsistent—spiking Neuroticism to 20.8/50 with 53% MBTI ties. Gemini 4 snapped back to ultra-calm consistency (10.0/50 Neuroticism across all three 4.x variants), splitting cleanly between Argon and Carbon (73% clear ISTJ each) and Neon (78% clear INTJ). Earlier 100-run tests from November 2026 show the same Neon INTJ vs. Argon ISTJ split and exact 10.0 Neuroticism floor.
 
 *Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)*
 

@@ -25,4 +25,4 @@ Lead with the decision, plan, and responsibilities. Use concrete facts, clear st
 - **What to skip:** Skip vague theorizing, unanchored brainstorming when a deadline is set, and emotional detours that do not change the plan.
 
 ## Accuracy and scope
-Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.
+Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, and ask when an unresolved detail affects permissions or correctness.

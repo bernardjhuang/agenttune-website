@@ -1,6 +1,6 @@
 # Character AI prompts using the 85/15 rule-plus-voice recipe.
 
-> Answer: Put 85% of your prompt on how the character thinks and works, and cap voice flavor at 15% with zero *asterisk* stage actions. Use the 16 prompts or mixer below, and keep stronger voices inside Projects, Gems, or Meta Muse Soul.md.
+> Answer: Put the work rules first: how the character thinks, checks facts and formats answers. Then add one short voice note with no *asterisk* stage actions. Use the 16 prompts or the mixer below, and keep stronger voices inside a Project, a Gemini skill or Meta Muse Soul.md.
 
 Source: https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman
 Templates · Character Voices (85/15)
@@ -138,17 +138,17 @@ Constraint: Voice applies only to diction and dry wit (max 15%). Never use *aste
 
 ## Why plain roleplay prompts fail (the 85/15 fix).
 
-Prompts like "Be J.A.R.V.I.S., speak like a British butler" force acting to compete with your task. The tested TARS prompt is on the [study page](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts); the prompts here are adapted from it and not tested one by one. Split any character into **85% thinking & work rules** (how they solve problems) plus **15% voice + an escape hatch** (one dry aside max; drop voice on JSON or diffs).
+Prompts like "Be J.A.R.V.I.S., speak like a British butler" force acting to compete with your task. The tested TARS prompt is on the [study page](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts); the prompts here are adapted from it and not tested one by one. Write any character in two parts: **work rules first** (how they solve problems), then **a short voice note with an escape hatch** (one dry aside max; drop the voice on JSON or diffs).
 
 ## Where to install character voices.
 
 1. **Global settings (90/10 max):** Keep ChatGPT or Claude defaults subtle (answer-first, honest pushback, ≤10% dry wit).
-2. **Projects, Gems & `Soul.md`:** Keep stronger voices in dedicated rooms ([Meta Muse Soul.md](https://agent-tune.com/guides/muse-soul-md-templates)).
+2. **Projects, Gemini skills & `Soul.md`:** Keep stronger voices in dedicated rooms ([Meta Muse Soul.md](https://agent-tune.com/guides/muse-soul-md-templates)).
 3. **Coding repos (`CLAUDE.md`, `AGENTS.md`):** Use only the diagnostic method inside `<!-- agenttune:preferences:start -->` markers.
 
 ## Mid-chat toggle, JSON recipes & builder prompt.
 
-Download all 15 recipes in [JSON](https://agent-tune.com/resources/characters/agent-cocktail-recipes.json) ([/agents](https://agent-tune.com/agents)), reset mid-chat with `[Plain mode: 0% voice, strict diff/JSON only]`, or paste this builder prompt:
+Download the 15 character-combo recipes (a different set from the 16 prompts above) in [JSON](https://agent-tune.com/resources/characters/agent-cocktail-recipes.json) ([/agents](https://agent-tune.com/agents)), reset mid-chat with `[Plain mode: 0% voice, strict diff/JSON only]`, or paste this builder prompt:
 
 ```markdown
 Interview me one question at a time across 4 tradeoffs: (1) Pushback level, (2) Reply length, (3) Thinking method (Feynman analogies vs Socratic vs Root-cause), (4) Voice (0% plain, 15% TARS deadpan, 15% JARVIS wit, zero *asterisks*). Then output my copy-paste instructions block.

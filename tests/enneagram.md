@@ -1,4 +1,4 @@
-# Enneagram — AgentTune OEPS adaptation
+# Free Enneagram test.
 
 Instrument: `agenttune-enneagram-legacy@1.0.0`. Scorer: `1.0.0`. Definition SHA-256: `d90de028891ff390919d136d983015668e5f9e82c1cb8b0412d862bf0ba42e14`.
 

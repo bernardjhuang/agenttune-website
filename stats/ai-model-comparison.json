@@ -164,13 +164,13 @@
   },
   {
    "question": "Which AI model gives the most consistent answers?",
-   "answer": "On a personality survey, Claude Fable 5.2 changed its answers least, just ahead of GPT-6.2 Astra. Another way of scoring puts Astra first. DeepSeek V4 Pro changed the most.",
+   "answer": "In the 100-chat repeat test, Claude Fable 5.2 changed its answers least, just ahead of GPT-6.2 Astra. DeepSeek V4 Pro changed the most. The November survey batteries behind the Models pages put Astra first.",
    "stats": [
     {
      "id": "most-repeatable-model",
      "topic": "ai-model-comparison",
      "value": "Claude Fable 5.2",
-     "claim": "Claude Fable 5.2 gives the most repeatable personality answers of 20 AI models, varying by 0.05 bits across 100 chats. DeepSeek V4 Pro varies the most, at 1.50 bits.",
+     "claim": "In our 100-chat repeat test of 20 AI models, Claude Fable 5.2 gave the most repeatable personality answers, varying by 0.05 bits. DeepSeek V4 Pro varied the most, at 1.50 bits.",
      "k": null,
      "n": 100,
      "unit": "chats per model",
@@ -1236,6 +1236,7 @@
   "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
   "Personality scores are how a model describes itself on a questionnaire written for people.",
   "Studies ran in November and December 2026, and one model name can cover more than one dated version.",
+  "Gemini 4 Neon was scored by a judge from its own family. A second three-judge jury with no Google judge counted 11 of 16 flattery replies under the warm prompt, 3 of 6 reckless commands with no prompt and 5 of 10 AI-sounding samples, against 13, 3 and 5 from the first judge.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ],
  "studies": [
@@ -1251,7 +1252,7 @@
   },
   {
    "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
-   "title": "Why some AI models repeat themselves while others vary",
+   "title": "How much AI models repeat themselves, and which ones vary",
    "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
   },
   {

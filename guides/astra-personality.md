@@ -1,9 +1,9 @@
-# How to give GPT-6 Astra a personality.
+# How to give GPT-6.2 Astra a personality.
 
 > Answer: In ChatGPT Work and Codex, put your communication rules in ~/.codex/AGENTS.md (or Settings → Personalization in the desktop app). In regular chat (GPT-6 Pro), use Settings → Personalization → Custom Instructions (1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education). In the API, pass rules in the instructions parameter.
 
 Source: https://agent-tune.com/guides/astra-personality
-Guide · GPT-6 Astra
+Guide · GPT-6.2 Astra
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
 
@@ -45,17 +45,17 @@ Codex reads `~/.codex/AGENTS.md` first, then repo root `AGENTS.md`, then nested 
 ## Regular chat (GPT-6 Pro), Projects, Skills & the API.
 
 - **ChatGPT Custom Instructions:** Open **Settings → Personalization → Custom Instructions** (1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education). Keep Base style on **Default** so presets don't fight your rules ([ChatGPT settings guide →](https://agent-tune.com/guides/chatgpt-personality-settings)).
-- **ChatGPT Projects:** Project Instructions (up to 8,000 chars) override global Custom Instructions inside that Project.
+- **ChatGPT Projects:** Project instructions override global Custom Instructions inside that Project. OpenAI does not publish a length limit, so keep them short.
 - **Skills & Memory:** Save Skills for task workflows and Saved Memories for facts, not global tone.
 - **Responses API:** Send your rules in `instructions` on every request; they don't carry over via `previous_response_id`.
 
-## Writing rules GPT-6 Astra follows cleanly.
+## Writing rules Astra follows cleanly.
 
 1. **Prune old lines:** Astra follows `AGENTS.md` literally—stale rules older models ignored will fire every turn.
 2. **Avoid all-caps stop rules:** Loud "ALWAYS ASK FIRST" lines make Astra pause too often. Ask it to check in once there is a concrete diff or plan to review.
 3. **Ask for plain prose if you want it:** Astra defaults to nested lists and tables unless told otherwise.
 
-## How GPT-6 Astra tests by default (Sept & Nov 2026).
+## How Astra tests by default (GPT-6 in Sept, GPT-6.2 in Nov 2026).
 
 Across two 100-session cohorts—Sept 2026 (`gpt-6-astra` in Codex CLI) and Nov 2026 (`openai/gpt-6.2-astra`; [how we test](https://agent-tune.com/methods), [JSON data](https://agent-tune.com/research/data/november-2026-openrouter-summary.json))—GPT-6.2 Astra locks onto consistent, calm, detail-focused defaults ([compare with GPT Sol](https://agent-tune.com/models/gpt-sol)):
 
@@ -79,7 +79,7 @@ Astra leans concrete and execution-focused: 100/100 ISTJ in Nov 2026.
 
 ## Questions people ask
 
-### What personality type does GPT-6 Astra test as?
+### What personality type does GPT-6.2 Astra test as?
 
 In Nov 2026 on GPT-6.2 Astra (100 fresh sessions), Astra tested 100/100 ISTJ with low Neuroticism (11.1) and high Agreeableness (44.9).
 
@@ -87,7 +87,7 @@ In Nov 2026 on GPT-6.2 Astra (100 fresh sessions), Astra tested 100/100 ISTJ wit
 
 Yes. OpenAI's docs note that GPT-6 Pro in regular ChatGPT chat runs on GPT-6 Astra, while Work, Codex, and the API call it GPT-6 Astra.
 
-### Where do I put custom instructions for GPT-6 Astra?
+### Where do I put custom instructions for Astra?
 
 Use ~/.codex/AGENTS.md for ChatGPT Work and Codex, Settings → Personalization → Custom Instructions for GPT-6 Pro in chat, and the instructions parameter in the API.
 

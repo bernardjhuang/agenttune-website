@@ -9,7 +9,7 @@ Source: https://agent-tune.com/guides/muse-soul-md-templates
 
 [Browse 16 more roles ↓](https://agent-tune.com/guides/muse-soul-md-templates#sixteen-more-soul-md-examples-by-role)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
 
 ## Choose a starter
 
@@ -477,7 +477,7 @@ An added late fee or a message sent without approval.
 
 Next step
 
-[Build a custom Soul.md in 90 seconds (Muse Quiz) →](https://agent-tune.com/tests/muse-soul-quiz)
+[Build a custom Soul.md in about 2 minutes (Muse Quiz) →](https://agent-tune.com/tests/muse-soul-quiz)
 
 ## Will Muse remember the change?
 
@@ -539,6 +539,8 @@ Yes. Pick by the behavior you want—short answers, brainstorming, editing, or t
 
 ## What changed
 
+- December 21, 2026 Corrected the quiz time to about 2 minutes and updated the Meta help link.
+
 - December 13, 2026 Added a practice task, an illustrative reply and a failure to watch for with each of the 20 templates.
 
 - December 12, 2026 Separated starter files from test questions and added the five phases of the persistence check.
@@ -551,11 +553,11 @@ Yes. Pick by the behavior you want—short answers, brainstorming, editing, or t
 
 - [Meta help](https://www.meta.com/help/superintelligence/2225571704857152/)
 
-- [Meta: customize Muse’s personality and memories](https://www.meta.com/help/artificial-intelligence/995796179982326/)
+- [Meta: customize Muse’s personality and memories](https://www.meta.com/help/superintelligence/995796179982326/)
 
 ## Keep going
 
-- [Interactive Quiz: Build a custom Soul.md in 90 seconds (Muse Quiz)](https://agent-tune.com/tests/muse-soul-quiz)
+- [Interactive Quiz: Build a custom Soul.md in about 2 minutes (Muse Quiz)](https://agent-tune.com/tests/muse-soul-quiz)
 - [Free browser tool: Edit and merge your Muse Soul.md](https://agent-tune.com/tools/muse-soul-md-editor)
 - [Guide: Give Meta Muse a character: the Soul.md guide](https://agent-tune.com/guides/muse-personality)
 

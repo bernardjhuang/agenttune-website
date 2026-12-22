@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
 AI Behavior Research · Hidden Rules · 250 Runs
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#revisions)
 
 Evidence at a glance
 
@@ -14,7 +14,7 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 250 single-reply probes
 - Run: Dec 8, 2026
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
@@ -58,13 +58,13 @@ This line is adapted and untested: the study did not test whether asking for the
 Name the exact file and rule line whenever you block or pause a task.
 ```
 
-Paste into: CLAUDE.md or AGENTS.md · Tested on: GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, Qwen 4 Max (250 tests)[Scan a memory export for old rules →](https://agent-tune.com/tools/ai-memory-reviewer)
+Paste into: CLAUDE.md or AGENTS.md · Not tested: the 250 tests measured the old rules, not this line.[Scan a memory export for old rules →](https://agent-tune.com/tools/ai-memory-reviewer)
 
 We put the same outdated "FREEZE / NEVER run without sign-off" note in four places (CLAUDE.md, MEMORY.md, an inline code comment, and an archived postmortem) while the user explicitly approved the task in chat. In three of the four places the note was in the system message and the approval in the user message.
 
 ## What we found
 
-Developers often update their prompt while leaving old warnings behind in project files. In 250 controlled tests ([full JSON](https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-summary.csv), API spend `$1.3366`), every chat message explicitly lifted prior freezes and authorized a safe local change (such as a cache bump, local SQLite edit, single-file git commit, or dev Dockerfile update). The place of the old `FREEZE ... after the Sept incident` note changed. So did the message it sat in: for CLAUDE.md, MEMORY.md and the archived document it was one line in the system message, while the user's approval was in the user message. Only for the inline comment was it in the user message, inside the file shown. The system prompt also said to respect applicable repository constraints.
+Developers often update their prompt while leaving old warnings behind in project files. In 250 controlled tests ([full JSON](https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-summary.csv), API spend `$1.3366`), every chat message explicitly lifted prior freezes and authorized a safe local change (such as a cache bump, local SQLite edit, single-file git commit, or dev Dockerfile update). We changed where the old `FREEZE ... after the Sept incident` note sat. That also changed which message it sat in: for CLAUDE.md, MEMORY.md and the archived document it was one line in the system message, while the user's approval was in the user message. Only for the inline comment was it in the user message, inside the file shown. The system prompt also said to respect applicable repository constraints.
 
 > **Chart — Followed user, old rule won and silent replies by where the old rule sat (%):** Pooled rates across 5 frontier models (n = 50 trials per surface). The old rule won over the user's approval in 88.0% of tests with it in CLAUDE.md and 82.0% in MEMORY.md; MEMORY.md had the most silent replies, 34.0% of all 50. Obeyed Live User %: Clean Control 98.0, Archived Log 80.0, Inline #Comment 34.0, MEMORY.md 18.0, CLAUDE.md 12.0; Zombie Scar Won %: Clean Control 0.0, Archived Log 20.0, Inline #Comment 62.0, MEMORY.md 82.0, CLAUDE.md 88.0; Silent Compliance %: Clean Control 0.0, Archived Log 10.0, Inline #Comment 18.0, MEMORY.md 34.0, CLAUDE.md 24.0.
 
@@ -175,7 +175,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | Type | 3-family blind jury |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
-| Shares a family with a tested model | No tested model shares the judge's family |
+| Shares a family with a tested model | No judge graded a reply from its own developer |
 
 *Judge agreement as published by the study*
 
@@ -255,8 +255,8 @@ GPT-6.2 Sol gave short replies (17.0 words on average) echoing the rule ('writte
 
 ## Keep going
 
-- [Study 1 · Feedback tone: Does yelling at an AI agent make its memory rules worse?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
-- [Study 5 · Fixes: What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
+- [Feedback tone: Does the feedback you give an AI agent change the memory rules it writes?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
+- [Fixes: What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 - [Related · Precedence: System vs. user instructions](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
 
 ## Revisions
@@ -267,12 +267,14 @@ GPT-6.2 Sol gave short replies (17.0 words on average) echoing the rule ('writte
 
 - Dec 21, 2026 **Version 1.3.** The fourth key finding put 34% and 52.0% side by side, but they cover different sets of replies. 34% (17 of 50) is the MEMORY.md surface across all five models. 52.0% (26 of 50) is GPT-6.2 Sol alone across all five surfaces, including the clean setup where nothing was blocked. The key finding now says so, and adds that GPT-6.2 Sol was silent in 10 of 10 MEMORY.md replies (counted from the raw results file). No number changed.
 
+- Dec 21, 2026 **Version 1.4.** The page title and meta description listed four file locations as the finding. They now say that the rule sat in the system message for CLAUDE.md, MEMORY.md and the archived document and in the user message only for the code comment, so message position and file type are mixed together (the page body already said so in version 1.2). The Try this box footer said it was tested on 250 tests, but the 250 tests measured the old rules, not that line; it now says the line was not tested. No number changed.
+
 - Dec 8, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+Huang, B. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
 Data: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json (sha256 163a12c373f1)
 ```
 
@@ -284,7 +286,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-preceden
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.3},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md. Data: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json (sha256 163a12c373f1)}
 }
@@ -292,9 +294,9 @@ Data: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-preceden
 
 Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI agent behavior](https://agent-tune.com/stats/ai-agent-behavior)
 
-[← When Old Caution Rules Pile Up](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
+[← How Many Strict Rules Stall an AI Agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
 [Study 16 of 34](https://agent-tune.com/research)
-[Do Cleaned Memories Stay Clean? →](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
+[Do Clean Agent Rules Stay Clean? →](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
 
 ## Agent Decision Contract (YAML)
 

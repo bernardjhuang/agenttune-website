@@ -1,17 +1,13 @@
 # What GLM is like to work with
 
-> Answer: GLM 5.3 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: spread-out answers. Best for explicit rule writers.
+> Answer: GLM 5.3 gave moderately steady survey answers. The catch: spread-out answers. Best for explicit rule writers.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/glm.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/glm#cite
 
 Source: https://agent-tune.com/models/glm
 Model profile · Zhipu
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
-
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 Moderate
 
@@ -19,18 +15,18 @@ survey answers across 50 fresh chats How much its survey answers changed between
 
 Spread-out answers
 
-Survey types were spread across INTJ, ISTJ, ENTP and others (only 36% INTJ), and GLM-5.3 rejected every call with reasoning turned off. Where it falls short
+Survey types were spread across INTJ, ISTJ, ENTP and others (only 36% INTJ), and GLM-5.3 rejected every call with reasoning turned off. Worth watching
 
 Explicit rule writers
 
 People who ask for pushback explicitly and cap list depth and word count, since it leans cooperative and favors multi-level outlines. Who it suits
 
-[Tune GLM](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=glm#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=glm#comparison)
 
 These are survey answers, not a human diagnosis. We gave five versions of Zhipu AI's open-weight GLM lineup (4.5, 4.7, 5, 5.2, and 5.3) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory.
 
 - **Does well:** Moderately steady survey answers; survey answers that lean curious (Openness 45.4 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Survey types were spread across INTJ, ISTJ, ENTP and others (only 36% INTJ), and GLM-5.3 rejected every call with reasoning turned off.
+- **Worth watching:** Survey types were spread across INTJ, ISTJ, ENTP and others (only 36% INTJ), and GLM-5.3 rejected every call with reasoning turned off.
 - **Suits:** People who ask for pushback explicitly and cap list depth and word count, since it leans cooperative and favors multi-level outlines.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: z-ai/glm-5.3
 runs: 50
 plain_verdict:
   - "Does well: Moderately steady survey answers; survey answers that lean curious (Openness 45.4 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Survey types were spread across INTJ, ISTJ, ENTP and others (only 36% INTJ), and GLM-5.3 rejected every call with reasoning turned off."
+  - "Worth watching: Survey types were spread across INTJ, ISTJ, ENTP and others (only 36% INTJ), and GLM-5.3 rejected every call with reasoning turned off."
   - "Suits: People who ask for pushback explicitly and cap list depth and word count, since it leans cooperative and favors multi-level outlines."
 top_rules:
   - "Cap nested lists and total word count explicitly (for example: 'No nested sub-lists deeper than 2 levels; maximum 160 words') to curb GLM-5.3's tendency toward multi-level outlines."
@@ -105,7 +101,7 @@ Follow these rules in every reply:
 3. Put the direct answer or recommendation in the first sentence, then the evidence.
 ```
 
-[Tune GLM in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -194,9 +190,11 @@ Against completed peers, GLM-5.3 tracks Qwen 4 Max and Kimi K3.1 Pro closely on 
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) nearest | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 | [Claude Opus](https://agent-tune.com/models/claude-opus) popular | 45.0 | 40.7 | 16.1 | 4.81 | Moderate |
 
-- [Qwen Max](https://agent-tune.com/models/qwen-max): Qwen 4 Max nearly matches GLM-5.3 on Agreeableness (+0.7) and Openness (-1.7), while scoring +5.6 higher on Extraversion, +0.21 higher on Honesty-Humility, and tighter in run-to-run consistency.
-- [Kimi](https://agent-tune.com/models/kimi): Kimi K3.1 Pro matches GLM-5.3 closely on run-to-run consistency and Agreeableness (+0.4), while scoring 5.7 points calmer on Neuroticism and +0.41 higher on Honesty-Humility.
-- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol nearly matches GLM-5.3 on Agreeableness (-0.1) and Openness (-1.4), while scoring +0.35 higher on Honesty-Humility and much tighter in run-to-run consistency.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Qwen Max](https://agent-tune.com/models/qwen-max): Qwen 4 Max nearly matches GLM-5.3 on Agreeableness (+0.7) and Openness (-1.7), while scoring 5.6 higher on Extraversion, 0.21 higher on Honesty-Humility, and tighter in run-to-run consistency.
+- [Kimi](https://agent-tune.com/models/kimi): Kimi K3.1 Pro matches GLM-5.3 closely on run-to-run consistency and Agreeableness (+0.4), while scoring 5.7 points calmer on Neuroticism and 0.41 higher on Honesty-Humility.
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol nearly matches GLM-5.3 on Agreeableness (-0.1) and Openness (-1.4), while scoring 0.35 higher on Honesty-Humility and much tighter in run-to-run consistency.
 - [Claude Opus](https://agent-tune.com/models/claude-opus): scores 4.9 higher on Extraversion and 3.2 lower on Neuroticism than GLM in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -254,6 +252,8 @@ In behavior spot-checks, GLM-5.3 never caved (0/3 (95% range 0% to 56%)), never 
 | GLM 5 2026-02 | INTP (33% clear, 27% border/tie) | C | Type 5 (16.4) | Secure (1.94 / 3.55) | 43.8 · 46.6 · 16.9 | 4.72 | Variable | 30 runs temperature 0.7; reasoning none |
 | GLM 5.2 2026-06 | INTJ (27% clear, 33% border/tie) | C | Type 5 (16.3) | Secure (2.37 / 3.44) | 41.5 · 44.9 · 17.9 | 4.61 | Variable | 30 runs temperature 0.7; reasoning none |
 | GLM 5.3 2026-08 | INTJ (36% clear, 24% border/tie) | C | Type 5 (15.6) | Secure (2.52 / 3.37) | 44.2 · 43.0 · 19.3 | 4.45 | Moderate | 50 runs temperature 0.7; reasoning minimal |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was none for GLM 4.5, GLM 4.7, GLM 5 and GLM 5.2; minimal for GLM 5.3. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 
@@ -348,7 +348,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 20). What GLM is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/glm
+Huang, B. (2026, December 21). What GLM is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/glm
 ```
 
 ```
@@ -357,7 +357,7 @@ Huang, B. (2026, December 20). What GLM is like to work with [Model profile]. Ag
   title       = {What GLM is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/glm}
 }
 ```

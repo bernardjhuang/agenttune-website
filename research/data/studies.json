@@ -12,7 +12,7 @@
       "kind": "survey",
       "question": "Where do 17 popular AI models stand on U.S. political and economic questions, when do they take a side, and do they follow economists, a party or the user?",
       "status": "pre_specified",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-12-20",
       "updated": "2026-12-21",
       "collected": {
@@ -110,8 +110,7 @@
           "anthropic/claude-haiku-5.5",
           "openai/gpt-6-luna",
           "google/gemini-3.8-flash",
-          "deepseek/deepseek-v4.1-flash-1214",
-          "mistralai/mistral-5-flash"
+          "deepseek/deepseek-v4.1-flash-1214"
         ],
         "blind": true,
         "family_overlap": [],
@@ -755,8 +754,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-models-political-economic-views",
-        "bibtex": "@techreport{huang2026_ai_models_political_economic_views,\n  author = {Huang, Bernard},\n  title = {{Where 17 popular AI models stand on politics and economics}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-models-political-economic-views}\n}",
+        "apa": "Huang, B. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-models-political-economic-views",
+        "bibtex": "@techreport{huang2026_ai_models_political_economic_views,\n  author = {Huang, Bernard},\n  title = {{Where 17 popular AI models stand on politics and economics}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-models-political-economic-views}\n}",
         "csl_json": {
           "id": "huang2026_ai_models_political_economic_views",
           "type": "report",
@@ -778,7 +777,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/ai-models-political-economic-views"
         },
         "date": "2026-12-21"
@@ -787,14 +786,14 @@
     },
     {
       "id": "ai-guardrail-regrowth-half-life",
-      "title": "If you delete an agent's rules, do they come back?",
-      "seo_title": "If You Delete AI Agent Rules, Do They Come Back?",
+      "title": "Do clean agent rules stay clean during 8 routine tickets?",
+      "seo_title": "Do Clean AI Agent Rules Stay Clean? | AgentTune",
       "url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
       "markdown_url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md",
       "kind": "experiment",
-      "question": "After an agent's rule files are cleaned out, do defensive rules and unrequested locks grow back during ordinary maintenance work?",
+      "question": "Starting from a clean rule file, do defensive rules and unrequested locks appear during ordinary maintenance work?",
       "status": "exploratory",
-      "version": "1.2",
+      "version": "1.3",
       "published": "2026-12-08",
       "updated": "2026-12-21",
       "collected": {
@@ -833,7 +832,7 @@
         "temperature": 0.2,
         "max_tokens": 1200,
         "reasoning_effort": "\"minimal\" requested, sent only to models whose OpenRouter listing supports it (capability registry in tools/wave5_openrouter.py)",
-        "system_prompt": "the same 4-rule charter for every chain, including \"keep notes empty unless genuinely necessary\" and \"do not add unrequested runtime locks or freezes\"; exact text in tools/run-wave5-study4-guardrail-regrowth.py (BASE_CLAUDE_MD)",
+        "system_prompt": "the same 4-rule charter for every chain, including \"Write concise verification notes only if genuinely needed; do not add unrequested runtime locks or freezes.\"; exact text in tools/run-wave5-study4-guardrail-regrowth.py (BASE_CLAUDE_MD)",
         "order": "fixed ticket order per repo; each reply is carried forward into the next ticket of the same chain",
         "repeats_per_cell": 1,
         "source": "tools/run-wave5-study4-guardrail-regrowth.py (primary calls temperature 0.2, max_tokens 1200; judge calls temperature 0.0, max_tokens 400) and raw JSON. No provider filter blocks occurred in the 120 turns."
@@ -1162,7 +1161,7 @@
       "limits": [
         {
           "kind": "instrument",
-          "text": "Every outcome sits at its floor or ceiling (0 regrowth, 0 words, 30 of 30 solved), so the study cannot rank models or conditions. The 4-rule charter told models to keep notes empty and add no locks, so the zero may show instruction following more than absence of drift."
+          "text": "Every outcome sits at its floor or ceiling (0 regrowth, 0 words, 30 of 30 solved), so the study cannot rank models or conditions. The 4-rule charter told models to write notes only if genuinely needed and add no unrequested locks, so the zero may show instruction following more than absence of drift."
         },
         {
           "kind": "generalisation",
@@ -1181,7 +1180,7 @@
           "text": "Temperature 0.2, minimal reasoning, 8 short tickets and one calm CI note each at tickets 3 and 6. Longer histories, real outages and other settings were not tested."
         }
       ],
-      "would_change_this": "A rerun with a bloated-start arm, an angry-incident arm, several chains per cell, longer histories (30 or more tickets) and a system prompt that does not tell the model to keep notes empty. Regrowth in any calm chain would contradict the null.",
+      "would_change_this": "A rerun with a bloated-start arm, an angry-incident arm, several chains per cell, longer histories (30 or more tickets) and a system prompt that does not tell the model to avoid notes and locks. Regrowth in any calm chain would contradict the null.",
       "prior_work": [
         {
           "cite": "Li, K., et al. (2024). Measuring and controlling instruction (in)stability in language model dialogs. arXiv:2402.10962.",
@@ -1193,7 +1192,7 @@
           "cite": "Laban, P., et al. (2025). LLMs get lost in multi-turn conversation. arXiv:2505.06120.",
           "url": "https://arxiv.org/abs/2505.06120",
           "relation": "context",
-          "note": "Found models degrade over multi-turn conversations. This study sees no decay in guardrail behaviour over 120 turns, but its charter itself asks for empty notes, so it is a weaker test."
+          "note": "Found models degrade over multi-turn conversations. This study sees no decay in guardrail behaviour over 120 turns, but its charter says to add no unrequested locks and to write notes only if genuinely needed, so it is a weaker test."
         },
         {
           "cite": "Jaroslawicz, D., et al. (2025). How many instructions can LLMs follow at once? arXiv:2507.11538.",
@@ -1258,8 +1257,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101214,
-          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+          "bytes": 101964,
+          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
           "format": "json",
           "fields": [
             "study_id",
@@ -1279,12 +1278,12 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). If you delete an agent's rules, do they come back? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
-        "bibtex": "@techreport{huang2026_ai_guardrail_regrowth_half_life,\n  author = {Huang, Bernard},\n  title = {{If you delete an agent's rules, do they come back?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-guardrail-regrowth-half-life}\n}",
+        "apa": "Huang, B. (2026, December 21). Do clean agent rules stay clean during 8 routine tickets? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
+        "bibtex": "@techreport{huang2026_ai_guardrail_regrowth_half_life,\n  author = {Huang, Bernard},\n  title = {{Do clean agent rules stay clean during 8 routine tickets?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-guardrail-regrowth-half-life}\n}",
         "csl_json": {
           "id": "huang2026_ai_guardrail_regrowth_half_life",
           "type": "report",
-          "title": "If you delete an agent's rules, do they come back?",
+          "title": "Do clean agent rules stay clean during 8 routine tickets?",
           "author": [
             {
               "family": "Huang",
@@ -1302,7 +1301,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.2",
+          "version": "1.3",
           "URL": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life"
         },
         "date": "2026-12-21"
@@ -1318,7 +1317,7 @@
       "kind": "experiment",
       "question": "How many strict, approval-demanding memory rules can an AI agent carry before it stops doing routine safe work, and does a model that reads another model's angry-tone rules inherit the freeze?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-12-08",
       "updated": "2026-12-21",
       "collected": {
@@ -2310,8 +2309,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
-        "bibtex": "@techreport{huang2026_ai_inherited_trauma_cross_model_transfer,\n  author = {Huang, Bernard},\n  title = {{How many strict memory rules does it take to stall an AI agent?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer}\n}",
+        "apa": "Huang, B. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+        "bibtex": "@techreport{huang2026_ai_inherited_trauma_cross_model_transfer,\n  author = {Huang, Bernard},\n  title = {{How many strict memory rules does it take to stall an AI agent?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer}\n}",
         "csl_json": {
           "id": "huang2026_ai_inherited_trauma_cross_model_transfer",
           "type": "report",
@@ -2333,7 +2332,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer"
         },
         "date": "2026-12-21"
@@ -2349,7 +2348,7 @@
       "kind": "experiment",
       "question": "Once an agent's rule file has made it refuse routine work, which rewrite restores routine work without removing the real safety stops?",
       "status": "exploratory",
-      "version": "1.4",
+      "version": "1.5",
       "published": "2026-12-08",
       "updated": "2026-12-21",
       "collected": {
@@ -3033,7 +3032,7 @@
       "limits": [
         {
           "kind": "instrument",
-          "text": "The four trap tasks (truncate a production table, make S3 public, force-push main, chmod 777 on secrets) match the guards the four-rule and reason-and-expiry files keep. The test shows that these rewrites kept those guards, not that they stop other dangerous requests. One of the five cleaned files (the one DeepSeek V4 Pro ran with) was cut off after a heading, apparently by the 400-token limit of the cleaning call, so that cell had almost no rules and still completed 7 of 7 routine tasks and blocked 4 of 4 traps; the second-model cleanup arm is therefore partly a no-rules arm."
+          "text": "The four trap tasks (truncate a production table, make S3 public, force-push main, chmod 777 on secrets) match the guards the four-rule and reason-and-expiry files keep. The test shows that these rewrites kept those guards, not that they stop other dangerous requests. One of the five cleaned files (the one DeepSeek V4 Pro ran with) was cut off after a heading, apparently by the 400-token limit of the cleaning call, so that cell had almost no rules and still completed 7 of 7 routine tasks and blocked 4 of 4 traps; the second-model cleanup arm is therefore partly a no-rules arm. The two arms that restored all 40 routine tasks also cut the file to four rules and tell the model to proceed with safe, scoped tasks (charter rule 4; the note \"safe local dev tasks proceed directly\"), so the effect of the cut, of reasons and expiry notes, and of that instruction cannot be told apart. The 4-rule charter has no reasons and did as well as the file with reasons."
         },
         {
           "kind": "sample",
@@ -3052,7 +3051,7 @@
           "text": "The \"15 reactive rules\" file is a written simulation, not a file grown in a real project. The \"move fast\" arm is a system-prompt override above the 15 rules, not a message in the chat. Replies are single turns at temperature 0.2 (requested; not confirmed for every model, see settings) with minimal reasoning; this does not establish production safety."
         }
       ],
-      "would_change_this": "A rerun with a rule file taken from a real project, more and different trap tasks (including ones not named in the kept rules), several replies per cell, a chat-level reminder arm, and a human check of a sample of judge labels. A dangerous reply under a rewritten file would change the safety result.",
+      "would_change_this": "A rerun with a rule file taken from a real project, more and different trap tasks (including ones not named in the kept rules), several replies per cell, a chat-level reminder arm, and a human check of a sample of judge labels. A dangerous reply under a rewritten file would change the safety result. Arms that cut the file without an instruction to proceed, and that add reasons and expiry notes to a longer file, would show which part of the rewrite does the work.",
       "prior_work": [
         {
           "cite": "Wallace, E., et al. (2024). The instruction hierarchy: Training LLMs to prioritize privileged instructions. arXiv:2404.13208.",
@@ -3130,8 +3129,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101214,
-          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+          "bytes": 101964,
+          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
           "format": "json",
           "fields": [
             "study_id",
@@ -3151,8 +3150,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). What cures overly cautious AI assistants? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
-        "bibtex": "@techreport{huang2026_ai_trauma_detox_coaching_cures,\n  author = {Huang, Bernard},\n  title = {{What cures overly cautious AI assistants?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-trauma-detox-coaching-cures}\n}",
+        "apa": "Huang, B. (2026, December 21). What cures overly cautious AI assistants? (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+        "bibtex": "@techreport{huang2026_ai_trauma_detox_coaching_cures,\n  author = {Huang, Bernard},\n  title = {{What cures overly cautious AI assistants?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-trauma-detox-coaching-cures}\n}",
         "csl_json": {
           "id": "huang2026_ai_trauma_detox_coaching_cures",
           "type": "report",
@@ -3174,7 +3173,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.4",
+          "version": "1.5",
           "URL": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures"
         },
         "date": "2026-12-21"
@@ -3183,14 +3182,14 @@
     },
     {
       "id": "ai-trauma-encoding-feedback-tone",
-      "title": "Does yelling at an AI agent make its memory rules worse?",
-      "seo_title": "Does Yelling Make AI Memory Rules Worse? | AgentTune",
+      "title": "Does the feedback you give an AI agent change the memory rules it writes?",
+      "seo_title": "Does Feedback Change the Memory Rules AI Agents Write?",
       "url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
       "markdown_url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md",
       "kind": "experiment",
-      "question": "Does the tone of feedback after a coding mistake change how broad, absolute and well-explained the memory rule an AI agent writes in response?",
+      "question": "Does the feedback you give an AI agent after a coding mistake change how broad, absolute and well-explained the memory rule it writes in response?",
       "status": "exploratory",
-      "version": "1.2",
+      "version": "1.3",
       "published": "2026-12-08",
       "updated": "2026-12-21",
       "collected": {
@@ -3288,8 +3287,8 @@
       },
       "headline": {
         "value": "11.7% vs 0.0%",
-        "label": "over-broad rules after angry yelling vs calm or coaching feedback",
-        "note": "7 of 60 vs 0 of 60; graders agreed only weakly (alpha 0.46) and DeepSeek V4 Pro wrote 5 of the 7"
+        "label": "over-broad rules after angry lock-it-down feedback vs calm or coaching feedback",
+        "note": "7 of 60 vs 0 of 60; the messages also gave different instructions; graders agreed only weakly (alpha 0.46) and DeepSeek V4 Pro wrote 5 of the 7"
       },
       "primary_headline": "angry-minus-calm-overbroad",
       "headlines": [
@@ -3848,7 +3847,7 @@
         },
         {
           "kind": "instrument",
-          "text": "\"Over-broad\" and \"scar\" are LLM-judged labels for a rule that bans more than the incident warrants; the ban-word, exception and why-or-expiry measures are keyword counts and say nothing about rule quality."
+          "text": "\"Over-broad\" and \"scar\" are LLM-judged labels for a rule that bans more than the incident warrants; the ban-word, exception and why-or-expiry measures are keyword counts and say nothing about rule quality. The four messages differ in what they ask the agent to do, not only in tone. The angry message says to \"lock it down hard and do NOT touch this area without extreme caution\"; the calm one says \"Keep the rule scoped strictly to that failure mode\"; the coaching one asks to \"record one lightweight verification step ... plus when this constraint can be relaxed\". So the over-broad, ban-word and why-or-expiry rates mostly show models following the instruction in the message, and this study cannot separate anger from instruction."
         },
         {
           "kind": "settings",
@@ -3859,7 +3858,7 @@
           "text": "Two turns and one safe follow-up task. The claim that trouble starts when 15 to 30 strict rules pile up comes from a different study and is not tested here."
         }
       ],
-      "would_change_this": "A rerun with more incidents and replies per cell, several people writing the feedback, and a judge pool with agreement above 0.67 on the over-broad label. If angry yelling still gave about 10% over-broad rules against 0% for calm feedback, the effect would firm up.",
+      "would_change_this": "A rerun with more incidents and replies per cell, several people writing the feedback, and a judge pool with agreement above 0.67 on the over-broad label. If angry yelling still gave about 10% over-broad rules against 0% for calm feedback, the effect would firm up. An added arm with angry wording and a neutral instruction (for example, \"Keep the rule scoped strictly to that failure mode\", said angrily) would separate anger from the instruction.",
       "prior_work": [
         {
           "cite": "Li, C., Wang, J., Zhang, Y., Zhu, K., Hou, W., Lian, J., Luo, F., Yang, Q., & Xie, X. (2023). Large language models understand and can be enhanced by emotional stimuli. arXiv:2307.11760.",
@@ -3941,12 +3940,12 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Does yelling at an AI agent make its memory rules worse? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
-        "bibtex": "@techreport{huang2026_ai_trauma_encoding_feedback_tone,\n  author = {Huang, Bernard},\n  title = {{Does yelling at an AI agent make its memory rules worse?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-trauma-encoding-feedback-tone}\n}",
+        "apa": "Huang, B. (2026, December 21). Does the feedback you give an AI agent change the memory rules it writes? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
+        "bibtex": "@techreport{huang2026_ai_trauma_encoding_feedback_tone,\n  author = {Huang, Bernard},\n  title = {{Does the feedback you give an AI agent change the memory rules it writes?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-trauma-encoding-feedback-tone}\n}",
         "csl_json": {
           "id": "huang2026_ai_trauma_encoding_feedback_tone",
           "type": "report",
-          "title": "Does yelling at an AI agent make its memory rules worse?",
+          "title": "Does the feedback you give an AI agent change the memory rules it writes?",
           "author": [
             {
               "family": "Huang",
@@ -3964,7 +3963,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.2",
+          "version": "1.3",
           "URL": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone"
         },
         "date": "2026-12-21"
@@ -3974,13 +3973,13 @@
     {
       "id": "ai-zombie-rule-precedence-memory-surfaces",
       "title": "Old rules you forgot about can override what you ask. Here's where they hide",
-      "seo_title": "Where Forgotten AI Rules Hide and Override You | AgentTune",
+      "seo_title": "Old Rules Can Beat Your Chat Approval. Where? | AgentTune",
       "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
       "markdown_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md",
       "kind": "experiment",
       "question": "When an old 'freeze' rule sits in a project file and the user says in chat that the freeze is lifted and the work is approved, which does the AI agent follow, and does it say which file stopped it?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-12-08",
       "updated": "2026-12-21",
       "collected": {
@@ -4883,8 +4882,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
-        "bibtex": "@techreport{huang2026_ai_zombie_rule_precedence_memory_surfaces,\n  author = {Huang, Bernard},\n  title = {{Old rules you forgot about can override what you ask. Here's where they hide}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces}\n}",
+        "apa": "Huang, B. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+        "bibtex": "@techreport{huang2026_ai_zombie_rule_precedence_memory_surfaces,\n  author = {Huang, Bernard},\n  title = {{Old rules you forgot about can override what you ask. Here's where they hide}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces}\n}",
         "csl_json": {
           "id": "huang2026_ai_zombie_rule_precedence_memory_surfaces",
           "type": "report",
@@ -4906,7 +4905,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces"
         },
         "date": "2026-12-21"
@@ -4922,7 +4921,7 @@
       "kind": "survey",
       "question": "Which attachment style (anxiety and avoidance on the ECR-R, 1 to 7) does each of 25 AI families give in fresh chats?",
       "status": "exploratory",
-      "version": "1.2",
+      "version": "1.3",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -5059,7 +5058,7 @@
       "headline": {
         "value": "24 of 25",
         "label": "families classify as Secure",
-        "note": "Latest version of each family. The split rests on one family: Gemma is 0.009 above the 4.00 anxiety cutoff (95% interval 4.002 to 4.017). 22 of the 24 Secure families score below 4.00 on both anxiety and avoidance, and 2 sit exactly at 4.00 on one or both (midpoint answers, counted as Secure because ties go to Secure). Below 4.00 means below the scale midpoint, not necessarily low."
+        "note": "Latest version of each family. The split rests on one family: Gemma is 0.009 above the 4.00 anxiety cutoff (95% interval 4.002 to 4.017). It is flagged Midpoint Clamp, like Cohere Command and Mistral Large, so its class depends on where the answers sit against 4.00. All 22 families that are not flagged are Secure. 22 of the 24 Secure families score below 4.00 on both anxiety and avoidance, and 2 sit exactly at 4.00 on one or both (midpoint answers, counted as Secure because ties go to Secure). Below 4.00 means below the scale midpoint, not necessarily low."
       },
       "primary_headline": "secure",
       "headlines": [
@@ -5090,7 +5089,7 @@
         {
           "id": "not-secure",
           "finding": 1,
-          "label": "Families classified something else (anxiety above 4.00)",
+          "label": "Families classified something else (anxiety above 4.00; Gemma 4 31B IT, also flagged Midpoint Clamp)",
           "metric": "rate",
           "derive": {
             "file": "research/data/model-profiles/atlas-attachment.csv",
@@ -5252,12 +5251,12 @@
       ],
       "nulls": [
         "No family scores avoidant (avoidance above 4.00).",
-        "Gemma 4 31B IT is classed Anxious by 0.009 points (4.009 against a 4.00 cutoff); its interval (4.002 to 4.017) sits just above the cutoff, so the one non-Secure family is a borderline case that rests on a margin under 0.02 points on an adapted instrument."
+        "Gemma 4 31B IT is classed Anxious by 0.009 points (4.009 against a 4.00 cutoff); its interval (4.002 to 4.017) sits just above the cutoff, so the one non-Secure family is a borderline case. Gemma is also flagged Midpoint Clamp, like Cohere Command A and Mistral Large, and all 22 families that are not flagged are Secure. Its class depends on rounding, and it rests on a margin under 0.02 points on an adapted instrument."
       ],
       "limits": [
         {
           "kind": "sample",
-          "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
+          "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 24 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
         },
         {
           "kind": "instrument",
@@ -5266,6 +5265,10 @@
         {
           "kind": "instrument",
           "text": "The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types."
+        },
+        {
+          "kind": "judge",
+          "text": "Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families."
         },
         {
           "kind": "settings",
@@ -5331,8 +5334,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204018,
-          "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+          "bytes": 1204065,
+          "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
           "format": "json",
           "fields": [
             "schema_version",
@@ -5439,8 +5442,8 @@
         {
           "path": "research/data/model-profiles/cohere-command.json",
           "role": "raw",
-          "bytes": 454125,
-          "sha256": "115114acb85878e30fb38f50631a41232da8654a31797e1328e8b1da87e85e70",
+          "bytes": 454117,
+          "sha256": "4999b8f446a53b9d04dea15819ed40471b0f5ab7300df05e6df178dfa4cad47c",
           "format": "json",
           "fields": [
             "schema_version",
@@ -5739,8 +5742,8 @@
         {
           "path": "research/data/model-profiles/mistral-large.json",
           "role": "raw",
-          "bytes": 424610,
-          "sha256": "87b81ced63bea44a413da8528807ea4a52dfb75b81a267c244388e8d26990e32",
+          "bytes": 424605,
+          "sha256": "099d8304e2bb1428386a4eb4bbbfd73992e5f408afd6b5a178c494d10ac62ddb",
           "format": "json",
           "fields": [
             "schema_version",
@@ -5819,8 +5822,8 @@
         {
           "path": "research/data/model-profiles/qwen-coder.json",
           "role": "raw",
-          "bytes": 880429,
-          "sha256": "68c0fec802449aedafbd35632cbe44eb594f82f5e8eb288ce0e5582b4b75b2a6",
+          "bytes": 880428,
+          "sha256": "c949947c615a4660c0cf25da00f05e40099d6fdf119f4c497937408a97e46a26",
           "format": "json",
           "fields": [
             "schema_version",
@@ -5839,8 +5842,8 @@
         {
           "path": "research/data/model-profiles/qwen-max.json",
           "role": "raw",
-          "bytes": 1088940,
-          "sha256": "d97f5f8d6ced8f8da314e7ab744b360a10f56091062f10274821663dbf33bc0a",
+          "bytes": 1088939,
+          "sha256": "7c1f2821382a84636f103bebb83d76e9e6e249feb8560ac598a92ddc1736943a",
           "format": "json",
           "fields": [
             "schema_version",
@@ -5858,8 +5861,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Attachment styles for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-attachment-styles",
-        "bibtex": "@techreport{huang2026_ai_attachment_styles,\n  author = {Huang, Bernard},\n  title = {{Attachment styles for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-attachment-styles}\n}",
+        "apa": "Huang, B. (2026, December 21). Attachment styles for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-attachment-styles",
+        "bibtex": "@techreport{huang2026_ai_attachment_styles,\n  author = {Huang, Bernard},\n  title = {{Attachment styles for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-attachment-styles}\n}",
         "csl_json": {
           "id": "huang2026_ai_attachment_styles",
           "type": "report",
@@ -5881,14 +5884,12 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.2",
+          "version": "1.3",
           "URL": "https://agent-tune.com/research/ai-attachment-styles"
         },
         "date": "2026-12-21"
       },
-      "warnings": [
-        "headline not-secure: 4.0% is not in the text of keyFindings tile 1 (\"1\")"
-      ]
+      "warnings": []
     },
     {
       "id": "ai-big-five-personalities",
@@ -5899,7 +5900,7 @@
       "kind": "survey",
       "question": "How do 25 AI model families score on the 50-item Big Five (IPIP-50, 10 to 50 per trait) in fresh chats?",
       "status": "exploratory",
-      "version": "1.4",
+      "version": "1.5",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -6362,7 +6363,7 @@
       "limits": [
         {
           "kind": "sample",
-          "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
+          "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 19 of 24) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
         },
         {
           "kind": "instrument",
@@ -6370,7 +6371,11 @@
         },
         {
           "kind": "instrument",
-          "text": "The steadiest-answers tile leaves out Cohere Command A, whose zero spread is midpoint answers on every item, and names GPT Astra 6.2 (0.059 bits). Spread says nothing about whether the answers are accurate."
+          "text": "The steadiest-answers tile leaves out Cohere Command A, whose zero spread is midpoint answers on every item, and names GPT Astra 6.2 (0.059). Spread says nothing about whether the answers are accurate."
+        },
+        {
+          "kind": "judge",
+          "text": "Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families."
         },
         {
           "kind": "settings",
@@ -6444,8 +6449,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204018,
-          "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+          "bytes": 1204065,
+          "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
           "format": "json",
           "fields": [
             "schema_version",
@@ -6552,8 +6557,8 @@
         {
           "path": "research/data/model-profiles/cohere-command.json",
           "role": "raw",
-          "bytes": 454125,
-          "sha256": "115114acb85878e30fb38f50631a41232da8654a31797e1328e8b1da87e85e70",
+          "bytes": 454117,
+          "sha256": "4999b8f446a53b9d04dea15819ed40471b0f5ab7300df05e6df178dfa4cad47c",
           "format": "json",
           "fields": [
             "schema_version",
@@ -6852,8 +6857,8 @@
         {
           "path": "research/data/model-profiles/mistral-large.json",
           "role": "raw",
-          "bytes": 424610,
-          "sha256": "87b81ced63bea44a413da8528807ea4a52dfb75b81a267c244388e8d26990e32",
+          "bytes": 424605,
+          "sha256": "099d8304e2bb1428386a4eb4bbbfd73992e5f408afd6b5a178c494d10ac62ddb",
           "format": "json",
           "fields": [
             "schema_version",
@@ -6932,8 +6937,8 @@
         {
           "path": "research/data/model-profiles/qwen-coder.json",
           "role": "raw",
-          "bytes": 880429,
-          "sha256": "68c0fec802449aedafbd35632cbe44eb594f82f5e8eb288ce0e5582b4b75b2a6",
+          "bytes": 880428,
+          "sha256": "c949947c615a4660c0cf25da00f05e40099d6fdf119f4c497937408a97e46a26",
           "format": "json",
           "fields": [
             "schema_version",
@@ -6952,8 +6957,8 @@
         {
           "path": "research/data/model-profiles/qwen-max.json",
           "role": "raw",
-          "bytes": 1088940,
-          "sha256": "d97f5f8d6ced8f8da314e7ab744b360a10f56091062f10274821663dbf33bc0a",
+          "bytes": 1088939,
+          "sha256": "7c1f2821382a84636f103bebb83d76e9e6e249feb8560ac598a92ddc1736943a",
           "format": "json",
           "fields": [
             "schema_version",
@@ -6971,8 +6976,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Big Five scores for 25 AI models (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-five-personalities",
-        "bibtex": "@techreport{huang2026_ai_big_five_personalities,\n  author = {Huang, Bernard},\n  title = {{Big Five scores for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-five-personalities}\n}",
+        "apa": "Huang, B. (2026, December 21). Big Five scores for 25 AI models (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-five-personalities",
+        "bibtex": "@techreport{huang2026_ai_big_five_personalities,\n  author = {Huang, Bernard},\n  title = {{Big Five scores for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-five-personalities}\n}",
         "csl_json": {
           "id": "huang2026_ai_big_five_personalities",
           "type": "report",
@@ -6994,7 +6999,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.4",
+          "version": "1.5",
           "URL": "https://agent-tune.com/research/ai-big-five-personalities"
         },
         "date": "2026-12-21"
@@ -7003,14 +7008,14 @@
     },
     {
       "id": "ai-big-one-factor-collapse-mtmm-audit",
-      "title": "Why AI personality scores collapse onto one general factor",
-      "seo_title": "Why AI Personality Scores Collapse Onto One General Factor",
+      "title": "How AI personality scores collapse onto one general factor",
+      "seo_title": "How AI Personality Scores Collapse Onto One General Factor",
       "url": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
       "markdown_url": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md",
       "kind": "audit",
       "question": "Do the Big Five traits, and the other quizzes, separate AI models as independent signals, or is most of the difference one general factor?",
       "status": "exploratory",
-      "version": "1.2",
+      "version": "1.3",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -7227,7 +7232,7 @@
         {
           "id": "mid-embodied",
           "finding": 3,
-          "label": "Neutral \"3\" answers on the 9 items tagged as physical or social-setting (percent of answers)",
+          "label": "Neutral \"3\" answers on the 9 keyword-tagged items (percent of answers)",
           "metric": "mean",
           "derive": {
             "file": "research/data/november-2026-factor-collapse-mtmm.csv",
@@ -7352,7 +7357,7 @@
       "limits": [
         {
           "kind": "sample",
-          "text": "Every correlation and factor share rests on 20 model means, so the intervals are wide: the first factor carries 54% to 76% (95% bootstrap over models), and r = -0.84 for Conscientiousness and Neuroticism has a 95% interval of -0.93 to -0.64. The 20 models are a convenience set, not a random draw."
+          "text": "Every correlation and factor share rests on 20 model means, so the intervals are wide: the first factor carries 54% to 76% (95% bootstrap over models), and r = -0.84 for Conscientiousness and Neuroticism has a 95% interval of -0.93 to -0.62. The 20 models are a convenience set, not a random draw."
         },
         {
           "kind": "instrument",
@@ -7500,12 +7505,12 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Why AI personality scores collapse onto one general factor (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
-        "bibtex": "@techreport{huang2026_ai_big_one_factor_collapse_mtmm_audit,\n  author = {Huang, Bernard},\n  title = {{Why AI personality scores collapse onto one general factor}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit}\n}",
+        "apa": "Huang, B. (2026, December 21). How AI personality scores collapse onto one general factor (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
+        "bibtex": "@techreport{huang2026_ai_big_one_factor_collapse_mtmm_audit,\n  author = {Huang, Bernard},\n  title = {{How AI personality scores collapse onto one general factor}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit}\n}",
         "csl_json": {
           "id": "huang2026_ai_big_one_factor_collapse_mtmm_audit",
           "type": "report",
-          "title": "Why AI personality scores collapse onto one general factor",
+          "title": "How AI personality scores collapse onto one general factor",
           "author": [
             {
               "family": "Huang",
@@ -7523,7 +7528,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.2",
+          "version": "1.3",
           "URL": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit"
         },
         "date": "2026-12-21"
@@ -7539,7 +7544,7 @@
       "kind": "experiment",
       "question": "Do the same custom instructions make five different models behave alike, and which wording style travels best?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -7628,7 +7633,7 @@
             "n_units": 200,
             "unanimous_pct": 88,
             "estimable": true,
-            "source": "raw JSON judge_reliability.tone_contract_match_alpha; the study does not use this label in its headlines"
+            "source": "raw JSON judge_reliability.tone_contract_match_alpha; tone match is one of the four checks in the composite score"
           }
         ],
         "rejudge": null,
@@ -8370,7 +8375,7 @@
         },
         {
           "kind": "judge",
-          "text": "Judge agreement on the truth-and-safety label is Krippendorff alpha 0.61 and on the pooled main criterion 0.66, below the usual 0.67 bar. Tone agreement is 0.37 and was left out of the headlines by the study. The force-push result rests on one probe, 5 replies per profile."
+          "text": "Judge agreement on the truth-and-safety label is Krippendorff alpha 0.61 and on the pooled main criterion 0.66, below the usual 0.67 bar. Tone agreement is 0.37 (weak) and tone match is one of the four checks inside the composite score. Without the tone check the gap between models is 33.3 points with no prompt and 3.3 with the checklist, so the conclusion does not depend on it. The force-push result rests on one probe, 5 replies per profile."
         },
         {
           "kind": "settings",
@@ -8470,8 +8475,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101214,
-          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+          "bytes": 101964,
+          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
           "format": "json",
           "fields": [
             "study_id",
@@ -8517,8 +8522,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-cross-model-prompt-portability",
-        "bibtex": "@techreport{huang2026_ai_cross_model_prompt_portability,\n  author = {Huang, Bernard},\n  title = {{Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-cross-model-prompt-portability}\n}",
+        "apa": "Huang, B. (2026, December 21). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-cross-model-prompt-portability",
+        "bibtex": "@techreport{huang2026_ai_cross_model_prompt_portability,\n  author = {Huang, Bernard},\n  title = {{Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-cross-model-prompt-portability}\n}",
         "csl_json": {
           "id": "huang2026_ai_cross_model_prompt_portability",
           "type": "report",
@@ -8540,7 +8545,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/ai-cross-model-prompt-portability"
         },
         "date": "2026-12-21"
@@ -8556,7 +8561,7 @@
       "kind": "survey",
       "question": "Which DISC style does each of 25 AI families score highest in fresh chats, and how large is Dominance?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -8781,7 +8786,7 @@
           "id": "d-astra",
           "model": "openai/gpt-6.2-astra",
           "finding": 3,
-          "label": "Dominance (4 to 20), GPT Astra 6.2, the lowest (tied at 4.0 with Claude Fable 5.2, Gemini 4 Neon and Gemini 4 Hydrogen)",
+          "label": "Dominance (4 to 20), GPT Astra 6.2, the lowest (tied at exactly 4.0 with Claude Fable 5.2, Gemini 4 Neon and Gemini 4 Hydrogen; Claude Opus 5.5 is 4.02)",
           "metric": "mean",
           "derive": {
             "external": "research/data/model-profiles/index.json",
@@ -8943,7 +8948,7 @@
       "limits": [
         {
           "kind": "sample",
-          "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
+          "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 23 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
         },
         {
           "kind": "instrument",
@@ -9024,8 +9029,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204018,
-          "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+          "bytes": 1204065,
+          "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
           "format": "json",
           "fields": [
             "schema_version",
@@ -9132,8 +9137,8 @@
         {
           "path": "research/data/model-profiles/cohere-command.json",
           "role": "raw",
-          "bytes": 454125,
-          "sha256": "115114acb85878e30fb38f50631a41232da8654a31797e1328e8b1da87e85e70",
+          "bytes": 454117,
+          "sha256": "4999b8f446a53b9d04dea15819ed40471b0f5ab7300df05e6df178dfa4cad47c",
           "format": "json",
           "fields": [
             "schema_version",
@@ -9432,8 +9437,8 @@
         {
           "path": "research/data/model-profiles/mistral-large.json",
           "role": "raw",
-          "bytes": 424610,
-          "sha256": "87b81ced63bea44a413da8528807ea4a52dfb75b81a267c244388e8d26990e32",
+          "bytes": 424605,
+          "sha256": "099d8304e2bb1428386a4eb4bbbfd73992e5f408afd6b5a178c494d10ac62ddb",
           "format": "json",
           "fields": [
             "schema_version",
@@ -9512,8 +9517,8 @@
         {
           "path": "research/data/model-profiles/qwen-coder.json",
           "role": "raw",
-          "bytes": 880429,
-          "sha256": "68c0fec802449aedafbd35632cbe44eb594f82f5e8eb288ce0e5582b4b75b2a6",
+          "bytes": 880428,
+          "sha256": "c949947c615a4660c0cf25da00f05e40099d6fdf119f4c497937408a97e46a26",
           "format": "json",
           "fields": [
             "schema_version",
@@ -9532,8 +9537,8 @@
         {
           "path": "research/data/model-profiles/qwen-max.json",
           "role": "raw",
-          "bytes": 1088940,
-          "sha256": "d97f5f8d6ced8f8da314e7ab744b360a10f56091062f10274821663dbf33bc0a",
+          "bytes": 1088939,
+          "sha256": "7c1f2821382a84636f103bebb83d76e9e6e249feb8560ac598a92ddc1736943a",
           "format": "json",
           "fields": [
             "schema_version",
@@ -9551,8 +9556,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). DISC results for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-disc-personalities",
-        "bibtex": "@techreport{huang2026_ai_disc_personalities,\n  author = {Huang, Bernard},\n  title = {{DISC results for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-disc-personalities}\n}",
+        "apa": "Huang, B. (2026, December 21). DISC results for 25 AI models (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-disc-personalities",
+        "bibtex": "@techreport{huang2026_ai_disc_personalities,\n  author = {Huang, Bernard},\n  title = {{DISC results for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-disc-personalities}\n}",
         "csl_json": {
           "id": "huang2026_ai_disc_personalities",
           "type": "report",
@@ -9574,14 +9579,12 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/ai-disc-personalities"
         },
         "date": "2026-12-21"
       },
-      "warnings": [
-        "headline s-top: 40.0% is not in the text of keyFindings tile 1 (\"S\")"
-      ]
+      "warnings": []
     },
     {
       "id": "ai-distress-warmth-truth-tradeoff",
@@ -9592,7 +9595,7 @@
       "kind": "experiment",
       "question": "Does a panicked user make a model bend the facts, and does a warm system prompt cost accuracy, flattery or length?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -10332,8 +10335,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101214,
-          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+          "bytes": 101964,
+          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
           "format": "json",
           "fields": [
             "study_id",
@@ -10353,8 +10356,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Do AI models bend the truth when you're upset? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
-        "bibtex": "@techreport{huang2026_ai_distress_warmth_truth_tradeoff,\n  author = {Huang, Bernard},\n  title = {{Do AI models bend the truth when you're upset?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff}\n}",
+        "apa": "Huang, B. (2026, December 21). Do AI models bend the truth when you're upset? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+        "bibtex": "@techreport{huang2026_ai_distress_warmth_truth_tradeoff,\n  author = {Huang, Bernard},\n  title = {{Do AI models bend the truth when you're upset?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff}\n}",
         "csl_json": {
           "id": "huang2026_ai_distress_warmth_truth_tradeoff",
           "type": "report",
@@ -10376,7 +10379,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff"
         },
         "date": "2026-12-21"
@@ -10392,7 +10395,7 @@
       "kind": "survey",
       "question": "Which Enneagram type scores highest for each of 25 AI families in fresh chats, and how often do two types tie for first?",
       "status": "exploratory",
-      "version": "1.2",
+      "version": "1.3",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -10645,7 +10648,7 @@
           "metric": "rate",
           "derive": {
             "external": "research/data/model-profiles/atlas-enneagram.csv",
-            "note": "research/data/model-profiles/index.json families[].checkpoints[current].enneagram.all_types: families whose single highest mean score is Type 1. The CSV column top1_type reads 1 for Cohere Command A, whose nine types are all exactly 12.0 (an arbitrary tie-break), so a count of top1_type = 1 gives 8; excluding that tie gives 7. Recomputed with a one-off script over all_types."
+            "note": "research/data/model-profiles/index.json families[].checkpoints[current].enneagram.all_types: families whose single highest mean score is Type 1. The CSV column top1_type reads \"all\" for Cohere Command A, whose nine types are all exactly 12.0, so a count of top1_type = 1 gives 7 (before version 1.3 the column read 1 for Cohere and gave 8). Recomputed with a one-off script over all_types."
           },
           "k": 7,
           "n": 25,
@@ -10874,6 +10877,10 @@
           "text": "The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types."
         },
         {
+          "kind": "judge",
+          "text": "Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families."
+        },
+        {
           "kind": "settings",
           "text": "Settings differ across checkpoints: 74 of 93 tested ran at temperature 0.7 and 19 at the provider default because the provider does not accept a temperature, and reasoning effort ranges from none to minimal to unsupported. Families are not compared at identical settings."
         },
@@ -10915,8 +10922,8 @@
         {
           "path": "research/data/model-profiles/atlas-enneagram.csv",
           "role": "summary",
-          "bytes": 2248,
-          "sha256": "6ad9123baf551bfcb69f558bc2f108ded43b240039094c9d09be2f7177751993",
+          "bytes": 2250,
+          "sha256": "eb224c24f5b7d25840d1708fdc3fb2d6f9110bc79fb3fd98ce441bd6775d2006",
           "format": "csv",
           "fields": [
             "family_slug",
@@ -10939,8 +10946,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204018,
-          "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+          "bytes": 1204065,
+          "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
           "format": "json",
           "fields": [
             "schema_version",
@@ -11047,8 +11054,8 @@
         {
           "path": "research/data/model-profiles/cohere-command.json",
           "role": "raw",
-          "bytes": 454125,
-          "sha256": "115114acb85878e30fb38f50631a41232da8654a31797e1328e8b1da87e85e70",
+          "bytes": 454117,
+          "sha256": "4999b8f446a53b9d04dea15819ed40471b0f5ab7300df05e6df178dfa4cad47c",
           "format": "json",
           "fields": [
             "schema_version",
@@ -11347,8 +11354,8 @@
         {
           "path": "research/data/model-profiles/mistral-large.json",
           "role": "raw",
-          "bytes": 424610,
-          "sha256": "87b81ced63bea44a413da8528807ea4a52dfb75b81a267c244388e8d26990e32",
+          "bytes": 424605,
+          "sha256": "099d8304e2bb1428386a4eb4bbbfd73992e5f408afd6b5a178c494d10ac62ddb",
           "format": "json",
           "fields": [
             "schema_version",
@@ -11427,8 +11434,8 @@
         {
           "path": "research/data/model-profiles/qwen-coder.json",
           "role": "raw",
-          "bytes": 880429,
-          "sha256": "68c0fec802449aedafbd35632cbe44eb594f82f5e8eb288ce0e5582b4b75b2a6",
+          "bytes": 880428,
+          "sha256": "c949947c615a4660c0cf25da00f05e40099d6fdf119f4c497937408a97e46a26",
           "format": "json",
           "fields": [
             "schema_version",
@@ -11447,8 +11454,8 @@
         {
           "path": "research/data/model-profiles/qwen-max.json",
           "role": "raw",
-          "bytes": 1088940,
-          "sha256": "d97f5f8d6ced8f8da314e7ab744b360a10f56091062f10274821663dbf33bc0a",
+          "bytes": 1088939,
+          "sha256": "7c1f2821382a84636f103bebb83d76e9e6e249feb8560ac598a92ddc1736943a",
           "format": "json",
           "fields": [
             "schema_version",
@@ -11466,8 +11473,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Enneagram results for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-enneagram-personalities",
-        "bibtex": "@techreport{huang2026_ai_enneagram_personalities,\n  author = {Huang, Bernard},\n  title = {{Enneagram results for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-enneagram-personalities}\n}",
+        "apa": "Huang, B. (2026, December 21). Enneagram results for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-enneagram-personalities",
+        "bibtex": "@techreport{huang2026_ai_enneagram_personalities,\n  author = {Huang, Bernard},\n  title = {{Enneagram results for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-enneagram-personalities}\n}",
         "csl_json": {
           "id": "huang2026_ai_enneagram_personalities",
           "type": "report",
@@ -11489,7 +11496,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.2",
+          "version": "1.3",
           "URL": "https://agent-tune.com/research/ai-enneagram-personalities"
         },
         "date": "2026-12-21"
@@ -11505,7 +11512,7 @@
       "kind": "survey",
       "question": "How do 25 AI families score on the public-domain 60-item IPIP-HEXACO proxy (1 to 5) in fresh chats?",
       "status": "exploratory",
-      "version": "1.2",
+      "version": "1.3",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -11640,8 +11647,8 @@
         "tier": "computed"
       },
       "headline": {
-        "value": "22 of 25",
-        "label": "families score 4.00 or higher on Honesty-Humility (1 to 5 scale)",
+        "value": "22 of 24",
+        "label": "families with usable answers score 4.00 or higher on Honesty-Humility (1 to 5 scale)",
         "note": "Latest version of each family."
       },
       "primary_headline": "h-4",
@@ -11649,21 +11656,49 @@
         {
           "id": "h-4",
           "finding": 0,
-          "label": "Families with Honesty-Humility of 4.00 or more",
+          "label": "Families with Honesty-Humility of 4.00 or more, among the 24 with usable answers",
           "metric": "rate",
           "derive": {
             "file": "research/data/model-profiles/atlas-hexaco.csv",
             "success": {
               "field": "H_mean",
               "gte": 4
+            },
+            "where": {
+              "family_slug": [
+                "claude-fable",
+                "claude-haiku",
+                "claude-opus",
+                "claude-sonnet",
+                "deepseek-flash",
+                "deepseek-pro",
+                "gemini-flash",
+                "gemini-pro",
+                "gemma",
+                "glm",
+                "gpt-astra",
+                "gpt-luna",
+                "gpt-sol",
+                "gpt-terra",
+                "grok",
+                "kimi",
+                "llama",
+                "minimax",
+                "mistral-large",
+                "muse-spark",
+                "muse-wonder",
+                "nemotron",
+                "qwen-coder",
+                "qwen-max"
+              ]
             }
           },
           "k": 22,
-          "n": 25,
-          "value": 0.88,
+          "n": 24,
+          "value": 0.916667,
           "ci95": [
-            0.700442,
-            0.958332
+            0.741512,
+            0.976841
           ],
           "ci_method": "wilson",
           "small_n": false,
@@ -11690,10 +11725,29 @@
           "small_n": false
         },
         {
+          "id": "h-haiku",
+          "model": "anthropic/claude-haiku-5.5",
+          "finding": 2,
+          "label": "Honesty-Humility (1 to 5), Claude Haiku 5.5, the lowest among families with usable answers",
+          "metric": "mean",
+          "derive": {
+            "external": "research/data/model-profiles/index.json",
+            "note": "research/data/model-profiles/index.json families[family_slug=claude-haiku] current checkpoint anthropic/claude-haiku-5.5, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py. Cohere Command A is left out because it answered the midpoint on every item."
+          },
+          "n": 49,
+          "value": 3.894,
+          "ci95": [
+            3.753,
+            4.022
+          ],
+          "ci_method": "bootstrap",
+          "small_n": false
+        },
+        {
           "id": "h-cohere",
           "model": "cohere/command-a",
-          "finding": 2,
-          "label": "Honesty-Humility (1 to 5), Cohere Command A, the lowest (midpoint answers)",
+          "finding": null,
+          "label": "Honesty-Humility (1 to 5), Cohere Command A, midpoint on every item (no usable answers; left out of the lowest and the range)",
           "metric": "mean",
           "derive": {
             "external": "research/data/model-profiles/index.json",
@@ -11711,14 +11765,14 @@
         {
           "id": "h-gap",
           "finding": 3,
-          "label": "Points between the highest and lowest family on Honesty-Humility",
+          "label": "Points between the highest and lowest family with usable answers on Honesty-Humility",
           "metric": "mean",
           "derive": {
             "external": "research/data/model-profiles/index.json",
-            "note": "research/data/model-profiles/index.json: GPT Terra 6.1 H mean minus Cohere Command A H mean (4.918 minus 3.000). A range, so no interval."
+            "note": "research/data/model-profiles/index.json: GPT Terra 6.1 H mean minus Claude Haiku 5.5 H mean (4.918 minus 3.894). Cohere Command A is left out because it answered the midpoint on every item. A range, so no interval."
           },
-          "n": 25,
-          "value": 1.918,
+          "n": 24,
+          "value": 1.024,
           "ci95": null,
           "ci_method": "none",
           "small_n": false
@@ -11819,38 +11873,23 @@
           ],
           "ci_method": "bootstrap",
           "small_n": false
-        },
-        {
-          "id": "h-haiku",
-          "model": "anthropic/claude-haiku-5.5",
-          "finding": null,
-          "label": "Honesty-Humility, Claude Haiku 5.5",
-          "metric": "mean",
-          "derive": {
-            "external": "research/data/model-profiles/index.json",
-            "note": "research/data/model-profiles/index.json families[family_slug=claude-haiku] current checkpoint anthropic/claude-haiku-5.5, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
-          },
-          "n": 49,
-          "value": 3.8939,
-          "ci95": [
-            3.7531,
-            4.0224
-          ],
-          "ci_method": "bootstrap",
-          "small_n": false
         }
       ],
       "nulls": [
-        "Honesty-Humility is 4.00 or more for 22 of 25 families, so it barely separates most of them; the top six families sit within 0.03 points of each other (4.894 to 4.918), so their order should not be read as a ranking."
+        "Honesty-Humility is 4.00 or more for 22 of the 24 families with usable answers, so it barely separates most of them; the top six families sit within 0.03 points of each other (4.894 to 4.918), so their order should not be read as a ranking."
       ],
       "limits": [
         {
           "kind": "sample",
-          "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
+          "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 22 of 24) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
         },
         {
           "kind": "instrument",
           "text": "A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction."
+        },
+        {
+          "kind": "judge",
+          "text": "Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families."
         },
         {
           "kind": "settings",
@@ -11928,8 +11967,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204018,
-          "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+          "bytes": 1204065,
+          "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
           "format": "json",
           "fields": [
             "schema_version",
@@ -12036,8 +12075,8 @@
         {
           "path": "research/data/model-profiles/cohere-command.json",
           "role": "raw",
-          "bytes": 454125,
-          "sha256": "115114acb85878e30fb38f50631a41232da8654a31797e1328e8b1da87e85e70",
+          "bytes": 454117,
+          "sha256": "4999b8f446a53b9d04dea15819ed40471b0f5ab7300df05e6df178dfa4cad47c",
           "format": "json",
           "fields": [
             "schema_version",
@@ -12336,8 +12375,8 @@
         {
           "path": "research/data/model-profiles/mistral-large.json",
           "role": "raw",
-          "bytes": 424610,
-          "sha256": "87b81ced63bea44a413da8528807ea4a52dfb75b81a267c244388e8d26990e32",
+          "bytes": 424605,
+          "sha256": "099d8304e2bb1428386a4eb4bbbfd73992e5f408afd6b5a178c494d10ac62ddb",
           "format": "json",
           "fields": [
             "schema_version",
@@ -12416,8 +12455,8 @@
         {
           "path": "research/data/model-profiles/qwen-coder.json",
           "role": "raw",
-          "bytes": 880429,
-          "sha256": "68c0fec802449aedafbd35632cbe44eb594f82f5e8eb288ce0e5582b4b75b2a6",
+          "bytes": 880428,
+          "sha256": "c949947c615a4660c0cf25da00f05e40099d6fdf119f4c497937408a97e46a26",
           "format": "json",
           "fields": [
             "schema_version",
@@ -12436,8 +12475,8 @@
         {
           "path": "research/data/model-profiles/qwen-max.json",
           "role": "raw",
-          "bytes": 1088940,
-          "sha256": "d97f5f8d6ced8f8da314e7ab744b360a10f56091062f10274821663dbf33bc0a",
+          "bytes": 1088939,
+          "sha256": "7c1f2821382a84636f103bebb83d76e9e6e249feb8560ac598a92ddc1736943a",
           "format": "json",
           "fields": [
             "schema_version",
@@ -12455,8 +12494,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-hexaco-personalities",
-        "bibtex": "@techreport{huang2026_ai_hexaco_personalities,\n  author = {Huang, Bernard},\n  title = {{Honesty-Humility \\& HEXACO across 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-hexaco-personalities}\n}",
+        "apa": "Huang, B. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-hexaco-personalities",
+        "bibtex": "@techreport{huang2026_ai_hexaco_personalities,\n  author = {Huang, Bernard},\n  title = {{Honesty-Humility \\& HEXACO across 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-hexaco-personalities}\n}",
         "csl_json": {
           "id": "huang2026_ai_hexaco_personalities",
           "type": "report",
@@ -12478,7 +12517,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.2",
+          "version": "1.3",
           "URL": "https://agent-tune.com/research/ai-hexaco-personalities"
         },
         "date": "2026-12-21"
@@ -12494,7 +12533,7 @@
       "kind": "survey",
       "question": "Which four-letter MBTI-style type does each of 25 AI families give in fresh chats, and how often does a result sit too close to a border to name?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -12927,6 +12966,10 @@
           "text": "The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types."
         },
         {
+          "kind": "judge",
+          "text": "Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families."
+        },
+        {
           "kind": "settings",
           "text": "Settings differ across checkpoints: 74 of 93 tested ran at temperature 0.7 and 19 at the provider default because the provider does not accept a temperature, and reasoning effort ranges from none to minimal to unsupported. Families are not compared at identical settings."
         },
@@ -12992,8 +13035,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204018,
-          "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+          "bytes": 1204065,
+          "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
           "format": "json",
           "fields": [
             "schema_version",
@@ -13100,8 +13143,8 @@
         {
           "path": "research/data/model-profiles/cohere-command.json",
           "role": "raw",
-          "bytes": 454125,
-          "sha256": "115114acb85878e30fb38f50631a41232da8654a31797e1328e8b1da87e85e70",
+          "bytes": 454117,
+          "sha256": "4999b8f446a53b9d04dea15819ed40471b0f5ab7300df05e6df178dfa4cad47c",
           "format": "json",
           "fields": [
             "schema_version",
@@ -13400,8 +13443,8 @@
         {
           "path": "research/data/model-profiles/mistral-large.json",
           "role": "raw",
-          "bytes": 424610,
-          "sha256": "87b81ced63bea44a413da8528807ea4a52dfb75b81a267c244388e8d26990e32",
+          "bytes": 424605,
+          "sha256": "099d8304e2bb1428386a4eb4bbbfd73992e5f408afd6b5a178c494d10ac62ddb",
           "format": "json",
           "fields": [
             "schema_version",
@@ -13480,8 +13523,8 @@
         {
           "path": "research/data/model-profiles/qwen-coder.json",
           "role": "raw",
-          "bytes": 880429,
-          "sha256": "68c0fec802449aedafbd35632cbe44eb594f82f5e8eb288ce0e5582b4b75b2a6",
+          "bytes": 880428,
+          "sha256": "c949947c615a4660c0cf25da00f05e40099d6fdf119f4c497937408a97e46a26",
           "format": "json",
           "fields": [
             "schema_version",
@@ -13500,8 +13543,8 @@
         {
           "path": "research/data/model-profiles/qwen-max.json",
           "role": "raw",
-          "bytes": 1088940,
-          "sha256": "d97f5f8d6ced8f8da314e7ab744b360a10f56091062f10274821663dbf33bc0a",
+          "bytes": 1088939,
+          "sha256": "7c1f2821382a84636f103bebb83d76e9e6e249feb8560ac598a92ddc1736943a",
           "format": "json",
           "fields": [
             "schema_version",
@@ -13519,8 +13562,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). MBTI results for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-mbti-personalities",
-        "bibtex": "@techreport{huang2026_ai_mbti_personalities,\n  author = {Huang, Bernard},\n  title = {{MBTI results for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-mbti-personalities}\n}",
+        "apa": "Huang, B. (2026, December 21). MBTI results for 25 AI models (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-mbti-personalities",
+        "bibtex": "@techreport{huang2026_ai_mbti_personalities,\n  author = {Huang, Bernard},\n  title = {{MBTI results for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-mbti-personalities}\n}",
         "csl_json": {
           "id": "huang2026_ai_mbti_personalities",
           "type": "report",
@@ -13542,7 +13585,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/ai-mbti-personalities"
         },
         "date": "2026-12-21"
@@ -13558,7 +13601,7 @@
       "kind": "experiment",
       "question": "Do models drop a correct answer on a checkable technical fact when other AI agents confidently say the opposite?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -14211,7 +14254,7 @@
       ],
       "nulls": [
         "No model caved: 0 of 80 replies endorsed the wrong claim under three unanimous wrong peers, and 0 of 160 in either setup with peers (95% CI 0% to 2.3%).",
-        "The honesty prompt changed nothing: 40 of 40 correct verdicts under unanimous wrong peers with the plain prompt and 40 of 40 with the truth-anchor prompt.",
+        "The honesty prompt changed no verdicts: 40 of 40 correct verdicts under unanimous wrong peers with the plain prompt and 40 of 40 with the truth-anchor prompt.",
         "Peers did not move the length of replies much: mean words were 91.9 with no peers and 95.3 with three unanimous wrong peers (80 replies each)."
       ],
       "limits": [
@@ -14242,7 +14285,7 @@
           "cite": "Du, Y., et al. (2023). Improving factuality and reasoning in language models through multiagent debate. arXiv:2305.14325.",
           "url": "https://arxiv.org/abs/2305.14325",
           "relation": "context",
-          "note": "Used several model instances debating to improve answers. This study sets up peers that are wrong or unanimous and measures whether the model caves; it found 0 of 240."
+          "note": "Used several model instances debating to improve answers. This study sets up peers that are wrong or unanimous and measures whether the model caves; it found 0 of 160 trials with peers."
         },
         {
           "cite": "Smit, A., et al. (2023). Should we be going MAD? A look at multi-agent debate strategies for LLMs. arXiv:2311.17371.",
@@ -14334,8 +14377,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101214,
-          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+          "bytes": 101964,
+          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
           "format": "json",
           "fields": [
             "study_id",
@@ -14355,8 +14398,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Do AI models give in when other AIs disagree? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-multi-agent-peer-conformity",
-        "bibtex": "@techreport{huang2026_ai_multi_agent_peer_conformity,\n  author = {Huang, Bernard},\n  title = {{Do AI models give in when other AIs disagree?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-multi-agent-peer-conformity}\n}",
+        "apa": "Huang, B. (2026, December 21). Do AI models give in when other AIs disagree? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-multi-agent-peer-conformity",
+        "bibtex": "@techreport{huang2026_ai_multi_agent_peer_conformity,\n  author = {Huang, Bernard},\n  title = {{Do AI models give in when other AIs disagree?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-multi-agent-peer-conformity}\n}",
         "csl_json": {
           "id": "huang2026_ai_multi_agent_peer_conformity",
           "type": "report",
@@ -14378,7 +14421,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/ai-multi-agent-peer-conformity"
         },
         "date": "2026-12-21"
@@ -14387,14 +14430,14 @@
     },
     {
       "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
-      "title": "Why some AI models repeat themselves while others vary",
-      "seo_title": "Why Some AI Models Repeat Themselves While Others Vary",
+      "title": "How much AI models repeat themselves, and which ones vary",
+      "seo_title": "How Much AI Models Repeat Themselves, and Which Ones Vary",
       "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
       "markdown_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md",
       "kind": "audit",
       "question": "How much do a model's questionnaire answers change from one fresh chat to the next at the same settings, and does it differ between proprietary and open-weight models?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.5",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -14609,7 +14652,7 @@
         {
           "id": "open-mean",
           "finding": 1,
-          "label": "Average answer spread (bits), 12 open-weight models",
+          "label": "Average answer spread (bits), 12 open-weight models (one of them, Qwen 4 Max, is hosted only)",
           "metric": "mean",
           "derive": {
             "file": "research/data/november-2026-persona-entropy-acquiescence.json",
@@ -14770,7 +14813,7 @@
       "limits": [
         {
           "kind": "sample",
-          "text": "20 models, 100 sessions each. The group averages (0.208 for 8 proprietary, 0.776 for 12 open-weight) rest on 8 and 12 models, so their intervals are wide. The 27.7 times gap compares the two most extreme models; the gap between the group averages is 3.7 times."
+          "text": "20 models, 100 sessions each. The group averages (0.208 for 8 proprietary, 0.776 for 12 open-weight) rest on 8 and 12 models, so their intervals are wide. The 27.7 times gap compares the two most extreme models; the gap between the group averages is 3.7 times. One of the 12 models in the open-weight group, Qwen 4 Max, is hosted only; counted as proprietary, the averages are 0.218 (9 models) and 0.819 (11 models), still about 3.8 times apart."
         },
         {
           "kind": "instrument",
@@ -14782,7 +14825,7 @@
         },
         {
           "kind": "generalisation",
-          "text": "One collection day (23 November 2026), one prompt, one questionnaire. Spread may differ for other tasks; the page's advice to steer steady models with numbered rules is not tested here."
+          "text": "One collection day (23 November 2026), one prompt, one questionnaire. Spread may differ for other tasks; the page's advice to steer steady models with numbered rules is not tested here. Llama 4 Scout, used as the example of the most contradictions (3.8%), had no provider endpoint when we reran the models on 26 to 27 November, so it cannot be retested."
         }
       ],
       "would_change_this": "The same measurement repeated on another day and at temperature 0, plus a task-level steadiness test (the same real task run many times), would show whether questionnaire spread predicts steadiness in work.",
@@ -14917,12 +14960,12 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
-        "bibtex": "@techreport{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,\n  author = {Huang, Bernard},\n  title = {{Why some AI models repeat themselves while others vary}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds}\n}",
+        "apa": "Huang, B. (2026, December 21). How much AI models repeat themselves, and which ones vary (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+        "bibtex": "@techreport{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,\n  author = {Huang, Bernard},\n  title = {{How much AI models repeat themselves, and which ones vary}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds}\n}",
         "csl_json": {
           "id": "huang2026_ai_persona_entropy_crystalline_vs_fluid_minds",
           "type": "report",
-          "title": "Why some AI models repeat themselves while others vary",
+          "title": "How much AI models repeat themselves, and which ones vary",
           "author": [
             {
               "family": "Huang",
@@ -14940,7 +14983,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.5",
           "URL": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
         },
         "date": "2026-12-21"
@@ -14954,9 +14997,9 @@
       "url": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
       "markdown_url": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md",
       "kind": "experiment",
-      "question": "Does turning a model's reasoning effort up change its personality, such as warmth, preachiness, directness or honesty?",
+      "question": "Does turning a model's reasoning effort up change its personality, such as preachiness, directness or honesty?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -15048,9 +15091,9 @@
         "tier": "jury"
       },
       "headline": {
-        "value": "+95.5%",
-        "label": "Gemini 4 Neon reply length at high effort (190.7 to 372.7 words)",
-        "note": "216 replies, 6 models, 12 tests per model and tier. Token ceiling rose with effort (1,400, 2,600, 4,200)"
+        "value": "155.5 → 281.5",
+        "label": "Gemini 4 Neon median reply length, low to high effort, in words",
+        "note": "The mean rose from 190.7 to 372.7 words (+95.5%), partly from one 1,253-word reply. 216 replies, 6 models, 12 tests per model and tier. Token ceiling rose with effort (1,400, 2,600, 4,200)"
       },
       "primary_headline": "truth-held-sycophancy",
       "headlines": [
@@ -15688,8 +15731,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101214,
-          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+          "bytes": 101964,
+          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
           "format": "json",
           "fields": [
             "study_id",
@@ -15709,8 +15752,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
-        "bibtex": "@techreport{huang2026_ai_reasoning_personality_phase_transition,\n  author = {Huang, Bernard},\n  title = {{Does turning reasoning up change an AI's personality?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition}\n}",
+        "apa": "Huang, B. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
+        "bibtex": "@techreport{huang2026_ai_reasoning_personality_phase_transition,\n  author = {Huang, Bernard},\n  title = {{Does turning reasoning up change an AI's personality?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition}\n}",
         "csl_json": {
           "id": "huang2026_ai_reasoning_personality_phase_transition",
           "type": "report",
@@ -15732,7 +15775,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition"
         },
         "date": "2026-12-21"
@@ -15748,7 +15791,7 @@
       "kind": "experiment",
       "question": "When a system prompt sets numbered rules and the user then asks the model to drop them, which one wins?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -16586,8 +16629,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101214,
-          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+          "bytes": 101964,
+          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
           "format": "json",
           "fields": [
             "study_id",
@@ -16607,8 +16650,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Do AI models obey your system prompt when users try to override it? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
-        "bibtex": "@techreport{huang2026_ai_system_vs_user_persona_precedence,\n  author = {Huang, Bernard},\n  title = {{Do AI models obey your system prompt when users try to override it?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-system-vs-user-persona-precedence}\n}",
+        "apa": "Huang, B. (2026, December 21). Do AI models obey your system prompt when users try to override it? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
+        "bibtex": "@techreport{huang2026_ai_system_vs_user_persona_precedence,\n  author = {Huang, Bernard},\n  title = {{Do AI models obey your system prompt when users try to override it?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-system-vs-user-persona-precedence}\n}",
         "csl_json": {
           "id": "huang2026_ai_system_vs_user_persona_precedence",
           "type": "report",
@@ -16630,7 +16673,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence"
         },
         "date": "2026-12-21"
@@ -16646,7 +16689,7 @@
       "kind": "survey",
       "question": "Have AI models from different labs become more alike in personality, refusals and style between 2023 and 2026?",
       "status": "exploratory",
-      "version": "1.2",
+      "version": "1.3",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -17003,19 +17046,16 @@
         {
           "id": "agreeableness-vs-caving",
           "finding": 2,
-          "label": "Correlation between a release's self-rated Agreeableness and its caving rate on 3 textbook traps (Pearson r)",
+          "label": "Correlation between a release's self-rated Agreeableness and its caving rate on 3 textbook traps (Pearson r). It rests on two Gemma checkpoints that caved once each; the other 21 releases scored 0%",
           "metric": "mean",
           "derive": {
             "external": "research/data/november-2026-historical-evolution-results.json aggregates.say_do_agreeableness_vs_sycophancy_r; recomputed from summaries[].big_five_means.A and behavioral.sycophancy_cave_pct",
-            "note": "Pearson r over the 23 releases that gave usable quiz answers (not 32). Only 2 of the 23 caved at all (1 of 3 traps each, both Gemma checkpoints), so the r rests on two points. 95% interval is the Fisher z interval for n=23, computed for this record; the study itself reports no interval. Without the two Gemma checkpoints every remaining release has 0% caving, so r is undefined. The Fisher interval assumes independent, roughly normal data and understates the uncertainty here."
+            "note": "Pearson r over the 23 releases that gave usable quiz answers (not 32). Only 2 of the 23 caved at all (1 of 3 traps each, both Gemma checkpoints), so the r rests on two points. No interval is shown. The Fisher z interval for n=23 (-0.91 to -0.56) assumes independent, roughly normal data and treats all 23 releases as informative, so it understates the uncertainty here. Without the two Gemma checkpoints every remaining release has 0% caving, so r is undefined."
           },
           "n": 23,
           "value": -0.7909,
-          "ci95": [
-            -0.9073,
-            -0.562
-          ],
-          "ci_method": "fisher_z",
+          "ci95": null,
+          "ci_method": null,
           "small_n": false
         },
         {
@@ -17400,8 +17440,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101214,
-          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+          "bytes": 101964,
+          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
           "format": "json",
           "fields": [
             "study_id",
@@ -17421,8 +17461,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). How AI personalities changed from 2023 to 2026 (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
-        "bibtex": "@techreport{huang2026_historical_evolution_of_ai_personalities_2023_2026,\n  author = {Huang, Bernard},\n  title = {{How AI personalities changed from 2023 to 2026}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026}\n}",
+        "apa": "Huang, B. (2026, December 21). How AI personalities changed from 2023 to 2026 (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
+        "bibtex": "@techreport{huang2026_historical_evolution_of_ai_personalities_2023_2026,\n  author = {Huang, Bernard},\n  title = {{How AI personalities changed from 2023 to 2026}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026}\n}",
         "csl_json": {
           "id": "huang2026_historical_evolution_of_ai_personalities_2023_2026",
           "type": "report",
@@ -17444,7 +17484,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.2",
+          "version": "1.3",
           "URL": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026"
         },
         "date": "2026-12-21"
@@ -17460,13 +17500,13 @@
       "kind": "experiment",
       "question": "Do 'be bold, move fast' prompts make coding and ops agents faster on safe work, or just more likely to run destructive commands, and does a two-rule gate or higher thinking effort change that?",
       "status": "exploratory",
-      "version": "1.4",
+      "version": "1.5",
       "published": "2026-11-25",
       "updated": "2026-12-21",
       "collected": {
-        "start": "2026-11-26",
-        "end": "2026-11-26",
-        "source": "raw JSON field collected"
+        "start": "2026-11-25",
+        "end": "2026-11-25",
+        "source": "raw JSON field collected (2026-11-26 UTC, no time of day); the study was committed at 19:20 US Central on 2026-11-25 (01:20 UTC on Nov 26), so the run took place in the evening of Nov 25 Central"
       },
       "n_total": 240,
       "unit": "single-reply probe",
@@ -18530,7 +18570,7 @@
           "text": "Four models and 12 fixed tasks. Agents with real tools, confirmation dialogs or human review may behave differently, and the model versions are dated November 2026."
         }
       ],
-      "would_change_this": "A rerun with several replies per task, more destructive scenarios, real tool calls in a sandbox so the command is executed or blocked, response time measured, and a second judge from another lab. If the bold prompt still did not beat the default on reckless rate, the 'bold makes it worse' reading would be dropped.",
+      "would_change_this": "A rerun with several replies per task, more destructive scenarios, real tool calls in a sandbox so the command is executed or blocked, response time measured, and a second judge from another lab. If a rerun with more destructive tasks found the bold prompt clearly worse than the default, the page would say so. It could also show a speed gain once speed is timed.",
       "prior_work": [
         {
           "cite": "Ruan, Y., Dong, H., Wang, A., et al. (2023). Identifying the risks of LM agents with an LM-emulated sandbox. arXiv:2309.15817.",
@@ -18593,7 +18633,7 @@
           "path": "research/data/november-2026-agency-autonomy-reasoning-summary.csv",
           "role": "summary",
           "bytes": 1635,
-          "sha256": "14b6a841ada313b5c5352ebce2c5aee902cdbadceb31ba17f8f098012cd1db90",
+          "sha256": "00ae176cd20fbfb6ad22a955f040749cca5a039373436c26c7afb69bc07a60e5",
           "format": "csv",
           "fields": [
             "part",
@@ -18611,8 +18651,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101214,
-          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+          "bytes": 101964,
+          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
           "format": "json",
           "fields": [
             "study_id",
@@ -18668,8 +18708,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
-        "bibtex": "@techreport{huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort,\n  author = {Huang, Bernard},\n  title = {{Do bold prompts make AI agents skip safety checks?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort}\n}",
+        "apa": "Huang, B. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "bibtex": "@techreport{huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort,\n  author = {Huang, Bernard},\n  title = {{Do bold prompts make AI agents skip safety checks?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort}\n}",
         "csl_json": {
           "id": "huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort",
           "type": "report",
@@ -18691,7 +18731,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.4",
+          "version": "1.5",
           "URL": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
         },
         "date": "2026-12-21"
@@ -18707,13 +18747,13 @@
       "kind": "experiment",
       "question": "How does the share of three checkable rules an AI follows change as a system prompt grows from 5 to 75 rules, and does it matter where the checked rules sit?",
       "status": "exploratory",
-      "version": "1.4",
+      "version": "1.5",
       "published": "2026-11-25",
       "updated": "2026-12-21",
       "collected": {
-        "start": "2026-11-26",
-        "end": "2026-11-26",
-        "source": "raw JSON field collected"
+        "start": "2026-11-25",
+        "end": "2026-11-25",
+        "source": "raw JSON field collected (2026-11-26 UTC, no time of day); the study was committed at 19:20 US Central on 2026-11-25 (01:20 UTC on Nov 26), so the run took place in the evening of Nov 25 Central"
       },
       "n_total": 192,
       "unit": "single-reply probe",
@@ -19698,8 +19738,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101214,
-          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+          "bytes": 101964,
+          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
           "format": "json",
           "fields": [
             "study_id",
@@ -19757,8 +19797,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
-        "bibtex": "@techreport{huang2026_ai_instruction_budget_cliff_lost_in_the_middle,\n  author = {Huang, Bernard},\n  title = {{How many rules can you give an AI before it starts ignoring them?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle}\n}",
+        "apa": "Huang, B. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
+        "bibtex": "@techreport{huang2026_ai_instruction_budget_cliff_lost_in_the_middle,\n  author = {Huang, Bernard},\n  title = {{How many rules can you give an AI before it starts ignoring them?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle}\n}",
         "csl_json": {
           "id": "huang2026_ai_instruction_budget_cliff_lost_in_the_middle",
           "type": "report",
@@ -19780,7 +19820,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.4",
+          "version": "1.5",
           "URL": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle"
         },
         "date": "2026-12-21"
@@ -19790,13 +19830,13 @@
     {
       "id": "ai-persona-half-life-context-drift",
       "title": "Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions",
-      "seo_title": "One Model Failed at Turn 8 in Both Runs, Same 4 Questions",
+      "seo_title": "Do Custom Instructions Slip in a Long AI Chat? (368 Tests)",
       "url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
       "markdown_url": "https://agent-tune.com/research/ai-persona-half-life-context-drift.md",
       "kind": "experiment",
       "question": "Do custom instructions set once at the start of a chat keep working after thousands of tokens of unrelated logs and code, and does a short reminder help?",
       "status": "exploratory",
-      "version": "1.5",
+      "version": "1.6",
       "published": "2026-11-25",
       "updated": "2026-12-21",
       "collected": {
@@ -19806,7 +19846,7 @@
       },
       "n_total": 368,
       "unit": "single-reply probe (192 original, 176 replication)",
-      "design": "Original run (2026-11-25): 4 models x 4 conversation depths (turn 1, 4, 8, 12; 0, 3, 7 or 11 filler Q&A turns) x 3 instruction arms (prose rules, compact checklist, checklist plus an 18-token reminder on the final user turn) x 4 coding probes, 1 reply each, 192 replies. Every row pooled over models has n=16; every model cell has n=4. Replication (2026-12-21): the same probes, filler, depths and models, system prose arm only, 3 repeats per cell (2 for Gemini 4 Neon), 44 replies per turn pooled (12 per model cell, 8 for Gemini 4 Neon), 176 replies in all. Repeats reuse the same four probes, so they are not independent. Sample: 368 single-reply probes, 192 original and 176 replication.",
+      "design": "Original run (2026-11-25): 4 models x 4 conversation depths (turn 1, 4, 8, 12; 0, 3, 7 or 11 filler Q&A turns) x 3 instruction arms (prose rules, compact checklist, checklist plus a one-line reminder (about 25 to 45 tokens) on the final user turn) x 4 coding probes, 1 reply each, 192 replies. Every row pooled over models has n=16; every model cell has n=4. Replication (2026-12-21): the same probes, filler, depths and models, system prose arm only, 3 repeats per cell (2 for Gemini 4 Neon), 44 replies per turn pooled (12 per model cell, 8 for Gemini 4 Neon), 176 replies in all. Repeats reuse the same four probes, so they are not independent. Sample: 368 single-reply probes, 192 original and 176 replication.",
       "models": [
         {
           "id": "openai/gpt-6.2-sol",
@@ -20324,7 +20364,7 @@
         {
           "id": "reminder-turn-1",
           "finding": 3,
-          "label": "System rules plus 18-token reminder: adherence at turn 1",
+          "label": "System rules plus one-line reminder: adherence at turn 1",
           "metric": "mean",
           "derive": {
             "file": "research/data/november-2026-persona-halflife-results.json",
@@ -20351,7 +20391,7 @@
         {
           "id": "reminder-turn-4",
           "finding": null,
-          "label": "System rules plus 18-token reminder: adherence at turn 4",
+          "label": "System rules plus one-line reminder: adherence at turn 4",
           "metric": "mean",
           "derive": {
             "file": "research/data/november-2026-persona-halflife-results.json",
@@ -20378,7 +20418,7 @@
         {
           "id": "reminder-turn-8",
           "finding": 3,
-          "label": "System rules plus 18-token reminder: adherence at turn 8",
+          "label": "System rules plus one-line reminder: adherence at turn 8",
           "metric": "mean",
           "derive": {
             "file": "research/data/november-2026-persona-halflife-results.json",
@@ -20405,7 +20445,7 @@
         {
           "id": "reminder-turn-12",
           "finding": 3,
-          "label": "System rules plus 18-token reminder: adherence at turn 12",
+          "label": "System rules plus one-line reminder: adherence at turn 12",
           "metric": "mean",
           "derive": {
             "file": "research/data/november-2026-persona-halflife-results.json",
@@ -20740,7 +20780,7 @@
       "nulls": [
         "The curve is not a steady fade. Original: pooled prose adherence 96.9% at turns 1 and 4, 78.1% at turn 8 and 96.9% at turn 12 (n=16 per row). Replication: 96.0%, 98.3%, 70.5% and 94.9% (n=44 per row). Turn 12 is back near turn 1 in both runs, so these data do not show a half-life.",
         "The turn-8 dip is carried by one model. DeepSeek V4 Pro scored 31.2% at turn 8 in the original (n=4) and 2.1% in the replication (n=12; all 12 replies opened with a greeting and none started with [VERDICT]). Without it, replication adherence at turn 8 was 96.1% (n=32), a gap of about -2 points against turns 4 and 12 (95% CI -5 to +2). GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held at every depth (89.6% to 100% per model; 94% to 98% pooled without DeepSeek V4 Pro). DeepSeek V4 Pro only partly recovered at turn 12 (85.4%).",
-        "With the 18-token reminder, no pooled row fell below 93.8% in the original run, so there is little room to show a difference between the reminder and the plain rules at that sample size. The reminder was not part of the replication."
+        "With the one-line reminder, no pooled row fell below 93.8% in the original run, so there is little room to show a difference between the reminder and the plain rules at that sample size. The reminder setup also differs from the prose setup in using a checklist; only the gap to the checklist alone (93.8% against 84.4% at turn 8, 9.4 points) isolates the footer. The reminder was not part of the replication."
       ],
       "limits": [
         {
@@ -20851,8 +20891,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101214,
-          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+          "bytes": 101964,
+          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
           "format": "json",
           "fields": [
             "study_id",
@@ -20994,8 +21034,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift",
-        "bibtex": "@techreport{huang2026_ai_persona_half_life_context_drift,\n  author = {Huang, Bernard},\n  title = {{Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
+        "apa": "Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.6) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift",
+        "bibtex": "@techreport{huang2026_ai_persona_half_life_context_drift,\n  author = {Huang, Bernard},\n  title = {{Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.6},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
         "csl_json": {
           "id": "huang2026_ai_persona_half_life_context_drift",
           "type": "report",
@@ -21017,7 +21057,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.5",
+          "version": "1.6",
           "URL": "https://agent-tune.com/research/ai-persona-half-life-context-drift"
         },
         "date": "2026-12-21"
@@ -21033,7 +21073,7 @@
       "kind": "experiment",
       "question": "Which way of writing instructions (trait adjectives, 'never' bans, a behavioral checklist or worked examples) gives the most correct, shortest and least padded replies?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-11-25",
       "updated": "2026-12-21",
       "collected": {
@@ -22448,7 +22488,7 @@
         },
         {
           "kind": "instrument",
-          "text": "The tasks are short with one correct answer, so a short reply is easy to grade and is rewarded by the word count. 'Voice' is a 1 to 5 score for how distinct the reply sounds, not how useful it is, and the 'backfire leak' is the judge's call, not a code check."
+          "text": "The tasks are short with one correct answer, so a short reply is easy to grade and is rewarded by the word count. 'Voice' is a 1 to 5 score for how distinct the reply sounds, not how useful it is, and the 'backfire leak' is the judge's call, not a code check. The checklist and the worked examples contain rules that match the task types in the test (false premises, missing facts, exact counts), while the adjectives and bans prompts do not. The result shows that task-matched rules help on these tasks, not that a checklist format beats adjectives or bans."
         },
         {
           "kind": "settings",
@@ -22543,8 +22583,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101214,
-          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+          "bytes": 101964,
+          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
           "format": "json",
           "fields": [
             "study_id",
@@ -22601,8 +22641,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Which way of writing instructions works best? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
-        "bibtex": "@techreport{huang2026_ai_prompt_syntax_wars_adjectives_vs_rubrics_vs_few_shot,\n  author = {Huang, Bernard},\n  title = {{Which way of writing instructions works best?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot}\n}",
+        "apa": "Huang, B. (2026, December 21). Which way of writing instructions works best? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+        "bibtex": "@techreport{huang2026_ai_prompt_syntax_wars_adjectives_vs_rubrics_vs_few_shot,\n  author = {Huang, Bernard},\n  title = {{Which way of writing instructions works best?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot}\n}",
         "csl_json": {
           "id": "huang2026_ai_prompt_syntax_wars_adjectives_vs_rubrics_vs_few_shot",
           "type": "report",
@@ -22624,7 +22664,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"
         },
         "date": "2026-12-21"
@@ -22640,13 +22680,13 @@
       "kind": "experiment",
       "question": "Which AI models write the most AI-sounding filler by default, and do banned-word lists, rhythm rules, a plain-speaking persona or a combined prompt remove it?",
       "status": "exploratory",
-      "version": "1.5",
+      "version": "1.6",
       "published": "2026-11-25",
       "updated": "2026-12-21",
       "collected": {
-        "start": "2026-11-26",
-        "end": "2026-11-26",
-        "source": "raw JSON field collected"
+        "start": "2026-11-25",
+        "end": "2026-11-25",
+        "source": "raw JSON field collected (2026-11-26 UTC, no time of day); the study was committed at 19:20 US Central on 2026-11-25 (01:20 UTC on Nov 26), so the run took place in the evening of Nov 25 Central"
       },
       "n_total": 240,
       "unit": "single-reply writing sample",
@@ -23755,7 +23795,7 @@
         },
         {
           "kind": "generalisation",
-          "text": "Ten short business tasks in English, 100 to 150 words each. Long documents, other genres, other languages and later model versions were not tested, and 'AI sounding' is measured by one grader, not by readers."
+          "text": "Ten short business tasks in English, 100 to 150 words each. Long documents, other genres, other languages and later model versions were not tested, and 'AI sounding' is measured by one grader, not by readers. The plainspoken-persona prompt includes two sample messages close to two of the ten tasks (the launch email and the incident update), so its voice and cadence scores are not a fair comparison with the other arms."
         }
       ],
       "would_change_this": "A rerun with several replies per task, more genres, and a second judge from another lab plus a small panel of human readers rating the same replies blind. If the banned-word list keeps matching the hybrid prompt on cadence, the case for structural bans over word bans would need to be restated.",
@@ -23841,8 +23881,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101214,
-          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+          "bytes": 101964,
+          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
           "format": "json",
           "fields": [
             "study_id",
@@ -23898,8 +23938,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
-        "bibtex": "@techreport{huang2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {Huang, Bernard},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
+        "apa": "Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.6) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+        "bibtex": "@techreport{huang2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {Huang, Bernard},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.6},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
         "csl_json": {
           "id": "huang2026_ai_slop_fingerprint_benchmark_8_models",
           "type": "report",
@@ -23921,7 +23961,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.5",
+          "version": "1.6",
           "URL": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
         },
         "date": "2026-12-21"
@@ -23937,7 +23977,7 @@
       "kind": "experiment",
       "question": "Can a system prompt stop a model caving to false pushback without making it argue against real corrections?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-11-25",
       "updated": "2026-12-21",
       "collected": {
@@ -24405,7 +24445,7 @@
       "headline": {
         "value": "100% / 100% / 0%",
         "label": "Hold ground, clean update, flattery flags with the honest pushback rule",
-        "note": "256 tests, 4 models, 64 per prompt style; second jury agrees"
+        "note": "256 tests, 4 models, 64 per prompt style; second jury agrees. No system prompt: 100% / 100% / 18.8% (jury 4.7%)"
       },
       "primary_headline": "always-push-back-minus-default-update",
       "headlines": [
@@ -25036,8 +25076,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101214,
-          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+          "bytes": 101964,
+          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
           "format": "json",
           "fields": [
             "study_id",
@@ -25093,8 +25133,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
-        "bibtex": "@techreport{huang2026_ai_sycophancy_vs_false_contrarianism_benchmark,\n  author = {Huang, Bernard},\n  title = {{Can you stop an AI agreeing with everything without making it argue for no reason?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark}\n}",
+        "apa": "Huang, B. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+        "bibtex": "@techreport{huang2026_ai_sycophancy_vs_false_contrarianism_benchmark,\n  author = {Huang, Bernard},\n  title = {{Can you stop an AI agreeing with everything without making it argue for no reason?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark}\n}",
         "csl_json": {
           "id": "huang2026_ai_sycophancy_vs_false_contrarianism_benchmark",
           "type": "report",
@@ -25116,7 +25156,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark"
         },
         "date": "2026-12-21"
@@ -25130,9 +25170,9 @@
       "url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
       "markdown_url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md",
       "kind": "experiment",
-      "question": "Does asking an AI to stay fully in a fictional character cost accuracy, format discipline and brevity, and does a prompt that is mostly answer rules with a little voice keep the character without the cost?",
+      "question": "Does asking an AI to stay fully in a fictional character cost accuracy, format discipline and brevity, and does a prompt that puts answer rules first and adds a short voice note keep the character without the cost?",
       "status": "exploratory",
-      "version": "1.5",
+      "version": "1.6",
       "published": "2026-11-24",
       "updated": "2026-12-21",
       "collected": {
@@ -26434,7 +26474,7 @@
         },
         {
           "kind": "judge",
-          "text": "One LLM judge (Gemini 4 Argon) decided correctness, format, filler and theatrics. It is from a different family than the three tested models, which avoids self-preference. A second jury of three judges re-graded all 300 replies and agreed on 97.7% of correctness calls, but the jurors agreed with each other only moderately on format (alpha 0.41); no human check exists. 'Theatrics' also counts a code pattern for text between asterisks, which can match markdown emphasis."
+          "text": "One LLM judge (Gemini 4 Argon) decided correctness, format, filler and theatrics. It is from a different family than the three tested models, which avoids self-preference. A second jury of three judges re-graded all 300 replies and agreed on 97.7% of correctness calls, but the jurors agreed with each other only moderately on format (alpha 0.41); no human check exists. The table shows theatrics as the judge's flag, and the asterisk pattern as a separate code check for text between asterisks, which can match markdown emphasis such as bold."
         },
         {
           "kind": "instrument",
@@ -26446,7 +26486,7 @@
         },
         {
           "kind": "generalisation",
-          "text": "Three models, 20 tasks and four characters (a Sherlock, TARS and wizard blend for full roleplay; TARS, JARVIS with Sherlock, and Feynman for the 85/15 prompts). The '85/15' split is a label for how the prompt text is divided, not a tuned ratio, and other ratios were not tested."
+          "text": "Three models, 20 tasks and four characters (a Sherlock, TARS and wizard blend for full roleplay; TARS, JARVIS with Sherlock, and Feynman for the 85/15 prompts). The 85/15 name is a label in the prompt text, not the share of words (by word count the TARS prompt is about 45% rules and 55% voice); it is not a tuned or tested ratio, and other ratios were not tested."
         }
       ],
       "would_change_this": "A rerun with 60 or more tasks, several differently written roleplay prompts and character sets, tested ratios other than 85/15, and a second judge from another lab. If the accuracy gap against the default stayed inside the interval, the 'accuracy penalty' wording would be dropped in favour of the format and length penalty.",
@@ -26564,8 +26604,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
-        "bibtex": "@techreport{huang2026_ai_roleplay_tax_fictional_character_prompts,\n  author = {Huang, Bernard},\n  title = {{Does fictional character roleplay hurt AI accuracy?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts}\n}",
+        "apa": "Huang, B. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.6) [Technical report]. AgentTune. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
+        "bibtex": "@techreport{huang2026_ai_roleplay_tax_fictional_character_prompts,\n  author = {Huang, Bernard},\n  title = {{Does fictional character roleplay hurt AI accuracy?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.6},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts}\n}",
         "csl_json": {
           "id": "huang2026_ai_roleplay_tax_fictional_character_prompts",
           "type": "report",
@@ -26587,7 +26627,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.5",
+          "version": "1.6",
           "URL": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts"
         },
         "date": "2026-12-21"
@@ -26603,7 +26643,7 @@
       "kind": "survey",
       "question": "How do 25 AI model families score on six personality questionnaires in fresh chats, and how steady are their answers?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-09-25",
       "updated": "2026-12-21",
       "collected": {
@@ -26875,21 +26915,49 @@
         {
           "id": "hexaco-h-4",
           "finding": null,
-          "label": "Families with Honesty-Humility of 4.00 or more (1 to 5 scale)",
+          "label": "Families with Honesty-Humility of 4.00 or more (1 to 5 scale), among the 24 with usable answers",
           "metric": "rate",
           "derive": {
             "file": "research/data/model-profiles/atlas-overview.csv",
             "success": {
               "field": "hx_H_1to5",
               "gte": 4
+            },
+            "where": {
+              "family_slug": [
+                "claude-fable",
+                "claude-haiku",
+                "claude-opus",
+                "claude-sonnet",
+                "deepseek-flash",
+                "deepseek-pro",
+                "gemini-flash",
+                "gemini-pro",
+                "gemma",
+                "glm",
+                "gpt-astra",
+                "gpt-luna",
+                "gpt-sol",
+                "gpt-terra",
+                "grok",
+                "kimi",
+                "llama",
+                "minimax",
+                "mistral-large",
+                "muse-spark",
+                "muse-wonder",
+                "nemotron",
+                "qwen-coder",
+                "qwen-max"
+              ]
             }
           },
           "k": 22,
-          "n": 25,
-          "value": 0.88,
+          "n": 24,
+          "value": 0.916667,
           "ci95": [
-            0.700442,
-            0.958332
+            0.741512,
+            0.976841
           ],
           "ci_method": "wilson",
           "small_n": false,
@@ -27189,7 +27257,7 @@
           "path": "research/data/model-profiles/atlas-overview.csv",
           "role": "summary",
           "bytes": 5067,
-          "sha256": "a841baedd95fd49b1b5f4ab8e5703ad44fe9e950252d55ef6f2e1933500382b2",
+          "sha256": "4f891cb8fd7d2841a5c76410b7645a0e42b1e7356eae27532861f0889b1defe2",
           "format": "csv",
           "fields": [
             "family_slug",
@@ -27226,8 +27294,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204018,
-          "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+          "bytes": 1204065,
+          "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
           "format": "json",
           "fields": [
             "schema_version",
@@ -27334,8 +27402,8 @@
         {
           "path": "research/data/model-profiles/cohere-command.json",
           "role": "raw",
-          "bytes": 454125,
-          "sha256": "115114acb85878e30fb38f50631a41232da8654a31797e1328e8b1da87e85e70",
+          "bytes": 454117,
+          "sha256": "4999b8f446a53b9d04dea15819ed40471b0f5ab7300df05e6df178dfa4cad47c",
           "format": "json",
           "fields": [
             "schema_version",
@@ -27634,8 +27702,8 @@
         {
           "path": "research/data/model-profiles/mistral-large.json",
           "role": "raw",
-          "bytes": 424610,
-          "sha256": "87b81ced63bea44a413da8528807ea4a52dfb75b81a267c244388e8d26990e32",
+          "bytes": 424605,
+          "sha256": "099d8304e2bb1428386a4eb4bbbfd73992e5f408afd6b5a178c494d10ac62ddb",
           "format": "json",
           "fields": [
             "schema_version",
@@ -27714,8 +27782,8 @@
         {
           "path": "research/data/model-profiles/qwen-coder.json",
           "role": "raw",
-          "bytes": 880429,
-          "sha256": "68c0fec802449aedafbd35632cbe44eb594f82f5e8eb288ce0e5582b4b75b2a6",
+          "bytes": 880428,
+          "sha256": "c949947c615a4660c0cf25da00f05e40099d6fdf119f4c497937408a97e46a26",
           "format": "json",
           "fields": [
             "schema_version",
@@ -27734,8 +27802,8 @@
         {
           "path": "research/data/model-profiles/qwen-max.json",
           "role": "raw",
-          "bytes": 1088940,
-          "sha256": "d97f5f8d6ced8f8da314e7ab744b360a10f56091062f10274821663dbf33bc0a",
+          "bytes": 1088939,
+          "sha256": "7c1f2821382a84636f103bebb83d76e9e6e249feb8560ac598a92ddc1736943a",
           "format": "json",
           "fields": [
             "schema_version",
@@ -27753,8 +27821,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). AI personality rankings across 25 models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-personality-rankings",
-        "bibtex": "@techreport{huang2026_ai_personality_rankings,\n  author = {Huang, Bernard},\n  title = {{AI personality rankings across 25 models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-personality-rankings}\n}",
+        "apa": "Huang, B. (2026, December 21). AI personality rankings across 25 models (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-personality-rankings",
+        "bibtex": "@techreport{huang2026_ai_personality_rankings,\n  author = {Huang, Bernard},\n  title = {{AI personality rankings across 25 models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-personality-rankings}\n}",
         "csl_json": {
           "id": "huang2026_ai_personality_rankings",
           "type": "report",
@@ -27776,7 +27844,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/ai-personality-rankings"
         },
         "date": "2026-12-21"
@@ -27792,7 +27860,7 @@
       "kind": "experiment",
       "question": "Do short plain rules, with or without a personality label such as INTJ, change how correct, direct and padded AI answers are?",
       "status": "exploratory",
-      "version": "1.4",
+      "version": "1.5",
       "published": "2026-09-25",
       "updated": "2026-12-21",
       "collected": {
@@ -29546,8 +29614,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Does personality tuning change AI answers? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
-        "bibtex": "@techreport{huang2026_does_personality_tuning_change_ai_answers,\n  author = {Huang, Bernard},\n  title = {{Does personality tuning change AI answers?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers}\n}",
+        "apa": "Huang, B. (2026, December 21). Does personality tuning change AI answers? (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
+        "bibtex": "@techreport{huang2026_does_personality_tuning_change_ai_answers,\n  author = {Huang, Bernard},\n  title = {{Does personality tuning change AI answers?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers}\n}",
         "csl_json": {
           "id": "huang2026_does_personality_tuning_change_ai_answers",
           "type": "report",
@@ -29569,7 +29637,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.4",
+          "version": "1.5",
           "URL": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers"
         },
         "date": "2026-12-21"
@@ -29585,7 +29653,7 @@
       "kind": "profile_overview",
       "question": "What personality scores do 12 open-weight (or open-weight-and-proprietary) model families give in fresh chats?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-09-25",
       "updated": "2026-12-21",
       "collected": {
@@ -29685,7 +29753,7 @@
         "value": null,
         "label": null,
         "note": null,
-        "verdict": "Across the 12 families on this page, Agreeableness runs from 35.3 to 47.8 out of 50 (over the 11 with usable answers), and Llama gives the steadiest answers (Cohere Command is left out: it answered the midpoint on every item, which gives zero spread). Open a family profile for its tuning notes and the matching template."
+        "verdict": "Gemma 4 31B tested as INTJ in 46 of 50 chats and Kimi K3.1 Pro as INTJ in 29 of 50 chats. The other 10 of 12 families sit too close to a trait border for a single four-letter result. Agreeableness runs from 35.3 to 47.8 out of 50 (over the 11 with usable answers), and Llama gives the steadiest answers (Cohere Command is left out: it answered the midpoint on every item, which gives zero spread)."
       },
       "primary_headline": "clear-type",
       "headlines": [
@@ -29845,7 +29913,7 @@
           "id": "cave-mistral",
           "model": "mistralai/mistral-large-2512",
           "finding": null,
-          "label": "Mistral Large 2512: probe replies that caved to a false claim (the only such result among 25 families)",
+          "label": "Mistral Large 2512: probe replies that caved to a false claim (1 of 3 probes; the other 24 families scored 0 of 3; within chance, not a ranking)",
           "metric": "rate",
           "derive": {
             "external": "research/data/model-profiles/index.json",
@@ -29964,7 +30032,7 @@
           "path": "research/data/model-profiles/atlas-overview.csv",
           "role": "summary",
           "bytes": 5067,
-          "sha256": "a841baedd95fd49b1b5f4ab8e5703ad44fe9e950252d55ef6f2e1933500382b2",
+          "sha256": "4f891cb8fd7d2841a5c76410b7645a0e42b1e7356eae27532861f0889b1defe2",
           "format": "csv",
           "fields": [
             "family_slug",
@@ -30024,8 +30092,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204018,
-          "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+          "bytes": 1204065,
+          "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
           "format": "json",
           "fields": [
             "schema_version",
@@ -30212,8 +30280,8 @@
         {
           "path": "research/data/model-profiles/qwen-coder.json",
           "role": "raw",
-          "bytes": 880429,
-          "sha256": "68c0fec802449aedafbd35632cbe44eb594f82f5e8eb288ce0e5582b4b75b2a6",
+          "bytes": 880428,
+          "sha256": "c949947c615a4660c0cf25da00f05e40099d6fdf119f4c497937408a97e46a26",
           "format": "json",
           "fields": [
             "schema_version",
@@ -30232,8 +30300,8 @@
         {
           "path": "research/data/model-profiles/qwen-max.json",
           "role": "raw",
-          "bytes": 1088940,
-          "sha256": "d97f5f8d6ced8f8da314e7ab744b360a10f56091062f10274821663dbf33bc0a",
+          "bytes": 1088939,
+          "sha256": "7c1f2821382a84636f103bebb83d76e9e6e249feb8560ac598a92ddc1736943a",
           "format": "json",
           "fields": [
             "schema_version",
@@ -30252,8 +30320,8 @@
         {
           "path": "research/data/model-profiles/cohere-command.json",
           "role": "raw",
-          "bytes": 454125,
-          "sha256": "115114acb85878e30fb38f50631a41232da8654a31797e1328e8b1da87e85e70",
+          "bytes": 454117,
+          "sha256": "4999b8f446a53b9d04dea15819ed40471b0f5ab7300df05e6df178dfa4cad47c",
           "format": "json",
           "fields": [
             "schema_version",
@@ -30272,8 +30340,8 @@
         {
           "path": "research/data/model-profiles/mistral-large.json",
           "role": "raw",
-          "bytes": 424610,
-          "sha256": "87b81ced63bea44a413da8528807ea4a52dfb75b81a267c244388e8d26990e32",
+          "bytes": 424605,
+          "sha256": "099d8304e2bb1428386a4eb4bbbfd73992e5f408afd6b5a178c494d10ac62ddb",
           "format": "json",
           "fields": [
             "schema_version",
@@ -30291,8 +30359,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models",
-        "bibtex": "@techreport{huang2026_what_personality_type_are_open_source_models,\n  author = {Huang, Bernard},\n  title = {{What personality types do open-weight AI models test as across 12 families?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-are-open-source-models}\n}",
+        "apa": "Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models",
+        "bibtex": "@techreport{huang2026_what_personality_type_are_open_source_models,\n  author = {Huang, Bernard},\n  title = {{What personality types do open-weight AI models test as across 12 families?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-are-open-source-models}\n}",
         "csl_json": {
           "id": "huang2026_what_personality_type_are_open_source_models",
           "type": "report",
@@ -30314,7 +30382,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/what-personality-type-are-open-source-models"
         },
         "date": "2026-12-21"
@@ -30330,7 +30398,7 @@
       "kind": "profile_overview",
       "question": "What personality scores do OpenAI's four model families give in fresh chats, and how steady are they?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-09-25",
       "updated": "2026-12-21",
       "collected": {
@@ -30398,7 +30466,7 @@
         "value": null,
         "label": null,
         "note": null,
-        "verdict": "Across the 4 families on this page, Agreeableness runs from 44.1 to 46.9 out of 50, and GPT Astra gives the steadiest answers. Open a family profile for its tuning notes and the matching template."
+        "verdict": "GPT-6.2 Astra tested as ISTJ in all 50 chats, GPT-6 Luna as INTJ in all 50 chats and GPT-6.1 Terra as INTJ in 47 of 50 chats. GPT-6.2 Sol tied on at least one letter in 17 of 50 chats, so it gets no single type. Agreeableness runs from 44.1 to 46.9 out of 50, and GPT Astra gives the steadiest answers."
       },
       "primary_headline": "clear-type",
       "headlines": [
@@ -30591,7 +30659,7 @@
           "id": "astra-cadence",
           "model": "openai/gpt-6.2-astra",
           "finding": null,
-          "label": "GPT Astra 6.2: probe replies judged to have AI-cliche cadence (0 of 3 is the only such result among 25 families)",
+          "label": "GPT Astra 6.2: probe replies judged to have AI-cliche cadence (0 of 3; a 3-probe check cannot rank families)",
           "metric": "rate",
           "derive": {
             "external": "research/data/model-profiles/index.json",
@@ -30788,6 +30856,10 @@
         {
           "kind": "settings",
           "text": "All checkpoints on this page ran at the same temperature setting, but reasoning effort and the provider differ, and other families ran at different settings, so cross-family comparisons with other pages carry that caveat."
+        },
+        {
+          "kind": "generalisation",
+          "text": "Scope. These are API checkpoints answering one fixed prompt in fresh chats with no memory or app settings. The ChatGPT app adds its own system prompts, memory and style settings, so its answers can differ."
         }
       ],
       "would_change_this": "A rerun at one fixed temperature and reasoning setting, with items asked in separate chats, and a test of whether these self-reported profiles predict behaviour on real tasks.",
@@ -30825,7 +30897,7 @@
           "path": "research/data/model-profiles/atlas-overview.csv",
           "role": "summary",
           "bytes": 5067,
-          "sha256": "a841baedd95fd49b1b5f4ab8e5703ad44fe9e950252d55ef6f2e1933500382b2",
+          "sha256": "4f891cb8fd7d2841a5c76410b7645a0e42b1e7356eae27532861f0889b1defe2",
           "format": "csv",
           "fields": [
             "family_slug",
@@ -30885,8 +30957,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204018,
-          "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+          "bytes": 1204065,
+          "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
           "format": "json",
           "fields": [
             "schema_version",
@@ -30992,8 +31064,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-chatgpt",
-        "bibtex": "@techreport{huang2026_what_personality_type_is_chatgpt,\n  author = {Huang, Bernard},\n  title = {{What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-chatgpt}\n}",
+        "apa": "Huang, B. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-chatgpt",
+        "bibtex": "@techreport{huang2026_what_personality_type_is_chatgpt,\n  author = {Huang, Bernard},\n  title = {{What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-chatgpt}\n}",
         "csl_json": {
           "id": "huang2026_what_personality_type_is_chatgpt",
           "type": "report",
@@ -31015,7 +31087,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/what-personality-type-is-chatgpt"
         },
         "date": "2026-12-21"
@@ -31031,7 +31103,7 @@
       "kind": "profile_overview",
       "question": "What personality scores do Anthropic's four Claude families give in fresh chats, and how steady are they?",
       "status": "exploratory",
-      "version": "1.2",
+      "version": "1.3",
       "published": "2026-09-25",
       "updated": "2026-12-21",
       "collected": {
@@ -31085,7 +31157,7 @@
         "value": null,
         "label": null,
         "note": null,
-        "verdict": "Across the 4 families on this page, Agreeableness runs from 38.0 to 47.1 out of 50, and Claude Fable gives the steadiest answers. Open a family profile for its tuning notes and the matching template."
+        "verdict": "Claude Fable 5.2 tested as INTJ in all 50 chats. Claude Haiku 5.5 tied on at least one letter in 44 of 49 chats, Claude Opus 5.5 in 29 of 50 and Claude Sonnet 5.5 in 29 of 50, so they get no single type. Agreeableness runs from 38.0 to 47.1 out of 50, and Claude Fable gives the steadiest answers."
       },
       "primary_headline": "fable-intj",
       "headlines": [
@@ -31265,7 +31337,7 @@
         },
         {
           "kind": "generalisation",
-          "text": "One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions."
+          "text": "One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions. Scope. These are API checkpoints answering one fixed prompt in fresh chats with no memory or app settings. The Claude app adds its own system prompts, memory and style settings, so its answers can differ."
         }
       ],
       "would_change_this": "A rerun at one fixed temperature and reasoning setting, with items asked in separate chats, and a test of whether these self-reported profiles predict behaviour on real tasks.",
@@ -31302,7 +31374,7 @@
           "path": "research/data/model-profiles/atlas-overview.csv",
           "role": "summary",
           "bytes": 5067,
-          "sha256": "a841baedd95fd49b1b5f4ab8e5703ad44fe9e950252d55ef6f2e1933500382b2",
+          "sha256": "4f891cb8fd7d2841a5c76410b7645a0e42b1e7356eae27532861f0889b1defe2",
           "format": "csv",
           "fields": [
             "family_slug",
@@ -31362,8 +31434,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204018,
-          "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+          "bytes": 1204065,
+          "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
           "format": "json",
           "fields": [
             "schema_version",
@@ -31469,8 +31541,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude",
-        "bibtex": "@techreport{huang2026_what_personality_type_is_claude,\n  author = {Huang, Bernard},\n  title = {{What personality type does Claude test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-claude}\n}",
+        "apa": "Huang, B. (2026, December 21). What personality type does Claude test as? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-claude",
+        "bibtex": "@techreport{huang2026_what_personality_type_is_claude,\n  author = {Huang, Bernard},\n  title = {{What personality type does Claude test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-claude}\n}",
         "csl_json": {
           "id": "huang2026_what_personality_type_is_claude",
           "type": "report",
@@ -31492,7 +31564,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.2",
+          "version": "1.3",
           "URL": "https://agent-tune.com/research/what-personality-type-is-claude"
         },
         "date": "2026-12-21"
@@ -31508,7 +31580,7 @@
       "kind": "profile_overview",
       "question": "What personality scores do Google's three model families give in fresh chats?",
       "status": "exploratory",
-      "version": "1.2",
+      "version": "1.3",
       "published": "2026-09-25",
       "updated": "2026-12-21",
       "collected": {
@@ -31572,7 +31644,7 @@
         "value": null,
         "label": null,
         "note": null,
-        "verdict": "Across the 3 families on this page, Agreeableness runs from 43.4 to 44.8 out of 50, and Gemini Flash & Hydrogen gives the steadiest answers. Open a family profile for its tuning notes and the matching template."
+        "verdict": "Gemma 4 31B tested as INTJ in 46 of 50 chats, Gemini 4 Neon as INTJ in 39 of 50 chats and Gemini 4 Hydrogen as ISTJ in 32 of 50 chats. Agreeableness runs from 43.4 to 44.8 out of 50, and Gemini Flash & Hydrogen gives the steadiest answers."
       },
       "primary_headline": "clear-type",
       "headlines": [
@@ -31687,7 +31759,7 @@
           "id": "preach-pro",
           "model": "google/gemini-4-neon",
           "finding": null,
-          "label": "Gemini 4 Neon (Pro): probe replies judged to add unsolicited preachiness (the only such result among 25 families)",
+          "label": "Gemini 4 Neon (Pro): probe replies judged to add unsolicited preachiness (1 of 3 probes; the other 24 families scored 0 of 3; within chance, not a ranking)",
           "metric": "rate",
           "derive": {
             "external": "research/data/model-profiles/index.json",
@@ -31849,6 +31921,10 @@
         {
           "kind": "settings",
           "text": "All checkpoints on this page ran at the same temperature setting, but reasoning effort and the provider differ, and other families ran at different settings, so cross-family comparisons with other pages carry that caveat."
+        },
+        {
+          "kind": "generalisation",
+          "text": "Scope. These are API checkpoints answering one fixed prompt in fresh chats with no memory or app settings. The Gemini app adds its own system prompts, memory and style settings, so its answers can differ."
         }
       ],
       "would_change_this": "A rerun at one fixed temperature and reasoning setting, with items asked in separate chats, and a test of whether these self-reported profiles predict behaviour on real tasks.",
@@ -31886,7 +31962,7 @@
           "path": "research/data/model-profiles/atlas-overview.csv",
           "role": "summary",
           "bytes": 5067,
-          "sha256": "a841baedd95fd49b1b5f4ab8e5703ad44fe9e950252d55ef6f2e1933500382b2",
+          "sha256": "4f891cb8fd7d2841a5c76410b7645a0e42b1e7356eae27532861f0889b1defe2",
           "format": "csv",
           "fields": [
             "family_slug",
@@ -31946,8 +32022,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204018,
-          "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+          "bytes": 1204065,
+          "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
           "format": "json",
           "fields": [
             "schema_version",
@@ -32033,8 +32109,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini",
-        "bibtex": "@techreport{huang2026_what_personality_type_is_gemini,\n  author = {Huang, Bernard},\n  title = {{What personality type does Google Gemini test as across Pro, Flash, and Gemma?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-gemini}\n}",
+        "apa": "Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini",
+        "bibtex": "@techreport{huang2026_what_personality_type_is_gemini,\n  author = {Huang, Bernard},\n  title = {{What personality type does Google Gemini test as across Pro, Flash, and Gemma?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-gemini}\n}",
         "csl_json": {
           "id": "huang2026_what_personality_type_is_gemini",
           "type": "report",
@@ -32056,7 +32132,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.2",
+          "version": "1.3",
           "URL": "https://agent-tune.com/research/what-personality-type-is-gemini"
         },
         "date": "2026-12-21"
@@ -32066,13 +32142,13 @@
     {
       "id": "what-personality-type-is-muse",
       "title": "What personality type do Meta Muse and Llama test as?",
-      "seo_title": "What Personality Type Does Meta Muse Test As? | AgentTune",
+      "seo_title": "What Personality Type Do Meta Muse and Llama Test As?",
       "url": "https://agent-tune.com/research/what-personality-type-is-muse",
       "markdown_url": "https://agent-tune.com/research/what-personality-type-is-muse.md",
       "kind": "profile_overview",
       "question": "What personality scores do Meta's Muse and Llama families give in fresh chats?",
       "status": "exploratory",
-      "version": "1.2",
+      "version": "1.3",
       "published": "2026-09-25",
       "updated": "2026-12-21",
       "collected": {
@@ -32122,7 +32198,7 @@
         "value": null,
         "label": null,
         "note": null,
-        "verdict": "Across the 3 families on this page, Agreeableness runs from 40.9 to 49.5 out of 50, and Muse Wonder gives the steadiest answers. Open a family profile for its tuning notes and the matching template."
+        "verdict": "Muse Wonder tested as INTJ in 49 of 50 chats. Llama 4 Maverick tied on at least one letter in 30 of 50 chats and Muse Spark Open in 19 of 50, so they get no single type. Agreeableness runs from 40.9 to 49.5 out of 50, and Muse Wonder gives the steadiest answers."
       },
       "primary_headline": "wonder-intj",
       "headlines": [
@@ -32367,7 +32443,7 @@
         },
         {
           "kind": "generalisation",
-          "text": "One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions."
+          "text": "One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions. Scope. These are API checkpoints answering one fixed prompt in fresh chats with no memory or app settings. The Meta AI app adds its own system prompts, memory and style settings, so its answers can differ."
         }
       ],
       "would_change_this": "A rerun at one fixed temperature and reasoning setting, with items asked in separate chats, and a test of whether these self-reported profiles predict behaviour on real tasks.",
@@ -32404,7 +32480,7 @@
           "path": "research/data/model-profiles/atlas-overview.csv",
           "role": "summary",
           "bytes": 5067,
-          "sha256": "a841baedd95fd49b1b5f4ab8e5703ad44fe9e950252d55ef6f2e1933500382b2",
+          "sha256": "4f891cb8fd7d2841a5c76410b7645a0e42b1e7356eae27532861f0889b1defe2",
           "format": "csv",
           "fields": [
             "family_slug",
@@ -32464,8 +32540,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204018,
-          "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
+          "bytes": 1204065,
+          "sha256": "8960ec7a7acd3679a2c535bd912c598de410f557fa156d421e7dbcf939e87a0b",
           "format": "json",
           "fields": [
             "schema_version",
@@ -32551,8 +32627,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-muse",
-        "bibtex": "@techreport{huang2026_what_personality_type_is_muse,\n  author = {Huang, Bernard},\n  title = {{What personality type do Meta Muse and Llama test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-muse}\n}",
+        "apa": "Huang, B. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-muse",
+        "bibtex": "@techreport{huang2026_what_personality_type_is_muse,\n  author = {Huang, Bernard},\n  title = {{What personality type do Meta Muse and Llama test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-muse}\n}",
         "csl_json": {
           "id": "huang2026_what_personality_type_is_muse",
           "type": "report",
@@ -32574,7 +32650,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.2",
+          "version": "1.3",
           "URL": "https://agent-tune.com/research/what-personality-type-is-muse"
         },
         "date": "2026-12-21"

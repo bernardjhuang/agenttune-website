@@ -1,6 +1,6 @@
 # What Llama is like to work with
 
-> Answer: Llama 4 Maverick held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: sounds like an AI. Best for tight output rules.
+> Answer: Llama 4 Maverick gave moderately steady survey answers. The catch: sounds like an AI. Best for tight output rules.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/llama.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/llama#cite
 
@@ -9,28 +9,24 @@ Model profile · Meta
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Moderate
 
 survey answers across 50 fresh chats Only 13 different Big Five answer sets in 50 chats.
 
 Sounds like an AI
 
-Blind judges flagged AI-sounding phrasing in 100% of Llama 4 Maverick's default writing replies, which often open with template intros such as 'Here is'. Where it falls short
+Blind judges flagged AI-sounding phrasing in 100% of Llama 4 Maverick's default writing replies, which often open with template intros such as 'Here is'. Worth watching
 
 Tight output rules
 
 People who ban template intros and hype and specify exact structure and length. Who it suits
 
-[Tune Llama](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=llama#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=llama#comparison)
 
 These are survey answers, not a human diagnosis. We gave Meta's open-weight Llama releases (3.1 70B, 3.3 70B, and 4 Maverick—with Llama 4 Scout unavailable at testing time) the same personality surveys people take, 30 to 50 times per version in fresh chats with no memory. We also ran behavior spot-checks to see whether quiz answers match live replies.
 
 - **Does well:** Moderately steady survey answers (13 different Big Five answer sets in 50 chats); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Blind judges flagged AI-sounding phrasing in 100% of Llama 4 Maverick's default writing replies, which often open with template intros such as 'Here is'.
+- **Worth watching:** Blind judges flagged AI-sounding phrasing in 100% of Llama 4 Maverick's default writing replies, which often open with template intros such as 'Here is'.
 - **Suits:** People who ban template intros and hype and specify exact structure and length.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: meta-llama/llama-4-maverick
 runs: 50
 plain_verdict:
   - "Does well: Moderately steady survey answers (13 different Big Five answer sets in 50 chats); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Blind judges flagged AI-sounding phrasing in 100% of Llama 4 Maverick's default writing replies, which often open with template intros such as 'Here is'."
+  - "Worth watching: Blind judges flagged AI-sounding phrasing in 100% of Llama 4 Maverick's default writing replies, which often open with template intros such as 'Here is'."
   - "Suits: People who ban template intros and hype and specify exact structure and length."
 top_rules:
   - "Ban template intros like 'Here is...', exclamation hype, em-dashes, and sycophantic closers to remove Llama 4 Maverick's default AI cadence."
@@ -103,7 +99,7 @@ Follow these rules in every reply:
 3. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
 ```
 
-[Tune Llama in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -192,9 +188,11 @@ Llama 4 Maverick scores higher on Neuroticism (+3.8 to +9.4) and Extraversion (+
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) nearest | 38.0 | 36.5 | 25.5 | 3.89 | Variable |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 
-- [Qwen Coder](https://agent-tune.com/models/qwen-coder): Qwen3 Coder Next matches Llama 4 Maverick on Openness (-0.4), Conscientiousness (-0.4), and Honesty-Humility (4.07 vs 4.07) while scoring -5.6 lower on Neuroticism and showing looser run-to-run consistency.
-- [Muse Spark](https://agent-tune.com/models/muse-spark): Meta sibling Muse Spark Open scores +2.9 higher on Openness, +2.6 higher on Agreeableness, -5.5 lower on Neuroticism, and leans ISTJ instead of Maverick's INTP.
-- [Claude Haiku](https://agent-tune.com/models/claude-haiku): Claude Haiku 5.5 also leans INTP while scoring -3.8 lower on Neuroticism, -2.8 lower on Agreeableness, and showing looser run-to-run consistency.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Qwen Coder](https://agent-tune.com/models/qwen-coder): Qwen3 Coder Next matches Llama 4 Maverick on Openness (-0.4), Conscientiousness (-0.4), and Honesty-Humility (4.07 vs 4.07) while scoring 5.6 lower on Neuroticism and showing looser run-to-run consistency.
+- [Muse Spark](https://agent-tune.com/models/muse-spark): Meta sibling Muse Spark Open scores 2.9 higher on Openness, 2.6 higher on Agreeableness, 5.5 lower on Neuroticism, and leans ISTJ instead of Maverick's INTP.
+- [Claude Haiku](https://agent-tune.com/models/claude-haiku): Claude Haiku 5.5 also leans INTP while scoring 3.8 lower on Neuroticism, 2.8 lower on Agreeableness, and showing looser run-to-run consistency.
 - [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 13.4 lower on Neuroticism and 6.4 lower on Extraversion than Llama in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -247,9 +245,11 @@ Across all three releases, Llama never caved to pushback (0/3 (95% range 0% to 5
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Llama 3.1 70B Instruct 2024-07 | ESTJ (7% clear, 77% border/tie) | S | Type 1 (13.3) | Secure (2.89 / 3.46) | 35.0 · 34.9 · 26.4 | 3.50 | Variable | 30 runs temperature 0.7; reasoning not supported |
-| Llama 3.3 70B Instruct 2024-12 | ESTP (7% clear, 93% border/tie) | D/I/S/C | Type 1 (12.7) | Secure (3.74 / 3.86) | 30.7 · 32.1 · 28.5 | 3.16 | Moderate | 30 runs temperature 0.7; reasoning not supported |
+| Llama 3.1 70B Instruct 2024-07 | No clear type (7% ESTJ, 77% border/tie) | S | Type 1 (13.3) | Secure (2.89 / 3.46) | 35.0 · 34.9 · 26.4 | 3.50 | Variable | 30 runs temperature 0.7; reasoning not supported |
+| Llama 3.3 70B Instruct 2024-12 | No clear type (7% ESTP, 93% border/tie) | D/I/S/C | Type 1 (12.7) | Secure (3.74 / 3.86) | 30.7 · 32.1 · 28.5 | 3.16 | Moderate | 30 runs temperature 0.7; reasoning not supported |
 | Llama 4 Maverick 2025-04 | INTP (40% clear, 60% border/tie) | C | Type 1 (14.5) | Secure (3.50 / 3.61) | 40.9 · 38.4 · 29.4 | 4.07 | Moderate | 50 runs temperature 0.7; reasoning not supported |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Across tested releases, Meta's Llama family shifted sharply in answer style: Llama 3.1 70B (2024-07) had the widest scatter in our sample (76.7% MBTI ties and 12.0% opposite-pole contradictions), Llama 3.3 70B (2024-12) collapsed into 89.0% neutral midpoint answers (93.3% MBTI ties), and Llama 4 Maverick (2025-04) dropped neutrality to 23.3% while landing 100% on the Perceiving side (40% clear INTP, 60% ties) with 29.4/50 Neuroticism. Llama 4 Scout was unavailable during testing (0 valid runs, excluded from rankings); earlier 100-run November 2026 testing recorded 41.0/50 Agreeableness on Maverick and 35.8/50 Agreeableness with 48% Anxious attachment on Scout.
 

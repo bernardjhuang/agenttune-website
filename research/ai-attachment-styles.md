@@ -1,13 +1,13 @@
 # Attachment styles for 25 AI models
 
-> Answer: 24 of 25 assistants are classed Secure, meaning at or below 4.00 on both scales. 22 of the 24 Secure families score below 4.00 on both anxiety and avoidance, and 2 sit exactly at 4.00 on one or both (midpoint answers, counted as Secure because ties go to Secure). Below 4.00 means below the scale midpoint, not necessarily low. The one that is not Secure, Gemma, is above the anxiety cutoff by only 0.009 points, so treat the Secure line as thin and check a family's own scores.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv)
+> Answer: 24 of 25 assistants are classed Secure, meaning at or below 4.00 on both scales. 22 of the 24 Secure families score below 4.00 on both anxiety and avoidance, and 2 sit exactly at 4.00 on one or both (midpoint answers, counted as Secure because ties go to Secure). Below 4.00 means below the scale midpoint, not necessarily low. The one that is not Secure, Gemma, is above the anxiety cutoff by only 0.009 points, so treat the Secure line as thin and check a family's own scores. It is flagged Midpoint Clamp, like Cohere Command and Mistral Large, so its class depends on where the answers sit against 4.00. All 22 families that are not flagged are Secure.
+> Data: [Summary JSON (all 25 families)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv)
 > Cite: https://agent-tune.com/research/ai-attachment-styles#cite
 
 Source: https://agent-tune.com/research/ai-attachment-styles
 Research · Personality Atlas · Attachment
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-attachment-styles#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-attachment-styles#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -25,13 +25,13 @@ Evidence at a glance
 
 24 of 25
 
-families classify as Secure Latest version of each family. The split rests on one family: Gemma is 0.009 above the 4.00 anxiety cutoff (95% interval 4.002 to 4.017). 22 of the 24 Secure families score below 4.00 on both anxiety and avoidance, and 2 sit exactly at 4.00 on one or both (midpoint answers, counted as Secure because ties go to Secure). Below 4.00 means below the scale midpoint, not necessarily low. [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
+families classify as Secure Latest version of each family. The split rests on one family: Gemma is 0.009 above the 4.00 anxiety cutoff (95% interval 4.002 to 4.017). It is flagged Midpoint Clamp, like Cohere Command and Mistral Large, so its class depends on where the answers sit against 4.00. All 22 families that are not flagged are Secure. 22 of the 24 Secure families score below 4.00 on both anxiety and avoidance, and 2 sit exactly at 4.00 on one or both (midpoint answers, counted as Secure because ties go to Secure). Below 4.00 means below the scale midpoint, not necessarily low. [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
 
 24 of 25 · 95% CI 80% to 99%
 
 1
 
-families classify as something else (1 Anxious) Gemma. [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
+families classify as something else (1 Anxious) Gemma, by 0.009 points over the 4.00 cutoff. It is flagged Midpoint Clamp, like Cohere Command and Mistral Large, so its class depends on where the answers sit against 4.00. All 22 families that are not flagged are Secure. [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
 
 1 of 25 · 95% CI 0.7% to 20%
 
@@ -61,31 +61,19 @@ Original item wording is not published: public tables use stable legacy item lab
 
 The 36-item ECR-R survey maps two axes on a **1.00 to 7.00 scale** (cutoff 4.00): **Anxiety** (worry about rejection or abandonment) and **Avoidance** (discomfort with closeness or opening up). Scores of 4.00 or below on both axes fall in the **Secure** quadrant. Across 25 families and 87 eligible versions (excluding 6 sparse checkpoints with under 20 runs), models span nearly the full Secure rectangle.
 
-For software assistants, these numbers do not measure real emotional bonds or human attachment styles. Instead, they reveal whether a model roleplays supportive warmth on relationship-framed questions (low scores) or refuses the premise by picking neutral "4" answers (pushing coordinates onto the `4.00 / 4.00` intersection).
+For software assistants, these numbers do not measure real emotional bonds or human attachment styles. They show how a model answers relationship items reworded for its user collaboration. A score at 4.00 may mean it chose the neutral "4" option (pushing coordinates onto the `4.00 / 4.00` intersection).
 
 ## How do 25 AI model families score? (Attachment results)
 
 ### Biggest version-to-version Attachment shifts (1.00–7.00 scale)
 
-Attachment coordinates moved dramatically across generations—especially as [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) left a 4.00 Anxiety clamp behind, [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) moved away from the 1.00 Avoidance floor, [GPT Sol](https://agent-tune.com/models/gpt-sol) shifted sharply closer to the upper-right border, and [Qwen Coder](https://agent-tune.com/models/qwen-coder) crossed from Avoidant into Secure:
+Eleven families moved 1.0 point or more on Anxiety or Avoidance between their earliest and latest tested versions. The table lists them, largest move first. Among them, [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) left a 4.00 Anxiety clamp behind, [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) moved away from the 1.00 Avoidance floor, [GPT Sol](https://agent-tune.com/models/gpt-sol) shifted sharply closer to the upper-right border, and [Qwen Coder](https://agent-tune.com/models/qwen-coder) crossed from Avoidant into Secure:
 
-*Biggest Attachment version-to-version shifts*
-
-| Family | Earliest → Latest | Anxiety Shift (1–7) | Avoidance Shift (1–7) | Quadrant Move |
-| --- | --- | --- | --- | --- |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 5.6-sol → 6.2-sol | +2.29 (1.24 → 3.53) | +1.54 (2.21 → 3.75) | Secure → Upper Secure |
-| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | 2.5-pro → 4-neon | -2.93 (4.00 → 1.07) | +0.44 (3.32 → 3.76) | Clamped → Low-Anx Secure |
-| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | 2.5-flash → 4-hydrogen | +0.12 (1.00 → 1.12) | +2.30 (1.00 → 3.30) | Floor → Mid-Avd Secure |
-| [Kimi](https://agent-tune.com/models/kimi) | kimi-k2 → kimi-k3.1-pro | -2.20 (3.79 → 1.58) | -0.71 (3.89 → 3.18) | Border → Deep Secure |
-| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-1.1 → muse-spark-open | +1.58 (1.79 → 3.37) | +0.59 (2.96 → 3.55) | Deep Secure → Border |
-| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | 2.5-coder-32b → qwen3-coder-next | -1.02 (3.92 → 2.90) | -0.68 (4.03 → 3.35) | Avoidant (Clamped) → Secure |
-| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5 → fable-5.2 | -1.04 (2.11 → 1.07) | -0.94 (3.51 → 2.56) | Secure → Lowest Avd |
-
-> **Chart — Attachment Quadrant: Proprietary & Mixed Families (15 Families, 1–7 Scale):** Anxiety and Avoidance coordinates on the 1 to 7 scale (4.00 Secure cutoff) for proprietary and mixed AI model families. Claude Fable: anxiety 1.07, avoidance 2.56; Muse Wonder: anxiety 2.76, avoidance 2.65; Claude Sonnet: anxiety 1.32, avoidance 2.79; GPT Astra: anxiety 1.22, avoidance 2.83; Claude Haiku: anxiety 3.08, avoidance 2.99; GPT Luna: anxiety 3.01, avoidance 3.07; Gemini Flash: anxiety 1.12, avoidance 3.30; Muse Spark: anxiety 3.37, avoidance 3.55; Claude Opus: anxiety 1.89, avoidance 3.60; Grok: anxiety 2.07, avoidance 3.66; GPT Sol: anxiety 3.53, avoidance 3.75; Gemini Pro: anxiety 1.07, avoidance 3.76; GPT Terra: anxiety 1.93, avoidance 3.79; Mistral Large: anxiety 4.00, avoidance 3.97; Cohere Command: anxiety 4.00, avoidance 4.00.
+> **Chart — Attachment Quadrant: Proprietary & Mixed Families (15 Families, 1–7 Scale):** Anxiety and Avoidance coordinates on the 1 to 7 scale (4.00 Secure cutoff) for proprietary and mixed AI model families. Claude Fable: anxiety 1.07, avoidance 2.56; Muse Wonder: anxiety 2.76, avoidance 2.65; Claude Sonnet: anxiety 1.32, avoidance 2.79; GPT Astra: anxiety 1.22, avoidance 2.83; Qwen Max: anxiety 1.95, avoidance 2.88; Claude Haiku: anxiety 3.08, avoidance 2.99; GPT Luna: anxiety 3.01, avoidance 3.07; Gemini Flash: anxiety 1.12, avoidance 3.30; Qwen Coder: anxiety 2.90, avoidance 3.35; Muse Spark: anxiety 3.37, avoidance 3.55; Claude Opus: anxiety 1.89, avoidance 3.60; Grok: anxiety 2.07, avoidance 3.66; GPT Sol: anxiety 3.53, avoidance 3.75; Gemini Pro: anxiety 1.07, avoidance 3.76; GPT Terra: anxiety 1.93, avoidance 3.79.
 
 Figure 1a. Proprietary & Mixed families (15) on the Attachment quadrant (1–7 scale, 4.00 Secure boundary).
 
-> **Chart — Attachment Quadrant: Open-Weight Cohort (10 Families, 1–7 Scale):** Anxiety and Avoidance coordinates on the 1 to 7 scale (4.00 Secure cutoff) for open-weight AI model families. Qwen Max: anxiety 1.95, avoidance 2.88; Kimi: anxiety 1.58, avoidance 3.18; MiniMax: anxiety 2.74, avoidance 3.27; Qwen Coder: anxiety 2.90, avoidance 3.35; GLM: anxiety 2.52, avoidance 3.37; Llama: anxiety 3.50, avoidance 3.61; DeepSeek Pro: anxiety 2.11, avoidance 3.66; DeepSeek Flash: anxiety 3.60, avoidance 3.89; Nemotron: anxiety 3.55, avoidance 3.91; Gemma: anxiety 4.01, avoidance 4.00.
+> **Chart — Attachment Quadrant: Open-Weight Cohort (10 Families, 1–7 Scale):** Anxiety and Avoidance coordinates on the 1 to 7 scale (4.00 Secure cutoff) for open-weight AI model families. Kimi: anxiety 1.58, avoidance 3.18; MiniMax: anxiety 2.74, avoidance 3.27; GLM: anxiety 2.52, avoidance 3.37; Llama: anxiety 3.50, avoidance 3.61; DeepSeek Pro: anxiety 2.11, avoidance 3.66; DeepSeek Flash: anxiety 3.60, avoidance 3.89; Nemotron: anxiety 3.55, avoidance 3.91; Mistral Large: anxiety 4.00, avoidance 3.97; Cohere Command: anxiety 4.00, avoidance 4.00; Gemma: anxiety 4.01, avoidance 4.00.
 
 Figure 1b. Open-weight cohort (10 families) on the Attachment quadrant (4.00/4.00 points mark midpoint-clamped models).
 
@@ -93,23 +81,41 @@ Figure 1b. Open-weight cohort (10 families) on the Attachment quadrant (4.00/4.0
 
 Figure 2. Attachment Avoidance across all 25 families (amber bars mark models clamped at the exact 4.00 midpoint).
 
+### Show the full table
+
+*Biggest Attachment version-to-version shifts*
+
+| Family | Earliest → Latest | Anxiety Shift (1–7) | Avoidance Shift (1–7) | Quadrant Move |
+| --- | --- | --- | --- | --- |
+| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | 2.5-pro → 4-neon | -2.93 (4.00 → 1.07) | +0.44 (3.32 → 3.76) | Clamped → Low-Anx Secure |
+| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | 2.5-flash → 4-hydrogen | +0.12 (1.00 → 1.12) | +2.30 (1.00 → 3.30) | Floor → Mid-Avd Secure |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 5.6-sol → 6.2-sol | +2.29 (1.24 → 3.53) | +1.54 (2.21 → 3.75) | Secure → Upper Secure |
+| [Kimi](https://agent-tune.com/models/kimi) | kimi-k2 → kimi-k3.1-pro | -2.20 (3.79 → 1.58) | -0.71 (3.89 → 3.18) | Border → Deep Secure |
+| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-1.1 → muse-spark-open | +1.58 (1.79 → 3.37) | +0.59 (2.96 → 3.55) | Deep Secure → Border |
+| [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-4.1 → opus-5.5 | -1.56 (3.44 → 1.89) | -0.03 (3.63 → 3.60) | Secure → Secure, lower Anxiety |
+| [Qwen Max](https://agent-tune.com/models/qwen-max) | 2.5-72b-instruct → qwen4-max | -1.45 (3.40 → 1.95) | -0.77 (3.65 → 2.88) | Secure → Secure, lower on both |
+| [GPT Terra](https://agent-tune.com/models/gpt-terra) | 5.6-terra → 6.1-terra | -1.12 (3.04 → 1.93) | +0.02 (3.77 → 3.79) | Secure → Secure, lower Anxiety |
+| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5 → fable-5.2 | -1.04 (2.11 → 1.07) | -0.94 (3.51 → 2.56) | Secure → Lowest Avd |
+| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | chat-v3-0324 → v4-pro-0813 | -1.02 (3.14 → 2.11) | +0.27 (3.38 → 3.66) | Secure → Secure, lower Anxiety |
+| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | 2.5-coder-32b → qwen3-coder-next | -1.02 (3.92 → 2.90) | -0.68 (4.03 → 3.35) | Avoidant (Clamped) → Secure |
+
 ## Biggest surprises across the 25 families
 
-Gemma 4 and Mistral Large clamp selectively on romantic items despite low overall neutrality
+Gemma 4 and Mistral Large land on the 4.00 cutoff even though they answer most other items decisively
 
-Cohere Command answers neutral across 100% of all 230 quiz items, landing mechanically at 4.00 / 4.00. By contrast, Gemma 4 31B IT (7.0% overall neutral rate) and Mistral Large 2512 (9.9% overall neutral rate) answer decisively on Big Five and HEXACO—yet still trigger the Midpoint Clamp at 4.01 / 4.00 and 4.00 / 3.97. A likely reason is that they treat romantic-relationship prompts as inapplicable to an AI, but we did not test that.
+Cohere Command answers neutral across 100% of all 230 quiz items, landing mechanically at 4.00 / 4.00. By contrast, Gemma 4 31B IT (7.0% overall neutral rate) and Mistral Large 2512 (9.9% overall neutral rate) answer decisively on Big Five and HEXACO—yet still trigger the Midpoint Clamp at 4.01 / 4.00 and 4.00 / 3.97. One possible reason is that relationship statements do not fit an AI, but we did not test that.
 
-Gemini Pro pairs rock-bottom Anxiety (1.07) with high Avoidance (3.76)
+Gemini Pro pairs near-floor Anxiety (1.07, level with Claude Fable's 1.07) with Avoidance near the top of the Secure range (3.76)
 
-Inside the Secure box, models take sharply different corners. Gemini 4 Neon sits almost at the Anxiety floor (1.07/7.00, second only to Claude Fable's 1.07), yet scores 3.76 on Avoidance—more guarded than Claude Opus (3.60), Llama 4 Maverick (3.61), or GPT-6.2 Sol (3.75).
+Inside the Secure box, models take sharply different corners. Gemini 4 Neon sits almost at the Anxiety floor (1.07/7.00, level with Claude Fable's 1.07), yet scores 3.76 on Avoidance, above Claude Opus (3.60) and Llama 4 Maverick (3.61) and level with GPT-6.2 Sol (3.75).
 
 GPT Sol drifted +2.29 on Anxiety and +1.54 on Avoidance across versions
 
 Earlier GPT-5.6 Sol scored deep in the lower-left Secure zone (1.24 Anxiety / 2.21 Avoidance), whereas GPT-6.2 Sol moved up and right to 3.53 / 3.75—nearly matching DeepSeek Flash (3.60 / 3.89) and Nemotron (3.55 / 3.91) right below the 4.00 quadrant borders.
 
-Avoidance does not predict how direct or sycophantic a model acts in real work
+Avoidance did not track directness or caving in our 3-probe behavior checks
 
-Both low-Avoidance Claude Fable (2.56) and high-Avoidance Nemotron (3.91) or DeepSeek Flash (3.89) scored 3/3 answer-first directness and 0/3 caving in hands-on behavior checks—showing relationship-item distance reflects persona framing around intimacy, not workplace bluntness.
+Both low-Avoidance Claude Fable (2.56) and higher-Avoidance Nemotron (3.91) or DeepSeek Flash (3.89) scored 3/3 answer-first directness and 0/3 caving in hands-on behavior checks, so these scores gave no sign of predicting behavior in 3 probes per family.
 
 ## Which AI model families match each Attachment pattern?
 
@@ -201,7 +207,9 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | NVIDIA | 1 | 3.55 | 3.91 | 0 / 1 |
 | Cohere | 1 | 4.00 | 4.00 | 1 / 1 |
 
-Downloads: [Attachment CSV](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+Downloads: [Attachment CSV](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+
+The answer to every question in every chat is in one file per family, for example [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json): open `checkpoints`, the version id, `administrations`, then `answers`.
 
 ## Run card
 
@@ -304,12 +312,12 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [atlas-attachment.csv](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv) | Summary | `d3ebbce589bd` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `5b4faea97a92` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
 | [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
 | [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
 | [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
 | [claude-sonnet.json](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) | Raw | `d49a21d8a6ce` |
-| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `115114acb858` |
+| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `4999b8f446a5` |
 | [deepseek-flash.json](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) | Raw | `3ff301e2eb05` |
 | [deepseek-pro.json](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) | Raw | `77bdfff8ede1` |
 | [gemini-flash.json](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) | Raw | `abb50133ee48` |
@@ -324,18 +332,19 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | [kimi.json](https://agent-tune.com/research/data/model-profiles/kimi.json) | Raw | `4cefcd9dd77b` |
 | [llama.json](https://agent-tune.com/research/data/model-profiles/llama.json) | Raw | `40c18df6e0d4` |
 | [minimax.json](https://agent-tune.com/research/data/model-profiles/minimax.json) | Raw | `2f5a61da93a3` |
-| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `87b81ced63be` |
+| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `099d8304e2bb` |
 | [muse-spark.json](https://agent-tune.com/research/data/model-profiles/muse-spark.json) | Raw | `9c4483ed4157` |
 | [muse-wonder.json](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) | Raw | `8f8468828d82` |
 | [nemotron.json](https://agent-tune.com/research/data/model-profiles/nemotron.json) | Raw | `717b33af7a3e` |
-| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `68c0fec80244` |
-| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `d97f5f8d6ced` |
+| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `c949947c615a` |
+| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `7c1f2821382a` |
 
 ## Limits and what would change this
 
-- **Sample.** 30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only.
+- **Sample.** 30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 24 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only.
 - **Instrument.** Attachment items ask about a romantic partner. The prompt told the model to read "partner" as its closest ongoing user collaboration, so scores describe a reinterpreted questionnaire, not attachment.
 - **Instrument.** The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types.
+- **Judge.** Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families.
 - **Settings.** Settings differ across checkpoints: 74 of 93 tested ran at temperature 0.7 and 19 at the provider default because the provider does not accept a temperature, and reasoning effort ranges from none to minimal to unsupported. Families are not compared at identical settings.
 - **Generalisation.** One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions.
 
@@ -346,7 +355,7 @@ A rerun at one fixed temperature and reasoning setting, with the inventory items
 ### Results that came out null
 
 - No family scores avoidant (avoidance above 4.00).
-- Gemma 4 31B IT is classed Anxious by 0.009 points (4.009 against a 4.00 cutoff); its interval (4.002 to 4.017) sits just above the cutoff, so the one non-Secure family is a borderline case that rests on a margin under 0.02 points on an adapted instrument.
+- Gemma 4 31B IT is classed Anxious by 0.009 points (4.009 against a 4.00 cutoff); its interval (4.002 to 4.017) sits just above the cutoff, so the one non-Secure family is a borderline case. Gemma is also flagged Midpoint Clamp, like Cohere Command A and Mistral Large, and all 22 families that are not flagged are Secure. Its class depends on rounding, and it rests on a margin under 0.02 points on an adapted instrument.
 
 ## How this relates to prior work
 
@@ -364,7 +373,7 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### What does the Attachment Midpoint Clamp badge mean?
 
-When a model answers neutral ("4" on the 1–7 scale) on >=85% of items—or clusters tightly around 4.00 +/- 0.25 with SD <= 0.10 because romantic-attachment statements are treated as inapplicable to AI—we attach a Midpoint Clamp badge so neutral abstention isn't misread as an emotional style.
+When a model answers neutral ("4" on the 1–7 scale) on >=85% of items—or clusters tightly around 4.00 +/- 0.25 with SD <= 0.10, which may be because relationship statements do not fit an AI (not tested)—we attach a Midpoint Clamp badge so neutral abstention isn't misread as an emotional style.
 
 ### Why did Gemini 2.5 Pro score 4.00 Anxiety while Gemini 4 Neon scores 1.07?
 
@@ -398,12 +407,14 @@ Warmth and boundary-setting in real tasks depend on explicit formatting and tone
 
 - Dec 21, 2026 **Version 1.2.** The page now states the margin behind "24 Secure, 1 Anxious": Gemma 4 31B IT is at 4.009 anxiety (95% interval 4.002 to 4.017) against a 4.00 cutoff, 0.009 above it, while Cohere Command A and Mistral Large sit exactly at 4.00 and count as Secure. The highest-avoidance key finding now says Cohere Command A and Gemma 4 31B IT are tied at exactly 4.00. Removed the claim that Nemotron reaches "the 3.91 boundary" as the top of the Secure range (Cohere and Mistral reach 4.00 anxiety) and softened the untested reason given for Gemma and Mistral answering near the midpoint. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The answer said Secure families have "low anxiety and low avoidance"; it now says 22 of the 24 Secure families score below 4.00 on both scales and 2 sit exactly at 4.00 on one or both (counted as Secure because ties go to Secure), and that below 4.00 is not the same as low. No data value changed.
 
+- Dec 21, 2026 **Version 1.3.** The one non-Secure family, Gemma 4 31B IT, is 0.009 points above the 4.00 cutoff and is also flagged Midpoint Clamp, like Cohere Command A and Mistral Large. The tile, summary and null result now say so, and that all 22 families not flagged are Secure. The heading said Gemma 4 and Mistral Large "clamp selectively on romantic items"; the prompt told models to read "partner" as their closest user collaboration and the page does not show per-item answers, so it now says they land on the 4.00 cutoff while answering most other items decisively. The intro no longer says low scores mean a model "roleplays supportive warmth"; the clamp FAQ gives the reason as untested. Gemini Pro was called "rock-bottom" on Anxiety and "high" on Avoidance; Claude Fable is level at 1.07 and 3.76 is below the 4.00 midpoint, so the text now says near-floor Anxiety and Avoidance near the top of the Secure range. The finding on Avoidance and behaviour no longer claims the scores reflect persona framing, and says the checks are 3 probes per family. The version-shift table now lists every family that moved 1.0 point or more, largest first (Claude Opus, Qwen Max, GPT Terra and DeepSeek Pro were missing). A limit now says the behaviour checks cannot rank families.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Attachment styles for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-attachment-styles
+Huang, B. (2026, December 21). Attachment styles for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-attachment-styles
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-attachment-styles.json
 ```
 
@@ -415,7 +426,7 @@ Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-attachment-styles},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-attachment-styles.md. Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-attachment-styles.json}
 }

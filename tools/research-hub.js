@@ -328,7 +328,7 @@ const CARD_COPY = {
  },
  "ai-persona-entropy-crystalline-vs-fluid-minds": {
   "tags": "forensics wave3",
-  "desc": "Average Big Five scores hide differences in consistency. Per-item answer spread is 27.7 times wider on DeepSeek V4 Pro (1.499 bits) than on Claude Fable 5.2 (0.054). The 8 proprietary models average 0.208 bits and the 12 open-weight models 0.776, at temperature 0.7.",
+  "desc": "Average Big Five scores hide differences in consistency. Per-item answer spread is 27.7 times wider on DeepSeek V4 Pro (1.499 bits) than on Claude Fable 5.2 (0.054). The 8 proprietary models average 0.208 bits and the other 12, all but one open-weight, 0.776, at temperature 0.7.",
   "unit": "stored answer sheets"
  },
  "ai-instruction-budget-cliff-lost-in-the-middle": {

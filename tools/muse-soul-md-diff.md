@@ -33,7 +33,7 @@ Suppose a new instruction asks Muse to give a long explanation every time. A dif
 
 This tool matches identical lines in order. It pairs adjacent removals and additions by position. Spaces and blank lines count. It treats common line endings alike. Repeated headings can align in more than one valid way, so check the full preview when you move a section.
 
-Simple wording checks flag obvious tensions around answer length, asking questions and approval. They can miss paraphrases and misunderstand exceptions. They can’t tell who changed a file or which instruction Muse will follow. For an exact comparison, use plain text or Markdown copies up to 100,000 characters and 1,500 lines each.
+Simple wording checks look for a few fixed phrases: be brief against explain every detail, ask questions against never ask, and ask before acting against without asking. A clean result does not mean there is no clash. The checks can miss paraphrases and misunderstand exceptions. They can’t tell who changed a file or which instruction Muse will follow. For an exact comparison, use plain text or Markdown copies up to 100,000 characters and 1,500 lines each.
 
 Text stays in the current page. This tool saves no history. Clear the fields when you finish on a shared device. Files you download and text you copy remain on your device.
 

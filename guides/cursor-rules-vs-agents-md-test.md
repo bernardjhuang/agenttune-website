@@ -1,4 +1,4 @@
-# Which Cursor rules and AGENTS.md files show up?
+# Which Cursor rules and AGENTS.md files does Grok Build list?
 
 > Answer: Grok Build Terminal listed four rule files at the project root and five inside a subfolder. Turning off Cursor rules left their paths visible. The disabled flag made the difference.
 

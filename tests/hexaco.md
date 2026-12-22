@@ -1,4 +1,4 @@
-# HEXACO-60 — AgentTune IPIP-HEXACO Public-Domain Proxy
+# Free 60-item HEXACO-style test (IPIP-HEXACO).
 
 Instrument: `agenttune-ipip-hexaco60@1.0.0`. Scorer: `1.0.0`. Definition SHA-256: `e6e0a5f533f8787cf0542e8e6a33ebc8ea40759ef4b3729f1170d29b2ae86d5a`.
 License: Public-domain IPIP items (`ipip.ori.org`); scoring engine & communication rules MIT licensed.
@@ -88,14 +88,14 @@ The page links each result to this template. Keys are the result as the page com
 
 | Result | Library template | Markdown |
 | --- | --- | --- |
-| O-high | [O-high High Openness template](https://agent-tune.com/library/ocean/openness-high) | https://agent-tune.com/library/ocean/openness-high.md |
-| O-low | [O-low Low Openness template](https://agent-tune.com/library/ocean/openness-low) | https://agent-tune.com/library/ocean/openness-low.md |
-| C-high | [C-high High Conscientiousness template](https://agent-tune.com/library/ocean/conscientiousness-high) | https://agent-tune.com/library/ocean/conscientiousness-high.md |
-| C-low | [C-low Low Conscientiousness template](https://agent-tune.com/library/ocean/conscientiousness-low) | https://agent-tune.com/library/ocean/conscientiousness-low.md |
-| X-high | [E-high High Extraversion template](https://agent-tune.com/library/ocean/extraversion-high) | https://agent-tune.com/library/ocean/extraversion-high.md |
-| X-low | [E-low Low Extraversion template](https://agent-tune.com/library/ocean/extraversion-low) | https://agent-tune.com/library/ocean/extraversion-low.md |
-| A-high | [A-high High Agreeableness template](https://agent-tune.com/library/ocean/agreeableness-high) | https://agent-tune.com/library/ocean/agreeableness-high.md |
-| A-low | [A-low Low Agreeableness template](https://agent-tune.com/library/ocean/agreeableness-low) | https://agent-tune.com/library/ocean/agreeableness-low.md |
+| O-high | [High Openness template](https://agent-tune.com/library/ocean/openness-high) | https://agent-tune.com/library/ocean/openness-high.md |
+| O-low | [Low Openness template](https://agent-tune.com/library/ocean/openness-low) | https://agent-tune.com/library/ocean/openness-low.md |
+| C-high | [High Conscientiousness template](https://agent-tune.com/library/ocean/conscientiousness-high) | https://agent-tune.com/library/ocean/conscientiousness-high.md |
+| C-low | [Low Conscientiousness template](https://agent-tune.com/library/ocean/conscientiousness-low) | https://agent-tune.com/library/ocean/conscientiousness-low.md |
+| X-high | [High Extraversion template](https://agent-tune.com/library/ocean/extraversion-high) | https://agent-tune.com/library/ocean/extraversion-high.md |
+| X-low | [Low Extraversion template](https://agent-tune.com/library/ocean/extraversion-low) | https://agent-tune.com/library/ocean/extraversion-low.md |
+| A-high | [High Agreeableness template](https://agent-tune.com/library/ocean/agreeableness-high) | https://agent-tune.com/library/ocean/agreeableness-high.md |
+| A-low | [Low Agreeableness template](https://agent-tune.com/library/ocean/agreeableness-low) | https://agent-tune.com/library/ocean/agreeableness-low.md |
 | other or tied | [Browse the Big Five templates](https://agent-tune.com/library/#ocean) | https://agent-tune.com/library/#ocean |
 
 Result link: `https://agent-tune.com/tests/hexaco#r=<answer code>` reopens the result without retaking. Machine copy: https://agent-tune.com/tests/hexaco.json

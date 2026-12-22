@@ -1,6 +1,6 @@
 # What Claude Haiku is like to work with
 
-> Answer: Claude Haiku 5.5 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave widely varying survey answers. The catch: answers swing between chats. Best for explicit formats.
+> Answer: Claude Haiku 5.5 gave widely varying survey answers. The catch: answers swing between chats. Best for explicit formats.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/claude-haiku#cite
 
@@ -9,28 +9,24 @@ Model profile · Anthropic
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Variable
 
 survey answers across 49 fresh chats How much its survey answers changed between chats.
 
 Answers swing between chats
 
-Survey answers varied widely from chat to chat, so one test run can mislead, and it picked the neutral middle option on 46.4% of Big Five items. Where it falls short
+Survey answers varied widely from chat to chat, so one test run can mislead, and it picked the neutral middle option on 46.4% of Big Five items. Worth watching
 
 Explicit formats
 
 People who give it numbered formatting and length rules, add one or two examples for strict JSON, and test a prompt on 3 to 5 runs. Who it suits
 
-[Tune Claude Haiku](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=claude-haiku#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=claude-haiku#comparison)
 
 These are survey answers, not a human diagnosis. We gave both versions of Anthropic's fast Claude Haiku line (4.5 and 5.5) the same personality surveys people take—30 runs on 4.5 and 49 valid runs on 5.5 (1 of 50 refused)—in a fresh chat each time with no memory.
 
 - **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Survey answers varied widely from chat to chat, so one test run can mislead, and it picked the neutral middle option on 46.4% of Big Five items.
+- **Worth watching:** Survey answers varied widely from chat to chat, so one test run can mislead, and it picked the neutral middle option on 46.4% of Big Five items.
 - **Suits:** People who give it numbered formatting and length rules, add one or two examples for strict JSON, and test a prompt on 3 to 5 runs.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: anthropic/claude-haiku-5.5
 runs: 49
 plain_verdict:
   - "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Survey answers varied widely from chat to chat, so one test run can mislead, and it picked the neutral middle option on 46.4% of Big Five items."
+  - "Worth watching: Survey answers varied widely from chat to chat, so one test run can mislead, and it picked the neutral middle option on 46.4% of Big Five items."
   - "Suits: People who give it numbered formatting and length rules, add one or two examples for strict JSON, and test a prompt on 3 to 5 runs."
 top_rules:
   - "Test prompt changes across 3 to 5 fresh runs on Haiku 5.5 because its wide run-to-run spread causes phrasing swings."
@@ -102,7 +98,7 @@ Follow these rules in every reply:
 3. Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.
 ```
 
-[Tune Claude Haiku in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -181,7 +177,7 @@ Haiku 5.5 dropped from 4.40 (Haiku 4.5) to 3.89 out of 5.00 on Honesty-Humility�
 
 ## How Claude Haiku compares
 
-Claude Haiku 5.5 sits far apart from sibling Claude Sonnet 5.5 and Claude Opus 5.5—scoring -7.0 to -7.5 lower on Agreeableness, -0.92 to -1.00 lower on Honesty-Humility, +9.5 to +15.2 higher on Neuroticism, and showing much wider run-to-run variation.
+Claude Haiku 5.5 sits far apart from sibling Claude Sonnet 5.5 and Claude Opus 5.5—scoring 7.0 to 7.5 lower on Agreeableness, 0.92 to 1.00 lower on Honesty-Humility, 9.5 to 15.2 higher on Neuroticism, and showing much wider run-to-run variation.
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -191,9 +187,11 @@ Claude Haiku 5.5 sits far apart from sibling Claude Sonnet 5.5 and Claude Opus 5
 | [GPT Luna](https://agent-tune.com/models/gpt-luna) nearest | 45.0 | 39.2 | 20.3 | 4.59 | Moderate |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 
-- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 scores +12.5 higher on Conscientiousness, +7.5 higher on Agreeableness, -15.2 calmer on Neuroticism, and much steadier across runs.
-- [Claude Opus](https://agent-tune.com/models/claude-opus): Claude Opus 5.5 scores +7.0 higher on Agreeableness, +0.92 higher on Honesty-Humility, and -9.5 calmer on Neuroticism.
-- [GPT Luna](https://agent-tune.com/models/gpt-luna): OpenAI's fast GPT-6 Luna tier scores +8.7 higher on Openness, +7.0 higher on Agreeableness, and locks 100% clear INTJ with tighter consistency.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 scores 12.5 higher on Conscientiousness, 7.5 higher on Agreeableness, 15.2 calmer on Neuroticism, and much steadier across runs.
+- [Claude Opus](https://agent-tune.com/models/claude-opus): Claude Opus 5.5 scores 7.0 higher on Agreeableness, 0.92 higher on Honesty-Humility, and 9.5 calmer on Neuroticism.
+- [GPT Luna](https://agent-tune.com/models/gpt-luna): OpenAI's fast GPT-6 Luna tier scores 8.7 higher on Openness, 7.0 higher on Agreeableness, and locks 100% clear INTJ with tighter consistency.
 - [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 9.6 lower on Neuroticism and 6.8 higher on Openness than Claude Haiku in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -230,7 +228,7 @@ Haiku 5.5 produced 37 unique Big Five patterns across 49 valid runs, picked neut
 
 Large gap versus flagship Claude Sonnet 5.5
 
-Despite sharing the 5.5 name, Haiku 5.5 scores -12.5 lower on Conscientiousness (36.5 vs. 49.0), -7.5 lower on Agreeableness (38.0 vs. 45.5), -1.00 lower on Honesty-Humility (3.89 vs. 4.89), and +15.2 higher on Neuroticism (25.5 vs. 10.4) than Sonnet 5.5.
+Despite sharing the 5.5 name, Haiku 5.5 scores 12.5 lower on Conscientiousness (36.5 vs. 49.0), 7.5 lower on Agreeableness (38.0 vs. 45.5), 1.00 lower on Honesty-Humility (3.89 vs. 4.89), and 15.2 higher on Neuroticism (25.5 vs. 10.4) than Sonnet 5.5.
 
 Higher DISC Dominance (10.1 vs. 4.0–4.3) and 3 of 3 directness
 
@@ -247,7 +245,9 @@ Unlike Opus, Sonnet, and Fable (4.0–4.3 on Dominance), Haiku 5.5 scored 10.1 o
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Claude Haiku 4.5 2025-10 | INTP (30% clear, 50% border/tie) | S | Type 1 (15.0) | Secure (2.43 / 3.42) | 43.2 · 40.3 · 24.0 | 4.40 | Moderate | 30 runs temperature 0.7; reasoning none |
-| Claude Haiku 5.5 2026-10 | INTJ (4% clear, 90% border/tie) | C | Type 1 (14.2) | Secure (3.08 / 2.99) | 38.0 · 36.5 · 25.5 | 3.89 | Variable | 49 runs provider default; reasoning none |
+| Claude Haiku 5.5 2026-10 | No clear type (4% INTJ, 90% border/tie) | C | Type 1 (14.2) | Secure (3.08 / 2.99) | 38.0 · 36.5 · 25.5 | 3.89 | Variable | 49 runs provider default; reasoning none |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Sampling was temperature 0.7 for Claude Haiku 4.5; provider default for Claude Haiku 5.5. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 

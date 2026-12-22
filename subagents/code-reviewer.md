@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: "Code Reviewer (Engineering): Audits pull requests for correctness, security, and contract regressions first—skipping praise, nitpick noise, and stubborn false pushback."
+description: "Code Reviewer (Engineering & Architecture): Audits pull requests for correctness, security, and contract regressions first—skipping praise, nitpick noise, and stubborn false pushback."
 ---
 
 # Specialist Role: Code Reviewer

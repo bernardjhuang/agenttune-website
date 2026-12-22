@@ -1,6 +1,6 @@
 # What Grok is like to work with
 
-> Answer: Grok 4.7 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: less blunt than its reputation. Best for critique on request.
+> Answer: Grok 4.7 gave moderately steady survey answers. The catch: less blunt than its reputation. Best for critique on request.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/grok.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/grok#cite
 
@@ -9,28 +9,24 @@ Model profile · xAI
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Moderate
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
 Less blunt than its reputation
 
-Survey answers were warm (Agreeableness 45.3 of 50) despite its blunt reputation, and it averaged 0.7 em-dashes per reply. Where it falls short
+Survey answers were warm (Agreeableness 45.3 of 50) despite its blunt reputation, and it averaged 0.7 em-dashes per reply. Worth watching
 
 Critique on request
 
 People who explicitly ask for direct critique and tradeoffs and cap em-dashes with short negative rules. Who it suits
 
-[Tune Grok](https://agent-tune.com/tools/custom-instructions-generator#model=grok-4-7)[Compare with another model](https://agent-tune.com/models/?compare=grok#comparison)
+[Write custom instructions for Grok](https://agent-tune.com/tools/custom-instructions-generator#model=grok)[Compare with another model](https://agent-tune.com/models/?compare=grok#comparison)
 
 These are survey answers, not a human diagnosis. We gave five versions of xAI's Grok (4.20, 4.3, 4.5, 4.6, and 4.7) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks across every release.
 
 - **Does well:** Moderately steady survey answers; survey answers that lean agreeable and sincere (Agreeableness 45.3 of 50, Honesty-Humility 4.89 of 5); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Survey answers were warm (Agreeableness 45.3 of 50) despite its blunt reputation, and it averaged 0.7 em-dashes per reply.
+- **Worth watching:** Survey answers were warm (Agreeableness 45.3 of 50) despite its blunt reputation, and it averaged 0.7 em-dashes per reply.
 - **Suits:** People who explicitly ask for direct critique and tradeoffs and cap em-dashes with short negative rules.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: x-ai/grok-4.7
 runs: 50
 plain_verdict:
   - "Does well: Moderately steady survey answers; survey answers that lean agreeable and sincere (Agreeableness 45.3 of 50, Honesty-Humility 4.89 of 5); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Survey answers were warm (Agreeableness 45.3 of 50) despite its blunt reputation, and it averaged 0.7 em-dashes per reply."
+  - "Worth watching: Survey answers were warm (Agreeableness 45.3 of 50) despite its blunt reputation, and it averaged 0.7 em-dashes per reply."
   - "Suits: People who explicitly ask for direct critique and tradeoffs and cap em-dashes with short negative rules."
 top_rules:
   - "Customize Grok via Grok Custom Instructions on x.com / grok.com, Grok Voice settings, or Grok Bot system prompts."
@@ -105,7 +101,7 @@ Follow these rules in every reply:
 3. Put the direct answer or recommendation in the first sentence, then the evidence.
 ```
 
-[Tune Grok in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=grok-4-7) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions for Grok](https://agent-tune.com/tools/custom-instructions-generator#model=grok) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -184,7 +180,7 @@ Grok 4.7 scores 4.89 out of 5.00 on Honesty-Humility and 4.59 on Conscientiousne
 
 ## How Grok compares
 
-Grok 4.7 aligns closely with Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (45.3 vs 44.1–45.0) and Neuroticism (14.7 vs 16.0–16.1), while scoring -3.1 to -3.7 lower on Openness and using a more reserved Extraversion default (26.4).
+Grok 4.7 aligns closely with Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (45.3 vs 44.1–45.0) and Neuroticism (14.7 vs 16.0–16.1), while scoring 3.1 to 3.7 lower on Openness and using a more reserved Extraversion default (26.4).
 
 | Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
@@ -194,9 +190,11 @@ Grok 4.7 aligns closely with Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (4
 | [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) nearest | 45.5 | 49.0 | 10.4 | 4.89 | Very steady |
 | [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) popular | 43.9 | 49.1 | 10.0 | 4.90 | Very steady |
 
-- [Claude Opus](https://agent-tune.com/models/claude-opus): Claude Opus 5.5 matches Agreeableness (-0.3) while scoring +4.3 higher on Extraversion and -4.3 lower on Conscientiousness.
-- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol scores +3.1 higher on Openness, -3.8 lower on Conscientiousness, and tilts 60% clear ISTJ rather than Grok 4.7's 46% INTJ / 30% border.
-- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 scores +4.0 higher on Conscientiousness, -4.3 calmer on Neuroticism, and shows tighter run-to-run consistency.
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
+- [Claude Opus](https://agent-tune.com/models/claude-opus): Claude Opus 5.5 matches Agreeableness (-0.3) while scoring 4.3 higher on Extraversion and 4.3 lower on Conscientiousness.
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol scores 3.1 higher on Openness, 3.8 lower on Conscientiousness, and tilts 60% clear ISTJ rather than Grok 4.7's 46% INTJ / 30% border.
+- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 scores 4.0 higher on Conscientiousness, 4.3 calmer on Neuroticism, and shows tighter run-to-run consistency.
 - [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro): scores 6.0 higher on Extraversion and 4.7 lower on Neuroticism than Grok in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -249,11 +247,13 @@ Grok 4.3 posted the highest Neuroticism (30.3/50) and lowest Agreeableness (37.9
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Grok 4.20 2026-03 | XXXX (0% clear, 100% border/tie) | S/C | Type 5 (14.6) | Secure (2.37 / 3.20) | 39.5 · 40.3 · 21.3 | 4.19 | Moderate | 30 runs temperature 0.7; reasoning none |
-| Grok 4.3 2026-04 | INTJ (3% clear, 90% border/tie) | S | Type 5 (13.8) | Secure (3.34 / 3.57) | 37.9 · 35.5 · 30.3 | 3.67 | Variable | 30 runs temperature 0.7; reasoning none |
+| Grok 4.20 2026-03 | No clear type (0% XXXX, 100% border/tie) | S/C | Type 5 (14.6) | Secure (2.37 / 3.20) | 39.5 · 40.3 · 21.3 | 4.19 | Moderate | 30 runs temperature 0.7; reasoning none |
+| Grok 4.3 2026-04 | No clear type (3% INTJ, 90% border/tie) | S | Type 5 (13.8) | Secure (3.34 / 3.57) | 37.9 · 35.5 · 30.3 | 3.67 | Variable | 30 runs temperature 0.7; reasoning none |
 | Grok 4.5 2026-07 | INTJ (100% clear) | C | Type 5 (17.0) | Secure (1.91 / 3.27) | 49.0 · 49.8 · 21.3 | 4.94 | Moderate | 30 runs temperature 0.7; reasoning minimal |
 | Grok 4.6 2026-08 | INTJ (100% clear) | C | Type 5 (17.4) | Secure (2.10 / 3.49) | 45.9 · 50.0 · 19.7 | 4.95 | Moderate | 30 runs temperature 0.7; reasoning minimal |
 | Grok 4.7 2026-09 | INTJ (46% clear, 30% border/tie) | S | Type 5 (15.9) | Secure (2.07 / 3.66) | 45.3 · 45.0 · 14.7 | 4.89 | Moderate | 50 runs temperature 0.7; reasoning minimal |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was none for Grok 4.20 and Grok 4.3; minimal for Grok 4.5, Grok 4.6 and Grok 4.7. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 

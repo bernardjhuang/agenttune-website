@@ -6,6 +6,24 @@
       "date": "2026-12-21",
       "type": "site",
       "studies": [],
+      "title": "Every page checked against what it says it is",
+      "detail": "All 239 pages were read against their own title, summary, charts, share card, Markdown copy and data files. Titles, summaries and cards that said more than the study shows were reworded, and each study that changed has its own entry below or on its page. Setup steps for ChatGPT, Claude, Gemini, Meta AI, Perplexity, Copilot and coding agents were checked against the makers' help pages. Charts now have a version drawn for phones, and tables scroll inside their own frame."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "data",
+      "studies": [
+        "what-personality-type-are-open-source-models"
+      ],
+      "title": "Open or closed labels corrected for four model families",
+      "detail": "Mistral Large and Cohere Command were labelled part proprietary although the ranked version of each has published weights; they are now labelled open-weight. Qwen Max and Qwen Coder were labelled open-weight although some tested versions are hosted only; they are now labelled mixed. The label appears on model pages, cards and tables. No score changed.",
+      "before": "Mistral Large and Cohere Command part proprietary; Qwen Max and Qwen Coder open-weight",
+      "after": "Mistral Large and Cohere Command open-weight; Qwen Max and Qwen Coder mixed"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "site",
+      "studies": [],
       "title": "Research pages now show 95% intervals, a run card, limits and prior work",
       "detail": "Each study page now states how many tests it ran and of what, a 95% interval for its headline numbers, the models and sampling settings, who graded the replies, what the study does not show and related published work. A table of all studies, this changelog and a methods and validity page were added."
     },

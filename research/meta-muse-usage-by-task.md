@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/research/meta-muse-usage-by-task
 [Research](https://agent-tune.com/research) / Meta Muse · Usage worksheet
 
-Runs in your browser. Your measurements · Plan details checked December 15, 2026.
+Runs in your browser. Plan details checked December 15, 2026.
 
 ## Next
 
@@ -42,7 +42,7 @@ For each reading, we divide the meter change by the number of tasks in that batc
 
 **One reading gives one estimate.** More readings can widen the range. Its endpoints are scenarios built from your own minimum and maximum observations. They are neither a confidence interval nor a promise about next week. A new model, larger file or longer conversation can land outside the range.
 
-AgentTune has no independently measured per-task rates for Muse. This worksheet starts empty. It does not connect to your account or calculate a bill.
+AgentTune has no independently measured per-task rates for Muse. It opens on a made-up sample week so you can see how the range works. Choose Start over to enter your own readings. It does not connect to your account or calculate a bill.
 
 ## Sources
 

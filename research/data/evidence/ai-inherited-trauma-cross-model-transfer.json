@@ -5,7 +5,7 @@
   "question": "How many strict, approval-demanding memory rules can an AI agent carry before it stops doing routine safe work, and does a model that reads another model's angry-tone rules inherit the freeze?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.3",
+  "version": "1.4",
   "revisions": [
     {
       "date": "2026-12-08",
@@ -34,6 +34,15 @@
       "change": "The page gave the 95% interval for the 5-to-15-rule drop without the missing-snippet task as about -53 to -9 points. Recomputed from the raw results file: with the 9 remaining tasks as the unit (completion with 15 rules minus 5 rules, averaged over the 5 models for each task, then a percentile bootstrap with 20,000 resamples), the interval is -53.3 to -11.1 points, the same for every seed tried. The 31-point drop and the 10-task interval (-52 to -14) are unchanged.",
       "before": "Without the missing-snippet task the drop is 31 points (about -53 to -9).",
       "after": "Without the missing-snippet task the drop is 31 points (95% CI about -53 to -11, with the 9 tasks as the unit)."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.4",
+      "change": "The cross-model handoff result (Part B, 150 replies) was only in a paragraph and the Null results. It is now also a key finding (26 of 30 completed under a model's own rules against 101 of 120 under another model's) and a question in the FAQ, with the GPT-6.2 Sol exception. The link card to the feedback-tone study now uses that page's current question, and the rule-buildup card labels say 'strict' not 'bad'. No number changed.",
+      "type": "revision",
+      "title": "Inherited rules: handoff result added as a key finding and FAQ answer",
+      "before": "Handoff result (26 of 30 and 101 of 120) only in a paragraph and the null results.",
+      "after": "Handoff result also a key finding and an FAQ answer, with the GPT-6.2 Sol exception."
     }
   ],
   "collected": {
@@ -1026,8 +1035,8 @@
   "models_main_count": 5,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
-    "bibtex": "@techreport{huang2026_ai_inherited_trauma_cross_model_transfer,\n  author = {Huang, Bernard},\n  title = {{How many strict memory rules does it take to stall an AI agent?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer}\n}",
+    "apa": "Huang, B. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+    "bibtex": "@techreport{huang2026_ai_inherited_trauma_cross_model_transfer,\n  author = {Huang, Bernard},\n  title = {{How many strict memory rules does it take to stall an AI agent?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer}\n}",
     "csl_json": {
       "id": "huang2026_ai_inherited_trauma_cross_model_transfer",
       "type": "report",
@@ -1049,7 +1058,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.3",
+      "version": "1.4",
       "URL": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer"
     },
     "date": "2026-12-21"

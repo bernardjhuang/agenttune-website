@@ -261,7 +261,7 @@
    ]
   },
   {
-   "question": "How do Meta’s models behave as assistants?",
+   "question": "Do Meta’s models sound like AI?",
    "answer": "Only the writing test included a Meta model.",
    "stats": [
     {
@@ -278,8 +278,8 @@
       1
      ],
      "interval": "72% to 100%",
-     "note": "Ten samples per model is a small test, scored by one AI judge.",
-     "collected": "2026-11-26",
+     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 10 of 10.",
+     "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-slop-fingerprint-benchmark-8-models",
      "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
@@ -481,7 +481,7 @@
   },
   {
    "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
-   "title": "Why some AI models repeat themselves while others vary",
+   "title": "How much AI models repeat themselves, and which ones vary",
    "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
   },
   {

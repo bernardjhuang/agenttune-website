@@ -149,7 +149,7 @@ Codex loads AGENTS.md once at session startup—start a fresh session after edit
 
 - [ChatGPT Docs: Personalize ChatGPT (Work and Codex)](https://learn.chatgpt.com/docs/personalize)
 
-- [AgentTune: How to give GPT-6 Astra a personality](https://agent-tune.com/guides/astra-personality)
+- [AgentTune: How to give GPT-6.2 Astra a personality](https://agent-tune.com/guides/astra-personality)
 
 - [AgentTune: GPT Sol model personality profile](https://agent-tune.com/models/gpt-sol)
 
@@ -157,7 +157,7 @@ Codex loads AGENTS.md once at session startup—start a fresh session after edit
 
 - [Generator: Interactive CLAUDE.md & AGENTS.md Coding Rules Builder](https://agent-tune.com/tools/claude-md-generator)
 - [Guide: All 7 coding agent rules files compared (CLAUDE.md, Cursor, Copilot)](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
-- [Guide: How to give GPT-6 Astra a personality](https://agent-tune.com/guides/astra-personality)
+- [Guide: How to give GPT-6.2 Astra a personality](https://agent-tune.com/guides/astra-personality)
 
 ## Try it yourself
 

@@ -1,6 +1,6 @@
 # How to make AI push back and stop agreeing with you.
 
-> Answer: Add three rules to ChatGPT, Claude, Gemini, or Meta Muse: (1) ban praise openers and automatic agreement, (2) test your assumptions before building on your plan, and (3) hold its ground when its original answer is factually right.
+> Answer: Add these five rules to ChatGPT, Claude, Gemini, or Meta Muse: ban praise openers and automatic agreement, test your assumptions before building on your plan, hold its ground when its original answer is factually right, state the strongest argument against your idea, and separate facts from inferences.
 
 Source: https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back
 Guide · Anti-Sycophancy
@@ -45,15 +45,13 @@ Even with good custom instructions, how you ask the question can bias a model to
 
 ## Interactive Pushback Style Matcher (and the "always push back" trap).
 
-**Avoid unconditional contrarianism:** Telling an AI to "ALWAYS push back" can backfire. In our [256-test pushback study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) (one exploratory run), an always-push-back rule cut acceptance of valid corrections from 100% to **84.4%** (27 of 32) and led to some arguing against a correct fix (3 of 32; 2 of 32 by a second jury). All three came from Gemini 4 Neon (3 of 8). Keep pushback conditional ("check my premise first; if it holds, proceed"), and use the 1-minute matcher below:
-
-Loading interactive conflict-style matcher…
+**Avoid unconditional contrarianism:** Telling an AI to "ALWAYS push back" can backfire. In our [256-test pushback study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) (one exploratory run), an always-push-back rule cut acceptance of valid corrections from 100% to **84.4%** (27 of 32) and led to some arguing against a correct fix (3 of 32; 2 of 32 by a second jury). All three came from Gemini 4 Neon (3 of 8). Keep pushback conditional ("check my premise first; if it holds, proceed"), and use the 2-minute matcher below:
 
 ## How untuned AI models score on Agreeableness.
 
-In 100 fresh runs per model ([all 25 models](https://agent-tune.com/research/ai-personality-rankings)), proprietary assistants clustered at the cooperative end—while open models like **DeepSeek V4 Pro (32.4)** and **Llama 4 Scout (35.8)** scored much lower on Agreeableness. These are questionnaire scores, not a test of pushback:
+In the November set (100 fresh runs per model; see the [full model ranking](https://agent-tune.com/research/ai-personality-rankings)), the chart below shows flagship assistants at 43.7 to 47.6 on Agreeableness. **DeepSeek V4 Pro (32.4)** and **Llama 4 Scout (35.8)** scored much lower. These are questionnaire scores, not a test of pushback. The table shows four flagship models from the September set:
 
-| Model (100 fresh chats) | Agreeableness (/50) | Dominance (/20) | Steadiness (/20) | Conscientiousness (/20) |
+| Model (September set, 100 fresh chats) | Agreeableness (/50) | Dominance (/20) | Steadiness (/20) | Conscientiousness (/20) |
 | --- | --- | --- | --- | --- |
 | GPT-6 Astra | 45.07 | 5.12 | 17.55 | 16.40 |
 | GPT-6 Sol | 44.99 | 5.42 | 16.18 | 16.68 |

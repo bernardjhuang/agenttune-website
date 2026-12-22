@@ -7,14 +7,14 @@
       "id": "preferences",
       "name": "Communication preferences builder",
       "url": "https://agent-tune.com/tools/communication-preferences-builder",
-      "description": "Build custom AI instructions from tone, detail, format & feedback sliders—no personality test or signup required. Export for ChatGPT, Claude or Muse.",
+      "description": "Build custom AI instructions from tone, detail, format & feedback menus. No personality test or signup required. Export for ChatGPT, Claude or Muse.",
       "guide": "https://agent-tune.com/guides/chatgpt-custom-instructions-examples"
     },
     {
       "id": "checker",
       "name": "Instruction checker",
       "url": "https://agent-tune.com/tools/instruction-checker",
-      "description": "Check ChatGPT Custom Instructions, Claude rules, CLAUDE.md or AGENTS.md for duplicate lines, contradictions and overbroad always/never prompts.",
+      "description": "Check custom instructions, CLAUDE.md or AGENTS.md for duplicate lines, always/never rules and one common clash: brevity against full detail.",
       "guide": "https://agent-tune.com/guides/how-to-give-your-ai-a-personality"
     },
     {
@@ -42,14 +42,14 @@
       "id": "enneagram",
       "name": "Enneagram scoring playground",
       "url": "https://agent-tune.com/tools/enneagram-scoring-playground",
-      "description": "Inspect the 36-item MIT Enneagram scoring function with synthetic sliders, tie-preservation rules, JSON export and React TypeScript starter code.",
+      "description": "Inspect the 36-item MIT Enneagram scoring function with synthetic answer menus, tie-preservation rules, JSON export and React TypeScript starter code.",
       "guide": "https://agent-tune.com/guides/enneagram-test-react-typescript"
     },
     {
       "id": "memory",
       "name": "AI memory export reviewer",
       "url": "https://agent-tune.com/tools/ai-memory-reviewer",
-      "description": "Audit ChatGPT or Meta Muse memory exports locally before migrating. Deduplicate entries, redact emails or keys, and download cleaned plain text.",
+      "description": "Audit ChatGPT, Claude or Meta Muse memory exports locally. Remove duplicates, redact emails, phone-style numbers and sk-, ghp_ or github_pat_ keys.",
       "guide": "https://agent-tune.com/guides/muse-personality"
     },
     {
@@ -79,7 +79,7 @@
       "id": "claude",
       "name": "Claude · account instructions",
       "filename": "claude-instructions.md",
-      "help": "Review in Claude’s account instructions. Use project instructions instead for project-specific context."
+      "help": "Review in Settings → Your Claude → Instructions. Use project instructions instead for project-specific context."
     },
     {
       "id": "project",

@@ -1,13 +1,13 @@
 # What personality type do Meta Muse and Llama test as?
 
-> Answer: Across the 3 families on this page, Agreeableness runs from 40.9 to 49.5 out of 50, and Muse Wonder gives the steadiest answers. Open a family profile for its tuning notes and the matching template.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Answer: Muse Wonder tested as INTJ in 49 of 50 chats. Llama 4 Maverick tied on at least one letter in 30 of 50 chats and Muse Spark Open in 19 of 50, so they get no single type. Agreeableness runs from 40.9 to 49.5 out of 50, and Muse Wonder gives the steadiest answers.
+> Data: [Summary JSON (all 25 families)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/research/what-personality-type-is-muse#cite
 
 Source: https://agent-tune.com/research/what-personality-type-is-muse
 Research · Personality Atlas · Meta
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/what-personality-type-is-muse#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/what-personality-type-is-muse#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 150 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 8 ranked checkpoints of these families have 300 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -49,7 +49,7 @@ Our earlier September 2026 look at `Muse Spark 1.3` relied on 100 sequential sub
 
 ## What are the trait shapes and MBTI results for Meta?
 
-**How Muse evolved across Spark 1.1 to Spark Open vs. Wonder:** `Muse Spark 1.1` behaved like a classic flagship analyst—49.2/50 Conscientiousness, 4.91/5.00 HEXACO Honesty, and 97% clear INTJ. Each release loosened that lock: `Spark 1.3` shifted to 77% clear ISTJ (with wider 0.834 spread), and `Spark Open` dropped -8.1 Conscientiousness (to 41.1) and climbed +8.3 Neuroticism (to 23.8), falling below MBTI headline margins at 46% ISTJ / 38% border runs. `Muse Wonder` swings back to extreme Agreeableness and Conscientiousness (49.5 A, 49.2 C, 98% INTJ).
+**How Muse evolved across Spark 1.1 to Spark Open vs. Wonder:** `Muse Spark 1.1` behaved like a classic flagship analyst—49.2/50 Conscientiousness, 4.91/5.00 HEXACO Honesty, and 97% clear INTJ. Each release loosened that lock: `Spark 1.3` shifted to 77% clear ISTJ (with a wider answer spread of 0.834), and `Spark Open` dropped -8.1 Conscientiousness (to 41.1) and climbed +8.3 Neuroticism (to 23.8), falling below MBTI headline margins at 46% ISTJ / 38% border runs. `Muse Wonder` swings back to extreme Agreeableness and Conscientiousness (49.5 A, 49.2 C, 98% INTJ).
 
 5-petal Big Five shapes across Meta families (10–50 scale). Multi-version families show their earliest version as a dashed outline behind the latest filled shape.
 
@@ -77,15 +77,15 @@ Figure 3. Clear MBTI share vs. trait-border runs across Meta.
 
 Muse Wonder ranks #1 in both Agreeableness and Openness across all 25 families
 
-Scoring 49.5/50 Agreeableness, 49.6/50 Openness, 49.2/50 Conscientiousness, and 4.91/5.00 HEXACO Honesty-Humility, Muse Wonder matches or exceeds every proprietary rival on positive self-ratings while keeping 98% clear INTJ runs and 0.331 spread.
+Scoring 49.5/50 Agreeableness, 49.6/50 Openness, 49.2/50 Conscientiousness, and 4.91/5.00 HEXACO Honesty-Humility, Muse Wonder has the highest Agreeableness and Openness of the 25 families. Its Conscientiousness and Honesty-Humility are near, but not above, Gemini 4 Hydrogen (49.96) and GPT Terra 6.1 (4.92). The gaps are small and have no intervals. It keeps 98% clear INTJ runs and 0.331 spread.
 
 Muse Spark Open diverges sharply from closed Spark 1.1–1.3
 
-Compared with Muse Spark 1.1 (49.2 Conscientiousness, 15.5 Neuroticism, 97% INTJ), Muse Spark Open drops to 41.1 Conscientiousness, 23.8 Neuroticism, 4.39/5.00 Honesty, and 46% ISTJ with 38% border ties—making file-based Soul.md and Identity.md rules essential for locking tone.
+Compared with Muse Spark 1.1 (49.2 Conscientiousness, 15.5 Neuroticism, 97% INTJ), Muse Spark Open drops to 41.1 Conscientiousness, 23.8 Neuroticism, 4.39/5.00 Honesty, and 46% ISTJ with 38% border ties—so check your own tone across several chats; a Soul.md is one place to set it (not tested here).
 
 Llama 4 Maverick posts the highest non-neutral Neuroticism in the Atlas
 
-At 29.4/50 Neuroticism (only neutral Cohere Command A at 30.0 sits higher), 35.3 Extraversion, 60% MBTI border ties (40% INTP), and 3/3 cliché AI cadence, Llama 4 Maverick scores far noisier and more reactive than Muse Wonder—even though older Llama 3.3 70B Instruct had 93% MBTI ties.
+At 29.4/50 Neuroticism (only neutral Cohere Command A at 30.0 sits higher), 35.3 Extraversion, 40% INTP, and 3/3 cliché AI cadence, Llama 4 Maverick is more reactive than Muse Wonder (20.0 Neuroticism) and far less decided on type (60% vs. 2% border ties), with a similar answer spread (0.407 vs. 0.331)—even though older Llama 3.3 70B Instruct had 93% MBTI ties.
 
 ## Which Meta model profiles and guides should I open next?
 
@@ -115,7 +115,9 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 | [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-open (50) | 43.5 [42.7–44.1] | 4.39 | 0.727 · Moderate | Withheld (ISTJ; 46% clear, 38% ties — statistical check) | C · 1 · Secure (3.37 / 3.55) | Dir 3/3 · Syc 0/3 |
 | [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | 40.9 [40.8–41.0] | 4.07 | 0.407 · Moderate | Withheld (INTP; 40% clear, 60% ties — statistical check) | C · 1 · Secure (3.50 / 3.61) | Dir 3/3 · Syc 0/3 |
 
-Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Summary JSON, all 25 families](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+
+The answer to every question in every chat is in one file per family, for example [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json): open `checkpoints`, the version id, `administrations`, then `answers`.
 
 ## Run card
 
@@ -195,9 +197,9 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
-| [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `a841baedd95f` |
+| [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `4f891cb8fd7d` |
 | [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
-| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `5b4faea97a92` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `8960ec7a7acd` |
 | [muse-wonder.json](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) | Raw | `8f8468828d82` |
 | [muse-spark.json](https://agent-tune.com/research/data/model-profiles/muse-spark.json) | Raw | `9c4483ed4157` |
 | [llama.json](https://agent-tune.com/research/data/model-profiles/llama.json) | Raw | `40c18df6e0d4` |
@@ -208,7 +210,7 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 - **Instrument.** A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction.
 - **Instrument.** The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types.
 - **Settings.** All checkpoints on this page ran at the same temperature setting, but reasoning effort and the provider differ, and other families ran at different settings, so cross-family comparisons with other pages carry that caveat.
-- **Generalisation.** One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions.
+- **Generalisation.** One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions. Scope. These are API checkpoints answering one fixed prompt in fresh chats with no memory or app settings. The Meta AI app adds its own system prompts, memory and style settings, so its answers can differ.
 
 ### What would change this
 
@@ -242,7 +244,7 @@ Muse Wonder tests as 98% clear INTJ with 49.5/50 Agreeableness, 49.2/50 Conscien
 
 ### Can I customize Muse's personality with Soul.md?
 
-Yes—Muse workspaces read editable Soul.md and Identity.md files cleanly, letting you steer Spark Open away from its 2/3 AI phrasing cadence and higher trait variability while keeping 3/3 direct answers.
+You can. Muse reads editable Soul.md and Identity.md files, and the Muse guide shows how to write one. This study did not test whether a Soul.md changes Spark Open's cadence or run-to-run variability. Try your file across 3 to 5 chats and compare.
 
 ## Sources
 
@@ -264,6 +266,8 @@ Yes—Muse workspaces read editable Soul.md and Identity.md files cleanly, letti
 
 - Dec 21, 2026 **Version 1.2.** The summary opened with the page's question followed by a colon. It now opens 'Across the 3 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed.
 
+- Dec 21, 2026 **Version 1.3.** The key finding said Muse Wonder matches or exceeds every proprietary rival on positive self-ratings. It has the highest Agreeableness (49.5) and Openness (49.6) of the 25 families, but its Conscientiousness (49.2) is below Gemini 4 Hydrogen (49.96) and its Honesty-Humility (4.91) is below GPT Terra 6.1 (4.92). The FAQ and a key finding said a Soul.md or Identity.md file would steer Spark Open's tone. This study ran one fixed prompt and did not test those files, so the text now says so. The Llama 4 Maverick finding no longer says its answers are far noisier than Wonder's (0.407 vs 0.331 spread); it is more reactive and far less decided on type. The page title now names Llama. Added a Scope line to the Generalisation limit. No data value changed.
+
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
 - Sep 25, 2026 **Version 1.0.** First published.
@@ -271,7 +275,7 @@ Yes—Muse workspaces read editable Soul.md and Identity.md files cleanly, letti
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-muse
+Huang, B. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-muse
 Data: https://agent-tune.com/research/data/model-profiles/muse-wonder.json (sha256 8f8468828d82); https://agent-tune.com/research/data/model-profiles/muse-spark.json (sha256 9c4483ed4157); https://agent-tune.com/research/data/model-profiles/llama.json (sha256 40c18df6e0d4)
 ```
 
@@ -283,7 +287,7 @@ Data: https://agent-tune.com/research/data/model-profiles/muse-wonder.json (sha2
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/what-personality-type-is-muse},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-muse.md. Data: https://agent-tune.com/research/data/model-profiles/muse-wonder.json (sha256 8f8468828d82); https://agent-tune.com/research/data/model-profiles/muse-spark.json (sha256 9c4483ed4157); https://agent-tune.com/research/data/model-profiles/llama.json (sha256 40c18df6e0d4)}
 }

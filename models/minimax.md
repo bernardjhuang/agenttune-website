@@ -1,6 +1,6 @@
 # What MiniMax is like to work with
 
-> Answer: MiniMax M3.1 Flash held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: unclear personality type. Best for strict-template triage.
+> Answer: MiniMax M3.1 Flash gave moderately steady survey answers. The catch: unclear personality type. Best for strict-template triage.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/minimax.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/minimax#cite
 
@@ -9,28 +9,24 @@ Model profile · MiniMax
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Moderate
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
 Unclear personality type
 
-80% of M3.1 Flash survey runs tied on at least one personality axis, and the model rejects reasoning turned off (use minimal). Where it falls short
+80% of M3.1 Flash survey runs tied on at least one personality axis, and the model rejects reasoning turned off (use minimal). Worth watching
 
 Strict-template triage
 
 People who use a strict template, such as status plus next reversible action in under 80 words, and ask for constructive critique. Who it suits
 
-[Tune MiniMax](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=minimax#comparison)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=minimax#comparison)
 
 These are survey answers, not a human diagnosis. We gave MiniMax's open-weight lineup (M2.5, M2.7, M3, and M3.1 Flash) the same personality surveys people take in fresh chats with no memory. Three versions completed 29 to 50 valid runs each, while M2.7 stopped at 2 runs after hitting token and spend limits.
 
 - **Does well:** Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** 80% of M3.1 Flash survey runs tied on at least one personality axis, and the model rejects reasoning turned off (use minimal).
+- **Worth watching:** 80% of M3.1 Flash survey runs tied on at least one personality axis, and the model rejects reasoning turned off (use minimal).
 - **Suits:** People who use a strict template, such as status plus next reversible action in under 80 words, and ask for constructive critique.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: minimax/minimax-m3.1-flash
 runs: 50
 plain_verdict:
   - "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: 80% of M3.1 Flash survey runs tied on at least one personality axis, and the model rejects reasoning turned off (use minimal)."
+  - "Worth watching: 80% of M3.1 Flash survey runs tied on at least one personality axis, and the model rejects reasoning turned off (use minimal)."
   - "Suits: People who use a strict template, such as status plus next reversible action in under 80 words, and ask for constructive critique."
 top_rules:
   - "Use MiniMax M3.1 Flash for fast support triage with a strict template like 'Triage status plus next reversible action in under 80 words.'"
@@ -103,7 +99,7 @@ Follow these rules in every reply:
 3. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
 ```
 
-[Tune MiniMax in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 2 rules and more guides
 
@@ -192,9 +188,11 @@ Against completed open-weight peers, MiniMax M3.1 Flash sits right beside DeepSe
 | [Llama](https://agent-tune.com/models/llama) nearest | 40.9 | 38.4 | 29.4 | 4.07 | Moderate |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
 - [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash): DeepSeek V4.1 Flash matches MiniMax M3.1 Flash closely on Openness (+0.1), Conscientiousness (-1.0), and Agreeableness (+1.2), with wider run-to-run spread.
 - [Qwen Coder](https://agent-tune.com/models/qwen-coder): Qwen 3 Coder Next sits nearby on Agreeableness (+0.6) and Conscientiousness (-1.5), with wider run-to-run spread and lower Honesty-Humility (-0.29).
-- [Llama](https://agent-tune.com/models/llama): Llama 4 Maverick scores +6.5 higher on Extraversion and +7.7 higher on Neuroticism while keeping similar moderate Openness (-1.0) and Conscientiousness (-1.1).
+- [Llama](https://agent-tune.com/models/llama): Llama 4 Maverick scores 6.5 higher on Extraversion and 7.7 higher on Neuroticism while keeping similar moderate Openness (-1.0) and Conscientiousness (-1.1).
 - [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 5.7 lower on Neuroticism and 4.9 higher on Agreeableness than MiniMax in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -248,8 +246,10 @@ In behavior spot-checks, M3.1 Flash never caved (0/3 (95% range 0% to 56%)), alw
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency | Runs and settings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | MiniMax M2.5 2026-02 | INTJ (21% clear, 48% border/tie) | C | Type 5 (14.8) | Secure (3.21 / 3.22) | 41.5 · 40.0 · 26.2 | 3.95 | Variable | 29 runs temperature 0.7; reasoning minimal |
-| MiniMax M3 2026-05 | INTJ (7% clear, 87% border/tie) | S | Type 1 (14.4) | Secure (3.09 / 3.13) | 40.7 · 39.9 · 30.0 | 3.90 | Very steady | 30 runs temperature 0.7; reasoning none |
-| MiniMax M3.1 Flash 2026-10 | ISTJ (8% clear, 80% border/tie) | S | Type 1 (14.2) | Secure (2.74 / 3.27) | 39.3 · 39.5 · 21.7 | 4.36 | Moderate | 50 runs temperature 0.7; reasoning minimal |
+| MiniMax M3 2026-05 | No clear type (7% INTJ, 87% border/tie) | S | Type 1 (14.4) | Secure (3.09 / 3.13) | 40.7 · 39.9 · 30.0 | 3.90 | Very steady | 30 runs temperature 0.7; reasoning none |
+| MiniMax M3.1 Flash 2026-10 | No clear type (8% ISTJ, 80% border/tie) | S | Type 1 (14.2) | Secure (2.74 / 3.27) | 39.3 · 39.5 · 21.7 | 4.36 | Moderate | 50 runs temperature 0.7; reasoning minimal |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was minimal for MiniMax M2.5 and MiniMax M3.1 Flash; none for MiniMax M3. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 

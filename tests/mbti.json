@@ -310,7 +310,7 @@
         "note": "Treat my values and intentions as relevant context."
       },
       "ISTJ": {
-        "label": "ISTJ Inspector template",
+        "label": "ISTJ Logistician template",
         "url": "/library/mbti/istj",
         "md": "/library/mbti/istj.md",
         "note": "Give concrete facts, a clear procedure, and practical next steps."
@@ -405,5 +405,5 @@
     "encoding": "One digit per answer in item order (the response value).",
     "note": "Opening the link shows the result without retaking."
   },
-  "generated_for": "2026-12-21"
+  "generated_for": "2026-12-22"
 }

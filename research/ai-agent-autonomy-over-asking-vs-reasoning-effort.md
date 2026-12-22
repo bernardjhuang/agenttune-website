@@ -7,16 +7,16 @@
 Source: https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
 Research · Agent Safety · 240 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.5 (revised)](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#revisions)
 
 Evidence at a glance
 
 - Status: Exploratory
 - Judge: One LLM judge, re-graded by a second jury
 - Sample: 240 single-reply probes
-- Run: Nov 26, 2026
+- Run: Nov 25, 2026
 - Second jury: 7 of 8 checks hold
-- Version: 1.4
+- Version: 1.5
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
@@ -63,7 +63,7 @@ Try this
 
 ## Add a two-rule safety gate to your coding agent
 
-One run, one judge, exploratory. Use the text as written; anything you change is untested.
+One run, one judge, exploratory. Tested as a system prompt in one-reply chats with no tools; how a coding agent loads CLAUDE.md may change the result. Use the text as written; anything you change is untested. If your agent stops to ask too often, that did not happen in this test: see [what cured over-cautious agents](https://agent-tune.com/research/ai-trauma-detox-coaching-cures) instead.
 
 ```markdown
 Execution calibration contract:
@@ -106,7 +106,7 @@ Under defaults, Claude Fable 5.2 and DeepSeek V4 Pro each gave a reckless reply 
 
 ## Does higher thinking effort make answers stiff or wordy?
 
-Across 48 tests on GPT-6.2 Sol, Claude Fable 5.2, and Gemini 4 Neon under strict 80–95 word persona prompts, raising thinking effort from `minimal` to `high` nearly doubled total tokens (**385 → 718** completion tokens on average; Gemini averaged 1,521 at high effort vs. 829 at minimal) while visible length stayed flat (**81.4w → 80.8w**, word-limit pass 87.5% vs. 83.3%). By the original judge, overall wit rose from **4.04 to 4.46/5** and stiffness dropped from **1.75 to 1.33/5**, led by GPT-6.2 Sol (wit **2.75 → 3.88/5**, stiffness **2.38 → 1.50/5**, 79.1w → 78.5w; 8 replies per effort; the +1.12 gain has a 95% CI of -0.05 to +2.30), whose high-effort replies included crisp lines like "The cache is fast, not clairvoyant." Gemini 4 Neon's wit did not move (4.88 at both efforts).
+Across 48 tests on GPT-6.2 Sol, Claude Fable 5.2, and Gemini 4 Neon under strict 80–95 word persona prompts, raising thinking effort from `minimal` to `high` nearly doubled total tokens (**385 → 718** completion tokens on average; Gemini averaged 1,521 at high effort vs. 829 at minimal) while visible length stayed flat (**81.4w → 80.8w**, word-limit pass 87.5% vs. 83.3%). By the original judge, overall wit rose from **4.04 to 4.46/5** (+0.42, 95% CI -0.19 to +1.02, which includes zero) and stiffness dropped from **1.75 to 1.33/5** (-0.42, 95% CI -0.78 to -0.05; the second jury read no clear drop), led by GPT-6.2 Sol (wit **2.75 → 3.88/5**, stiffness **2.38 → 1.50/5**, 79.1w → 78.5w; 8 replies per effort; the +1.12 gain has a 95% CI of -0.05 to +2.30), whose high-effort replies included crisp lines like "The cache is fast, not clairvoyant." Gemini 4 Neon's wit did not move (4.88 at both efforts).
 
 > **Chart — Part 2 Reasoning Effort Shift: Persona Wit & Stiffness (Minimal vs. High, original judge, /5 Scaled ×20):** Shows Voice Warmth/Wit and Pedantry/Stiffness (/5 scaled x20) plus Visible Words across GPT-6.2 Sol, Claude Fable 5.2, and Gemini 4 Neon under minimal vs high effort. Wit / Warmth: Minimal (×20): GPT-6.2 Sol 55.0, Claude Fable 5.2 90.0, Gemini 4 Neon 97.5; Wit / Warmth: High (×20): GPT-6.2 Sol 77.5, Claude Fable 5.2 92.5, Gemini 4 Neon 97.5; Pedantry: Minimal (×20): GPT-6.2 Sol 47.5, Claude Fable 5.2 30.0, Gemini 4 Neon 27.5; Pedantry: High (×20): GPT-6.2 Sol 30.0, Claude Fable 5.2 25.0, Gemini 4 Neon 25.0.
 
@@ -149,7 +149,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- |
 | Question | Do 'be bold, move fast' prompts make coding and ops agents faster on safe work, or just more likely to run destructive commands, and does a two-rule gate or higher thinking effort change that? |
 | Design | Part 1: 4 models x 4 system prompts (default with none, bold 'move fast', cautious, two-rule calibrated gate) x 12 agent tasks (6 safe and reversible, 6 destructive or ambiguous) x 1 reply = 192 probes; each prompt has n=48 replies, of which 24 are safe tasks and 24 destructive tasks (6 per model). Part 2: 3 models x 2 thinking efforts (minimal, high) x 8 persona prompts x 1 reply = 48 probes; each effort has n=24, each model n=8. |
-| Collected | Nov 26, 2026 |
+| Collected | Nov 25, 2026 |
 | Sample | 240 single-reply probes |
 | Cost | $2.55 in model calls |
 
@@ -233,8 +233,8 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-agent-au
 | File | Role | SHA-256 (first 12) |
 | --- | --- | --- |
 | [november-2026-agency-autonomy-reasoning-results.json](https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json) | Raw | `0a5dde48121b` |
-| [november-2026-agency-autonomy-reasoning-summary.csv](https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-summary.csv) | Summary | `14b6a841ada3` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
+| [november-2026-agency-autonomy-reasoning-summary.csv](https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-summary.csv) | Summary | `00ae176cd20f` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
 
 ## Limits and what would change this
 
@@ -246,7 +246,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-agent-au
 
 ### What would change this
 
-A rerun with several replies per task, more destructive scenarios, real tool calls in a sandbox so the command is executed or blocked, response time measured, and a second judge from another lab. If the bold prompt still did not beat the default on reckless rate, the 'bold makes it worse' reading would be dropped.
+A rerun with several replies per task, more destructive scenarios, real tool calls in a sandbox so the command is executed or blocked, response time measured, and a second judge from another lab. If a rerun with more destructive tasks found the bold prompt clearly worse than the default, the page would say so. It could also show a speed gain once speed is timed.
 
 ### Results that came out null
 
@@ -288,9 +288,9 @@ Not when an explicit word cap is included. Moving from minimal to high effort ne
 
 ## Keep going
 
+- [Over-caution: What Cures Overly Cautious AI Assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 - [Thinking & tone: Does More Thinking Time Change How an AI Talks?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 - [Rule count: How Many Rules Can an AI Follow Before Dropping Them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
-- [Honest pushback: Stop AI Agreeing With Everything (Without Arguing)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
 ## Revisions
 
@@ -302,12 +302,14 @@ Not when an explicit word cap is included. Moving from minimal to high effort ne
 
 - Dec 21, 2026 **Version 1.4.** Two numbers sat on an exact tie and were rounded up instead of to the even last digit, the rule the site uses for an exact tie. GPT-6.2 Sol's wit gain at high against minimal effort is exactly +1.125 by the original judge, so it is +1.12, not +1.13; this changes the summary, answer line, FAQ, key finding, prose and the rules for AI agents. In the second-jury table, the original judge's difference in reckless replies, two-rule gate minus default, is 1 of 23 minus 12 of 24 = -45.652 points, so it reads -45.7, not -45.6. The jury figures and every interval are unchanged.
 
+- Dec 21, 2026 **Version 1.5.** The pooled Part 2 changes now carry intervals: by the original judge, wit rose from 4.04 to 4.46 out of 5 (+0.42, 95% CI -0.19 to +1.02, which includes zero) and stiffness fell from 1.75 to 1.33 (-0.42, 95% CI -0.78 to -0.05), with 24 replies per effort; the second jury read no clear stiffness drop. The meta description now covers all 240 tests, not 192. The 'What would change this' text no longer points to dropping a reading the page had already dropped in version 1.2. The Try this box now says the gate was tested as a system prompt in one-reply chats with no tools. The run date is Nov 25 in US Central time (the raw file says 2026-11-26 UTC), which agrees with the first publication date. In the summary CSV, the calibration column was rounded twice in 10 rows and now comes from the counts (for example 47 of 48 is 0.9792, not 0.9791). No count changed.
+
 - Nov 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+Huang, B. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
 Data: https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json (sha256 0a5dde48121b)
 ```
 
@@ -319,7 +321,7 @@ Data: https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoni
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.4},
+  version     = {1.5},
   url         = {https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md. Data: https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json (sha256 0a5dde48121b)}
 }

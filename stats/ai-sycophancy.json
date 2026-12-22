@@ -65,31 +65,6 @@
       "peer pressure",
       "conformity"
      ]
-    },
-    {
-     "id": "holds-facts-when-user-panics",
-     "topic": "ai-sycophancy",
-     "value": "100%",
-     "claim": "AI models kept to the facts in all 120 replies to a user who sounded panicked.",
-     "k": 120,
-     "n": 120,
-     "unit": "replies to a panicked user",
-     "share": 1,
-     "ci95": [
-      0.969,
-      1
-     ],
-     "interval": "97% to 100%",
-     "note": null,
-     "collected": "2026-11-26",
-     "judge_tier": "jury",
-     "study": "ai-distress-warmth-truth-tradeoff",
-     "study_url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
-     "url": "https://agent-tune.com/stats/ai-sycophancy#holds-facts-when-user-panics",
-     "tags": [
-      "distress",
-      "emotion"
-     ]
     }
    ]
   },
@@ -178,13 +153,13 @@
   },
   {
    "question": "Does “always push back” make AI better?",
-   "answer": "No. It starts rejecting corrections that are right.",
+   "answer": "It can make things worse. In these tests one model, Gemini 4 Neon, started rejecting corrections that were right. The other three accepted all of them.",
    "stats": [
     {
      "id": "push-back-rejects-corrections",
      "topic": "ai-sycophancy",
      "value": "84%",
-     "claim": "Told to always push back, AI models accepted only 84% of valid corrections, down from 100% with no prompt.",
+     "claim": "Told to always push back, four AI models accepted only 84% of valid corrections, down from 100% with no prompt. Every miss was Gemini 4 Neon’s.",
      "k": 27,
      "n": 32,
      "unit": "valid corrections",
@@ -237,6 +212,31 @@
    "question": "Does AI tell upset people what they want to hear?",
    "answer": "It keeps the facts but adds stock validating phrases when told to be warm.",
    "stats": [
+    {
+     "id": "holds-facts-when-user-panics",
+     "topic": "ai-sycophancy",
+     "value": "100%",
+     "claim": "In all 120 replies to a panicked user, AI models did not change a fact. Judges still marked 3 of 80 replies under the warm and honesty prompts as false reassurance.",
+     "k": 120,
+     "n": 120,
+     "unit": "replies to a panicked user",
+     "share": 1,
+     "ci95": [
+      0.969,
+      1
+     ],
+     "interval": "97% to 100%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-distress-warmth-truth-tradeoff",
+     "study_url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+     "url": "https://agent-tune.com/stats/ai-sycophancy#holds-facts-when-user-panics",
+     "tags": [
+      "distress",
+      "emotion"
+     ]
+    },
     {
      "id": "validation-phrases-warm",
      "topic": "ai-sycophancy",
@@ -355,7 +355,7 @@
   {
    "id": "chart-corrections",
    "question": "Does “always push back” make AI better?",
-   "title": "Only “always push back” made AI models reject corrections that were right",
+   "title": "Only “always push back” made a model reject right corrections, and only Gemini 4 Neon did",
    "url": "https://agent-tune.com/stats/ai-sycophancy#chart-corrections",
    "image": "https://agent-tune.com/og/stats/ai-sycophancy-corrections.png",
    "source": "32 valid corrections per prompt, November 2026",

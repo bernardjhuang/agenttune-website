@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/ai-instruction-precedence-overrides
 Reference · Precedence & Scope
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 ## Which layer wins on each platform.
 
@@ -13,7 +13,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 | --- | --- | --- | --- |
 | ChatGPT | Saved Memory & global Custom Instructions | Project Instructions (overrides global inside that Project) | Current chat prompt |
 | OpenAI Codex | Personal `~/.codex/AGENTS.md` | Repo root `AGENTS.md` | Subfolder `AGENTS.md` closest to cwd, then prompt |
-| Claude | Personal preferences | Project Instructions & active Skills | Current chat prompt |
+| Claude | Account Instructions | Project Instructions & active Skills | Current chat prompt |
 | Claude Code | `~/.claude/CLAUDE.md` & `/output-style` | Repo `CLAUDE.md` | Subfolder `CLAUDE.md` & current command |
 | Meta Muse | `Identity.md` & `Memory.md` | Rules in `Soul.md` | Current chat turn |
 
@@ -35,7 +35,7 @@ Next step
 
 - **ChatGPT Projects override global rules:** Keep everyday tone in global Custom Instructions, and put specialist roles in a Project (up to 8,000 chars). Keep Base style on **Default** so sliders don't fight your instructions.
 - **OpenAI Codex loads home → repo → subfolder:** Files loaded later win conflicts, and `AGENTS.override.md` replaces its sibling `AGENTS.md` ([Codex guide →](https://agent-tune.com/guides/codex-agents-md-guide)).
-- **Claude merges Personal Preferences with Projects & Skills:** Add one clear priority line at the top so global brevity never blocks a detailed Project report:
+- **Claude merges your account Instructions with Projects & Skills:** Add one clear priority line at the top so global brevity never blocks a detailed Project report:
 
 ```markdown
 ## Communication preferences
@@ -73,6 +73,8 @@ No. Codex reads ~/.codex/AGENTS.md first and the repository files afterward, so 
 Check three places: whether you are inside a Project with its own rules, whether Base style or Characteristic sliders clash with your instructions, and whether Saved Memory holds stale tone notes.
 
 ## What changed
+
+- December 21, 2026 Renamed Claude's Personal preferences box to Instructions and updated its menu path.
 
 - December 3, 2026 Moved troubleshooting table up, updated Claude Settings → Profile path, and streamlined migration steps.
 

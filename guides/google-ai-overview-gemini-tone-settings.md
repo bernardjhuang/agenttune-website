@@ -1,11 +1,11 @@
 # How to change Google AI Overview's personality (and 3 workarounds that stick).
 
-> Answer: Automatic Google Search AI Overviews have no saved personality box—steer a search with format cues ('in 3 bullets, no intro') or follow up in Search AI Mode. For permanent rules, open Gemini → Settings & help → Personal Intelligence → Instructions for Gemini (formerly Saved info) or make a Search Brief Gem.
+> Answer: Automatic Google Search AI Overviews have no saved personality box—steer a search with format cues ('in 3 bullets, no intro') or follow up in Search AI Mode. For permanent rules, open Gemini → Settings → Personal Intelligence → Instructions for Gemini (formerly Saved info) or make a Search Brief skill.
 
 Source: https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings
 Guide · Google & Gemini
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 ## What you can (and can't) control across Google's four AI surfaces.
 
@@ -13,16 +13,16 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 | --- | --- | --- |
 | Google Search AI Overviews | No saved tone or prompt | Add format cues in your query (e.g., `postgres vacuum tradeoff table`) or tap the Web tab for raw links |
 | Google Search AI Mode | Follow-ups in the same session | Tell the follow-up bar once: "Skip beginner definitions; use concise prose with primary sources." |
-| Gemini app & web | Yes — Instructions & Gems | Save global rules under Settings & help → Personal Intelligence → Instructions for Gemini (formerly Saved info), or build a Gem ([full Gemini guide →](https://agent-tune.com/guides/gemini-personality)) |
+| Gemini app & web | Yes — Instructions & skills | Save global rules under Settings → Personal Intelligence → Instructions for Gemini (formerly Saved info), or build a skill ([full Gemini guide →](https://agent-tune.com/guides/gemini-personality)) |
 | Gemini CLI & Code Assist | Yes — `GEMINI.md` | Put personal rules in `~/.gemini/GEMINI.md` and team rules in repo `GEMINI.md` |
 
 Next step
 
-[Gemini Gems & Saved Info templates (.md downloads) →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
+[Gemini Gems are now skills: 20 templates (.md downloads) →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
 
-## Workaround 1: Build a 'No-Fluff Search Brief' Gem in 60 seconds.
+## Workaround 1: Build a 'No-Fluff Search Brief' skill in 60 seconds.
 
-For Google-grounded answers without AI Overview fluff, open `gemini.google.com` → **Explore Gems → New Gem**, name it Research Brief, and paste:
+For Google-grounded answers without AI Overview fluff, open `gemini.google.com` → **Customize → Skills → Create → Create manually** (look under More if Customize is missing), name it Research Brief, add a short description, and paste this as the instructions:
 
 ```markdown
 Role: Primary-source research analyst.
@@ -34,11 +34,11 @@ Rules:
 4. End with the single highest-value follow-up check if data is incomplete.
 ```
 
-Or download the starter [No-Fluff Search Brief Gem (.md)](https://agent-tune.com/resources/gemini/gem-no-fluff-search-brief.md) and browse [20 Gemini templates →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
+Or download the starter [No-Fluff Search Brief skill (.md)](https://agent-tune.com/resources/gemini/gem-no-fluff-search-brief.md) and browse [20 Gemini templates →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
 
 ## Workaround 2: Set permanent tone rules in Personal Intelligence.
 
-For daily lookups in Gemini web or mobile, save this concise block under **Settings & help → Personal Intelligence → Instructions for Gemini** (labeled Saved info on older builds):
+For daily lookups in Gemini web or mobile, save this concise block under **Settings → Personal Intelligence → Instructions for Gemini** (labeled Saved info on older builds):
 
 ```markdown
 When answering me: lead with the direct answer or conclusion in sentence one. Assume technical familiarity and skip introductory definitions unless I ask. Default to concise prose; use tables only when comparing 3+ options. Separate verified primary-source facts from inference, flag material uncertainty explicitly, and push back if my premise has a flaw.
@@ -52,11 +52,11 @@ In our 100-run tests ([full Gemini study →](https://agent-tune.com/research/wh
 
 ### Can I change the personality or tone of Google Search AI Overviews?
 
-Not permanently inside automatic Search AI Overviews. You can steer one search with format keywords, follow up inside Search AI Mode, or save permanent rules in Gemini Personal Intelligence or a custom Gem.
+Not permanently inside automatic Search AI Overviews. You can steer one search with format keywords, follow up inside Search AI Mode, or save permanent rules in Gemini Personal Intelligence or a skill.
 
 ### Where do I set permanent tone rules in Google Gemini?
 
-On gemini.google.com or the mobile app, open Settings & help → Personal Intelligence → Instructions for Gemini (formerly Saved info) for global rules, or Explore Gems → New Gem for a dedicated search assistant.
+On gemini.google.com or the mobile app, open Settings → Personal Intelligence → Instructions for Gemini (formerly Saved info) for global rules, or Customize → Skills → Create for a dedicated search assistant.
 
 ### How do I stop Gemini from writing long intros and bullet walls?
 
@@ -68,6 +68,8 @@ No. Gemini CLI reads local Markdown files—put personal tone in ~/.gemini/GEMIN
 
 ## What changed
 
+- December 21, 2026 Google removed personal Gems on December 17, 2026. Workaround 1 now builds a skill (Customize → Skills → Create manually). Fixed the Gemini menu path to Settings → Personal Intelligence (there is no "& help" level).
+
 - December 3, 2026 Fixed nested paragraph inside the Search Brief Gem snippet, updated Personal Intelligence menu paths, and put workarounds first.
 
 - November 11, 2026 First published comparing Google Search AI Overviews, Search AI Mode, Gemini Saved info, Gems, and GEMINI.md.
@@ -78,10 +80,12 @@ No. Gemini CLI reads local Markdown files—put personal tone in ~/.gemini/GEMIN
 
 - [Google Gemini Help: Personal Intelligence & Saved info](https://support.google.com/gemini/answer/15637730)
 
+- [Google Gemini Help: moving from Gems to skills](https://support.google.com/gemini/answer/18560919)
+
 - [AgentTune Research: What personality type is Google Gemini?](https://agent-tune.com/research/what-personality-type-is-gemini)
 
 ## Keep going
 
-- [Guide: How to change Gemini's personality (Settings, Gems & Prompts)](https://agent-tune.com/guides/gemini-personality)
-- [20 Templates: Gemini Gems & Saved Info templates (.md downloads)](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
+- [Guide: How to change Gemini's personality (Settings, skills & prompts)](https://agent-tune.com/guides/gemini-personality)
+- [20 Templates: Gemini Gems are now skills: 20 templates (.md downloads)](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
 - [Voice: Change Gemini Live voices on Android and iPhone](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)

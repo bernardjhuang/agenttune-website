@@ -1,7 +1,7 @@
 {
   "schema": "agenttune-quiz-catalogue-v1",
   "site": "https://agent-tune.com",
-  "generated_for": "2026-12-21",
+  "generated_for": "2026-12-22",
   "quiz_count": 12,
   "interactive_test_count": 1,
   "groups": [
@@ -35,7 +35,7 @@
       "slug": "ai-communication-style",
       "title": "AI Communication Style",
       "group": "quick",
-      "time": "3 min",
+      "time": "5 min",
       "item_count": 12,
       "item_unit": "reply pairs",
       "you_get": "Six reply habits, with rules to paste into ChatGPT, Claude or Muse.",
@@ -83,7 +83,7 @@
       "slug": "ai-slop-sycophancy-challenge",
       "title": "AI Slop & Sycophancy Challenge",
       "group": "quick",
-      "time": "3 min",
+      "time": "5 min",
       "item_count": 8,
       "item_unit": "rounds",
       "you_get": "A score out of 8, the study behind each answer, and fixes for the ones you missed.",

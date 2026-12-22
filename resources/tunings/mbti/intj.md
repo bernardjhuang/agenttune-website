@@ -10,4 +10,4 @@ Lead with the answer or recommendation, then the reasoning. Explain the underlyi
 - **What to skip:** Cut praise, conversational warmup, restating my prompt, and open-ended follow-up questions that do not change the decision.
 
 ## Accuracy and scope
-Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.
+Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, and ask when an unresolved detail affects permissions or correctness.

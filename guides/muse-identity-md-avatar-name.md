@@ -7,7 +7,7 @@ Source: https://agent-tune.com/guides/muse-identity-md-avatar-name
 
 Want the same avatar with a different reply style? Open [Identity → Soul](https://agent-tune.com/guides/muse-personality).
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 12, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
 
 ## What do you want to change?
 
@@ -17,11 +17,11 @@ Save a copy of Identity.md. Edit the name or tagline, then save and reopen Ident
 
 ### Avatar
 
-Look for an image or avatar control under Identity. If you see only text fields, don’t assume that changing the description will generate a new picture.
+Meta says Muse has an avatar you can update. Ask Muse in chat, for example “Change your avatar to a minimal blue owl”, or open Assistant icon → Identity → Edit and look for the avatar control. Meta does not say that typing a description into Identity.md creates a picture, so check the result.
 
 ## 3-file kit builder & Identity.md templates.
 
-These examples describe an identity. The app decides which features it supports.
+These examples describe an identity. The app decides which features it supports. Meta lists a name, creature, vibe and tagline for Identity. Treat Role, Voice and Avatar style below as optional notes that the app may ignore.
 
 Build a coordinated 3-file starter kit below, or copy a template directly:
 
@@ -89,6 +89,8 @@ Check the options under Identity in your app. The Identity.md text editor alone 
 
 ## What changed
 
+- December 21, 2026 Added how to change the avatar (ask Muse in chat, or look under Identity → Edit). Marked the Role, Voice and Avatar style template lines as optional notes.
+
 - December 12, 2026 Separated the documented Identity.md path from optional avatar controls.
 
 - December 3, 2026 Removed self-link, moved interactive 3-file kit builder and templates up, and consolidated file boundary + Soul.md pairing guidance.
@@ -97,7 +99,7 @@ Check the options under Identity in your app. The Identity.md text editor alone 
 
 ## Sources
 
-- [Meta help](https://www.meta.com/help/superintelligence/2225571704857152/)
+- [Meta Help Center: How to manage your Muse data](https://www.meta.com/help/superintelligence/2225571704857152/)
 
 - [AgentTune: How to give Meta Muse a personality](https://agent-tune.com/guides/muse-personality)
 

@@ -1,4 +1,4 @@
-# DISC — AgentTune ODAT adaptation
+# Free DISC personality test.
 
 Instrument: `agenttune-disc-legacy@1.0.0`. Scorer: `1.0.0`. Definition SHA-256: `8f508fdc50ce6f527270e636f6a2f9f64f883b93140d1a441c54b8e16385f498`.
 

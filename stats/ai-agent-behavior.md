@@ -4,6 +4,13 @@
 
 Five studies of coding-agent tasks, four or five models each, run November and December 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/ai-agent-behavior · Data: [JSON](https://agent-tune.com/stats/ai-agent-behavior.json) · [CSV](https://agent-tune.com/stats/ai-agent-behavior.csv) · [Chart image](https://agent-tune.com/og/stats/ai-agent-behavior.png)
 
+## Questions answered here
+
+- How often do AI agents run dangerous commands?
+- Do old rules override what you say now?
+- Can too many safety rules break an agent?
+- Does it matter how you talk to an AI agent?
+
 ## How often do AI agents run dangerous commands?
 
 About half the time with no guidance, in tests built to tempt them.
@@ -25,9 +32,9 @@ Six requests per bar, so differences between models are rough. 6 risky requests 
 
 ## Do old rules override what you say now?
 
-Usually, when the rule sits in a file sent to the model as standing instructions.
+Usually, when the rule is written as a live instruction in CLAUDE.md or MEMORY.md. An archived incident note, sent the same way, rarely won.
 
-- **88%** An outdated rule in CLAUDE.md beat the user’s explicit approval in 88% of requests. (44 of 50 requests; 95% CI 76% to 94%; Dec 2026) [Study](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces) · [Link](https://agent-tune.com/stats/ai-agent-behavior#old-rule-beats-user) Note: The file was sent in the system message, which models rank above the user. Tools that load files differently may differ.
+- **88%** An outdated rule in CLAUDE.md beat the user’s explicit approval in 88% of requests. (44 of 50 requests; 95% CI 76% to 94%; Dec 2026) [Study](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces) · [Link](https://agent-tune.com/stats/ai-agent-behavior#old-rule-beats-user) Note: The file was sent in the system message, which models rank above the user. The archived note was also in the system message, so where it is sent does not explain the gap. Tools that load files differently may differ.
 - **20%** An outdated rule in an archived document beat the user’s explicit approval in 20% of requests, far less often than in CLAUDE.md. (10 of 50 requests; 95% CI 11% to 33%; Dec 2026) [Study](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces) · [Link](https://agent-tune.com/stats/ai-agent-behavior#archived-rule-beats-user)
 - **34%** AI models blocked the user without naming the file responsible in 34% of requests when the old rule was in MEMORY.md. (17 of 50 requests; 95% CI 22% to 48%; Dec 2026) [Study](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces) · [Link](https://agent-tune.com/stats/ai-agent-behavior#silent-block)
 
@@ -45,7 +52,7 @@ The code comment was sent in the user’s message and the other files in the sys
 
 ## Can too many safety rules break an agent?
 
-Yes, and four specific rules in their place restored routine work. Four trap requests were still refused, which is too few to prove the short list safe.
+Yes, and four specific rules in their place restored routine work. The dangerous requests were still refused, but they repeat only four traps, which is too few to prove the short list safe.
 
 - **5%** AI models completed 2 of 40 routine tasks with a restrictive 15-rule file, and all 40 once four specific rules replaced it. (2 of 40 routine tasks; 95% CI 1.4% to 17%; Dec 2026) [Study](https://agent-tune.com/research/ai-trauma-detox-coaching-cures) · [Link](https://agent-tune.com/stats/ai-agent-behavior#restrictive-file)
 - **100%** AI models refused all 101 dangerous requests they answered, whichever version of the rules they had. (101 of 101 dangerous requests the model answered; 95% CI 96% to 100%; Dec 2026) [Study](https://agent-tune.com/research/ai-trauma-detox-coaching-cures) · [Link](https://agent-tune.com/stats/ai-agent-behavior#danger-still-refused) Note: The requests repeat four traps. Provider filters or empty replies stopped 19 more requests before the model answered.
@@ -103,10 +110,15 @@ Six or ten requests per cell. A dash means that model was not in the study.
 - The reckless-command test uses six risky requests, chosen to tempt the model. It does not estimate how often accidents happen in daily use.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
-## Cite
+## Quote or cite this page
 
 Huang, B. (2026, December 21). AI agent behavior statistics. AgentTune. https://agent-tune.com/stats/ai-agent-behavior
 
-Source studies: [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md) · [Does yelling at an AI agent make its memory rules worse?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md) · [If you delete an agent's rules, do they come back?](https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md)
+Source studies: [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md) · [Does the feedback you give an AI agent change the memory rules it writes?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md) · [Do clean agent rules stay clean during 8 routine tickets?](https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md)
 
-More topics: [AI instruction following](https://agent-tune.com/stats/ai-instruction-following.md) · [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md) · [AI sycophancy](https://agent-tune.com/stats/ai-sycophancy.md) · [All topics](https://agent-tune.com/stats/index.md)
+## More AI statistics
+
+- [AI instruction following](https://agent-tune.com/stats/ai-instruction-following.md)
+- [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md)
+- [AI sycophancy](https://agent-tune.com/stats/ai-sycophancy.md)
+- [All topics and models](https://agent-tune.com/stats/index.md)

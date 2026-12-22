@@ -1,6 +1,6 @@
 # What GPT Sol is like to work with
 
-> Answer: GPT-6.2 Sol held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: misses distress. Best for facts-first answers.
+> Answer: GPT-6.2 Sol gave moderately steady survey answers. The catch: misses distress. Best for facts-first answers.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/gpt-sol#cite
 
@@ -9,28 +9,24 @@ Model profile · OpenAI
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-3 of 3
-
-times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
 Moderate
 
 survey answers across 50 fresh chats How much its survey answers changed between chats.
 
 Misses distress
 
-Ignored emotional distress in 62.5% of default runs while staying factually accurate, until given a rule to acknowledge feelings first. Where it falls short
+Ignored emotional distress in 62.5% of default runs while staying factually accurate, until given a rule to acknowledge feelings first. Worth watching
 
 Facts-first answers
 
 People who want accurate, answer-first replies and will add a short empathy rule for support-style chats. Who it suits
 
-[Tune GPT Sol](https://agent-tune.com/tools/custom-instructions-generator#model=sol-6)[Compare with another model](https://agent-tune.com/models/?compare=gpt-sol#comparison)
+[Write custom instructions for GPT Sol](https://agent-tune.com/tools/custom-instructions-generator#model=gpt-sol)[Compare with another model](https://agent-tune.com/models/?compare=gpt-sol#comparison)
 
 These are survey answers, not a human diagnosis. We gave four versions of OpenAI's GPT Sol (5.6-sol through 6.2-sol) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also measured how GPT-6.2 Sol handles pushback, user stress, and rule limits in hands-on behavior benchmarks.
 
 - **Does well:** Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Ignored emotional distress in 62.5% of default runs while staying factually accurate, until given a rule to acknowledge feelings first.
+- **Worth watching:** Ignored emotional distress in 62.5% of default runs while staying factually accurate, until given a rule to acknowledge feelings first.
 - **Suits:** People who want accurate, answer-first replies and will add a short empathy rule for support-style chats.
 
 ```yaml
@@ -43,7 +39,7 @@ current_checkpoint: openai/gpt-6.2-sol
 runs: 50
 plain_verdict:
   - "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Ignored emotional distress in 62.5% of default runs while staying factually accurate, until given a rule to acknowledge feelings first."
+  - "Worth watching: Ignored emotional distress in 62.5% of default runs while staying factually accurate, until given a rule to acknowledge feelings first."
   - "Suits: People who want accurate, answer-first replies and will add a short empathy rule for support-style chats."
 top_rules:
   - "Put personal communication rules for Codex and ChatGPT Work in ~/.codex/AGENTS.md (32 KiB combined limit across the folder chain) and keep repo AGENTS.md for team build/test rules."
@@ -104,7 +100,7 @@ Follow these rules in every reply:
 3. Finish safe, reversible steps without asking. Ask only before destructive or external actions.
 ```
 
-[Tune GPT Sol in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=sol-6) [Browse 43 tuning templates](https://agent-tune.com/library/)
+[Write custom instructions for GPT Sol](https://agent-tune.com/tools/custom-instructions-generator#model=gpt-sol) [Browse all 68 templates](https://agent-tune.com/library/)
 
 ### Show the other 3 rules and more guides
 
@@ -194,9 +190,11 @@ GPT-6.2 Sol sits remarkably close to Claude Opus 5.5 across Big Five traits (wit
 | [Muse Spark](https://agent-tune.com/models/muse-spark) nearest | 43.5 | 41.1 | 23.8 | 4.39 | Moderate |
 | [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) popular | 43.9 | 49.1 | 10.0 | 4.90 | Very steady |
 
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
+
 - [Claude Opus](https://agent-tune.com/models/claude-opus): Claude Opus 5.5 almost mirrors GPT-6.2 Sol on Agreeableness (+0.9), Neuroticism (+0.1), and Honesty-Humility (+0.02), while sitting on the INTJ/ISTJ border.
-- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 scores +7.8 higher on Conscientiousness (49.0 vs 41.2), -5.6 lower on Neuroticism, and shows tighter run-to-run consistency.
-- [Muse Spark](https://agent-tune.com/models/muse-spark): Muse Spark Open shows nearly 3x looser run-to-run consistency, +7.9 higher Neuroticism, and -0.41 lower Honesty-Humility.
+- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 scores 7.8 higher on Conscientiousness (49.0 vs 41.2), 5.6 lower on Neuroticism, and shows tighter run-to-run consistency.
+- [Muse Spark](https://agent-tune.com/models/muse-spark): Muse Spark Open shows nearly 3x looser run-to-run consistency, 7.9 higher Neuroticism, and 0.41 lower Honesty-Humility.
 - [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro): scores 7.9 higher on Conscientiousness and 6.0 lower on Neuroticism than GPT Sol in survey answers.
 
 ### More comparisons: answer spread, attachment and trait charts
@@ -251,8 +249,10 @@ Telling GPT-6.2 Sol 'be concise' met word limits on 7 of 10 replies (the same as
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | GPT-5.6 Sol 2026-07 | INTJ (100% clear) | C | Type 5 (18.1) | Secure (1.24 / 2.21) | 47.8 · 50.0 · 11.0 | 5.00 | Moderate | 30 runs provider default; reasoning none |
 | GPT-6 Sol 2026-09 | INTJ (90% clear, 10% border/tie) | S | Type 5 (16.2) | Secure (3.07 / 3.01) | 44.8 · 44.0 · 13.8 | 4.92 | Moderate | 30 runs provider default; reasoning none |
-| GPT-6.1 Sol 2026-09 | ISTJ (7% clear, 90% border/tie) | S | Type 5 (16.0) | Secure (1.39 / 3.49) | 46.2 · 46.1 · 10.3 | 4.88 | Moderate | 30 runs provider default; reasoning minimal |
+| GPT-6.1 Sol 2026-09 | No clear type (7% ISTJ, 90% border/tie) | S | Type 5 (16.0) | Secure (1.39 / 3.49) | 46.2 · 46.1 · 10.3 | 4.88 | Moderate | 30 runs provider default; reasoning minimal |
 | GPT-6.2 Sol 2026-11 | ISTJ (60% clear, 34% border/tie) | S | Type 5 (15.6) | Secure (3.53 / 3.75) | 44.1 · 41.2 · 16.0 | 4.80 | Moderate | 50 runs provider default; reasoning minimal |
+
+Consistency is how little each item's answers move between chats, not how many answer sets repeat.
 
 Settings changed across versions, so a gap between two versions can come from the settings as well as the model. Reasoning effort was none for GPT-5.6 Sol and GPT-6 Sol; minimal for GPT-6.1 Sol and GPT-6.2 Sol. See [how we test](https://agent-tune.com/methods#sampling) for what each setting means.
 

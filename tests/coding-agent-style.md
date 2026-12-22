@@ -1,4 +1,4 @@
-# Coding Agent Autonomy & Collaboration Style Quiz
+# Coding agent style quiz.
 
 Instrument: `agenttune-coding-style@1.0.0`. Scorer: `1.0.0`. License: MIT.
 
@@ -75,7 +75,7 @@ Do you switch between multiple models/tools (Claude Code, Codex, Cursor, DeepSee
    - Rule: **Testable rules over vague adjectives:** Follow every numbered requirement literally; treat unspecified style adjectives as secondary to concrete checks.
 2. **single-tool** — Mostly one tool — concise bullet rules are fine
    - Rule: **Concise bullet contract:** Keep this rule block under 15 rules so the list stays easy to follow.
-3. **minimal-core** — Ultra-minimal core (top 5 non-negotiable rules only)
+3. **minimal-core** — Short rule sentences (one line per rule)
    - Rule: **Ultra-lean budget:** Enforce core correctness, diff minimality, and verification rules strictly without extraneous style bloat.
 
 ### 9. Long-Session Drift Guard (`ca-09`)

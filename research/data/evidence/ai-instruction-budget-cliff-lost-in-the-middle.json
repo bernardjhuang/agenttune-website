@@ -5,7 +5,7 @@
   "question": "How does the share of three checkable rules an AI follows change as a system prompt grows from 5 to 75 rules, and does it matter where the checked rules sit?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.4",
+  "version": "1.5",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -43,12 +43,21 @@
       "change": "The 95% interval for '14 of 16 all-three passes at 75 rules, checked rules at the bottom' was shown as 64% to 96%. The exact Wilson interval is 64.0% to 96.5%, so rounded once it reads 64% to 97%. The old figure came from rounding an already rounded bound. The count did not change. The +1.9 upper end of the pooled-drop interval was corrected in version 1.3. The chart labels for 13 of 16 (and 39 of 48) read 81.3; the exact value is 81.25%, so they now read 81.2, as the text already did.",
       "before": "14 of 16 · 95% CI 64% to 96%; chart labels 81.3",
       "after": "14 of 16 · 95% CI 64% to 97%; chart labels 81.2"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.5",
+      "type": "correction",
+      "title": "Run date given in US Central time",
+      "change": "The page gave the run date as Nov 26, 2026, one day after it was published. That is the UTC date in the raw file. The run took place in the evening of Nov 25 in US Central time, and the page now says Nov 25, 2026. No result changed.",
+      "before": "Run date Nov 26, 2026 (UTC).",
+      "after": "Run date Nov 25, 2026 (US Central)."
     }
   ],
   "collected": {
-    "start": "2026-11-26",
-    "end": "2026-11-26",
-    "source": "raw JSON field collected"
+    "start": "2026-11-25",
+    "end": "2026-11-25",
+    "source": "raw JSON field collected (2026-11-26 UTC, no time of day); the study was committed at 19:20 US Central on 2026-11-25 (01:20 UTC on Nov 26), so the run took place in the evening of Nov 25 Central"
   },
   "unit": "single-reply probe",
   "n_total": 192,
@@ -1025,8 +1034,8 @@
     {
       "path": "research/data/november-2026-agent-research-briefs.json",
       "role": "shared",
-      "bytes": 101214,
-      "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
+      "bytes": 101964,
+      "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
       "format": "json",
       "fields": [
         "study_id",
@@ -1093,8 +1102,8 @@
   "models_main_count": 4,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
-    "bibtex": "@techreport{huang2026_ai_instruction_budget_cliff_lost_in_the_middle,\n  author = {Huang, Bernard},\n  title = {{How many rules can you give an AI before it starts ignoring them?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle}\n}",
+    "apa": "Huang, B. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
+    "bibtex": "@techreport{huang2026_ai_instruction_budget_cliff_lost_in_the_middle,\n  author = {Huang, Bernard},\n  title = {{How many rules can you give an AI before it starts ignoring them?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle}\n}",
     "csl_json": {
       "id": "huang2026_ai_instruction_budget_cliff_lost_in_the_middle",
       "type": "report",
@@ -1116,7 +1125,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.4",
+      "version": "1.5",
       "URL": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle"
     },
     "date": "2026-12-21"

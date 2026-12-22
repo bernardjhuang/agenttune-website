@@ -257,7 +257,7 @@ Use the same scale and collection method when comparing runs. Treat small differ
 
 ## Reproducibility
 
-- **Raw data:** every study links its raw JSON and a summary CSV under `/research/data/`. The raw file holds the per-run records: answers, and replies and judge labels where a study has them.
+- **Raw data:** every study links its raw JSON and a summary CSV under `/research/data/`. The raw file holds the per-run records: answers, and replies and judge labels where a study has them. For the 25-family survey runs, `model-profiles/index.json` is a summary; the answer to every question is in the file for each family, such as [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json), under `checkpoints`, the version id, `administrations`, then `answers`.
 
 - **Manifest:** [MANIFEST.json](https://agent-tune.com/research/data/MANIFEST.json) lists each public data file with its size, sha256, format, the studies that use it and its field names. Check a download against it.
 
