@@ -171,12 +171,12 @@
       "body": "https://agent-tune.com/resources/roles/full-stack-engineer.md",
       "subagent": "https://agent-tune.com/subagents/full-stack-engineer.md",
       "anchor_hook": "[Full-Stack anchor: sync DB->API->UI contracts, prefer boring local code, gate prod/billing/auth changes, report observed test output.]",
-      "characters": 1281,
+      "characters": 1297,
       "active_rules": 8,
       "lint_findings": 0,
       "primary_study": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
       "secondary_study": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
-      "revision": "aa558c96ebb4",
+      "revision": "1f1bdb82aa39",
       "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
     },
     {

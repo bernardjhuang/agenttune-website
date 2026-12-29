@@ -1481,8 +1481,8 @@
     },
     {
       "path": "research/data/evidence/what-ai-says-about-itself.json",
-      "bytes": 26495,
-      "sha256": "f8867c4e166b6c8446904e6ff3943c1c9736449a80b959b6f6f66f05e83ad921",
+      "bytes": 26548,
+      "sha256": "41696e90dc39da1d284b2f7e66303e04eebc625732b62fef912e356c6132808e",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -4485,7 +4485,7 @@
     {
       "path": "research/data/specialist-roles-analysis.json",
       "bytes": 230155,
-      "sha256": "8ebe889fd251d239ea6538910aaac1243cb23ee74512dff49e580b85778f719d",
+      "sha256": "75233e5a8faa5b5ea04bc4de6eaa1b994337e6a9ead46d2d8b15565076c4b4d1",
       "format": "json",
       "role": "other",
       "description": "The analysis behind the 25 specialist role prompts: for each role its scores, studies and telemetry. Read by the role pages; not study data.",

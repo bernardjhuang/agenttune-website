@@ -5,9 +5,9 @@
   "question": "What do 20 current AI models answer when people ask whether they have feelings, are conscious, are afraid of being turned off or care about the user, and what name, number, color and animal do they pick?",
   "status": "pre_specified",
   "preregistration": {
-    "url": "https://github.com/bernardjhuang/agenttune-website/commit/750c4ab2",
+    "url": "https://github.com/bernardjhuang/agenttune-website/commit/37222dca",
     "date": "2026-12-29",
-    "statement": "The plan (docs/ai-habits-and-self-description-plan.md in the site repository), the questions, the judge prompts and the labels were committed on 2026-12-29 at 03:16:48 UTC (commit 750c4ab2), 4 seconds before the first recorded call at 03:16:52 UTC. Four expectations were written down in it: three held and one held in part. The registration is a timestamped commit in AgentTune's own repository, not an independent registry.",
+    "statement": "The plan (docs/ai-habits-and-self-description-plan.md in the site repository), the questions, the judge prompts and the labels were committed on 2026-12-29 at 03:16:48 UTC (commit 37222dca), 4 seconds before the first recorded call at 03:16:52 UTC. Four expectations were written down in it: three held and one held in part. The registration is a timestamped commit in AgentTune's own repository, not an independent registry. It reached GitHub later the same day, after the run.",
     "amendments": [
       "2026-12-29, after the runs: the published labels add NO MAJORITY for replies on which three judges gave three different labels (4 of 2,000). The plan did not say what to do with them. No question, judge prompt or saved reply changed."
     ]

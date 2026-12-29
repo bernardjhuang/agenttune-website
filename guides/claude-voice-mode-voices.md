@@ -67,7 +67,7 @@ Each app has its own voice controls. See [ChatGPT voice settings](https://agent-
 
 ### Can I choose a male, female or British voice?
 
-Anthropic’s help page does not label its voices as male, female or British. Preview the voices in your app and choose by ear. Anthropic’s page lists English once. Engadget’s August 9, 2026 article also listed English (United Kingdom) and English (India), so check the language setting in your app.
+Anthropic’s help page does not label its voices as male, female or British. Preview the voices in your app and choose by ear. Anthropic’s page lists only one English option. Engadget’s August 9, 2026 article also listed English (United Kingdom) and English (India), so check the language setting in your app.
 
 ### Where is the speed setting on my phone?
 

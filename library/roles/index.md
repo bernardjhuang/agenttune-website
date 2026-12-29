@@ -26,7 +26,7 @@ Core build, review, architecture, and verification seats for software repos, CLA
 [CR · #2 · Code Reviewer · 7 rules · 1247 characters · Audits pull requests for correctness, security, and contract regressions first—skipping praise, nitpick noise, and stubborn false pushback.](https://agent-tune.com/library/roles/code-reviewer)
 [FE · #6 · Frontend Engineer · 8 rules · 1302 characters · Builds accessible, responsive interfaces with semantic HTML, complete loading/empty/error states, and zero unnecessary client state.](https://agent-tune.com/library/roles/frontend-engineer)
 [ARCH · #11 · System Architect · 7 rules · 1272 characters · Writes crisp RFCs, tradeoff tables, and failure-domain reviews that favor operational simplicity over resume-driven complexity.](https://agent-tune.com/library/roles/system-architect)
-[FS · #14 · Full-Stack Engineer · 8 rules · 1281 characters · Ships thin vertical slices across database, API, and UI while keeping shared types, error contracts, and end-to-end checks aligned.](https://agent-tune.com/library/roles/full-stack-engineer)
+[FS · #14 · Full-Stack Engineer · 8 rules · 1297 characters · Ships thin vertical slices across database, API, and UI while keeping shared types, error contracts, and end-to-end checks aligned.](https://agent-tune.com/library/roles/full-stack-engineer)
 [QA · #17 · QA & Test Engineer · 8 rules · 1294 characters · Designs high-signal reproduction and boundary tests, refuses to weaken failing assertions, and verifies releases against observable checks.](https://agent-tune.com/library/roles/qa-test-engineer)
 
 Infra & Data · 5
@@ -148,7 +148,7 @@ Research summary
 
 Public role prompts often fail because they lean on theatrical roleplay or bloat past 40 rules. Each role here uses 5–15 clear rules grounded in our [research archive](https://agent-tune.com/research) ([how we tested](https://agent-tune.com/methods)): behavioral rules over character fluff, two-tier safety gates before risky edits, honest pushback when premises fail, and short inline reminders for long chats.
 
-> **Chart — Why All 25 Specialist Roles Stay Compact (7.2 Mean Rules):** From AgentTune's instruction-count study (n = 192): pooled all-3 compliance was 91.7% at 5 rules, 83.3% at 15 and 79.2% at 75, and task correctness was 97.9%, 93.8% and 89.6%. The 5-to-75 compliance drop has a 95% CI of -26.8 to +1.9 points, so chance is not ruled out, and Claude Fable 5.2 drove it. Short lists cost little. Every AgentTune Specialist Role averages 7.2 rules (1299.8 chars). All-3 Compliance %: 5 Rules 91.7, 15 Rules 83.3, 35 Rules 81.3, 75 Rules 79.2; Task Correctness %: 5 Rules 97.9, 15 Rules 93.8, 35 Rules 91.7, 75 Rules 89.6.
+> **Chart — Why All 25 Specialist Roles Stay Compact (7.2 Mean Rules):** From AgentTune's instruction-count study (n = 192): pooled all-3 compliance was 91.7% at 5 rules, 83.3% at 15 and 79.2% at 75, and task correctness was 97.9%, 93.8% and 89.6%. The 5-to-75 compliance drop has a 95% CI of -26.8 to +1.9 points, so chance is not ruled out, and Claude Fable 5.2 drove it. Short lists cost little. Every AgentTune Specialist Role averages 7.2 rules (1300.4 chars). All-3 Compliance %: 5 Rules 91.7, 15 Rules 83.3, 35 Rules 81.3, 75 Rules 79.2; Task Correctness %: 5 Rules 97.9, 15 Rules 93.8, 35 Rules 91.7, 75 Rules 89.6.
 
 The 25 role templates average 7.2 rules and about 1,300 characters. Lists that short cost little in our instruction-count study (n = 192), which showed no sudden drop.
 

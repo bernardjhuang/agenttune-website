@@ -160,7 +160,7 @@ Already have a draft full of these habits? Paste it into the [cliché checker](h
 
 ## How we tested
 
-We wrote the prompts, rules and scoring code first and [committed the plan to our own repository](https://github.com/bernardjhuang/agenttune-website/commit/750c4ab2) before the main run on December 29, 2026. 22 of the 1,980 replies come from a small trial on December 22, made with the same prompts and scoring code. Each model answered 13 questions and 7 writing requests once per rule, through OpenRouter, with the rule as the system prompt. Code counted each habit.
+We wrote the prompts, rules and scoring code first and [committed the plan to our own repository](https://github.com/bernardjhuang/agenttune-website/commit/37222dca) before the main run on December 29, 2026. 22 of the 1,980 replies come from a small trial on December 22, made with the same prompts and scoring code. Each model answered 13 questions and 7 writing requests once per rule, through OpenRouter, with the rule as the system prompt. Code counted each habit.
 
 - **We checked the code.** Claude Opus 5.6 read 100 random replies and found 13 wrong labels in 665. All were in closings, praise and “not X, but Y”. None were in dashes, emojis, formatting or length.
 - **We fixed one scoring bug.** The first version missed replies that simply ended in a question. We corrected it and scored every reply again.

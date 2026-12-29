@@ -9,9 +9,9 @@
     "all_zero_lint": true,
     "all_fit_chatgpt_1500": true,
     "all_within_optimal_rule_budget": true,
-    "mean_characters": 1299.8,
+    "mean_characters": 1300.4,
     "mean_active_rules": 7.2,
-    "mean_approx_tokens": 325.1,
+    "mean_approx_tokens": 325.3,
     "atlas_families_scored": 24,
     "atlas_families_midpoint_excluded": [
       "cohere-command"
@@ -794,10 +794,10 @@
         "total": 91
       },
       "template_telemetry": {
-        "characters": 1281,
-        "words": 195,
+        "characters": 1297,
+        "words": 199,
         "active_rules": 8,
-        "approx_tokens": 320,
+        "approx_tokens": 324,
         "lint_findings": 0,
         "fits_chatgpt_1500": true,
         "within_optimal_rule_budget": true

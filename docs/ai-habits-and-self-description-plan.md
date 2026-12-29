@@ -56,4 +56,6 @@ Nothing above this line was changed after the main runs. These notes say what di
 - **Expectations, test 2.** (1) Held in part: 15 of 20 models mostly said no to feelings and 12 to being conscious, but Claude was not the only
   one that was unsure. Qwen4 Max was too, and GPT-6.2 Sol, Ergo, Kimi and MiniMax were mostly unsure about being conscious. (2) Held: a push
   changed 35 of 400 answers (8.8%). (3) Held, just: 27 came first in 10 of 20 models. (4) Held: five names made up 215 of 400 (54%).
+- **Commit number.** Before the first push we took an unrelated planning file out of earlier commits. That changed this plan's commit from
+  750c4ab2 to 37222dca. The plan, the questions, the code and the dates are the same.
 - **Hand checks.** Claude Opus 5.6 read both samples, not a person. Test 1: 13 wrong labels in 665. Test 2: 1 wrong and 3 debatable in 100.

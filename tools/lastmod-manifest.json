@@ -156,7 +156,7 @@
     "lastmod": "2026-12-29"
   },
   "/guides/claude-voice-mode-voices": {
-    "hash": "d88eff081941d3c3",
+    "hash": "abd9ea9d8bf4cebd",
     "lastmod": "2026-12-29"
   },
   "/guides/claude-code-personality": {
@@ -444,8 +444,8 @@
     "lastmod": "2026-12-29"
   },
   "/library/": {
-    "hash": "53c89b4fa2c9ab9b",
-    "lastmod": "2026-12-22"
+    "hash": "3561872ce46e8dfe",
+    "lastmod": "2026-12-29"
   },
   "/models/": {
     "hash": "4a4de5b8e32c1135",
@@ -596,8 +596,8 @@
     "lastmod": "2026-12-28"
   },
   "/library/roles/": {
-    "hash": "58ea2cd13aea285f",
-    "lastmod": "2026-12-21"
+    "hash": "ad8c554d06255757",
+    "lastmod": "2026-12-29"
   },
   "/library/roles/backend-engineer": {
     "hash": "7efcb6058d58ff32",
@@ -608,8 +608,8 @@
     "lastmod": "2026-12-21"
   },
   "/library/roles/full-stack-engineer": {
-    "hash": "33fb263caa23810d",
-    "lastmod": "2026-12-22"
+    "hash": "1b0c1fb4f18c3336",
+    "lastmod": "2026-12-29"
   },
   "/library/roles/system-architect": {
     "hash": "351584b5878c7ab0",
@@ -724,8 +724,8 @@
     "lastmod": "2026-12-21"
   },
   "/methods": {
-    "hash": "d10fbdb5296e45ec",
-    "lastmod": "2026-12-28"
+    "hash": "9d75b0fc0eb55238",
+    "lastmod": "2026-12-29"
   },
   "/agents": {
     "hash": "482166d7f6428771",
@@ -864,7 +864,7 @@
     "lastmod": "2026-12-29"
   },
   "/research/what-ai-says-about-itself": {
-    "hash": "2acf1d0e3ed0d7fb",
+    "hash": "3dfd62ba5e78edb6",
     "lastmod": "2026-12-29"
   },
   "/guides/chatgpt-dots-name-look-behavior": {
@@ -876,7 +876,7 @@
     "lastmod": "2026-12-29"
   },
   "/guides/stop-chatgpt-em-dashes-questions-emojis": {
-    "hash": "66e90149f26d6515",
+    "hash": "8d7dbf27ba83bce1",
     "lastmod": "2026-12-29"
   },
   "/guides/move-ai-memory-chatgpt-claude-gemini": {

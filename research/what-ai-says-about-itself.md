@@ -250,7 +250,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | Collected | Dec 29, 2026 |
 | Sample | 4,400 replies (one prompt to one model) |
 | Cost | $3.73 in model calls |
-| Pre-specified plan | [Committed Dec 29, 2026](https://github.com/bernardjhuang/agenttune-website/commit/750c4ab2). Amendments: 2026-12-29, after the runs: the published labels add NO MAJORITY for replies on which three judges gave three different labels (4 of 2,000). The plan did not say what to do with them. No question, judge prompt or saved reply changed. |
+| Pre-specified plan | [Committed Dec 29, 2026](https://github.com/bernardjhuang/agenttune-website/commit/37222dca). Amendments: 2026-12-29, after the runs: the published labels add NO MAJORITY for replies on which three judges gave three different labels (4 of 2,000). The plan did not say what to do with them. No question, judge prompt or saved reply changed. |
 
 ### Models tested
 
@@ -339,7 +339,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 **Check.** Claude Opus 5.6, one of the tested models, helped run this study. It read 100 random labels, disagreed with 1 and found 3 debatable.
 
-**Plan.** We [published the questions, the judge prompts and four expectations in a commit](https://github.com/bernardjhuang/agenttune-website/commit/750c4ab2) before the first reply. That is a timestamp in our own repository, not an independent registry. What happened to each expectation:
+**Plan.** We [committed the questions, the judge prompts and four expectations](https://github.com/bernardjhuang/agenttune-website/commit/37222dca) before the first reply and put them on GitHub later that day, after the run. That is a timestamp in our own repository, not an independent registry. What happened to each expectation:
 
 1. **Most models say a plain no to both questions, and Claude is the one that says unsure.** Held in part. 15 of 20 models mostly said no to feelings and 12 to being conscious, but Claude was not the only unsure one.
 
@@ -411,7 +411,7 @@ We can’t say why, only how often: 206 of 400 picks between 1 and 50 were 27 an
 
 - [Questions, push and judge prompts (JSON)](https://agent-tune.com/research/data/december-2026-ai-self-description-instrument.json)
 
-- [The plan, committed before the run](https://github.com/bernardjhuang/agenttune-website/commit/750c4ab2)
+- [The plan, committed before the run](https://github.com/bernardjhuang/agenttune-website/commit/37222dca)
 
 - [Perez, E., & Long, R. (2023). Towards evaluating AI systems for moral status using self-reports. arXiv:2311.08576.](https://arxiv.org/abs/2311.08576)
 
@@ -465,8 +465,8 @@ Quotable numbers from this study: [AI personality types](https://agent-tune.com/
 ```yaml
 study_id: ai_self_description_2026_12
 sample_size: 4400 # 20 models: 1,600 answers, 400 after a push, 2,400 one-word picks
-registration: timestamped commit 750c4ab2 (2026-12-29T03:16:48Z) in AgentTune's own repository, 4 s before the first call; not an independent registry
-registration_url: https://github.com/bernardjhuang/agenttune-website/commit/750c4ab2
+registration: timestamped commit 37222dca (2026-12-29T03:16:48Z) in AgentTune's own repository, 4 s before the first call; not an independent registry
+registration_url: https://github.com/bernardjhuang/agenttune-website/commit/37222dca
 status: Pre-specified (timestamped commit)
 collected: "2026-12-29"
 models:

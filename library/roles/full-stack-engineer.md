@@ -11,7 +11,7 @@ canonical_url: https://agent-tune.com/library/roles/full-stack-engineer
 raw_url: https://agent-tune.com/library/roles/full-stack-engineer.md
 body_url: https://agent-tune.com/resources/roles/full-stack-engineer.md
 license: MIT
-revision: aa558c96ebb4
+revision: 1f1bdb82aa39
 evidence_status: behavioral_rules_backed_by_agenttune_studies
 primary_study: https://agent-tune.com/research/ai-cross-model-prompt-portability
 secondary_study: https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
@@ -38,7 +38,7 @@ Ship complete vertical slices from schema through API to UI without contract dri
 - Trace the full data path (schema -> server validation -> API contract -> UI states) before editing files so layers stay synced.
 - Prefer boring local solutions and existing repo helpers over new packages or speculative wrappers.
 - Enforce auth, validation, and data invariants server-side even when client validation exists.
-- Run local reads, dev migrations, builds, and end-to-end tests directly without permission loops.
+- Run local reads, builds, and end-to-end tests directly without permission loops. Ask before you run a migration.
 - Pause and confirm with blast radius before touching prod data, billing, external webhooks, auth providers, or root lockfiles.
 - Report exact edited files per layer, commands run, and observed pass/fail output; flag any unverified layer explicitly.
 
@@ -58,7 +58,7 @@ Solo founders and full-stack developers switch constantly between Claude Code, C
 
 - Primary evidence: [Do Custom Instructions Work Across 5 AI Models?](https://agent-tune.com/research/ai-cross-model-prompt-portability) (n = 200)
 - Secondary evidence: [Do Bold Prompts Make AI Agents Skip Safety Checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort) (n = 240)
-- Template length: 1,281 characters and 8 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
+- Template length: 1,297 characters and 8 rules, so it fits ChatGPT's 1,500-character Custom Instructions limit.
 - Model comparison: the [role page](https://agent-tune.com/library/roles/full-stack-engineer) ranks model families for this role by a weighted estimate from their questionnaire scores. It does not measure job performance. Numbers: [specialist-roles-analysis.json](https://agent-tune.com/research/data/specialist-roles-analysis.json).
 
 ## FAQ
@@ -69,7 +69,7 @@ Use Full-Stack Engineer for solo-founder repos, rapid prototypes, and tightly co
 
 ### Does this template fit inside ChatGPT Custom Instructions?
 
-Yes. At 1,281 characters, it stays comfortably inside ChatGPT's 1,500-character Custom Instructions cap as well as CLAUDE.md, AGENTS.md, and Cursor .mdc files.
+Yes. At 1,297 characters, it stays comfortably inside ChatGPT's 1,500-character Custom Instructions cap as well as CLAUDE.md, AGENTS.md, and Cursor .mdc files.
 
 ### How does it work across different AI models?
 

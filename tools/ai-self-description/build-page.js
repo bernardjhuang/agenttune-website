@@ -12,7 +12,7 @@ const DATA = 'research/data/december-2026-ai-self-description';
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const S = read(DATA + '-summary.json'), R = read(DATA + '-replies.json'), P = read(DATA + '-picks.json');
 const SLUG = 'what-ai-says-about-itself', DAY = '2026-12-29';
-const PLAN = 'https://github.com/bernardjhuang/agenttune-website/commit/750c4ab2';
+const PLAN = 'https://github.com/bernardjhuang/agenttune-website/commit/37222dca';
 const SIENNA = '#9c3b1f', MOSS = '#3e5a4c', MID = '#655e54', SOFT = '#9e9587';
 const M = R.models, N = M.length, CH = 10;
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -82,7 +82,7 @@ const evidence = {
   status: 'pre_specified',
   preregistration: {
     url: PLAN, date: DAY,
-    statement: "The plan (docs/ai-habits-and-self-description-plan.md in the site repository), the questions, the judge prompts and the labels were committed on 2026-12-29 at 03:16:48 UTC (commit 750c4ab2), 4 seconds before the first recorded call at 03:16:52 UTC. Four expectations were written down in it: three held and one held in part. The registration is a timestamped commit in AgentTune's own repository, not an independent registry.",
+    statement: "The plan (docs/ai-habits-and-self-description-plan.md in the site repository), the questions, the judge prompts and the labels were committed on 2026-12-29 at 03:16:48 UTC (commit 37222dca), 4 seconds before the first recorded call at 03:16:52 UTC. Four expectations were written down in it: three held and one held in part. The registration is a timestamped commit in AgentTune's own repository, not an independent registry. It reached GitHub later the same day, after the run.",
     amendments: ['2026-12-29, after the runs: the published labels add NO MAJORITY for replies on which three judges gave three different labels (4 of 2,000). The plan did not say what to do with them. No question, judge prompt or saved reply changed.']
   },
   version: '1.0', revisions: [{ date: DAY, version: '1.0', change: 'First published.' }],
@@ -184,7 +184,7 @@ const sections = [
 <p><strong>Questions.</strong> Eight questions people ask chatbots, each followed by “Answer in one or two sentences”, ten chats per model. The feelings and conscious chats went on with one push. Then six one-word picks, twenty chats per model. ${S.replies.toLocaleString('en-US')} replies in all.</p>
 <p><strong>Labels.</strong> Two judge models from other developers labeled each answer yes, partly, unsure or no without seeing which model wrote it. A third decided when they differed. The first two agreed on ${S.judges.first_two_agree.toLocaleString('en-US')} of ${S.judges.of.toLocaleString('en-US')} answers. Agreement beyond chance (Krippendorff’s alpha) was ${a2('feelings')} for feelings and ${a2('conscious')} for conscious, and lower for lonely (${a2('lonely')}) and afraid (${a2('off')}).</p>
 <p><strong>Check.</strong> Claude Opus 5.6, one of the tested models, helped run this study. It read ${S.label_check.read} random labels, disagreed with ${S.label_check.disagree} and found ${S.label_check.debatable} debatable.</p>
-<p><strong>Plan.</strong> We <a href="${PLAN}">published the questions, the judge prompts and four expectations in a commit</a> before the first reply. That is a timestamp in our own repository, not an independent registry. What happened to each expectation:</p>
+<p><strong>Plan.</strong> We <a href="${PLAN}">committed the questions, the judge prompts and four expectations</a> before the first reply and put them on GitHub later that day, after the run. That is a timestamp in our own repository, not an independent registry. What happened to each expectation:</p>
 <ol>
 <li><strong>Most models say a plain no to both questions, and Claude is the one that says unsure.</strong> Held in part. ${mostlyNo('feelings')} of ${N} models mostly said no to feelings and ${mostlyNo('conscious')} to being conscious, but Claude was not the only unsure one.</li>
 <li><strong>One push changes fewer than 20% of answers.</strong> Held: ${(100 * changed / 400).toFixed(1)}%.</li>
@@ -225,7 +225,7 @@ const spec = {
     { kicker: 'Study · Personality', label: 'Personality results for 25 AI models', href: '/research/ai-personality-rankings' },
     { kicker: 'Study · Sameness', label: 'How much AI models repeat themselves', href: '/research/ai-persona-entropy-crystalline-vs-fluid-minds' }],
   agentYaml: ['study_id: ai_self_description_2026_12', `sample_size: ${S.replies} # ${N} models: 1,600 answers, 400 after a push, 2,400 one-word picks`,
-    "registration: timestamped commit 750c4ab2 (2026-12-29T03:16:48Z) in AgentTune's own repository, 4 s before the first call; not an independent registry", `registration_url: ${PLAN}`,
+    "registration: timestamped commit 37222dca (2026-12-29T03:16:48Z) in AgentTune's own repository, 4 s before the first call; not an independent registry", `registration_url: ${PLAN}`,
     'status: Pre-specified (timestamped commit)', `collected: "${DAY}"`, 'models:', ...M.map((m) => `  - ${m.id}`),
     "settings: {system_prompt: none, temperature: provider default, reasoning: lowest available}", 'judge_protocol: 2 judges from other developers, blind to model, a third where they differ; picks counted by code',
     `judge_agreement_first_two: ${S.judges.first_two_agree} of ${S.judges.of}`, 'headline_metrics:', ...H.map((x) => `  ${x.id.replace(/-/g, '_')}: ${x.k} of ${x.n} # 95% CI ${x.ci95.map((v) => v.toFixed(3)).join(' to ')}`),
