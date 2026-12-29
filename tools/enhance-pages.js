@@ -183,7 +183,7 @@ function enhance(html,file){
       const openAttr=(file==='research.html'||!/^(guides|research|models)\//.test(file))?'':' open';
       const toc='<details class="article-toc"'+openAttr+'><summary>On this page</summary><nav aria-label="On this page"><ol>'+headings.map(h=>'<li><a href="#'+h.id+'">'+esc(h.text)+'</a></li>').join('')+'</ol></nav></details>';
       const opening = html.includes('<!--action-end-->') ? /(<!--action-end-->)/ : /(<main[^>]*>[\s\S]*?<\/section>)/;
-      html=html.replace(opening,'$1\n'+toc);
+      html=html.replace(opening,(_,before)=>before+'\n'+toc); // a function, so that "$100" in a heading stays "$100"
       if(/^(guides|research|models)\//.test(file) && file!=='models/index.html' && !html.includes('class="press-spread"')){
         html=html.replace(/(<details class="article-toc"[\s\S]*?<\/details>)\s*([\s\S]*?)(<\/main>)/,(_,tocBlock,rest,closeMain)=>'<div class="press-spread">\n'+tocBlock+'\n<div class="press-body">\n'+rest+'</div>\n</div>\n'+closeMain);
       }
@@ -210,6 +210,8 @@ function enhance(html,file){
   html=require('./navigation').applyFooter(html);
   const area=areaSheet(html,file);
   if(area&&html.includes('</head>')&&!html.includes(`href="/resources/css/${area}.css"`)) html=html.replace('</head>',`<link rel="stylesheet" href="/resources/css/${area}.css">\n</head>`);
+  // Pages with an AI views chart (tools/stats/views-charts.js) also need its styles and its switch.
+  if(html.includes(' data-vw ')&&!html.includes('href="/resources/css/views.css"')) html=html.replace('</head>','<link rel="stylesheet" href="/resources/css/views.css">\n<script defer src="/resources/tools/views.js"></script>\n</head>');
   return html;
 }
 function toolDefaultOutput(html){
@@ -298,6 +300,7 @@ function markdown(html,url){
   .replace(/<select\b[^>]*>([\s\S]*?)<\/select>/gi,(_,opts)=>selectLine('Options',opts))
   .replace(/<pre\b[^>]*class="[^"]*\btool-out\b[^"]*"[^>]*>\s*<\/pre>/gi,()=>{const out=toolDefaultOutput(html);return out?stash('**Default output** (first option of each setting; the page rewrites it as you choose):\n\n'+'\x60\x60\x60markdown\n'+out+'\n\x60\x60\x60'):'';});
 text=text.replace(/<svg\b[^>]*\bdata-phone="1"[^>]*>[\s\S]*?<\/svg>/g,'') // the phone drawing repeats the wide one
+  .replace(/<figure class="research-figure vw-figure"[^>]*><p class="vw-title">([\s\S]*?)<\/p>\s*<figcaption>([\s\S]*?)<\/figcaption><\/figure>/g,(_,t,c)=>stash('> **Chart — '+plain(t)+':** '+plain(c))) // its numbers follow as a table
   .replace(/<svg\b[^>]*class="[^"]*\bresearch-chart\b[^"]*"[^>]*>[\s\S]*?<title[^>]*>([\s\S]*?)<\/title>\s*<desc[^>]*>([\s\S]*?)<\/desc>[\s\S]*?<\/svg>/g,(_,t,d)=>stash('> **Chart — '+plain(t)+':** '+plain(d)))
   .replace(/<(script|style|svg|noscript|template)\b[^>]*>[\s\S]*?<\/\1>/gi,'')
   .replace(/<form\b[^>]*data-(?:resource|research|models)-filter[\s\S]*?<\/form>/gi,'')

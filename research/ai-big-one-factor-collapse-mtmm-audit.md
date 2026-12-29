@@ -174,7 +174,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
+| Tier | Computed directly ([how studies are judged](https://agent-tune.com/methods#judging)) |
 | Type | Deterministic checks |
 | Blind to model and arm | not recorded |
 | Shares a family with a tested model | No tested model shares the judge's family |
@@ -292,7 +292,7 @@ Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.js
 Quotable numbers from this study: [AI personality types](https://agent-tune.com/stats/ai-personality-types)
 
 [← Does More Reasoning Change Personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
-[Study 24 of 35](https://agent-tune.com/research)
+[Study 24 of 39](https://agent-tune.com/research)
 [How Much AI Models Repeat Themselves →](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 
 ## Agent Decision Contract (YAML)

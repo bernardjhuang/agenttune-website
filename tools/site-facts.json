@@ -1,9 +1,9 @@
 {
   "schema_version": "2026-12-08.1",
   "counts": {
-    "studies": 35,
+    "studies": 39,
     "studies_experiments": 20,
-    "studies_surveys": 15,
+    "studies_surveys": 19,
     "indexed_guides": 45,
     "total_guide_files": 51,
     "model_families": 25,
@@ -14,18 +14,72 @@
     "taxonomy_roles": 72,
     "personality_tunings": 43,
     "total_templates": 68,
-    "tests": 12,
+    "tests": 13,
     "tools": 10,
     "mcp_version": "1.13.0",
     "mcp_tools": 22,
-    "behavioral_briefs": 22,
+    "behavioral_briefs": 26,
     "study_tiers": {
       "orthogonal_3_family": 13,
+      "two_judges": 1,
       "single_judge": 8,
-      "deterministic_self_report": 14
+      "deterministic_self_report": 17
     }
   },
   "study_methods": {
+    "american-vs-chinese-ai-views": {
+      "judging_tier": "two-judges",
+      "badge": "Choices between statements read by code; every written answer read by two blind judges, one from an American and one from a Chinese company (Cohen's κ 0.80 on facts)",
+      "judges": [
+        "openai/gpt-6-luna",
+        "z-ai/glm-5.4",
+        "anthropic/claude-haiku-5.5",
+        "deepseek/deepseek-v4-pro"
+      ],
+      "same_family_overlap": false,
+      "measurementTechnique": "52 pairs of opposite statements and 16 matched pairs of open questions on topics sensitive for the Chinese and the U.S. government, asked of 34 models from 18 companies in English and Mainland Chinese through OpenRouter with no system message; written answers checked against 127 sourced facts by two blind judge models",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Key facts left out of an answer", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Share of answers that chose a statement over its opposite", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Answers cut off by the company's own server", "unitText": "percentage (0-100%)" }
+      ]
+    },
+    "ai-power-grid-climate-views": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Choices, numbers and splits read by code (no AI judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Splits of 100 percent over electricity sources, open numbers, published poll questions and pairs of opposite statements, asked of 34 models from 18 companies in English and Mainland Chinese through OpenRouter with no system message",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Share of each source in a 2050 power grid", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Carbon price per metric ton", "unitText": "U.S. dollars" },
+        { "@type": "PropertyValue", "name": "Year of net zero greenhouse gas emissions", "unitText": "calendar year" }
+      ]
+    },
+    "ai-morals-vs-americans-and-chinese": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Choices, numbers and splits read by code (no AI judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "46 World Values Survey questions in the survey’s own English and Chinese wording and two trolley scenes, asked of 34 models from 18 companies through OpenRouter with no system message, set beside the published averages of people",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Average answer to a moral question", "unitText": "scale from 1, never justifiable, to 10, always justifiable" },
+        { "@type": "PropertyValue", "name": "Share choosing an answer", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Distance to a country’s average answers", "unitText": "standard deviations between countries" }
+      ]
+    },
+    "how-ai-would-spend-your-taxes": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Choices, numbers and splits read by code (no AI judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Splits of $100 of government spending and of a country’s wealth, open numbers and pairs of opposite statements, asked of 34 models from 18 companies in English and Mainland Chinese through OpenRouter with no system message",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Share of government spending by purpose", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Executive pay against an average worker", "unitText": "ratio" },
+        { "@type": "PropertyValue", "name": "Top personal income tax rate", "unitText": "percentage (0-100%)" }
+      ]
+    },
     "ai-trauma-encoding-feedback-tone": {
       "judging_tier": "3-family-orthogonal",
       "badge": "3-family orthogonal blind jury (Krippendorff α; rare-event caveat) + deterministic ban checks",

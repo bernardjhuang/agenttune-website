@@ -184,7 +184,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
+| Tier | Computed directly ([how studies are judged](https://agent-tune.com/methods#judging)) |
 | Type | Questionnaire answers |
 | Blind to model and arm | not recorded |
 | Shares a family with a tested model | No tested model shares the judge's family |
@@ -294,5 +294,5 @@ Data: https://agent-tune.com/research/data/model-profiles/muse-wonder.json (sha2
 ```
 
 [← What Personality Type Is Gemini?](https://agent-tune.com/research/what-personality-type-is-gemini)
-[Study 11 of 35](https://agent-tune.com/research)
+[Study 11 of 39](https://agent-tune.com/research)
 [Open-Weight AI Models Tested →](https://agent-tune.com/research/what-personality-type-are-open-source-models)

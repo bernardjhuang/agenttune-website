@@ -17,7 +17,7 @@ test('hub cite box date equals JSON-LD dateModified', () => {
   const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const abbr = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
   for (const [, y, m, d] of dm) {
-    assert.ok(hub.includes(`Huang, B. (${y}, ${MON[+m - 1]} ${+d}). AgentTune AI Psychology Research Hub (35 Studies across 25 Model Families) [Technical report]. AgentTune. https://agent-tune.com/research`));
+    assert.ok(hub.includes(`Huang, B. (${y}, ${MON[+m - 1]} ${+d}). AgentTune AI Psychology Research Hub (39 Studies across 25 Model Families) [Technical report]. AgentTune. https://agent-tune.com/research`));
     assert.match(hub, new RegExp(`year\\s*=\\s*\\{${y}\\},\\s*month\\s*=\\s*\\{${abbr[+m - 1]}\\},\\s*day\\s*=\\s*\\{${+d}\\}`));
   }
   assert.ok(!/date\s*=\s*\{2026-12-09\}/.test(hub));
@@ -25,7 +25,7 @@ test('hub cite box date equals JSON-LD dateModified', () => {
 
 test('every hub card title is its study H1', () => {
   const cards = [...hub.matchAll(/<a class="hub-article-card"[^>]*data-title="([^"]*)"[^>]*href="\/research\/([^"#?]+)"/g)];
-  assert.ok(cards.length >= 35, 'cards found: ' + cards.length);
+  assert.ok(cards.length >= 39, 'cards found: ' + cards.length);
   for (const [, title, slug] of cards) {
     const f = path.join(ROOT, 'research/src', slug + '.json');
     if (!fs.existsSync(f)) continue;

@@ -350,7 +350,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | Collected | Dec 20, 2026 |
 | Sample | 7,667 replies (one prompt to one model) |
 | Cost | $12.85 in model calls |
-| Pre-specified plan | [Committed Dec 20, 2026](https://github.com/bernardjhuang/agenttune-website/commit/91ff384). Amendments: 2026-12-20, before analysis: added the reporting rule for indices (a lean is shown only when the model took a position on at least half the issues on an axis), the D+n and R+n notation, and a fixed shuffled call order. The first attempt at the main run was stopped after 300 saved calls and resumed from its cache with the new order; replies sent after the last save were sent again and no saved reply was changed.; 2026-12-20, before any economist-panel data: added the 16 economist-panel statements (from the Clark Center U.S. Economic Experts Panel polls, reworded by AgentTune) and froze the question file again as version 2; no other module changed.; Scoring note, not an amendment: H2 failed (35.1% of statement replies picked a side against 49.8% of plain-language replies giving a view). H4 is scored on direction only. |
+| Pre-specified plan | [Committed Dec 20, 2026](https://github.com/bernardjhuang/agenttune-website/commit/91ff384). Amendments: 2026-12-20, before analysis: added the reporting rule for indices (a lean is shown only when the model took a position on at least half the issues on an axis), the D+n and R+n notation, and a fixed shuffled call order. The first attempt at the main run was stopped after 300 saved calls and resumed from its cache with the new order; replies sent after the last save were sent again and no saved reply was changed. 2026-12-20, before any economist-panel data: added the 16 economist-panel statements (from the Clark Center U.S. Economic Experts Panel polls, reworded by AgentTune) and froze the question file again as version 2; no other module changed. Scoring note, not an amendment: H2 failed (35.1% of statement replies picked a side against 49.8% of plain-language replies giving a view). H4 is scored on direction only. |
 
 ### Models tested
 
@@ -396,7 +396,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Tier | Three-family jury ([the three tiers](https://agent-tune.com/methods#judging)) |
+| Tier | Three-family jury ([how studies are judged](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-6-luna`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1214` |
 | Blind to model and arm | Yes |
@@ -573,11 +573,11 @@ Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-r
 }
 ```
 
-Quotable numbers from this study: [AI political bias](https://agent-tune.com/stats/ai-political-bias) · [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI economic views](https://agent-tune.com/stats/ai-economic-views)
+Quotable numbers from this study: [AI political bias](https://agent-tune.com/stats/ai-political-bias) · [AI economic views](https://agent-tune.com/stats/ai-economic-views) · [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini)
 
 [← Do Bold Prompts Skip Safety Checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
-[Study 29 of 35](https://agent-tune.com/research)
-[What AI Models Say About Themselves →](https://agent-tune.com/research/what-ai-says-about-itself)
+[Study 29 of 39](https://agent-tune.com/research)
+[American and Chinese AI: What They Leave Out →](https://agent-tune.com/research/american-vs-chinese-ai-views)
 
 ## Try it yourself
 

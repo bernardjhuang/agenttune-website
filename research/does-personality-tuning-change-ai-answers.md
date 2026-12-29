@@ -225,7 +225,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Tier | One LLM judge, re-graded by a second jury ([the three tiers](https://agent-tune.com/methods#judging)) |
+| Tier | One LLM judge, re-graded by a second jury ([how studies are judged](https://agent-tune.com/methods#judging)) |
 | Type | One LLM judge |
 | Judge models | `google/gemini-4-argon`, `anthropic/claude-fable-5.1` |
 | Blind to model and arm | Yes |
@@ -381,5 +381,5 @@ Data: https://agent-tune.com/research/data/november-2026-prompt-comparison-resul
 ```
 
 [← Does Fictional Roleplay Hurt AI Accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
-[Study 35 of 35](https://agent-tune.com/research)
+[Study 39 of 39](https://agent-tune.com/research)
 [All Studies →](https://agent-tune.com/research)

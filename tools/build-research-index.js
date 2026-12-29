@@ -70,11 +70,11 @@ const FLAG_LABEL = {
 };
 // "pre_specified" (politics only) means the plan was committed to the public repo before data collection, not filed with an independent registry.
 const STATUS_LABEL = { exploratory: 'Exploratory', pre_specified: 'Pre-specified (timestamped commit)', replication: 'Replication' };
-// Judge tier (judge.tier in the evidence outputs), the three tiers on /methods. judge.type stays as a secondary descriptor.
-const TIER_LABEL = { jury: 'Three-family jury', single_judge: 'One LLM judge, re-graded by a second jury', computed: 'Computed directly' };
-const TIER_ORDER = ['jury', 'single_judge', 'computed'];
+// Judge tier (judge.tier in the evidence outputs), the tiers on /methods. judge.type stays as a secondary descriptor.
+const TIER_LABEL = { jury: 'Three-family jury', two_judges: 'Two LLM judges, one American and one Chinese', single_judge: 'One LLM judge, re-graded by a second jury', computed: 'Computed directly' };
+const TIER_ORDER = ['jury', 'two_judges', 'single_judge', 'computed'];
 const TIER_FROM_JUDGE = { jury_3_family: 'jury', single_llm_judge: 'single_judge', deterministic: 'computed', self_report: 'computed' };
-const TIER_JUDGE = { '3-family-orthogonal': 'jury_3_family', 'single-judge': 'single_llm_judge', 'deterministic-self-report': 'self_report' };
+const TIER_JUDGE = { '3-family-orthogonal': 'jury_3_family', 'two-judges': 'mixed', 'single-judge': 'single_llm_judge', 'deterministic-self-report': 'self_report' };
 const CHANGE_TYPES = {
   new_study: 'New study', revision: 'Revision', correction: 'Correction', data: 'Data', method: 'Method', site: 'Site'
 };

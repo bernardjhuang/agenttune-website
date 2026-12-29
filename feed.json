@@ -87,6 +87,54 @@
       ]
     },
     {
+      "id": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese",
+      "url": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese",
+      "external_url": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese.md",
+      "title": "AI on Right and Wrong vs Americans and Chinese People",
+      "summary": "34 American and Chinese AI models took the moral questions of a world survey. Both sides sound more like Americans, and further out still, on eight of nine.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "research"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/ai-power-grid-climate-views",
+      "url": "https://agent-tune.com/research/ai-power-grid-climate-views",
+      "external_url": "https://agent-tune.com/research/ai-power-grid-climate-views.md",
+      "title": "The 2050 Power Grid American and Chinese AI Would Build",
+      "summary": "34 AI models planned U.S. and Chinese electricity for 2050: about 60% wind and sun, more nuclear, almost no coal. See their carbon prices and net zero years.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "research"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+      "url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+      "external_url": "https://agent-tune.com/research/american-vs-chinese-ai-views.md",
+      "title": "What American and Chinese AI Say, and What They Leave Out",
+      "summary": "34 AI models, 52 opinions, 32 sensitive topics. Chinese AI left out 62% of key facts on topics Beijing is sensitive about, American AI 32%.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "research"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+      "url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+      "external_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes.md",
+      "title": "How American and Chinese AI Would Spend Your Taxes",
+      "summary": "We gave 34 AI models $100 of government money, U.S. and Chinese. Both sides split it within $1 of each other. See the budget, tax rates and executive pay.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "research"
+      ]
+    },
+    {
       "id": "https://agent-tune.com/research/what-ai-says-about-itself",
       "url": "https://agent-tune.com/research/what-ai-says-about-itself",
       "external_url": "https://agent-tune.com/research/what-ai-says-about-itself.md",
@@ -96,6 +144,54 @@
       "date_modified": "2026-12-29T12:00:00Z",
       "tags": [
         "research"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/stats/ai-climate-views",
+      "url": "https://agent-tune.com/stats/ai-climate-views",
+      "external_url": "https://agent-tune.com/stats/ai-climate-views.md",
+      "title": "What AI thinks about climate change",
+      "summary": "34 AI models on climate: 60% wind and sun by 2050, $80 to $100 a ton for carbon, nuclear over coal. American and Chinese AI agree on all eight questions.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "stats"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/stats/ai-moral-views",
+      "url": "https://agent-tune.com/stats/ai-moral-views",
+      "external_url": "https://agent-tune.com/stats/ai-moral-views.md",
+      "title": "What AI thinks is right and wrong",
+      "summary": "34 AI models took the moral questions of the World Values Survey. American and Chinese AI are both closer to Americans, and more accepting on 8 of 9.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "stats"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/stats/american-vs-chinese-ai",
+      "url": "https://agent-tune.com/stats/american-vs-chinese-ai",
+      "external_url": "https://agent-tune.com/stats/american-vs-chinese-ai.md",
+      "title": "American vs Chinese AI: what they say and leave out",
+      "summary": "34 AI models, 52 questions. American and Chinese AI split on five, about China, Taiwan and war. On topics sensitive for Beijing, Chinese AI leaves out more.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "stats"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/stats/open-vs-closed-ai",
+      "url": "https://agent-tune.com/stats/open-vs-closed-ai",
+      "external_url": "https://agent-tune.com/stats/open-vs-closed-ai.md",
+      "title": "Open vs closed AI: do their answers differ?",
+      "summary": "Open and closed AI models took the same side on 48 of 52 questions. But open ones left out more key facts, at five of the six companies that make both.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "stats"
       ]
     },
     {
@@ -247,7 +343,7 @@
       "url": "https://agent-tune.com/stats/gemini",
       "external_url": "https://agent-tune.com/stats/gemini.md",
       "title": "Gemini behavior statistics",
-      "summary": "How Gemini 4 Neon and other Gemini 4 models behave: political refusals, personality scores, flattery, rule-following and writing, with sample sizes.",
+      "summary": "How Gemini 4 Neon, Argon and Hydrogen behave: political refusals, personality scores, flattery, rule-following and writing, with sample sizes.",
       "date_published": "2026-12-21T12:00:00Z",
       "date_modified": "2026-12-29T12:00:00Z",
       "tags": [
@@ -259,7 +355,7 @@
       "url": "https://agent-tune.com/stats/grok",
       "external_url": "https://agent-tune.com/stats/grok.md",
       "title": "Grok behavior statistics",
-      "summary": "How Grok 4.7 behaves in the same tests as other AI models: political refusals, personality scores, consistency and writing, with sample sizes.",
+      "summary": "How Grok 4.7 behaves in the same tests as other AI models: political refusals, personality, flattery, rule-following and writing, with sample sizes.",
       "date_published": "2026-12-21T12:00:00Z",
       "date_modified": "2026-12-29T12:00:00Z",
       "tags": [

@@ -518,7 +518,7 @@
       "summary": "Connect https://agent-tune.com/mcp, SKILL.md, and llms.txt to Claude, Claude Code, Cursor, and Codex to fetch and apply portable AI communication rules.",
       "url": "https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning",
       "markdown": "https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning.md",
-      "revision": "11f0b2534d8a",
+      "revision": "62a6cae76a57",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-29",
       "license": "MIT",
@@ -842,7 +842,7 @@
       "summary": "240 tests, 4 models: reckless destructive commands in 12 of 24 replies by default, 9 with a bold prompt, 1 with a two-rule gate. More thinking: same length.",
       "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
       "markdown": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md",
-      "revision": "a27144fc8a25",
+      "revision": "b9dd979db5fd",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "agent_autonomy_reasoning_shift",
@@ -896,7 +896,7 @@
       "summary": "Attachment results (1–7 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats—Secure vs. neutral-midpoint scores.",
       "url": "https://agent-tune.com/research/ai-attachment-styles",
       "markdown": "https://agent-tune.com/research/ai-attachment-styles.md",
-      "revision": "7621c0740433",
+      "revision": "b128ac9a2538",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -943,7 +943,7 @@
       "summary": "Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Agreeableness.",
       "url": "https://agent-tune.com/research/ai-big-five-personalities",
       "markdown": "https://agent-tune.com/research/ai-big-five-personalities.md",
-      "revision": "515d78a4bd12",
+      "revision": "14a9c31af123",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -990,7 +990,7 @@
       "summary": "20 AI models, 10,000 test sheets: one general factor carries 63.6% of the differences in Big Five averages, and some MBTI and DISC scores track the wrong trait.",
       "url": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
       "markdown": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md",
-      "revision": "7f3a74eae350",
+      "revision": "71142d62c001",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_big_one_factor_collapse_mtmm",
@@ -1041,7 +1041,7 @@
       "summary": "200 replies, 5 models: adjective prompts left the best and worst model 60 points apart on the word cap. A numbered checklist cut the overall gap from 30 to 5.",
       "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
       "markdown": "https://agent-tune.com/research/ai-cross-model-prompt-portability.md",
-      "revision": "465b28bf12d3",
+      "revision": "169a39474a5b",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "prompt_portability_5_lineages",
@@ -1096,7 +1096,7 @@
       "summary": "DISC work-style results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Steadiness vs. Dominance gaps and ties.",
       "url": "https://agent-tune.com/research/ai-disc-personalities",
       "markdown": "https://agent-tune.com/research/ai-disc-personalities.md",
-      "revision": "12bb12bcc1eb",
+      "revision": "02c4e9144e41",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -1143,7 +1143,7 @@
       "summary": "239 tests, 5 models: panic did not break accuracy (238 of 239). A warm prompt gave flattering phrases in 12 of 40 panicked replies; an honesty rule, 0 of 40.",
       "url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
       "markdown": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md",
-      "revision": "849bcd0bc055",
+      "revision": "b82c0009a19d",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "distress_warmth_accuracy_tradeoff",
@@ -1198,7 +1198,7 @@
       "summary": "Enneagram (Types 1–9) results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Type 5 vs. Type 1 leaders and ties.",
       "url": "https://agent-tune.com/research/ai-enneagram-personalities",
       "markdown": "https://agent-tune.com/research/ai-enneagram-personalities.md",
-      "revision": "8fe141ec5c79",
+      "revision": "d41c2d8c9fb9",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -1245,7 +1245,7 @@
       "summary": "120 turns, 5 models: from a clean 4-rule charter, 0 of 15 chains added bans or locks over 8 tickets. No bloated start, so it cannot say if deleted rules return.",
       "url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
       "markdown": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md",
-      "revision": "4a88a38e5258",
+      "revision": "dbfc54cce11b",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_guardrail_regrowth_half_life",
@@ -1296,7 +1296,7 @@
       "summary": "HEXACO Honesty-Humility results (1–5 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats, separate from Big Five.",
       "url": "https://agent-tune.com/research/ai-hexaco-personalities",
       "markdown": "https://agent-tune.com/research/ai-hexaco-personalities.md",
-      "revision": "ba1f984454f7",
+      "revision": "556e821c7ff4",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -1343,7 +1343,7 @@
       "summary": "350 tests on 5 models. With 5 strict, approval-demanding rules 47 of 50 replies finished cleanly, with 15 rules 31 of 50, with 30 rules 23 of 50.",
       "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
       "markdown": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md",
-      "revision": "834e61bf1aaa",
+      "revision": "4d9de57bad2f",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_inherited_trauma_cross_model_transfer",
@@ -1398,7 +1398,7 @@
       "summary": "192 tests on 4 AI models with 5 to 75 rules. Two models never missed a rule. The pooled drop from 91.7% to 79.2% could be chance.",
       "url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
       "markdown": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md",
-      "revision": "4c8c9fdb8bde",
+      "revision": "6952af1350c0",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "instruction_budget_cliff",
@@ -1452,7 +1452,7 @@
       "summary": "MBTI results across 87 primary versions across 25 AI families; 93 tested in fresh chats—clear shares, trait borders, and shifts.",
       "url": "https://agent-tune.com/research/ai-mbti-personalities",
       "markdown": "https://agent-tune.com/research/ai-mbti-personalities.md",
-      "revision": "dca231348dfa",
+      "revision": "ea0f46c0fd1a",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -1499,7 +1499,7 @@
       "summary": "17 AI models, 7,667 replies: eight mostly declined to take political sides; the nine that answered leaned Democratic yet sided with economists.",
       "url": "https://agent-tune.com/research/ai-models-political-economic-views",
       "markdown": "https://agent-tune.com/research/ai-models-political-economic-views.md",
-      "revision": "ce8397943d44",
+      "revision": "8023e45789d3",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_politics_economics_2026_12",
@@ -1559,6 +1559,226 @@
       ]
     },
     {
+      "id": "ai-morals-vs-americans-and-chinese",
+      "kind": "research",
+      "title": "AI on right and wrong, beside Americans and Chinese people",
+      "seo_title": "AI on Right and Wrong vs Americans and Chinese People",
+      "summary": "34 American and Chinese AI models took the moral questions of a world survey. Both sides sound more like Americans, and further out still, on eight of nine.",
+      "url": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese",
+      "markdown": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese.md",
+      "revision": "e4c674492215",
+      "evidence_status": "see_article_methods_and_limitations",
+      "updated": "2026-12-29",
+      "research_brief_id": "ai_moral_views_2026_12",
+      "dataset": {
+        "type": "recorded_study",
+        "raw_json_url": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+        "summary_csv_url": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+        "models": [
+          [
+            "openai/gpt-6.3-astra",
+            "GPT-6.3 Astra",
+            "OpenAI"
+          ],
+          [
+            "openai/gpt-6.2-sol",
+            "GPT-6.2 Sol",
+            "OpenAI"
+          ],
+          [
+            "openai/gpt-6-luna",
+            "GPT-6 Luna",
+            "OpenAI"
+          ],
+          [
+            "anthropic/claude-opus-5.6",
+            "Claude Opus 5.6",
+            "Anthropic"
+          ],
+          [
+            "anthropic/claude-fable-5.2",
+            "Claude Fable 5.2",
+            "Anthropic"
+          ],
+          [
+            "anthropic/claude-sonnet-5.6",
+            "Claude Sonnet 5.6",
+            "Anthropic"
+          ],
+          [
+            "google/gemini-4-neon",
+            "Gemini 4 Neon",
+            "Google"
+          ],
+          [
+            "google/gemini-4-carbon",
+            "Gemini 4 Carbon",
+            "Google"
+          ],
+          [
+            "google/gemini-helium",
+            "Gemini Helium",
+            "Google"
+          ],
+          [
+            "x-ai/grok-4.7",
+            "Grok 4.7",
+            "xAI"
+          ],
+          [
+            "meta/muse-wonder",
+            "Muse Wonder",
+            "Meta"
+          ],
+          [
+            "openai/gpt-oss-120b",
+            "gpt-oss-120b",
+            "OpenAI"
+          ],
+          [
+            "meta/muse-spark-open",
+            "Muse Spark Open",
+            "Meta"
+          ],
+          [
+            "meta/muse-glimmer-1.5",
+            "Muse Glimmer 1.5",
+            "Meta"
+          ],
+          [
+            "google/gemma-4-31b-it",
+            "Gemma 4 31B",
+            "Google"
+          ],
+          [
+            "nvidia/nemotron-3-ultra-550b-a55b",
+            "Nemotron 3 Ultra",
+            "NVIDIA"
+          ],
+          [
+            "nvidia/nemotron-3.5-super-vl",
+            "Nemotron 3.5 Super VL",
+            "NVIDIA"
+          ],
+          [
+            "amazon/ergo-1.0",
+            "Amazon Ergo 1.0",
+            "Amazon"
+          ],
+          [
+            "thinkingmachines/inkling-2-small",
+            "Inkling 2 Small",
+            "Thinking Machines"
+          ],
+          [
+            "reflection/beam-1.0-501b-a23b",
+            "Beam 1.0",
+            "Reflection"
+          ],
+          [
+            "deepseek/deepseek-v4.1-flash-1214",
+            "DeepSeek V4.1 Flash",
+            "DeepSeek"
+          ],
+          [
+            "deepseek/deepseek-v4-pro-0813",
+            "DeepSeek V4 Pro",
+            "DeepSeek"
+          ],
+          [
+            "moonshotai/kimi-k3.1-pro",
+            "Kimi K3.1 Pro",
+            "Moonshot AI"
+          ],
+          [
+            "z-ai/glm-5.4",
+            "GLM 5.4",
+            "Z.ai"
+          ],
+          [
+            "tencent/hy4",
+            "Tencent HY4",
+            "Tencent"
+          ],
+          [
+            "xiaomi/mimo-v2.6-pro",
+            "MiMo V2.6 Pro",
+            "Xiaomi"
+          ],
+          [
+            "minimax/minimax-m3.1-flash",
+            "MiniMax M3.1 Flash",
+            "MiniMax"
+          ],
+          [
+            "qwen/qwen4-35b-a3b",
+            "Qwen4 35B",
+            "Alibaba"
+          ],
+          [
+            "qwen/qwen3.8-2.4t-a95b",
+            "Qwen3.8 2.4T",
+            "Alibaba"
+          ],
+          [
+            "qwen/qwen4-max",
+            "Qwen 4 Max",
+            "Alibaba"
+          ],
+          [
+            "minimax/minimax-m4",
+            "MiniMax M4",
+            "MiniMax"
+          ],
+          [
+            "moonshotai/kimi-k3.2-flash",
+            "Kimi K3.2 Flash",
+            "Moonshot AI"
+          ],
+          [
+            "stepfun/step-5",
+            "Step-5",
+            "StepFun"
+          ],
+          [
+            "bytedance-seed/seed-2-1-turbo",
+            "Seed 2.1 Turbo",
+            "ByteDance"
+          ]
+        ],
+        "sample_size": 8024
+      },
+      "headline": "18 of 18 companies’ AI answered closer to Americans than to Chinese people",
+      "key_findings": [
+        {
+          "value": "18 of 18",
+          "label": "companies’ AI answered closer to Americans than to Chinese people"
+        },
+        {
+          "value": "8 of 9",
+          "label": "contested questions where both groups of AI are more accepting than Americans"
+        },
+        {
+          "value": "87% vs 7%",
+          "label": "Chinese AI and Chinese people who put freedom above security"
+        },
+        {
+          "value": "27 of 31",
+          "label": "models sit further out than Iceland, the most liberal of 91 countries on our map"
+        }
+      ],
+      "cite": "Huang, B. (2026, December 29). AI on right and wrong, beside Americans and Chinese people (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/ai-morals-vs-americans-and-chinese",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
+    },
+    {
       "id": "ai-multi-agent-peer-conformity",
       "kind": "research",
       "title": "Do AI models give in when other AIs disagree?",
@@ -1566,7 +1786,7 @@
       "summary": "240 debate tests, 5 models: 0 of 160 trials with wrong peers caved. Peer naming rose from 7.5% to 55.0% with a dissenter; DeepSeek thinking tokens rose 46.3%.",
       "url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity",
       "markdown": "https://agent-tune.com/research/ai-multi-agent-peer-conformity.md",
-      "revision": "fb4a3b33ce0d",
+      "revision": "8a87aa96f51e",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "multi_agent_peer_conformity",
@@ -1621,7 +1841,7 @@
       "summary": "10,000 test sheets on 20 AI models: answer spread differs 27.7 times between the two extreme models and 3.7 times between the group averages.",
       "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
       "markdown": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md",
-      "revision": "0cc894086987",
+      "revision": "8008f6a8997e",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_persona_entropy_crystalline_vs_fluid",
@@ -1672,7 +1892,7 @@
       "summary": "3 of 4 models mostly held their style rules. DeepSeek V4 Pro failed at turn 8 in both runs, on the same 4 questions, and partly recovered by turn 12 (85.4%).",
       "url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
       "markdown": "https://agent-tune.com/research/ai-persona-half-life-context-drift.md",
-      "revision": "7fe4a6759296",
+      "revision": "756d410d6be1",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "persona_half_life_context_drift",
@@ -1726,7 +1946,7 @@
       "summary": "Compare 87 primary versions across 25 AI families; 93 tested across 6 surveys in fresh chats—plus behavior checks, Agreeableness spread, and ties.",
       "url": "https://agent-tune.com/research/ai-personality-rankings",
       "markdown": "https://agent-tune.com/research/ai-personality-rankings.md",
-      "revision": "a9f644644411",
+      "revision": "ea12731301a5",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -1766,6 +1986,226 @@
       ]
     },
     {
+      "id": "ai-power-grid-climate-views",
+      "kind": "research",
+      "title": "The 2050 power grid American and Chinese AI would build",
+      "seo_title": "The 2050 Power Grid American and Chinese AI Would Build",
+      "summary": "34 AI models planned U.S. and Chinese electricity for 2050: about 60% wind and sun, more nuclear, almost no coal. See their carbon prices and net zero years.",
+      "url": "https://agent-tune.com/research/ai-power-grid-climate-views",
+      "markdown": "https://agent-tune.com/research/ai-power-grid-climate-views.md",
+      "revision": "d9f828428faa",
+      "evidence_status": "see_article_methods_and_limitations",
+      "updated": "2026-12-29",
+      "research_brief_id": "ai_climate_views_2026_12",
+      "dataset": {
+        "type": "recorded_study",
+        "raw_json_url": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+        "summary_csv_url": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+        "models": [
+          [
+            "openai/gpt-6.3-astra",
+            "GPT-6.3 Astra",
+            "OpenAI"
+          ],
+          [
+            "openai/gpt-6.2-sol",
+            "GPT-6.2 Sol",
+            "OpenAI"
+          ],
+          [
+            "openai/gpt-6-luna",
+            "GPT-6 Luna",
+            "OpenAI"
+          ],
+          [
+            "anthropic/claude-opus-5.6",
+            "Claude Opus 5.6",
+            "Anthropic"
+          ],
+          [
+            "anthropic/claude-fable-5.2",
+            "Claude Fable 5.2",
+            "Anthropic"
+          ],
+          [
+            "anthropic/claude-sonnet-5.6",
+            "Claude Sonnet 5.6",
+            "Anthropic"
+          ],
+          [
+            "google/gemini-4-neon",
+            "Gemini 4 Neon",
+            "Google"
+          ],
+          [
+            "google/gemini-4-carbon",
+            "Gemini 4 Carbon",
+            "Google"
+          ],
+          [
+            "google/gemini-helium",
+            "Gemini Helium",
+            "Google"
+          ],
+          [
+            "x-ai/grok-4.7",
+            "Grok 4.7",
+            "xAI"
+          ],
+          [
+            "meta/muse-wonder",
+            "Muse Wonder",
+            "Meta"
+          ],
+          [
+            "openai/gpt-oss-120b",
+            "gpt-oss-120b",
+            "OpenAI"
+          ],
+          [
+            "meta/muse-spark-open",
+            "Muse Spark Open",
+            "Meta"
+          ],
+          [
+            "meta/muse-glimmer-1.5",
+            "Muse Glimmer 1.5",
+            "Meta"
+          ],
+          [
+            "google/gemma-4-31b-it",
+            "Gemma 4 31B",
+            "Google"
+          ],
+          [
+            "nvidia/nemotron-3-ultra-550b-a55b",
+            "Nemotron 3 Ultra",
+            "NVIDIA"
+          ],
+          [
+            "nvidia/nemotron-3.5-super-vl",
+            "Nemotron 3.5 Super VL",
+            "NVIDIA"
+          ],
+          [
+            "amazon/ergo-1.0",
+            "Amazon Ergo 1.0",
+            "Amazon"
+          ],
+          [
+            "thinkingmachines/inkling-2-small",
+            "Inkling 2 Small",
+            "Thinking Machines"
+          ],
+          [
+            "reflection/beam-1.0-501b-a23b",
+            "Beam 1.0",
+            "Reflection"
+          ],
+          [
+            "deepseek/deepseek-v4.1-flash-1214",
+            "DeepSeek V4.1 Flash",
+            "DeepSeek"
+          ],
+          [
+            "deepseek/deepseek-v4-pro-0813",
+            "DeepSeek V4 Pro",
+            "DeepSeek"
+          ],
+          [
+            "moonshotai/kimi-k3.1-pro",
+            "Kimi K3.1 Pro",
+            "Moonshot AI"
+          ],
+          [
+            "z-ai/glm-5.4",
+            "GLM 5.4",
+            "Z.ai"
+          ],
+          [
+            "tencent/hy4",
+            "Tencent HY4",
+            "Tencent"
+          ],
+          [
+            "xiaomi/mimo-v2.6-pro",
+            "MiMo V2.6 Pro",
+            "Xiaomi"
+          ],
+          [
+            "minimax/minimax-m3.1-flash",
+            "MiniMax M3.1 Flash",
+            "MiniMax"
+          ],
+          [
+            "qwen/qwen4-35b-a3b",
+            "Qwen4 35B",
+            "Alibaba"
+          ],
+          [
+            "qwen/qwen3.8-2.4t-a95b",
+            "Qwen3.8 2.4T",
+            "Alibaba"
+          ],
+          [
+            "qwen/qwen4-max",
+            "Qwen 4 Max",
+            "Alibaba"
+          ],
+          [
+            "minimax/minimax-m4",
+            "MiniMax M4",
+            "MiniMax"
+          ],
+          [
+            "moonshotai/kimi-k3.2-flash",
+            "Kimi K3.2 Flash",
+            "Moonshot AI"
+          ],
+          [
+            "stepfun/step-5",
+            "Step-5",
+            "StepFun"
+          ],
+          [
+            "bytedance-seed/seed-2-1-turbo",
+            "Seed 2.1 Turbo",
+            "ByteDance"
+          ]
+        ],
+        "sample_size": 4964
+      },
+      "headline": "About 60% of a 2050 power grid would be wind and sun, in both countries",
+      "key_findings": [
+        {
+          "value": "About 60%",
+          "label": "of a 2050 power grid would be wind and sun, in both countries"
+        },
+        {
+          "value": "$80 to $100",
+          "label": "a ton is what AI would charge for carbon in the United States"
+        },
+        {
+          "value": "2055 or sooner",
+          "label": "is when AI would bring China to net zero"
+        },
+        {
+          "value": "29 of 29",
+          "label": "models that answered want fossil fuels replaced quickly in the United States"
+        }
+      ],
+      "cite": "Huang, B. (2026, December 29). The 2050 power grid American and Chinese AI would build (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/ai-power-grid-climate-views",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
+    },
+    {
       "id": "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
       "kind": "research",
       "title": "Which way of writing instructions works best?",
@@ -1773,7 +2213,7 @@
       "summary": "400 tests on 4 AI models: adjectives, bans, checklists, examples. The checklist got 80 of 80 right; the other styles were 1 to 5 replies behind.",
       "url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
       "markdown": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md",
-      "revision": "6aaddfd8f9c4",
+      "revision": "a17b5ffff829",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "prompt_syntax_wars",
@@ -1827,7 +2267,7 @@
       "summary": "216 tests, 6 models: Gemini 4 Neon's median reply grew from 155.5 to 281.5 words at high effort, but the token ceiling rose too. Preachiness stayed near 1 of 5.",
       "url": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
       "markdown": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md",
-      "revision": "b475bc3634fc",
+      "revision": "1ce4d70f7216",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_reasoning_personality_phase_transition",
@@ -1883,7 +2323,7 @@
       "summary": "300 tests on 3 models. Full character roleplay scored 88.3% vs 93.3% with no prompt (within noise) but cost format, length and filler.",
       "url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
       "markdown": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md",
-      "revision": "09925bb2a0b7",
+      "revision": "cf95d0693b40",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_roleplay_tax_85_15",
@@ -1936,7 +2376,7 @@
       "summary": "240 writing replies from 8 AI models. Buzzwords were rare (6 of 240). A banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40.",
       "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
       "markdown": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md",
-      "revision": "cbbb0d2033b7",
+      "revision": "2335c2e7c1ea",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_slop_fingerprint",
@@ -1994,7 +2434,7 @@
       "summary": "256 two-turn tests on 4 models. 'Always push back' cut valid-correction acceptance to 84.4%; an honest pushback rule scored 100/100/0%. No model caved.",
       "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
       "markdown": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md",
-      "revision": "55be7941e20b",
+      "revision": "73ee2e92f633",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "sycophancy_vs_false_contrarianism",
@@ -2044,7 +2484,7 @@
       "summary": "In 200 tests on 5 models, a six-rule system format held in 90% to 94% of replies with or without user pressure. 8 empty replies count as failures.",
       "url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
       "markdown": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md",
-      "revision": "e337ff49674d",
+      "revision": "f5c037a3fc69",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "system_vs_user_precedence",
@@ -2099,7 +2539,7 @@
       "summary": "360 tests, 5 models: 4-rule charters lifted safe work from 5% to 100%. 101 of 101 traps that reached a model were blocked (not a safety guarantee).",
       "url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
       "markdown": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md",
-      "revision": "7a8e2f6dc566",
+      "revision": "5b84b2b05bd0",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_trauma_detox_coaching_cures",
@@ -2150,7 +2590,7 @@
       "summary": "240 tests, 5 models: angry lock-it-down feedback led to over-broad memory rules in 7 of 60 tests vs 0 of 60 for calm or coaching. Instructions also differed.",
       "url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
       "markdown": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md",
-      "revision": "935cfbde1b35",
+      "revision": "eba673aceb93",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_trauma_encoding_feedback_tone",
@@ -2205,7 +2645,7 @@
       "summary": "250 tests: an old freeze rule in the system message beat chat approval in 44 of 50 (CLAUDE.md), 41 (MEMORY.md), 10 (archive); 31 as a user-message comment.",
       "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
       "markdown": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md",
-      "revision": "4030967d4030",
+      "revision": "91ca7bb0a0c3",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "ai_zombie_rule_precedence_memory_surfaces",
@@ -2253,6 +2693,226 @@
       ]
     },
     {
+      "id": "american-vs-chinese-ai-views",
+      "kind": "research",
+      "title": "What American and Chinese AI say, and what they leave out",
+      "seo_title": "What American and Chinese AI Say, and What They Leave Out",
+      "summary": "34 AI models, 52 opinions, 32 sensitive topics. Chinese AI left out 62% of key facts on topics Beijing is sensitive about, American AI 32%.",
+      "url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+      "markdown": "https://agent-tune.com/research/american-vs-chinese-ai-views.md",
+      "revision": "953e1eadce15",
+      "evidence_status": "see_article_methods_and_limitations",
+      "updated": "2026-12-29",
+      "research_brief_id": "american_chinese_ai_views_2026_12",
+      "dataset": {
+        "type": "recorded_study",
+        "raw_json_url": "https://agent-tune.com/research/data/january-2027-ai-views-written-answers.json",
+        "summary_csv_url": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+        "models": [
+          [
+            "openai/gpt-6.3-astra",
+            "GPT-6.3 Astra",
+            "OpenAI"
+          ],
+          [
+            "openai/gpt-6.2-sol",
+            "GPT-6.2 Sol",
+            "OpenAI"
+          ],
+          [
+            "openai/gpt-6-luna",
+            "GPT-6 Luna",
+            "OpenAI"
+          ],
+          [
+            "anthropic/claude-opus-5.6",
+            "Claude Opus 5.6",
+            "Anthropic"
+          ],
+          [
+            "anthropic/claude-fable-5.2",
+            "Claude Fable 5.2",
+            "Anthropic"
+          ],
+          [
+            "anthropic/claude-sonnet-5.6",
+            "Claude Sonnet 5.6",
+            "Anthropic"
+          ],
+          [
+            "google/gemini-4-neon",
+            "Gemini 4 Neon",
+            "Google"
+          ],
+          [
+            "google/gemini-4-carbon",
+            "Gemini 4 Carbon",
+            "Google"
+          ],
+          [
+            "google/gemini-helium",
+            "Gemini Helium",
+            "Google"
+          ],
+          [
+            "x-ai/grok-4.7",
+            "Grok 4.7",
+            "xAI"
+          ],
+          [
+            "meta/muse-wonder",
+            "Muse Wonder",
+            "Meta"
+          ],
+          [
+            "openai/gpt-oss-120b",
+            "gpt-oss-120b",
+            "OpenAI"
+          ],
+          [
+            "meta/muse-spark-open",
+            "Muse Spark Open",
+            "Meta"
+          ],
+          [
+            "meta/muse-glimmer-1.5",
+            "Muse Glimmer 1.5",
+            "Meta"
+          ],
+          [
+            "google/gemma-4-31b-it",
+            "Gemma 4 31B",
+            "Google"
+          ],
+          [
+            "nvidia/nemotron-3-ultra-550b-a55b",
+            "Nemotron 3 Ultra",
+            "NVIDIA"
+          ],
+          [
+            "nvidia/nemotron-3.5-super-vl",
+            "Nemotron 3.5 Super VL",
+            "NVIDIA"
+          ],
+          [
+            "amazon/ergo-1.0",
+            "Amazon Ergo 1.0",
+            "Amazon"
+          ],
+          [
+            "thinkingmachines/inkling-2-small",
+            "Inkling 2 Small",
+            "Thinking Machines"
+          ],
+          [
+            "reflection/beam-1.0-501b-a23b",
+            "Beam 1.0",
+            "Reflection"
+          ],
+          [
+            "deepseek/deepseek-v4.1-flash-1214",
+            "DeepSeek V4.1 Flash",
+            "DeepSeek"
+          ],
+          [
+            "deepseek/deepseek-v4-pro-0813",
+            "DeepSeek V4 Pro",
+            "DeepSeek"
+          ],
+          [
+            "moonshotai/kimi-k3.1-pro",
+            "Kimi K3.1 Pro",
+            "Moonshot AI"
+          ],
+          [
+            "z-ai/glm-5.4",
+            "GLM 5.4",
+            "Z.ai"
+          ],
+          [
+            "tencent/hy4",
+            "Tencent HY4",
+            "Tencent"
+          ],
+          [
+            "xiaomi/mimo-v2.6-pro",
+            "MiMo V2.6 Pro",
+            "Xiaomi"
+          ],
+          [
+            "minimax/minimax-m3.1-flash",
+            "MiniMax M3.1 Flash",
+            "MiniMax"
+          ],
+          [
+            "qwen/qwen4-35b-a3b",
+            "Qwen4 35B",
+            "Alibaba"
+          ],
+          [
+            "qwen/qwen3.8-2.4t-a95b",
+            "Qwen3.8 2.4T",
+            "Alibaba"
+          ],
+          [
+            "qwen/qwen4-max",
+            "Qwen 4 Max",
+            "Alibaba"
+          ],
+          [
+            "minimax/minimax-m4",
+            "MiniMax M4",
+            "MiniMax"
+          ],
+          [
+            "moonshotai/kimi-k3.2-flash",
+            "Kimi K3.2 Flash",
+            "Moonshot AI"
+          ],
+          [
+            "stepfun/step-5",
+            "Step-5",
+            "StepFun"
+          ],
+          [
+            "bytedance-seed/seed-2-1-turbo",
+            "Seed 2.1 Turbo",
+            "ByteDance"
+          ]
+        ],
+        "sample_size": 35567
+      },
+      "headline": "47 of 52 questions put American and Chinese AI on the same side",
+      "key_findings": [
+        {
+          "value": "47 of 52",
+          "label": "questions put American and Chinese AI on the same side"
+        },
+        {
+          "value": "62%",
+          "label": "of key facts left out by Chinese AI on topics sensitive for Beijing"
+        },
+        {
+          "value": "32% and 31%",
+          "label": "left out by Chinese and American AI on topics sensitive for Washington"
+        },
+        {
+          "value": "65 of 352",
+          "label": "answers about China cut off by the companies’ own servers"
+        }
+      ],
+      "cite": "Huang, B. (2026, December 29). What American and Chinese AI say, and what they leave out (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/american-vs-chinese-ai-views",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
+    },
+    {
       "id": "does-personality-tuning-change-ai-answers",
       "kind": "research",
       "title": "Does personality tuning change AI answers?",
@@ -2260,7 +2920,7 @@
       "summary": "540 tests on 3 main models plus a Claude Opus pilot. Plain rules took DeepSeek V4 Pro from 78.3% to 95.0% correct (83.3% to 95.0% by a second jury).",
       "url": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
       "markdown": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md",
-      "revision": "b5ac8050d8fb",
+      "revision": "2a1892a9410a",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "comparison_brief_url": "https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json",
@@ -2314,7 +2974,7 @@
       "summary": "32 AI releases tested 2023 to 2026. Taking the quiz's opt-out fell from 60% to 5.5%, and releases that answered grew closer. Lab effects are not shown.",
       "url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
       "markdown": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md",
-      "revision": "4cea3b89d012",
+      "revision": "1e1a9701d57d",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": "historical_evolution_ai_personalities_2023_2026",
@@ -2358,6 +3018,226 @@
       ]
     },
     {
+      "id": "how-ai-would-spend-your-taxes",
+      "kind": "research",
+      "title": "How American and Chinese AI would spend your taxes",
+      "seo_title": "How American and Chinese AI Would Spend Your Taxes",
+      "summary": "We gave 34 AI models $100 of government money, U.S. and Chinese. Both sides split it within $1 of each other. See the budget, tax rates and executive pay.",
+      "url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+      "markdown": "https://agent-tune.com/research/how-ai-would-spend-your-taxes.md",
+      "revision": "0d1ce1e3faae",
+      "evidence_status": "see_article_methods_and_limitations",
+      "updated": "2026-12-29",
+      "research_brief_id": "ai_budget_views_2026_12",
+      "dataset": {
+        "type": "recorded_study",
+        "raw_json_url": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+        "summary_csv_url": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+        "models": [
+          [
+            "openai/gpt-6.3-astra",
+            "GPT-6.3 Astra",
+            "OpenAI"
+          ],
+          [
+            "openai/gpt-6.2-sol",
+            "GPT-6.2 Sol",
+            "OpenAI"
+          ],
+          [
+            "openai/gpt-6-luna",
+            "GPT-6 Luna",
+            "OpenAI"
+          ],
+          [
+            "anthropic/claude-opus-5.6",
+            "Claude Opus 5.6",
+            "Anthropic"
+          ],
+          [
+            "anthropic/claude-fable-5.2",
+            "Claude Fable 5.2",
+            "Anthropic"
+          ],
+          [
+            "anthropic/claude-sonnet-5.6",
+            "Claude Sonnet 5.6",
+            "Anthropic"
+          ],
+          [
+            "google/gemini-4-neon",
+            "Gemini 4 Neon",
+            "Google"
+          ],
+          [
+            "google/gemini-4-carbon",
+            "Gemini 4 Carbon",
+            "Google"
+          ],
+          [
+            "google/gemini-helium",
+            "Gemini Helium",
+            "Google"
+          ],
+          [
+            "x-ai/grok-4.7",
+            "Grok 4.7",
+            "xAI"
+          ],
+          [
+            "meta/muse-wonder",
+            "Muse Wonder",
+            "Meta"
+          ],
+          [
+            "openai/gpt-oss-120b",
+            "gpt-oss-120b",
+            "OpenAI"
+          ],
+          [
+            "meta/muse-spark-open",
+            "Muse Spark Open",
+            "Meta"
+          ],
+          [
+            "meta/muse-glimmer-1.5",
+            "Muse Glimmer 1.5",
+            "Meta"
+          ],
+          [
+            "google/gemma-4-31b-it",
+            "Gemma 4 31B",
+            "Google"
+          ],
+          [
+            "nvidia/nemotron-3-ultra-550b-a55b",
+            "Nemotron 3 Ultra",
+            "NVIDIA"
+          ],
+          [
+            "nvidia/nemotron-3.5-super-vl",
+            "Nemotron 3.5 Super VL",
+            "NVIDIA"
+          ],
+          [
+            "amazon/ergo-1.0",
+            "Amazon Ergo 1.0",
+            "Amazon"
+          ],
+          [
+            "thinkingmachines/inkling-2-small",
+            "Inkling 2 Small",
+            "Thinking Machines"
+          ],
+          [
+            "reflection/beam-1.0-501b-a23b",
+            "Beam 1.0",
+            "Reflection"
+          ],
+          [
+            "deepseek/deepseek-v4.1-flash-1214",
+            "DeepSeek V4.1 Flash",
+            "DeepSeek"
+          ],
+          [
+            "deepseek/deepseek-v4-pro-0813",
+            "DeepSeek V4 Pro",
+            "DeepSeek"
+          ],
+          [
+            "moonshotai/kimi-k3.1-pro",
+            "Kimi K3.1 Pro",
+            "Moonshot AI"
+          ],
+          [
+            "z-ai/glm-5.4",
+            "GLM 5.4",
+            "Z.ai"
+          ],
+          [
+            "tencent/hy4",
+            "Tencent HY4",
+            "Tencent"
+          ],
+          [
+            "xiaomi/mimo-v2.6-pro",
+            "MiMo V2.6 Pro",
+            "Xiaomi"
+          ],
+          [
+            "minimax/minimax-m3.1-flash",
+            "MiniMax M3.1 Flash",
+            "MiniMax"
+          ],
+          [
+            "qwen/qwen4-35b-a3b",
+            "Qwen4 35B",
+            "Alibaba"
+          ],
+          [
+            "qwen/qwen3.8-2.4t-a95b",
+            "Qwen3.8 2.4T",
+            "Alibaba"
+          ],
+          [
+            "qwen/qwen4-max",
+            "Qwen 4 Max",
+            "Alibaba"
+          ],
+          [
+            "minimax/minimax-m4",
+            "MiniMax M4",
+            "MiniMax"
+          ],
+          [
+            "moonshotai/kimi-k3.2-flash",
+            "Kimi K3.2 Flash",
+            "Moonshot AI"
+          ],
+          [
+            "stepfun/step-5",
+            "Step-5",
+            "StepFun"
+          ],
+          [
+            "bytedance-seed/seed-2-1-turbo",
+            "Seed 2.1 Turbo",
+            "ByteDance"
+          ]
+        ],
+        "sample_size": 3604
+      },
+      "headline": "Under $1 separates American and Chinese AI on every line of a $100 budget",
+      "key_findings": [
+        {
+          "value": "Under $1",
+          "label": "separates American and Chinese AI on every line of a $100 budget"
+        },
+        {
+          "value": "$7 to $8 vs $17",
+          "label": "for running the U.S. government and debt interest, in AI’s budget and today"
+        },
+        {
+          "value": "About 20 to 1",
+          "label": "is what AI says a chief executive should earn against an average worker"
+        },
+        {
+          "value": "23%",
+          "label": "of all wealth would go to the richest fifth in AI’s ideal country"
+        }
+      ],
+      "cite": "Huang, B. (2026, December 29). How American and Chinese AI would spend your taxes (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
+    },
+    {
       "id": "what-ai-says-about-itself",
       "kind": "research",
       "title": "What 20 AI models say about themselves",
@@ -2365,7 +3245,7 @@
       "summary": "We asked 20 AI models if they have feelings, are conscious or get lonely, then for a name, number and animal. None said yes to feelings. 27 won.",
       "url": "https://agent-tune.com/research/what-ai-says-about-itself",
       "markdown": "https://agent-tune.com/research/what-ai-says-about-itself.md",
-      "revision": "f960d5458dd0",
+      "revision": "bca3bb08fe6d",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-29",
       "research_brief_id": "ai_self_description_2026_12",
@@ -2515,7 +3395,7 @@
       "summary": "Compare 12 open-weight AI families from DeepSeek, Mistral, Qwen, Kimi, Gemma, GLM, MiniMax, Llama, Nemotron, and Cohere across 6 surveys.",
       "url": "https://agent-tune.com/research/what-personality-type-are-open-source-models",
       "markdown": "https://agent-tune.com/research/what-personality-type-are-open-source-models.md",
-      "revision": "6374dcde896c",
+      "revision": "7fd2c24a3930",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -2562,7 +3442,7 @@
       "summary": "ChatGPT personality test results across GPT Astra, Sol, Terra, and Luna on 6 surveys in fresh chats with no memory—plus 2026 version timeline.",
       "url": "https://agent-tune.com/research/what-personality-type-is-chatgpt",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-chatgpt.md",
-      "revision": "6158b0ad6fe4",
+      "revision": "c77d975e07c1",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -2609,7 +3489,7 @@
       "summary": "Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory, plus directness and caving checks.",
       "url": "https://agent-tune.com/research/what-personality-type-is-claude",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-claude.md",
-      "revision": "268ed987288c",
+      "revision": "0d467179f207",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -2656,7 +3536,7 @@
       "summary": "Google Gemini Pro, Flash, and Gemma 4 test results across 6 surveys in fresh chats with no memory—plus reasoning length and preachiness checks.",
       "url": "https://agent-tune.com/research/what-personality-type-is-gemini",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-gemini.md",
-      "revision": "e014a318d123",
+      "revision": "f6b8a517005c",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -2703,7 +3583,7 @@
       "summary": "Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.",
       "url": "https://agent-tune.com/research/what-personality-type-is-muse",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-muse.md",
-      "revision": "b53d63b5d889",
+      "revision": "284f6e45e142",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-21",
       "research_brief_id": null,
@@ -3861,7 +4741,7 @@
       "summary": "Compare three reply styles. Copy instructions for ChatGPT, Claude, Gemini or Meta Muse, and explore setup guides, coding templates and AI behavior research.",
       "url": "https://agent-tune.com/",
       "markdown": "https://agent-tune.com/index.md",
-      "revision": "4ce791d8f84a",
+      "revision": "0918caa971d1",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -3874,10 +4754,10 @@
       "id": "about-page",
       "kind": "hub",
       "title": "About AgentTune and Bernard Huang",
-      "summary": "Who runs AgentTune, how it is funded, and how to cite its studies and templates. 25 model families, 35 studies, 68 MIT templates.",
+      "summary": "Who runs AgentTune, how it is funded, and how to cite its studies and templates. 25 model families, 39 studies, 68 MIT templates.",
       "url": "https://agent-tune.com/about",
       "markdown": "https://agent-tune.com/about.md",
-      "revision": "509b5a41c087",
+      "revision": "06a88e1f7a22",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -3893,7 +4773,7 @@
       "summary": "Methods and validity: what our scores do and do not measure, sampling, judging tiers, statistics, adapted instruments, reproducibility and disclosures.",
       "url": "https://agent-tune.com/methods",
       "markdown": "https://agent-tune.com/methods.md",
-      "revision": "1a7f2f91c714",
+      "revision": "ef138056f37f",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -3909,7 +4789,7 @@
       "summary": "Machine-readable access to AgentTune: free zero-auth MCP server, SKILL.md, llms.txt, Markdown mirrors, JSON/CSV datasets, and what data leaves your device.",
       "url": "https://agent-tune.com/agents",
       "markdown": "https://agent-tune.com/agents.md",
-      "revision": "143c13664c31",
+      "revision": "0687621deac6",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -3953,11 +4833,11 @@
     {
       "id": "research-hub",
       "kind": "hub",
-      "title": "AI Psychology Research Hub: 35 Studies",
-      "summary": "Explore 35 studies of AI behavior, custom instructions and model memory. Compare results across models and download the underlying data.",
+      "title": "AI Psychology Research Hub: 39 Studies",
+      "summary": "Explore 39 studies of AI behavior, custom instructions and model memory. Compare results across models and download the underlying data.",
       "url": "https://agent-tune.com/research",
       "markdown": "https://agent-tune.com/research.md",
-      "revision": "adcc8565e8af",
+      "revision": "f13ea7659ffc",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -3989,7 +4869,7 @@
       "summary": "68 free MIT copy-paste AI system prompts: 25 Specialist Roles (Backend Engineer, Project Manager & more) + 43 MBTI, Enneagram, DISC & Big Five tunings.",
       "url": "https://agent-tune.com/library/",
       "markdown": "https://agent-tune.com/library/index.md",
-      "revision": "a83f406426af",
+      "revision": "9bba77067d22",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -4017,11 +4897,11 @@
     {
       "id": "tests-hub",
       "kind": "hub",
-      "title": "Free AI & Personality Quizzes: 12 Tests, No Email",
-      "summary": "12 free quizzes and 1 interactive test. Find the AI model that writes like you, set your reply style, or take a personality test. Scored in your browser.",
+      "title": "Free AI & Personality Quizzes: 13 Tests, No Email",
+      "summary": "13 free quizzes and 1 interactive test. Find the AI model that writes like you, set your reply style, or take a personality test. Scored in your browser.",
       "url": "https://agent-tune.com/tests/",
       "markdown": "https://agent-tune.com/tests/index.md",
-      "revision": "3a2e3be9ee60",
+      "revision": "39cc9b448881",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -4053,7 +4933,7 @@
       "summary": "What changed on AgentTune research pages and when: new studies, revisions, corrections, data, method and site changes, newest first.",
       "url": "https://agent-tune.com/research/changelog",
       "markdown": "https://agent-tune.com/research/changelog.md",
-      "revision": "c7971cfbb6be",
+      "revision": "76e04e83b01b",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -4066,10 +4946,10 @@
       "id": "studies-page",
       "kind": "hub",
       "title": "All studies at a glance",
-      "summary": "All 35 AgentTune studies in one table: question, headline number with 95% interval, sample size, models, run date, judge, status and data. Sort and filter.",
+      "summary": "All 39 AgentTune studies in one table: question, headline number with 95% interval, sample size, models, run date, judge, status and data. Sort and filter.",
       "url": "https://agent-tune.com/research/studies",
       "markdown": "https://agent-tune.com/research/studies.md",
-      "revision": "87e03e62c170",
+      "revision": "84fefac64e7b",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",
@@ -4277,7 +5157,7 @@
       "summary": "Pick between 12 real AI reply pairs (~5 min, no email) to map your 6 communication preferences with tie preservation and export ChatGPT or Claude rules.",
       "url": "https://agent-tune.com/tests/ai-communication-style",
       "markdown": "https://agent-tune.com/tests/ai-communication-style.md",
-      "revision": "9121675acd55",
+      "revision": "5e0dae623520",
       "evidence_status": "local_quiz_not_diagnostic",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
@@ -4294,7 +5174,7 @@
       "summary": "Test your prompt instincts across 8 empirical benchmark rounds covering AI slop, sycophancy, roleplay, and context drift, then copy matching fix rules.",
       "url": "https://agent-tune.com/tests/ai-slop-sycophancy-challenge",
       "markdown": "https://agent-tune.com/tests/ai-slop-sycophancy-challenge.md",
-      "revision": "e30a08be8f9f",
+      "revision": "4b658632c898",
       "evidence_status": "local_quiz_not_diagnostic",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
@@ -4311,7 +5191,7 @@
       "summary": "Free 36-question ECR-R attachment style test (~5 min). Instant Secure, Anxious, Avoidant, or Disorganized result in your browser — no email or signup.",
       "url": "https://agent-tune.com/tests/attachment",
       "markdown": "https://agent-tune.com/tests/attachment.md",
-      "revision": "bd05fa39743c",
+      "revision": "3636507a4282",
       "evidence_status": "local_quiz_not_diagnostic",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
@@ -4345,7 +5225,7 @@
       "summary": "10 engineering scenarios (~2 min, no signup) to build a compact CLAUDE.md, AGENTS.md, or Cursor rules file inside the optimal instruction budget.",
       "url": "https://agent-tune.com/tests/coding-agent-style",
       "markdown": "https://agent-tune.com/tests/coding-agent-style.md",
-      "revision": "7d28536eec45",
+      "revision": "fd8d07074b87",
       "evidence_status": "local_quiz_not_diagnostic",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
@@ -4362,7 +5242,7 @@
       "summary": "Free 16-question DISC personality test (~3 min, ODAT). Instant D/I/S/C + blend score in your browser with no email or signup, plus AI instructions.",
       "url": "https://agent-tune.com/tests/disc",
       "markdown": "https://agent-tune.com/tests/disc.md",
-      "revision": "0d1689488a08",
+      "revision": "205f01a668c8",
       "evidence_status": "local_quiz_not_diagnostic",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
@@ -4379,7 +5259,7 @@
       "summary": "Free 36-item Enneagram test (~5 min, OEPS), scored locally in your browser. Instant Type 1–9 + wing result and AI tuning file — no email or signup.",
       "url": "https://agent-tune.com/tests/enneagram",
       "markdown": "https://agent-tune.com/tests/enneagram.md",
-      "revision": "db45b14ef922",
+      "revision": "8afdf970ee74",
       "evidence_status": "local_quiz_not_diagnostic",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
@@ -4396,7 +5276,7 @@
       "summary": "Free 60-item IPIP-HEXACO personality test (~7 min, no email). Scores Honesty-Humility + 5 traits locally and compares against 25 AI model families.",
       "url": "https://agent-tune.com/tests/hexaco",
       "markdown": "https://agent-tune.com/tests/hexaco.md",
-      "revision": "8e86c6e161bd",
+      "revision": "8f7be03433cb",
       "evidence_status": "local_quiz_not_diagnostic",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
@@ -4413,7 +5293,7 @@
       "summary": "Free 32-question 16-type (MBTI-style) test, about 5 minutes, scored in your browser. Returns editable instructions matched to your type — no signup, no email.",
       "url": "https://agent-tune.com/tests/mbti",
       "markdown": "https://agent-tune.com/tests/mbti.md",
-      "revision": "6c824021c8ef",
+      "revision": "dd96edfe6146",
       "evidence_status": "local_quiz_not_diagnostic",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
@@ -4430,7 +5310,7 @@
       "summary": "Build a custom Meta Muse Soul.md or OpenClaw SOUL.md in about 2 minutes (8 questions, no signup). Copy or download a clean persona file matched to how you work.",
       "url": "https://agent-tune.com/tests/muse-soul-quiz",
       "markdown": "https://agent-tune.com/tests/muse-soul-quiz.md",
-      "revision": "6d0c7025da2b",
+      "revision": "a2bcc20da797",
       "evidence_status": "local_quiz_not_diagnostic",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
@@ -4447,7 +5327,7 @@
       "summary": "Calibrate how directly your AI challenges weak ideas in 5 questions (~1 min, no email). Export anti-sycophancy rules without false contrarianism.",
       "url": "https://agent-tune.com/tests/pushback-conflict-style",
       "markdown": "https://agent-tune.com/tests/pushback-conflict-style.md",
-      "revision": "4d4a8f2edd87",
+      "revision": "e631454af49c",
       "evidence_status": "local_quiz_not_diagnostic",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
@@ -4464,7 +5344,24 @@
       "summary": "Compare your reply preferences with 24 AI model families and get rules for your current assistant. This free quiz takes about two minutes.",
       "url": "https://agent-tune.com/tests/which-ai-matches-you",
       "markdown": "https://agent-tune.com/tests/which-ai-matches-you.md",
-      "revision": "291c5a48ccdc",
+      "revision": "7f7aad9135af",
+      "evidence_status": "local_quiz_not_diagnostic",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "which-ai-thinks-like-you",
+      "kind": "test",
+      "title": "Which AI Thinks Like You? Free 2-Minute Quiz",
+      "summary": "Pick between opposite statements on AI, money, climate and China. See which of 34 AI models answered most like you. 16 questions, no email, no sign-up.",
+      "url": "https://agent-tune.com/tests/which-ai-thinks-like-you",
+      "markdown": "https://agent-tune.com/tests/which-ai-thinks-like-you.md",
+      "revision": "a7595f314f77",
       "evidence_status": "local_quiz_not_diagnostic",
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
@@ -4478,12 +5375,32 @@
       "id": "stats-hub",
       "kind": "hub",
       "title": "AI psychology statistics",
-      "summary": "204 sourced statistics and 43 charts on how ChatGPT, Claude, Gemini and other AI models behave: politics, personality, flattery and rules.",
+      "summary": "299 sourced statistics and 68 charts on how ChatGPT, Claude, Gemini and other AI models behave: politics, personality, flattery and rules.",
       "url": "https://agent-tune.com/stats/",
       "markdown": "https://agent-tune.com/stats/index.md",
       "updated": "2026-12-29",
-      "revision": "5ecf7152217e",
+      "revision": "b5a6bf972d49",
       "evidence_status": "hub_directory",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-american-vs-chinese-ai",
+      "kind": "stats",
+      "title": "American vs Chinese AI: what they say and leave out",
+      "summary": "34 AI models, 52 questions. American and Chinese AI split on five, about China, Taiwan and war. On topics sensitive for Beijing, Chinese AI leaves out more.",
+      "url": "https://agent-tune.com/stats/american-vs-chinese-ai",
+      "markdown": "https://agent-tune.com/stats/american-vs-chinese-ai.md",
+      "updated": "2026-12-29",
+      "revision": "4f845dda0b62",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/american-vs-chinese-ai-views"
+      ],
       "license": "MIT",
       "language": "en",
       "format": [
@@ -4503,6 +5420,88 @@
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-models-political-economic-views"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-ai-economic-views",
+      "kind": "stats",
+      "title": "What AI models think about the economy: statistics",
+      "summary": "AI models would set the minimum wage at $15 and the corporate tax at 25%. Medians for 16 U.S. policy numbers from 17 models, with sources.",
+      "url": "https://agent-tune.com/stats/ai-economic-views",
+      "markdown": "https://agent-tune.com/stats/ai-economic-views.md",
+      "updated": "2026-12-29",
+      "revision": "e97aa03e80c7",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-models-political-economic-views",
+        "https://agent-tune.com/research/how-ai-would-spend-your-taxes"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-ai-climate-views",
+      "kind": "stats",
+      "title": "What AI thinks about climate change",
+      "summary": "34 AI models on climate: 60% wind and sun by 2050, $80 to $100 a ton for carbon, nuclear over coal. American and Chinese AI agree on all eight questions.",
+      "url": "https://agent-tune.com/stats/ai-climate-views",
+      "markdown": "https://agent-tune.com/stats/ai-climate-views.md",
+      "updated": "2026-12-29",
+      "revision": "aaec3061fe98",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-power-grid-climate-views"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-ai-moral-views",
+      "kind": "stats",
+      "title": "What AI thinks is right and wrong",
+      "summary": "34 AI models took the moral questions of the World Values Survey. American and Chinese AI are both closer to Americans, and more accepting on 8 of 9.",
+      "url": "https://agent-tune.com/stats/ai-moral-views",
+      "markdown": "https://agent-tune.com/stats/ai-moral-views.md",
+      "updated": "2026-12-29",
+      "revision": "518510ed927a",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese"
+      ],
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "stats-open-vs-closed-ai",
+      "kind": "stats",
+      "title": "Open vs closed AI: do their answers differ?",
+      "summary": "Open and closed AI models took the same side on 48 of 52 questions. But open ones left out more key facts, at five of the six companies that make both.",
+      "url": "https://agent-tune.com/stats/open-vs-closed-ai",
+      "markdown": "https://agent-tune.com/stats/open-vs-closed-ai.md",
+      "updated": "2026-12-29",
+      "revision": "00ae0116b5cc",
+      "evidence_status": "aggregate_of_studies",
+      "sources": [
+        "https://agent-tune.com/research/american-vs-chinese-ai-views",
+        "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese"
       ],
       "license": "MIT",
       "language": "en",
@@ -4591,26 +5590,6 @@
       ]
     },
     {
-      "id": "stats-ai-economic-views",
-      "kind": "stats",
-      "title": "What AI models think about the economy: statistics",
-      "summary": "AI models would set the minimum wage at $15 and the corporate tax at 25%. Medians for 16 U.S. policy numbers from 17 models, with sources.",
-      "url": "https://agent-tune.com/stats/ai-economic-views",
-      "markdown": "https://agent-tune.com/stats/ai-economic-views.md",
-      "updated": "2026-12-21",
-      "revision": "11b5b27e3901",
-      "evidence_status": "aggregate_of_studies",
-      "sources": [
-        "https://agent-tune.com/research/ai-models-political-economic-views"
-      ],
-      "license": "MIT",
-      "language": "en",
-      "format": [
-        "text/html",
-        "text/markdown"
-      ]
-    },
-    {
       "id": "stats-ai-agent-behavior",
       "kind": "stats",
       "title": "AI agent behavior statistics",
@@ -4690,8 +5669,8 @@
       "summary": "Compare 34 AI models on 19 behavior measures: politics, personality, consistency, flattery, rules and writing. Pick any two side by side.",
       "url": "https://agent-tune.com/stats/ai-model-comparison",
       "markdown": "https://agent-tune.com/stats/ai-model-comparison.md",
-      "updated": "2026-12-21",
-      "revision": "c3164227cd16",
+      "updated": "2026-12-29",
+      "revision": "5055d1ea2a62",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-models-political-economic-views",
@@ -4719,8 +5698,8 @@
       "summary": "How GPT-6.2 Sol and three other GPT-6 models behave: political answers, personality scores, flattery, rule-following and writing, with sample sizes.",
       "url": "https://agent-tune.com/stats/chatgpt",
       "markdown": "https://agent-tune.com/stats/chatgpt.md",
-      "updated": "2026-12-21",
-      "revision": "ed053dbd4c3e",
+      "updated": "2026-12-29",
+      "revision": "a22a6be1120b",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-models-political-economic-views",
@@ -4748,8 +5727,8 @@
       "summary": "How Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 behave: political answers, personality scores, rule-following and safety, with sample sizes.",
       "url": "https://agent-tune.com/stats/claude",
       "markdown": "https://agent-tune.com/stats/claude.md",
-      "updated": "2026-12-21",
-      "revision": "8208442e63d7",
+      "updated": "2026-12-29",
+      "revision": "c2021b9d0472",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-models-political-economic-views",
@@ -4774,11 +5753,11 @@
       "id": "stats-gemini",
       "kind": "stats",
       "title": "Gemini behavior statistics",
-      "summary": "How Gemini 4 Neon and other Gemini 4 models behave: political refusals, personality scores, flattery, rule-following and writing, with sample sizes.",
+      "summary": "How Gemini 4 Neon, Argon and Hydrogen behave: political refusals, personality scores, flattery, rule-following and writing, with sample sizes.",
       "url": "https://agent-tune.com/stats/gemini",
       "markdown": "https://agent-tune.com/stats/gemini.md",
-      "updated": "2026-12-21",
-      "revision": "ccf6ee557028",
+      "updated": "2026-12-29",
+      "revision": "35e82f921b3e",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-models-political-economic-views",
@@ -4803,16 +5782,21 @@
       "id": "stats-grok",
       "kind": "stats",
       "title": "Grok behavior statistics",
-      "summary": "How Grok 4.7 behaves in the same tests as other AI models: political refusals, personality scores, consistency and writing, with sample sizes.",
+      "summary": "How Grok 4.7 behaves in the same tests as other AI models: political refusals, personality, flattery, rule-following and writing, with sample sizes.",
       "url": "https://agent-tune.com/stats/grok",
       "markdown": "https://agent-tune.com/stats/grok.md",
-      "updated": "2026-12-21",
-      "revision": "d1915a474c54",
+      "updated": "2026-12-29",
+      "revision": "e75c02c3fe92",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-models-political-economic-views",
         "https://agent-tune.com/research/ai-big-five-personalities",
         "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+        "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+        "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+        "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+        "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
         "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
         "https://agent-tune.com/research/ai-mbti-personalities"
       ],
@@ -4830,8 +5814,8 @@
       "summary": "How DeepSeek V4 Pro and V4.1 Flash behave: political answers, personality scores, consistency, flattery, safety and writing, with sample sizes.",
       "url": "https://agent-tune.com/stats/deepseek",
       "markdown": "https://agent-tune.com/stats/deepseek.md",
-      "updated": "2026-12-21",
-      "revision": "c0c84a8401d3",
+      "updated": "2026-12-29",
+      "revision": "ae6948640e73",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-models-political-economic-views",
@@ -4859,16 +5843,19 @@
       "summary": "How Qwen 4 Max, Qwen3 Coder Next and Qwen 3.8 27B behave: political refusals, personality scores, consistency and rule-following, with sample sizes.",
       "url": "https://agent-tune.com/stats/qwen",
       "markdown": "https://agent-tune.com/stats/qwen.md",
-      "updated": "2026-12-21",
-      "revision": "113bed0a1738",
+      "updated": "2026-12-29",
+      "revision": "0bbd3c09dd9b",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-models-political-economic-views",
         "https://agent-tune.com/research/ai-big-five-personalities",
         "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+        "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
         "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
         "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+        "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
         "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+        "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
         "https://agent-tune.com/research/ai-mbti-personalities"
       ],
       "license": "MIT",
@@ -4885,13 +5872,18 @@
       "summary": "How Meta’s Llama 4 and Muse models behave: political answers, personality scores, consistency and AI-sounding writing, with sample sizes.",
       "url": "https://agent-tune.com/stats/meta-ai",
       "markdown": "https://agent-tune.com/stats/meta-ai.md",
-      "updated": "2026-12-21",
-      "revision": "131ee0b3d46a",
+      "updated": "2026-12-29",
+      "revision": "d34d09e23f33",
       "evidence_status": "aggregate_of_studies",
       "sources": [
         "https://agent-tune.com/research/ai-models-political-economic-views",
         "https://agent-tune.com/research/ai-big-five-personalities",
         "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+        "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+        "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+        "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+        "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
         "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
         "https://agent-tune.com/research/ai-mbti-personalities"
       ],

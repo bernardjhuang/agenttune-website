@@ -201,7 +201,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
+| Tier | Computed directly ([how studies are judged](https://agent-tune.com/methods#judging)) |
 | Type | Questionnaire answers |
 | Blind to model and arm | not recorded |
 | Shares a family with a tested model | No tested model shares the judge's family |
@@ -312,5 +312,5 @@ Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/d
 ```
 
 [← Attachment Styles Across 25 Models](https://agent-tune.com/research/ai-attachment-styles)
-[Study 8 of 35](https://agent-tune.com/research)
+[Study 8 of 39](https://agent-tune.com/research)
 [What Personality Type Is ChatGPT? →](https://agent-tune.com/research/what-personality-type-is-chatgpt)

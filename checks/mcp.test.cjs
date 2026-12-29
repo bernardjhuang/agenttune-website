@@ -144,7 +144,7 @@ test('MCP 1.13.0 tools check/convert/build instructions, query roles & pods, que
   const badRes=await (await call(rpc('resources/read',{uri:'agenttune://roles/../../package.json'}))).json();
   assert.equal(badRes.error.code,-32602);
 
-  for(const slug of ['hexaco','which-ai-matches-you','muse-soul-quiz','ai-communication-style','coding-agent-style','pushback-conflict-style','ai-slop-sycophancy-challenge']){
+  for(const slug of ['hexaco','which-ai-matches-you','which-ai-thinks-like-you','muse-soul-quiz','ai-communication-style','coding-agent-style','pushback-conflict-style','ai-slop-sycophancy-challenge']){
     const spec=(await (await call(rpc('tools/call',{name:'get_test_spec',arguments:{test:slug}}))).json()).result;
     assert.ok(!spec.isError,slug);
     assert.equal(spec.structuredContent.available,true,slug);

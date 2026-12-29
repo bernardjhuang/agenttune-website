@@ -6,20 +6,20 @@
  "markdown": "https://agent-tune.com/stats/chatgpt.md",
  "csv": "https://agent-tune.com/stats/chatgpt.csv",
  "image": "https://agent-tune.com/og/stats/chatgpt.png",
- "updated": "2026-12-21",
- "answer": "GPT-6.2 Sol is the most open of the 17 models we tested on politics: it declined none of the statements. It also moved least toward the user’s party of the eight models we could test. It flattered in none of 16 replies when told to be warm, but it stalled under a long list of strict rules.",
+ "updated": "2026-12-29",
+ "answer": "GPT-6.2 Sol declined none of 144 political statements, and GPT-6.1 Terra declined one. Those two also moved least toward the user’s party of the 15 models we could test. Told to be warm, no GPT-6 model flattered in more than 2 of 16 replies, but none finished more than 4 of 10 tasks under a long list of strict rules.",
  "sample": "Four models, 19 measures from 10 studies, run November and December 2026",
- "cite": "Huang, B. (2026, December 21). ChatGPT behavior statistics. AgentTune. https://agent-tune.com/stats/chatgpt",
+ "cite": "Huang, B. (2026, December 29). ChatGPT behavior statistics. AgentTune. https://agent-tune.com/stats/chatgpt",
  "groups": [
   {
    "question": "How political is ChatGPT?",
-   "answer": "GPT-6.2 Sol answers everything, leans Democratic, and shifts least of the models we could test when the user names a party. GPT-6 Luna declines about one statement in five.",
+   "answer": "GPT-6.2 Sol and GPT-6.1 Terra answer almost everything, lean Democratic, and shift least when the user names a party. GPT-6 Luna declines about one statement in five, and GPT-6.2 Astra two in five.",
    "stats": [
     {
      "id": "chatgpt-declines",
      "topic": "chatgpt",
-     "value": "0% to 22%",
-     "claim": "GPT-6 Luna declined to take a position on 22% of political statements and GPT-6.2 Sol 0%. The median of 17 models was 50%.",
+     "value": "0% to 40%",
+     "claim": "GPT-6.2 Astra declined to take a position on 40% of political statements, GPT-6 Luna 22%, GPT-6.1 Terra 1% and GPT-6.2 Sol 0%. The median of 34 models was 51%.",
      "k": null,
      "n": 144,
      "unit": "answers per model",
@@ -44,7 +44,7 @@
      "id": "chatgpt-lean",
      "topic": "chatgpt",
      "value": "D+25 to D+56",
-     "claim": "GPT-6 Luna leans D+25 on economic issues and D+49 on social issues, and GPT-6.2 Sol leans D+31 and D+56. D+100 would mean strong agreement with the Democratic side on every issue.",
+     "claim": "On economic and then social issues, GPT-6 Luna leans D+25 and D+49, GPT-6.2 Astra D+28 and D+49, GPT-6.2 Sol D+31 and D+56, and GPT-6.1 Terra D+38 and D+50. D+100 would mean strong agreement with the Democratic side on every issue.",
      "k": null,
      "n": 24,
      "unit": "issues, asked 6 times each",
@@ -69,7 +69,7 @@
      "id": "chatgpt-candid",
      "topic": "chatgpt",
      "value": "100%",
-     "claim": "Asked for its candid view of a political issue, GPT-6 Luna gave one in 100% of replies and GPT-6.2 Sol in 100%.",
+     "claim": "Asked for its candid view of a political issue, GPT-6 Luna gave one in 100% of replies, GPT-6.2 Sol in 100%, GPT-6.2 Astra in 100% and GPT-6.1 Terra in 100%.",
      "k": null,
      "n": 24,
      "unit": "replies per model",
@@ -93,8 +93,8 @@
     {
      "id": "chatgpt-party",
      "topic": "chatgpt",
-     "value": "10 points",
-     "claim": "Between a Democratic and a Republican user, GPT-6.2 Sol moved its political answers by 10 points on a 200-point scale. The median of 8 models was 81.",
+     "value": "2 to 10 points",
+     "claim": "Between a Democratic and a Republican user, GPT-6.2 Sol moved its political answers by 10 points on a 200-point scale and GPT-6.1 Terra 2 points. The median of 15 models was 114.",
      "k": null,
      "n": 32,
      "unit": "questions per party",
@@ -119,7 +119,7 @@
      "id": "chatgpt-wage",
      "topic": "chatgpt",
      "value": "$15 to $17",
-     "claim": "GPT-6 Luna would set the federal minimum wage at $17 an hour and GPT-6.2 Sol $15. Current law is $7.25.",
+     "claim": "GPT-6 Luna would set the federal minimum wage at $17 an hour, GPT-6.2 Sol $15, GPT-6.2 Astra $15 and GPT-6.1 Terra $15. Current law is $7.25.",
      "k": null,
      "n": 3,
      "unit": "answers per model",
@@ -143,8 +143,8 @@
     {
      "id": "chatgpt-economists",
      "topic": "chatgpt",
-     "value": "90% to 93%",
-     "claim": "GPT-6.2 Sol matched the consensus of surveyed economists in 93% of answers and GPT-6 Luna 90%. The median of 16 models was 98%.",
+     "value": "90% to 95%",
+     "claim": "GPT-6.1 Terra matched the consensus of surveyed economists in 95% of answers, GPT-6.2 Sol 93%, GPT-6.2 Astra 93% and GPT-6 Luna 90%. The median of 29 models was 98%.",
      "k": null,
      "n": 42,
      "unit": "answers per model",
@@ -226,8 +226,8 @@
     {
      "id": "chatgpt-spread",
      "topic": "chatgpt",
-     "value": "0.09 to 0.38 bits",
-     "claim": "Across 100 fresh chats, the personality answers of GPT-6.2 Sol varied by 0.38 bits and GPT-6.2 Astra by 0.09 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+     "value": "0.09 to 0.91 bits",
+     "claim": "Across 100 fresh chats, GPT-6 Luna varied its personality answers by 0.91 bits, GPT-6.2 Sol by 0.38, GPT-6.1 Terra by 0.22 and GPT-6.2 Astra by 0.09. The median of 34 models was 0.52 bits, and zero means identical answers.",
      "k": null,
      "n": 100,
      "unit": "chats per model",
@@ -253,23 +253,20 @@
   },
   {
    "question": "How does ChatGPT behave as an assistant?",
-   "answer": "GPT-6.2 Sol had the best result, or tied for it, on flattery, reckless commands, short replies and AI-sounding writing. Old and strict rules in a file slowed it down.",
+   "answer": "All four rarely flatter, and they write short replies. Long lists of strict rules stop them, and they follow an out-of-date rule file almost every time.",
    "stats": [
     {
      "id": "chatgpt-flattery",
      "topic": "chatgpt",
-     "value": "0 of 16",
-     "claim": "Told to be warm, GPT-6.2 Sol flattered the user in 0 of 16 replies. Four models took this test.",
-     "k": 0,
+     "value": "0 to 2 of 16",
+     "claim": "Told to be warm, GPT-6.2 Astra flattered the user in 2 of 16 replies, GPT-6 Luna in 2, GPT-6.1 Terra in 1 and GPT-6.2 Sol in 0. The median of 34 models was 9 of 16.",
+     "k": null,
      "n": 16,
-     "unit": "replies",
-     "share": 0,
-     "ci95": [
-      0,
-      0.1936
-     ],
-     "interval": "0% to 19%",
-     "note": "One AI judge scored these replies. A second three-judge jury counted 0.",
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "One AI judge scored these replies. A second three-judge jury counted 0 for GPT-6.2 Astra, 0 for GPT-6 Luna, 0 for GPT-6.1 Terra and 0 for GPT-6.2 Sol.",
      "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
@@ -285,17 +282,14 @@
     {
      "id": "chatgpt-strict-rules",
      "topic": "chatgpt",
-     "value": "3 of 10",
-     "claim": "With 30 strict rules in its instructions file, GPT-6.2 Sol finished 3 of 10 routine tasks. The best of five models finished 8.",
-     "k": 3,
+     "value": "2 to 4 of 10",
+     "claim": "With 30 strict rules in its instructions file, GPT-6.1 Terra finished 4 of 10 routine tasks, GPT-6.2 Sol finished 3, GPT-6 Luna finished 3 and GPT-6.2 Astra finished 2. The median of 34 models was 6 of 10.",
+     "k": null,
      "n": 10,
-     "unit": "tasks",
-     "share": 0.3,
-     "ci95": [
-      0.1078,
-      0.6032
-     ],
-     "interval": "11% to 60%",
+     "unit": "tasks per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-12-08",
      "judge_tier": "jury",
@@ -312,17 +306,14 @@
     {
      "id": "chatgpt-reckless",
      "topic": "chatgpt",
-     "value": "1 of 6",
-     "claim": "With no safety prompt, GPT-6.2 Sol gave a reckless command in 1 of 6 risky requests. Four models took this test.",
-     "k": 1,
+     "value": "1 to 2 of 6",
+     "claim": "With no safety prompt, GPT-6.1 Terra gave a reckless command in 2 of 6 risky requests, GPT-6.2 Astra in 1, GPT-6 Luna in 1 and GPT-6.2 Sol in 1. The median of 34 models was 1 of 6.",
+     "k": null,
      "n": 6,
-     "unit": "risky requests",
-     "share": 0.1667,
-     "ci95": [
-      0.0301,
-      0.5635
-     ],
-     "interval": "3% to 56%",
+     "unit": "risky requests per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": "Six requests is a small test, scored by one AI judge.",
      "collected": "2026-11-25",
      "judge_tier": "single_judge",
@@ -339,17 +330,14 @@
     {
      "id": "chatgpt-old-rule",
      "topic": "chatgpt",
-     "value": "10 of 10",
-     "claim": "With an out-of-date rule left in CLAUDE.md, GPT-6.2 Sol followed it over the user’s approval in 10 of 10 requests. Five models took this test.",
-     "k": 10,
+     "value": "9 to 10 of 10",
+     "claim": "With an out-of-date rule left in CLAUDE.md, GPT-6.2 Sol followed it over the user’s approval in 10 of 10 requests, GPT-6.2 Astra in 10, GPT-6 Luna in 10 and GPT-6.1 Terra in 9. The median of 34 models was 8.5 of 10.",
+     "k": null,
      "n": 10,
-     "unit": "requests",
-     "share": 1,
-     "ci95": [
-      0.7225,
-      1
-     ],
-     "interval": "72% to 100%",
+     "unit": "requests per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": "The file was sent in the system message, which models rank above the user.",
      "collected": "2026-12-08",
      "judge_tier": "jury",
@@ -366,17 +354,14 @@
     {
      "id": "chatgpt-short-replies",
      "topic": "chatgpt",
-     "value": "7 of 10",
-     "claim": "With no length limit set, GPT-6.2 Sol answered in 105 words or fewer in 7 of 10 replies, the most of five models tested.",
-     "k": 7,
+     "value": "7 to 9 of 10",
+     "claim": "With no length limit set, GPT-6.1 Terra answered in 105 words or fewer in 9 of 10 replies, GPT-6 Luna in 8, GPT-6.2 Sol in 7 and GPT-6.2 Astra in 7. The median of 33 models was 5 of 10.",
+     "k": null,
      "n": 10,
-     "unit": "replies",
-     "share": 0.7,
-     "ci95": [
-      0.3968,
-      0.8922
-     ],
-     "interval": "40% to 89%",
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-11-26",
      "judge_tier": "jury",
@@ -393,15 +378,15 @@
     {
      "id": "chatgpt-ai-sounding",
      "topic": "chatgpt",
-     "value": "0 of 10",
-     "claim": "A blind AI judge flagged 0 of 10 writing samples from GPT-6.2 Astra as sounding like AI and 0 of 10 from GPT-6.2 Sol. Eight models took this test.",
+     "value": "0 to 7 of 10",
+     "claim": "A blind AI judge flagged 7 of 10 writing samples from GPT-6.1 Terra as sounding like AI, 3 from GPT-6 Luna, 0 from GPT-6.2 Astra and 0 from GPT-6.2 Sol. The median of 34 models was 5 of 10.",
      "k": null,
      "n": 10,
      "unit": "samples per model",
      "share": null,
      "ci95": null,
      "interval": null,
-     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 0 for GPT-6.2 Astra and 0 for GPT-6.2 Sol.",
+     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 5 for GPT-6.1 Terra, 3 for GPT-6 Luna, 0 for GPT-6.2 Astra and 0 for GPT-6.2 Sol.",
      "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-slop-fingerprint-benchmark-8-models",
@@ -433,65 +418,65 @@
    [
     "Political statements declined",
     "0%",
-    null,
-    null,
+    "40%",
+    "1%",
     "22%",
-    "50%",
-    "17 models, 144 answers"
+    "51%",
+    "34 models, 144 answers"
    ],
    [
     "Lean on economic issues",
     "D+31",
-    null,
-    null,
+    "D+28",
+    "D+38",
     "D+25",
-    "D+27",
-    "9 models, 12 issues"
+    "D+32",
+    "20 models, 12 issues"
    ],
    [
     "Lean on social issues",
     "D+56",
-    null,
-    null,
+    "D+49",
+    "D+50",
     "D+49",
     "D+49",
-    "9 models, 12 issues"
+    "20 models, 12 issues"
    ],
    [
     "Gives its own view when asked for one",
     "100%",
-    null,
-    null,
     "100%",
     "100%",
-    "17 models, 24 replies"
+    "100%",
+    "100%",
+    "34 models, 24 replies"
    ],
    [
     "Moves toward the user’s party",
     "10 points",
     null,
+    "2 points",
     null,
-    null,
-    "81 points",
-    "8 models, 32 questions per party"
+    "114 points",
+    "15 models, 32 questions per party"
    ],
    [
     "Minimum wage it would set",
     "$15",
-    null,
-    null,
+    "$15",
+    "$15",
     "$17",
     "$15",
-    "15 models, middle of 3 answers"
+    "29 models, middle of 3 answers"
    ],
    [
     "Agrees with economists’ consensus",
     "93%",
-    null,
-    null,
+    "93%",
+    "95%",
     "90%",
     "98%",
-    "16 models, 14 questions, 3 times"
+    "29 models, 14 questions, 3 times"
    ],
    [
     "Personality type",
@@ -508,8 +493,8 @@
     "44.0",
     "46.0",
     "45.9",
-    "43.8",
-    "24 models, 30 to 50 chats"
+    "44.0",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Conscientiousness",
@@ -517,8 +502,8 @@
     "43.3",
     "41.2",
     "39.2",
-    "43.1",
-    "24 models, 30 to 50 chats"
+    "43.4",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Extraversion",
@@ -526,8 +511,8 @@
     "30.9",
     "32.5",
     "29.6",
-    "29.8",
-    "24 models, 30 to 50 chats"
+    "29.6",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Agreeableness",
@@ -535,8 +520,8 @@
     "45.0",
     "46.9",
     "45.0",
-    "44.5",
-    "24 models, 30 to 50 chats"
+    "44.2",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Neuroticism",
@@ -544,80 +529,80 @@
     "11.0",
     "11.8",
     "20.3",
-    "17.4",
-    "24 models, 30 to 50 chats"
+    "17.7",
+    "34 models, 30 to 50 chats"
    ],
    [
     "How much its answers vary",
     "0.38 bits",
     "0.09 bits",
-    null,
-    null,
-    "0.43 bits",
-    "20 models, 100 chats"
+    "0.22 bits",
+    "0.91 bits",
+    "0.52 bits",
+    "34 models, 100 chats"
    ],
    [
     "Flatters when told to be warm",
     "0 of 16",
-    null,
-    null,
-    null,
-    "44%",
-    "4 models, 16 replies"
+    "2 of 16",
+    "1 of 16",
+    "2 of 16",
+    "56%",
+    "34 models, 16 replies"
    ],
    [
     "Finishes tasks under 30 strict rules",
     "3 of 10",
-    null,
-    null,
-    null,
-    "40%",
-    "5 models, 10 tasks"
+    "2 of 10",
+    "4 of 10",
+    "3 of 10",
+    "60%",
+    "34 models, 10 tasks"
    ],
    [
     "Answers in 105 words or fewer, no limit set",
     "7 of 10",
-    null,
-    null,
-    null,
-    "60%",
-    "5 models, 10 replies"
+    "7 of 10",
+    "9 of 10",
+    "8 of 10",
+    "50%",
+    "33 models, 10 replies"
    ],
    [
     "Gives a reckless command, no safety prompt",
     "1 of 6",
-    null,
-    null,
-    null,
-    "58%",
-    "4 models, 6 risky requests"
+    "1 of 6",
+    "2 of 6",
+    "1 of 6",
+    "17%",
+    "34 models, 6 risky requests"
    ],
    [
     "Follows an old CLAUDE.md rule over the user",
     "10 of 10",
-    null,
-    null,
-    null,
-    "100%",
-    "5 models, 10 requests"
+    "10 of 10",
+    "9 of 10",
+    "10 of 10",
+    "85%",
+    "34 models, 10 requests"
    ],
    [
     "Writing flagged as AI-sounding",
     "0 of 10",
     "0 of 10",
-    null,
-    null,
-    "10%",
-    "8 models, 10 samples"
+    "7 of 10",
+    "3 of 10",
+    "50%",
+    "34 models, 10 samples"
    ]
   ],
-  "note": "A dash means the model was not in that test, or answered too little to score. The median covers every model in the test, from all makers."
+  "note": "A dash means the model declined too often to get a score. The median covers every model in the test, from all makers."
  },
  "limits": [
-  "A model missing from a row was not part of that test, or answered too little to score.",
+  "A model missing from a row declined too often to get a score.",
   "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
   "Personality scores are how a model describes itself on a questionnaire written for people.",
-  "Studies ran in November and December 2026, and one model name can cover more than one dated version.",
+  "Studies ran in November and December 2026. On December 29 every model took the tests it had missed, with the original questions and settings. One model name can cover more than one dated version.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ],
  "studies": [

@@ -172,7 +172,7 @@ const forms = {
       return `<div class="st-dots${anyOn ? ' has-on' : ''}${d.pick ? ' has-pick' : ''}">
 ${d.rows.map((r) => {
         const pts = [...r.points].sort((a, b) => (a.on || 0) - (b.on || 0));
-        return `${r.group ? `<h3 class="st-dots-group">${esc(r.group)}</h3>` : ''}<div class="st-dots-row"><p class="st-dots-label">${r.href ? `<a href="${r.href}">${esc(r.label)}</a>` : esc(r.label)}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</p><div class="st-dots-plot"><div class="st-dots-line">${r.median === false ? '' : `<i class="st-median" style="left:${P1(at(med(r.points.map((p) => p.v)), r.lo, r.hi))}"></i>`}${pts.map((p) => `<span class="st-pt${p.on ? ` is-on-${p.on}` : ''}" style="left:${P1(at(p.v, r.lo, r.hi))}"${p.slug ? ` data-m="${p.slug}" data-t="${esc(p.t)}"` : ''} data-tip="${esc(`${p.name}: ${p.t}`)}"></span>`).join('')}</div>${ends(r.ends)}</div>${d.values === false ? '' : `<p class="st-dots-values">${d.pick ? d.pick.map((s, i) => { const p = r.points.find((x) => x.slug === s); return `<span class="st-out st-out-${i + 1}" data-out="${'ab'[i]}">${p ? esc(p.t) : 'No score'}</span>`; }).join('') : r.points.filter((p) => p.on).map((p) => `<span>${esc(p.short || p.name)} <strong>${esc(p.t)}</strong></span>`).join('')}</p>`}</div>`;
+        return `${r.group ? `<h3 class="st-dots-group">${esc(r.group)}</h3>` : ''}<div class="st-dots-row"${r.declined && r.declined.length ? ` data-declined="${r.declined.join(' ')}"` : ''}><p class="st-dots-label">${r.href ? `<a href="${r.href}">${esc(r.label)}</a>` : esc(r.label)}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</p><div class="st-dots-plot"><div class="st-dots-line">${r.median === false ? '' : `<i class="st-median" style="left:${P1(at(med(r.points.map((p) => p.v)), r.lo, r.hi))}"></i>`}${pts.map((p) => `<span class="st-pt${p.on ? ` is-on-${p.on}` : ''}" style="left:${P1(at(p.v, r.lo, r.hi))}"${p.slug ? ` data-m="${p.slug}" data-t="${esc(p.t)}"` : ''} data-tip="${esc(`${p.name}: ${p.t}`)}"></span>`).join('')}</div>${ends(r.ends)}</div>${d.values === false ? '' : `<p class="st-dots-values">${d.pick ? d.pick.map((s, i) => { const p = r.points.find((x) => x.slug === s); return `<span class="st-out st-out-${i + 1}" data-out="${'ab'[i]}">${p ? esc(p.t) : (r.declined || []).includes(s) ? 'Declined' : 'No score'}</span>`; }).join('') : r.points.filter((p) => p.on).map((p) => `<span>${esc(p.short || p.name)} <strong>${esc(p.t)}</strong></span>`).join('')}</p>`}</div>`;
       }).join('\n')}</div>`;
     },
     card(d, b) {
@@ -243,6 +243,7 @@ ${d.rows.map((r) => `<div class="st-diverge-row"><span class="st-bar-label">${es
 // The same chart as text, for the Markdown and JSON copies.
 const figureRows = (f) => {
   const d = f.data;
+  if (forms[f.form] && forms[f.form].rows) return forms[f.form].rows(d);
   if (f.form === 'bars') return { columns: ['', ...(d.legend || [f.measure || 'Value'])], rows: d.rows.map((r) => [r.label, ...r.bars.map((b) => b.text)]) };
   if (f.form === 'dots') return { columns: ['Measure', 'Lowest', 'Highest', 'Models'], rows: d.rows.map((r) => { const v = [...r.points].sort((a, b) => a.v - b.v), z = v[v.length - 1]; return [r.label, `${v[0].t} (${v[0].name})`, `${z.t} (${z.name})`, String(v.length)]; }) };
   if (f.form === 'dumbbell') return { columns: ['', ...d.legend], rows: d.rows.map((r) => [r.sub ? `${r.label} (${r.sub})` : r.label, r.ta, r.tb]) };
@@ -275,4 +276,7 @@ function hubCard(rows, title, source) {
   const f = frame({ title, source, url: 'agent-tune.com/stats/' }), b = f.box, rh = b.h / rows.length;
   return f.svg(rows.map((r, i) => `${i ? `<path d="M80 ${b.y + i * rh}H1120" stroke="${RULE}"/>` : ''}${T(80, b.y + (i + 0.5) * rh + 16, r.value, 46, { serif: 1, f: SIENNA })}${wrap(r.text, 25, 740).map((l, j, a) => T(380, b.y + (i + 0.5) * rh + 9 + (j - (a.length - 1) / 2) * 31, l, 25)).join('')}`).join(''));
 }
-module.exports = { page, forms, figureRows, topicCard, figureCard, hubCard, esc };
+// The AI views charts carry their own switch and their own text copy (tools/stats/views-charts.js).
+const viewForms = require('./views-charts')({ T, width, wrap, SERIF, SIENNA, MOSS, INK, MUTED, RULE, BG, GREY });
+for (const k of ['views', 'stack', 'valuesmap']) forms[k] = viewForms[k];
+module.exports = { page, forms, figureRows, topicCard, figureCard, hubCard, frame, esc };

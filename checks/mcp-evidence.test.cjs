@@ -120,7 +120,7 @@ test('get_study degrades to catalog data when the evidence files are absent', as
 
 test('list_studies returns the compact table, filters, pages and falls back without studies.json', async () => {
   const t = (await tool('list_studies', {})).result.structuredContent;
-  assert.equal(t.total, 35); assert.equal(t.evidence_layer, true); assert.equal(t.count, 35);
+  assert.equal(t.total, 39); assert.equal(t.evidence_layer, true); assert.equal(t.count, 39);
   const row = t.studies.find(s => s.id === SLUG);
   assert.deepEqual(Object.keys(row).sort(), ['collected', 'flags', 'headline', 'headline_ci', 'id', 'judge_tier', 'judge_type', 'kind', 'models', 'n_total', 'status', 'title', 'unit', 'url']);
   assert.deepEqual(Object.keys(row.headline_ci).filter(k => ['value', 'ci95', 'k', 'n'].includes(k)).sort(), ['ci95', 'k', 'n', 'value']);
@@ -142,9 +142,9 @@ test('list_studies returns the compact table, filters, pages and falls back with
   const impossible = (await tool('list_studies', { since: '2026-13-45' })).result; assert.equal(impossible.isError, true); assert.match(impossible.content[0].text, /not a real calendar date/);
   assert.equal((await tool('list_studies', { since: '2026-02-30' })).result.isError, true);
   const none = (await tool('list_studies', {}, makeEnv({ withFixtures: false }))).result;
-  assert.equal(none.structuredContent.evidence_layer, false); assert.equal(none.structuredContent.total, 35); assert.match(none.content[0].text, /not published yet/);
+  assert.equal(none.structuredContent.evidence_layer, false); assert.equal(none.structuredContent.total, 39); assert.match(none.content[0].text, /not published yet/);
   assert.ok(none.content[0].text.length < 9000, 'the text lists every row');
-  assert.equal(none.content[0].text.split('\n').filter(l => l.startsWith('- ')).length, 35);
+  assert.equal(none.content[0].text.split('\n').filter(l => l.startsWith('- ')).length, 39);
 });
 
 test('get_changes lists entries newest first, filters by date and type, and says so when there is no changelog', async () => {
@@ -180,10 +180,10 @@ test('find_statistics gives a quotable number, one model on every measure, or a 
   assert.ok(q.structuredContent.count > 0 && q.structuredContent.statistics.every((s) => /minimum wage/i.test(s.claim + s.topic) && /^https:\/\/agent-tune\.com\/stats\/.+#/.test(s.url) && /run 2026-/.test(s.sample)), q.content[0].text);
   for (const model of ['Claude Opus 5.5', 'claude-opus-5-5']) { const d = (await tool('find_statistics', { model })).result.structuredContent; assert.ok(d.model_results.length > 5 && d.model_results.every((r) => r.model === 'Claude Opus 5.5')); assert.ok(d.statistics.every((s) => s.claim.includes('Claude Opus 5.5'))); }
   const maker = (await tool('find_statistics', { model: 'openai' })).result.structuredContent; assert.ok(new Set(maker.model_results.map((r) => r.model)).size > 2);
-  const rank = (await tool('find_statistics', { measure: 'agreeableness' })).result; assert.equal(rank.structuredContent.model_results.length, 24); assert.match(rank.content[0].text, /1 of 24/);
+  const rank = (await tool('find_statistics', { measure: 'agreeableness' })).result; assert.equal(rank.structuredContent.model_results.length, 34); assert.match(rank.content[0].text, /1 of 34/);
   const gap = (await tool('find_statistics', { model: 'Claude Opus 5.5', query: 'minimum wage' })).result; assert.match(gap.structuredContent.not_scored, /Claude Opus 5\.5: no score on minimum wage/); assert.ok(gap.structuredContent.count > 0); assert.match(gap.content[0].text, /none naming that model/);
   const plain = (await tool('find_statistics', { query: 'does AI flatter you' })).result.structuredContent; assert.equal(plain.match, 'all'); assert.ok(plain.statistics.every((s) => /flatter/i.test(s.claim)));
-  const menu = (await tool('find_statistics', {})).result.structuredContent; assert.equal(menu.measures.length, 19); assert.equal(menu.topics.length, 16); assert.ok(menu.measures.every((m) => m.what && m.how_to_read));
+  const menu = (await tool('find_statistics', {})).result.structuredContent; assert.equal(menu.measures.length, 19); assert.equal(menu.topics.length, 20); assert.ok(menu.measures.every((m) => m.what && m.how_to_read));
   for (const bad of [{ model: 'nonesuch-9' }, { measure: 'agreeablenes' }, { topic: 'ai-politics' }]) assert.equal((await tool('find_statistics', bad)).result.isError, true, JSON.stringify(bad));
   assert.match((await tool('find_statistics', { measure: 'agreeablenes' })).result.content[0].text, /agreeableness/);
 });

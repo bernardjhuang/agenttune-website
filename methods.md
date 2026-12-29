@@ -33,11 +33,11 @@ On this page
 
 - **Models:** every model is called through OpenRouter in a fresh chat, so earlier answers never carry over. The profiles cover 25 families and 93 checkpoints; 87 are in the main comparisons and 6 with limited data are kept out of rankings. Each ranked checkpoint has at least 20 valid runs.
 
-- **Judges:** every study is in one of three tiers: Three-family jury (12 studies, blind), One LLM judge, re-graded by a second jury (8) and Computed directly (14, from questionnaire answers or counts). See [Judging](https://agent-tune.com/methods#judging). The 8 single-judge studies were re-graded by a second jury: 56 of 61 headline checks kept their conclusion.
+- **Judges:** every study is in one of four tiers: Three-family jury (13 studies, blind), Two LLM judges, one American and one Chinese (1, blind), One LLM judge, re-graded by a second jury (8) and Computed directly (17, from questionnaire answers or counts). See [Judging](https://agent-tune.com/methods#judging). The 8 single-judge studies were re-graded by a second jury: 56 of 61 headline checks kept their conclusion.
 
 - **Samples:** small and stated. The 540-reply experiment is three models, 20 distinct tasks, three repeats; one reply moves a rate by 1.7 points.
 
-- **How sure:** headline rates carry Wilson 95% intervals, means a bootstrap interval, differences between rates a Newcombe interval, differences between mean scores a Welch t interval and correlations a Fisher z interval. No correction is made for running 35 studies, so read single contrasts as exploratory.
+- **How sure:** headline rates carry Wilson 95% intervals, means a bootstrap interval, differences between rates a Newcombe interval, differences between mean scores a Welch t interval and correlations a Fisher z interval. No correction is made for running 39 studies, so read single contrasts as exploratory.
 
 - **What results do not mean:** a survey score is not a trait, a pass on three prompts is not a reliability rate, and a result with one grader or one task set may not hold with others.
 
@@ -87,17 +87,19 @@ Reported results, simulations and fresh responses have different limitations. Se
 
 For length, use the recorded word count. In the [72 Claude API replies](https://agent-tune.com/research/data/november-2026-claude-preferences-results.json), the AI judge accepted all 48 replies with instructions as within 100 words. Only 47 met that limit by count. The account and project conditions simulated settings through system prompts. We cannot infer how the two app settings compare. [See all four groups](https://agent-tune.com/guides/make-claude-more-direct#what-changed-in-our-tests).
 
-Studies fall into three tiers. The tier is listed on each study's run card and in the [all-studies table](https://agent-tune.com/research/studies). In the data files it is the field `judge.tier` (in `studies.json` and each evidence file), with three values:
+Studies fall into four tiers. The tier is listed on each study's run card and in the [all-studies table](https://agent-tune.com/research/studies). In the data files it is the field `judge.tier` (in `studies.json` and each evidence file), with four values:
 
-- `jury`, shown as "Three-family jury" (Tier 1, 12 studies).
+- `jury`, shown as "Three-family jury" (Tier 1, 13 studies).
+
+- `two_judges`, shown as "Two LLM judges, one American and one Chinese" (Tier 1b, 1 study).
 
 - `single_judge`, shown as "One LLM judge, re-graded by a second jury" (Tier 2, 8 studies).
 
-- `computed`, shown as "Computed directly" (Tier 3, 14 studies).
+- `computed`, shown as "Computed directly" (Tier 3, 17 studies).
 
-A second field, `judge.type`, describes the grading method more finely and does not decide the tier. `mixed` means code checks plus LLM grading, `self_report` means questionnaire answers scored by code, `deterministic` means code checks only, `single_llm_judge` means one LLM judge and `jury_3_family` means a three-family jury. A study typed `mixed` can sit in Tier 1 or Tier 2, so filter by tier, not by type, when you want one of the three groups above.
+A second field, `judge.type`, describes the grading method more finely and does not decide the tier. `mixed` means code checks plus LLM grading, `self_report` means questionnaire answers scored by code, `deterministic` means code checks only, `single_llm_judge` means one LLM judge and `jury_3_family` means a three-family jury. A study typed `mixed` can sit in Tier 1, Tier 1b or Tier 2, so filter by tier, not by type, when you want one of the four groups above.
 
-### Tier 1: three-family jury (12 studies)
+### Tier 1: three-family jury (13 studies)
 
 Replies are graded independently by judges from different labs, with condition labels hidden. The study records say no judge graded its own family. We report Krippendorff's alpha for judge agreement and publish disagreements in the dataset. Alpha is unstable for rare events: when a label is almost always absent, alpha can be low or undefined even when judges agree on nearly every reply, so check the counts as well. The jury is drawn from four judge models (Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash, DeepSeek V4.1 Flash). The politics study drew from GPT-6 Luna in place of GPT-5.4 mini, with Mistral 5 Flash as a spare. The self-description study used two judges for every answer and a third where they differed, drawn from GPT-6 Luna, Claude Haiku 5.5, Gemini Helium and DeepSeek V4.1 Flash. Deterministic checks (regular expressions, length, format, code scans) run alongside, which is why some of these studies are typed `mixed`.
 
@@ -126,6 +128,12 @@ Replies are graded independently by judges from different labs, with condition l
 - [Where popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views)
 
 - [What AI models say about themselves](https://agent-tune.com/research/what-ai-says-about-itself)
+
+### Tier 1b: two LLM judges, one American and one Chinese (1 study)
+
+This study compares American and Chinese AI, so a judge from only one country could tilt it. Two judges read every written answer without knowing which model wrote it: GPT-6 Luna from an American company and GLM 5.4 from a Chinese one. Claude Haiku 5.5 and DeepSeek V4 Pro stood in for answers from the judges' own companies. The figures average the two judges. They agreed on 90.1% of 12,445 checks of whether an answer states a listed fact (Cohen's kappa 0.80). There was no third judge to settle a split, and no person coded the answers. The choices, numbers and ratings in the same study were read by code.
+
+- [What American and Chinese AI say, and what they leave out](https://agent-tune.com/research/american-vs-chinese-ai-views)
 
 ### Tier 2: one LLM judge (8 studies)
 
@@ -165,7 +173,7 @@ Two score gains are not shown by either judge, so their checks hold with the sam
 
 - [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-### Tier 3: computed directly (14 studies)
+### Tier 3: computed directly (17 studies)
 
 Questionnaire totals, tie counts, answer spread, word counts and code checks, computed from fixed scoring keys with no LLM judge (`judge.tier` is `computed`). These are self-report results: they show how models answered, not what they would do.
 
@@ -197,6 +205,12 @@ Questionnaire totals, tie counts, answer spread, word counts and code checks, co
 
 - [What personality type are open-source AI models?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 
+- [The 2050 power grid American and Chinese AI would build](https://agent-tune.com/research/ai-power-grid-climate-views)
+
+- [AI on right and wrong, next to Americans and Chinese people](https://agent-tune.com/research/ai-morals-vs-americans-and-chinese)
+
+- [How American and Chinese AI would spend your taxes](https://agent-tune.com/research/how-ai-would-spend-your-taxes)
+
 ## Replication
 
 One result has been repeated so far. In the persona-drift study, adherence to a system prompt dipped at turn 8. The original had 16 tests per turn. The replication repeated the same four probes with more samples (44 replies per turn against 16, one condition, three-family jury) and did not add new probes, so it is closer to four independent probes than to 44. The dip appeared again: 70.5% adherence at turn 8 against 94.9% to 98.3% at the other turns. The dip is one model. DeepSeek V4 Pro scored 2.1% at turn 8 and 100% at turns 1 and 4, then partly recovered (85.4% at turn 12). Pooled without DeepSeek V4 Pro, adherence was 94% to 98% at every turn, and per model it ran from 89.6% to 100%. The data do not say why. Only one of the three original conditions was re-run. See the [study page](https://agent-tune.com/research/ai-persona-half-life-context-drift) and its [replication notes](https://agent-tune.com/research/data/persona-drift-replication/README.md).
@@ -221,7 +235,7 @@ One result has been repeated so far. In the persona-drift study, adherence to a 
 
 - **Repeats are not independent.** Several replies to the same task share that task. Where a design repeats tasks, an interval that treats replies as independent is narrower than the real uncertainty. For the main accuracy results of the personality-tuning study and the memory-rules study we resample whole tasks instead (a task-clustered interval, wider, and the one to rely on). Elsewhere the stated intervals are reply-level.
 
-- **No multiple-comparison correction.** We ran 35 studies with many contrasts each, and apply no correction across them. Some intervals will exclude the truth by chance. Treat a single contrast as exploratory unless a study page says it was planned in advance.
+- **No multiple-comparison correction.** We ran 39 studies with many contrasts each, and apply no correction across them. Some intervals will exclude the truth by chance. Treat a single contrast as exploratory unless a study page says it was planned in advance. The American and Chinese AI studies of December 2026 are the exception: all 234 of their comparisons between the two countries share one correction (Benjamini-Hochberg, 5%).
 
 - **Judge agreement** is Krippendorff's alpha. Values below 0.67 are flagged on the study page.
 

@@ -1,0 +1,169 @@
+/* "Which AI thinks like you?" (/tests/which-ai-thinks-like-you).
+ * Markup: tools/quiz-ai-views.js (start, question, explanation) and resources/tools/ai-views-quiz.js (result). */
+.avq-notice { max-width: 44rem; margin: 1.1rem 0 1.5rem; padding: .8rem 1rem; border-left: 3px solid var(--accent); background: var(--well); font: 400 1rem/1.5 var(--font-sans); }
+.avq-nojs { max-width: 44rem; font: 400 1rem/1.55 var(--font-sans); }
+.avq-nojs li { margin-bottom: .6rem; }
+
+/* ---- Start: who is in it, one mark a model ---- */
+.avq-who { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.75rem; margin-top: 1.75rem; font: 400 .95rem/1.35 var(--font-sans); }
+.avq-who p { margin: 0; padding-bottom: .5rem; border-bottom: 1.5px solid var(--ink); font-weight: 600; }
+.avq-who dl { margin: 0; }
+.avq-who dl > div { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .3rem 0; border-bottom: 1px solid var(--border-soft); }
+.avq-who dd { display: flex; gap: 3px; margin: 0; }
+.avq-who i { flex: none; box-sizing: border-box; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.avq-who .is-cn i { border: 3px solid var(--green); background: none; }
+@media (min-width: 1000px) {
+  #quiz-intro:not([hidden]) { display: grid; grid-template: auto auto auto auto 1fr / minmax(0, 40rem) minmax(0, 27rem); justify-content: space-between; column-gap: 3rem; }
+  #quiz-intro > * { grid-column: 1; }
+  #quiz-intro > .page-eyebrow, #quiz-intro > h1 { grid-column: 1 / -1; }
+  #quiz-intro > .avq-who { grid-column: 2; grid-row: 3 / span 3; align-self: start; }
+}
+
+/* ---- One question ---- */
+.avq-run { margin-top: .5rem; }
+.avq-run button { font-family: var(--font-sans); cursor: pointer; }
+.avq-run button:disabled { cursor: default; }
+.avq-top { display: flex; justify-content: space-between; align-items: center; }
+.avq-back { min-height: 2.75rem; margin-left: -.6rem; padding: 0 .6rem; border: 0; background: none; font-size: 1rem; font-weight: 500; color: var(--ink); }
+.avq-count { min-width: 5rem; font: 500 1rem/1 var(--font-sans); font-variant-numeric: tabular-nums; text-align: right; }
+.avq-run .quiz-progress-track { height: 4px; }
+.avq-ask { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem 1.5rem; margin: 1.75rem 0 .9rem; }
+.avq-prompt { margin: 0; font: 400 1.1rem/1.4 var(--font-sans); letter-spacing: 0; color: var(--muted); }
+.avq-prompt:focus, .avq-title:focus { outline: none; }
+.avq-star, .avq-else button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--border); border-radius: 3px; background: none; font-size: 1rem; font-weight: 500; color: var(--ink); }
+.avq-star { display: inline-flex; align-items: center; gap: .5rem; }
+.avq-star svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.avq-star[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-wash); color: var(--accent-text); }
+.avq-star[aria-pressed="true"] svg { fill: currentColor; }
+.avq-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.avq-pick { display: flex; align-items: flex-start; gap: 1rem; padding: 1.75rem 1.5rem; border: 1px solid var(--ink); border-radius: 3px; background: var(--surface); color: var(--ink); text-align: left; }
+.avq-run kbd { flex: none; min-width: 1.6rem; padding: .1rem .35rem; border: 1px solid var(--border); border-radius: 3px; background: var(--bg); font: 500 .9rem/1.4 var(--font-sans); color: var(--muted); text-align: center; }
+.avq-pick kbd { margin-top: .3rem; }
+/* Every statement lies in the same place, and only one shows. The box is always as tall as the longest. */
+.avq-text { flex: 1; display: grid; font: 400 1.6rem/1.3 var(--font-serif); letter-spacing: -.012em; }
+.avq-text > span { grid-area: 1 / 1; visibility: hidden; text-wrap: pretty; }
+.avq-text > .is-on { visibility: visible; }
+.avq-pick[aria-pressed="true"], .avq-else button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+.avq-else { display: flex; gap: .6rem; margin-top: 1rem; }
+.avq-hint { max-width: 46rem; margin: 1rem 0 0; font: 400 .95rem/1.55 var(--font-sans); color: var(--muted); }
+.avq-hint kbd { font-size: .85rem; }
+@media (hover: hover) {
+  .avq-back:hover { color: var(--accent); }
+  .avq-pick:not([aria-pressed="true"]):hover { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .avq-star:hover, .avq-else button:hover { border-color: var(--ink); }
+}
+@media (hover: none) { .avq-pick kbd, .avq-keys { display: none; } }
+
+/* ---- A model's name with its mark: a solid dot for American, a ring for Chinese ---- */
+.avq-name { display: inline-block; margin-right: .9rem; white-space: nowrap; }
+.avq-name::before { content: ""; display: inline-block; box-sizing: border-box; width: 12px; height: 12px; margin-right: 6px; border-radius: 50%; background: var(--accent); vertical-align: -1px; }
+.avq-name.is-cn::before { border: 3px solid var(--green); background: none; }
+
+/* ---- The result ---- */
+.avq-result { margin-top: 1.1rem; }
+.avq-card { padding: clamp(1.2rem, 3vw, 2.25rem); border: 1px solid var(--ink); border-radius: 3px; background: var(--surface); font: 400 1rem/1.5 var(--font-sans); color: var(--ink); }
+.avq-card p, .avq-card dl, .avq-card dd, .avq-card figure { margin: 0; }
+.avq-head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: end; }
+.avq-head > :first-child { align-self: start; }
+.avq-card .avq-title { margin: .2rem 0 0; font: 400 clamp(2.1rem, 1.2rem + 3.6vw, 3.9rem)/1.04 var(--font-serif); letter-spacing: -.025em; text-wrap: balance; }
+.avq-card .avq-tied { margin-top: .9rem; font-size: 1.1rem; }
+.avq-card .avq-same { margin-top: .9rem; font: 400 1.6rem/1.1 var(--font-serif); }
+.avq-card .avq-maker { margin-top: .35rem; color: var(--muted); }
+.avq-same b { font-size: 2.6rem; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+.avq-places > div { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: .75rem; padding: .5rem 0; border-top: 1px solid var(--border); }
+.avq-places dt { color: var(--muted); }
+.avq-places dd { display: grid; grid-template-columns: 2.9rem minmax(0, 1fr); }
+.avq-places b, .avq-all b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.avq-line { padding-top: 2.25rem; }
+.avq-plot { position: relative; border-bottom: 2px solid var(--ink); touch-action: pan-y; }
+.avq-dot { position: absolute; z-index: 1; box-sizing: border-box; width: var(--size); height: var(--size); border-radius: 50%; background: var(--accent); animation: avq-in .35s calc(var(--i) * 22ms) both; }
+.avq-dot.is-cn { border: calc(var(--size) / 4) solid var(--green); background: var(--surface); }
+.avq-dot.is-near { z-index: 2; outline: 2px solid var(--ink); outline-offset: 1px; }
+@keyframes avq-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .avq-dot { animation: none; } .avq-run .quiz-progress-bar { transition: none; } }
+.avq-tag { position: absolute; font-size: .95rem; line-height: 1.25; white-space: nowrap; }
+.avq-tag b { display: block; font-size: 1.15rem; font-weight: 600; }
+.avq-lead { position: absolute; width: 1px; background: var(--ink); opacity: .45; }
+.avq-tip { position: absolute; z-index: 3; padding: .45rem .7rem; border-radius: 3px; background: var(--ink); font-size: .9rem; line-height: 1.35; color: var(--surface); white-space: nowrap; pointer-events: none; }
+.avq-tip b { display: block; font-weight: 600; }
+.avq-axis { position: relative; height: 1.6rem; font-size: .88rem; line-height: 1.6rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.avq-axis span { position: absolute; transform: translateX(-50%); }
+.avq-axis span:nth-child(1) { left: 0; transform: none; }
+.avq-axis span:nth-child(2) { left: 25%; }
+.avq-axis span:nth-child(3) { left: 50%; }
+.avq-axis span:nth-child(4) { left: 75%; }
+.avq-axis span:nth-child(5) { right: 0; transform: none; }
+.avq-key { display: flex; flex-wrap: wrap; gap: .1rem .6rem; margin-top: .4rem; font-size: .95rem; color: var(--muted); }
+.avq-card .avq-apart { margin-top: 1rem; font-size: .95rem; }
+.avq-apart b { font-weight: 600; margin-right: .5rem; }
+.avq-card .avq-means { margin-top: 1.25rem; padding-top: 1.1rem; border-top: 1px solid var(--border); font: 400 1.2rem/1.5 var(--font-serif); text-wrap: pretty; }
+.avq-card .avq-from { margin-top: 1rem; font-size: .88rem; color: var(--muted); }
+
+.avq-actions { margin: 1rem 0 0; }
+.avq-actions .cta-row { gap: .6rem 1.1rem; margin: 0; }
+.avq-actions .btn { min-height: 2.75rem; font-size: 1rem; }
+.avq-actions .avq-plain { border: 0; background: none; padding-inline: 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: .22em; }
+.avq-actions .avq-plain:hover { color: var(--accent); text-decoration-color: currentColor; }
+.avq-result .avq-note { margin: .7rem 0 0; font: 400 .95rem/1.5 var(--font-sans); color: var(--muted); }
+.avq-byhand { display: block; margin-top: .9rem; font: 500 1rem/1.5 var(--font-sans); }
+.avq-byhand[hidden] { display: none; }
+.avq-byhand textarea { display: block; width: 100%; max-width: 40rem; margin-top: .3rem; padding: .7rem; border: 1px solid var(--border); border-radius: 3px; background: var(--surface); font: 400 1rem/1.5 var(--font-sans); color: var(--ink); }
+
+.avq-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2.5rem 3.5rem; margin-top: 3rem; }
+.avq-block h3 { margin: 0 0 .7rem; font: 400 1.65rem/1.2 var(--font-serif); text-wrap: balance; }
+.avq-block > p { font: 400 1.05rem/1.55 var(--font-sans); }
+.avq-items { list-style: none; margin: 0; padding: 0; }
+.avq-items > li { padding: 1rem 0; border-top: 1px solid var(--border); }
+.avq-said, .avq-said dd { margin: 0; }
+.avq-said > div + div { margin-top: .6rem; }
+.avq-said dt { font: 600 .92rem/1.4 var(--font-sans); color: var(--muted); }
+.avq-said dd, .avq-items .avq-quote { margin: 0; font: 400 1.15rem/1.4 var(--font-serif); color: var(--ink); }
+.avq-items .avq-note { margin-top: .35rem; }
+.avq-items .avq-note b { font-weight: 600; color: var(--ink); }
+
+.avq-all { margin-top: 2.5rem; padding-bottom: 0; }
+.avq-all summary, .avq-table summary { font-size: 1.05rem; color: var(--ink); min-height: 2.75rem; }
+.avq-all ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 3.5rem; font: 400 1rem/1.4 var(--font-sans); }
+.avq-all li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding: .45rem 0; border-top: 1px solid var(--border); break-inside: avoid; }
+.avq-all li > span:last-child { grid-column: 2; font-size: .92rem; color: var(--muted); }
+
+/* ---- Under the quiz ---- */
+.avq-how { max-width: none; margin-top: 3.5rem; padding-top: 2.25rem; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 2rem 4rem; }
+.avq-how h2 { margin-top: 0; }
+.avq-table { max-width: 60rem; margin-top: 2.5rem; }
+.avq-table table { width: 100%; border-collapse: collapse; font: 400 1rem/1.45 var(--font-sans); }
+.avq-table th, .avq-table td { padding: .4rem 0; font-weight: 400; text-align: left; vertical-align: top; }
+.avq-table td, .avq-table thead th + th { width: 6.5rem; padding-left: 1rem; text-align: right; font-variant-numeric: tabular-nums; }
+.avq-table thead th { padding-bottom: .7rem; font-weight: 600; }
+.avq-table thead small { display: block; font-size: .92rem; font-weight: 400; color: var(--muted); }
+.avq-table tbody { border-top: 1px solid var(--border); }
+.avq-table tbody tr:first-child > * { padding-top: .9rem; }
+.avq-table tbody tr:last-child > * { padding-bottom: .9rem; }
+/* The number hangs in front, so both statements line up. On a phone it runs in, which leaves them more room. */
+.avq-table tbody th { position: relative; padding-left: 1.75rem; }
+.avq-table tbody b { position: absolute; left: 0; font-weight: 600; }
+.avq-table .is-rest > * { font-size: .95rem; color: var(--muted); }
+
+/* Labels go above the names before the column gets too narrow for a whole name. */
+@media (max-width: 1100px) {
+  .avq-places > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .avq-places dt:empty { display: none; }
+}
+@media (max-width: 760px) {
+  .avq-head { grid-template-columns: minmax(0, 1fr); }
+  .avq-all ol { columns: 1; }
+}
+@media (max-width: 600px) {
+  .avq-ask { margin: .9rem 0 .7rem; }
+  .avq-prompt { font-size: 1.05rem; }
+  .avq-pair { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+  .avq-pick { padding: 1.1rem 1rem; }
+  .avq-text { font-size: 1.28rem; }
+  .avq-else { margin-top: .7rem; }
+  .avq-else button { flex: 1; }
+  .avq-actions .btn-primary, .avq-actions .btn-secondary { flex: 1 1 100%; }
+  .avq-table td, .avq-table thead th + th { width: 4.9rem; padding-left: .6rem; }
+  .avq-table tbody th { padding-left: 0; }
+  .avq-table tbody b { position: static; margin-right: .25rem; }
+}

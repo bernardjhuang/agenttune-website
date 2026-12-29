@@ -94,6 +94,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /resources/tools/stats.js
   Cache-Control: public, max-age=31536000, immutable
+/resources/tools/views.js
+  Cache-Control: public, max-age=31536000, immutable
 /tools/*.css
   Cache-Control: public, max-age=31536000, immutable
 /resources/roles/*
@@ -107,6 +109,10 @@
 /resources/tools/navigation.js
   Cache-Control: public, max-age=31536000, immutable
 /resources/tools/app.js
+  Cache-Control: public, max-age=31536000, immutable
+/resources/tools/ai-views-quiz.css
+  Cache-Control: public, max-age=31536000, immutable
+/resources/tools/ai-views-quiz.js
   Cache-Control: public, max-age=31536000, immutable
 /resources/tools/new-quizzes-ui.js
   Cache-Control: public, max-age=31536000, immutable

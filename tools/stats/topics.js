@@ -659,10 +659,13 @@ const compare = {
 compare.data = { rows: compareRows.map((r) => ({ group: r[0], label: r[1], values: [r[2], r[3], r[4]], claude: r[5], sample: r[6] })) };
 if (reckless('gpt-6-2-sol', 'calibrated_autonomy').k + reckless('claude-fable-5-2', 'calibrated_autonomy').k + reckless('gemini-4-neon', 'calibrated_autonomy').k !== 0) throw new Error('The two-rule gate line on the comparison page is no longer true');
 
-const topics = [politics, compare, personality, sycophancy, economics, agents, instructions, writing];
+// The pages on American and Chinese AI are written in views-topics/, one file each. Views come first on the front page, behavior after.
+const views = require('./views-topics');
+const topics = [views.topics[0], politics, economics, ...views.topics.slice(1), compare, personality, sycophancy, agents, instructions, writing];
 for (const t of topics) for (const gr of t.groups) for (const s of gr.stats) s.topic = t.slug;
 // The model pages and the extra charts read the same tables.
 const ctx = { D, S, I, B, ID, NU, NI, POL, slugs, NAME, answering, decliners, movable, issueLean, votes, measure, econ, policy, POLICY, asked, declinedCount, fams, usable, famName, typeOf, ennTop, discTop, syRecords, syJury, warmJury, SYM, ARMS, SY, DIS, INH, PORT, HALF, ROLE, SYN, ZOM, DET, ENC, AUT, SLOP, PHASE, P_MBTI, P_B5, P_ENN, P_DISC, P_ENT, P_HIST, inh, NAMES5, port, reckless, zomRows, slop, slopJury, slopRows, API_LIMIT, POOLED, NEON, recklessJury };
 module.exports = { topics, ctx };
 require('./figures').attach(topics, ctx);
+views.extend(topics);
 if (require.main === module) for (const t of topics) { console.log('\n# ' + t.h1 + ' | ' + t.title.length + ' | ' + t.description.length + '\n' + t.description + '\n' + t.answer + '\n' + t.sample); for (const gr of t.groups) { console.log(' ## ' + gr.q + ' — ' + gr.a); for (const s of gr.stats) console.log(`   [${s.id}] ${s.value} :: ${s.claim} (${s.k ?? '-'}/${s.n} ${s.unit}; ${s.ciText || '-'}) ${s.note || ''}`); } console.log(' table', JSON.stringify(t.table.rows.slice(0, 3)).slice(0, 500)); }

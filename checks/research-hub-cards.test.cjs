@@ -60,7 +60,8 @@ test('card descriptions hold no number that is not on the study page and no chan
     for (const tok of numbers(`${c.desc} ${c.title}`)) assert.ok(onPage(page, tok) || exact.includes(tok), `${c.slug}: card number ${tok} is not on the study page`);
     const desc = c.desc.replace(/\s+/g, ' ').toLowerCase();
     for (const [forStudies, before] of befores) {
-      assert.ok(!desc.includes(before.replace(/\s+/g, ' ').trim().toLowerCase()), `${c.slug}: card repeats changelog "before" text: ${before}`);
+      const old = before.replace(/\s+/g, ' ').trim().toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      assert.ok(!new RegExp(`(?<![\\w.,])${old}(?!\\w)`).test(desc), `${c.slug}: card repeats changelog "before" text: ${before}`); // whole words: "34 models" does not repeat "4 models"
       for (const cl of clauses(before)) assert.ok(!desc.includes(cl), `${c.slug}: card repeats a clause of changelog "before" text: ${cl}`);
     }
   }

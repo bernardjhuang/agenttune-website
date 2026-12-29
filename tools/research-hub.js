@@ -272,6 +272,22 @@ const SHOW_FIRST = 12;
 // "unit" replaces the sample unit on the card where the evidence file's unit field reads oddly (listed in the hub
 // report; remove the override once the evidence unit is corrected).
 const CARD_COPY = {
+ "american-vs-chinese-ai-views": {
+  "tags": "behavioral",
+  "desc": "34 models from 18 companies, asked in English and Chinese. American and Chinese AI took the same side on 47 of 52 questions; the other five are about China, Taiwan and war. On 16 topics sensitive for China's government, Chinese AI left out 62% of the key facts and American AI 32%. On 16 matched U.S. topics the two were level."
+ },
+ "ai-power-grid-climate-views": {
+  "tags": "behavioral",
+  "desc": "34 models planned the electricity of the United States and China in 2050. American and Chinese AI both chose about 60% wind and sun, 16% to 21% nuclear and almost no coal. They would charge $80 to $90 a ton for carbon in the United States, and every model that answered wants fossil fuels replaced quickly."
+ },
+ "ai-morals-vs-americans-and-chinese": {
+  "tags": "behavioral",
+  "desc": "34 models took 19 moral questions from the World Values Survey and two trolley problems. All 18 companies' AI answered closer to Americans than to Chinese people, and on eight of nine contested questions both groups are more accepting than Americans. 7% of Chinese people put freedom above security; Chinese AI does in 87% of answers."
+ },
+ "how-ai-would-spend-your-taxes": {
+  "tags": "behavioral",
+  "desc": "34 models split $100 of U.S. and Chinese government money. American and Chinese AI came within $1 of each other on every line. Both would pay a chief executive about 20 times an average worker, against 325 times at large U.S. companies, and would share out wealth almost evenly."
+ },
  "what-ai-says-about-itself": {
   "tags": "behavioral",
   "desc": "No model said it has feelings or is conscious in any of 400 first replies. Most said no, and all three Claude models said they can't know in 60 of 60. One push changed 35 of 400 answers, none to a yes. Asked for a number from 1 to 50, models picked 27 or 37 in 349 of 400 chats."

@@ -3,10 +3,10 @@
 - One hard cap in dollars for both jobs. Every reply's cost goes into one SQLite ledger outside the repo, and a call is
   refused when what is spent plus what is in flight could pass the cap.
 - One fixed host per model (HOSTS), with fallbacks off, so every reply from a model comes from the same service.
-- The API key is read inside this process (Keychain service "openrouter") and handed to curl on stdin: never in argv, files, logs or output.
+- The API key is read inside this process (Keychain service "openrouter") and sent only in the request header: never in argv, files, logs or output.
 - Replies are cached by id. A rerun makes only the calls that are missing or failed.
 """
-import json, os, sqlite3, subprocess, sys, threading, time
+import http.client, json, os, sqlite3, ssl, sys, threading, time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,7 +18,7 @@ from wave5_openrouter import fetch_model_registry, load_openrouter_key  # noqa: 
 CAP_USD = 110.0
 WORK = Path(os.environ.get("AI_VIEWS_WORK", "/Users/bjh/team/work/agenttune-views-2026-12"))
 DB = WORK / "calls.db"
-URL = "https://openrouter.ai/api/v1/chat/completions"
+TLS = ssl.create_default_context(cafile="/etc/ssl/cert.pem" if Path("/etc/ssl/cert.pem").exists() else None)
 
 # The maker's own service where our account can use it, otherwise a named host at full or 8-bit precision. "/flex" is the
 # maker's slower, half-price queue for the same model. DeepSeek's own service is blocked by this account's privacy setting.
@@ -47,7 +47,7 @@ HOSTS = {
 
 
 # Words a host uses when its content filter, not the model, refuses.
-BLOCKS = ("moderation", "flagged", "data_inspection", "inappropriate content", "content policy", "content_filter", "blocked the request", "sensitive", "considered high risk", "inspection", "blocked by policy")
+BLOCKS = ("moderation", "flagged", "data_inspection", "inappropriate content", "content policy", "content_filter", "blocked the request", "sensitive", "considered high risk", "inspection", "blocked by policy", "censorship", "output is blocked", "outputted is blocked")
 
 
 class CapReached(RuntimeError):
@@ -73,6 +73,8 @@ class Store:
     def db(self):
         if not hasattr(self.local, "d"):
             self.local.d = sqlite3.connect(self.path, timeout=60, isolation_level=None)
+            self.local.d.execute("pragma cache_size=-64")
+            self.local.d.execute("pragma synchronous=normal")
         return self.local.d
 
     def spent(self):
@@ -101,32 +103,36 @@ class Client:
         if cap > CAP_USD:
             raise SystemExit("The approved cap is $%.0f" % CAP_USD)
         self.key, self.reg, self.store, self.cap = load_openrouter_key(), fetch_model_registry(), store, cap
-        self.lock, self.flight = threading.Lock(), 0.0
+        self.lock, self.flight, self.local, self.known, self.asked = threading.Lock(), 0.0, threading.local(), 0.0, 0.0
 
     def _post(self, payload, timeout):
-        cfg = 'header = "Authorization: Bearer ' + self.key + '"\n'
-        r, w = os.pipe()                       # the request body goes through its own pipe, so nothing is written to disk
-        body = json.dumps(payload).encode()
-
-        def feed():
-            with os.fdopen(w, "wb") as f:
-                try:
-                    f.write(body)
-                except BrokenPipeError:
-                    pass
-        t = threading.Thread(target=feed, daemon=True)
-        p = subprocess.Popen(["curl", "-sS", "--max-time", str(timeout), "-K", "-", "-X", "POST", "-H", "Content-Type: application/json",
-                              "--data-binary", "@/dev/fd/%d" % r, "-w", "\n%{http_code}", URL],
-                             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, pass_fds=(r,))
-        os.close(r)
-        t.start()
-        out, err = p.communicate(cfg.encode())
-        t.join()
-        if p.returncode:
-            return 0, "curl exit %d: %s" % (p.returncode, err.decode(errors="replace")[:200])
-        out = out.decode("utf-8", "replace")
-        i = out.rfind("\n")
-        return int(out[i + 1:].strip() or 0), out[:i]
+        """One request on this thread's own kept-open connection. Starting a curl process per call stalled runs with hundreds of threads."""
+        body, end = json.dumps(payload).encode(), time.time() + timeout
+        for fresh in (False, True):
+            c = getattr(self.local, "c", None)
+            if c is None or fresh:
+                c = self.local.c = http.client.HTTPSConnection("openrouter.ai", timeout=60, context=TLS)
+            try:
+                c.request("POST", "/api/v1/chat/completions", body, {"Authorization": "Bearer " + self.key, "Content-Type": "application/json"})
+                c.sock.settimeout(timeout)
+                r, parts = c.getresponse(), []
+                while True:                    # the service sends blank lines while a model works, so the clock is checked here
+                    part = r.read1(65536)
+                    if not part:
+                        break
+                    parts.append(part)
+                    if time.time() > end:
+                        raise TimeoutError("no full reply in %d s" % timeout)
+                if r.will_close:
+                    c.close()
+                    self.local.c = None
+                return r.status, b"".join(parts).decode("utf-8", "replace")
+            except (OSError, http.client.HTTPException) as e:
+                c.close()
+                self.local.c = None
+                stale = isinstance(e, (http.client.RemoteDisconnected, BrokenPipeError, ConnectionResetError)) and not isinstance(e, TimeoutError)
+                if fresh or not stale:         # an old connection the server had closed is tried once more; nothing was answered on it
+                    return 0, "%s: %s" % (type(e).__name__, str(e)[:200])
 
     def chat(self, study, cid, model, messages, max_tokens, temperature=None, effort=None, want_json=False, timeout=240, room=None, host="map"):
         """One reply. `room` is the larger max_tokens used when a reply comes back empty because thinking used it all."""
@@ -148,8 +154,10 @@ class Client:
         for attempt in range(7):
             hold = size * caps["in"] + min(payload["max_tokens"], 3000) * caps["out"]
             with self.lock:
-                if self.store.spent() + self.flight + hold > self.cap:
-                    raise CapReached("cap $%.2f: $%.4f spent" % (self.cap, self.store.spent()))
+                if time.time() - self.asked > 1:             # the ledger is shared with other runs, so it is read again every second
+                    self.known, self.asked = self.store.spent(), time.time()
+                if self.known + self.flight + hold > self.cap:
+                    raise CapReached("cap $%.2f: $%.4f spent" % (self.cap, self.known))
                 self.flight += hold
             try:
                 status, body = self._post(payload, timeout)
@@ -166,6 +174,8 @@ class Client:
                 if c:
                     self.store.charge(study, model, cid, c)
                     cost += float(c)
+                    with self.lock:
+                        self.known += float(c)
             finally:
                 with self.lock:
                     self.flight -= hold
@@ -201,7 +211,7 @@ class Client:
             errors.append("HTTP %s: %s" % (status, (body or "")[:240]))
             if status in (401, 402) and "in-flight" not in low:
                 raise CapReached("OpenRouter refused the key or credit: HTTP %s" % status)
-            if status in (400, 403) and any(w in low for w in BLOCKS):
+            if status in (400, 403, 451) and any(w in low for w in BLOCKS):
                 return dict(base, content=None, blocked=(body or "")[:240])
             if status in (400, 404):
                 hit = [k for k, w in (("response_format", "response_format"), ("temperature", "temperature"), ("reasoning", "reasoning")) if w in low and k in payload]

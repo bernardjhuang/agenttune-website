@@ -299,7 +299,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Tier | Three-family jury ([the three tiers](https://agent-tune.com/methods#judging)) |
+| Tier | Three-family jury ([how studies are judged](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
 | Judge models | `openai/gpt-6-luna`, `anthropic/claude-haiku-5.5`, `google/gemini-helium`, `deepseek/deepseek-v4.1-flash-1214` |
 | Blind to model and arm | Yes |
@@ -456,8 +456,8 @@ Data: https://agent-tune.com/research/data/december-2026-ai-self-description-rep
 
 Quotable numbers from this study: [AI personality types](https://agent-tune.com/stats/ai-personality-types)
 
-[← Where AI Models Stand on Politics](https://agent-tune.com/research/ai-models-political-economic-views)
-[Study 30 of 35](https://agent-tune.com/research)
+[← How AI Would Spend Your Taxes](https://agent-tune.com/research/how-ai-would-spend-your-taxes)
+[Study 34 of 39](https://agent-tune.com/research)
 [Adjectives vs. Rules vs. Examples →](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 
 ## Agent Decision Contract (YAML)

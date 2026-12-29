@@ -13,6 +13,8 @@ const { models, hubExplore, choices, PAIR } = require('./stats/models');
 const { page: chart, forms, figureRows, topicCard, figureCard, hubCard, esc } = require('./stats/charts');
 const { month, num, studies } = require('./stats/source');
 const { MODELS, METRICS, types, median, medianText, place } = require('./stats/metrics');
+const views = require('./stats/views-topics');
+const { F: viewFigures } = require('./stats/views-figures');
 
 const ROOT = path.resolve(__dirname, '..');
 const STUDY_COUNT = JSON.parse(fs.readFileSync(path.join(__dirname, 'site-facts.json'), 'utf8')).counts.studies;
@@ -42,7 +44,7 @@ const sampleText = (s) => (s.n == null ? '' : s.k != null ? `${num(s.k)} of ${nu
 const intervalText = (s) => (!s.ciText ? '' : s.ci ? `95% CI ${s.ciText}` : s.ciText);
 const cite = (name, u, d) => `Huang, B. (${d.slice(0, 4)}, ${longDate(d).replace(/, \d{4}$/, '')}). ${name}. AgentTune. ${u}`;
 
-function head({ title, description, u, ogTitle, image, imageAlt, md, json, csv, graph }) {
+function head({ title, description, u, ogTitle, image, imageAlt, md, json, csv, graph, published = PUBLISHED }) {
   if (title.length > 60 || description.length > 160) throw new Error(`Title or description too long: ${title} (${title.length}) / ${description.length}`);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -55,7 +57,7 @@ function head({ title, description, u, ogTitle, image, imageAlt, md, json, csv, 
   <meta property="og:title" content="${esc(ogTitle)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:type" content="article" />
-  <meta property="article:published_time" content="${PUBLISHED}" />
+  <meta property="article:published_time" content="${published}" />
   <meta property="article:modified_time" content="${updated}" />
   <meta property="og:url" content="${u}" />
   <meta property="og:site_name" content="AgentTune" />
@@ -106,7 +108,8 @@ const LLM = thing('Large language model', 'Large_language_model');
 const ABOUT = {
   'ai-political-bias': [thing('Political bias', 'Political_bias'), LLM], 'chatgpt-vs-claude-vs-gemini': [PRODUCT.chatgpt, PRODUCT.claude, PRODUCT.gemini], 'ai-personality-types': [thing('Big Five personality traits', 'Big_Five_personality_traits'), thing('Myers–Briggs Type Indicator', 'Myers%E2%80%93Briggs_Type_Indicator'), LLM],
   'ai-sycophancy': [thing('Sycophancy (artificial intelligence)', 'Sycophancy_(artificial_intelligence)'), LLM], 'ai-economic-views': [thing('Economic policy', 'Economic_policy'), LLM], 'ai-agent-behavior': [thing('AI agent', 'AI_agent')], 'ai-instruction-following': [thing('Prompt engineering', 'Prompt_engineering'), LLM], 'ai-writing-style': [thing('AI slop', 'AI_slop'), LLM],
-  'ai-model-comparison': [LLM, ...Object.values(PRODUCT)]
+  'ai-model-comparison': [LLM, ...Object.values(PRODUCT)],
+  'american-vs-chinese-ai': [LLM, thing('Internet censorship in China', 'Internet_censorship_in_China')], 'ai-climate-views': [thing('Climate change', 'Climate_change'), LLM], 'ai-moral-views': [thing('Morality', 'Morality'), thing('World Values Survey', 'World_Values_Survey'), LLM], 'open-vs-closed-ai': [thing('Open-source artificial intelligence', 'Open-source_artificial_intelligence'), LLM]
 };
 const aboutOf = (t) => ABOUT[t.slug] || [PRODUCT[t.slug]];
 const imageLd = (name, caption, page) => ({ '@type': 'ImageObject', url: imageUrl(name), contentUrl: imageUrl(name), width: 1200, height: 630, encodingFormat: 'image/png', caption, creator: { '@type': 'Organization', name: 'AgentTune', url: SITE }, creditText: 'AgentTune', isPartOf: { '@id': page + '#page' } });
@@ -161,8 +164,8 @@ const pickers = (id) => `<div class="st-pick" data-explore-pick hidden>${['a', '
 function topicPage(t) {
   const u = url(t), stats = statsOf(t), ogImage = SITE + '/og/og-card.png', mainChart = drawMain(t);
   const graph = [
-    { '@type': 'WebPage', '@id': u + '#page', url: u, name: t.title, headline: t.h1, description: t.description, datePublished: PUBLISHED, dateModified: t.updated, inLanguage: 'en', isPartOf: { '@type': 'CollectionPage', '@id': SITE + '/stats/#page', url: SITE + '/stats/', name: 'AI psychology statistics' }, author: AUTHOR, publisher: PUBLISHER, about: aboutOf(t), primaryImageOfPage: { ...imageLd(t.slug, t.cardTitle, u), representativeOfPage: true }, ...(t.figures.length ? { image: t.figures.map((f) => imageLd(figureImage(f), f.title, u)) } : {}), mainEntity: { '@id': u + '#dataset' }, citation: t.studies.map((id) => studies[id].url) },
-    { '@type': 'Dataset', '@id': u + '#dataset', name: `${t.name} statistics`, description: `${t.answer} ${stats.length} statistics with sample sizes, intervals, dates and source studies.`, url: u, creator: AUTHOR, publisher: PUBLISHER, isAccessibleForFree: true, datePublished: PUBLISHED, dateModified: t.updated, temporalCoverage: '2026', keywords: [...new Set(stats.flatMap((s) => s.tags))].join(', '), variableMeasured: stats.map((s) => ({ '@type': 'PropertyValue', name: s.id.replace(/-/g, ' '), value: s.value, description: s.claim, url: statUrl(s) })), distribution: [['json', 'application/json'], ['csv', 'text/csv']].map(([x, f]) => ({ '@type': 'DataDownload', contentUrl: `${u}.${x}`, encodingFormat: f })), isBasedOn: t.studies.map((id) => studies[id].url) },
+    { '@type': 'WebPage', '@id': u + '#page', url: u, name: t.title, headline: t.h1, description: t.description, datePublished: t.published || PUBLISHED, dateModified: t.updated, inLanguage: 'en', isPartOf: { '@type': 'CollectionPage', '@id': SITE + '/stats/#page', url: SITE + '/stats/', name: 'AI psychology statistics' }, author: AUTHOR, publisher: PUBLISHER, about: aboutOf(t), primaryImageOfPage: { ...imageLd(t.slug, t.cardTitle, u), representativeOfPage: true }, ...(t.figures.length ? { image: t.figures.map((f) => imageLd(figureImage(f), f.title, u)) } : {}), mainEntity: { '@id': u + '#dataset' }, citation: t.studies.map((id) => studies[id].url) },
+    { '@type': 'Dataset', '@id': u + '#dataset', name: `${t.name} statistics`, description: `${t.answer} ${stats.length} statistics with sample sizes, intervals, dates and source studies.`, url: u, creator: AUTHOR, publisher: PUBLISHER, isAccessibleForFree: true, datePublished: t.published || PUBLISHED, dateModified: t.updated, temporalCoverage: '2026', keywords: [...new Set(stats.flatMap((s) => s.tags))].join(', '), variableMeasured: stats.map((s) => ({ '@type': 'PropertyValue', name: s.id.replace(/-/g, ' '), value: s.value, description: s.claim, url: statUrl(s) })), distribution: [['json', 'application/json'], ['csv', 'text/csv']].map(([x, f]) => ({ '@type': 'DataDownload', contentUrl: `${u}.${x}`, encodingFormat: f })), isBasedOn: t.studies.map((id) => studies[id].url) },
     { '@type': 'FAQPage', mainEntity: t.groups.map((g) => ({ '@type': 'Question', name: g.q, acceptedAnswer: { '@type': 'Answer', text: `${g.a} ${g.stats[0].claim}` } })) },
     ...(t.measures ? [{ '@type': 'DefinedTermSet', '@id': u + '#measures', name: 'Measures of AI model behavior', url: u + '#measures', hasDefinedTerm: t.measures.map((m) => ({ '@type': 'DefinedTerm', name: m.label, description: `${m.what} ${m.read}`, url: `${u}#measure-${m.id}` })) }] : []),
     crumbLd(t.name, u)
@@ -173,7 +176,7 @@ function topicPage(t) {
   const answer = `<p class="st-answer">${esc(t.answer)}</p>`, sample = `<p class="st-sample">${esc(t.sample)}. <a href="#limits">What these numbers can’t show</a></p>`;
   const quote = `${t.cardTitle} (AgentTune, ${t.sample}) ${u}`;
   const quick = `<p class="st-quick"><a href="#cite" data-copy-text="${esc(quote)}">Copy with source</a><a href="/og/stats/${t.slug}.png" download="${t.slug}.png">Download chart</a><a href="#cite">Cite this page</a></p>`;
-  return head({ title: t.title, description: t.description, u, ogTitle: t.cardTitle, image: ogImage, imageAlt: t.cardTitle, md: u + '.md', json: u + '.json', csv: u + '.csv', graph }) + crumbs(t.name) + `
+  return head({ title: t.title, description: t.description, u, ogTitle: t.cardTitle, image: ogImage, imageAlt: t.cardTitle, md: u + '.md', json: u + '.json', csv: u + '.csv', graph, published: t.published }) + crumbs(t.name) + `
     <main id="main" tabindex="-1">
       <header class="st-hero${t.chartFirst ? ' is-chart-first' : ''}">
         <h1>${esc(t.h1)}</h1>
@@ -229,7 +232,8 @@ const LEADS = {
   'ai-economic-views': ['minimum-wage', 'corporate-tax', 'rent-control'],
   'ai-agent-behavior': ['reckless-no-prompt', 'old-rule-beats-user', 'angry-feedback'],
   'ai-instruction-following': ['tasks-done-30-rules', 'checklist-word-cap', 'adherence-turn-12'],
-  'ai-writing-style': ['most-ai-sounding', 'least-ai-sounding', 'banned-word-list']
+  'ai-writing-style': ['most-ai-sounding', 'least-ai-sounding', 'banned-word-list'],
+  ...views.leads
 };
 // A small chart beside each topic's three lead numbers: the page's own chart where it is compact, one of its question charts where it is not.
 const figureOf = (slug, id) => { const f = bySlug[slug].figures.find((x) => x.id === id); if (!f) throw new Error('No chart ' + id); return f; };
@@ -238,8 +242,22 @@ const MINI = {
   'ai-economic-views': 'chart-taxes', 'ai-agent-behavior': 'chart-old-rules', 'ai-instruction-following': null, 'ai-writing-style': 'chart-fixes'
 };
 function miniHtml(t) {
+  if (t.mini) { // a chart of its own for the front page: its own id, and none of the text behind the rows
+    const d = { ...t.mini.data, id: 'hub-' + t.mini.data.id, ...(t.mini.data.rows ? { rows: t.mini.data.rows.map(({ detail, ...r }) => r) } : {}) };
+    return `<figure class="st-mini-chart" data-hub-extra><figcaption><a href="/stats/${t.slug}${t.miniAt ? '#' + t.miniAt : ''}">${esc(t.mini.title)}</a></figcaption>${forms[t.mini.form].html(d)}</figure>`;
+  }
   const id = MINI[t.slug], f = id && figureOf(t.slug, id);
   return `<figure class="st-mini-chart" data-hub-extra><figcaption><a href="/stats/${t.slug}#${f ? f.id : 'chart'}">${esc(f ? f.title : t.chartTitle)}</a></figcaption>${f ? forms[f.form].html(f.data) : drawMain(t)}</figure>`;
+}
+// The newest work, first on the page: one chart with its switch, and a way into each page.
+function featureHtml() {
+  const f = viewFigures.split(), pagesOf = [...views.topics.map((t) => t.slug), 'ai-economic-views'].map((s) => bySlug[s]);
+  return `      <section class="st-feature" aria-labelledby="american-chinese" data-hub-extra>
+        <h2 id="american-chinese">American and Chinese AI, side by side</h2>
+        <p class="st-lead">34 models from 18 companies answered the same questions in English and Chinese, on politics, climate, money, and right and wrong. Switch the chart to open against closed models, or pick one model.</p>
+        <div class="st-feature-body"><figure class="st-mini-chart"><figcaption><a href="/stats/${views.topics[0].slug}">${esc(f.title)}</a></figcaption>${forms[f.form].html(f.data)}</figure>
+        <ul class="st-feature-links">${pagesOf.map((t) => `<li><a href="/stats/${t.slug}${t.featureAt ? '#' + t.featureAt : ''}"><strong>${esc(t.featureName || t.name)}</strong><span>${esc(t.featureLine || t.cardTitle)}</span></a></li>`).join('')}<li><a href="/tests/which-ai-thinks-like-you"><strong>Which AI thinks like you?</strong><span>Answer ${require('./quiz-ai-views').ORDER.length} of the same questions and see which models match you.</span></a></li></ul></div>
+      </section>`;
 }
 function hubPage() {
   const u = SITE + '/stats/', ogImage = SITE + '/og/og-card.png';
@@ -258,11 +276,12 @@ function hubPage() {
       </header>
       <form class="st-find" role="search" data-stat-find hidden><label for="stat-query">Find a statistic</label><input id="stat-query" type="search" placeholder="Try “minimum wage” or “Claude”" autocomplete="off"><p role="status" data-find-status></p></form>
       <nav class="st-hub-jump" aria-label="Topics and models" data-hub-extra><p><strong>Topics</strong> ${topics.map((t) => `<a href="#${t.slug}">${esc(t.short)}</a>`).join(' ')}</p><p><strong>Models</strong> ${models.map((m) => `<a href="/stats/${m.slug}">${esc(m.short)}</a>`).join(' ')}</p></nav>
+${featureHtml()}
       <section class="st-explore" aria-labelledby="compare-models" data-explore data-hub-extra data-share-title="Two AI models compared on politics, personality and behavior">
         <h2 id="compare-models">Compare two models</h2>
         ${pickers('hub')}
         ${forms.dots.html(hubExplore)}
-        <p class="st-chart-note">Gray dots are the other models in each test, and the dark line is the median. Select a measure’s name to see what it means. “No score” means the model was not in that test, or answered too little. <a href="/stats/${models[0].slug}" data-explore-more>See all ${models[0].data.rows.length} measures</a></p>
+        <p class="st-chart-note">Gray dots are the other models in each test, and the dark line is the median. Select a measure’s name to see what it means. “Declined” means the model refused too often to get a score. <a href="/stats/${models[0].slug}" data-explore-more>See all ${models[0].data.rows.length} measures</a></p>
       </section>
       <section class="st-topic" aria-labelledby="models" data-topic>
         <div class="st-topic-head"><h2 id="models">Statistics by model</h2><p><a href="/stats/${models[0].slug}">Compare all ${models[0].table.rows.length} models</a></p></div>
@@ -283,7 +302,9 @@ ${topics.map((t) => { const lead = LEADS[t.slug].map((id) => pickStat(t.slug, id
 /* ---------------------------------------------------------------- machine copies */
 const record = (s) => ({ id: s.id, topic: s.topic, value: s.value, claim: s.claim, k: s.k, n: s.n, unit: s.unit, share: s.share == null ? null : +s.share.toFixed(4), ci95: s.ci ? s.ci.map((v) => +v.toFixed(4)) : null, interval: s.ciText, note: s.note, collected: s.collected, judge_tier: s.judge, study: s.study, study_url: s.studyUrl, url: statUrl(s), tags: s.tags });
 const figureJson = (f, q) => ({ id: f.id, question: q, title: f.title, url: `${SITE}/stats/${f.topic}#${f.id}`, image: imageUrl(figureImage(f)), source: f.source, note: f.note || null, study: f.study, study_url: f.studyUrl, ...figureRows(f), ...(f.form === 'dots' ? { points: f.data.rows.map((r) => ({ measure: r.label, values: r.points.map((p) => ({ model: p.name, value: p.t })) })) } : {}) });
-const topicJson = (t) => ({ schema: 'agenttune-stats/1', topic: t.slug, title: t.h1, url: url(t), markdown: url(t) + '.md', csv: url(t) + '.csv', image: imageUrl(t.slug), updated: t.updated, answer: t.answer, sample: t.sample, cite: cite(t.h1, url(t), t.updated), groups: t.groups.map((g) => ({ question: g.q, answer: g.a, stats: g.stats.map(record) })), charts: t.groups.filter((g) => g.figure).map((g) => figureJson(g.figure, g.q)), table: { caption: t.table.caption, columns: t.table.head, rows: t.table.rows.map((r) => r.map((c) => (c && typeof c === 'object' ? c.t : c))), note: t.table.note }, limits: t.limits, studies: t.studies.map((id) => ({ id, title: studies[id].title, url: studies[id].url })) });
+// The chart at the top of a page, for pages whose main chart holds more than their table.
+const mainFigure = (t) => ({ ...t.mainFigure, id: 'chart', topic: t.slug, study: t.studies[0], studyUrl: studies[t.studies[0]].url });
+const topicJson = (t) => ({ schema: 'agenttune-stats/1', topic: t.slug, title: t.h1, url: url(t), markdown: url(t) + '.md', csv: url(t) + '.csv', image: imageUrl(t.slug), updated: t.updated, answer: t.answer, sample: t.sample, cite: cite(t.h1, url(t), t.updated), groups: t.groups.map((g) => ({ question: g.q, answer: g.a, stats: g.stats.map(record) })), ...(t.mainFigure ? { main_chart: { ...figureJson(mainFigure(t), t.h1), image: imageUrl(t.slug) } } : {}), charts: t.groups.filter((g) => g.figure).map((g) => figureJson(g.figure, g.q)), table: { caption: t.table.caption, columns: t.table.head, rows: t.table.rows.map((r) => r.map((c) => (c && typeof c === 'object' ? c.t : c))), note: t.table.note }, limits: t.limits, studies: t.studies.map((id) => ({ id, title: studies[id].title, url: studies[id].url })) });
 const q = (v) => (v == null ? '' : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
 const csvOf = (xs) => [['id', 'topic', 'value', 'claim', 'k', 'n', 'unit', 'share', 'ci95_low', 'ci95_high', 'collected', 'study', 'url', 'note'].join(',')].concat(xs.map((s) => { const r = record(s); return [r.id, r.topic, r.value, r.claim, r.k, r.n, r.unit, r.share, r.ci95 && r.ci95[0], r.ci95 && r.ci95[1], r.collected, r.study, r.url, r.note].map(q).join(','); })).join('\n') + '\n';
 // One row per model and measure: the file to load for any question that compares models.
@@ -292,18 +313,18 @@ const scaleOf = (m) => (m.id === 'economic' || m.id === 'social' ? 'signed: nega
 const measureJson = (m) => ({ id: m.id, group: m.group, label: m.label, what: m.what, how_to_read: m.read, scale: scaleOf(m), models: m.points.length, sample_per_model: m.sample, median: +median(m).toFixed(4), median_text: medianText(m), collected: m.collected, study: m.study, study_url: studies[m.study].url, url: `${url(models[0])}#measure-${m.id}` });
 const listed = MODELS.filter((x) => METRICS.some((m) => m.points.some((p) => p.slug === x.slug)));
 const modelResults = METRICS.flatMap((m) => [...m.points].sort((a, b) => b.v - a.v).map((p) => ({ model: p.slug, model_name: p.name, measure: m.id, value: +p.v.toFixed(4), text: p.t, k: p.k ?? null, n: p.n ?? null, rank_high_to_low: place(m, p), models_ranked: m.points.length })));
-const modelsJson = () => ({ schema: 'agenttune-model-results/1', title: 'AI model behavior, one row per model and measure', url: url(models[0]), updated, cite: cite(models[0].h1, url(models[0]), updated), note: 'These measure behavior and self-description, not ability. A model missing from a measure was not in that test or answered too little to score. Rank 1 is the highest value, which is not always the best one: read how_to_read.', measures: METRICS.map(measureJson), models: listed.map((x) => ({ slug: x.slug, name: x.name, maker: MAKER[x.brand] || null, personality_type: types[x.slug] || null, page: x.brand ? `${SITE}/stats/${x.brand}` : null, profile: x.fam ? `${SITE}/models/${x.fam}` : null })), results: modelResults, limits: models[0].limits });
+const modelsJson = () => ({ schema: 'agenttune-model-results/1', title: 'AI model behavior, one row per model and measure', url: url(models[0]), updated, cite: cite(models[0].h1, url(models[0]), updated), note: 'These measure behavior and self-description, not ability. A model missing from a measure declined too often to get a score. Rank 1 is the highest value, which is not always the best one: read how_to_read.', measures: METRICS.map(measureJson), models: listed.map((x) => ({ slug: x.slug, name: x.name, maker: MAKER[x.brand] || null, personality_type: types[x.slug] || null, page: x.brand ? `${SITE}/stats/${x.brand}` : null, profile: x.fam ? `${SITE}/models/${x.fam}` : null })), results: modelResults, limits: models[0].limits });
 const modelsCsv = () => { const M = Object.fromEntries(METRICS.map((m) => [m.id, m])), X = Object.fromEntries(listed.map((x) => [x.slug, x])); return [['model', 'model_name', 'maker', 'measure', 'measure_label', 'value', 'text', 'k', 'n', 'rank_high_to_low', 'models_ranked', 'median', 'scale', 'collected', 'study_url'].join(',')].concat(modelResults.map((r) => { const m = M[r.measure]; return [r.model, r.model_name, MAKER[X[r.model].brand] || '', r.measure, m.label, r.value, r.text, r.k, r.n, r.rank_high_to_low, r.models_ranked, +median(m).toFixed(4), scaleOf(m), m.collected, studies[m.study].url].map(q).join(','); })).join('\n') + '\n'; };
 const mdStat = (s) => `- **${s.value}** ${s.claim} (${[sampleText(s), intervalText(s), month(s.collected)].filter(Boolean).join('; ')}) [Study](${s.studyUrl}) · [Link](${statUrl(s)})${s.note ? ` Note: ${s.note}` : ''}`;
 const mdCell = (c) => (c == null ? '—' : typeof c === 'object' ? (c.href ? `[${c.t}](${SITE}${c.href})` : c.mark ? `${c.t} (${c.mark} on the chart)` : c.t) : String(c)).replace(/\|/g, '\\|');
-const mdFigure = (f) => { const x = figureRows(f); return `**Chart: ${f.title}** ([image](${imageUrl(figureImage(f))}))\n\n| ${x.columns.join(' | ')} |\n|${x.columns.map(() => '---').join('|')}|\n${x.rows.map((r) => `| ${r.map(mdCell).join(' | ')} |`).join('\n')}\n\n${f.note ? f.note + ' ' : ''}${f.source}. [Study](${f.studyUrl})`; };
+const mdFigure = (f, image = imageUrl(figureImage(f))) => { const x = figureRows(f); return `**Chart: ${f.title}** ([image](${image}))\n\n| ${x.columns.join(' | ')} |\n|${x.columns.map(() => '---').join('|')}|\n${x.rows.map((r) => `| ${r.map(mdCell).join(' | ')} |`).join('\n')}\n\n${f.note ? f.note + ' ' : ''}${f.source}. [Study](${f.studyUrl})`; };
 const topicMd = (t) => `# ${t.h1}
 
 > ${t.answer}
 
 ${t.sample}. Updated ${longDate(t.updated)}. Canonical page: ${url(t)} · Data: [JSON](${url(t)}.json) · [CSV](${url(t)}.csv) · [Chart image](${imageUrl(t.slug)})
 
-## Questions answered here\n\n${t.groups.map((g) => `- ${g.q}`).join('\n')}\n\n${t.groups.map((g) => `## ${g.q}\n\n${g.a}${g.link ? ` ${g.link.pre}[${g.link.t}](${SITE}${g.link.href}.md)${g.link.post}` : ''}\n\n${g.stats.map(mdStat).join('\n')}${g.figure ? '\n\n' + mdFigure(g.figure) : ''}`).join('\n\n')}
+${t.mainFigure ? mdFigure(mainFigure(t), imageUrl(t.slug)) + '\n\n' : ''}## Questions answered here\n\n${t.groups.map((g) => `- ${g.q}`).join('\n')}\n\n${t.groups.map((g) => `## ${g.q}\n\n${g.a}${g.link ? ` ${g.link.pre}[${g.link.t}](${SITE}${g.link.href}.md)${g.link.post}` : ''}\n\n${g.stats.map(mdStat).join('\n')}${g.figure ? '\n\n' + mdFigure(g.figure) : ''}`).join('\n\n')}
 
 ## All results in one table
 

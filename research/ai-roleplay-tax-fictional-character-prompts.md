@@ -187,7 +187,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Tier | One LLM judge, re-graded by a second jury ([the three tiers](https://agent-tune.com/methods#judging)) |
+| Tier | One LLM judge, re-graded by a second jury ([how studies are judged](https://agent-tune.com/methods#judging)) |
 | Type | One LLM judge |
 | Judge model | `google/gemini-4-argon` |
 | Blind to model and arm | Yes |
@@ -346,7 +346,7 @@ Data: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.js
 Quotable numbers from this study: [AI instruction following](https://agent-tune.com/stats/ai-instruction-following) · [AI writing style](https://agent-tune.com/stats/ai-writing-style)
 
 [← Do Custom Instructions Slip in a Long Chat?](https://agent-tune.com/research/ai-persona-half-life-context-drift)
-[Study 34 of 35](https://agent-tune.com/research)
+[Study 38 of 39](https://agent-tune.com/research)
 [Does Personality Tuning Change AI Answers? →](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
 ## Agent Decision Contract (YAML)

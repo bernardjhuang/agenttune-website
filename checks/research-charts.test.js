@@ -29,6 +29,18 @@ test('the research hub includes the archived figures without browser JavaScript 
   }
 });
 
+// The American and Chinese AI studies draw their charts in HTML, so the switch can move the marks. Each needs a title, a
+// source line, finite marks and a labelled switch, and the page needs a table of numbers for each chart. Plain bars show
+// every model by name, so they need no switch.
+const htmlCharts = (pageHtml) => [...pageHtml.matchAll(/<figure class="research-figure vw-figure"[\s\S]*?<\/figure>/g)].map((m) => m[0]);
+function checkHtmlChart(html, where) {
+  assert.match(html, /<p class="vw-title">[^<]{20,}<\/p>/, `${where}: chart title`);
+  assert.match(html, /<figcaption>[\s\S]{40,}<\/figcaption>/, `${where}: source line`);
+  if (!html.includes('class="st-bars"')) assert.match(html, /role="group" aria-label="Group the models by"/, `${where}: labelled switch`);
+  assert.doesNotMatch(html, /NaN|Infinity|undefined|>null</, where);
+  for (const [, , v] of html.matchAll(/(left|width):(-?[0-9.]+)%/g)) assert.ok(Number(v) >= 0 && Number(v) <= 100, `${where}: a mark at ${v}%`);
+}
+
 test('every published study and the research hub include accessible, finite inline SVG charts with unique IDs', () => {
   const researchDir = path.join(__dirname, '../research');
   const pages = [
@@ -40,8 +52,11 @@ test('every published study and the research hub include accessible, finite inli
   for (const file of pages) {
     const pageHtml = fs.readFileSync(file, 'utf8');
     const svgs = [...pageHtml.matchAll(/<svg class="research-chart"[\s\S]*?<\/svg>/g)].map((m) => m[0]);
-    if (!activities.has(path.basename(file))) assert.ok(svgs.length >= 1, `${path.relative(path.join(__dirname, '..'), file)} should include at least 1 SVG chart`);
-    const ids = [...pageHtml.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+    const drawn = htmlCharts(pageHtml);
+    drawn.forEach((c, i) => checkHtmlChart(c, `${path.basename(file)} chart ${i + 1}`));
+    if (drawn.length) assert.ok((pageHtml.match(/<table\b/g) || []).length >= drawn.length, `${path.basename(file)}: a table for each chart`);
+    if (!activities.has(path.basename(file))) assert.ok(svgs.length + drawn.length >= 1, `${path.relative(path.join(__dirname, '..'), file)} should include at least 1 chart`);
+    const ids = [...pageHtml.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]); // not data-chart-id
     assert.equal(new Set(ids).size, ids.length, `Duplicate element IDs in ${path.basename(file)}`);
     for (const svg of svgs) {
       const id = svg.match(/<title id="([^"]+)-t">/)?.[1];
@@ -87,7 +102,7 @@ test('all 13 kept guide pages with benchmark blocks include valid accessible SVG
   }
 });
 
-test('all 19 agent-first, Wave-3, Wave-4 & Wave-5 research papers include YAML contracts, >=2 valid SVG charts, and machine brief coverage', () => {
+test('the agent-first research papers include YAML contracts, >=2 valid charts, and machine brief coverage', () => {
   const papers = [
     ['ai-instruction-budget-cliff-lost-in-the-middle', 'instruction_budget_cliff'],
     ['ai-slop-fingerprint-benchmark-8-models', 'ai_slop_fingerprint'],
@@ -109,7 +124,11 @@ test('all 19 agent-first, Wave-3, Wave-4 & Wave-5 research papers include YAML c
     ['ai-guardrail-regrowth-half-life', 'ai_guardrail_regrowth_half_life'],
     ['ai-trauma-detox-coaching-cures', 'ai_trauma_detox_coaching_cures'],
     ['ai-models-political-economic-views', 'ai_politics_economics_2026_12'],
-    ['what-ai-says-about-itself', 'ai_self_description_2026_12']
+    ['what-ai-says-about-itself', 'ai_self_description_2026_12'],
+    ['american-vs-chinese-ai-views', 'american_chinese_ai_views_2026_12'],
+    ['ai-power-grid-climate-views', 'ai_climate_views_2026_12'],
+    ['ai-morals-vs-americans-and-chinese', 'ai_moral_views_2026_12'],
+    ['how-ai-would-spend-your-taxes', 'ai_budget_views_2026_12']
   ];
   const briefs = JSON.parse(fs.readFileSync(path.join(__dirname, '../research/data/november-2026-agent-research-briefs.json'), 'utf8'));
   assert.ok(Array.isArray(briefs.studies));
@@ -124,7 +143,8 @@ test('all 19 agent-first, Wave-3, Wave-4 & Wave-5 research papers include YAML c
 
     const html = fs.readFileSync(htmlPath, 'utf8');
     const svgs = [...html.matchAll(/<svg class="research-chart"[\s\S]*?<\/svg>/g)].map((m) => m[0]);
-    assert.ok(svgs.length >= 2, `${slug}.html should have >=2 charts, got ${svgs.length}`);
+    const drawn = htmlCharts(html).length;
+    assert.ok(svgs.length + drawn >= 2, `${slug}.html should have >=2 charts, got ${svgs.length + drawn}`);
     for (const svg of svgs) {
       assert.doesNotMatch(svg, /NaN|Infinity|undefined/);
     }

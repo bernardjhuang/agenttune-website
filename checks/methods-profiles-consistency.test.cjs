@@ -170,7 +170,7 @@ test("the revision for each changed study stays on 2026-12-21 with no extra vers
 test("methods page: tier values, the mixed type, interval methods and one canonical repository", () => {
   const html = read("methods.html");
   const t = text(html);
-  for (const v of ["jury", "single_judge", "computed"]) assert.match(html, new RegExp(`<code>${v}</code>`));
+  for (const v of ["jury", "two_judges", "single_judge", "computed"]) assert.match(html, new RegExp(`<code>${v}</code>`));
   assert.match(t, /Three-family jury/);
   assert.match(t, /One LLM judge, re-graded by a second jury/);
   assert.match(t, /Computed directly/);

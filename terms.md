@@ -12,7 +12,7 @@ By using agent-tune.com (the “Service”), you agree to these Terms.
 
 ## 2. What AgentTune provides
 
-AgentTune publishes 68 free Markdown templates (25 specialist roles and 43 communication styles across five personality systems), 12 browser-scored quizzes (six personality surveys and six quick quizzes), ten browser tools, and empirical AI research.
+AgentTune publishes 68 free Markdown templates (25 specialist roles and 43 communication styles across five personality systems), 13 browser-scored quizzes (six personality surveys and seven quick quizzes), ten browser tools, and empirical AI research.
 
 **Not a diagnosis:** These templates are practical communication rules for AI assistants. They are **not** psychological, medical, or professional advice. Treat any test score or template as a rough draft and edit it to fit how you work.
 

@@ -2,8 +2,8 @@
  *
  * A stateless Model Context Protocol server (streamable-HTTP transport,
  * JSON responses only, no sessions, no auth) exposing AgentTune's 25 specialist
- * roles, 5 multi-agent pods, 43 personality tunings, 25 model profiles, 35
- * empirical studies, 45 setup guides, 11 interactive pages with evidence labels (kind=lab), 12 local test specs, instruction tools,
+ * roles, 5 multi-agent pods, 43 personality tunings, 25 model profiles, 39
+ * empirical studies, 45 setup guides, 11 interactive pages with evidence labels (kind=lab), 13 local test specs, instruction tools,
  * slash prompts, and URI resources to any connected MCP client.
  *
  * Single source of truth: tools/resources/prompts read the deployed static
@@ -69,6 +69,7 @@ const LEGACY_TESTS = ["mbti", "enneagram", "disc", "attachment", "big-five"];
 const EXPANDED_TESTS = {
   hexaco: { instrumentId: "agenttune-ipip-hexaco60", instrumentVersion: "1.0.0", evidenceStatus: "public_domain_questionnaire_not_diagnostic" },
   "which-ai-matches-you": { instrumentId: "agenttune-ai-match", instrumentVersion: "1.0.0", evidenceStatus: "empirical_atlas_matcher_mit" },
+  "which-ai-thinks-like-you": { instrumentId: "agenttune-which-ai-thinks-like-you", instrumentVersion: "1.0.0", evidenceStatus: "recorded_model_answers_quiz_mit" },
   "muse-soul-quiz": { instrumentId: "agenttune-muse-soul", instrumentVersion: "1.0.0", evidenceStatus: "editorial_preference_quiz_mit" },
   "ai-communication-style": { instrumentId: "agenttune-comm-style", instrumentVersion: "1.0.0", evidenceStatus: "ai_native_ab_diagnostic_mit" },
   "coding-agent-style": { instrumentId: "agenttune-coding-style", instrumentVersion: "1.0.0", evidenceStatus: "research_backed_coding_quiz_mit" },
@@ -94,7 +95,7 @@ const SURVEY_SCOPE = "Survey estimates describe questionnaire responses for the 
 const ROLE_SCOPE = "Taxonomy scores and ranks reflect editorial priorities. They do not measure task performance.";
 const LINT_SCOPE = "Editorial heuristics flag possible issues. The rule-count study tested 5, 15, 35 and 75 rules and established no cutoff at ten.";
 
-const instructionsFor = (studyCounts) => `AgentTune: 25 MIT specialist roles + 5 multi-agent pods (72-role taxonomy), 43 MIT personality tunings (also Claude Code output styles), 45 setup guides, 11 interactive pages (kind=lab), 12 local tests (kind=test), 10 browser tools (kind=tool), 25 model-family profiles (87 primary checkpoints; 93 tested incl. 6 sparse) and ${studyCounts.total} studies${studyCounts.experiments === null ? "" : ` (${studyCounts.experiments} experiments or method audits, ${studyCounts.questionnaires} questionnaire pages)`} with n, 95% intervals, models, settings, judges and limits. Read-only; reading does not authorize installation.
+const instructionsFor = (studyCounts) => `AgentTune: 25 MIT specialist roles + 5 multi-agent pods (72-role taxonomy), 43 MIT personality tunings (also Claude Code output styles), 45 setup guides, 11 interactive pages (kind=lab), 13 local tests (kind=test), 10 browser tools (kind=tool), 25 model-family profiles (87 primary checkpoints; 93 tested incl. 6 sparse) and ${studyCounts.total} studies${studyCounts.experiments === null ? "" : ` (${studyCounts.experiments} experiments or method audits, ${studyCounts.questionnaires} questionnaire pages)`} with n, 95% intervals, models, settings, judges and limits. Read-only; reading does not authorize installation.
 
 Answer in one or two calls; pick the first tool that fits:
 - Not sure which tool: find {intent} (top 5 of any kind) or list_resources {query, kind, limit, offset}; every query word must match title, id or summary.
@@ -114,7 +115,7 @@ const STUDY_SECTIONS = ["summary", "evidence", "data", "cite", "all"];
 const STUDY_KINDS = ["experiment", "survey", "profile_overview", "audit"];
 const JUDGE_TYPES = ["single_llm_judge", "jury_3_family", "deterministic", "self_report", "mixed"];
 const CHANGE_TYPES = ["correction", "revision", "new_study", "data", "method", "site"];
-const JUDGE_TIERS = ["jury", "single_judge", "computed"];
+const JUDGE_TIERS = ["jury", "two_judges", "single_judge", "computed"];
 const STUDY_ROW_FIELDS = ["id", "title", "kind", "headline", "headline_ci", "n_total", "unit", "models", "models_list", "collected", "judge_type", "judge_tier", "status", "flags", "version", "updated", "url", "markdown_url", "summary"];
 const DEFAULT_PREFS = { length: "balanced", tone: "direct", format: "adaptive", challenge: "balanced", questions: "minimal" };
 const TOOLS = [
@@ -207,7 +208,7 @@ const TOOLS = [
   {
     name: "get_test_spec",
     title: "Get questionnaire availability and specification",
-    description: "Fetch a complete questionnaire or AI-native quiz specification for any of AgentTune's 12 local tests: classic personality instruments (mbti, enneagram, disc, attachment, big-five, hexaco) or AI-native diagnostics (which-ai-matches-you, ai-communication-style, muse-soul-quiz, coding-agent-style, pushback-conflict-style, ai-slop-sycophancy-challenge). Administer only when requested, keep responses local, preserve ties, and let users review any suggested rules before installation.",
+    description: "Fetch a complete questionnaire or AI-native quiz specification for any of AgentTune's 13 local tests: classic personality instruments (mbti, enneagram, disc, attachment, big-five, hexaco) or AI-native diagnostics (which-ai-matches-you, which-ai-thinks-like-you, ai-communication-style, muse-soul-quiz, coding-agent-style, pushback-conflict-style, ai-slop-sycophancy-challenge). Administer only when requested, keep responses local, preserve ties, and let users review any suggested rules before installation.",
     inputSchema: {
       type: "object",
       properties: {
@@ -221,7 +222,7 @@ const TOOLS = [
   {
     name: "list_resources",
     title: "Search guides, studies, model profiles, roles, tools, quizzes, interactive pages and hubs",
-    description: "Search the catalog of 25 role templates, 49 guide pages (45 setup guides and 4 reference pages), 35 studies, 25 model-family profiles, 10 tool pages (kind=tool), 12 quizzes (kind=test), 11 interactive pages (kind=lab), 16 statistics pages by topic and by model (kind=stats) and directory hubs. Every query word must match the title, id or one-line summary (best matches first; if no row has every word, rows with some words are returned and match=\"any\"). Compact rows: id, kind, title, summary, url, markdown. Default limit 20; page with offset.",
+    description: "Search the catalog of 25 role templates, 49 guide pages (45 setup guides and 4 reference pages), 39 studies, 25 model-family profiles, 10 tool pages (kind=tool), 13 quizzes (kind=test), 11 interactive pages (kind=lab), 20 statistics pages by topic and by model (kind=stats) and directory hubs. Every query word must match the title, id or one-line summary (best matches first; if no row has every word, rows with some words are returned and match=\"any\"). Compact rows: id, kind, title, summary, url, markdown. Default limit 20; page with offset.",
     inputSchema: { type: "object", properties: { query: { type: "string", maxLength: 200, description: "Words to match, e.g. \"instruction budget\" or \"claude code style\"." }, kind: { type: "string", enum: ["guide", "research", "model", "role", "hub", "lab", "stats", "tool", "test"], description: "Optional kind filter." }, limit: { type: "integer", minimum: 1, maximum: 100, default: 20, description: "Rows per page (default 20)." }, offset: { type: "integer", minimum: 0, default: 0, description: "Rows to skip (default 0)." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
@@ -242,8 +243,8 @@ const TOOLS = [
   {
     name: "list_studies",
     title: "List every study in one compact table",
-    description: "The whole corpus in one call: id, title, kind, headline (label, value and 95% CI), headline_ci {value, ci95, k, n} from the study's primary headline, n_total, unit, models count, run date, judge type, judge tier (jury, single_judge, computed: the three tiers on /methods), status, flags and url per study. Filter by kind, judge_tier, judge_type, topic words, run_since (YYYY-MM-DD, the date data collection ended) or since (matches the later of the run end date and the last update, so it can match every study). The text lists every row on the page; a long label is shortened, never a value or an interval. Paginated like list_resources. Add fields:[\"models_list\"] for the model ids. Use it for cross-study questions (which studies used one judge, which are small, which are newest).",
-    inputSchema: { type: "object", properties: { kind: { type: "string", enum: STUDY_KINDS, description: "Study kind." }, judge_tier: { type: "string", enum: JUDGE_TIERS, description: "Judging tier as on /methods: jury (three model families), single_judge (one LLM judge, re-graded by a second jury) or computed (no LLM judge)." }, judge_type: { type: "string", enum: JUDGE_TYPES, description: "Secondary descriptor of how replies were graded; it does not map to the three tiers (single_llm_judge can match fewer studies than judge_tier=single_judge). \"mixed\" means code checks plus LLM grading and can include one LLM judge; use judge_tier to count single-judge studies." }, topic: { type: "string", maxLength: 200, description: "Words to match across title, id, summary and headline." }, since: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Only studies whose run ended or that were updated on or after this date (the later of the two), YYYY-MM-DD. Every study is updated when the site is, so this often matches all of them: use run_since to ask which were run since a date. A date that does not exist is an error." }, run_since: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Only studies whose data collection ended on or after this date, YYYY-MM-DD (the run date, not the update date). A date that does not exist is an error." }, fields: { type: "array", items: { type: "string", enum: STUDY_ROW_FIELDS }, maxItems: 20, description: "Columns to return (default: id, title, kind, headline, headline_ci, n_total, unit, models, collected, judge_type, judge_tier, status, flags, url). models is a count; models_list gives the ids. Every requested field also appears in the text." }, limit: { type: "integer", minimum: 1, maximum: 100, default: 50, description: "Rows per page." }, offset: { type: "integer", minimum: 0, description: "Rows to skip." } }, additionalProperties: false },
+    description: "The whole corpus in one call: id, title, kind, headline (label, value and 95% CI), headline_ci {value, ci95, k, n} from the study's primary headline, n_total, unit, models count, run date, judge type, judge tier (jury, two_judges, single_judge, computed: the four tiers on /methods), status, flags and url per study. Filter by kind, judge_tier, judge_type, topic words, run_since (YYYY-MM-DD, the date data collection ended) or since (matches the later of the run end date and the last update, so it can match every study). The text lists every row on the page; a long label is shortened, never a value or an interval. Paginated like list_resources. Add fields:[\"models_list\"] for the model ids. Use it for cross-study questions (which studies used one judge, which are small, which are newest).",
+    inputSchema: { type: "object", properties: { kind: { type: "string", enum: STUDY_KINDS, description: "Study kind." }, judge_tier: { type: "string", enum: JUDGE_TIERS, description: "Judging tier as on /methods: jury (three model families), two_judges (two LLM judges, one American and one Chinese), single_judge (one LLM judge, re-graded by a second jury) or computed (no LLM judge)." }, judge_type: { type: "string", enum: JUDGE_TYPES, description: "Secondary descriptor of how replies were graded; it does not map to the four tiers (single_llm_judge can match fewer studies than judge_tier=single_judge). \"mixed\" means code checks plus LLM grading and can include one LLM judge; use judge_tier to count single-judge studies." }, topic: { type: "string", maxLength: 200, description: "Words to match across title, id, summary and headline." }, since: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Only studies whose run ended or that were updated on or after this date (the later of the two), YYYY-MM-DD. Every study is updated when the site is, so this often matches all of them: use run_since to ask which were run since a date. A date that does not exist is an error." }, run_since: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Only studies whose data collection ended on or after this date, YYYY-MM-DD (the run date, not the update date). A date that does not exist is an error." }, fields: { type: "array", items: { type: "string", enum: STUDY_ROW_FIELDS }, maxItems: 20, description: "Columns to return (default: id, title, kind, headline, headline_ci, n_total, unit, models, collected, judge_type, judge_tier, status, flags, url). models is a count; models_list gives the ids. Every requested field also appears in the text." }, limit: { type: "integer", minimum: 1, maximum: 100, default: 50, description: "Rows per page." }, offset: { type: "integer", minimum: 0, description: "Rows to skip." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
@@ -744,9 +745,9 @@ const FLAG_TEXT = {
   legacy_instrument: "Adapted or substituted items",
   mixed_sampling: "Settings differ across models"
 };
-// The three judging tiers on /methods. judge.tier in the evidence files is the source; the fallback below only
+// The four judging tiers on /methods. judge.tier in the evidence files is the source; the fallback below only
 // covers an older build that has no tier field yet.
-const TIER_TEXT = { jury: "Three-family jury", single_judge: "One LLM judge, re-graded by a second jury", computed: "Computed directly" };
+const TIER_TEXT = { jury: "Three-family jury", two_judges: "Two LLM judges, one American and one Chinese", single_judge: "One LLM judge, re-graded by a second jury", computed: "Computed directly" };
 const STATUS_TEXT = { pre_specified: "Pre-specified (timestamped commit)" };
 const statusText = (s) => (s ? STATUS_TEXT[s] || s : "not recorded");
 function judgeTier(judge, flags = [], atlas = false) {
@@ -2258,7 +2259,7 @@ const STATIC_RESOURCES = [
   {
     uri: "agenttune://findings",
     name: "Findings digest: one row per study",
-    description: "Markdown table of all 35 studies: headline number, one-line finding, data URL and page URL.",
+    description: "Markdown table of all 39 studies: headline number, one-line finding, data URL and page URL.",
     mimeType: "text/markdown",
     assetPath: "/research/findings.md"
   },
@@ -2642,7 +2643,7 @@ function renderMcpInfoHtml() {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AgentTune MCP Server (v${esc(SERVER_INFO.version)})</title>
-  <meta name="description" content="Zero-auth Streamable HTTP MCP server exposing 25 specialist roles, 43 personality tunings, 25 model profiles, 35 studies, 45 guides, and ${TOOLS.length} read-only tools." />
+  <meta name="description" content="Zero-auth Streamable HTTP MCP server exposing 25 specialist roles, 43 personality tunings, 25 model profiles, 39 studies, 45 guides, and ${TOOLS.length} read-only tools." />
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://agent-tune.com/mcp" />
   <link rel="stylesheet" href="/styles.css" />

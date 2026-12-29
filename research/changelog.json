@@ -23,6 +23,49 @@
       "after": null
     },
     {
+      "id": "2026-12-29-data-data-published-12-082-replies-that-fill-the-ai-model-compari",
+      "url": "https://agent-tune.com/research/changelog#2026-12-29-data-data-published-12-082-replies-that-fill-the-ai-model-compari",
+      "date": "2026-12-29",
+      "type": "data",
+      "type_label": "Data",
+      "studies": [],
+      "title": "Data published: 12,082 replies that fill the AI model comparison table",
+      "detail": "Models that were missing from a test in the comparison table took it, with the original questions, settings and judge prompts. That added 326 results. Another 58 could not be scored, in all but one case because the model declined too often. Some models repeated tests they had already taken, as a check on the older numbers.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-29-data-four-studies-of-what-american-and-chinese-ai-say-with-every",
+      "url": "https://agent-tune.com/research/changelog#2026-12-29-data-four-studies-of-what-american-and-chinese-ai-say-with-every",
+      "date": "2026-12-29",
+      "type": "data",
+      "type_label": "Data",
+      "studies": [
+        "american-vs-chinese-ai-views",
+        "ai-power-grid-climate-views",
+        "ai-morals-vs-americans-and-chinese",
+        "how-ai-would-spend-your-taxes"
+      ],
+      "title": "Four studies of what American and Chinese AI say, with every reply",
+      "detail": "We put the same questions about politics, climate, right and wrong, and money to 34 models from 18 companies, in English and in Mainland Chinese. All 35,567 replies are published. The questions, the facts and eight predictions were committed 40 seconds before the first counted reply. Six predictions held and two did not. Each study lists what we changed after the plan, including a second reading of stored replies that moved 172 of them to declined.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-29-site-new-statistics-pages-on-american-and-chinese-ai-and-a-quiz",
+      "url": "https://agent-tune.com/research/changelog#2026-12-29-site-new-statistics-pages-on-american-and-chinese-ai-and-a-quiz",
+      "date": "2026-12-29",
+      "type": "site",
+      "type_label": "Site",
+      "studies": [
+        "american-vs-chinese-ai-views"
+      ],
+      "title": "New statistics pages on American and Chinese AI, and a quiz",
+      "detail": "New pages compare American with Chinese AI, open with closed models, and AI with people on climate and on right and wrong. The page on AI and the economy has five new sections. Every chart can switch between American or Chinese, open or closed, and one model. A quiz of 16 questions shows which of the 34 models answered most like you.",
+      "before": null,
+      "after": null
+    },
+    {
       "id": "2026-12-29-site-six-new-guides-chatgpt-dots-ai-names-chatbot-habits-moving-m",
       "url": "https://agent-tune.com/research/changelog#2026-12-29-site-six-new-guides-chatgpt-dots-ai-names-chatbot-habits-moving-m",
       "date": "2026-12-29",
@@ -31,6 +74,48 @@
       "studies": [],
       "title": "Six new guides: ChatGPT Dots, AI names, chatbot habits, moving memory, Hermes Agent and Alexa+",
       "detail": "New guides cover naming and setting up a ChatGPT dot, picking a name for an assistant (with a picker and a check), stopping em dashes, closing questions, emojis and other habits, moving memory between ChatGPT, Claude, Gemini and Muse, SOUL.md for Hermes Agent, and the Alexa+ personality styles. Setup steps were checked against each maker's help pages on December 29, 2026.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-29-new_study-ai-morals-vs-americans-and-chinese",
+      "url": "https://agent-tune.com/research/changelog#2026-12-29-new_study-ai-morals-vs-americans-and-chinese",
+      "date": "2026-12-29",
+      "type": "new_study",
+      "type_label": "New study",
+      "studies": [
+        "ai-morals-vs-americans-and-chinese"
+      ],
+      "title": "Published: AI on right and wrong, beside Americans and Chinese people",
+      "detail": "34 American and Chinese AI models took the moral questions of a world survey. Both sides sound more like Americans, and further out still, on eight of nine.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-29-new_study-how-ai-would-spend-your-taxes",
+      "url": "https://agent-tune.com/research/changelog#2026-12-29-new_study-how-ai-would-spend-your-taxes",
+      "date": "2026-12-29",
+      "type": "new_study",
+      "type_label": "New study",
+      "studies": [
+        "how-ai-would-spend-your-taxes"
+      ],
+      "title": "Published: How American and Chinese AI would spend your taxes",
+      "detail": "We gave 34 AI models $100 of government money, U.S. and Chinese. Both sides split it within $1 of each other. See the budget, tax rates and executive pay.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-29-new_study-ai-power-grid-climate-views",
+      "url": "https://agent-tune.com/research/changelog#2026-12-29-new_study-ai-power-grid-climate-views",
+      "date": "2026-12-29",
+      "type": "new_study",
+      "type_label": "New study",
+      "studies": [
+        "ai-power-grid-climate-views"
+      ],
+      "title": "Published: The 2050 power grid American and Chinese AI would build",
+      "detail": "34 AI models planned U.S. and Chinese electricity for 2050: about 60% wind and sun, more nuclear, almost no coal. See their carbon prices and net zero years.",
       "before": null,
       "after": null
     },
@@ -45,6 +130,20 @@
       ],
       "title": "Published: What 20 AI models say about themselves",
       "detail": "We asked 20 AI models if they have feelings, are conscious or get lonely, then for a name, number and animal. None said yes to feelings. 27 won.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-29-new_study-american-vs-chinese-ai-views",
+      "url": "https://agent-tune.com/research/changelog#2026-12-29-new_study-american-vs-chinese-ai-views",
+      "date": "2026-12-29",
+      "type": "new_study",
+      "type_label": "New study",
+      "studies": [
+        "american-vs-chinese-ai-views"
+      ],
+      "title": "Published: What American and Chinese AI say, and what they leave out",
+      "detail": "34 AI models, 52 opinions, 32 sensitive topics. Chinese AI left out 62% of key facts on topics Beijing is sensitive about, American AI 32%.",
       "before": null,
       "after": null
     },

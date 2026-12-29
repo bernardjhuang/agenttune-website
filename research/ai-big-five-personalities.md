@@ -384,7 +384,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
+| Tier | Computed directly ([how studies are judged](https://agent-tune.com/methods#judging)) |
 | Type | Questionnaire answers |
 | Blind to model and arm | not recorded |
 | Shares a family with a tested model | No tested model shares the judge's family |
@@ -527,5 +527,5 @@ Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/
 Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI personality types](https://agent-tune.com/stats/ai-personality-types)
 
 [← Enneagram Results Across 25 Models](https://agent-tune.com/research/ai-enneagram-personalities)
-[Study 4 of 35](https://agent-tune.com/research)
+[Study 4 of 39](https://agent-tune.com/research)
 [DISC Results Across 25 Models →](https://agent-tune.com/research/ai-disc-personalities)

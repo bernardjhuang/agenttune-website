@@ -29,7 +29,7 @@ Next step
 | --- | --- | --- |
 | `list_tunings` | Optional `query`, `system` (`mbti`, `enneagram`, `disc`, `attachment`, `ocean`) and `limit` | All 43 MIT profiles with slugs, blurbs, revisions, and Markdown links. |
 | `get_tuning` | `system` + `slug` (e.g. `mbti` / `intj`) | Clean Markdown communication rules separated from install notes. |
-| `get_test_spec` | `test` (any of the 12 quizzes, for example `mbti`, `big-five`, `hexaco`, `disc`, `enneagram` or `attachment`) | Questions and scoring rules so your agent scores answers locally ([how we score](https://agent-tune.com/methods)). |
+| `get_test_spec` | `test` (any of the 13 quizzes, for example `mbti`, `big-five`, `hexaco`, `disc`, `enneagram` or `attachment`) | Questions and scoring rules so your agent scores answers locally ([how we score](https://agent-tune.com/methods)). |
 | `list_resources` | Optional `query`, `kind` (`guide`, `research`, `model`, `role`, `hub`, `lab`, `stats`, `tool` or `test`), `limit` and `offset` | Searchable list of guides, studies, model profiles, roles, interactive pages, statistics pages and hubs. |
 | `get_resource` | `id` (e.g. `claude-personality`), optional `section` (`summary`, `data` or `full`) | Markdown text for any page in that list. |
 | `get_free_tools` | None | List of local browser tools and the `window.AgentTuneTools` JS API. |

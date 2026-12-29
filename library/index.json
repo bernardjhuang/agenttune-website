@@ -56,6 +56,11 @@
       "spec_md": "https://agent-tune.com/tests/which-ai-matches-you.md"
     },
     {
+      "id": "which-ai-thinks-like-you",
+      "page": "https://agent-tune.com/tests/which-ai-thinks-like-you",
+      "spec_md": "https://agent-tune.com/tests/which-ai-thinks-like-you.md"
+    },
+    {
       "id": "muse-soul-quiz",
       "page": "https://agent-tune.com/tests/muse-soul-quiz",
       "spec_md": "https://agent-tune.com/tests/muse-soul-quiz.md"

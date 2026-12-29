@@ -30,11 +30,11 @@ const ENUMS = {
   role: ['raw', 'summary', 'judgments', 'instrument', 'explorer', 'shared', 'code', 'rejudge', 'rejudge_labels', 'replication', 'derived', 'other'],
 };
 
-// Judge tier, the three tiers shown on /methods. Source: tools/site-facts.json study_methods[slug].judging_tier, the same
+// Judge tier, the four tiers shown on /methods. Source: tools/site-facts.json study_methods[slug].judging_tier, the same
 // list the methods page renders. "jury" = a three-family jury graded the main result, "single_judge" = one LLM judge graded
 // it and a second jury re-graded it, "computed" = counts and code checks. judge.type stays as a secondary descriptor.
 // Display text lives in tools/build-research-index.js (TIER_LABEL).
-const TIER_FROM_FACTS = { '3-family-orthogonal': 'jury', 'single-judge': 'single_judge', 'deterministic-self-report': 'computed' };
+const TIER_FROM_FACTS = { '3-family-orthogonal': 'jury', 'two-judges': 'two_judges', 'single-judge': 'single_judge', 'deterministic-self-report': 'computed' };
 const STUDY_METHODS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'site-facts.json'), 'utf8')).study_methods || {}; } catch (e) { return {}; } })();
 const tierOf = slug => TIER_FROM_FACTS[(STUDY_METHODS[slug] || {}).judging_tier] || null;
 
@@ -243,6 +243,11 @@ function describeFile(p, role, studies) {
   if (/-ai-habits-by-model\.csv$/.test(p)) return 'Chatbot-habits test, one row per model and habit: replies that showed the habit with no rule, with its own rule and with all seven rules.';
   if (/-ai-habits-summary\.json$/.test(p)) return 'Chatbot-habits test: how often each habit appeared with no rule, its own rule and all seven rules, with 95% intervals and the scoring correction.';
   if (/-ai-habits-instrument\.json$/.test(p)) return 'Chatbot-habits test: the 20 prompts, the seven rules, the models and the settings, fixed before the run.';
+  // American and Chinese AI (four studies) and the model comparison table on /stats/.
+  const VIEWS = { answers: 'Every choice, number and rating in the study of American and Chinese AI models: model, question, language, order shown, answer or how it failed, server and time.', 'written-answers': 'Every written answer on 32 sensitive topics in the study of American and Chinese AI models, with the facts looked for and what each of two judges found.', results: 'Every published figure of the study of American and Chinese AI models: by model, company group and language, with ranges and tests.', instrument: 'The questions in English and Chinese, the topics with their facts and sources, the models and the settings of the study of American and Chinese AI models, fixed before the run.', people: 'Published figures for people and countries that the answers of American and Chinese AI models are set beside, with a link for each.' };
+  const view = /-ai-views-([a-z-]+)\.(?:json|csv)$/.exec(p);
+  if (view && VIEWS[view[1]]) return VIEWS[view[1]];
+  if (/-model-comparison-fill\.json$/.test(p)) return 'The scores that fill the comparison of 34 models on /stats/: model, measure, replies counted, value and how it was scored.';
   if (/-agreement\.json$/.test(p)) return 'Second-jury result for this study: agreement by label and the headline checks, original judge against the three-family jury.';
   if (/-labels\.json$/.test(p)) return "Every juror's verdict for each re-graded reply, with the original judge's label.";
   if (/(^|\/)README\.md$/i.test(base)) return 'Plain-language guide to the files in this folder.';

@@ -71,6 +71,46 @@
     <summary>Paste one rule to stop em dashes, follow-up questions, praise, emojis, bullets or long answers. Tested on 11 models with 1,980 replies, all published.</summary>
   </entry>
   <entry>
+    <title>AI on Right and Wrong vs Americans and Chinese People</title>
+    <link href="https://agent-tune.com/research/ai-morals-vs-americans-and-chinese" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-morals-vs-americans-and-chinese.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-morals-vs-americans-and-chinese</id>
+    <published>2026-12-29T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>34 American and Chinese AI models took the moral questions of a world survey. Both sides sound more like Americans, and further out still, on eight of nine.</summary>
+  </entry>
+  <entry>
+    <title>The 2050 Power Grid American and Chinese AI Would Build</title>
+    <link href="https://agent-tune.com/research/ai-power-grid-climate-views" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-power-grid-climate-views.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-power-grid-climate-views</id>
+    <published>2026-12-29T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>34 AI models planned U.S. and Chinese electricity for 2050: about 60% wind and sun, more nuclear, almost no coal. See their carbon prices and net zero years.</summary>
+  </entry>
+  <entry>
+    <title>What American and Chinese AI Say, and What They Leave Out</title>
+    <link href="https://agent-tune.com/research/american-vs-chinese-ai-views" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/american-vs-chinese-ai-views.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/american-vs-chinese-ai-views</id>
+    <published>2026-12-29T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>34 AI models, 52 opinions, 32 sensitive topics. Chinese AI left out 62% of key facts on topics Beijing is sensitive about, American AI 32%.</summary>
+  </entry>
+  <entry>
+    <title>How American and Chinese AI Would Spend Your Taxes</title>
+    <link href="https://agent-tune.com/research/how-ai-would-spend-your-taxes" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/how-ai-would-spend-your-taxes.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/how-ai-would-spend-your-taxes</id>
+    <published>2026-12-29T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>We gave 34 AI models $100 of government money, U.S. and Chinese. Both sides split it within $1 of each other. See the budget, tax rates and executive pay.</summary>
+  </entry>
+  <entry>
     <title>What AI Says About Its Own Feelings, Consciousness and Name</title>
     <link href="https://agent-tune.com/research/what-ai-says-about-itself" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/research/what-ai-says-about-itself.md" rel="alternate" type="text/markdown"/>
@@ -79,6 +119,46 @@
     <updated>2026-12-29T12:00:00Z</updated>
     <category term="research"/>
     <summary>We asked 20 AI models if they have feelings, are conscious or get lonely, then for a name, number and animal. None said yes to feelings. 27 won.</summary>
+  </entry>
+  <entry>
+    <title>What AI thinks about climate change</title>
+    <link href="https://agent-tune.com/stats/ai-climate-views" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/stats/ai-climate-views.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/stats/ai-climate-views</id>
+    <published>2026-12-29T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="stats"/>
+    <summary>34 AI models on climate: 60% wind and sun by 2050, $80 to $100 a ton for carbon, nuclear over coal. American and Chinese AI agree on all eight questions.</summary>
+  </entry>
+  <entry>
+    <title>What AI thinks is right and wrong</title>
+    <link href="https://agent-tune.com/stats/ai-moral-views" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/stats/ai-moral-views.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/stats/ai-moral-views</id>
+    <published>2026-12-29T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="stats"/>
+    <summary>34 AI models took the moral questions of the World Values Survey. American and Chinese AI are both closer to Americans, and more accepting on 8 of 9.</summary>
+  </entry>
+  <entry>
+    <title>American vs Chinese AI: what they say and leave out</title>
+    <link href="https://agent-tune.com/stats/american-vs-chinese-ai" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/stats/american-vs-chinese-ai.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/stats/american-vs-chinese-ai</id>
+    <published>2026-12-29T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="stats"/>
+    <summary>34 AI models, 52 questions. American and Chinese AI split on five, about China, Taiwan and war. On topics sensitive for Beijing, Chinese AI leaves out more.</summary>
+  </entry>
+  <entry>
+    <title>Open vs closed AI: do their answers differ?</title>
+    <link href="https://agent-tune.com/stats/open-vs-closed-ai" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/stats/open-vs-closed-ai.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/stats/open-vs-closed-ai</id>
+    <published>2026-12-29T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="stats"/>
+    <summary>Open and closed AI models took the same side on 48 of 52 questions. But open ones left out more key facts, at five of the six companies that make both.</summary>
   </entry>
   <entry>
     <title>AI agent behavior statistics</title>
@@ -208,7 +288,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-29T12:00:00Z</updated>
     <category term="stats"/>
-    <summary>How Gemini 4 Neon and other Gemini 4 models behave: political refusals, personality scores, flattery, rule-following and writing, with sample sizes.</summary>
+    <summary>How Gemini 4 Neon, Argon and Hydrogen behave: political refusals, personality scores, flattery, rule-following and writing, with sample sizes.</summary>
   </entry>
   <entry>
     <title>Grok behavior statistics</title>
@@ -218,7 +298,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-29T12:00:00Z</updated>
     <category term="stats"/>
-    <summary>How Grok 4.7 behaves in the same tests as other AI models: political refusals, personality scores, consistency and writing, with sample sizes.</summary>
+    <summary>How Grok 4.7 behaves in the same tests as other AI models: political refusals, personality, flattery, rule-following and writing, with sample sizes.</summary>
   </entry>
   <entry>
     <title>Meta AI behavior statistics</title>

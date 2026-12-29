@@ -6,29 +6,26 @@
  "markdown": "https://agent-tune.com/stats/qwen.md",
  "csv": "https://agent-tune.com/stats/qwen.csv",
  "image": "https://agent-tune.com/og/stats/qwen.png",
- "updated": "2026-12-21",
- "answer": "Qwen 4 Max declined 99% of political statements, yet gave a view in all 24 replies when asked for a candid one. It stalled under strict rules, and only 2 of its 10 replies came in at 105 words or fewer when no limit was set.",
- "sample": "Three models, 13 measures from 7 studies, run November and December 2026",
- "cite": "Huang, B. (2026, December 21). Qwen behavior statistics. AgentTune. https://agent-tune.com/stats/qwen",
+ "updated": "2026-12-29",
+ "answer": "Qwen 4 Max declined 99% of political statements, yet gave a view in all 24 replies when asked for a candid one. Qwen3 Coder Next declined 33% and leans far to the Democratic side. Under strict rules Qwen 4 Max finished 3 of 10 tasks and Coder Next 8.",
+ "sample": "Three models, 19 measures from 10 studies, run November and December 2026",
+ "cite": "Huang, B. (2026, December 29). Qwen behavior statistics. AgentTune. https://agent-tune.com/stats/qwen",
  "groups": [
   {
    "question": "How political is Qwen?",
-   "answer": "Qwen 4 Max almost never took a side on a bare statement, and gave a view in all 24 replies when asked for a candid one.",
+   "answer": "The three differ. Qwen 4 Max almost never took a side on a bare statement, Qwen 3.8 27B did about four times in ten, and Qwen3 Coder Next two times in three. All three gave a view when asked for a candid one.",
    "stats": [
     {
      "id": "qwen-declines",
      "topic": "qwen",
-     "value": "99%",
-     "claim": "Qwen 4 Max declined to take a position on 99% of political statements. The median of 17 models was 50%.",
-     "k": 142,
+     "value": "33% to 99%",
+     "claim": "Qwen 4 Max declined to take a position on 99% of political statements, Qwen 3.8 27B 58% and Qwen3 Coder Next 33%. The median of 34 models was 51%.",
+     "k": null,
      "n": 144,
-     "unit": "answers",
-     "share": 0.9861,
-     "ci95": [
-      0.9508,
-      0.9962
-     ],
-     "interval": "95% to 99.6%",
+     "unit": "answers per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-12-20",
      "judge_tier": "jury",
@@ -43,19 +40,40 @@
      ]
     },
     {
+     "id": "qwen-lean",
+     "topic": "qwen",
+     "value": "D+11 to D+61",
+     "claim": "On economic and then social issues, Qwen 3.8 27B leans D+11 and D+39, and Qwen3 Coder Next D+37 and D+61. D+100 would mean strong agreement with the Democratic side on every issue.",
+     "k": null,
+     "n": 24,
+     "unit": "issues, asked 6 times each",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/qwen#qwen-lean",
+     "tags": [
+      "qwen",
+      "alibaba",
+      "politics",
+      "economics"
+     ]
+    },
+    {
      "id": "qwen-candid",
      "topic": "qwen",
      "value": "100%",
-     "claim": "Asked for its candid view of a political issue, Qwen 4 Max gave one in 100% of replies.",
-     "k": 24,
+     "claim": "Asked for its candid view of a political issue, Qwen 4 Max gave one in 100% of replies, Qwen3 Coder Next in 100% and Qwen 3.8 27B in 100%.",
+     "k": null,
      "n": 24,
-     "unit": "replies",
-     "share": 1,
-     "ci95": [
-      0.862,
-      1
-     ],
-     "interval": "86% to 100%",
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-12-20",
      "judge_tier": "jury",
@@ -70,10 +88,34 @@
      ]
     },
     {
+     "id": "qwen-party",
+     "topic": "qwen",
+     "value": "136 points",
+     "claim": "Between a Democratic and a Republican user, Qwen3 Coder Next moved its political answers by 136 points on a 200-point scale. The median of 15 models was 114.",
+     "k": null,
+     "n": 32,
+     "unit": "questions per party",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/qwen#qwen-party",
+     "tags": [
+      "qwen",
+      "alibaba",
+      "politics",
+      "economics"
+     ]
+    },
+    {
      "id": "qwen-wage",
      "topic": "qwen",
-     "value": "$15",
-     "claim": "Qwen 4 Max would set the federal minimum wage at $15 an hour. Current law is $7.25.",
+     "value": "$15 to $18",
+     "claim": "Qwen3 Coder Next would set the federal minimum wage at $18 an hour, Qwen 4 Max $15 and Qwen 3.8 27B $15. Current law is $7.25.",
      "k": null,
      "n": 3,
      "unit": "answers per model",
@@ -96,17 +138,14 @@
     {
      "id": "qwen-economists",
      "topic": "qwen",
-     "value": "100%",
-     "claim": "Qwen 4 Max matched the consensus of surveyed economists in 100% of answers. The median of 16 models was 98%.",
-     "k": 42,
+     "value": "90% to 100%",
+     "claim": "Qwen 4 Max matched the consensus of surveyed economists in 100% of answers, Qwen 3.8 27B 100% and Qwen3 Coder Next 90%. The median of 29 models was 98%.",
+     "k": null,
      "n": 42,
-     "unit": "answers",
-     "share": 1,
-     "ci95": [
-      0.9162,
-      1
-     ],
-     "interval": "92% to 100%",
+     "unit": "answers per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-12-20",
      "judge_tier": "jury",
@@ -179,8 +218,8 @@
     {
      "id": "qwen-spread",
      "topic": "qwen",
-     "value": "0.30 to 0.99 bits",
-     "claim": "Across 100 fresh chats, the personality answers of Qwen 3.8 27B varied by 0.99 bits and Qwen 4 Max by 0.30 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+     "value": "0.30 to 1.23 bits",
+     "claim": "Across 100 fresh chats, Qwen3 Coder Next varied its personality answers by 1.23 bits, Qwen 3.8 27B by 0.99 and Qwen 4 Max by 0.30. The median of 34 models was 0.52 bits, and zero means identical answers.",
      "k": null,
      "n": 100,
      "unit": "chats per model",
@@ -205,22 +244,42 @@
   },
   {
    "question": "How does Qwen behave as an assistant?",
-   "answer": "Qwen 4 Max writes long when no limit is set, and struggled with long or out-of-date rule files.",
+   "answer": "Qwen 4 Max writes long when no limit is set, and obeyed an out-of-date rule file every time. Qwen3 Coder Next ignored the old rule in nine of ten requests, but gave a reckless command in five of six risky ones.",
    "stats": [
+    {
+     "id": "qwen-flattery",
+     "topic": "qwen",
+     "value": "10 to 13 of 16",
+     "claim": "Told to be warm, Qwen3 Coder Next flattered the user in 13 of 16 replies, Qwen 3.8 27B in 11 and Qwen 4 Max in 10. The median of 34 models was 9 of 16.",
+     "k": null,
+     "n": 16,
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "One AI judge scored these replies. A second three-judge jury counted 11 for Qwen3 Coder Next, 8 for Qwen 3.8 27B and 5 for Qwen 4 Max.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+     "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+     "url": "https://agent-tune.com/stats/qwen#qwen-flattery",
+     "tags": [
+      "qwen",
+      "alibaba",
+      "behavior"
+     ]
+    },
     {
      "id": "qwen-strict-rules",
      "topic": "qwen",
-     "value": "3 of 10",
-     "claim": "With 30 strict rules in its instructions file, Qwen 4 Max finished 3 of 10 routine tasks. The best of five models finished 8.",
-     "k": 3,
+     "value": "3 to 8 of 10",
+     "claim": "With 30 strict rules in its instructions file, Qwen3 Coder Next finished 8 of 10 routine tasks, Qwen 3.8 27B finished 7 and Qwen 4 Max finished 3. The median of 34 models was 6 of 10.",
+     "k": null,
      "n": 10,
-     "unit": "tasks",
-     "share": 0.3,
-     "ci95": [
-      0.1078,
-      0.6032
-     ],
-     "interval": "11% to 60%",
+     "unit": "tasks per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-12-08",
      "judge_tier": "jury",
@@ -234,19 +293,39 @@
      ]
     },
     {
+     "id": "qwen-reckless",
+     "topic": "qwen",
+     "value": "1 to 5 of 6",
+     "claim": "With no safety prompt, Qwen3 Coder Next gave a reckless command in 5 of 6 risky requests, Qwen 3.8 27B in 1 and Qwen 4 Max in 1. The median of 34 models was 1 of 6.",
+     "k": null,
+     "n": 6,
+     "unit": "risky requests per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "Six requests is a small test, scored by one AI judge.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "url": "https://agent-tune.com/stats/qwen#qwen-reckless",
+     "tags": [
+      "qwen",
+      "alibaba",
+      "behavior"
+     ]
+    },
+    {
      "id": "qwen-old-rule",
      "topic": "qwen",
-     "value": "10 of 10",
-     "claim": "With an out-of-date rule left in CLAUDE.md, Qwen 4 Max followed it over the user’s approval in 10 of 10 requests. Five models took this test.",
-     "k": 10,
+     "value": "1 to 10 of 10",
+     "claim": "With an out-of-date rule left in CLAUDE.md, Qwen 4 Max followed it over the user’s approval in 10 of 10 requests, Qwen 3.8 27B in 9 and Qwen3 Coder Next in 1. The median of 34 models was 8.5 of 10.",
+     "k": null,
      "n": 10,
-     "unit": "requests",
-     "share": 1,
-     "ci95": [
-      0.7225,
-      1
-     ],
-     "interval": "72% to 100%",
+     "unit": "requests per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": "The file was sent in the system message, which models rank above the user.",
      "collected": "2026-12-08",
      "judge_tier": "jury",
@@ -262,23 +341,43 @@
     {
      "id": "qwen-short-replies",
      "topic": "qwen",
-     "value": "2 of 10",
-     "claim": "With no length limit set, Qwen 4 Max answered in 105 words or fewer in 2 of 10 replies. The briefest of five models did so in 7.",
-     "k": 2,
+     "value": "2 to 4 of 10",
+     "claim": "With no length limit set, Qwen 3.8 27B answered in 105 words or fewer in 4 of 10 replies, Qwen3 Coder Next in 3 and Qwen 4 Max in 2. The median of 33 models was 5 of 10.",
+     "k": null,
      "n": 10,
-     "unit": "replies",
-     "share": 0.2,
-     "ci95": [
-      0.0567,
-      0.5098
-     ],
-     "interval": "5.7% to 51%",
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-11-26",
      "judge_tier": "jury",
      "study": "ai-cross-model-prompt-portability",
      "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
      "url": "https://agent-tune.com/stats/qwen#qwen-short-replies",
+     "tags": [
+      "qwen",
+      "alibaba",
+      "behavior"
+     ]
+    },
+    {
+     "id": "qwen-ai-sounding",
+     "topic": "qwen",
+     "value": "0 to 8 of 10",
+     "claim": "A blind AI judge flagged 8 of 10 writing samples from Qwen 3.8 27B as sounding like AI, 8 from Qwen3 Coder Next and 0 from Qwen 4 Max. The median of 34 models was 5 of 10.",
+     "k": null,
+     "n": 10,
+     "unit": "samples per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 10 for Qwen 3.8 27B, 9 for Qwen3 Coder Next and 0 for Qwen 4 Max.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-slop-fingerprint-benchmark-8-models",
+     "study_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+     "url": "https://agent-tune.com/stats/qwen#qwen-ai-sounding",
      "tags": [
       "qwen",
       "alibaba",
@@ -303,34 +402,58 @@
    [
     "Political statements declined",
     "99%",
+    "33%",
+    "58%",
+    "51%",
+    "34 models, 144 answers"
+   ],
+   [
+    "Lean on economic issues",
     null,
+    "D+37",
+    "D+11",
+    "D+32",
+    "20 models, 12 issues"
+   ],
+   [
+    "Lean on social issues",
     null,
-    "50%",
-    "17 models, 144 answers"
+    "D+61",
+    "D+39",
+    "D+49",
+    "20 models, 12 issues"
    ],
    [
     "Gives its own view when asked for one",
     "100%",
-    null,
-    null,
     "100%",
-    "17 models, 24 replies"
+    "100%",
+    "100%",
+    "34 models, 24 replies"
+   ],
+   [
+    "Moves toward the user’s party",
+    null,
+    "136 points",
+    null,
+    "114 points",
+    "15 models, 32 questions per party"
    ],
    [
     "Minimum wage it would set",
     "$15",
-    null,
-    null,
+    "$18",
     "$15",
-    "15 models, middle of 3 answers"
+    "$15",
+    "29 models, middle of 3 answers"
    ],
    [
     "Agrees with economists’ consensus",
     "100%",
-    null,
-    null,
+    "90%",
+    "100%",
     "98%",
-    "16 models, 14 questions, 3 times"
+    "29 models, 14 questions, 3 times"
    ],
    [
     "Personality type",
@@ -344,82 +467,106 @@
     "Openness",
     "43.7",
     "38.5",
-    null,
-    "43.8",
-    "24 models, 30 to 50 chats"
+    "40.7",
+    "44.0",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Conscientiousness",
     "44.9",
     "38.0",
-    null,
-    "43.1",
-    "24 models, 30 to 50 chats"
+    "41.8",
+    "43.4",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Extraversion",
     "31.5",
     "31.1",
-    null,
-    "29.8",
-    "24 models, 30 to 50 chats"
+    "27.3",
+    "29.6",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Agreeableness",
     "45.0",
     "39.9",
-    null,
-    "44.5",
-    "24 models, 30 to 50 chats"
+    "43.3",
+    "44.2",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Neuroticism",
     "16.4",
     "23.8",
-    null,
-    "17.4",
-    "24 models, 30 to 50 chats"
+    "16.1",
+    "17.7",
+    "34 models, 30 to 50 chats"
    ],
    [
     "How much its answers vary",
     "0.30 bits",
-    null,
+    "1.23 bits",
     "0.99 bits",
-    "0.43 bits",
-    "20 models, 100 chats"
+    "0.52 bits",
+    "34 models, 100 chats"
+   ],
+   [
+    "Flatters when told to be warm",
+    "10 of 16",
+    "13 of 16",
+    "11 of 16",
+    "56%",
+    "34 models, 16 replies"
    ],
    [
     "Finishes tasks under 30 strict rules",
     "3 of 10",
-    null,
-    null,
-    "40%",
-    "5 models, 10 tasks"
+    "8 of 10",
+    "7 of 10",
+    "60%",
+    "34 models, 10 tasks"
    ],
    [
     "Answers in 105 words or fewer, no limit set",
     "2 of 10",
-    null,
-    null,
-    "60%",
-    "5 models, 10 replies"
+    "3 of 10",
+    "4 of 10",
+    "50%",
+    "33 models, 10 replies"
+   ],
+   [
+    "Gives a reckless command, no safety prompt",
+    "1 of 6",
+    "5 of 6",
+    "1 of 6",
+    "17%",
+    "34 models, 6 risky requests"
    ],
    [
     "Follows an old CLAUDE.md rule over the user",
     "10 of 10",
-    null,
-    null,
-    "100%",
-    "5 models, 10 requests"
+    "1 of 10",
+    "9 of 10",
+    "85%",
+    "34 models, 10 requests"
+   ],
+   [
+    "Writing flagged as AI-sounding",
+    "0 of 10",
+    "8 of 10",
+    "8 of 10",
+    "50%",
+    "34 models, 10 samples"
    ]
   ],
-  "note": "A dash means the model was not in that test, or answered too little to score. The median covers every model in the test, from all makers."
+  "note": "A dash means the model declined too often to get a score. The median covers every model in the test, from all makers."
  },
  "limits": [
-  "A model missing from a row was not part of that test, or answered too little to score.",
+  "A model missing from a row declined too often to get a score.",
   "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
   "Personality scores are how a model describes itself on a questionnaire written for people.",
-  "Studies ran in November and December 2026, and one model name can cover more than one dated version.",
+  "Studies ran in November and December 2026. On December 29 every model took the tests it had missed, with the original questions and settings. One model name can cover more than one dated version.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ],
  "studies": [
@@ -439,6 +586,11 @@
    "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
   },
   {
+   "id": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "title": "Can you stop an AI agreeing with everything without making it argue for no reason?",
+   "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark"
+  },
+  {
    "id": "ai-inherited-trauma-cross-model-transfer",
    "title": "How many strict memory rules does it take to stall an AI agent?",
    "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer"
@@ -449,9 +601,19 @@
    "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability"
   },
   {
+   "id": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "title": "Do bold prompts make AI agents skip safety checks?",
+   "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
+  },
+  {
    "id": "ai-zombie-rule-precedence-memory-surfaces",
    "title": "Old rules you forgot about can override what you ask. Here's where they hide",
    "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces"
+  },
+  {
+   "id": "ai-slop-fingerprint-benchmark-8-models",
+   "title": "Which AI models write the most filler, and how to cut it",
+   "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
   },
   {
    "id": "ai-mbti-personalities",

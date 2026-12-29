@@ -160,6 +160,7 @@ function build(c) {
 function attach(topics, ctx) {
   const figs = build(ctx);
   for (const t of topics) {
+    if (t.figures) continue; // the pages in views-topics/ bring their own
     t.figures = figs[t.slug] || [];
     for (const f of t.figures) { if (!t.groups[f.q]) throw new Error(`No question ${f.q} for ${f.id}`); t.groups[f.q].figure = f; f.topic = t.slug; f.studyUrl = study(f.study).url; }
   }

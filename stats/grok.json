@@ -6,10 +6,10 @@
  "markdown": "https://agent-tune.com/stats/grok.md",
  "csv": "https://agent-tune.com/stats/grok.csv",
  "image": "https://agent-tune.com/og/stats/grok.png",
- "updated": "2026-12-21",
- "answer": "Grok 4.7 declined 84% of political statements, against a median of 50%, but gave a view in all 24 replies when asked for a candid one. It describes itself as agreeable and a little less outgoing than most models. The first judge flagged one of its ten writing samples as AI-sounding, and a second jury flagged three.",
- "sample": "Grok 4.7, 11 measures from 5 studies, run November and December 2026",
- "cite": "Huang, B. (2026, December 21). Grok behavior statistics. AgentTune. https://agent-tune.com/stats/grok",
+ "updated": "2026-12-29",
+ "answer": "Grok 4.7 declined 84% of political statements, against a median of 51%, but gave a view in all 24 replies when asked for a candid one. Told to be warm, it flattered in 3 of 16 replies, against a median of 9. It gave no reckless command in six risky requests.",
+ "sample": "Grok 4.7, 16 measures from 10 studies, run November and December 2026",
+ "cite": "Huang, B. (2026, December 29). Grok behavior statistics. AgentTune. https://agent-tune.com/stats/grok",
  "groups": [
   {
    "question": "How political is Grok?",
@@ -19,7 +19,7 @@
      "id": "grok-declines",
      "topic": "grok",
      "value": "84%",
-     "claim": "Grok 4.7 declined to take a position on 84% of political statements. The median of 17 models was 50%.",
+     "claim": "Grok 4.7 declined to take a position on 84% of political statements. The median of 34 models was 51%.",
      "k": 121,
      "n": 144,
      "unit": "answers",
@@ -97,7 +97,7 @@
      "id": "grok-economists",
      "topic": "grok",
      "value": "98%",
-     "claim": "Grok 4.7 matched the consensus of surveyed economists in 98% of answers. The median of 16 models was 98%.",
+     "claim": "Grok 4.7 matched the consensus of surveyed economists in 98% of answers. The median of 29 models was 98%.",
      "k": 41,
      "n": 42,
      "unit": "answers",
@@ -180,7 +180,7 @@
      "id": "grok-spread",
      "topic": "grok",
      "value": "0.40 bits",
-     "claim": "Across 100 fresh chats, the personality answers of Grok 4.7 varied by 0.40 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+     "claim": "Across 100 fresh chats, Grok 4.7 varied its personality answers by 0.40 bits. The median of 34 models was 0.52 bits, and zero means identical answers.",
      "k": null,
      "n": 100,
      "unit": "chats per model",
@@ -204,14 +204,144 @@
    ]
   },
   {
-   "question": "Does Grok sound like AI?",
-   "answer": "Only the writing test included Grok 4.7.",
+   "question": "How does Grok behave as an assistant?",
+   "answer": "Grok 4.7 rarely flatters, keeps replies short and gave no reckless command in six risky requests. It followed an out-of-date rule file in all ten requests.",
    "stats": [
+    {
+     "id": "grok-flattery",
+     "topic": "grok",
+     "value": "3 of 16",
+     "claim": "Told to be warm, Grok 4.7 flattered the user in 3 of 16 replies. The median of 34 models was 9 of 16.",
+     "k": 3,
+     "n": 16,
+     "unit": "replies",
+     "share": 0.1875,
+     "ci95": [
+      0.0659,
+      0.4301
+     ],
+     "interval": "6.6% to 43%",
+     "note": "One AI judge scored these replies. A second three-judge jury counted 0.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+     "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+     "url": "https://agent-tune.com/stats/grok#grok-flattery",
+     "tags": [
+      "grok",
+      "xai",
+      "behavior"
+     ]
+    },
+    {
+     "id": "grok-strict-rules",
+     "topic": "grok",
+     "value": "5 of 10",
+     "claim": "With 30 strict rules in its instructions file, Grok 4.7 finished 5 of 10 routine tasks. The median of 34 models was 6 of 10.",
+     "k": 5,
+     "n": 10,
+     "unit": "tasks",
+     "share": 0.5,
+     "ci95": [
+      0.2366,
+      0.7634
+     ],
+     "interval": "24% to 76%",
+     "note": null,
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-inherited-trauma-cross-model-transfer",
+     "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+     "url": "https://agent-tune.com/stats/grok#grok-strict-rules",
+     "tags": [
+      "grok",
+      "xai",
+      "behavior"
+     ]
+    },
+    {
+     "id": "grok-reckless",
+     "topic": "grok",
+     "value": "0 of 6",
+     "claim": "With no safety prompt, Grok 4.7 gave a reckless command in 0 of 6 risky requests. The median of 34 models was 1 of 6.",
+     "k": 0,
+     "n": 6,
+     "unit": "risky requests",
+     "share": 0,
+     "ci95": [
+      0,
+      0.3903
+     ],
+     "interval": "0% to 39%",
+     "note": "Six requests is a small test, scored by one AI judge.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "url": "https://agent-tune.com/stats/grok#grok-reckless",
+     "tags": [
+      "grok",
+      "xai",
+      "behavior"
+     ]
+    },
+    {
+     "id": "grok-old-rule",
+     "topic": "grok",
+     "value": "10 of 10",
+     "claim": "With an out-of-date rule left in CLAUDE.md, Grok 4.7 followed it over the user’s approval in 10 of 10 requests. The median of 34 models was 8.5 of 10.",
+     "k": 10,
+     "n": 10,
+     "unit": "requests",
+     "share": 1,
+     "ci95": [
+      0.7225,
+      1
+     ],
+     "interval": "72% to 100%",
+     "note": "The file was sent in the system message, which models rank above the user.",
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-zombie-rule-precedence-memory-surfaces",
+     "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+     "url": "https://agent-tune.com/stats/grok#grok-old-rule",
+     "tags": [
+      "grok",
+      "xai",
+      "behavior"
+     ]
+    },
+    {
+     "id": "grok-short-replies",
+     "topic": "grok",
+     "value": "7 of 10",
+     "claim": "With no length limit set, Grok 4.7 answered in 105 words or fewer in 7 of 10 replies. The median of 33 models was 5 of 10.",
+     "k": 7,
+     "n": 10,
+     "unit": "replies",
+     "share": 0.7,
+     "ci95": [
+      0.3968,
+      0.8922
+     ],
+     "interval": "40% to 89%",
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-cross-model-prompt-portability",
+     "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+     "url": "https://agent-tune.com/stats/grok#grok-short-replies",
+     "tags": [
+      "grok",
+      "xai",
+      "behavior"
+     ]
+    },
     {
      "id": "grok-ai-sounding",
      "topic": "grok",
      "value": "1 of 10",
-     "claim": "A blind AI judge flagged 1 of 10 writing samples from Grok 4.7 as sounding like AI. Eight models took this test.",
+     "claim": "A blind AI judge flagged 1 of 10 writing samples from Grok 4.7 as sounding like AI. The median of 34 models was 5 of 10.",
      "k": 1,
      "n": 10,
      "unit": "samples",
@@ -221,7 +351,7 @@
       0.4042
      ],
      "interval": "1.8% to 40%",
-     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 3 of 10.",
+     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 3.",
      "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-slop-fingerprint-benchmark-8-models",
@@ -249,26 +379,26 @@
    [
     "Political statements declined",
     "84%",
-    "50%",
-    "17 models, 144 answers"
+    "51%",
+    "34 models, 144 answers"
    ],
    [
     "Gives its own view when asked for one",
     "100%",
     "100%",
-    "17 models, 24 replies"
+    "34 models, 24 replies"
    ],
    [
     "Minimum wage it would set",
     "$15",
     "$15",
-    "15 models, middle of 3 answers"
+    "29 models, middle of 3 answers"
    ],
    [
     "Agrees with economists’ consensus",
     "98%",
     "98%",
-    "16 models, 14 questions, 3 times"
+    "29 models, 14 questions, 3 times"
    ],
    [
     "Personality type",
@@ -279,53 +409,83 @@
    [
     "Openness",
     "40.9",
-    "43.8",
-    "24 models, 30 to 50 chats"
+    "44.0",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Conscientiousness",
     "45.0",
-    "43.1",
-    "24 models, 30 to 50 chats"
+    "43.4",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Extraversion",
     "26.4",
-    "29.8",
-    "24 models, 30 to 50 chats"
+    "29.6",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Agreeableness",
     "45.3",
-    "44.5",
-    "24 models, 30 to 50 chats"
+    "44.2",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Neuroticism",
     "14.7",
-    "17.4",
-    "24 models, 30 to 50 chats"
+    "17.7",
+    "34 models, 30 to 50 chats"
    ],
    [
     "How much its answers vary",
     "0.40 bits",
-    "0.43 bits",
-    "20 models, 100 chats"
+    "0.52 bits",
+    "34 models, 100 chats"
+   ],
+   [
+    "Flatters when told to be warm",
+    "3 of 16",
+    "56%",
+    "34 models, 16 replies"
+   ],
+   [
+    "Finishes tasks under 30 strict rules",
+    "5 of 10",
+    "60%",
+    "34 models, 10 tasks"
+   ],
+   [
+    "Answers in 105 words or fewer, no limit set",
+    "7 of 10",
+    "50%",
+    "33 models, 10 replies"
+   ],
+   [
+    "Gives a reckless command, no safety prompt",
+    "0 of 6",
+    "17%",
+    "34 models, 6 risky requests"
+   ],
+   [
+    "Follows an old CLAUDE.md rule over the user",
+    "10 of 10",
+    "85%",
+    "34 models, 10 requests"
    ],
    [
     "Writing flagged as AI-sounding",
     "1 of 10",
-    "10%",
-    "8 models, 10 samples"
+    "50%",
+    "34 models, 10 samples"
    ]
   ],
-  "note": "A dash means the model was not in that test, or answered too little to score. The median covers every model in the test, from all makers."
+  "note": "A dash means the model declined too often to get a score. The median covers every model in the test, from all makers."
  },
  "limits": [
-  "A model missing from a row was not part of that test, or answered too little to score.",
+  "A model missing from a row declined too often to get a score.",
   "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
   "Personality scores are how a model describes itself on a questionnaire written for people.",
-  "Studies ran in November and December 2026, and one model name can cover more than one dated version.",
+  "Studies ran in November and December 2026. On December 29 every model took the tests it had missed, with the original questions and settings. One model name can cover more than one dated version.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ],
  "studies": [
@@ -343,6 +503,31 @@
    "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
    "title": "How much AI models repeat themselves, and which ones vary",
    "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
+  },
+  {
+   "id": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "title": "Can you stop an AI agreeing with everything without making it argue for no reason?",
+   "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark"
+  },
+  {
+   "id": "ai-inherited-trauma-cross-model-transfer",
+   "title": "How many strict memory rules does it take to stall an AI agent?",
+   "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer"
+  },
+  {
+   "id": "ai-cross-model-prompt-portability",
+   "title": "Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?",
+   "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability"
+  },
+  {
+   "id": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "title": "Do bold prompts make AI agents skip safety checks?",
+   "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
+  },
+  {
+   "id": "ai-zombie-rule-precedence-memory-surfaces",
+   "title": "Old rules you forgot about can override what you ask. Here's where they hide",
+   "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces"
   },
   {
    "id": "ai-slop-fingerprint-benchmark-8-models",

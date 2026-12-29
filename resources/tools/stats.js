@@ -105,7 +105,7 @@
         dots.forEach((d) => d.classList.remove('is-on-1', 'is-on-2'));
         chosen.forEach((m, i) => {
           const d = dots.find((x) => x.dataset.m === m), out = row.querySelector(`[data-out="${'ab'[i]}"]`);
-          d?.classList.add(`is-on-${i + 1}`); out.textContent = d ? d.dataset.t : 'No score'; out.classList.toggle('is-none', !d);
+          d?.classList.add(`is-on-${i + 1}`); out.textContent = d ? d.dataset.t : (row.dataset.declined || '').split(' ').includes(m) ? 'Declined' : 'No score'; out.classList.toggle('is-none', !d);
         });
       }
       if (more) more.href = `${more.pathname}?a=${chosen[0]}&b=${chosen[1]}`;

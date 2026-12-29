@@ -2,7 +2,7 @@
   "schema": "agenttune-quiz-catalogue-v1",
   "site": "https://agent-tune.com",
   "generated_for": "2026-12-29",
-  "quiz_count": 12,
+  "quiz_count": 13,
   "interactive_test_count": 1,
   "groups": [
     {
@@ -30,6 +30,18 @@
       "page": "https://agent-tune.com/tests/which-ai-matches-you",
       "markdown": "https://agent-tune.com/tests/which-ai-matches-you.md",
       "data": "https://agent-tune.com/tests/which-ai-matches-you.json"
+    },
+    {
+      "slug": "which-ai-thinks-like-you",
+      "title": "Which AI Thinks Like You?",
+      "group": "quick",
+      "time": "2 min",
+      "item_count": 16,
+      "item_unit": "questions",
+      "you_get": "The AI model that answered most like you, the one least like you, and where you differ.",
+      "page": "https://agent-tune.com/tests/which-ai-thinks-like-you",
+      "markdown": "https://agent-tune.com/tests/which-ai-thinks-like-you.md",
+      "data": "https://agent-tune.com/tests/which-ai-thinks-like-you.json"
     },
     {
       "slug": "ai-communication-style",

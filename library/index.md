@@ -610,4 +610,4 @@ We used a separate instruction block across 20 tasks, repeated three times per s
 
 ### Not sure of your type?
 
-Take a 3–7 minute test and get the matching reply style. [Browse all 12 tests →](https://agent-tune.com/tests/) · [Read the research →](https://agent-tune.com/research)
+Take a 3–7 minute test and get the matching reply style. [Browse all 13 tests →](https://agent-tune.com/tests/) · [Read the research →](https://agent-tune.com/research)

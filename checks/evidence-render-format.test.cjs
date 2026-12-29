@@ -50,7 +50,7 @@ test('chips and run cards show the judge tier from /methods', () => {
   const ev = EV.loadEvidence('ai-sycophancy-vs-false-contrarianism-benchmark');
   assert.equal(EV.tierOf(ev), 'single_judge');
   assert.match(EV.chipsHtml(ev), /Judge:<\/span> One LLM judge, re-graded by a second jury/);
-  assert.match(EV.runCardSection(ev).html, /<th scope="row">Tier<\/th><td>One LLM judge, re-graded by a second jury \(<a href="\/methods#judging">the three tiers<\/a>\)/);
+  assert.match(EV.runCardSection(ev).html, /<th scope="row">Tier<\/th><td>One LLM judge, re-graded by a second jury \(<a href="\/methods#judging">how studies are judged<\/a>\)/);
   assert.equal(EV.tierOf(EV.loadEvidence('ai-trauma-detox-coaching-cures')), 'jury');
   assert.equal(EV.tierOf(EV.loadEvidence('ai-big-five-personalities')), 'computed');
 });

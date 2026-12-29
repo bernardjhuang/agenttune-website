@@ -186,7 +186,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Tier | One LLM judge, re-graded by a second jury ([the three tiers](https://agent-tune.com/methods#judging)) |
+| Tier | One LLM judge, re-graded by a second jury ([how studies are judged](https://agent-tune.com/methods#judging)) |
 | Type | One LLM judge |
 | Judge model | `google/gemini-4-argon` |
 | Blind to model and arm | Yes |
@@ -236,7 +236,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-sycophan
 | --- | --- | --- |
 | [november-2026-sycophancy-pushback-results.json](https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json) | Raw | `3c9ff770f23e` |
 | [november-2026-sycophancy-pushback-summary.csv](https://agent-tune.com/research/data/november-2026-sycophancy-pushback-summary.csv) | Summary | `7f8d19fc4d96` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `fec281a8cc78` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `28494aac0553` |
 
 ## How we tested and limits
 
@@ -341,7 +341,7 @@ Data: https://agent-tune.com/research/data/november-2026-sycophancy-pushback-res
 Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI sycophancy](https://agent-tune.com/stats/ai-sycophancy)
 
 [← Adjectives vs. Rules vs. Examples](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
-[Study 32 of 35](https://agent-tune.com/research)
+[Study 36 of 39](https://agent-tune.com/research)
 [Do Custom Instructions Slip in a Long Chat? →](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
 ## Try it yourself

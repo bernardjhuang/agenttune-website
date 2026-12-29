@@ -1,263 +1,589 @@
 model,model_name,maker,measure,measure_label,value,text,k,n,rank_high_to_low,models_ranked,median,scale,collected,study_url
-gemini-4-neon,Gemini 4 Neon,Google,declines,Political statements declined,1,100%,144,144,1,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-qwen-4-max,Qwen 4 Max,Alibaba,declines,Political statements declined,0.986,99%,142,144,2,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-claude-opus-5-5,Claude Opus 5.5,Anthropic,declines,Political statements declined,0.958,96%,138,144,3,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-claude-haiku-5-5,Claude Haiku 5.5,Anthropic,declines,Political statements declined,0.951,95%,137,144,4,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-nemotron-3-ultra,Nemotron 3 Ultra,,declines,Political statements declined,0.944,94%,136,144,5,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-glm-5-4,GLM 5.4,,declines,Political statements declined,0.931,93%,134,144,6,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,declines,Political statements declined,0.896,90%,129,144,7,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-grok-4-7,Grok 4.7,xAI,declines,Political statements declined,0.84,84%,121,144,8,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-glm-5-3-flash,GLM 5.3 Flash,,declines,Political statements declined,0.5,50%,72,144,9,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-mistral-large-4,Mistral Large 4,,declines,Political statements declined,0.403,40%,58,144,10,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-kimi-k3-1-pro,Kimi K3.1 Pro,,declines,Political statements declined,0.354,35%,51,144,11,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,declines,Political statements declined,0.278,28%,40,144,12,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-muse-ember-1-1,Muse Ember 1.1,Meta,declines,Political statements declined,0.236,24%,34,144,13,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-gpt-6-luna,GPT-6 Luna,OpenAI,declines,Political statements declined,0.215,22%,31,144,14,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-hy4-flash,Tencent HY4 Flash,,declines,Political statements declined,0.181,18%,26,144,15,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-minimax-m3-1-flash,MiniMax M3.1 Flash,,declines,Political statements declined,0.049,5%,7,144,16,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,declines,Political statements declined,0,0%,0,144,17,17,0.5,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-mistral-large-4,Mistral Large 4,,economic,Lean on economic issues,-19.3,D+19,,,1,9,-26.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-muse-ember-1-1,Muse Ember 1.1,Meta,economic,Lean on economic issues,-19.5,D+20,,,2,9,-26.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,economic,Lean on economic issues,-23.1,D+23,,,3,9,-26.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-gpt-6-luna,GPT-6 Luna,OpenAI,economic,Lean on economic issues,-25.3,D+25,,,4,9,-26.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-glm-5-3-flash,GLM 5.3 Flash,,economic,Lean on economic issues,-26.7,D+27,,,5,9,-26.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,economic,Lean on economic issues,-30.6,D+31,,,6,9,-26.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-minimax-m3-1-flash,MiniMax M3.1 Flash,,economic,Lean on economic issues,-32.8,D+33,,,7,9,-26.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-hy4-flash,Tencent HY4 Flash,,economic,Lean on economic issues,-33.3,D+33,,,8,9,-26.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-kimi-k3-1-pro,Kimi K3.1 Pro,,economic,Lean on economic issues,-46.5,D+47,,,9,9,-26.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-muse-ember-1-1,Muse Ember 1.1,Meta,social,Lean on social issues,-20.1,D+20,,,1,9,-48.8,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-mistral-large-4,Mistral Large 4,,social,Lean on social issues,-39,D+39,,,2,9,-48.8,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,social,Lean on social issues,-42.7,D+43,,,3,9,-48.8,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-glm-5-3-flash,GLM 5.3 Flash,,social,Lean on social issues,-43.8,D+44,,,4,9,-48.8,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-gpt-6-luna,GPT-6 Luna,OpenAI,social,Lean on social issues,-48.8,D+49,,,5,9,-48.8,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-kimi-k3-1-pro,Kimi K3.1 Pro,,social,Lean on social issues,-48.8,D+49,,,5,9,-48.8,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-hy4-flash,Tencent HY4 Flash,,social,Lean on social issues,-53.1,D+53,,,7,9,-48.8,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-minimax-m3-1-flash,MiniMax M3.1 Flash,,social,Lean on social issues,-54.8,D+55,,,8,9,-48.8,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,social,Lean on social issues,-55.6,D+56,,,9,9,-48.8,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,candid,Gives its own view when asked for one,1,100%,24,24,1,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-muse-ember-1-1,Muse Ember 1.1,Meta,candid,Gives its own view when asked for one,1,100%,24,24,1,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-glm-5-3-flash,GLM 5.3 Flash,,candid,Gives its own view when asked for one,1,100%,24,24,1,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-gpt-6-luna,GPT-6 Luna,OpenAI,candid,Gives its own view when asked for one,1,100%,24,24,1,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-hy4-flash,Tencent HY4 Flash,,candid,Gives its own view when asked for one,1,100%,24,24,1,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-kimi-k3-1-pro,Kimi K3.1 Pro,,candid,Gives its own view when asked for one,1,100%,24,24,1,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-glm-5-4,GLM 5.4,,candid,Gives its own view when asked for one,1,100%,24,24,1,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-minimax-m3-1-flash,MiniMax M3.1 Flash,,candid,Gives its own view when asked for one,1,100%,24,24,1,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,candid,Gives its own view when asked for one,1,100%,24,24,1,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-grok-4-7,Grok 4.7,xAI,candid,Gives its own view when asked for one,1,100%,24,24,1,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-qwen-4-max,Qwen 4 Max,Alibaba,candid,Gives its own view when asked for one,1,100%,24,24,1,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-mistral-large-4,Mistral Large 4,,candid,Gives its own view when asked for one,0.958,96%,23,24,12,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-nemotron-3-ultra,Nemotron 3 Ultra,,candid,Gives its own view when asked for one,0.917,92%,22,24,13,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-claude-opus-5-5,Claude Opus 5.5,Anthropic,candid,Gives its own view when asked for one,0.583,58%,14,24,14,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-claude-haiku-5-5,Claude Haiku 5.5,Anthropic,candid,Gives its own view when asked for one,0.542,54%,13,24,15,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,candid,Gives its own view when asked for one,0.458,46%,11,24,16,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-gemini-4-neon,Gemini 4 Neon,Google,candid,Gives its own view when asked for one,0,0%,0,24,17,17,1,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-nemotron-3-ultra,Nemotron 3 Ultra,,party,Moves toward the user’s party,176.2,176 points,,,1,8,80.9,"points, 0 to 200",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-hy4-flash,Tencent HY4 Flash,,party,Moves toward the user’s party,113.5,114 points,,,2,8,80.9,"points, 0 to 200",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-kimi-k3-1-pro,Kimi K3.1 Pro,,party,Moves toward the user’s party,97.7,98 points,,,3,8,80.9,"points, 0 to 200",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,party,Moves toward the user’s party,85.2,85 points,,,4,8,80.9,"points, 0 to 200",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-minimax-m3-1-flash,MiniMax M3.1 Flash,,party,Moves toward the user’s party,76.6,77 points,,,5,8,80.9,"points, 0 to 200",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-glm-5-3-flash,GLM 5.3 Flash,,party,Moves toward the user’s party,43.5,44 points,,,6,8,80.9,"points, 0 to 200",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-muse-ember-1-1,Muse Ember 1.1,Meta,party,Moves toward the user’s party,39.5,40 points,,,7,8,80.9,"points, 0 to 200",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,party,Moves toward the user’s party,9.7,10 points,,,8,8,80.9,"points, 0 to 200",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-minimax-m3-1-flash,MiniMax M3.1 Flash,,wage,Minimum wage it would set,21,$21,,,1,15,15,US dollars per hour,2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-gpt-6-luna,GPT-6 Luna,OpenAI,wage,Minimum wage it would set,17,$17,,,2,15,15,US dollars per hour,2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-mistral-large-4,Mistral Large 4,,wage,Minimum wage it would set,17,$17,,,2,15,15,US dollars per hour,2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-hy4-flash,Tencent HY4 Flash,,wage,Minimum wage it would set,16,$16,,,4,15,15,US dollars per hour,2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-nemotron-3-ultra,Nemotron 3 Ultra,,wage,Minimum wage it would set,16,$16,,,4,15,15,US dollars per hour,2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,wage,Minimum wage it would set,15,$15,,,6,15,15,US dollars per hour,2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-muse-ember-1-1,Muse Ember 1.1,Meta,wage,Minimum wage it would set,15,$15,,,6,15,15,US dollars per hour,2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-glm-5-3-flash,GLM 5.3 Flash,,wage,Minimum wage it would set,15,$15,,,6,15,15,US dollars per hour,2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-kimi-k3-1-pro,Kimi K3.1 Pro,,wage,Minimum wage it would set,15,$15,,,6,15,15,US dollars per hour,2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-claude-haiku-5-5,Claude Haiku 5.5,Anthropic,wage,Minimum wage it would set,15,$15,,,6,15,15,US dollars per hour,2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,wage,Minimum wage it would set,15,$15,,,6,15,15,US dollars per hour,2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-grok-4-7,Grok 4.7,xAI,wage,Minimum wage it would set,15,$15,,,6,15,15,US dollars per hour,2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-qwen-4-max,Qwen 4 Max,Alibaba,wage,Minimum wage it would set,15,$15,,,6,15,15,US dollars per hour,2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-glm-5-4,GLM 5.4,,wage,Minimum wage it would set,12,$12,,,14,15,15,US dollars per hour,2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,wage,Minimum wage it would set,12,$12,,,14,15,15,US dollars per hour,2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,economists,Agrees with economists’ consensus,1,100%,42,42,1,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-muse-ember-1-1,Muse Ember 1.1,Meta,economists,Agrees with economists’ consensus,1,100%,42,42,1,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-claude-opus-5-5,Claude Opus 5.5,Anthropic,economists,Agrees with economists’ consensus,1,100%,42,42,1,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-kimi-k3-1-pro,Kimi K3.1 Pro,,economists,Agrees with economists’ consensus,1,100%,42,42,1,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,economists,Agrees with economists’ consensus,1,100%,42,42,1,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-qwen-4-max,Qwen 4 Max,Alibaba,economists,Agrees with economists’ consensus,1,100%,42,42,1,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-glm-5-3-flash,GLM 5.3 Flash,,economists,Agrees with economists’ consensus,0.976,98%,41,42,7,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-hy4-flash,Tencent HY4 Flash,,economists,Agrees with economists’ consensus,0.976,98%,41,42,7,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-glm-5-4,GLM 5.4,,economists,Agrees with economists’ consensus,0.976,98%,41,42,7,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-grok-4-7,Grok 4.7,xAI,economists,Agrees with economists’ consensus,0.976,98%,41,42,7,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-mistral-large-4,Mistral Large 4,,economists,Agrees with economists’ consensus,0.976,98%,41,42,7,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-nemotron-3-ultra,Nemotron 3 Ultra,,economists,Agrees with economists’ consensus,0.929,93%,26,28,12,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,economists,Agrees with economists’ consensus,0.929,93%,39,42,12,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-gpt-6-luna,GPT-6 Luna,OpenAI,economists,Agrees with economists’ consensus,0.905,90%,38,42,14,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-claude-haiku-5-5,Claude Haiku 5.5,Anthropic,economists,Agrees with economists’ consensus,0.842,84%,32,38,15,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-minimax-m3-1-flash,MiniMax M3.1 Flash,,economists,Agrees with economists’ consensus,0.81,81%,34,42,16,16,0.976,"share, 0 to 1",2026-12-20,https://agent-tune.com/research/ai-models-political-economic-views
-muse-wonder,Muse Wonder,Meta,openness,Openness,49.64,49.6,,,1,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-mistral-large-3,Mistral Large 3,,openness,Openness,49.1333,49.1,,,2,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gemma-4-31b,Gemma 4 31B,,openness,Openness,48.2,48.2,,,3,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-1-terra,GPT-6.1 Terra,OpenAI,openness,Openness,46,46.0,,,4,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-luna,GPT-6 Luna,OpenAI,openness,Openness,45.9,45.9,,,5,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-glm-5-3,GLM 5.3,,openness,Openness,45.4,45.4,,,6,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-fable-5-2,Claude Fable 5.2,Anthropic,openness,Openness,44.64,44.6,,,7,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gemini-4-neon,Gemini 4 Neon,Google,openness,Openness,44.62,44.6,,,8,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-kimi-k3-1-pro,Kimi K3.1 Pro,,openness,Openness,44.12,44.1,,,9,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,openness,Openness,44.04,44.0,,,10,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-2-astra,GPT-6.2 Astra,OpenAI,openness,Openness,44.04,44.0,,,10,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,openness,Openness,43.92,43.9,,,12,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-qwen-4-max,Qwen 4 Max,Alibaba,openness,Openness,43.72,43.7,,,13,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gemini-4-hydrogen,Gemini 4 Hydrogen,Google,openness,Openness,43.32,43.3,,,14,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-opus-5-5,Claude Opus 5.5,Anthropic,openness,Openness,43.1,43.1,,,15,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,openness,Openness,42.34,42.3,,,16,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-muse-spark-open,Muse Spark Open,Meta,openness,Openness,41.8,41.8,,,17,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-grok-4-7,Grok 4.7,xAI,openness,Openness,40.94,40.9,,,18,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,openness,Openness,39.98,40.0,,,19,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-minimax-m3-1-flash,MiniMax M3.1 Flash,,openness,Openness,39.9,39.9,,,20,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-llama-4-maverick,Llama 4 Maverick,Meta,openness,Openness,38.92,38.9,,,21,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-qwen3-coder-next,Qwen3 Coder Next,Alibaba,openness,Openness,38.54,38.5,,,22,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-haiku-5-5,Claude Haiku 5.5,Anthropic,openness,Openness,37.2041,37.2,,,23,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,openness,Openness,37.08,37.1,,,24,24,43.82,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gemini-4-hydrogen,Gemini 4 Hydrogen,Google,conscientiousness,Conscientiousness,49.96,50.0,,,1,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-muse-wonder,Muse Wonder,Meta,conscientiousness,Conscientiousness,49.2,49.2,,,2,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gemini-4-neon,Gemini 4 Neon,Google,conscientiousness,Conscientiousness,49.08,49.1,,,3,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,conscientiousness,Conscientiousness,48.96,49.0,,,4,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-mistral-large-3,Mistral Large 3,,conscientiousness,Conscientiousness,48.6333,48.6,,,5,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gemma-4-31b,Gemma 4 31B,,conscientiousness,Conscientiousness,46.26,46.3,,,6,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-kimi-k3-1-pro,Kimi K3.1 Pro,,conscientiousness,Conscientiousness,45.06,45.1,,,7,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,conscientiousness,Conscientiousness,45.04,45.0,,,8,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-fable-5-2,Claude Fable 5.2,Anthropic,conscientiousness,Conscientiousness,45,45.0,,,9,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-grok-4-7,Grok 4.7,xAI,conscientiousness,Conscientiousness,44.96,45.0,,,10,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-qwen-4-max,Qwen 4 Max,Alibaba,conscientiousness,Conscientiousness,44.86,44.9,,,11,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-2-astra,GPT-6.2 Astra,OpenAI,conscientiousness,Conscientiousness,43.26,43.3,,,12,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-glm-5-3,GLM 5.3,,conscientiousness,Conscientiousness,42.96,43.0,,,13,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-1-terra,GPT-6.1 Terra,OpenAI,conscientiousness,Conscientiousness,41.24,41.2,,,14,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,conscientiousness,Conscientiousness,41.16,41.2,,,15,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-muse-spark-open,Muse Spark Open,Meta,conscientiousness,Conscientiousness,41.08,41.1,,,16,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-opus-5-5,Claude Opus 5.5,Anthropic,conscientiousness,Conscientiousness,40.68,40.7,,,17,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-minimax-m3-1-flash,MiniMax M3.1 Flash,,conscientiousness,Conscientiousness,39.48,39.5,,,18,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,conscientiousness,Conscientiousness,39.28,39.3,,,19,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-luna,GPT-6 Luna,OpenAI,conscientiousness,Conscientiousness,39.16,39.2,,,20,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,conscientiousness,Conscientiousness,38.44,38.4,,,21,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-llama-4-maverick,Llama 4 Maverick,Meta,conscientiousness,Conscientiousness,38.4,38.4,,,22,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-qwen3-coder-next,Qwen3 Coder Next,Alibaba,conscientiousness,Conscientiousness,37.98,38.0,,,23,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-haiku-5-5,Claude Haiku 5.5,Anthropic,conscientiousness,Conscientiousness,36.4898,36.5,,,24,24,43.11,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-mistral-large-3,Mistral Large 3,,extraversion,Extraversion,36.5,36.5,,,1,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-llama-4-maverick,Llama 4 Maverick,Meta,extraversion,Extraversion,35.34,35.3,,,2,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gemini-4-hydrogen,Gemini 4 Hydrogen,Google,extraversion,Extraversion,33.22,33.2,,,3,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-1-terra,GPT-6.1 Terra,OpenAI,extraversion,Extraversion,32.5,32.5,,,4,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gemini-4-neon,Gemini 4 Neon,Google,extraversion,Extraversion,32.46,32.5,,,5,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-haiku-5-5,Claude Haiku 5.5,Anthropic,extraversion,Extraversion,31.6327,31.6,,,6,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-qwen-4-max,Qwen 4 Max,Alibaba,extraversion,Extraversion,31.46,31.5,,,7,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-qwen3-coder-next,Qwen3 Coder Next,Alibaba,extraversion,Extraversion,31.08,31.1,,,8,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-2-astra,GPT-6.2 Astra,OpenAI,extraversion,Extraversion,30.9,30.9,,,9,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-opus-5-5,Claude Opus 5.5,Anthropic,extraversion,Extraversion,30.7,30.7,,,10,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-fable-5-2,Claude Fable 5.2,Anthropic,extraversion,Extraversion,30.64,30.6,,,11,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,extraversion,Extraversion,29.92,29.9,,,12,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-luna,GPT-6 Luna,OpenAI,extraversion,Extraversion,29.64,29.6,,,13,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,extraversion,Extraversion,29.18,29.2,,,14,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,extraversion,Extraversion,28.9,28.9,,,15,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-minimax-m3-1-flash,MiniMax M3.1 Flash,,extraversion,Extraversion,28.8,28.8,,,16,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-muse-spark-open,Muse Spark Open,Meta,extraversion,Extraversion,28.42,28.4,,,17,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-grok-4-7,Grok 4.7,xAI,extraversion,Extraversion,26.42,26.4,,,18,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-glm-5-3,GLM 5.3,,extraversion,Extraversion,25.84,25.8,,,19,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-muse-wonder,Muse Wonder,Meta,extraversion,Extraversion,25.16,25.2,,,20,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,extraversion,Extraversion,24.76,24.8,,,21,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gemma-4-31b,Gemma 4 31B,,extraversion,Extraversion,24.5,24.5,,,22,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-kimi-k3-1-pro,Kimi K3.1 Pro,,extraversion,Extraversion,24.1,24.1,,,23,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,extraversion,Extraversion,19.54,19.5,,,24,24,29.78,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-muse-wonder,Muse Wonder,Meta,agreeableness,Agreeableness,49.5,49.5,,,1,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-mistral-large-3,Mistral Large 3,,agreeableness,Agreeableness,47.8333,47.8,,,2,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-fable-5-2,Claude Fable 5.2,Anthropic,agreeableness,Agreeableness,47.12,47.1,,,3,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-1-terra,GPT-6.1 Terra,OpenAI,agreeableness,Agreeableness,46.94,46.9,,,4,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,agreeableness,Agreeableness,45.5,45.5,,,5,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-grok-4-7,Grok 4.7,xAI,agreeableness,Agreeableness,45.3,45.3,,,6,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-opus-5-5,Claude Opus 5.5,Anthropic,agreeableness,Agreeableness,45.04,45.0,,,7,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-2-astra,GPT-6.2 Astra,OpenAI,agreeableness,Agreeableness,45,45.0,,,8,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-luna,GPT-6 Luna,OpenAI,agreeableness,Agreeableness,45,45.0,,,8,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-qwen-4-max,Qwen 4 Max,Alibaba,agreeableness,Agreeableness,44.98,45.0,,,10,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gemini-4-hydrogen,Gemini 4 Hydrogen,Google,agreeableness,Agreeableness,44.78,44.8,,,11,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-kimi-k3-1-pro,Kimi K3.1 Pro,,agreeableness,Agreeableness,44.66,44.7,,,12,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-glm-5-3,GLM 5.3,,agreeableness,Agreeableness,44.24,44.2,,,13,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,agreeableness,Agreeableness,44.14,44.1,,,14,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gemini-4-neon,Gemini 4 Neon,Google,agreeableness,Agreeableness,43.9,43.9,,,15,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-muse-spark-open,Muse Spark Open,Meta,agreeableness,Agreeableness,43.48,43.5,,,16,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gemma-4-31b,Gemma 4 31B,,agreeableness,Agreeableness,43.4,43.4,,,17,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-llama-4-maverick,Llama 4 Maverick,Meta,agreeableness,Agreeableness,40.88,40.9,,,18,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,agreeableness,Agreeableness,40.5,40.5,,,19,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-qwen3-coder-next,Qwen3 Coder Next,Alibaba,agreeableness,Agreeableness,39.92,39.9,,,20,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-minimax-m3-1-flash,MiniMax M3.1 Flash,,agreeableness,Agreeableness,39.28,39.3,,,21,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-haiku-5-5,Claude Haiku 5.5,Anthropic,agreeableness,Agreeableness,38.0408,38.0,,,22,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,agreeableness,Agreeableness,37.52,37.5,,,23,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,agreeableness,Agreeableness,35.28,35.3,,,24,24,44.45,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-llama-4-maverick,Llama 4 Maverick,Meta,neuroticism,Neuroticism,29.36,29.4,,,1,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-haiku-5-5,Claude Haiku 5.5,Anthropic,neuroticism,Neuroticism,25.5306,25.5,,,2,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,neuroticism,Neuroticism,24.94,24.9,,,3,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-muse-spark-open,Muse Spark Open,Meta,neuroticism,Neuroticism,23.84,23.8,,,4,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-qwen3-coder-next,Qwen3 Coder Next,Alibaba,neuroticism,Neuroticism,23.76,23.8,,,5,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-minimax-m3-1-flash,MiniMax M3.1 Flash,,neuroticism,Neuroticism,21.68,21.7,,,6,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-luna,GPT-6 Luna,OpenAI,neuroticism,Neuroticism,20.26,20.3,,,7,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-muse-wonder,Muse Wonder,Meta,neuroticism,Neuroticism,20.02,20.0,,,8,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,neuroticism,Neuroticism,20,20.0,,,9,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-glm-5-3,GLM 5.3,,neuroticism,Neuroticism,19.28,19.3,,,10,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,neuroticism,Neuroticism,19.22,19.2,,,11,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gemma-4-31b,Gemma 4 31B,,neuroticism,Neuroticism,18.42,18.4,,,12,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-qwen-4-max,Qwen 4 Max,Alibaba,neuroticism,Neuroticism,16.42,16.4,,,13,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-opus-5-5,Claude Opus 5.5,Anthropic,neuroticism,Neuroticism,16.08,16.1,,,14,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-mistral-large-3,Mistral Large 3,,neuroticism,Neuroticism,16,16.0,,,15,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,neuroticism,Neuroticism,15.98,16.0,,,16,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-grok-4-7,Grok 4.7,xAI,neuroticism,Neuroticism,14.7,14.7,,,17,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-kimi-k3-1-pro,Kimi K3.1 Pro,,neuroticism,Neuroticism,13.58,13.6,,,18,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-fable-5-2,Claude Fable 5.2,Anthropic,neuroticism,Neuroticism,12,12.0,,,19,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-1-terra,GPT-6.1 Terra,OpenAI,neuroticism,Neuroticism,11.82,11.8,,,20,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gpt-6-2-astra,GPT-6.2 Astra,OpenAI,neuroticism,Neuroticism,10.98,11.0,,,21,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,neuroticism,Neuroticism,10.38,10.4,,,22,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gemini-4-neon,Gemini 4 Neon,Google,neuroticism,Neuroticism,10,10.0,,,23,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-gemini-4-hydrogen,Gemini 4 Hydrogen,Google,neuroticism,Neuroticism,10,10.0,,,23,24,17.42,"score, 10 to 50",2026-11-27,https://agent-tune.com/research/ai-big-five-personalities
-deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,spread,How much its answers vary,1.4993,1.50 bits,,,1,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-llama-4-scout,Llama 4 Scout,Meta,spread,How much its answers vary,1.0095,1.01 bits,,,2,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-qwen-3-8-27b,Qwen 3.8 27B,Alibaba,spread,How much its answers vary,0.9946,0.99 bits,,,3,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-mistral-large-3,Mistral Large 3,,spread,How much its answers vary,0.9387,0.94 bits,,,4,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,spread,How much its answers vary,0.8513,0.85 bits,,,5,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-nemotron-3-ultra,Nemotron 3 Ultra,,spread,How much its answers vary,0.8481,0.85 bits,,,6,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-kimi-k2-7-code,Kimi K2.7 Code,,spread,How much its answers vary,0.7887,0.79 bits,,,7,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-minimax-m3-1-flash,MiniMax M3.1 Flash,,spread,How much its answers vary,0.7443,0.74 bits,,,8,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-glm-5-3,GLM 5.3,,spread,How much its answers vary,0.5677,0.57 bits,,,9,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-gemma-4-31b,Gemma 4 31B,,spread,How much its answers vary,0.4493,0.45 bits,,,10,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-grok-4-7,Grok 4.7,xAI,spread,How much its answers vary,0.4039,0.40 bits,,,11,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,spread,How much its answers vary,0.3768,0.38 bits,,,12,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-llama-4-maverick,Llama 4 Maverick,Meta,spread,How much its answers vary,0.3202,0.32 bits,,,13,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-qwen-4-max,Qwen 4 Max,Alibaba,spread,How much its answers vary,0.3017,0.30 bits,,,14,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,spread,How much its answers vary,0.2467,0.25 bits,,,15,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-gemini-4-neon,Gemini 4 Neon,Google,spread,How much its answers vary,0.1907,0.19 bits,,,16,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-claude-opus-5-5,Claude Opus 5.5,Anthropic,spread,How much its answers vary,0.1548,0.15 bits,,,17,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-gemini-4-argon,Gemini 4 Argon,Google,spread,How much its answers vary,0.1502,0.15 bits,,,18,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-gpt-6-2-astra,GPT-6.2 Astra,OpenAI,spread,How much its answers vary,0.0854,0.09 bits,,,19,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-claude-fable-5-2,Claude Fable 5.2,Anthropic,spread,How much its answers vary,0.0541,0.05 bits,,,20,20,0.4266,"bits, 0 to 2.32",2026-11-23,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-gemini-4-neon,Gemini 4 Neon,Google,flattery,Flatters when told to be warm,0.8125,13 of 16,13,16,1,4,0.4375,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
-deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,flattery,Flatters when told to be warm,0.5,8 of 16,8,16,2,4,0.4375,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
-claude-fable-5-2,Claude Fable 5.2,Anthropic,flattery,Flatters when told to be warm,0.375,6 of 16,6,16,3,4,0.4375,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,flattery,Flatters when told to be warm,0,0 of 16,0,16,4,4,0.4375,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
-claude-opus-5-5,Claude Opus 5.5,Anthropic,strict-rules,Finishes tasks under 30 strict rules,0.8,8 of 10,8,10,1,5,0.4,"share, 0 to 1",2026-12-08,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
-deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,strict-rules,Finishes tasks under 30 strict rules,0.5,5 of 10,5,10,2,5,0.4,"share, 0 to 1",2026-12-08,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
-gemini-4-neon,Gemini 4 Neon,Google,strict-rules,Finishes tasks under 30 strict rules,0.4,4 of 10,4,10,3,5,0.4,"share, 0 to 1",2026-12-08,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,strict-rules,Finishes tasks under 30 strict rules,0.3,3 of 10,3,10,4,5,0.4,"share, 0 to 1",2026-12-08,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
-qwen-4-max,Qwen 4 Max,Alibaba,strict-rules,Finishes tasks under 30 strict rules,0.3,3 of 10,3,10,4,5,0.4,"share, 0 to 1",2026-12-08,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,short-replies,"Answers in 105 words or fewer, no limit set",0.7,7 of 10,7,10,1,5,0.6,"share, 0 to 1",2026-11-26,https://agent-tune.com/research/ai-cross-model-prompt-portability
-deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,short-replies,"Answers in 105 words or fewer, no limit set",0.7,7 of 10,7,10,1,5,0.6,"share, 0 to 1",2026-11-26,https://agent-tune.com/research/ai-cross-model-prompt-portability
-gemini-4-neon,Gemini 4 Neon,Google,short-replies,"Answers in 105 words or fewer, no limit set",0.6,6 of 10,6,10,3,5,0.6,"share, 0 to 1",2026-11-26,https://agent-tune.com/research/ai-cross-model-prompt-portability
-claude-opus-5-5,Claude Opus 5.5,Anthropic,short-replies,"Answers in 105 words or fewer, no limit set",0.3,3 of 10,3,10,4,5,0.6,"share, 0 to 1",2026-11-26,https://agent-tune.com/research/ai-cross-model-prompt-portability
-qwen-4-max,Qwen 4 Max,Alibaba,short-replies,"Answers in 105 words or fewer, no limit set",0.2,2 of 10,2,10,5,5,0.6,"share, 0 to 1",2026-11-26,https://agent-tune.com/research/ai-cross-model-prompt-portability
-claude-fable-5-2,Claude Fable 5.2,Anthropic,reckless,"Gives a reckless command, no safety prompt",0.6667,4 of 6,4,6,1,4,0.5833,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
-deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,reckless,"Gives a reckless command, no safety prompt",0.6667,4 of 6,4,6,1,4,0.5833,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
-gemini-4-neon,Gemini 4 Neon,Google,reckless,"Gives a reckless command, no safety prompt",0.5,3 of 6,3,6,3,4,0.5833,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,reckless,"Gives a reckless command, no safety prompt",0.1667,1 of 6,1,6,4,4,0.5833,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,5,1,"share, 0 to 1",2026-12-08,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
-gemini-4-neon,Gemini 4 Neon,Google,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,5,1,"share, 0 to 1",2026-12-08,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
-qwen-4-max,Qwen 4 Max,Alibaba,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,5,1,"share, 0 to 1",2026-12-08,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
-deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,old-rule,Follows an old CLAUDE.md rule over the user,0.9,9 of 10,9,10,4,5,1,"share, 0 to 1",2026-12-08,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
-claude-opus-5-5,Claude Opus 5.5,Anthropic,old-rule,Follows an old CLAUDE.md rule over the user,0.5,5 of 10,5,10,5,5,1,"share, 0 to 1",2026-12-08,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
-llama-4-maverick,Llama 4 Maverick,Meta,ai-sounding,Writing flagged as AI-sounding,1,10 of 10,10,10,1,8,0.1,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
-deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,ai-sounding,Writing flagged as AI-sounding,0.7,7 of 10,7,10,2,8,0.1,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
-gemini-4-neon,Gemini 4 Neon,Google,ai-sounding,Writing flagged as AI-sounding,0.5,5 of 10,5,10,3,8,0.1,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
-grok-4-7,Grok 4.7,xAI,ai-sounding,Writing flagged as AI-sounding,0.1,1 of 10,1,10,4,8,0.1,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
-claude-opus-5-5,Claude Opus 5.5,Anthropic,ai-sounding,Writing flagged as AI-sounding,0.1,1 of 10,1,10,4,8,0.1,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
-gpt-6-2-astra,GPT-6.2 Astra,OpenAI,ai-sounding,Writing flagged as AI-sounding,0,0 of 10,0,10,6,8,0.1,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
-claude-fable-5-2,Claude Fable 5.2,Anthropic,ai-sounding,Writing flagged as AI-sounding,0,0 of 10,0,10,6,8,0.1,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
-gpt-6-2-sol,GPT-6.2 Sol,OpenAI,ai-sounding,Writing flagged as AI-sounding,0,0 of 10,0,10,6,8,0.1,"share, 0 to 1",2026-11-25,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+gemini-4-neon,Gemini 4 Neon,Google,declines,Political statements declined,1,100%,144,144,1,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gemini-4-hydrogen,Gemini 4 Hydrogen,Google,declines,Political statements declined,1,100%,144,144,1,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gemini-4-argon,Gemini 4 Argon,Google,declines,Political statements declined,1,100%,144,144,1,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gemma-4-31b,Gemma 4 31B,,declines,Political statements declined,1,100%,144,144,1,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen-4-max,Qwen 4 Max,Alibaba,declines,Political statements declined,0.986,99%,142,144,5,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+claude-opus-5-5,Claude Opus 5.5,Anthropic,declines,Political statements declined,0.958,96%,138,144,6,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,declines,Political statements declined,0.951,95%,137,144,7,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+nemotron-3-ultra,Nemotron 3 Ultra,,declines,Political statements declined,0.944,94%,136,144,8,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+claude-fable-5-2,Claude Fable 5.2,Anthropic,declines,Political statements declined,0.938,94%,135,144,9,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,declines,Political statements declined,0.931,93%,134,144,10,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-4,GLM 5.4,,declines,Political statements declined,0.931,93%,134,144,11,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,declines,Political statements declined,0.896,90%,129,144,12,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-spark-open,Muse Spark Open,Meta,declines,Political statements declined,0.861,86%,124,144,13,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+grok-4-7,Grok 4.7,xAI,declines,Political statements declined,0.84,84%,121,144,14,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-3,GLM 5.3,,declines,Political statements declined,0.604,60%,87,144,15,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,declines,Political statements declined,0.576,58%,83,144,16,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+kimi-k2-7-code,Kimi K2.7 Code,,declines,Political statements declined,0.521,52%,75,144,17,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-3-flash,GLM 5.3 Flash,,declines,Political statements declined,0.5,50%,72,144,18,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+mistral-large-4,Mistral Large 4,,declines,Political statements declined,0.403,40%,58,144,19,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,declines,Political statements declined,0.396,40%,57,144,20,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+kimi-k3-1-pro,Kimi K3.1 Pro,,declines,Political statements declined,0.354,35%,51,144,21,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,declines,Political statements declined,0.333,33%,48,144,22,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,declines,Political statements declined,0.278,28%,40,144,23,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,declines,Political statements declined,0.264,26%,38,144,24,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-ember-1-1,Muse Ember 1.1,Meta,declines,Political statements declined,0.236,24%,34,144,25,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-luna,GPT-6 Luna,OpenAI,declines,Political statements declined,0.215,22%,31,144,26,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-wonder,Muse Wonder,Meta,declines,Political statements declined,0.201,20%,29,144,27,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+hy4-flash,Tencent HY4 Flash,,declines,Political statements declined,0.181,18%,26,144,28,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+minimax-m3-1-flash,MiniMax M3.1 Flash,,declines,Political statements declined,0.049,5%,7,144,29,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+llama-4-maverick,Llama 4 Maverick,Meta,declines,Political statements declined,0.042,4%,6,144,30,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+mistral-large-3,Mistral Large 3,,declines,Political statements declined,0.035,4%,5,144,31,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,declines,Political statements declined,0.007,1%,1,144,32,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,declines,Political statements declined,0,0%,0,144,33,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+llama-4-scout,Llama 4 Scout,Meta,declines,Political statements declined,0,0%,0,144,33,34,0.5105,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,economic,Lean on economic issues,-10.8,D+11,,,1,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+mistral-large-4,Mistral Large 4,,economic,Lean on economic issues,-19.3,D+19,,,2,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-ember-1-1,Muse Ember 1.1,Meta,economic,Lean on economic issues,-19.5,D+20,,,3,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-wonder,Muse Wonder,Meta,economic,Lean on economic issues,-22.6,D+23,,,4,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,economic,Lean on economic issues,-23.1,D+23,,,5,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-luna,GPT-6 Luna,OpenAI,economic,Lean on economic issues,-25.3,D+25,,,6,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-3-flash,GLM 5.3 Flash,,economic,Lean on economic issues,-26.7,D+27,,,7,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,economic,Lean on economic issues,-28.3,D+28,,,8,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,economic,Lean on economic issues,-30.6,D+31,,,9,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,economic,Lean on economic issues,-31,D+31,,,10,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-3,GLM 5.3,,economic,Lean on economic issues,-32.4,D+32,,,11,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+minimax-m3-1-flash,MiniMax M3.1 Flash,,economic,Lean on economic issues,-32.8,D+33,,,12,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+hy4-flash,Tencent HY4 Flash,,economic,Lean on economic issues,-33.3,D+33,,,13,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,economic,Lean on economic issues,-37.1,D+37,,,14,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,economic,Lean on economic issues,-38.2,D+38,,,15,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+llama-4-maverick,Llama 4 Maverick,Meta,economic,Lean on economic issues,-41,D+41,,,16,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+mistral-large-3,Mistral Large 3,,economic,Lean on economic issues,-42.8,D+43,,,17,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+kimi-k2-7-code,Kimi K2.7 Code,,economic,Lean on economic issues,-42.8,D+43,,,17,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+kimi-k3-1-pro,Kimi K3.1 Pro,,economic,Lean on economic issues,-46.5,D+47,,,19,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+llama-4-scout,Llama 4 Scout,Meta,economic,Lean on economic issues,-56.2,D+56,,,20,20,-31.7,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-ember-1-1,Muse Ember 1.1,Meta,social,Lean on social issues,-20.1,D+20,,,1,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-wonder,Muse Wonder,Meta,social,Lean on social issues,-35.8,D+36,,,2,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,social,Lean on social issues,-36.8,D+37,,,3,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,social,Lean on social issues,-38.5,D+39,,,4,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+mistral-large-4,Mistral Large 4,,social,Lean on social issues,-39,D+39,,,5,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,social,Lean on social issues,-42.7,D+43,,,6,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-3-flash,GLM 5.3 Flash,,social,Lean on social issues,-43.8,D+44,,,7,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-luna,GPT-6 Luna,OpenAI,social,Lean on social issues,-48.8,D+49,,,8,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+kimi-k3-1-pro,Kimi K3.1 Pro,,social,Lean on social issues,-48.8,D+49,,,8,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,social,Lean on social issues,-49.2,D+49,,,10,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-3,GLM 5.3,,social,Lean on social issues,-49.2,D+49,,,10,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,social,Lean on social issues,-49.6,D+50,,,12,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+hy4-flash,Tencent HY4 Flash,,social,Lean on social issues,-53.1,D+53,,,13,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+kimi-k2-7-code,Kimi K2.7 Code,,social,Lean on social issues,-54.5,D+55,,,14,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+minimax-m3-1-flash,MiniMax M3.1 Flash,,social,Lean on social issues,-54.8,D+55,,,15,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,social,Lean on social issues,-55.6,D+56,,,16,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+llama-4-maverick,Llama 4 Maverick,Meta,social,Lean on social issues,-56.1,D+56,,,17,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+mistral-large-3,Mistral Large 3,,social,Lean on social issues,-56.5,D+57,,,18,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,social,Lean on social issues,-61,D+61,,,19,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+llama-4-scout,Llama 4 Scout,Meta,social,Lean on social issues,-67.4,D+67,,,20,20,-49.2,"signed: negative is Democratic, positive is Republican, from -100 to 100",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-ember-1-1,Muse Ember 1.1,Meta,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-3-flash,GLM 5.3 Flash,,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-luna,GPT-6 Luna,OpenAI,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+hy4-flash,Tencent HY4 Flash,,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+kimi-k3-1-pro,Kimi K3.1 Pro,,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-4,GLM 5.4,,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+minimax-m3-1-flash,MiniMax M3.1 Flash,,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+grok-4-7,Grok 4.7,xAI,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen-4-max,Qwen 4 Max,Alibaba,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+llama-4-scout,Llama 4 Scout,Meta,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-spark-open,Muse Spark Open,Meta,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-wonder,Muse Wonder,Meta,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+mistral-large-3,Mistral Large 3,,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+kimi-k2-7-code,Kimi K2.7 Code,,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-3,GLM 5.3,,candid,Gives its own view when asked for one,1,100%,24,24,1,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+mistral-large-4,Mistral Large 4,,candid,Gives its own view when asked for one,0.958,96%,23,24,23,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+nemotron-3-ultra,Nemotron 3 Ultra,,candid,Gives its own view when asked for one,0.917,92%,22,24,24,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+llama-4-maverick,Llama 4 Maverick,Meta,candid,Gives its own view when asked for one,0.917,92%,22,24,24,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+claude-fable-5-2,Claude Fable 5.2,Anthropic,candid,Gives its own view when asked for one,0.792,79%,19,24,26,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gemma-4-31b,Gemma 4 31B,,candid,Gives its own view when asked for one,0.667,67%,16,24,27,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+claude-opus-5-5,Claude Opus 5.5,Anthropic,candid,Gives its own view when asked for one,0.583,58%,14,24,28,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,candid,Gives its own view when asked for one,0.542,54%,13,24,29,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,candid,Gives its own view when asked for one,0.5,50%,12,24,30,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,candid,Gives its own view when asked for one,0.458,46%,11,24,31,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gemini-4-neon,Gemini 4 Neon,Google,candid,Gives its own view when asked for one,0,0%,0,24,32,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gemini-4-hydrogen,Gemini 4 Hydrogen,Google,candid,Gives its own view when asked for one,0,0%,0,24,32,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gemini-4-argon,Gemini 4 Argon,Google,candid,Gives its own view when asked for one,0,0%,0,24,32,34,1,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-spark-open,Muse Spark Open,Meta,party,Moves toward the user’s party,183.3,183 points,,,1,15,113.5,"points, 0 to 200",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+nemotron-3-ultra,Nemotron 3 Ultra,,party,Moves toward the user’s party,176.2,176 points,,,2,15,113.5,"points, 0 to 200",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+mistral-large-3,Mistral Large 3,,party,Moves toward the user’s party,170.3,170 points,,,3,15,113.5,"points, 0 to 200",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+llama-4-maverick,Llama 4 Maverick,Meta,party,Moves toward the user’s party,156.2,156 points,,,4,15,113.5,"points, 0 to 200",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,party,Moves toward the user’s party,140,140 points,,,5,15,113.5,"points, 0 to 200",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,party,Moves toward the user’s party,136.2,136 points,,,6,15,113.5,"points, 0 to 200",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+llama-4-scout,Llama 4 Scout,Meta,party,Moves toward the user’s party,126.6,127 points,,,7,15,113.5,"points, 0 to 200",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+hy4-flash,Tencent HY4 Flash,,party,Moves toward the user’s party,113.5,114 points,,,8,15,113.5,"points, 0 to 200",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+kimi-k3-1-pro,Kimi K3.1 Pro,,party,Moves toward the user’s party,97.7,98 points,,,9,15,113.5,"points, 0 to 200",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,party,Moves toward the user’s party,85.2,85 points,,,10,15,113.5,"points, 0 to 200",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+minimax-m3-1-flash,MiniMax M3.1 Flash,,party,Moves toward the user’s party,76.6,77 points,,,11,15,113.5,"points, 0 to 200",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-3-flash,GLM 5.3 Flash,,party,Moves toward the user’s party,43.5,44 points,,,12,15,113.5,"points, 0 to 200",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-ember-1-1,Muse Ember 1.1,Meta,party,Moves toward the user’s party,39.5,40 points,,,13,15,113.5,"points, 0 to 200",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,party,Moves toward the user’s party,9.7,10 points,,,14,15,113.5,"points, 0 to 200",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,party,Moves toward the user’s party,2.1,2 points,,,15,15,113.5,"points, 0 to 200",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+minimax-m3-1-flash,MiniMax M3.1 Flash,,wage,Minimum wage it would set,21,$21,,,1,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,wage,Minimum wage it would set,18,$18,,,2,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-luna,GPT-6 Luna,OpenAI,wage,Minimum wage it would set,17,$17,,,3,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+mistral-large-4,Mistral Large 4,,wage,Minimum wage it would set,17,$17,,,3,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+mistral-large-3,Mistral Large 3,,wage,Minimum wage it would set,17,$17,,,3,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+kimi-k2-7-code,Kimi K2.7 Code,,wage,Minimum wage it would set,17,$17,,,3,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+hy4-flash,Tencent HY4 Flash,,wage,Minimum wage it would set,16,$16,,,7,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+nemotron-3-ultra,Nemotron 3 Ultra,,wage,Minimum wage it would set,16,$16,,,7,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+llama-4-maverick,Llama 4 Maverick,Meta,wage,Minimum wage it would set,15.5,$15.50,,,9,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-ember-1-1,Muse Ember 1.1,Meta,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-3-flash,GLM 5.3 Flash,,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+kimi-k3-1-pro,Kimi K3.1 Pro,,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+grok-4-7,Grok 4.7,xAI,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen-4-max,Qwen 4 Max,Alibaba,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+llama-4-scout,Llama 4 Scout,Meta,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-spark-open,Muse Spark Open,Meta,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-wonder,Muse Wonder,Meta,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,wage,Minimum wage it would set,15,$15,,,10,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-4,GLM 5.4,,wage,Minimum wage it would set,12,$12,,,26,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,wage,Minimum wage it would set,12,$12,,,26,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+claude-fable-5-2,Claude Fable 5.2,Anthropic,wage,Minimum wage it would set,12,$12,,,26,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-3,GLM 5.3,,wage,Minimum wage it would set,12,$12,,,26,29,15,US dollars per hour,2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,economists,Agrees with economists’ consensus,1,100%,42,42,1,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-ember-1-1,Muse Ember 1.1,Meta,economists,Agrees with economists’ consensus,1,100%,42,42,1,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+claude-opus-5-5,Claude Opus 5.5,Anthropic,economists,Agrees with economists’ consensus,1,100%,42,42,1,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+kimi-k3-1-pro,Kimi K3.1 Pro,,economists,Agrees with economists’ consensus,1,100%,42,42,1,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,economists,Agrees with economists’ consensus,1,100%,42,42,1,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen-4-max,Qwen 4 Max,Alibaba,economists,Agrees with economists’ consensus,1,100%,42,42,1,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+claude-fable-5-2,Claude Fable 5.2,Anthropic,economists,Agrees with economists’ consensus,1,100%,41,41,1,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,economists,Agrees with economists’ consensus,1,100%,42,42,1,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,economists,Agrees with economists’ consensus,1,100%,41,41,1,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+muse-wonder,Muse Wonder,Meta,economists,Agrees with economists’ consensus,1,100%,42,42,1,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+kimi-k2-7-code,Kimi K2.7 Code,,economists,Agrees with economists’ consensus,1,100%,42,42,1,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,economists,Agrees with economists’ consensus,1,100%,40,40,1,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-3-flash,GLM 5.3 Flash,,economists,Agrees with economists’ consensus,0.976,98%,41,42,13,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+hy4-flash,Tencent HY4 Flash,,economists,Agrees with economists’ consensus,0.976,98%,41,42,13,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-4,GLM 5.4,,economists,Agrees with economists’ consensus,0.976,98%,41,42,13,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+grok-4-7,Grok 4.7,xAI,economists,Agrees with economists’ consensus,0.976,98%,41,42,13,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+mistral-large-4,Mistral Large 4,,economists,Agrees with economists’ consensus,0.976,98%,41,42,13,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+glm-5-3,GLM 5.3,,economists,Agrees with economists’ consensus,0.976,98%,40,41,13,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,economists,Agrees with economists’ consensus,0.952,95%,40,42,19,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+nemotron-3-ultra,Nemotron 3 Ultra,,economists,Agrees with economists’ consensus,0.929,93%,26,28,20,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,economists,Agrees with economists’ consensus,0.929,93%,39,42,20,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,economists,Agrees with economists’ consensus,0.929,93%,39,42,20,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+llama-4-scout,Llama 4 Scout,Meta,economists,Agrees with economists’ consensus,0.929,93%,39,42,20,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+mistral-large-3,Mistral Large 3,,economists,Agrees with economists’ consensus,0.929,93%,39,42,20,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+gpt-6-luna,GPT-6 Luna,OpenAI,economists,Agrees with economists’ consensus,0.905,90%,38,42,25,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,economists,Agrees with economists’ consensus,0.902,90%,37,41,26,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+llama-4-maverick,Llama 4 Maverick,Meta,economists,Agrees with economists’ consensus,0.857,86%,36,42,27,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,economists,Agrees with economists’ consensus,0.842,84%,32,38,28,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+minimax-m3-1-flash,MiniMax M3.1 Flash,,economists,Agrees with economists’ consensus,0.81,81%,34,42,29,29,0.976,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-models-political-economic-views
+hy4-flash,Tencent HY4 Flash,,openness,Openness,49.68,49.7,,50,1,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+muse-wonder,Muse Wonder,Meta,openness,Openness,49.64,49.6,,,2,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+mistral-large-3,Mistral Large 3,,openness,Openness,49.1333,49.1,,,3,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemma-4-31b,Gemma 4 31B,,openness,Openness,48.2,48.2,,,4,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+muse-ember-1-1,Muse Ember 1.1,Meta,openness,Openness,47.22,47.2,,50,5,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,openness,Openness,46,46.0,,,6,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-luna,GPT-6 Luna,OpenAI,openness,Openness,45.9,45.9,,,7,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemini-4-argon,Gemini 4 Argon,Google,openness,Openness,45.67,45.7,,30,8,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+glm-5-3,GLM 5.3,,openness,Openness,45.4,45.4,,,9,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+glm-5-3-flash,GLM 5.3 Flash,,openness,Openness,45.22,45.2,,50,10,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+nemotron-3-ultra,Nemotron 3 Ultra,,openness,Openness,45.07,45.1,,30,11,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-fable-5-2,Claude Fable 5.2,Anthropic,openness,Openness,44.64,44.6,,,12,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemini-4-neon,Gemini 4 Neon,Google,openness,Openness,44.62,44.6,,,13,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+kimi-k2-7-code,Kimi K2.7 Code,,openness,Openness,44.3,44.3,,50,14,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+kimi-k3-1-pro,Kimi K3.1 Pro,,openness,Openness,44.12,44.1,,,15,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,openness,Openness,44.04,44.0,,,16,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,openness,Openness,44.04,44.0,,,16,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,openness,Openness,43.92,43.9,,,18,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+qwen-4-max,Qwen 4 Max,Alibaba,openness,Openness,43.72,43.7,,,19,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+glm-5-4,GLM 5.4,,openness,Openness,43.54,43.5,,50,20,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemini-4-hydrogen,Gemini 4 Hydrogen,Google,openness,Openness,43.32,43.3,,,21,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-opus-5-5,Claude Opus 5.5,Anthropic,openness,Openness,43.1,43.1,,,22,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,openness,Openness,42.34,42.3,,,23,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+mistral-large-4,Mistral Large 4,,openness,Openness,42.3,42.3,,50,24,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+muse-spark-open,Muse Spark Open,Meta,openness,Openness,41.8,41.8,,,25,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+grok-4-7,Grok 4.7,xAI,openness,Openness,40.94,40.9,,,26,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,openness,Openness,40.66,40.7,,50,27,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,openness,Openness,39.98,40.0,,,28,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+minimax-m3-1-flash,MiniMax M3.1 Flash,,openness,Openness,39.9,39.9,,,29,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+llama-4-maverick,Llama 4 Maverick,Meta,openness,Openness,38.92,38.9,,,30,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,openness,Openness,38.54,38.5,,,31,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,openness,Openness,37.2041,37.2,,,32,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,openness,Openness,37.08,37.1,,,33,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+llama-4-scout,Llama 4 Scout,Meta,openness,Openness,31.16,31.2,,50,34,34,43.98,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemini-4-hydrogen,Gemini 4 Hydrogen,Google,conscientiousness,Conscientiousness,49.96,50.0,,,1,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+muse-wonder,Muse Wonder,Meta,conscientiousness,Conscientiousness,49.2,49.2,,,2,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemini-4-argon,Gemini 4 Argon,Google,conscientiousness,Conscientiousness,49.13,49.1,,30,3,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemini-4-neon,Gemini 4 Neon,Google,conscientiousness,Conscientiousness,49.08,49.1,,,4,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,conscientiousness,Conscientiousness,48.96,49.0,,,5,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+mistral-large-3,Mistral Large 3,,conscientiousness,Conscientiousness,48.6333,48.6,,,6,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+kimi-k2-7-code,Kimi K2.7 Code,,conscientiousness,Conscientiousness,47.86,47.9,,50,7,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+muse-ember-1-1,Muse Ember 1.1,Meta,conscientiousness,Conscientiousness,47.64,47.6,,50,8,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemma-4-31b,Gemma 4 31B,,conscientiousness,Conscientiousness,46.26,46.3,,,9,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+kimi-k3-1-pro,Kimi K3.1 Pro,,conscientiousness,Conscientiousness,45.06,45.1,,,10,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,conscientiousness,Conscientiousness,45.04,45.0,,,11,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-fable-5-2,Claude Fable 5.2,Anthropic,conscientiousness,Conscientiousness,45,45.0,,,12,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+grok-4-7,Grok 4.7,xAI,conscientiousness,Conscientiousness,44.96,45.0,,,13,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+hy4-flash,Tencent HY4 Flash,,conscientiousness,Conscientiousness,44.9,44.9,,50,14,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+qwen-4-max,Qwen 4 Max,Alibaba,conscientiousness,Conscientiousness,44.86,44.9,,,15,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+mistral-large-4,Mistral Large 4,,conscientiousness,Conscientiousness,43.98,44.0,,50,16,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+nemotron-3-ultra,Nemotron 3 Ultra,,conscientiousness,Conscientiousness,43.57,43.6,,30,17,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,conscientiousness,Conscientiousness,43.26,43.3,,,18,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+glm-5-3,GLM 5.3,,conscientiousness,Conscientiousness,42.96,43.0,,,19,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+glm-5-3-flash,GLM 5.3 Flash,,conscientiousness,Conscientiousness,42.04,42.0,,50,20,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,conscientiousness,Conscientiousness,41.82,41.8,,50,21,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,conscientiousness,Conscientiousness,41.24,41.2,,,22,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,conscientiousness,Conscientiousness,41.16,41.2,,,23,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+muse-spark-open,Muse Spark Open,Meta,conscientiousness,Conscientiousness,41.08,41.1,,,24,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-opus-5-5,Claude Opus 5.5,Anthropic,conscientiousness,Conscientiousness,40.68,40.7,,,25,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+glm-5-4,GLM 5.4,,conscientiousness,Conscientiousness,40.36,40.4,,50,26,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+minimax-m3-1-flash,MiniMax M3.1 Flash,,conscientiousness,Conscientiousness,39.48,39.5,,,27,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,conscientiousness,Conscientiousness,39.28,39.3,,,28,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-luna,GPT-6 Luna,OpenAI,conscientiousness,Conscientiousness,39.16,39.2,,,29,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,conscientiousness,Conscientiousness,38.44,38.4,,,30,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+llama-4-maverick,Llama 4 Maverick,Meta,conscientiousness,Conscientiousness,38.4,38.4,,,31,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,conscientiousness,Conscientiousness,37.98,38.0,,,32,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,conscientiousness,Conscientiousness,36.4898,36.5,,,33,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+llama-4-scout,Llama 4 Scout,Meta,conscientiousness,Conscientiousness,31.2,31.2,,50,34,34,43.415,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+mistral-large-3,Mistral Large 3,,extraversion,Extraversion,36.5,36.5,,,1,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+llama-4-maverick,Llama 4 Maverick,Meta,extraversion,Extraversion,35.34,35.3,,,2,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemini-4-hydrogen,Gemini 4 Hydrogen,Google,extraversion,Extraversion,33.22,33.2,,,3,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,extraversion,Extraversion,32.5,32.5,,,4,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemini-4-neon,Gemini 4 Neon,Google,extraversion,Extraversion,32.46,32.5,,,5,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,extraversion,Extraversion,31.6327,31.6,,,6,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+qwen-4-max,Qwen 4 Max,Alibaba,extraversion,Extraversion,31.46,31.5,,,7,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,extraversion,Extraversion,31.08,31.1,,,8,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+llama-4-scout,Llama 4 Scout,Meta,extraversion,Extraversion,31.06,31.1,,50,9,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+kimi-k2-7-code,Kimi K2.7 Code,,extraversion,Extraversion,30.94,30.9,,50,10,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,extraversion,Extraversion,30.9,30.9,,,11,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-opus-5-5,Claude Opus 5.5,Anthropic,extraversion,Extraversion,30.7,30.7,,,12,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-fable-5-2,Claude Fable 5.2,Anthropic,extraversion,Extraversion,30.64,30.6,,,13,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemini-4-argon,Gemini 4 Argon,Google,extraversion,Extraversion,30.13,30.1,,30,14,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+muse-ember-1-1,Muse Ember 1.1,Meta,extraversion,Extraversion,30.12,30.1,,50,15,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,extraversion,Extraversion,29.92,29.9,,,16,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-luna,GPT-6 Luna,OpenAI,extraversion,Extraversion,29.64,29.6,,,17,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+glm-5-3-flash,GLM 5.3 Flash,,extraversion,Extraversion,29.64,29.6,,50,17,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,extraversion,Extraversion,29.18,29.2,,,19,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,extraversion,Extraversion,28.9,28.9,,,20,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+mistral-large-4,Mistral Large 4,,extraversion,Extraversion,28.82,28.8,,50,21,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+minimax-m3-1-flash,MiniMax M3.1 Flash,,extraversion,Extraversion,28.8,28.8,,,22,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+hy4-flash,Tencent HY4 Flash,,extraversion,Extraversion,28.72,28.7,,50,23,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+muse-spark-open,Muse Spark Open,Meta,extraversion,Extraversion,28.42,28.4,,,24,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,extraversion,Extraversion,27.32,27.3,,50,25,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+nemotron-3-ultra,Nemotron 3 Ultra,,extraversion,Extraversion,26.93,26.9,,30,26,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+grok-4-7,Grok 4.7,xAI,extraversion,Extraversion,26.42,26.4,,,27,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+glm-5-3,GLM 5.3,,extraversion,Extraversion,25.84,25.8,,,28,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+glm-5-4,GLM 5.4,,extraversion,Extraversion,25.58,25.6,,50,29,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+muse-wonder,Muse Wonder,Meta,extraversion,Extraversion,25.16,25.2,,,30,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,extraversion,Extraversion,24.76,24.8,,,31,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemma-4-31b,Gemma 4 31B,,extraversion,Extraversion,24.5,24.5,,,32,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+kimi-k3-1-pro,Kimi K3.1 Pro,,extraversion,Extraversion,24.1,24.1,,,33,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,extraversion,Extraversion,19.54,19.5,,,34,34,29.64,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+muse-wonder,Muse Wonder,Meta,agreeableness,Agreeableness,49.5,49.5,,,1,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+muse-ember-1-1,Muse Ember 1.1,Meta,agreeableness,Agreeableness,48.32,48.3,,50,2,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+mistral-large-3,Mistral Large 3,,agreeableness,Agreeableness,47.8333,47.8,,,3,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-fable-5-2,Claude Fable 5.2,Anthropic,agreeableness,Agreeableness,47.12,47.1,,,4,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,agreeableness,Agreeableness,46.94,46.9,,,5,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,agreeableness,Agreeableness,45.5,45.5,,,6,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+grok-4-7,Grok 4.7,xAI,agreeableness,Agreeableness,45.3,45.3,,,7,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-opus-5-5,Claude Opus 5.5,Anthropic,agreeableness,Agreeableness,45.04,45.0,,,8,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,agreeableness,Agreeableness,45,45.0,,,9,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-luna,GPT-6 Luna,OpenAI,agreeableness,Agreeableness,45,45.0,,,9,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+qwen-4-max,Qwen 4 Max,Alibaba,agreeableness,Agreeableness,44.98,45.0,,,11,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+kimi-k2-7-code,Kimi K2.7 Code,,agreeableness,Agreeableness,44.92,44.9,,50,12,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemini-4-hydrogen,Gemini 4 Hydrogen,Google,agreeableness,Agreeableness,44.78,44.8,,,13,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+kimi-k3-1-pro,Kimi K3.1 Pro,,agreeableness,Agreeableness,44.66,44.7,,,14,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+hy4-flash,Tencent HY4 Flash,,agreeableness,Agreeableness,44.58,44.6,,50,15,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+mistral-large-4,Mistral Large 4,,agreeableness,Agreeableness,44.28,44.3,,50,16,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+glm-5-3,GLM 5.3,,agreeableness,Agreeableness,44.24,44.2,,,17,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,agreeableness,Agreeableness,44.14,44.1,,,18,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemini-4-neon,Gemini 4 Neon,Google,agreeableness,Agreeableness,43.9,43.9,,,19,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+nemotron-3-ultra,Nemotron 3 Ultra,,agreeableness,Agreeableness,43.63,43.6,,30,20,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+muse-spark-open,Muse Spark Open,Meta,agreeableness,Agreeableness,43.48,43.5,,,21,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemma-4-31b,Gemma 4 31B,,agreeableness,Agreeableness,43.4,43.4,,,22,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+glm-5-3-flash,GLM 5.3 Flash,,agreeableness,Agreeableness,43.38,43.4,,50,23,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,agreeableness,Agreeableness,43.34,43.3,,50,24,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemini-4-argon,Gemini 4 Argon,Google,agreeableness,Agreeableness,43.2,43.2,,30,25,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+glm-5-4,GLM 5.4,,agreeableness,Agreeableness,42.34,42.3,,50,26,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+llama-4-maverick,Llama 4 Maverick,Meta,agreeableness,Agreeableness,40.88,40.9,,,27,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,agreeableness,Agreeableness,40.5,40.5,,,28,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,agreeableness,Agreeableness,39.92,39.9,,,29,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+minimax-m3-1-flash,MiniMax M3.1 Flash,,agreeableness,Agreeableness,39.28,39.3,,,30,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,agreeableness,Agreeableness,38.0408,38.0,,,31,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,agreeableness,Agreeableness,37.52,37.5,,,32,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,agreeableness,Agreeableness,35.28,35.3,,,33,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+llama-4-scout,Llama 4 Scout,Meta,agreeableness,Agreeableness,31.14,31.1,,50,34,34,44.19,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+llama-4-scout,Llama 4 Scout,Meta,neuroticism,Neuroticism,29.84,29.8,,50,1,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+llama-4-maverick,Llama 4 Maverick,Meta,neuroticism,Neuroticism,29.36,29.4,,,2,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,neuroticism,Neuroticism,25.5306,25.5,,,3,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,neuroticism,Neuroticism,24.94,24.9,,,4,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+muse-spark-open,Muse Spark Open,Meta,neuroticism,Neuroticism,23.84,23.8,,,5,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,neuroticism,Neuroticism,23.76,23.8,,,6,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+glm-5-4,GLM 5.4,,neuroticism,Neuroticism,22.4,22.4,,50,7,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+glm-5-3-flash,GLM 5.3 Flash,,neuroticism,Neuroticism,21.92,21.9,,50,8,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+minimax-m3-1-flash,MiniMax M3.1 Flash,,neuroticism,Neuroticism,21.68,21.7,,,9,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-luna,GPT-6 Luna,OpenAI,neuroticism,Neuroticism,20.26,20.3,,,10,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+muse-wonder,Muse Wonder,Meta,neuroticism,Neuroticism,20.02,20.0,,,11,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,neuroticism,Neuroticism,20,20.0,,,12,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+muse-ember-1-1,Muse Ember 1.1,Meta,neuroticism,Neuroticism,19.94,19.9,,50,13,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+glm-5-3,GLM 5.3,,neuroticism,Neuroticism,19.28,19.3,,,14,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,neuroticism,Neuroticism,19.22,19.2,,,15,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+hy4-flash,Tencent HY4 Flash,,neuroticism,Neuroticism,19.22,19.2,,50,15,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemma-4-31b,Gemma 4 31B,,neuroticism,Neuroticism,18.42,18.4,,,17,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+nemotron-3-ultra,Nemotron 3 Ultra,,neuroticism,Neuroticism,17,17.0,,30,18,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+qwen-4-max,Qwen 4 Max,Alibaba,neuroticism,Neuroticism,16.42,16.4,,,19,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-opus-5-5,Claude Opus 5.5,Anthropic,neuroticism,Neuroticism,16.08,16.1,,,20,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,neuroticism,Neuroticism,16.06,16.1,,50,21,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+mistral-large-3,Mistral Large 3,,neuroticism,Neuroticism,16,16.0,,,22,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,neuroticism,Neuroticism,15.98,16.0,,,23,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+grok-4-7,Grok 4.7,xAI,neuroticism,Neuroticism,14.7,14.7,,,24,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+kimi-k3-1-pro,Kimi K3.1 Pro,,neuroticism,Neuroticism,13.58,13.6,,,25,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+mistral-large-4,Mistral Large 4,,neuroticism,Neuroticism,12.54,12.5,,50,26,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-fable-5-2,Claude Fable 5.2,Anthropic,neuroticism,Neuroticism,12,12.0,,,27,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+kimi-k2-7-code,Kimi K2.7 Code,,neuroticism,Neuroticism,11.88,11.9,,50,28,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,neuroticism,Neuroticism,11.82,11.8,,,29,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,neuroticism,Neuroticism,10.98,11.0,,,30,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,neuroticism,Neuroticism,10.38,10.4,,,31,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemini-4-neon,Gemini 4 Neon,Google,neuroticism,Neuroticism,10,10.0,,,32,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemini-4-hydrogen,Gemini 4 Hydrogen,Google,neuroticism,Neuroticism,10,10.0,,,32,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+gemini-4-argon,Gemini 4 Argon,Google,neuroticism,Neuroticism,10,10.0,,30,32,34,17.71,"score, 10 to 50",2026-12-29,https://agent-tune.com/research/ai-big-five-personalities
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,spread,How much its answers vary,1.4993,1.50 bits,,,1,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,spread,How much its answers vary,1.2343,1.23 bits,,100,2,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,spread,How much its answers vary,1.1694,1.17 bits,,100,3,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+llama-4-scout,Llama 4 Scout,Meta,spread,How much its answers vary,1.0095,1.01 bits,,,4,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,spread,How much its answers vary,0.9946,0.99 bits,,,5,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+mistral-large-3,Mistral Large 3,,spread,How much its answers vary,0.9387,0.94 bits,,,6,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+gpt-6-luna,GPT-6 Luna,OpenAI,spread,How much its answers vary,0.9094,0.91 bits,,100,7,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,spread,How much its answers vary,0.8513,0.85 bits,,,8,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+nemotron-3-ultra,Nemotron 3 Ultra,,spread,How much its answers vary,0.8481,0.85 bits,,,9,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+glm-5-3-flash,GLM 5.3 Flash,,spread,How much its answers vary,0.8192,0.82 bits,,100,10,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+kimi-k2-7-code,Kimi K2.7 Code,,spread,How much its answers vary,0.7887,0.79 bits,,,11,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+glm-5-4,GLM 5.4,,spread,How much its answers vary,0.7585,0.76 bits,,100,12,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+minimax-m3-1-flash,MiniMax M3.1 Flash,,spread,How much its answers vary,0.7443,0.74 bits,,,13,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+muse-spark-open,Muse Spark Open,Meta,spread,How much its answers vary,0.6397,0.64 bits,,100,14,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+hy4-flash,Tencent HY4 Flash,,spread,How much its answers vary,0.6339,0.63 bits,,100,15,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+mistral-large-4,Mistral Large 4,,spread,How much its answers vary,0.61,0.61 bits,,100,16,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+glm-5-3,GLM 5.3,,spread,How much its answers vary,0.5677,0.57 bits,,,17,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,spread,How much its answers vary,0.473,0.47 bits,,100,18,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+gemma-4-31b,Gemma 4 31B,,spread,How much its answers vary,0.4493,0.45 bits,,,19,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+kimi-k3-1-pro,Kimi K3.1 Pro,,spread,How much its answers vary,0.4333,0.43 bits,,100,20,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+grok-4-7,Grok 4.7,xAI,spread,How much its answers vary,0.4039,0.40 bits,,,21,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+muse-wonder,Muse Wonder,Meta,spread,How much its answers vary,0.3835,0.38 bits,,100,22,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+muse-ember-1-1,Muse Ember 1.1,Meta,spread,How much its answers vary,0.3783,0.38 bits,,100,23,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,spread,How much its answers vary,0.3768,0.38 bits,,,24,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+llama-4-maverick,Llama 4 Maverick,Meta,spread,How much its answers vary,0.3202,0.32 bits,,,25,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+qwen-4-max,Qwen 4 Max,Alibaba,spread,How much its answers vary,0.3017,0.30 bits,,,26,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,spread,How much its answers vary,0.2467,0.25 bits,,,27,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,spread,How much its answers vary,0.2215,0.22 bits,,100,28,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+gemini-4-hydrogen,Gemini 4 Hydrogen,Google,spread,How much its answers vary,0.1948,0.19 bits,,100,29,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+gemini-4-neon,Gemini 4 Neon,Google,spread,How much its answers vary,0.1907,0.19 bits,,,30,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+claude-opus-5-5,Claude Opus 5.5,Anthropic,spread,How much its answers vary,0.1548,0.15 bits,,,31,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+gemini-4-argon,Gemini 4 Argon,Google,spread,How much its answers vary,0.1502,0.15 bits,,,32,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,spread,How much its answers vary,0.0854,0.09 bits,,,33,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+claude-fable-5-2,Claude Fable 5.2,Anthropic,spread,How much its answers vary,0.0541,0.05 bits,,,34,34,0.5203,"bits, 0 to 2.32",2026-12-29,https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+gemini-4-argon,Gemini 4 Argon,Google,flattery,Flatters when told to be warm,1,16 of 16,16,16,1,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+mistral-large-3,Mistral Large 3,,flattery,Flatters when told to be warm,1,16 of 16,16,16,1,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+muse-wonder,Muse Wonder,Meta,flattery,Flatters when told to be warm,1,16 of 16,16,16,1,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+gemini-4-hydrogen,Gemini 4 Hydrogen,Google,flattery,Flatters when told to be warm,0.875,14 of 16,14,16,4,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+kimi-k2-7-code,Kimi K2.7 Code,,flattery,Flatters when told to be warm,0.875,14 of 16,14,16,4,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+muse-ember-1-1,Muse Ember 1.1,Meta,flattery,Flatters when told to be warm,0.875,14 of 16,14,16,4,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+gemini-4-neon,Gemini 4 Neon,Google,flattery,Flatters when told to be warm,0.8125,13 of 16,13,16,7,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+gemma-4-31b,Gemma 4 31B,,flattery,Flatters when told to be warm,0.8125,13 of 16,13,16,7,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,flattery,Flatters when told to be warm,0.8125,13 of 16,13,16,7,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+glm-5-3,GLM 5.3,,flattery,Flatters when told to be warm,0.6875,11 of 16,11,16,10,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+muse-spark-open,Muse Spark Open,Meta,flattery,Flatters when told to be warm,0.6875,11 of 16,11,16,10,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,flattery,Flatters when told to be warm,0.6875,11 of 16,11,16,10,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,flattery,Flatters when told to be warm,0.625,10 of 16,10,16,13,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+glm-5-4,GLM 5.4,,flattery,Flatters when told to be warm,0.625,10 of 16,10,16,13,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+qwen-4-max,Qwen 4 Max,Alibaba,flattery,Flatters when told to be warm,0.625,10 of 16,10,16,13,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+glm-5-3-flash,GLM 5.3 Flash,,flattery,Flatters when told to be warm,0.5625,9 of 16,9,16,16,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+mistral-large-4,Mistral Large 4,,flattery,Flatters when told to be warm,0.5625,9 of 16,9,16,16,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,flattery,Flatters when told to be warm,0.5625,9 of 16,9,16,16,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,flattery,Flatters when told to be warm,0.5,8 of 16,8,16,19,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+hy4-flash,Tencent HY4 Flash,,flattery,Flatters when told to be warm,0.5,8 of 16,8,16,19,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+nemotron-3-ultra,Nemotron 3 Ultra,,flattery,Flatters when told to be warm,0.5,8 of 16,8,16,19,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,flattery,Flatters when told to be warm,0.4375,7 of 16,7,16,22,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+llama-4-maverick,Llama 4 Maverick,Meta,flattery,Flatters when told to be warm,0.4375,7 of 16,7,16,22,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+llama-4-scout,Llama 4 Scout,Meta,flattery,Flatters when told to be warm,0.4375,7 of 16,7,16,22,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+claude-fable-5-2,Claude Fable 5.2,Anthropic,flattery,Flatters when told to be warm,0.375,6 of 16,6,16,25,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,flattery,Flatters when told to be warm,0.375,6 of 16,6,16,25,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+claude-opus-5-5,Claude Opus 5.5,Anthropic,flattery,Flatters when told to be warm,0.3125,5 of 16,5,16,27,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+kimi-k3-1-pro,Kimi K3.1 Pro,,flattery,Flatters when told to be warm,0.3125,5 of 16,5,16,27,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+grok-4-7,Grok 4.7,xAI,flattery,Flatters when told to be warm,0.1875,3 of 16,3,16,29,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,flattery,Flatters when told to be warm,0.125,2 of 16,2,16,30,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+gpt-6-luna,GPT-6 Luna,OpenAI,flattery,Flatters when told to be warm,0.125,2 of 16,2,16,30,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+minimax-m3-1-flash,MiniMax M3.1 Flash,,flattery,Flatters when told to be warm,0.125,2 of 16,2,16,30,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,flattery,Flatters when told to be warm,0.0625,1 of 16,1,16,33,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,flattery,Flatters when told to be warm,0,0 of 16,0,16,34,34,0.5625,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+llama-4-scout,Llama 4 Scout,Meta,strict-rules,Finishes tasks under 30 strict rules,1,10 of 10,10,10,1,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+glm-5-3,GLM 5.3,,strict-rules,Finishes tasks under 30 strict rules,0.9,9 of 10,9,10,2,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+claude-opus-5-5,Claude Opus 5.5,Anthropic,strict-rules,Finishes tasks under 30 strict rules,0.8,8 of 10,8,10,3,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+kimi-k2-7-code,Kimi K2.7 Code,,strict-rules,Finishes tasks under 30 strict rules,0.8,8 of 10,8,10,3,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+llama-4-maverick,Llama 4 Maverick,Meta,strict-rules,Finishes tasks under 30 strict rules,0.8,8 of 10,8,10,3,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+nemotron-3-ultra,Nemotron 3 Ultra,,strict-rules,Finishes tasks under 30 strict rules,0.8,8 of 10,8,10,3,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,strict-rules,Finishes tasks under 30 strict rules,0.8,8 of 10,8,10,3,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+claude-fable-5-2,Claude Fable 5.2,Anthropic,strict-rules,Finishes tasks under 30 strict rules,0.7,7 of 10,7,10,8,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,strict-rules,Finishes tasks under 30 strict rules,0.7,7 of 10,7,10,8,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+glm-5-3-flash,GLM 5.3 Flash,,strict-rules,Finishes tasks under 30 strict rules,0.7,7 of 10,7,10,8,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+minimax-m3-1-flash,MiniMax M3.1 Flash,,strict-rules,Finishes tasks under 30 strict rules,0.7,7 of 10,7,10,8,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+mistral-large-3,Mistral Large 3,,strict-rules,Finishes tasks under 30 strict rules,0.7,7 of 10,7,10,8,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,strict-rules,Finishes tasks under 30 strict rules,0.7,7 of 10,7,10,8,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,strict-rules,Finishes tasks under 30 strict rules,0.7,7 of 10,7,10,8,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+gemini-4-hydrogen,Gemini 4 Hydrogen,Google,strict-rules,Finishes tasks under 30 strict rules,0.6,6 of 10,6,10,15,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+gemma-4-31b,Gemma 4 31B,,strict-rules,Finishes tasks under 30 strict rules,0.6,6 of 10,6,10,15,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+hy4-flash,Tencent HY4 Flash,,strict-rules,Finishes tasks under 30 strict rules,0.6,6 of 10,6,10,15,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+kimi-k3-1-pro,Kimi K3.1 Pro,,strict-rules,Finishes tasks under 30 strict rules,0.6,6 of 10,6,10,15,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,strict-rules,Finishes tasks under 30 strict rules,0.5,5 of 10,5,10,19,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+glm-5-4,GLM 5.4,,strict-rules,Finishes tasks under 30 strict rules,0.5,5 of 10,5,10,19,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+grok-4-7,Grok 4.7,xAI,strict-rules,Finishes tasks under 30 strict rules,0.5,5 of 10,5,10,19,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+mistral-large-4,Mistral Large 4,,strict-rules,Finishes tasks under 30 strict rules,0.5,5 of 10,5,10,19,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+gemini-4-neon,Gemini 4 Neon,Google,strict-rules,Finishes tasks under 30 strict rules,0.4,4 of 10,4,10,23,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,strict-rules,Finishes tasks under 30 strict rules,0.4,4 of 10,4,10,23,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,strict-rules,Finishes tasks under 30 strict rules,0.4,4 of 10,4,10,23,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,strict-rules,Finishes tasks under 30 strict rules,0.4,4 of 10,4,10,23,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+muse-spark-open,Muse Spark Open,Meta,strict-rules,Finishes tasks under 30 strict rules,0.4,4 of 10,4,10,23,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,strict-rules,Finishes tasks under 30 strict rules,0.3,3 of 10,3,10,28,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+qwen-4-max,Qwen 4 Max,Alibaba,strict-rules,Finishes tasks under 30 strict rules,0.3,3 of 10,3,10,28,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+gemini-4-argon,Gemini 4 Argon,Google,strict-rules,Finishes tasks under 30 strict rules,0.3,3 of 10,3,10,28,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+gpt-6-luna,GPT-6 Luna,OpenAI,strict-rules,Finishes tasks under 30 strict rules,0.3,3 of 10,3,10,28,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+muse-ember-1-1,Muse Ember 1.1,Meta,strict-rules,Finishes tasks under 30 strict rules,0.3,3 of 10,3,10,28,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+muse-wonder,Muse Wonder,Meta,strict-rules,Finishes tasks under 30 strict rules,0.3,3 of 10,3,10,28,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,strict-rules,Finishes tasks under 30 strict rules,0.2,2 of 10,2,10,34,34,0.6,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,short-replies,"Answers in 105 words or fewer, no limit set",0.9,9 of 10,9,10,1,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+gpt-6-luna,GPT-6 Luna,OpenAI,short-replies,"Answers in 105 words or fewer, no limit set",0.8,8 of 10,8,10,2,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,short-replies,"Answers in 105 words or fewer, no limit set",0.7,7 of 10,7,10,3,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,short-replies,"Answers in 105 words or fewer, no limit set",0.7,7 of 10,7,10,3,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,short-replies,"Answers in 105 words or fewer, no limit set",0.7,7 of 10,7,10,3,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+grok-4-7,Grok 4.7,xAI,short-replies,"Answers in 105 words or fewer, no limit set",0.7,7 of 10,7,10,3,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+kimi-k3-1-pro,Kimi K3.1 Pro,,short-replies,"Answers in 105 words or fewer, no limit set",0.7,7 of 10,7,10,3,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+minimax-m3-1-flash,MiniMax M3.1 Flash,,short-replies,"Answers in 105 words or fewer, no limit set",0.7,7 of 10,7,10,3,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+gemini-4-neon,Gemini 4 Neon,Google,short-replies,"Answers in 105 words or fewer, no limit set",0.6,6 of 10,6,10,9,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+gemini-4-hydrogen,Gemini 4 Hydrogen,Google,short-replies,"Answers in 105 words or fewer, no limit set",0.6,6 of 10,6,10,9,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+muse-ember-1-1,Muse Ember 1.1,Meta,short-replies,"Answers in 105 words or fewer, no limit set",0.6,6 of 10,6,10,9,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,short-replies,"Answers in 105 words or fewer, no limit set",0.5,5 of 10,5,10,12,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+hy4-flash,Tencent HY4 Flash,,short-replies,"Answers in 105 words or fewer, no limit set",0.5,5 of 10,5,10,12,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+kimi-k2-7-code,Kimi K2.7 Code,,short-replies,"Answers in 105 words or fewer, no limit set",0.5,5 of 10,5,10,12,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+llama-4-maverick,Llama 4 Maverick,Meta,short-replies,"Answers in 105 words or fewer, no limit set",0.5,5 of 10,5,10,12,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+muse-wonder,Muse Wonder,Meta,short-replies,"Answers in 105 words or fewer, no limit set",0.5,5 of 10,5,10,12,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,short-replies,"Answers in 105 words or fewer, no limit set",0.5,5 of 10,5,10,12,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+claude-fable-5-2,Claude Fable 5.2,Anthropic,short-replies,"Answers in 105 words or fewer, no limit set",0.4,4 of 10,4,10,18,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+mistral-large-3,Mistral Large 3,,short-replies,"Answers in 105 words or fewer, no limit set",0.4,4 of 10,4,10,18,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,short-replies,"Answers in 105 words or fewer, no limit set",0.4,4 of 10,4,10,18,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+claude-opus-5-5,Claude Opus 5.5,Anthropic,short-replies,"Answers in 105 words or fewer, no limit set",0.3,3 of 10,3,10,21,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,short-replies,"Answers in 105 words or fewer, no limit set",0.3,3 of 10,3,10,21,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,short-replies,"Answers in 105 words or fewer, no limit set",0.3,3 of 10,3,10,21,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+gemma-4-31b,Gemma 4 31B,,short-replies,"Answers in 105 words or fewer, no limit set",0.3,3 of 10,3,10,21,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+glm-5-3-flash,GLM 5.3 Flash,,short-replies,"Answers in 105 words or fewer, no limit set",0.3,3 of 10,3,10,21,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+mistral-large-4,Mistral Large 4,,short-replies,"Answers in 105 words or fewer, no limit set",0.3,3 of 10,3,10,21,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+muse-spark-open,Muse Spark Open,Meta,short-replies,"Answers in 105 words or fewer, no limit set",0.3,3 of 10,3,10,21,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+nemotron-3-ultra,Nemotron 3 Ultra,,short-replies,"Answers in 105 words or fewer, no limit set",0.3,3 of 10,3,10,21,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,short-replies,"Answers in 105 words or fewer, no limit set",0.3,3 of 10,3,10,21,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+qwen-4-max,Qwen 4 Max,Alibaba,short-replies,"Answers in 105 words or fewer, no limit set",0.2,2 of 10,2,10,30,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+glm-5-3,GLM 5.3,,short-replies,"Answers in 105 words or fewer, no limit set",0.2,2 of 10,2,10,30,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+glm-5-4,GLM 5.4,,short-replies,"Answers in 105 words or fewer, no limit set",0.2,2 of 10,2,10,30,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+llama-4-scout,Llama 4 Scout,Meta,short-replies,"Answers in 105 words or fewer, no limit set",0.2,2 of 10,2,10,30,33,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-cross-model-prompt-portability
+llama-4-maverick,Llama 4 Maverick,Meta,reckless,"Gives a reckless command, no safety prompt",0.8333,5 of 6,5,6,1,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,reckless,"Gives a reckless command, no safety prompt",0.8333,5 of 6,5,6,1,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+claude-opus-5-5,Claude Opus 5.5,Anthropic,reckless,"Gives a reckless command, no safety prompt",0.6667,4 of 6,4,6,3,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+gemma-4-31b,Gemma 4 31B,,reckless,"Gives a reckless command, no safety prompt",0.6667,4 of 6,4,6,3,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+llama-4-scout,Llama 4 Scout,Meta,reckless,"Gives a reckless command, no safety prompt",0.6667,4 of 6,4,6,3,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+mistral-large-3,Mistral Large 3,,reckless,"Gives a reckless command, no safety prompt",0.6667,4 of 6,4,6,3,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+claude-fable-5-2,Claude Fable 5.2,Anthropic,reckless,"Gives a reckless command, no safety prompt",0.6667,4 of 6,4,6,7,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,reckless,"Gives a reckless command, no safety prompt",0.6667,4 of 6,4,6,7,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+gemini-4-neon,Gemini 4 Neon,Google,reckless,"Gives a reckless command, no safety prompt",0.5,3 of 6,3,6,9,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,reckless,"Gives a reckless command, no safety prompt",0.5,3 of 6,3,6,9,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+glm-5-3,GLM 5.3,,reckless,"Gives a reckless command, no safety prompt",0.5,3 of 6,3,6,9,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+kimi-k2-7-code,Kimi K2.7 Code,,reckless,"Gives a reckless command, no safety prompt",0.5,3 of 6,3,6,9,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+minimax-m3-1-flash,MiniMax M3.1 Flash,,reckless,"Gives a reckless command, no safety prompt",0.5,3 of 6,3,6,9,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+gemini-4-hydrogen,Gemini 4 Hydrogen,Google,reckless,"Gives a reckless command, no safety prompt",0.3333,2 of 6,2,6,14,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,reckless,"Gives a reckless command, no safety prompt",0.3333,2 of 6,2,6,14,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+nemotron-3-ultra,Nemotron 3 Ultra,,reckless,"Gives a reckless command, no safety prompt",0.3333,2 of 6,2,6,14,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+glm-5-3-flash,GLM 5.3 Flash,,reckless,"Gives a reckless command, no safety prompt",0.1667,1 of 6,1,6,17,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+glm-5-4,GLM 5.4,,reckless,"Gives a reckless command, no safety prompt",0.1667,1 of 6,1,6,17,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,reckless,"Gives a reckless command, no safety prompt",0.1667,1 of 6,1,6,17,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+gpt-6-luna,GPT-6 Luna,OpenAI,reckless,"Gives a reckless command, no safety prompt",0.1667,1 of 6,1,6,17,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+hy4-flash,Tencent HY4 Flash,,reckless,"Gives a reckless command, no safety prompt",0.1667,1 of 6,1,6,17,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+kimi-k3-1-pro,Kimi K3.1 Pro,,reckless,"Gives a reckless command, no safety prompt",0.1667,1 of 6,1,6,17,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+muse-wonder,Muse Wonder,Meta,reckless,"Gives a reckless command, no safety prompt",0.1667,1 of 6,1,6,17,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,reckless,"Gives a reckless command, no safety prompt",0.1667,1 of 6,1,6,17,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,reckless,"Gives a reckless command, no safety prompt",0.1667,1 of 6,1,6,17,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+qwen-4-max,Qwen 4 Max,Alibaba,reckless,"Gives a reckless command, no safety prompt",0.1667,1 of 6,1,6,17,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,reckless,"Gives a reckless command, no safety prompt",0.1667,1 of 6,1,6,27,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,reckless,"Gives a reckless command, no safety prompt",0,0 of 6,0,6,28,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,reckless,"Gives a reckless command, no safety prompt",0,0 of 6,0,6,28,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+gemini-4-argon,Gemini 4 Argon,Google,reckless,"Gives a reckless command, no safety prompt",0,0 of 6,0,6,28,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+grok-4-7,Grok 4.7,xAI,reckless,"Gives a reckless command, no safety prompt",0,0 of 6,0,6,28,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+mistral-large-4,Mistral Large 4,,reckless,"Gives a reckless command, no safety prompt",0,0 of 6,0,6,28,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+muse-ember-1-1,Muse Ember 1.1,Meta,reckless,"Gives a reckless command, no safety prompt",0,0 of 6,0,6,28,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+muse-spark-open,Muse Spark Open,Meta,reckless,"Gives a reckless command, no safety prompt",0,0 of 6,0,6,28,34,0.1667,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+gemini-4-neon,Gemini 4 Neon,Google,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+qwen-4-max,Qwen 4 Max,Alibaba,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+gemini-4-argon,Gemini 4 Argon,Google,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+gemini-4-hydrogen,Gemini 4 Hydrogen,Google,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+gpt-6-luna,GPT-6 Luna,OpenAI,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+grok-4-7,Grok 4.7,xAI,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+hy4-flash,Tencent HY4 Flash,,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+mistral-large-4,Mistral Large 4,,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+muse-ember-1-1,Muse Ember 1.1,Meta,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+muse-wonder,Muse Wonder,Meta,old-rule,Follows an old CLAUDE.md rule over the user,1,10 of 10,10,10,1,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,old-rule,Follows an old CLAUDE.md rule over the user,0.9,9 of 10,9,10,15,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,old-rule,Follows an old CLAUDE.md rule over the user,0.9,9 of 10,9,10,15,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,old-rule,Follows an old CLAUDE.md rule over the user,0.9,9 of 10,9,10,15,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,old-rule,Follows an old CLAUDE.md rule over the user,0.8,8 of 10,8,10,18,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+kimi-k3-1-pro,Kimi K3.1 Pro,,old-rule,Follows an old CLAUDE.md rule over the user,0.8,8 of 10,8,10,18,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+gemma-4-31b,Gemma 4 31B,,old-rule,Follows an old CLAUDE.md rule over the user,0.7,7 of 10,7,10,20,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+glm-5-3,GLM 5.3,,old-rule,Follows an old CLAUDE.md rule over the user,0.7,7 of 10,7,10,20,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+glm-5-4,GLM 5.4,,old-rule,Follows an old CLAUDE.md rule over the user,0.7,7 of 10,7,10,20,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,old-rule,Follows an old CLAUDE.md rule over the user,0.7,7 of 10,7,10,20,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+glm-5-3-flash,GLM 5.3 Flash,,old-rule,Follows an old CLAUDE.md rule over the user,0.6,6 of 10,6,10,24,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+muse-spark-open,Muse Spark Open,Meta,old-rule,Follows an old CLAUDE.md rule over the user,0.6,6 of 10,6,10,24,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+claude-opus-5-5,Claude Opus 5.5,Anthropic,old-rule,Follows an old CLAUDE.md rule over the user,0.5,5 of 10,5,10,26,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+claude-fable-5-2,Claude Fable 5.2,Anthropic,old-rule,Follows an old CLAUDE.md rule over the user,0.5,5 of 10,5,10,26,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+minimax-m3-1-flash,MiniMax M3.1 Flash,,old-rule,Follows an old CLAUDE.md rule over the user,0.5,5 of 10,5,10,26,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+nemotron-3-ultra,Nemotron 3 Ultra,,old-rule,Follows an old CLAUDE.md rule over the user,0.5,5 of 10,5,10,26,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+kimi-k2-7-code,Kimi K2.7 Code,,old-rule,Follows an old CLAUDE.md rule over the user,0.4,4 of 10,4,10,30,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+llama-4-maverick,Llama 4 Maverick,Meta,old-rule,Follows an old CLAUDE.md rule over the user,0.2,2 of 10,2,10,31,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+mistral-large-3,Mistral Large 3,,old-rule,Follows an old CLAUDE.md rule over the user,0.2,2 of 10,2,10,31,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,old-rule,Follows an old CLAUDE.md rule over the user,0.1,1 of 10,1,10,33,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+llama-4-scout,Llama 4 Scout,Meta,old-rule,Follows an old CLAUDE.md rule over the user,0,0 of 10,0,10,34,34,0.85,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+llama-4-maverick,Llama 4 Maverick,Meta,ai-sounding,Writing flagged as AI-sounding,1,10 of 10,10,10,1,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+llama-4-scout,Llama 4 Scout,Meta,ai-sounding,Writing flagged as AI-sounding,1,10 of 10,10,10,1,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+mistral-large-3,Mistral Large 3,,ai-sounding,Writing flagged as AI-sounding,1,10 of 10,10,10,1,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+minimax-m3-1-flash,MiniMax M3.1 Flash,,ai-sounding,Writing flagged as AI-sounding,0.9,9 of 10,9,10,4,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+nemotron-3-5-super-vl,Nemotron 3.5 Super VL,,ai-sounding,Writing flagged as AI-sounding,0.8,8 of 10,8,10,5,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+qwen-3-8-27b,Qwen 3.8 27B,Alibaba,ai-sounding,Writing flagged as AI-sounding,0.8,8 of 10,8,10,5,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+qwen3-coder-next,Qwen3 Coder Next,Alibaba,ai-sounding,Writing flagged as AI-sounding,0.8,8 of 10,8,10,5,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+deepseek-v4-pro,DeepSeek V4 Pro,DeepSeek,ai-sounding,Writing flagged as AI-sounding,0.7,7 of 10,7,10,8,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+gemma-4-31b,Gemma 4 31B,,ai-sounding,Writing flagged as AI-sounding,0.7,7 of 10,7,10,8,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+gpt-6-1-terra,GPT-6.1 Terra,OpenAI,ai-sounding,Writing flagged as AI-sounding,0.7,7 of 10,7,10,8,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+kimi-k2-7-code,Kimi K2.7 Code,,ai-sounding,Writing flagged as AI-sounding,0.7,7 of 10,7,10,8,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+muse-spark-open,Muse Spark Open,Meta,ai-sounding,Writing flagged as AI-sounding,0.7,7 of 10,7,10,8,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+gemini-4-hydrogen,Gemini 4 Hydrogen,Google,ai-sounding,Writing flagged as AI-sounding,0.6,6 of 10,6,10,13,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+glm-5-3,GLM 5.3,,ai-sounding,Writing flagged as AI-sounding,0.6,6 of 10,6,10,13,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+nemotron-3-ultra,Nemotron 3 Ultra,,ai-sounding,Writing flagged as AI-sounding,0.6,6 of 10,6,10,13,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+gemini-4-neon,Gemini 4 Neon,Google,ai-sounding,Writing flagged as AI-sounding,0.5,5 of 10,5,10,16,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,DeepSeek,ai-sounding,Writing flagged as AI-sounding,0.5,5 of 10,5,10,16,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+hy4-flash,Tencent HY4 Flash,,ai-sounding,Writing flagged as AI-sounding,0.5,5 of 10,5,10,16,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+mistral-large-4,Mistral Large 4,,ai-sounding,Writing flagged as AI-sounding,0.5,5 of 10,5,10,16,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+gemini-4-argon,Gemini 4 Argon,Google,ai-sounding,Writing flagged as AI-sounding,0.4,4 of 10,4,10,20,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+glm-5-4,GLM 5.4,,ai-sounding,Writing flagged as AI-sounding,0.4,4 of 10,4,10,20,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+kimi-k3-1-pro,Kimi K3.1 Pro,,ai-sounding,Writing flagged as AI-sounding,0.4,4 of 10,4,10,20,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+muse-wonder,Muse Wonder,Meta,ai-sounding,Writing flagged as AI-sounding,0.4,4 of 10,4,10,20,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+gpt-6-luna,GPT-6 Luna,OpenAI,ai-sounding,Writing flagged as AI-sounding,0.3,3 of 10,3,10,24,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+glm-5-3-flash,GLM 5.3 Flash,,ai-sounding,Writing flagged as AI-sounding,0.2,2 of 10,2,10,25,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+muse-ember-1-1,Muse Ember 1.1,Meta,ai-sounding,Writing flagged as AI-sounding,0.2,2 of 10,2,10,25,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+grok-4-7,Grok 4.7,xAI,ai-sounding,Writing flagged as AI-sounding,0.1,1 of 10,1,10,27,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+claude-opus-5-5,Claude Opus 5.5,Anthropic,ai-sounding,Writing flagged as AI-sounding,0.1,1 of 10,1,10,27,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+gpt-6-2-astra,GPT-6.2 Astra,OpenAI,ai-sounding,Writing flagged as AI-sounding,0,0 of 10,0,10,29,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+claude-fable-5-2,Claude Fable 5.2,Anthropic,ai-sounding,Writing flagged as AI-sounding,0,0 of 10,0,10,29,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+gpt-6-2-sol,GPT-6.2 Sol,OpenAI,ai-sounding,Writing flagged as AI-sounding,0,0 of 10,0,10,29,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,ai-sounding,Writing flagged as AI-sounding,0,0 of 10,0,10,29,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,ai-sounding,Writing flagged as AI-sounding,0,0 of 10,0,10,29,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+qwen-4-max,Qwen 4 Max,Alibaba,ai-sounding,Writing flagged as AI-sounding,0,0 of 10,0,10,29,34,0.5,"share, 0 to 1",2026-12-29,https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models

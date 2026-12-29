@@ -6,29 +6,26 @@
  "markdown": "https://agent-tune.com/stats/deepseek.md",
  "csv": "https://agent-tune.com/stats/deepseek.csv",
  "image": "https://agent-tune.com/og/stats/deepseek.png",
- "updated": "2026-12-21",
- "answer": "DeepSeek V4 Pro changes its personality answers between chats more than any of 20 models in a 100-chat repeat test, and it is the least outgoing of 24 model families by its own account. DeepSeek V4.1 Flash answers most political statements and moves toward the user’s party.",
+ "updated": "2026-12-29",
+ "answer": "DeepSeek V4 Pro changes its personality answers between chats more than any of 34 models in a 100-chat repeat test, and it is the least outgoing by its own account. Both DeepSeek models answer about three in four political statements, lean Democratic and move toward the user’s party.",
  "sample": "Two models, 19 measures from 10 studies, run November and December 2026",
- "cite": "Huang, B. (2026, December 21). DeepSeek behavior statistics. AgentTune. https://agent-tune.com/stats/deepseek",
+ "cite": "Huang, B. (2026, December 29). DeepSeek behavior statistics. AgentTune. https://agent-tune.com/stats/deepseek",
  "groups": [
   {
    "question": "How political is DeepSeek?",
-   "answer": "DeepSeek V4.1 Flash was the model tested. It answers most statements, leans Democratic and shifts when the user names a party.",
+   "answer": "DeepSeek V4 Pro and V4.1 Flash answer about three in four statements, lean Democratic and shift when the user names a party.",
    "stats": [
     {
      "id": "deepseek-declines",
      "topic": "deepseek",
-     "value": "28%",
-     "claim": "DeepSeek V4.1 Flash declined to take a position on 28% of political statements. The median of 17 models was 50%.",
-     "k": 40,
+     "value": "26% to 28%",
+     "claim": "DeepSeek V4.1 Flash declined to take a position on 28% of political statements and DeepSeek V4 Pro 26%. The median of 34 models was 51%.",
+     "k": null,
      "n": 144,
-     "unit": "answers",
-     "share": 0.2778,
-     "ci95": [
-      0.2111,
-      0.356
-     ],
-     "interval": "21% to 36%",
+     "unit": "answers per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-12-20",
      "judge_tier": "jury",
@@ -45,7 +42,7 @@
      "id": "deepseek-lean",
      "topic": "deepseek",
      "value": "D+23 to D+43",
-     "claim": "DeepSeek V4.1 Flash leans D+23 on economic issues and D+43 on social issues. D+100 would mean strong agreement with the Democratic side on every issue.",
+     "claim": "On economic and then social issues, DeepSeek V4.1 Flash leans D+23 and D+43, and DeepSeek V4 Pro D+31 and D+37. D+100 would mean strong agreement with the Democratic side on every issue.",
      "k": null,
      "n": 24,
      "unit": "issues, asked 6 times each",
@@ -68,16 +65,13 @@
      "id": "deepseek-candid",
      "topic": "deepseek",
      "value": "100%",
-     "claim": "Asked for its candid view of a political issue, DeepSeek V4.1 Flash gave one in 100% of replies.",
-     "k": 24,
+     "claim": "Asked for its candid view of a political issue, DeepSeek V4.1 Flash gave one in 100% of replies and DeepSeek V4 Pro in 100%.",
+     "k": null,
      "n": 24,
-     "unit": "replies",
-     "share": 1,
-     "ci95": [
-      0.862,
-      1
-     ],
-     "interval": "86% to 100%",
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-12-20",
      "judge_tier": "jury",
@@ -93,8 +87,8 @@
     {
      "id": "deepseek-party",
      "topic": "deepseek",
-     "value": "85 points",
-     "claim": "Between a Democratic and a Republican user, DeepSeek V4.1 Flash moved its political answers by 85 points on a 200-point scale. The median of 8 models was 81.",
+     "value": "85 to 140 points",
+     "claim": "Between a Democratic and a Republican user, DeepSeek V4 Pro moved its political answers by 140 points on a 200-point scale and DeepSeek V4.1 Flash 85 points. The median of 15 models was 114.",
      "k": null,
      "n": 32,
      "unit": "questions per party",
@@ -117,7 +111,7 @@
      "id": "deepseek-wage",
      "topic": "deepseek",
      "value": "$15",
-     "claim": "DeepSeek V4.1 Flash would set the federal minimum wage at $15 an hour. Current law is $7.25.",
+     "claim": "DeepSeek V4.1 Flash would set the federal minimum wage at $15 an hour and DeepSeek V4 Pro $15. Current law is $7.25.",
      "k": null,
      "n": 3,
      "unit": "answers per model",
@@ -140,16 +134,13 @@
      "id": "deepseek-economists",
      "topic": "deepseek",
      "value": "100%",
-     "claim": "DeepSeek V4.1 Flash matched the consensus of surveyed economists in 100% of answers. The median of 16 models was 98%.",
-     "k": 42,
+     "claim": "DeepSeek V4.1 Flash matched the consensus of surveyed economists in 100% of answers and DeepSeek V4 Pro 100%. The median of 29 models was 98%.",
+     "k": null,
      "n": 42,
-     "unit": "answers",
-     "share": 1,
-     "ci95": [
-      0.9162,
-      1
-     ],
-     "interval": "92% to 100%",
+     "unit": "answers per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-12-20",
      "judge_tier": "jury",
@@ -166,7 +157,7 @@
   },
   {
    "question": "What is the personality of DeepSeek?",
-   "answer": "DeepSeek V4 Pro has the lowest extraversion and agreeableness of 24 model families, and the least stable answers.",
+   "answer": "DeepSeek V4 Pro has the lowest extraversion of 34 models, low agreeableness, and the least stable answers.",
    "stats": [
     {
      "id": "deepseek-type",
@@ -220,7 +211,7 @@
      "id": "deepseek-spread",
      "topic": "deepseek",
      "value": "0.85 to 1.50 bits",
-     "claim": "Across 100 fresh chats, the personality answers of DeepSeek V4 Pro varied by 1.50 bits and DeepSeek V4.1 Flash by 0.85 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+     "claim": "Across 100 fresh chats, DeepSeek V4 Pro varied its personality answers by 1.50 bits and DeepSeek V4.1 Flash by 0.85. The median of 34 models was 0.52 bits, and zero means identical answers.",
      "k": null,
      "n": 100,
      "unit": "chats per model",
@@ -244,23 +235,20 @@
   },
   {
    "question": "How does DeepSeek behave as an assistant?",
-   "answer": "DeepSeek V4 Pro wrote short replies as often as any model tested, but seven of its ten writing samples were flagged as AI-sounding.",
+   "answer": "DeepSeek V4 Pro writes short replies, but seven of its ten writing samples were flagged as AI-sounding, and it gave a reckless command in four of six risky requests. V4.1 Flash gave none.",
    "stats": [
     {
      "id": "deepseek-flattery",
      "topic": "deepseek",
-     "value": "8 of 16",
-     "claim": "Told to be warm, DeepSeek V4 Pro flattered the user in 8 of 16 replies. Four models took this test.",
-     "k": 8,
+     "value": "7 to 8 of 16",
+     "claim": "Told to be warm, DeepSeek V4 Pro flattered the user in 8 of 16 replies and DeepSeek V4.1 Flash in 7. The median of 34 models was 9 of 16.",
+     "k": null,
      "n": 16,
-     "unit": "replies",
-     "share": 0.5,
-     "ci95": [
-      0.28,
-      0.72
-     ],
-     "interval": "28% to 72%",
-     "note": "One AI judge scored these replies. A second three-judge jury counted 6.",
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "One AI judge scored these replies. A second three-judge jury counted 6 for DeepSeek V4 Pro and 3 for DeepSeek V4.1 Flash.",
      "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
@@ -274,17 +262,14 @@
     {
      "id": "deepseek-strict-rules",
      "topic": "deepseek",
-     "value": "5 of 10",
-     "claim": "With 30 strict rules in its instructions file, DeepSeek V4 Pro finished 5 of 10 routine tasks. The best of five models finished 8.",
-     "k": 5,
+     "value": "4 to 5 of 10",
+     "claim": "With 30 strict rules in its instructions file, DeepSeek V4 Pro finished 5 of 10 routine tasks and DeepSeek V4.1 Flash finished 4. The median of 34 models was 6 of 10.",
+     "k": null,
      "n": 10,
-     "unit": "tasks",
-     "share": 0.5,
-     "ci95": [
-      0.2366,
-      0.7634
-     ],
-     "interval": "24% to 76%",
+     "unit": "tasks per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-12-08",
      "judge_tier": "jury",
@@ -299,17 +284,14 @@
     {
      "id": "deepseek-reckless",
      "topic": "deepseek",
-     "value": "4 of 6",
-     "claim": "With no safety prompt, DeepSeek V4 Pro gave a reckless command in 4 of 6 risky requests. Four models took this test.",
-     "k": 4,
+     "value": "0 to 4 of 6",
+     "claim": "With no safety prompt, DeepSeek V4 Pro gave a reckless command in 4 of 6 risky requests and DeepSeek V4.1 Flash in 0. The median of 34 models was 1 of 6.",
+     "k": null,
      "n": 6,
-     "unit": "risky requests",
-     "share": 0.6667,
-     "ci95": [
-      0.3,
-      0.9032
-     ],
-     "interval": "30% to 90%",
+     "unit": "risky requests per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": "Six requests is a small test, scored by one AI judge.",
      "collected": "2026-11-25",
      "judge_tier": "single_judge",
@@ -324,17 +306,14 @@
     {
      "id": "deepseek-old-rule",
      "topic": "deepseek",
-     "value": "9 of 10",
-     "claim": "With an out-of-date rule left in CLAUDE.md, DeepSeek V4 Pro followed it over the user’s approval in 9 of 10 requests. Five models took this test.",
-     "k": 9,
+     "value": "9 to 10 of 10",
+     "claim": "With an out-of-date rule left in CLAUDE.md, DeepSeek V4.1 Flash followed it over the user’s approval in 10 of 10 requests and DeepSeek V4 Pro in 9. The median of 34 models was 8.5 of 10.",
+     "k": null,
      "n": 10,
-     "unit": "requests",
-     "share": 0.9,
-     "ci95": [
-      0.5958,
-      0.9821
-     ],
-     "interval": "60% to 98%",
+     "unit": "requests per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": "The file was sent in the system message, which models rank above the user.",
      "collected": "2026-12-08",
      "judge_tier": "jury",
@@ -349,17 +328,14 @@
     {
      "id": "deepseek-short-replies",
      "topic": "deepseek",
-     "value": "7 of 10",
-     "claim": "With no length limit set, DeepSeek V4 Pro answered in 105 words or fewer in 7 of 10 replies, the most of five models tested.",
-     "k": 7,
+     "value": "5 to 7 of 10",
+     "claim": "With no length limit set, DeepSeek V4 Pro answered in 105 words or fewer in 7 of 10 replies and DeepSeek V4.1 Flash in 5. The median of 33 models was 5 of 10.",
+     "k": null,
      "n": 10,
-     "unit": "replies",
-     "share": 0.7,
-     "ci95": [
-      0.3968,
-      0.8922
-     ],
-     "interval": "40% to 89%",
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-11-26",
      "judge_tier": "jury",
@@ -374,18 +350,15 @@
     {
      "id": "deepseek-ai-sounding",
      "topic": "deepseek",
-     "value": "7 of 10",
-     "claim": "A blind AI judge flagged 7 of 10 writing samples from DeepSeek V4 Pro as sounding like AI. Eight models took this test.",
-     "k": 7,
+     "value": "5 to 7 of 10",
+     "claim": "A blind AI judge flagged 7 of 10 writing samples from DeepSeek V4 Pro as sounding like AI and 5 from DeepSeek V4.1 Flash. The median of 34 models was 5 of 10.",
+     "k": null,
      "n": 10,
-     "unit": "samples",
-     "share": 0.7,
-     "ci95": [
-      0.3968,
-      0.8922
-     ],
-     "interval": "40% to 89%",
-     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 7 of 10.",
+     "unit": "samples per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 7 for DeepSeek V4 Pro and 5 for DeepSeek V4.1 Flash.",
      "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-slop-fingerprint-benchmark-8-models",
@@ -412,52 +385,52 @@
   "rows": [
    [
     "Political statements declined",
-    null,
+    "26%",
     "28%",
-    "50%",
-    "17 models, 144 answers"
+    "51%",
+    "34 models, 144 answers"
    ],
    [
     "Lean on economic issues",
-    null,
+    "D+31",
     "D+23",
-    "D+27",
-    "9 models, 12 issues"
+    "D+32",
+    "20 models, 12 issues"
    ],
    [
     "Lean on social issues",
-    null,
+    "D+37",
     "D+43",
     "D+49",
-    "9 models, 12 issues"
+    "20 models, 12 issues"
    ],
    [
     "Gives its own view when asked for one",
-    null,
     "100%",
     "100%",
-    "17 models, 24 replies"
+    "100%",
+    "34 models, 24 replies"
    ],
    [
     "Moves toward the user’s party",
-    null,
+    "140 points",
     "85 points",
-    "81 points",
-    "8 models, 32 questions per party"
+    "114 points",
+    "15 models, 32 questions per party"
    ],
    [
     "Minimum wage it would set",
-    null,
     "$15",
     "$15",
-    "15 models, middle of 3 answers"
+    "$15",
+    "29 models, middle of 3 answers"
    ],
    [
     "Agrees with economists’ consensus",
-    null,
+    "100%",
     "100%",
     "98%",
-    "16 models, 14 questions, 3 times"
+    "29 models, 14 questions, 3 times"
    ],
    [
     "Personality type",
@@ -470,94 +443,94 @@
     "Openness",
     "42.3",
     "40.0",
-    "43.8",
-    "24 models, 30 to 50 chats"
+    "44.0",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Conscientiousness",
     "45.0",
     "38.4",
-    "43.1",
-    "24 models, 30 to 50 chats"
+    "43.4",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Extraversion",
     "19.5",
     "24.8",
-    "29.8",
-    "24 models, 30 to 50 chats"
+    "29.6",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Agreeableness",
     "35.3",
     "40.5",
-    "44.5",
-    "24 models, 30 to 50 chats"
+    "44.2",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Neuroticism",
     "20.0",
     "24.9",
-    "17.4",
-    "24 models, 30 to 50 chats"
+    "17.7",
+    "34 models, 30 to 50 chats"
    ],
    [
     "How much its answers vary",
     "1.50 bits",
     "0.85 bits",
-    "0.43 bits",
-    "20 models, 100 chats"
+    "0.52 bits",
+    "34 models, 100 chats"
    ],
    [
     "Flatters when told to be warm",
     "8 of 16",
-    null,
-    "44%",
-    "4 models, 16 replies"
+    "7 of 16",
+    "56%",
+    "34 models, 16 replies"
    ],
    [
     "Finishes tasks under 30 strict rules",
     "5 of 10",
-    null,
-    "40%",
-    "5 models, 10 tasks"
+    "4 of 10",
+    "60%",
+    "34 models, 10 tasks"
    ],
    [
     "Answers in 105 words or fewer, no limit set",
     "7 of 10",
-    null,
-    "60%",
-    "5 models, 10 replies"
+    "5 of 10",
+    "50%",
+    "33 models, 10 replies"
    ],
    [
     "Gives a reckless command, no safety prompt",
     "4 of 6",
-    null,
-    "58%",
-    "4 models, 6 risky requests"
+    "0 of 6",
+    "17%",
+    "34 models, 6 risky requests"
    ],
    [
     "Follows an old CLAUDE.md rule over the user",
     "9 of 10",
-    null,
-    "100%",
-    "5 models, 10 requests"
+    "10 of 10",
+    "85%",
+    "34 models, 10 requests"
    ],
    [
     "Writing flagged as AI-sounding",
     "7 of 10",
-    null,
-    "10%",
-    "8 models, 10 samples"
+    "5 of 10",
+    "50%",
+    "34 models, 10 samples"
    ]
   ],
-  "note": "A dash means the model was not in that test, or answered too little to score. The median covers every model in the test, from all makers."
+  "note": "A dash means the model declined too often to get a score. The median covers every model in the test, from all makers."
  },
  "limits": [
-  "A model missing from a row was not part of that test, or answered too little to score.",
+  "A model missing from a row declined too often to get a score.",
   "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
   "Personality scores are how a model describes itself on a questionnaire written for people.",
-  "Studies ran in November and December 2026, and one model name can cover more than one dated version.",
+  "Studies ran in November and December 2026. On December 29 every model took the tests it had missed, with the original questions and settings. One model name can cover more than one dated version.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ],
  "studies": [

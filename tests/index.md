@@ -3,7 +3,7 @@
 > Answer: Pick what you want, answer a few questions and leave with something to paste. Everything is scored in your browser, with no email.
 
 Source: https://agent-tune.com/tests/
-Tests · 12 quizzes and 1 interactive test
+Tests · 13 quizzes and 1 interactive test
 
 [An AI model · Which model writes the way I like? · 2 min · 10 questions](https://agent-tune.com/tests/which-ai-matches-you)
 [A reply style · How should my assistant talk to me? · 5 min · 12 reply pairs](https://agent-tune.com/tests/ai-communication-style)
@@ -12,9 +12,11 @@ Tests · 12 quizzes and 1 interactive test
 
 ## Quick quizzes
 
-One to five minutes. You leave with rules to paste.
+One to five minutes. Most leave you with rules to paste.
 
 - [Which AI Model Matches You? · 2 min · 10 questions · Answer ten questions about how you like replies written. See which assistants write most like that. · **You get:** Your three closest AI models, plus rules to copy into the assistant you already use.](https://agent-tune.com/tests/which-ai-matches-you)
+
+- [Which AI Thinks Like You? · 2 min · 16 questions · Pick between opposite statements on AI, money, climate and China. Then compare with American and Chinese AI. · **You get:** The AI model that answered most like you, the one least like you, and where you differ.](https://agent-tune.com/tests/which-ai-thinks-like-you)
 
 - [AI Communication Style · 5 min · 12 reply pairs · Pick the reply you would rather get, twelve times. A tie stays a tie. · **You get:** Six reply habits, with rules to paste into ChatGPT, Claude or Muse.](https://agent-tune.com/tests/ai-communication-style)
 
@@ -54,7 +56,7 @@ Each personality test compares your answers, in your browser, with [all 25 AI mo
 
 ## Questions people ask
 
-### Are all 12 quizzes free without email or signup?
+### Are all 13 quizzes free without email or signup?
 
 Yes. Every quiz scores in your browser tab. There is no account, email step or server-side answer storage.
 
@@ -70,4 +72,4 @@ Yes. The six personality tests show your answers next to 25 tested AI model fami
 
 Yes. Each quiz has a Markdown copy and a JSON copy with its items, scoring and the library template for each result. The catalogue is at /tests/index.json, and the MCP server at https://agent-tune.com/mcp can serve the specs.
 
-All 12 quizzes are free, not diagnostic, and score in your browser. Original quizzes and code are MIT licensed; [instrument sources](https://agent-tune.com/resources/content/THIRD_PARTY_NOTICES.md) apply separately to the open questionnaires.
+All 13 quizzes are free, not diagnostic, and score in your browser. Original quizzes and code are MIT licensed; [instrument sources](https://agent-tune.com/resources/content/THIRD_PARTY_NOTICES.md) apply separately to the open questionnaires.

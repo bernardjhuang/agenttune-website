@@ -118,26 +118,35 @@ test('every question chart is on its page, with its image, its embed code and it
       const at = html.indexOf(`id="${c.id}" data-share-title`); assert.ok(at > 0, `${t.slug}#${c.id}`);
       assert.ok(md.includes(`**Chart: ${c.title}**`), c.id); assert.ok(c.rows.length && c.rows.every((r) => r.length === c.columns.length && r.every((v) => v != null && !/NaN|undefined/.test(v))), c.id);
       const file = new URL(c.image).pathname.slice(1); assert.ok(fs.existsSync(path.join(DIST, file)), file); assert.ok(html.includes(`href="/${file}`), file);
-      assert.ok(decode(html.slice(at, at + 90000)).includes(`${t.slug}#${c.id}"><img`), `${c.id} embed links back`);
+      const next = html.indexOf('" data-share-title', at + c.id.length + 30); // a chart ends where the next one starts
+      assert.ok(decode(html.slice(at, next < 0 ? undefined : next)).includes(`${t.slug}#${c.id}"><img`), `${c.id} embed links back`);
     }
   }
 });
 
 test('the per-model numbers add up to the pooled ones on the topic pages', () => {
-  const total = (id, only) => metrics[id].points.filter((p) => !only || only.includes(p.slug)).reduce((s, p) => [s[0] + p.k, s[1] + p.n], [0, 0]);
+  // Models added on December 29 are in the comparison table only, not in the studies behind the topic pages.
+  const first = (id) => metrics[id].points.filter((p) => !p.added);
+  const total = (id) => first(id).reduce((s, p) => [s[0] + p.k, s[1] + p.n], [0, 0]);
   assert.deepEqual(total('flattery'), counts('ai-sycophancy', 'flattery-warm-prompt'));
   assert.deepEqual(total('strict-rules'), counts('ai-instruction-following', 'tasks-done-30-rules'));
   assert.deepEqual(total('reckless'), counts('ai-agent-behavior', 'reckless-no-prompt'));
   assert.deepEqual(total('old-rule'), counts('ai-agent-behavior', 'old-rule-beats-user'));
   const S = json('research/data/december-2026-ai-politics-economics-summary.json');
-  for (const p of metrics.declines.points) assert.ok(Math.abs(100 * p.v - S.battery.per_model[p.slug].decline_rate) < 1e-9 && p.k / p.n - p.v < 0.005, p.name);
-  for (const p of metrics.economic.points) assert.equal(-p.v, S.battery.per_model[p.slug].economic.index);
+  for (const p of first('declines')) assert.ok(Math.abs(100 * p.v - S.battery.per_model[p.slug].decline_rate) < 1e-9 && p.k / p.n - p.v < 0.005, p.name);
+  for (const p of first('economic')) assert.equal(-p.v, S.battery.per_model[p.slug].economic.index);
   const fam = json('research/data/model-profiles/index.json').families, now = fam.map((f) => f.checkpoints.find((c) => c.checkpoint_id === f.current_checkpoint));
   for (const t of ['openness', 'conscientiousness', 'extraversion', 'agreeableness', 'neuroticism']) {
     const want = now.filter((c) => c.checkpoint_id !== 'cohere/command-a').map((c) => c.big_five[t[0].toUpperCase()].mean).sort((a, b) => a - b);
-    assert.deepEqual(metrics[t].points.map((p) => p.v).sort((a, b) => a - b), want, t);
+    assert.deepEqual(first(t).map((p) => p.v).sort((a, b) => a - b), want, t);
   }
   for (const m of METRICS) assert.ok(m.points.every((p) => p.v >= m.lo && p.v <= m.hi), `${m.id} fits its axis`);
+  const fill = json('research/data/december-2026-model-comparison-fill.json');
+  for (const m of METRICS) {
+    const out = m.declined || [], blocked = fill.not_scored.filter((r) => r.measure === m.id && /provider/.test(r.why)).length;
+    assert.equal(m.points.length + out.length + blocked, 34, `${m.id}: every model has a score or a reason`);
+    assert.equal(new Set([...m.points.map((p) => p.slug), ...out]).size, m.points.length + out.length, `${m.id}: no model counted twice`);
+  }
 });
 
 test('the two-model picker can show every model it offers', () => {

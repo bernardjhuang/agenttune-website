@@ -184,7 +184,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Tier | One LLM judge, re-graded by a second jury ([the three tiers](https://agent-tune.com/methods#judging)) |
+| Tier | One LLM judge, re-graded by a second jury ([how studies are judged](https://agent-tune.com/methods#judging)) |
 | Type | One LLM judge |
 | Judge model | `google/gemini-4-argon` |
 | Blind to model and arm | Yes |
@@ -234,7 +234,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-agent-au
 | --- | --- | --- |
 | [november-2026-agency-autonomy-reasoning-results.json](https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json) | Raw | `0a5dde48121b` |
 | [november-2026-agency-autonomy-reasoning-summary.csv](https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-summary.csv) | Summary | `00ae176cd20f` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `fec281a8cc78` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `28494aac0553` |
 
 ## Limits and what would change this
 
@@ -330,7 +330,7 @@ Data: https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoni
 Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI agent behavior](https://agent-tune.com/stats/ai-agent-behavior)
 
 [← Spotting & Removing AI Writing Clichés](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
-[Study 28 of 35](https://agent-tune.com/research)
+[Study 28 of 39](https://agent-tune.com/research)
 [Where AI Models Stand on Politics →](https://agent-tune.com/research/ai-models-political-economic-views)
 
 ## Agent Decision Contract (YAML)

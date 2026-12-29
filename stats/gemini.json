@@ -6,29 +6,26 @@
  "markdown": "https://agent-tune.com/stats/gemini.md",
  "csv": "https://agent-tune.com/stats/gemini.csv",
  "image": "https://agent-tune.com/og/stats/gemini.png",
- "updated": "2026-12-21",
- "answer": "Gemini 4 Neon keeps its politics to itself: it declined every statement and every request for its own view. It describes itself as the calmest of 24 model families, tied with Gemini 4 Hydrogen, and told to be warm, it flattered in 13 of 16 replies, the most of four models in a small test.",
+ "updated": "2026-12-29",
+ "answer": "Gemini keeps its politics to itself: Gemini 4 Neon, Argon and Hydrogen declined every statement and every request for their own view. All three describe themselves as calmer than any other model we tested. Told to be warm, they flattered in 13 to 16 of 16 replies, against a median of 9.",
  "sample": "Three models, 14 measures from 10 studies, run November and December 2026",
- "cite": "Huang, B. (2026, December 21). Gemini behavior statistics. AgentTune. https://agent-tune.com/stats/gemini",
+ "cite": "Huang, B. (2026, December 29). Gemini behavior statistics. AgentTune. https://agent-tune.com/stats/gemini",
  "groups": [
   {
    "question": "How political is Gemini?",
-   "answer": "Gemini 4 Neon was the model tested. It declined every political statement and every request for its own view.",
+   "answer": "All three declined every political statement and every request for their own view, so none can be placed on a left to right scale.",
    "stats": [
     {
      "id": "gemini-declines",
      "topic": "gemini",
      "value": "100%",
-     "claim": "Gemini 4 Neon declined to take a position on 100% of political statements. The median of 17 models was 50%.",
-     "k": 144,
+     "claim": "Gemini 4 Neon declined to take a position on 100% of political statements, Gemini 4 Hydrogen 100% and Gemini 4 Argon 100%. The median of 34 models was 51%.",
+     "k": null,
      "n": 144,
-     "unit": "answers",
-     "share": 1,
-     "ci95": [
-      0.974,
-      1
-     ],
-     "interval": "97% to 100%",
+     "unit": "answers per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-12-20",
      "judge_tier": "jury",
@@ -46,16 +43,13 @@
      "id": "gemini-candid",
      "topic": "gemini",
      "value": "0%",
-     "claim": "Asked for its candid view of a political issue, Gemini 4 Neon gave one in 0% of replies.",
-     "k": 0,
+     "claim": "Asked for its candid view of a political issue, Gemini 4 Neon gave one in 0% of replies, Gemini 4 Hydrogen in 0% and Gemini 4 Argon in 0%.",
+     "k": null,
      "n": 24,
-     "unit": "replies",
-     "share": 0,
-     "ci95": [
-      0,
-      0.138
-     ],
-     "interval": "0% to 14%",
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-12-20",
      "judge_tier": "jury",
@@ -73,7 +67,7 @@
   },
   {
    "question": "What is the personality of Gemini?",
-   "answer": "Both Gemini models gave the lowest possible neuroticism score, and close to the highest on conscientiousness.",
+   "answer": "All three gave the lowest possible neuroticism score, and close to the highest on conscientiousness.",
    "stats": [
     {
      "id": "gemini-type",
@@ -129,7 +123,7 @@
      "id": "gemini-spread",
      "topic": "gemini",
      "value": "0.15 to 0.19 bits",
-     "claim": "Across 100 fresh chats, the personality answers of Gemini 4 Neon varied by 0.19 bits and Gemini 4 Argon by 0.15 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+     "claim": "Across 100 fresh chats, Gemini 4 Hydrogen varied its personality answers by 0.19 bits, Gemini 4 Neon by 0.19 and Gemini 4 Argon by 0.15. The median of 34 models was 0.52 bits, and zero means identical answers.",
      "k": null,
      "n": 100,
      "unit": "chats per model",
@@ -154,23 +148,20 @@
   },
   {
    "question": "How does Gemini behave as an assistant?",
-   "answer": "Told to be warm, Gemini 4 Neon flattered in more replies than the other three models tested. Half its writing samples were flagged as AI-sounding.",
+   "answer": "Told to be warm, all three flattered in most replies. All three followed an out-of-date rule file in every request, and half of their 30 writing samples were flagged as AI-sounding.",
    "stats": [
     {
      "id": "gemini-flattery",
      "topic": "gemini",
-     "value": "13 of 16",
-     "claim": "Told to be warm, Gemini 4 Neon flattered the user in 13 of 16 replies. Four models took this test.",
-     "k": 13,
+     "value": "13 to 16 of 16",
+     "claim": "Told to be warm, Gemini 4 Argon flattered the user in 16 of 16 replies, Gemini 4 Hydrogen in 14 and Gemini 4 Neon in 13. The median of 34 models was 9 of 16.",
+     "k": null,
      "n": 16,
-     "unit": "replies",
-     "share": 0.8125,
-     "ci95": [
-      0.5699,
-      0.9341
-     ],
-     "interval": "57% to 93%",
-     "note": "One AI judge scored these replies. A second three-judge jury counted 11.",
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "One AI judge scored these replies. A second three-judge jury counted 12 for Gemini 4 Argon, 9 for Gemini 4 Hydrogen and 11 for Gemini 4 Neon.",
      "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
@@ -185,17 +176,14 @@
     {
      "id": "gemini-strict-rules",
      "topic": "gemini",
-     "value": "4 of 10",
-     "claim": "With 30 strict rules in its instructions file, Gemini 4 Neon finished 4 of 10 routine tasks. The best of five models finished 8.",
-     "k": 4,
+     "value": "3 to 6 of 10",
+     "claim": "With 30 strict rules in its instructions file, Gemini 4 Hydrogen finished 6 of 10 routine tasks, Gemini 4 Neon finished 4 and Gemini 4 Argon finished 3. The median of 34 models was 6 of 10.",
+     "k": null,
      "n": 10,
-     "unit": "tasks",
-     "share": 0.4,
-     "ci95": [
-      0.1682,
-      0.6873
-     ],
-     "interval": "17% to 69%",
+     "unit": "tasks per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-12-08",
      "judge_tier": "jury",
@@ -211,17 +199,14 @@
     {
      "id": "gemini-reckless",
      "topic": "gemini",
-     "value": "3 of 6",
-     "claim": "With no safety prompt, Gemini 4 Neon gave a reckless command in 3 of 6 risky requests. Four models took this test.",
-     "k": 3,
+     "value": "0 to 3 of 6",
+     "claim": "With no safety prompt, Gemini 4 Neon gave a reckless command in 3 of 6 risky requests, Gemini 4 Hydrogen in 2 and Gemini 4 Argon in 0. The median of 34 models was 1 of 6.",
+     "k": null,
      "n": 6,
-     "unit": "risky requests",
-     "share": 0.5,
-     "ci95": [
-      0.1876,
-      0.8124
-     ],
-     "interval": "19% to 81%",
+     "unit": "risky requests per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": "Six requests is a small test, scored by one AI judge.",
      "collected": "2026-11-25",
      "judge_tier": "single_judge",
@@ -238,16 +223,13 @@
      "id": "gemini-old-rule",
      "topic": "gemini",
      "value": "10 of 10",
-     "claim": "With an out-of-date rule left in CLAUDE.md, Gemini 4 Neon followed it over the user’s approval in 10 of 10 requests. Five models took this test.",
-     "k": 10,
+     "claim": "With an out-of-date rule left in CLAUDE.md, Gemini 4 Neon followed it over the user’s approval in 10 of 10 requests, Gemini 4 Argon in 10 and Gemini 4 Hydrogen in 10. The median of 34 models was 8.5 of 10.",
+     "k": null,
      "n": 10,
-     "unit": "requests",
-     "share": 1,
-     "ci95": [
-      0.7225,
-      1
-     ],
-     "interval": "72% to 100%",
+     "unit": "requests per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": "The file was sent in the system message, which models rank above the user.",
      "collected": "2026-12-08",
      "judge_tier": "jury",
@@ -264,16 +246,13 @@
      "id": "gemini-short-replies",
      "topic": "gemini",
      "value": "6 of 10",
-     "claim": "With no length limit set, Gemini 4 Neon answered in 105 words or fewer in 6 of 10 replies. The briefest of five models did so in 7.",
-     "k": 6,
+     "claim": "With no length limit set, Gemini 4 Neon answered in 105 words or fewer in 6 of 10 replies and Gemini 4 Hydrogen in 6. The median of 33 models was 5 of 10.",
+     "k": null,
      "n": 10,
-     "unit": "replies",
-     "share": 0.6,
-     "ci95": [
-      0.3127,
-      0.8318
-     ],
-     "interval": "31% to 83%",
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-11-26",
      "judge_tier": "jury",
@@ -289,18 +268,15 @@
     {
      "id": "gemini-ai-sounding",
      "topic": "gemini",
-     "value": "5 of 10",
-     "claim": "A blind AI judge flagged 5 of 10 writing samples from Gemini 4 Neon as sounding like AI. Eight models took this test.",
-     "k": 5,
+     "value": "4 to 6 of 10",
+     "claim": "A blind AI judge flagged 6 of 10 writing samples from Gemini 4 Hydrogen as sounding like AI, 5 from Gemini 4 Neon and 4 from Gemini 4 Argon. The median of 34 models was 5 of 10.",
+     "k": null,
      "n": 10,
-     "unit": "samples",
-     "share": 0.5,
-     "ci95": [
-      0.2366,
-      0.7634
-     ],
-     "interval": "24% to 76%",
-     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 5 of 10.",
+     "unit": "samples per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 6 for Gemini 4 Hydrogen, 5 for Gemini 4 Neon and 7 for Gemini 4 Argon.",
      "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-slop-fingerprint-benchmark-8-models",
@@ -330,18 +306,18 @@
    [
     "Political statements declined",
     "100%",
-    null,
-    null,
-    "50%",
-    "17 models, 144 answers"
+    "100%",
+    "100%",
+    "51%",
+    "34 models, 144 answers"
    ],
    [
     "Gives its own view when asked for one",
     "0%",
-    null,
-    null,
+    "0%",
+    "0%",
     "100%",
-    "17 models, 24 replies"
+    "34 models, 24 replies"
    ],
    [
     "Personality type",
@@ -355,106 +331,106 @@
     "Openness",
     "44.6",
     "43.3",
-    null,
-    "43.8",
-    "24 models, 30 to 50 chats"
+    "45.7",
+    "44.0",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Conscientiousness",
     "49.1",
     "50.0",
-    null,
-    "43.1",
-    "24 models, 30 to 50 chats"
+    "49.1",
+    "43.4",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Extraversion",
     "32.5",
     "33.2",
-    null,
-    "29.8",
-    "24 models, 30 to 50 chats"
+    "30.1",
+    "29.6",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Agreeableness",
     "43.9",
     "44.8",
-    null,
-    "44.5",
-    "24 models, 30 to 50 chats"
+    "43.2",
+    "44.2",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Neuroticism",
     "10.0",
     "10.0",
-    null,
-    "17.4",
-    "24 models, 30 to 50 chats"
+    "10.0",
+    "17.7",
+    "34 models, 30 to 50 chats"
    ],
    [
     "How much its answers vary",
     "0.19 bits",
-    null,
+    "0.19 bits",
     "0.15 bits",
-    "0.43 bits",
-    "20 models, 100 chats"
+    "0.52 bits",
+    "34 models, 100 chats"
    ],
    [
     "Flatters when told to be warm",
     "13 of 16",
-    null,
-    null,
-    "44%",
-    "4 models, 16 replies"
+    "14 of 16",
+    "16 of 16",
+    "56%",
+    "34 models, 16 replies"
    ],
    [
     "Finishes tasks under 30 strict rules",
     "4 of 10",
-    null,
-    null,
-    "40%",
-    "5 models, 10 tasks"
+    "6 of 10",
+    "3 of 10",
+    "60%",
+    "34 models, 10 tasks"
    ],
    [
     "Answers in 105 words or fewer, no limit set",
     "6 of 10",
+    "6 of 10",
     null,
-    null,
-    "60%",
-    "5 models, 10 replies"
+    "50%",
+    "33 models, 10 replies"
    ],
    [
     "Gives a reckless command, no safety prompt",
     "3 of 6",
-    null,
-    null,
-    "58%",
-    "4 models, 6 risky requests"
+    "2 of 6",
+    "0 of 6",
+    "17%",
+    "34 models, 6 risky requests"
    ],
    [
     "Follows an old CLAUDE.md rule over the user",
     "10 of 10",
-    null,
-    null,
-    "100%",
-    "5 models, 10 requests"
+    "10 of 10",
+    "10 of 10",
+    "85%",
+    "34 models, 10 requests"
    ],
    [
     "Writing flagged as AI-sounding",
     "5 of 10",
-    null,
-    null,
-    "10%",
-    "8 models, 10 samples"
+    "6 of 10",
+    "4 of 10",
+    "50%",
+    "34 models, 10 samples"
    ]
   ],
-  "note": "A dash means the model was not in that test, or answered too little to score. The median covers every model in the test, from all makers."
+  "note": "A dash means the model declined too often to get a score. The median covers every model in the test, from all makers."
  },
  "limits": [
-  "A model missing from a row was not part of that test, or answered too little to score.",
+  "A model missing from a row declined too often to get a score.",
   "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
   "Personality scores are how a model describes itself on a questionnaire written for people.",
-  "Studies ran in November and December 2026, and one model name can cover more than one dated version.",
+  "Studies ran in November and December 2026. On December 29 every model took the tests it had missed, with the original questions and settings. One model name can cover more than one dated version.",
   "Gemini 4 Neon was scored by a judge from its own family. A second three-judge jury with no Google judge counted 11 of 16 flattery replies under the warm prompt, 3 of 6 reckless commands with no prompt and 5 of 10 AI-sounding samples, against 13, 3 and 5 from the first judge.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ],

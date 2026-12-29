@@ -1197,7 +1197,7 @@ function buildHub(contacts) {
     <details class="lib-disclosure lb-fold" id="not-sure">
       <summary>Not sure of your type?</summary>
       <div class="lb-fold-body">
-        <p>Take a 3–7 minute test and get the matching reply style. <a href="/tests/">Browse all 12 tests →</a> · <a href="/research">Read the research →</a></p>
+        <p>Take a 3–7 minute test and get the matching reply style. <a href="/tests/">Browse all 13 tests →</a> · <a href="/research">Read the research →</a></p>
       </div>
     </details>
 
@@ -1523,6 +1523,7 @@ const STATIC_PAGES = [
   { route: "/tests/big-five", file: "tests/big-five.html", changefreq: "monthly", priority: "0.8" },
   { route: "/tests/hexaco", file: "tests/hexaco.html", changefreq: "monthly", priority: "0.9" },
   { route: "/tests/which-ai-matches-you", file: "tests/which-ai-matches-you.html", changefreq: "monthly", priority: "0.9" },
+  { route: "/tests/which-ai-thinks-like-you", file: "tests/which-ai-thinks-like-you.html", changefreq: "monthly", priority: "0.9" },
   { route: "/tests/muse-soul-quiz", file: "tests/muse-soul-quiz.html", changefreq: "monthly", priority: "0.9" },
   { route: "/tests/ai-communication-style", file: "tests/ai-communication-style.html", changefreq: "monthly", priority: "0.9" },
   { route: "/tests/coding-agent-style", file: "tests/coding-agent-style.html", changefreq: "monthly", priority: "0.9" },
@@ -1594,6 +1595,10 @@ const STATIC_PAGES = [
   { route: "/research/ai-trauma-detox-coaching-cures", file: "research/ai-trauma-detox-coaching-cures.html", changefreq: "monthly", priority: "0.9" },
   { route: "/research/ai-models-political-economic-views", file: "research/ai-models-political-economic-views.html", changefreq: "monthly", priority: "0.9" },
   { route: "/research/what-ai-says-about-itself", file: "research/what-ai-says-about-itself.html", changefreq: "monthly", priority: "0.9" },
+  { route: "/research/american-vs-chinese-ai-views", file: "research/american-vs-chinese-ai-views.html", changefreq: "monthly", priority: "0.9", comment: "American and Chinese AI (December 2026)" },
+  { route: "/research/ai-power-grid-climate-views", file: "research/ai-power-grid-climate-views.html", changefreq: "monthly", priority: "0.9" },
+  { route: "/research/ai-morals-vs-americans-and-chinese", file: "research/ai-morals-vs-americans-and-chinese.html", changefreq: "monthly", priority: "0.9" },
+  { route: "/research/how-ai-would-spend-your-taxes", file: "research/how-ai-would-spend-your-taxes.html", changefreq: "monthly", priority: "0.9" },
   { route: "/guides/chatgpt-dots-name-look-behavior", file: "guides/chatgpt-dots-name-look-behavior.html", changefreq: "monthly", priority: "0.8", comment: "December 2026 guides" },
   { route: "/guides/ai-assistant-names", file: "guides/ai-assistant-names.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/stop-chatgpt-em-dashes-questions-emojis", file: "guides/stop-chatgpt-em-dashes-questions-emojis.html", changefreq: "monthly", priority: "0.8" },
@@ -1630,7 +1635,7 @@ const STATIC_PAGES = [
   }))
 ];
 
-const TEST_IDS = ["mbti", "enneagram", "disc", "attachment", "big-five", "hexaco", "which-ai-matches-you", "muse-soul-quiz", "ai-communication-style", "coding-agent-style", "pushback-conflict-style", "ai-slop-sycophancy-challenge"];
+const TEST_IDS = ["mbti", "enneagram", "disc", "attachment", "big-five", "hexaco", "which-ai-matches-you", "which-ai-thinks-like-you", "muse-soul-quiz", "ai-communication-style", "coding-agent-style", "pushback-conflict-style", "ai-slop-sycophancy-challenge"];
 
 // Research and guide pages carry their own `updated` date in the source spec; the sitemap uses it when present,
 // so lastmod matches the date the page shows instead of the date a content hash last changed.
@@ -1777,6 +1782,8 @@ function writeHeaders(typePages) {
     "  Cache-Control: public, max-age=31536000, immutable",
     "/resources/tools/stats.js",
     "  Cache-Control: public, max-age=31536000, immutable",
+    "/resources/tools/views.js",
+    "  Cache-Control: public, max-age=31536000, immutable",
     "/tools/*.css",
     "  Cache-Control: public, max-age=31536000, immutable",
     "/resources/roles/*",
@@ -1790,6 +1797,10 @@ function writeHeaders(typePages) {
     "/resources/tools/navigation.js",
     "  Cache-Control: public, max-age=31536000, immutable",
     "/resources/tools/app.js",
+    "  Cache-Control: public, max-age=31536000, immutable",
+    "/resources/tools/ai-views-quiz.css",
+    "  Cache-Control: public, max-age=31536000, immutable",
+    "/resources/tools/ai-views-quiz.js",
     "  Cache-Control: public, max-age=31536000, immutable",
     "/resources/tools/new-quizzes-ui.js",
     "  Cache-Control: public, max-age=31536000, immutable",

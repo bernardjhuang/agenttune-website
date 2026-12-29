@@ -43,19 +43,19 @@ test('studies page counts are derived from the rows, and the questionnaire filte
   for (const r of rows) {
     assert.ok(Object.keys(ix.KIND_LABEL).includes(r.kind), `${r.slug} kind ${r.kind}`);
     const tier = facts.study_methods[r.slug].judging_tier;
-    assert.equal(r.judgeTier, { '3-family-orthogonal': 'jury', 'single-judge': 'single_judge', 'deterministic-self-report': 'computed' }[tier], r.slug);
+    assert.equal(r.judgeTier, { '3-family-orthogonal': 'jury', 'two-judges': 'two_judges', 'single-judge': 'single_judge', 'deterministic-self-report': 'computed' }[tier], r.slug);
   }
   const interventions = kinds('experiment') + kinds('audit');
   const questionnaires = kinds('survey') + kinds('profile_overview');
   assert.equal(interventions + questionnaires, rows.length);
-  assert.deepEqual([interventions, questionnaires, kinds('survey'), kinds('profile_overview')], [20, 15, 10, 5]);
+  assert.deepEqual([interventions, questionnaires, kinds('survey'), kinds('profile_overview')], [20, 19, 14, 5]);
   const html = read('research/studies.html');
   assert.equal((html.match(/data-questionnaire="1"/g) || []).length, questionnaires);
   assert.equal((html.match(/data-questionnaire="0"/g) || []).length, interventions);
   assert.match(html, /20 are experiments or method audits/);
-  assert.match(html, /15 are questionnaire pages \(10 surveys and 5 profile overviews\), 12 of which are Personality Atlas pages/);
+  assert.match(html, /19 are questionnaire pages \(14 surveys and 5 profile overviews\), 12 of which are Personality Atlas pages/);
   assert.doesNotMatch(html, /22 are experiments/);
-  assert.match(read('research/studies.md'), /20 are experiments or method audits[^]*15 are questionnaire pages/);
+  assert.match(read('research/studies.md'), /20 are experiments or method audits[^]*19 are questionnaire pages/);
 });
 
 test('studies table shows the primary headline, tier and status display text, and sorts honestly', () => {
@@ -73,7 +73,7 @@ test('studies table shows the primary headline, tier and status display text, an
     if (pid) {
       const h = ev.headlines.find((x) => x.id === pid);
       assert.ok(h, `${r.slug} primary ${pid}`);
-      assert.match(cells[3].html, new RegExp(esc(h.label.replace(/&/g, '&amp;')).slice(0, 30)), r.slug);
+      assert.match(cells[3].html, new RegExp(esc(h.label.replace(/&/g, '&amp;').slice(0, 28))), r.slug);
       assert.match(cells[3].attrs, /^\s*$/, `${r.slug} headline has no sort key (percents, points, scores and bits do not compare)`);
       const first = (ev.headlines || [])[0];
       if (first && first.id !== pid) assert.ok(!cells[3].html.includes(esc(first.label)) || first.label === h.label, `${r.slug} shows its baseline cell instead of the primary headline`);
@@ -232,7 +232,7 @@ test('methods page keeps its anchors, adds the researcher sections and matches t
   const valid = idx.families.flatMap((f) => f.checkpoints).reduce((a, c) => a + c.n_valid, 0);
   assert.match(html, new RegExp(`${idx.primary_checkpoints} ranked checkpoints have ${valid.toLocaleString('en-US')} valid runs`));
   // Tier lists match site-facts exactly.
-  const tierOf = { 'Studies with a three-family jury': '3-family-orthogonal', 'Studies with one LLM judge': 'single-judge', 'Studies computed directly': 'deterministic-self-report' };
+  const tierOf = { 'Studies with a three-family jury': '3-family-orthogonal', 'Studies with two LLM judges': 'two-judges', 'Studies with one LLM judge': 'single-judge', 'Studies computed directly': 'deterministic-self-report' };
   for (const [label, tier] of Object.entries(tierOf)) {
     const at = html.indexOf(`aria-label="${label}"`);
     const list = html.slice(at, html.indexOf('</ul>', at));

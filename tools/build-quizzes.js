@@ -12,6 +12,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://agent-tune.com';
 const Q = require('../resources/scoring/new-quiz-scorers.js');
 const content = require('./content-bundle.cjs')();
+const AI_VIEWS = require('./quiz-ai-views');
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const inline = x => JSON.stringify(x).replace(/</g, '\\u003c');
@@ -33,6 +34,9 @@ const QUIZZES = [
   { slug: 'which-ai-matches-you', name: 'Which AI Model Matches You?', group: 'quick', time: '2 min', count: 10, unit: 'questions', kind: 'ai', related: 'ai-communication-style',
     youGet: 'Your three closest AI models, plus rules to copy into the assistant you already use.',
     blurb: 'Answer ten questions about how you like replies written. See which assistants write most like that.' },
+  { slug: AI_VIEWS.SLUG, name: 'Which AI Thinks Like You?', group: 'quick', time: '2 min', count: AI_VIEWS.ORDER.length, unit: 'questions', kind: 'ai', related: 'which-ai-matches-you',
+    youGet: 'The AI model that answered most like you, the one least like you, and where you differ.',
+    blurb: 'Pick between opposite statements on AI, money, climate and China. Then compare with American and Chinese AI.' },
   { slug: 'ai-communication-style', name: 'AI Communication Style', group: 'quick', time: '5 min', count: 12, unit: 'reply pairs', kind: 'ai', related: 'pushback-conflict-style',
     youGet: 'Six reply habits, with rules to paste into ChatGPT, Claude or Muse.',
     blurb: 'Pick the reply you would rather get, twelve times. A tie stays a tie.' },
@@ -70,7 +74,7 @@ const QUIZZES = [
 const LAB = { slug: 'ai-pushback-calibration', name: 'AI Pushback Test', time: '5 min', count: 2, unit: 'checks', youGet: 'Whether your assistant holds a correct answer and accepts a valid correction.',
   blurb: 'Try two short math challenges in the assistant you use. You score its replies.' };
 const GROUPS = [
-  { id: 'quick', title: 'Quick quizzes', lede: 'One to five minutes. You leave with rules to paste.' },
+  { id: 'quick', title: 'Quick quizzes', lede: 'One to five minutes. Most leave you with rules to paste.' },
   { id: 'personality', title: 'Personality tests', lede: 'Open questionnaires, scored in your browser and compared with 25 AI models.' },
   { id: 'assistant', title: 'Test your assistant', lede: 'Try it on the assistant you already use.' }
 ];
@@ -102,6 +106,7 @@ function templateMapFor(slug) {
     fallback = { label: 'Browse the ' + (q.system === 'ocean' ? 'Big Five' : q.name.split(' ')[0]) + ' templates', url: '/library/#' + q.system, note: 'This result does not point to a single template, so pick the one that fits you.' };
   } else {
     fallback = {
+      [AI_VIEWS.SLUG]: { label: 'American vs Chinese AI', url: '/stats/american-vs-chinese-ai', note: 'How both answered every pair of statements.' },
       'which-ai-matches-you': { label: 'Browse reply-style templates', url: '/library/', note: 'Pick a template to move the assistant you use toward your closest match.' },
       'ai-communication-style': { label: 'Browse reply-style templates', url: '/library/', note: 'Start from a template and keep the rules from your result.' },
       'muse-soul-quiz': { label: 'Meta Muse Soul.md templates', url: '/guides/muse-soul-md-templates', note: 'More Soul.md starting points.' },
@@ -122,7 +127,7 @@ function pageData(slug) {
   const slim = Object.fromEntries(Object.entries(t.template_map).map(([k, e]) => [k, { label: e.label, url: e.url, note: e.note }]));
   return { slug, template_map: slim, fallback_template: t.fallback_template, generator: q.generator || GENERATOR, related: relatedFor(slug) };
 }
-const dataScript = slug => `<div id="at-quiz-data" hidden data-json="${esc(JSON.stringify(pageData(slug)))}"></div>`;
+const dataScript = (slug, extra) => `<div id="at-quiz-data" hidden data-json="${esc(JSON.stringify({ ...pageData(slug), ...extra }))}"></div>`;
 const mdTemplateTable = slug => {
   const t = templateMapFor(slug), rows = Object.entries(t.template_map);
   const line = (k, e) => `| ${k} | [${e.label}](${SITE}${e.url}) | ${SITE}${e.md || e.url + '.md'} |`;
@@ -182,7 +187,8 @@ function buildModelBaselines() {
 }
 
 /* ---------- 2. Shared HTML shell matching Monograph 1A ("Archival Press") ---------- */
-function quizShell({ slug, title, description, breadcrumbName, numQuestions, timeRequired, faqs, extraScripts = [], body, accent = '#9c3b1f' }) {
+// scripts, data, head and after are for a quiz with its own page script: they replace the shared scripts and add page data, head tags and a section under the quiz.
+function quizShell({ slug, title, description, breadcrumbName, numQuestions, timeRequired, faqs, extraScripts = [], body, accent = '#9c3b1f', date = DATA_DATE, scripts: own, data, head = '', after = '' }) {
   const route = '/tests/' + slug;
   const canonical = SITE + route;
   const schema = {
@@ -198,7 +204,7 @@ function quizShell({ slug, title, description, breadcrumbName, numQuestions, tim
         operatingSystem: 'Any',
         isAccessibleForFree: true,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        dateModified: DATA_DATE,
+        dateModified: date,
         publisher: { '@type': 'Organization', name: 'AgentTune', url: SITE }
       },
       {
@@ -220,12 +226,12 @@ function quizShell({ slug, title, description, breadcrumbName, numQuestions, tim
     ]
   };
   const faqHtml = `<section class="guide-prose nq-faq"><h2>Questions people ask.</h2><div class="guide-faq">${faqs.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div></section>`;
-  const scripts = [
+  const scripts = (own || [
     '<script defer src="/quiz-utils.js" fetchpriority="low"></script>',
     ...extraScripts,
     '<script defer src="/resources/scoring/new-quiz-scorers.js" fetchpriority="low"></script>',
     '<script defer src="/resources/tools/new-quizzes-ui.js" fetchpriority="low"></script>'
-  ].join('\n  ');
+  ]).join('\n  ');
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -256,7 +262,7 @@ function quizShell({ slug, title, description, breadcrumbName, numQuestions, tim
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/styles.css" />
-  <style>:root { --lib-accent: ${accent}; }</style>
+  <style>:root { --lib-accent: ${accent}; }</style>${head && '\n  ' + head}
   <script type="application/ld+json">${inline(schema)}</script>
   <script defer src="/consent.js" fetchpriority="low"></script>
 </head>
@@ -282,11 +288,11 @@ function quizShell({ slug, title, description, breadcrumbName, numQuestions, tim
       <span class="crumb-current" aria-current="page">${esc(breadcrumbName)}</span>
     </nav>
     <main id="main" tabindex="-1">
-      ${dataScript(slug)}
+      ${dataScript(slug, data)}
       <div id="nq-app" data-quiz-kind="${esc(slug)}">
 ${body}
       </div>
-      ${faqHtml}
+      ${after && after + '\n      '}${faqHtml}
     </main>
     <footer class="footer">
       <span>MIT · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/resources/content/THIRD_PARTY_NOTICES.md">Notices</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
@@ -882,7 +888,7 @@ function buildSlopChallenge() {
           h1: `Can you beat our AI slop &amp; sycophancy benchmark?`,
           hint: `Eight rounds on how assistants really behave, with the study behind each answer and a fix block at the end.`,
           start: `Start 8-round challenge →`,
-          notes: [`Eight quick rounds covering yes-man habits, AI writing clichés, rule-count limits, negative-ban myths, roleplay costs, distress trade-offs, long-chat drift, and cross-model portability — with instant study reveals and a tailored fix block.`, `Explore all 35 studies in the <a href="/research">Empirical Research Hub</a> or lint your current prompts in the <a href="/tools/instruction-checker">Instruction Checker</a>.`]
+          notes: [`Eight quick rounds covering yes-man habits, AI writing clichés, rule-count limits, negative-ban myths, roleplay costs, distress trade-offs, long-chat drift, and cross-model portability — with instant study reveals and a tailored fix block.`, `Explore all 39 studies in the <a href="/research">Empirical Research Hub</a> or lint your current prompts in the <a href="/tools/instruction-checker">Instruction Checker</a>.`]
         })}
 
         <section id="quiz-runner" hidden>
@@ -904,7 +910,7 @@ function buildSlopChallenge() {
           <p>Every round below links straight to the underlying AgentTune study and raw dataset. Copy the tailored fix block below to patch any traps you missed.</p>
           <ul id="quiz-result-scores" class="score-list"></ul>
           <h3>Tailored anti-slop &amp; calibration fix rules</h3>
-          ${outputWellHtml('agenttune-anti-slop-rules.md', '<a class="btn btn-secondary" href="/research">Browse all 35 studies →</a>')}
+          ${outputWellHtml('agenttune-anti-slop-rules.md', '<a class="btn btn-secondary" href="/research">Browse all 39 studies →</a>')}
           <div class="questionnaire-actions"><button id="quiz-restart" class="btn btn-secondary" type="button" hidden>Play challenge again</button></div>
         </section>
 
@@ -1037,7 +1043,7 @@ function writeCatalogue() {
   write('tests/index.json', JSON.stringify(cat, null, 2) + '\n');
 }
 function appendTemplateTables() {
-  for (const q of QUIZZES) {
+  for (const q of QUIZZES.filter(q => q.slug !== AI_VIEWS.SLUG)) {
     const file = path.join(ROOT, 'tests', q.slug + '.md');
     let md = fs.readFileSync(file, 'utf8');
     // The Markdown copy opens with the same H1 as its page.
@@ -1207,7 +1213,8 @@ function buildAll() {
   buildCodingAgent();
   buildPushbackStyle();
   buildSlopChallenge();
-  QUIZZES.forEach(q => writeQuizJson(q.slug));
+  NEW_QUIZ_REGISTRY.push(AI_VIEWS.build({ write, quizShell, introHtml, quizBySlug }));
+  QUIZZES.filter(q => q.slug !== AI_VIEWS.SLUG).forEach(q => writeQuizJson(q.slug));
   writeCatalogue();
   appendTemplateTables();
   buildHub();

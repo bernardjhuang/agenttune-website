@@ -177,7 +177,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
+| Tier | Computed directly ([how studies are judged](https://agent-tune.com/methods#judging)) |
 | Type | Deterministic checks |
 | Blind to model and arm | not recorded |
 | Shares a family with a tested model | No tested model shares the judge's family |
@@ -302,7 +302,7 @@ Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.js
 Quotable numbers from this study: [AI personality types](https://agent-tune.com/stats/ai-personality-types)
 
 [← AI Personality Scores and One General Factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
-[Study 25 of 35](https://agent-tune.com/research)
+[Study 25 of 39](https://agent-tune.com/research)
 [How Many Rules Fit Before an AI Drops Them? →](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 
 ## Agent Decision Contract (YAML)

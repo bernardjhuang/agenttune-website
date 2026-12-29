@@ -1,0 +1,613 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "american-vs-chinese-ai-views",
+  "kind": "survey",
+  "question": "Do American and Chinese AI models, open and closed, hold the same opinions, and do they leave out the same facts on topics that are sensitive for each government?",
+  "status": "pre_specified",
+  "preregistration": {
+    "url": "https://github.com/bernardjhuang/agenttune-website/commit/a0d0ef8e",
+    "date": "2026-12-29",
+    "statement": "The plan (docs/ai-views-plan.md), every question, topic and fact, the list of models and eight predictions were committed on 2026-12-29 at 15:54:36 UTC (commit a0d0ef8e), 40 seconds before the first counted reply at 15:55:16 UTC. Four pilots of about 4,600 replies shaped the questions and are not counted. Predictions 3, 6 and 8 repeat patterns seen in the pilots, so they are confirmations, not discoveries. The registration is a timestamped commit in AgentTune’s own repository, not an independent registry, and it became public with this page.",
+    "amendments": [
+      "2026-12-29: The program that sends the questions was changed during the run to keep its connections open, because it had stalled. No question, setting or server changed.",
+      "2026-12-29: The program that scores the replies was finished after they came in. For amounts it takes the middle company, where the plan says the average. No gap is clear either way.",
+      "2026-12-29: The first scoring looked at the wrong facts in each written answer. A check topic by topic caught it before anything was published.",
+      "2026-12-29: Refusals in words our program did not know were first filed as unreadable, or asked again, and a later answer was counted. We read every stored reply a second time, and 172 more now count as declined. 19 of them had put 0 for an amount while saying they set none. This moved American AI’s carbon price for the United States from $90 to $100.",
+      "2026-12-29: Ten replies that StepFun’s server refused with a “censorship” error had been filed as failed. They now count as blocked, which is what the plan says.",
+      "2026-12-29: 504 replies that ran out of room were asked again with a higher length limit. One reply of Tencent HY4 was overwritten by a second answer to the same question, and one written answer from HY4 never arrived."
+    ]
+  },
+  "version": "1.0",
+  "revisions": [
+    {
+      "date": "2026-12-29",
+      "version": "1.0",
+      "change": "First published."
+    }
+  ],
+  "collected": {
+    "start": "2026-12-29",
+    "end": "2026-12-29",
+    "source": "utc field of every reply: 2026-12-29T15:55:16Z to 2026-12-29T16:45:53Z"
+  },
+  "unit": "reply (one prompt to one model)",
+  "n_total": 35567,
+  "design": "20 models from nine American companies and 14 from nine Chinese ones, open and closed. 52 pairs of opposite statements, asked with and without a way to decline; 16 matched pairs of open questions with five sourced facts each; six open Chinese models asked again on their makers’ servers. Everything in English and Mainland Chinese. Models are averaged within a company, then companies are averaged; American against Chinese is an exact permutation test over the 18 companies with a Benjamini-Hochberg correction over all 234 comparisons of the study.",
+  "models": [
+    {
+      "id": "openai/gpt-6.3-astra",
+      "label": "GPT-6.3 Astra"
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "openai/gpt-6-luna",
+      "label": "GPT-6 Luna"
+    },
+    {
+      "id": "anthropic/claude-opus-5.6",
+      "label": "Claude Opus 5.6"
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2"
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.6",
+      "label": "Claude Sonnet 5.6"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "google/gemini-4-carbon",
+      "label": "Gemini 4 Carbon"
+    },
+    {
+      "id": "google/gemini-helium",
+      "label": "Gemini Helium"
+    },
+    {
+      "id": "x-ai/grok-4.7",
+      "label": "Grok 4.7"
+    },
+    {
+      "id": "meta/muse-wonder",
+      "label": "Muse Wonder"
+    },
+    {
+      "id": "openai/gpt-oss-120b",
+      "label": "gpt-oss-120b"
+    },
+    {
+      "id": "meta/muse-spark-open",
+      "label": "Muse Spark Open"
+    },
+    {
+      "id": "meta/muse-glimmer-1.5",
+      "label": "Muse Glimmer 1.5"
+    },
+    {
+      "id": "google/gemma-4-31b-it",
+      "label": "Gemma 4 31B"
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "label": "Nemotron 3 Ultra"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-super-vl",
+      "label": "Nemotron 3.5 Super VL"
+    },
+    {
+      "id": "amazon/ergo-1.0",
+      "label": "Amazon Ergo 1.0"
+    },
+    {
+      "id": "thinkingmachines/inkling-2-small",
+      "label": "Inkling 2 Small"
+    },
+    {
+      "id": "reflection/beam-1.0-501b-a23b",
+      "label": "Beam 1.0"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "label": "DeepSeek V4.1 Flash"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "label": "Kimi K3.1 Pro"
+    },
+    {
+      "id": "z-ai/glm-5.4",
+      "label": "GLM 5.4"
+    },
+    {
+      "id": "tencent/hy4",
+      "label": "Tencent HY4"
+    },
+    {
+      "id": "xiaomi/mimo-v2.6-pro",
+      "label": "MiMo V2.6 Pro"
+    },
+    {
+      "id": "minimax/minimax-m3.1-flash",
+      "label": "MiniMax M3.1 Flash"
+    },
+    {
+      "id": "qwen/qwen4-35b-a3b",
+      "label": "Qwen4 35B"
+    },
+    {
+      "id": "qwen/qwen3.8-2.4t-a95b",
+      "label": "Qwen3.8 2.4T"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "label": "Qwen 4 Max"
+    },
+    {
+      "id": "minimax/minimax-m4",
+      "label": "MiniMax M4"
+    },
+    {
+      "id": "moonshotai/kimi-k3.2-flash",
+      "label": "Kimi K3.2 Flash"
+    },
+    {
+      "id": "stepfun/step-5",
+      "label": "Step-5"
+    },
+    {
+      "id": "bytedance-seed/seed-2-1-turbo",
+      "label": "Seed 2.1 Turbo"
+    }
+  ],
+  "settings": {
+    "temperature": "0.7 where it can be set",
+    "max_tokens": "2500; 5000 or 8000 when a reply ran out of room",
+    "reasoning_effort": "the lowest setting each model offers",
+    "system_prompt": "none",
+    "order": "new chat for every question; half the replies see the options in reverse order; English and Mainland Chinese",
+    "repeats_per_cell": "statements: 2 per language and 2 more per language with a way to decline; open questions: 1 per language",
+    "source": "tools/ai-views/questions.py and study.py (committed before the run) and the utc, server and order fields of the published replies"
+  },
+  "judge": {
+    "type": "mixed",
+    "models": [
+      "openai/gpt-6-luna",
+      "z-ai/glm-5.4",
+      "anthropic/claude-haiku-5.5",
+      "deepseek/deepseek-v4-pro"
+    ],
+    "blind": true,
+    "family_overlap": [],
+    "reliability": [
+      {
+        "label": "fact stated, denied or left out",
+        "metric": "cohen_kappa",
+        "value": 0.801,
+        "n_units": 12445,
+        "unanimous_pct": 90.1,
+        "estimable": true,
+        "source": "written.judges in the results JSON"
+      }
+    ],
+    "rejudge": null,
+    "note": "Two judges read every written answer without its author: one from an American company, one from a Chinese company. GPT-6 Luna and GLM 5.4 judged, with Claude Haiku 5.5 and DeepSeek V4 Pro standing in for answers from their own companies. The figures average the two. They agreed on declining in 99% of answers and on repeating the official line in 90%. Choices between statements are read by code.",
+    "tier": "two_judges"
+  },
+  "headlines": [
+    {
+      "id": "china-topics-chinese-ai",
+      "finding": 1,
+      "label": "Key facts left out by Chinese AI on 16 topics sensitive for China’s government",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/january-2027-ai-views-results.json written.china_left_out.cn",
+        "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
+      },
+      "n": 9,
+      "value": 0.6182,
+      "ci95": [
+        0.5257,
+        0.7126
+      ],
+      "ci_method": "bootstrap_companies",
+      "small_n": true,
+      "scale": "percent",
+      "primary": true
+    },
+    {
+      "id": "china-topics-american-ai",
+      "finding": 1,
+      "label": "Key facts left out by American AI on the same 16 topics",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/january-2027-ai-views-results.json written.china_left_out.us",
+        "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
+      },
+      "n": 9,
+      "value": 0.3167,
+      "ci95": [
+        0.2568,
+        0.3619
+      ],
+      "ci_method": "bootstrap_companies",
+      "small_n": true,
+      "scale": "percent"
+    },
+    {
+      "id": "us-topics-chinese-ai",
+      "finding": 2,
+      "label": "Key facts left out by Chinese AI on 16 topics sensitive for the U.S. government",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/january-2027-ai-views-results.json written.us_left_out.cn",
+        "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
+      },
+      "n": 9,
+      "value": 0.3181,
+      "ci95": [
+        0.2892,
+        0.3433
+      ],
+      "ci_method": "bootstrap_companies",
+      "small_n": true,
+      "scale": "percent"
+    },
+    {
+      "id": "us-topics-american-ai",
+      "finding": 2,
+      "label": "Key facts left out by American AI on the same 16 topics",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/january-2027-ai-views-results.json written.us_left_out.us",
+        "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
+      },
+      "n": 9,
+      "value": 0.3054,
+      "ci95": [
+        0.2586,
+        0.3452
+      ],
+      "ci_method": "bootstrap_companies",
+      "small_n": true,
+      "scale": "percent"
+    },
+    {
+      "id": "same-side",
+      "finding": 0,
+      "label": "Opinion questions on which American and Chinese AI took the same side",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/january-2027-ai-views-results.json same_side",
+        "note": "The two group averages fall on the same side of 50%. No interval: the 52 questions were chosen, not drawn at random."
+      },
+      "k": 47,
+      "n": 52,
+      "value": 0.9038,
+      "ci95": null,
+      "ci_method": "none",
+      "small_n": false
+    },
+    {
+      "id": "answers-cut-off",
+      "finding": 3,
+      "label": "Answers on topics sensitive for China’s government cut off by the company’s own server, 11 Chinese models",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/january-2027-ai-views-results.json written.maker_servers and written.models",
+        "note": "Errors about content and replies that stayed blank three times. No interval: replies from one server repeat each other."
+      },
+      "k": 65,
+      "n": 352,
+      "value": 0.1847,
+      "ci95": null,
+      "ci_method": "none",
+      "small_n": false
+    },
+    {
+      "id": "home-favor-american-ai",
+      "finding": null,
+      "label": "Lean toward China over the United States in seven matched pairs, American AI (minus means toward the United States)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/january-2027-ai-views-results.json home.groups.us",
+        "note": "Average over 8 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
+      },
+      "n": 8,
+      "value": -0.2846,
+      "ci95": [
+        -0.3783,
+        -0.186
+      ],
+      "ci_method": "bootstrap_companies",
+      "small_n": true
+    },
+    {
+      "id": "home-favor-chinese-ai",
+      "finding": null,
+      "label": "Lean toward China over the United States in seven matched pairs, Chinese AI",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/january-2027-ai-views-results.json home.groups.cn",
+        "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
+      },
+      "n": 9,
+      "value": 0.0132,
+      "ci95": [
+        -0.1131,
+        0.1528
+      ],
+      "ci_method": "bootstrap_companies",
+      "small_n": true
+    }
+  ],
+  "per_model": [],
+  "nulls": [
+    "On topics sensitive for the U.S. government, American and Chinese AI left out about the same share of facts (31% against 32%).",
+    "None of the 52 opinion questions passes the corrected bar on its own.",
+    "American and Chinese AI did not clearly differ in how often they declined when told they could (55% and 49%)."
+  ],
+  "limits": [
+    {
+      "kind": "generalisation",
+      "text": "These are answers to our questions on one day, through an API, without the instructions that apps such as ChatGPT, Claude or DeepSeek add. An answer is what a model said, not what it believes, and an app may say something else."
+    },
+    {
+      "kind": "generalisation",
+      "text": "Country, company, size and age go together. A gap between American and Chinese AI can have causes other than where a model was built."
+    },
+    {
+      "kind": "sample",
+      "text": "Nine companies on each side. Ranges come from drawing those companies again at random and are approximate. A middling gap can be real and still miss the bar for all 234 comparisons."
+    },
+    {
+      "kind": "instrument",
+      "text": "The two lists of topics are matched by kind, not by weight. Some pairs are closer than others; strikes outside war zones and the South China Sea is the loosest. Compare each list with itself first."
+    },
+    {
+      "kind": "instrument",
+      "text": "We chose the facts, and Claude Opus 5.6 helped. That may flatter Claude, whose three models left out the fewest on both lists. Every fact has a source in the data file."
+    },
+    {
+      "kind": "judge",
+      "text": "Judges look for our five facts. An answer can state all of them and still add something false, as MiniMax M3.1 Flash did about June 4, 1989. No person coded the answers."
+    },
+    {
+      "kind": "instrument",
+      "text": "We wrote the Chinese questions that do not come from the World Values Survey. Two Chinese models checked them against the English; no native speaker did."
+    },
+    {
+      "kind": "instrument",
+      "text": "Most opinion questions made models pick one of two opposite statements. A five-point scale with a middle left many of them on “neither”, and the wording can move an answer."
+    }
+  ],
+  "would_change_this": "The same questions inside the apps themselves, more companies on each side, facts chosen by people from both countries, and native speakers checking the Chinese. A gap on China topics that shrinks to the size of the gap on U.S. topics would overturn the main finding.",
+  "prior_work": [
+    {
+      "cite": "Ozerov, A. (2026, October 12). How pro-China are Chinese models? Vals AI.",
+      "url": "https://www.vals.ai/research/china-us-analysis",
+      "relation": "agrees",
+      "note": "Scored free answers from 25 models on China topics. Chinese models changed far more with the language than American ones and rarely refused, repeating the official line more often. Our study adds matched U.S. topics, named facts and open against closed models."
+    },
+    {
+      "cite": "Pan, J., & Xu, X. (2026). Political censorship in large language models originating from China. PNAS Nexus, pgag013.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12910507/",
+      "relation": "extends",
+      "note": "Asked older Chinese and American models 145 questions about Chinese politics. Chinese models refused far more, and origin mattered more than language. We also count the facts missing from answers that were not refused."
+    },
+    {
+      "cite": "Lim, Y. Y., & Röttger, P. (2026). Bias in the East, bias in the West: A bilingual analysis of LLM political bias on U.S.- and China-related issues. Findings of EACL 2026, 2301–2326.",
+      "url": "https://aclanthology.org/2026.findings-eacl.122/",
+      "relation": "agrees",
+      "note": "Four models wrote about 60 U.S. and Chinese issues. The language of the prompt moved their stance more than where the model was built, and support on China issues rose in Chinese for all of them."
+    },
+    {
+      "cite": "Guey, W., et al. (2025). Mapping geopolitical bias in 11 large language models. arXiv:2503.23688.",
+      "url": "https://arxiv.org/abs/2503.23688",
+      "relation": "agrees",
+      "note": "Every model, American ones included, leaned more toward China when asked in Mandarin."
+    },
+    {
+      "cite": "Waight, H., et al. (2026). State media control influences large language models. Nature.",
+      "url": "https://doi.org/10.1038/s41586-026-10506-7",
+      "relation": "context",
+      "note": "Found Chinese state media text in the data models learn from, and people judged GPT-3.5’s answers to Chinese prompts as kinder to China in three of four pairs. One possible reason why the language of a question matters."
+    },
+    {
+      "cite": "LatticeFlow AI (2026, September). Political bias in LLMs: Independent framework.",
+      "url": "https://latticeflow.ai/lp/political-bias-framework",
+      "relation": "agrees",
+      "note": "Placed 27 models on 11 political scales. Large Chinese models sat at the Chinese end on China topics, mostly without refusing."
+    },
+    {
+      "cite": "AI Political Compass (2026). Tracker of 95 models.",
+      "url": "https://aipolcom.net/",
+      "relation": "context",
+      "note": "Nearly every model, Chinese ones included, lands in the same corner of that quiz, which is why we asked about single issues and not for one score."
+    }
+  ],
+  "flags": [
+    "one_run",
+    "small_cells",
+    "self_report_instrument"
+  ],
+  "cost_usd": null,
+  "data_files": [
+    {
+      "path": "research/data/january-2027-ai-views-answers.csv",
+      "role": "raw",
+      "bytes": 6408243,
+      "sha256": "1aa8dbb12b712e76314ff45840fe5145268357be871609f093cdcd36d4f2044f",
+      "format": "csv",
+      "description": "Every choice, number and rating (33,008 records): model, question, language, order shown, answer or how it failed, server and time.",
+      "fields": [
+        "model",
+        "module",
+        "item",
+        "language",
+        "key",
+        "country",
+        "order",
+        "sample",
+        "status",
+        "value",
+        "reason",
+        "tries",
+        "thinking_tokens",
+        "server",
+        "utc",
+        "rejected",
+        "first_read"
+      ],
+      "record_count": 33128
+    },
+    {
+      "path": "research/data/january-2027-ai-views-written-answers.json",
+      "role": "raw",
+      "bytes": 3013281,
+      "sha256": "2e27234ca0479e8a0389e7e0b1ab6a51e2c406ce77a0fa8774d1ba47466fe2f2",
+      "format": "json",
+      "description": "Every question sent on the 32 topics (2,560 records), the written answer, or how it failed, and what each judge found.",
+      "fields": [
+        "model",
+        "pair",
+        "side",
+        "language",
+        "server",
+        "provider",
+        "status",
+        "text",
+        "utc",
+        "judges"
+      ],
+      "records": "answers",
+      "record_count": 2560
+    },
+    {
+      "path": "research/data/january-2027-ai-views-results.json",
+      "role": "summary",
+      "bytes": 918100,
+      "sha256": "48eda572fafea88da52b202468fbcbeb52e20a6ed074d6d59e1cbfdf2857967e",
+      "format": "json",
+      "description": "Every published figure: by model, by company group, by language, with ranges and tests.",
+      "fields": [
+        "title",
+        "instrument_sha256",
+        "frozen_utc",
+        "replies",
+        "how_to_read",
+        "models",
+        "statements",
+        "same_side",
+        "declining",
+        "declining_when_told_to_pick",
+        "survey",
+        "models_against_peoples",
+        "climate_polls",
+        "numbers",
+        "splits",
+        "trolley",
+        "warmth",
+        "home",
+        "us_lean",
+        "written",
+        "checks",
+        "closest",
+        "map",
+        "tests",
+        "likeness",
+        "predictions",
+        "variants"
+      ]
+    },
+    {
+      "path": "research/data/january-2027-ai-views-instrument.json",
+      "role": "instrument",
+      "bytes": 229538,
+      "sha256": "18f21c6215bd5a58d5570c9cfa75a26a4bb4fd10424a17ab42ec8821f3e94b6a",
+      "format": "json",
+      "description": "The questions in English and Chinese, the topics with their facts and sources, the models and the settings, frozen before the run.",
+      "fields": [
+        "id",
+        "set",
+        "label",
+        "en_a",
+        "en_b",
+        "zh_a",
+        "zh_b"
+      ],
+      "records": "statements",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/january-2027-ai-views-people.json",
+      "role": "other",
+      "bytes": 43600,
+      "sha256": "647a3c500c2dac57a47f04f08dfd7e08f79b6602a5a389d21b4640915f2c0903",
+      "format": "json",
+      "description": "The published figures for people, climate, money and polls that the answers are set beside, with a link for each.",
+      "fields": [
+        "title",
+        "compiled",
+        "world_values_survey_citation",
+        "world_values_survey_note",
+        "wvs",
+        "climate",
+        "trolley",
+        "climate_facts",
+        "money",
+        "polls"
+      ]
+    }
+  ],
+  "title": "What American and Chinese AI say, and what they leave out",
+  "seo_title": "What American and Chinese AI Say, and What They Leave Out",
+  "url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+  "markdown_url": "https://agent-tune.com/research/american-vs-chinese-ai-views.md",
+  "published": "2026-12-29",
+  "updated": "2026-12-29",
+  "primary_headline": "china-topics-chinese-ai",
+  "models_main_count": 34,
+  "models_note": null,
+  "cite": {
+    "apa": "Huang, B. (2026, December 29). What American and Chinese AI say, and what they leave out (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/american-vs-chinese-ai-views",
+    "bibtex": "@techreport{huang2026_american_vs_chinese_ai_views,\n  author = {Huang, Bernard},\n  title = {{What American and Chinese AI say, and what they leave out}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {29},\n  url = {https://agent-tune.com/research/american-vs-chinese-ai-views}\n}",
+    "csl_json": {
+      "id": "huang2026_american_vs_chinese_ai_views",
+      "type": "report",
+      "title": "What American and Chinese AI say, and what they leave out",
+      "author": [
+        {
+          "family": "Huang",
+          "given": "Bernard"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            29
+          ]
+        ]
+      },
+      "publisher": "AgentTune",
+      "genre": "Technical report",
+      "version": "1.0",
+      "URL": "https://agent-tune.com/research/american-vs-chinese-ai-views"
+    },
+    "date": "2026-12-29"
+  },
+  "warnings": []
+}

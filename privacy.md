@@ -1,6 +1,6 @@
 # Privacy Policy
 
-> Answer: AgentTune needs almost none of your data. Our 12 quizzes (six personality surveys and six quick quizzes) and 10 browser tools run inside your browser tab—your answers and pasted instructions never reach our servers. Optional analytics only load if you click Allow analytics, and we never sell data or train models on it.
+> Answer: AgentTune needs almost none of your data. Our 13 quizzes (six personality surveys and seven quick quizzes) and 10 browser tools run inside your browser tab—your answers and pasted instructions never reach our servers. Optional analytics only load if you click Allow analytics, and we never sell data or train models on it.
 
 Source: https://agent-tune.com/privacy
 
@@ -12,7 +12,7 @@ AgentTune (“we”, “us”) runs [agent-tune.com](https://agent-tune.com/) an
 
 ## 2. What stays in your browser
 
-**Tests and browser tools:** All 12 quizzes and surveys ([Tests](https://agent-tune.com/tests/)) and all 10 web tools ([Free tools](https://agent-tune.com/tools/)) score and process text locally in your browser tab. Your quiz answers, memory exports, and custom instructions never leave your device when using web pages.
+**Tests and browser tools:** All 13 quizzes and surveys ([Tests](https://agent-tune.com/tests/)) and all 10 web tools ([Free tools](https://agent-tune.com/tools/)) score and process text locally in your browser tab. Your quiz answers, memory exports, and custom instructions never leave your device when using web pages.
 
 **AI apps that connect to us.** If you connect an AI app to our [MCP server](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) (`/mcp`), the server receives what the app sends in each tool or prompt call, such as search words and page or model names. For `check_instructions`, `convert_instructions`, `build_preferences` and the `audit-my-instructions` prompt, that includes your instruction text or file contents. We use it only to answer that call. Our code does not log or store it, and we do not sell it or train models on it. Cloudflare runs the server and handles ordinary request data such as IP address and time under its own privacy policy.
 

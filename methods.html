@@ -7,7 +7,7 @@
   <meta name="description" content="Methods and validity: what our scores do and do not measure, sampling, judging tiers, statistics, adapted instruments, reproducibility and disclosures." />
 
   <meta property="og:title" content="How AgentTune tests AI models and instructions" />
-  <meta property="og:description" content="How we test 25 AI models and 35 studies: fresh-chat sampling, blind judging tiers, tie handling, and raw score scales." />
+  <meta property="og:description" content="How we test 25 AI models and 39 studies: fresh-chat sampling, blind judging tiers, tie handling, and raw score scales." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://agent-tune.com/methods" />
   <meta property="og:site_name" content="AgentTune" />
@@ -18,7 +18,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="How AgentTune tests AI models and instructions" />
-  <meta name="twitter:description" content="How we test 25 AI models and 35 studies with fresh-chat sampling, blind judging tiers, and open raw datasets." />
+  <meta name="twitter:description" content="How we test 25 AI models and 39 studies with fresh-chat sampling, blind judging tiers, and open raw datasets." />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og/hubs/methods.png" />
 
@@ -101,9 +101,9 @@
         <h2 id="one-screen">In one screen</h2>
         <ul>
           <li><strong>Models:</strong> every model is called through OpenRouter in a fresh chat, so earlier answers never carry over. The profiles cover 25 families and 93 checkpoints; 87 are in the main comparisons and 6 with limited data are kept out of rankings. Each ranked checkpoint has at least 20 valid runs.</li>
-          <li><strong>Judges:</strong> every study is in one of three tiers: <em>Three-family jury</em> (12 studies, blind), <em>One LLM judge, re-graded by a second jury</em> (8) and <em>Computed directly</em> (14, from questionnaire answers or counts). See <a href="#judging">Judging</a>. The 8 single-judge studies were re-graded by a second jury: 56 of 61 headline checks kept their conclusion.</li>
+          <li><strong>Judges:</strong> every study is in one of four tiers: <em>Three-family jury</em> (13 studies, blind), <em>Two LLM judges, one American and one Chinese</em> (1, blind), <em>One LLM judge, re-graded by a second jury</em> (8) and <em>Computed directly</em> (17, from questionnaire answers or counts). See <a href="#judging">Judging</a>. The 8 single-judge studies were re-graded by a second jury: 56 of 61 headline checks kept their conclusion.</li>
           <li><strong>Samples:</strong> small and stated. The 540-reply experiment is three models, 20 distinct tasks, three repeats; one reply moves a rate by 1.7 points.</li>
-          <li><strong>How sure:</strong> headline rates carry Wilson 95% intervals, means a bootstrap interval, differences between rates a Newcombe interval, differences between mean scores a Welch t interval and correlations a Fisher z interval. No correction is made for running 35 studies, so read single contrasts as exploratory.</li>
+          <li><strong>How sure:</strong> headline rates carry Wilson 95% intervals, means a bootstrap interval, differences between rates a Newcombe interval, differences between mean scores a Welch t interval and correlations a Fisher z interval. No correction is made for running 39 studies, so read single contrasts as exploratory.</li>
           <li><strong>What results do not mean:</strong> a survey score is not a trait, a pass on three prompts is not a reliability rate, and a result with one grader or one task set may not hold with others.</li>
           <li><strong>What to cite:</strong> the study page, its version, its data file and the model versions. See <a href="/research/studies#how-to-cite">how to cite</a>. Corrections: <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->.</li>
         </ul>
@@ -146,14 +146,15 @@
       <section id="judging" aria-labelledby="judging-h2">
         <h2 id="judging-h2">Judging</h2>
         <p>For length, use the recorded word count. In the <a href="/research/data/november-2026-claude-preferences-results.json">72 Claude API replies</a>, the AI judge accepted all 48 replies with instructions as within 100 words. Only 47 met that limit by count. The account and project conditions simulated settings through system prompts. We cannot infer how the two app settings compare. <a href="/guides/make-claude-more-direct#what-changed-in-our-tests">See all four groups</a>.</p>
-        <p>Studies fall into three tiers. The tier is listed on each study's run card and in the <a href="/research/studies">all-studies table</a>. In the data files it is the field <code>judge.tier</code> (in <code>studies.json</code> and each evidence file), with three values:</p>
+        <p>Studies fall into four tiers. The tier is listed on each study's run card and in the <a href="/research/studies">all-studies table</a>. In the data files it is the field <code>judge.tier</code> (in <code>studies.json</code> and each evidence file), with four values:</p>
         <ul>
-          <li><code>jury</code>, shown as "Three-family jury" (Tier 1, 12 studies).</li>
+          <li><code>jury</code>, shown as "Three-family jury" (Tier 1, 13 studies).</li>
+          <li><code>two_judges</code>, shown as "Two LLM judges, one American and one Chinese" (Tier 1b, 1 study).</li>
           <li><code>single_judge</code>, shown as "One LLM judge, re-graded by a second jury" (Tier 2, 8 studies).</li>
-          <li><code>computed</code>, shown as "Computed directly" (Tier 3, 14 studies).</li>
+          <li><code>computed</code>, shown as "Computed directly" (Tier 3, 17 studies).</li>
         </ul>
-        <p>A second field, <code>judge.type</code>, describes the grading method more finely and does not decide the tier. <code>mixed</code> means code checks plus LLM grading, <code>self_report</code> means questionnaire answers scored by code, <code>deterministic</code> means code checks only, <code>single_llm_judge</code> means one LLM judge and <code>jury_3_family</code> means a three-family jury. A study typed <code>mixed</code> can sit in Tier 1 or Tier 2, so filter by tier, not by type, when you want one of the three groups above.</p>
-        <h3>Tier 1: three-family jury (12 studies)</h3>
+        <p>A second field, <code>judge.type</code>, describes the grading method more finely and does not decide the tier. <code>mixed</code> means code checks plus LLM grading, <code>self_report</code> means questionnaire answers scored by code, <code>deterministic</code> means code checks only, <code>single_llm_judge</code> means one LLM judge and <code>jury_3_family</code> means a three-family jury. A study typed <code>mixed</code> can sit in Tier 1, Tier 1b or Tier 2, so filter by tier, not by type, when you want one of the four groups above.</p>
+        <h3>Tier 1: three-family jury (13 studies)</h3>
         <p>Replies are graded independently by judges from different labs, with condition labels hidden. The study records say no judge graded its own family. We report Krippendorff's alpha for judge agreement and publish disagreements in the dataset. Alpha is unstable for rare events: when a label is almost always absent, alpha can be low or undefined even when judges agree on nearly every reply, so check the counts as well. The jury is drawn from four judge models (Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash, DeepSeek V4.1 Flash). The politics study drew from GPT-6 Luna in place of GPT-5.4 mini, with Mistral 5 Flash as a spare. The self-description study used two judges for every answer and a third where they differed, drawn from GPT-6 Luna, Claude Haiku 5.5, Gemini Helium and DeepSeek V4.1 Flash. Deterministic checks (regular expressions, length, format, code scans) run alongside, which is why some of these studies are typed <code>mixed</code>.</p>
         <ul class="methods-studies" aria-label="Studies with a three-family jury">
             <li><a href="/research/ai-trauma-encoding-feedback-tone">Does yelling at an AI create over-cautious rules?</a></li>
@@ -169,6 +170,11 @@
             <li><a href="/research/ai-reasoning-personality-phase-transition">Thinking harder vs. writing longer</a></li>
             <li><a href="/research/ai-models-political-economic-views">Where popular AI models stand on politics and economics</a></li>
             <li><a href="/research/what-ai-says-about-itself">What AI models say about themselves</a></li>
+        </ul>
+        <h3>Tier 1b: two LLM judges, one American and one Chinese (1 study)</h3>
+        <p>This study compares American and Chinese AI, so a judge from only one country could tilt it. Two judges read every written answer without knowing which model wrote it: GPT-6 Luna from an American company and GLM 5.4 from a Chinese one. Claude Haiku 5.5 and DeepSeek V4 Pro stood in for answers from the judges' own companies. The figures average the two judges. They agreed on 90.1% of 12,445 checks of whether an answer states a listed fact (Cohen's kappa 0.80). There was no third judge to settle a split, and no person coded the answers. The choices, numbers and ratings in the same study were read by code.</p>
+        <ul class="methods-studies" aria-label="Studies with two LLM judges">
+            <li><a href="/research/american-vs-chinese-ai-views">What American and Chinese AI say, and what they leave out</a></li>
         </ul>
         <h3>Tier 2: one LLM judge (8 studies)</h3>
         <p>Exact checks run automatically, and one blind LLM judge grades what they cannot. The judge is named on each study's run card. In 7 of these 8 studies the judge shares a family with a tested model, so its grades of that model may be biased in either direction. The one study with no recorded overlap is the roleplay study. A single judge has no agreement figure, so these results rest on one grader's reading.</p>
@@ -193,7 +199,7 @@
             <li><a href="/research/ai-roleplay-tax-fictional-character-prompts">The hidden accuracy cost of character roleplay</a></li>
             <li><a href="/research/does-personality-tuning-change-ai-answers">Does personality tuning change AI answers?</a></li>
         </ul>
-        <h3>Tier 3: computed directly (14 studies)</h3>
+        <h3>Tier 3: computed directly (17 studies)</h3>
         <p>Questionnaire totals, tie counts, answer spread, word counts and code checks, computed from fixed scoring keys with no LLM judge (<code>judge.tier</code> is <code>computed</code>). These are self-report results: they show how models answered, not what they would do.</p>
         <ul class="methods-studies" aria-label="Studies computed directly">
             <li><a href="/research/ai-big-one-factor-collapse-mtmm-audit">Why AI personality quizzes overlap</a></li>
@@ -210,6 +216,9 @@
             <li><a href="/research/what-personality-type-is-gemini">What personality type is Gemini?</a></li>
             <li><a href="/research/what-personality-type-is-muse">What personality type is Meta Muse?</a></li>
             <li><a href="/research/what-personality-type-are-open-source-models">What personality type are open-source AI models?</a></li>
+            <li><a href="/research/ai-power-grid-climate-views">The 2050 power grid American and Chinese AI would build</a></li>
+            <li><a href="/research/ai-morals-vs-americans-and-chinese">AI on right and wrong, next to Americans and Chinese people</a></li>
+            <li><a href="/research/how-ai-would-spend-your-taxes">How American and Chinese AI would spend your taxes</a></li>
         </ul>
       </section>
 
@@ -232,7 +241,7 @@
           <li><strong>Means over very few units</strong> (the 2023 releases in the historical study rest on 1 or 2) keep their computed interval, but the page labels it not meaningful.</li>
           <li><strong>Small cells:</strong> a number from fewer than 20 observations is marked exploratory.</li>
           <li><strong>Repeats are not independent.</strong> Several replies to the same task share that task. Where a design repeats tasks, an interval that treats replies as independent is narrower than the real uncertainty. For the main accuracy results of the personality-tuning study and the memory-rules study we resample whole tasks instead (a task-clustered interval, wider, and the one to rely on). Elsewhere the stated intervals are reply-level.</li>
-          <li><strong>No multiple-comparison correction.</strong> We ran 35 studies with many contrasts each, and apply no correction across them. Some intervals will exclude the truth by chance. Treat a single contrast as exploratory unless a study page says it was planned in advance.</li>
+          <li><strong>No multiple-comparison correction.</strong> We ran 39 studies with many contrasts each, and apply no correction across them. Some intervals will exclude the truth by chance. Treat a single contrast as exploratory unless a study page says it was planned in advance. The American and Chinese AI studies of December 2026 are the exception: all 234 of their comparisons between the two countries share one correction (Benjamini-Hochberg, 5%).</li>
           <li><strong>Judge agreement</strong> is Krippendorff's alpha. Values below 0.67 are flagged on the study page.</li>
           <li><strong>Rounding:</strong> an exact tie rounds to the even digit (2 of 32 is 6.25%, shown as 6.2%), as the analysis scripts do, so the pages match the data files.</li>
         </ul>

@@ -93,7 +93,7 @@ Go straight to its setup guide.
 [Compare 25 model families](https://agent-tune.com/models/)
 [Quiz: which AI matches your style?](https://agent-tune.com/tests/which-ai-matches-you)
 [Compare 400 real replies](https://agent-tune.com/tools/instruction-test-bench#compare)
-[Read all 35 studies](https://agent-tune.com/research)
+[Read all 39 studies](https://agent-tune.com/research)
 [Sycophancy: what stops it (it cannot rank models)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
 The evidence · 540 replies
@@ -130,9 +130,9 @@ One AI grader scored 60 replies per model in each condition; a second jury of th
 
 - [Models](https://agent-tune.com/models/) 25 families
 
-- [Quizzes](https://agent-tune.com/tests/) 12 quizzes
+- [Quizzes](https://agent-tune.com/tests/) 13 quizzes
 
-- [Research](https://agent-tune.com/research) 35 studies
+- [Research](https://agent-tune.com/research) 39 studies
 
 - [Stats](https://agent-tune.com/stats/) numbers and charts by topic and model
 

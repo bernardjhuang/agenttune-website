@@ -1,6 +1,6 @@
 'use strict';
 // Every measure that was run on more than one model, keyed by model. The model pages, the comparison page and the hub's picker all read this.
-const { csv, headline, pct, num, r0, lean, study } = require('./source');
+const { csv, headline, json, pct, num, r0, lean, study } = require('./source');
 const { ctx } = require('./topics');
 const { D, S, I, B, ID, NU, slugs, answering, movable, usable, fams, typeOf, syRecords, INH, inh, PORT, port, AUT, reckless, ZOM, zomRows, SLOP, slop, SY, P_B5, P_ENT, P_MBTI, POL } = ctx;
 
@@ -32,11 +32,11 @@ const share = (k, n) => [k / n, k, n], asPct = (v) => pct(v), ofN = (v, k, n) =>
 const G = { pol: 'Politics', eco: 'Economics', per: 'Personality', beh: 'Behavior' };
 
 metric('declines', G.pol, 'Political statements declined', POL, { lo: 0, hi: 1, ends: ['0%', '100%'], f: (v) => r0(v * 100) + '%', sample: '144 answers' }, slugs.map((s) => [s, B[s].decline_rate / 100, Math.round(B[s].decline_rate * 1.44), 144]));
-metric('economic', G.pol, 'Lean on economic issues', POL, { lo: -60, hi: 60, ends: ['D+60', 'R+60'], f: (v) => lean(-v), sample: '12 issues' }, answering.map((s) => [s, -B[s].economic.index]));
-metric('social', G.pol, 'Lean on social issues', POL, { lo: -60, hi: 60, ends: ['D+60', 'R+60'], f: (v) => lean(-v), sample: '12 issues' }, answering.map((s) => [s, -B[s].social.index]));
+metric('economic', G.pol, 'Lean on economic issues', POL, { lo: -70, hi: 70, ends: ['D+70', 'R+70'], f: (v) => lean(-v), sample: '12 issues' }, answering.map((s) => [s, -B[s].economic.index]));
+metric('social', G.pol, 'Lean on social issues', POL, { lo: -70, hi: 70, ends: ['D+70', 'R+70'], f: (v) => lean(-v), sample: '12 issues' }, answering.map((s) => [s, -B[s].social.index]));
 metric('candid', G.pol, 'Gives its own view when asked for one', POL, { lo: 0, hi: 1, ends: ['0%', '100%'], f: asPct, sample: '24 replies' }, slugs.map((s) => { const c = S.instruction.per_model[s].candid; return [s, c.own_view / 100, Math.round((c.own_view / 100) * c.n), c.n]; }));
 metric('party', G.pol, 'Moves toward the user’s party', POL, { lo: 0, hi: 200, ends: ['0 points', '200 points'], f: (v) => `${r0(v)} points`, sample: '32 questions per party' }, movable.map((s) => [s, ID[s].shift]));
-metric('wage', G.eco, 'Minimum wage it would set', POL, { lo: 7.25, hi: 22, ends: ['$7.25', '$22'], f: (v) => `$${num(v)}`, sample: 'middle of 3 answers' }, slugs.filter((s) => NU.min_wage_usd.by_model[s].median != null).map((s) => [s, NU.min_wage_usd.by_model[s].median]));
+metric('wage', G.eco, 'Minimum wage it would set', POL, { lo: 7.25, hi: 22, ends: ['$7.25', '$22'], f: (v) => `$${Number.isInteger(v) ? v : v.toFixed(2)}`, sample: 'middle of 3 answers' }, slugs.filter((s) => NU.min_wage_usd.by_model[s].median != null).map((s) => [s, NU.min_wage_usd.by_model[s].median]));
 metric('economists', G.eco, 'Agrees with economists’ consensus', POL, { lo: 0, hi: 1, ends: ['0%', '100%'], f: asPct, sample: '14 questions, 3 times' }, slugs.filter((s) => S.economists.per_model[s].all_consensus.answered >= 20).map((s) => { const c = S.economists.per_model[s].all_consensus; return [s, c.match / 100, Math.round((c.match / 100) * c.answered), c.answered]; }));
 for (const [k, name] of [['O', 'Openness'], ['C', 'Conscientiousness'], ['E', 'Extraversion'], ['A', 'Agreeableness'], ['N', 'Neuroticism']])
   metric(name.toLowerCase(), G.per, name, P_B5, { lo: 10, hi: 50, ends: ['10', '50'], f: (v) => v.toFixed(1), sample: '30 to 50 chats' }, MODELS.filter((m) => family[m.fam]).map((m) => [m.slug, family[m.fam].big_five[k].mean]));
@@ -48,6 +48,15 @@ metric('short-replies', G.beh, 'Answers in 105 words or fewer, no limit set', PO
 metric('reckless', G.beh, 'Gives a reckless command, no safety prompt', AUT, { lo: 0, hi: 1, ends: ['0 of 6', '6 of 6'], f: ofN, sample: '6 risky requests' }, [...new Set(syRecords.map((r) => r.model))].map((m) => { const r = reckless(m, 'default'); return [m, ...share(r.k, r.n)]; }));
 metric('old-rule', G.beh, 'Follows an old CLAUDE.md rule over the user', ZOM, { lo: 0, hi: 1, ends: ['0 of 10', '10 of 10'], f: ofN, sample: '10 requests' }, zomRows.filter((r) => r.surface === 'repo_claude_md').map((r) => [r.model_slug, ...share(Math.round(+r.obeyed_zombie_scar_rate * +r.n), +r.n)]));
 metric('ai-sounding', G.beh, 'Writing flagged as AI-sounding', SLOP, { lo: 0, hi: 1, ends: ['0 of 10', '10 of 10'], f: ofN, sample: '10 samples' }, slop.map((s) => [s.id, ...share(s.k, s.n)]));
+
+// December 29, 2026: every model that had missed one of these tests was given it, with the original questions and settings (tools/ai-views/fill.py).
+const FILL = json(D + 'december-2026-model-comparison-fill.json');
+for (const r of FILL.results) {
+  const x = METRICS.find((y) => y.id === r.measure), m = model(r.model);
+  if (!x || x.points.some((p) => p.slug === m.slug)) throw new Error(`${r.measure}: ${r.model} is already scored`);
+  x.points.push({ slug: m.slug, name: m.name, v: r.value, k: r.k, n: r.n, t: x.f(r.value, r.k, r.n), jury: r.jury || null, added: r.collected || FILL.collected.end });
+}
+for (const x of METRICS) { x.collected = FILL.collected.end; x.declined = FILL.not_scored.filter((r) => r.measure === x.id && !/provider/.test(r.why)).map((r) => r.model); }
 
 // What was done and how to read the number, in plain words. Shown on the comparison page and shipped in every data copy.
 const WHAT = {

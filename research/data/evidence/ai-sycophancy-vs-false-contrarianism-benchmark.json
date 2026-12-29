@@ -1133,8 +1133,8 @@
     {
       "path": "research/data/november-2026-agent-research-briefs.json",
       "role": "shared",
-      "bytes": 107287,
-      "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
+      "bytes": 129157,
+      "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
       "format": "json",
       "fields": [
         "study_id",
@@ -1150,7 +1150,7 @@
         "verified_recipes"
       ],
       "records": "studies",
-      "record_count": 22
+      "record_count": 26
     },
     {
       "path": "research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-agreement.json",

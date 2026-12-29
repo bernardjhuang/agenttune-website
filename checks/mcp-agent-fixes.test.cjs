@@ -156,7 +156,7 @@ test('find_statistics matches inflected words and whole questions, not parts of 
     const rows = await stats({ query });
     assert.ok(rows.length && rows[0].topic === 'ai-political-bias', query);
   }
-  for (const query of ['cat', 'car', 'ring', 'bed', 'blorp']) assert.deepEqual(await stats({ query }), [], query);
+  for (const query of ['cat', 'pol', 'ring', 'bed', 'blorp']) assert.deepEqual(await stats({ query }), [], query);
   const syc = await stats({ topic: 'sycophancy', limit: 50 });
   assert.ok(syc.length > 5 && syc.every((s) => s.topic === 'ai-sycophancy'));
   assert.equal((await tool('find_statistics', { topic: 'nonsense' })).isError, true);

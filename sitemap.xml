@@ -82,7 +82,7 @@
     <loc>https://agent-tune.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <url>
@@ -103,7 +103,7 @@
     <loc>https://agent-tune.com/agents</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <url>
@@ -196,7 +196,7 @@
     <loc>https://agent-tune.com/research</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <!-- All studies table -->
@@ -204,14 +204,14 @@
     <loc>https://agent-tune.com/research/studies</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/research/changelog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <!-- Tests catalog -->
@@ -219,7 +219,7 @@
     <loc>https://agent-tune.com/tests/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <!-- Individual test pages -->
@@ -273,6 +273,13 @@
   </url>
 
   <url>
+    <loc>https://agent-tune.com/tests/which-ai-thinks-like-you</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
     <loc>https://agent-tune.com/tests/muse-soul-quiz</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -304,7 +311,7 @@
     <loc>https://agent-tune.com/tests/ai-slop-sycophancy-challenge</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <url>
@@ -779,6 +786,35 @@
     <lastmod>2026-12-29</lastmod>
   </url>
 
+  <!-- American and Chinese AI (December 2026) -->
+  <url>
+    <loc>https://agent-tune.com/research/american-vs-chinese-ai-views</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/research/ai-power-grid-climate-views</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/research/ai-morals-vs-americans-and-chinese</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/research/how-ai-would-spend-your-taxes</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
   <!-- December 2026 guides -->
   <url>
     <loc>https://agent-tune.com/guides/chatgpt-dots-name-look-behavior</loc>
@@ -1068,6 +1104,21 @@
   </url>
 
   <url>
+    <loc>https://agent-tune.com/stats/american-vs-chinese-ai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/american-vs-chinese-ai.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/american-vs-chinese-ai-left-out-china.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/american-vs-chinese-ai-left-out-us.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/american-vs-chinese-ai-servers.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/american-vs-chinese-ai-home.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/american-vs-chinese-ai-language.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/american-vs-chinese-ai-declines.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/american-vs-chinese-ai-odds.png</image:loc></image:image>
+  </url>
+
+  <url>
     <loc>https://agent-tune.com/stats/ai-political-bias</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -1078,6 +1129,55 @@
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-political-bias-party.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-political-bias-prompt.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-political-bias-ballot.png</image:loc></image:image>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/stats/ai-economic-views</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-wage.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-taxes.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-economists.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-budget.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-ceo-pay.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-top-tax.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-wealth.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-money-questions.png</image:loc></image:image>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/stats/ai-climate-views</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-climate-views.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-climate-views-carbon-price.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-climate-views-net-zero.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-climate-views-climate-polls.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-climate-views-climate-questions.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-climate-views-cuts.png</image:loc></image:image>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/stats/ai-moral-views</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-moral-views.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-moral-views-map.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-moral-views-values.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/ai-moral-views-trolley.png</image:loc></image:image>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/stats/open-vs-closed-ai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://agent-tune.com/og/stats/open-vs-closed-ai.png</image:loc></image:image>
+    <image:image><image:loc>https://agent-tune.com/og/stats/open-vs-closed-ai-same-company.png</image:loc></image:image>
   </url>
 
   <url>
@@ -1110,17 +1210,6 @@
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-sycophancy-flattery-models.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-sycophancy-corrections.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-sycophancy-panic-words.png</image:loc></image:image>
-  </url>
-
-  <url>
-    <loc>https://agent-tune.com/stats/ai-economic-views</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views.png</image:loc></image:image>
-    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-wage.png</image:loc></image:image>
-    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-taxes.png</image:loc></image:image>
-    <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-economists.png</image:loc></image:image>
   </url>
 
   <url>

@@ -205,11 +205,11 @@ test('template maps point at real library pages and cover every library result',
 
 test('catalogue and hub count quizzes from the registry and say what they list', () => {
   const cat = JSON.parse(read('tests/index.json'));
-  assert.equal(cat.quiz_count, 12);
-  assert.equal(cat.quizzes.length, 12);
+  assert.equal(cat.quiz_count, 13);
+  assert.equal(cat.quizzes.length, 13);
   assert.equal(cat.interactive_tests.length, 1);
   const hub = read('tests/index.html');
-  assert.match(hub, /12 quizzes and 1 interactive test/);
+  assert.match(hub, /13 quizzes and 1 interactive test/);
   for (const q of cat.quizzes) assert.ok(hub.includes(`href="/tests/${q.slug}"`), q.slug);
   assert.ok(hub.includes('href="/tests/ai-pushback-calibration"'));
   assert.match(hub, /class="hub-header"/);

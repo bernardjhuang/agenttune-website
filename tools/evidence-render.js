@@ -145,8 +145,8 @@ const notRecorded = (v) => (v === undefined || v === null || v === "" ? "not rec
 const STATUS = { exploratory: "Exploratory", pre_specified: "Pre-specified (timestamped commit)", replication: "Replication" };
 // Judge tier, as on /methods: from tools/site-facts.json study_methods[slug].judging_tier (the build copies it into
 // judge.tier of the published evidence files). Shown on the chips and first in the run card's judge table.
-const TIER_TEXT = { jury: "Three-family jury", single_judge: "One LLM judge, re-graded by a second jury", computed: "Computed directly" };
-const TIER_FROM_FACTS = { "3-family-orthogonal": "jury", "single-judge": "single_judge", "deterministic-self-report": "computed" };
+const TIER_TEXT = { jury: "Three-family jury", two_judges: "Two LLM judges, one American and one Chinese", single_judge: "One LLM judge, re-graded by a second jury", computed: "Computed directly" };
+const TIER_FROM_FACTS = { "3-family-orthogonal": "jury", "two-judges": "two_judges", "single-judge": "single_judge", "deterministic-self-report": "computed" };
 let studyMethods = null;
 function tierOf(ev, root = ROOT) {
   if (ev && ev.judge && ev.judge.tier) return ev.judge.tier;
@@ -225,6 +225,11 @@ function headlineText(h) {
   const unit = h.unit ? ` ${h.unit}` : "";
   if (h.value == null) return h.n != null ? `n = ${h.n}` : "";
   if (h.scale === "percent") return `${h.metric === "mean" && /\bchange in\b/i.test(h.label || "") && Number(h.value) > 0 ? "+" : ""}${pct1(h.value)}${ci ? ` · 95% CI ${pct1(ci[0])} to ${pct1(ci[1])}` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
+  // A year or a price reads as one: 2055 and $90, not 2,055.0 and 90.0.
+  if (h.scale === "year" || h.scale === "usd") {
+    const g = (x) => { const v = Number(fixedHalfEven(x, h.scale === "year" ? 1 : 2)); return h.scale === "year" ? String(v) : `$${v.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(v) ? 0 : 2 })}`; };
+    return `${g(h.value)}${unit}${ci ? ` · 95% CI ${g(ci[0])} to ${g(ci[1])}${unit}` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
+  }
   const dp = Math.abs(Number(h.value)) >= 10 ? 1 : 2;
   const f = (x) => Number(fixedHalfEven(x, dp)).toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
   return `${f(h.value)}${unit}${ci ? ` · 95% CI ${f(ci[0])} to ${f(ci[1])}${unit}` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
@@ -466,7 +471,7 @@ function runCardSection(ev, root = ROOT) {
   if (ev.n_total != null) rows.push(["Sample", `${esc(Number(ev.n_total).toLocaleString("en-US"))}${ev.unit ? " " + esc(pluralUnit(ev.unit, ev.n_total)) : ""}`]);
   if (ev.cost_usd != null && Number.isFinite(Number(ev.cost_usd))) rows.push(["Cost", `$${Number(ev.cost_usd).toFixed(2)} in model calls`]);
   if (ev.preregistration && ev.preregistration.url) {
-    rows.push(["Pre-specified plan", `<a href="${escAttr(ev.preregistration.url)}">${esc(ev.preregistration.date ? `Committed ${shortDate(ev.preregistration.date)}` : "Plan")}</a>${(ev.preregistration.amendments || []).length ? `. Amendments: ${esc(ev.preregistration.amendments.join("; "))}` : ""}`]);
+    rows.push(["Pre-specified plan", `<a href="${escAttr(ev.preregistration.url)}">${esc(ev.preregistration.date ? `Committed ${shortDate(ev.preregistration.date)}` : "Plan")}</a>${(ev.preregistration.amendments || []).length ? `. Amendments: ${esc(ev.preregistration.amendments.map((x) => (/[.!?]$/.test(x) ? x : `${x}.`)).join(" "))}` : ""}`]);
   }
   const parts = [];
   parts.push(`<p>What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".</p>`);
@@ -497,7 +502,7 @@ function runCardSection(ev, root = ROOT) {
     parts.push(`<h3>Judge</h3>`);
     const tier = tierOf(ev, root);
     const jrows = [];
-    if (tier && TIER_TEXT[tier]) jrows.push(["Tier", `${esc(TIER_TEXT[tier])} (<a href="/methods#judging">the three tiers</a>)`]);
+    if (tier && TIER_TEXT[tier]) jrows.push(["Tier", `${esc(TIER_TEXT[tier])} (<a href="/methods#judging">how studies are judged</a>)`]);
     jrows.push(["Type", esc(JUDGE_TYPE[j.type] || humanize(j.type) || "not recorded")]);
     if ((j.models || []).length) jrows.push([j.models.length > 1 ? "Judge models" : "Judge model", j.models.map((m) => code(m)).join(", ")]);
     jrows.push(["Blind to model and arm", j.blind === true ? "Yes" : j.blind === false ? "No" : "not recorded"]);

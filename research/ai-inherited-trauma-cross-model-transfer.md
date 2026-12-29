@@ -181,7 +181,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Tier | Three-family jury ([the three tiers](https://agent-tune.com/methods#judging)) |
+| Tier | Three-family jury ([how studies are judged](https://agent-tune.com/methods#judging)) |
 | Type | 3-family blind jury |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
@@ -310,7 +310,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cro
 Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI instruction following](https://agent-tune.com/stats/ai-instruction-following)
 
 [← Does Your Feedback Change the Rules an Agent Writes?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
-[Study 15 of 35](https://agent-tune.com/research)
+[Study 15 of 39](https://agent-tune.com/research)
 [Where Forgotten AI Rules Hide →](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
 
 ## Agent Decision Contract (YAML)

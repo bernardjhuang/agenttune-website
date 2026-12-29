@@ -151,7 +151,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Tier | Three-family jury ([the three tiers](https://agent-tune.com/methods#judging)) |
+| Tier | Three-family jury ([how studies are judged](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
 | Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | Yes |
@@ -173,7 +173,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [december-2026-ai-guardrail-regrowth-half-life-results.json](https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json) | Raw | `eb8598c0bec9` |
 | [december-2026-ai-guardrail-regrowth-half-life-summary.csv](https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-summary.csv) | Summary | `8e76e26dc140` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `fec281a8cc78` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `28494aac0553` |
 
 ## Limits and how we tested
 
@@ -271,7 +271,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-h
 Quotable numbers from this study: [AI agent behavior](https://agent-tune.com/stats/ai-agent-behavior)
 
 [← Where Forgotten AI Rules Hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
-[Study 17 of 35](https://agent-tune.com/research)
+[Study 17 of 39](https://agent-tune.com/research)
 [What Cures Overly Cautious AI Assistants? →](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 
 ## Agent Decision Contract (YAML)

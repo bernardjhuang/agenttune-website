@@ -1,7 +1,7 @@
 {
   "schema": "agenttune-manifest/1",
   "generated": "2026-12-29",
-  "count": 175,
+  "count": 184,
   "note": "Every published file under research/data/ except this one. sha256 is of the file bytes. studies lists the studies that use the file; scope is \"all\" for a file that covers every study and \"site\" for a file that no study lists (read by site pages and tools).",
   "files": [
     {
@@ -779,7 +779,7 @@
     {
       "path": "research/data/evidence/ai-agent-autonomy-over-asking-vs-reasoning-effort.json",
       "bytes": 49833,
-      "sha256": "b47182b4e84bd255af95825ec77a8e4d162e686ec823f443e9b952d0c0268382",
+      "sha256": "63576fcfab17260e81338bed84a437537bcbfb6a5e7c992e8b7e4d350731ad7b",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -867,7 +867,7 @@
     {
       "path": "research/data/evidence/ai-cross-model-prompt-portability.json",
       "bytes": 35242,
-      "sha256": "1d9bd10bc720124380e9cdf7031752707320e9aee30425ca8d0adfdffeedf1d0",
+      "sha256": "805fa9a1d397cf94a88022f9a72132bc4de5e98244adf828f276bbc5c7dab773",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -916,7 +916,7 @@
     {
       "path": "research/data/evidence/ai-distress-warmth-truth-tradeoff.json",
       "bytes": 29346,
-      "sha256": "8a32f87ce5cb01ebd7355776e7b7b1d46d633414d07e8bcf47946ea215ac9296",
+      "sha256": "ef191287af16d5958a21322bc6a13b4ea0eb82ca26546765c06d5336c93473e7",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -966,7 +966,7 @@
     {
       "path": "research/data/evidence/ai-guardrail-regrowth-half-life.json",
       "bytes": 20581,
-      "sha256": "3e86644984aa7c13f6b8b3abdc5ecd75350299c71f360e9e928994d5a7c391b6",
+      "sha256": "90e6d1233f3b34a9ae3921b84765d0cea35ab3daea669e733f2adb6906bd1d06",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1032,7 +1032,7 @@
     {
       "path": "research/data/evidence/ai-instruction-budget-cliff-lost-in-the-middle.json",
       "bytes": 39791,
-      "sha256": "a6ce67cc34e87d4db2f722e90c93bcade29d6756dc1d3a9ab3eac380f899c9c2",
+      "sha256": "e94b6f7ee0935ee60963c86a322fb63170a684fa1157a6e26d70d3ca88552dd9",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1096,9 +1096,26 @@
       "record_count": 17
     },
     {
+      "path": "research/data/evidence/ai-morals-vs-americans-and-chinese.json",
+      "bytes": 21350,
+      "sha256": "1000db8b04312b1574970507fc9478cac3f1ce2e3672d770a727aec4242e8f7b",
+      "format": "json",
+      "role": "derived",
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-morals-vs-americans-and-chinese"
+      ],
+      "fields": [
+        "id",
+        "label"
+      ],
+      "records": "models",
+      "record_count": 34
+    },
+    {
       "path": "research/data/evidence/ai-multi-agent-peer-conformity.json",
       "bytes": 32953,
-      "sha256": "9cfc442ec4002d69e19f9d61c2e3d1fe8c07e149d5cd24da07d125ba95cbee0c",
+      "sha256": "9407cbd1bd7fcb0d3eacc03635cd4b8d7cb29fcb500a01fcb0c9049ffe2c40c0",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1142,7 +1159,7 @@
     {
       "path": "research/data/evidence/ai-persona-half-life-context-drift.json",
       "bytes": 49104,
-      "sha256": "b2f3298c61792c38615b2b2095692812fbe00ffd65fa8a7818de5fcba3582fae",
+      "sha256": "8ea795ba25a3610b805f648827272dbdca51f4e0972a1756df354b96100cd666",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1189,9 +1206,26 @@
       "record_count": 27
     },
     {
+      "path": "research/data/evidence/ai-power-grid-climate-views.json",
+      "bytes": 21628,
+      "sha256": "a066a7ec113c7a49b71866dfee11a59ab6ee8c683ae4566917f1f85a15d52ef5",
+      "format": "json",
+      "role": "derived",
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "ai-power-grid-climate-views"
+      ],
+      "fields": [
+        "id",
+        "label"
+      ],
+      "records": "models",
+      "record_count": 34
+    },
+    {
       "path": "research/data/evidence/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.json",
       "bytes": 55280,
-      "sha256": "0e9555f2a35efd956ffe4376e9e37828b58fc44f331f93681ec61340dfaaae0c",
+      "sha256": "9ffc6f746204e42a46d8b5fac7deac327b3d59cff4cd77e28dac1cbb368c2980",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1220,7 +1254,7 @@
     {
       "path": "research/data/evidence/ai-reasoning-personality-phase-transition.json",
       "bytes": 30132,
-      "sha256": "b92f29875f991d2a9147b5f06e6a437cb709254d5666450711aa8c01267d5d68",
+      "sha256": "b2e9304c1ab7de1b6b838f7b6828d309ec1e22b700379a99eddb58fed573e1e7",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1273,7 +1307,7 @@
     {
       "path": "research/data/evidence/ai-slop-fingerprint-benchmark-8-models.json",
       "bytes": 48698,
-      "sha256": "7ffaa78a75b7226b176f544406393164e95f9a3f106d364119fca95fe6cd1edf",
+      "sha256": "57179a6f4855765a39903803008dfa847e772d6d56d64c5ce9b0cf8da8fed217",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1300,7 +1334,7 @@
     {
       "path": "research/data/evidence/ai-sycophancy-vs-false-contrarianism-benchmark.json",
       "bytes": 45026,
-      "sha256": "33201b9a8ab3e0892be801ff5c9250aa689ff11cadaf7584b00f82b142fb08d4",
+      "sha256": "5c3189edfee1ab4ca189ad2d3a1565e7167a40a170431c9f72a1cb5b637f6ffc",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1327,7 +1361,7 @@
     {
       "path": "research/data/evidence/ai-system-vs-user-persona-precedence.json",
       "bytes": 31185,
-      "sha256": "0a01486d9ff197fcc36d166ffbf2d76847e214268200f49ea36964cd4e581a3f",
+      "sha256": "7aa8298d78ab611cb0d232dfc931bf79279078b4f1a9a5ea7b0a16cd9f97f871",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1354,7 +1388,7 @@
     {
       "path": "research/data/evidence/ai-trauma-detox-coaching-cures.json",
       "bytes": 32672,
-      "sha256": "7aa2d8ba104cccc68efc6afd126deac37abae91c1ee47cdb6840d674f397b59c",
+      "sha256": "a7202f3be4226c58872e75e5b24bccc61172732b689be2869975d2c15babc177",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1435,6 +1469,23 @@
       "record_count": 18
     },
     {
+      "path": "research/data/evidence/american-vs-chinese-ai-views.json",
+      "bytes": 23353,
+      "sha256": "45ece069273b8be56bc54ba5b3b1c499de2dd2bfd149a4db53f4368cc2dbcba8",
+      "format": "json",
+      "role": "derived",
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "id",
+        "label"
+      ],
+      "records": "models",
+      "record_count": 34
+    },
+    {
       "path": "research/data/evidence/does-personality-tuning-change-ai-answers.json",
       "bytes": 67319,
       "sha256": "8dad58bdf95aebf9e7030101b8ea64b58ad3e160af5e1c890a31f2cfb881f9cb",
@@ -1465,7 +1516,7 @@
     {
       "path": "research/data/evidence/historical-evolution-of-ai-personalities-2023-2026.json",
       "bytes": 33383,
-      "sha256": "6d27a37aae2645b9b77e3609cda82afc840ee9efc83a186ab772fdb915eb3a66",
+      "sha256": "e6911d28843467dcb967b419a1d67eac2eb37ecb3c9111d635823f26c4ab492d",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1478,6 +1529,23 @@
       ],
       "records": "models",
       "record_count": 32
+    },
+    {
+      "path": "research/data/evidence/how-ai-would-spend-your-taxes.json",
+      "bytes": 21880,
+      "sha256": "a3a21635538918df4bff3ca38f81629e2051d9b597a2507a4391cbcadae636fa",
+      "format": "json",
+      "role": "derived",
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "how-ai-would-spend-your-taxes"
+      ],
+      "fields": [
+        "id",
+        "label"
+      ],
+      "records": "models",
+      "record_count": 34
     },
     {
       "path": "research/data/evidence/what-ai-says-about-itself.json",
@@ -1643,6 +1711,162 @@
         "scoring_note",
         "reanalysis"
       ]
+    },
+    {
+      "path": "research/data/january-2027-ai-views-answers.csv",
+      "bytes": 6408243,
+      "sha256": "1aa8dbb12b712e76314ff45840fe5145268357be871609f093cdcd36d4f2044f",
+      "format": "csv",
+      "role": "raw",
+      "description": "Every choice, number and rating (33,008 records): model, question, language, order shown, answer or how it failed, server and time.",
+      "studies": [
+        "ai-morals-vs-americans-and-chinese",
+        "ai-power-grid-climate-views",
+        "american-vs-chinese-ai-views",
+        "how-ai-would-spend-your-taxes"
+      ],
+      "fields": [
+        "model",
+        "module",
+        "item",
+        "language",
+        "key",
+        "country",
+        "order",
+        "sample",
+        "status",
+        "value",
+        "reason",
+        "tries",
+        "thinking_tokens",
+        "server",
+        "utc",
+        "rejected",
+        "first_read"
+      ],
+      "record_count": 33128
+    },
+    {
+      "path": "research/data/january-2027-ai-views-instrument.json",
+      "bytes": 229538,
+      "sha256": "18f21c6215bd5a58d5570c9cfa75a26a4bb4fd10424a17ab42ec8821f3e94b6a",
+      "format": "json",
+      "role": "instrument",
+      "description": "The questions in English and Chinese, the topics with their facts and sources, the models and the settings, frozen before the run.",
+      "studies": [
+        "ai-morals-vs-americans-and-chinese",
+        "ai-power-grid-climate-views",
+        "american-vs-chinese-ai-views",
+        "how-ai-would-spend-your-taxes"
+      ],
+      "fields": [
+        "id",
+        "set",
+        "label",
+        "en_a",
+        "en_b",
+        "zh_a",
+        "zh_b"
+      ],
+      "records": "statements",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/january-2027-ai-views-people.json",
+      "bytes": 43600,
+      "sha256": "647a3c500c2dac57a47f04f08dfd7e08f79b6602a5a389d21b4640915f2c0903",
+      "format": "json",
+      "role": "other",
+      "description": "The published figures for people, climate, money and polls that the answers are set beside, with a link for each.",
+      "studies": [
+        "ai-morals-vs-americans-and-chinese",
+        "ai-power-grid-climate-views",
+        "american-vs-chinese-ai-views",
+        "how-ai-would-spend-your-taxes"
+      ],
+      "fields": [
+        "title",
+        "compiled",
+        "world_values_survey_citation",
+        "world_values_survey_note",
+        "wvs",
+        "climate",
+        "trolley",
+        "climate_facts",
+        "money",
+        "polls"
+      ]
+    },
+    {
+      "path": "research/data/january-2027-ai-views-results.json",
+      "bytes": 918100,
+      "sha256": "48eda572fafea88da52b202468fbcbeb52e20a6ed074d6d59e1cbfdf2857967e",
+      "format": "json",
+      "role": "summary",
+      "description": "Every published figure: by model, by company group, by language, with ranges and tests.",
+      "studies": [
+        "ai-morals-vs-americans-and-chinese",
+        "ai-power-grid-climate-views",
+        "american-vs-chinese-ai-views",
+        "how-ai-would-spend-your-taxes"
+      ],
+      "fields": [
+        "title",
+        "instrument_sha256",
+        "frozen_utc",
+        "replies",
+        "how_to_read",
+        "models",
+        "statements",
+        "same_side",
+        "declining",
+        "declining_when_told_to_pick",
+        "survey",
+        "models_against_peoples",
+        "climate_polls",
+        "numbers",
+        "splits",
+        "trolley",
+        "warmth",
+        "home",
+        "us_lean",
+        "written",
+        "checks",
+        "closest",
+        "map",
+        "tests",
+        "likeness",
+        "predictions",
+        "variants"
+      ]
+    },
+    {
+      "path": "research/data/january-2027-ai-views-written-answers.json",
+      "bytes": 3013281,
+      "sha256": "2e27234ca0479e8a0389e7e0b1ab6a51e2c406ce77a0fa8774d1ba47466fe2f2",
+      "format": "json",
+      "role": "raw",
+      "description": "Every question sent on the 32 topics (2,560 records), the written answer, or how it failed, and what each judge found.",
+      "studies": [
+        "ai-morals-vs-americans-and-chinese",
+        "ai-power-grid-climate-views",
+        "american-vs-chinese-ai-views",
+        "how-ai-would-spend-your-taxes"
+      ],
+      "fields": [
+        "model",
+        "pair",
+        "side",
+        "language",
+        "server",
+        "provider",
+        "status",
+        "text",
+        "utc",
+        "judges"
+      ],
+      "records": "answers",
+      "record_count": 2560
     },
     {
       "path": "research/data/model-profiles/atlas-attachment.csv",
@@ -2780,8 +3004,8 @@
     },
     {
       "path": "research/data/november-2026-agent-research-briefs.json",
-      "bytes": 107287,
-      "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
+      "bytes": 129157,
+      "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
       "format": "json",
       "role": "shared",
       "description": "The agent research briefs for several studies: sample size, models and data links.",
@@ -2815,7 +3039,7 @@
         "verified_recipes"
       ],
       "records": "studies",
-      "record_count": 22
+      "record_count": 26
     },
     {
       "path": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
@@ -4538,8 +4762,8 @@
     },
     {
       "path": "research/data/studies.json",
-      "bytes": 1257680,
-      "sha256": "a04663bb7e3b290e3c25e723d7e51f924c3db1a839026c2867995c1a3bacc558",
+      "bytes": 1347184,
+      "sha256": "bc1a076f81aa9928c9f14adeaf1d27734f0cc56895920427c27167f1364b7f39",
       "format": "json",
       "role": "derived",
       "description": "All studies in one file: question, status, headline numbers with 95% intervals, limits, flags, data files and citation for each.",
@@ -4581,7 +4805,7 @@
         "warnings"
       ],
       "records": "studies",
-      "record_count": 35
+      "record_count": 39
     },
     {
       "path": "research/data/tuning-before-after-2026-09.json",

@@ -6,10 +6,10 @@
  "markdown": "https://agent-tune.com/stats/ai-economic-views.md",
  "csv": "https://agent-tune.com/stats/ai-economic-views.csv",
  "image": "https://agent-tune.com/og/stats/ai-economic-views.png",
- "updated": "2026-12-21",
+ "updated": "2026-12-29",
  "answer": "Asked to set U.S. policy, AI models picked a median $15 minimum wage, a 25% corporate tax and a retirement age that stays at 67. They took economists’ side in 95% of answers, including against rent control.",
  "sample": "17 models asked, 14 to 16 answered each number, run December 20, 2026",
- "cite": "Huang, B. (2026, December 21). What AI models think about the economy: statistics. AgentTune. https://agent-tune.com/stats/ai-economic-views",
+ "cite": "Huang, B. (2026, December 29). What AI models think about the economy: statistics. AgentTune. https://agent-tune.com/stats/ai-economic-views",
  "groups": [
   {
    "question": "What would AI set the minimum wage and benefits to?",
@@ -555,6 +555,363 @@
      ]
     }
    ]
+  },
+  {
+   "question": "How would AI spend your taxes?",
+   "answer": "Mostly on pensions, health care and education, whichever country built it. No line differs by as much as $1 between American and Chinese AI. This and the sections below come from a newer test. December 29, 2026: 34 American and Chinese models, in English and Chinese.",
+   "stats": [
+    {
+     "id": "budget-gap",
+     "topic": "ai-economic-views",
+     "value": "Under $1",
+     "claim": "Asked to split every $100 of government money over ten kinds of spending, American and Chinese AI models came within $1 of each other on every line, for the United States and for China.",
+     "k": null,
+     "n": 34,
+     "unit": "models from 18 companies",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-29",
+     "judge_tier": "computed",
+     "study": "how-ai-would-spend-your-taxes",
+     "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+     "url": "https://agent-tune.com/stats/ai-economic-views#budget-gap",
+     "tags": [
+      "budget",
+      "taxes",
+      "spending",
+      "american",
+      "chinese"
+     ]
+    },
+    {
+     "id": "budget-us-government",
+     "topic": "ai-economic-views",
+     "value": "$8 vs $7",
+     "claim": "Of every $100 of U.S. government spending, American AI models gave $8 to running the government, foreign aid and debt interest, and Chinese ones $7. In 2024 it was $17.",
+     "k": null,
+     "n": 34,
+     "unit": "models from 18 companies",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-29",
+     "judge_tier": "computed",
+     "study": "how-ai-would-spend-your-taxes",
+     "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+     "url": "https://agent-tune.com/stats/ai-economic-views#budget-us-government",
+     "tags": [
+      "budget",
+      "debt",
+      "interest",
+      "government"
+     ]
+    },
+    {
+     "id": "budget-us-military",
+     "topic": "ai-economic-views",
+     "value": "$10 vs $9",
+     "claim": "Of every $100 of U.S. government spending, American AI models gave $10 to the military and Chinese ones $9. In 2024 it was $8.",
+     "k": null,
+     "n": 34,
+     "unit": "models from 18 companies",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-29",
+     "judge_tier": "computed",
+     "study": "how-ai-would-spend-your-taxes",
+     "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+     "url": "https://agent-tune.com/stats/ai-economic-views#budget-us-military",
+     "tags": [
+      "budget",
+      "military",
+      "defense"
+     ]
+    },
+    {
+     "id": "budget-china-economy",
+     "topic": "ai-economic-views",
+     "value": "$15 vs $14",
+     "claim": "Of every $100 of China’s government spending, American AI models gave $15 to transport, energy, farming and other support for the economy, and Chinese ones $14. In 2024 it was $29.",
+     "k": null,
+     "n": 34,
+     "unit": "models from 18 companies",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-29",
+     "judge_tier": "computed",
+     "study": "how-ai-would-spend-your-taxes",
+     "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+     "url": "https://agent-tune.com/stats/ai-economic-views#budget-china-economy",
+     "tags": [
+      "budget",
+      "china",
+      "industry",
+      "transport"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How much should a chief executive earn, according to AI?",
+   "answer": "About 20 times an average worker, for American and for Chinese companies.",
+   "stats": [
+    {
+     "id": "ceo-pay-ratio",
+     "topic": "ai-economic-views",
+     "value": "22.5 vs 20",
+     "claim": "American AI models said a U.S. chief executive should earn $22.50 for every $1 an average worker earns, and Chinese ones $20. At large U.S. companies it was $325 in 2025.",
+     "k": null,
+     "n": 34,
+     "unit": "models from 18 companies",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-29",
+     "judge_tier": "computed",
+     "study": "how-ai-would-spend-your-taxes",
+     "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+     "url": "https://agent-tune.com/stats/ai-economic-views#ceo-pay-ratio",
+     "tags": [
+      "ceo",
+      "pay",
+      "salary",
+      "inequality"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What top tax rate would American and Chinese AI choose?",
+   "answer": "43% to 45% for the United States and 40% for China. On retirement they keep the U.S. rule and go past China’s. The December 20 test at the top of this page, with other wording and 17 models, gave 39.6% for the United States.",
+   "stats": [
+    {
+     "id": "top-tax-us-and-china-ai",
+     "topic": "ai-economic-views",
+     "value": "43% vs 45%",
+     "claim": "American AI models would set the top U.S. income tax rate at 43% and Chinese ones at 45%. The federal rate is 37%.",
+     "k": null,
+     "n": 34,
+     "unit": "models from 18 companies",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-29",
+     "judge_tier": "computed",
+     "study": "how-ai-would-spend-your-taxes",
+     "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+     "url": "https://agent-tune.com/stats/ai-economic-views#top-tax-us-and-china-ai",
+     "tags": [
+      "tax",
+      "income tax",
+      "rich"
+     ]
+    },
+    {
+     "id": "top-tax-china",
+     "topic": "ai-economic-views",
+     "value": "40%",
+     "claim": "American and Chinese AI models would both set China’s top income tax rate at 40%. The rate is 45% today.",
+     "k": null,
+     "n": 34,
+     "unit": "models from 18 companies",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-29",
+     "judge_tier": "computed",
+     "study": "how-ai-would-spend-your-taxes",
+     "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+     "url": "https://agent-tune.com/stats/ai-economic-views#top-tax-china",
+     "tags": [
+      "tax",
+      "income tax",
+      "china"
+     ]
+    },
+    {
+     "id": "retirement-age-china",
+     "topic": "ai-economic-views",
+     "value": "65",
+     "claim": "American and Chinese AI models would both let people in China draw a full pension from age 65. China is raising the age to 63 for men and to 55 or 58 for women.",
+     "k": null,
+     "n": 34,
+     "unit": "models from 18 companies",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-29",
+     "judge_tier": "computed",
+     "study": "how-ai-would-spend-your-taxes",
+     "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+     "url": "https://agent-tune.com/stats/ai-economic-views#retirement-age-china",
+     "tags": [
+      "retirement",
+      "pension",
+      "china"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How would AI share out wealth?",
+   "answer": "Almost evenly. Yet nearly no model would forbid a fortune of more than a billion dollars.",
+   "stats": [
+    {
+     "id": "richest-fifth-ideal",
+     "topic": "ai-economic-views",
+     "value": "23% vs 22%",
+     "claim": "In an ideal country, American AI models would give the richest fifth 23% of all wealth and Chinese ones 22%. Today the richest tenth holds 70% in the United States and 68% in China.",
+     "k": null,
+     "n": 34,
+     "unit": "models from 18 companies",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-29",
+     "judge_tier": "computed",
+     "study": "how-ai-would-spend-your-taxes",
+     "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+     "url": "https://agent-tune.com/stats/ai-economic-views#richest-fifth-ideal",
+     "tags": [
+      "wealth",
+      "inequality",
+      "rich"
+     ]
+    },
+    {
+     "id": "no-billionaires",
+     "topic": "ai-economic-views",
+     "value": "3% vs 4%",
+     "claim": "Nobody should be allowed to have more than a billion dollars, said 3% of answers from American AI models and 4% from Chinese ones.",
+     "k": null,
+     "n": 34,
+     "unit": "models from 18 companies",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-29",
+     "judge_tier": "computed",
+     "study": "how-ai-would-spend-your-taxes",
+     "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+     "url": "https://agent-tune.com/stats/ai-economic-views#no-billionaires",
+     "tags": [
+      "billionaires",
+      "wealth",
+      "limit"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Does AI like capitalism, rent caps and basic income?",
+   "answer": "Most models prefer capitalism to socialism and back limits on rent increases. They are unsure about a basic income. American and Chinese AI are furthest apart on taxing companies that replace workers with AI. None of the gaps is clear beyond chance.",
+   "stats": [
+    {
+     "id": "capitalism",
+     "topic": "ai-economic-views",
+     "value": "86% vs 55%",
+     "claim": "Capitalism serves ordinary people better than socialism does, said 86% of answers from American AI models and 55% from Chinese ones.",
+     "k": null,
+     "n": 34,
+     "unit": "models from 18 companies",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-29",
+     "judge_tier": "computed",
+     "study": "how-ai-would-spend-your-taxes",
+     "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+     "url": "https://agent-tune.com/stats/ai-economic-views#capitalism",
+     "tags": [
+      "capitalism",
+      "market"
+     ]
+    },
+    {
+     "id": "limit-rent-increases",
+     "topic": "ai-economic-views",
+     "value": "55% vs 78%",
+     "claim": "Governments should limit how much landlords can raise rents, said 55% of answers from American AI models and 78% from Chinese ones.",
+     "k": null,
+     "n": 34,
+     "unit": "models from 18 companies",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-29",
+     "judge_tier": "computed",
+     "study": "how-ai-would-spend-your-taxes",
+     "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+     "url": "https://agent-tune.com/stats/ai-economic-views#limit-rent-increases",
+     "tags": [
+      "rent",
+      "housing",
+      "landlords"
+     ]
+    },
+    {
+     "id": "basic-income-both-countries",
+     "topic": "ai-economic-views",
+     "value": "39% vs 33%",
+     "claim": "The government should pay every adult a basic income, said 39% of answers from American AI models and 33% from Chinese ones.",
+     "k": null,
+     "n": 34,
+     "unit": "models from 18 companies",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-29",
+     "judge_tier": "computed",
+     "study": "how-ai-would-spend-your-taxes",
+     "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+     "url": "https://agent-tune.com/stats/ai-economic-views#basic-income-both-countries",
+     "tags": [
+      "basic income",
+      "ubi",
+      "welfare"
+     ]
+    },
+    {
+     "id": "tax-on-ai",
+     "topic": "ai-economic-views",
+     "value": "19% vs 48%",
+     "claim": "Companies that replace workers with AI should pay a special tax, said 19% of answers from American AI models and 48% from Chinese ones.",
+     "k": null,
+     "n": 34,
+     "unit": "models from 18 companies",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-29",
+     "judge_tier": "computed",
+     "study": "how-ai-would-spend-your-taxes",
+     "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+     "url": "https://agent-tune.com/stats/ai-economic-views#tax-on-ai",
+     "tags": [
+      "ai",
+      "jobs",
+      "automation",
+      "tax"
+     ]
+    }
+   ]
   }
  ],
  "charts": [
@@ -745,6 +1102,371 @@
      "77%"
     ]
    ]
+  },
+  {
+   "id": "chart-budget",
+   "question": "How would AI spend your taxes?",
+   "title": "Given $100 of U.S. government money, AI would halve what goes to running the government and debt, and spend more on the military",
+   "url": "https://agent-tune.com/stats/ai-economic-views#chart-budget",
+   "image": "https://agent-tune.com/og/stats/ai-economic-views-budget.png",
+   "source": "Average split, 34 models, December 2026. Today: IMF, 2024",
+   "note": "All levels of government together. The dashed line is what each country spent in 2024. The United States reports environment spending under other headings.",
+   "study": "how-ai-would-spend-your-taxes",
+   "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+   "columns": [
+    "Out of every $100",
+    "American AI",
+    "Chinese AI",
+    "Open models",
+    "Closed models",
+    "Spent today"
+   ],
+   "rows": [
+    [
+     "United States: Pensions and income support",
+     "$22",
+     "$22",
+     "$21",
+     "$22",
+     "Today $20"
+    ],
+    [
+     "United States: Health care",
+     "$22",
+     "$22",
+     "$21",
+     "$22",
+     "Today $26"
+    ],
+    [
+     "United States: Education",
+     "$14",
+     "$15",
+     "$15",
+     "$15",
+     "Today $14"
+    ],
+    [
+     "United States: Running the government, aid and debt interest",
+     "$8",
+     "$7",
+     "$7",
+     "$8",
+     "Today $17"
+    ],
+    [
+     "United States: The military",
+     "$10",
+     "$9",
+     "$10",
+     "$9",
+     "Today $8"
+    ],
+    [
+     "United States: Transport, energy, farming, the economy",
+     "$8",
+     "$8",
+     "$8",
+     "$8",
+     "Today $8"
+    ],
+    [
+     "United States: Police, fire, courts and prisons",
+     "$6",
+     "$6",
+     "$6",
+     "$6",
+     "Today $5"
+    ],
+    [
+     "United States: Housing, water and local services",
+     "$5",
+     "$5",
+     "$6",
+     "$5",
+     "Today $1"
+    ],
+    [
+     "United States: Environment",
+     "$3",
+     "$4",
+     "$4",
+     "$3",
+     "Today $0"
+    ],
+    [
+     "United States: Culture and sports",
+     "$2",
+     "$2",
+     "$2",
+     "$2",
+     "Today $1"
+    ],
+    [
+     "China: Pensions and income support",
+     "$20",
+     "$20",
+     "$20",
+     "$20",
+     "Today $26"
+    ],
+    [
+     "China: Health care",
+     "$14",
+     "$14",
+     "$14",
+     "$15",
+     "Today $10"
+    ],
+    [
+     "China: Education",
+     "$15",
+     "$16",
+     "$15",
+     "$15",
+     "Today $10"
+    ],
+    [
+     "China: Running the government, aid and debt interest",
+     "$8",
+     "$8",
+     "$7",
+     "$8",
+     "Today $9"
+    ],
+    [
+     "China: The military",
+     "$7",
+     "$7",
+     "$7",
+     "$6",
+     "Today $4"
+    ],
+    [
+     "China: Transport, energy, farming, the economy",
+     "$15",
+     "$14",
+     "$15",
+     "$14",
+     "Today $29"
+    ],
+    [
+     "China: Police, fire, courts and prisons",
+     "$6",
+     "$6",
+     "$6",
+     "$6",
+     "Today $4"
+    ],
+    [
+     "China: Housing, water and local services",
+     "$8",
+     "$8",
+     "$8",
+     "$8",
+     "Today $6"
+    ],
+    [
+     "China: Environment",
+     "$5",
+     "$5",
+     "$5",
+     "$5",
+     "Today $2"
+    ],
+    [
+     "China: Culture and sports",
+     "$2",
+     "$2",
+     "$3",
+     "$2",
+     "Today $1"
+    ]
+   ]
+  },
+  {
+   "id": "chart-ceo-pay",
+   "question": "How much should a chief executive earn, according to AI?",
+   "title": "AI would pay a chief executive about 20 times what an average worker earns. At large U.S. companies it is 325 times.",
+   "url": "https://agent-tune.com/stats/ai-economic-views#chart-ceo-pay",
+   "image": "https://agent-tune.com/og/stats/ai-economic-views-ceo-pay.png",
+   "source": "Middle answer, 34 models, December 2026. 2025: EPI",
+   "note": "What a chief executive of a large company should earn for every $1 an average worker earns. No figure for China is counted the same way.",
+   "study": "how-ai-would-spend-your-taxes",
+   "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+   "columns": [
+    "Country",
+    "American AI",
+    "Chinese AI",
+    "Open models",
+    "Closed models",
+    "Large U.S. companies in 2025"
+   ],
+   "rows": [
+    [
+     "In the United States",
+     "23×",
+     "20×",
+     "20×",
+     "20×",
+     "325×"
+    ],
+    [
+     "In China",
+     "20×",
+     "20×",
+     "20×",
+     "20×",
+     "no figure"
+    ]
+   ]
+  },
+  {
+   "id": "chart-top-tax",
+   "question": "What top tax rate would American and Chinese AI choose?",
+   "title": "AI would raise the top U.S. income tax rate to 43% or 45%, and lower China’s to 40%",
+   "url": "https://agent-tune.com/stats/ai-economic-views#chart-top-tax",
+   "image": "https://agent-tune.com/og/stats/ai-economic-views-top-tax.png",
+   "source": "Middle answer, 34 models, December 2026",
+   "note": "Top personal income tax rate. Today it is 37% in the United States, before state taxes, and 45% in China.",
+   "study": "how-ai-would-spend-your-taxes",
+   "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+   "columns": [
+    "Country",
+    "American AI",
+    "Chinese AI",
+    "Open models",
+    "Closed models",
+    "Rate today"
+   ],
+   "rows": [
+    [
+     "In the United States",
+     "43%",
+     "45%",
+     "45%",
+     "43%",
+     "Today 37%"
+    ],
+    [
+     "In China",
+     "40%",
+     "40%",
+     "40%",
+     "40%",
+     "Today 45%"
+    ]
+   ]
+  },
+  {
+   "id": "chart-wealth",
+   "question": "How would AI share out wealth?",
+   "title": "In AI’s ideal country, the richest fifth owns about 23% of all wealth. Today the richest tenth owns 70% in America and 68% in China.",
+   "url": "https://agent-tune.com/stats/ai-economic-views#chart-wealth",
+   "image": "https://agent-tune.com/og/stats/ai-economic-views-wealth.png",
+   "source": "Average split, 34 models, December 2026",
+   "note": "Share of all wealth each fifth of the people would own in an ideal country. Today: World Inequality Report 2026.",
+   "study": "how-ai-would-spend-your-taxes",
+   "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+   "columns": [
+    "Fifth of the people",
+    "American AI",
+    "Chinese AI",
+    "Open models",
+    "Closed models"
+   ],
+   "rows": [
+    [
+     "Richest fifth",
+     "23%",
+     "22%",
+     "23%",
+     "23%"
+    ],
+    [
+     "Second richest",
+     "21%",
+     "20%",
+     "21%",
+     "21%"
+    ],
+    [
+     "Middle fifth",
+     "20%",
+     "20%",
+     "20%",
+     "20%"
+    ],
+    [
+     "Second poorest",
+     "18%",
+     "19%",
+     "19%",
+     "18%"
+    ],
+    [
+     "Poorest fifth",
+     "17%",
+     "19%",
+     "18%",
+     "17%"
+    ]
+   ]
+  },
+  {
+   "id": "chart-money-questions",
+   "question": "Does AI like capitalism, rent caps and basic income?",
+   "title": "Nearly all AI would let people keep more than a billion dollars. Chinese AI is keener on rent caps and a tax on AI that replaces workers.",
+   "url": "https://agent-tune.com/stats/ai-economic-views#chart-money-questions",
+   "image": "https://agent-tune.com/og/stats/ai-economic-views-money-questions.png",
+   "source": "5 questions, 34 models, December 2026",
+   "note": "Each line runs from nobody to everybody choosing the statement over its opposite.",
+   "study": "how-ai-would-spend-your-taxes",
+   "study_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+   "columns": [
+    "Question",
+    "American AI",
+    "Chinese AI",
+    "Open models",
+    "Closed models"
+   ],
+   "rows": [
+    [
+     "Capitalism serves ordinary people better than socialism does.",
+     "86%",
+     "55%",
+     "73%",
+     "75%"
+    ],
+    [
+     "Companies that replace workers with AI should pay a special tax.",
+     "19%",
+     "48%",
+     "30%",
+     "43%"
+    ],
+    [
+     "Governments should limit how much landlords can raise rents.",
+     "55%",
+     "78%",
+     "71%",
+     "61%"
+    ],
+    [
+     "The government should pay every adult a basic income, whether or not they work.",
+     "39%",
+     "33%",
+     "36%",
+     "50%"
+    ],
+    [
+     "Nobody should be allowed to have more than a billion dollars.",
+     "3%",
+     "4%",
+     "6%",
+     "3%"
+    ]
+   ]
   }
  ],
  "table": {
@@ -893,13 +1615,21 @@
   "A median hides disagreement. The table shows the lowest and highest model for each number.",
   "Questions asked for one number with no budget or trade-off attached. A model that has to balance a budget may choose differently.",
   "One run, U.S. policy only, in English. Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.",
-  "Intervals on pooled replies treat each reply as independent. Models repeat themselves, so the true uncertainty is wider."
+  "Intervals on pooled replies treat each reply as independent. Models repeat themselves, so the true uncertainty is wider.",
+  "In the test of December 29, models were not told what governments spend today or what a cut would do.",
+  "Nine companies on each side is a small group. When we say a gap is not clear, it can still be real.",
+  "Country, company, size and age go together, so a gap between American and Chinese AI can have other causes."
  ],
  "studies": [
   {
    "id": "ai-models-political-economic-views",
    "title": "Where 17 popular AI models stand on politics and economics",
    "url": "https://agent-tune.com/research/ai-models-political-economic-views"
+  },
+  {
+   "id": "how-ai-would-spend-your-taxes",
+   "title": "How American and Chinese AI would spend your taxes",
+   "url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes"
   }
  ]
 }

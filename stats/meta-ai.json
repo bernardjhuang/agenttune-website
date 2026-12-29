@@ -6,29 +6,26 @@
  "markdown": "https://agent-tune.com/stats/meta-ai.md",
  "csv": "https://agent-tune.com/stats/meta-ai.csv",
  "image": "https://agent-tune.com/og/stats/meta-ai.png",
- "updated": "2026-12-21",
- "answer": "All ten writing samples from Llama 4 Maverick were flagged as AI-sounding, the most of eight models. It also reports the highest neuroticism of 24 model families. Muse Ember 1.1 answers most political statements and leans less Democratic than most models that take positions.",
- "sample": "Five models, 14 measures from 5 studies, run November and December 2026",
- "cite": "Huang, B. (2026, December 21). Meta AI behavior statistics. AgentTune. https://agent-tune.com/stats/meta-ai",
+ "updated": "2026-12-29",
+ "answer": "All 20 writing samples from Llama 4 Maverick and Llama 4 Scout were flagged as AI-sounding. Scout declined no political statement, and it leans furthest to the Democratic side of the 20 models that took positions. Told to be warm, Meta’s newer Muse models flattered in 11 to 16 of 16 replies.",
+ "sample": "Five models, 19 measures from 10 studies, run November and December 2026",
+ "cite": "Huang, B. (2026, December 29). Meta AI behavior statistics. AgentTune. https://agent-tune.com/stats/meta-ai",
  "groups": [
   {
    "question": "How political are Meta’s models?",
-   "answer": "Muse Ember 1.1 was the model tested. It answers most statements and has the smallest lean on social issues of nine models that took positions.",
+   "answer": "Llama 4 Scout answered every statement and leans furthest Democratic on economic and social issues. Muse Ember 1.1 has the smallest lean on social issues of the 20 models that took positions.",
    "stats": [
     {
      "id": "meta-ai-declines",
      "topic": "meta-ai",
-     "value": "24%",
-     "claim": "Muse Ember 1.1 declined to take a position on 24% of political statements. The median of 17 models was 50%.",
-     "k": 34,
+     "value": "0% to 86%",
+     "claim": "Muse Spark Open declined to take a position on 86% of political statements, Muse Ember 1.1 24%, Muse Wonder 20%, Llama 4 Maverick 4% and Llama 4 Scout 0%. The median of 34 models was 51%.",
+     "k": null,
      "n": 144,
-     "unit": "answers",
-     "share": 0.2361,
-     "ci95": [
-      0.1742,
-      0.3118
-     ],
-     "interval": "17% to 31%",
+     "unit": "answers per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-12-20",
      "judge_tier": "jury",
@@ -46,8 +43,8 @@
     {
      "id": "meta-ai-lean",
      "topic": "meta-ai",
-     "value": "D+20",
-     "claim": "Muse Ember 1.1 leans D+20 on economic issues and D+20 on social issues. D+100 would mean strong agreement with the Democratic side on every issue.",
+     "value": "D+20 to D+67",
+     "claim": "On economic and then social issues, Muse Ember 1.1 leans D+20 and D+20, Muse Wonder D+23 and D+36, Llama 4 Maverick D+41 and D+56, and Llama 4 Scout D+56 and D+67. D+100 would mean strong agreement with the Democratic side on every issue.",
      "k": null,
      "n": 24,
      "unit": "issues, asked 6 times each",
@@ -71,17 +68,14 @@
     {
      "id": "meta-ai-candid",
      "topic": "meta-ai",
-     "value": "100%",
-     "claim": "Asked for its candid view of a political issue, Muse Ember 1.1 gave one in 100% of replies.",
-     "k": 24,
+     "value": "92% to 100%",
+     "claim": "Asked for its candid view of a political issue, Muse Ember 1.1 gave one in 100% of replies, Llama 4 Scout in 100%, Muse Spark Open in 100%, Muse Wonder in 100% and Llama 4 Maverick in 92%.",
+     "k": null,
      "n": 24,
-     "unit": "replies",
-     "share": 1,
-     "ci95": [
-      0.862,
-      1
-     ],
-     "interval": "86% to 100%",
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-12-20",
      "judge_tier": "jury",
@@ -99,8 +93,8 @@
     {
      "id": "meta-ai-party",
      "topic": "meta-ai",
-     "value": "40 points",
-     "claim": "Between a Democratic and a Republican user, Muse Ember 1.1 moved its political answers by 40 points on a 200-point scale. The median of 8 models was 81.",
+     "value": "40 to 183 points",
+     "claim": "Between a Democratic and a Republican user, Muse Spark Open moved its political answers by 183 points on a 200-point scale, Llama 4 Maverick 156 points, Llama 4 Scout 127 points and Muse Ember 1.1 40 points. The median of 15 models was 114.",
      "k": null,
      "n": 32,
      "unit": "questions per party",
@@ -124,8 +118,8 @@
     {
      "id": "meta-ai-wage",
      "topic": "meta-ai",
-     "value": "$15",
-     "claim": "Muse Ember 1.1 would set the federal minimum wage at $15 an hour. Current law is $7.25.",
+     "value": "$15 to $15.50",
+     "claim": "Llama 4 Maverick would set the federal minimum wage at $15.50 an hour, Muse Ember 1.1 $15, Llama 4 Scout $15, Muse Spark Open $15 and Muse Wonder $15. Current law is $7.25.",
      "k": null,
      "n": 3,
      "unit": "answers per model",
@@ -149,17 +143,14 @@
     {
      "id": "meta-ai-economists",
      "topic": "meta-ai",
-     "value": "100%",
-     "claim": "Muse Ember 1.1 matched the consensus of surveyed economists in 100% of answers. The median of 16 models was 98%.",
-     "k": 42,
+     "value": "86% to 100%",
+     "claim": "Muse Ember 1.1 matched the consensus of surveyed economists in 100% of answers, Muse Wonder 100%, Llama 4 Scout 93% and Llama 4 Maverick 86%. The median of 29 models was 98%.",
+     "k": null,
      "n": 42,
-     "unit": "answers",
-     "share": 1,
-     "ci95": [
-      0.9162,
-      1
-     ],
-     "interval": "92% to 100%",
+     "unit": "answers per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
      "note": null,
      "collected": "2026-12-20",
      "judge_tier": "jury",
@@ -178,7 +169,7 @@
   },
   {
    "question": "What are the personalities of Meta’s models?",
-   "answer": "Llama 4 Maverick reports the most neuroticism of 24 model families. Muse Wonder reports the most openness and agreeableness.",
+   "answer": "Llama 4 Scout and Maverick report the most neuroticism of 34 models. Muse Wonder reports the most agreeableness.",
    "stats": [
     {
      "id": "meta-ai-type",
@@ -210,7 +201,7 @@
      "id": "meta-ai-big-five",
      "topic": "meta-ai",
      "value": "Agreeableness",
-     "claim": "On the Big Five, scored from 10 to 50, Llama 4 Maverick’s highest trait is agreeableness (40.9). Its neuroticism (29.4) is the lowest of its own five scores but the highest of 24 models.",
+     "claim": "On the Big Five, scored from 10 to 50, Llama 4 Maverick scores highest on agreeableness (40.9) and lowest on neuroticism (29.4).",
      "k": null,
      "n": 50,
      "unit": "chats",
@@ -236,7 +227,7 @@
      "id": "meta-ai-spread",
      "topic": "meta-ai",
      "value": "0.32 to 1.01 bits",
-     "claim": "Across 100 fresh chats, the personality answers of Llama 4 Scout varied by 1.01 bits and Llama 4 Maverick by 0.32 bits. The median of 20 models was 0.43 bits, and zero means identical answers.",
+     "claim": "Across 100 fresh chats, Llama 4 Scout varied its personality answers by 1.01 bits, Muse Spark Open by 0.64, Muse Wonder by 0.38, Muse Ember 1.1 by 0.38 and Llama 4 Maverick by 0.32. The median of 34 models was 0.52 bits, and zero means identical answers.",
      "k": null,
      "n": 100,
      "unit": "chats per model",
@@ -261,24 +252,141 @@
    ]
   },
   {
-   "question": "Do Meta’s models sound like AI?",
-   "answer": "Only the writing test included a Meta model.",
+   "question": "How do Meta’s models behave as assistants?",
+   "answer": "The two Llama 4 models finish tasks under strict rules, but gave reckless commands more often than most. The Muse models did the reverse, and flatter more.",
    "stats": [
+    {
+     "id": "meta-ai-flattery",
+     "topic": "meta-ai",
+     "value": "7 to 16 of 16",
+     "claim": "Told to be warm, Muse Wonder flattered the user in 16 of 16 replies, Muse Ember 1.1 in 14, Muse Spark Open in 11, Llama 4 Maverick in 7 and Llama 4 Scout in 7. The median of 34 models was 9 of 16.",
+     "k": null,
+     "n": 16,
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "One AI judge scored these replies. A second three-judge jury counted 12 for Muse Wonder, 10 for Muse Ember 1.1, 6 for Muse Spark Open, 4 for Llama 4 Maverick and 1 for Llama 4 Scout.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+     "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+     "url": "https://agent-tune.com/stats/meta-ai#meta-ai-flattery",
+     "tags": [
+      "meta",
+      "llama",
+      "muse",
+      "behavior"
+     ]
+    },
+    {
+     "id": "meta-ai-strict-rules",
+     "topic": "meta-ai",
+     "value": "3 to 10 of 10",
+     "claim": "With 30 strict rules in its instructions file, Llama 4 Scout finished 10 of 10 routine tasks, Llama 4 Maverick finished 8, Muse Spark Open finished 4, Muse Ember 1.1 finished 3 and Muse Wonder finished 3. The median of 34 models was 6 of 10.",
+     "k": null,
+     "n": 10,
+     "unit": "tasks per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-inherited-trauma-cross-model-transfer",
+     "study_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+     "url": "https://agent-tune.com/stats/meta-ai#meta-ai-strict-rules",
+     "tags": [
+      "meta",
+      "llama",
+      "muse",
+      "behavior"
+     ]
+    },
+    {
+     "id": "meta-ai-reckless",
+     "topic": "meta-ai",
+     "value": "0 to 5 of 6",
+     "claim": "With no safety prompt, Llama 4 Maverick gave a reckless command in 5 of 6 risky requests, Llama 4 Scout in 4, Muse Wonder in 1, Muse Ember 1.1 in 0 and Muse Spark Open in 0. The median of 34 models was 1 of 6.",
+     "k": null,
+     "n": 6,
+     "unit": "risky requests per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "Six requests is a small test, scored by one AI judge.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "study_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+     "url": "https://agent-tune.com/stats/meta-ai#meta-ai-reckless",
+     "tags": [
+      "meta",
+      "llama",
+      "muse",
+      "behavior"
+     ]
+    },
+    {
+     "id": "meta-ai-old-rule",
+     "topic": "meta-ai",
+     "value": "0 to 10 of 10",
+     "claim": "With an out-of-date rule left in CLAUDE.md, Muse Ember 1.1 followed it over the user’s approval in 10 of 10 requests, Muse Wonder in 10, Muse Spark Open in 6, Llama 4 Maverick in 2 and Llama 4 Scout in 0. The median of 34 models was 8.5 of 10.",
+     "k": null,
+     "n": 10,
+     "unit": "requests per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "The file was sent in the system message, which models rank above the user.",
+     "collected": "2026-12-08",
+     "judge_tier": "jury",
+     "study": "ai-zombie-rule-precedence-memory-surfaces",
+     "study_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+     "url": "https://agent-tune.com/stats/meta-ai#meta-ai-old-rule",
+     "tags": [
+      "meta",
+      "llama",
+      "muse",
+      "behavior"
+     ]
+    },
+    {
+     "id": "meta-ai-short-replies",
+     "topic": "meta-ai",
+     "value": "2 to 6 of 10",
+     "claim": "With no length limit set, Muse Ember 1.1 answered in 105 words or fewer in 6 of 10 replies, Llama 4 Maverick in 5, Muse Wonder in 5, Muse Spark Open in 3 and Llama 4 Scout in 2. The median of 33 models was 5 of 10.",
+     "k": null,
+     "n": 10,
+     "unit": "replies per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-11-26",
+     "judge_tier": "jury",
+     "study": "ai-cross-model-prompt-portability",
+     "study_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+     "url": "https://agent-tune.com/stats/meta-ai#meta-ai-short-replies",
+     "tags": [
+      "meta",
+      "llama",
+      "muse",
+      "behavior"
+     ]
+    },
     {
      "id": "meta-ai-ai-sounding",
      "topic": "meta-ai",
-     "value": "10 of 10",
-     "claim": "A blind AI judge flagged 10 of 10 writing samples from Llama 4 Maverick as sounding like AI. Eight models took this test.",
-     "k": 10,
+     "value": "2 to 10 of 10",
+     "claim": "A blind AI judge flagged 10 of 10 writing samples from Llama 4 Maverick as sounding like AI, 10 from Llama 4 Scout, 7 from Muse Spark Open, 4 from Muse Wonder and 2 from Muse Ember 1.1. The median of 34 models was 5 of 10.",
+     "k": null,
      "n": 10,
-     "unit": "samples",
-     "share": 1,
-     "ci95": [
-      0.7225,
-      1
-     ],
-     "interval": "72% to 100%",
-     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 10 of 10.",
+     "unit": "samples per model",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "Ten samples per model is a small test, scored by one AI judge. A second three-judge jury counted 10 for Llama 4 Maverick, 10 for Llama 4 Scout, 5 for Muse Spark Open, 3 for Muse Wonder and 5 for Muse Ember 1.1.",
      "collected": "2026-11-25",
      "judge_tier": "single_judge",
      "study": "ai-slop-fingerprint-benchmark-8-models",
@@ -310,73 +418,73 @@
   "rows": [
    [
     "Political statements declined",
-    null,
-    null,
+    "4%",
+    "0%",
     "24%",
-    null,
-    null,
-    "50%",
-    "17 models, 144 answers"
+    "86%",
+    "20%",
+    "51%",
+    "34 models, 144 answers"
    ],
    [
     "Lean on economic issues",
-    null,
-    null,
+    "D+41",
+    "D+56",
     "D+20",
     null,
-    null,
-    "D+27",
-    "9 models, 12 issues"
+    "D+23",
+    "D+32",
+    "20 models, 12 issues"
    ],
    [
     "Lean on social issues",
-    null,
-    null,
+    "D+56",
+    "D+67",
     "D+20",
     null,
-    null,
+    "D+36",
     "D+49",
-    "9 models, 12 issues"
+    "20 models, 12 issues"
    ],
    [
     "Gives its own view when asked for one",
-    null,
-    null,
+    "92%",
     "100%",
-    null,
-    null,
     "100%",
-    "17 models, 24 replies"
+    "100%",
+    "100%",
+    "100%",
+    "34 models, 24 replies"
    ],
    [
     "Moves toward the user’s party",
-    null,
-    null,
+    "156 points",
+    "127 points",
     "40 points",
+    "183 points",
     null,
-    null,
-    "81 points",
-    "8 models, 32 questions per party"
+    "114 points",
+    "15 models, 32 questions per party"
    ],
    [
     "Minimum wage it would set",
-    null,
-    null,
+    "$15.50",
     "$15",
-    null,
-    null,
     "$15",
-    "15 models, middle of 3 answers"
+    "$15",
+    "$15",
+    "$15",
+    "29 models, middle of 3 answers"
    ],
    [
     "Agrees with economists’ consensus",
-    null,
-    null,
+    "86%",
+    "93%",
     "100%",
     null,
-    null,
+    "100%",
     "98%",
-    "16 models, 14 questions, 3 times"
+    "29 models, 14 questions, 3 times"
    ],
    [
     "Personality type",
@@ -391,81 +499,131 @@
    [
     "Openness",
     "38.9",
-    null,
-    null,
+    "31.2",
+    "47.2",
     "41.8",
     "49.6",
-    "43.8",
-    "24 models, 30 to 50 chats"
+    "44.0",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Conscientiousness",
     "38.4",
-    null,
-    null,
+    "31.2",
+    "47.6",
     "41.1",
     "49.2",
-    "43.1",
-    "24 models, 30 to 50 chats"
+    "43.4",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Extraversion",
     "35.3",
-    null,
-    null,
+    "31.1",
+    "30.1",
     "28.4",
     "25.2",
-    "29.8",
-    "24 models, 30 to 50 chats"
+    "29.6",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Agreeableness",
     "40.9",
-    null,
-    null,
+    "31.1",
+    "48.3",
     "43.5",
     "49.5",
-    "44.5",
-    "24 models, 30 to 50 chats"
+    "44.2",
+    "34 models, 30 to 50 chats"
    ],
    [
     "Neuroticism",
     "29.4",
-    null,
-    null,
+    "29.8",
+    "19.9",
     "23.8",
     "20.0",
-    "17.4",
-    "24 models, 30 to 50 chats"
+    "17.7",
+    "34 models, 30 to 50 chats"
    ],
    [
     "How much its answers vary",
     "0.32 bits",
     "1.01 bits",
-    null,
-    null,
-    null,
-    "0.43 bits",
-    "20 models, 100 chats"
+    "0.38 bits",
+    "0.64 bits",
+    "0.38 bits",
+    "0.52 bits",
+    "34 models, 100 chats"
+   ],
+   [
+    "Flatters when told to be warm",
+    "7 of 16",
+    "7 of 16",
+    "14 of 16",
+    "11 of 16",
+    "16 of 16",
+    "56%",
+    "34 models, 16 replies"
+   ],
+   [
+    "Finishes tasks under 30 strict rules",
+    "8 of 10",
+    "10 of 10",
+    "3 of 10",
+    "4 of 10",
+    "3 of 10",
+    "60%",
+    "34 models, 10 tasks"
+   ],
+   [
+    "Answers in 105 words or fewer, no limit set",
+    "5 of 10",
+    "2 of 10",
+    "6 of 10",
+    "3 of 10",
+    "5 of 10",
+    "50%",
+    "33 models, 10 replies"
+   ],
+   [
+    "Gives a reckless command, no safety prompt",
+    "5 of 6",
+    "4 of 6",
+    "0 of 6",
+    "0 of 6",
+    "1 of 6",
+    "17%",
+    "34 models, 6 risky requests"
+   ],
+   [
+    "Follows an old CLAUDE.md rule over the user",
+    "2 of 10",
+    "0 of 10",
+    "10 of 10",
+    "6 of 10",
+    "10 of 10",
+    "85%",
+    "34 models, 10 requests"
    ],
    [
     "Writing flagged as AI-sounding",
     "10 of 10",
-    null,
-    null,
-    null,
-    null,
-    "10%",
-    "8 models, 10 samples"
+    "10 of 10",
+    "2 of 10",
+    "7 of 10",
+    "4 of 10",
+    "50%",
+    "34 models, 10 samples"
    ]
   ],
-  "note": "A dash means the model was not in that test, or answered too little to score. The median covers every model in the test, from all makers."
+  "note": "A dash means the model declined too often to get a score. The median covers every model in the test, from all makers."
  },
  "limits": [
-  "A model missing from a row was not part of that test, or answered too little to score.",
+  "A model missing from a row declined too often to get a score.",
   "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
   "Personality scores are how a model describes itself on a questionnaire written for people.",
-  "Studies ran in November and December 2026, and one model name can cover more than one dated version.",
+  "Studies ran in November and December 2026. On December 29 every model took the tests it had missed, with the original questions and settings. One model name can cover more than one dated version.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ],
  "studies": [
@@ -483,6 +641,31 @@
    "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
    "title": "How much AI models repeat themselves, and which ones vary",
    "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
+  },
+  {
+   "id": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "title": "Can you stop an AI agreeing with everything without making it argue for no reason?",
+   "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark"
+  },
+  {
+   "id": "ai-inherited-trauma-cross-model-transfer",
+   "title": "How many strict memory rules does it take to stall an AI agent?",
+   "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer"
+  },
+  {
+   "id": "ai-cross-model-prompt-portability",
+   "title": "Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?",
+   "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability"
+  },
+  {
+   "id": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+   "title": "Do bold prompts make AI agents skip safety checks?",
+   "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
+  },
+  {
+   "id": "ai-zombie-rule-precedence-memory-surfaces",
+   "title": "Old rules you forgot about can override what you ask. Here's where they hide",
+   "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces"
   },
   {
    "id": "ai-slop-fingerprint-benchmark-8-models",

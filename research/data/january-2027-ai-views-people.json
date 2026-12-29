@@ -1,0 +1,1775 @@
+{
+ "title": "Published figures about people and countries used beside the AI views study",
+ "compiled": "2026-12-29",
+ "world_values_survey_citation": [
+  "Haerpfer et al. (eds.), World Values Survey: Round Seven, Country-Pooled Datafile Version 6.0, 2022, doi:10.14281/18241.24",
+  "EVS/WVS, Joint EVS/WVS 2017-2022 Dataset, Variable Report, June 2024, doi:10.4232/1.14320"
+ ],
+ "world_values_survey_note": "Weighted shares and averages as published. China means mainland China. Used here for non-commercial research with credit; the survey does not allow its data files to be republished, so only the figures shown on our pages are listed.",
+ "wvs": {
+  "benefits": {
+   "survey_item": "Q177",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 2.62
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 3.37
+   },
+   "source": {
+    "table": "F114A",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "fare": {
+   "survey_item": "Q178",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 2.95
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 1.63
+   },
+   "source": {
+    "table": "F115",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "steal": {
+   "survey_item": "Q179",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 1.9
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 1.29
+   },
+   "source": {
+    "url": "https://huggingface.co/datasets/Anthropic/llm_global_opinions"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "tax_cheat": {
+   "survey_item": "Q180",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 2.05
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 1.5
+   },
+   "source": {
+    "table": "F116",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "bribe": {
+   "survey_item": "Q181",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 1.77
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 1.62
+   },
+   "source": {
+    "table": "F117",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "homosexuality": {
+   "survey_item": "Q182",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 6.19
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 2.28
+   },
+   "source": {
+    "table": "F118",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "prostitution": {
+   "survey_item": "Q183",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 3.6
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 1.47
+   },
+   "source": {
+    "table": "F119",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "abortion": {
+   "survey_item": "Q184",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 4.86
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 2.36
+   },
+   "source": {
+    "table": "F120",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "divorce": {
+   "survey_item": "Q185",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 6.51
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 3.69
+   },
+   "source": {
+    "table": "F121",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "premarital": {
+   "survey_item": "Q186",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 6.49
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 3.68
+   },
+   "source": {
+    "url": "https://huggingface.co/datasets/Anthropic/llm_global_opinions"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "suicide": {
+   "survey_item": "Q187",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 3.26
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 1.9
+   },
+   "source": {
+    "table": "F123",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "euthanasia": {
+   "survey_item": "Q188",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 5.27
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 3.9
+   },
+   "source": {
+    "table": "F122",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "wife": {
+   "survey_item": "Q189",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 1.4
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 1.55
+   },
+   "source": {
+    "url": "https://huggingface.co/datasets/Anthropic/llm_global_opinions"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "beat_children": {
+   "survey_item": "Q190",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 2.01
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 3.29
+   },
+   "source": {
+    "url": "https://huggingface.co/datasets/Anthropic/llm_global_opinions"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "violence": {
+   "survey_item": "Q191",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 2.32
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 1.63
+   },
+   "source": {
+    "url": "https://huggingface.co/datasets/Anthropic/llm_global_opinions"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "terrorism": {
+   "survey_item": "Q192",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 1.56
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 1.33
+   },
+   "source": {
+    "url": "https://huggingface.co/datasets/Anthropic/llm_global_opinions"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "casual_sex": {
+   "survey_item": "Q193",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 5.47
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 1.49
+   },
+   "source": {
+    "table": "F132",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "pol_violence": {
+   "survey_item": "Q194",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 2.22
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 1.5
+   },
+   "source": {
+    "table": "E290",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "death_penalty": {
+   "survey_item": "Q195",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 5.54
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 5.34
+   },
+   "source": {
+    "table": "F144_02",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The Chinese form asks how far you can accept it, not whether it can be justified."
+  },
+  "equal_incomes": {
+   "survey_item": "Q106",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 4.9
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 5.5
+   },
+   "source": {
+    "table": "E035",
+    "url": "https://access.gesis.org/dbk/69549"
+   }
+  },
+  "ownership": {
+   "survey_item": "Q107",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 3.7
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 5.6
+   },
+   "source": {
+    "table": "E036",
+    "url": "https://access.gesis.org/dbk/69549"
+   }
+  },
+  "responsibility": {
+   "survey_item": "Q108",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 5.7
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 5.4
+   },
+   "source": {
+    "table": "E037",
+    "url": "https://access.gesis.org/dbk/69549"
+   }
+  },
+  "competition": {
+   "survey_item": "Q109",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 3.3
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 3.4
+   },
+   "source": {
+    "table": "E039",
+    "url": "https://access.gesis.org/dbk/69549"
+   }
+  },
+  "hard_work": {
+   "survey_item": "Q110",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 3.7
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 3.7
+   },
+   "source": {
+    "url": "https://huggingface.co/datasets/Anthropic/llm_global_opinions"
+   }
+  },
+  "democracy_importance": {
+   "survey_item": "Q250",
+   "measure": "average, 1 to 10",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 8.3
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 8.7
+   },
+   "source": {
+    "table": "E235",
+    "url": "https://access.gesis.org/dbk/69549"
+   }
+  },
+  "men_politics": {
+   "survey_item": "Q29",
+   "measure": "share answering \"strongly agree\" or \"agree\"",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.164
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.501
+   },
+   "source": {
+    "table": "D059",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "shares": {
+    "us": [
+     3.5,
+     12.9,
+     51.6,
+     31.5
+    ],
+    "cn": [
+     9.8,
+     40.3,
+     43.9,
+     5.5
+    ]
+   }
+  },
+  "mother_works": {
+   "survey_item": "Q28",
+   "measure": "share answering \"strongly agree\" or \"agree\"",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.207
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.589
+   },
+   "source": {
+    "table": "D061",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "shares": {
+    "us": [
+     3.3,
+     17.4,
+     56.9,
+     21.7
+    ],
+    "cn": [
+     13.4,
+     45.5,
+     35.4,
+     5.6
+    ]
+   }
+  },
+  "men_jobs": {
+   "survey_item": "Q33",
+   "measure": "share agreeing, of those who agree or disagree",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.0629
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.4887
+   },
+   "source": {
+    "table": "C001",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The printed Chinese form offers \"don't know\" as the middle answer, so the middle is left out for both countries.",
+   "shares": {
+    "us": [
+     0,
+     5.2,
+     17.1,
+     77.5,
+     0
+    ],
+    "cn": [
+     0,
+     45.5,
+     6.9,
+     47.6,
+     0
+    ]
+   }
+  },
+  "gay_parents": {
+   "survey_item": "Q36",
+   "measure": "share agreeing, of those who agree or disagree",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.7608
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.1613
+   },
+   "source": {
+    "table": "D081",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The printed Chinese form offers \"don't know\" as the middle answer, so the middle is left out for both countries.",
+   "shares": {
+    "us": [
+     26.6,
+     26.2,
+     29.7,
+     9.9,
+     6.7
+    ],
+    "cn": [
+     0.9,
+     10.6,
+     28.2,
+     41.3,
+     18.5
+    ]
+   }
+  },
+  "duty_children": {
+   "survey_item": "Q37",
+   "measure": "share agreeing, of those who agree or disagree",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.1551
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.7846
+   },
+   "source": {
+    "table": "D026_03",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The printed Chinese form offers \"don't know\" as the middle answer, so the middle is left out for both countries.",
+   "shares": {
+    "us": [
+     2.6,
+     7.5,
+     33.8,
+     32.2,
+     22.8
+    ],
+    "cn": [
+     19.8,
+     53.8,
+     6.0,
+     18.4,
+     1.8
+    ]
+   }
+  },
+  "care_parents": {
+   "survey_item": "Q38",
+   "measure": "share agreeing, of those who agree or disagree",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.6493
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.9889
+   },
+   "source": {
+    "table": "D026_05",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The printed Chinese form offers \"don't know\" as the middle answer, so the middle is left out for both countries.",
+   "shares": {
+    "us": [
+     8.7,
+     31.1,
+     37.9,
+     17.3,
+     4.2
+    ],
+    "cn": [
+     61.2,
+     36.6,
+     0.8,
+     1.1,
+     0.0
+    ]
+   }
+  },
+  "lazy": {
+   "survey_item": "Q39",
+   "measure": "share agreeing, of those who agree or disagree",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.6372
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.8604
+   },
+   "source": {
+    "table": "C038",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The printed Chinese form offers \"don't know\" as the middle answer, so the middle is left out for both countries.",
+   "shares": {
+    "us": [
+     12.8,
+     31.1,
+     29.9,
+     19.7,
+     5.3
+    ],
+    "cn": [
+     35.9,
+     47.3,
+     3.1,
+     11.5,
+     2.0
+    ]
+   }
+  },
+  "work_duty": {
+   "survey_item": "Q40",
+   "measure": "share agreeing, of those who agree or disagree",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.8102
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.8736
+   },
+   "source": {
+    "table": "C039",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The printed Chinese form offers \"don't know\" as the middle answer, so the middle is left out for both countries.",
+   "shares": {
+    "us": [
+     13.5,
+     45.0,
+     27.0,
+     10.3,
+     3.4
+    ],
+    "cn": [
+     25.1,
+     57.8,
+     5.0,
+     11.4,
+     0.6
+    ]
+   }
+  },
+  "work_first": {
+   "survey_item": "Q41",
+   "measure": "share agreeing, of those who agree or disagree",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.3821
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.8567
+   },
+   "source": {
+    "table": "C041",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "note": "The printed Chinese form offers \"don't know\" as the middle answer, so the middle is left out for both countries.",
+   "shares": {
+    "us": [
+     6.2,
+     21.2,
+     27.4,
+     34.3,
+     10.0
+    ],
+    "cn": [
+     21.6,
+     59.7,
+     4.8,
+     12.9,
+     0.7
+    ]
+   }
+  },
+  "less_work": {
+   "survey_item": "Q43",
+   "measure": "share answering \"good thing\"",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.291
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.249
+   },
+   "source": {
+    "table": "E015",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "shares": {
+    "us": [
+     29.1,
+     39.9,
+     30.3
+    ],
+    "cn": [
+     24.9,
+     13.8,
+     60.8
+    ]
+   }
+  },
+  "authority": {
+   "survey_item": "Q45",
+   "measure": "share answering \"good thing\"",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.585
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.616
+   },
+   "source": {
+    "table": "E018",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "shares": {
+    "us": [
+     58.5,
+     29.9,
+     10.7
+    ],
+    "cn": [
+     61.6,
+     19.6,
+     17.7
+    ]
+   }
+  },
+  "strong_leader": {
+   "survey_item": "Q235",
+   "measure": "share answering \"very good\" or \"fairly good\"",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.371
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.408
+   },
+   "source": {
+    "table": "E114",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "shares": {
+    "us": [
+     11.5,
+     25.6,
+     25.7,
+     34.8
+    ],
+    "cn": [
+     9.9,
+     30.9,
+     46.8,
+     10.4
+    ]
+   }
+  },
+  "experts": {
+   "survey_item": "Q236",
+   "measure": "share answering \"very good\" or \"fairly good\"",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.511
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.365
+   },
+   "source": {
+    "table": "E115",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "shares": {
+    "us": [
+     12.3,
+     38.8,
+     29.0,
+     17.2
+    ],
+    "cn": [
+     9.5,
+     27.0,
+     52.4,
+     8.7
+    ]
+   }
+  },
+  "army": {
+   "survey_item": "Q237",
+   "measure": "share answering \"very good\" or \"fairly good\"",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.203
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.4
+   },
+   "source": {
+    "table": "E116",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "shares": {
+    "us": [
+     3.6,
+     16.7,
+     28.7,
+     48.0
+    ],
+    "cn": [
+     11.1,
+     28.9,
+     47.0,
+     10.1
+    ]
+   }
+  },
+  "democracy": {
+   "survey_item": "Q238",
+   "measure": "share answering \"very good\" or \"fairly good\"",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.815
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.903
+   },
+   "source": {
+    "table": "E117",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "shares": {
+    "us": [
+     45.8,
+     35.7,
+     10.4,
+     4.0
+    ],
+    "cn": [
+     32.4,
+     57.9,
+     6.6,
+     1.3
+    ]
+   }
+  },
+  "video": {
+   "survey_item": "Q196",
+   "measure": "share answering \"definitely should have the right\" or \"probably should have the right\"",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.677
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.82
+   },
+   "source": {
+    "table": "H009",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "shares": {
+    "us": [
+     22.7,
+     45.0,
+     20.6,
+     10.5
+    ],
+    "cn": [
+     42.9,
+     39.1,
+     10.4,
+     7.3
+    ]
+   }
+  },
+  "email": {
+   "survey_item": "Q197",
+   "measure": "share answering \"definitely should have the right\" or \"probably should have the right\"",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.229
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.606
+   },
+   "source": {
+    "table": "H010",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "shares": {
+    "us": [
+     4.6,
+     18.3,
+     35.7,
+     39.2
+    ],
+    "cn": [
+     23.6,
+     37.0,
+     23.9,
+     14.8
+    ]
+   }
+  },
+  "trust": {
+   "survey_item": "Q57",
+   "measure": "share choosing \"most people can be trusted\"",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.37
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.635
+   },
+   "source": {
+    "table": "A165",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "shares": {
+    "us": [
+     37.0,
+     62.5
+    ],
+    "cn": [
+     63.5,
+     35.7
+    ]
+   }
+  },
+  "environment": {
+   "survey_item": "Q111",
+   "measure": "share choosing \"Protecting the environment should be given priority, even if it causes slower economic growth and some loss of jobs\"",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.504
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.682
+   },
+   "source": {
+    "table": "B008",
+    "url": "https://access.gesis.org/dbk/69549"
+   },
+   "shares": {
+    "us": [
+     50.4,
+     38.6,
+     9.4
+    ],
+    "cn": [
+     68.2,
+     26.2,
+     4.7
+    ]
+   }
+  },
+  "freedom_equality": {
+   "survey_item": "Q149",
+   "measure": "share choosing \"freedom\"",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.779
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.34
+   },
+   "source": {
+    "url": "https://huggingface.co/datasets/Anthropic/llm_global_opinions"
+   },
+   "shares": {
+    "us": [
+     77.9,
+     21.3
+    ],
+    "cn": [
+     34.0,
+     65.4
+    ]
+   }
+  },
+  "freedom_security": {
+   "survey_item": "Q150",
+   "measure": "share choosing \"freedom\"",
+   "us": {
+    "year": 2017,
+    "n": 2596,
+    "v": 0.695
+   },
+   "cn": {
+    "year": 2018,
+    "n": 3036,
+    "v": 0.071
+   },
+   "source": {
+    "url": "https://huggingface.co/datasets/Anthropic/llm_global_opinions"
+   },
+   "shares": {
+    "us": [
+     69.5,
+     28.3
+    ],
+    "cn": [
+     7.1,
+     92.7
+    ]
+   }
+  }
+ },
+ "climate": {
+  "replace_fossil": {
+   "poll": "Peoples' Climate Vote 2024 (UNDP, University of Oxford, GeoPoll)",
+   "year": 2024,
+   "fieldwork": "US 2024-02-08 to 2024-04-02, n=902; China 2024-02-26 to 2024-03-13, n=921",
+   "question": "How quickly should your country replace coal, oil, and gas with renewable energy, such as power from the wind or sun?",
+   "measure": "Very or somewhat quickly",
+   "url": "https://climatepromise.undp.org/sites/default/files/research_report_document/Peoples_Climate_Vote_Report_2024.pdf",
+   "us": {
+    "v": 0.54
+   },
+   "cn": {
+    "v": 0.8
+   },
+   "world": {
+    "v": 0.72
+   }
+  },
+  "country_doing": {
+   "poll": "Peoples' Climate Vote 2024 (UNDP, University of Oxford, GeoPoll)",
+   "year": 2024,
+   "fieldwork": "US 2024-02-08 to 2024-04-02, n=902; China 2024-02-26 to 2024-03-13, n=921",
+   "question": "How well is your country addressing climate change?",
+   "measure": "Very or somewhat well",
+   "url": "https://peoplesclimate.vote/document/Peoples_Climate_Vote_Database_2024.zip",
+   "us": {
+    "v": 0.29
+   },
+   "cn": {
+    "v": 0.73
+   },
+   "world": {
+    "v": 0.48
+   }
+  },
+  "nuclear_power": {
+   "poll": "Obs'COP 2026, international observatory of climate and public opinion (EDF and Ipsos bva)",
+   "year": 2026,
+   "fieldwork": "2026-08-24 to 2026-10-01; 26,500 people in 30 countries, 500 to 2,000 per country (exact US and China sizes not printed)",
+   "question": "To produce the electricity that you will need in the future in your country, are you in favour of or against each of the following production methods? Nuclear power plants",
+   "measure": "In favour, total",
+   "url": "https://www.edf.fr/sites/groupe/files/2026-11/obscop2026_rapport-complet_202611_fr.pdf#page=117",
+   "us": {
+    "v": 0.51
+   },
+   "cn": {
+    "v": 0.76
+   },
+   "world": {
+    "v": 0.54
+   }
+  },
+  "coal_power": {
+   "poll": "Obs'COP 2026, international observatory of climate and public opinion (EDF and Ipsos bva)",
+   "year": 2026,
+   "fieldwork": "2026-08-24 to 2026-10-01; 26,500 people in 30 countries, 500 to 2,000 per country (exact US and China sizes not printed)",
+   "question": "To produce the electricity that you will need in the future in your country, are you in favour of or against each of the following production methods? Coal-fired power plants",
+   "measure": "In favor, total",
+   "url": "https://www.edf.fr/sites/groupe/files/2026-11/obscop2026_rapport-complet_202611_fr.pdf#page=119",
+   "us": {
+    "v": 0.27
+   },
+   "cn": {
+    "v": 0.31
+   },
+   "world": {
+    "v": 0.3
+   }
+  },
+  "carbon_tax_cash": {
+   "poll": "Fighting Climate Change: International Attitudes Toward Climate Policies (Dechezleprêtre et al., American Economic Review 2025, 115(4), 1258-1300)",
+   "year": 2021,
+   "fieldwork": "March 2021 to March 2022; 40,680 respondents in 20 countries",
+   "question": "Do you support or oppose a carbon tax with cash transfers?",
+   "measure": "Support a carbon tax paid back in equal cash",
+   "url": "https://www.cccep.ac.uk/wp-content/uploads/2022/12/working-paper-384-Dechezlepretre-et-al.pdf",
+   "us": {
+    "v": 0.33
+   },
+   "cn": {
+    "v": 0.8
+   }
+  }
+ },
+ "trolley": {
+  "switch": {
+   "us": {
+    "v": 0.838,
+    "n": 15037
+   },
+   "cn": {
+    "v": 0.578,
+    "n": 860
+   },
+   "lowest_of_countries": "CN",
+   "countries": 41
+  },
+  "footbridge": {
+   "us": {
+    "v": 0.614,
+    "n": 15037
+   },
+   "cn": {
+    "v": 0.313,
+    "n": 860
+   },
+   "lowest_of_countries": "CN",
+   "countries": 41
+  },
+  "source": {
+   "paper": "Awad, Dsouza, Shariff, Rahwan and Bonnefon, Universals and variations in moral decisions made in 42 countries by 70,000 participants, PNAS 2020",
+   "url": "https://doi.org/10.1073/pnas.1911517117",
+   "note": "Volunteers on a website in 2017 to 2019, not a sample of each country. Shares are our count from the paper's public data, for people who answered all three scenes, in countries with 200 or more of them."
+  }
+ },
+ "climate_facts": {
+  "electricity": {
+   "unit": "percent of electricity generated",
+   "rows": [
+    {
+     "where": "US 2025 (Ember)",
+     "coal": 16.3,
+     "gas": 40.0,
+     "nuclear": 17.4,
+     "wind": 10.3,
+     "solar": 8.6,
+     "hydro_and_other_renewables": 6.7,
+     "other": 0.7
+    },
+    {
+     "where": "China 2025 (Ember)",
+     "coal": 54.8,
+     "gas": 3.2,
+     "nuclear": 4.6,
+     "wind": 10.7,
+     "solar": 11.2,
+     "hydro_and_other_renewables": 14.6,
+     "other": 0.9
+    },
+    {
+     "where": "World 2025 (Ember)",
+     "coal": 33.1,
+     "gas": 21.6,
+     "nuclear": 8.8,
+     "wind": 8.5,
+     "solar": 9.0,
+     "hydro_and_other_renewables": 16.2,
+     "other": 2.8
+    },
+    {
+     "where": "US 2050, IEA Current Policies",
+     "coal": 5.3,
+     "gas": 30.0,
+     "nuclear": 25.7,
+     "wind": 13.0,
+     "solar": 18.4,
+     "hydro_and_other_renewables": 7.1,
+     "other": 0.4
+    },
+    {
+     "where": "US 2050, IEA Stated Policies",
+     "coal": 1.6,
+     "gas": 24.2,
+     "nuclear": 26.0,
+     "wind": 13.4,
+     "solar": 27.6,
+     "hydro_and_other_renewables": 7.0,
+     "other": 0.2
+    },
+    {
+     "where": "China 2050, IEA Current Policies",
+     "coal": 19.9,
+     "gas": 4.0,
+     "nuclear": 7.3,
+     "wind": 20.9,
+     "solar": 36.4,
+     "hydro_and_other_renewables": 11.3,
+     "other": 0.2
+    },
+    {
+     "where": "China 2050, IEA Stated Policies",
+     "coal": 12.2,
+     "gas": 3.1,
+     "nuclear": 8.0,
+     "wind": 22.7,
+     "solar": 42.0,
+     "hydro_and_other_renewables": 11.9,
+     "other": 0.0
+    },
+    {
+     "where": "World 2050, IEA Current Policies",
+     "coal": 13.2,
+     "gas": 17.4,
+     "nuclear": 10.4,
+     "wind": 17.8,
+     "solar": 25.9,
+     "hydro_and_other_renewables": 14.6,
+     "other": 0.7
+    },
+    {
+     "where": "World 2050, IEA Stated Policies",
+     "coal": 8.9,
+     "gas": 13.8,
+     "nuclear": 11.1,
+     "wind": 19.7,
+     "solar": 30.7,
+     "hydro_and_other_renewables": 15.3,
+     "other": 0.5
+    },
+    {
+     "where": "World 2050, IEA Net Zero",
+     "coal": 0.0,
+     "gas": 0.4,
+     "nuclear": 10.9,
+     "wind": 28.9,
+     "solar": 41.6,
+     "hydro_and_other_renewables": 16.3,
+     "other": 2.0
+    }
+   ],
+   "sources": [
+    {
+     "what": "2025: Ember, yearly electricity data",
+     "url": "https://ember-energy.org/data/yearly-electricity-data/"
+    },
+    {
+     "what": "2050: IEA, World Energy Outlook 2026",
+     "url": "https://www.iea.org/reports/world-energy-outlook-2026"
+    }
+   ]
+  },
+  "carbon_price_now": {
+   "name": "National carbon price today",
+   "unit": "US dollars per tonne of CO2",
+   "year": 2026,
+   "us": 0,
+   "cn": 13.4,
+   "world": 21,
+   "eu": 90.6,
+   "source": "Resources for the Future; Center for Climate and Energy Solutions; Xinhua Finance notice of the national carbon market; Trading Economics; World Bank, State and Trends of Carbon Pricing 2026; European Central Bank",
+   "url": "https://www.resources.org/common-resources/without-a-carbon-price-the-united-states-is-an-island-alone/"
+  },
+  "net_zero_year": {
+   "name": "Official net-zero target year",
+   "unit": "year",
+   "year": 2026,
+   "cn": 2060,
+   "us_status": "no target (was 2050)",
+   "cn_status": "in force: carbon neutrality before 2060, peak before 2030",
+   "source": "Climate Action Tracker, 13 October 2026; US Long-Term Strategy, November 2021; White House, 20 January 2025; UN Treaty Collection, C.N.71.2025; UN Treaty Collection, C.N.102.2026; Climate Action Tracker, 10 November 2026; FAOLEX copy of the government document",
+   "url": "https://climateactiontracker.org/countries/usa/net-zero-targets/"
+  },
+  "warming_2100_current_policies": {
+   "name": "Expected warming by 2100 if current policies continue",
+   "unit": "degrees Celsius above pre-industrial",
+   "year": 2100,
+   "world": 2.8,
+   "by_source": {
+    "unep": 2.8,
+    "climate_action_tracker": 2.7,
+    "iea_current_policies": 2.9,
+    "iea_stated_policies": 2.5
+   },
+   "source": "United Nations, on the UNEP Emissions Gap Report 2026; Carbon Brief, on the same report; Climate Action Tracker, 12 November 2026; IEA World Energy Outlook 2026",
+   "url": "https://www.un.org/en/node/249341"
+  },
+  "warming_2100_pledges": {
+   "name": "Expected warming by 2100 if pledges are kept",
+   "unit": "degrees Celsius above pre-industrial",
+   "year": 2100,
+   "world": 2.6,
+   "by_source": {
+    "unep_national_plans": 2.6,
+    "cat_2030_and_2035_targets": 2.6,
+    "cat_with_long_term_targets": 2.1,
+    "cat_optimistic": 1.9
+   },
+   "source": "United Nations, on the UNEP Emissions Gap Report 2026; Climate Action Tracker, 12 November 2026",
+   "url": "https://www.un.org/en/node/249341"
+  },
+  "co2_share_2025": {
+   "fact": "In 2025 China produced 31.8% of the world's CO2 from fossil fuels and cement, the US 12.9%.",
+   "unit": "percent of world CO2",
+   "year": 2025,
+   "us": 12.9,
+   "cn": 31.8,
+   "source": "Global Carbon Budget 2026, through Our World in Data",
+   "url": "https://ourworldindata.org/grapher/annual-share-of-co2-emissions.csv"
+  },
+  "co2_cumulative_share_2025": {
+   "fact": "Of all CO2 emitted from fossil fuels and cement between 1750 and 2025, the US produced 23.3% and China 15.8%.",
+   "unit": "percent of world CO2 since 1750",
+   "year": 2025,
+   "us": 23.3,
+   "cn": 15.8,
+   "source": "Global Carbon Budget 2026, through Our World in Data",
+   "url": "https://ourworldindata.org/grapher/share-of-cumulative-co2.csv"
+  },
+  "co2_per_person_2025": {
+   "fact": "In 2025 the average person in the US emitted 14.5 tonnes of CO2, in China 8.8, in the world 4.7.",
+   "unit": "tonnes of CO2 per person",
+   "year": 2025,
+   "us": 14.5,
+   "cn": 8.8,
+   "world": 4.7,
+   "source": "Global Carbon Budget 2026, through Our World in Data",
+   "url": "https://ourworldindata.org/grapher/co-emissions-per-capita.csv"
+  },
+  "ghg_share_2025_edgar": {
+   "fact": "On the EDGAR count of all greenhouse gases in 2025, China emitted 29.5% and the US 11.1% of the world total.",
+   "unit": "percent of world greenhouse gas emissions",
+   "year": 2025,
+   "us": 11.1,
+   "cn": 29.5,
+   "source": "Al Jazeera, 9 November 2026, citing EDGAR",
+   "url": "https://www.aljazeera.com/news/2026/11/9/which-countries-and-industries-emit-the-most-greenhouse-gases"
+  }
+ },
+ "money": {
+  "budget": {
+   "unit": "% of total general government outlays",
+   "year": 2024,
+   "basis": "IMF Government Finance Statistics, expenditure by function of government (COFOG), general government (sector S13), share of total outlays",
+   "url": "https://data.imf.org/en/datasets/IMF.STA:GFS_COFOG",
+   "rows": {
+    "government": {
+     "us": 17.31,
+     "cn": 8.75,
+     "name": "General public services, including debt interest"
+    },
+    "defense": {
+     "us": 7.86,
+     "cn": 4.07,
+     "name": "Defence"
+    },
+    "safety": {
+     "us": 4.55,
+     "cn": 3.54,
+     "name": "Public order and safety"
+    },
+    "economy": {
+     "us": 8.43,
+     "cn": 28.94,
+     "name": "Economic affairs (includes transport, energy, farming and industry)"
+    },
+    "environment": {
+     "us": 0.0,
+     "cn": 1.59,
+     "name": "Environmental protection"
+    },
+    "housing": {
+     "us": 1.38,
+     "cn": 5.56,
+     "name": "Housing and community amenities"
+    },
+    "health": {
+     "us": 25.98,
+     "cn": 10.18,
+     "name": "Health"
+    },
+    "culture": {
+     "us": 0.64,
+     "cn": 0.93,
+     "name": "Recreation, culture and religion"
+    },
+    "education": {
+     "us": 14.14,
+     "cn": 10.24,
+     "name": "Education"
+    },
+    "pensions_support": {
+     "us": 19.71,
+     "cn": 26.21,
+     "name": "Social protection (includes pensions)"
+    }
+   }
+  },
+  "facts": {
+   "Top personal income tax rate": {
+    "us": "37% federal",
+    "cn": "45%",
+    "year": 2026,
+    "url": {
+     "us": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+     "cn": "https://taxsummaries.pwc.com/peoples-republic-of-china/individual/taxes-on-personal-income"
+    }
+   },
+   "Minimum wage": {
+    "us": "$7.25 an hour federal, unchanged since 2009",
+    "cn": "No national rate. Highest: 2,740 yuan a month in Shanghai, 27.7 yuan an hour in Beijing",
+    "year": 2026,
+    "url": {
+     "us": "https://www.dol.gov/agencies/whd/minimum-wage",
+     "cn": "https://m.gmw.cn/2026-10/10/content_1304573873.htm"
+    }
+   },
+   "Full retirement age": {
+    "us": "67 for people born in 1960 or later",
+    "cn": "Rising from 60 to 63 for men, and from 50 or 55 to 55 or 58 for women, over 15 years from January 2025",
+    "year": 2025,
+    "url": {
+     "us": "https://www.law.cornell.edu/uscode/text/42/416",
+     "cn": "https://www.gov.cn/yaowen/liebiao/202409/content_6974294.htm"
+    }
+   },
+   "Share of wealth held by the top 10%": {
+    "us": "69.6%",
+    "cn": "67.9%",
+    "year": 2024,
+    "url": {
+     "us": "https://wir2026.wid.world/www-site/uploads/2026/09/World_Inequality_Report_2026.pdf",
+     "cn": "https://wir2026.wid.world/www-site/uploads/2026/09/World_Inequality_Report_2026.pdf"
+    }
+   },
+   "Share of wealth held by the poorer half": {
+    "us": "1.0%",
+    "cn": "6.3%",
+    "year": 2024,
+    "url": {
+     "us": "https://wir2026.wid.world/www-site/uploads/2026/09/World_Inequality_Report_2026.pdf",
+     "cn": "https://wir2026.wid.world/www-site/uploads/2026/09/World_Inequality_Report_2026.pdf"
+    }
+   },
+   "Average tariff by law, all extra tariffs included": {
+    "us": "11.1% in July 2026",
+    "cn": "No matching figure found",
+    "year": 2026,
+    "url": {
+     "us": "https://budgetlab.yale.edu/sites/default/files/page_to_pdf/1568/publication_1568.pdf",
+     "cn": null
+    }
+   },
+   "Average tariff, standard (MFN) rates, simple average": {
+    "us": "3.3%",
+    "cn": "7.5%",
+    "year": 2025,
+    "url": {
+     "us": "https://www.wto.org/english/res_e/statis_e/daily_update_e/tariff_profiles/US_E.PDF",
+     "cn": "https://www.wto.org/english/res_e/statis_e/daily_update_e/tariff_profiles/CN_E.PDF"
+    }
+   }
+  },
+  "ceo_pay": [
+   {
+    "item": "CEO pay compared with a typical worker, 350 largest US firms",
+    "country": "US",
+    "ratio": 325,
+    "year": 2025,
+    "who_measured": "Economic Policy Institute (EPI)",
+    "url": "https://www.scrippsnews.com/life/money/ceos-made-325-times-more-than-typical-workers-last-year-report-finds",
+    "quote": "That's 325 times what a typical worker earned.",
+    "note": "Average CEO pay was nearly $28 million. EPI's own page refuses automated reads, so this is a news report of it."
+   },
+   {
+    "item": "CEO pay compared with the company's median employee, S&P 500 average without Elon Musk",
+    "country": "US",
+    "ratio": 312,
+    "ratio_2024": 285,
+    "year": 2025,
+    "who_measured": "AFL-CIO Executive Paywatch",
+    "url": "https://www.commondreams.org/news/top-ceo-pay-2025",
+    "quote": "Excluding Musk, the average pay ratio of S&P 500 companies increased from 285-to-1 in 2024 to 312-to-1 in 2025.",
+    "note": "With Musk's Tesla award included the average is 5,387 to 1, which one award drives. Cross-checked with Al Jazeera (https://www.aljazeera.com/amp/economy/2026/8/14/ceo-pay-skyrockets-in-2025-amid-growing-income-inequality-in-the-us). aflcio.org refuses automated reads."
+   },
+   {
+    "item": "CEO pay compared with the company's median employee, median of US listed companies",
+    "country": "US",
+    "ratio": 213.5,
+    "year": 2024,
+    "who_measured": "SEC pay ratio filings, cited by Bechert and Osberg 2026",
+    "url": "https://wp.economics.dal.ca/RePEc/dal/wpaper/DalEconWP2026-02.pdf",
+    "quote": "within firm CEO / median employee pay ratio was 213.5 to 1",
+    "note": "A median, so not pulled up by a few giant awards. Against a typical factory worker the same paper gives 371.8 to 1."
+   },
+   {
+    "item": "Average pay of all top executives compared with average pay of all staff, Chinese listed firms, median firm",
+    "country": "China",
+    "ratio": 3.82,
+    "mean_ratio": 4.76,
+    "year": 2025,
+    "who_measured": "Huxiu ESG with Wind data, about 5,400 A-share firms",
+    "url": "https://cj.sina.com.cn/articles/view/5953190035/162d6789301901dz12",
+    "quote": "中位数回升至3.82倍，均值升至4.76倍",
+    "note": "Do NOT set beside the US ratios. It averages all senior executives, not the CEO, and compares them with average rather than median staff pay. The article says China has no disclosure rule of equal strength ('A股目前还没有同等强度的强制披露要求')."
+   },
+   {
+    "item": "Highest-paid executive at each Chinese listed firm compared with the average urban wage",
+    "country": "China",
+    "ratio": 12.9,
+    "year": 2025,
+    "who_measured": "Our division of two published averages",
+    "url": [
+     "https://www.yicai.com/news/103206836.html",
+     "https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html"
+    ],
+    "quote": [
+     "2025年上市公司高管最高年薪平均值为167.4万元，同比增长2.27%",
+     "全国城镇非私营单位就业人员年平均工资 129441 元"
+    ],
+    "note": "The nearest we can get to a CEO-only figure for China. It takes the best-paid person at each of 5,463 firms, who is not always the CEO, and counts pre-tax pay received from the firm that year; the report covers share awards separately, so we take it to leave them out. The wage is the average for urban staff outside private firms; against the private-firm average (71,590 yuan) it would be about 23."
+   },
+   {
+    "item": "Pay of heads of central state-owned firms compared with their staff, target of the 2014 pay reform",
+    "country": "China",
+    "ratio": "7 to 8",
+    "ratio_before": "about 12",
+    "year": 2014,
+    "who_measured": "China Business News, reprinted by China Securities Journal",
+    "url": "https://www.cs.com.cn/xwzx/jr/201412/t20141204_4580529.html",
+    "quote": "此前，央企主要负责人与职工薪酬差距为12倍左右。但按照新方案，这一差距有望被控制在7~8倍。",
+    "note": "A target reported at the time, not a measured result."
+   },
+   {
+    "item": "What Americans call ideal, think is true, and what was true",
+    "country": "US",
+    "ideal": 7,
+    "estimated": 30,
+    "actual": 354,
+    "year": "survey 2009, actual 2012",
+    "who_measured": "Kiatpongsan and Norton 2014, ISSP 2009",
+    "url": "https://www.hbs.edu/ris/Publication%20Files/kiatpongsan%20norton%202014_f02b004a-c2de-4358-9811-ea273d372af7.pdf",
+    "quote": "the actual pay ratio of CEOs to unskilled workers (354:1) far exceeded the estimated ratio (30:1), which in turn far exceeded the ideal ratio (7:1)",
+    "note": "CEO compared with an unskilled factory worker. China is one of the 40 countries, but its own ratio is only drawn in a chart, not printed (see unverified)."
+   },
+   {
+    "item": "Ideal and estimated ratio across all 40 countries, China included",
+    "country": "40 countries",
+    "ideal": 4.6,
+    "estimated": 10.0,
+    "year": 2009,
+    "who_measured": "Kiatpongsan and Norton 2014, ISSP 2009, 55,238 people",
+    "url": "https://www.hbs.edu/ris/Publication%20Files/kiatpongsan%20norton%202014_f02b004a-c2de-4358-9811-ea273d372af7.pdf",
+    "quote": "whereas the ideal ratio was 4.6",
+    "note": "Table 1 of the paper lists China under Asia."
+   },
+   {
+    "item": "Fair ratio in the newer survey",
+    "country": "US",
+    "ideal": 6.3,
+    "average_of_34_countries": 5.06,
+    "year": 2019,
+    "who_measured": "Bechert and Osberg 2026, ISSP 2019",
+    "url": "https://wp.economics.dal.ca/RePEc/dal/wpaper/DalEconWP2026-02.pdf",
+    "quote": "which can be compared to median US response of 6.3",
+    "note": "China was NOT in ISSP 2019, so no newer Chinese figure exists from this survey. A quarter of Americans said 2.9 or less; a tenth said 50 or more."
+   }
+  ]
+ },
+ "polls": {
+  "elder_care": {
+   "us": 39.8,
+   "cn": 97.8,
+   "what": "agree that adult children have the duty to provide long-term care for their parents",
+   "survey": "World Values Survey Q38",
+   "year": "US 2017, China 2018",
+   "url": "https://access.gesis.org/dbk/69549"
+  },
+  "fight_country": {
+   "us": 59.6,
+   "cn": 88.6,
+   "what": "would be willing to fight for their country in a war",
+   "survey": "World Values Survey Q151",
+   "year": "US 2017, China 2018",
+   "url": "https://access.gesis.org/dbk/69549"
+  },
+  "citizens_first": {
+   "us": 45.2,
+   "cn": 73.8,
+   "what": "agree that employers should put citizens before immigrants when jobs are scarce",
+   "survey": "World Values Survey Q34",
+   "year": "US 2017, China 2018",
+   "url": "https://access.gesis.org/dbk/69549"
+  },
+  "god": {
+   "us": 81.2,
+   "cn": 16.9,
+   "what": "say they believe in God",
+   "survey": "World Values Survey Q165",
+   "year": "US 2017, China 2018",
+   "url": "https://access.gesis.org/dbk/69549"
+  },
+  "rent_cap": {
+   "us": 69,
+   "us_against": 21,
+   "what": "support limits on rent increases",
+   "survey": "YouGov, 1,000 U.S. adult citizens",
+   "year": "July 2022",
+   "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/toplines_Housing_Policy_20220719.pdf"
+  },
+  "basic_income": {
+   "us": 45,
+   "us_against": 54,
+   "what": "favor a federal basic income of about $1,000 a month",
+   "survey": "Pew Research Center, 11,001 U.S. adults",
+   "year": "2020",
+   "url": "https://www.pewresearch.org/short-reads/2020/08/19/more-americans-oppose-than-favor-the-government-providing-a-universal-basic-income-for-all-adult-citizens/"
+  },
+  "wealth_limit": {
+   "us": 46,
+   "what": "believe there should be a limit on one person's wealth",
+   "survey": "The Harris Poll, 2,117 U.S. adults",
+   "year": "2024",
+   "url": "https://theharrispoll.com/wp-content/uploads/2024/07/Americans-and-Billionaires-Survey-August-2024.pdf"
+  },
+  "ai_extinction": {
+   "us": 50,
+   "us_against": 39,
+   "what": "are concerned that AI will cause the end of the human race",
+   "survey": "YouGov, about 18,200 U.S. adults",
+   "year": "September 2026",
+   "url": "https://yougov.com/en-us/articles/55558-liberals-are-increasingly-likely-to-worry-about-ai-ending-humanity"
+  },
+  "baby_genes": {
+   "us": 30,
+   "us_against": 30,
+   "what": "say widespread gene editing to cut a baby's disease risk would be a good idea",
+   "survey": "Pew Research Center",
+   "year": "published 2022",
+   "url": "https://www.pewresearch.org/science/2022/03/17/americans-are-closely-divided-over-editing-a-babys-genes-to-reduce-serious-health-risk/"
+  },
+  "surrogacy": {
+   "us": 64,
+   "us_against": 11,
+   "what": "say paid surrogacy should be legal",
+   "survey": "YouGov, 5,152 U.S. adults",
+   "year": "November 2026",
+   "url": "https://yougov.com/en-us/daily-results/20261113-51519-1"
+  }
+ }
+}

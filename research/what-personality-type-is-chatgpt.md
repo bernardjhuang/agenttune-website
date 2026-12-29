@@ -192,7 +192,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 | Item | Detail |
 | --- | --- |
-| Tier | Computed directly ([the three tiers](https://agent-tune.com/methods#judging)) |
+| Tier | Computed directly ([how studies are judged](https://agent-tune.com/methods#judging)) |
 | Type | Mixed judging |
 | Judge models | `openai/gpt-5.4-mini`, `anthropic/claude-haiku-5.5`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
 | Blind to model and arm | not recorded |
@@ -310,5 +310,5 @@ Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/d
 ```
 
 [← What Personality Type Is Claude?](https://agent-tune.com/research/what-personality-type-is-claude)
-[Study 9 of 35](https://agent-tune.com/research)
+[Study 9 of 39](https://agent-tune.com/research)
 [What Personality Type Is Gemini? →](https://agent-tune.com/research/what-personality-type-is-gemini)

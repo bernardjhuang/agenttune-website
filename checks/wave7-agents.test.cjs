@@ -44,7 +44,7 @@ test('A1: point differences print with one decimal, a sign and the word points, 
 test('A2: every list_studies row keeps its full value and interval; only a long label is cut', async () => {
   const res = await tool('list_studies', { limit: 100 });
   const lines = res.content[0].text.split('\n').filter((l) => l.startsWith('- '));
-  assert.equal(lines.length, 35);
+  assert.equal(lines.length, 39);
   let withValue = 0;
   for (const s of res.structuredContent.studies) {
     const row = studies.find((x) => x.id === s.id);
@@ -56,7 +56,7 @@ test('A2: every list_studies row keeps its full value and interval; only a long 
     assert.ok(line.includes(full), `${s.id}: row lacks "${full}"`);
     assert.ok(/…:/.test(line) || line.includes(HL.headlineText(prim)), `${s.id}: a cut row cuts the label only`);
   }
-  assert.equal(withValue, 34);
+  assert.equal(withValue, 38);
   assert.ok(lines.filter((l) => /…:/.test(l)).length > 0, 'some long labels are shortened');
 });
 
@@ -214,7 +214,7 @@ test('A11: the manifest says what each file holds and which study uses it', () =
 
 test('A12: the catalog title is the H1 for studies, the SEO title is kept, and find returns the H1', async () => {
   const cat = readJson('resources/catalog.json').resources.filter((r) => r.kind === 'research');
-  assert.equal(cat.length, 35);
+  assert.equal(cat.length, 39);
   for (const r of cat) {
     const s = studies.find((x) => x.id === r.id);
     assert.equal(r.title, s.title, r.id);
