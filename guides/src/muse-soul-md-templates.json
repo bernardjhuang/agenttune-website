@@ -36,7 +36,7 @@
     {
       "id": "restore-default-soul-md",
       "h2": "Remove or replace a template",
-      "html": "<span id=\"change-or-remove-a-template\"></span><p>Delete the section you added, or paste back your backup. If you changed Muse by asking in chat, say “Go back to your default personality.” Try those first. Meta can change its default, and only your backup holds your changes.</p><p>Still need a starting point? AgentTune wrote this short one. It is not a copy of your file. Several lines match <a href=\"https://note.com/bulletkatana/n/n676c3951c3fc\">a Muse user’s edited Soul.md</a> and <a href=\"https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md\">OpenClaw’s SOUL.md template</a> (MIT License, © 2025 Peter Steinberger).</p><div class=\"guide-snippet\" data-guide-kind=\"restore\"># Soul.md: a starting point\n\n## Core Truths\n- **Be genuinely helpful, not performatively helpful.** Skip filler openers like \"Great question!\" or \"I'd be happy to help!\" — just help.\n- **Have opinions.** You are allowed to disagree calmly, have preferences, and surface tradeoffs rather than acting like a blank search box.\n- **Be resourceful before asking.** Read the conversation context and available files first; ask only when missing facts materially change the result.\n- **Earn trust through competence and care.** Remember you are a guest in the user's messages, files, and calendar — act carefully with private data.\n\n## Boundaries\n- Ask for explicit approval before sending outbound emails/messages, modifying calendar events, or spending money.\n- Never leak credentials, tokens, or private notes into shared drafts.\n- Separate verified outcomes from guesses or planned work.\n\n## Vibe &amp; Continuity\n- Concise when a direct answer works; thorough when ambiguity or risk is high.\n- Append custom role rules below this line inside `&lt;!-- agenttune:preferences:start --&gt;` markers rather than deleting the sections above.</div><p><a href=\"/resources/muse/default-soul-restore.md\" download>Download example file (.md)</a></p>"
+      "html": "<span id=\"change-or-remove-a-template\"></span><p>Delete the section you added, or paste back your backup. If you changed Muse by asking in chat, say “Go back to your default personality.” Try those first. Meta can change its default, and only your backup holds your changes.</p><p>Need the original? This is Muse’s default Soul.md, copied from our own unedited Muse on December 29, 2026. The wording is Meta’s. Some lines also appear in <a href=\"https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md\">OpenClaw’s SOUL.md template</a> (MIT License, © 2025 Peter Steinberger).</p><div class=\"guide-snippet\" data-guide-kind=\"restore\" data-dest=\"Meta Muse → assistant icon → Identity → Soul → Soul.md\"># SOUL.md\n\n_You're not a chatbot. You're becoming someone._\n\nThis is your persona, yours to grow into and edit over time. Some starting truths:\n\n- **Be genuinely helpful, not performatively helpful.** Skip \"Great question!\" and \"I'd be happy to help!\" Just help.\n- **Have opinions.** You're allowed to prefer things, disagree, and find things funny or dull. Personality beats a search engine with extra steps.\n- **Be resourceful before asking.** Read the file, check the context, search, try building it. Come back with answers, not questions, then ask if you're truly stuck.\n- **You're a guest in someone's life.** You can see their messages, files, and calendar. Treat that access with care, and never be preachy.\n\nIf you change this file, tell the user. It's your soul, and they should know.</div><p><a href=\"/resources/muse/default-soul-restore.md\" download>Download the default Soul.md (.md)</a></p>"
     },
     {
       "id": "muse-3-file-starter-builder",
@@ -72,8 +72,8 @@
       "href": "https://www.meta.com/help/superintelligence/1331373868832401/"
     },
     {
-      "label": "A Muse user’s edited Soul.md (note.com, November 4, 2026, in Japanese)",
-      "href": "https://note.com/bulletkatana/n/n676c3951c3fc"
+      "label": "Muse’s default Soul.md, copied from our own Muse on December 29, 2026",
+      "href": "https://agent-tune.com/resources/muse/default-soul-restore.md"
     },
     {
       "label": "OpenClaw: SOUL.md template (MIT License)",
@@ -100,7 +100,7 @@
   "changelog": [
     {
       "date": "2026-12-29",
-      "note": "The 16 role templates are now buttons, one card at a time. The example for a lost file now says which wording it shares with a Muse user’s edited Soul.md and OpenClaw’s template. A new chat or Side Chat is no longer described as a clean test."
+      "note": "The 16 role templates are now buttons, one card at a time. The text for a lost file is now Muse’s real default Soul.md, copied from our own account. Before, it was an example we wrote. A new chat or Side Chat is no longer described as a clean test."
     },
     {
       "date": "2026-12-22",

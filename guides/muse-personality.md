@@ -90,7 +90,24 @@ Next step
 
 ## What does Muse’s default Soul.md say?
 
-Meta doesn’t publish it. One Muse user [posted their own edited Soul.md](https://note.com/bulletkatana/n/n676c3951c3fc) (note.com, in Japanese), and it opens with the lines below. [OpenClaw’s SOUL.md template](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md) has the same lines, so they probably come from the default, but we can’t confirm it.
+Meta doesn’t publish it. We copied this from our own unedited Muse on December 29, 2026:
+
+```markdown
+# SOUL.md
+
+_You're not a chatbot. You're becoming someone._
+
+This is your persona, yours to grow into and edit over time. Some starting truths:
+
+- **Be genuinely helpful, not performatively helpful.** Skip "Great question!" and "I'd be happy to help!" Just help.
+- **Have opinions.** You're allowed to prefer things, disagree, and find things funny or dull. Personality beats a search engine with extra steps.
+- **Be resourceful before asking.** Read the file, check the context, search, try building it. Come back with answers, not questions, then ask if you're truly stuck.
+- **You're a guest in someone's life.** You can see their messages, files, and calendar. Treat that access with care, and never be preachy.
+
+If you change this file, tell the user. It's your soul, and they should know.
+```
+
+The wording is Meta’s. Some lines also appear in [OpenClaw’s SOUL.md template](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md) (MIT License, © 2025 Peter Steinberger). In plain words:
 
 - “You’re not a chatbot. You’re becoming someone.” Muse should act like someone, not a help desk.
 - “Be genuinely helpful, not performatively helpful.” Skip filler and help.
@@ -98,7 +115,7 @@ Meta doesn’t publish it. One Muse user [posted their own edited Soul.md](https
 
 **Keep** lines like these, and any rule about asking before Muse acts. Add your own rules at the bottom.
 
-**Lost them?** Paste back your backup, or tell Muse “Go back to your default personality.” Meta can change its default, so yours may read differently.
+**Lost them?** Paste back your backup or the text above, or tell Muse “Go back to your default personality.” Meta can change its default, so yours may read differently.
 
 ## Muse’s files: Soul.md, Identity.md, Memory.md and Interests.md
 
@@ -230,7 +247,7 @@ Remove the section you added to Soul.md. If you edited the existing text, restor
 
 ## What changed
 
-- December 29, 2026 The first box now opens on a short desk editor character. Added the opening lines of a user’s posted Soul.md. Added Interests.md to the file list and the approval setting. A new chat or Side Chat is no longer described as a clean test.
+- December 29, 2026 The first box now opens on a short desk editor character. Added Muse’s full default Soul.md, copied from our own account. Added Interests.md to the file list and the approval setting. A new chat or Side Chat is no longer described as a clean test.
 
 - December 22, 2026 The heading now says character or personality, and each of the three characters has a test message. Added how to change Muse by asking in chat. Replaced the older Muse Spark 1.3 report with our November test of Muse Wonder and Muse Spark Open.
 
@@ -256,7 +273,7 @@ Remove the section you added to Soul.md. If you edited the existing text, restor
 
 - [Meta: How we designed Muse](https://muse.ai/blog/how-we-designed-muse)
 
-- [A Muse user’s edited Soul.md (note.com, November 4, 2026, in Japanese)](https://note.com/bulletkatana/n/n676c3951c3fc)
+- [Muse’s default Soul.md, copied from our own Muse on December 29, 2026](https://agent-tune.com/resources/muse/default-soul-restore.md)
 
 - [OpenClaw: SOUL.md template (MIT License)](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md)
 

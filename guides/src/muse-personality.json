@@ -23,7 +23,7 @@
     {
       "id": "what-ships-in-default-soul-md-and-what-not-to-delete",
       "h2": "What does Muse’s default Soul.md say?",
-      "html": "<p>Meta doesn’t publish it. One Muse user <a href=\"https://note.com/bulletkatana/n/n676c3951c3fc\">posted their own edited Soul.md</a> (note.com, in Japanese), and it opens with the lines below. <a href=\"https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md\">OpenClaw’s SOUL.md template</a> has the same lines, so they probably come from the default, but we can’t confirm it.</p><ul><li>“You’re not a chatbot. You’re becoming someone.” Muse should act like someone, not a help desk.</li><li>“Be genuinely helpful, not performatively helpful.” Skip filler and help.</li><li>“If you change this file, tell the user.” Muse should say when it edits the file.</li></ul><p><strong>Keep</strong> lines like these, and any rule about asking before Muse acts. Add your own rules at the bottom.</p><p><strong>Lost them?</strong> Paste back your backup, or tell Muse “Go back to your default personality.” Meta can change its default, so yours may read differently.</p>"
+      "html": "<p>Meta doesn’t publish it. We copied this from our own unedited Muse on December 29, 2026:</p><div class=\"guide-snippet\" data-guide-kind=\"restore\" data-dest=\"Meta Muse → assistant icon → Identity → Soul → Soul.md\"># SOUL.md\n\n_You're not a chatbot. You're becoming someone._\n\nThis is your persona, yours to grow into and edit over time. Some starting truths:\n\n- **Be genuinely helpful, not performatively helpful.** Skip \"Great question!\" and \"I'd be happy to help!\" Just help.\n- **Have opinions.** You're allowed to prefer things, disagree, and find things funny or dull. Personality beats a search engine with extra steps.\n- **Be resourceful before asking.** Read the file, check the context, search, try building it. Come back with answers, not questions, then ask if you're truly stuck.\n- **You're a guest in someone's life.** You can see their messages, files, and calendar. Treat that access with care, and never be preachy.\n\nIf you change this file, tell the user. It's your soul, and they should know.</div><p>The wording is Meta’s. Some lines also appear in <a href=\"https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md\">OpenClaw’s SOUL.md template</a> (MIT License, © 2025 Peter Steinberger). In plain words:</p><ul><li>“You’re not a chatbot. You’re becoming someone.” Muse should act like someone, not a help desk.</li><li>“Be genuinely helpful, not performatively helpful.” Skip filler and help.</li><li>“If you change this file, tell the user.” Muse should say when it edits the file.</li></ul><p><strong>Keep</strong> lines like these, and any rule about asking before Muse acts. Add your own rules at the bottom.</p><p><strong>Lost them?</strong> Paste back your backup or the text above, or tell Muse “Go back to your default personality.” Meta can change its default, so yours may read differently.</p>"
     },
     {
       "id": "three-files-three-jobs",
@@ -72,7 +72,7 @@
   "changelog": [
     {
       "date": "2026-12-29",
-      "note": "The first box now opens on a short desk editor character. Added the opening lines of a user’s posted Soul.md. Added Interests.md to the file list and the approval setting. A new chat or Side Chat is no longer described as a clean test."
+      "note": "The first box now opens on a short desk editor character. Added Muse’s full default Soul.md, copied from our own account. Added Interests.md to the file list and the approval setting. A new chat or Side Chat is no longer described as a clean test."
     },
     {
       "date": "2026-12-22",
@@ -121,8 +121,8 @@
       "href": "https://muse.ai/blog/how-we-designed-muse"
     },
     {
-      "label": "A Muse user’s edited Soul.md (note.com, November 4, 2026, in Japanese)",
-      "href": "https://note.com/bulletkatana/n/n676c3951c3fc"
+      "label": "Muse’s default Soul.md, copied from our own Muse on December 29, 2026",
+      "href": "https://agent-tune.com/resources/muse/default-soul-restore.md"
     },
     {
       "label": "OpenClaw: SOUL.md template (MIT License)",
