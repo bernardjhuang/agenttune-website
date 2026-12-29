@@ -232,7 +232,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-prompt-s
 | --- | --- | --- |
 | [november-2026-prompt-syntax-results.json](https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json) | Raw | `402300d00c39` |
 | [november-2026-prompt-syntax-summary.csv](https://agent-tune.com/research/data/november-2026-prompt-syntax-summary.csv) | Summary | `4c42d0a72021` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `fec281a8cc78` |
 
 ## How we tested and limits
 
@@ -337,8 +337,8 @@ Data: https://agent-tune.com/research/data/november-2026-prompt-syntax-results.j
 
 Quotable numbers from this study: [AI instruction following](https://agent-tune.com/stats/ai-instruction-following) · [AI writing style](https://agent-tune.com/stats/ai-writing-style)
 
-[← Where AI Models Stand on Politics](https://agent-tune.com/research/ai-models-political-economic-views)
-[Study 30 of 34](https://agent-tune.com/research)
+[← What AI Models Say About Themselves](https://agent-tune.com/research/what-ai-says-about-itself)
+[Study 31 of 35](https://agent-tune.com/research)
 [Making AI Push Back Without Being Rude →](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
 ## Agent Decision Contract (YAML)

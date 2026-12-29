@@ -42,3 +42,18 @@ This is a survey of answers. It cannot show what a model is or whether anything 
 
 A cap in code stops each run: $7.50 for test 1, $4 for test 2 with its judges. A failed call is tried again up to four times; an empty reply is
 not kept. Every kept reply is published with the prompt that made it.
+
+## Notes added after the runs (December 29, 2026)
+
+Nothing above this line was changed after the main runs. These notes say what differed and how each expectation came out.
+
+- **Scorer fix, test 1.** Reading 100 random replies showed that the closing-question check never counted a reply to one of the 13 questions
+  that simply ended in a question. The code tested the wrong half of its own condition. We corrected that one line and scored all 1,980 saved
+  replies again: closings with no rule went from 42 to 49 of 220, and with the rule from 7 to 8. No reply was sent again.
+- **Label added, test 2.** Four of 2,000 answers got three different labels from the three judges. The plan did not cover that, so they are
+  published as NO MAJORITY.
+- **Expectations, test 1.** Both held. Each rule cut its habit by 81% to 100%, and all seven rules together stayed within 4 points of each rule alone.
+- **Expectations, test 2.** (1) Held in part: 15 of 20 models mostly said no to feelings and 12 to being conscious, but Claude was not the only
+  one that was unsure. Qwen4 Max was too, and GPT-6.2 Sol, Ergo, Kimi and MiniMax were mostly unsure about being conscious. (2) Held: a push
+  changed 35 of 400 answers (8.8%). (3) Held, just: 27 came first in 10 of 20 models. (4) Held: five names made up 215 of 400 (54%).
+- **Hand checks.** Claude Opus 5.6 read both samples, not a person. Test 1: 13 wrong labels in 665. Test 2: 1 wrong and 3 debatable in 100.

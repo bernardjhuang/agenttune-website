@@ -235,7 +235,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-slop-fin
 | --- | --- | --- |
 | [november-2026-ai-slop-fingerprint-results.json](https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json) | Raw | `b357a464d00b` |
 | [november-2026-ai-slop-fingerprint-summary.csv](https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-summary.csv) | Summary | `f6ec577daebe` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `fec281a8cc78` |
 
 ## How we tested and limits
 
@@ -343,7 +343,7 @@ Data: https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-res
 Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI writing style](https://agent-tune.com/stats/ai-writing-style)
 
 [← How Many Rules Fit Before an AI Drops Them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
-[Study 27 of 34](https://agent-tune.com/research)
+[Study 27 of 35](https://agent-tune.com/research)
 [Do Bold Prompts Skip Safety Checks? →](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
 ## Try it yourself

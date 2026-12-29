@@ -310,7 +310,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cro
 Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI instruction following](https://agent-tune.com/stats/ai-instruction-following)
 
 [← Does Your Feedback Change the Rules an Agent Writes?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
-[Study 15 of 34](https://agent-tune.com/research)
+[Study 15 of 35](https://agent-tune.com/research)
 [Where Forgotten AI Rules Hide →](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
 
 ## Agent Decision Contract (YAML)

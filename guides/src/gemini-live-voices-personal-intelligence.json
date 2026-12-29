@@ -28,7 +28,7 @@
     {
       "id": "gemini-live-sync-fix",
       "h2": "Want shorter spoken answers?",
-      "html": "<p>Changing the voice controls how Gemini sounds. To change how much it says, try saying this at the start of a Live conversation.</p><div class=\"guide-snippet\" data-guide-kind=\"prompt\">Give me the answer in two sentences. Start with the main point, then give one reason. Wait for me to ask for details.</div><p>Try asking, “What’s the difference between weather and climate?” If the answer still runs long, ask for just the main point. For written chats, see <a href=\"/guides/gemini-personality\">how to set Gemini’s reply style</a>. Using ChatGPT too? <a href=\"/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices\">Compare its nine voices</a>.</p>"
+      "html": "<p>Changing the voice controls how Gemini sounds. To change how much it says, try saying this at the start of a Live conversation.</p><div class=\"guide-snippet\" data-guide-kind=\"prompt\">Give me the answer in two sentences. Start with the main point, then give one reason. Wait for me to ask for details.</div><p>Try asking, “What’s the difference between weather and climate?” If the answer still runs long, ask for just the main point. For written chats, see <a href=\"/guides/gemini-personality\">how to set Gemini’s reply style</a>. Using ChatGPT too? <a href=\"/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices\">Compare its nine voices</a>. On an Echo, <a href=\"/guides/alexa-plus-personality-styles\">pick an Alexa+ style</a>.</p>"
     }
   ],
   "faq": [

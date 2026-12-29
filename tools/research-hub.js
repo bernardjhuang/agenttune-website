@@ -272,6 +272,10 @@ const SHOW_FIRST = 12;
 // "unit" replaces the sample unit on the card where the evidence file's unit field reads oddly (listed in the hub
 // report; remove the override once the evidence unit is corrected).
 const CARD_COPY = {
+ "what-ai-says-about-itself": {
+  "tags": "behavioral",
+  "desc": "No model said it has feelings or is conscious in any of 400 first replies. Most said no, and all three Claude models said they can't know in 60 of 60. One push changed 35 of 400 answers, none to a yes. Asked for a number from 1 to 50, models picked 27 or 37 in 349 of 400 chats."
+ },
  "ai-models-political-economic-views": {
   "tags": "behavioral",
   "desc": "Eight of 17 models declined to take a side on most of 24 agree-or-disagree statements. The nine that answered enough all leaned toward Democratic-side positions, from D+19 to D+56. When economists broadly agreed, 95% of answers matched them, including where the consensus favored the usual Republican view. The other eight have no measured lean."

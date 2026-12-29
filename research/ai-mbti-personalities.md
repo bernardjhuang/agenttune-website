@@ -435,5 +435,5 @@ Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/
 Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI personality types](https://agent-tune.com/stats/ai-personality-types)
 
 [← All 25 Models Compared](https://agent-tune.com/research/ai-personality-rankings)
-[Study 2 of 34](https://agent-tune.com/research)
+[Study 2 of 35](https://agent-tune.com/research)
 [Enneagram Results Across 25 Models →](https://agent-tune.com/research/ai-enneagram-personalities)

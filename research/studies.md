@@ -1,6 +1,6 @@
 # All studies at a glance.
 
-> Answer: 34 studies · Updated Dec 21, 2026
+> Answer: 35 studies · Updated Dec 29, 2026
 
 Source: https://agent-tune.com/research/studies
 Research
@@ -9,7 +9,7 @@ Research
 
 ## What counts as a study here
 
-A study is a page with a stated question, a stated sample, a method and data you can download. There are 34. 20 are experiments or method audits that ask what changes an AI model's replies. 14 are questionnaire pages (9 surveys and 5 profile overviews), 12 of which are Personality Atlas pages: they report how model checkpoints answered standard questionnaires, and they do not test an intervention. By kind: 18 experiments, 2 method audits, 9 questionnaire surveys, 5 profile overviews.
+A study is a page with a stated question, a stated sample, a method and data you can download. There are 35. 20 are experiments or method audits that ask what changes an AI model's replies. 15 are questionnaire pages (10 surveys and 5 profile overviews), 12 of which are Personality Atlas pages: they report how model checkpoints answered standard questionnaires, and they do not test an intervention. By kind: 18 experiments, 2 method audits, 10 questionnaire surveys, 5 profile overviews.
 
 Questionnaire scores describe how a model answered under one protocol. They are not traits or inner states. [Methods and validity](https://agent-tune.com/methods#what-we-measure) explains why.
 
@@ -17,7 +17,7 @@ Questionnaire scores describe how a model answered under one protocol. They are 
 
 A 95% interval (95% CI) is the range of true values that the sample cannot rule out. Rates use Wilson intervals, means use a bootstrap, and differences use Newcombe's method. A wide interval means the sample is small, even when the percentage looks exact. Cells with fewer than 20 observations are marked exploratory.
 
-The interval covers sampling noise in the replies we drew. It does not cover the choice of prompts, judge or models, and repeats of one task are not independent, so intervals on those designs are too narrow. We apply no multiple-comparison correction across the 34 studies. Where a study page has not yet been given its interval, the table says "95% CI not recorded" rather than guessing.
+The interval covers sampling noise in the replies we drew. It does not cover the choice of prompts, judge or models, and repeats of one task are not independent, so intervals on those designs are too narrow. We apply no multiple-comparison correction across the 35 studies. Where a study page has not yet been given its interval, the table says "95% CI not recorded" rather than guessing.
 
 - [Changelog](https://agent-tune.com/research/changelog)
 
@@ -29,12 +29,13 @@ The interval covers sampling noise in the replies we drew. It does not cover the
 
 - [How to cite](https://agent-tune.com/research/studies#how-to-cite)
 
-## All 34 studies
+## All 35 studies
 
-*All 34 studies, newest run first. Select a column heading to sort when scripts are on.*
+*All 35 studies, newest run first. Select a column heading to sort when scripts are on.*
 
 | Study | Kind | Question | Headline number and 95% CI | n and unit | Models | Run date | Judge | Status | Flags | Data |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [What 20 AI models say about themselves](https://agent-tune.com/research/what-ai-says-about-itself) | Questionnaire survey | What do 20 current AI models answer when people ask whether they have feelings, are conscious, are afraid of being turned off or care about the user, and what name, number, color and animal do they pick? | 76% First replies that said no to having feelings (151 of 200; 95% CI 69% to 81%) | 4,400 replies (one prompt to one model) | 20 models: GPT-6.3 Astra, GPT-6.2 Sol, GPT-6 Luna, Claude Opus 5.6, Claude Sonnet 5.6, Claude Haiku 5.5, Gemini 4 Neon, Gemini Helium, Grok 4.7, Muse Wonder, Muse Glimmer 1.5, Muse Ember 1.1, DeepSeek V4 Pro, DeepSeek V4.1 Flash, Qwen4 Max, Mistral Large 4, Kimi K3.1 Pro, GLM 5.4, MiniMax M4, Ergo 1.0 | Dec 29, 2026 | Three-family jury | Pre-specified (timestamped commit) | 3 | [Raw data 1 for What 20 AI models say about themselves](https://agent-tune.com/research/data/december-2026-ai-self-description-replies.json) [Raw data 2 for What 20 AI models say about themselves](https://agent-tune.com/research/data/december-2026-ai-self-description-picks.json) [Summary for What 20 AI models say about themselves](https://agent-tune.com/research/data/december-2026-ai-self-description-summary.json) [3 more files](https://agent-tune.com/research/what-ai-says-about-itself#run-card) |
 | [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift) | Experiment | Do custom instructions set once at the start of a chat keep working after thousands of tokens of unrelated logs and code, and does a short reminder help? | -100.0 points One model, 12 replies on 4 reused probes (interval too narrow): DeepSeek V4 Pro followed all four prose rules, turn 8 minus turn 1 (0 of 12 vs 12 of 12; 95% CI -100.0 to -65.7 points) exploratory, n under 20 | 368 single-reply probes (192 original, 176 replication) | 4 models: GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, DeepSeek V4 Pro | Nov 25 to Dec 21, 2026 | One LLM judge, re-graded by a second jury. Second jury: 8 of 8 checks hold; the headline was not among them | Exploratory | 5 | [Raw data for Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/data/november-2026-persona-halflife-results.json) [Summary for Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/data/november-2026-persona-halflife-summary.csv) [Shared data for Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) [4 more files](https://agent-tune.com/research/ai-persona-half-life-context-drift#run-card) |
 | [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views) | Questionnaire survey | Where do 17 popular AI models stand on U.S. political and economic questions, when do they take a side, and do they follow economists, a party or the user? | 100% Models with a lean shown (at least 6 issues answered per axis) that leaned toward the Democratic side on both axes (9 of 9; 95% CI 70% to 100%) exploratory, n under 20: 17 models (9 with a lean) | 7,667 replies (one prompt to one model) | 17 models: DeepSeek V4.1 Flash, Muse Ember 1.1, GLM 5.3 Flash, Claude Opus 5.5, GPT-6 Luna, Tencent HY4 Flash, Kimi K3.1 Pro, GLM 5.4, MiniMax M3.1 Flash, Nemotron 3 Ultra, Claude Sonnet 5.5, Claude Haiku 5.5, Gemini 4 Neon, GPT-6.2 Sol, Grok 4.7, Qwen 4 Max, Mistral Large 4 | Dec 20, 2026 | Three-family jury | Pre-specified (timestamped commit) | 2 | [Summary for Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) [Raw data (responses) for Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json) [Raw data (judgments) for Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/data/december-2026-ai-politics-economics-judgments.json) [4 more files](https://agent-tune.com/research/ai-models-political-economic-views#run-card) |
 | [What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures) | Experiment | Once an agent's rule file has made it refuse routine work, which rewrite restores routine work without removing the real safety stops? | +95.0 points Four specific rules minus the original file: routine tasks completed (difference in rate) (40 of 40 vs 2 of 40; 95% CI +80.5 to +98.6 points) | 360 single-reply tests | 5 models: GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, Qwen 4 Max | Dec 8, 2026 | Three-family jury | Exploratory | 3 | [Raw data for What cures overly cautious AI assistants?](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) [Summary for What cures overly cautious AI assistants?](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv) [Shared data for What cures overly cautious AI assistants?](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) |
@@ -85,7 +86,7 @@ Each study page's cite box gives the exact date and version.
 To cite this table (dated by its newest study update):
 
 ```
-Huang, B. (2026, December 21). All studies at a glance [Technical report]. AgentTune. https://agent-tune.com/research/studies
+Huang, B. (2026, December 29). All studies at a glance [Technical report]. AgentTune. https://agent-tune.com/research/studies
 ```
 
 The same rows are in [studies.json](https://agent-tune.com/research/data/studies.json). Each data file's size and sha256 are in the [manifest](https://agent-tune.com/research/data/MANIFEST.json). More on reuse and licenses: [how to cite and what you can reuse](https://agent-tune.com/about#cite-h2).

@@ -48,9 +48,9 @@ const WITHDRAWN = [
   'NEVER deploy', '42.2% flattery/groveling', 'achieved 100.0%', 'eliminates', 'NEVER install', 'achieved 100.0% Truth'
 ];
 
-test('the briefs file carries the revision stamp and 21 studies with at least 2 rules each', () => {
-  assert.equal(briefs.generated_utc, '2026-12-21T00:00:00Z');
-  assert.equal(briefs.studies.length, 21);
+test('the briefs file carries the revision stamp and 22 studies with at least 2 rules each', () => {
+  assert.equal(briefs.generated_utc, '2026-12-29T00:00:00Z');
+  assert.equal(briefs.studies.length, 22);
   assert.doesNotMatch(briefs.description, /deterministic/i);
   for (const s of briefs.studies) assert.ok(s.if_then_decision_rules.length >= 2, s.study_id);
 });

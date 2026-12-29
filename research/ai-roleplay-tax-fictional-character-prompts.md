@@ -346,7 +346,7 @@ Data: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.js
 Quotable numbers from this study: [AI instruction following](https://agent-tune.com/stats/ai-instruction-following) · [AI writing style](https://agent-tune.com/stats/ai-writing-style)
 
 [← Do Custom Instructions Slip in a Long Chat?](https://agent-tune.com/research/ai-persona-half-life-context-drift)
-[Study 33 of 34](https://agent-tune.com/research)
+[Study 34 of 35](https://agent-tune.com/research)
 [Does Personality Tuning Change AI Answers? →](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
 ## Agent Decision Contract (YAML)

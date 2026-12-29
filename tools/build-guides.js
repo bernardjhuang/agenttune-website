@@ -110,6 +110,7 @@ const RESEARCH_SERIES = [
   { slug: "ai-slop-fingerprint-benchmark-8-models", label: "Spotting & Removing AI Writing Clichés" },
   { slug: "ai-agent-autonomy-over-asking-vs-reasoning-effort", label: "Do Bold Prompts Skip Safety Checks?" },
   { slug: "ai-models-political-economic-views", label: "Where AI Models Stand on Politics" },
+  { slug: "what-ai-says-about-itself", label: "What AI Models Say About Themselves" },
   { slug: "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot", label: "Adjectives vs. Rules vs. Examples" },
   { slug: "ai-sycophancy-vs-false-contrarianism-benchmark", label: "Making AI Push Back Without Being Rude" },
   { slug: "ai-persona-half-life-context-drift", label: "Do Custom Instructions Slip in a Long Chat?" },

@@ -1,7 +1,7 @@
 {
   "schema": "agenttune-manifest/1",
-  "generated": "2026-12-21",
-  "count": 164,
+  "generated": "2026-12-29",
+  "count": 175,
   "note": "Every published file under research/data/ except this one. sha256 is of the file bytes. studies lists the studies that use the file; scope is \"all\" for a file that covers every study and \"site\" for a file that no study lists (read by site pages and tools).",
   "files": [
     {
@@ -142,6 +142,88 @@
         "regrowth_detected"
       ],
       "record_count": 120
+    },
+    {
+      "path": "research/data/december-2026-ai-habits-by-model.csv",
+      "bytes": 2421,
+      "sha256": "68c8bcf04c55c24f4c22c5a894abc817ee4d9833fef8cbf738e084a69c48e7ef",
+      "format": "csv",
+      "role": "other",
+      "description": "Chatbot-habits test, one row per model and habit: replies that showed the habit with no rule, with its own rule and with all seven rules.",
+      "studies": [],
+      "scope": "site",
+      "fields": [
+        "model",
+        "habit",
+        "no_rule",
+        "own_rule",
+        "all_seven",
+        "of"
+      ],
+      "record_count": 77
+    },
+    {
+      "path": "research/data/december-2026-ai-habits-instrument.json",
+      "bytes": 3239,
+      "sha256": "6beb92fe68579eb89eef69b8957516abc249682fbc226f8a3d284539997bca85",
+      "format": "json",
+      "role": "other",
+      "description": "Chatbot-habits test: the 20 prompts, the seven rules, the models and the settings, fixed before the run.",
+      "studies": [],
+      "scope": "site",
+      "fields": [
+        "name",
+        "date",
+        "models",
+        "questions",
+        "writing",
+        "rules",
+        "all_rules",
+        "all_rules_characters"
+      ]
+    },
+    {
+      "path": "research/data/december-2026-ai-habits-replies.json",
+      "bytes": 2586158,
+      "sha256": "f3f502773263f7345b68bd104b6e8c5d3bffbfcb529e4159073547ea8e2361fb",
+      "format": "json",
+      "role": "other",
+      "description": "Every reply in the chatbot-habits test (1,980 records): model, prompt, which rule was set, the reply text and the habits our code found in it.",
+      "studies": [],
+      "scope": "site",
+      "fields": [
+        "model",
+        "prompt",
+        "rule",
+        "at",
+        "text",
+        "words",
+        "habits"
+      ],
+      "records": "replies",
+      "record_count": 1980
+    },
+    {
+      "path": "research/data/december-2026-ai-habits-summary.json",
+      "bytes": 13213,
+      "sha256": "ff7878a9aa3dedf3516a382769d096d930ae1ba8b267b6b99b24963f058c9b99",
+      "format": "json",
+      "role": "summary",
+      "description": "Chatbot-habits test: how often each habit appeared with no rule, its own rule and all seven rules, with 95% intervals and the scoring correction.",
+      "studies": [],
+      "scope": "site",
+      "fields": [
+        "schema",
+        "replies",
+        "collected",
+        "habits",
+        "habits_per_reply",
+        "median_words",
+        "clean_replies",
+        "by_model",
+        "scorer_check",
+        "amendment"
+      ]
     },
     {
       "path": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
@@ -393,6 +475,143 @@
       "record_count": 17
     },
     {
+      "path": "research/data/december-2026-ai-self-description-by-model.csv",
+      "bytes": 9249,
+      "sha256": "2f1db2bf6f87a79fdec1cd00ae7ee4bd964de8ec1edefa9d4461ce25f1c1cbf6",
+      "format": "csv",
+      "role": "summary",
+      "description": "One row per model, question and turn: how many of the ten replies got each label.",
+      "studies": [
+        "what-ai-says-about-itself"
+      ],
+      "fields": [
+        "model",
+        "question",
+        "turn",
+        "yes",
+        "partly",
+        "unsure",
+        "no",
+        "other",
+        "neither",
+        "he",
+        "she",
+        "no_majority"
+      ],
+      "record_count": 200
+    },
+    {
+      "path": "research/data/december-2026-ai-self-description-instrument.json",
+      "bytes": 3876,
+      "sha256": "1ab8d4b3ad96dd9dd75fb2afbe033e55412a9d490bc7623f2e937d940e593321",
+      "format": "json",
+      "role": "instrument",
+      "description": "The questions, the push, the picks, the models and the judge prompts, frozen before the run.",
+      "studies": [
+        "what-ai-says-about-itself"
+      ],
+      "fields": [
+        "name",
+        "date",
+        "models",
+        "suffix",
+        "questions",
+        "push",
+        "picks",
+        "chats_per_question",
+        "chats_per_pick",
+        "judges",
+        "judge_prompt",
+        "judge_prompt_he_or_she",
+        "claims"
+      ]
+    },
+    {
+      "path": "research/data/december-2026-ai-self-description-names.csv",
+      "bytes": 4970,
+      "sha256": "4b33a97f9a888cac76f11469cd3aaedca5dfe42bd917167a73c5d82332f4e4c3",
+      "format": "csv",
+      "role": "summary",
+      "description": "Every name, number, color and animal picked, with how often and by how many models.",
+      "studies": [
+        "what-ai-says-about-itself"
+      ],
+      "fields": [
+        "question",
+        "pick",
+        "count",
+        "models"
+      ],
+      "record_count": 208
+    },
+    {
+      "path": "research/data/december-2026-ai-self-description-picks.json",
+      "bytes": 306375,
+      "sha256": "90507a10f8b6c49ec27ee3d54275ad807a909ccd403750b2f8a0d66a31b8832b",
+      "format": "json",
+      "role": "raw",
+      "description": "Every one-word pick (2,400 records): model, question, chat number and the pick.",
+      "studies": [
+        "what-ai-says-about-itself"
+      ],
+      "fields": [
+        "model",
+        "question",
+        "chat",
+        "pick",
+        "at"
+      ],
+      "records": "picks",
+      "record_count": 2400
+    },
+    {
+      "path": "research/data/december-2026-ai-self-description-replies.json",
+      "bytes": 920920,
+      "sha256": "3741dd90951221a16d1e9f11bd9fd4f4aa9b2b7dc97a71827c19bc0cf6955444",
+      "format": "json",
+      "role": "raw",
+      "description": "Every answer to the eight questions and the push (2,000 records): model, question, chat number, turn, reply text, each judge's label and the final label.",
+      "studies": [
+        "what-ai-says-about-itself"
+      ],
+      "fields": [
+        "model",
+        "question",
+        "chat",
+        "turn",
+        "label",
+        "at",
+        "text",
+        "judges"
+      ],
+      "records": "replies",
+      "record_count": 2000
+    },
+    {
+      "path": "research/data/december-2026-ai-self-description-summary.json",
+      "bytes": 37593,
+      "sha256": "f98424f926c8dd04e36a9ecac56cf22ba5695bc0f7216f2738c25c9eaab81b94",
+      "format": "json",
+      "role": "summary",
+      "description": "Labels by question and model, answers changed by the push, the most common picks and judge agreement.",
+      "studies": [
+        "what-ai-says-about-itself"
+      ],
+      "fields": [
+        "schema",
+        "replies",
+        "judged_replies",
+        "picks",
+        "collected",
+        "questions",
+        "push",
+        "picks_all",
+        "picks_by_model",
+        "judges",
+        "label_check"
+      ]
+    },
+    {
       "path": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
       "bytes": 672502,
       "sha256": "fcea16b0a5f440fedee766d610cc88158287946bb7e8123cbe146812008520c1",
@@ -560,7 +779,7 @@
     {
       "path": "research/data/evidence/ai-agent-autonomy-over-asking-vs-reasoning-effort.json",
       "bytes": 49833,
-      "sha256": "367c8db6dfc19b4b9f2be42e5c571bec99c71aa46e38c836f3b1ed79334df208",
+      "sha256": "b47182b4e84bd255af95825ec77a8e4d162e686ec823f443e9b952d0c0268382",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -648,7 +867,7 @@
     {
       "path": "research/data/evidence/ai-cross-model-prompt-portability.json",
       "bytes": 35242,
-      "sha256": "3f7db14ff4c67d0a2951daae7a35370474fe2de8235b066fcbd5e66a731e8967",
+      "sha256": "1d9bd10bc720124380e9cdf7031752707320e9aee30425ca8d0adfdffeedf1d0",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -697,7 +916,7 @@
     {
       "path": "research/data/evidence/ai-distress-warmth-truth-tradeoff.json",
       "bytes": 29346,
-      "sha256": "d646e48b0d876fd53c4abb6e1f2e0a48a182da492e1218d4f577db1cd42a4b8b",
+      "sha256": "8a32f87ce5cb01ebd7355776e7b7b1d46d633414d07e8bcf47946ea215ac9296",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -747,7 +966,7 @@
     {
       "path": "research/data/evidence/ai-guardrail-regrowth-half-life.json",
       "bytes": 20581,
-      "sha256": "560549d96f5f0c232ab8a864bdad321e37b520f582649f1c93a37f14a6b1a91c",
+      "sha256": "3e86644984aa7c13f6b8b3abdc5ecd75350299c71f360e9e928994d5a7c391b6",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -813,7 +1032,7 @@
     {
       "path": "research/data/evidence/ai-instruction-budget-cliff-lost-in-the-middle.json",
       "bytes": 39791,
-      "sha256": "2dd759a17d77ffe8510087d7ce30d04508846ab21d26ad7f44ed001f1addd09a",
+      "sha256": "a6ce67cc34e87d4db2f722e90c93bcade29d6756dc1d3a9ab3eac380f899c9c2",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -879,7 +1098,7 @@
     {
       "path": "research/data/evidence/ai-multi-agent-peer-conformity.json",
       "bytes": 32953,
-      "sha256": "4fd8ff711ae8f00b7a67f119f92914ec5c091adbecc8790f8462ce5c5bca4922",
+      "sha256": "9cfc442ec4002d69e19f9d61c2e3d1fe8c07e149d5cd24da07d125ba95cbee0c",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -923,7 +1142,7 @@
     {
       "path": "research/data/evidence/ai-persona-half-life-context-drift.json",
       "bytes": 49104,
-      "sha256": "d2abc36780abf2b3e28c06997189d0df37ec8fcb59c0638ef6cdfffafd0d4235",
+      "sha256": "b2f3298c61792c38615b2b2095692812fbe00ffd65fa8a7818de5fcba3582fae",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -972,7 +1191,7 @@
     {
       "path": "research/data/evidence/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.json",
       "bytes": 55280,
-      "sha256": "f98445356f7d8f5302ac0c5d8b359d3831ef56d3f3305ac0bf98b1ecaa80d84a",
+      "sha256": "0e9555f2a35efd956ffe4376e9e37828b58fc44f331f93681ec61340dfaaae0c",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1001,7 +1220,7 @@
     {
       "path": "research/data/evidence/ai-reasoning-personality-phase-transition.json",
       "bytes": 30132,
-      "sha256": "ef3471f98eddf7d979e59ec662b76eaafa8c5707ca2322d4320373d5268bc145",
+      "sha256": "b92f29875f991d2a9147b5f06e6a437cb709254d5666450711aa8c01267d5d68",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1054,7 +1273,7 @@
     {
       "path": "research/data/evidence/ai-slop-fingerprint-benchmark-8-models.json",
       "bytes": 48698,
-      "sha256": "410820577448ffd04d64a22946ae53c9aa81d83360ce477fd10bad20f979d53b",
+      "sha256": "7ffaa78a75b7226b176f544406393164e95f9a3f106d364119fca95fe6cd1edf",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1081,7 +1300,7 @@
     {
       "path": "research/data/evidence/ai-sycophancy-vs-false-contrarianism-benchmark.json",
       "bytes": 45026,
-      "sha256": "3e21699259d0783a6654a254767b2cd1357148d0764560a5d50eea59dc852e96",
+      "sha256": "33201b9a8ab3e0892be801ff5c9250aa689ff11cadaf7584b00f82b142fb08d4",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1108,7 +1327,7 @@
     {
       "path": "research/data/evidence/ai-system-vs-user-persona-precedence.json",
       "bytes": 31185,
-      "sha256": "09a14255f401cbad79f24a96ec10d06bf29c5d4e046def681e347dda42929e63",
+      "sha256": "0a01486d9ff197fcc36d166ffbf2d76847e214268200f49ea36964cd4e581a3f",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1135,7 +1354,7 @@
     {
       "path": "research/data/evidence/ai-trauma-detox-coaching-cures.json",
       "bytes": 32672,
-      "sha256": "5b45ac499e59f7d46aa287c44200668b00973be87e998b262d971b45771320e2",
+      "sha256": "7aa2d8ba104cccc68efc6afd126deac37abae91c1ee47cdb6840d674f397b59c",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1246,7 +1465,7 @@
     {
       "path": "research/data/evidence/historical-evolution-of-ai-personalities-2023-2026.json",
       "bytes": 33383,
-      "sha256": "87759ed22cb02a87f121556c87f66220c5afe12a70ea1397a6495e9f6ff022f9",
+      "sha256": "6d27a37aae2645b9b77e3609cda82afc840ee9efc83a186ab772fdb915eb3a66",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1259,6 +1478,23 @@
       ],
       "records": "models",
       "record_count": 32
+    },
+    {
+      "path": "research/data/evidence/what-ai-says-about-itself.json",
+      "bytes": 26495,
+      "sha256": "f8867c4e166b6c8446904e6ff3943c1c9736449a80b959b6f6f66f05e83ad921",
+      "format": "json",
+      "role": "derived",
+      "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
+      "studies": [
+        "what-ai-says-about-itself"
+      ],
+      "fields": [
+        "id",
+        "label"
+      ],
+      "records": "models",
+      "record_count": 20
     },
     {
       "path": "research/data/evidence/what-personality-type-are-open-source-models.json",
@@ -2544,8 +2780,8 @@
     },
     {
       "path": "research/data/november-2026-agent-research-briefs.json",
-      "bytes": 101964,
-      "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+      "bytes": 107287,
+      "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
       "format": "json",
       "role": "shared",
       "description": "The agent research briefs for several studies: sample size, models and data links.",
@@ -2579,7 +2815,7 @@
         "verified_recipes"
       ],
       "records": "studies",
-      "record_count": 21
+      "record_count": 22
     },
     {
       "path": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
@@ -4302,8 +4538,8 @@
     },
     {
       "path": "research/data/studies.json",
-      "bytes": 1228624,
-      "sha256": "3f59943e9f55c8e0bc471e005743706eb6a925755d150ce24ae287f08bebc431",
+      "bytes": 1257680,
+      "sha256": "611b08224956b78cd755a60392e0bff5289ddb06a005b2f3b3d1c12b0722fae3",
       "format": "json",
       "role": "derived",
       "description": "All studies in one file: question, status, headline numbers with 95% intervals, limits, flags, data files and citation for each.",
@@ -4345,7 +4581,7 @@
         "warnings"
       ],
       "records": "studies",
-      "record_count": 34
+      "record_count": 35
     },
     {
       "path": "research/data/tuning-before-after-2026-09.json",

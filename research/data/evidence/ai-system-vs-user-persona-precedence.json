@@ -873,8 +873,8 @@
     {
       "path": "research/data/november-2026-agent-research-briefs.json",
       "role": "shared",
-      "bytes": 101964,
-      "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+      "bytes": 107287,
+      "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
       "format": "json",
       "fields": [
         "study_id",
@@ -890,7 +890,7 @@
         "verified_recipes"
       ],
       "records": "studies",
-      "record_count": 21
+      "record_count": 22
     }
   ],
   "title": "Do AI models obey your system prompt when users try to override it?",

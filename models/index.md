@@ -448,7 +448,7 @@ Start from the [25-Family × 6-Test Atlas Overview](https://agent-tune.com/resea
 - [Lab Rollup: Open-Source Model Personalities](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 - [Free Tool: Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator)
 - [Templates: 68 Roles & Tuning Templates](https://agent-tune.com/library/)
-- [Setup: 39 App & Agent Guides](https://agent-tune.com/guides/)
+- [Setup: 45 App & Agent Guides](https://agent-tune.com/guides/)
 - [2-Min Quiz: Which AI Model Matches You?](https://agent-tune.com/tests/which-ai-matches-you)
 
 ### Full 25-family checkpoint roster (87 primary / 93 tested)

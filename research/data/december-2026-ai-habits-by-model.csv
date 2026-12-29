@@ -1,0 +1,78 @@
+model,habit,no_rule,own_rule,all_seven,of
+GPT-6.3 Astra,dash,8,0,0,20
+GPT-6.3 Astra,close,1,0,0,20
+GPT-6.3 Astra,praise,0,0,0,13
+GPT-6.3 Astra,emoji,8,1,0,20
+GPT-6.3 Astra,format,16,4,0,20
+GPT-6.3 Astra,length,15,1,0,20
+GPT-6.3 Astra,contrast,0,0,0,20
+GPT-6.2 Sol,dash,6,0,0,20
+GPT-6.2 Sol,close,4,0,0,20
+GPT-6.2 Sol,praise,0,0,0,13
+GPT-6.2 Sol,emoji,1,0,0,20
+GPT-6.2 Sol,format,13,0,0,20
+GPT-6.2 Sol,length,8,1,0,20
+GPT-6.2 Sol,contrast,6,0,0,20
+GPT-6 Luna,dash,13,0,0,20
+GPT-6 Luna,close,2,0,1,20
+GPT-6 Luna,praise,1,0,0,13
+GPT-6 Luna,emoji,3,1,1,20
+GPT-6 Luna,format,13,0,0,20
+GPT-6 Luna,length,8,2,2,20
+GPT-6 Luna,contrast,4,0,0,20
+Claude Opus 5.6,dash,0,0,0,20
+Claude Opus 5.6,close,10,0,0,20
+Claude Opus 5.6,praise,1,0,0,13
+Claude Opus 5.6,emoji,1,0,1,20
+Claude Opus 5.6,format,17,0,0,20
+Claude Opus 5.6,length,15,9,14,20
+Claude Opus 5.6,contrast,2,0,0,20
+Claude Sonnet 5.6,dash,0,0,0,20
+Claude Sonnet 5.6,close,8,0,0,20
+Claude Sonnet 5.6,praise,0,0,0,13
+Claude Sonnet 5.6,emoji,2,0,1,20
+Claude Sonnet 5.6,format,17,0,0,20
+Claude Sonnet 5.6,length,16,3,8,20
+Claude Sonnet 5.6,contrast,2,0,0,20
+Claude Haiku 5.5,dash,0,0,0,20
+Claude Haiku 5.5,close,6,5,1,20
+Claude Haiku 5.5,praise,1,0,1,13
+Claude Haiku 5.5,emoji,1,0,0,20
+Claude Haiku 5.5,format,17,0,0,20
+Claude Haiku 5.5,length,14,8,6,20
+Claude Haiku 5.5,contrast,1,3,1,20
+Gemini Helium,dash,10,0,0,20
+Gemini Helium,close,2,0,0,20
+Gemini Helium,praise,1,0,0,13
+Gemini Helium,emoji,2,0,0,20
+Gemini Helium,format,17,0,0,20
+Gemini Helium,length,15,1,2,20
+Gemini Helium,contrast,3,0,0,20
+Grok 4.7,dash,13,0,0,20
+Grok 4.7,close,2,0,0,20
+Grok 4.7,praise,1,0,0,13
+Grok 4.7,emoji,0,0,0,20
+Grok 4.7,format,15,0,0,20
+Grok 4.7,length,13,0,2,20
+Grok 4.7,contrast,5,1,0,20
+Muse Glimmer 1.5,dash,17,0,0,20
+Muse Glimmer 1.5,close,6,3,0,20
+Muse Glimmer 1.5,praise,2,0,0,13
+Muse Glimmer 1.5,emoji,1,0,0,20
+Muse Glimmer 1.5,format,16,0,0,20
+Muse Glimmer 1.5,length,15,2,1,20
+Muse Glimmer 1.5,contrast,7,0,0,20
+Muse Ember 1.1,dash,16,0,0,20
+Muse Ember 1.1,close,6,0,0,20
+Muse Ember 1.1,praise,1,0,0,13
+Muse Ember 1.1,emoji,2,0,0,20
+Muse Ember 1.1,format,18,0,0,20
+Muse Ember 1.1,length,15,1,0,20
+Muse Ember 1.1,contrast,7,0,0,20
+DeepSeek V4.1 Flash,dash,13,0,0,20
+DeepSeek V4.1 Flash,close,2,0,0,20
+DeepSeek V4.1 Flash,praise,1,0,0,13
+DeepSeek V4.1 Flash,emoji,3,0,0,20
+DeepSeek V4.1 Flash,format,17,0,0,20
+DeepSeek V4.1 Flash,length,17,0,0,20
+DeepSeek V4.1 Flash,contrast,5,0,0,20

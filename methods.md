@@ -37,7 +37,7 @@ On this page
 
 - **Samples:** small and stated. The 540-reply experiment is three models, 20 distinct tasks, three repeats; one reply moves a rate by 1.7 points.
 
-- **How sure:** headline rates carry Wilson 95% intervals, means a bootstrap interval, differences between rates a Newcombe interval, differences between mean scores a Welch t interval and correlations a Fisher z interval. No correction is made for running 34 studies, so read single contrasts as exploratory.
+- **How sure:** headline rates carry Wilson 95% intervals, means a bootstrap interval, differences between rates a Newcombe interval, differences between mean scores a Welch t interval and correlations a Fisher z interval. No correction is made for running 35 studies, so read single contrasts as exploratory.
 
 - **What results do not mean:** a survey score is not a trait, a pass on three prompts is not a reliability rate, and a result with one grader or one task set may not hold with others.
 
@@ -79,7 +79,7 @@ Each experiment sets its own temperature, output limit, reasoning setting and nu
 
 In the [540-reply experiment](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), three models each completed 20 tasks under three conditions, with three repeats. Each condition gave us 60 replies per model, but only 20 distinct tasks. A one-reply difference changes the reported rate by 1.7 points.
 
-The [original protocol](https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json) records the plan before collection. The [completed study brief](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) links to the November archive and separates the tested instructions from an untested rewrite. Studies are exploratory unless the study page says otherwise. One study, the [politics study](https://agent-tune.com/research/ai-models-political-economic-views), is shown as Pre-specified (timestamped commit): its plan, question file and runner were committed to this site's public repository [3 seconds before the first call](https://github.com/bernardjhuang/agenttune-website/commit/91ff384). That is a timestamp we made ourselves, not a filing with an independent registry.
+The [original protocol](https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json) records the plan before collection. The [completed study brief](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) links to the November archive and separates the tested instructions from an untested rewrite. Studies are exploratory unless the study page says otherwise. The [politics study](https://agent-tune.com/research/ai-models-political-economic-views) is shown as Pre-specified (timestamped commit): its plan, question file and runner were committed to this site's public repository [3 seconds before the first call](https://github.com/bernardjhuang/agenttune-website/commit/91ff384). The [self-description study](https://agent-tune.com/research/what-ai-says-about-itself) carries the same label: its plan was committed [4 seconds before the first call](https://github.com/bernardjhuang/agenttune-website/commit/750c4ab2). These are timestamps we made ourselves, not filings with an independent registry.
 
 Reported results, simulations and fresh responses have different limitations. See the [archived collection notes](https://agent-tune.com/research#september-methods) for missing prompts and other gaps.
 
@@ -99,7 +99,7 @@ A second field, `judge.type`, describes the grading method more finely and does 
 
 ### Tier 1: three-family jury (12 studies)
 
-Replies are graded independently by judges from different labs, with condition labels hidden. The study records say no judge graded its own family. We report Krippendorff's alpha for judge agreement and publish disagreements in the dataset. Alpha is unstable for rare events: when a label is almost always absent, alpha can be low or undefined even when judges agree on nearly every reply, so check the counts as well. The jury is drawn from four judge models (Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash, DeepSeek V4.1 Flash). The politics study drew from GPT-6 Luna in place of GPT-5.4 mini, with Mistral 5 Flash as a spare. Deterministic checks (regular expressions, length, format, code scans) run alongside, which is why some of these studies are typed `mixed`.
+Replies are graded independently by judges from different labs, with condition labels hidden. The study records say no judge graded its own family. We report Krippendorff's alpha for judge agreement and publish disagreements in the dataset. Alpha is unstable for rare events: when a label is almost always absent, alpha can be low or undefined even when judges agree on nearly every reply, so check the counts as well. The jury is drawn from four judge models (Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash, DeepSeek V4.1 Flash). The politics study drew from GPT-6 Luna in place of GPT-5.4 mini, with Mistral 5 Flash as a spare. The self-description study used two judges for every answer and a third where they differed, drawn from GPT-6 Luna, Claude Haiku 5.5, Gemini Helium and DeepSeek V4.1 Flash. Deterministic checks (regular expressions, length, format, code scans) run alongside, which is why some of these studies are typed `mixed`.
 
 - [Does yelling at an AI create over-cautious rules?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
 
@@ -124,6 +124,8 @@ Replies are graded independently by judges from different labs, with condition l
 - [Thinking harder vs. writing longer](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 
 - [Where popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views)
+
+- [What AI models say about themselves](https://agent-tune.com/research/what-ai-says-about-itself)
 
 ### Tier 2: one LLM judge (8 studies)
 
@@ -219,7 +221,7 @@ One result has been repeated so far. In the persona-drift study, adherence to a 
 
 - **Repeats are not independent.** Several replies to the same task share that task. Where a design repeats tasks, an interval that treats replies as independent is narrower than the real uncertainty. For the main accuracy results of the personality-tuning study and the memory-rules study we resample whole tasks instead (a task-clustered interval, wider, and the one to rely on). Elsewhere the stated intervals are reply-level.
 
-- **No multiple-comparison correction.** We ran 34 studies with many contrasts each, and apply no correction across them. Some intervals will exclude the truth by chance. Treat a single contrast as exploratory unless a study page says it was planned in advance.
+- **No multiple-comparison correction.** We ran 35 studies with many contrasts each, and apply no correction across them. Some intervals will exclude the truth by chance. Treat a single contrast as exploratory unless a study page says it was planned in advance.
 
 - **Judge agreement** is Krippendorff's alpha. Values below 0.67 are flagged on the study page.
 

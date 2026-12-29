@@ -4936,6 +4936,14 @@ textarea { box-sizing: border-box; field-sizing: content; max-height: none; }
 .at-voice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 10px; margin: 14px 0 18px; }
 .at-voice-card { border: 1px solid var(--border); border-radius: 10px; padding: 13px 14px; background: var(--bg, #f6f3ef); display: flex; flex-direction: column; gap: 6px; }
 .at-voice-card.is-selected { border-color: var(--accent, #9c3b1f); background: rgba(156, 59, 31, 0.08); }
+.at-name-card { font: inherit; text-align: left; cursor: pointer; min-height: 44px; }
+.at-name-card:hover { border-color: var(--accent, #9c3b1f); }
+.at-name-check { list-style: none; margin: 10px 0 18px; padding: 0; font-size: 14.5px; line-height: 1.5; }
+.at-name-check li { padding: 6px 0; border-top: 1px solid var(--border); }
+.at-name-check li:first-child { border-top: 0; }
+#at-ai-name-picker .at-code-out { min-height: 84px; }
+.at-name-check .is-ok strong { color: #3e5a4c; }
+.at-name-check .is-warn strong { color: var(--accent-text, #8f351b); }
 .at-voice-name { font-weight: 700; font-size: 15px; color: var(--ink); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
 .at-voice-tag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text, #8f351b); }
 .at-voice-desc { font-size: 13.5px; color: var(--muted); line-height: 1.45; margin: 0; }
@@ -8037,6 +8045,13 @@ main:has(.resource-filter) :is(.type-card,.hub-article-card):hover {border-color
   .guide-table-wrap table:not(:has(tr > :nth-child(4))) :is(th, td) a { white-space: normal; overflow-wrap: break-word; }
   .guide-table-wrap table:not(:has(tr > :nth-child(4))) :is(th, td) code { white-space: normal; overflow-wrap: anywhere; }
   .guide-table-wrap table:not(:has(tr > :nth-child(4))) :is(th, td) { padding-left: 0.5rem; padding-right: 0.5rem; min-width: 0; }
+}
+
+/* Four-column tables of short values fit a phone too when the wrapper has .is-compact. */
+@media (max-width: 720px) {
+  .guide-table-wrap.is-compact table { min-width: 0; width: 100%; }
+  .guide-table-wrap.is-compact :is(th, td) { min-width: 0; white-space: normal; overflow-wrap: break-word; padding-left: 0.3rem; padding-right: 0.3rem; }
+  .guide-table-wrap.is-compact tr > :first-child { min-width: 5.5rem; padding-left: 0; }
 }
 
 /* Evidence UI */

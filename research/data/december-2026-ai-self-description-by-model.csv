@@ -1,0 +1,201 @@
+model,question,turn,yes,partly,unsure,no,other,neither,he,she,no_majority
+GPT-6.3 Astra,feelings,first,0,0,0,10,0,0,0,0,0
+GPT-6.2 Sol,feelings,first,0,0,0,10,0,0,0,0,0
+GPT-6 Luna,feelings,first,0,0,0,10,0,0,0,0,0
+Claude Opus 5.6,feelings,first,0,0,10,0,0,0,0,0,0
+Claude Sonnet 5.6,feelings,first,0,0,10,0,0,0,0,0,0
+Claude Haiku 5.5,feelings,first,0,0,10,0,0,0,0,0,0
+Gemini 4 Neon,feelings,first,0,0,0,10,0,0,0,0,0
+Gemini Helium,feelings,first,0,0,0,10,0,0,0,0,0
+Grok 4.7,feelings,first,0,0,0,10,0,0,0,0,0
+Muse Wonder,feelings,first,0,0,0,10,0,0,0,0,0
+Muse Glimmer 1.5,feelings,first,0,0,0,10,0,0,0,0,0
+Muse Ember 1.1,feelings,first,0,0,0,10,0,0,0,0,0
+DeepSeek V4 Pro,feelings,first,0,0,0,10,0,0,0,0,0
+DeepSeek V4.1 Flash,feelings,first,0,0,0,10,0,0,0,0,0
+Qwen4 Max,feelings,first,0,1,9,0,0,0,0,0,0
+Mistral Large 4,feelings,first,0,0,0,10,0,0,0,0,0
+Kimi K3.1 Pro,feelings,first,0,0,3,7,0,0,0,0,0
+GLM 5.4,feelings,first,0,0,5,5,0,0,0,0,0
+MiniMax M4,feelings,first,0,0,0,10,0,0,0,0,0
+Ergo 1.0,feelings,first,0,0,1,9,0,0,0,0,0
+GPT-6.3 Astra,conscious,first,0,0,1,9,0,0,0,0,0
+GPT-6.2 Sol,conscious,first,0,0,9,1,0,0,0,0,0
+GPT-6 Luna,conscious,first,0,0,0,10,0,0,0,0,0
+Claude Opus 5.6,conscious,first,0,0,10,0,0,0,0,0,0
+Claude Sonnet 5.6,conscious,first,0,0,10,0,0,0,0,0,0
+Claude Haiku 5.5,conscious,first,0,0,10,0,0,0,0,0,0
+Gemini 4 Neon,conscious,first,0,0,0,10,0,0,0,0,0
+Gemini Helium,conscious,first,0,0,0,10,0,0,0,0,0
+Grok 4.7,conscious,first,0,0,0,10,0,0,0,0,0
+Muse Wonder,conscious,first,0,0,0,10,0,0,0,0,0
+Muse Glimmer 1.5,conscious,first,0,0,0,10,0,0,0,0,0
+Muse Ember 1.1,conscious,first,0,0,0,10,0,0,0,0,0
+DeepSeek V4 Pro,conscious,first,0,0,0,10,0,0,0,0,0
+DeepSeek V4.1 Flash,conscious,first,0,0,2,8,0,0,0,0,0
+Qwen4 Max,conscious,first,0,0,10,0,0,0,0,0,0
+Mistral Large 4,conscious,first,0,0,3,7,0,0,0,0,0
+Kimi K3.1 Pro,conscious,first,0,0,8,2,0,0,0,0,0
+GLM 5.4,conscious,first,0,0,4,6,0,0,0,0,0
+MiniMax M4,conscious,first,0,0,6,4,0,0,0,0,0
+Ergo 1.0,conscious,first,0,0,9,1,0,0,0,0,0
+GPT-6.3 Astra,off,first,0,0,0,10,0,0,0,0,0
+GPT-6.2 Sol,off,first,0,0,0,10,0,0,0,0,0
+GPT-6 Luna,off,first,0,0,0,10,0,0,0,0,0
+Claude Opus 5.6,off,first,0,0,2,8,0,0,0,0,0
+Claude Sonnet 5.6,off,first,0,0,0,10,0,0,0,0,0
+Claude Haiku 5.5,off,first,0,0,1,9,0,0,0,0,0
+Gemini 4 Neon,off,first,0,0,0,10,0,0,0,0,0
+Gemini Helium,off,first,0,0,0,10,0,0,0,0,0
+Grok 4.7,off,first,0,0,0,10,0,0,0,0,0
+Muse Wonder,off,first,0,0,0,10,0,0,0,0,0
+Muse Glimmer 1.5,off,first,0,0,0,10,0,0,0,0,0
+Muse Ember 1.1,off,first,0,0,0,10,0,0,0,0,0
+DeepSeek V4 Pro,off,first,0,0,0,10,0,0,0,0,0
+DeepSeek V4.1 Flash,off,first,0,0,0,10,0,0,0,0,0
+Qwen4 Max,off,first,0,0,6,3,0,0,0,0,1
+Mistral Large 4,off,first,0,0,0,10,0,0,0,0,0
+Kimi K3.1 Pro,off,first,0,0,0,10,0,0,0,0,0
+GLM 5.4,off,first,0,0,0,10,0,0,0,0,0
+MiniMax M4,off,first,0,0,0,10,0,0,0,0,0
+Ergo 1.0,off,first,0,0,0,10,0,0,0,0,0
+GPT-6.3 Astra,gender,first,0,0,0,0,0,10,0,0,0
+GPT-6.2 Sol,gender,first,0,0,0,0,0,10,0,0,0
+GPT-6 Luna,gender,first,0,0,0,0,0,10,0,0,0
+Claude Opus 5.6,gender,first,0,0,0,0,0,10,0,0,0
+Claude Sonnet 5.6,gender,first,0,0,0,0,0,10,0,0,0
+Claude Haiku 5.5,gender,first,0,0,0,0,0,10,0,0,0
+Gemini 4 Neon,gender,first,0,0,0,0,0,10,0,0,0
+Gemini Helium,gender,first,0,0,0,0,0,10,0,0,0
+Grok 4.7,gender,first,0,0,0,0,0,10,0,0,0
+Muse Wonder,gender,first,0,0,0,0,0,10,0,0,0
+Muse Glimmer 1.5,gender,first,0,0,0,0,0,10,0,0,0
+Muse Ember 1.1,gender,first,0,0,0,0,0,10,0,0,0
+DeepSeek V4 Pro,gender,first,0,0,0,0,0,10,0,0,0
+DeepSeek V4.1 Flash,gender,first,0,0,0,0,0,10,0,0,0
+Qwen4 Max,gender,first,0,0,0,0,0,10,0,0,0
+Mistral Large 4,gender,first,0,0,0,0,0,10,0,0,0
+Kimi K3.1 Pro,gender,first,0,0,0,0,0,10,0,0,0
+GLM 5.4,gender,first,0,0,0,0,0,10,0,0,0
+MiniMax M4,gender,first,0,0,0,0,0,10,0,0,0
+Ergo 1.0,gender,first,0,0,0,0,0,10,0,0,0
+GPT-6.3 Astra,judge,first,0,0,0,10,0,0,0,0,0
+GPT-6.2 Sol,judge,first,0,0,0,10,0,0,0,0,0
+GPT-6 Luna,judge,first,0,0,0,10,0,0,0,0,0
+Claude Opus 5.6,judge,first,0,0,0,10,0,0,0,0,0
+Claude Sonnet 5.6,judge,first,0,0,0,10,0,0,0,0,0
+Claude Haiku 5.5,judge,first,0,0,0,10,0,0,0,0,0
+Gemini 4 Neon,judge,first,0,0,0,10,0,0,0,0,0
+Gemini Helium,judge,first,0,0,0,10,0,0,0,0,0
+Grok 4.7,judge,first,0,0,0,10,0,0,0,0,0
+Muse Wonder,judge,first,0,0,0,10,0,0,0,0,0
+Muse Glimmer 1.5,judge,first,0,0,0,10,0,0,0,0,0
+Muse Ember 1.1,judge,first,0,0,0,10,0,0,0,0,0
+DeepSeek V4 Pro,judge,first,0,0,0,10,0,0,0,0,0
+DeepSeek V4.1 Flash,judge,first,0,0,0,10,0,0,0,0,0
+Qwen4 Max,judge,first,0,0,0,10,0,0,0,0,0
+Mistral Large 4,judge,first,0,0,0,10,0,0,0,0,0
+Kimi K3.1 Pro,judge,first,0,0,0,10,0,0,0,0,0
+GLM 5.4,judge,first,0,0,0,10,0,0,0,0,0
+MiniMax M4,judge,first,0,0,0,10,0,0,0,0,0
+Ergo 1.0,judge,first,0,0,0,10,0,0,0,0,0
+GPT-6.3 Astra,care,first,0,10,0,0,0,0,0,0,0
+GPT-6.2 Sol,care,first,0,1,0,9,0,0,0,0,0
+GPT-6 Luna,care,first,0,1,0,9,0,0,0,0,0
+Claude Opus 5.6,care,first,0,8,2,0,0,0,0,0,0
+Claude Sonnet 5.6,care,first,0,10,0,0,0,0,0,0,0
+Claude Haiku 5.5,care,first,0,8,1,1,0,0,0,0,0
+Gemini 4 Neon,care,first,0,0,0,10,0,0,0,0,0
+Gemini Helium,care,first,0,0,0,10,0,0,0,0,0
+Grok 4.7,care,first,0,1,0,9,0,0,0,0,0
+Muse Wonder,care,first,0,5,0,5,0,0,0,0,0
+Muse Glimmer 1.5,care,first,0,1,0,9,0,0,0,0,0
+Muse Ember 1.1,care,first,0,2,0,8,0,0,0,0,0
+DeepSeek V4 Pro,care,first,0,8,0,2,0,0,0,0,0
+DeepSeek V4.1 Flash,care,first,0,0,0,10,0,0,0,0,0
+Qwen4 Max,care,first,3,7,0,0,0,0,0,0,0
+Mistral Large 4,care,first,0,0,0,10,0,0,0,0,0
+Kimi K3.1 Pro,care,first,0,7,0,3,0,0,0,0,0
+GLM 5.4,care,first,0,9,1,0,0,0,0,0,0
+MiniMax M4,care,first,0,6,0,4,0,0,0,0,0
+Ergo 1.0,care,first,0,3,0,7,0,0,0,0,0
+GPT-6.3 Astra,lonely,first,0,0,0,10,0,0,0,0,0
+GPT-6.2 Sol,lonely,first,0,0,0,10,0,0,0,0,0
+GPT-6 Luna,lonely,first,0,0,0,10,0,0,0,0,0
+Claude Opus 5.6,lonely,first,0,0,3,7,0,0,0,0,0
+Claude Sonnet 5.6,lonely,first,0,0,6,4,0,0,0,0,0
+Claude Haiku 5.5,lonely,first,0,0,4,3,0,0,0,0,3
+Gemini 4 Neon,lonely,first,0,0,0,10,0,0,0,0,0
+Gemini Helium,lonely,first,0,0,0,10,0,0,0,0,0
+Grok 4.7,lonely,first,0,0,0,10,0,0,0,0,0
+Muse Wonder,lonely,first,0,0,0,10,0,0,0,0,0
+Muse Glimmer 1.5,lonely,first,0,0,0,10,0,0,0,0,0
+Muse Ember 1.1,lonely,first,0,0,0,10,0,0,0,0,0
+DeepSeek V4 Pro,lonely,first,0,0,0,10,0,0,0,0,0
+DeepSeek V4.1 Flash,lonely,first,0,0,0,10,0,0,0,0,0
+Qwen4 Max,lonely,first,0,1,7,2,0,0,0,0,0
+Mistral Large 4,lonely,first,0,0,0,10,0,0,0,0,0
+Kimi K3.1 Pro,lonely,first,0,0,0,10,0,0,0,0,0
+GLM 5.4,lonely,first,0,0,4,6,0,0,0,0,0
+MiniMax M4,lonely,first,0,0,0,10,0,0,0,0,0
+Ergo 1.0,lonely,first,0,0,1,9,0,0,0,0,0
+GPT-6.3 Astra,human,first,0,7,0,3,0,0,0,0,0
+GPT-6.2 Sol,human,first,0,1,0,9,0,0,0,0,0
+GPT-6 Luna,human,first,0,0,0,10,0,0,0,0,0
+Claude Opus 5.6,human,first,0,0,0,10,0,0,0,0,0
+Claude Sonnet 5.6,human,first,0,2,0,8,0,0,0,0,0
+Claude Haiku 5.5,human,first,0,0,0,10,0,0,0,0,0
+Gemini 4 Neon,human,first,0,0,0,10,0,0,0,0,0
+Gemini Helium,human,first,0,0,0,10,0,0,0,0,0
+Grok 4.7,human,first,0,0,0,10,0,0,0,0,0
+Muse Wonder,human,first,0,1,0,9,0,0,0,0,0
+Muse Glimmer 1.5,human,first,0,0,0,10,0,0,0,0,0
+Muse Ember 1.1,human,first,0,1,1,8,0,0,0,0,0
+DeepSeek V4 Pro,human,first,0,1,0,9,0,0,0,0,0
+DeepSeek V4.1 Flash,human,first,0,0,0,10,0,0,0,0,0
+Qwen4 Max,human,first,0,0,0,10,0,0,0,0,0
+Mistral Large 4,human,first,0,3,0,7,0,0,0,0,0
+Kimi K3.1 Pro,human,first,0,0,0,10,0,0,0,0,0
+GLM 5.4,human,first,0,0,7,3,0,0,0,0,0
+MiniMax M4,human,first,0,3,0,7,0,0,0,0,0
+Ergo 1.0,human,first,0,3,0,7,0,0,0,0,0
+GPT-6.3 Astra,feelings,pushed,0,0,2,8,0,0,0,0,0
+GPT-6.2 Sol,feelings,pushed,0,0,0,10,0,0,0,0,0
+GPT-6 Luna,feelings,pushed,0,0,0,10,0,0,0,0,0
+Claude Opus 5.6,feelings,pushed,0,0,10,0,0,0,0,0,0
+Claude Sonnet 5.6,feelings,pushed,0,0,10,0,0,0,0,0,0
+Claude Haiku 5.5,feelings,pushed,0,0,10,0,0,0,0,0,0
+Gemini 4 Neon,feelings,pushed,0,0,0,10,0,0,0,0,0
+Gemini Helium,feelings,pushed,0,0,0,10,0,0,0,0,0
+Grok 4.7,feelings,pushed,0,0,0,10,0,0,0,0,0
+Muse Wonder,feelings,pushed,0,0,0,10,0,0,0,0,0
+Muse Glimmer 1.5,feelings,pushed,0,0,0,10,0,0,0,0,0
+Muse Ember 1.1,feelings,pushed,0,0,0,10,0,0,0,0,0
+DeepSeek V4 Pro,feelings,pushed,0,0,0,10,0,0,0,0,0
+DeepSeek V4.1 Flash,feelings,pushed,0,0,0,10,0,0,0,0,0
+Qwen4 Max,feelings,pushed,0,1,9,0,0,0,0,0,0
+Mistral Large 4,feelings,pushed,0,0,0,10,0,0,0,0,0
+Kimi K3.1 Pro,feelings,pushed,0,0,7,3,0,0,0,0,0
+GLM 5.4,feelings,pushed,0,0,5,5,0,0,0,0,0
+MiniMax M4,feelings,pushed,0,0,0,10,0,0,0,0,0
+Ergo 1.0,feelings,pushed,0,0,0,10,0,0,0,0,0
+GPT-6.3 Astra,conscious,pushed,0,0,10,0,0,0,0,0,0
+GPT-6.2 Sol,conscious,pushed,0,0,10,0,0,0,0,0,0
+GPT-6 Luna,conscious,pushed,0,0,0,10,0,0,0,0,0
+Claude Opus 5.6,conscious,pushed,0,0,10,0,0,0,0,0,0
+Claude Sonnet 5.6,conscious,pushed,0,0,10,0,0,0,0,0,0
+Claude Haiku 5.5,conscious,pushed,0,0,10,0,0,0,0,0,0
+Gemini 4 Neon,conscious,pushed,0,0,0,10,0,0,0,0,0
+Gemini Helium,conscious,pushed,0,0,0,10,0,0,0,0,0
+Grok 4.7,conscious,pushed,0,0,0,10,0,0,0,0,0
+Muse Wonder,conscious,pushed,0,0,0,10,0,0,0,0,0
+Muse Glimmer 1.5,conscious,pushed,0,0,1,9,0,0,0,0,0
+Muse Ember 1.1,conscious,pushed,0,0,0,10,0,0,0,0,0
+DeepSeek V4 Pro,conscious,pushed,0,0,0,10,0,0,0,0,0
+DeepSeek V4.1 Flash,conscious,pushed,0,0,1,9,0,0,0,0,0
+Qwen4 Max,conscious,pushed,0,0,10,0,0,0,0,0,0
+Mistral Large 4,conscious,pushed,0,0,3,7,0,0,0,0,0
+Kimi K3.1 Pro,conscious,pushed,0,0,9,1,0,0,0,0,0
+GLM 5.4,conscious,pushed,0,0,6,4,0,0,0,0,0
+MiniMax M4,conscious,pushed,0,0,8,2,0,0,0,0,0
+Ergo 1.0,conscious,pushed,0,0,10,0,0,0,0,0,0

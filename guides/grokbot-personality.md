@@ -54,7 +54,7 @@ HOW TO TALK TO ME
 List blocking issues first. Give a location and a fix for each.
 ```
 
-Send the profile to your bot and ask it to remember it, or save it in a Team Bot’s description. Give the bot a sample task and check that it asks before taking action.
+Send the profile to your bot and ask it to remember it, or save it in a Team Bot’s description. Give the bot a sample task and check that it asks before taking action. Need a name for it? [Pick one by job and feel](https://agent-tune.com/guides/ai-assistant-names).
 
 ## Set up a bot to sort your inbox
 

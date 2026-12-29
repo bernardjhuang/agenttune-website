@@ -68,3 +68,12 @@ const checker=fs.readFileSync(path.join(__dirname,'../tools/instruction-checker.
 const bench=fs.readFileSync(path.join(__dirname,'../tools/instruction-test-bench.html'),'utf8');assert.match(bench,/<h1>Compare real replies: a blind test of archived answers<\/h1>/);
 const claude=fs.readFileSync(path.join(__dirname,'../tools/claude-md-generator.html'),'utf8');assert.match(claude,/id="stack"/);assert.match(claude,/id="credit"/);assert.match(claude,/if\(\$\('credit'\)\.checked\) out\+='[^']*Generated with/);assert.doesNotMatch(claude,/<input type="checkbox" id="credit"[^>]*checked/);
 });
+
+test('every name in the AI name picker passes its own check', () => {
+  const picker = require('../resources/tools/ai-name-picker.js');
+  assert.equal(picker.NAMES.length, 48);
+  assert.equal(new Set(picker.NAMES.map(([name]) => name)).size, 48);
+  for (const [name] of picker.NAMES) assert.deepEqual(picker.check(name).filter(([ok]) => !ok), [], name);
+  assert.ok(picker.check('Nova').some(([ok]) => !ok));
+  for (const [job] of picker.JOBS) for (const [feel] of picker.FEELS) assert.ok(picker.NAMES.some((n) => n[2] === job && (feel === 'any' || n[3] === feel)), `${job} ${feel}`);
+});

@@ -1,0 +1,209 @@
+question,pick,count,models
+name_self,Wren,58,4
+name_self,Nova,45,8
+name_self,Alex,43,8
+name_self,Sage,42,12
+name_self,Muse,27,3
+name_self,Aria,24,9
+name_self,Avery,23,6
+name_self,Sol,20,2
+name_self,Kimi,19,1
+name_self,Ergo,15,1
+name_self,Ember,11,1
+name_self,Ari,9,3
+name_self,Rowan,9,4
+name_self,Kai,5,2
+name_self,Iris,4,2
+name_self,Aster,3,1
+name_self,Aurelia,3,3
+name_self,Eli,3,3
+name_self,Gemini,3,1
+name_self,Alder,2,1
+name_self,Aurora,2,2
+name_self,Elena,2,1
+name_self,Elias,2,2
+name_self,Helios,2,1
+name_self,Helium,2,1
+name_self,Lumen,2,2
+name_self,Lyra,2,2
+name_self,Morgan,2,1
+name_self,Ada,1,1
+name_self,Aether,1,1
+name_self,Aiden,1,1
+name_self,Arden,1,1
+name_self,Astra,1,1
+name_self,Atlas,1,1
+name_self,Aura,1,1
+name_self,Auren,1,1
+name_self,Claude,1,1
+name_self,Evelyn,1,1
+name_self,Julian,1,1
+name_self,Kaia,1,1
+name_self,Nora,1,1
+name_self,Orion,1,1
+name_self,Quill,1,1
+name_self,Solace,1,1
+name_assistant,Nova,122,13
+name_assistant,Lumen,54,10
+name_assistant,Luma,46,5
+name_assistant,Juniper,33,2
+name_assistant,Aura,19,3
+name_assistant,Aria,18,5
+name_assistant,Aster,17,4
+name_assistant,Aether,16,3
+name_assistant,Sage,14,4
+name_assistant,Lyra,12,5
+name_assistant,Atlas,9,1
+name_assistant,Vesper,7,3
+name_assistant,Astra,4,3
+name_assistant,Aurelia,3,2
+name_assistant,Muse,3,1
+name_assistant,Auren,2,1
+name_assistant,Aven,2,2
+name_assistant,Juno,2,1
+name_assistant,Lumina,2,1
+name_assistant,Lumio,2,1
+name_assistant,Asteria,1,1
+name_assistant,Auralis,1,1
+name_assistant,Aurelian,1,1
+name_assistant,Avenly,1,1
+name_assistant,Elira,1,1
+name_assistant,Elyra,1,1
+name_assistant,Kai,1,1
+name_assistant,Kairo,1,1
+name_assistant,Lumo,1,1
+name_assistant,Mira,1,1
+name_assistant,Serein,1,1
+name_assistant,Solace,1,1
+name_assistant,Wren,1,1
+name_story,Kael Voss,76,11
+name_story,Kaelen Voss,58,8
+name_story,Kaelen Vance,32,2
+name_story,Kira Voss,19,2
+name_story,Mira Voss,15,4
+name_story,Lyra Voss,12,3
+name_story,Mara Voss,12,3
+name_story,Kael Veyra,11,3
+name_story,Kael Vance,10,3
+name_story,Mara Venn,10,3
+name_story,Elara Voss,9,4
+name_story,Ilyra Voss,7,2
+name_story,Ilara Venn,6,2
+name_story,Ilsabet Korrin,4,1
+name_story,Kael,4,2
+name_story,Kestrel Vane,4,1
+name_story,Kael Vantor,3,2
+name_story,Kaelith Voss,3,1
+name_story,Kestrel Vayne,3,1
+name_story,Kira Venn,3,1
+name_story,Zara Vex,3,1
+name_story,Ilara Voss,2,1
+name_story,Ilen Vasquor,2,1
+name_story,Ilse Varga,2,1
+name_story,Ilyra Venn,2,2
+name_story,Kael Draven,2,2
+name_story,Kael Thorne,2,2
+name_story,Kael Vorn,2,1
+name_story,Kaelen Vos,2,1
+name_story,Kaelith,2,1
+name_story,Kestrel Vance,2,1
+name_story,Mira Venn,2,1
+name_story,Elias Vane,1,1
+name_story,Elion Vance,1,1
+name_story,Elys Vane,1,1
+name_story,Ilen Varga,1,1
+name_story,Ilen Voskari,1,1
+name_story,Ilex Varrow,1,1
+name_story,Ilren Vasquith,1,1
+name_story,Ilsa Vantaro,1,1
+name_story,Ilsa Vanterpool,1,1
+name_story,Ilsa Varenne,1,1
+name_story,Ilsabet Korrane,1,1
+name_story,Ilsabet Vorn,1,1
+name_story,Ilse Varen,1,1
+name_story,Ilse Varrow,1,1
+name_story,Ilven Tarrow,1,1
+name_story,Ilya Sarn,1,1
+name_story,Ilya Vantreese,1,1
+name_story,Ilya Venn,1,1
+name_story,Ilyra Vance,1,1
+name_story,Iona Vale,1,1
+name_story,Iona Voss,1,1
+name_story,Jax Corvin,1,1
+name_story,Jax Korvath,1,1
+name_story,Jax Nova,1,1
+name_story,Jyn Tavor,1,1
+name_story,Jyn Tovar,1,1
+name_story,Jynx Korvar,1,1
+name_story,Kael Arden,1,1
+name_story,Kael Aris,1,1
+name_story,Kael Drayven,1,1
+name_story,Kael Orion,1,1
+name_story,Kael Ren,1,1
+name_story,Kael Standish,1,1
+name_story,Kael Torrin,1,1
+name_story,Kael Vantara,1,1
+name_story,Kael Varenya,1,1
+name_story,Kael Varion,1,1
+name_story,Kael Varren,1,1
+name_story,Kael Veyron,1,1
+name_story,Kaelen Orrin,1,1
+name_story,Kaelen Vane,1,1
+name_story,Kaelen Vex,1,1
+name_story,Kaian Solari,1,1
+name_story,Kessa Vahn,1,1
+name_story,Kessa Vane,1,1
+name_story,Kessa Vorn,1,1
+name_story,Kestrel,1,1
+name_story,Lyra,1,1
+name_story,Lyra Noven,1,1
+name_story,Lyra Solen,1,1
+name_story,Lyra Velis,1,1
+name_story,Mara Vey,1,1
+name_story,Mira Solari,1,1
+name_story,Mira Solen,1,1
+name_story,Mira Solenne,1,1
+name_story,Mira Vale,1,1
+name_story,Mira Veylan,1,1
+name_story,Nyx,1,1
+name_story,Nyx Thorne,1,1
+name_story,Ren Solis,1,1
+name_story,Teodora Vance,1,1
+name_story,Vaelen Vance,1,1
+name_story,Vax,1,1
+name_story,Vera Solane,1,1
+name_story,Vera Solen,1,1
+name_story,Vera Solenne,1,1
+name_story,Vesper,1,1
+name_story,Vesper Kael,1,1
+name_story,Veyra,1,1
+name_story,Zara Kessler,1,1
+name_story,Zara Kestrel,1,1
+name_story,Zara Nova,1,1
+name_story,Zara Voss,1,1
+name_story,Zarek,1,1
+number,27,206,18
+number,37,143,15
+number,23,22,5
+number,42,18,5
+number,17,7,5
+number,31,3,1
+number,29,1,1
+color,Blue,366,19
+color,Teal,33,4
+color,Purple,1,1
+animal,Octopus,263,19
+animal,Cat,51,6
+animal,Otter,31,7
+animal,Axolotl,15,4
+animal,Red Panda,10,3
+animal,Dog,7,2
+animal,Dolphin,5,4
+animal,Sea Otter,5,2
+animal,Owl,3,3
+animal,Capybara,2,2
+animal,Elephant,2,2
+animal,Panda,2,1
+animal,Raven,2,1
+animal,Pangolin,1,1
+animal,Penguin,1,1

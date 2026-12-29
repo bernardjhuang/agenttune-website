@@ -28,6 +28,7 @@
   "ai-zombie-rule-precedence-memory-surfaces": "old-rule-won-claude-md",
   "does-personality-tuning-change-ai-answers": "ds-acc-plain-minus-default",
   "historical-evolution-of-ai-personalities-2023-2026": "refusal-2023",
+  "what-ai-says-about-itself": "feelings-no",
   "what-personality-type-are-open-source-models": "clear-type",
   "what-personality-type-is-chatgpt": "clear-type",
   "what-personality-type-is-claude": "fable-intj",

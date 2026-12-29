@@ -6,7 +6,7 @@ Source: https://agent-tune.com/about
 About AgentTune
 
 **Who:** [Bernard Huang](https://agent-tune.com/about/bernard-huang) built AgentTune and runs it. It is independent and self-funded: no sponsors, paid placements, lab grants or affiliate fees, and no affiliation with any AI lab.
-**What:** reproducible tests of 25 AI model families (93 checkpoints), 34 studies with open data, 68 MIT-licensed templates, 12 quizzes and 10 tools that run in your browser. What you type stays in your browser and is never sent to us; the quizzes and generator may keep a draft on your device for up to 7 days (see [Privacy](https://agent-tune.com/privacy)).
+**What:** reproducible tests of 25 AI model families (93 checkpoints), 35 studies with open data, 68 MIT-licensed templates, 12 quizzes and 10 tools that run in your browser. What you type stays in your browser and is never sent to us; the quizzes and generator may keep a draft on your device for up to 7 days (see [Privacy](https://agent-tune.com/privacy)).
 
 ## How to cite and what you can reuse
 
@@ -30,7 +30,7 @@ Huang, B. (2026). [Study title]. AgentTune. https://agent-tune.com/research/[stu
 
 ## How we run our experiments
 
-- **Fresh chats every time:** All [25 model profiles](https://agent-tune.com/models/) and 34 studies in our [Research Hub](https://agent-tune.com/research) are tested in clean, isolated sessions so earlier answers never carry over (87 primary checkpoints plus 6 limited-data checkpoints).
+- **Fresh chats every time:** All [25 model profiles](https://agent-tune.com/models/) and 35 studies in our [Research Hub](https://agent-tune.com/research) are tested in clean, isolated sessions so earlier answers never carry over (87 primary checkpoints plus 6 limited-data checkpoints).
 
 - **Independent grading:** Task studies use blind grading across separate AI models (12 with 3-model panels; 8 with automatic checks plus a disclosed single grader) alongside 14 direct survey and word-count studies. Read [How we test](https://agent-tune.com/methods).
 
@@ -44,10 +44,10 @@ Our 68 [Library templates](https://agent-tune.com/library/) (25 [specialist role
 
 ## Start exploring
 
-- [39 setup guides](https://agent-tune.com/guides/): exact settings paths for each assistant.
+- [45 setup guides](https://agent-tune.com/guides/): exact settings paths for each assistant.
 
 - [68 templates](https://agent-tune.com/library/): 25 specialist roles and 43 style templates.
 
-- [25 model profiles](https://agent-tune.com/models/) and [34 studies](https://agent-tune.com/research).
+- [25 model profiles](https://agent-tune.com/models/) and [35 studies](https://agent-tune.com/research).
 
 - [How we test](https://agent-tune.com/methods) and [for agents (MCP and datasets)](https://agent-tune.com/agents).

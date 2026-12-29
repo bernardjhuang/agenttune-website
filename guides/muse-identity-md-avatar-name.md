@@ -9,7 +9,7 @@ Source: https://agent-tune.com/guides/muse-identity-md-avatar-name
 
 Want the same avatar with a different reply style? Open [Identity → Soul](https://agent-tune.com/guides/muse-personality).
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/995796179982326/)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/995796179982326/)
 
 ## Copy an avatar request or a name
 
@@ -69,8 +69,10 @@ Change your name to Quill and your tagline to “Short drafts, sharp edits.” L
 | Tally | Counts the details so you don’t have to. | Lists, budgets and trackers |
 | Bramble | Pushes back kindly. | Second opinions |
 | Moss | Slow down, check twice. | Careful reviews |
-| Wren | Quick help, no fuss. | Everyday questions |
+| Pepper | Quick help, no fuss. | Everyday questions |
 | Compass | Points the way, you choose. | Planning and decisions |
+
+Want more to choose from? See [48 names by job and feel](https://agent-tune.com/guides/ai-assistant-names), with the ones AI models overuse.
 
 To type it yourself, save a copy of Identity.md, edit the name or tagline, then save and reopen Identity to check the result. A new name does not change how Muse replies. For that, [edit Soul.md](https://agent-tune.com/guides/muse-personality).
 
@@ -147,6 +149,8 @@ Yes. Go to Identity → Soul to edit tone and formatting rules separately, or as
 Check the options under Identity in your app. The Identity.md text editor alone does not confirm support for photo uploads.
 
 ## What changed
+
+- December 29, 2026 Replaced the name idea Wren with Pepper: Wren was the name AI models gave themselves most often in our December 2026 test.
 
 - December 22, 2026 Added six avatar requests to send in chat and six name and tagline ideas.
 

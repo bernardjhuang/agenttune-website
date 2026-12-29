@@ -301,5 +301,5 @@ Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha25
 ```
 
 [← What Personality Type Is ChatGPT?](https://agent-tune.com/research/what-personality-type-is-chatgpt)
-[Study 10 of 34](https://agent-tune.com/research)
+[Study 10 of 35](https://agent-tune.com/research)
 [What Personality Type Is Meta Muse? →](https://agent-tune.com/research/what-personality-type-is-muse)

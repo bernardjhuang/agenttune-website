@@ -15,6 +15,102 @@
   "language": "en-US",
   "items": [
     {
+      "id": "https://agent-tune.com/guides/ai-assistant-names",
+      "url": "https://agent-tune.com/guides/ai-assistant-names",
+      "external_url": "https://agent-tune.com/guides/ai-assistant-names.md",
+      "title": "AI Assistant Names: 48 Ideas, a Picker and a Name Check",
+      "summary": "Pick a name for your AI assistant or agent by job and feel, or check your own. Includes the names 20 AI models overuse and where to set it in each app.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "guide"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/guides/alexa-plus-personality-styles",
+      "url": "https://agent-tune.com/guides/alexa-plus-personality-styles",
+      "external_url": "https://agent-tune.com/guides/alexa-plus-personality-styles.md",
+      "title": "Alexa+ Personality Styles: Brief, Chill, Sweet and Sassy",
+      "summary": "Say “Alexa, change your personality style” or use the Alexa app. Compare all four Alexa+ styles, make replies shorter, and see what Siri lets you change.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "guide"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/guides/chatgpt-dots-name-look-behavior",
+      "url": "https://agent-tune.com/guides/chatgpt-dots-name-look-behavior",
+      "external_url": "https://agent-tune.com/guides/chatgpt-dots-name-look-behavior.md",
+      "title": "ChatGPT Dots: Change Your Dot’s Name, Look and Behavior",
+      "summary": "Change your ChatGPT dot’s name, shape, color or character, then paste one of six behavior rules. Web and phone steps, plus memory, voice and delete.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "guide"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/guides/hermes-agent-soul-md",
+      "url": "https://agent-tune.com/guides/hermes-agent-soul-md",
+      "external_url": "https://agent-tune.com/guides/hermes-agent-soul-md.md",
+      "title": "Hermes Agent SOUL.md: 6 Templates, Location, /personality",
+      "summary": "Copy one of six Hermes Agent SOUL.md templates into ~/.hermes/SOUL.md. Covers profiles, all 14 /personality presets and what to do if an edit doesn’t show.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "guide"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini",
+      "url": "https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini",
+      "external_url": "https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini.md",
+      "title": "Move AI Memory Between ChatGPT, Claude, Gemini and Muse",
+      "summary": "Copy one prompt to take your memory out of ChatGPT, Claude or Gemini, then import it into another app. Menu paths, limits and what doesn’t move.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "guide"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/guides/muse-identity-md-avatar-name",
+      "url": "https://agent-tune.com/guides/muse-identity-md-avatar-name",
+      "external_url": "https://agent-tune.com/guides/muse-identity-md-avatar-name.md",
+      "title": "How to Change Your Meta Muse Avatar and Name | Identity.md",
+      "summary": "Change your Meta Muse avatar, name or tagline by asking in chat or editing Identity.md. Copy one of six avatar requests or six name ideas, then check it.",
+      "date_published": "2026-11-05T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "guide"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis",
+      "url": "https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis",
+      "external_url": "https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis.md",
+      "title": "Stop ChatGPT’s Em Dashes, Closing Questions and Emojis",
+      "summary": "Paste one rule to stop em dashes, closing questions, praise, emojis, bullets or long answers. Tested on 11 models with 1,980 replies, with every result.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "guide"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/what-ai-says-about-itself",
+      "url": "https://agent-tune.com/research/what-ai-says-about-itself",
+      "external_url": "https://agent-tune.com/research/what-ai-says-about-itself.md",
+      "title": "What AI Says About Its Own Feelings, Consciousness and Name",
+      "summary": "We asked 20 AI models if they have feelings, are conscious or get lonely, then for a name, number and animal. None said yes to feelings. 27 won.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "research"
+      ]
+    },
+    {
       "id": "https://agent-tune.com/guides/ai-custom-instructions-character-limits",
       "url": "https://agent-tune.com/guides/ai-custom-instructions-character-limits",
       "external_url": "https://agent-tune.com/guides/ai-custom-instructions-character-limits.md",
@@ -212,18 +308,6 @@
       "external_url": "https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality.md",
       "title": "How to Change Meta AI's Personality (vs. Meta Muse Soul.md)",
       "summary": "Change Meta AI’s tone in WhatsApp, Instagram or Messenger with one line you can paste. See how Meta Muse saves the same rule in Soul.md, and how to move it.",
-      "date_published": "2026-11-05T12:00:00Z",
-      "date_modified": "2026-12-22T12:00:00Z",
-      "tags": [
-        "guide"
-      ]
-    },
-    {
-      "id": "https://agent-tune.com/guides/muse-identity-md-avatar-name",
-      "url": "https://agent-tune.com/guides/muse-identity-md-avatar-name",
-      "external_url": "https://agent-tune.com/guides/muse-identity-md-avatar-name.md",
-      "title": "How to Change Your Meta Muse Avatar and Name | Identity.md",
-      "summary": "Change your Meta Muse avatar, name or tagline by asking in chat or editing Identity.md. Copy one of six avatar requests or six name ideas, then check it.",
       "date_published": "2026-11-05T12:00:00Z",
       "date_modified": "2026-12-22T12:00:00Z",
       "tags": [

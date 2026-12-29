@@ -26,7 +26,7 @@ Next step
 | `USER.md` | Your name, timezone, tech stack, and schedule preferences (4,000-character cap). | Secrets or shared rules meant for teammates. |
 | `AGENTS.md` | Build/test commands, repo routines, and tool workflows. | Personal tone rules (keep those in `SOUL.md`). |
 
-Using Meta Muse too? Muse uses the same split with `Soul.md`, `Identity.md`, and `Memory.md` ([Meta Muse guide](https://agent-tune.com/guides/muse-personality)).
+Using Meta Muse too? Muse uses the same split with `Soul.md`, `Identity.md`, and `Memory.md` ([Meta Muse guide](https://agent-tune.com/guides/muse-personality)). Hermes Agent also reads a `SOUL.md` ([Hermes templates](https://agent-tune.com/guides/hermes-agent-soul-md)).
 
 ## Minimal production-ready SOUL.md template.
 

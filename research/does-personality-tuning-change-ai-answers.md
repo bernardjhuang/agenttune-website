@@ -381,5 +381,5 @@ Data: https://agent-tune.com/research/data/november-2026-prompt-comparison-resul
 ```
 
 [← Does Fictional Roleplay Hurt AI Accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
-[Study 34 of 34](https://agent-tune.com/research)
+[Study 35 of 35](https://agent-tune.com/research)
 [All Studies →](https://agent-tune.com/research)

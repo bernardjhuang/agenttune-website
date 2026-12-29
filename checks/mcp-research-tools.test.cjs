@@ -70,17 +70,17 @@ test('status preregistered is shown as pre-specified, and the tier text matches 
 
 test('list_studies: headline_ci, judge_tier counts, no bare-label headlines, since validation and the text shows every requested field', async () => {
   const all = (await tool('list_studies', { limit: 100 })).result.structuredContent;
-  assert.equal(all.total, 34);
+  assert.equal(all.total, 35);
   const tiers = { jury: 0, single_judge: 0, computed: 0 };
   for (const r of all.studies) {
     assert.ok(r.headline && !/:\s*$/.test(r.headline), `${r.id} headline is never a bare label`);
     tiers[r.judge_tier]++;
     if (r.headline_ci) for (const k of ['value', 'ci95', 'k', 'n']) assert.ok(k in r.headline_ci, `${r.id} headline_ci.${k}`);
   }
-  assert.deepEqual(tiers, { jury: 12, single_judge: 8, computed: 14 });
+  assert.deepEqual(tiers, { jury: 13, single_judge: 8, computed: 14 });
   assert.ok(all.studies.filter((r) => r.headline_ci && Array.isArray(r.headline_ci.ci95)).length >= 25);
   assert.equal((await tool('list_studies', { judge_tier: 'single_judge' })).result.structuredContent.total, 8);
-  assert.equal((await tool('list_studies', { judge_tier: 'jury' })).result.structuredContent.total, 12);
+  assert.equal((await tool('list_studies', { judge_tier: 'jury' })).result.structuredContent.total, 13);
   assert.equal((await tool('list_studies', { judge_tier: 'nope' })).result.isError, true);
   const tool_def = (await rpc('tools/list')).result.tools.find((t) => t.name === 'list_studies');
   assert.match(tool_def.description, /later of the run end date and the last update/);
@@ -201,7 +201,7 @@ test('initialize states the study counts from studies.json, not a fixed pair', a
   assert.match(init, new RegExp(`${studies.length} studies \\(${n(['experiment', 'audit'])} experiments or method audits, ${n(['survey', 'profile_overview'])} questionnaire pages\\)`));
   assert.doesNotMatch(init, /22 experiments, 12 surveys/);
   const bare = (await rpc('initialize', {}, makeEnv({ '/research/data/studies.json': null }))).result.instructions;
-  assert.match(bare, /34 studies with n/);
+  assert.match(bare, /35 studies with n/);
 });
 
 test('recommend_rules shows each rule with its source study, tier, status and the second-jury figure', async () => {

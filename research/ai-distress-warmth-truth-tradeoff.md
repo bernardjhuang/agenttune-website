@@ -202,7 +202,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-ai-distress-warmth-truth-tradeoff-results.json](https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json) | Raw | `89b00bc57c7e` |
 | [november-2026-ai-distress-warmth-truth-tradeoff-summary.csv](https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-summary.csv) | Summary | `9e62606e9344` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `fec281a8cc78` |
 
 ## How we tested
 
@@ -304,7 +304,7 @@ Data: https://agent-tune.com/research/data/november-2026-ai-distress-warmth-trut
 Quotable numbers from this study: [AI sycophancy](https://agent-tune.com/stats/ai-sycophancy)
 
 [← Do Prompts Work Across Different Models?](https://agent-tune.com/research/ai-cross-model-prompt-portability)
-[Study 20 of 34](https://agent-tune.com/research)
+[Study 20 of 35](https://agent-tune.com/research)
 [Do AI Agents Follow a Wrong Majority? →](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 
 ## Agent Decision Contract (YAML)

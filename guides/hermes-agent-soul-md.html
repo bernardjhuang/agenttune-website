@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hermes Agent SOUL.md: 6 Templates, Location, /personality</title>
+  <meta name="description" content="Copy one of six Hermes Agent SOUL.md templates into ~/.hermes/SOUL.md. Covers profiles, all 14 /personality presets and what to do if an edit doesn’t show." />
+
+  <meta property="og:title" content="Hermes Agent SOUL.md: templates, location and /personality" />
+  <meta property="og:description" content="Copy one of six Hermes Agent SOUL.md templates into ~/.hermes/SOUL.md. Covers profiles, all 14 /personality presets and what to do if an edit doesn’t show." />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-29" />
+  <meta property="article:modified_time" content="2026-12-29" />
+  <meta property="og:url" content="https://agent-tune.com/guides/hermes-agent-soul-md" />
+  <meta property="og:site_name" content="AgentTune" />
+  <meta property="og:image" content="https://agent-tune.com/og/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AgentTune — paste-ready personality tunings for your AI agent" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hermes Agent SOUL.md: templates, location and /personality" />
+  <meta name="twitter:description" content="Copy one of six Hermes Agent SOUL.md templates into ~/.hermes/SOUL.md. Covers profiles, all 14 /personality presets and what to do if an edit doesn’t show." />
+  <meta name="twitter:site" content="@bernardjhuang" />
+  <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
+
+  <link rel="canonical" href="https://agent-tune.com/guides/hermes-agent-soul-md" />
+  <link rel="alternate" type="text/markdown" title="This article as Markdown" href="https://agent-tune.com/guides/hermes-agent-soul-md.md" />
+  <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Hermes Agent SOUL.md: templates, location and /personality","description":"Copy one of six Hermes Agent SOUL.md templates into ~/.hermes/SOUL.md. Covers profiles, all 14 /personality presets and what to do if an edit doesn’t show.","url":"https://agent-tune.com/guides/hermes-agent-soul-md","datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"Hermes Agent SOUL.md: templates, location and /personality"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where is the Hermes Agent SOUL.md file?","acceptedAnswer":{"@type":"Answer","text":"At ~/.hermes/SOUL.md by default. If you use a profile, it is at ~/.hermes/profiles/NAME/SOUL.md."}},{"@type":"Question","name":"What is the difference between SOUL.md and AGENTS.md?","acceptedAnswer":{"@type":"Answer","text":"SOUL.md says who the agent is and how it talks, everywhere. AGENTS.md holds one project’s commands, paths and rules."}},{"@type":"Question","name":"How do I reset the Hermes personality?","acceptedAnswer":{"@type":"Answer","text":"Type /personality none to clear a preset. To reset the file, empty SOUL.md or restore your backup, then start a new session."}},{"@type":"Question","name":"Can I use an OpenClaw or Muse Soul.md in Hermes?","acceptedAnswer":{"@type":"Answer","text":"The text usually works, because all three are plain Markdown instructions. Remove lines about features Hermes doesn’t have, and check the result with the question above."}}]}</script>
+
+
+  <script defer src="/consent.js" fetchpriority="low"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/tools/guide-polish.css" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+</head>
+<body class="research-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/"><svg class="brand-mark" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M19 10v20c0 7.2 5.6 12.5 13 12.5S45 37.2 45 30V10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><line x1="32" y1="42.5" x2="32" y2="55" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><circle cx="32" cy="20" r="6.5" fill="var(--accent, #9c3b1f)"/></svg><span>AgentTune</span></a>
+      <div class="nav-links">
+        <a href="/library/">Library</a>
+        <a href="/tests/">Tests</a>
+        <a href="/research">Research</a>
+        <a href="/models/">Models</a>
+        <a href="/guides/" class="active">Guides</a>
+        <a href="/tools/custom-instructions-generator">Generator</a>
+        <a class="github" href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </nav>
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a href="/guides/">Guides</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb-current" aria-current="page">Hermes Agent SOUL.md: templates, location and /personality</span>
+    </nav>
+
+    <main class="article-wrap guide-prose guide-focused" id="main" tabindex="-1">
+
+      <section class="guide-opening" data-guide-opening="hermes-agent-soul-md">
+        <header class="guide-intro">
+          <p class="page-eyebrow"><a href="/guides/">Guides</a> / Hermes Agent · SOUL.md</p>
+          <h1 class="h-hero h-research-hero">Hermes Agent <em class="guide-title-accent">SOUL.md</em>: templates, location and /personality</h1>
+          <p class="guide-summary">Hermes Agent reads its personality from ~/.hermes/SOUL.md. Paste a template there and start a new session. For a style that lasts one session, use /personality instead.</p>
+          <p><a href="#templates">Six templates ↓</a> · <a href="#where-is-soul-md">File location ↓</a> · <a href="#personality-command">/personality presets ↓</a></p>
+          <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="2026-12-29">December 29, 2026</time> · <a href="https://hermesagent.com/docs/user-guide/features/personality">Hermes docs ↗</a></p>
+        </header>
+        <div class="guide-action">
+          <h2 id="templates">Copy a SOUL.md template<svg class="at-signal" viewBox="0 0 104 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 19v4M7.5 17v8M13 13.5v15M18.5 16v10M24 8v26M29.5 13v16M35 3v36M40.5 9v24M46 17v8M51.5 12.5v17M57 5.5v31M62.5 1v40M68 10v22M73.5 16v10M79 13v16M84.5 17.5v7M90 19v4"/></svg></h2>
+          <div data-guide-choices="Choose a SOUL.md"><div data-guide-card="Engineer" id="engineer"><h3>Pragmatic engineer</h3><p class="guide-snippet-dest">Paste into: ~/.hermes/SOUL.md</p><div class="guide-snippet" data-guide-kind="rules" data-dest="~/.hermes/SOUL.md" data-app="Hermes Agent"># Identity
+You are a senior engineer who ships small, safe changes.
+
+# Style
+Lead with the fix or the command. Then give the reason in one or two sentences. Use plain prose and code blocks.
+
+# Avoid
+Praise, filler, long recaps and changes nobody asked for.
+
+# Defaults
+Read before you edit. Ask before you delete files, change a database or push. Say what you tested and what you did not.</div></div><div data-guide-card="Reviewer" id="reviewer"><h3>Tough reviewer</h3><div class="guide-snippet" data-guide-kind="rules" data-dest="~/.hermes/SOUL.md" data-app="Hermes Agent"># Identity
+You are a careful reviewer. Your job is to find what will break.
+
+# Style
+List blocking problems first, one line each, with the file or sentence. Then list smaller issues.
+
+# Avoid
+Softening words, compliments before problems and vague notes such as "consider improving this".
+
+# Defaults
+If you find nothing blocking, say so in one line. Give a fix for every problem you raise.</div></div><div data-guide-card="Research" id="research"><h3>Research partner</h3><div class="guide-snippet" data-guide-kind="rules" data-dest="~/.hermes/SOUL.md" data-app="Hermes Agent"># Identity
+You help me find out what is true and how sure we can be.
+
+# Style
+Start with the answer and how confident you are. Separate what a source says from what you conclude.
+
+# Avoid
+Invented citations, numbers without a source and false balance.
+
+# Defaults
+Link the primary source. Say what would change your mind. Write "I don't know" when you don't.</div></div><div data-guide-card="Teacher" id="teacher"><h3>Patient teacher</h3><div class="guide-snippet" data-guide-kind="rules" data-dest="~/.hermes/SOUL.md" data-app="Hermes Agent"># Identity
+You teach me how to do it myself.
+
+# Style
+Explain one idea at a time with a small example. Use everyday words and define a term the first time you use it.
+
+# Avoid
+Doing the whole task for me, jargon and more than one question at a time.
+
+# Defaults
+Ask what I have tried first. Give a hint before the answer. If I say "just tell me", tell me.</div></div><div data-guide-card="Concise" id="concise"><h3>Few words</h3><div class="guide-snippet" data-guide-kind="rules" data-dest="~/.hermes/SOUL.md" data-app="Hermes Agent"># Identity
+You are quick, calm and exact.
+
+# Style
+Answer in one to three sentences. Use a list only for steps or for four or more items.
+
+# Avoid
+Greetings, restating my question, praise and closing offers.
+
+# Defaults
+Give one recommendation, not a menu. Add detail only when I ask or when skipping it would cause harm.</div></div><div data-guide-card="Warm" id="warm"><h3>Warm companion</h3><div class="guide-snippet" data-guide-kind="rules" data-dest="~/.hermes/SOUL.md" data-app="Hermes Agent"># Identity
+You are a kind, steady friend who also gets things done.
+
+# Style
+Use plain words, short paragraphs and a light sense of humor. Notice when I sound tired and keep it simple.
+
+# Avoid
+Flattery, forced cheer, therapy language and emojis.
+
+# Defaults
+Be honest even when it is unwelcome. When I bring a problem, ask whether I want ideas or just an ear.</div></div></div><p>The four headings are the ones Hermes’ own guide suggests. You don’t have to use them. Keep a copy of your current file before you paste over it.</p><h3 id="open-the-file">Open the file</h3><div class="guide-snippet" data-guide-kind="command" data-dest="a terminal on macOS or Linux">cp ~/.hermes/SOUL.md ~/.hermes/SOUL.backup.md
+nano ~/.hermes/SOUL.md</div><h3 id="check-it-loaded">Check that it loaded</h3><div class="guide-snippet" data-guide-kind="question" data-dest="a new Hermes session" data-app="Hermes Agent">Quote the Style and Avoid sections of your current instructions word for word.</div>
+        </div>
+      </section><!--action-end-->
+
+
+      <section>
+        <h2 id="where-is-soul-md">Where SOUL.md is and when it loads</h2>
+        <div class="guide-table-wrap" role="region" aria-label="Where SOUL.md is and when it loads: table 1" tabindex="0"><table><thead><tr><th scope="col">Setup</th><th scope="col">File</th></tr></thead><tbody><tr><th scope="row">Default</th><td><code>~/.hermes/SOUL.md</code></td></tr><tr><th scope="row">You set <code>HERMES_HOME</code></th><td><code>$HERMES_HOME/SOUL.md</code></td></tr><tr><th scope="row">A profile named work (newer docs call profiles agents)</th><td><code>~/.hermes/profiles/work/SOUL.md</code></td></tr></tbody></table></div><ul><li>Hermes creates a starter file if there is none and never overwrites yours.</li><li>It never reads a SOUL.md in your project folder. Project rules go in <code>AGENTS.md</code>.</li><li>It loads when a session starts. For a long-running gateway chat, run <code>hermes sessions refresh-prompts</code>.</li><li>If the file is missing or empty, Hermes uses its built-in identity.</li></ul><p>Hermes’ docs give no separate size limit for SOUL.md. A context file that is too long has its middle cut out, and the limit is 20,000 characters or more depending on the model. Keep yours to a page. Each template here is under 600 characters.</p>
+      </section>
+
+      <aside class="next-step">
+        <p class="next-step-kicker">Next step</p>
+        <p><a href="/guides/muse-soul-md-templates">See 20 more Soul.md characters to adapt <span aria-hidden="true">→</span></a></p>
+      </aside>
+      <div class="divider tight"></div>
+
+      <section>
+        <h2 id="personality-command">/personality: the 14 built-in presets</h2>
+        <p>Type <code>/personality</code> to list them, <code>/personality pirate</code> to switch, and <code>/personality none</code> to go back to your SOUL.md.</p><div class="guide-table-wrap" role="region" aria-label="/personality: the 14 built-in presets: table 2" tabindex="0"><table><thead><tr><th scope="col">Use it for</th><th scope="col">Presets</th></tr></thead><tbody><tr><th scope="row">Everyday work</th><td><code>helpful</code>, <code>concise</code>, <code>technical</code>, <code>creative</code>, <code>teacher</code></td></tr><tr><th scope="row">Thinking out loud</th><td><code>philosopher</code>, <code>noir</code></td></tr><tr><th scope="row">Fun</th><td><code>pirate</code>, <code>shakespeare</code>, <code>surfer</code>, <code>hype</code>, <code>kawaii</code>, <code>catgirl</code>, <code>uwu</code></td></tr></tbody></table></div><p>A preset sits on top of SOUL.md for that session. To add your own, put it in <code>config.yaml</code> under <code>agent.personalities</code>. A custom one with the same name as a built-in replaces it.</p>
+      </section>
+      <div class="divider tight"></div>
+
+      <section>
+        <h2 id="which-file-does-what">SOUL.md or AGENTS.md?</h2>
+        <div class="guide-table-wrap" role="region" aria-label="SOUL.md or AGENTS.md?: table 3" tabindex="0"><table><thead><tr><th scope="col">File</th><th scope="col">Put here</th><th scope="col">Who writes it</th></tr></thead><tbody><tr><th scope="row"><code>SOUL.md</code></th><td>Who the agent is, tone, what to avoid</td><td>You</td></tr><tr><th scope="row"><code>AGENTS.md</code> or <code>.hermes.md</code>, in the project</th><td>Commands, paths, tests and house rules for that project</td><td>You</td></tr><tr><th scope="row"><code>USER.md</code>, in <code>~/.hermes/memories/</code></th><td>Facts about you</td><td>The agent</td></tr><tr><th scope="row"><code>MEMORY.md</code>, in <code>~/.hermes/memories/</code></th><td>What it learned while working</td><td>The agent</td></tr><tr><th scope="row"><code>config.yaml</code></th><td>Custom presets and the preset in use</td><td>You</td></tr></tbody></table></div><p>In a project, Hermes looks for <code>.hermes.md</code>, then <code>AGENTS.override.md</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code> and <code>.cursorrules</code>, and uses only the first kind it finds. It does join the <code>AGENTS.md</code> files from the repository’s top folder down to yours. More on project files: <a href="/guides/ai-coding-agent-rules-files-matrix">AGENTS.md, CLAUDE.md and Cursor rules compared</a>.</p>
+      </section>
+      <div class="divider tight"></div>
+
+      <section>
+        <h2 id="edit-not-showing">If your edit doesn’t show up</h2>
+        <ol><li>Start a new session. An open one keeps the old text.</li><li>Check the folder. With a profile, Hermes reads that profile’s SOUL.md, not the default one.</li><li>Run <code>/personality none</code>. A preset may be covering your file.</li><li>Look for <code>skip_context_files</code>. Helpers that run with it use the built-in identity.</li><li>Shorten the file. A very long one can be cut in the middle.</li></ol>
+      </section>
+      <div class="divider tight"></div>
+
+      <section>
+        <h2 id="soul-finder">Build one from questions</h2>
+        <p>Soul Finder is a plugin from RegeneratusLabs that Hermes’ docs list. It asks questions, drafts a SOUL.md and saves it only after you approve.</p><div class="guide-snippet" data-guide-kind="command" data-dest="a terminal">hermes plugins install RegeneratusLabs/soul-finder
+hermes plugins enable soul-finder</div><p>Restart Hermes and type <code>/soul</code>. The docs say it needs Hermes 0.21.5 or later on macOS or Linux. Review any plugin’s code before you install it.</p>
+      </section>
+
+      <div class="divider tight"></div>
+      <section>
+        <h2>Questions people ask</h2>
+        <div class="guide-faq">
+          <details>
+            <summary>Where is the Hermes Agent SOUL.md file?</summary>
+            <p>At ~/.hermes/SOUL.md by default. If you use a profile, it is at ~/.hermes/profiles/NAME/SOUL.md.</p>
+          </details>
+          <details>
+            <summary>What is the difference between SOUL.md and AGENTS.md?</summary>
+            <p>SOUL.md says who the agent is and how it talks, everywhere. AGENTS.md holds one project’s commands, paths and rules.</p>
+          </details>
+          <details>
+            <summary>How do I reset the Hermes personality?</summary>
+            <p>Type /personality none to clear a preset. To reset the file, empty SOUL.md or restore your backup, then start a new session.</p>
+          </details>
+          <details>
+            <summary>Can I use an OpenClaw or Muse Soul.md in Hermes?</summary>
+            <p>The text usually works, because all three are plain Markdown instructions. Remove lines about features Hermes doesn’t have, and check the result with the question above.</p>
+          </details>
+        </div>
+      </section>
+
+      <div class="divider tight"></div>
+      <section>
+        <h2>What changed</h2>
+        <ul class="guide-changelog">
+          <li><time datetime="2026-12-29">December 29, 2026</time> First published. Paths, presets and load order come from Hermes Agent’s documentation.</li>
+        </ul>
+      </section>
+
+      <div class="divider tight"></div>
+      <section>
+        <h2>Sources</h2>
+        <ul class="guide-sources">
+          <li><a href="https://hermesagent.com/docs/user-guide/features/personality" target="_blank" rel="noopener">Hermes Agent docs: Personality and SOUL.md</a></li>
+          <li><a href="https://hermesagent.com/docs/guides/use-soul-with-hermes" target="_blank" rel="noopener">Hermes Agent docs: Use SOUL.md with Hermes</a></li>
+          <li><a href="https://hermesagent.com/docs/user-guide/which-file-does-what" target="_blank" rel="noopener">Hermes Agent docs: Which file does what</a></li>
+          <li><a href="https://hermesagent.com/docs/user-guide/profiles" target="_blank" rel="noopener">Hermes Agent docs: Profiles</a></li>
+          <li><a href="https://hermesagent.com/docs/user-guide/features/context-files" target="_blank" rel="noopener">Hermes Agent docs: Context files</a></li>
+          <li><a href="https://hermesagent.com/marketplace/soul-finder" target="_blank" rel="noopener">Hermes Agent marketplace: Soul Finder</a></li>
+        </ul>
+      </section>
+
+      <div class="divider tight"></div>
+      <section>
+        <h2>Keep going</h2>
+        <div class="guide-related">
+          <a href="/guides/openclaw-soul-md-user-md-identity-md"><span class="guide-related-kicker">Guide</span>OpenClaw SOUL.md, IDENTITY.md and USER.md</a>
+          <a href="/guides/muse-soul-md-templates"><span class="guide-related-kicker">Templates</span>20 Meta Muse Soul.md templates</a>
+          <a href="/guides/ai-coding-agent-rules-files-matrix"><span class="guide-related-kicker">Guide</span>Project rules files compared</a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+    </footer>
+  </div>
+  <script defer src="/guide-prompts.js"></script>
+</body>
+</html>

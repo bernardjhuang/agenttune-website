@@ -312,5 +312,5 @@ Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/d
 ```
 
 [← Attachment Styles Across 25 Models](https://agent-tune.com/research/ai-attachment-styles)
-[Study 8 of 34](https://agent-tune.com/research)
+[Study 8 of 35](https://agent-tune.com/research)
 [What Personality Type Is ChatGPT? →](https://agent-tune.com/research/what-personality-type-is-chatgpt)

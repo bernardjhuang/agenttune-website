@@ -16,7 +16,7 @@
     "build:research": "node tools/build-research.js",
     "build:tools": "node tools/build-tools.js",
     "build:og": "node tools/generate-og.js && node tools/generate-og-site.js",
-    "build:content": "node tools/ai-politics/build-page.js && node tools/generate-test-specs.js && node tools/build-quizzes.js && node tools/build-guides.js && node tools/model-profiles/build-atlas.js --promote && node tools/build-evidence.js && node tools/build-research-articles.js && node tools/build-research.js && node tools/build-model-profiles.js && node tools/analyze-specialist-roles.js && node tools/build-specialist-roles.js && node tools/build-labs.js && node tools/build-stats.js --images && node tools/generate-library.js && node tools/build-agent-resources.js && node tools/build-output-styles.js && node tools/generate-og-site.js"
+    "build:content": "node tools/ai-politics/build-page.js && node tools/ai-self-description/build-page.js && node tools/generate-test-specs.js && node tools/build-quizzes.js && node tools/build-guides.js && node tools/model-profiles/build-atlas.js --promote && node tools/build-evidence.js && node tools/build-research-articles.js && node tools/build-research.js && node tools/build-model-profiles.js && node tools/analyze-specialist-roles.js && node tools/build-specialist-roles.js && node tools/build-labs.js && node tools/build-stats.js --images && node tools/generate-library.js && node tools/build-agent-resources.js && node tools/build-output-styles.js && node tools/generate-og-site.js"
   },
   "devDependencies": {
     "wrangler": "^4.94.0"

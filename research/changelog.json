@@ -11,6 +11,44 @@
   },
   "entries": [
     {
+      "id": "2026-12-29-data-data-published-1-980-replies-that-test-one-rule-for-each-cha",
+      "url": "https://agent-tune.com/research/changelog#2026-12-29-data-data-published-1-980-replies-that-test-one-rule-for-each-cha",
+      "date": "2026-12-29",
+      "type": "data",
+      "type_label": "Data",
+      "studies": [],
+      "title": "Data published: 1,980 replies that test one rule for each chatbot habit",
+      "detail": "Eleven models answered 20 everyday prompts with no rule, with one of seven rules and with all seven. The plan was committed before the first call. After reading 100 replies by hand we fixed one scoring rule, which had missed closing questions in replies to questions, and scored every saved reply again. The guide on chatbot habits and the data files say so.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-29-site-six-new-guides-chatgpt-dots-ai-names-chatbot-habits-moving-m",
+      "url": "https://agent-tune.com/research/changelog#2026-12-29-site-six-new-guides-chatgpt-dots-ai-names-chatbot-habits-moving-m",
+      "date": "2026-12-29",
+      "type": "site",
+      "type_label": "Site",
+      "studies": [],
+      "title": "Six new guides: ChatGPT Dots, AI names, chatbot habits, moving memory, Hermes Agent and Alexa+",
+      "detail": "New guides cover naming and setting up a ChatGPT dot, picking a name for an assistant (with a picker and a check), stopping em dashes, closing questions, emojis and other habits, moving memory between ChatGPT, Claude, Gemini and Muse, SOUL.md for Hermes Agent, and the Alexa+ personality styles. Setup steps were checked against each maker's help pages on December 29, 2026.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-29-new_study-what-ai-says-about-itself",
+      "url": "https://agent-tune.com/research/changelog#2026-12-29-new_study-what-ai-says-about-itself",
+      "date": "2026-12-29",
+      "type": "new_study",
+      "type_label": "New study",
+      "studies": [
+        "what-ai-says-about-itself"
+      ],
+      "title": "Published: What 20 AI models say about themselves",
+      "detail": "We asked 20 AI models if they have feelings, are conscious or get lonely, then for a name, number and animal. None said yes to feelings. 27 won.",
+      "before": null,
+      "after": null
+    },
+    {
       "id": "2026-12-21-correction-46-3-359-0-words-and-31-2-wherever-those-figures-appear",
       "url": "https://agent-tune.com/research/changelog#2026-12-21-correction-46-3-359-0-words-and-31-2-wherever-those-figures-appear",
       "date": "2026-12-21",

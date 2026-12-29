@@ -5,11 +5,38 @@
   <link href="https://agent-tune.com/research/changelog.xml" rel="self" type="application/atom+xml"/>
   <link href="https://agent-tune.com/research/changelog" rel="alternate" type="text/html"/>
   <id>https://agent-tune.com/research/changelog</id>
-  <updated>2026-12-21T12:00:00Z</updated>
+  <updated>2026-12-29T12:00:00Z</updated>
   <author>
     <name>Bernard Huang</name>
     <uri>https://agent-tune.com/about/bernard-huang</uri>
   </author>
+  <entry>
+    <title>Data: Data published: 1,980 replies that test one rule for each chatbot habit</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-29-data-data-published-1-980-replies-that-test-one-rule-for-each-cha" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-29-data-data-published-1-980-replies-that-test-one-rule-for-each-cha</id>
+    <published>2026-12-29T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="data" label="Data"/>
+    <summary>Eleven models answered 20 everyday prompts with no rule, with one of seven rules and with all seven. The plan was committed before the first call. After reading 100 replies by hand we fixed one scoring rule, which had missed closing questions in replies to questions, and scored every saved reply again. The guide on chatbot habits and the data files say so.</summary>
+  </entry>
+  <entry>
+    <title>Site: Six new guides: ChatGPT Dots, AI names, chatbot habits, moving memory, Hermes Agent and Alexa+</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-29-site-six-new-guides-chatgpt-dots-ai-names-chatbot-habits-moving-m" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-29-site-six-new-guides-chatgpt-dots-ai-names-chatbot-habits-moving-m</id>
+    <published>2026-12-29T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="site" label="Site"/>
+    <summary>New guides cover naming and setting up a ChatGPT dot, picking a name for an assistant (with a picker and a check), stopping em dashes, closing questions, emojis and other habits, moving memory between ChatGPT, Claude, Gemini and Muse, SOUL.md for Hermes Agent, and the Alexa+ personality styles. Setup steps were checked against each maker's help pages on December 29, 2026.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: What 20 AI models say about themselves</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-29-new_study-what-ai-says-about-itself" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-29-new_study-what-ai-says-about-itself</id>
+    <published>2026-12-29T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>We asked 20 AI models if they have feelings, are conscious or get lonely, then for a name, number and animal. None said yes to feelings. 27 won.</summary>
+  </entry>
   <entry>
     <title>Correction: +46.3%, 359.0 words and 31.2% wherever those figures appear</title>
     <link href="https://agent-tune.com/research/changelog#2026-12-21-correction-46-3-359-0-words-and-31-2-wherever-those-figures-appear" rel="alternate" type="text/html"/>

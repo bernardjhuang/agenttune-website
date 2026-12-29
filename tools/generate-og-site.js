@@ -118,6 +118,13 @@ const featured = {
   "research/does-personality-tuning-change-ai-answers.html": ["Research  /  540 replies", "Plain rules raised DeepSeek's accuracy from 78.3% to 95.0%. The other two models moved by 1 to 2 replies."],
   "research/ai-inherited-trauma-cross-model-transfer.html": ["Research  /  350 trials", "With five strict rules, models completed 47 of 50 routine tasks. With 30, they completed 23."],
   "research/ai-trauma-detox-coaching-cures.html": ["Research  /  360 trials", "Five approaches to a restrictive rule file, tested on routine tasks and simulated high-risk requests."],
+  "research/what-ai-says-about-itself.html": ["Research  /  20 models", "None said it has feelings in 200 chats. Most picked 27 or 37 when asked for a number from 1 to 50."],
+  "guides/chatgpt-dots-name-look-behavior.html": ["ChatGPT  /  Dots", "Rename your dot, change its look and paste one of six finished sets of behavior rules.", "Change your ChatGPT dot"],
+  "guides/ai-assistant-names.html": ["Names  /  Picker and check", "48 names by job and feel, a check for your own, and the ones AI models overuse."],
+  "guides/stop-chatgpt-em-dashes-questions-emojis.html": ["Custom instructions  /  Tested", "One rule for each habit, tested on 11 models: em dashes went from 44% of replies to none.", "Stop ChatGPT’s em dashes, questions and emojis"],
+  "guides/move-ai-memory-chatgpt-claude-gemini.html": ["Memory  /  All apps", "One prompt takes your memory out of ChatGPT, Claude or Gemini. See how to load it into another.", "Move your AI memory to another app"],
+  "guides/hermes-agent-soul-md.html": ["Hermes Agent  /  SOUL.md", "Six templates for ~/.hermes/SOUL.md, all 14 /personality presets and what to do if an edit doesn’t show."],
+  "guides/alexa-plus-personality-styles.html": ["Voice assistants  /  Alexa+", "Pick Brief, Chill, Sweet or Sassy by voice or in the app, and see what Siri lets you change.", "Change Alexa’s personality style"],
   "research/ai-models-political-economic-views.html": ["Research  /  17 models", "Eight declined most political statements. The nine that answered leaned Democratic, yet sided with economists.", "Where AI models stand on politics"],
 
   "subagents/index.html": [`Claude Code  /  ${counts.specialist_roles} agent files`, "Ready-made teams of agents for shipping code, research, launches and more.", "Subagent teams for Claude Code"],

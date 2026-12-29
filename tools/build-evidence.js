@@ -238,6 +238,11 @@ function describeFile(p, role, studies) {
   const base = path.posix.basename(p);
   if (p === 'research/data/studies.json') return 'All studies in one file: question, status, headline numbers with 95% intervals, limits, flags, data files and citation for each.';
   if (/^research\/data\/evidence\//.test(p)) return 'Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.';
+  // The chatbot-habits test backs a guide (/guides/stop-chatgpt-em-dashes-questions-emojis), not a study page.
+  if (/-ai-habits-replies\.json$/.test(p)) return 'Every reply in the chatbot-habits test (1,980 records): model, prompt, which rule was set, the reply text and the habits our code found in it.';
+  if (/-ai-habits-by-model\.csv$/.test(p)) return 'Chatbot-habits test, one row per model and habit: replies that showed the habit with no rule, with its own rule and with all seven rules.';
+  if (/-ai-habits-summary\.json$/.test(p)) return 'Chatbot-habits test: how often each habit appeared with no rule, its own rule and all seven rules, with 95% intervals and the scoring correction.';
+  if (/-ai-habits-instrument\.json$/.test(p)) return 'Chatbot-habits test: the 20 prompts, the seven rules, the models and the settings, fixed before the run.';
   if (/-agreement\.json$/.test(p)) return 'Second-jury result for this study: agreement by label and the headline checks, original judge against the three-family jury.';
   if (/-labels\.json$/.test(p)) return "Every juror's verdict for each re-graded reply, with the original judge's label.";
   if (/(^|\/)README\.md$/i.test(base)) return 'Plain-language guide to the files in this folder.';

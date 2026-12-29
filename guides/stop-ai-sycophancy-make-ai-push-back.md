@@ -33,7 +33,7 @@ This block adds rules about praise and weak plans. We adapted it and have not te
 - Separate verified facts from inferences, and state uncertainty plainly in one sentence.
 ```
 
-Want a full profile built around direct critique? Browse our **Low Agreeableness**, **DISC Dominance (D)**, **Enneagram Type 8**, and **ENTP / INTJ** files in the [Tuning Library](https://agent-tune.com/library/) or customize your own in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator).
+Want a full profile built around direct critique? Browse our **Low Agreeableness**, **DISC Dominance (D)**, **Enneagram Type 8**, and **ENTP / INTJ** files in the [Tuning Library](https://agent-tune.com/library/) or customize your own in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator). Want to stop praise, closing questions or em dashes too? See [seven tested rules](https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis).
 
 Next step
 

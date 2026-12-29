@@ -505,7 +505,7 @@
   ['Task','Review code','/library/#find-task=code'],
   ['Task','Check sources','/library/#find-task=sources'],
   ['Task','Check prompt length, character limits and bytes','/guides/ai-custom-instructions-character-limits'],
-  ['Hub','Home','/'],['Hub','Specialist roles library (25 roles & 5 pods)','/library/roles/'],['Hub','Template library (68 MIT profiles)','/library/'],['Hub','Model personality profiles (25 families)','/models/'],['Hub','Research archive','/research'],['Hub','Platform setup guides (39 guides)','/guides/'],['Hub','Free AI & personality tests (12 quizzes)','/tests/'],['Hub','Free instruction tools (10 tools)','/tools/'],['Hub','About AgentTune & methodology','/about'],
+  ['Hub','Home','/'],['Hub','Specialist roles library (25 roles & 5 pods)','/library/roles/'],['Hub','Template library (68 MIT profiles)','/library/'],['Hub','Model personality profiles (25 families)','/models/'],['Hub','Research archive','/research'],['Hub','Platform setup guides (45 guides)','/guides/'],['Hub','Free AI & personality tests (12 quizzes)','/tests/'],['Hub','Free instruction tools (10 tools)','/tools/'],['Hub','About AgentTune & methodology','/about'],
   ['Tool','Custom instructions generator','/tools/custom-instructions-generator'],['Tool','CLAUDE.md & AGENTS.md generator','/tools/claude-md-generator'],['Tool','Communication preferences builder','/tools/communication-preferences-builder'],['Tool','Instruction checker','/tools/instruction-checker'],['Tool','Instruction converter & merger','/tools/instruction-converter'],['Tool','Instruction test bench','/tools/instruction-test-bench'],['Tool','Muse Soul.md editor','/tools/muse-soul-md-editor'],['Tool','AI memory export reviewer','/tools/ai-memory-reviewer'],['Tool','How to work with me card','/tools/how-to-work-with-me'],['Tool','Enneagram scoring playground','/tools/enneagram-scoring-playground'],
   ['Quiz','Which AI model matches you? (2 min)','/tests/which-ai-matches-you'],['Quiz','AI communication style (12 A/B pairs)','/tests/ai-communication-style'],['Quiz','Meta Muse Soul.md quiz (90 sec)','/tests/muse-soul-quiz'],['Quiz','Coding agent style (CLAUDE.md & AGENTS.md)','/tests/coding-agent-style'],['Quiz','Pushback & conflict style (1 min)','/tests/pushback-conflict-style'],['Quiz','AI slop & sycophancy challenge (8 rounds)','/tests/ai-slop-sycophancy-challenge'],
   ['Test','HEXACO-60 personality test (IPIP-60)','/tests/hexaco'],['Test','MBTI-style test (OEJTS)','/tests/mbti'],['Test','Enneagram test (OEPS)','/tests/enneagram'],['Test','DISC test (ODAT)','/tests/disc'],['Test','Attachment test (ECR-R)','/tests/attachment'],['Test','Big Five test (IPIP-50)','/tests/big-five'],
@@ -709,7 +709,7 @@
   try{
    navigator.modelContext.registerTool({
     name:'agenttune_search_catalog',
-    description:'Search AgentTune’s 25 specialist roles, 43 personality tunings, 25 model profiles, 34 AI psychology studies, and 39 setup guides.',
+    description:'Search AgentTune’s 25 specialist roles, 43 personality tunings, 25 model profiles, 35 AI psychology studies, and 45 setup guides.',
     inputSchema:{type:'object',properties:{query:{type:'string',description:'Search keyword (e.g., backend-engineer, claude-opus, sycophancy, INTJ).'}},required:['query']},
     annotations:{readOnlyHint:true},
     async execute(args){

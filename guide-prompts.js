@@ -60,7 +60,7 @@
     block.append(feedback);
   }
   const headings = [...document.querySelectorAll("h2,h3,h4")];
-  const labels = {rules:"Copy rules", question:"Copy question", restore:"Copy example", identity:"Copy identity", prompt:"Copy prompt"};
+  const labels = {rules:"Copy rules", question:"Copy question", restore:"Copy example", identity:"Copy identity", prompt:"Copy prompt", command:"Copy command"};
   const blocks = [...document.querySelectorAll(".guide-snippet")].map((block, index) => {
     const original = block.textContent.trim();
     const kind = block.dataset.guideKind || "rules";

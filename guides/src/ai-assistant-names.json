@@ -1,0 +1,115 @@
+{
+  "slug": "ai-assistant-names",
+  "published": "2026-12-29",
+  "updated": "2026-12-29",
+  "title": "AI Assistant Names: 48 Ideas, a Picker and a Name Check",
+  "description": "Pick a name for your AI assistant or agent by job and feel, or check your own. Includes the names 20 AI models overuse and where to set it in each app.",
+  "scripts": [
+    "/resources/tools/ai-name-picker.js"
+  ],
+  "pill": "Names · AI assistants and agents",
+  "h1": "Names for your AI assistant or agent",
+  "dek": "Choose from 48 names by job and feel, or type your own to check it. Then copy it into ChatGPT Dots, Muse, Grok Bot, OpenClaw or Hermes.",
+  "lede": "Pick a short, unusual word with two or three syllables, such as Tally, Rivet or Harbor. Skip Nova, Lumen and Luma: when we asked 20 AI models to name a new assistant, those three made up 222 of 400 answers.",
+  "sections": [
+    {
+      "id": "name-picker",
+      "h2": "Pick or check a name",
+      "html": "<div id=\"at-ai-name-picker\" class=\"at-widget\"></div><h3 id=\"name-ideas\">All 48 names by job</h3><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Job</th><th scope=\"col\">Names</th></tr></thead><tbody><tr><th scope=\"row\">Writing</th><td><strong>Blotter</strong> · <strong>Margin</strong> · <strong>Serif</strong> · <strong>Stanza</strong> · <strong>Inkwell</strong> · <strong>Marlow</strong></td></tr><tr><th scope=\"row\">Planning</th><td><strong>Tally</strong> · <strong>Almanac</strong> · <strong>Harbor</strong> · <strong>Docket</strong> · <strong>Mabel</strong> · <strong>Tempo</strong></td></tr><tr><th scope=\"row\">Coding</th><td><strong>Rivet</strong> · <strong>Gasket</strong> · <strong>Bracket</strong> · <strong>Patchwork</strong> · <strong>Cricket</strong> · <strong>Sprocket</strong></td></tr><tr><th scope=\"row\">Research</th><td><strong>Badger</strong> · <strong>Footnote</strong> · <strong>Magpie</strong> · <strong>Lantern</strong> · <strong>Beagle</strong> · <strong>Sextant</strong></td></tr><tr><th scope=\"row\">Learning</th><td><strong>Satchel</strong> · <strong>Acorn</strong> · <strong>Abacus</strong> · <strong>Pebble</strong> · <strong>Doodle</strong> · <strong>Primer</strong></td></tr><tr><th scope=\"row\">Home</th><td><strong>Biscuit</strong> · <strong>Kettle</strong> · <strong>Marmalade</strong> · <strong>Button</strong> · <strong>Pickle</strong> · <strong>Trivet</strong></td></tr><tr><th scope=\"row\">Second opinions</th><td><strong>Bristle</strong> · <strong>Bramble</strong> · <strong>Whetstone</strong> · <strong>Gadfly</strong> · <strong>Plumbline</strong> · <strong>Nettle</strong></td></tr><tr><th scope=\"row\">Company</th><td><strong>Mitten</strong> · <strong>Clover</strong> · <strong>Waffle</strong> · <strong>Dumpling</strong> · <strong>Barnaby</strong> · <strong>Hazelnut</strong></td></tr></tbody></table></div><p>The picker runs in your browser. Nothing you type is saved or sent.</p>"
+    },
+    {
+      "id": "names-ai-overuses",
+      "h2": "Names AI suggests too often",
+      "html": "<p>On December 29, 2026 we asked 20 models from 12 companies for a name, 20 fresh chats each. <strong>Nova</strong> was the most common name for an assistant, with 122 of 400 answers, and the first choice of 9 models. When we asked them to name themselves, <strong>Wren</strong> came first with 58, nearly all from two Claude models and Qwen.</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">For your assistant</th><th scope=\"col\">For itself</th></tr></thead><tbody><tr><td>Nova <strong>122</strong></td><td>Wren <strong>58</strong></td></tr><tr><td>Lumen <strong>54</strong></td><td>Nova <strong>45</strong></td></tr><tr><td>Luma <strong>46</strong></td><td>Alex <strong>43</strong></td></tr><tr><td>Juniper <strong>33</strong></td><td>Sage <strong>42</strong></td></tr><tr><td>Aura <strong>19</strong></td><td>Muse <strong>27</strong></td></tr><tr><td>Aria <strong>18</strong></td><td>Aria <strong>24</strong></td></tr><tr><td>Aster <strong>17</strong></td><td>Avery <strong>23</strong></td></tr><tr><td>Aether <strong>16</strong></td><td>Sol <strong>20</strong></td></tr><tr><td>Sage <strong>14</strong></td><td>Kimi <strong>19</strong></td></tr><tr><td>Lyra <strong>12</strong></td><td>Ergo <strong>15</strong></td></tr></tbody></table></div><p class=\"note\">Times each name came up, out of 400.</p><p>If you ask a chatbot for ideas, expect one of these. Science fiction heroes are worse: 215 of 400 had the surname Voss. <a href=\"/research/what-ai-says-about-itself#names\">See every model’s picks</a>.</p>"
+    },
+    {
+      "id": "what-makes-a-good-name",
+      "h2": "What makes a good name",
+      "html": "<ul><li><strong>Two or three syllables.</strong> One is easy to mishear, and five is a lot to say.</li><li><strong>Not a word you say all day.</strong> “Buddy” and “Coach” turn up in normal sentences.</li><li><strong>Not a coworker’s name.</strong> “Ask Alex” gets confusing when Alex is a person.</li><li><strong>Not another assistant’s name.</strong> Anything close to “Alexa” or “Siri” may wake one.</li><li><strong>Easy to type.</strong> In ChatGPT the name becomes part of the dot’s handle.</li></ul><h3 id=\"wake-word\">If the name will be a wake word</h3><p>This applies to home-built voice assistants. Home Assistant advises three or four syllables and a word that isn’t commonly used. Picovoice, which makes wake-word software, says names with fewer than six sounds set off more false alarms. Test it with every voice in the house.</p>"
+    },
+    {
+      "id": "where-to-set-the-name",
+      "h2": "Where to set the name",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">App</th><th scope=\"col\">How</th></tr></thead><tbody><tr><th scope=\"row\">ChatGPT dot</th><td>Select the dot’s name or picture → pencil → type → <strong>Save</strong>. The handle changes too. <a href=\"/guides/chatgpt-dots-name-look-behavior\">Dots guide</a></td></tr><tr><th scope=\"row\">Meta Muse</th><td>Ask in chat, or edit Identity.md. <a href=\"/guides/muse-identity-md-avatar-name\">Muse guide</a></td></tr><tr><th scope=\"row\">Grok Bot</th><td>Computer: right-click the bot in the sidebar → <strong>Rename Bot</strong>. Phone: tap its name → <strong>Edit</strong>. Only the owner can. <a href=\"/guides/grokbot-personality\">Grok Bot guide</a></td></tr><tr><th scope=\"row\">OpenClaw</th><td>The Name line in <code>IDENTITY.md</code>. <a href=\"/guides/openclaw-soul-md-user-md-identity-md\">OpenClaw guide</a></td></tr><tr><th scope=\"row\">Hermes Agent</th><td>The Identity section of <code>~/.hermes/SOUL.md</code>. <a href=\"/guides/hermes-agent-soul-md\">Hermes guide</a></td></tr><tr><th scope=\"row\">Normal ChatGPT, Claude or Gemini chats</th><td>No name setting. Put it in custom instructions</td></tr><tr><th scope=\"row\">Alexa</th><td>Choose from Amazon’s wake words only. <a href=\"/guides/alexa-plus-personality-styles#voice-and-wake-word\">Alexa guide</a></td></tr><tr><th scope=\"row\">Siri</th><td>Apple documents no way to rename it</td></tr></tbody></table></div><h3 id=\"name-in-instructions\">For chats with no name setting</h3><p class=\"guide-snippet-dest\">Paste into: custom instructions in ChatGPT, Claude or Gemini</p><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-dest=\"custom instructions\" data-app=\"ChatGPT\">Your name is Tally. Answer to it, and don’t bring it up unless I ask.</div>"
+    },
+    {
+      "id": "ask-ai-for-better-names",
+      "h2": "Get better ideas from a chatbot",
+      "html": "<p>Ban the usual names and give it something real to work from.</p><div class=\"guide-snippet\" data-guide-kind=\"prompt\" data-dest=\"any AI chat\">Suggest 12 names for an AI assistant that [sorts my email and plans my week].\n\nUse real, concrete words: tools, plants, food, places or old jobs. Two or three syllables each.\n\nDo not use Nova, Lumen, Luma, Juniper, Aura, Aria, Aster, Aether, Sage, Lyra, Atlas, Vesper, Astra or Wren, or anything that sounds like them. No invented Latin or Greek.\n\nGive each name and a tagline of six words or fewer.</div>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is a good name for an AI assistant?",
+      "a": "A real word with two or three syllables that you don’t say often, such as Tally for lists, Rivet for coding or Harbor for your calendar."
+    },
+    {
+      "q": "Why do so many AI assistants have the name Nova?",
+      "a": "AI models suggest it. In our test of 20 models it was the most common name for a new assistant, with 122 of 400 answers. We can’t say why the models prefer it."
+    },
+    {
+      "q": "What do AI models name themselves?",
+      "a": "In our test the most common answers were Wren (58 of 400), Nova (45), Alex (43) and Sage (42). Kimi and Amazon’s Ergo mostly kept their own names."
+    },
+    {
+      "q": "Can I rename ChatGPT?",
+      "a": "You can rename a ChatGPT dot. Normal ChatGPT chats have no name setting, but you can give it a name in custom instructions."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-29",
+      "note": "First published with 48 names, the picker and a test of the names 20 AI models suggest."
+    }
+  ],
+  "sources": [
+    {
+      "label": "AgentTune: What AI models say about themselves (our test and data)",
+      "href": "https://agent-tune.com/research/what-ai-says-about-itself"
+    },
+    {
+      "label": "OpenAI Help: Getting started with your dots",
+      "href": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dots"
+    },
+    {
+      "label": "Grok docs: Bots",
+      "href": "https://docs.grok.com/grok-bot/bots"
+    },
+    {
+      "label": "Home Assistant: Create your own wake word",
+      "href": "https://www.home-assistant.io/voice_control/create_wake_word/"
+    },
+    {
+      "label": "Picovoice: Choosing a wake word",
+      "href": "https://picovoice.ai/docs/tips/choosing-a-wake-word/"
+    }
+  ],
+  "related": [
+    {
+      "kicker": "Study",
+      "label": "What AI models say about themselves",
+      "href": "/research/what-ai-says-about-itself"
+    },
+    {
+      "kicker": "Guide",
+      "label": "Change your ChatGPT dot’s name and look",
+      "href": "/guides/chatgpt-dots-name-look-behavior"
+    },
+    {
+      "kicker": "Guide",
+      "label": "Change Muse’s avatar and name",
+      "href": "/guides/muse-identity-md-avatar-name"
+    }
+  ],
+  "focus": {
+    "accent": "AI assistant or agent",
+    "steps": "<p><a href=\"#name-picker\">Picker ↓</a> · <a href=\"#name-ideas\">All 48 names ↓</a> · <a href=\"#names-ai-overuses\">Names to skip ↓</a> · <a href=\"#where-to-set-the-name\">Where to set it ↓</a></p>",
+    "sourceLabel": "our test"
+  },
+  "nextStep": {
+    "label": "Give your assistant a personality to match",
+    "href": "/guides/ai-personality-templates",
+    "kicker": "Next step"
+  },
+  "answer": "Pick a short, unusual word with two or three syllables, such as Tally, Rivet or Harbor. Skip Nova, Lumen and Luma: when we asked 20 AI models to name a new assistant, those three made up 222 of 400 answers."
+}

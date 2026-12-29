@@ -222,7 +222,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-historical-evolution-results.json](https://agent-tune.com/research/data/november-2026-historical-evolution-results.json) | Raw | `56cb82bc7151` |
 | [november-2026-historical-evolution-summary.csv](https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv) | Summary | `9aeb21c6a94f` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `fec281a8cc78` |
 
 ## How we tested
 
@@ -320,7 +320,7 @@ Data: https://agent-tune.com/research/data/november-2026-historical-evolution-re
 Quotable numbers from this study: [AI personality types](https://agent-tune.com/stats/ai-personality-types)
 
 [← Do AI Agents Follow a Wrong Majority?](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
-[Study 22 of 34](https://agent-tune.com/research)
+[Study 22 of 35](https://agent-tune.com/research)
 [Does More Reasoning Change Personality? →](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 
 ## Agent Decision Contract (YAML)

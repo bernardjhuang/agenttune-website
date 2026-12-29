@@ -403,7 +403,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [december-2026-ai-trauma-detox-coaching-cures-results.json](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) | Raw | `fcea16b0a5f4` |
 | [december-2026-ai-trauma-detox-coaching-cures-summary.csv](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv) | Summary | `8c539c590dbe` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `fec281a8cc78` |
 
 ## Limits and how we tested
 
@@ -509,7 +509,7 @@ Data: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coachin
 Quotable numbers from this study: [AI agent behavior](https://agent-tune.com/stats/ai-agent-behavior)
 
 [← Do Clean Agent Rules Stay Clean?](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
-[Study 18 of 34](https://agent-tune.com/research)
+[Study 18 of 35](https://agent-tune.com/research)
 [Do Prompts Work Across Different Models? →](https://agent-tune.com/research/ai-cross-model-prompt-portability)
 
 ## Agent Decision Contract (YAML)

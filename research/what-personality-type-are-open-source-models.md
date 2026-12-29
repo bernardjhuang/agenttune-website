@@ -378,5 +378,5 @@ Data: 12 files, each with its sha256, listed in https://agent-tune.com/research/
 ```
 
 [← What Personality Type Is Meta Muse?](https://agent-tune.com/research/what-personality-type-is-muse)
-[Study 12 of 34](https://agent-tune.com/research)
+[Study 12 of 35](https://agent-tune.com/research)
 [System vs. User Instructions →](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)

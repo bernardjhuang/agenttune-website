@@ -102,6 +102,8 @@
 .guide-opening .guide-action [data-guide-card] .guide-try .guide-snippet { margin-top:4px }
 .guide-snippet[data-guide-kind="question"] .guide-actions { margin:4px 0 0 }
 .guide-snippet[data-guide-kind="question"] .guide-snippet-copy::before { display:none }
+.guide-prose .guide-say { margin:14px 0; padding:2px 0 2px 14px; border-left:2px solid var(--accent); font:500 17px/1.5 var(--font-sans); color:var(--ink) }
+.guide-prose .guide-say span { font-weight:400; color:var(--muted) }
 .guide-prose .at-gallery-controls { position:static }
 .guide-prose .at-gallery-controls .at-gallery-status { font:400 15px/1.5 var(--font-sans); margin:12px 0 0 }
 .guide-prose .at-snippet-btn { min-height:44px }

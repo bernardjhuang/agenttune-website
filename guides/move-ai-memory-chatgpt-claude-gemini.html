@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Move AI Memory Between ChatGPT, Claude, Gemini and Muse</title>
+  <meta name="description" content="Copy one prompt to take your memory out of ChatGPT, Claude or Gemini, then import it into another app. Menu paths, limits and what doesn’t move." />
+
+  <meta property="og:title" content="How to move your AI memory from one app to another" />
+  <meta property="og:description" content="Copy one prompt to take your memory out of ChatGPT, Claude or Gemini, then import it into another app. Menu paths, limits and what doesn’t move." />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-29" />
+  <meta property="article:modified_time" content="2026-12-29" />
+  <meta property="og:url" content="https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini" />
+  <meta property="og:site_name" content="AgentTune" />
+  <meta property="og:image" content="https://agent-tune.com/og/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AgentTune — paste-ready personality tunings for your AI agent" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to move your AI memory from one app to another" />
+  <meta name="twitter:description" content="Copy one prompt to take your memory out of ChatGPT, Claude or Gemini, then import it into another app. Menu paths, limits and what doesn’t move." />
+  <meta name="twitter:site" content="@bernardjhuang" />
+  <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
+
+  <link rel="canonical" href="https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini" />
+  <link rel="alternate" type="text/markdown" title="This article as Markdown" href="https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini.md" />
+  <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to move your AI memory from one app to another","description":"Copy one prompt to take your memory out of ChatGPT, Claude or Gemini, then import it into another app. Menu paths, limits and what doesn’t move.","url":"https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini","datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"How to move your AI memory from one app to another"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I transfer my ChatGPT memory to Claude?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste the export prompt into ChatGPT, copy the reply, then paste it under Settings → Your Claude → Import in Claude on the web or Desktop."}},{"@type":"Question","name":"Can ChatGPT import memory from another app?","acceptedAnswer":{"@type":"Answer","text":"OpenAI doesn’t document an import menu. Paste your list into a chat and ask ChatGPT to save each line, then check Settings → Personalization → Memory."}},{"@type":"Question","name":"Does moving my memory delete it from the old app?","acceptedAnswer":{"@type":"Answer","text":"No. Importing copies it. Delete it in the old app’s memory settings if you want it gone."}},{"@type":"Question","name":"Can I move my chat history too?","acceptedAnswer":{"@type":"Answer","text":"Gemini accepts .zip files of chats exported from ChatGPT or Claude, up to 5 GB each. The other apps document no chat import."}}]}</script>
+
+
+  <script defer src="/consent.js" fetchpriority="low"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/tools/guide-polish.css" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+</head>
+<body class="research-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/"><svg class="brand-mark" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M19 10v20c0 7.2 5.6 12.5 13 12.5S45 37.2 45 30V10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><line x1="32" y1="42.5" x2="32" y2="55" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><circle cx="32" cy="20" r="6.5" fill="var(--accent, #9c3b1f)"/></svg><span>AgentTune</span></a>
+      <div class="nav-links">
+        <a href="/library/">Library</a>
+        <a href="/tests/">Tests</a>
+        <a href="/research">Research</a>
+        <a href="/models/">Models</a>
+        <a href="/guides/" class="active">Guides</a>
+        <a href="/tools/custom-instructions-generator">Generator</a>
+        <a class="github" href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </nav>
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a href="/guides/">Guides</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb-current" aria-current="page">How to move your AI memory from one app to another</span>
+    </nav>
+
+    <main class="article-wrap guide-prose guide-focused" id="main" tabindex="-1">
+
+      <section class="guide-opening" data-guide-opening="move-ai-memory-chatgpt-claude-gemini">
+        <header class="guide-intro">
+          <p class="page-eyebrow"><a href="/guides/">Guides</a> / Memory · All apps</p>
+          <h1 class="h-hero h-research-hero">How to move your <em class="guide-title-accent">AI memory</em> from one app to another</h1>
+          <p class="guide-summary">Paste the export prompt below into the app you are leaving. Then open Settings → Your Claude → Import in Claude, or Settings → Import memory to Gemini in Gemini, and paste the reply. ChatGPT has no import menu, so paste it into a chat and ask it to remember the lines you choose.</p>
+          <p><a href="#chatgpt-to-claude">Into Claude ↓</a> · <a href="#chatgpt-to-gemini">Into Gemini ↓</a> · <a href="#into-chatgpt">Into ChatGPT ↓</a> · <a href="#what-does-ai-know-about-me">What it knows about you ↓</a></p>
+          <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="2026-12-29">December 29, 2026</time> · <a href="https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude">Claude help ↗</a></p>
+        </header>
+        <div class="guide-action">
+          <h2 id="export-prompt">Copy the export prompt</h2>
+          <p class="guide-snippet-dest">Paste into: the app you are leaving</p><div class="guide-snippet" data-guide-kind="prompt" data-dest="the app you are leaving">List everything you remember about me so I can move it to another assistant. Include saved memories and what you learned from our chats.
+
+Put it in one code block, one fact per line, under these headings: How I like replies. About me. Work and projects. Tools and apps. Corrections I have made.
+
+Start each line with one label: SAVED for a stored memory, SAID for something I told you in a chat, GUESS for something you worked out. Add the date if you know it.
+
+Leave out passwords, account numbers, health, money and private details about other people. If you had to cut anything, say what at the end.</div><p>The three labels show you what to trust. Read the GUESS lines first and delete the wrong ones.</p><p>Claude and Gemini also show their own export prompt on the import screen. Use either. This one adds the labels and leaves out private details.</p>
+        </div>
+      </section><!--action-end-->
+
+
+      <section>
+        <h2 id="routes">Where to paste it</h2>
+        <h3 id="chatgpt-to-claude">Into Claude</h3><ol><li>On claude.ai or in Claude Desktop, open <strong>Settings → Your Claude → Import</strong>. In the older layout it is under <strong>Settings → Memory</strong>.</li><li>Paste the reply and select <strong>Add to memory</strong>.</li><li>Check the entries in the memory panel and fix what is wrong.</li></ol><p>Anthropic calls importing experimental. It says Claude’s memory focuses on work, so personal details may not be kept. Free and paid plans have it.</p><h3 id="chatgpt-to-gemini">Into Gemini</h3><ol><li>At gemini.google.com, open <strong>Settings → Import memory to Gemini</strong>.</li><li>Paste the reply and select <strong>Add memory</strong>.</li></ol><p>You need a personal Google Account and must be 18 or older. Google doesn’t offer it in the European Economic Area, Switzerland or the UK.</p><h3 id="into-chatgpt">Into ChatGPT</h3><p>OpenAI’s memory help page describes no import. Paste your cleaned list into a new chat with this line above it:</p><div class="guide-snippet" data-guide-kind="prompt" data-dest="a new ChatGPT chat, above your list" data-app="ChatGPT">Remember these facts about me for future chats. Save each line as its own memory, then list what you saved.</div><p>Then open <strong>Settings → Personalization → Memory</strong> to see what it kept. Put reply rules in <a href="/guides/chatgpt-custom-instructions-examples">custom instructions</a> instead, where they apply to every chat.</p><h3 id="other-apps">Into Muse, Copilot or Grok</h3><p>Use the same line in a chat. For Muse you can also <a href="/guides/muse-memory-md-privacy-reset">edit Memory.md yourself</a>. One outside guide describes an import menu in Muse for a .zip of chats. We couldn’t confirm it on Meta’s help pages.</p>
+      </section>
+
+      <aside class="next-step">
+        <p class="next-step-kicker">Next step</p>
+        <p><a href="/tools/ai-memory-reviewer">Clean your export before you paste it <span aria-hidden="true">→</span></a></p>
+      </aside>
+      <div class="divider tight"></div>
+
+      <section>
+        <h2 id="app-table">What each app can import and export</h2>
+        <div class="guide-table-wrap" role="region" aria-label="What each app can import and export: table 1" tabindex="0"><table><thead><tr><th scope="col">App</th><th scope="col">Import</th><th scope="col">Export</th></tr></thead><tbody><tr><th scope="row">ChatGPT</th><td>No menu documented. Paste into a chat</td><td>The prompt above, or all chats: <strong>Settings → Data controls → Export data</strong>. It can take up to 7 days, and the link works for 24 hours. Not on Business, Enterprise or Healthcare plans</td></tr><tr><th scope="row">Claude</th><td><strong>Settings → Your Claude → Import</strong>, on the web and Desktop</td><td><strong>Settings → Your Claude → Export</strong>, a .zip of Markdown files</td></tr><tr><th scope="row">Gemini</th><td><strong>Settings → Import memory to Gemini</strong>, on the web. Chats too: .zip files up to 5 GB, five a day</td><td>The prompt above</td></tr><tr><th scope="row">Meta Muse</th><td>Paste into a chat or edit Memory.md</td><td><strong>Settings → Data controls → Download your Muse data</strong></td></tr><tr><th scope="row">Copilot</th><td>No menu documented. Paste into a chat</td><td>The prompt above, or copy the list under <strong>Settings → Personalization → Manage</strong></td></tr><tr><th scope="row">Grok</th><td>No menu documented. Paste into a chat</td><td>The prompt above</td></tr></tbody></table></div><p class="note">Menu paths come from each maker’s help pages, read in December 2026. They change often. Work and school accounts can have different menus.</p>
+      </section>
+      <div class="divider tight"></div>
+
+      <section>
+        <h2 id="clean-it">Clean the list before you paste it</h2>
+        <ul><li><strong>Delete old facts.</strong> A finished project or a past job will shape answers for months.</li><li><strong>Delete guesses</strong> you don’t agree with.</li><li><strong>Remove private lines</strong> about health, money or other people.</li><li><strong>Move reply rules</strong>, such as “keep it short”, to the new app’s custom instructions.</li></ul><p>The <a href="/tools/ai-memory-reviewer">memory reviewer</a> finds likely private lines and repeats in your browser. Nothing you paste is uploaded.</p>
+      </section>
+      <div class="divider tight"></div>
+
+      <section>
+        <h2 id="check-what-arrived">Check what arrived</h2>
+        <p>Open a new chat in the new app a day later and ask:</p><div class="guide-snippet" data-guide-kind="question" data-dest="a new chat in the new app">What do you remember about me? List it in short lines and mark anything you are unsure about.</div><p>Correct mistakes in the memory settings or in that chat. Your old app keeps its copy until you delete it there: in ChatGPT, <strong>Settings → Personalization → Memory</strong>; in Copilot with a personal account, <strong>Settings → Personalization → Manage</strong>, next to Saved memories.</p><h3 id="what-does-not-move">What doesn’t move</h3><ul><li>Files, projects, custom GPTs, Gems, Skills and connected apps.</li><li>Your settings and custom instructions. Copy those by hand.</li><li>Chats, except into Gemini.</li></ul>
+      </section>
+      <div class="divider tight"></div>
+
+      <section>
+        <h2 id="what-does-ai-know-about-me">What does ChatGPT know about me?</h2>
+        <p>This works in any assistant, whether or not you plan to leave.</p><div class="guide-snippet" data-guide-kind="question" data-dest="ChatGPT, Claude, Gemini, Muse, Copilot or Grok">What do you know about me? Answer in three lists.
+
+STORED: facts in your saved memory.
+SAID: things I told you in our chats.
+GUESSED: things you worked out, each with the clue you used and how sure you are.
+
+Do not flatter me. If a list is empty, write "nothing".</div><p>Treat the guesses as guesses. In a 2024 study, GPT-4 rated the personality of 1,000 people from their social media posts. Its ratings lined up with people’s own test scores at an average correlation of .31, better than chance and too loose to describe one person. It tended to rate people as less organized, less agreeable and more anxious than they rated themselves.</p><p>For a score you can check yourself, take a <a href="/tests/big-five">Big Five test</a>.</p>
+      </section>
+
+      <div class="divider tight"></div>
+      <section>
+        <h2>Questions people ask</h2>
+        <div class="guide-faq">
+          <details>
+            <summary>Can I transfer my ChatGPT memory to Claude?</summary>
+            <p>Yes. Paste the export prompt into ChatGPT, copy the reply, then paste it under Settings → Your Claude → Import in Claude on the web or Desktop.</p>
+          </details>
+          <details>
+            <summary>Can ChatGPT import memory from another app?</summary>
+            <p>OpenAI doesn’t document an import menu. Paste your list into a chat and ask ChatGPT to save each line, then check Settings → Personalization → Memory.</p>
+          </details>
+          <details>
+            <summary>Does moving my memory delete it from the old app?</summary>
+            <p>No. Importing copies it. Delete it in the old app’s memory settings if you want it gone.</p>
+          </details>
+          <details>
+            <summary>Can I move my chat history too?</summary>
+            <p>Gemini accepts .zip files of chats exported from ChatGPT or Claude, up to 5 GB each. The other apps document no chat import.</p>
+          </details>
+        </div>
+      </section>
+
+      <div class="divider tight"></div>
+      <section>
+        <h2>What changed</h2>
+        <ul class="guide-changelog">
+          <li><time datetime="2026-12-29">December 29, 2026</time> First published. Import and export steps come from each maker’s help pages.</li>
+        </ul>
+      </section>
+
+      <div class="divider tight"></div>
+      <section>
+        <h2>Sources</h2>
+        <ul class="guide-sources">
+          <li><a href="https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude" target="_blank" rel="noopener">Claude Help: Import and export your memory</a></li>
+          <li><a href="https://support.google.com/gemini/answer/16868299?hl=en" target="_blank" rel="noopener">Gemini Help: Import memory and chats</a></li>
+          <li><a href="https://help.openai.com/en/articles/8590148-memory-faq" target="_blank" rel="noopener">OpenAI Help: Memory FAQ</a></li>
+          <li><a href="https://help.openai.com/en/articles/7260999-how-do-i-export-my-chatgpt-history-and-data" target="_blank" rel="noopener">OpenAI Help: Export your ChatGPT data</a></li>
+          <li><a href="https://www.meta.com/help/superintelligence/2225571704857152/" target="_blank" rel="noopener">Meta Help: Manage your Muse data</a></li>
+          <li><a href="https://support.microsoft.com/en-us/privacy/microsoft-copilot/privacy-controls" target="_blank" rel="noopener">Microsoft Support: Copilot privacy controls</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11211928/" target="_blank" rel="noopener">Peters and Matz (2024), PNAS Nexus: Large language models can infer psychological dispositions of social media users</a></li>
+        </ul>
+      </section>
+
+      <div class="divider tight"></div>
+      <section>
+        <h2>Keep going</h2>
+        <div class="guide-related">
+          <a href="/tools/ai-memory-reviewer"><span class="guide-related-kicker">Tool</span>Clean a memory export in your browser</a>
+          <a href="/guides/muse-memory-md-privacy-reset"><span class="guide-related-kicker">Guide</span>Edit, download or reset Muse’s Memory.md</a>
+          <a href="/guides/muse-vs-chatgpt-vs-claude-personality"><span class="guide-related-kicker">Guide</span>Muse, ChatGPT and Claude compared</a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+    </footer>
+  </div>
+  <script defer src="/guide-prompts.js"></script>
+</body>
+</html>

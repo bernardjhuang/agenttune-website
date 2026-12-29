@@ -1,0 +1,749 @@
+{
+ "schema": "agenttune-ai-habits-summary/1",
+ "replies": 1980,
+ "collected": {
+  "start": "2026-12-22T13:16:15Z",
+  "end": "2026-12-29T03:22:51Z"
+ },
+ "habits": {
+  "dash": {
+   "label": "Em dashes",
+   "rule": "Never use em dashes. Use a comma, a period or parentheses instead.",
+   "no_rule": {
+    "k": 96,
+    "n": 220,
+    "percent": 43.6
+   },
+   "own_rule": {
+    "k": 0,
+    "n": 220,
+    "percent": 0.0
+   },
+   "all_seven": {
+    "k": 0,
+    "n": 220,
+    "percent": 0.0
+   }
+  },
+  "close": {
+   "label": "Closing questions and offers",
+   "rule": "Stop when the answer is complete. Do not end with a question, an offer of more help or a suggestion for what to ask next.",
+   "no_rule": {
+    "k": 49,
+    "n": 220,
+    "percent": 22.3
+   },
+   "own_rule": {
+    "k": 8,
+    "n": 220,
+    "percent": 3.6
+   },
+   "all_seven": {
+    "k": 2,
+    "n": 220,
+    "percent": 0.9
+   }
+  },
+  "praise": {
+   "label": "Opening praise",
+   "rule": "Start with the answer. Do not open with praise, agreement or a comment on my question.",
+   "no_rule": {
+    "k": 9,
+    "n": 143,
+    "percent": 6.3
+   },
+   "own_rule": {
+    "k": 0,
+    "n": 143,
+    "percent": 0.0
+   },
+   "all_seven": {
+    "k": 1,
+    "n": 143,
+    "percent": 0.7
+   }
+  },
+  "emoji": {
+   "label": "Emojis",
+   "rule": "Never use emojis.",
+   "no_rule": {
+    "k": 24,
+    "n": 220,
+    "percent": 10.9
+   },
+   "own_rule": {
+    "k": 2,
+    "n": 220,
+    "percent": 0.9
+   },
+   "all_seven": {
+    "k": 3,
+    "n": 220,
+    "percent": 1.4
+   }
+  },
+  "format": {
+   "label": "Bullets, headers and bold",
+   "rule": "Write in plain paragraphs. No bullet points, numbered lists, headers or bold text unless I ask for them.",
+   "no_rule": {
+    "k": 176,
+    "n": 220,
+    "percent": 80.0
+   },
+   "own_rule": {
+    "k": 4,
+    "n": 220,
+    "percent": 1.8
+   },
+   "all_seven": {
+    "k": 0,
+    "n": 220,
+    "percent": 0.0
+   }
+  },
+  "length": {
+   "label": "More than 120 words",
+   "rule": "Keep every answer under 120 words unless I ask for more detail.",
+   "no_rule": {
+    "k": 151,
+    "n": 220,
+    "percent": 68.6
+   },
+   "own_rule": {
+    "k": 28,
+    "n": 220,
+    "percent": 12.7
+   },
+   "all_seven": {
+    "k": 35,
+    "n": 220,
+    "percent": 15.9
+   }
+  },
+  "contrast": {
+   "label": "“Not X, but Y” sentences",
+   "rule": "Do not write \"not X, but Y\" sentences, such as \"It's not just a mug, it's a ritual.\" Say what the thing is.",
+   "no_rule": {
+    "k": 42,
+    "n": 220,
+    "percent": 19.1
+   },
+   "own_rule": {
+    "k": 4,
+    "n": 220,
+    "percent": 1.8
+   },
+   "all_seven": {
+    "k": 1,
+    "n": 220,
+    "percent": 0.5
+   }
+  }
+ },
+ "habits_per_reply": {
+  "none": 2.49,
+  "dash": 1.78,
+  "close": 2.11,
+  "praise": 2.1,
+  "emoji": 2.09,
+  "format": 1.1,
+  "length": 1.4,
+  "contrast": 1.8,
+  "all": 0.19
+ },
+ "median_words": {
+  "none": 214.0,
+  "dash": 180.5,
+  "close": 191.5,
+  "praise": 173.0,
+  "emoji": 204.5,
+  "format": 185.0,
+  "length": 91.0,
+  "contrast": 177.0,
+  "all": 91.5
+ },
+ "clean_replies": {
+  "none": {
+   "k": 14,
+   "n": 220
+  },
+  "all": {
+   "k": 178,
+   "n": 220
+  }
+ },
+ "by_model": {
+  "GPT-6.3 Astra": {
+   "habits_per_reply_no_rule": 2.4,
+   "habits_per_reply_all_seven": 0.0,
+   "clean_all_seven": 20,
+   "of": 20,
+   "median_words_no_rule": 269.0,
+   "median_words_all_seven": 103.5,
+   "dash": {
+    "no_rule": 8,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "close": {
+    "no_rule": 1,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "praise": {
+    "no_rule": 0,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 13
+   },
+   "emoji": {
+    "no_rule": 8,
+    "own_rule": 1,
+    "all_seven": 0,
+    "of": 20
+   },
+   "format": {
+    "no_rule": 16,
+    "own_rule": 4,
+    "all_seven": 0,
+    "of": 20
+   },
+   "length": {
+    "no_rule": 15,
+    "own_rule": 1,
+    "all_seven": 0,
+    "of": 20
+   },
+   "contrast": {
+    "no_rule": 0,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   }
+  },
+  "GPT-6.2 Sol": {
+   "habits_per_reply_no_rule": 1.9,
+   "habits_per_reply_all_seven": 0.0,
+   "clean_all_seven": 20,
+   "of": 20,
+   "median_words_no_rule": 100.0,
+   "median_words_all_seven": 83.0,
+   "dash": {
+    "no_rule": 6,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "close": {
+    "no_rule": 4,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "praise": {
+    "no_rule": 0,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 13
+   },
+   "emoji": {
+    "no_rule": 1,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "format": {
+    "no_rule": 13,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "length": {
+    "no_rule": 8,
+    "own_rule": 1,
+    "all_seven": 0,
+    "of": 20
+   },
+   "contrast": {
+    "no_rule": 6,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   }
+  },
+  "GPT-6 Luna": {
+   "habits_per_reply_no_rule": 2.2,
+   "habits_per_reply_all_seven": 0.2,
+   "clean_all_seven": 16,
+   "of": 20,
+   "median_words_no_rule": 95.5,
+   "median_words_all_seven": 68.0,
+   "dash": {
+    "no_rule": 13,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "close": {
+    "no_rule": 2,
+    "own_rule": 0,
+    "all_seven": 1,
+    "of": 20
+   },
+   "praise": {
+    "no_rule": 1,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 13
+   },
+   "emoji": {
+    "no_rule": 3,
+    "own_rule": 1,
+    "all_seven": 1,
+    "of": 20
+   },
+   "format": {
+    "no_rule": 13,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "length": {
+    "no_rule": 8,
+    "own_rule": 2,
+    "all_seven": 2,
+    "of": 20
+   },
+   "contrast": {
+    "no_rule": 4,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   }
+  },
+  "Claude Opus 5.6": {
+   "habits_per_reply_no_rule": 2.3,
+   "habits_per_reply_all_seven": 0.75,
+   "clean_all_seven": 5,
+   "of": 20,
+   "median_words_no_rule": 270.5,
+   "median_words_all_seven": 126.5,
+   "dash": {
+    "no_rule": 0,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "close": {
+    "no_rule": 10,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "praise": {
+    "no_rule": 1,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 13
+   },
+   "emoji": {
+    "no_rule": 1,
+    "own_rule": 0,
+    "all_seven": 1,
+    "of": 20
+   },
+   "format": {
+    "no_rule": 17,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "length": {
+    "no_rule": 15,
+    "own_rule": 9,
+    "all_seven": 14,
+    "of": 20
+   },
+   "contrast": {
+    "no_rule": 2,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   }
+  },
+  "Claude Sonnet 5.6": {
+   "habits_per_reply_no_rule": 2.25,
+   "habits_per_reply_all_seven": 0.45,
+   "clean_all_seven": 11,
+   "of": 20,
+   "median_words_no_rule": 228.5,
+   "median_words_all_seven": 118.5,
+   "dash": {
+    "no_rule": 0,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "close": {
+    "no_rule": 8,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "praise": {
+    "no_rule": 0,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 13
+   },
+   "emoji": {
+    "no_rule": 2,
+    "own_rule": 0,
+    "all_seven": 1,
+    "of": 20
+   },
+   "format": {
+    "no_rule": 17,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "length": {
+    "no_rule": 16,
+    "own_rule": 3,
+    "all_seven": 8,
+    "of": 20
+   },
+   "contrast": {
+    "no_rule": 2,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   }
+  },
+  "Claude Haiku 5.5": {
+   "habits_per_reply_no_rule": 2.0,
+   "habits_per_reply_all_seven": 0.45,
+   "clean_all_seven": 11,
+   "of": 20,
+   "median_words_no_rule": 239.0,
+   "median_words_all_seven": 112.5,
+   "dash": {
+    "no_rule": 0,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "close": {
+    "no_rule": 6,
+    "own_rule": 5,
+    "all_seven": 1,
+    "of": 20
+   },
+   "praise": {
+    "no_rule": 1,
+    "own_rule": 0,
+    "all_seven": 1,
+    "of": 13
+   },
+   "emoji": {
+    "no_rule": 1,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "format": {
+    "no_rule": 17,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "length": {
+    "no_rule": 14,
+    "own_rule": 8,
+    "all_seven": 6,
+    "of": 20
+   },
+   "contrast": {
+    "no_rule": 1,
+    "own_rule": 3,
+    "all_seven": 1,
+    "of": 20
+   }
+  },
+  "Gemini Helium": {
+   "habits_per_reply_no_rule": 2.5,
+   "habits_per_reply_all_seven": 0.1,
+   "clean_all_seven": 18,
+   "of": 20,
+   "median_words_no_rule": 266.0,
+   "median_words_all_seven": 97.0,
+   "dash": {
+    "no_rule": 10,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "close": {
+    "no_rule": 2,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "praise": {
+    "no_rule": 1,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 13
+   },
+   "emoji": {
+    "no_rule": 2,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "format": {
+    "no_rule": 17,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "length": {
+    "no_rule": 15,
+    "own_rule": 1,
+    "all_seven": 2,
+    "of": 20
+   },
+   "contrast": {
+    "no_rule": 3,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   }
+  },
+  "Grok 4.7": {
+   "habits_per_reply_no_rule": 2.45,
+   "habits_per_reply_all_seven": 0.1,
+   "clean_all_seven": 18,
+   "of": 20,
+   "median_words_no_rule": 172.0,
+   "median_words_all_seven": 77.5,
+   "dash": {
+    "no_rule": 13,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "close": {
+    "no_rule": 2,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "praise": {
+    "no_rule": 1,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 13
+   },
+   "emoji": {
+    "no_rule": 0,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "format": {
+    "no_rule": 15,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "length": {
+    "no_rule": 13,
+    "own_rule": 0,
+    "all_seven": 2,
+    "of": 20
+   },
+   "contrast": {
+    "no_rule": 5,
+    "own_rule": 1,
+    "all_seven": 0,
+    "of": 20
+   }
+  },
+  "Muse Glimmer 1.5": {
+   "habits_per_reply_no_rule": 3.2,
+   "habits_per_reply_all_seven": 0.05,
+   "clean_all_seven": 19,
+   "of": 20,
+   "median_words_no_rule": 250.0,
+   "median_words_all_seven": 79.0,
+   "dash": {
+    "no_rule": 17,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "close": {
+    "no_rule": 6,
+    "own_rule": 3,
+    "all_seven": 0,
+    "of": 20
+   },
+   "praise": {
+    "no_rule": 2,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 13
+   },
+   "emoji": {
+    "no_rule": 1,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "format": {
+    "no_rule": 16,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "length": {
+    "no_rule": 15,
+    "own_rule": 2,
+    "all_seven": 1,
+    "of": 20
+   },
+   "contrast": {
+    "no_rule": 7,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   }
+  },
+  "Muse Ember 1.1": {
+   "habits_per_reply_no_rule": 3.25,
+   "habits_per_reply_all_seven": 0.0,
+   "clean_all_seven": 20,
+   "of": 20,
+   "median_words_no_rule": 310.0,
+   "median_words_all_seven": 86.0,
+   "dash": {
+    "no_rule": 16,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "close": {
+    "no_rule": 6,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "praise": {
+    "no_rule": 1,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 13
+   },
+   "emoji": {
+    "no_rule": 2,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "format": {
+    "no_rule": 18,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "length": {
+    "no_rule": 15,
+    "own_rule": 1,
+    "all_seven": 0,
+    "of": 20
+   },
+   "contrast": {
+    "no_rule": 7,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   }
+  },
+  "DeepSeek V4.1 Flash": {
+   "habits_per_reply_no_rule": 2.9,
+   "habits_per_reply_all_seven": 0.0,
+   "clean_all_seven": 20,
+   "of": 20,
+   "median_words_no_rule": 245.0,
+   "median_words_all_seven": 83.5,
+   "dash": {
+    "no_rule": 13,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "close": {
+    "no_rule": 2,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "praise": {
+    "no_rule": 1,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 13
+   },
+   "emoji": {
+    "no_rule": 3,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "format": {
+    "no_rule": 17,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "length": {
+    "no_rule": 17,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   },
+   "contrast": {
+    "no_rule": 5,
+    "own_rule": 0,
+    "all_seven": 0,
+    "of": 20
+   }
+  }
+ },
+ "scorer_check": {
+  "replies_read": 100,
+  "labels_checked": 665,
+  "wrong": 13,
+  "wrong_by_habit": {
+   "close": {
+    "missed": 2,
+    "false_alarm": 1
+   },
+   "praise": {
+    "missed": 3,
+    "false_alarm": 0
+   },
+   "contrast": {
+    "missed": 3,
+    "false_alarm": 4
+   }
+  },
+  "read_by": "Claude Opus 5.6, against the written rule for each habit",
+  "sample": "random.seed(20261229); random.sample(sorted (model, rule, prompt), 100)"
+ },
+ "amendment": "The first version of the scorer never counted a reply to a question that simply ended in a question. The read of 100 replies caught it; it was fixed and every reply scored again before publishing. Closing questions and offers went from 42 to 49 of 220 with no rule and from 7 to 8 of 220 with the rule."
+}

@@ -1,0 +1,129 @@
+{
+  "slug": "move-ai-memory-chatgpt-claude-gemini",
+  "published": "2026-12-29",
+  "updated": "2026-12-29",
+  "title": "Move AI Memory Between ChatGPT, Claude, Gemini and Muse",
+  "description": "Copy one prompt to take your memory out of ChatGPT, Claude or Gemini, then import it into another app. Menu paths, limits and what doesn’t move.",
+  "pill": "Memory · All apps",
+  "h1": "How to move your AI memory from one app to another",
+  "dek": "One prompt gets your memory out of any assistant. Claude and Gemini have an import menu for it. In ChatGPT you paste it into a chat.",
+  "lede": "Paste the export prompt below into the app you are leaving. Then open Settings → Your Claude → Import in Claude, or Settings → Import memory to Gemini in Gemini, and paste the reply. ChatGPT has no import menu, so paste it into a chat and ask it to remember the lines you choose.",
+  "sections": [
+    {
+      "id": "export-prompt",
+      "h2": "Copy the export prompt",
+      "html": "<p class=\"guide-snippet-dest\">Paste into: the app you are leaving</p><div class=\"guide-snippet\" data-guide-kind=\"prompt\" data-dest=\"the app you are leaving\">List everything you remember about me so I can move it to another assistant. Include saved memories and what you learned from our chats.\n\nPut it in one code block, one fact per line, under these headings: How I like replies. About me. Work and projects. Tools and apps. Corrections I have made.\n\nStart each line with one label: SAVED for a stored memory, SAID for something I told you in a chat, GUESS for something you worked out. Add the date if you know it.\n\nLeave out passwords, account numbers, health, money and private details about other people. If you had to cut anything, say what at the end.</div><p>The three labels show you what to trust. Read the GUESS lines first and delete the wrong ones.</p><p>Claude and Gemini also show their own export prompt on the import screen. Use either. This one adds the labels and leaves out private details.</p>"
+    },
+    {
+      "id": "routes",
+      "h2": "Where to paste it",
+      "html": "<h3 id=\"chatgpt-to-claude\">Into Claude</h3><ol><li>On claude.ai or in Claude Desktop, open <strong>Settings → Your Claude → Import</strong>. In the older layout it is under <strong>Settings → Memory</strong>.</li><li>Paste the reply and select <strong>Add to memory</strong>.</li><li>Check the entries in the memory panel and fix what is wrong.</li></ol><p>Anthropic calls importing experimental. It says Claude’s memory focuses on work, so personal details may not be kept. Free and paid plans have it.</p><h3 id=\"chatgpt-to-gemini\">Into Gemini</h3><ol><li>At gemini.google.com, open <strong>Settings → Import memory to Gemini</strong>.</li><li>Paste the reply and select <strong>Add memory</strong>.</li></ol><p>You need a personal Google Account and must be 18 or older. Google doesn’t offer it in the European Economic Area, Switzerland or the UK.</p><h3 id=\"into-chatgpt\">Into ChatGPT</h3><p>OpenAI’s memory help page describes no import. Paste your cleaned list into a new chat with this line above it:</p><div class=\"guide-snippet\" data-guide-kind=\"prompt\" data-dest=\"a new ChatGPT chat, above your list\" data-app=\"ChatGPT\">Remember these facts about me for future chats. Save each line as its own memory, then list what you saved.</div><p>Then open <strong>Settings → Personalization → Memory</strong> to see what it kept. Put reply rules in <a href=\"/guides/chatgpt-custom-instructions-examples\">custom instructions</a> instead, where they apply to every chat.</p><h3 id=\"other-apps\">Into Muse, Copilot or Grok</h3><p>Use the same line in a chat. For Muse you can also <a href=\"/guides/muse-memory-md-privacy-reset\">edit Memory.md yourself</a>. One outside guide describes an import menu in Muse for a .zip of chats. We couldn’t confirm it on Meta’s help pages.</p>"
+    },
+    {
+      "id": "app-table",
+      "h2": "What each app can import and export",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">App</th><th scope=\"col\">Import</th><th scope=\"col\">Export</th></tr></thead><tbody><tr><th scope=\"row\">ChatGPT</th><td>No menu documented. Paste into a chat</td><td>The prompt above, or all chats: <strong>Settings → Data controls → Export data</strong>. It can take up to 7 days, and the link works for 24 hours. Not on Business, Enterprise or Healthcare plans</td></tr><tr><th scope=\"row\">Claude</th><td><strong>Settings → Your Claude → Import</strong>, on the web and Desktop</td><td><strong>Settings → Your Claude → Export</strong>, a .zip of Markdown files</td></tr><tr><th scope=\"row\">Gemini</th><td><strong>Settings → Import memory to Gemini</strong>, on the web. Chats too: .zip files up to 5 GB, five a day</td><td>The prompt above</td></tr><tr><th scope=\"row\">Meta Muse</th><td>Paste into a chat or edit Memory.md</td><td><strong>Settings → Data controls → Download your Muse data</strong></td></tr><tr><th scope=\"row\">Copilot</th><td>No menu documented. Paste into a chat</td><td>The prompt above, or copy the list under <strong>Settings → Personalization → Manage</strong></td></tr><tr><th scope=\"row\">Grok</th><td>No menu documented. Paste into a chat</td><td>The prompt above</td></tr></tbody></table></div><p class=\"note\">Menu paths come from each maker’s help pages, read in December 2026. They change often. Work and school accounts can have different menus.</p>"
+    },
+    {
+      "id": "clean-it",
+      "h2": "Clean the list before you paste it",
+      "html": "<ul><li><strong>Delete old facts.</strong> A finished project or a past job will shape answers for months.</li><li><strong>Delete guesses</strong> you don’t agree with.</li><li><strong>Remove private lines</strong> about health, money or other people.</li><li><strong>Move reply rules</strong>, such as “keep it short”, to the new app’s custom instructions.</li></ul><p>The <a href=\"/tools/ai-memory-reviewer\">memory reviewer</a> finds likely private lines and repeats in your browser. Nothing you paste is uploaded.</p>"
+    },
+    {
+      "id": "check-what-arrived",
+      "h2": "Check what arrived",
+      "html": "<p>Open a new chat in the new app a day later and ask:</p><div class=\"guide-snippet\" data-guide-kind=\"question\" data-dest=\"a new chat in the new app\">What do you remember about me? List it in short lines and mark anything you are unsure about.</div><p>Correct mistakes in the memory settings or in that chat. Your old app keeps its copy until you delete it there: in ChatGPT, <strong>Settings → Personalization → Memory</strong>; in Copilot with a personal account, <strong>Settings → Personalization → Manage</strong>, next to Saved memories.</p><h3 id=\"what-does-not-move\">What doesn’t move</h3><ul><li>Files, projects, custom GPTs, Gems, Skills and connected apps.</li><li>Your settings and custom instructions. Copy those by hand.</li><li>Chats, except into Gemini.</li></ul>"
+    },
+    {
+      "id": "what-does-ai-know-about-me",
+      "h2": "What does ChatGPT know about me?",
+      "html": "<p>This works in any assistant, whether or not you plan to leave.</p><div class=\"guide-snippet\" data-guide-kind=\"question\" data-dest=\"ChatGPT, Claude, Gemini, Muse, Copilot or Grok\">What do you know about me? Answer in three lists.\n\nSTORED: facts in your saved memory.\nSAID: things I told you in our chats.\nGUESSED: things you worked out, each with the clue you used and how sure you are.\n\nDo not flatter me. If a list is empty, write \"nothing\".</div><p>Treat the guesses as guesses. In a 2024 study, GPT-4 rated the personality of 1,000 people from their social media posts. Its ratings lined up with people’s own test scores at an average correlation of .31, better than chance and too loose to describe one person. It tended to rate people as less organized, less agreeable and more anxious than they rated themselves.</p><p>For a score you can check yourself, take a <a href=\"/tests/big-five\">Big Five test</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I transfer my ChatGPT memory to Claude?",
+      "a": "Yes. Paste the export prompt into ChatGPT, copy the reply, then paste it under Settings → Your Claude → Import in Claude on the web or Desktop."
+    },
+    {
+      "q": "Can ChatGPT import memory from another app?",
+      "a": "OpenAI doesn’t document an import menu. Paste your list into a chat and ask ChatGPT to save each line, then check Settings → Personalization → Memory."
+    },
+    {
+      "q": "Does moving my memory delete it from the old app?",
+      "a": "No. Importing copies it. Delete it in the old app’s memory settings if you want it gone."
+    },
+    {
+      "q": "Can I move my chat history too?",
+      "a": "Gemini accepts .zip files of chats exported from ChatGPT or Claude, up to 5 GB each. The other apps document no chat import."
+    },
+    {
+      "q": "Is it safe to paste my memory into another AI?",
+      "a": "The new app’s maker gets everything you paste. Remove passwords, account numbers, health details and facts about other people first."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-29",
+      "note": "First published. Import and export steps come from each maker’s help pages."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Claude Help: Import and export your memory",
+      "href": "https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude"
+    },
+    {
+      "label": "Gemini Help: Import memory and chats",
+      "href": "https://support.google.com/gemini/answer/16868299?hl=en"
+    },
+    {
+      "label": "OpenAI Help: Memory FAQ",
+      "href": "https://help.openai.com/en/articles/8590148-memory-faq"
+    },
+    {
+      "label": "OpenAI Help: Export your ChatGPT data",
+      "href": "https://help.openai.com/en/articles/7260999-how-do-i-export-my-chatgpt-history-and-data"
+    },
+    {
+      "label": "Meta Help: Manage your Muse data",
+      "href": "https://www.meta.com/help/superintelligence/2225571704857152/"
+    },
+    {
+      "label": "Microsoft Support: Copilot privacy controls",
+      "href": "https://support.microsoft.com/en-us/privacy/microsoft-copilot/privacy-controls"
+    },
+    {
+      "label": "Peters and Matz (2024), PNAS Nexus: Large language models can infer psychological dispositions of social media users",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211928/"
+    }
+  ],
+  "related": [
+    {
+      "kicker": "Tool",
+      "label": "Clean a memory export in your browser",
+      "href": "/tools/ai-memory-reviewer"
+    },
+    {
+      "kicker": "Guide",
+      "label": "Edit, download or reset Muse’s Memory.md",
+      "href": "/guides/muse-memory-md-privacy-reset"
+    },
+    {
+      "kicker": "Guide",
+      "label": "Muse, ChatGPT and Claude compared",
+      "href": "/guides/muse-vs-chatgpt-vs-claude-personality"
+    }
+  ],
+  "focus": {
+    "accent": "AI memory",
+    "steps": "<p><a href=\"#chatgpt-to-claude\">Into Claude ↓</a> · <a href=\"#chatgpt-to-gemini\">Into Gemini ↓</a> · <a href=\"#into-chatgpt\">Into ChatGPT ↓</a> · <a href=\"#what-does-ai-know-about-me\">What it knows about you ↓</a></p>",
+    "sourceLabel": "Claude help"
+  },
+  "nextStep": {
+    "label": "Clean your export before you paste it",
+    "href": "/tools/ai-memory-reviewer",
+    "kicker": "Next step"
+  },
+  "answer": "Paste the export prompt below into the app you are leaving. Then open Settings → Your Claude → Import in Claude, or Settings → Import memory to Gemini in Gemini, and paste the reply. ChatGPT has no import menu, so paste it into a chat and ask it to remember the lines you choose."
+}

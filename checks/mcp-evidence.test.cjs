@@ -120,7 +120,7 @@ test('get_study degrades to catalog data when the evidence files are absent', as
 
 test('list_studies returns the compact table, filters, pages and falls back without studies.json', async () => {
   const t = (await tool('list_studies', {})).result.structuredContent;
-  assert.equal(t.total, 34); assert.equal(t.evidence_layer, true); assert.equal(t.count, 34);
+  assert.equal(t.total, 35); assert.equal(t.evidence_layer, true); assert.equal(t.count, 35);
   const row = t.studies.find(s => s.id === SLUG);
   assert.deepEqual(Object.keys(row).sort(), ['collected', 'flags', 'headline', 'headline_ci', 'id', 'judge_tier', 'judge_type', 'kind', 'models', 'n_total', 'status', 'title', 'unit', 'url']);
   assert.deepEqual(Object.keys(row.headline_ci).filter(k => ['value', 'ci95', 'k', 'n'].includes(k)).sort(), ['ci95', 'k', 'n', 'value']);
@@ -142,9 +142,9 @@ test('list_studies returns the compact table, filters, pages and falls back with
   const impossible = (await tool('list_studies', { since: '2026-13-45' })).result; assert.equal(impossible.isError, true); assert.match(impossible.content[0].text, /not a real calendar date/);
   assert.equal((await tool('list_studies', { since: '2026-02-30' })).result.isError, true);
   const none = (await tool('list_studies', {}, makeEnv({ withFixtures: false }))).result;
-  assert.equal(none.structuredContent.evidence_layer, false); assert.equal(none.structuredContent.total, 34); assert.match(none.content[0].text, /not published yet/);
+  assert.equal(none.structuredContent.evidence_layer, false); assert.equal(none.structuredContent.total, 35); assert.match(none.content[0].text, /not published yet/);
   assert.ok(none.content[0].text.length < 9000, 'the text lists every row');
-  assert.equal(none.content[0].text.split('\n').filter(l => l.startsWith('- ')).length, 34);
+  assert.equal(none.content[0].text.split('\n').filter(l => l.startsWith('- ')).length, 35);
 });
 
 test('get_changes lists entries newest first, filters by date and type, and says so when there is no changelog', async () => {

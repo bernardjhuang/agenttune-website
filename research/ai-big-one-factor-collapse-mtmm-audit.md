@@ -292,7 +292,7 @@ Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.js
 Quotable numbers from this study: [AI personality types](https://agent-tune.com/stats/ai-personality-types)
 
 [← Does More Reasoning Change Personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
-[Study 24 of 34](https://agent-tune.com/research)
+[Study 24 of 35](https://agent-tune.com/research)
 [How Much AI Models Repeat Themselves →](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 
 ## Agent Decision Contract (YAML)

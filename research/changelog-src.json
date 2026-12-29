@@ -3,6 +3,20 @@
   "note": "Hand entries for /research/changelog. Append one object per change, any order. date: YYYY-MM-DD. type: new_study | revision | correction | data | method | site. studies: study slugs (research/src/<slug>.json), or [] for the whole site. before and after are optional and only for a number or claim that moved. 'Published' and 'Revised' entries are generated from each spec's published date and from research/evidence/*.json revisions[], so do not repeat those here.",
   "entries": [
     {
+      "date": "2026-12-29",
+      "type": "site",
+      "studies": [],
+      "title": "Six new guides: ChatGPT Dots, AI names, chatbot habits, moving memory, Hermes Agent and Alexa+",
+      "detail": "New guides cover naming and setting up a ChatGPT dot, picking a name for an assistant (with a picker and a check), stopping em dashes, closing questions, emojis and other habits, moving memory between ChatGPT, Claude, Gemini and Muse, SOUL.md for Hermes Agent, and the Alexa+ personality styles. Setup steps were checked against each maker's help pages on December 29, 2026."
+    },
+    {
+      "date": "2026-12-29",
+      "type": "data",
+      "studies": [],
+      "title": "Data published: 1,980 replies that test one rule for each chatbot habit",
+      "detail": "Eleven models answered 20 everyday prompts with no rule, with one of seven rules and with all seven. The plan was committed before the first call. After reading 100 replies by hand we fixed one scoring rule, which had missed closing questions in replies to questions, and scored every saved reply again. The guide on chatbot habits and the data files say so."
+    },
+    {
       "date": "2026-12-21",
       "type": "site",
       "studies": [],

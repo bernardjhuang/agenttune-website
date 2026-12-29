@@ -28,7 +28,7 @@ Test it: ask this, expect that
 I plan to cache every API response for 24 hours. Is that fine?
 ```
 
-**Expect:** a one-line verdict first, any wrong premise named before the explanation, and no praise or closing offer. If two rules pull apart, run the text through the [instruction checker](https://agent-tune.com/tools/instruction-checker).
+**Expect:** a one-line verdict first, any wrong premise named before the explanation, and no praise or closing offer. If two rules pull apart, run the text through the [instruction checker](https://agent-tune.com/tools/instruction-checker). To stop em dashes, emojis or closing questions, add [one of seven tested rules](https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis).
 
 ## Four downloads with context and reply rules
 

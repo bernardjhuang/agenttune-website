@@ -310,5 +310,5 @@ Data: 4 files, each with its sha256, listed in https://agent-tune.com/research/d
 ```
 
 [← What Personality Type Is Claude?](https://agent-tune.com/research/what-personality-type-is-claude)
-[Study 9 of 34](https://agent-tune.com/research)
+[Study 9 of 35](https://agent-tune.com/research)
 [What Personality Type Is Gemini? →](https://agent-tune.com/research/what-personality-type-is-gemini)

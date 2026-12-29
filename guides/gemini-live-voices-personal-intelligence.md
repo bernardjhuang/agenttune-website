@@ -70,7 +70,7 @@ Changing the voice controls how Gemini sounds. To change how much it says, try s
 Give me the answer in two sentences. Start with the main point, then give one reason. Wait for me to ask for details.
 ```
 
-Try asking, “What’s the difference between weather and climate?” If the answer still runs long, ask for just the main point. For written chats, see [how to set Gemini’s reply style](https://agent-tune.com/guides/gemini-personality). Using ChatGPT too? [Compare its nine voices](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices).
+Try asking, “What’s the difference between weather and climate?” If the answer still runs long, ask for just the main point. For written chats, see [how to set Gemini’s reply style](https://agent-tune.com/guides/gemini-personality). Using ChatGPT too? [Compare its nine voices](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices). On an Echo, [pick an Alexa+ style](https://agent-tune.com/guides/alexa-plus-personality-styles).
 
 ## Questions people ask
 

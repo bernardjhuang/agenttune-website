@@ -1,0 +1,121 @@
+{
+  "slug": "alexa-plus-personality-styles",
+  "published": "2026-12-29",
+  "updated": "2026-12-29",
+  "title": "Alexa+ Personality Styles: Brief, Chill, Sweet and Sassy",
+  "description": "Say “Alexa, change your personality style” or use the Alexa app. Compare all four Alexa+ styles, make replies shorter, and see what Siri lets you change.",
+  "pill": "Voice assistants · Alexa+",
+  "h1": "How to change Alexa’s personality with Alexa+ styles",
+  "dek": "Alexa+ has four personality styles besides the original. Pick one by voice or in the app, on each Echo you own.",
+  "lede": "Say “Alexa, change your personality style.” Or open the Alexa app, choose your Echo, then Device Settings → Alexa’s Personality Style. The choice applies to that one device.",
+  "sections": [
+    {
+      "id": "styles",
+      "h2": "Pick a style",
+      "html": "<p class=\"guide-say\"><span>Say</span> “Alexa, change your personality style.”</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Style</th><th scope=\"col\">How it talks</th><th scope=\"col\">Good for</th></tr></thead><tbody><tr><th scope=\"row\">Brief</th><td>Short, direct answers</td><td>Timers, lists, lights and quick facts</td></tr><tr><th scope=\"row\">Chill</th><td>Relaxed and conversational</td><td>Evenings and longer chats</td></tr><tr><th scope=\"row\">Sweet</th><td>Warm and encouraging</td><td>Encouragement and routines</td></tr><tr><th scope=\"row\">Sassy</th><td>Witty and sarcastic, with some censored swearing</td><td>Adults who like jokes. It needs an extra security check in the Alexa app</td></tr><tr><th scope=\"row\">Original</th><td>Alexa’s usual upbeat voice</td><td>Going back to normal</td></tr></tbody></table></div><p>The descriptions are ours, from Amazon’s post. It was published on February 25, 2026 and last updated on March 12.</p>"
+    },
+    {
+      "id": "in-the-app",
+      "h2": "Change it in the Alexa app",
+      "html": "<ol><li>Open <strong>Devices</strong> and choose your Echo.</li><li>Open <strong>Device Settings</strong> → <strong>Alexa’s Personality Style</strong>.</li><li>Swipe to a style and select it.</li><li>Repeat for each Echo. The style is saved for each device, not for your account.</li></ol><p>Styles are part of Alexa+. If you don’t see the menu, that Echo may still use the older Alexa. Amazon’s post doesn’t say whether every country and language has all four.</p>"
+    },
+    {
+      "id": "shorter-replies",
+      "h2": "Make Alexa talk less",
+      "html": "<ol><li>Choose <strong>Brief</strong> on the Echo you use most.</li><li>For one answer, say how long you want it.</li></ol><p class=\"guide-say\"><span>Say</span> “Alexa, answer in one sentence: what’s the weather tomorrow?”</p><p class=\"guide-say\"><span>Say</span> “Alexa, just say yes or no: do I need an umbrella today?”</p><p>Amazon’s help page also says you can ask for a speaking style inside a request, such as “like a pirate”. It doesn’t describe a place to save standing instructions, as ChatGPT and Claude have.</p>"
+    },
+    {
+      "id": "voice-and-wake-word",
+      "h2": "Change the voice or the wake word",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">What</th><th scope=\"col\">Where in the Alexa app</th></tr></thead><tbody><tr><th scope=\"row\">Voice</th><td>Devices → your Echo → Settings → General → <strong>Alexa’s Voice</strong>. Amazon says there are eight</td></tr><tr><th scope=\"row\">Wake word</th><td>Devices → your Echo → Settings → <strong>Wake Word</strong></td></tr><tr><th scope=\"row\">Personality</th><td>Devices → your Echo → Device Settings → <strong>Alexa’s Personality Style</strong></td></tr></tbody></table></div><p>Voice and personality are separate. You can pair any voice with any style.</p><h3 id=\"kids\">On a child’s Echo</h3><p>Amazon says Sassy isn’t available when Amazon Kids is on. It lists no such limit for Brief, Chill or Sweet.</p>"
+    },
+    {
+      "id": "siri-personality",
+      "h2": "Can you change Siri’s personality?",
+      "html": "<p>Apple documents no personality setting for Siri, no custom instructions and no way to rename it. With Siri AI, in beta on iOS 27, you can change how it sounds.</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">What</th><th scope=\"col\">Where on iPhone</th></tr></thead><tbody><tr><th scope=\"row\">Voice</th><td>Settings → Siri → <strong>Siri Voice</strong>. Some versions call the menu Apple Intelligence &amp; Siri</td></tr><tr><th scope=\"row\">Pace and Expressivity</th><td>Settings → Siri → <strong>Voice</strong>, after you turn on Expressive Voices. English only, on supported iPhones</td></tr><tr><th scope=\"row\">How long Siri waits for you to finish</th><td>Settings → Accessibility → Siri → <strong>Siri Pause Time</strong>: Default, Longer or Longest</td></tr></tbody></table></div><p>Need Siri to keep it short? Say so in the request:</p><p class=\"guide-say\"><span>Say</span> “Siri, in one short sentence, what’s on my calendar today?”</p>"
+    },
+    {
+      "id": "assistants-compared",
+      "h2": "Which assistants let you change their personality?",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Assistant</th><th scope=\"col\">Ready-made styles</th><th scope=\"col\">Your own instructions</th></tr></thead><tbody><tr><th scope=\"row\">Alexa+</th><td>Four, plus the original</td><td>In one request only</td></tr><tr><th scope=\"row\"><a href=\"/guides/chatgpt-personality-settings\">ChatGPT</a></th><td>Yes, under Base style and tone</td><td>Yes</td></tr><tr><th scope=\"row\"><a href=\"/guides/claude-personality\">Claude</a></th><td>Through Skills</td><td>Yes</td></tr><tr><th scope=\"row\"><a href=\"/guides/gemini-personality\">Gemini</a></th><td>No menu documented</td><td>Yes</td></tr><tr><th scope=\"row\"><a href=\"/guides/grok-personality-settings\">Grok</a></th><td>Yes</td><td>Yes</td></tr><tr><th scope=\"row\"><a href=\"/guides/muse-personality\">Meta Muse</a></th><td>No menu documented</td><td>Yes, in Soul.md</td></tr><tr><th scope=\"row\">Siri</th><td>None documented</td><td>None documented</td></tr></tbody></table></div>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I turn off Alexa’s Sassy personality?",
+      "a": "Say “Alexa, change your personality style” and choose another one, or open the Alexa app → your Echo → Device Settings → Alexa’s Personality Style. Do it on each Echo."
+    },
+    {
+      "q": "Do Alexa’s personality styles cost extra?",
+      "a": "Amazon lists no separate price for styles. They are part of Alexa+, which Amazon includes with Prime in many countries."
+    },
+    {
+      "q": "Can I give Alexa a new name?",
+      "a": "No. You can only choose from Amazon’s list of wake words in the Echo’s settings."
+    },
+    {
+      "q": "Can I write custom instructions for Alexa?",
+      "a": "Amazon doesn’t document a place for them. You can ask for a style or a length inside a single request."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-29",
+      "note": "First published. Styles and menu paths come from Amazon, Apple and Engadget."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Amazon: Alexa+ personality styles",
+      "href": "https://www.aboutamazon.com/news/devices/alexa-plus-personality-styles"
+    },
+    {
+      "label": "Amazon: Alexa+ international launch",
+      "href": "https://www.aboutamazon.com/news/devices/alexa-plus-international-launch"
+    },
+    {
+      "label": "Engadget: How to change Alexa’s voice and personality",
+      "href": "https://www.engadget.com/2252800/how-to-change-alexa-voice-personality/"
+    },
+    {
+      "label": "Apple Support: Change Siri’s voice or language",
+      "href": "https://support.apple.com/120499"
+    },
+    {
+      "label": "Apple Support: Change how Siri sounds and waits",
+      "href": "https://support.apple.com/en-us/105092"
+    },
+    {
+      "label": "Apple Support: Siri AI",
+      "href": "https://support.apple.com/en-us/127893"
+    }
+  ],
+  "related": [
+    {
+      "kicker": "Guide",
+      "label": "Change Gemini Live’s voice",
+      "href": "/guides/gemini-live-voices-personal-intelligence"
+    },
+    {
+      "kicker": "Guide",
+      "label": "Change Claude’s voice and speed",
+      "href": "/guides/claude-voice-mode-voices"
+    },
+    {
+      "kicker": "Guide",
+      "label": "Change ChatGPT’s personality",
+      "href": "/guides/chatgpt-personality-settings"
+    }
+  ],
+  "focus": {
+    "accent": "Alexa’s personality",
+    "steps": "<p><a href=\"#styles\">Four styles ↓</a> · <a href=\"#shorter-replies\">Shorter replies ↓</a> · <a href=\"#siri-personality\">What about Siri? ↓</a></p>",
+    "sourceLabel": "Amazon"
+  },
+  "nextStep": {
+    "label": "Give your AI a personality in any app",
+    "href": "/guides/how-to-give-your-ai-a-personality",
+    "kicker": "Next step"
+  },
+  "answer": "Say “Alexa, change your personality style.” Or open the Alexa app, choose your Echo, then Device Settings → Alexa’s Personality Style. The choice applies to that one device."
+}

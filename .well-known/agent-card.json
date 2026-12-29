@@ -1,6 +1,6 @@
 {
   "name": "AgentTune",
-  "description": "A description of the AgentTune MCP server at the url below. It is an MCP server, not an A2A message endpoint: connect with an MCP client. Zero-auth MCP server and open MIT library of 25 specialist role prompts (5 team pods), 43 personality communication tunings, 25 empirical AI model personality profiles (87 primary checkpoints across 6 surveys), 34 AI psychology studies, 39 setup guides, and deterministic instruction linting/conversion tools.",
+  "description": "A description of the AgentTune MCP server at the url below. It is an MCP server, not an A2A message endpoint: connect with an MCP client. Zero-auth MCP server and open MIT library of 25 specialist role prompts (5 team pods), 43 personality communication tunings, 25 empirical AI model personality profiles (87 primary checkpoints across 6 surveys), 35 AI psychology studies, 45 setup guides, and deterministic instruction linting/conversion tools.",
   "url": "https://agent-tune.com/mcp",
   "provider": {
     "organization": "AgentTune",

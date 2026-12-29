@@ -76,7 +76,7 @@ test('the build validates the map', () => {
 test('judge.tier is in every built output and matches the three tiers on /methods', () => {
   const jury = ['ai-trauma-encoding-feedback-tone', 'ai-inherited-trauma-cross-model-transfer', 'ai-zombie-rule-precedence-memory-surfaces', 'ai-guardrail-regrowth-half-life',
     'ai-trauma-detox-coaching-cures', 'ai-cross-model-prompt-portability', 'ai-distress-warmth-truth-tradeoff', 'ai-multi-agent-peer-conformity', 'ai-system-vs-user-persona-precedence',
-    'historical-evolution-of-ai-personalities-2023-2026', 'ai-reasoning-personality-phase-transition', 'ai-models-political-economic-views'];
+    'historical-evolution-of-ai-personalities-2023-2026', 'ai-reasoning-personality-phase-transition', 'ai-models-political-economic-views', 'what-ai-says-about-itself'];
   const single = ['ai-agent-autonomy-over-asking-vs-reasoning-effort', 'ai-slop-fingerprint-benchmark-8-models', 'ai-instruction-budget-cliff-lost-in-the-middle', 'ai-persona-half-life-context-drift',
     'ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot', 'ai-sycophancy-vs-false-contrarianism-benchmark', 'ai-roleplay-tax-fictional-character-prompts', 'does-personality-tuning-change-ai-answers'];
   for (const slug of slugs) {
@@ -85,7 +85,7 @@ test('judge.tier is in every built output and matches the three tiers on /method
     assert.equal(json(`research/data/evidence/${slug}.json`).judge.tier, want, slug);
     assert.ok(byId[slug].judge.type, `${slug}: judge.type stays as a secondary descriptor`);
   }
-  assert.deepEqual([jury.length, single.length, slugs.length - jury.length - single.length], [12, 8, 14]);
+  assert.deepEqual([jury.length, single.length, slugs.length - jury.length - single.length], [13, 8, 14]);
 });
 
 test('updated is the later of the spec date and the newest revision date', () => {

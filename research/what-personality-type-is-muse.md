@@ -294,5 +294,5 @@ Data: https://agent-tune.com/research/data/model-profiles/muse-wonder.json (sha2
 ```
 
 [← What Personality Type Is Gemini?](https://agent-tune.com/research/what-personality-type-is-gemini)
-[Study 11 of 34](https://agent-tune.com/research)
+[Study 11 of 35](https://agent-tune.com/research)
 [Open-Weight AI Models Tested →](https://agent-tune.com/research/what-personality-type-are-open-source-models)

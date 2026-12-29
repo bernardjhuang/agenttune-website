@@ -61,7 +61,7 @@ Try it in a new voice chat. If it sounds too brief, change the length or ask for
 
 ## Using another assistant?
 
-Each app has its own voice controls. See [ChatGPT voice settings](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices) or [Gemini Live voices](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence).
+Each app has its own voice controls. See [ChatGPT voice settings](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices) or [Gemini Live voices](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence). On an Echo, [Alexa+ has four personality styles](https://agent-tune.com/guides/alexa-plus-personality-styles).
 
 ## Questions people ask
 

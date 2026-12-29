@@ -1,0 +1,133 @@
+{
+  "slug": "chatgpt-dots-name-look-behavior",
+  "published": "2026-12-29",
+  "updated": "2026-12-29",
+  "title": "ChatGPT Dots: Change Your Dot’s Name, Look and Behavior",
+  "description": "Change your ChatGPT dot’s name, shape, color or character, then paste one of six behavior rules. Web and phone steps, plus memory, voice and delete.",
+  "pill": "ChatGPT · Dots",
+  "h1": "How to change your ChatGPT dot’s name, look and behavior",
+  "dek": "Rename your dot, change its look and paste one of six finished sets of behavior rules. Then see what it remembers and how to delete it.",
+  "lede": "Select your dot’s name or picture, then the pencil, to change its name and look. To change how it behaves, open the sidebar → Customize → Behavior on your phone, or tell it in its chat on the web.",
+  "sections": [
+    {
+      "id": "behavior-rules",
+      "h2": "Copy behavior rules for your dot",
+      "html": "<div data-guide-choices=\"Choose how your dot behaves\"><div data-guide-card=\"Ask first\" id=\"ask-first\"><h3>Ask first</h3><p class=\"guide-snippet-dest\">Paste into: ChatGPT on your phone → sidebar → Customize → Behavior → How your dot handles tasks (on the web, send it to your dot as a message)</p><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-dest=\"ChatGPT on your phone → sidebar → Customize → Behavior → How your dot handles tasks (on the web, send it to your dot as a message)\" data-app=\"ChatGPT\">Do these without asking: read, search, summarize, draft and make lists.\n\nAsk me before you send, book, buy, delete, share or change anything.\n\nWhen you ask, give me the one choice you recommend and the reason in one line.</div></div><div data-guide-card=\"Brief\" id=\"brief\"><h3>Short updates</h3><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-dest=\"ChatGPT on your phone → sidebar → Customize → Behavior → How your dot handles tasks (on the web, send it to your dot as a message)\" data-app=\"ChatGPT\">Lead with the result. Keep every update to three lines: what you did, what you found, what you need from me.\n\nNo greeting, praise or closing offer.\n\nIf something failed, say so in the first line.</div></div><div data-guide-card=\"Friendly\" id=\"friendly\"><h3>Friendly coworker</h3><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-dest=\"ChatGPT on your phone → sidebar → Customize → Behavior → How your dot handles tasks (on the web, send it to your dot as a message)\" data-app=\"ChatGPT\">Talk to me like a friendly coworker. Use plain words and short sentences.\n\nWhen something is finished, say so in one cheerful line, then stop.\n\nIf I sound busy, skip the small talk.</div></div><div data-guide-card=\"Morning note\" id=\"morning-note\"><h3>One morning note</h3><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-dest=\"ChatGPT on your phone → sidebar → Customize → Behavior → How your dot handles tasks (on the web, send it to your dot as a message)\" data-app=\"ChatGPT\">Send me one message each weekday at 8:00 a.m. with today’s calendar, the two emails that most need a reply and one thing I said I would do.\n\nDon’t message me again before noon unless something changes today’s plan.</div></div><div data-guide-card=\"Pushback\" id=\"pushback\"><h3>Second opinion</h3><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-dest=\"ChatGPT on your phone → sidebar → Customize → Behavior → How your dot handles tasks (on the web, send it to your dot as a message)\" data-app=\"ChatGPT\">When I ask about a plan, name its weakest part first, say what could go wrong and give one fix.\n\nTell me when you think I’m wrong and show me why.\n\nAfter I decide, help me do it without arguing again.</div></div><div data-guide-card=\"Quiet\" id=\"quiet\"><h3>Quiet unless it matters</h3><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-dest=\"ChatGPT on your phone → sidebar → Customize → Behavior → How your dot handles tasks (on the web, send it to your dot as a message)\" data-app=\"ChatGPT\">Message me only when I need to decide something today, a deadline is within 24 hours, or a task I gave you is done.\n\nPut everything else in one summary on Friday afternoon.</div></div></div><p>Combine two if you like. Ask first works well with any of the others. OpenAI doesn’t publish a length limit for this box, so keep it short: each set here is under 250 characters.</p><h3 id=\"interview\">Or let your dot interview you</h3><div class=\"guide-snippet\" data-guide-kind=\"prompt\" data-dest=\"a chat with your dot\" data-app=\"ChatGPT\">Interview me so you know how to work with me. Ask one question at a time, eight at most: what I want help with, what you may do alone, when to ask first, how often to message me and how I like replies.\n\nThen write my answers as short instructions and show them to me before you save them.</div><p>Rules don’t give a dot access to anything. You still connect each app yourself, and OpenAI’s own safety checks still apply.</p>"
+    },
+    {
+      "id": "where-each-setting-is",
+      "h2": "Where to change each thing",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">What</th><th scope=\"col\">Web or desktop app</th><th scope=\"col\">iPhone or Android</th></tr></thead><tbody><tr><th scope=\"row\">Name</th><td>Select the dot’s name or picture → pencil → type a name → save</td><td>Same: name or picture → pencil</td></tr><tr><th scope=\"row\">Look</th><td>Same pencil → shape, color, eyes, glasses and accessories, or pick a character or a pet</td><td>Same pencil → pick a character or a pet</td></tr><tr><th scope=\"row\">Behavior</th><td>Tell the dot in its chat what to do alone and when to ask</td><td>Sidebar → <strong>Customize</strong> → <strong>Behavior</strong> → your dot’s tab, if you see tabs → “How [name] handles tasks” → checkmark</td></tr><tr><th scope=\"row\">Voice call</th><td>OpenAI lists no web option</td><td>Phone button in the dot’s chat. Apple Watch calls since December 17, 2026</td></tr><tr><th scope=\"row\">Memory</th><td>Ask the dot what it remembers</td><td>Ask the dot. <strong>Customize</strong> → <strong>Memory</strong> shows what ChatGPT remembers, not the dot’s own memories</td></tr><tr><th scope=\"row\">Delete</th><td>Dot’s profile → ••• → <strong>Delete</strong></td><td>Same</td></tr></tbody></table></div><p>Set up your first dot at <a href=\"https://chatgpt.com/dots\">chatgpt.com/dots</a> on a computer, in the desktop app, or from the Dots entry in the phone app. OpenAI says phone browsers aren’t supported.</p><h3 id=\"handle\">Renaming also changes the handle</h3><p>In OpenAI’s own example, renaming Alex to Ginger turns the handle <code>@alex-dot</code> into <code>@alex-ginger</code>. Tell anyone who messages your dot by its handle.</p>"
+    },
+    {
+      "id": "name-ideas",
+      "h2": "Name ideas for a dot",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Name</th><th scope=\"col\">Fits a dot that</th></tr></thead><tbody><tr><th scope=\"row\">Tally</th><td>tracks lists, spending and follow-ups</td></tr><tr><th scope=\"row\">Inkwell</th><td>drafts emails and documents</td></tr><tr><th scope=\"row\">Magpie</th><td>looks things up and compares options</td></tr><tr><th scope=\"row\">Harbor</th><td>keeps the calendar calm</td></tr><tr><th scope=\"row\">Hazelnut</th><td>chats and checks in</td></tr><tr><th scope=\"row\">Bristle</th><td>pushes back on weak plans</td></tr></tbody></table></div><p>Want more, or a name that is easy to say out loud? Try the <a href=\"/guides/ai-assistant-names\">AI name picker</a>.</p>"
+    },
+    {
+      "id": "what-a-dot-remembers",
+      "h2": "What your dot remembers",
+      "html": "<p>Your dot gets your ChatGPT memories and also makes its own. OpenAI says you can’t view, edit or delete the dot’s own memories one by one.</p><ul><li><strong>Turning off ChatGPT memory</strong> stops new sharing. It doesn’t remove what the dot already has.</li><li><strong>Deleting the dot</strong> is the only documented way to clear its memories.</li><li><strong>Chats with the dot</strong> can add to your ChatGPT memory too.</li></ul><h3 id=\"see-what-it-saved\">See what it saved</h3><div class=\"guide-snippet\" data-guide-kind=\"question\" data-dest=\"a chat with your dot\" data-app=\"ChatGPT\">What do you remember about me? List it in three groups: facts I told you, preferences you noticed, and guesses. Tell me which ones you use most.</div><h3 id=\"delete-or-reset\">Delete or start over</h3><p>Open the dot’s profile → ••• → <strong>Delete</strong> → confirm. You can’t undo it. The dot loses its access, its memories are deleted and your main chat with it is archived. Files and your other ChatGPT chats stay. A new dot doesn’t get the old dot’s own memories, so copy the list above first. Your ChatGPT memories stay, and a new dot can use those.</p>"
+    },
+    {
+      "id": "dot-or-chatgpt-personality",
+      "h2": "Dot, ChatGPT personality or custom instructions?",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">You want to change</th><th scope=\"col\">Use</th></tr></thead><tbody><tr><th scope=\"row\">How the dot works on tasks and when it messages you</th><td>The dot’s behavior rules, above</td></tr><tr><th scope=\"row\">The tone of normal ChatGPT chats</th><td><a href=\"/guides/chatgpt-personality-settings\">Base style and tone</a> in Personalization</td></tr><tr><th scope=\"row\">Rules for every normal chat, such as length or format</th><td><a href=\"/guides/chatgpt-custom-instructions-examples\">Custom instructions</a></td></tr></tbody></table></div><p>OpenAI doesn’t say whether your ChatGPT personality or custom instructions also shape the dot. If a rule matters, give it to the dot directly.</p>"
+    },
+    {
+      "id": "who-can-use-dots",
+      "h2": "Who can use a dot",
+      "html": "<p>OpenAI announced dots on September 29, 2026. In December it opened them worldwide on Plus, Pro and Business plans, including in the European Economic Area, Switzerland and the UK. Enterprise workspaces have them on by default, with no fee for the dot itself through January 13, 2027.</p><ul><li>You must be 18 or older, in a supported region.</li><li>OpenAI’s pages describe one personal dot per person.</li><li>Texting with a dot is a beta for a limited number of Pro users in the United States, Canada and Mexico.</li></ul>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I change my dot’s voice?",
+      "a": "OpenAI’s help pages don’t show a voice setting for dots. ChatGPT has one under Settings → Voice, but people on OpenAI’s forum report that dot calls ignored it on Android and Windows."
+    },
+    {
+      "q": "Can I give my dot a personality?",
+      "a": "There is no personality menu for dots. Write the tone you want in its behavior rules on your phone, or tell the dot in its chat."
+    },
+    {
+      "q": "Can I have more than one dot?",
+      "a": "OpenAI’s pages describe one personal dot per person. For Business Standard seats and Enterprise members they say so outright."
+    },
+    {
+      "q": "Does deleting my dot delete my ChatGPT chats?",
+      "a": "No. Your main chat with the dot is archived, and your other chats and files stay. The dot’s own saved memories are deleted."
+    },
+    {
+      "q": "Does a dot count as an agent?",
+      "a": "Yes. OpenAI describes it as a personal agent with its own cloud computer that can work with the apps you connect."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-29",
+      "note": "First published. Menu names come from OpenAI’s help pages and its dots walkthrough."
+    }
+  ],
+  "sources": [
+    {
+      "label": "OpenAI Help: Getting started with your dots",
+      "href": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dots"
+    },
+    {
+      "label": "OpenAI Help: Dots privacy, security and safety FAQs",
+      "href": "https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs"
+    },
+    {
+      "label": "OpenAI walkthrough: Personalize your dot",
+      "href": "https://developers.openai.com/training/walkthroughs/dots/personalize"
+    },
+    {
+      "label": "OpenAI: Introducing dots",
+      "href": "https://openai.com/index/introducing-dots/"
+    },
+    {
+      "label": "OpenAI: Bringing dots to more people in ChatGPT",
+      "href": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+    },
+    {
+      "label": "OpenAI Help: ChatGPT Voice",
+      "href": "https://help.openai.com/en/articles/20001274"
+    },
+    {
+      "label": "OpenAI Help: ChatGPT release notes",
+      "href": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    },
+    {
+      "label": "OpenAI forum: dot calls ignore the selected voice",
+      "href": "https://community.openai.com/t/dot-calls-ignore-the-selected-voice-on-android-and-windows/1402373"
+    }
+  ],
+  "related": [
+    {
+      "kicker": "Guide",
+      "label": "Names for an AI assistant, with a picker",
+      "href": "/guides/ai-assistant-names"
+    },
+    {
+      "kicker": "Guide",
+      "label": "Change ChatGPT’s personality",
+      "href": "/guides/chatgpt-personality-settings"
+    },
+    {
+      "kicker": "Guide",
+      "label": "Move your memory between AI apps",
+      "href": "/guides/move-ai-memory-chatgpt-claude-gemini"
+    }
+  ],
+  "focus": {
+    "accent": "name, look and behavior",
+    "steps": "<p><a href=\"#behavior-rules\">Six sets of rules ↓</a> · <a href=\"#where-each-setting-is\">Every menu path ↓</a> · <a href=\"#delete-or-reset\">Delete a dot ↓</a></p>",
+    "sourceLabel": "OpenAI help"
+  },
+  "nextStep": {
+    "label": "Pick a name that is easy to say",
+    "href": "/guides/ai-assistant-names",
+    "kicker": "Next step"
+  },
+  "answer": "Select your dot’s name or picture, then the pencil, to change its name and look. To change how it behaves, open the sidebar → Customize → Behavior on your phone, or tell it in its chat on the web."
+}

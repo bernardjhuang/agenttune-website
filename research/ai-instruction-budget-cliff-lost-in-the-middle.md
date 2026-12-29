@@ -207,7 +207,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-instruct
 | --- | --- | --- |
 | [november-2026-instruction-budget-cliff-results.json](https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json) | Raw | `7b4f38f4f63f` |
 | [november-2026-instruction-budget-cliff-summary.csv](https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-summary.csv) | Summary | `2b0966ba3ab7` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `fec281a8cc78` |
 
 ## How we tested and limits
 
@@ -313,7 +313,7 @@ Data: https://agent-tune.com/research/data/november-2026-instruction-budget-clif
 Quotable numbers from this study: [AI instruction following](https://agent-tune.com/stats/ai-instruction-following)
 
 [← How Much AI Models Repeat Themselves](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
-[Study 26 of 34](https://agent-tune.com/research)
+[Study 26 of 35](https://agent-tune.com/research)
 [Spotting & Removing AI Writing Clichés →](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
 ## Agent Decision Contract (YAML)

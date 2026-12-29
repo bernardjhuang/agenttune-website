@@ -41,7 +41,7 @@ Which day is my weekly project review? If the day is missing or unclear, say so.
 | Role, stack & weekly tools | Length, prose & pushback rules | Finished tasks & old logs |
 | Ongoing project context | Formatting defaults | Passwords, keys & secrets |
 
-See [how Muse’s three files work](https://agent-tune.com/guides/what-is-meta-muse#the-three-files-soul-identity-memory). If you’re moving a writing preference from Meta AI, [save it in Soul.md](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality#how-to-change-meta-muse-personality).
+See [how Muse’s three files work](https://agent-tune.com/guides/what-is-meta-muse#the-three-files-soul-identity-memory). If you’re moving a writing preference from Meta AI, [save it in Soul.md](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality#how-to-change-meta-muse-personality). Coming from ChatGPT, Claude or Gemini? [Copy one prompt to bring your memory along](https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini).
 
 ## A clean 2-section Memory.md template.
 

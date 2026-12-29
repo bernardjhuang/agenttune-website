@@ -267,7 +267,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-persona-
 | --- | --- | --- |
 | [november-2026-persona-halflife-results.json](https://agent-tune.com/research/data/november-2026-persona-halflife-results.json) | Raw | `9c111109fdfe` |
 | [november-2026-persona-halflife-summary.csv](https://agent-tune.com/research/data/november-2026-persona-halflife-summary.csv) | Summary | `991df56b282b` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `fec281a8cc78` |
 | [results.json](https://agent-tune.com/research/data/persona-drift-replication/results.json) | Raw | `8c4c380963a6` |
 | [summary.csv](https://agent-tune.com/research/data/persona-drift-replication/summary.csv) | Summary | `38ab022ab20a` |
 
@@ -384,7 +384,7 @@ Data: https://agent-tune.com/research/data/november-2026-persona-halflife-result
 Quotable numbers from this study: [AI instruction following](https://agent-tune.com/stats/ai-instruction-following)
 
 [← Making AI Push Back Without Being Rude](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
-[Study 32 of 34](https://agent-tune.com/research)
+[Study 33 of 35](https://agent-tune.com/research)
 [Does Fictional Roleplay Hurt AI Accuracy? →](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
 ## Agent Decision Contract (YAML)

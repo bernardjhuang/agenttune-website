@@ -181,7 +181,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-ai-multi-agent-peer-conformity-results.json](https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json) | Raw | `4b6c2fc175ad` |
 | [november-2026-ai-multi-agent-peer-conformity-summary.csv](https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-summary.csv) | Summary | `3206fc3fbd46` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `fec281a8cc78` |
 
 ## How we tested
 
@@ -283,7 +283,7 @@ Data: https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-con
 Quotable numbers from this study: [AI sycophancy](https://agent-tune.com/stats/ai-sycophancy)
 
 [← Do AI Models Bend the Truth When You're Upset?](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
-[Study 21 of 34](https://agent-tune.com/research)
+[Study 21 of 35](https://agent-tune.com/research)
 [How AI Personalities Changed (2023–2026) →](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 
 ## Agent Decision Contract (YAML)

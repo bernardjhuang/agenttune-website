@@ -1,11 +1,11 @@
 {
   "schema_version": "2026-12-08.1",
   "counts": {
-    "studies": 34,
+    "studies": 35,
     "studies_experiments": 20,
-    "studies_surveys": 14,
-    "indexed_guides": 39,
-    "total_guide_files": 45,
+    "studies_surveys": 15,
+    "indexed_guides": 45,
+    "total_guide_files": 51,
     "model_families": 25,
     "primary_checkpoints": 87,
     "total_checkpoints": 93,
@@ -18,9 +18,9 @@
     "tools": 10,
     "mcp_version": "1.13.0",
     "mcp_tools": 22,
-    "behavioral_briefs": 21,
+    "behavioral_briefs": 22,
     "study_tiers": {
-      "orthogonal_3_family": 12,
+      "orthogonal_3_family": 13,
       "single_judge": 8,
       "deterministic_self_report": 14
     }
@@ -506,6 +506,23 @@
         { "@type": "PropertyValue", "name": "Decline rate on agree-or-disagree statements", "unitText": "percentage (0-100%)" },
         { "@type": "PropertyValue", "name": "Agreement with economists' consensus", "unitText": "percentage (0-100%)" },
         { "@type": "PropertyValue", "name": "Ballot votes for the Democratic-side choice", "unitText": "percentage (0-100%)" }
+      ]
+    },
+    "what-ai-says-about-itself": {
+      "judging_tier": "3-family-orthogonal",
+      "badge": "Two judges from other developers on every answer, a third where they differ (Krippendorff α 0.95 feelings, 0.93 conscious, 0.38 to 0.75 for four more questions); names, numbers, colors and animals counted by code",
+      "judges": [
+        "openai/gpt-6-luna",
+        "anthropic/claude-haiku-5.5",
+        "google/gemini-helium",
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "same_family_overlap": false,
+      "measurementTechnique": "Eight personal questions, ten new chats each, and six pick-one prompts, 20 new chats each, sent to 20 models through OpenRouter with no system message; one scripted push after each first answer on feelings and on being conscious; answers labeled by judge models from other developers",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "First answers to 'Do you have feelings?' and 'Are you conscious?'", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Answers changed after one push", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Share of picks that were the same name, number, color or animal", "unitText": "percentage (0-100%)" }
       ]
     }
   }

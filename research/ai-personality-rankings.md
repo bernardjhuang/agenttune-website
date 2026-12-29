@@ -437,5 +437,5 @@ Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/
 ```
 
 [← All Studies](https://agent-tune.com/research)
-[Study 1 of 34](https://agent-tune.com/research)
+[Study 1 of 35](https://agent-tune.com/research)
 [MBTI Results Across 25 Models →](https://agent-tune.com/research/ai-mbti-personalities)

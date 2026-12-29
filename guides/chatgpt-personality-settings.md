@@ -68,7 +68,7 @@ Next step
 | A workflow for one project | Use [project instructions](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters). They override your general rules inside that project. Find them under ••• → Project settings → Instructions. |
 | A different speaking voice | Open Settings → Voice and [compare voice options](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices). |
 
-Pick the setting that matches the change. The starter rules to paste are in the first block above.
+Pick the setting that matches the change. The starter rules to paste are in the first block above. To stop one habit, such as em dashes or closing questions, use a [rule we tested for it](https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis). A dot has its own settings: see [how to change a ChatGPT dot](https://agent-tune.com/guides/chatgpt-dots-name-look-behavior).
 
 ## Three Custom Instructions to try
 

@@ -82,9 +82,9 @@ test('a sort that changes nothing does not claim a sort', () => {
   assert.match(s.status.textContent, /^(Sorted by flags, ascending\.|Rows are already in this order for flags\.)$/);
 });
 
-test('"Hide questionnaire pages" hides all 14 questionnaire pages and keeps the 20 experiments and audits', () => {
+test('"Hide questionnaire pages" hides all 15 questionnaire pages and keeps the 20 experiments and audits', () => {
   const s = setup();
-  assert.equal(s.rows.length, 34);
+  assert.equal(s.rows.length, 35);
   const captured = {};
   const script = /<script>(\s*\(function\(\)\{\s*var table=document\.getElementById\('studies-table'\)[^]*?)<\/script>/.exec(html)[1];
   const rows = s.rows;
@@ -95,7 +95,7 @@ test('"Hide questionnaire pages" hides all 14 questionnaire pages and keeps the 
     createElement: () => ({ addEventListener() {} })
   };
   vm.runInNewContext(script, { document: doc, setTimeout: (f) => f() });
-  assert.equal(rows.filter((r) => r.hidden).length, 14);
+  assert.equal(rows.filter((r) => r.hidden).length, 15);
   assert.equal(rows.filter((r) => !r.hidden).length, 20);
   assert.ok(rows.filter((r) => !r.hidden).every((r) => ['experiment', 'audit'].includes(r.dataset.kind)));
   assert.equal(typeof captured.change, 'function');

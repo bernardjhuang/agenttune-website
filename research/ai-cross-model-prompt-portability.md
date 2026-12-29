@@ -218,7 +218,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-ai-cross-model-prompt-portability-results.json](https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json) | Raw | `9eb7a2845a9d` |
 | [november-2026-ai-cross-model-prompt-portability-summary.csv](https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-summary.csv) | Summary | `311bd3f6d08d` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `fec281a8cc78` |
 | [november-2026-persona-entropy-acquiescence.json](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.json) | Shared | `21a66c727116` |
 
 ## How we tested
@@ -327,7 +327,7 @@ Data: https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-p
 Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI instruction following](https://agent-tune.com/stats/ai-instruction-following)
 
 [← What Cures Overly Cautious AI Assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
-[Study 19 of 34](https://agent-tune.com/research)
+[Study 19 of 35](https://agent-tune.com/research)
 [Do AI Models Bend the Truth When You're Upset? →](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
 
 ## Try it yourself

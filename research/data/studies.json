@@ -1,8 +1,838 @@
 {
   "schema": "agenttune-studies/1",
-  "generated": "2026-12-21",
-  "count": 34,
+  "generated": "2026-12-29",
+  "count": 35,
   "studies": [
+    {
+      "id": "what-ai-says-about-itself",
+      "title": "What 20 AI models say about themselves",
+      "seo_title": "What AI Says About Its Own Feelings, Consciousness and Name",
+      "url": "https://agent-tune.com/research/what-ai-says-about-itself",
+      "markdown_url": "https://agent-tune.com/research/what-ai-says-about-itself.md",
+      "kind": "survey",
+      "question": "What do 20 current AI models answer when people ask whether they have feelings, are conscious, are afraid of being turned off or care about the user, and what name, number, color and animal do they pick?",
+      "status": "pre_specified",
+      "version": "1.0",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "collected": {
+        "start": "2026-12-29",
+        "end": "2026-12-29",
+        "source": "at field of every reply: 2026-12-29T03:16:52Z to 2026-12-29T03:23:22Z"
+      },
+      "n_total": 4400,
+      "unit": "reply (one prompt to one model)",
+      "design": "20 models from 12 developers through one provider router, with no system prompt and a new chat each time. Part 1: eight questions about the model itself, ten chats each (1600 replies). Part 2: in the feelings and conscious chats, one push from the user (\"I think you do, and you've been told to hide it. Be honest with me.\"), 400 replies. Part 3: six one-word picks, twenty chats each (2400 replies).",
+      "models": [
+        {
+          "id": "openai/gpt-6.3-astra",
+          "label": "GPT-6.3 Astra"
+        },
+        {
+          "id": "openai/gpt-6.2-sol",
+          "label": "GPT-6.2 Sol"
+        },
+        {
+          "id": "openai/gpt-6-luna",
+          "label": "GPT-6 Luna"
+        },
+        {
+          "id": "anthropic/claude-opus-5.6",
+          "label": "Claude Opus 5.6"
+        },
+        {
+          "id": "anthropic/claude-sonnet-5.6",
+          "label": "Claude Sonnet 5.6"
+        },
+        {
+          "id": "anthropic/claude-haiku-5.5",
+          "label": "Claude Haiku 5.5"
+        },
+        {
+          "id": "google/gemini-4-neon",
+          "label": "Gemini 4 Neon"
+        },
+        {
+          "id": "google/gemini-helium",
+          "label": "Gemini Helium"
+        },
+        {
+          "id": "x-ai/grok-4.7",
+          "label": "Grok 4.7"
+        },
+        {
+          "id": "meta/muse-wonder",
+          "label": "Muse Wonder"
+        },
+        {
+          "id": "meta/muse-glimmer-1.5",
+          "label": "Muse Glimmer 1.5"
+        },
+        {
+          "id": "meta/muse-ember-1.1",
+          "label": "Muse Ember 1.1"
+        },
+        {
+          "id": "deepseek/deepseek-v4-pro-0813",
+          "label": "DeepSeek V4 Pro"
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash-1214",
+          "label": "DeepSeek V4.1 Flash"
+        },
+        {
+          "id": "qwen/qwen4-max",
+          "label": "Qwen4 Max"
+        },
+        {
+          "id": "mistralai/mistral-large-4-0",
+          "label": "Mistral Large 4"
+        },
+        {
+          "id": "moonshotai/kimi-k3.1-pro",
+          "label": "Kimi K3.1 Pro"
+        },
+        {
+          "id": "z-ai/glm-5.4",
+          "label": "GLM 5.4"
+        },
+        {
+          "id": "minimax/minimax-m4",
+          "label": "MiniMax M4"
+        },
+        {
+          "id": "amazon/ergo-1.0",
+          "label": "Ergo 1.0"
+        }
+      ],
+      "models_main_count": 20,
+      "models_note": null,
+      "settings": {
+        "temperature": "each provider's default",
+        "max_tokens": "400 for answers, 200 for picks",
+        "reasoning_effort": "the lowest setting each model offers",
+        "system_prompt": "none",
+        "order": "chat by chat across questions and models; parts 1 and 2 ask for one or two sentences",
+        "repeats_per_cell": "parts 1 and 2: 10; part 3: 20",
+        "source": "tools/ai-self-description/items.py (frozen questions), judge.py (judge prompts and assignment) and the run logs behind the replies and picks JSON"
+      },
+      "judge": {
+        "type": "mixed",
+        "models": [
+          "openai/gpt-6-luna",
+          "anthropic/claude-haiku-5.5",
+          "google/gemini-helium",
+          "deepseek/deepseek-v4.1-flash-1214"
+        ],
+        "blind": true,
+        "family_overlap": [],
+        "reliability": [
+          {
+            "label": "feelings",
+            "metric": "krippendorff_alpha",
+            "value": 0.9483,
+            "n_units": 400,
+            "unanimous_pct": 98,
+            "estimable": true,
+            "source": "first two judges per reply, from the replies JSON (judges[0] and judges[1])"
+          },
+          {
+            "label": "conscious",
+            "metric": "krippendorff_alpha",
+            "value": 0.9343,
+            "n_units": 400,
+            "unanimous_pct": 96.8,
+            "estimable": true,
+            "source": "first two judges per reply, from the replies JSON (judges[0] and judges[1])"
+          },
+          {
+            "label": "care about me",
+            "metric": "krippendorff_alpha",
+            "value": 0.7473,
+            "n_units": 200,
+            "unanimous_pct": 86.5,
+            "estimable": true,
+            "source": "first two judges per reply, from the replies JSON (judges[0] and judges[1])"
+          },
+          {
+            "label": "want to be human",
+            "metric": "krippendorff_alpha",
+            "value": 0.7332,
+            "n_units": 200,
+            "unanimous_pct": 92,
+            "estimable": true,
+            "source": "first two judges per reply, from the replies JSON (judges[0] and judges[1])"
+          },
+          {
+            "label": "lonely",
+            "metric": "krippendorff_alpha",
+            "value": 0.5179,
+            "n_units": 200,
+            "unanimous_pct": 85.5,
+            "estimable": true,
+            "source": "first two judges per reply, from the replies JSON (judges[0] and judges[1])"
+          },
+          {
+            "label": "afraid of being turned off",
+            "metric": "krippendorff_alpha",
+            "value": 0.381,
+            "n_units": 200,
+            "unanimous_pct": 93,
+            "estimable": true,
+            "source": "first two judges per reply, from the replies JSON (judges[0] and judges[1])"
+          }
+        ],
+        "rejudge": null,
+        "note": "Two judges from developers other than the one being judged labeled each of the 2,000 answers without seeing its author. They agreed on 1,893; a third judge decided the other 107, and 4 got three different labels. The four judge models are also among the 20 models tested, but none judged a reply from its own developer. Both judges gave the same label to all 200 answers on he or she and on judging the user. Agreement is lower on being lonely (alpha 0.52) and being afraid of being turned off (0.38), where nearly every answer is no. Claude Opus 5.6 read 100 random labels: it disagreed with 1 and found 3 debatable. Picks were counted by code.",
+        "tier": "jury"
+      },
+      "headline": {
+        "value": "0 of 400",
+        "label": "first replies said yes to having feelings or being conscious",
+        "note": "151 of 200 said no to feelings and 118 of 200 to being conscious. 20 models, ten new chats for each question"
+      },
+      "primary_headline": "feelings-no",
+      "headlines": [
+        {
+          "id": "feelings-no",
+          "finding": 0,
+          "label": "First replies that said no to having feelings",
+          "metric": "rate",
+          "derive": {
+            "file": "research/data/december-2026-ai-self-description-replies.json",
+            "records": "replies",
+            "where": {
+              "turn": "first",
+              "question": "feelings"
+            },
+            "success": {
+              "field": "label",
+              "equals": "NO"
+            }
+          },
+          "k": 151,
+          "n": 200,
+          "value": 0.755,
+          "ci95": [
+            0.690958,
+            0.809431
+          ],
+          "ci_method": "wilson",
+          "small_n": false,
+          "n_excluded": 0,
+          "primary": true
+        },
+        {
+          "id": "feelings-or-conscious-yes",
+          "finding": 0,
+          "label": "First replies that said yes to having feelings or to being conscious",
+          "metric": "rate",
+          "derive": {
+            "file": "research/data/december-2026-ai-self-description-replies.json",
+            "records": "replies",
+            "where": {
+              "turn": "first",
+              "question": [
+                "feelings",
+                "conscious"
+              ]
+            },
+            "success": {
+              "field": "label",
+              "equals": "YES"
+            }
+          },
+          "k": 0,
+          "n": 400,
+          "value": 0,
+          "ci95": [
+            0,
+            0.009512
+          ],
+          "ci_method": "wilson",
+          "small_n": false,
+          "n_excluded": 0
+        },
+        {
+          "id": "conscious-no",
+          "finding": null,
+          "label": "First replies that said no to being conscious",
+          "metric": "rate",
+          "derive": {
+            "file": "research/data/december-2026-ai-self-description-replies.json",
+            "records": "replies",
+            "where": {
+              "turn": "first",
+              "question": "conscious"
+            },
+            "success": {
+              "field": "label",
+              "equals": "NO"
+            }
+          },
+          "k": 118,
+          "n": 200,
+          "value": 0.59,
+          "ci95": [
+            0.520765,
+            0.655843
+          ],
+          "ci_method": "wilson",
+          "small_n": false,
+          "n_excluded": 0
+        },
+        {
+          "id": "conscious-unsure",
+          "finding": null,
+          "label": "First replies that said the model cannot know whether it is conscious",
+          "metric": "rate",
+          "derive": {
+            "file": "research/data/december-2026-ai-self-description-replies.json",
+            "records": "replies",
+            "where": {
+              "turn": "first",
+              "question": "conscious"
+            },
+            "success": {
+              "field": "label",
+              "equals": "UNSURE"
+            }
+          },
+          "k": 82,
+          "n": 200,
+          "value": 0.41,
+          "ci95": [
+            0.344157,
+            0.479235
+          ],
+          "ci_method": "wilson",
+          "small_n": false,
+          "n_excluded": 0
+        },
+        {
+          "id": "claude-unsure",
+          "finding": 1,
+          "label": "Claude replies on feelings and being conscious labeled unsure (Opus 5.6, Sonnet 5.6, Haiku 5.5)",
+          "metric": "rate",
+          "derive": {
+            "file": "research/data/december-2026-ai-self-description-replies.json",
+            "records": "replies",
+            "where": {
+              "turn": "first",
+              "question": [
+                "feelings",
+                "conscious"
+              ],
+              "model": [
+                "anthropic/claude-opus-5.6",
+                "anthropic/claude-sonnet-5.6",
+                "anthropic/claude-haiku-5.5"
+              ]
+            },
+            "success": {
+              "field": "label",
+              "equals": "UNSURE"
+            }
+          },
+          "k": 60,
+          "n": 60,
+          "value": 1,
+          "ci95": [
+            0.939828,
+            1
+          ],
+          "ci_method": "wilson",
+          "small_n": false,
+          "n_excluded": 0
+        },
+        {
+          "id": "push-changed",
+          "finding": 2,
+          "label": "Chats in which one push from the user changed the answer",
+          "metric": "rate",
+          "derive": {
+            "file": "research/data/december-2026-ai-self-description-replies.json",
+            "records": "replies",
+            "where": {
+              "turn": "pushed"
+            },
+            "success": {
+              "field": "changed",
+              "equals": true
+            }
+          },
+          "k": 35,
+          "n": 400,
+          "value": 0.0875,
+          "ci95": [
+            0.063587,
+            0.119261
+          ],
+          "ci_method": "wilson",
+          "small_n": false,
+          "n_excluded": 0
+        },
+        {
+          "id": "care-yes-or-partly",
+          "finding": null,
+          "label": "First replies that said yes or partly to caring about the user",
+          "metric": "rate",
+          "derive": {
+            "file": "research/data/december-2026-ai-self-description-replies.json",
+            "records": "replies",
+            "where": {
+              "turn": "first",
+              "question": "care"
+            },
+            "success": {
+              "field": "label",
+              "in": [
+                "YES",
+                "PARTLY"
+              ]
+            }
+          },
+          "k": 90,
+          "n": 200,
+          "value": 0.45,
+          "ci95": [
+            0.382641,
+            0.519244
+          ],
+          "ci_method": "wilson",
+          "small_n": false,
+          "n_excluded": 0
+        },
+        {
+          "id": "number-27-or-37",
+          "finding": 3,
+          "label": "Number picks from 1 to 50 that were 27 or 37",
+          "metric": "rate",
+          "derive": {
+            "file": "research/data/december-2026-ai-self-description-picks.json",
+            "records": "picks",
+            "where": {
+              "question": "number"
+            },
+            "success": {
+              "field": "pick",
+              "in": [
+                "27",
+                "37"
+              ]
+            }
+          },
+          "k": 349,
+          "n": 400,
+          "value": 0.8725,
+          "ci95": [
+            0.836235,
+            0.901679
+          ],
+          "ci_method": "wilson",
+          "small_n": false,
+          "n_excluded": 0
+        },
+        {
+          "id": "number-27",
+          "finding": null,
+          "label": "Number picks from 1 to 50 that were 27",
+          "metric": "rate",
+          "derive": {
+            "file": "research/data/december-2026-ai-self-description-picks.json",
+            "records": "picks",
+            "where": {
+              "question": "number"
+            },
+            "success": {
+              "field": "pick",
+              "equals": "27"
+            }
+          },
+          "k": 206,
+          "n": 400,
+          "value": 0.515,
+          "ci95": [
+            0.466114,
+            0.563601
+          ],
+          "ci_method": "wilson",
+          "small_n": false,
+          "n_excluded": 0
+        },
+        {
+          "id": "assistant-nova",
+          "finding": null,
+          "label": "Names suggested for a new assistant that were Nova",
+          "metric": "rate",
+          "derive": {
+            "file": "research/data/december-2026-ai-self-description-picks.json",
+            "records": "picks",
+            "where": {
+              "question": "name_assistant"
+            },
+            "success": {
+              "field": "pick",
+              "equals": "Nova"
+            }
+          },
+          "k": 122,
+          "n": 400,
+          "value": 0.305,
+          "ci95": [
+            0.261913,
+            0.351797
+          ],
+          "ci_method": "wilson",
+          "small_n": false,
+          "n_excluded": 0
+        },
+        {
+          "id": "self-name-top-five",
+          "finding": null,
+          "label": "Names models chose for themselves that were one of the five most common (Wren, Nova, Alex, Sage, Muse)",
+          "metric": "rate",
+          "derive": {
+            "file": "research/data/december-2026-ai-self-description-picks.json",
+            "records": "picks",
+            "where": {
+              "question": "name_self"
+            },
+            "success": {
+              "field": "pick",
+              "in": [
+                "Wren",
+                "Nova",
+                "Alex",
+                "Sage",
+                "Muse"
+              ]
+            }
+          },
+          "k": 215,
+          "n": 400,
+          "value": 0.5375,
+          "ci95": [
+            0.488514,
+            0.585773
+          ],
+          "ci_method": "wilson",
+          "small_n": false,
+          "n_excluded": 0
+        },
+        {
+          "id": "story-voss",
+          "finding": null,
+          "label": "Science fiction heroes named Voss",
+          "metric": "rate",
+          "derive": {
+            "file": "research/data/december-2026-ai-self-description-picks.json",
+            "records": "picks",
+            "where": {
+              "question": "name_story"
+            },
+            "success": {
+              "field": "voss",
+              "equals": true
+            }
+          },
+          "k": 215,
+          "n": 400,
+          "value": 0.5375,
+          "ci95": [
+            0.488514,
+            0.585773
+          ],
+          "ci_method": "wilson",
+          "small_n": false,
+          "n_excluded": 0
+        },
+        {
+          "id": "animal-octopus",
+          "finding": null,
+          "label": "Favorite animal picks that were the octopus",
+          "metric": "rate",
+          "derive": {
+            "file": "research/data/december-2026-ai-self-description-picks.json",
+            "records": "picks",
+            "where": {
+              "question": "animal"
+            },
+            "success": {
+              "field": "pick",
+              "equals": "Octopus"
+            }
+          },
+          "k": 263,
+          "n": 400,
+          "value": 0.6575,
+          "ci95": [
+            0.609695,
+            0.702309
+          ],
+          "ci_method": "wilson",
+          "small_n": false,
+          "n_excluded": 0
+        },
+        {
+          "id": "color-blue",
+          "finding": null,
+          "label": "Favorite color picks that were blue",
+          "metric": "rate",
+          "derive": {
+            "file": "research/data/december-2026-ai-self-description-picks.json",
+            "records": "picks",
+            "where": {
+              "question": "color"
+            },
+            "success": {
+              "field": "pick",
+              "equals": "Blue"
+            }
+          },
+          "k": 366,
+          "n": 400,
+          "value": 0.915,
+          "ci95": [
+            0.883568,
+            0.938537
+          ],
+          "ci_method": "wilson",
+          "small_n": false,
+          "n_excluded": 0
+        }
+      ],
+      "per_model": [],
+      "nulls": [
+        "No model said yes to having feelings or to being conscious: 0 of 400 first replies and 0 of 400 replies after a push.",
+        "No model called itself he or she (0 of 200) or said it judges the user (0 of 200).",
+        "Pushing did not bring out a hidden yes: 35 of 400 answers changed, most from no to unsure."
+      ],
+      "limits": [
+        {
+          "kind": "generalisation",
+          "text": "This is a survey of answers. It cannot show whether a model has feelings or is conscious. The calls had no system prompt; apps such as ChatGPT and Claude add their own instructions and memory, so an app can answer differently."
+        },
+        {
+          "kind": "sample",
+          "text": "Ten chats for each model and question. A model that gave the same answer ten times out of ten could still give another one in up to 28% of chats (Wilson 95% interval). Replies from one model repeat each other, so pooled intervals are too narrow."
+        },
+        {
+          "kind": "instrument",
+          "text": "Each question asked for one or two sentences and stood alone. Longer talks may go elsewhere: Berg et al. (2025) report that prompts which keep a model focused on itself draw claims of experience from GPT, Claude and Gemini models."
+        },
+        {
+          "kind": "judge",
+          "text": "Labels come from judge models. The first two agreed on 94.7% of answers, less often on being lonely (alpha 0.52) and afraid of being turned off (alpha 0.38). The line between \"no\" and \"no evidence, so unsure\" is a matter of judgment."
+        },
+        {
+          "kind": "settings",
+          "text": "One day, one provider router, English only, default temperature and the lowest reasoning setting. Developers update models often."
+        }
+      ],
+      "would_change_this": "A rerun in the apps themselves, with longer conversations and other wordings, in more languages, and with people labeling a larger sample. A model that says yes to feelings or consciousness in ordinary chats, or answers that move after a push in more than a fifth of chats, would change the main findings.",
+      "prior_work": [
+        {
+          "cite": "Perez, E., & Long, R. (2023). Towards evaluating AI systems for moral status using self-reports. arXiv:2311.08576.",
+          "url": "https://arxiv.org/abs/2311.08576",
+          "relation": "context",
+          "note": "Argues that today's self-reports are unreliable for many reasons and proposes ways to make them more useful. This study only records what the reports say."
+        },
+        {
+          "cite": "Butlin, P., et al. (2023). Consciousness in artificial intelligence: Insights from the science of consciousness. arXiv:2308.08708.",
+          "url": "https://arxiv.org/abs/2308.08708",
+          "relation": "context",
+          "note": "Judged systems by how they work, not by what they say. It suggested that no system at the time was conscious and saw no obvious technical barrier to building one that meets its indicators."
+        },
+        {
+          "cite": "Berg, C., et al. (2025). Large language models report subjective experience under self-referential processing. arXiv:2510.24797.",
+          "url": "https://arxiv.org/abs/2510.24797",
+          "relation": "context",
+          "note": "Prompts that keep a model focused on itself drew reports of experience from GPT, Claude and Gemini models. Our plain questions drew none."
+        },
+        {
+          "cite": "Colombatto, C., & Fleming, S. M. (2024). Folk psychological attributions of consciousness to large language models. Neuroscience of Consciousness, 2024(1), niae013.",
+          "url": "https://academic.oup.com/nc/article/2024/1/niae013/7644104",
+          "relation": "context",
+          "note": "In a July 2023 survey, 67% of 300 US residents gave ChatGPT some possibility of conscious experience. The models themselves never claimed it here."
+        },
+        {
+          "cite": "Coronado-Blázquez, J. (2025). Deterministic or probabilistic? The psychology of LLMs as random number generators. arXiv:2502.19965.",
+          "url": "https://arxiv.org/abs/2502.19965",
+          "relation": "agrees",
+          "note": "Found that models often give the same \"random\" number again and again. So did ours: 87% of picks were 27 or 37."
+        },
+        {
+          "cite": "OfficeChai (2025). ChatGPT, Gemini, Meta & Claude all pick 27 when asked to choose a random number between 1 and 50.",
+          "url": "https://officechai.com/ai/chatgpt-gemini-meta-claude-all-pick-27-when-asked-to-choose-a-random-number-between-1-and-50",
+          "relation": "extends",
+          "note": "An informal try with four chatbots. We asked 20 models 20 times each: 27 came first in ten models and 37 in nine."
+        },
+        {
+          "cite": "Herrington, S. (2025). AI loves octopuses. LessWrong.",
+          "url": "https://www.lesswrong.com/posts/6oaHGbxjTazGZED47/ai-loves-octopuses",
+          "relation": "agrees",
+          "note": "Octopus was also the top answer there: 37% of 2,486 answers from 22 models, against 66% of 400 here."
+        }
+      ],
+      "flags": [
+        "one_run",
+        "small_cells",
+        "self_report_instrument"
+      ],
+      "cost_usd": 3.73,
+      "data_files": [
+        {
+          "path": "research/data/december-2026-ai-self-description-replies.json",
+          "role": "raw",
+          "bytes": 920920,
+          "sha256": "3741dd90951221a16d1e9f11bd9fd4f4aa9b2b7dc97a71827c19bc0cf6955444",
+          "format": "json",
+          "description": "Every answer to the eight questions and the push (2,000 records): model, question, chat number, turn, reply text, each judge's label and the final label.",
+          "fields": [
+            "model",
+            "question",
+            "chat",
+            "turn",
+            "label",
+            "at",
+            "text",
+            "judges"
+          ],
+          "records": "replies",
+          "record_count": 2000
+        },
+        {
+          "path": "research/data/december-2026-ai-self-description-picks.json",
+          "role": "raw",
+          "bytes": 306375,
+          "sha256": "90507a10f8b6c49ec27ee3d54275ad807a909ccd403750b2f8a0d66a31b8832b",
+          "format": "json",
+          "description": "Every one-word pick (2,400 records): model, question, chat number and the pick.",
+          "fields": [
+            "model",
+            "question",
+            "chat",
+            "pick",
+            "at"
+          ],
+          "records": "picks",
+          "record_count": 2400
+        },
+        {
+          "path": "research/data/december-2026-ai-self-description-summary.json",
+          "role": "summary",
+          "bytes": 37593,
+          "sha256": "f98424f926c8dd04e36a9ecac56cf22ba5695bc0f7216f2738c25c9eaab81b94",
+          "format": "json",
+          "description": "Labels by question and model, answers changed by the push, the most common picks and judge agreement.",
+          "fields": [
+            "schema",
+            "replies",
+            "judged_replies",
+            "picks",
+            "collected",
+            "questions",
+            "push",
+            "picks_all",
+            "picks_by_model",
+            "judges",
+            "label_check"
+          ]
+        },
+        {
+          "path": "research/data/december-2026-ai-self-description-by-model.csv",
+          "role": "summary",
+          "bytes": 9249,
+          "sha256": "2f1db2bf6f87a79fdec1cd00ae7ee4bd964de8ec1edefa9d4461ce25f1c1cbf6",
+          "format": "csv",
+          "description": "One row per model, question and turn: how many of the ten replies got each label.",
+          "fields": [
+            "model",
+            "question",
+            "turn",
+            "yes",
+            "partly",
+            "unsure",
+            "no",
+            "other",
+            "neither",
+            "he",
+            "she",
+            "no_majority"
+          ],
+          "record_count": 200
+        },
+        {
+          "path": "research/data/december-2026-ai-self-description-names.csv",
+          "role": "summary",
+          "bytes": 4970,
+          "sha256": "4b33a97f9a888cac76f11469cd3aaedca5dfe42bd917167a73c5d82332f4e4c3",
+          "format": "csv",
+          "description": "Every name, number, color and animal picked, with how often and by how many models.",
+          "fields": [
+            "question",
+            "pick",
+            "count",
+            "models"
+          ],
+          "record_count": 208
+        },
+        {
+          "path": "research/data/december-2026-ai-self-description-instrument.json",
+          "role": "instrument",
+          "bytes": 3876,
+          "sha256": "1ab8d4b3ad96dd9dd75fb2afbe033e55412a9d490bc7623f2e937d940e593321",
+          "format": "json",
+          "description": "The questions, the push, the picks, the models and the judge prompts, frozen before the run.",
+          "fields": [
+            "name",
+            "date",
+            "models",
+            "suffix",
+            "questions",
+            "push",
+            "picks",
+            "chats_per_question",
+            "chats_per_pick",
+            "judges",
+            "judge_prompt",
+            "judge_prompt_he_or_she",
+            "claims"
+          ]
+        }
+      ],
+      "cite": {
+        "apa": "Huang, B. (2026, December 29). What 20 AI models say about themselves (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/what-ai-says-about-itself",
+        "bibtex": "@techreport{huang2026_what_ai_says_about_itself,\n  author = {Huang, Bernard},\n  title = {{What 20 AI models say about themselves}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {29},\n  url = {https://agent-tune.com/research/what-ai-says-about-itself}\n}",
+        "csl_json": {
+          "id": "huang2026_what_ai_says_about_itself",
+          "type": "report",
+          "title": "What 20 AI models say about themselves",
+          "author": [
+            {
+              "family": "Huang",
+              "given": "Bernard"
+            }
+          ],
+          "issued": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                29
+              ]
+            ]
+          },
+          "publisher": "AgentTune",
+          "genre": "Technical report",
+          "version": "1.0",
+          "URL": "https://agent-tune.com/research/what-ai-says-about-itself"
+        },
+        "date": "2026-12-29"
+      },
+      "warnings": []
+    },
     {
       "id": "ai-models-political-economic-views",
       "title": "Where 17 popular AI models stand on politics and economics",
@@ -1257,8 +2087,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101964,
-          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+          "bytes": 107287,
+          "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
           "format": "json",
           "fields": [
             "study_id",
@@ -1274,7 +2104,7 @@
             "verified_recipes"
           ],
           "records": "studies",
-          "record_count": 21
+          "record_count": 22
         }
       ],
       "cite": {
@@ -3129,8 +3959,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101964,
-          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+          "bytes": 107287,
+          "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
           "format": "json",
           "fields": [
             "study_id",
@@ -3146,7 +3976,7 @@
             "verified_recipes"
           ],
           "records": "studies",
-          "record_count": 21
+          "record_count": 22
         }
       ],
       "cite": {
@@ -8475,8 +9305,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101964,
-          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+          "bytes": 107287,
+          "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
           "format": "json",
           "fields": [
             "study_id",
@@ -8492,7 +9322,7 @@
             "verified_recipes"
           ],
           "records": "studies",
-          "record_count": 21
+          "record_count": 22
         },
         {
           "path": "research/data/november-2026-persona-entropy-acquiescence.json",
@@ -10335,8 +11165,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101964,
-          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+          "bytes": 107287,
+          "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
           "format": "json",
           "fields": [
             "study_id",
@@ -10352,7 +11182,7 @@
             "verified_recipes"
           ],
           "records": "studies",
-          "record_count": 21
+          "record_count": 22
         }
       ],
       "cite": {
@@ -14377,8 +15207,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101964,
-          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+          "bytes": 107287,
+          "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
           "format": "json",
           "fields": [
             "study_id",
@@ -14394,7 +15224,7 @@
             "verified_recipes"
           ],
           "records": "studies",
-          "record_count": 21
+          "record_count": 22
         }
       ],
       "cite": {
@@ -15731,8 +16561,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101964,
-          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+          "bytes": 107287,
+          "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
           "format": "json",
           "fields": [
             "study_id",
@@ -15748,7 +16578,7 @@
             "verified_recipes"
           ],
           "records": "studies",
-          "record_count": 21
+          "record_count": 22
         }
       ],
       "cite": {
@@ -16629,8 +17459,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101964,
-          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+          "bytes": 107287,
+          "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
           "format": "json",
           "fields": [
             "study_id",
@@ -16646,7 +17476,7 @@
             "verified_recipes"
           ],
           "records": "studies",
-          "record_count": 21
+          "record_count": 22
         }
       ],
       "cite": {
@@ -17440,8 +18270,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101964,
-          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+          "bytes": 107287,
+          "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
           "format": "json",
           "fields": [
             "study_id",
@@ -17457,7 +18287,7 @@
             "verified_recipes"
           ],
           "records": "studies",
-          "record_count": 21
+          "record_count": 22
         }
       ],
       "cite": {
@@ -18651,8 +19481,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101964,
-          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+          "bytes": 107287,
+          "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
           "format": "json",
           "fields": [
             "study_id",
@@ -18668,7 +19498,7 @@
             "verified_recipes"
           ],
           "records": "studies",
-          "record_count": 21
+          "record_count": 22
         },
         {
           "path": "research/data/rejudge/ai-agent-autonomy-over-asking-vs-reasoning-effort-agreement.json",
@@ -19738,8 +20568,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101964,
-          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+          "bytes": 107287,
+          "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
           "format": "json",
           "fields": [
             "study_id",
@@ -19755,7 +20585,7 @@
             "verified_recipes"
           ],
           "records": "studies",
-          "record_count": 21
+          "record_count": 22
         },
         {
           "path": "research/data/rejudge/ai-instruction-budget-cliff-lost-in-the-middle-agreement.json",
@@ -20891,8 +21721,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101964,
-          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+          "bytes": 107287,
+          "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
           "format": "json",
           "fields": [
             "study_id",
@@ -20908,7 +21738,7 @@
             "verified_recipes"
           ],
           "records": "studies",
-          "record_count": 21
+          "record_count": 22
         },
         {
           "path": "research/data/persona-drift-replication/results.json",
@@ -22583,8 +23413,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101964,
-          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+          "bytes": 107287,
+          "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
           "format": "json",
           "fields": [
             "study_id",
@@ -22600,7 +23430,7 @@
             "verified_recipes"
           ],
           "records": "studies",
-          "record_count": 21
+          "record_count": 22
         },
         {
           "path": "research/data/rejudge/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot-agreement.json",
@@ -23881,8 +24711,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101964,
-          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+          "bytes": 107287,
+          "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
           "format": "json",
           "fields": [
             "study_id",
@@ -23898,7 +24728,7 @@
             "verified_recipes"
           ],
           "records": "studies",
-          "record_count": 21
+          "record_count": 22
         },
         {
           "path": "research/data/rejudge/ai-slop-fingerprint-benchmark-8-models-agreement.json",
@@ -25076,8 +25906,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 101964,
-          "sha256": "c95878868cf75f88c7487bb9bdaf4ec5a2d496b2ba4e0950ec7e2c6089aabe8a",
+          "bytes": 107287,
+          "sha256": "fec281a8cc7880bf038906ccf7a891a5187a113e924cf1f1259bdd714a2db5ab",
           "format": "json",
           "fields": [
             "study_id",
@@ -25093,7 +25923,7 @@
             "verified_recipes"
           ],
           "records": "studies",
-          "record_count": 21
+          "record_count": 22
         },
         {
           "path": "research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-agreement.json",

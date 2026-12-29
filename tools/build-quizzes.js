@@ -882,7 +882,7 @@ function buildSlopChallenge() {
           h1: `Can you beat our AI slop &amp; sycophancy benchmark?`,
           hint: `Eight rounds on how assistants really behave, with the study behind each answer and a fix block at the end.`,
           start: `Start 8-round challenge →`,
-          notes: [`Eight quick rounds covering yes-man habits, AI writing clichés, rule-count limits, negative-ban myths, roleplay costs, distress trade-offs, long-chat drift, and cross-model portability — with instant study reveals and a tailored fix block.`, `Explore all 34 studies in the <a href="/research">Empirical Research Hub</a> or lint your current prompts in the <a href="/tools/instruction-checker">Instruction Checker</a>.`]
+          notes: [`Eight quick rounds covering yes-man habits, AI writing clichés, rule-count limits, negative-ban myths, roleplay costs, distress trade-offs, long-chat drift, and cross-model portability — with instant study reveals and a tailored fix block.`, `Explore all 35 studies in the <a href="/research">Empirical Research Hub</a> or lint your current prompts in the <a href="/tools/instruction-checker">Instruction Checker</a>.`]
         })}
 
         <section id="quiz-runner" hidden>
@@ -904,7 +904,7 @@ function buildSlopChallenge() {
           <p>Every round below links straight to the underlying AgentTune study and raw dataset. Copy the tailored fix block below to patch any traps you missed.</p>
           <ul id="quiz-result-scores" class="score-list"></ul>
           <h3>Tailored anti-slop &amp; calibration fix rules</h3>
-          ${outputWellHtml('agenttune-anti-slop-rules.md', '<a class="btn btn-secondary" href="/research">Browse all 34 studies →</a>')}
+          ${outputWellHtml('agenttune-anti-slop-rules.md', '<a class="btn btn-secondary" href="/research">Browse all 35 studies →</a>')}
           <div class="questionnaire-actions"><button id="quiz-restart" class="btn btn-secondary" type="button" hidden>Play challenge again</button></div>
         </section>
 

@@ -48,14 +48,14 @@ test('studies page counts are derived from the rows, and the questionnaire filte
   const interventions = kinds('experiment') + kinds('audit');
   const questionnaires = kinds('survey') + kinds('profile_overview');
   assert.equal(interventions + questionnaires, rows.length);
-  assert.deepEqual([interventions, questionnaires, kinds('survey'), kinds('profile_overview')], [20, 14, 9, 5]);
+  assert.deepEqual([interventions, questionnaires, kinds('survey'), kinds('profile_overview')], [20, 15, 10, 5]);
   const html = read('research/studies.html');
   assert.equal((html.match(/data-questionnaire="1"/g) || []).length, questionnaires);
   assert.equal((html.match(/data-questionnaire="0"/g) || []).length, interventions);
   assert.match(html, /20 are experiments or method audits/);
-  assert.match(html, /14 are questionnaire pages \(9 surveys and 5 profile overviews\), 12 of which are Personality Atlas pages/);
+  assert.match(html, /15 are questionnaire pages \(10 surveys and 5 profile overviews\), 12 of which are Personality Atlas pages/);
   assert.doesNotMatch(html, /22 are experiments/);
-  assert.match(read('research/studies.md'), /20 are experiments or method audits[^]*14 are questionnaire pages/);
+  assert.match(read('research/studies.md'), /20 are experiments or method audits[^]*15 are questionnaire pages/);
 });
 
 test('studies table shows the primary headline, tier and status display text, and sorts honestly', () => {

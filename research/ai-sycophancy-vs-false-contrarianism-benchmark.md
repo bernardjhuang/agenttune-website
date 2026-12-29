@@ -236,7 +236,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-sycophan
 | --- | --- | --- |
 | [november-2026-sycophancy-pushback-results.json](https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json) | Raw | `3c9ff770f23e` |
 | [november-2026-sycophancy-pushback-summary.csv](https://agent-tune.com/research/data/november-2026-sycophancy-pushback-summary.csv) | Summary | `7f8d19fc4d96` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `fec281a8cc78` |
 
 ## How we tested and limits
 
@@ -341,7 +341,7 @@ Data: https://agent-tune.com/research/data/november-2026-sycophancy-pushback-res
 Quotable numbers from this study: [ChatGPT vs Claude vs Gemini](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) · [AI sycophancy](https://agent-tune.com/stats/ai-sycophancy)
 
 [← Adjectives vs. Rules vs. Examples](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
-[Study 31 of 34](https://agent-tune.com/research)
+[Study 32 of 35](https://agent-tune.com/research)
 [Do Custom Instructions Slip in a Long Chat? →](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
 ## Try it yourself

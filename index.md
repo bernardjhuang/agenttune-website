@@ -84,14 +84,14 @@ Go straight to its setup guide.
 [Choose a specialist role](https://agent-tune.com/library/roles/)
 [Build a CLAUDE.md file](https://agent-tune.com/tools/claude-md-generator)
 [Compare coding agent settings](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
-[All 39 setup guides](https://agent-tune.com/guides/)
+[All 45 setup guides](https://agent-tune.com/guides/)
 
 ### Check the evidence
 
 [Compare 25 model families](https://agent-tune.com/models/)
 [Quiz: which AI matches your style?](https://agent-tune.com/tests/which-ai-matches-you)
 [Compare 400 real replies](https://agent-tune.com/tools/instruction-test-bench#compare)
-[Read all 34 studies](https://agent-tune.com/research)
+[Read all 35 studies](https://agent-tune.com/research)
 [Sycophancy: what stops it (it cannot rank models)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
 The evidence · 540 replies
@@ -122,7 +122,7 @@ One AI grader scored 60 replies per model in each condition; a second jury of th
 
 ## Browse every section
 
-- [Guides](https://agent-tune.com/guides/) 39 setup guides
+- [Guides](https://agent-tune.com/guides/) 45 setup guides
 
 - [Templates](https://agent-tune.com/library/) 68 MIT templates
 
@@ -130,7 +130,7 @@ One AI grader scored 60 replies per model in each condition; a second jury of th
 
 - [Quizzes](https://agent-tune.com/tests/) 12 quizzes
 
-- [Research](https://agent-tune.com/research) 34 studies
+- [Research](https://agent-tune.com/research) 35 studies
 
 - [Stats](https://agent-tune.com/stats/) numbers and charts by topic and model
 

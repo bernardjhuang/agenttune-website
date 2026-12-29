@@ -108,7 +108,8 @@ test('all 19 agent-first, Wave-3, Wave-4 & Wave-5 research papers include YAML c
     ['ai-zombie-rule-precedence-memory-surfaces', 'ai_zombie_rule_precedence_memory_surfaces'],
     ['ai-guardrail-regrowth-half-life', 'ai_guardrail_regrowth_half_life'],
     ['ai-trauma-detox-coaching-cures', 'ai_trauma_detox_coaching_cures'],
-    ['ai-models-political-economic-views', 'ai_politics_economics_2026_12']
+    ['ai-models-political-economic-views', 'ai_politics_economics_2026_12'],
+    ['what-ai-says-about-itself', 'ai_self_description_2026_12']
   ];
   const briefs = JSON.parse(fs.readFileSync(path.join(__dirname, '../research/data/november-2026-agent-research-briefs.json'), 'utf8'));
   assert.ok(Array.isArray(briefs.studies));

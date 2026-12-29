@@ -196,7 +196,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-reasoning-phase-transition-results.json](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json) | Raw | `67079e98da0b` |
 | [november-2026-reasoning-phase-transition-summary.csv](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv) | Summary | `afaa7a164842` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `c95878868cf7` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `fec281a8cc78` |
 
 ## How we tested
 
@@ -297,7 +297,7 @@ Data: https://agent-tune.com/research/data/november-2026-reasoning-phase-transit
 Quotable numbers from this study: [AI writing style](https://agent-tune.com/stats/ai-writing-style)
 
 [← How AI Personalities Changed (2023–2026)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
-[Study 23 of 34](https://agent-tune.com/research)
+[Study 23 of 35](https://agent-tune.com/research)
 [AI Personality Scores and One General Factor →](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
 ## Agent Decision Contract (YAML)
