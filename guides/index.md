@@ -53,7 +53,7 @@ New guides
 [Claude · Migration · Claude Styles moved to Skills · Where your styles went, how to turn them on and where tone rules go now.](https://agent-tune.com/guides/claude-styles-to-skills-migration)
 [ChatGPT · Settings & Voice · Change ChatGPT’s personality · What the seven presets do, three setups to paste and the nine main voices.](https://agent-tune.com/guides/chatgpt-personality-settings)
 [ChatGPT · Dots · ChatGPT dot: change its name, look and behavior · Six sets of behavior rules to paste, plus memory, voice and delete.](https://agent-tune.com/guides/chatgpt-dots-name-look-behavior)
-[ChatGPT · Examples · 20 best ChatGPT custom instructions · Try a role template and check character limits for your plan.](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
+[ChatGPT · Examples · 20 ChatGPT custom instructions to copy · Try a role template and check character limits for your plan.](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
 [ChatGPT · 16 MBTI · ChatGPT Custom Instructions for all 16 MBTI types. · Short blocks to paste, with three recorded replies that show the difference.](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type)
 [OpenAI · GPT-6.2 Astra · GPT-6.2 Astra & Pro personality: ChatGPT & AGENTS.md setup. · Personal ~/.codex/AGENTS.md vs. GPT-6 Pro chat, literal compliance & data](https://agent-tune.com/guides/astra-personality)
 

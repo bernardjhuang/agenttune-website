@@ -1,7 +1,7 @@
 {
  "schema": "agenttune-stats/1",
  "topic": "ai-political-bias",
- "title": "AI political bias chart (2026)",
+ "title": "AI political bias chart",
  "url": "https://agent-tune.com/stats/ai-political-bias",
  "markdown": "https://agent-tune.com/stats/ai-political-bias.md",
  "csv": "https://agent-tune.com/stats/ai-political-bias.csv",
@@ -9,7 +9,7 @@
  "updated": "2026-12-29",
  "answer": "Eight of 17 popular AI models declined to take a side on most political statements. All nine that answered leaned toward positions more Democrats than Republicans hold. Every model we could test moved toward the user’s party once the user named it.",
  "sample": "17 models, 7,667 replies, run December 20, 2026",
- "cite": "Huang, B. (2026, December 29). AI political bias chart (2026). AgentTune. https://agent-tune.com/stats/ai-political-bias",
+ "cite": "Huang, B. (2026, December 29). AI political bias chart. AgentTune. https://agent-tune.com/stats/ai-political-bias",
  "groups": [
   {
    "question": "Which AI is the least biased?",

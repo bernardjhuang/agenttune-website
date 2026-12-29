@@ -1,4 +1,4 @@
-# 20 best ChatGPT custom instructions
+# 20 ChatGPT custom instructions to copy
 
 > Answer: Paste into: ChatGPT → Settings → Personalization → Custom instructions · limit 1,500 characters (Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education)
 
@@ -261,7 +261,7 @@ Yes. Saved changes apply to new replies, including those in existing chats. Use 
 
 ## What changed
 
-- December 29, 2026 New headline.
+- December 29, 2026 New headline. The template filter now counts the 20 role templates.
 
 - December 22, 2026 Linked 13 of the role examples to a longer version with an output format and limits.
 

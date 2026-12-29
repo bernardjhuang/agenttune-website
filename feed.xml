@@ -131,14 +131,14 @@
     <summary>INTJ is the most common clear AI personality type: 7 of 25 model families. MBTI, Big Five, Enneagram and DISC numbers for ChatGPT, Claude, Gemini and more.</summary>
   </entry>
   <entry>
-    <title>AI political bias chart (2026)</title>
+    <title>AI political bias chart</title>
     <link href="https://agent-tune.com/stats/ai-political-bias" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/stats/ai-political-bias.md" rel="alternate" type="text/markdown"/>
     <id>https://agent-tune.com/stats/ai-political-bias</id>
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-29T12:00:00Z</updated>
     <category term="stats"/>
-    <summary>Chart of 17 AI models’ political lean. All 9 that answered leaned Democratic and 8 mostly declined. See who leaned least and where ChatGPT sits.</summary>
+    <summary>Chart of 17 AI models’ political lean. All 9 that answered leaned Democratic and 8 mostly declined. See who leaned least and where OpenAI’s GPT models sit.</summary>
   </entry>
   <entry>
     <title>AI sycophancy statistics</title>
@@ -641,6 +641,16 @@
     <summary>300 tests on 3 models. Full character roleplay scored 88.3% vs 93.3% with no prompt (within noise) but cost format, length and filler.</summary>
   </entry>
   <entry>
+    <title>AI Personality &amp; System Prompt Templates (All Major Apps)</title>
+    <link href="https://agent-tune.com/guides/ai-personality-templates" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/ai-personality-templates.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/ai-personality-templates</id>
+    <published>2026-11-23T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Browse copy-paste AI personality and system prompt templates with .md downloads for Meta Muse Soul.md, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.</summary>
+  </entry>
+  <entry>
     <title>Gemini Gems Are Now Skills: 20 Prompt Templates</title>
     <link href="https://agent-tune.com/guides/gemini-gems-system-instructions-templates" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/gemini-gems-system-instructions-templates.md" rel="alternate" type="text/markdown"/>
@@ -649,16 +659,6 @@
     <updated>2026-12-29T12:00:00Z</updated>
     <category term="guide"/>
     <summary>Personal Gems became skills in Dec 2026. Get 20 copy-paste templates for Gemini skills, Instructions for Gemini and GEMINI.md, with .md downloads.</summary>
-  </entry>
-  <entry>
-    <title>AI Personality &amp; System Prompt Templates (All Major Apps)</title>
-    <link href="https://agent-tune.com/guides/ai-personality-templates" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/ai-personality-templates.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/ai-personality-templates</id>
-    <published>2026-11-23T12:00:00Z</published>
-    <updated>2026-12-21T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Browse copy-paste AI personality and system prompt templates with .md downloads for Meta Muse Soul.md, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.</summary>
   </entry>
   <entry>
     <title>20 OpenRouter &amp; Open-Weight Prompt Templates</title>
@@ -818,7 +818,7 @@
     <published>2026-11-05T12:00:00Z</published>
     <updated>2026-12-29T12:00:00Z</updated>
     <category term="guide"/>
-    <summary>8 Grok personality prompts to copy, from dry wit to blunt. Paste one in Settings → Customize Grok on X or grok.com, or change the voice.</summary>
+    <summary>8 Grok personality prompts to copy, plus neutral, dry wit and blunt starters. Paste one in Settings → Customize, or change the voice.</summary>
   </entry>
   <entry>
     <title>Change Your Meta Muse Avatar and Name: Prompts + Identity.md</title>
@@ -881,7 +881,7 @@
     <summary>Change Meta AI’s tone in WhatsApp, Instagram or Messenger with one line you can paste. See how Meta Muse saves the same rule in Soul.md, and how to move it.</summary>
   </entry>
   <entry>
-    <title>ChatGPT Custom Instructions: 20 Best Examples to Copy</title>
+    <title>ChatGPT Custom Instructions: 20 Examples to Copy</title>
     <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-examples" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-examples.md" rel="alternate" type="text/markdown"/>
     <id>https://agent-tune.com/guides/chatgpt-custom-instructions-examples</id>
@@ -1011,6 +1011,16 @@
     <summary>Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.</summary>
   </entry>
   <entry>
+    <title>Claude Code Personality: /output-style &amp; CLAUDE.md Guide</title>
+    <link href="https://agent-tune.com/guides/claude-code-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/claude-code-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/claude-code-personality</id>
+    <published>2026-09-19T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Change how Claude Code talks. Try a built-in output style with /output-style concise, or save your own in ~/.claude/output-styles. Includes CLAUDE.md starters.</summary>
+  </entry>
+  <entry>
     <title>Grok Bot Characters: 16 Copy-Paste Personality Profiles</title>
     <link href="https://agent-tune.com/guides/grokbot-personality" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/grokbot-personality.md" rel="alternate" type="text/markdown"/>
@@ -1029,16 +1039,6 @@
     <updated>2026-12-29T12:00:00Z</updated>
     <category term="guide"/>
     <summary>Give Meta Muse a character in Soul.md. Copy a short character or set of rules, try it with a test question, and undo it any time.</summary>
-  </entry>
-  <entry>
-    <title>Claude Code Personality: /output-style &amp; CLAUDE.md Guide</title>
-    <link href="https://agent-tune.com/guides/claude-code-personality" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/claude-code-personality.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/claude-code-personality</id>
-    <published>2026-09-19T12:00:00Z</published>
-    <updated>2026-12-22T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Change how Claude Code talks. Try a built-in output style with /output-style concise, or save your own in ~/.claude/output-styles. Includes CLAUDE.md starters.</summary>
   </entry>
   <entry>
     <title>GPT-6.2 Astra &amp; Pro Personality: ChatGPT &amp; AGENTS.md Setup</title>

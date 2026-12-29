@@ -167,9 +167,9 @@ test('get_changes pages, validates dates, goes compact and can leave out the aut
   assert.equal(second.offset, 10); assert.notEqual(second.entries[0].id, first.entries[0].id);
   const compact = (await tool('get_changes', { limit: 5, compact: true })).result.structuredContent;
   assert.deepEqual(Object.keys(compact.entries[0]).sort(), ['date', 'id', 'title', 'type']);
-  const noAuto = (await tool('get_changes', { exclude_auto_revisions: true, limit: 100 })).result.structuredContent;
+  const noAuto = (await tool('get_changes', { exclude_auto_revisions: true, limit: 60 })).result.structuredContent;
   assert.ok(noAuto.entries.every((e) => !(e.type === 'revision' && /^Revised to version/.test(e.title))));
-  const withAuto = (await tool('get_changes', { limit: 100 })).result.structuredContent;
+  const withAuto = (await tool('get_changes', { limit: 60 })).result.structuredContent;
   assert.ok(withAuto.entries.some((e) => /^Revised to version/.test(e.title)) || withAuto.total > noAuto.total);
   const bad = (await tool('get_changes', { since: '2026-13-45' })).result; assert.equal(bad.isError, true);
   const empty = (await tool('get_changes', { since: '2099-01-01' })).result;

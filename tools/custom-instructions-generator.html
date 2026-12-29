@@ -341,7 +341,7 @@
             <tr><th scope="row">Claude</th><td>Your initials → Settings → Your Claude → Instructions.<br>Older layout: Settings → Account → Instructions for Claude.</td><td>No published limit. They apply on web, iOS and Android. <a href="/guides/claude-personality">Claude guide</a></td></tr>
             <tr><th scope="row">Meta Muse</th><td>Assistant icon → Identity → Soul</td><td>No published limit. Names go in Identity.md and facts in Memory.md. <a href="/guides/muse-personality">Muse guide</a> · <a href="/guides/openclaw-soul-md-user-md-identity-md">OpenClaw’s three files</a></td></tr>
             <tr><th scope="row">Gemini</th><td>Web: Settings → Personal Intelligence → Instructions for Gemini.<br>Phone: Menu → your profile picture → Personal Intelligence → Instructions for Gemini.</td><td>No published limit. <a href="/guides/gemini-personality">Gemini guide</a></td></tr>
-            <tr><th scope="row">Grok</th><td>On X or grok.com: Settings → Customize Grok</td><td>No published limit. <a href="/guides/grok-personality-settings">Grok guide</a></td></tr>
+            <tr><th scope="row">Grok</th><td>grok.com → Settings → Customize</td><td>xAI has no help page for it and publishes no limit. <a href="/guides/grok-personality-settings">Grok guide</a></td></tr>
             <tr><th scope="row">Copilot</th><td>Chat settings → Personalization → Custom instructions</td><td><a href="/guides/microsoft-copilot-custom-instructions-memory">Copilot guide</a></td></tr>
             <tr><th scope="row">Coding agents</th><td>A rules file such as <code>~/.claude/CLAUDE.md</code>, <code>~/.codex/AGENTS.md</code>, <code>.cursor/rules/*.mdc</code>, <code>.devin/rules/</code> (Devin Desktop, formerly Windsurf) or <code>.clinerules/</code></td><td>Codex reads up to 32,768 bytes of combined <code>AGENTS.md</code> files by default (<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex guide</a>). Use the <a href="/tools/claude-md-generator">CLAUDE.md generator</a> or <a href="/guides/ai-coding-agent-rules-files-matrix">compare rules files</a>.</td></tr>
           </tbody>
@@ -405,7 +405,7 @@
       claude: ['Claude instructions', 'Click your initials, then open Settings → Your Claude → Instructions (older layout: Settings → Account → Instructions for Claude).', 'claude-personality'],
       muse: ['Muse Soul.md', 'Save a backup. Open Assistant icon → Identity → Soul and add your rules at the end.', 'muse-personality'],
       gemini: ['Instructions for Gemini', 'Open Settings → Personal Intelligence → Instructions for Gemini and add a preference.', 'gemini-personality'],
-      grok: ['Grok', 'On X or grok.com, open Settings → Customize Grok. Paste, save and try a question you have asked before.', 'grok-personality-settings'],
+      grok: ['Grok', 'On grok.com, click your picture, then Settings → Customize. Stay on Custom, paste your rules and save. They apply to new chats. xAI has no help page for this screen.', 'grok-personality-settings'],
       other: ['your app', 'Keep a backup. Add these rules to a prompt, custom instructions or a Markdown file.', 'how-to-give-your-ai-a-personality']
     };
     // Limits come from guides/src/ai-custom-instructions-character-limits.json (OpenAI help). Other apps publish none.
@@ -608,10 +608,11 @@
       if (btn.getAttribute('aria-pressed') === 'true') return;
       feedbackOptions.forEach(item => item.setAttribute('aria-pressed', String(item === btn)));
       window.atTrack?.(btn.dataset.feedback);
+      const muse = app.value === 'muse';
       status({
         setup_useful: 'Try another task to check that the style still works.',
-        setup_needs_work: 'Change one rule and try the same question in a new chat.',
-        setup_untried: 'Try a familiar question in a new chat. Look for the change you asked for.'
+        setup_needs_work: muse ? 'Change one rule and ask the same question again.' : 'Change one rule and try the same question in a new chat.',
+        setup_untried: muse ? 'Ask a familiar question again. Look for the change you asked for.' : 'Try a familiar question in a new chat. Look for the change you asked for.'
       }[btn.dataset.feedback]);
     }));
     $('quick-copy').addEventListener('click', async () => {
@@ -621,7 +622,7 @@
         window.atTrack?.('generator_copy');
         window.ATFlashCopied?.($('quick-copy'));
         if (atRevision === revision) {
-          status('Copied. Paste them into ' + destinations[app.value][0] + ', then try a new chat.');
+          status('Copied. Paste them into ' + destinations[app.value][0] + (app.value === 'muse' ? ', then ask your question again.' : ', then try a new chat.'));
           askForFeedback();
         }
       } catch {

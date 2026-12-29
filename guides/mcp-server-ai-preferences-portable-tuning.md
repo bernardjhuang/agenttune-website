@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning
 Guide · MCP & Agent-First
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 29, 2026
 
 ## One-command setup across Claude Code, Claude Web, Cursor, and Codex.
 
@@ -72,6 +72,28 @@ Or ask your agent to run the 16-question DISC quiz locally:
 Call get_test_spec for "disc" on the agenttune MCP server, ask me the 16 ODAT questions four at a time, score my answers locally using the spec's 4-to-20 quadrant rules (preserving ties), and then fetch my matching tuning with get_tuning.
 ```
 
+## Three things to ask
+
+```markdown
+Use AgentTune to make your replies short and direct, formatted for Claude.
+```
+
+```markdown
+Use AgentTune to check these instructions: Always be brief. Explain everything in exhaustive detail.
+```
+
+```markdown
+What did AgentTune find about stopping an AI from agreeing with everything?
+```
+
+## If something goes wrong
+
+- **Cannot connect.** Use the address `https://agent-tune.com/mcp` exactly. No key or sign-in is needed.
+- **Tools do not show.** Turn the connector on for the chat, or remove it and add it again.
+- **An error names a field.** The message lists the values it accepts. Ask your assistant to try again with one of them.
+- **A page looks cut off.** Ask for the summary first, or open the page link in the answer.
+- **Still stuck, or a security concern.** Email [hello@agent-tune.com](mailto:hello@agent-tune.com).
+
 ## Questions people ask
 
 ### Does the AgentTune MCP server require an API key or login?
@@ -91,6 +113,8 @@ Point any web-capable agent at https://agent-tune.com/SKILL.md or https://agent-
 No. When merged inside <!-- agenttune:preferences:start --> and <!-- agenttune:preferences:end --> markers, only your communication block is updated while all existing project rules stay intact.
 
 ## What changed
+
+- December 29, 2026 Added three things to ask and what to do if something goes wrong.
 
 - November 11, 2026 Published covering remote Streamable HTTP MCP setup (v1.3.0), SKILL.md discovery, and bounded marker merges.
 

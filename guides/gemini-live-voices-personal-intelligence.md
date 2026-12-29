@@ -13,13 +13,13 @@ Source: https://agent-tune.com/guides/gemini-live-voices-personal-intelligence
 
 ### Preview and save
 
-Swipe through the voices to hear a sample of each. Stop on the one you like and select **Confirm** to save it. You’ll hear it in Gemini Live and when you tap Listen on a written reply.
+Swipe through the voices to hear a sample of each. Stop on the one you like and select **Confirm** to save it. To change back, confirm your old voice.
 
 ### Change the speed
 
 The speed slider is on the same screen. [9to5Google](https://9to5google.com/2026/12/17/gemini-live-voice-speed/) reports a range of 0.75x to 2x. Move it, listen to the sample and tap **Confirm**.
 
-Missing the setting? [Google](https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en) offers voice selection only in the mobile app, and the number of voices depends on your language.
+On a computer? [Google](https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en) offers it only in the mobile app. It applies across Gemini Apps; voices vary by language.
 
 In the Gemini mobile app, open Menu → Settings → Voice → Gemini’s Voice. Swipe through the voices, set the speed and tap Confirm.
 
@@ -94,7 +94,7 @@ Yes. Use the speed slider under Menu → Settings → Voice → Gemini’s Voice
 
 ## What changed
 
-- December 29, 2026 Put the ten voice names at the top. Checked the menu path against Google’s help page.
+- December 29, 2026 Put the ten voice names at the top. Checked the menu path against Google’s help page. Added how to change back and what to do on a computer.
 
 - December 22, 2026 Replaced an out-of-date list of voice names with the ten reported in December 2026. Added regional accents and the speed range. Removed notes on which voices sound calm or deep, because no source supports them.
 

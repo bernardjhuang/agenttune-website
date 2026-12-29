@@ -109,6 +109,11 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Local stand-ins with Newsreader's line width, so headings do not rewrap when it arrives. */
+@font-face{font-family:'Newsreader Fallback';font-style:normal;src:local('Georgia');size-adjust:95%}
+@font-face{font-family:'Newsreader Fallback';font-style:italic;src:local('Georgia Italic'),local('Georgia-Italic');size-adjust:86%}
+@font-face{font-family:'Newsreader Fallback Android';src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');size-adjust:88%}
+
 /* These pages already use Plex Mono Medium in the opening section. Reuse it
    for small labels and examples instead of loading two extra static faces. */
 body.hp2 .nav-search-btn kbd,

@@ -419,8 +419,8 @@
     {
       "path": "research/data/model-profiles/index.json",
       "role": "summary",
-      "bytes": 1204420,
-      "sha256": "9fcd496d4063c6b04a3d1ed07ee768cf85154bf9b152c8667e56b0d39e8ed8da",
+      "bytes": 1204410,
+      "sha256": "8fa8de131b49bb15dccdda20fc9ccc52a7f6e86cf626add22f6390a769cd2194",
       "format": "json",
       "fields": [
         "schema_version",

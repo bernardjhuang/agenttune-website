@@ -10,7 +10,7 @@
   <meta property="og:description" content="Change how Claude Code talks. Try a built-in output style with /output-style concise, or save your own in ~/.claude/output-styles. Includes CLAUDE.md starters." />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-09-19" />
-  <meta property="article:modified_time" content="2026-12-22" />
+  <meta property="article:modified_time" content="2026-12-29" />
   <meta property="og:url" content="https://agent-tune.com/guides/claude-code-personality" />
   <meta property="og:site_name" content="AgentTune" />
   <meta property="og:image" content="https://agent-tune.com/og/og-card.png" />
@@ -28,7 +28,7 @@
   <link rel="alternate" type="text/markdown" title="This article as Markdown" href="https://agent-tune.com/guides/claude-code-personality.md" />
   <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to change Claude Code's personality","description":"Change how Claude Code talks. Try a built-in output style with /output-style concise, or save your own in ~/.claude/output-styles. Includes CLAUDE.md starters.","url":"https://agent-tune.com/guides/claude-code-personality","datePublished":"2026-09-19","dateModified":"2026-12-22","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to change Claude Code's personality","description":"Change how Claude Code talks. Try a built-in output style with /output-style concise, or save your own in ~/.claude/output-styles. Includes CLAUDE.md starters.","url":"https://agent-tune.com/guides/claude-code-personality","datePublished":"2026-09-19","dateModified":"2026-12-29","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"How to change Claude Code's personality"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Claude Code have a personality setting?","acceptedAnswer":{"@type":"Answer","text":"Yes, output styles. Claude Code has four built-in styles besides Default: Proactive, Concise, Explanatory and Learning. Switch with /output-style or /config, or save your own Markdown file in ~/.claude/output-styles/."}},{"@type":"Question","name":"What is the difference between an output style and CLAUDE.md?","acceptedAnswer":{"@type":"Answer","text":"An output style shapes system-level communication rules on every turn; CLAUDE.md loads repo build commands, tests, and architecture notes."}},{"@type":"Question","name":"Why did my custom output style make Claude Code worse at coding?","acceptedAnswer":{"@type":"Answer","text":"Custom styles default to keep-coding-instructions: false, which turns off Claude Code's built-in engineering rules. Set keep-coding-instructions: true in frontmatter and restart."}},{"@type":"Question","name":"Where do custom output styles live?","acceptedAnswer":{"@type":"Answer","text":"In ~/.claude/output-styles/ for all repos, or .claude/output-styles/ inside a single repo. Restart Claude Code after editing."}}]}</script>
 
@@ -83,7 +83,7 @@
         <div class="guide-more">
           <p class="guide-summary">Run /output-style concise for shorter replies. For your own wording, save a Markdown file in ~/.claude/output-styles/ with keep-coding-instructions: true, restart Claude Code and pick it with /output-style. Keep ./CLAUDE.md for build and test commands.</p>
           <p><a href="#save-an-output-style">Save your own style</a> · <a href="#four-instruction-layers">Which file wins?</a> · <a href="#install-a-ready-made-style">One-command install</a></p>
-          <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="2026-12-22">December 22, 2026</time> · <a href="https://code.claude.com/docs/en/output-styles">Claude Code docs ↗</a></p>
+          <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="2026-12-29">December 29, 2026</time> · <a href="https://code.claude.com/docs/en/output-styles">Claude Code docs ↗</a></p>
         </div>
       </section><!--action-end-->
 
@@ -148,7 +148,7 @@ These rules change how you talk, not how you engineer:
 
       <section>
         <h2 id="claude-md-production-examples">CLAUDE.md examples for your repo (keep under ~200 lines).</h2>
-        <p>Keep personal tone out of shared <code>./CLAUDE.md</code>—focus it on build commands, test contracts, and package pointers:</p><h3>1. Minimal starter</h3><div class="guide-snippet"># CLAUDE.md
+        <p>Keep personal tone out of shared <code>./CLAUDE.md</code>—focus it on build commands, test contracts, and package pointers. Put rules Claude must follow in <code>CLAUDE.md</code>, not in auto memory (<a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md">Claude Code changelog</a>, 2.1.348):</p><h3>1. Minimal starter</h3><div class="guide-snippet"># CLAUDE.md
 
 ## Commands
 - Build: `npm run build`
@@ -209,6 +209,7 @@ These rules change how you talk, not how you engineer:
       <section>
         <h2>What changed</h2>
         <ul class="guide-changelog">
+          <li><time datetime="2026-12-29">December 29, 2026</time> Added where to put rules Claude Code must follow.</li>
           <li><time datetime="2026-12-22">December 22, 2026</time> Put the four built-in output styles first, with what each one changes. Corrected the count, which said five.</li>
           <li><time datetime="2026-12-03">December 3, 2026</time> Streamlined CLAUDE.md examples, output-style setup, and the 43-style download pack.</li>
           <li><time datetime="2026-09-19">September 19, 2026</time> First published with the 43-style pack checked against Claude Code 2.1.278.</li>
@@ -224,6 +225,7 @@ These rules change how you talk, not how you engineer:
           <li><a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener">Claude Code docs: CLI reference</a></li>
           <li><a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Claude Code docs: Subagents</a></li>
           <li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li>
+          <li><a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Claude Code changelog</a></li>
         </ul>
       </section>
 

@@ -24,7 +24,7 @@
     },
     {
       "id": "brutally-honest-or-rude",
-      "h2": "How to make ChatGPT brutally honest or rude",
+      "h2": "How to make ChatGPT brutally honest",
       "html": "<p>For honest feedback, pick <strong>Candid</strong>: OpenAI calls it direct and encouraging. For attitude, pick <strong>Cynical</strong>: sarcastic and dry, with teasing that isn’t hostile. Set either one under <strong>Settings → Personalization → Base style and tone</strong>.</p><p>For harsher feedback on your work, add the rule below. We haven’t tested it.</p><p class=\"guide-snippet-dest\">Paste into: ChatGPT → Settings → Personalization → Custom instructions</p><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-app=\"ChatGPT\" data-dest=\"ChatGPT → Settings → Personalization → Custom instructions\" data-limit=\"1500\" data-limit-note=\"Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education\">Be brutally honest about my work. Start with the biggest problem, in plain words. No compliments, softening or pep talk. Say how to fix it. If something is good, say so in one line. Criticize the work, never me.</div>"
     },
     {
@@ -50,7 +50,7 @@
     {
       "id": "what-sliders-fix-vs-rules",
       "h2": "How do I get more pushback?",
-      "html": "<p>Try a rule you can check. For example, “Before you recommend a plan, point out the weakest assumption and explain how to test it.” Compare the response with and without the rule on the same question.</p><p>Read <a href=\"/research/does-personality-tuning-change-ai-answers\">what changed in AgentTune’s tests</a> or <a href=\"/guides/stop-ai-sycophancy-make-ai-push-back\">try more prompts for honest feedback</a>.</p>"
+      "html": "<p>Try a rule you can check. For example, “Before you recommend a plan, point out the weakest assumption and explain how to test it.” Compare the response with and without the rule on the same question.</p><p>Read <a href=\"/research/does-personality-tuning-change-ai-answers\">what changed in AgentTune’s tests</a> or <a href=\"/guides/stop-ai-sycophancy-make-ai-push-back\">try more prompts for honest feedback</a>.</p><p>To see how OpenAI’s GPT models answered in our tests, open <a href=\"/stats/chatgpt\">ChatGPT behavior statistics</a>.</p>"
     }
   ],
   "faq": [
@@ -74,7 +74,7 @@
   "changelog": [
     {
       "date": "2026-12-29",
-      "note": "Added how to make ChatGPT brutally honest or rude, with a rule to paste."
+      "note": "Added how to make ChatGPT brutally honest, with a rule to paste."
     },
     {
       "date": "2026-12-22",

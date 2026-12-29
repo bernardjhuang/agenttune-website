@@ -64,6 +64,25 @@
 .guide-options .guide-choice:focus-visible, .guide-actions > :focus-visible { outline:2px solid var(--accent-text); outline-offset:2px }
 .is-enhanced [data-guide-card] > h3 { display:none }
 [data-guide-card], [data-guide-choices] { scroll-margin-top:16px }
+/* Until the script builds the picker, show what it will show (one card, room for its buttons),
+   so a slow phone does not see the page jump. Without scripts every card stays on the page. */
+@media screen and (scripting:enabled) {
+  [data-guide-choices]:not(.is-enhanced) > [data-guide-card] ~ [data-guide-card], [data-guide-choices]:not(.is-enhanced) ~ [data-guide-trial] ~ [data-guide-trial] { display:none }
+  [data-guide-choices]:not(.is-enhanced):not(.guide-role-picker) > [data-guide-card] > h3 { display:none }
+  [data-guide-choices]:not(.is-enhanced) > [data-guide-card] > h3 + p:not(.guide-snippet-dest) { margin-top:14px }
+  [data-guide-choices]:not(.is-enhanced)::before { content:""; display:block; height:52px }
+  /* The script moves "Paste into" into the box and adds the count and buttons under the text. */
+  .guide-action [data-guide-choices]:not(.is-enhanced) > [data-guide-card] > .guide-snippet-dest { display:none }
+  .guide-prose .guide-action [data-guide-choices]:not(.is-enhanced) > [data-guide-card] > .guide-snippet { padding:55px 0 88px }
+  [data-guide-choices]:not(.is-enhanced):has(> [data-guide-card]:nth-of-type(4))::before { height:99px }
+  [data-guide-choices]:not(.is-enhanced):has(> [data-guide-card]:nth-of-type(7))::before { height:146px }
+  [data-guide-opening="muse-soul-md-templates"] [data-guide-choices]:not(.is-enhanced):not(.guide-role-picker):has(> [data-guide-card]:nth-of-type(3))::before { height:99px }
+}
+/* The same for a page that opens with one box and no picker. */
+@media screen and (scripting:enabled) {
+  .guide-action > .guide-snippet-dest:not(.is-merged):has(+ .guide-snippet) { display:none }
+  .guide-prose .guide-action > .guide-snippet-dest:not(.is-merged) + .guide-snippet { padding-top:72px; padding-bottom:124px }
+}
 /* A second picker further down a page: every name visible, the chosen card below. */
 .guide-role-picker.is-enhanced [data-guide-card] > h3 { display:block; margin:0 0 4px; font:600 17px/1.4 var(--font-sans) }
 .guide-role-picker > .guide-options { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-bottom:16px }
@@ -73,6 +92,8 @@
 [data-guide-choices].is-enhanced + p { margin-top:16px }
 .guide-prose .guide-snippet { font:500 14px/1.6 var(--font-mono); padding:16px; border-radius:8px; overflow:visible }
 .guide-prose .guide-snippet:has(.guide-snippet-copy) { padding-top:16px }
+/* A long file path wraps instead of widening the page. */
+.guide-prose :not(pre) > code { overflow-wrap:anywhere }
 .guide-prose .guide-snippet-content { display:block; font:inherit; white-space:pre-wrap; overflow-wrap:anywhere }
 .guide-prose .guide-actions {
   display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px;
@@ -107,6 +128,8 @@
   background:#f3f0e9; font:400 15px/1.45 var(--font-sans);
   margin:var(--guide-gap) calc(-1 * var(--guide-gap)) calc(-1 * var(--guide-gap));
 }
+/* The undo note bleeds to the card edge; give a paragraph after it its own space. */
+.guide-opening .guide-action .guide-undo:not(:last-child) { margin-bottom:12px }
 .guide-opening .guide-try p { margin:0; font-weight:600; font-size:15px; color:#525049 }
 .guide-prose .guide-snippet[data-guide-kind="question"] { font:400 16px/1.5 var(--font-sans); color:var(--ink); margin-top:4px }
 .guide-opening .guide-action [data-guide-card] .guide-try .guide-snippet { margin-top:4px }
@@ -229,3 +252,30 @@
   .page-jump a:last-child { border-bottom:0 }
 }
 @media print { .page-jump { display:none !important } }
+
+/* Laptops: Tab follows the two columns (left links, then the copy box) where the browser supports it. */
+@media (min-width:881px) { .guide-opening { reading-flow:grid-columns } }
+
+/* Phones: a page that opens with one box shows its Copy button above the text, not under it.
+   [data-copy-first] asks for the same further down a page. */
+@media (max-width:480px) {
+  .guide-prose :is(.guide-opening .guide-action > .guide-snippet, .guide-snippet[data-copy-first]):has(> .guide-actions) { display:flex; flex-direction:column }
+  .guide-snippet > .guide-snippet-head { order:-2 }
+  .guide-prose :is(.guide-opening .guide-action > .guide-snippet, .guide-snippet[data-copy-first]) > .guide-actions { order:-1; margin:0 0 12px }
+}
+/* Hold that room before the script builds the button, so the text does not jump. */
+@media screen and (max-width:480px) and (scripting:enabled) {
+  .guide-prose :is(.guide-opening .guide-action > .guide-snippet, .guide-snippet[data-copy-first]):not(:has(> .guide-actions)) { padding-top:76px }
+  .guide-prose .guide-action > .guide-snippet-dest:not(.is-merged) + .guide-snippet:not(:has(> .guide-actions)) { padding-top:132px; padding-bottom:64px }
+}
+/* Below the wide layout, a page whose first section has such a box puts "On this page" after it. */
+@media (max-width:1119px) {
+  .guide-prose .press-spread:has(> .press-body > section:first-of-type [data-copy-first]) { display:flex; flex-direction:column }
+  .press-spread:has(> .press-body > section:first-of-type [data-copy-first]) > * { min-width:0 }
+  .press-spread:has(> .press-body > section:first-of-type [data-copy-first]) > .press-body { display:contents }
+  .press-spread:has(> .press-body > section:first-of-type [data-copy-first]) > .press-body > * { order:1 }
+  .press-spread:has(> .press-body > section:first-of-type [data-copy-first]) > .press-body > section:first-of-type { order:-1 }
+}
+/* A small three-column table that must fit a phone. */
+@media (max-width:480px) { .guide-prose .guide-table-wrap table.guide-tight.guide-tight :is(th,td) { padding-left:5px; padding-right:5px } }
+@media (max-width:370px) { .guide-prose .guide-table-wrap table.guide-tight.guide-tight :is(th,td) { padding-left:4px; padding-right:4px; font-size:12px; letter-spacing:normal; hyphens:auto; overflow-wrap:anywhere } }

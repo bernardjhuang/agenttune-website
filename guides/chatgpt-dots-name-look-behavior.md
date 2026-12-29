@@ -90,6 +90,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2
 | Behavior | Tell the dot in its chat what to do alone and when to ask | Sidebar → Customize → Behavior → your dot’s tab, if you see tabs → “How [name] handles tasks” → checkmark |
 | Voice call | OpenAI lists no web option | Phone button in the dot’s chat. Apple Watch calls since December 17, 2026 |
 | Memory | Ask the dot what it remembers | Ask the dot. Customize → Memory shows what ChatGPT remembers, not the dot’s own memories |
+| Email | Ask the dot in chat, or dot’s profile → Customize → Contact info → Set up next to Email. Plus, Pro and Business; still rolling out on Plus. Enterprise: off by default during the preview; an admin turns it on, and the dot takes email only from you | Ask the dot in chat |
 | Delete | Dot’s profile → ••• → Delete | Same |
 
 Set up your first dot at [chatgpt.com/dots](https://chatgpt.com/dots) on a computer, in the desktop app, or from the Dots entry in the phone app. OpenAI says phone browsers aren’t supported.

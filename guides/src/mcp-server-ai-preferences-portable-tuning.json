@@ -1,7 +1,7 @@
 {
   "slug": "mcp-server-ai-preferences-portable-tuning",
   "published": "2026-11-11",
-  "updated": "2026-12-21",
+  "updated": "2026-12-29",
   "title": "AgentTune MCP & Portable AI Preferences Across Every Agent",
   "description": "Connect https://agent-tune.com/mcp, SKILL.md, and llms.txt to Claude, Claude Code, Cursor, and Codex to fetch and apply portable AI communication rules.",
   "pill": "Guide · MCP & Agent-First",
@@ -25,6 +25,16 @@
     {
       "h2": "Two prompts to run after connecting AgentTune MCP.",
       "html": "<div class=\"guide-snippet\" data-tuning-prompt>Use the agenttune MCP server (get_tuning) to fetch the mbti/intj (or disc/d-dominance) communication tuning, show me the proposed diff inside &lt;!-- agenttune:preferences:start --&gt; markers for ~/.claude/CLAUDE.md, and wait for my approval before writing.</div><p>Or ask your agent to run the 16-question DISC quiz locally:</p><div class=\"guide-snippet\">Call get_test_spec for \"disc\" on the agenttune MCP server, ask me the 16 ODAT questions four at a time, score my answers locally using the spec's 4-to-20 quadrant rules (preserving ties), and then fetch my matching tuning with get_tuning.</div>"
+    },
+    {
+      "id": "three-things-to-ask",
+      "h2": "Three things to ask",
+      "html": "<div class=\"guide-snippet\" data-guide-kind=\"prompt\" data-dest=\"your assistant, with AgentTune connected\" data-app=\"AgentTune\">Use AgentTune to make your replies short and direct, formatted for Claude.</div><div class=\"guide-snippet\" data-guide-kind=\"prompt\" data-dest=\"your assistant, with AgentTune connected\" data-app=\"AgentTune\">Use AgentTune to check these instructions: Always be brief. Explain everything in exhaustive detail.</div><div class=\"guide-snippet\" data-guide-kind=\"prompt\" data-dest=\"your assistant, with AgentTune connected\" data-app=\"AgentTune\">What did AgentTune find about stopping an AI from agreeing with everything?</div>"
+    },
+    {
+      "id": "if-something-goes-wrong",
+      "h2": "If something goes wrong",
+      "html": "<ul><li><strong>Cannot connect.</strong> Use the address <code>https://agent-tune.com/mcp</code> exactly. No key or sign-in is needed.</li><li><strong>Tools do not show.</strong> Turn the connector on for the chat, or remove it and add it again.</li><li><strong>An error names a field.</strong> The message lists the values it accepts. Ask your assistant to try again with one of them.</li><li><strong>A page looks cut off.</strong> Ask for the summary first, or open the page link in the answer.</li><li><strong>Still stuck, or a security concern.</strong> Email <a href=\"mailto:hello@agent-tune.com\">hello@agent-tune.com</a>.</li></ul>"
     }
   ],
   "faq": [
@@ -46,6 +56,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "note": "Added three things to ask and what to do if something goes wrong."
+    },
     {
       "date": "2026-11-11",
       "note": "Published covering remote Streamable HTTP MCP setup (v1.3.0), SKILL.md discovery, and bounded marker merges."

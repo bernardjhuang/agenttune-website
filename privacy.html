@@ -81,7 +81,7 @@
 
     <section class="hero" style="padding-bottom: 8px;">
       <h1 class="h-hero h-research-hero">Privacy Policy</h1>
-      <p class="legal-meta">Effective May 28, 2026. Last updated December 21, 2026.</p>
+      <p class="legal-meta">Effective May 28, 2026. Last updated December 29, 2026.</p>
     </section>
 
     <div class="legal">
@@ -93,7 +93,8 @@
       <p>AgentTune (“we”, “us”) runs <a href="/">agent-tune.com</a> and the open-source AgentTune template library. Contact us anytime at <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->.</p>
 
       <h2>2. What stays in your browser</h2>
-      <p><strong>Tests and browser tools:</strong> All 12 quizzes and surveys (<a href="/tests/">Tests</a>) and all 10 web tools (<a href="/tools/">Free tools</a>) score and process text locally in your browser tab. Your quiz answers, memory exports, and custom instructions never leave your device when using web pages. If an external AI client invokes our stateless <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP server</a> (<code>/mcp</code>) tools such as <code>check_instructions</code> or <code>convert_instructions</code>, submitted instruction snippets are processed strictly in memory to return lint findings or formatted blocks and are immediately discarded without logging or storage.</p>
+      <p><strong>Tests and browser tools:</strong> All 12 quizzes and surveys (<a href="/tests/">Tests</a>) and all 10 web tools (<a href="/tools/">Free tools</a>) score and process text locally in your browser tab. Your quiz answers, memory exports, and custom instructions never leave your device when using web pages.</p>
+      <p><strong>AI apps that connect to us.</strong> If you connect an AI app to our <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP server</a> (<code>/mcp</code>), the server receives what the app sends in each tool or prompt call, such as search words and page or model names. For <code>check_instructions</code>, <code>convert_instructions</code>, <code>build_preferences</code> and the <code>audit-my-instructions</code> prompt, that includes your instruction text or file contents. We use it only to answer that call. Our code does not log or store it, and we do not sell it or train models on it. Cloudflare runs the server and handles ordinary request data such as IP address and time under its own privacy policy.</p>
       <p><strong>Local 7-day drafts:</strong> We use <code>localStorage</code> on your device to resume unfinished quizzes and generator drafts. Drafts expire seven days after your last edit. The tool checks for expired drafts when you return. Clear drafts in the generator or clear site storage to remove them sooner.</p>
       <p><strong>Moving between tools.</strong> When you choose to edit rules from the homepage or a guide, <code>sessionStorage</code> passes them to the editor in the same tab. The editor removes that transfer when it opens. Muse editor text stays in the page until you leave or clear it.</p>
       <p><strong>Share links:</strong> If you create a share link in the How to Work With Me card tool, the card text is placed in the URL’s <code>#card=...</code> hash fragment. That text is never stored on our servers, and the page strips the hash from the URL before any analytics script can see it. Because anyone with the link can read it, never put passwords or private keys in a shared card.</p>
@@ -102,13 +103,14 @@
       <p>We use the little data we have only:</p>
       <ul>
         <li>To reply when you email us;</li>
+        <li>To answer calls from AI apps connected to our MCP server;</li>
         <li>To see which pages and tools are useful in aggregate so we can improve them.</li>
       </ul>
 
       <h2>4. Service providers</h2>
       <p>We do not sell personal data or train AI models on visitor data. We use two infrastructure providers:</p>
       <ul>
-        <li><strong>Cloudflare</strong> — hosts the static site (Cloudflare Pages) and provides cookieless aggregate web traffic counts.</li>
+        <li><strong>Cloudflare</strong> — hosts the site and the MCP server (Cloudflare Pages) and provides cookieless aggregate web traffic counts.</li>
         <li><strong>Google Analytics</strong> — optional, consent-gated usage counts (only loaded if you click “Allow analytics”).</li>
       </ul>
 

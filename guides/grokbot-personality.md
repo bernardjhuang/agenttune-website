@@ -31,13 +31,13 @@ BOUNDARIES: Never edit files or merge code.
 HOW TO TALK TO ME: List blocking issues first. Give a location and a fix for each.
 ```
 
-Send the profile to your bot and ask it to remember it, or save it in a Team Bot’s description. Give the bot a sample task and check that it asks before taking action. Need a name for it? [Pick one by job and feel](https://agent-tune.com/guides/ai-assistant-names).
+Send the profile to your bot and ask it to remember it, or save it in a Team Bot’s description. Give the bot a sample task and check that it asks before taking action. To undo, say “Forget that” and name the rule, or restore your old description. Need a name for it? [Pick one by job and feel](https://agent-tune.com/guides/ai-assistant-names).
 
 Tell your Grok Bot in chat. Give it a job, say when it must ask you first and describe the reply you want, then ask it to remember. A Team Bot has a description under About instead.
 
 [Browse 16 character profiles ↓](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles) · [Change its name or picture ↓](https://agent-tune.com/guides/grokbot-personality#grok-bot-name-and-picture)
 
-For everyday replies on X or grok.com, use [8 prompts for Customize Grok](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts).
+For everyday replies on X or grok.com, use [8 prompts to customize Grok](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts).
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Grok docs ↗](https://docs.grok.com/grok-bot/bots)
 
@@ -90,7 +90,7 @@ Next step
 | Product | What it is | Where rules live |
 | --- | --- | --- |
 | Grok Bot | Persistent cloud teammates (via Cursor) | Tell a personal Bot in chat; a Team Bot has a Description under About |
-| Grok (X & grok.com) | Everyday chat assistant | Settings → Customize Grok ([guide](https://agent-tune.com/guides/grok-personality-settings)) |
+| Grok (X & grok.com) | Everyday chat assistant | grok.com → Settings → Customize ([guide](https://agent-tune.com/guides/grok-personality-settings)) |
 | Grok Build | Terminal coding agent | `AGENTS.md` |
 
 ## 16 Grok Bot character profiles
@@ -233,7 +233,7 @@ Only the Bot’s owner can change its name and picture.
 
 ### On a computer
 
-**Name:** right-click the Bot in the sidebar and choose **Rename Bot**. Type the new name and press Enter.
+**Name:** click the Bot’s name at the top of the chat, then click the name in its details and type the new one.
 
 **Look or picture:** click the Bot’s name at the top of the chat, then click its picture. Pick a tab:
 
@@ -332,7 +332,7 @@ Yes. Open Share → Create a copy → Publish → Copy link (on phones, Share as
 
 ## What changed
 
-- December 29, 2026 Added how to change a Bot’s name, look, picture and voice, with 6 picture ideas. Every role is now a button, in place of the search box.
+- December 29, 2026 Added how to change a Bot’s name, look, picture and voice, with 6 picture ideas. Every role is now a button, in place of the search box. Updated the rename steps for computers and added how to undo a profile.
 
 - December 22, 2026 Added the message that asks a personal Bot to remember its profile, and a way to check what it saved. The 100-chat link now opens the data behind it.
 
@@ -365,6 +365,8 @@ Yes. Open Share → Create a copy → Publish → Copy link (on phones, Share as
 - [Cursor forum: staff answer on conversation length and Duplicate](https://forum.cursor.com/t/171540)
 
 - [DataCamp: Grok Bot tutorial (hands-on)](https://www.datacamp.com/tutorial/grok-bot-tutorial)
+
+- [Grok Bot changelog](https://grok.com/product/bot/changelog)
 
 ## Keep going
 

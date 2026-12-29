@@ -26,7 +26,7 @@ Run /output-style concise for shorter replies. For your own wording, save a Mark
 
 [Save your own style](https://agent-tune.com/guides/claude-code-personality#save-an-output-style) · [Which file wins?](https://agent-tune.com/guides/claude-code-personality#four-instruction-layers) · [One-command install](https://agent-tune.com/guides/claude-code-personality#install-a-ready-made-style)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Claude Code docs ↗](https://code.claude.com/docs/en/output-styles)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Claude Code docs ↗](https://code.claude.com/docs/en/output-styles)
 
 ## Save this output style for Claude Code
 
@@ -121,7 +121,7 @@ You can also pin a style per repo with `"outputStyle": "AgentTune INTJ"` in `.cl
 
 ## CLAUDE.md examples for your repo (keep under ~200 lines).
 
-Keep personal tone out of shared `./CLAUDE.md`—focus it on build commands, test contracts, and package pointers:
+Keep personal tone out of shared `./CLAUDE.md`—focus it on build commands, test contracts, and package pointers. Put rules Claude must follow in `CLAUDE.md`, not in auto memory ([Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), 2.1.348):
 
 ### 1. Minimal starter
 
@@ -198,6 +198,8 @@ In ~/.claude/output-styles/ for all repos, or .claude/output-styles/ inside a si
 
 ## What changed
 
+- December 29, 2026 Added where to put rules Claude Code must follow.
+
 - December 22, 2026 Put the four built-in output styles first, with what each one changes. Corrected the count, which said five.
 
 - December 3, 2026 Streamlined CLAUDE.md examples, output-style setup, and the 43-style download pack.
@@ -215,6 +217,8 @@ In ~/.claude/output-styles/ for all repos, or .claude/output-styles/ inside a si
 - [Claude Code docs: Subagents](https://code.claude.com/docs/en/sub-agents)
 
 - [Claude Code changelog](https://code.claude.com/docs/en/changelog)
+
+- [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 
 ## Keep going
 

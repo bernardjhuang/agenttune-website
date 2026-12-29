@@ -16,7 +16,7 @@
     {
       "id": "where-did-my-gemini-gems-go",
       "h2": "Where did my Gemini Gems go?",
-      "html": "<p>For personal accounts (18 and over), Google removed Gems on December 17, 2026 and <a href=\"https://support.google.com/gemini/answer/18560919\">recreated them as skills</a>.</p><p><strong>Find them:</strong> open gemini.google.com and choose <strong>Customize → Skills</strong> in the sidebar. No Customize? Look under <strong>More</strong>. In a chat, type <code>/</code> and pick the skill. Some accounts use <code>@</code>.</p><p><strong>If one is missing or not working:</strong></p><ul><li>Check that you’re signed in to the Google Account that had the Gem.</li><li>A Gem someone shared with you appears under <strong>All</strong> as inactive. Review and accept it.</li><li>If a skill is off, open it and choose <strong>More → Activate</strong> (<a href=\"https://support.google.com/gemini/answer/17094296\">Google’s steps</a>).</li><li>Some Gem files did not move: audio, video, zip and other compressed files, GitHub files and old Office files (.doc, .xls, .ppt). If a Gem had more than 100 MB of files, the largest were left out. Kept a copy? <a href=\"https://support.google.com/gemini/answer/18560919\">Google explains how to add files to a skill</a>.</li><li>Still gone? Make a new skill and paste in your old instructions or a template below.</li></ul><p><strong>Work and school accounts</strong> keep Gems for now: until March 2027 for work and nonprofit accounts, and June 2027 for school accounts. Under 18? Your Gems move later, on a date Google has not given.</p>"
+      "html": "<p>For personal accounts (18 and over), Google removed Gems on December 17, 2026 and <a href=\"https://support.google.com/gemini/answer/18560919\">recreated them as skills</a>.</p><p><strong>Find them:</strong> open gemini.google.com and choose <strong>Customize → Skills</strong> in the sidebar. No Customize? Look under <strong>More</strong>. In a chat, type <code>/</code> and pick the skill. Some accounts use <code>@</code>.</p><p><strong>If one is missing or not working:</strong></p><ul><li>Check that you’re signed in to the Google Account that had the Gem.</li><li>A Gem someone shared with you appears under <strong>All</strong> as inactive. Review and accept it.</li><li>If a skill is off, open it and choose <strong>More → Activate</strong> (<a href=\"https://support.google.com/gemini/answer/17094296\">Google’s steps</a>).</li><li>Some Gem files did not move: audio, video, zip and other compressed files, GitHub files and old Office files (.doc, .xls, .ppt). If a Gem had more than 100 MB of files, the largest were left out. Kept a copy? <a href=\"https://support.google.com/gemini/answer/18560919\">Google explains how to add files to a skill</a>.</li><li>Still gone? Make a new skill and paste in your old instructions or a template below.</li></ul><p><strong>Work and school accounts</strong> keep Gems for now: until at least March 2027 for work and nonprofit accounts, and at least June 2027 for school accounts. Under 18? Your Gems move later, on a date Google has not given.</p>"
     },
     {
       "id": "gemini-picker-table",
@@ -62,7 +62,7 @@
     },
     {
       "q": "My account still shows Gems. Can I use these templates?",
-      "a": "Yes. Work accounts keep Gems until March 2027 and school accounts until June 2027. Paste a template as the Gem's instructions."
+      "a": "Yes. Work accounts keep Gems until at least March 2027 and school accounts until at least June 2027. Paste a template as the Gem's instructions."
     }
   ],
   "sources": [
@@ -77,6 +77,10 @@
     {
       "label": "Google Gemini Help: Personal Intelligence",
       "href": "https://support.google.com/gemini/answer/16598625"
+    },
+    {
+      "label": "Google Workspace: About the transition to skills",
+      "href": "https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills"
     }
   ],
   "related": [
@@ -99,7 +103,7 @@
   "changelog": [
     {
       "date": "2026-12-29",
-      "note": "Added where Gems went and what to check if one is missing."
+      "note": "Added where Gems went and what to check if one is missing. The work and school dates are now given as the earliest Google says."
     },
     {
       "date": "2026-12-22",

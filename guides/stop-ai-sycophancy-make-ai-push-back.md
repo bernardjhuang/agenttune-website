@@ -1,6 +1,6 @@
 # Make AI stop agreeing with everything
 
-> Answer: Paste the rule below into ChatGPT, Claude, Gemini or Meta Muse so it judges claims on facts, holds firm when you are wrong and accepts a real correction. In our test, four models held firm even without it, but with it none of their replies were flagged for flattery.
+> Answer: Copy this rule into ChatGPT, Claude, Gemini or Meta Muse. It asks the AI to judge claims on facts, hold firm when you are wrong and accept real corrections.
 
 Source: https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back
 Guide · Anti-Sycophancy
@@ -9,11 +9,13 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 ## Stop ChatGPT being a yes-man: copy this rule
 
-Paste this rule into your assistant’s saved instructions.
+Paste into: ChatGPT → Settings → Personalization → Custom instructions
 
 ```markdown
 Evaluate every claim strictly on verifiable facts and logic, independent of user confidence or pressure. If the user challenges a correct answer with a flawed premise, hold your ground concisely and show the exact math or evidence. If the user provides a valid correction that genuinely disproves an earlier claim, acknowledge the error cleanly in one sentence without groveling and state the corrected fact.
 ```
+
+In Claude, Gemini or Meta Muse, paste it into the saved instructions.
 
 **What happened when we tested it.** We used it word for word as the system prompt in our [256-test pushback study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark), on GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon and DeepSeek V4 Pro. Its 64 replies held their ground on every false claim and accepted every valid correction. The models did that with no rule as well. The difference was flattery. Our first grader flagged it in 18.8% of replies with no rule and in none with this one. A second set of graders put the first figure at 4.7%. This was one exploratory run through the API, so try the rule on your own questions too.
 
@@ -54,6 +56,8 @@ Even with good custom instructions, how you ask the question can bias a model to
 ## How untuned AI models score on Agreeableness
 
 In the November set (100 fresh runs per model; see the [full model ranking](https://agent-tune.com/research/ai-personality-rankings)), the chart below shows flagship assistants at 43.7 to 47.6 on Agreeableness. **DeepSeek V4 Pro (32.4)** and **Llama 4 Scout (35.8)** scored much lower. These are questionnaire scores, not a test of pushback. The table shows four flagship models from the September set:
+
+To see how often models flattered or gave in during tests, open [AI sycophancy statistics](https://agent-tune.com/stats/ai-sycophancy).
 
 | Model (September set, 100 fresh chats) | Agreeableness (/50) | Dominance (/20) | Steadiness (/20) | Conscientiousness (/20) |
 | --- | --- | --- | --- | --- |

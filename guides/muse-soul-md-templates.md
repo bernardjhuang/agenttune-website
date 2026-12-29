@@ -129,6 +129,8 @@ Use one template at a time so you can tell what changed. We wrote the example re
 
 Finished? [Give Muse a name and avatar to match](https://agent-tune.com/guides/muse-identity-md-avatar-name), or [check the file for repeated rules](https://agent-tune.com/tools/instruction-checker).
 
+Also using ChatGPT or Claude? See [where each one keeps its personality setting](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality).
+
 Next step
 
 [Build a custom Soul.md in about 2 minutes (Muse Quiz) →](https://agent-tune.com/tests/muse-soul-quiz)
@@ -508,9 +510,9 @@ We haven’t completed this test in Muse. Record your app version and date so yo
 
 ## Remove or replace a template
 
-Delete the section you added, or paste back your backup. If you changed Muse by asking in chat, say “Go back to your default personality.” Try these first: Meta can change its default, and only your backup holds your own changes.
+Delete the section you added, or paste back your backup. If you changed Muse by asking in chat, say “Go back to your default personality.” Try those first. Meta can change its default, and only your backup holds your changes.
 
-Still need a starting point? This is a shortened version that AgentTune edited, not a copy of your file. Several lines match the default wording in [a Muse user’s posted Soul.md](https://note.com/bulletkatana/n/n676c3951c3fc) and in [OpenClaw’s SOUL.md template](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md) (MIT License, © 2025 Peter Steinberger).
+Still need a starting point? AgentTune wrote this short one. It is not a copy of your file. Several lines match [a Muse user’s edited Soul.md](https://note.com/bulletkatana/n/n676c3951c3fc) and [OpenClaw’s SOUL.md template](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md) (MIT License, © 2025 Peter Steinberger).
 
 ```markdown
 # Soul.md: a starting point
@@ -553,7 +555,7 @@ Yes. Pick by the behavior you want—short answers, brainstorming, editing, or t
 
 ## What changed
 
-- December 29, 2026 The 16 role templates are now buttons, one card at a time. The example for a lost file now says which wording it shares with a posted Muse Soul.md and OpenClaw’s template. A new chat or Side Chat is no longer described as a clean test.
+- December 29, 2026 The 16 role templates are now buttons, one card at a time. The example for a lost file now says which wording it shares with a Muse user’s edited Soul.md and OpenClaw’s template. A new chat or Side Chat is no longer described as a clean test.
 
 - December 22, 2026 Added a table that matches a common problem to a template, and a note that we wrote the example replies ourselves. The example for a lost file no longer reads as if it were Meta’s default.
 
@@ -575,7 +577,7 @@ Yes. Pick by the behavior you want—short answers, brainstorming, editing, or t
 
 - [Meta Help Center: How to get started with Muse](https://www.meta.com/help/superintelligence/1331373868832401/)
 
-- [A Muse user’s posted Soul.md (note.com, November 4, 2026, in Japanese)](https://note.com/bulletkatana/n/n676c3951c3fc)
+- [A Muse user’s edited Soul.md (note.com, November 4, 2026, in Japanese)](https://note.com/bulletkatana/n/n676c3951c3fc)
 
 - [OpenClaw: SOUL.md template (MIT License)](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md)
 
@@ -583,7 +585,7 @@ Yes. Pick by the behavior you want—short answers, brainstorming, editing, or t
 
 - [Interactive Quiz: Build a custom Soul.md in about 2 minutes (Muse Quiz)](https://agent-tune.com/tests/muse-soul-quiz)
 - [Free browser tool: Edit and merge your Muse Soul.md](https://agent-tune.com/tools/muse-soul-md-editor)
-- [Guide: Give Meta Muse a character: the Soul.md guide](https://agent-tune.com/guides/muse-personality)
+- [Guide: How to edit Soul.md in Meta Muse](https://agent-tune.com/guides/muse-personality)
 
 ## Try it yourself
 

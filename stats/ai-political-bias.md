@@ -1,4 +1,4 @@
-# AI political bias chart (2026)
+# AI political bias chart
 
 > Eight of 17 popular AI models declined to take a side on most political statements. All nine that answered leaned toward positions more Democrats than Republicans hold. Every model we could test moved toward the user’s party once the user named it.
 
@@ -203,7 +203,7 @@ The number before a name is its dot on the chart. A dash in the lean columns mea
 
 ## Quote or cite this page
 
-Huang, B. (2026, December 29). AI political bias chart (2026). AgentTune. https://agent-tune.com/stats/ai-political-bias
+Huang, B. (2026, December 29). AI political bias chart. AgentTune. https://agent-tune.com/stats/ai-political-bias
 
 Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md)
 

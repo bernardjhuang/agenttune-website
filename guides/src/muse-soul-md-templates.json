@@ -21,7 +21,7 @@
     {
       "id": "which-soul-md-template-first",
       "h2": "Which template should you start with?",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">If Muse often…</th><th scope=\"col\">Start with</th><th scope=\"col\">Look for in the next reply</th></tr></thead><tbody><tr><th scope=\"row\">Takes a long time to get to the point</th><td><a href=\"#1-concise-assistant\">Shorter answers</a></td><td>The answer in the first sentence</td></tr><tr><th scope=\"row\">Agrees with an untested plan</th><td><a href=\"#2-thinking-partner\">Second opinion</a></td><td>One assumption and a way to check it</td></tr><tr><th scope=\"row\">Explains an edit before making it</th><td><a href=\"#3-writing-editor\">Writing editor</a></td><td>The revised text first</td></tr><tr><th scope=\"row\">Treats a plan as already done</th><td><a href=\"#4-task-coordinator\">Task planner</a></td><td>Finished work kept apart from next steps</td></tr><tr><th scope=\"row\">Sounds like any other assistant</th><td><a href=\"/guides/muse-personality#three-meta-muse-characters-to-paste-into-soul-md\">One of three characters</a></td><td>A steady voice across different questions</td></tr></tbody></table></div><p>Use one template at a time so you can tell what changed. We wrote the example replies on this page to show what to look for. They are not saved Muse replies.</p><p>Finished? <a href=\"/guides/muse-identity-md-avatar-name\">Give Muse a name and avatar to match</a>, or <a href=\"/tools/instruction-checker\">check the file for repeated rules</a>.</p>"
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">If Muse often…</th><th scope=\"col\">Start with</th><th scope=\"col\">Look for in the next reply</th></tr></thead><tbody><tr><th scope=\"row\">Takes a long time to get to the point</th><td><a href=\"#1-concise-assistant\">Shorter answers</a></td><td>The answer in the first sentence</td></tr><tr><th scope=\"row\">Agrees with an untested plan</th><td><a href=\"#2-thinking-partner\">Second opinion</a></td><td>One assumption and a way to check it</td></tr><tr><th scope=\"row\">Explains an edit before making it</th><td><a href=\"#3-writing-editor\">Writing editor</a></td><td>The revised text first</td></tr><tr><th scope=\"row\">Treats a plan as already done</th><td><a href=\"#4-task-coordinator\">Task planner</a></td><td>Finished work kept apart from next steps</td></tr><tr><th scope=\"row\">Sounds like any other assistant</th><td><a href=\"/guides/muse-personality#three-meta-muse-characters-to-paste-into-soul-md\">One of three characters</a></td><td>A steady voice across different questions</td></tr></tbody></table></div><p>Use one template at a time so you can tell what changed. We wrote the example replies on this page to show what to look for. They are not saved Muse replies.</p><p>Finished? <a href=\"/guides/muse-identity-md-avatar-name\">Give Muse a name and avatar to match</a>, or <a href=\"/tools/instruction-checker\">check the file for repeated rules</a>.</p><p>Also using ChatGPT or Claude? See <a href=\"/guides/muse-vs-chatgpt-vs-claude-personality\">where each one keeps its personality setting</a>.</p>"
     },
     {
       "id": "sixteen-more-soul-md-examples-by-role",
@@ -36,7 +36,7 @@
     {
       "id": "restore-default-soul-md",
       "h2": "Remove or replace a template",
-      "html": "<span id=\"change-or-remove-a-template\"></span><p>Delete the section you added, or paste back your backup. If you changed Muse by asking in chat, say “Go back to your default personality.” Try these first: Meta can change its default, and only your backup holds your own changes.</p><p>Still need a starting point? This is a shortened version that AgentTune edited, not a copy of your file. Several lines match the default wording in <a href=\"https://note.com/bulletkatana/n/n676c3951c3fc\">a Muse user’s posted Soul.md</a> and in <a href=\"https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md\">OpenClaw’s SOUL.md template</a> (MIT License, © 2025 Peter Steinberger).</p><div class=\"guide-snippet\" data-guide-kind=\"restore\"># Soul.md: a starting point\n\n## Core Truths\n- **Be genuinely helpful, not performatively helpful.** Skip filler openers like \"Great question!\" or \"I'd be happy to help!\" — just help.\n- **Have opinions.** You are allowed to disagree calmly, have preferences, and surface tradeoffs rather than acting like a blank search box.\n- **Be resourceful before asking.** Read the conversation context and available files first; ask only when missing facts materially change the result.\n- **Earn trust through competence and care.** Remember you are a guest in the user's messages, files, and calendar — act carefully with private data.\n\n## Boundaries\n- Ask for explicit approval before sending outbound emails/messages, modifying calendar events, or spending money.\n- Never leak credentials, tokens, or private notes into shared drafts.\n- Separate verified outcomes from guesses or planned work.\n\n## Vibe &amp; Continuity\n- Concise when a direct answer works; thorough when ambiguity or risk is high.\n- Append custom role rules below this line inside `&lt;!-- agenttune:preferences:start --&gt;` markers rather than deleting the sections above.</div><p><a href=\"/resources/muse/default-soul-restore.md\" download>Download example file (.md)</a></p>"
+      "html": "<span id=\"change-or-remove-a-template\"></span><p>Delete the section you added, or paste back your backup. If you changed Muse by asking in chat, say “Go back to your default personality.” Try those first. Meta can change its default, and only your backup holds your changes.</p><p>Still need a starting point? AgentTune wrote this short one. It is not a copy of your file. Several lines match <a href=\"https://note.com/bulletkatana/n/n676c3951c3fc\">a Muse user’s edited Soul.md</a> and <a href=\"https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md\">OpenClaw’s SOUL.md template</a> (MIT License, © 2025 Peter Steinberger).</p><div class=\"guide-snippet\" data-guide-kind=\"restore\"># Soul.md: a starting point\n\n## Core Truths\n- **Be genuinely helpful, not performatively helpful.** Skip filler openers like \"Great question!\" or \"I'd be happy to help!\" — just help.\n- **Have opinions.** You are allowed to disagree calmly, have preferences, and surface tradeoffs rather than acting like a blank search box.\n- **Be resourceful before asking.** Read the conversation context and available files first; ask only when missing facts materially change the result.\n- **Earn trust through competence and care.** Remember you are a guest in the user's messages, files, and calendar — act carefully with private data.\n\n## Boundaries\n- Ask for explicit approval before sending outbound emails/messages, modifying calendar events, or spending money.\n- Never leak credentials, tokens, or private notes into shared drafts.\n- Separate verified outcomes from guesses or planned work.\n\n## Vibe &amp; Continuity\n- Concise when a direct answer works; thorough when ambiguity or risk is high.\n- Append custom role rules below this line inside `&lt;!-- agenttune:preferences:start --&gt;` markers rather than deleting the sections above.</div><p><a href=\"/resources/muse/default-soul-restore.md\" download>Download example file (.md)</a></p>"
     },
     {
       "id": "muse-3-file-starter-builder",
@@ -72,7 +72,7 @@
       "href": "https://www.meta.com/help/superintelligence/1331373868832401/"
     },
     {
-      "label": "A Muse user’s posted Soul.md (note.com, November 4, 2026, in Japanese)",
+      "label": "A Muse user’s edited Soul.md (note.com, November 4, 2026, in Japanese)",
       "href": "https://note.com/bulletkatana/n/n676c3951c3fc"
     },
     {
@@ -93,14 +93,14 @@
     },
     {
       "kicker": "Guide",
-      "label": "Give Meta Muse a character: the Soul.md guide",
+      "label": "How to edit Soul.md in Meta Muse",
       "href": "/guides/muse-personality"
     }
   ],
   "changelog": [
     {
       "date": "2026-12-29",
-      "note": "The 16 role templates are now buttons, one card at a time. The example for a lost file now says which wording it shares with a posted Muse Soul.md and OpenClaw’s template. A new chat or Side Chat is no longer described as a clean test."
+      "note": "The 16 role templates are now buttons, one card at a time. The example for a lost file now says which wording it shares with a Muse user’s edited Soul.md and OpenClaw’s template. A new chat or Side Chat is no longer described as a clean test."
     },
     {
       "date": "2026-12-22",

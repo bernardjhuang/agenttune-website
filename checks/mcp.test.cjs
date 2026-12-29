@@ -326,3 +326,13 @@ test('Middleware links the Markdown twin, counts tokens on direct .md and answer
   const htmlMissing=await onRequest({request:new Request('https://agent-tune.com/nope',{headers:{accept:'text/html'}}),env:{ASSETS:assets},next:async()=>new Response('<html>404</html>',{status:404,headers:{'content-type':'text/html'}})});
   assert.match(htmlMissing.headers.get('content-type'),/text\/html/);
 });
+test('MCP get_resource cuts a page over 90,000 characters, says so and links the full file',async()=>{
+  const {onRequest}=await modulePromise;
+  const ask=async(e,name,args)=>(await(await onRequest({request:new Request('https://agent-tune.com/mcp',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(rpc('tools/call',{name,arguments:args}))}),env:e})).json()).result;
+  const long='# Long page\n\n'+'word '.repeat(30000);
+  const big={ASSETS:{fetch:async url=>new URL(url).pathname.endsWith('.md')?new Response(long):env.ASSETS.fetch(url)}};
+  const id=(await ask(env,'list_resources',{kind:'guide',limit:1})).structuredContent.resources[0].id;
+  const out=(await ask(big,'get_resource',{id})).structuredContent;
+  assert.equal(out.body.indexOf('\n\n[Cut at 90,000 of '+long.length+' characters. Full page: '+out.markdown+']'),90000);
+  assert.ok(out.body.length<90200);assert.equal(out.total_chars,long.length);
+});

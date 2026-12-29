@@ -1,13 +1,11 @@
 # How to change Gemini’s personality
 
-> Answer: Choose **Add**, paste the rules and choose **Submit**. Google’s own examples are one line each, so if the block doesn’t save, add the rules one at a time.
+> Answer: Paste into: Gemini → Settings → Personal Intelligence → Instructions for Gemini
 
 Source: https://agent-tune.com/guides/gemini-personality
 [Guides](https://agent-tune.com/guides/) / Google Gemini
 
 ## Paste these four rules first
-
-Paste into: Gemini → Settings → Personal Intelligence → Instructions for Gemini
 
 ```markdown
 Start with the answer in the first sentence, then give one example.
@@ -15,6 +13,8 @@ Keep routine replies under 120 words. Use a list or table only to compare three 
 If my plan rests on a weak assumption, name it before you agree with me.
 Skip praise and closing offers such as "Would you like me to...".
 ```
+
+Choose **Add**, paste the rules and choose **Submit**. Google’s own examples are one line each, so if the block doesn’t save, add the rules one at a time.
 
 Test it in a new chat
 
@@ -39,7 +39,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2
 Check which controls your account shows on the web.
 
 - **Skills:** Choose Customize → Skills → Create → Create manually. If Customize is missing, look under More. Add a name, description and instructions. You need to be 18 or older. Google says work and school accounts will get skills later.
-- **Gems:** Google removed Gems for personal accounts on December 17, 2026 and [moved them to skills](https://support.google.com/gemini/answer/18560919) for you, so look under Skills before you rebuild one. Work accounts keep Gems until March 2027 and school accounts until June 2027.
+- **Gems:** Google removed Gems for personal accounts on December 17, 2026 and [moved them to skills](https://support.google.com/gemini/answer/18560919) for you, so look under Skills before you rebuild one. Work accounts keep Gems until at least March 2027 and school accounts until at least June 2027.
 
 For example, make an editing skill with these instructions.
 
@@ -85,6 +85,8 @@ Across **100 fresh chats each** on Gemini 4 Neon and Gemini 4 Argon ([full Gemin
 
 Gemini pairs high structure (48.3–49.3/50 Conscientiousness) with steady calm (10.0–10.1 Neuroticism).
 
+For flattery, rule-following and writing results, see [Gemini behavior statistics](https://agent-tune.com/stats/gemini).
+
 ## Questions people ask
 
 ### Where are Gemini’s custom instructions?
@@ -97,7 +99,7 @@ GEMINI.md is the Markdown rules file read by Gemini CLI and Code Assist. Put per
 
 ### Where did my Gems go?
 
-Google removed Gems for personal accounts on December 17, 2026 and recreated them as skills. Look for Customize in the Gemini web sidebar, then open Skills. Work accounts keep Gems until March 2027 and school accounts until June 2027.
+Google removed Gems for personal accounts on December 17, 2026 and recreated them as skills. Look for Customize in the Gemini web sidebar, then open Skills. Work accounts keep Gems until at least March 2027 and school accounts until at least June 2027.
 
 ### What personality type does Gemini test as by default?
 

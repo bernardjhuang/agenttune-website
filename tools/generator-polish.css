@@ -107,3 +107,6 @@
 .ci-evidence p{font-size:16px;line-height:1.5;margin:8px 0}
 .ci-evidence button{color:var(--green);background:transparent;border:1px solid currentColor;min-height:44px;border-radius:2px;font:inherit;padding:8px 12px;cursor:pointer}
 .ci-evidence button:is(:hover,[aria-pressed=true]){background:var(--green);color:white}
+
+/* The "check the fit" fold is a 44 px tap target. */
+.integration-deep-card details > summary { padding-block:12px }

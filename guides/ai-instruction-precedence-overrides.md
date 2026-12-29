@@ -122,7 +122,7 @@ Check three places: whether you are inside a Project with its own rules, whether
 
 - [ChatGPT & Codex Docs: AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
-- [Anthropic Help Center: Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features)
+- [Anthropic Help Center: Use Claude's personalization features](https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features)
 
 ## Keep going
 

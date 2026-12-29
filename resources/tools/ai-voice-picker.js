@@ -5,7 +5,7 @@
     grok: {
       title: 'Match a Grok voice with reply rules',
       sub: 'Pick a voice you want to try. Copy a short set of rules for how Grok should answer.',
-      where: 'Voice: voice mode → voice settings · Rules: Settings → Customize Grok',
+      where: 'Voice: voice mode → voice settings · Rules: grok.com → Settings → Customize',
       // Descriptions and accents follow Grok's voice API page (December 22, 2026). It gives no gender for these voices.
       voices: [
         { name: 'Ara', tone: 'warm', desc: 'Warm and friendly. Try it for everyday questions.' },
@@ -137,7 +137,7 @@
     copyBtn.addEventListener('click', function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(outArea.value).then(function () {
-          status.textContent = 'Copied rules for ' + state.selected + '. Paste them into Settings → Customize Grok, then start a new voice chat.';
+          status.textContent = 'Copied rules for ' + state.selected + '. Paste them into Settings → Customize, then start a new voice chat.';
         }, function () {
           outArea.select();
           status.textContent = 'Text selected. Use your device’s Copy command.';

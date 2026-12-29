@@ -3,11 +3,13 @@
 # search indexes consolidate on the canonical HTML pages.
 
 # Sitewide security & machine-discovery headers (static responses; Functions set their own)
+# Speculation-Rules: browsers that support it fetch the next page as soon as a reader points at or presses its link.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Frame-Options: SAMEORIGIN
   X-AgentTune-Specimen: Monograph-1A; studies=35; families=25; pc1=63.6%; entropy=0.054..1.499b; ties=preserved
   Link: <https://agent-tune.com/llms.txt>; rel="describedby"; type="text/markdown", <https://agent-tune.com/SKILL.md>; rel="service-doc"; type="text/markdown", <https://agent-tune.com/.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json", <https://agent-tune.com/.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"
+  Speculation-Rules: "/resources/speculation-rules.json"
 
 # LLM index, skill, feeds & well-known discovery — CORS-enabled for agents, kept out of search result pages
 /llms.txt
@@ -79,6 +81,20 @@
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
 /resources/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/resources/speculation-rules.json
+  Content-Type: application/speculationrules+json
+  Cache-Control: public, max-age=86400
+# These are only ever linked with a content hash, so they can be kept for good.
+/resources/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/resources/labs/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/resources/tools/discovery.css
+  Cache-Control: public, max-age=31536000, immutable
+/resources/tools/stats.js
+  Cache-Control: public, max-age=31536000, immutable
+/tools/*.css
   Cache-Control: public, max-age=31536000, immutable
 /resources/roles/*
   Content-Type: text/markdown; charset=utf-8

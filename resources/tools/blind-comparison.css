@@ -1,5 +1,5 @@
 /* The blind comparison sits above the independent manual test. */
-.blind {--bg:#f8f5ee;--ink:#21231f;--muted:#605e56;--line:#d2ccbd;--red:#a33716;--pine:#223b34;--green:#25594b;--panel:#fffefa;--warm:#f0ede4;--head:Newsreader, Georgia,serif;--sans:'IBM Plex Sans',Arial,sans-serif;--mono:'IBM Plex Mono',monospace;color:var(--ink);font:16px/1.5 var(--sans);}
+.blind {--bg:#f8f5ee;--ink:#21231f;--muted:#605e56;--line:#d2ccbd;--red:#a33716;--pine:#223b34;--green:#25594b;--panel:#fffefa;--warm:#f0ede4;--head:Newsreader, 'Newsreader Fallback', 'Newsreader Fallback Android', Georgia,serif;--sans:'IBM Plex Sans',Arial,sans-serif;--mono:'IBM Plex Mono',monospace;color:var(--ink);font:16px/1.5 var(--sans);}
 .blind * {box-sizing:border-box}
 .blind h1, .blind h2, .blind h3, .blind p, .blind blockquote, .blind figure, .blind dl, .blind dd {margin:0}
 .blind a {color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}

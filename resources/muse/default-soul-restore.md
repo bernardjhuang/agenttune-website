@@ -1,5 +1,5 @@
 <!-- A shortened starting point, edited by AgentTune. It is not your original file and not a copy of Meta’s current default.
-Several lines match the default wording in a Muse user’s posted Soul.md and in OpenClaw’s SOUL.md template
+Several lines match a Muse user’s edited Soul.md and OpenClaw’s SOUL.md template
 (MIT License, Copyright (c) 2025 Peter Steinberger): https://github.com/openclaw/openclaw/blob/v2026.3.1/LICENSE -->
 
 # Soul.md: a starting point

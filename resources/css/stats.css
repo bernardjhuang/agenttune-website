@@ -48,7 +48,7 @@
 
 /* Chart right under the heading, with quick links */
 .stats-page .st-quick { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin: 0; font: 500 .92rem/1.4 var(--font-sans); }
-.st-quick a { display: inline-block; padding: .4rem 0; }
+.st-quick a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -6px; }
 .is-chart-first + .st-figure { margin-top: .9rem; }
 .st-after-chart { margin-top: 1.3rem; }
 .st-strips { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 2.6rem; font: 400 .95rem/1.4 var(--font-sans); }
@@ -77,7 +77,7 @@
 .st-mini { display: block; height: 4px; margin-top: .4rem; background: var(--border-soft); max-width: 7rem; }
 .st-mini i { display: block; height: 100%; background: var(--accent); }
 .st-figure-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.3rem; }
-.stats-page main .st-action { display: inline-flex; align-items: center; min-height: 2.4rem; padding: 0 .85rem; border: 1px solid var(--border); border-radius: 2px; background: none; font: 500 .92rem/1 var(--font-sans); color: var(--ink); text-decoration: none; cursor: pointer; }
+.stats-page main .st-action { display: inline-flex; align-items: center; min-height: 44px; margin-block: -3px; padding: 0 .85rem; border: 1px solid var(--border); border-radius: 2px; background: none; font: 500 .92rem/1 var(--font-sans); color: var(--ink); text-decoration: none; cursor: pointer; }
 .stats-page main .st-action:hover { border-color: var(--ink); color: var(--ink); }
 .stats-page main .st-action.is-primary { background: var(--ink); border-color: var(--ink); color: #fffefb; }
 .st-embed summary { list-style: none; } .st-embed summary::-webkit-details-marker { display: none; }
@@ -89,8 +89,12 @@
 .st-figure.is-sub { margin-top: 1.8rem; border-top: 0; border-bottom: 0; padding: 0; }
 .st-figure.is-sub figcaption { font-size: 1.05rem; margin-bottom: .9rem; }
 .st-figure-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.2rem; margin-top: .2rem; }
-.stats-page main .st-link { display: inline-block; padding: .5rem 0; border: 0; background: none; font: 500 .88rem/1.2 var(--font-sans); color: var(--muted); text-decoration: none; cursor: pointer; }
+.stats-page main .st-link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -5.5px; padding: 0; border: 0; background: none; font: 500 .88rem/1.2 var(--font-sans); color: var(--muted); text-decoration: none; cursor: pointer; }
 .stats-page main .st-link:hover { color: var(--accent-text); }
+.stats-page main .st-preview { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .35rem; padding: .5rem 0; border: 0; background: none; }
+.stats-page .st-preview img { display: block; width: 240px; max-width: 100%; height: auto; aspect-ratio: 1200 / 630; border: 1px solid var(--border); border-radius: 2px; }
+.stats-page main .st-preview:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.stats-page main .st-preview:hover img { border-color: var(--ink); }
 
 /* Dots on a line: one row per measure */
 .st-dots { font: 400 .95rem/1.35 var(--font-sans); }
@@ -172,7 +176,7 @@
 .st-meta { font: 400 .88rem/1.5 var(--font-sans); color: var(--muted); margin: .45rem 0 0; }
 .st-note { display: block; }
 .st-stat-actions { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: .15rem; }
-.st-stat-actions button { min-height: 2.1rem; padding: 0; border: 0; background: none; font: 500 .88rem/1 var(--font-sans); color: var(--muted); cursor: pointer; }
+.st-stat-actions button { min-height: 44px; margin-block: -5px; padding: 0; border: 0; background: none; font: 500 .88rem/1 var(--font-sans); color: var(--muted); cursor: pointer; }
 .st-stat-actions button:hover, .st-stat-actions button[aria-expanded="true"] { color: var(--accent-text); }
 .st-share { position: relative; display: inline-block; }
 .st-menu { position: absolute; z-index: 5; top: 100%; left: 0; min-width: 11rem; padding: .3rem 0; margin: .2rem 0 0; list-style: none; background: var(--surface); border: 1px solid var(--ink); border-radius: 2px; }

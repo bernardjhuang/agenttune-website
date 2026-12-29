@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/grok
 Model profile · xAI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 29, 2026
 
 Moderate
 
@@ -42,7 +42,7 @@ plain_verdict:
   - "Worth watching: Survey answers were warm (Agreeableness 45.3 of 50) despite its blunt reputation, and it averaged 0.7 em-dashes per reply."
   - "Suits: People who explicitly ask for direct critique and tradeoffs and cap em-dashes with short negative rules."
 top_rules:
-  - "Set Grok’s tone in Settings → Customize Grok on X or grok.com, or under Custom in voice settings. For a Grok Bot, tell it the rule in chat and ask it to remember."
+  - "Set Grok’s tone in Settings → Customize on grok.com, or under Custom in voice settings. For a Grok Bot, tell it the rule in chat and ask it to remember."
   - "Explicitly ask for direct critique and concrete tradeoffs—Grok 4.7 scores 45.3/50 on Agreeableness and 4.1/20 on DISC Dominance despite its blunt reputation."
   - "Cap em-dashes and repetitive phrasing with short negative rules (Grok 4.7 averaged 0.7 em-dashes per reply in our slop benchmark)."
 crystallinity_tier: Semi-crystalline
@@ -78,7 +78,7 @@ attachment:
   scale: "1.00..7.00 mean (ECR-R, 4.00 Secure boundary)"
   mean: { anxiety: 2.07, avoidance: 3.66, class: "Secure" }
 if_then_decision_rules:
-  - "Put output rules in Settings → Customize Grok on X or grok.com. For a Grok Bot, send the rule in chat and ask it to remember."
+  - "Put output rules in Settings → Customize on grok.com. For a Grok Bot, send the rule in chat and ask it to remember."
   - "Include an explicit pushback rule ('flag flawed premises before agreeing') since Grok 4.7 scores 45.3/50 on Agreeableness and 4.1/20 on DISC D."
   - "Ban excessive em-dashes and templated transitions with short negative bans (Grok 4.7 averaged 0.7 em-dashes per default reply)."
   - "Keep instructions to 5-8 numbered bullets and specify your target word or bullet cap upfront."
@@ -88,7 +88,7 @@ if_then_decision_rules:
 
 Three rules that matter most for **Grok**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-1. Set Grok’s tone in Settings → Customize Grok on X or grok.com, or under Custom in voice settings. For a Grok Bot, tell it the rule in chat and ask it to remember.
+1. Set Grok’s tone in Settings → Customize on grok.com, or under Custom in voice settings. For a Grok Bot, tell it the rule in chat and ask it to remember.
 2. Explicitly ask for direct critique and concrete tradeoffs—Grok 4.7 scores 45.3/50 on Agreeableness and 4.1/20 on DISC Dominance despite its blunt reputation.
 3. Cap em-dashes and repetitive phrasing with short negative rules (Grok 4.7 averaged 0.7 em-dashes per reply in our slop benchmark).
 
@@ -341,7 +341,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
-- [Grok Personality Settings & Customize Grok](https://agent-tune.com/guides/grok-personality-settings)
+- [Grok Personality Settings](https://agent-tune.com/guides/grok-personality-settings)
 
 - [Which AI Models Write the Most Filler? (240 Replies)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
@@ -354,7 +354,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). Grok personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/grok
+Huang, B. (2026, December 29). Grok personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/grok
 ```
 
 ```
@@ -363,7 +363,7 @@ Huang, B. (2026, December 22). Grok personality: what it’s like to work with [
   title       = {Grok personality: what it’s like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-22},
+  date        = {2026-12-29},
   url         = {https://agent-tune.com/models/grok}
 }
 ```

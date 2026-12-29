@@ -4,7 +4,7 @@
 Source: https://agent-tune.com/guides/ai-assistant-names
 [Guides](https://agent-tune.com/guides/) / Names · AI assistants and agents
 
-## Tap a name to copy it
+## Pick a name to copy
 
 ### Calm names
 
@@ -181,7 +181,7 @@ Next step
 
 - Footnote
 
-**To set it:** on a computer, right-click the Bot in the sidebar → **Rename Bot**. On a phone, tap its name at the top of the chat → **Edit**, change the name and tap **Done**. [Grok Bot guide](https://agent-tune.com/guides/grokbot-personality)
+**To set it:** on a computer, click the Bot’s name at the top of the chat, then click the name in its details and type the new one. On a phone, tap its name at the top of the chat → **Edit**, change the name and tap **Done**. [Grok Bot guide](https://agent-tune.com/guides/grokbot-personality)
 
 ## Names AI suggests too often
 
@@ -222,7 +222,7 @@ This applies to home-built voice assistants. Home Assistant advises three or fou
 | --- | --- |
 | ChatGPT dot | Select the dot’s name or picture → pencil → type → Save. The handle changes too. [Dots guide](https://agent-tune.com/guides/chatgpt-dots-name-look-behavior) |
 | Meta Muse | Ask in chat, or edit Identity.md. [Muse guide](https://agent-tune.com/guides/muse-identity-md-avatar-name) |
-| Grok Bot | Computer: right-click the bot in the sidebar → Rename Bot. Phone: tap its name → Edit. Only the owner can. [Grok Bot guide](https://agent-tune.com/guides/grokbot-personality) |
+| Grok Bot | Computer: click the Bot’s name at the top of the chat, then click the name in its details and type the new one. Phone: tap its name → Edit. Only the owner can. [Grok Bot guide](https://agent-tune.com/guides/grokbot-personality) |
 | OpenClaw | The Name line in `IDENTITY.md`. [OpenClaw guide](https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md) |
 | Hermes Agent | The Identity section of `~/.hermes/SOUL.md`. [Hermes guide](https://agent-tune.com/guides/hermes-agent-soul-md) |
 | Normal ChatGPT, Claude or Gemini chats | No name setting. Put it in custom instructions |

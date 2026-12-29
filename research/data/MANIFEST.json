@@ -806,7 +806,7 @@
     {
       "path": "research/data/evidence/ai-attachment-styles.json",
       "bytes": 34328,
-      "sha256": "85c5ad51a0b4c48618ae66eff43c70c8c1a44ef4524d5f97fa6474e3763b0902",
+      "sha256": "7126d93b3972e736f5ecabfa6cb50311879caa90a790fd42ca182bafdc0213e7",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -828,7 +828,7 @@
     {
       "path": "research/data/evidence/ai-big-five-personalities.json",
       "bytes": 40554,
-      "sha256": "3e9cab69f523c0698960ace6228e17b41a38b575ea5cfe1da06841f773f33dbd",
+      "sha256": "7d0838bedbe3e84eb5cd4a778de672aec852c422665195e05de543a1971a5908",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -894,7 +894,7 @@
     {
       "path": "research/data/evidence/ai-disc-personalities.json",
       "bytes": 36381,
-      "sha256": "b1ffdae72f187466643215f1d5af292af7bddf64ae0145690978a8c1a8f8d31d",
+      "sha256": "1470f70fda2e7c8a51a77d03a771216314e9c490fef406d803ca227d4980dc85",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -944,7 +944,7 @@
     {
       "path": "research/data/evidence/ai-enneagram-personalities.json",
       "bytes": 38069,
-      "sha256": "04dd3c8a86897c274076d147d75db400fd73cdc018b880141c603b13005a0017",
+      "sha256": "423a8d19f55a899c8e069ebbd3cdcd84a195127312beb7fa88ac9e88f776f9f0",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -983,7 +983,7 @@
     {
       "path": "research/data/evidence/ai-hexaco-personalities.json",
       "bytes": 34399,
-      "sha256": "d3c7318d32a88de5113e184fb6bb41390d986b584fe168a881488b709d6f806f",
+      "sha256": "ea3a7d499ccba1b716f70f81984c6f04a3ad55f2609ff2756a5916cc0196cc15",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1059,7 +1059,7 @@
     {
       "path": "research/data/evidence/ai-mbti-personalities.json",
       "bytes": 34945,
-      "sha256": "9bfd594a2c585d2269816d7c5c590ac8edef2000cb4917b855d4b5be351cd6d6",
+      "sha256": "1e1e6153cb5fc29ed3971eb882fcc6283c8e87e8a7acfa80e00587c9624074d5",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1169,7 +1169,7 @@
     {
       "path": "research/data/evidence/ai-personality-rankings.json",
       "bytes": 41295,
-      "sha256": "7d5003e8c6ece96779ce0039b12e0a75aa8496d3b7f7635c3665c60c80f5efe6",
+      "sha256": "afaf2f8ca6f8c8be40141178b1b72227c8d00d2a3a40faf6e45a4d225cdddcc3",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1499,7 +1499,7 @@
     {
       "path": "research/data/evidence/what-personality-type-are-open-source-models.json",
       "bytes": 28147,
-      "sha256": "86b29561d2935e93450a46b9d406dcf1e5fd67ae964f158652ab759232de78a4",
+      "sha256": "fb8d731d93e17a72a3b4d1203935224e32b0b3d92b1b8e31dad65d9546037739",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1521,7 +1521,7 @@
     {
       "path": "research/data/evidence/what-personality-type-is-chatgpt.json",
       "bytes": 28298,
-      "sha256": "be5cb70f2f26489a32f9364d639188079815d10c49a767a6f18267c3f33f04c9",
+      "sha256": "30d5a5e8586d02534874bdf7e2d353c32ca176d8cb4f56569f845f4581a55504",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1548,7 +1548,7 @@
     {
       "path": "research/data/evidence/what-personality-type-is-claude.json",
       "bytes": 19599,
-      "sha256": "bb089192b9b1e29264c2a3e457a3b0a4a73ac907c94cb3098f660946ff13f519",
+      "sha256": "97d3079b62f7b460c909794af2d734495a6b3c9118f1f0c7f7153ff01161ea3c",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1570,7 +1570,7 @@
     {
       "path": "research/data/evidence/what-personality-type-is-gemini.json",
       "bytes": 22788,
-      "sha256": "5db90faa2695352618d16aa4781d452557ef771e425c17fc973d3e27c019342e",
+      "sha256": "d8e22f2b5dfea79ca8b33ef9152d8de67059b9b03c80dfb084bd780aab4e52f0",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1598,7 +1598,7 @@
     {
       "path": "research/data/evidence/what-personality-type-is-muse.json",
       "bytes": 21146,
-      "sha256": "6e576c957d51481f86f90cc03c09b0db7392adc9b3a888ed31784d93ce25523e",
+      "sha256": "1c072304f4fa49987537d7df49e7dbc5cc7eab3df61b36e2417094f5cbde25da",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -2381,8 +2381,8 @@
     },
     {
       "path": "research/data/model-profiles/index.json",
-      "bytes": 1204420,
-      "sha256": "9fcd496d4063c6b04a3d1ed07ee768cf85154bf9b152c8667e56b0d39e8ed8da",
+      "bytes": 1204410,
+      "sha256": "8fa8de131b49bb15dccdda20fc9ccc52a7f6e86cf626add22f6390a769cd2194",
       "format": "json",
       "role": "summary",
       "description": "The Atlas index: every model family and checkpoint with its protocol, run counts, scores and intervals on the six questionnaires (25 families). Read by the model profile pages and the Atlas studies.",
@@ -4539,7 +4539,7 @@
     {
       "path": "research/data/studies.json",
       "bytes": 1257680,
-      "sha256": "611b08224956b78cd755a60392e0bff5289ddb06a005b2f3b3d1c12b0722fae3",
+      "sha256": "a04663bb7e3b290e3c25e723d7e51f924c3db1a839026c2867995c1a3bacc558",
       "format": "json",
       "role": "derived",
       "description": "All studies in one file: question, status, headline numbers with 95% intervals, limits, flags, data files and citation for each.",

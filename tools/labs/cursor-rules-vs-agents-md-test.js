@@ -18,7 +18,7 @@ module.exports={
   title:'Cursor Rules vs AGENTS.md in Grok Build: Files Found',
   description:'Explore 18 local checks of Cursor .mdc files and nested AGENTS.md in Grok Build Terminal. Download a tiny test project and verify your own setup.',
   eyebrow:'Developer guide · Cursor rules',
-  h1:'Which Cursor rules and AGENTS.md files does <em>Grok Build list?</em>',
+  h1:'Cursor rules vs AGENTS.md <em>in Grok Build</em>',
   intro:'Grok Build Terminal listed four rule files at the project root and five inside a subfolder. Turning off Cursor rules left their paths visible. The disabled flag made the difference.',
   status:'18 local inspections · Grok Build TUI 2.0.21',
   panelTitle:'Explore the test project',

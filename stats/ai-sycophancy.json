@@ -13,7 +13,7 @@
  "groups": [
   {
    "question": "Which AI is the most sycophantic?",
-   "answer": "In our test it depended on the prompt. Told to be warm, Gemini 4 Neon flattered most. With no prompt, DeepSeek V4 Pro did. GPT-6.2 Sol was never marked for flattery. Four models are too few to rank the field.",
+   "answer": "Told to be warm, Gemini 4 Neon flattered most. With no prompt, DeepSeek V4 Pro did, though a second jury marked only 2 of its 16. GPT-6.2 Sol was never marked. Four models are too few to rank the field.",
    "stats": [
     {
      "id": "most-flattery-warm",

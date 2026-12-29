@@ -4,7 +4,7 @@
 
 Source: https://agent-tune.com/privacy
 
-Effective May 28, 2026. Last updated December 21, 2026.
+Effective May 28, 2026. Last updated December 29, 2026.
 
 ## 1. Who we are
 
@@ -12,7 +12,9 @@ AgentTune (“we”, “us”) runs [agent-tune.com](https://agent-tune.com/) an
 
 ## 2. What stays in your browser
 
-**Tests and browser tools:** All 12 quizzes and surveys ([Tests](https://agent-tune.com/tests/)) and all 10 web tools ([Free tools](https://agent-tune.com/tools/)) score and process text locally in your browser tab. Your quiz answers, memory exports, and custom instructions never leave your device when using web pages. If an external AI client invokes our stateless [MCP server](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) (`/mcp`) tools such as `check_instructions` or `convert_instructions`, submitted instruction snippets are processed strictly in memory to return lint findings or formatted blocks and are immediately discarded without logging or storage.
+**Tests and browser tools:** All 12 quizzes and surveys ([Tests](https://agent-tune.com/tests/)) and all 10 web tools ([Free tools](https://agent-tune.com/tools/)) score and process text locally in your browser tab. Your quiz answers, memory exports, and custom instructions never leave your device when using web pages.
+
+**AI apps that connect to us.** If you connect an AI app to our [MCP server](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) (`/mcp`), the server receives what the app sends in each tool or prompt call, such as search words and page or model names. For `check_instructions`, `convert_instructions`, `build_preferences` and the `audit-my-instructions` prompt, that includes your instruction text or file contents. We use it only to answer that call. Our code does not log or store it, and we do not sell it or train models on it. Cloudflare runs the server and handles ordinary request data such as IP address and time under its own privacy policy.
 
 **Local 7-day drafts:** We use `localStorage` on your device to resume unfinished quizzes and generator drafts. Drafts expire seven days after your last edit. The tool checks for expired drafts when you return. Clear drafts in the generator or clear site storage to remove them sooner.
 
@@ -26,13 +28,15 @@ We use the little data we have only:
 
 - To reply when you email us;
 
+- To answer calls from AI apps connected to our MCP server;
+
 - To see which pages and tools are useful in aggregate so we can improve them.
 
 ## 4. Service providers
 
 We do not sell personal data or train AI models on visitor data. We use two infrastructure providers:
 
-- **Cloudflare** — hosts the static site (Cloudflare Pages) and provides cookieless aggregate web traffic counts.
+- **Cloudflare** — hosts the site and the MCP server (Cloudflare Pages) and provides cookieless aggregate web traffic counts.
 
 - **Google Analytics** — optional, consent-gated usage counts (only loaded if you click “Allow analytics”).
 

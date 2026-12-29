@@ -137,12 +137,16 @@ const imageUrl = (slug) => `${SITE}/og/stats/${slug}.png`;
 const figureImage = (f) => `${f.topic}-${f.id.replace(/^chart-/, '')}`;
 const embedCode = (t, f) => { const u = url(t) + (f ? '#' + f.id : ''); return `<a href="${u}"><img src="${imageUrl(f ? figureImage(f) : t.slug)}" alt="${esc(f ? f.title : t.cardTitle)}" width="1200" height="630" style="max-width:100%;height:auto"></a>\n<p>Source: <a href="${u}">${esc(t.name)} statistics, AgentTune</a></p>`; };
 const embedHtml = (t, f, cls) => `<details class="st-embed"><summary class="${cls}">Embed</summary><div><label for="embed-${f ? f.id : 'code'}">Paste this into your page</label><textarea id="embed-${f ? f.id : 'code'}" readonly rows="4">${esc(embedCode(t, f))}</textarea></div></details>`;
+// Each chart's picture also sits on the page as a small preview around its download link.
+const previewHtml = (cls, name, alt) => `<a class="${cls} st-preview" href="/og/stats/${name}.png" download="${name}.png"><img src="/og/stats/${name}.png" width="240" height="126" alt="${esc(alt)}" loading="lazy" decoding="async"><span>Download image</span></a>`;
+const firstSentence = (text) => String(text).split(/(?<=[.!?])\s+(?=[A-Z“])/)[0];
+const previewAlt = (title, finding) => `${title.replace(/[.?]$/, '')}${title.endsWith('?') ? '?' : '.'} ${finding}`;
 // The chart for one question: smaller than the page's main chart, with its study, image and embed code.
-const figureHtml = (t, f) => `<figure class="st-figure is-sub" id="${f.id}" data-share-title="${esc(f.title)}">
+const figureHtml = (t, f, finding) => `<figure class="st-figure is-sub" id="${f.id}" data-share-title="${esc(f.title)}">
           <figcaption>${esc(f.title)}</figcaption>
           ${forms[f.form].html(f.data)}
           <p class="st-chart-note">${f.note ? esc(f.note) + ' ' : ''}${esc(f.source)}. <a href="${local(f.studyUrl)}">Study</a></p>
-          <div class="st-figure-links" data-chart-actions><a class="st-link" href="/og/stats/${figureImage(f)}.png" download="${figureImage(f)}.png">Download image</a>${embedHtml(t, f, 'st-link')}</div>
+          <div class="st-figure-links" data-chart-actions>${previewHtml('st-link', figureImage(f), previewAlt(f.title, firstSentence(finding)))}${embedHtml(t, f, 'st-link')}</div>
         </figure>`;
 const measuresHtml = (t) => `      <section class="st-group st-measures" aria-labelledby="measures"><h2 id="measures">What each measure means</h2>
         <p class="st-lead">What we did in each test, and how to read the number.</p>
@@ -199,8 +203,9 @@ ${t.groups.map((g, i) => `      <section class="st-group" aria-labelledby="${qid
         <ul class="st-stats">
 ${g.stats.map(statHtml).join('\n')}
         </ul>${g.figure ? `
-        ${figureHtml(t, g.figure)}` : ''}
+        ${figureHtml(t, g.figure, g.a)}` : ''}
       </section>`).join('\n')}
+      <p class="st-main-preview">${previewHtml('st-link', t.slug, previewAlt(t.chartTitle, t.cardTitle))}</p>
 ${t.chart === 'compare' ? '' : `      <section class="st-group" aria-labelledby="table"><h2 id="table">All results in one table</h2>
 ${tableHtml(t)}${t.measures ? `
         <p class="st-table-note">One row per result, with ranks and medians: <a href="/stats/models.csv">CSV</a> or <a href="/stats/models.json">JSON</a>.</p>` : ''}</section>

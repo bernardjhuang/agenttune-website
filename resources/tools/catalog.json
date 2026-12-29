@@ -101,9 +101,9 @@
     },
     {
       "id": "grok",
-      "name": "Grok · Customize Grok",
+      "name": "Grok · Settings → Customize",
       "filename": "grok-instructions.md",
-      "help": "On X or grok.com, open Settings → Customize Grok. Paste, save and try a question you have asked before."
+      "help": "On grok.com, click your picture, then Settings → Customize. Stay on Custom, paste your rules and save. They apply to new chats."
     },
     {
       "id": "claude-code",

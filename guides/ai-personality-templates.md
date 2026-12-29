@@ -20,7 +20,7 @@ Start with one change. Pick a task for an editable prompt, or find the right pla
 
 [Find my app ↓](https://agent-tune.com/guides/ai-personality-templates#platform-directory) · [Browse specialist roles](https://agent-tune.com/library/roles/)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Research ↗](https://agent-tune.com/research)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Research ↗](https://agent-tune.com/research)
 
 ## Template galleries by AI app, voice style & role.
 
@@ -31,7 +31,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2
 | [Meta Muse Identity.md](https://agent-tune.com/guides/muse-identity-md-avatar-name) | Identity → Edit | 3-file kit builder · 4 `.md` starters |
 | [Claude Instructions](https://agent-tune.com/guides/claude-personality) | Settings → Your Claude → Instructions | 7 prompts · Project starters · Voice setup |
 | [ChatGPT Box 1 + Box 2](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) | Personalization → Custom Instructions | 20 role pairs · 3 Project templates · 4 `.md` files |
-| [Grok](https://agent-tune.com/guides/grok-personality-settings) & [Grok Bot](https://agent-tune.com/guides/grokbot-personality) | Customize Grok, or tell your Grok Bot in chat | 6 Grok prompts · Grok Bot 3-part format |
+| [Grok](https://agent-tune.com/guides/grok-personality-settings) & [Grok Bot](https://agent-tune.com/guides/grokbot-personality) | grok.com → Settings → Customize, or tell your Grok Bot in chat | 8 Grok prompts · Grok Bot 3-part format |
 | [Gemini skills & everyday rules](https://agent-tune.com/guides/gemini-gems-system-instructions-templates) | Personal Intelligence, skills & `GEMINI.md` | 20 templates · 4 `.md` downloads |
 | [Codex AGENTS.md](https://agent-tune.com/guides/codex-agents-md-guide) & [CLAUDE.md](https://agent-tune.com/guides/claude-code-personality) | Repo `AGENTS.md` & `CLAUDE.md` | 6 stack starters · 43 output styles |
 | [OpenRouter & open-weight models](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates) | API system prompt or Ollama `Modelfile` | 20 model-tuned configs · Interactive Matcher |

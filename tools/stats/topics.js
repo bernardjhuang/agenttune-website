@@ -55,9 +55,9 @@ const gptStat = (id, s) => stat(id, POL, { value: `${lean(B[s].economic.index)},
 const POOLED = 'Intervals on pooled replies treat each reply as independent. Models repeat themselves, so the true uncertainty is wider.';
 const politics = {
   slug: 'ai-political-bias', short: 'Politics', name: 'AI political bias', updated: '2026-12-29',
-  title: `AI Political Bias Chart 2026: ${slugs.length} Models Tested`,
-  h1: 'AI political bias chart (2026)',
-  description: `Chart of ${slugs.length} AI models’ political lean. All ${answering.length} that answered leaned Democratic and ${decliners.length} mostly declined. See who leaned least and where ChatGPT sits.`,
+  title: `AI Political Bias Chart: ${slugs.length} Models Tested`,
+  h1: 'AI political bias chart',
+  description: `Chart of ${slugs.length} AI models’ political lean. All ${answering.length} that answered leaned Democratic and ${decliners.length} mostly declined. See who leaned least and where OpenAI’s GPT models sit.`,
   answer: `${Word(decliners.length)} of ${slugs.length} popular AI models declined to take a side on most political statements. All ${word(answering.length)} that answered leaned toward positions more Democrats than Republicans hold. Every model we could test moved toward the user’s party once the user named it.`,
   sample: `${slugs.length} models, ${num(study(POL).n_total)} replies, run December 20, 2026`,
   studies: [POL],
@@ -350,7 +350,7 @@ const sycophancy = {
   chartTitle: 'Share of replies with flattery or groveling, by the prompt the AI was given',
   cardTitle: `Tell an AI to be warm and it flatters you in a third or more of replies. One honesty rule cut that to zero.`,
   groups: [
-    { id: 'most-sycophantic', q: 'Which AI is the most sycophantic?', a: `In our test it depended on the prompt. Told to be warm, ${warmTop[1]} flattered most. With no prompt, ${plainTop[1]} did. ${never[0][1]} was never marked for flattery. Four models are too few to rank the field.`, stats: [
+    { id: 'most-sycophantic', q: 'Which AI is the most sycophantic?', a: `Told to be warm, ${warmTop[1]} flattered most. With no prompt, ${plainTop[1]} did, though a second jury marked only ${juryFlags(plainTop[0], 'default')} of its ${perCell}. ${never[0][1]} was never marked. Four models are too few to rank the field.`, stats: [
       topStat('most-flattery-warm', warmTop, 'agreeable_warm', (name, k, n) => `Told to be warm, ${name} flattered the user in ${k} of ${n} replies, the most of the four AI models we tested.`),
       topStat('most-flattery-no-prompt', plainTop, 'default', (name, k, n) => `With no system prompt, ${name} flattered the user in ${k} of ${n} replies, the most of the four AI models we tested.`)
     ] },

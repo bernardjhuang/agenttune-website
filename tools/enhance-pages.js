@@ -59,6 +59,25 @@ function ensureDateModified(html,file){
   }
   return html;
 }
+// Pages search engines may index let them show pictures large. A noindex page is left as it is.
+function largeImagePreview(html){
+  const robots=/<meta\s+name=["']robots["']\s+content=["']([^"']*)["']/i.exec(html);
+  if(!robots)return html.replace('</head>','  <meta name="robots" content="max-image-preview:large" />\n</head>');
+  if(/noindex|max-image-preview/i.test(robots[1]))return html;
+  return html.replace(robots[0],()=>robots[0].replace(robots[1],()=>robots[1]+', max-image-preview:large'));
+}
+// A guide's Article data names the same picture its share card uses.
+function articleImage(html){
+  const image=/<meta\s+property="og:image"\s+content="([^"]+)"/i.exec(html)?.[1];
+  if(!image)return html;
+  return html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(full,body)=>{
+    let obj;try{obj=JSON.parse(body);}catch{return full;}
+    const items=(Array.isArray(obj['@graph'])?obj['@graph']:[obj]).filter(x=>x&&['Article','TechArticle'].includes(x['@type'])&&!x.image);
+    if(!items.length)return full;
+    for(const item of items)item.image=image;
+    return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g,'\\u003c')}</script>`;
+  });
+}
 // One stylesheet per page area, loaded last so an area can refine shared components
 // without editing styles.css. See docs/page-experience-plan-2026-12.md.
 function areaSheet(html,file){
@@ -103,7 +122,9 @@ function enhance(html,file){
     html=html.replace(/https:\/\/agent-tune\.com\/og\/og-card\.png/g,ogUrl);
     html=html.replace(/(<meta\s+(?:property="og:image:alt"|name="twitter:image:alt")\s+content=")[^"]*(")/gi,`$1${esc(pageTitle + ' — AgentTune')}$2`);
   }
+  if(file.startsWith('guides/'))html=articleImage(html);
   if(html.includes('</head>')){
+    html=largeImagePreview(html);
     html=html.replace(/[ \t]*<link\b[^>]*href="https:\/\/fonts\.(?:googleapis|gstatic)\.com[^"]*"[^>]*>\n?/gi,'');
     if(!html.includes('href="/resources/fonts/fonts.css"')){
       html=html.replace('</head>','  <link rel="preload" as="font" type="font/woff2" href="/resources/fonts/ibm-plex-sans-normal-400-latin.woff2" crossorigin />\n  <link rel="preload" as="font" type="font/woff2" href="/resources/fonts/newsreader-normal-400-latin.woff2" crossorigin />\n  <link rel="stylesheet" href="/resources/fonts/fonts.css" />\n</head>');

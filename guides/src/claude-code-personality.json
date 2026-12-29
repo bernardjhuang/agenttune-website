@@ -1,7 +1,7 @@
 {
   "slug": "claude-code-personality",
   "published": "2026-09-19",
-  "updated": "2026-12-22",
+  "updated": "2026-12-29",
   "title": "Claude Code Personality: /output-style & CLAUDE.md Guide",
   "description": "Change how Claude Code talks. Try a built-in output style with /output-style concise, or save your own in ~/.claude/output-styles. Includes CLAUDE.md starters.",
   "pill": "Guide · Claude Code",
@@ -38,7 +38,7 @@
     {
       "id": "claude-md-production-examples",
       "h2": "CLAUDE.md examples for your repo (keep under ~200 lines).",
-      "html": "<p>Keep personal tone out of shared <code>./CLAUDE.md</code>—focus it on build commands, test contracts, and package pointers:</p><h3>1. Minimal starter</h3><div class=\"guide-snippet\"># CLAUDE.md\n\n## Commands\n- Build: `npm run build`\n- Test: `npm test` (single file: `npm test -- path/to/file.test.ts`)\n- Lint: `npm run lint`; run before finishing\n\n## Style\n- TypeScript strict mode. No `any`.\n- Match patterns in neighboring `src/` files.</div><h3>2. Test guardrail</h3><div class=\"guide-snippet\"># CLAUDE.md\n\n## Tests are the contract\n- Run `npm test` after every final edit. Never claim done with failing tests.\n- Never edit test assertions just to make them pass; report broken tests first.</div><h3>3. Monorepo @AGENTS.md bridge</h3><div class=\"guide-snippet\"># CLAUDE.md\n@AGENTS.md\n\n## Packages\n- `apps/web` — frontend\n- `apps/api` — backend API\n- Keep shared types in `packages/types`.</div><p>Build a tailored file with our <a href=\"/tools/claude-md-generator\">CLAUDE.md Generator</a> or compare all coding tools in our <a href=\"/guides/ai-coding-agent-rules-files-matrix\">7-agent rules matrix</a>.</p>"
+      "html": "<p>Keep personal tone out of shared <code>./CLAUDE.md</code>—focus it on build commands, test contracts, and package pointers. Put rules Claude must follow in <code>CLAUDE.md</code>, not in auto memory (<a href=\"https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md\">Claude Code changelog</a>, 2.1.348):</p><h3>1. Minimal starter</h3><div class=\"guide-snippet\"># CLAUDE.md\n\n## Commands\n- Build: `npm run build`\n- Test: `npm test` (single file: `npm test -- path/to/file.test.ts`)\n- Lint: `npm run lint`; run before finishing\n\n## Style\n- TypeScript strict mode. No `any`.\n- Match patterns in neighboring `src/` files.</div><h3>2. Test guardrail</h3><div class=\"guide-snippet\"># CLAUDE.md\n\n## Tests are the contract\n- Run `npm test` after every final edit. Never claim done with failing tests.\n- Never edit test assertions just to make them pass; report broken tests first.</div><h3>3. Monorepo @AGENTS.md bridge</h3><div class=\"guide-snippet\"># CLAUDE.md\n@AGENTS.md\n\n## Packages\n- `apps/web` — frontend\n- `apps/api` — backend API\n- Keep shared types in `packages/types`.</div><p>Build a tailored file with our <a href=\"/tools/claude-md-generator\">CLAUDE.md Generator</a> or compare all coding tools in our <a href=\"/guides/ai-coding-agent-rules-files-matrix\">7-agent rules matrix</a>.</p>"
     },
     {
       "id": "flags-and-subagents",
@@ -70,6 +70,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "note": "Added where to put rules Claude Code must follow."
+    },
     {
       "date": "2026-12-22",
       "note": "Put the four built-in output styles first, with what each one changes. Corrected the count, which said five."
@@ -103,6 +107,10 @@
     {
       "label": "Claude Code changelog",
       "href": "https://code.claude.com/docs/en/changelog"
+    },
+    {
+      "label": "Claude Code changelog",
+      "href": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
     }
   ],
   "related": [

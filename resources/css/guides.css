@@ -5,3 +5,8 @@
 .guides-reference { margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--border); font: 400 0.92rem/1.6 var(--font-sans); color: var(--muted); }
 .guides-reference span { font-family: var(--font-serif); font-variant-caps: all-small-caps; letter-spacing: 0.06em; margin-right: 0.35rem; }
 .guides-reference a { color: var(--ink); }
+/* Equal columns, so the name buttons do not move to another row when the web font arrives. */
+.at-pill-row[data-name-grid] { display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); }
+.at-pill-row[data-name-grid] .at-pill-btn { width:100%; padding-inline:6px; }
+/* Without scripts the names cannot copy, so let readers select them. */
+@media (scripting:none) { .at-pill-row[data-name-grid] .at-pill-btn { user-select:text; } }

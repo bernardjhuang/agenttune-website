@@ -69,9 +69,15 @@ Change your avatar to a small ringed planet in purple and gold, drawn like a sti
 
 Send one prompt in a Muse chat. [Meta’s help page](https://www.meta.com/help/superintelligence/995796179982326/) says you can ask Muse to change its avatar. The same prompt can give a different avatar each time.
 
+**Phone or computer?** [Meta says](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) Muse is on iOS, Android and muse.ai.
+
+**Change it back:** ask Muse in chat to undo the change. [Meta says](https://www.meta.com/help/superintelligence/995796179982326/) you can ask it to revert any change.
+
 Name the subject, the colors and the style. Change one of them at a time if the picture isn’t right. You can also look for the avatar control under Assistant icon → Identity → Edit. Meta does not say that a description typed into Identity.md creates a picture.
 
-Is your Muse in the same Accounts Center as Facebook or Instagram? [Meta says](https://www.meta.com/help/superintelligence/2225571704857152/) your Muse name and avatar may show there.
+Is your Muse in the same Accounts Center as Facebook or Instagram? [Meta says](https://www.meta.com/help/superintelligence/2225571704857152/) you may see your Muse name and avatar there.
+
+If you connect with someone on Muse Network, [Meta says](https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/) you meet each other’s Muse, including its name, avatar and personality.
 
 ### Name or tagline
 
@@ -195,6 +201,10 @@ Check the options under Identity in your app. The Identity.md text editor alone 
 - [AgentTune: How to give Meta Muse a personality](https://agent-tune.com/guides/muse-personality)
 
 - [AgentTune: Meta Muse Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates)
+
+- [Meta Newsroom: Muse Network](https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/)
+
+- [Meta Newsroom: Introducing Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)
 
 ## Keep going
 

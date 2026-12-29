@@ -1,4 +1,4 @@
-# Give Meta Muse a character: the Soul.md guide
+# How to edit Soul.md in Meta Muse
 
 > Answer: Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 
@@ -37,6 +37,8 @@ Source: https://agent-tune.com/guides/muse-personality
 ```
 
 To undo, remove just the section you added. If you changed Muse by asking in chat, say “Go back to your default personality.”
+
+**Phone or computer?** [Meta says](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) Muse is on iOS, Android and muse.ai.
 
 Paste a short character or set of rules into Muse’s Soul.md, save, then ask the test question. You can also ask Muse in chat to change its tone.
 
@@ -88,13 +90,11 @@ Next step
 
 ## What does Muse’s default Soul.md say?
 
-Meta’s help pages don’t print it. A Muse user [posted a Soul.md](https://note.com/bulletkatana/n/n676c3951c3fc) (note.com, in Japanese) with these lines:
+Meta doesn’t publish it. One Muse user [posted their own edited Soul.md](https://note.com/bulletkatana/n/n676c3951c3fc) (note.com, in Japanese), and it opens with the lines below. [OpenClaw’s SOUL.md template](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md) has the same lines, so they probably come from the default, but we can’t confirm it.
 
 - “You’re not a chatbot. You’re becoming someone.” Muse should act like someone, not a help desk.
 - “Be genuinely helpful, not performatively helpful.” Skip filler and help.
 - “If you change this file, tell the user.” Muse should say when it edits the file.
-
-The same lines are in [OpenClaw’s SOUL.md template](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md).
 
 **Keep** lines like these, and any rule about asking before Muse acts. Add your own rules at the bottom.
 
@@ -111,7 +111,7 @@ Start at the **Assistant icon**.
 | Memory.md | Saved facts about you ([Memory guide](https://agent-tune.com/guides/muse-memory-md-privacy-reset)) | Identity → Memory |
 | Interests.md | Your interests and shopping tastes. [Can shape ads](https://agent-tune.com/guides/muse-memory-md-privacy-reset#interests-md-ads) | Interests, if connected |
 
-Meta also lists **Library → System Files** for Muse’s files. Users report `AGENTS.md` and `USER.md` there too. Meta’s help pages don’t describe those two.
+Meta also lists **Library → System Files** for Muse’s files. Meta’s help pages don’t mention an `AGENTS.md` or `USER.md` for Muse.
 
 ### Or ask Muse in chat
 
@@ -127,7 +127,9 @@ Add the rules below to the end of your Soul file and keep their heading as writt
 
 ## Three Meta Muse characters to paste into Soul.md
 
-· Paste one block at the bottom of Soul.md, then send the test message under it. For a role such as founder, student or analyst, use one of the [20 Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates).
+· New to the app? Start with [what Meta Muse is](https://agent-tune.com/guides/what-is-meta-muse).
+
+Paste one block at the bottom of Soul.md, then send the test message under it. For a role such as founder, student or analyst, use one of the [20 Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates).
 
 ### 1. The desk editor
 
@@ -206,7 +208,7 @@ In November 2026 we gave two Muse models the same questionnaires in 50 fresh cha
 
 Average of 50 fresh chats per model, 10 to 50 scale. Muse Wonder scores higher on Openness and Conscientiousness. Muse Spark Open gives less settled answers from chat to chat.
 
-These are questionnaire answers. They don’t show how Muse will handle your work, so test your own rules. See [Muse Wonder](https://agent-tune.com/models/muse-wonder), [Muse Spark](https://agent-tune.com/models/muse-spark) and [how we test](https://agent-tune.com/methods).
+These are questionnaire answers. They don’t show how Muse will handle your work, so test your own rules. Also using ChatGPT or Claude? See [where each one keeps its personality setting](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality). See [Muse Wonder](https://agent-tune.com/models/muse-wonder), [Muse Spark](https://agent-tune.com/models/muse-spark) and [how we test](https://agent-tune.com/methods).
 
 ## Questions people ask
 
@@ -228,7 +230,7 @@ Remove the section you added to Soul.md. If you edited the existing text, restor
 
 ## What changed
 
-- December 29, 2026 The first box now opens on a short desk editor character. Brought back what Muse’s default Soul.md says, with where the quotes come from. Added Interests.md to the file list and the approval setting. A new chat or Side Chat is no longer described as a clean test.
+- December 29, 2026 The first box now opens on a short desk editor character. Added the opening lines of a user’s posted Soul.md. Added Interests.md to the file list and the approval setting. A new chat or Side Chat is no longer described as a clean test.
 
 - December 22, 2026 The heading now says character or personality, and each of the three characters has a test message. Added how to change Muse by asking in chat. Replaced the older Muse Spark 1.3 report with our November test of Muse Wonder and Muse Spark Open.
 
@@ -254,7 +256,7 @@ Remove the section you added to Soul.md. If you edited the existing text, restor
 
 - [Meta: How we designed Muse](https://muse.ai/blog/how-we-designed-muse)
 
-- [A Muse user’s posted Soul.md (note.com, November 4, 2026, in Japanese)](https://note.com/bulletkatana/n/n676c3951c3fc)
+- [A Muse user’s edited Soul.md (note.com, November 4, 2026, in Japanese)](https://note.com/bulletkatana/n/n676c3951c3fc)
 
 - [OpenClaw: SOUL.md template (MIT License)](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md)
 

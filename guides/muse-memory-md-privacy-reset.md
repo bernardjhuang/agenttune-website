@@ -30,7 +30,7 @@ With the Interests Connector on, Muse keeps a file called `Interests.md`: a summ
 - **Who has it on:** if you signed up for Muse on or after December 22, 2026, it is connected automatically. Earlier sign-ups don’t have it unless they connect it.
 - **See the file:** tap the **Assistant icon → Interests**. To change it, ask Muse in chat.
 - **Turn it off:** **Settings → Connectors → Interests Connector → Disconnect**, then confirm. Deleting the file also turns it off.
-- **Dates:** ads will not use it before March 31, 2027. That delay covers ads only, not content or suggestions.
+- **Dates:** ads will not use it before March 31, 2027. Meta states that delay for ads only.
 
 Disconnecting stops this file being shared. It does not stop other personalization across your Accounts Center. Source: Meta’s pages on [Muse data](https://www.meta.com/help/superintelligence/2225571704857152/) and [Connectors](https://www.meta.com/help/superintelligence/1687253048996149/), checked December 29, 2026.
 
@@ -47,6 +47,10 @@ You can delete parts of it. The whole main chat only goes with a full reset.
 ```markdown
 Forget what I told you about [topic]. Then tell me what you removed and what you could not remove.
 ```
+
+## What Muse Network shares
+
+Muse Network has its own sharing rules. By default, [Meta says](https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/), your Muse checks with you before sharing details beyond what you’ve allowed for that connection. You can tell it to share more or less with each person.
 
 ## Check one saved fact and undo the edit
 
@@ -142,6 +146,8 @@ Remove finished projects from Memory.md, and add a line in Soul.md telling Muse 
 - [Meta Help Center: How Muse works with Connectors](https://www.meta.com/help/superintelligence/1687253048996149/)
 
 - [Meta Help Center: How to get started with Muse](https://www.meta.com/help/superintelligence/1331373868832401/)
+
+- [Meta Newsroom: Muse Network](https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/)
 
 ## Keep going
 

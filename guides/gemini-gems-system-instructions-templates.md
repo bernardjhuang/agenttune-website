@@ -21,7 +21,7 @@ For personal accounts (18 and over), Google removed Gems on December 17, 2026 an
 - Some Gem files did not move: audio, video, zip and other compressed files, GitHub files and old Office files (.doc, .xls, .ppt). If a Gem had more than 100 MB of files, the largest were left out. Kept a copy? [Google explains how to add files to a skill](https://support.google.com/gemini/answer/18560919).
 - Still gone? Make a new skill and paste in your old instructions or a template below.
 
-**Work and school accounts** keep Gems for now: until March 2027 for work and nonprofit accounts, and June 2027 for school accounts. Under 18? Your Gems move later, on a date Google has not given.
+**Work and school accounts** keep Gems for now: until at least March 2027 for work and nonprofit accounts, and at least June 2027 for school accounts. Under 18? Your Gems move later, on a date Google has not given.
 
 ## Quick pick: top Gemini skills and Saved Info downloads
 
@@ -217,11 +217,11 @@ Instructions for Gemini apply across standard Gemini chats. A skill holds longer
 
 ### My account still shows Gems. Can I use these templates?
 
-Yes. Work accounts keep Gems until March 2027 and school accounts until June 2027. Paste a template as the Gem's instructions.
+Yes. Work accounts keep Gems until at least March 2027 and school accounts until at least June 2027. Paste a template as the Gem's instructions.
 
 ## What changed
 
-- December 29, 2026 Added where Gems went and what to check if one is missing.
+- December 29, 2026 Added where Gems went and what to check if one is missing. The work and school dates are now given as the earliest Google says.
 
 - December 22, 2026 Added a short note on which template to try first.
 
@@ -236,6 +236,8 @@ Yes. Work accounts keep Gems until March 2027 and school accounts until June 202
 - [Google Gemini Help: create and manage skills](https://support.google.com/gemini/answer/17094296)
 
 - [Google Gemini Help: Personal Intelligence](https://support.google.com/gemini/answer/16598625)
+
+- [Google Workspace: About the transition to skills](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills)
 
 ## Keep going
 

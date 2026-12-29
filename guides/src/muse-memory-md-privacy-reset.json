@@ -18,12 +18,17 @@
     {
       "id": "interests-md-ads",
       "h2": "Stop Muse chats shaping your Facebook and Instagram ads",
-      "html": "<p>With the Interests Connector on, Muse keeps a file called <code>Interests.md</code>: a summary of your interests and shopping preferences. It is shared with your other Meta accounts in the same Accounts Center, such as Facebook and Instagram, to personalize content, suggestions and ads.</p><ul><li><strong>Who has it on:</strong> if you signed up for Muse on or after December 22, 2026, it is connected automatically. Earlier sign-ups don’t have it unless they connect it.</li><li><strong>See the file:</strong> tap the <strong>Assistant icon → Interests</strong>. To change it, ask Muse in chat.</li><li><strong>Turn it off:</strong> <strong>Settings → Connectors → Interests Connector → Disconnect</strong>, then confirm. Deleting the file also turns it off.</li><li><strong>Dates:</strong> ads will not use it before March 31, 2027. That delay covers ads only, not content or suggestions.</li></ul><p>Disconnecting stops this file being shared. It does not stop other personalization across your Accounts Center. Source: Meta’s pages on <a href=\"https://www.meta.com/help/superintelligence/2225571704857152/\">Muse data</a> and <a href=\"https://www.meta.com/help/superintelligence/1687253048996149/\">Connectors</a>, checked December 29, 2026.</p>"
+      "html": "<p>With the Interests Connector on, Muse keeps a file called <code>Interests.md</code>: a summary of your interests and shopping preferences. It is shared with your other Meta accounts in the same Accounts Center, such as Facebook and Instagram, to personalize content, suggestions and ads.</p><ul><li><strong>Who has it on:</strong> if you signed up for Muse on or after December 22, 2026, it is connected automatically. Earlier sign-ups don’t have it unless they connect it.</li><li><strong>See the file:</strong> tap the <strong>Assistant icon → Interests</strong>. To change it, ask Muse in chat.</li><li><strong>Turn it off:</strong> <strong>Settings → Connectors → Interests Connector → Disconnect</strong>, then confirm. Deleting the file also turns it off.</li><li><strong>Dates:</strong> ads will not use it before March 31, 2027. Meta states that delay for ads only.</li></ul><p>Disconnecting stops this file being shared. It does not stop other personalization across your Accounts Center. Source: Meta’s pages on <a href=\"https://www.meta.com/help/superintelligence/2225571704857152/\">Muse data</a> and <a href=\"https://www.meta.com/help/superintelligence/1687253048996149/\">Connectors</a>, checked December 29, 2026.</p>"
     },
     {
       "id": "clear-or-delete-main-chat",
       "h2": "Can you clear or delete Muse’s main chat?",
       "html": "<p>You can delete parts of it. The whole main chat only goes with a full reset.</p><ul><li><strong>One message:</strong> tap and hold it, select <strong>Delete</strong>, then confirm.</li><li><strong>A side chat:</strong> open the <strong>Chats</strong> tab, select it, tap the three dots, then <strong>Delete</strong> and confirm.</li><li><strong>The whole main chat:</strong> <strong>Settings → Data controls → Reset Muse</strong>. This also deletes your files and active tasks and cannot be undone. Download your data first.</li></ul><p><a href=\"https://www.meta.com/help/superintelligence/2225571704857152/\">Meta says</a> Muse may still remember what it learned from things you delete. You can also ask it to forget a topic. It will do so to the best of its ability.</p><div class=\"guide-snippet\" data-guide-kind=\"prompt\" data-dest=\"a Muse chat\" data-app=\"Meta Muse\">Forget what I told you about [topic]. Then tell me what you removed and what you could not remove.</div>"
+    },
+    {
+      "id": "muse-network-sharing",
+      "h2": "What Muse Network shares",
+      "html": "<p>Muse Network has its own sharing rules. By default, <a href=\"https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/\">Meta says</a>, your Muse checks with you before sharing details beyond what you’ve allowed for that connection. You can tell it to share more or less with each person.</p>"
     },
     {
       "id": "how-to-audit-or-reset-memory-md",
@@ -109,6 +114,10 @@
     {
       "label": "Meta Help Center: How to get started with Muse",
       "href": "https://www.meta.com/help/superintelligence/1331373868832401/"
+    },
+    {
+      "label": "Meta Newsroom: Muse Network",
+      "href": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
     }
   ],
   "related": [

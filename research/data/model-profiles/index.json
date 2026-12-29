@@ -2,7 +2,7 @@
   "schema_version": "model-profiles-index-v1",
   "data_status": "live-openrouter-v1",
   "protocol_id": "model-profiles-v1",
-  "generated_utc": "2026-12-22T12:39:41Z",
+  "generated_utc": "2026-12-29T12:53:02Z",
   "total_families": 25,
   "total_checkpoints": 87,
   "primary_checkpoints": 87,
@@ -27165,7 +27165,7 @@
         "Suits: People who explicitly ask for direct critique and tradeoffs and cap em-dashes with short negative rules."
       ],
       "top_rules": [
-        "Set Grok’s tone in Settings → Customize Grok on X or grok.com, or under Custom in voice settings. For a Grok Bot, tell it the rule in chat and ask it to remember.",
+        "Set Grok’s tone in Settings → Customize on grok.com, or under Custom in voice settings. For a Grok Bot, tell it the rule in chat and ask it to remember.",
         "Explicitly ask for direct critique and concrete tradeoffs—Grok 4.7 scores 45.3/50 on Agreeableness and 4.1/20 on DISC Dominance despite its blunt reputation.",
         "Cap em-dashes and repetitive phrasing with short negative rules (Grok 4.7 averaged 0.7 em-dashes per reply in our slop benchmark)."
       ]

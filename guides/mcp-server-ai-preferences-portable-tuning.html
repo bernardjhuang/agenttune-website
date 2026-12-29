@@ -11,7 +11,7 @@
   <meta property="og:description" content="Connect https://agent-tune.com/mcp, SKILL.md, and llms.txt to Claude, Claude Code, Cursor, and Codex to fetch and apply portable AI communication rules." />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-11-11" />
-  <meta property="article:modified_time" content="2026-12-21" />
+  <meta property="article:modified_time" content="2026-12-29" />
   <meta property="og:url" content="https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning" />
   <meta property="og:site_name" content="AgentTune" />
   <meta property="og:image" content="https://agent-tune.com/og/og-card.png" />
@@ -29,7 +29,7 @@
   <link rel="alternate" type="text/markdown" title="This article as Markdown" href="https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning.md" />
   <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AgentTune MCP & portable AI preferences across every agent","description":"Connect https://agent-tune.com/mcp, SKILL.md, and llms.txt to Claude, Claude Code, Cursor, and Codex to fetch and apply portable AI communication rules.","url":"https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning","datePublished":"2026-11-11","dateModified":"2026-12-21","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AgentTune MCP & portable AI preferences across every agent","description":"Connect https://agent-tune.com/mcp, SKILL.md, and llms.txt to Claude, Claude Code, Cursor, and Codex to fetch and apply portable AI communication rules.","url":"https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning","datePublished":"2026-11-11","dateModified":"2026-12-29","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"AgentTune MCP & portable AI preferences across every agent"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the AgentTune MCP server require an API key or login?","acceptedAnswer":{"@type":"Answer","text":"No. https://agent-tune.com/mcp is free, stateless, and requires no API keys or account."}},{"@type":"Question","name":"Does AgentTune MCP store my chats, code, or quiz answers?","acceptedAnswer":{"@type":"Answer","text":"No. The server is read-only and stores nothing. Three tools (check_instructions, convert_instructions and build_preferences) do receive the text you send them; it is processed in memory and discarded, so leave out anything sensitive. Quiz answers never need to be sent: get_test_spec returns the public scoring rules and your agent scores the answers locally."}},{"@type":"Question","name":"What if my AI tool doesn't support remote MCP servers yet?","acceptedAnswer":{"@type":"Answer","text":"Point any web-capable agent at https://agent-tune.com/SKILL.md or https://agent-tune.com/agents, or export a bounded block manually from /tools/instruction-converter."}},{"@type":"Question","name":"Will this overwrite my existing CLAUDE.md or AGENTS.md?","acceptedAnswer":{"@type":"Answer","text":"No. When merged inside \u003c!-- agenttune:preferences:start --> and \u003c!-- agenttune:preferences:end --> markers, only your communication block is updated while all existing project rules stay intact."}}]}</script>
 
@@ -76,7 +76,7 @@
       <section class="hero article-hero">
         <p class="page-eyebrow">Guide · MCP &amp; Agent-First</p>
         <h1 class="h-hero h-research-hero">AgentTune MCP &amp; portable AI preferences across every agent.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-21">December 21, 2026</time> <span class="guide-readtime">~5 min read</span></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-29">December 29, 2026</time> <span class="guide-readtime">~5 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Add https://agent-tune.com/mcp as a remote HTTP MCP server in Claude Code ('claude mcp add --transport http agenttune https://agent-tune.com/mcp'), Claude Connectors, or Cursor—no API key needed. Your agent gets 22 read-only tools (server v1.13.0), including list_tunings, get_tuning, get_test_spec, get_resource, find, check_instructions, convert_instructions and get_model_profile, to pull all 43 MIT tunings, score quizzes locally, and merge rules safely into CLAUDE.md or AGENTS.md.</div>
       </section><!--action-end-->
 
@@ -116,6 +116,18 @@
         <h2>Two prompts to run after connecting AgentTune MCP.</h2>
         <div class="guide-snippet" data-tuning-prompt>Use the agenttune MCP server (get_tuning) to fetch the mbti/intj (or disc/d-dominance) communication tuning, show me the proposed diff inside &lt;!-- agenttune:preferences:start --&gt; markers for ~/.claude/CLAUDE.md, and wait for my approval before writing.</div><p>Or ask your agent to run the 16-question DISC quiz locally:</p><div class="guide-snippet">Call get_test_spec for "disc" on the agenttune MCP server, ask me the 16 ODAT questions four at a time, score my answers locally using the spec's 4-to-20 quadrant rules (preserving ties), and then fetch my matching tuning with get_tuning.</div>
       </section>
+      <div class="divider tight"></div>
+
+      <section>
+        <h2 id="three-things-to-ask">Three things to ask</h2>
+        <div class="guide-snippet" data-guide-kind="prompt" data-dest="your assistant, with AgentTune connected" data-app="AgentTune">Use AgentTune to make your replies short and direct, formatted for Claude.</div><div class="guide-snippet" data-guide-kind="prompt" data-dest="your assistant, with AgentTune connected" data-app="AgentTune">Use AgentTune to check these instructions: Always be brief. Explain everything in exhaustive detail.</div><div class="guide-snippet" data-guide-kind="prompt" data-dest="your assistant, with AgentTune connected" data-app="AgentTune">What did AgentTune find about stopping an AI from agreeing with everything?</div>
+      </section>
+      <div class="divider tight"></div>
+
+      <section>
+        <h2 id="if-something-goes-wrong">If something goes wrong</h2>
+        <ul><li><strong>Cannot connect.</strong> Use the address <code>https://agent-tune.com/mcp</code> exactly. No key or sign-in is needed.</li><li><strong>Tools do not show.</strong> Turn the connector on for the chat, or remove it and add it again.</li><li><strong>An error names a field.</strong> The message lists the values it accepts. Ask your assistant to try again with one of them.</li><li><strong>A page looks cut off.</strong> Ask for the summary first, or open the page link in the answer.</li><li><strong>Still stuck, or a security concern.</strong> Email <a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a>.</li></ul>
+      </section>
 
       <div class="divider tight"></div>
       <section>
@@ -144,6 +156,7 @@
       <section>
         <h2>What changed</h2>
         <ul class="guide-changelog">
+          <li><time datetime="2026-12-29">December 29, 2026</time> Added three things to ask and what to do if something goes wrong.</li>
           <li><time datetime="2026-11-11">November 11, 2026</time> Published covering remote Streamable HTTP MCP setup (v1.3.0), SKILL.md discovery, and bounded marker merges.</li>
           <li><time datetime="2026-12-21">December 21, 2026</time> Corrected the tool count. The server has 22 read-only tools, not six. The table now covers all of them.</li>
         </ul>

@@ -10,7 +10,7 @@ Runs in your browser. Illustrations plus 32 archived API replies.
 ## Next
 
 - [Change ChatGPT’s personality](https://agent-tune.com/guides/chatgpt-personality-settings)
-- [20 best ChatGPT custom instructions](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
+- [20 ChatGPT custom instructions to copy](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
 - [ChatGPT personality prompt generator](https://agent-tune.com/tools/custom-instructions-generator)
 
 ## Choose the control for the problem

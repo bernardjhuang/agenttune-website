@@ -1062,6 +1062,7 @@
     "resources/scoring/new-quiz-scorers.js",
     "resources/scoring/questions.json",
     "resources/scoring/score.js",
+    "resources/speculation-rules.json",
     "resources/tools/LICENSE.txt",
     "resources/tools/README.md",
     "resources/tools/ai-name-picker.js",

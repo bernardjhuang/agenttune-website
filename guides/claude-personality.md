@@ -35,7 +35,7 @@ Want a different sound? [Change Claude’s spoken voice](https://agent-tune.com/
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Claude help ↗](https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features)
 
-## Claude personal preferences: 7 examples to copy (now called Instructions)
+## Claude Instructions (personal preferences): 7 examples
 
 On web, desktop or mobile, paste one block into **Instructions** (older layout: Settings → Account → Instructions for Claude; once called personal preferences). Save your current settings first so you can undo the change. You can also [write your own rules](https://agent-tune.com/tools/custom-instructions-generator#target=claude-personal).
 
@@ -216,6 +216,8 @@ Opus tied on Sensing versus Intuition in 42 runs. Sonnet tied on Thinking versus
 For the November results above, see the [OpenRouter summary](https://agent-tune.com/research/data/november-2026-openrouter-summary.json), [raw replies](https://agent-tune.com/research/data/november-2026-openrouter-responses.json) and [methods](https://agent-tune.com/methods). The comparison row uses the [September study](https://agent-tune.com/research/data/september-2026-summary.csv).
 
 The [Claude model profiles](https://agent-tune.com/research/what-personality-type-is-claude) use a separate sample of 50 November chats for each of these three versions. Compare scores within each sample.
+
+For political answers and rule-following too, see [Claude behavior statistics](https://agent-tune.com/stats/claude).
 
 ## Questions people ask
 

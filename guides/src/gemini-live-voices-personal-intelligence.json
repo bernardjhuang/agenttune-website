@@ -13,7 +13,7 @@
     {
       "id": "gemini-live-voice-list",
       "h2": "Android and iPhone",
-      "html": "<p><strong>Voice names (US English):</strong> Ursa, Flare, Polaris, Glow, Koda, Horizon, Mist, Eris, Axis and Equinox, as <a href=\"https://9to5google.com/2026/12/17/gemini-live-voice-speed/\">9to5Google listed them</a> on December 17, 2026.</p><h3>Find the voice menu</h3><p>The steps are the same on Android and iPhone. Open the Gemini app. At the left, tap <strong>Menu</strong>, then open <strong>Settings → Voice → Gemini’s Voice</strong>.</p><h3>Preview and save</h3><p>Swipe through the voices to hear a sample of each. Stop on the one you like and select <strong>Confirm</strong> to save it. You’ll hear it in Gemini Live and when you tap Listen on a written reply.</p><h3 id=\"gemini-voice-speed\">Change the speed</h3><p>The speed slider is on the same screen. <a href=\"https://9to5google.com/2026/12/17/gemini-live-voice-speed/\">9to5Google</a> reports a range of 0.75x to 2x. Move it, listen to the sample and tap <strong>Confirm</strong>.</p><p>Missing the setting? <a href=\"https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en\">Google</a> offers voice selection only in the mobile app, and the number of voices depends on your language.</p>"
+      "html": "<p><strong>Voice names (US English):</strong> Ursa, Flare, Polaris, Glow, Koda, Horizon, Mist, Eris, Axis and Equinox, as <a href=\"https://9to5google.com/2026/12/17/gemini-live-voice-speed/\">9to5Google listed them</a> on December 17, 2026.</p><h3>Find the voice menu</h3><p>The steps are the same on Android and iPhone. Open the Gemini app. At the left, tap <strong>Menu</strong>, then open <strong>Settings → Voice → Gemini’s Voice</strong>.</p><h3>Preview and save</h3><p>Swipe through the voices to hear a sample of each. Stop on the one you like and select <strong>Confirm</strong> to save it. To change back, confirm your old voice.</p><h3 id=\"gemini-voice-speed\">Change the speed</h3><p>The speed slider is on the same screen. <a href=\"https://9to5google.com/2026/12/17/gemini-live-voice-speed/\">9to5Google</a> reports a range of 0.75x to 2x. Move it, listen to the sample and tap <strong>Confirm</strong>.</p><p>On a computer? <a href=\"https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en\">Google</a> offers it only in the mobile app. It applies across Gemini Apps; voices vary by language.</p>"
     },
     {
       "id": "gemini-voice-names",
@@ -52,7 +52,7 @@
   "changelog": [
     {
       "date": "2026-12-29",
-      "note": "Put the ten voice names at the top. Checked the menu path against Google’s help page."
+      "note": "Put the ten voice names at the top. Checked the menu path against Google’s help page. Added how to change back and what to do on a computer."
     },
     {
       "date": "2026-12-22",

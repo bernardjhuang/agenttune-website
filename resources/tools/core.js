@@ -41,9 +41,9 @@ const destinations=[
   },
   {
     "id": "grok",
-    "name": "Grok · Customize Grok",
+    "name": "Grok · Settings → Customize",
     "filename": "grok-instructions.md",
-    "help": "On X or grok.com, open Settings → Customize Grok. Paste, save and try a question you have asked before."
+    "help": "On grok.com, click your picture, then Settings → Customize. Stay on Custom, paste your rules and save. They apply to new chats."
   },
   {
     "id": "claude-code",
@@ -166,7 +166,7 @@ const destinationGuides={
   codex:{app:'Codex',steps:'Merge into AGENTS.md at the scope you want, such as the repo root or ~/.codex/AGENTS.md.',limits:[{label:'Combined AGENTS.md files, default',max:32768,unit:'bytes'}],source:CODEX_LIMITS},
   api:{app:'API',steps:'Use the JSON as the instructions field and adapt it to your provider’s request schema.',limits:null},
   gemini:{app:'Gemini',steps:'Open Settings → Personal Intelligence → Instructions for Gemini and add a preference.',limits:null},
-  grok:{app:'Grok',steps:'On X or grok.com, open Settings → Customize Grok. Paste, save and try a question you have asked before.',limits:null}
+  grok:{app:'Grok',steps:'On grok.com, click your picture, then Settings → Customize. Stay on Custom, paste your rules and save. They apply to new chats.',limits:null}
 };
 function limitStatus(id,text){const g=destinationGuides[id];if(!g)throw Error('Choose a supported destination.');const used=g.limits&&g.limits[0]&&g.limits[0].unit==='bytes'?new TextEncoder().encode(String(text)).length:Array.from(String(text)).length;if(!g.limits)return {app:g.app,used,limited:false,text:'No published limit for '+g.app+'. Check the counter in the field if it shows one.'};const rows=g.limits.map(l=>({label:l.label,max:l.max,unit:l.unit,over:Math.max(0,used-l.max)}));const first=rows.find(r=>used<=r.max)||rows[rows.length-1];return {app:g.app,used,limited:true,rows,max:first.max,over:rows[0].over,text:rows.map(r=>used.toLocaleString('en-US')+' of '+r.max.toLocaleString('en-US')+' '+r.unit+' · '+r.label+(r.over?' (remove '+r.over.toLocaleString('en-US')+')':'')).join('\n')};}
 return Object.freeze({version,destinations,choices,preferences,merge,convert,check,removeDuplicates,memoryRows,classify,redact,dedupe,metrics,card,auditTrauma,destinationGuides,limitStatus});

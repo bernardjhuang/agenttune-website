@@ -23,7 +23,7 @@
   var APPS = [
     ['dot', 'ChatGPT dot', function (n) { return n; }, 'Select the dot’s name or picture, then the pencil. Type the name and save.'],
     ['muse', 'Meta Muse', function (n, t) { return 'Change your name to ' + n + (t ? ' and your tagline to “' + t + '”' : '') + (t ? ' ' : '. ') + 'Leave your tone and Soul.md as they are.'; }, 'Send this in a Muse chat.'],
-    ['grok', 'Grok Bot', function (n) { return n; }, 'On a computer, right-click the bot in the sidebar and choose Rename Bot. On a phone, tap its name, then Edit.'],
+    ['grok', 'Grok Bot', function (n) { return n; }, 'On a computer, click the Bot’s name at the top of the chat, then click the name in its details. On a phone, tap its name, then Edit.'],
     ['claw', 'OpenClaw', function (n) { return '- Name: ' + n; }, 'Put this line in IDENTITY.md.'],
     ['hermes', 'Hermes Agent', function (n) { return 'Your name is ' + n + '.'; }, 'Add this under # Identity in ~/.hermes/SOUL.md, then start a new session.'],
     ['chat', 'ChatGPT, Claude or Gemini chat', function (n) { return 'Your name is ' + n + '. Answer to it, and don’t bring it up unless I ask.'; }, 'These chats have no name setting. Paste this into custom instructions.']

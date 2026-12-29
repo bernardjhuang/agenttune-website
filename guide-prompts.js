@@ -134,6 +134,15 @@
     actions.append(copy);
     const file = block.nextElementSibling;
     if (file?.matches(".guide-file")) actions.append(file);
+    else if (kind === "rules" && block.closest(".guide-role-picker")) {
+      // Each role in a long picker can also be saved as a file.
+      const save = document.createElement("a");
+      save.className = "guide-file";
+      save.textContent = "Save .md";
+      save.href = "data:text/markdown;charset=utf-8," + encodeURIComponent(original + "\n");
+      save.download = (block.closest("[data-guide-card]")?.id || "role") + ".md";
+      actions.append(save);
+    }
     block.replaceChildren(...[head, content, count, actions, status].filter(Boolean));
     let revision = 0, clearMessage;
     function render() {
@@ -275,6 +284,8 @@
   function apply(key) {
     for (const b of bar.children) b.setAttribute("aria-pressed", String(b.dataset.key === key));
     for (const card of cards) card.hidden = Boolean(key) && card.dataset.app !== key;
+    // An app filter should show that app's cards at once, so the unfiltered rows step aside.
+    for (const extra of document.querySelectorAll(".new-guides, .lab-hub")) extra.hidden = Boolean(key);
     for (const grid of document.querySelectorAll(".guides-grid")) {
       const label = grid.previousElementSibling;
       const any = [...grid.children].some(c => !c.hidden);
@@ -287,7 +298,12 @@
     b.type = "button";
     b.dataset.key = key;
     b.textContent = name;
-    b.addEventListener("click", () => apply(key));
+    b.addEventListener("click", () => {
+      apply(key);
+      // On a short screen the chips can sit low, so bring the matching cards into view.
+      const first = key && cards.find(card => !card.hidden);
+      if (first && first.getBoundingClientRect().top > window.innerHeight - 160) bar.scrollIntoView({block: "start"});
+    });
     bar.append(b);
   }
   apply("");

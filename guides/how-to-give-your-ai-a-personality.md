@@ -1,6 +1,6 @@
 # How to give your AI a personality
 
-> Answer: Before endorsing my plan, name the assumption most likely to change your recommendation. Suggest one way to test it.
+> Answer: Paste into: a new chat
 
 Source: https://agent-tune.com/guides/how-to-give-your-ai-a-personality
 [Guides](https://agent-tune.com/guides/) / Guide · Getting started
@@ -8,6 +8,7 @@ Source: https://agent-tune.com/guides/how-to-give-your-ai-a-personality
 ## Ask for a second opinion
 
 ```markdown
+Before endorsing my plan, name the assumption most likely to change your recommendation. Suggest one way to test it.
 ```
 
 Try the same question with and without that rule.
@@ -98,7 +99,7 @@ Next step
 | Claude | Your initials → Settings → Your Claude → Instructions | [Claude Personality](https://agent-tune.com/guides/claude-personality) |
 | Meta Muse | Assistant icon → Identity → `Soul.md` | [Soul.md guide](https://agent-tune.com/guides/muse-personality) |
 | Google Gemini | Settings → Personal Intelligence → Instructions for Gemini, or a skill | [Gemini Personality](https://agent-tune.com/guides/gemini-personality) |
-| Grok & Grok Bot | X / grok.com: Settings → Customize Grok · Grok Bot: tell the Bot in chat | [Grok](https://agent-tune.com/guides/grok-personality-settings) · [Grok Bot](https://agent-tune.com/guides/grokbot-personality) |
+| Grok & Grok Bot | grok.com → Settings → Customize · Grok Bot: tell the Bot in chat | [Grok](https://agent-tune.com/guides/grok-personality-settings) · [Grok Bot](https://agent-tune.com/guides/grokbot-personality) |
 | Perplexity | Project → See all settings → General → Instructions | [Perplexity Projects](https://agent-tune.com/guides/perplexity-spaces-custom-instructions) |
 | Coding Agents | `CLAUDE.md`, `~/.codex/AGENTS.md`, `.cursor/rules/*.mdc`, `GEMINI.md` | [All coding files](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) |
 

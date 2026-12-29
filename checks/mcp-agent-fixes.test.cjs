@@ -178,7 +178,7 @@ test('compare_models shows the sample behind the writing figure', async () => {
 
 test('convert_instructions has Grok and Gemini, and keeps what to know outside the text to paste', async () => {
   const convert = (destination, text = 'Be direct.', extra = {}) => tool('convert_instructions', { text, destination, ...extra });
-  for (const [id, where] of [['grok', /Settings → Customize Grok/], ['gemini', /Settings → Personal Intelligence → Instructions for Gemini/], ['muse', /Identity → Soul.*To undo/]]) {
+  for (const [id, where] of [['grok', /Settings → Customize\. Stay on Custom/], ['gemini', /Settings → Personal Intelligence → Instructions for Gemini/], ['muse', /Identity → Soul.*To undo/]]) {
     const r = await convert(id);
     assert.equal(r.content[0].text, 'Be direct.\n', id); assert.equal(r.structuredContent.output, 'Be direct.\n', id);
     assert.match(r.content[1].text, where, id); assert.equal(r.structuredContent.note, r.content[1].text, id);

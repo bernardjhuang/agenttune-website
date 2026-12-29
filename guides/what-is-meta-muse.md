@@ -107,7 +107,7 @@ Edit Soul.md under Assistant icon → Identity → Soul (keep a backup first), a
 
 - [Meta Help Center: About Muse subscriptions](https://www.meta.com/help/subscriptions/1021145227643680/)
 
-- [Give Meta Muse a character: the Soul.md guide](https://agent-tune.com/guides/muse-personality)
+- [How to edit Soul.md in Meta Muse](https://agent-tune.com/guides/muse-personality)
 
 - [Meta Help Center: How Muse works with Connectors](https://www.meta.com/help/superintelligence/1687253048996149/)
 
@@ -115,7 +115,7 @@ Edit Soul.md under Assistant icon → Identity → Soul (keep a backup first), a
 
 ## Keep going
 
-- [Guide: Give Meta Muse a character: the Soul.md guide](https://agent-tune.com/guides/muse-personality)
+- [Guide: How to edit Soul.md in Meta Muse](https://agent-tune.com/guides/muse-personality)
 - [Guide: Twenty Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates)
 - [Guide: Muse vs ChatGPT vs Claude: where the personality lives](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality)
 

@@ -59,7 +59,7 @@ Next step
 
 [Which AI Model Matches Your Style? (25 families) →](https://agent-tune.com/tests/which-ai-matches-you)
 
-## How to make ChatGPT brutally honest or rude
+## How to make ChatGPT brutally honest
 
 For honest feedback, pick **Candid**: OpenAI calls it direct and encouraging. For attitude, pick **Cynical**: sarcastic and dry, with teasing that isn’t hostile. Set either one under **Settings → Personalization → Base style and tone**.
 
@@ -155,6 +155,8 @@ Try a rule you can check. For example, “Before you recommend a plan, point out
 
 Read [what changed in AgentTune’s tests](https://agent-tune.com/research/does-personality-tuning-change-ai-answers) or [try more prompts for honest feedback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back).
 
+To see how OpenAI’s GPT models answered in our tests, open [ChatGPT behavior statistics](https://agent-tune.com/stats/chatgpt).
+
 ## Questions people ask
 
 ### How long can my ChatGPT Custom Instructions be?
@@ -175,7 +177,7 @@ Try saving “End after answering my question. Only ask a follow-up if you need 
 
 ## What changed
 
-- December 29, 2026 Added how to make ChatGPT brutally honest or rude, with a rule to paste.
+- December 29, 2026 Added how to make ChatGPT brutally honest, with a rule to paste.
 
 - December 22, 2026 Added a table of the seven presets and a section on Characteristics. Matched the voice descriptions to OpenAI’s page. Noted that presets do not apply to Live voice.
 

@@ -463,7 +463,7 @@
   toc.addEventListener('click', e=>{if (!wide.matches && e.target.closest('a')) toc.open=false;});
  }
  function openTarget(hash,focus){let target;try{target=document.getElementById(decodeURIComponent(hash.slice(1)));}catch{return;}if(!target)return;let node=target;while(node){if(node.tagName==='DETAILS')node.open=true;node=node.parentElement;}if(focus){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}document.querySelectorAll('.lib-v2-anchor').forEach(a=>a.classList.toggle('is-active',a.hash===hash));}
- document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.hash.length<2)return;if(document.getElementById(a.hash.slice(1))){e.preventDefault();history.pushState(null,'',a.hash);openTarget(a.hash,true);}});
+ document.addEventListener('click',e=>{if(e.defaultPrevented)return;const a=e.target.closest('a[href^="#"]');if(!a||a.hash.length<2)return;if(document.getElementById(a.hash.slice(1))){e.preventDefault();history.pushState(null,'',a.hash);openTarget(a.hash,true);}});
  window.addEventListener('wheel',()=>document.querySelectorAll('.lib-v2-anchor.is-active').forEach(a=>a.classList.remove('is-active')),{passive:true});
  window.addEventListener('touchmove',()=>document.querySelectorAll('.lib-v2-anchor.is-active').forEach(a=>a.classList.remove('is-active')),{passive:true});
  if(location.hash)openTarget(location.hash,false);window.addEventListener('hashchange',()=>openTarget(location.hash,true));
@@ -757,7 +757,7 @@
   queued=false;
   const long=document.documentElement.scrollHeight>innerHeight*8;
   // Stay out of the way of a copy button near the bottom of the screen.
-  const covering=[...main.querySelectorAll('.guide-snippet-copy')].some(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>innerHeight-140;});
+  const covering=[...main.querySelectorAll('button')].some(b=>{if(!/copy|copied/i.test(b.textContent))return false;const r=b.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>innerHeight-140;});
   box.hidden=!long||scrollY<innerHeight*2||(covering&&list.hidden);
   if(box.hidden)open(false);
  }

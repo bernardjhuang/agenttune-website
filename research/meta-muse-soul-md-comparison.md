@@ -9,7 +9,7 @@ Runs in your browser. Illustrative replies · Test your own setup.
 
 ## Next
 
-- [Give Meta Muse a character: the Soul.md guide](https://agent-tune.com/guides/muse-personality)
+- [How to edit Soul.md in Meta Muse](https://agent-tune.com/guides/muse-personality)
 - [20 Soul.md templates for Meta Muse](https://agent-tune.com/guides/muse-soul-md-templates)
 - [Meta Muse Soul.md persona quiz.](https://agent-tune.com/tests/muse-soul-quiz)
 

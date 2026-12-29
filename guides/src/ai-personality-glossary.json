@@ -1,14 +1,14 @@
 {
   "slug": "ai-personality-glossary",
   "published": "2026-09-25",
-  "updated": "2026-12-21",
+  "updated": "2026-12-29",
   "title": "AI Personality Glossary: Tuning, System Prompt, Soul.md",
   "description": "Plain-English definitions for AI personality tuning: custom instructions, Soul.md, AGENTS.md, answer consistency, fresh-chat testing, and honest pushback.",
   "pill": "Guide · reference",
   "h1": "An AI personality glossary.",
   "dek": "Plain-English definitions for settings, instruction files, and testing habits across AgentTune.",
   "lede": "Talk about AI personality blends three worlds: everyday app menus, coding configs, and personality tests. Here are simple, jargon-free definitions for the terms you will see across AgentTune.",
-  "answer": "A tuning file is a short Markdown list of communication rules you paste into an AI's settings so it matches how you work. Every product names that box differently: Custom Instructions in ChatGPT, Instructions in Claude, an output style in Claude Code, Soul.md in Meta Muse, Customize Grok in Grok, and AGENTS.md in Codex.",
+  "answer": "A tuning file is a short Markdown list of communication rules you paste into an AI's settings so it matches how you work. Every product names that box differently: Custom Instructions in ChatGPT, Instructions in Claude, an output style in Claude Code, Soul.md in Meta Muse, Settings → Customize in Grok, and AGENTS.md in Codex.",
   "sections": [
     {
       "h2": "Core building blocks.",

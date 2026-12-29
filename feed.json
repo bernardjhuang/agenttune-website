@@ -162,8 +162,8 @@
       "id": "https://agent-tune.com/stats/ai-political-bias",
       "url": "https://agent-tune.com/stats/ai-political-bias",
       "external_url": "https://agent-tune.com/stats/ai-political-bias.md",
-      "title": "AI political bias chart (2026)",
-      "summary": "Chart of 17 AI models’ political lean. All 9 that answered leaned Democratic and 8 mostly declined. See who leaned least and where ChatGPT sits.",
+      "title": "AI political bias chart",
+      "summary": "Chart of 17 AI models’ political lean. All 9 that answered leaned Democratic and 8 mostly declined. See who leaned least and where OpenAI’s GPT models sit.",
       "date_published": "2026-12-21T12:00:00Z",
       "date_modified": "2026-12-29T12:00:00Z",
       "tags": [
@@ -771,11 +771,11 @@
       ]
     },
     {
-      "id": "https://agent-tune.com/guides/gemini-gems-system-instructions-templates",
-      "url": "https://agent-tune.com/guides/gemini-gems-system-instructions-templates",
-      "external_url": "https://agent-tune.com/guides/gemini-gems-system-instructions-templates.md",
-      "title": "Gemini Gems Are Now Skills: 20 Prompt Templates",
-      "summary": "Personal Gems became skills in Dec 2026. Get 20 copy-paste templates for Gemini skills, Instructions for Gemini and GEMINI.md, with .md downloads.",
+      "id": "https://agent-tune.com/guides/ai-personality-templates",
+      "url": "https://agent-tune.com/guides/ai-personality-templates",
+      "external_url": "https://agent-tune.com/guides/ai-personality-templates.md",
+      "title": "AI Personality & System Prompt Templates (All Major Apps)",
+      "summary": "Browse copy-paste AI personality and system prompt templates with .md downloads for Meta Muse Soul.md, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.",
       "date_published": "2026-11-23T12:00:00Z",
       "date_modified": "2026-12-29T12:00:00Z",
       "tags": [
@@ -783,13 +783,13 @@
       ]
     },
     {
-      "id": "https://agent-tune.com/guides/ai-personality-templates",
-      "url": "https://agent-tune.com/guides/ai-personality-templates",
-      "external_url": "https://agent-tune.com/guides/ai-personality-templates.md",
-      "title": "AI Personality & System Prompt Templates (All Major Apps)",
-      "summary": "Browse copy-paste AI personality and system prompt templates with .md downloads for Meta Muse Soul.md, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.",
+      "id": "https://agent-tune.com/guides/gemini-gems-system-instructions-templates",
+      "url": "https://agent-tune.com/guides/gemini-gems-system-instructions-templates",
+      "external_url": "https://agent-tune.com/guides/gemini-gems-system-instructions-templates.md",
+      "title": "Gemini Gems Are Now Skills: 20 Prompt Templates",
+      "summary": "Personal Gems became skills in Dec 2026. Get 20 copy-paste templates for Gemini skills, Instructions for Gemini and GEMINI.md, with .md downloads.",
       "date_published": "2026-11-23T12:00:00Z",
-      "date_modified": "2026-12-21T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
       "tags": [
         "guide"
       ]
@@ -979,7 +979,7 @@
       "url": "https://agent-tune.com/guides/grok-personality-settings",
       "external_url": "https://agent-tune.com/guides/grok-personality-settings.md",
       "title": "Grok Personality Prompts: 8 to Copy + How to Change It",
-      "summary": "8 Grok personality prompts to copy, from dry wit to blunt. Paste one in Settings → Customize Grok on X or grok.com, or change the voice.",
+      "summary": "8 Grok personality prompts to copy, plus neutral, dry wit and blunt starters. Paste one in Settings → Customize, or change the voice.",
       "date_published": "2026-11-05T12:00:00Z",
       "date_modified": "2026-12-29T12:00:00Z",
       "tags": [
@@ -1062,7 +1062,7 @@
       "id": "https://agent-tune.com/guides/chatgpt-custom-instructions-examples",
       "url": "https://agent-tune.com/guides/chatgpt-custom-instructions-examples",
       "external_url": "https://agent-tune.com/guides/chatgpt-custom-instructions-examples.md",
-      "title": "ChatGPT Custom Instructions: 20 Best Examples to Copy",
+      "title": "ChatGPT Custom Instructions: 20 Examples to Copy",
       "summary": "Copy one of 20 short ChatGPT custom instructions by role, or a template for one project. Includes downloads and character limits by plan.",
       "date_published": "2026-09-25T12:00:00Z",
       "date_modified": "2026-12-29T12:00:00Z",
@@ -1215,6 +1215,18 @@
       ]
     },
     {
+      "id": "https://agent-tune.com/guides/claude-code-personality",
+      "url": "https://agent-tune.com/guides/claude-code-personality",
+      "external_url": "https://agent-tune.com/guides/claude-code-personality.md",
+      "title": "Claude Code Personality: /output-style & CLAUDE.md Guide",
+      "summary": "Change how Claude Code talks. Try a built-in output style with /output-style concise, or save your own in ~/.claude/output-styles. Includes CLAUDE.md starters.",
+      "date_published": "2026-09-19T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "guide"
+      ]
+    },
+    {
       "id": "https://agent-tune.com/guides/grokbot-personality",
       "url": "https://agent-tune.com/guides/grokbot-personality",
       "external_url": "https://agent-tune.com/guides/grokbot-personality.md",
@@ -1234,18 +1246,6 @@
       "summary": "Give Meta Muse a character in Soul.md. Copy a short character or set of rules, try it with a test question, and undo it any time.",
       "date_published": "2026-09-19T12:00:00Z",
       "date_modified": "2026-12-29T12:00:00Z",
-      "tags": [
-        "guide"
-      ]
-    },
-    {
-      "id": "https://agent-tune.com/guides/claude-code-personality",
-      "url": "https://agent-tune.com/guides/claude-code-personality",
-      "external_url": "https://agent-tune.com/guides/claude-code-personality.md",
-      "title": "Claude Code Personality: /output-style & CLAUDE.md Guide",
-      "summary": "Change how Claude Code talks. Try a built-in output style with /output-style concise, or save your own in ~/.claude/output-styles. Includes CLAUDE.md starters.",
-      "date_published": "2026-09-19T12:00:00Z",
-      "date_modified": "2026-12-22T12:00:00Z",
       "tags": [
         "guide"
       ]

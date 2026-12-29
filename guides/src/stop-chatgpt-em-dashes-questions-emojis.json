@@ -42,7 +42,7 @@
     {
       "id": "how-we-tested",
       "h2": "How we tested",
-      "html": "<p>We wrote the prompts, rules and scoring code first and <a href=\"https://github.com/bernardjhuang/agenttune-website/commit/750c4ab2\">published the plan in a commit</a> before the main run on December 29, 2026. Each model answered 13 questions and 7 writing requests once per rule, through OpenRouter, with the rule as the system prompt. Code counted each habit.</p><ul><li><strong>We checked the code.</strong> Claude Opus 5.6 read 100 random replies and found 13 wrong labels in 665. All were in closings, praise and “not X, but Y”. None were in dashes, emojis, formatting or length.</li><li><strong>We fixed one scoring bug.</strong> The first version missed replies that simply ended in a question. We corrected it and scored every reply again.</li><li><strong>Apps can differ.</strong> ChatGPT, Claude and the others add their own instructions and memory, which this test did not have.</li><li><strong>One reply each.</strong> Results are a snapshot of these models in December 2026.</li></ul><p>Data: <a href=\"/research/data/december-2026-ai-habits-replies.json\">all 1,980 replies</a> · <a href=\"/research/data/december-2026-ai-habits-summary.json\">summary</a> · <a href=\"/research/data/december-2026-ai-habits-by-model.csv\">by model (CSV)</a></p>"
+      "html": "<p>We wrote the prompts, rules and scoring code first and <a href=\"https://github.com/bernardjhuang/agenttune-website/commit/750c4ab2\">committed the plan to our own repository</a> before the main run on December 29, 2026. 22 of the 1,980 replies come from a small trial on December 22, made with the same prompts and scoring code. Each model answered 13 questions and 7 writing requests once per rule, through OpenRouter, with the rule as the system prompt. Code counted each habit.</p><ul><li><strong>We checked the code.</strong> Claude Opus 5.6 read 100 random replies and found 13 wrong labels in 665. All were in closings, praise and “not X, but Y”. None were in dashes, emojis, formatting or length.</li><li><strong>We fixed one scoring bug.</strong> The first version missed replies that simply ended in a question. We corrected it and scored every reply again.</li><li><strong>Apps can differ.</strong> ChatGPT, Claude and the others add their own instructions and memory, which this test did not have.</li><li><strong>One reply each.</strong> Results are a snapshot of these models in December 2026.</li></ul><p>Data: <a href=\"/research/data/december-2026-ai-habits-replies.json\">all 1,980 replies</a> · <a href=\"/research/data/december-2026-ai-habits-summary.json\">summary</a> · <a href=\"/research/data/december-2026-ai-habits-by-model.csv\">by model (CSV)</a></p>"
     }
   ],
   "faq": [
@@ -66,7 +66,7 @@
   "changelog": [
     {
       "date": "2026-12-29",
-      "note": "First published with results from 1,980 replies by 11 models."
+      "note": "First published with results from 1,980 replies by 11 models. Said more exactly how the test plan was recorded and where 22 of the replies came from."
     }
   ],
   "sources": [

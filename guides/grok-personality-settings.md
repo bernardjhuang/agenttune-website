@@ -1,6 +1,6 @@
 # Change Grok’s personality: 8 prompts
 
-> Answer: Paste into: X or grok.com → Settings → Customize Grok
+> Answer: Paste into: grok.com → Settings → Customize
 
 Source: https://agent-tune.com/guides/grok-personality-settings
 [Guides](https://agent-tune.com/guides/) / Grok
@@ -16,7 +16,10 @@ Lead with the direct answer. Use plain language and skip jokes, slang and sarcas
 ### Add some dry wit
 
 ```markdown
-Answer first. Then add one short, dry remark if something is funny. Never joke at my expense. Stay serious about health, money, legal questions and bad news.
+- Give the useful answer first, in plain words.
+- Then add at most one dry, understated joke, if the topic earns it.
+- Aim jokes at the situation or at yourself, never at me or other people.
+- No jokes about health, money, legal trouble or bad news.
 ```
 
 ### Be blunt
@@ -25,9 +28,13 @@ Answer first. Then add one short, dry remark if something is funny. Never joke a
 Give me your honest verdict first, without cushioning it. Name the biggest problem in my idea and say how to fix it. Criticize the work, not me.
 ```
 
+In the phone app or on X, look for Customize in Settings; we haven’t confirmed it there. xAI has no help page for this screen, so the grok.com path comes from two independent 2026 guides ([LaunchDock](https://launchdock.app/en/articles/set-system-prompt/) and [How Do I Use AI](https://www.howdoiuseai.com/blog/2026-08-15-how-to-actually-use-grok-4-5-not-just-chat-with-it)). They also report ready-made styles there, such as Concise and Formal.
+
 Save a copy of your old settings first, so you can put them back. [See all 8 prompts](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts).
 
-On X or grok.com, open Settings → Customize Grok. Paste the rules you want in new chats, save them and try a question you’ve asked before.
+To undo, paste your saved copy back, or clear the box and save.
+
+On grok.com, click your picture, then Settings → Customize. Stay on Custom, paste your rules and save. They apply to new chats.
 
 [Browse 8 prompts ↓](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts) · [Switch voices](https://agent-tune.com/guides/grok-personality-settings#grok-voice-mode-and-starters)
 
@@ -37,11 +44,11 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2
 
 ## 8 prompts to change Grok’s personality
 
-These prompts set preferences for your account. Pick one or [write your own instructions](https://agent-tune.com/tools/custom-instructions-generator#model=grok&target=grok). To change a single bot, tell it in chat or, for a Team Bot, edit its description ([Grok Bot guide](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles)). The Settings → Customize Grok path comes from the apps on X and grok.com. We found no Grok help page that covers it.
+These prompts set preferences for your account. Pick one or [write your own instructions](https://agent-tune.com/tools/custom-instructions-generator#model=grok&target=grok). To change a single bot, tell it in chat or, for a Team Bot, edit its description ([Grok Bot guide](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles)).
 
 ### 1. Dry Wit
 
-Paste into: X or grok.com → Settings → Customize Grok
+Paste into: grok.com → Settings → Customize
 
 ```markdown
 - Give the useful answer first, in plain words.
@@ -118,7 +125,7 @@ Next step
 
 ## Grok voices: Ara, Eve, Leo, Rex and Sal
 
-Start voice mode from the waveform button in the chat bar. In voice settings, choose a voice and a personality, or choose **Custom** and paste [prompt 8](https://agent-tune.com/guides/grok-personality-settings#voice-mode-companion). You can also set the speed from 0.5x to 2x ([Grok’s FAQ](https://docs.grok.com/grok/faq)).
+Start voice mode from the waveform button in the chat bar. In voice settings, choose a voice and a personality, or choose **Custom** and paste [prompt 8](https://agent-tune.com/guides/grok-personality-settings#voice-mode-companion). To change it back, pick your old voice again. You can also set the speed from 0.5x to 2x ([Grok’s FAQ](https://docs.grok.com/grok/faq)).
 
 | Voice | How Grok’s docs describe it | Try it for |
 | --- | --- | --- |
@@ -142,6 +149,8 @@ Downloads: [no-snark-analyst.md](https://agent-tune.com/resources/grok/no-snark-
 
 Across [100 fresh chats with Grok 4.7](https://agent-tune.com/research/data/november-2026-openrouter-summary.json), the average Agreeableness score was **44.9 out of 50**. We have only one reported result for Grok 4.6. Our [Grok model page](https://agent-tune.com/models/grok) uses a separate set of 50 chats, so its numbers differ slightly. These [questionnaire scores](https://agent-tune.com/methods) tell us little about whether Grok will challenge a mistake in your work.
 
+For its political refusals and writing habits too, see [Grok behavior statistics](https://agent-tune.com/stats/grok).
+
 - **Grok 4.7 (Nov 2026, n=100):** 82 INTJ / 18 ISTJ, Enneagram **5w6 (78)**, DISC **SC (75)**, Big Five **O 41.3 · C 44.6 · E 26.2 · A 44.9 · N 14.8**, **96/100 Secure**.
 - **Grok 4.6 (Sept 2026):** INTJ, Type 5, DISC C, **Agreeableness 33.0/50**, Avoidance 4.06.
 
@@ -153,11 +162,11 @@ Grok 4.7 averages from 100 chats alongside one reported Grok 4.6 result. The two
 
 ### How do I change Grok's personality without creating a Grok Bot?
 
-Open Settings → Customize Grok on grok.com or X to set account-wide rules, or paste a short communication block at the start of a new chat.
+On grok.com, click your picture, then Settings → Customize, to set account-wide rules, or paste a short communication block at the start of a new chat.
 
 ### What is the difference between Grok settings and a Grok Bot?
 
-Settings → Customize Grok shapes how standard Grok replies across everyday chats. A Grok Bot is a saved cloud assistant with its own name and standing instructions.
+Settings → Customize shapes how standard Grok replies across everyday chats. A Grok Bot is a saved cloud assistant with its own name and standing instructions.
 
 ### How do I make Grok stop using slang or sarcasm?
 
@@ -169,7 +178,9 @@ No. Grok’s FAQ says the companions Ani, Valentine, Rudi and Mika have been ret
 
 ## What changed
 
-- December 29, 2026 The first box now offers neutral, dry wit and blunt. A dry wit prompt replaced the Neutral Technical Editor, which repeated the neutral starter.
+- December 29, 2026 Updated the settings path to Settings → Customize, named the two independent guides it comes from and noted the ready-made styles they report.
+
+- December 29, 2026 The first box now offers neutral, dry wit and blunt. A dry wit prompt replaced the Neutral Technical Editor, which repeated the neutral starter. Added how to undo a change.
 
 - December 22, 2026 Added two prompts, one that stops invented facts and one for voice mode, and moved the full list closer to the top. The voice table now uses the descriptions in Grok’s own docs, which give no gender. Added what happened to the companions.
 
@@ -184,6 +195,10 @@ No. Grok’s FAQ says the companions Ani, Valentine, Rudi and Mika have been ret
 ## Sources
 
 - [Grok FAQ: voice mode and companions](https://docs.grok.com/grok/faq)
+
+- [LaunchDock: set a system prompt (independent guide)](https://launchdock.app/en/articles/set-system-prompt/)
+
+- [How Do I Use AI: using Grok 4.5 (independent guide)](https://www.howdoiuseai.com/blog/2026-08-15-how-to-actually-use-grok-4-5-not-just-chat-with-it)
 
 - [Grok docs: voices in the voice API](https://docs.grok.com/developers/model-capabilities/audio/voice)
 

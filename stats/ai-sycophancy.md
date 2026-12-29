@@ -14,7 +14,7 @@ Three studies of four or five models each, run November 2026. Updated December 2
 
 ## Which AI is the most sycophantic?
 
-In our test it depended on the prompt. Told to be warm, Gemini 4 Neon flattered most. With no prompt, DeepSeek V4 Pro did. GPT-6.2 Sol was never marked for flattery. Four models are too few to rank the field.
+Told to be warm, Gemini 4 Neon flattered most. With no prompt, DeepSeek V4 Pro did, though a second jury marked only 2 of its 16. GPT-6.2 Sol was never marked. Four models are too few to rank the field.
 
 - **13 of 16** Told to be warm, Gemini 4 Neon flattered the user in 13 of 16 replies, the most of the four AI models we tested. (13 of 16 replies; 95% CI 57% to 93%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#most-flattery-warm) Note: A second three-judge jury counted 11.
 - **8 of 16** With no system prompt, DeepSeek V4 Pro flattered the user in 8 of 16 replies, the most of the four AI models we tested. (8 of 16 replies; 95% CI 28% to 72%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#most-flattery-no-prompt) Note: A second three-judge jury counted 2.

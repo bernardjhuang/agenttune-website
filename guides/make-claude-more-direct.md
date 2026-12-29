@@ -163,7 +163,7 @@ Paste them into a Claude Project's instructions, a Claude Code output style (~/.
 
 ## Sources
 
-- [Anthropic Help Center: Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728)
+- [Anthropic Help Center: Use Claude's personalization features](https://support.claude.com/en/articles/10185728)
 
 - [Does a personality tuning change AI answers? (the test)](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 

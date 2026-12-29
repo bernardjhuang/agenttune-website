@@ -120,7 +120,7 @@ Start with one or two rules that apply in every chat. Move project details to th
 
 - [OpenAI Help: Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
 
-- [Anthropic Help Center: Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features)
+- [Anthropic Help Center: Use Claude's personalization features](https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features)
 
 - [Meta Help Center: How to manage your Muse data](https://www.meta.com/help/superintelligence/2225571704857152/)
 

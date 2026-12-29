@@ -136,6 +136,33 @@ test("dist/tests/*.html wraps all agenttune-*@version tokens inside email_off", 
   }
 });
 
+test("links to our own pages are fetched early, and only stylesheets linked with a hash are kept for good", () => {
+  const headers = readDist("_headers");
+  const site = headers.split(/\n(?=\/)/).find((b) => b.startsWith("/*"));
+  assert.match(site, /^ {2}Speculation-Rules: "\/resources\/speculation-rules\.json"$/m);
+  assert.match(headers, /^\/resources\/speculation-rules\.json\n {2}Content-Type: application\/speculationrules\+json$/m);
+  const rules = JSON.parse(readDist("resources/speculation-rules.json"));
+  // Prefetch only: a prerendered page would run its scripts before anyone opened it.
+  assert.deepEqual(Object.keys(rules), ["prefetch"]);
+  assert.equal(rules.prefetch.length, 1);
+  assert.equal(rules.prefetch[0].eagerness, "moderate");
+  assert.deepEqual(rules.prefetch[0].where.and[0], { href_matches: "/*" });
+
+  const kept = /(?:href|src)="(\/(?:tools\/[^"?/]+\.css|resources\/css\/[^"?]+|resources\/labs\/[^"?]+\.css|resources\/tools\/(?:discovery\.css|stats\.js)))("|\?v=[0-9a-f]{10}")/g;
+  let links = 0;
+  (function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const file = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(file);
+      else if (entry.name.endsWith(".html")) for (const [, url, tail] of fs.readFileSync(file, "utf8").matchAll(kept)) {
+        links++;
+        assert.ok(tail.startsWith("?v="), `${path.relative(DIST, file)} links ${url} without a hash`);
+      }
+    }
+  })(DIST);
+  assert.ok(links > 100, `expected hashed stylesheet links, found ${links}`);
+});
+
 test("dist _headers prevents duplicate CORS/noindex headers, dist CSS is minified, and unused prompt scripts are omitted/deferred", () => {
   const headers = readDist("_headers");
   assert.match(headers, /^\/about\/\*\.md$/m);

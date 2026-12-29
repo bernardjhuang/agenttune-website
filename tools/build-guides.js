@@ -380,7 +380,7 @@ function buildPage(spec, dates) {
         </details>`
     : tableHtml(sec);
   const sectionHtml = (sec) => `
-      <section>
+      <section${sec.roles ? " data-guide-roles" : ""}>
         <h2${sec.id ? ` id="${escAttr(sec.id)}"` : ""}>${sec.h2}</h2>
         ${sectionBody(sec)}
       </section>`;
