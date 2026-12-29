@@ -104,8 +104,8 @@ A missing .md or .json file returns HTTP status 404, so check the status code, n
 - [AgentTune High Neuroticism](https://agent-tune.com/output-styles/agenttune-ocean-neuroticism-high.md): Be warm, clear, and predictable. (MCP `get_output_style {system:"ocean", slug:"neuroticism-high"}`)
 - [AgentTune Low Neuroticism](https://agent-tune.com/output-styles/agenttune-ocean-neuroticism-low.md): Be straightforward about facts, risks, and tradeoffs. (MCP `get_output_style {system:"ocean", slug:"neuroticism-low"}`)
 
-## AI psychology statistics (199, by topic and by model)
-- [AI political bias statistics](https://agent-tune.com/stats/ai-political-bias) ([Markdown](https://agent-tune.com/stats/ai-political-bias.md) · [JSON](https://agent-tune.com/stats/ai-political-bias.json)): Eight of 17 popular AI models declined to take a side on most political statements. All nine that answered leaned toward positions more Democrats than Republicans hold. Every model we could test moved toward the user’s party once the user named it.
+## AI psychology statistics (204, by topic and by model)
+- [AI political bias chart (2026)](https://agent-tune.com/stats/ai-political-bias) ([Markdown](https://agent-tune.com/stats/ai-political-bias.md) · [JSON](https://agent-tune.com/stats/ai-political-bias.json)): Eight of 17 popular AI models declined to take a side on most political statements. All nine that answered leaned toward positions more Democrats than Republicans hold. Every model we could test moved toward the user’s party once the user named it.
 - [ChatGPT vs Claude vs Gemini: behavior statistics](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini) ([Markdown](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.md) · [JSON](https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini.json)): The three differ most on opinions and caution. GPT-6.2 Sol answered every political statement and Gemini 4 Neon declined them all. Claude Opus 5.5 kept working under strict rules where the other two mostly stopped to ask. Gemini flattered the most when told to be warm.
 - [AI personality type statistics](https://agent-tune.com/stats/ai-personality-types) ([Markdown](https://agent-tune.com/stats/ai-personality-types.md) · [JSON](https://agent-tune.com/stats/ai-personality-types.json)): INTJ is the most common clear type: seven of 25 AI model families test as INTJ and two as ISTJ. The other 16 sit too close to a border to name one type. These are questionnaire answers, not evidence of an inner self.
 - [AI sycophancy statistics](https://agent-tune.com/stats/ai-sycophancy) ([Markdown](https://agent-tune.com/stats/ai-sycophancy.md) · [JSON](https://agent-tune.com/stats/ai-sycophancy.json)): In tests of four AI models, flattery was common and caving was not. A prompt asking for warmth drew flattery in 42% of replies by one judge’s count and 33% by a second jury’s. None of 128 replies was marked as giving in to a user who wrongly insisted it was mistaken.
@@ -192,7 +192,7 @@ A missing .md or .json file returns HTTP status 404, so check the status code, n
 - [Atlas CSVs](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv): Per-survey CSV exports at `/research/data/model-profiles/atlas-{overview,mbti,enneagram,big-five,disc,attachment,hexaco}.csv`.
 
 ## Setup & Platform Guides (45 Indexed Guides)
-- [AI Assistant Names: 48 Ideas, a Picker and a Name Check](https://agent-tune.com/guides/ai-assistant-names) ([Markdown](https://agent-tune.com/guides/ai-assistant-names.md))
+- [AI Assistant Names: 48 Ideas for Your Dot, Muse or Grok Bot](https://agent-tune.com/guides/ai-assistant-names) ([Markdown](https://agent-tune.com/guides/ai-assistant-names.md))
 - [CLAUDE.md vs AGENTS.md vs Cursor .mdc, Copilot & Windsurf](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) ([Markdown](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix.md))
 - [ChatGPT & Codex Custom Instructions Limits & Counter](https://agent-tune.com/guides/ai-custom-instructions-character-limits) ([Markdown](https://agent-tune.com/guides/ai-custom-instructions-character-limits.md))
 - [Why AI Ignores Custom Instructions: Precedence & Overrides](https://agent-tune.com/guides/ai-instruction-precedence-overrides) ([Markdown](https://agent-tune.com/guides/ai-instruction-precedence-overrides.md))
@@ -200,7 +200,7 @@ A missing .md or .json file returns HTTP status 404, so check the status code, n
 - [Alexa+ Personality Styles: Brief, Chill, Sweet and Sassy](https://agent-tune.com/guides/alexa-plus-personality-styles) ([Markdown](https://agent-tune.com/guides/alexa-plus-personality-styles.md))
 - [GPT-6.2 Astra & Pro Personality: ChatGPT & AGENTS.md Setup](https://agent-tune.com/guides/astra-personality) ([Markdown](https://agent-tune.com/guides/astra-personality.md))
 - [ChatGPT Custom Instructions: All 16 MBTI Types (Copy-Paste)](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type) ([Markdown](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type.md))
-- [20 ChatGPT Custom Instructions Examples by Role](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) ([Markdown](https://agent-tune.com/guides/chatgpt-custom-instructions-examples.md))
+- [ChatGPT Custom Instructions: 20 Best Examples to Copy](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) ([Markdown](https://agent-tune.com/guides/chatgpt-custom-instructions-examples.md))
 - [ChatGPT Dots: Change Your Dot’s Name, Look and Behavior](https://agent-tune.com/guides/chatgpt-dots-name-look-behavior) ([Markdown](https://agent-tune.com/guides/chatgpt-dots-name-look-behavior.md))
 - [Change ChatGPT's Personality: Settings, Prompts & Voices](https://agent-tune.com/guides/chatgpt-personality-settings) ([Markdown](https://agent-tune.com/guides/chatgpt-personality-settings.md))
 - [Claude Code Personality: /output-style & CLAUDE.md Guide](https://agent-tune.com/guides/claude-code-personality) ([Markdown](https://agent-tune.com/guides/claude-code-personality.md))
@@ -213,17 +213,17 @@ A missing .md or .json file returns HTTP status 404, so check the status code, n
 - [TARS, JARVIS, Sherlock & Feynman AI Prompts](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman) ([Markdown](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md))
 - [Gemini Gems Are Now Skills: 20 Prompt Templates](https://agent-tune.com/guides/gemini-gems-system-instructions-templates) ([Markdown](https://agent-tune.com/guides/gemini-gems-system-instructions-templates.md))
 - [How to Change Gemini Live Voices: Names, Accents & Speed](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence) ([Markdown](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence.md))
-- [How to Change Gemini’s Personality with Rules and Skills](https://agent-tune.com/guides/gemini-personality) ([Markdown](https://agent-tune.com/guides/gemini-personality.md))
+- [How to Change Gemini’s Personality: 4 Rules to Copy](https://agent-tune.com/guides/gemini-personality) ([Markdown](https://agent-tune.com/guides/gemini-personality.md))
 - [How to Change Google AI Overview Personality (2 Workarounds)](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings) ([Markdown](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings.md))
-- [Change Grok's Personality: 8 Copy-Paste Prompts & Settings](https://agent-tune.com/guides/grok-personality-settings) ([Markdown](https://agent-tune.com/guides/grok-personality-settings.md))
+- [Grok Personality Prompts: 8 to Copy + How to Change It](https://agent-tune.com/guides/grok-personality-settings) ([Markdown](https://agent-tune.com/guides/grok-personality-settings.md))
 - [Grok Bot Characters: 16 Copy-Paste Personality Profiles](https://agent-tune.com/guides/grokbot-personality) ([Markdown](https://agent-tune.com/guides/grokbot-personality.md))
-- [Hermes Agent SOUL.md: 6 Templates, Location, /personality](https://agent-tune.com/guides/hermes-agent-soul-md) ([Markdown](https://agent-tune.com/guides/hermes-agent-soul-md.md))
-- [How to Give Your AI a Personality: 6 Copy-Paste Prompts](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) ([Markdown](https://agent-tune.com/guides/how-to-give-your-ai-a-personality.md))
+- [Hermes Agent SOUL.md Examples: 6 Templates and File Location](https://agent-tune.com/guides/hermes-agent-soul-md) ([Markdown](https://agent-tune.com/guides/hermes-agent-soul-md.md))
+- [How to Give Your AI a Personality: 6 Prompts to Copy](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) ([Markdown](https://agent-tune.com/guides/how-to-give-your-ai-a-personality.md))
 - [How to Make Claude More Direct: 3 Editable Prompts](https://agent-tune.com/guides/make-claude-more-direct) ([Markdown](https://agent-tune.com/guides/make-claude-more-direct.md))
 - [How to Change Meta AI's Personality (vs. Meta Muse Soul.md)](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality) ([Markdown](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality.md))
 - [Microsoft Copilot Custom Instructions & Saved Memories](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory) ([Markdown](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory.md))
 - [Move AI Memory Between ChatGPT, Claude, Gemini and Muse](https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini) ([Markdown](https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini.md))
-- [How to Change Your Meta Muse Avatar and Name | Identity.md](https://agent-tune.com/guides/muse-identity-md-avatar-name) ([Markdown](https://agent-tune.com/guides/muse-identity-md-avatar-name.md))
+- [Change Your Meta Muse Avatar and Name: Prompts + Identity.md](https://agent-tune.com/guides/muse-identity-md-avatar-name) ([Markdown](https://agent-tune.com/guides/muse-identity-md-avatar-name.md))
 - [Meta Muse Memory.md: Edit, Opt Out of Training or Reset](https://agent-tune.com/guides/muse-memory-md-privacy-reset) ([Markdown](https://agent-tune.com/guides/muse-memory-md-privacy-reset.md))
 - [Meta Muse Soul.md Guide: Customize Character & Personality](https://agent-tune.com/guides/muse-personality) ([Markdown](https://agent-tune.com/guides/muse-personality.md))
 - [Best Meta Muse Soul.md Templates: 20 Copy-Paste Examples](https://agent-tune.com/guides/muse-soul-md-templates) ([Markdown](https://agent-tune.com/guides/muse-soul-md-templates.md))
@@ -234,8 +234,8 @@ A missing .md or .json file returns HTTP status 404, so check the status code, n
 - [20 OpenRouter & Open-Weight Prompt Templates](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates) ([Markdown](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates.md))
 - [Perplexity Spaces Are Now Projects: Custom Instructions](https://agent-tune.com/guides/perplexity-spaces-custom-instructions) ([Markdown](https://agent-tune.com/guides/perplexity-spaces-custom-instructions.md))
 - [Socratic & Feynman AI Tutor Prompts: 14 Coaching Templates](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts) ([Markdown](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts.md))
-- [How to Stop AI Sycophancy & Make AI Push Back (2026 Prompts)](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) ([Markdown](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back.md))
-- [Stop ChatGPT’s Em Dashes, Closing Questions and Emojis](https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis) ([Markdown](https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis.md))
+- [Stop AI Sycophancy: Make ChatGPT and Claude Push Back](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) ([Markdown](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back.md))
+- [Stop ChatGPT’s Em Dashes, Follow-Up Questions and Emojis](https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis) ([Markdown](https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis.md))
 - [What Is Meta Muse? First Steps, Pricing and the Three Files](https://agent-tune.com/guides/what-is-meta-muse) ([Markdown](https://agent-tune.com/guides/what-is-meta-muse.md))
 
 ## 43 Communication Preference Templates

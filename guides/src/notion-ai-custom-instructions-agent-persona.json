@@ -8,7 +8,7 @@
   "title": "Notion AI Custom Instructions & Agent Persona Templates",
   "description": "Set up Notion AI custom instructions with a 4-part template, then copy 5 role prompts for meeting notes, specs, runbooks and research.",
   "pill": "Guide · Notion AI",
-  "h1": "Notion AI custom instructions and workspace agent persona templates.",
+  "h1": "Notion AI custom instructions and personas",
   "dek": "Use a simple 4-part setup (Role, What Comes First, Voice & Tone, Data Map) so Notion AI summarizes meetings, edits specs, and routes tasks cleanly.",
   "lede": "Because <strong>Notion AI</strong> reads directly from your team’s pages, databases, and Meeting Notes, a long personality essay only gets in the way. A short four-part setup works much better: <strong>Role, What Comes First, Voice &amp; Tone, and Data Map</strong> (with live <code>@database</code> mentions).",
   "answer": "Open Settings → Notion AI → Add Instructions and paste four short blocks: Role, What Comes First (workspace facts beat guessing), Voice & Tone, and Data Map (which @databases hold tasks, specs, and notes). These instructions are personal to you. Custom Agents have their own instructions inside each agent.",

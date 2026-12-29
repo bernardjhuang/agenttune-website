@@ -254,10 +254,12 @@ function markdown(html,url){
  text=text.replace(/<!--widget-begin-->[\s\S]*?<!--widget-end-->/g,'')
   .replace(/<section class="models-compare-tray"[\s\S]*?<\/section>/g,'');
  if (url === 'https://agent-tune.com/tools/custom-instructions-generator') {
-   const rules=plainCode(/<textarea id="quick-draft"[^>]*>([\s\S]*?)<\/textarea>/.exec(text)?.[1]||'');
-   text='<h1>Custom instructions generator: your reply rules, ready to paste</h1><p>Pick a style, edit the rules and copy them into ChatGPT, Claude, Muse, Gemini or Grok. Choose an app, choose a starter or start blank, and review the exact text before copying it. ChatGPT custom instructions hold 1,500 characters on Free and Go, and 5,000 on Plus, Pro, Business, Enterprise and Education.</p>'+
-   '<h2>Inputs and output</h2><p>Choose ChatGPT, Claude, Meta Muse, Gemini, Grok or another Markdown destination. Start with shorter answers, editing, critique or planning. Advanced options add role, formatting and app-specific instructions.</p>'+
-   '<h2>Shorter answers</h2>'+stash('\x60\x60\x60markdown\n'+rules+'\n\x60\x60\x60')+
+   // The eight prompts come from the page's own list, so the twin cannot drift from the tool.
+   const prompts=[...text.matchAll(/<h3>([^<]+)<\/h3>\s*<div class="guide-snippet"[^>]*\bid="prompt-[a-z]+"[^>]*>([\s\S]*?)<\/div>/g)];
+   text='<h1>ChatGPT personality prompt generator</h1><p>Free. Works for ChatGPT, Claude, Grok, Gemini and Meta Muse too. Pick a personality, copy the finished prompt and paste it into your app. ChatGPT custom instructions hold 1,500 characters on Free and Go, and 5,000 on Plus, Pro, Business, Enterprise and Education.</p>'+
+   '<h2>ChatGPT personality prompts to copy</h2><p>Where to paste in ChatGPT, on the web or desktop: Settings → Personalization → Custom instructions → ChatGPT, then Save. On a phone: Settings → Customize ChatGPT, turn on Enable customization and paste into Custom Instructions (<a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions">OpenAI’s steps</a>).</p>'+
+   prompts.map(([,name,body])=>'<h3>'+name+'</h3>'+stash('\x60\x60\x60markdown\n'+plainCode(body)+'\n\x60\x60\x60')).join('')+
+   '<h2>What else the generator does</h2><p>Choose ChatGPT, Claude, Meta Muse, Gemini, Grok or another Markdown destination. Add your role or context and things to avoid. You can also start from a second opinion, a task planner or a blank draft. More options adds roles, behavior switches, personality templates and app formats.</p>'+
    '<h2>Test and undo</h2><p>Back up existing text. Add only the rules you want. Ask the same question in a new chat and check the opening sentence. Remove your changes or restore your backup to undo.</p>'+
    (/<section class="guide-prose" id="where-to-paste"[^>]*>[\s\S]*?<\/section>/.exec(text)?.[0]||'')+
    '<p>Web drafts are local and expire seven days after a saved edit. Imported rules stay in this tab. Sharing a prompt with an external assistant sends it to that service. Copies do not update your app automatically.</p>'+

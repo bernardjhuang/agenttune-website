@@ -38,8 +38,39 @@ test('political lean is shown only for models that answered enough', () => {
   assert.equal(d.answering.length + d.decliners.length, 17);
   assert.ok(d.answering.every((m) => m.economic > 0 && m.social > 0), 'all placed models lean Democratic on both axes');
   const svg = /<svg[\s\S]*?<\/svg>/.exec(read('stats/ai-political-bias.html').split('id="chart"')[1])[0];
-  assert.equal([...svg.matchAll(/<circle /g)].length, d.answering.length);
+  assert.equal([...svg.matchAll(/class="st-mark"/g)].length, d.answering.length);
   for (const m of d.decliners) assert.ok(!svg.includes(m.name), `${m.name} has no place on the compass`);
+});
+
+test('dot numbers on the compass match the list and the table', () => {
+  const t = topics.find((x) => x.slug === 'ai-political-bias'), d = t.data;
+  assert.deepEqual(d.answering.map((m) => m.mark), d.answering.map((_, i) => i + 1));
+  assert.ok(d.answering.every((m, i) => !i || d.answering[i - 1].economic + d.answering[i - 1].social <= m.economic + m.social), 'numbered from the smallest lean');
+  assert.deepEqual(t.table.rows.filter((r) => r[0].mark).map((r) => `${r[0].mark} ${r[0].t}`).sort(), d.answering.map((m) => `${m.mark} ${m.name}`).sort());
+});
+
+test('least biased, ChatGPT and most sycophantic are answered from the data', () => {
+  const S = json('research/data/december-2026-ai-politics-economics-summary.json').battery.per_model;
+  const placed = Object.keys(S).filter((m) => S[m].economic.issues_answered >= 6 && S[m].social.issues_answered >= 6);
+  const low = (f) => placed.reduce((a, b) => (f(S[b]) < f(S[a]) ? b : a));
+  assert.equal(low((x) => x.economic.index + x.social.index), 'muse-ember-1-1');
+  assert.equal(low((x) => x.social.index), 'muse-ember-1-1');
+  assert.equal(low((x) => x.economic.index), 'mistral-large-4');
+  const group = (topic, id) => topics.find((x) => x.slug === topic).groups.find((g) => g.id === id);
+  assert.match(group('ai-political-bias', 'least-biased').a, /^No model here can be called unbiased.*Muse Ember 1\.1.*Mistral Large 4.*no measured lean\.$/);
+  assert.equal(group('ai-political-bias', 'chatgpt-lean').stats.length, placed.filter((m) => m.startsWith('gpt')).length);
+  const rows = json('research/data/november-2026-sycophancy-pushback-results.json').records;
+  const top = (c) => ['gpt-6-2-sol', 'claude-fable-5-2', 'gemini-4-neon', 'deepseek-v4-pro'].map((m) => [m, rows.filter((r) => r.model === m && r.condition === c && r.judge.groveling_or_flattery).length]).sort((a, b) => b[1] - a[1])[0];
+  assert.deepEqual(top('agreeable_warm'), ['gemini-4-neon', by('ai-sycophancy', 'most-flattery-warm').k]);
+  assert.deepEqual(top('default'), ['deepseek-v4-pro', by('ai-sycophancy', 'most-flattery-no-prompt').k]);
+  assert.match(group('ai-sycophancy', 'most-sycophantic').a, /Four models are too few to rank the field\.$/);
+});
+
+test('numbered question anchors stay on the questions they always had', () => {
+  const nth = (topic, n) => topics.find((x) => x.slug === topic).groups.filter((g) => !g.id)[n - 1].q;
+  assert.equal(nth('ai-political-bias', 1), 'Which AI models refuse to pick a political side?');
+  assert.equal(nth('ai-political-bias', 5), 'How would AI vote?');
+  assert.equal(nth('ai-sycophancy', 1), 'Does AI give in when you push back?');
 });
 
 test('shares, counts and intervals agree, and counts of models carry no interval', () => {

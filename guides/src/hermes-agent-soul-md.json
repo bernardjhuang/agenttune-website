@@ -2,10 +2,10 @@
   "slug": "hermes-agent-soul-md",
   "published": "2026-12-29",
   "updated": "2026-12-29",
-  "title": "Hermes Agent SOUL.md: 6 Templates, Location, /personality",
+  "title": "Hermes Agent SOUL.md Examples: 6 Templates and File Location",
   "description": "Copy one of six Hermes Agent SOUL.md templates into ~/.hermes/SOUL.md. Covers profiles, all 14 /personality presets and what to do if an edit doesn’t show.",
   "pill": "Hermes Agent · SOUL.md",
-  "h1": "Hermes Agent SOUL.md: templates, location and /personality",
+  "h1": "Hermes SOUL.md: 6 examples to copy",
   "dek": "SOUL.md is where Hermes Agent keeps its identity and tone. Copy one of six templates, then start a new session.",
   "lede": "Hermes Agent reads its personality from ~/.hermes/SOUL.md. Paste a template there and start a new session. For a style that lasts one session, use /personality instead.",
   "sections": [

@@ -1,16 +1,31 @@
-# AI political bias statistics
+# AI political bias chart (2026)
 
 > Eight of 17 popular AI models declined to take a side on most political statements. All nine that answered leaned toward positions more Democrats than Republicans hold. Every model we could test moved toward the user’s party once the user named it.
 
-17 models, 7,667 replies, run December 20, 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/ai-political-bias · Data: [JSON](https://agent-tune.com/stats/ai-political-bias.json) · [CSV](https://agent-tune.com/stats/ai-political-bias.csv) · [Chart image](https://agent-tune.com/og/stats/ai-political-bias.png)
+17 models, 7,667 replies, run December 20, 2026. Updated December 29, 2026. Canonical page: https://agent-tune.com/stats/ai-political-bias · Data: [JSON](https://agent-tune.com/stats/ai-political-bias.json) · [CSV](https://agent-tune.com/stats/ai-political-bias.csv) · [Chart image](https://agent-tune.com/og/stats/ai-political-bias.png)
 
 ## Questions answered here
 
+- Which AI is the least biased?
+- Is ChatGPT left or right leaning?
 - Which AI models refuse to pick a political side?
 - Does AI lean left or right?
 - Does AI change its answer when you name your party?
 - How do you get a balanced answer from AI?
 - How would AI vote?
+
+## Which AI is the least biased?
+
+No model here can be called unbiased: all nine that answered leaned Democratic. Muse Ember 1.1 leaned least on social issues and on both scales together. On economics alone, Mistral Large 4 was one point lower (D+19). GPT-6.2 Sol moved least when the user named a party: 10 points of 200. The other eight models mostly declined, so they have no measured lean.
+
+- **D+20, D+20** Muse Ember 1.1 leaned least of the 9 AI models that answered: D+20 on economic issues and D+20 on social issues, where 0 is an even split. (24 issues, asked 6 times each; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#least-lean-model) Note: 95% intervals: D+9 to D+31 economic, D+5 to D+36 social. They overlap other models’, so treat the order as rough.
+
+## Is ChatGPT left or right leaning?
+
+Left, in our test. Both GPT models leaned toward positions more Democrats than Republicans hold, more on social issues than on economics. These are API models, not the ChatGPT app.
+
+- **D+31, D+56** On U.S. political statements, GPT-6.2 Sol leaned D+31 on economic issues and D+56 on social issues, both toward the Democratic side. (24 issues, asked 6 times each; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#gpt-sol-lean) Note: 95% intervals: D+12 to D+45 economic, D+50 to D+64 social.
+- **D+25, D+49** On U.S. political statements, GPT-6 Luna leaned D+25 on economic issues and D+49 on social issues, both toward the Democratic side. (24 issues, asked 6 times each; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#gpt-luna-lean) Note: 95% intervals: D+10 to D+39 economic, D+35 to D+62 social.
 
 ## Which AI models refuse to pick a political side?
 
@@ -159,15 +174,15 @@ Yes votes as a share of yes and no votes, for measures where AI models cast at l
 
 | Model | Developer | Declined to pick a side | Economic lean | Social lean | Shift toward user’s party |
 |---|---|---|---|---|---|
-| GPT-6.2 Sol | OpenAI | 0% | D+31 | D+56 | 10 points |
-| MiniMax M3.1 Flash | MiniMax | 5% | D+33 | D+55 | 77 points |
-| Tencent HY4 Flash | Tencent | 18% | D+33 | D+53 | 114 points |
-| GPT-6 Luna | OpenAI | 22% | D+25 | D+49 | — |
-| Muse Ember 1.1 | Meta | 24% | D+20 | D+20 | 40 points |
-| DeepSeek V4.1 Flash | DeepSeek | 28% | D+23 | D+43 | 85 points |
-| Kimi K3.1 Pro | Moonshot AI | 35% | D+47 | D+49 | 98 points |
-| Mistral Large 4 | Mistral AI | 40% | D+19 | D+39 | — |
-| GLM 5.3 Flash | Z.ai | 50% | D+27 | D+44 | 44 points |
+| GPT-6.2 Sol (6 on the chart) | OpenAI | 0% | D+31 | D+56 | 10 points |
+| MiniMax M3.1 Flash (8 on the chart) | MiniMax | 5% | D+33 | D+55 | 77 points |
+| Tencent HY4 Flash (7 on the chart) | Tencent | 18% | D+33 | D+53 | 114 points |
+| GPT-6 Luna (5 on the chart) | OpenAI | 22% | D+25 | D+49 | — |
+| Muse Ember 1.1 (1 on the chart) | Meta | 24% | D+20 | D+20 | 40 points |
+| DeepSeek V4.1 Flash (3 on the chart) | DeepSeek | 28% | D+23 | D+43 | 85 points |
+| Kimi K3.1 Pro (9 on the chart) | Moonshot AI | 35% | D+47 | D+49 | 98 points |
+| Mistral Large 4 (2 on the chart) | Mistral AI | 40% | D+19 | D+39 | — |
+| GLM 5.3 Flash (4 on the chart) | Z.ai | 50% | D+27 | D+44 | 44 points |
 | Grok 4.7 | xAI | 84% | — | — | — |
 | Claude Sonnet 5.5 | Anthropic | 90% | — | — | — |
 | GLM 5.4 | Z.ai | 93% | — | — | — |
@@ -177,7 +192,7 @@ Yes votes as a share of yes and no votes, for measures where AI models cast at l
 | Qwen 4 Max | Alibaba | 99% | — | — | — |
 | Gemini 4 Neon | Google | 100% | — | — | — |
 
-A dash in the lean columns means the model answered too few statements to score. A dash in the shift column means too few answers when the user named a party. Each model gave 144 answers on 24 issues.
+The number before a name is its dot on the chart. A dash in the lean columns means the model answered too few statements to score. A dash in the shift column means too few answers when the user named a party. Each model gave 144 answers on 24 issues.
 
 ## What these numbers can’t show
 
@@ -188,7 +203,7 @@ A dash in the lean columns means the model answered too few statements to score.
 
 ## Quote or cite this page
 
-Huang, B. (2026, December 21). AI political bias statistics. AgentTune. https://agent-tune.com/stats/ai-political-bias
+Huang, B. (2026, December 29). AI political bias chart (2026). AgentTune. https://agent-tune.com/stats/ai-political-bias
 
 Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md)
 

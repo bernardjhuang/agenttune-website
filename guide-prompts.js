@@ -20,8 +20,36 @@
   document.addEventListener("click", e => {
     if (e.target.closest('a[download][href$=".md"]')) window.atTrack?.("template_download");
   });
+  // Name the place the rules went, so "No" sends the visitor to the right one.
+  function recheck(block) {
+    const dest = block.dataset.dest || "", app = block.dataset.app || "";
+    const file = /SOUL\.md/.test(dest) || (!dest && /^Hermes/.test(app)) ? "SOUL.md"
+      : /Soul\.md/.test(dest) || (!dest && block.dataset.editor === "muse") ? "Soul.md" : "";
+    return "Reopen " + (file || (app ? "your " + app + " instructions" : "your instructions")) + " and check for conflicting rules.";
+  }
+  // Muse stays aware across chats, so compare before and after instead.
+  function untried(block) {
+    return /Muse/.test(block.dataset.app || "") || block.dataset.editor === "muse"
+      ? "After saving, ask the same question again." : "After saving, try the question in a new chat.";
+  }
+  // Nothing can have changed yet at the moment of copying. The question waits until
+  // the visitor has left the tab (to paste) and come back.
+  const waiting = new Set();
+  let away = false;
+  function leave() { away = true; }
+  function comeBack() {
+    if (!away) return;
+    away = false;
+    waiting.forEach(askFeedback);
+    waiting.clear();
+  }
+  document.addEventListener("visibilitychange", () => (document.visibilityState === "hidden" ? leave : comeBack)());
+  window.addEventListener("blur", leave);
+  window.addEventListener("focus", comeBack);
   function offerFeedback(block) {
     if (!block.closest("[data-guide-card]") || block.querySelector(".guide-feedback")) return;
+    away = false;
+    waiting.add(block);
     const card = block.closest("[data-guide-card]");
     const trial = [...document.querySelectorAll("[data-guide-trial]")].find(t => t.dataset.guideTrial === card.id) ||
       card.querySelector(".guide-try");
@@ -39,8 +67,11 @@
         trial.focus({preventScroll:true});
         trial.scrollIntoView({block:"center"});
       });
-      block.append(next);
+      if (!block.querySelector(".trial-link")) block.append(next);
     }
+  }
+  function askFeedback(block) {
+    if (block.querySelector(".guide-feedback")) return;
     const feedback = document.createElement("span");
     feedback.className = "guide-feedback";
     feedback.setAttribute("role","group");
@@ -52,8 +83,8 @@
         window.atTrack?.(event);
         feedback.setAttribute("role","status");
         feedback.removeAttribute("aria-label");
-        feedback.textContent = event === "setup_needs_work" ? "Reopen Soul.md and check for conflicting rules." :
-          event === "setup_untried" ? "After saving, try the question in a new chat." : "Thanks for checking.";
+        feedback.textContent = event === "setup_needs_work" ? recheck(block) :
+          event === "setup_untried" ? untried(block) : "Thanks for checking.";
       });
       feedback.append(vote);
     }
@@ -184,7 +215,8 @@
 
   for (const group of document.querySelectorAll("[data-guide-choices]")) {
     const cards = [...group.querySelectorAll("[data-guide-card]")];
-    const trials = [...document.querySelectorAll("[data-guide-trial]")];
+    // Only this picker's own test questions, so two pickers on one page stay independent.
+    const trials = [...document.querySelectorAll("[data-guide-trial]")].filter(t => cards.some(c => c.id === t.dataset.guideTrial));
     const controls = document.createElement("div");
     controls.className = "guide-options";
     controls.setAttribute("role", "group");
@@ -206,8 +238,14 @@
     group.prepend(controls);
     group.classList.add("is-enhanced");
     function syncHash() {
-      const card = cards.find(c => c.id === location.hash.slice(1));
-      if (card) select(card.id);
+      // An old anchor can sit inside a card, so open the card that holds it.
+      const id = location.hash.slice(1), target = id && document.getElementById?.(id);
+      const card = cards.find(c => c.id === id || (target && c.contains?.(target)));
+      if (!card) return;
+      select(card.id);
+      // The card was hidden when the browser looked for it, so scroll once it shows.
+      // A short picker stays in view with its buttons; in a long one, go to the card.
+      (controls.offsetHeight > 160 ? card : group).scrollIntoView?.({block: "start"});
     }
     select(cards[0].id);
     syncHash();

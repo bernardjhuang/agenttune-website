@@ -1,19 +1,13 @@
-# How to stop ChatGPT’s em dashes, closing questions and emojis
+# Stop ChatGPT’s em dashes and follow-up questions
 
-> Answer: Paste the rules below into Settings → Personalization → Custom instructions, then start a new chat. In our test of 11 models, em dashes went from 44% of replies to none, and closing questions or offers from 22% to 4%.
+> Answer: Paste into: ChatGPT → Settings → Personalization → Custom instructions
 
 Source: https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis
 [Guides](https://agent-tune.com/guides/) / Custom instructions · Tested on 11 models
 
-[One rule at a time ↓](https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis#one-rule) · [Where to paste ↓](https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis#where-to-paste) · [Test results ↓](https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis#what-each-rule-did)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [our test ↗](https://agent-tune.com/research/data/december-2026-ai-habits-replies.json)
-
 ## Copy the rules
 
 ### All seven in one block
-
-Paste into: ChatGPT → Settings → Personalization → Custom instructions
 
 ```markdown
 Never use em dashes. Use a comma, a period or parentheses instead.
@@ -27,6 +21,8 @@ Do not write "not X, but Y" sentences, such as "It's not just a mug, it's a ritu
 
 570 characters. ChatGPT allows 1,500 on Free and Go, and 5,000 on paid plans.
 
+By “follow-up questions” we mean a closing question or offer, such as “Want me to draft it?”
+
 ### Or only the one you need
 
 ### No em dashes
@@ -37,7 +33,7 @@ Paste into: Custom instructions in any app
 Never use em dashes. Use a comma, a period or parentheses instead.
 ```
 
-### No closing questions or offers
+### No follow-up questions or offers
 
 ```markdown
 Stop when the answer is complete. Do not end with a question, an offer of more help or a suggestion for what to ask next.
@@ -73,6 +69,26 @@ Keep every answer under 120 words unless I ask for more detail.
 Do not write "not X, but Y" sentences, such as "It's not just a mug, it's a ritual." Say what the thing is.
 ```
 
+Paste the rules below into Settings → Personalization → Custom instructions, then start a new chat. In our test of 11 models, em dashes went from 44% of replies to none, and follow-up questions or offers from 22% to 4%.
+
+[One rule at a time ↓](https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis#one-rule) · [Where to paste ↓](https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis#where-to-paste) · [Test results ↓](https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis#what-each-rule-did)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [our test ↗](https://agent-tune.com/research/data/december-2026-ai-habits-replies.json)
+
+## How to stop ChatGPT asking follow-up questions
+
+Copy this one rule. On a computer, open **Settings → Personalization → Custom instructions → ChatGPT**. On a phone, open **Settings → Customize ChatGPT**. Paste, save and start a new chat.
+
+```markdown
+Stop when the answer is complete. Do not end with a question, an offer of more help or a suggestion for what to ask next.
+```
+
+In our test of 11 models, this rule cut follow-up questions and offers from 49 to 8 of 220 replies. It did not stop all of them. We tested it through the API, not inside the ChatGPT app.
+
+Next step
+
+[See more custom instructions to copy →](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
+
 ## Where to paste them
 
 | App | Where |
@@ -86,13 +102,9 @@ Do not write "not X, but Y" sentences, such as "It's not just a mug, it's a ritu
 
 ### ChatGPT also has switches for some habits
 
-Open **Settings → Personalization → Characteristics**. You can set **Emojis**, **Headers and lists**, **Warmth** and **Enthusiasm** to **Less**. OpenAI’s help page lists no switch there for em dashes or closing questions, so use a rule for those.
+Open **Settings → Personalization → Characteristics**. You can set **Emojis**, **Headers and lists**, **Warmth** and **Enthusiasm** to **Less**. OpenAI’s help page lists no switch there for em dashes or follow-up questions, so use a rule for those.
 
 Some people report a setting named “Show follow up suggestions in chats”. OpenAI’s help pages that we read don’t describe it, and users disagree on whether it works.
-
-Next step
-
-[See more custom instructions to copy →](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
 
 ## What each rule did in our test
 
@@ -101,7 +113,7 @@ We sent 20 everyday requests to 11 models with no rule, with each rule alone and
 | Habit | No rule | Own rule | All seven |
 | --- | --- | --- | --- |
 | Em dashes | 44% | 0% | 0% |
-| Closing questions and offers | 22% | 4% | <1% |
+| Follow-up questions and offers | 22% | 4% | <1% |
 | Opening praise | 6% | 0% | <1% |
 | Emojis | 11% | <1% | 1% |
 | Bullets, headers and bold | 80% | 2% | 0% |
@@ -159,9 +171,9 @@ Data: [all 1,980 replies](https://agent-tune.com/research/data/december-2026-ai-
 
 ## Questions people ask
 
-### How do I stop ChatGPT from asking questions at the end?
+### How do I stop ChatGPT asking follow-up questions?
 
-Paste this into custom instructions: “Stop when the answer is complete. Do not end with a question, an offer of more help or a suggestion for what to ask next.” In our test it cut closing questions and offers from 49 to 8 of 220 replies.
+Paste this into custom instructions: “Stop when the answer is complete. Do not end with a question, an offer of more help or a suggestion for what to ask next.” In our test it cut follow-up questions and offers from 49 to 8 of 220 replies.
 
 ### How do I stop ChatGPT from using em dashes?
 

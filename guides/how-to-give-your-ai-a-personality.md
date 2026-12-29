@@ -1,18 +1,13 @@
-# How to give your AI a personality.
+# How to give your AI a personality
 
-> Answer: Pick one change you can recognize in the next answer. Try it in a chat before saving it as a default. Start with shorter replies, a sharper edit or a second opinion.
+> Answer: Before endorsing my plan, name the assumption most likely to change your recommendation. Suggest one way to test it.
 
 Source: https://agent-tune.com/guides/how-to-give-your-ai-a-personality
 [Guides](https://agent-tune.com/guides/) / Guide · Getting started
 
-[See six prompts](https://agent-tune.com/guides/how-to-give-your-ai-a-personality#six-copy-paste-prompts) · [Find your app settings](https://agent-tune.com/guides/)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
-
 ## Ask for a second opinion
 
 ```markdown
-Before endorsing my plan, name the assumption most likely to change your recommendation. Suggest one way to test it.
 ```
 
 Try the same question with and without that rule.
@@ -23,25 +18,13 @@ Should I spend a month building a prototype? No customers have asked for it yet.
 
 Look for a way to test demand before committing a month. [Edit the second-opinion template](https://agent-tune.com/library/#find-task=critic).
 
-## Where to paste your personality (every major AI app).
+Pick one change you can recognize in the next answer. Try it in a chat before saving it as a default. Start with shorter replies, a sharper edit or a second opinion.
 
-| App / Agent | Where to paste | Full guide |
-| --- | --- | --- |
-| ChatGPT | Settings → Personalization → Custom Instructions (limits vary by plan) | [ChatGPT Personality](https://agent-tune.com/guides/chatgpt-personality-settings) |
-| Claude | Your initials → Settings → Your Claude → Instructions | [Claude Personality](https://agent-tune.com/guides/claude-personality) |
-| Meta Muse | Assistant icon → Identity → `Soul.md` | [Soul.md guide](https://agent-tune.com/guides/muse-personality) |
-| Google Gemini | Settings → Personal Intelligence → Instructions for Gemini, or a skill | [Gemini Personality](https://agent-tune.com/guides/gemini-personality) |
-| Grok & Grok Bot | X / grok.com: Settings → Customize Grok · Grok Bot: tell the Bot in chat | [Grok](https://agent-tune.com/guides/grok-personality-settings) · [Grok Bot](https://agent-tune.com/guides/grokbot-personality) |
-| Perplexity | Project → See all settings → General → Instructions | [Perplexity Projects](https://agent-tune.com/guides/perplexity-spaces-custom-instructions) |
-| Coding Agents | `CLAUDE.md`, `~/.codex/AGENTS.md`, `.cursor/rules/*.mdc`, `GEMINI.md` | [All coding files](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) |
+[See six prompts](https://agent-tune.com/guides/how-to-give-your-ai-a-personality#six-copy-paste-prompts) · [Find your app settings](https://agent-tune.com/guides/)
 
-Check for repeated or rigid rules in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
-Next step
-
-[Which AI Model Matches Your Style? (25 families) →](https://agent-tune.com/tests/which-ai-matches-you)
-
-## Six copy-paste AI personality prompts.
+## AI personality prompts: 6 to copy
 
 Start with an instruction you can check in the next reply. Pick a block, paste it into your app settings, and trim anything you don't need:
 
@@ -103,23 +86,41 @@ Start with an instruction you can check in the next reply. Pick a block, paste i
 
 Want a custom mix? Use the [6-slider tuner](https://agent-tune.com/guides/how-to-give-your-ai-a-personality#interactive-six-slider-tuner) or browse [AI Personality Templates](https://agent-tune.com/guides/ai-personality-templates).
 
-## Build your own with the 6-Slider AI Personality Tuner.
+Next step
+
+[Which AI Model Matches Your Style? (25 families) →](https://agent-tune.com/tests/which-ai-matches-you)
+
+## Where to paste your personality (every major AI app)
+
+| App / Agent | Where to paste | Full guide |
+| --- | --- | --- |
+| ChatGPT | Settings → Personalization → Custom Instructions (limits vary by plan) | [ChatGPT Personality](https://agent-tune.com/guides/chatgpt-personality-settings) |
+| Claude | Your initials → Settings → Your Claude → Instructions | [Claude Personality](https://agent-tune.com/guides/claude-personality) |
+| Meta Muse | Assistant icon → Identity → `Soul.md` | [Soul.md guide](https://agent-tune.com/guides/muse-personality) |
+| Google Gemini | Settings → Personal Intelligence → Instructions for Gemini, or a skill | [Gemini Personality](https://agent-tune.com/guides/gemini-personality) |
+| Grok & Grok Bot | X / grok.com: Settings → Customize Grok · Grok Bot: tell the Bot in chat | [Grok](https://agent-tune.com/guides/grok-personality-settings) · [Grok Bot](https://agent-tune.com/guides/grokbot-personality) |
+| Perplexity | Project → See all settings → General → Instructions | [Perplexity Projects](https://agent-tune.com/guides/perplexity-spaces-custom-instructions) |
+| Coding Agents | `CLAUDE.md`, `~/.codex/AGENTS.md`, `.cursor/rules/*.mdc`, `GEMINI.md` | [All coding files](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) |
+
+Check for repeated or rigid rules in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
+
+## Build your own with the 6-Slider AI Personality Tuner
 
 Dial Directness, Length, Pushback, Format, Exploration, and Questions below to export a prompt for any AI app:
 
 Loading 6-slider AI personality tuner…
 
-## Separate your daily baseline from character voices.
+## Separate your daily baseline from character voices
 
 1. **Global baseline:** Everyday preferences only—answer-first order, short replies, honest pushback ([anti-sycophancy guide →](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)).
 2. **Projects and skills:** Keep specialist personas like a [Socratic tutor](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts) inside their own workspace.
 3. **Character voices:** Put the work rules first and keep the voice to one short note ([16 character prompts →](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman)).
 
-## Optional: match a tuning using a personality quiz.
+## Optional: match a tuning using a personality quiz
 
 Quizzes are optional, though our [free tests](https://agent-tune.com/tests/) give fast starting drafts: **DISC** (~3 min) for work pace, **Big Five** for single traits, **MBTI** for answer structure, **Enneagram** for critique style ([9 prompts](https://agent-tune.com/guides/enneagram-ai-prompts)), and **Attachment** for check-ins. Or browse all [43 tuning files](https://agent-tune.com/library/).
 
-## What actually changes in our tests.
+## What actually changes in our tests
 
 The results below describe a particular set of tasks and models. They cannot predict how every assistant will respond to your rules.
 
@@ -148,6 +149,8 @@ Specific rules can, but the evidence is narrow. In our 540-reply study, plain ru
 Yes—most assistants default to a polite, structured style (44–47/50 Agreeableness). Custom instructions tell the model where your preferences differ.
 
 ## What changed
+
+- December 29, 2026 Moved the six prompts above the list of where to paste them.
 
 - December 21, 2026 Matched wording and numbers to the corrected study pages.
 

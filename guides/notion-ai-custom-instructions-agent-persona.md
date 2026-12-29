@@ -1,17 +1,11 @@
-# Notion AI custom instructions and workspace agent persona templates.
+# Notion AI custom instructions and personas
 
-> Answer: Open Settings → Notion AI → Add Instructions and paste four short blocks: Role, What Comes First (workspace facts beat guessing), Voice & Tone, and Data Map (which @databases hold tasks, specs, and notes). These instructions are personal to you. Custom Agents have their own instructions inside each agent.
+> Answer: Paste into: Notion → Settings → Notion AI → Instructions
 
 Source: https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona
 [Guides](https://agent-tune.com/guides/) / Guide · Notion AI
 
-[Five persona templates](https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona#five-notion-personas) · [Keep personal tone private](https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona#private-vs-team-scope)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Notion Help Center ↗](https://www.notion.com/help/instructions-for-notion-agent)
-
 ## Paste this into your Notion AI instructions
-
-Paste into: Notion → Settings → Notion AI → Instructions
 
 ```markdown
 ## Role
@@ -42,6 +36,12 @@ What are the open tasks for this week, and where did you read them?
 ```
 
 **Expect:** the answer names the database it read, separates verified context from recommendations, and says so when the data is missing.
+
+Open Settings → Notion AI → Add Instructions and paste four short blocks: Role, What Comes First (workspace facts beat guessing), Voice & Tone, and Data Map (which @databases hold tasks, specs, and notes). These instructions are personal to you. Custom Agents have their own instructions inside each agent.
+
+[Five persona templates](https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona#five-notion-personas) · [Keep personal tone private](https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona#private-vs-team-scope)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Notion Help Center ↗](https://www.notion.com/help/instructions-for-notion-agent)
 
 ## The 4-part Notion AI setup.
 

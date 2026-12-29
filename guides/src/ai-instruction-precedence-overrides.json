@@ -5,7 +5,7 @@
   "title": "Why AI Ignores Custom Instructions: Precedence & Overrides",
   "description": "Which rule wins when Custom Instructions, Projects, Skills, AGENTS.md, and Saved Memory clash across ChatGPT, Claude, Codex & Meta Muse—plus how to fix it.",
   "pill": "Reference · Precedence & Scope",
-  "h1": "Why AI ignores custom instructions: precedence, overrides & fixes.",
+  "h1": "Why AI ignores custom instructions",
   "dek": "When global rules, Projects, Skills, AGENTS.md, and Saved Memory clash, the layer closest to your current task wins.",
   "lede": "Most AI apps read instructions from several layers at once: account settings, saved memory, project or repo files, and your live prompt. When an AI ignores a rule you saved, a more specific layer or a hidden contradiction is usually overriding it. Here is the override order and five fast fixes.",
   "answer": "Across ChatGPT, Claude, OpenAI Codex, Claude Code, and Meta Muse, narrower scope beats broader scope: current chat prompt > Project/Skill/repo file > global account preferences and Saved Memory. ChatGPT Projects override global Custom Instructions inside that Project, and nested Codex AGENTS.md files override ~/.codex/AGENTS.md.",
@@ -87,7 +87,7 @@
     },
     {
       "label": "Anthropic Help Center: Understanding Claude's personalization features",
-      "href": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+      "href": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features"
     }
   ],
   "related": [

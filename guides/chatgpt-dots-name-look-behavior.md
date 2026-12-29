@@ -1,19 +1,13 @@
-# How to change your ChatGPT dot’s name, look and behavior
+# ChatGPT dot: change its name, look and behavior
 
-> Answer: Select your dot’s name or picture, then the pencil, to change its name and look. To change how it behaves, open the sidebar → Customize → Behavior on your phone, or tell it in its chat on the web.
+> Answer: Paste into: ChatGPT on your phone → sidebar → Customize → Behavior → How your dot handles tasks (on the web, send it to your dot as a message)
 
 Source: https://agent-tune.com/guides/chatgpt-dots-name-look-behavior
 [Guides](https://agent-tune.com/guides/) / ChatGPT · Dots
 
-[Six sets of rules ↓](https://agent-tune.com/guides/chatgpt-dots-name-look-behavior#behavior-rules) · [Every menu path ↓](https://agent-tune.com/guides/chatgpt-dots-name-look-behavior#where-each-setting-is) · [Delete a dot ↓](https://agent-tune.com/guides/chatgpt-dots-name-look-behavior#delete-or-reset)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/20001530-getting-started-with-your-dots)
-
 ## Copy behavior rules for your dot
 
 ### Ask first
-
-Paste into: ChatGPT on your phone → sidebar → Customize → Behavior → How your dot handles tasks (on the web, send it to your dot as a message)
 
 ```markdown
 Do these without asking: read, search, summarize, draft and make lists.
@@ -81,6 +75,12 @@ Then write my answers as short instructions and show them to me before you save 
 
 Rules don’t give a dot access to anything. You still connect each app yourself, and OpenAI’s own safety checks still apply.
 
+Select your dot’s name or picture, then the pencil, to change its name and look. To change how it behaves, open the sidebar → Customize → Behavior on your phone, or tell it in its chat on the web.
+
+[Six sets of rules ↓](https://agent-tune.com/guides/chatgpt-dots-name-look-behavior#behavior-rules) · [Every menu path ↓](https://agent-tune.com/guides/chatgpt-dots-name-look-behavior#where-each-setting-is) · [Delete a dot ↓](https://agent-tune.com/guides/chatgpt-dots-name-look-behavior#delete-or-reset)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/20001530-getting-started-with-your-dots)
+
 ## Where to change each thing
 
 | What | Web or desktop app | iPhone or Android |
@@ -113,7 +113,7 @@ Next step
 | Hazelnut | chats and checks in |
 | Bristle | pushes back on weak plans |
 
-Want more, or a name that is easy to say out loud? Try the [AI name picker](https://agent-tune.com/guides/ai-assistant-names).
+Want more, or a name that is easy to say out loud? Try the [AI name picker](https://agent-tune.com/guides/ai-assistant-names#name-picker).
 
 ## What your dot remembers
 

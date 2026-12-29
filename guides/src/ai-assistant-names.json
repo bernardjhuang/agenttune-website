@@ -2,20 +2,40 @@
   "slug": "ai-assistant-names",
   "published": "2026-12-29",
   "updated": "2026-12-29",
-  "title": "AI Assistant Names: 48 Ideas, a Picker and a Name Check",
-  "description": "Pick a name for your AI assistant or agent by job and feel, or check your own. Includes the names 20 AI models overuse and where to set it in each app.",
+  "title": "AI Assistant Names: 48 Ideas for Your Dot, Muse or Grok Bot",
+  "description": "48 AI assistant names to tap and copy, with ideas for a ChatGPT dot, Meta Muse or Grok Bot, a name checker and the names AI models overuse.",
   "scripts": [
     "/resources/tools/ai-name-picker.js"
   ],
   "pill": "Names · AI assistants and agents",
-  "h1": "Names for your AI assistant or agent",
-  "dek": "Choose from 48 names by job and feel, or type your own to check it. Then copy it into ChatGPT Dots, Muse, Grok Bot, OpenClaw or Hermes.",
+  "h1": "AI assistant names: 48 ideas",
+  "dek": "Tap a name to copy it, or type your own to check it. Ideas for a ChatGPT dot, Meta Muse and Grok Bot.",
   "lede": "Pick a short, unusual word with two or three syllables, such as Tally, Rivet or Harbor. Skip Nova, Lumen and Luma: when we asked 20 AI models to name a new assistant, those three made up 222 of 400 answers.",
   "sections": [
     {
+      "id": "name-ideas",
+      "h2": "Tap a name to copy it",
+      "html": "<h3 id=\"calm-names\">Calm names</h3><ul class=\"at-pill-row\" data-name-grid style=\"list-style:none;padding:0\"><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Margin</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Stanza</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Almanac</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Harbor</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Patchwork</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Lantern</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Sextant</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Satchel</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Acorn</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Pebble</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Kettle</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Button</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Plumbline</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Mitten</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Clover</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Hazelnut</button></li></ul><h3 id=\"playful-names\">Playful names</h3><ul class=\"at-pill-row\" data-name-grid style=\"list-style:none;padding:0\"><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Serif</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Inkwell</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Mabel</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Tempo</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Gasket</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Cricket</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Sprocket</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Magpie</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Beagle</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Doodle</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Biscuit</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Marmalade</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Pickle</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Bramble</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Gadfly</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Waffle</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Dumpling</button></li></ul><h3 id=\"sharp-names\">Sharp names</h3><ul class=\"at-pill-row\" data-name-grid style=\"list-style:none;padding:0\"><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Blotter</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Marlow</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Tally</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Docket</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Rivet</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Bracket</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Badger</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Footnote</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Abacus</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Primer</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Trivet</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Bristle</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Whetstone</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Nettle</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Barnaby</button></li></ul><p class=\"at-status\" role=\"status\" data-name-status></p>"
+    },
+    {
       "id": "name-picker",
       "h2": "Pick or check a name",
-      "html": "<div id=\"at-ai-name-picker\" class=\"at-widget\"></div><h3 id=\"name-ideas\">All 48 names by job</h3><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Job</th><th scope=\"col\">Names</th></tr></thead><tbody><tr><th scope=\"row\">Writing</th><td><strong>Blotter</strong> · <strong>Margin</strong> · <strong>Serif</strong> · <strong>Stanza</strong> · <strong>Inkwell</strong> · <strong>Marlow</strong></td></tr><tr><th scope=\"row\">Planning</th><td><strong>Tally</strong> · <strong>Almanac</strong> · <strong>Harbor</strong> · <strong>Docket</strong> · <strong>Mabel</strong> · <strong>Tempo</strong></td></tr><tr><th scope=\"row\">Coding</th><td><strong>Rivet</strong> · <strong>Gasket</strong> · <strong>Bracket</strong> · <strong>Patchwork</strong> · <strong>Cricket</strong> · <strong>Sprocket</strong></td></tr><tr><th scope=\"row\">Research</th><td><strong>Badger</strong> · <strong>Footnote</strong> · <strong>Magpie</strong> · <strong>Lantern</strong> · <strong>Beagle</strong> · <strong>Sextant</strong></td></tr><tr><th scope=\"row\">Learning</th><td><strong>Satchel</strong> · <strong>Acorn</strong> · <strong>Abacus</strong> · <strong>Pebble</strong> · <strong>Doodle</strong> · <strong>Primer</strong></td></tr><tr><th scope=\"row\">Home</th><td><strong>Biscuit</strong> · <strong>Kettle</strong> · <strong>Marmalade</strong> · <strong>Button</strong> · <strong>Pickle</strong> · <strong>Trivet</strong></td></tr><tr><th scope=\"row\">Second opinions</th><td><strong>Bristle</strong> · <strong>Bramble</strong> · <strong>Whetstone</strong> · <strong>Gadfly</strong> · <strong>Plumbline</strong> · <strong>Nettle</strong></td></tr><tr><th scope=\"row\">Company</th><td><strong>Mitten</strong> · <strong>Clover</strong> · <strong>Waffle</strong> · <strong>Dumpling</strong> · <strong>Barnaby</strong> · <strong>Hazelnut</strong></td></tr></tbody></table></div><p>The picker runs in your browser. Nothing you type is saved or sent.</p>"
+      "html": "<div id=\"at-ai-name-picker\" class=\"at-widget\"></div><p>The picker runs in your browser. Nothing you type is saved or sent.</p><details class=\"section-more\"><summary>All 48 names by job</summary><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Job</th><th scope=\"col\">Names</th></tr></thead><tbody><tr><th scope=\"row\">Writing</th><td><strong>Blotter</strong> · <strong>Margin</strong> · <strong>Serif</strong> · <strong>Stanza</strong> · <strong>Inkwell</strong> · <strong>Marlow</strong></td></tr><tr><th scope=\"row\">Planning</th><td><strong>Tally</strong> · <strong>Almanac</strong> · <strong>Harbor</strong> · <strong>Docket</strong> · <strong>Mabel</strong> · <strong>Tempo</strong></td></tr><tr><th scope=\"row\">Coding</th><td><strong>Rivet</strong> · <strong>Gasket</strong> · <strong>Bracket</strong> · <strong>Patchwork</strong> · <strong>Cricket</strong> · <strong>Sprocket</strong></td></tr><tr><th scope=\"row\">Research</th><td><strong>Badger</strong> · <strong>Footnote</strong> · <strong>Magpie</strong> · <strong>Lantern</strong> · <strong>Beagle</strong> · <strong>Sextant</strong></td></tr><tr><th scope=\"row\">Learning</th><td><strong>Satchel</strong> · <strong>Acorn</strong> · <strong>Abacus</strong> · <strong>Pebble</strong> · <strong>Doodle</strong> · <strong>Primer</strong></td></tr><tr><th scope=\"row\">Home</th><td><strong>Biscuit</strong> · <strong>Kettle</strong> · <strong>Marmalade</strong> · <strong>Button</strong> · <strong>Pickle</strong> · <strong>Trivet</strong></td></tr><tr><th scope=\"row\">Second opinions</th><td><strong>Bristle</strong> · <strong>Bramble</strong> · <strong>Whetstone</strong> · <strong>Gadfly</strong> · <strong>Plumbline</strong> · <strong>Nettle</strong></td></tr><tr><th scope=\"row\">Company</th><td><strong>Mitten</strong> · <strong>Clover</strong> · <strong>Waffle</strong> · <strong>Dumpling</strong> · <strong>Barnaby</strong> · <strong>Hazelnut</strong></td></tr></tbody></table></div></details>"
+    },
+    {
+      "id": "chatgpt-dot-name-ideas",
+      "h2": "ChatGPT dot name ideas",
+      "html": "<ul class=\"at-pill-row\" data-name-grid=\"dot\" style=\"list-style:none;padding:0\"><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Tally</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Inkwell</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Magpie</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Harbor</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Hazelnut</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Bristle</button></li></ul><p><strong>To set it:</strong> select your dot’s name or picture, then the pencil, type the name and save. The dot’s handle changes too. <a href=\"/guides/chatgpt-dots-name-look-behavior\">Dots guide</a></p>"
+    },
+    {
+      "id": "meta-muse-name-ideas",
+      "h2": "Meta Muse name ideas",
+      "html": "<ul class=\"at-pill-row\" data-name-grid=\"muse\" style=\"list-style:none;padding:0\"><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Biscuit</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Kettle</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Marmalade</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Clover</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Mitten</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Almanac</button></li></ul><p><strong>To set it:</strong> tap the Assistant icon → <strong>Identity</strong> → <strong>Edit</strong> and change the name, or ask in a chat: “Change your name to Biscuit.” <a href=\"/guides/muse-identity-md-avatar-name\">Muse guide</a></p>"
+    },
+    {
+      "id": "grok-bot-name-ideas",
+      "h2": "Grok Bot name ideas",
+      "html": "<ul class=\"at-pill-row\" data-name-grid=\"grok\" style=\"list-style:none;padding:0\"><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Rivet</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Badger</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Docket</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Gadfly</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Primer</button></li><li style=\"margin:0\"><button type=\"button\" class=\"at-pill-btn\">Footnote</button></li></ul><p><strong>To set it:</strong> on a computer, right-click the Bot in the sidebar → <strong>Rename Bot</strong>. On a phone, tap its name at the top of the chat → <strong>Edit</strong>, change the name and tap <strong>Done</strong>. <a href=\"/guides/grokbot-personality\">Grok Bot guide</a></p>"
     },
     {
       "id": "names-ai-overuses",
@@ -76,6 +96,10 @@
       "href": "https://docs.grok.com/grok-bot/bots"
     },
     {
+      "label": "Meta Help Center: How to manage your Muse data",
+      "href": "https://www.meta.com/help/superintelligence/2225571704857152/"
+    },
+    {
       "label": "Home Assistant: Create your own wake word",
       "href": "https://www.home-assistant.io/voice_control/create_wake_word/"
     },
@@ -102,8 +126,8 @@
     }
   ],
   "focus": {
-    "accent": "AI assistant or agent",
-    "steps": "<p><a href=\"#name-picker\">Picker ↓</a> · <a href=\"#name-ideas\">All 48 names ↓</a> · <a href=\"#names-ai-overuses\">Names to skip ↓</a> · <a href=\"#where-to-set-the-name\">Where to set it ↓</a></p>",
+    "accent": "AI assistant names",
+    "steps": "<p><a href=\"#name-picker\">Check a name ↓</a> · <a href=\"#chatgpt-dot-name-ideas\">Dot ↓</a> · <a href=\"#meta-muse-name-ideas\">Muse ↓</a> · <a href=\"#grok-bot-name-ideas\">Grok Bot ↓</a></p>",
     "sourceLabel": "our test"
   },
   "nextStep": {
@@ -111,5 +135,5 @@
     "href": "/guides/ai-personality-templates",
     "kicker": "Next step"
   },
-  "answer": "Pick a short, unusual word with two or three syllables, such as Tally, Rivet or Harbor. Skip Nova, Lumen and Luma: when we asked 20 AI models to name a new assistant, those three made up 222 of 400 answers."
+  "answer": "Skip Nova, Lumen and Luma: AI models suggest them all the time. None of these 48 names came up when we asked 20 models."
 }

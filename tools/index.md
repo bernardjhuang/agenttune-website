@@ -12,9 +12,9 @@ Free tools · 10 tools · 3 labs
 
 Write reply rules
 
-## Custom instructions generator
+## ChatGPT personality prompt generator
 
-Start with a reply style, edit it and copy the rules into your app.
+Pick a personality, copy the finished prompt and paste it into ChatGPT, Claude, Grok, Gemini or Muse.
 
 [Open](https://agent-tune.com/tools/custom-instructions-generator)
 

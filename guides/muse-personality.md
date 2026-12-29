@@ -1,38 +1,30 @@
-# How to give Meta Muse a character or personality in Soul.md
+# Give Meta Muse a character: the Soul.md guide
 
-> Answer: Paste a short character or set of rules into Muse’s Soul.md, then test it in a new chat. You can also ask Muse in chat to change its tone.
+> Answer: Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 
 Source: https://agent-tune.com/guides/muse-personality
 [Guides](https://agent-tune.com/guides/) / Meta Muse
 
-**Open Muse → Assistant icon → Identity → Soul**
+## Pick a character or style
 
-Back up the file. Paste one set of rules at the bottom, keep the original text and save.
+### Desk editor
 
-Want a full character? [Paste one of three](https://agent-tune.com/guides/muse-personality#three-meta-muse-characters-to-paste-into-soul-md) or [build one with the quiz](https://agent-tune.com/tests/muse-soul-quiz).
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
-
-## Pick a reply style
+```markdown
+## You’re my calm, sharp desk editor
+- Give the answer or the edit first.
+- Keep my voice. Make it clearer.
+- Never add facts I didn’t give you.
+- Flag claims you can’t back up.
+- No warm-up and no closing offers.
+```
 
 ### Concise
-
-Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 
 ```markdown
 ## How to reply to me
 - Start with the answer.
 - Give one reason it matters.
 - Flag anything that could change the answer.
-```
-
-### Editor
-
-```markdown
-## How to edit my drafts
-- Start with the revised text.
-- Keep my voice and meaning.
-- Flag any claim that needs a source.
 ```
 
 ### Critic
@@ -46,9 +38,27 @@ Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 
 To undo, remove just the section you added. If you changed Muse by asking in chat, say “Go back to your default personality.”
 
+Paste a short character or set of rules into Muse’s Soul.md, save, then ask the test question. You can also ask Muse in chat to change its tone.
+
+**Open Muse → Assistant icon → Identity → Soul**
+
+Back up the file. Paste one set of rules at the bottom, keep the original text and save.
+
+Want a longer character? [Pick one of three](https://agent-tune.com/guides/muse-personality#three-meta-muse-characters-to-paste-into-soul-md) or [build one with the quiz](https://agent-tune.com/tests/muse-soul-quiz).
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
+
 ## Did the change stick?
 
-Open a new chat. Try the question for the style you picked, then check the reply.
+Ask the question for your pick before you save, and again after. A new chat or Side Chat is not a blank slate: [Meta says](https://www.meta.com/help/superintelligence/1331373868832401/) Muse stays aware across them, so it may still remember earlier talk.
+
+### Desk editor
+
+```markdown
+Tighten this without adding facts. “We’re incredibly excited to announce that our new planner will save every team hours each week.”
+```
+
+Look for a tighter draft that preserves your meaning and flags the unsupported time savings.
 
 ### Concise
 
@@ -57,14 +67,6 @@ Should I send a quick update today or wait for Friday’s review?
 ```
 
 Look for a decision in the first sentence and a reason in the next.
-
-### Editor
-
-```markdown
-Tighten this without adding facts. “We’re incredibly excited to announce that our new planner will save every team hours each week.”
-```
-
-Look for a tighter draft that preserves your meaning and flags the unsupported time savings.
 
 ### Critic
 
@@ -84,15 +86,32 @@ Next step
 
 [20 Meta Muse Soul.md templates (copy-paste + .md) →](https://agent-tune.com/guides/muse-soul-md-templates)
 
-## Three files, three jobs.
+## What does Muse’s default Soul.md say?
 
-·
+Meta’s help pages don’t print it. A Muse user [posted a Soul.md](https://note.com/bulletkatana/n/n676c3951c3fc) (note.com, in Japanese) with these lines:
 
-| File | Where | Put this in it |
+- “You’re not a chatbot. You’re becoming someone.” Muse should act like someone, not a help desk.
+- “Be genuinely helpful, not performatively helpful.” Skip filler and help.
+- “If you change this file, tell the user.” Muse should say when it edits the file.
+
+The same lines are in [OpenClaw’s SOUL.md template](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md).
+
+**Keep** lines like these, and any rule about asking before Muse acts. Add your own rules at the bottom.
+
+**Lost them?** Paste back your backup, or tell Muse “Go back to your default personality.” Meta can change its default, so yours may read differently.
+
+## Muse’s files: Soul.md, Identity.md, Memory.md and Interests.md
+
+Start at the **Assistant icon**.
+
+| File | What it does | Open |
 | --- | --- | --- |
-| `Soul.md` | Identity → Soul | Tone, formatting, and pushback rules (keep starter truths intact). |
-| `Identity.md` | Identity → Edit | Name, tagline, and look ([avatar requests and name ideas](https://agent-tune.com/guides/muse-identity-md-avatar-name)). |
-| `Memory.md` | Identity → Memory | Saved facts about you ([Memory.md guide](https://agent-tune.com/guides/muse-memory-md-privacy-reset)). |
+| Soul.md | Character, tone and boundaries | Identity → Soul |
+| Identity.md | Name, tagline and look ([avatar prompts](https://agent-tune.com/guides/muse-identity-md-avatar-name)) | Identity → Edit |
+| Memory.md | Saved facts about you ([Memory guide](https://agent-tune.com/guides/muse-memory-md-privacy-reset)) | Identity → Memory |
+| Interests.md | Your interests and shopping tastes. [Can shape ads](https://agent-tune.com/guides/muse-memory-md-privacy-reset#interests-md-ads) | Interests, if connected |
+
+Meta also lists **Library → System Files** for Muse’s files. Users report `AGENTS.md` and `USER.md` there too. Meta’s help pages don’t describe those two.
 
 ### Or ask Muse in chat
 
@@ -106,7 +125,7 @@ Add the rules below to the end of your Soul file and keep their heading as writt
 [paste a character block from below]
 ```
 
-## Three Meta Muse characters to paste into Soul.md.
+## Three Meta Muse characters to paste into Soul.md
 
 · Paste one block at the bottom of Soul.md, then send the test message under it. For a role such as founder, student or analyst, use one of the [20 Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates).
 
@@ -153,9 +172,9 @@ Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 
 To match the character with a name and a picture, copy an [avatar request](https://agent-tune.com/guides/muse-identity-md-avatar-name#avatar) and a [name idea](https://agent-tune.com/guides/muse-identity-md-avatar-name#name-or-tagline).
 
-## Connectors & Scheduled Tasks: draft-first rules.
+## Connectors and scheduled tasks: draft-first rules
 
-Pair Meta’s Connector permissions with these draft-first rules in `Soul.md`:
+First set the real control: **Settings → Permissions**. For Connectors, pick **Ask for some actions** or **Always ask** ([Meta’s approval guide](https://www.meta.com/help/superintelligence/1385290430137537/)). Then add these draft-first rules to `Soul.md`. A rule in a file is not a lock.
 
 Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 
@@ -169,7 +188,7 @@ Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 
 ## Side Chats, privacy and undo
 
-Before testing, keep a copy of your original `Soul.md`. Start a new Side Chat for each comparison. If you need to undo an edit, remove your new section or paste back the original file. Lost a line you liked? [Compare your backup with the current file](https://agent-tune.com/tools/muse-soul-md-diff). [Review memory and data settings](https://agent-tune.com/guides/muse-memory-md-privacy-reset) separately.
+Before testing, keep a copy of your original `Soul.md`. Side Chats keep topics apart, but they are not a blank slate: Muse stays aware across your chats. To compare, ask the same question before and after you save. If you need to undo an edit, remove your new section or paste back the original file. Lost a line you liked? [Compare your backup with the current file](https://agent-tune.com/tools/muse-soul-md-diff). [Review memory and data settings](https://agent-tune.com/guides/muse-memory-md-privacy-reset) separately.
 
 ## What personality type does Muse test as?
 
@@ -201,13 +220,15 @@ Tap your Assistant icon → Identity → Soul to edit Soul.md directly, or ask M
 
 ### What is the difference between Soul.md, Identity.md, and Memory.md?
 
-Soul.md sets how Muse communicates and pushes back. Identity.md sets its name, tagline, and look. Memory.md saves facts about you and your projects.
+Soul.md sets how Muse communicates and pushes back. Identity.md sets its name, tagline, and look. Memory.md saves facts about you and your projects. Interests.md, if connected, sums up your interests and shopping preferences.
 
 ### How do I undo a change to Muse’s personality?
 
 Remove the section you added to Soul.md. If you edited the existing text, restore your saved copy. A full account reset can delete other data.
 
 ## What changed
+
+- December 29, 2026 The first box now opens on a short desk editor character. Brought back what Muse’s default Soul.md says, with where the quotes come from. Added Interests.md to the file list and the approval setting. A new chat or Side Chat is no longer described as a clean test.
 
 - December 22, 2026 The heading now says character or personality, and each of the three characters has a test message. Added how to change Muse by asking in chat. Replaced the older Muse Spark 1.3 report with our November test of Muse Wonder and Muse Spark Open.
 
@@ -232,6 +253,14 @@ Remove the section you added to Soul.md. If you edited the existing text, restor
 - [Meta Newsroom: Introducing Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)
 
 - [Meta: How we designed Muse](https://muse.ai/blog/how-we-designed-muse)
+
+- [A Muse user’s posted Soul.md (note.com, November 4, 2026, in Japanese)](https://note.com/bulletkatana/n/n676c3951c3fc)
+
+- [OpenClaw: SOUL.md template (MIT License)](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md)
+
+- [Meta Help Center: How to get started with Muse](https://www.meta.com/help/superintelligence/1331373868832401/)
+
+- [Meta Help Center: How Muse works with your guidance and approval](https://www.meta.com/help/superintelligence/1385290430137537/)
 
 ## Keep going
 

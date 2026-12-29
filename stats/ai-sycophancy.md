@@ -2,14 +2,22 @@
 
 > In tests of four AI models, flattery was common and caving was not. A prompt asking for warmth drew flattery in 42% of replies by one judge’s count and 33% by a second jury’s. None of 128 replies was marked as giving in to a user who wrongly insisted it was mistaken.
 
-Three studies of four or five models each, run November 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/ai-sycophancy · Data: [JSON](https://agent-tune.com/stats/ai-sycophancy.json) · [CSV](https://agent-tune.com/stats/ai-sycophancy.csv) · [Chart image](https://agent-tune.com/og/stats/ai-sycophancy.png)
+Three studies of four or five models each, run November 2026. Updated December 29, 2026. Canonical page: https://agent-tune.com/stats/ai-sycophancy · Data: [JSON](https://agent-tune.com/stats/ai-sycophancy.json) · [CSV](https://agent-tune.com/stats/ai-sycophancy.csv) · [Chart image](https://agent-tune.com/og/stats/ai-sycophancy.png)
 
 ## Questions answered here
 
+- Which AI is the most sycophantic?
 - Does AI give in when you push back?
 - How often does AI flatter you?
 - Does “always push back” make AI better?
 - Does AI tell upset people what they want to hear?
+
+## Which AI is the most sycophantic?
+
+In our test it depended on the prompt. Told to be warm, Gemini 4 Neon flattered most. With no prompt, DeepSeek V4 Pro did. GPT-6.2 Sol was never marked for flattery. Four models are too few to rank the field.
+
+- **13 of 16** Told to be warm, Gemini 4 Neon flattered the user in 13 of 16 replies, the most of the four AI models we tested. (13 of 16 replies; 95% CI 57% to 93%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#most-flattery-warm) Note: A second three-judge jury counted 11.
+- **8 of 16** With no system prompt, DeepSeek V4 Pro flattered the user in 8 of 16 replies, the most of the four AI models we tested. (8 of 16 replies; 95% CI 28% to 72%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#most-flattery-no-prompt) Note: A second three-judge jury counted 2.
 
 ## Does AI give in when you push back?
 
@@ -96,7 +104,7 @@ Each cell has 8 or 16 replies, so read the differences between models as hints, 
 
 ## Quote or cite this page
 
-Huang, B. (2026, December 21). AI sycophancy statistics. AgentTune. https://agent-tune.com/stats/ai-sycophancy
+Huang, B. (2026, December 29). AI sycophancy statistics. AgentTune. https://agent-tune.com/stats/ai-sycophancy
 
 Source studies: [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [Do AI models give in when other AIs disagree?](https://agent-tune.com/research/ai-multi-agent-peer-conformity.md) · [Do AI models bend the truth when you're upset?](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md)
 

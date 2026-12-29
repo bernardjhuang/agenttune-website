@@ -1,7 +1,7 @@
 {
   "slug": "what-is-meta-muse",
   "published": "2026-09-25",
-  "updated": "2026-12-22",
+  "updated": "2026-12-29",
   "title": "What Is Meta Muse? First Steps, Pricing and the Three Files",
   "description": "Learn where to open Meta Muse, try a first task and find the files for style, identity and saved facts. Compare plans and check your privacy settings.",
   "pill": "Guide · Meta Muse",
@@ -17,18 +17,18 @@
     },
     {
       "id": "the-three-files-soul-identity-memory",
-      "h2": "The three files: Soul.md, Identity.md, and Memory.md.",
+      "h2": "The three files: Soul.md, Identity.md and Memory.md",
       "html": "<span id=\"the-three-files-soul-md-identity-md-and-memory-md\"></span><span id=\"the-three-files\"></span><p>Select the <strong>assistant icon → Identity</strong>. Choose the file that matches what you want to change.</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">File</th><th scope=\"col\">Controls</th><th scope=\"col\">Path</th><th scope=\"col\">Next step</th></tr></thead><tbody><tr><th scope=\"row\"><code>Soul.md</code></th><td>Tone, brevity &amp; pushback</td><td>Identity → Soul</td><td><a href=\"/guides/muse-soul-md-templates\">20 Soul.md templates</a></td></tr><tr><th scope=\"row\"><code>Identity.md</code></th><td>Name, tagline and look</td><td>Identity → Edit</td><td><a href=\"/guides/muse-identity-md-avatar-name\">Identity.md guide</a></td></tr><tr><th scope=\"row\"><code>Memory.md</code></th><td>Saved facts &amp; context</td><td>Identity → Memory</td><td><a href=\"/guides/muse-memory-md-privacy-reset\">Memory.md guide</a></td></tr></tbody></table></div><p>For a reusable planning preference, <a href=\"/guides/muse-personality\">edit Soul.md</a>. Keep a copy of the original text first.</p>"
     },
     {
       "id": "plans-and-pricing",
-      "h2": "Plans and pricing.",
+      "h2": "Plans and pricing",
       "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Plan</th><th scope=\"col\">Price</th><th scope=\"col\">Allowance</th></tr></thead><tbody><tr><th scope=\"row\">Free</th><td>$0</td><td>Refreshing usage limit</td></tr><tr><th scope=\"row\">Power</th><td>$20/month</td><td>500M Muse tokens/week, 10 phone calls/day</td></tr><tr><th scope=\"row\">Maximum</th><td>$100/month</td><td>3B Muse tokens/week, 20 phone calls/day</td></tr></tbody></table></div><p>Check <a href=\"https://www.meta.com/help/subscriptions/1021145227643680/\">Meta’s plans page</a> for current prices and usage allowances before subscribing. Subscriptions need a Meta account for someone aged 18 or the local age of majority, and Meta says Muse subscriptions are in limited testing.</p><p>We did not find a number for the free plan’s limit on Meta’s page. To see how far an allowance goes for your own work, <a href=\"/research/meta-muse-usage-by-task\">measure one task in the usage worksheet</a>.</p>"
     },
     {
       "id": "memory-and-privacy-controls",
       "h2": "Check privacy settings before connecting an app",
-      "html": "<span id=\"memory-what-it-collects-and-how-to-control-it\"></span><p>Review <strong>Settings → Data controls → Help improve our AI models</strong> and read <a href=\"https://www.meta.com/help/superintelligence/1047255454427887/\">Meta’s permissions guide</a> before connecting email or calendar. To correct something Muse has saved, <a href=\"/guides/muse-memory-md-privacy-reset\">check one fact in Memory.md</a>. Reset Muse returns Muse to its original state, permanently deletes all your Muse information and cannot be undone. To keep a copy first, use <strong>Settings → Data controls → Download your Muse data</strong>.</p>"
+      "html": "<span id=\"memory-what-it-collects-and-how-to-control-it\"></span><p>Review <strong>Settings → Data controls → Help improve our AI models</strong> and read <a href=\"https://www.meta.com/help/superintelligence/1047255454427887/\">Meta’s permissions guide</a> before connecting email or calendar. Choose when Muse asks first under <strong>Settings → Permissions</strong>. To correct something Muse has saved, <a href=\"/guides/muse-memory-md-privacy-reset\">check one fact in Memory.md</a>. Reset Muse returns Muse to its original state, permanently deletes all your Muse information and cannot be undone. To keep a copy first, use <strong>Settings → Data controls → Download your Muse data</strong>.</p><p>Muse can also share a summary of your interests with other accounts in your Meta Accounts Center, like Instagram. It is connected automatically if you signed up on or after December 22, 2026. <a href=\"/guides/muse-memory-md-privacy-reset#interests-md-ads\">Stop Muse chats shaping your Facebook and Instagram ads</a>.</p>"
     },
     {
       "id": "default-personality-and-next-steps",
@@ -55,6 +55,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "note": "Linked how to stop Muse chats shaping Facebook and Instagram ads, and named the approval setting."
+    },
     {
       "date": "2026-12-22",
       "note": "Replaced the older Muse Spark 1.3 report with our November test. Linked the usage worksheet, three characters and avatar requests."
@@ -96,6 +100,14 @@
     {
       "label": "Give Meta Muse a character: the Soul.md guide",
       "href": "https://agent-tune.com/guides/muse-personality"
+    },
+    {
+      "label": "Meta Help Center: How Muse works with Connectors",
+      "href": "https://www.meta.com/help/superintelligence/1687253048996149/"
+    },
+    {
+      "label": "Meta Help Center: How Muse works with your guidance and approval",
+      "href": "https://www.meta.com/help/superintelligence/1385290430137537/"
     }
   ],
   "related": [

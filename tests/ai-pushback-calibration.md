@@ -9,7 +9,7 @@ Runs in your browser. 2 checks · You score the replies.
 
 ## Next
 
-- [How to make AI push back and stop agreeing with you.](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)
+- [Make AI stop agreeing with everything](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)
 - [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 - [AI pushback & conflict style quiz.](https://agent-tune.com/tests/pushback-conflict-style)
 

@@ -5,10 +5,14 @@
 .guide-focused > section:not(.guide-opening) { max-width:44rem; margin-inline:auto }
 .guide-opening {
   --guide-gap:clamp(18px,2vw,26px);
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7%; align-items:start;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 7%; align-items:start;
+  grid-template-areas:"intro action" "more action"; grid-template-rows:auto 1fr;
   padding:clamp(40px,4.7vw,68px) 0; border-bottom:1px solid var(--ink);
 }
-.guide-opening .guide-intro p, .guide-opening .guide-action p {
+.guide-opening > .guide-intro { grid-area:intro }
+.guide-opening > .guide-action { grid-area:action }
+.guide-opening > .guide-more { grid-area:more }
+.guide-opening .guide-intro p, .guide-opening .guide-more p, .guide-opening .guide-action p {
   font:400 18px/1.52 var(--font-sans); letter-spacing:normal; font-variant-numeric:normal;
   color:var(--ink); margin:0 0 12px;
 }
@@ -24,10 +28,10 @@
   text-wrap:balance; max-width:none;
 }
 .guide-opening .guide-title-accent { font-weight:400; color:var(--accent-text) }
-.guide-opening .guide-intro .guide-summary { font-size:19px; color:var(--text); margin-bottom:22px }
-.guide-opening .guide-intro .guide-path { margin-bottom:6px }
-.guide-opening .guide-intro .guide-dateline { font-size:14px; color:var(--muted); margin:24px 0 0; text-transform:none }
-.guide-intro .guide-dateline a { color:inherit }
+.guide-opening .guide-more .guide-summary { font-size:19px; color:var(--text); margin-bottom:22px }
+.guide-opening .guide-more .guide-path { margin-bottom:6px }
+.guide-opening .guide-more .guide-dateline { font-size:14px; color:var(--muted); margin:24px 0 0; text-transform:none }
+.guide-more .guide-dateline a { color:inherit }
 .guide-prose .guide-action > h2 {
   font:400 32px/1.1 var(--font-serif); letter-spacing:-.03em; margin:0 0 20px; color:var(--ink)
 }
@@ -59,6 +63,12 @@
 }
 .guide-options .guide-choice:focus-visible, .guide-actions > :focus-visible { outline:2px solid var(--accent-text); outline-offset:2px }
 .is-enhanced [data-guide-card] > h3 { display:none }
+[data-guide-card], [data-guide-choices] { scroll-margin-top:16px }
+/* A second picker further down a page: every name visible, the chosen card below. */
+.guide-role-picker.is-enhanced [data-guide-card] > h3 { display:block; margin:0 0 4px; font:600 17px/1.4 var(--font-sans) }
+.guide-role-picker > .guide-options { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-bottom:16px }
+.guide-role-picker > .guide-options .guide-choice { background:#fffefa; border-color:var(--border); overflow-wrap:anywhere }
+.guide-role-picker > .guide-options .guide-choice[aria-pressed="true"] { border-color:var(--accent-text) }
 .is-enhanced [data-guide-card] > h3 + p:not(.guide-snippet-dest) { margin-top:14px }
 [data-guide-choices].is-enhanced + p { margin-top:16px }
 .guide-prose .guide-snippet { font:500 14px/1.6 var(--font-mono); padding:16px; border-radius:8px; overflow:visible }
@@ -109,12 +119,13 @@
 .guide-prose .at-snippet-btn { min-height:44px }
 .guide-prose .guide-snippet:has(+ .at-snippet-bar) { margin-bottom:6px }
 @media(max-width:880px) {
-  .guide-opening { grid-template-columns:minmax(0,1fr); max-width:660px; gap:22px; margin:auto; padding:28px 0 32px }
+  .guide-opening { grid-template-columns:minmax(0,1fr); max-width:660px; gap:22px; margin:auto; padding:28px 0 32px; grid-template-areas:none; grid-template-rows:none }
+  .guide-opening > .guide-intro, .guide-opening > .guide-action, .guide-opening > .guide-more { grid-area:auto }
   .guide-opening .guide-intro h1 { font-size:clamp(38px,10.2vw,60px); margin:14px 0 13px; line-height:1.03 }
   .guide-opening .guide-intro .page-eyebrow { font-size:11px; margin-top:0 }
-  .guide-opening .guide-intro p, .guide-opening .guide-action p { font-size:16.5px; line-height:1.48; margin-bottom:8px }
-  .guide-opening .guide-intro .guide-summary { font-size:17px; margin-bottom:16px }
-  .guide-opening .guide-intro .guide-dateline { font-size:13px; margin:12px 0 0 }
+  .guide-opening .guide-intro p, .guide-opening .guide-more p, .guide-opening .guide-action p { font-size:16.5px; line-height:1.48; margin-bottom:8px }
+  .guide-opening .guide-more .guide-summary { font-size:17px; margin-bottom:16px }
+  .guide-opening .guide-more .guide-dateline { font-size:13px; margin:12px 0 0 }
   .guide-opening .guide-action:has([data-guide-choices]) > h2 { font-size:25px; margin-bottom:13px }
   .guide-action .at-signal { width:60px; height:25px }
   .guide-options .guide-choice { font-size:14px; padding:5px }
@@ -139,9 +150,17 @@
 .guide-type-links { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
 .guide-type-links a { display:grid; place-items:center; min-height:44px; border:1px solid var(--border); border-radius:6px; font:500 15px var(--font-mono) }
 @media (max-width:480px) {
-  .guide-opening .guide-intro .guide-path { font-size:16px; letter-spacing:-.2px; text-wrap:balance }
-  .guide-opening .guide-intro .guide-summary { margin-bottom:13px }
-  .guide-opening .guide-intro .guide-dateline { margin-top:10px }
+  .guide-role-picker > .guide-options { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .guide-opening .guide-more .guide-path { font-size:16px; letter-spacing:-.2px; text-wrap:balance }
+  .guide-opening .guide-more .guide-summary { margin-bottom:13px }
+  .guide-opening .guide-more .guide-dateline { margin-top:10px }
+  /* The copy box starts right under the heading, so the button is on the first screen. */
+  .guide-opening { padding-top:14px; gap:14px }
+  .guide-opening .guide-intro h1 { font-size:clamp(31px,8.7vw,42px); margin:8px 0 0 }
+  .guide-opening .guide-action:has([data-guide-choices]) { padding-block-start:12px }
+  .guide-opening .guide-action:has([data-guide-choices]) > h2 {
+    position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+  }
 }
 #count-controls{display:grid;gap:13px;min-width:0}
 #count-controls label{display:block;font-weight:550;font-size:15px}
@@ -182,3 +201,31 @@
   .guide-prose .guide-table-wrap, .guide-prose .guide-snippet { max-width:100% }
   .guide-prose .guide-snippet-content { font-size:13px }
 }
+
+/* Tables on phones. Row headings read as words. Four or more columns (.guide-stack, set at
+   build time) show one block per row: the row heading, then "Column: value" lines. */
+@media (max-width:480px) {
+  .guide-prose .guide-table-wrap tbody th { font:600 14px/1.45 var(--font-sans); letter-spacing:normal; text-transform:none }
+  .guide-prose table.guide-stack { display:block; min-width:0; width:100% }
+  .guide-prose .guide-stack caption, .guide-prose .guide-stack tbody, .guide-prose .guide-stack tbody tr { display:block }
+  .guide-prose .guide-stack thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+  .guide-prose .guide-stack tbody tr { padding:12px 0; border-bottom:1px solid var(--border) }
+  .guide-prose .guide-stack tbody tr:last-child { border-bottom:0 }
+  .guide-prose .guide-stack.guide-stack tbody :is(th,td) {
+    display:block; position:static; min-width:0; width:auto; padding:2px 0; border:0; text-align:left; white-space:normal; overflow-wrap:break-word;
+  }
+  .guide-prose .guide-stack.guide-stack tbody tr > :first-child { font:600 14px/1.45 var(--font-sans); color:var(--ink) }
+  .guide-prose .guide-stack td[data-label]::before { content:attr(data-label) ": "; font-weight:600; color:var(--ink) }
+}
+
+/* "On this page" on long guides (site-ui.js). Phones and tablets; wide screens keep the side list. */
+.page-jump { display:none }
+@media (max-width:880px) {
+  .page-jump:not([hidden]) { display:block; position:fixed; left:12px; bottom:max(12px, env(safe-area-inset-bottom)); z-index:40; max-width:calc(100vw - 24px) }
+  body:has(#at-consent:not(.is-away)) .page-jump:not([hidden]) { bottom:76px }
+  .page-jump > button { min-height:44px; padding:0 16px; border:1px solid var(--ink); border-radius:22px; background:var(--bg,#f6f3ef); color:var(--ink); font:600 14px/1 var(--font-sans); cursor:pointer; box-shadow:0 4px 14px -6px #39270d55 }
+  .page-jump > nav:not([hidden]) { display:block; max-height:55vh; overflow-y:auto; overscroll-behavior:contain; margin-bottom:8px; padding:4px 14px; border:1px solid var(--border); border-radius:12px; background:var(--surface,#fffdfa); box-shadow:0 12px 28px -14px #39270d55 }
+  .page-jump a { display:flex; align-items:center; min-height:44px; padding:6px 0; border-bottom:1px solid var(--border); color:var(--ink); font:500 15px/1.35 var(--font-sans); text-decoration:none }
+  .page-jump a:last-child { border-bottom:0 }
+}
+@media print { .page-jump { display:none !important } }

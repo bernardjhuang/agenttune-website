@@ -1,15 +1,122 @@
-# Names for your AI assistant or agent
+# AI assistant names: 48 ideas
 
-> Answer: Pick a short, unusual word with two or three syllables, such as Tally, Rivet or Harbor. Skip Nova, Lumen and Luma: when we asked 20 AI models to name a new assistant, those three made up 222 of 400 answers.
 
 Source: https://agent-tune.com/guides/ai-assistant-names
 [Guides](https://agent-tune.com/guides/) / Names · AI assistants and agents
 
-[Picker ↓](https://agent-tune.com/guides/ai-assistant-names#name-picker) · [All 48 names ↓](https://agent-tune.com/guides/ai-assistant-names#name-ideas) · [Names to skip ↓](https://agent-tune.com/guides/ai-assistant-names#names-ai-overuses) · [Where to set it ↓](https://agent-tune.com/guides/ai-assistant-names#where-to-set-the-name)
+## Tap a name to copy it
+
+### Calm names
+
+- Margin
+
+- Stanza
+
+- Almanac
+
+- Harbor
+
+- Patchwork
+
+- Lantern
+
+- Sextant
+
+- Satchel
+
+- Acorn
+
+- Pebble
+
+- Kettle
+
+- Button
+
+- Plumbline
+
+- Mitten
+
+- Clover
+
+- Hazelnut
+
+### Playful names
+
+- Serif
+
+- Inkwell
+
+- Mabel
+
+- Tempo
+
+- Gasket
+
+- Cricket
+
+- Sprocket
+
+- Magpie
+
+- Beagle
+
+- Doodle
+
+- Biscuit
+
+- Marmalade
+
+- Pickle
+
+- Bramble
+
+- Gadfly
+
+- Waffle
+
+- Dumpling
+
+### Sharp names
+
+- Blotter
+
+- Marlow
+
+- Tally
+
+- Docket
+
+- Rivet
+
+- Bracket
+
+- Badger
+
+- Footnote
+
+- Abacus
+
+- Primer
+
+- Trivet
+
+- Bristle
+
+- Whetstone
+
+- Nettle
+
+- Barnaby
+
+Skip Nova, Lumen and Luma: AI models suggest them all the time. None of these 48 names came up when we asked 20 models.
+
+[Check a name ↓](https://agent-tune.com/guides/ai-assistant-names#name-picker) · [Dot ↓](https://agent-tune.com/guides/ai-assistant-names#chatgpt-dot-name-ideas) · [Muse ↓](https://agent-tune.com/guides/ai-assistant-names#meta-muse-name-ideas) · [Grok Bot ↓](https://agent-tune.com/guides/ai-assistant-names#grok-bot-name-ideas)
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [our test ↗](https://agent-tune.com/research/what-ai-says-about-itself)
 
 ## Pick or check a name
+
+The picker runs in your browser. Nothing you type is saved or sent.
 
 ### All 48 names by job
 
@@ -24,7 +131,57 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2
 | Second opinions | Bristle · Bramble · Whetstone · Gadfly · Plumbline · Nettle |
 | Company | Mitten · Clover · Waffle · Dumpling · Barnaby · Hazelnut |
 
-The picker runs in your browser. Nothing you type is saved or sent.
+Next step
+
+[Give your assistant a personality to match →](https://agent-tune.com/guides/ai-personality-templates)
+
+## ChatGPT dot name ideas
+
+- Tally
+
+- Inkwell
+
+- Magpie
+
+- Harbor
+
+- Hazelnut
+
+- Bristle
+
+**To set it:** select your dot’s name or picture, then the pencil, type the name and save. The dot’s handle changes too. [Dots guide](https://agent-tune.com/guides/chatgpt-dots-name-look-behavior)
+
+## Meta Muse name ideas
+
+- Biscuit
+
+- Kettle
+
+- Marmalade
+
+- Clover
+
+- Mitten
+
+- Almanac
+
+**To set it:** tap the Assistant icon → **Identity** → **Edit** and change the name, or ask in a chat: “Change your name to Biscuit.” [Muse guide](https://agent-tune.com/guides/muse-identity-md-avatar-name)
+
+## Grok Bot name ideas
+
+- Rivet
+
+- Badger
+
+- Docket
+
+- Gadfly
+
+- Primer
+
+- Footnote
+
+**To set it:** on a computer, right-click the Bot in the sidebar → **Rename Bot**. On a phone, tap its name at the top of the chat → **Edit**, change the name and tap **Done**. [Grok Bot guide](https://agent-tune.com/guides/grokbot-personality)
 
 ## Names AI suggests too often
 
@@ -46,10 +203,6 @@ On December 29, 2026 we asked 20 models from 12 companies for a name, 20 fresh c
 Times each name came up, out of 400.
 
 If you ask a chatbot for ideas, expect one of these. Science fiction heroes are worse: 215 of 400 had the surname Voss. [See every model’s picks](https://agent-tune.com/research/what-ai-says-about-itself#names).
-
-Next step
-
-[Give your assistant a personality to match →](https://agent-tune.com/guides/ai-personality-templates)
 
 ## What makes a good name
 
@@ -127,6 +280,8 @@ You can rename a ChatGPT dot. Normal ChatGPT chats have no name setting, but you
 - [OpenAI Help: Getting started with your dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dots)
 
 - [Grok docs: Bots](https://docs.grok.com/grok-bot/bots)
+
+- [Meta Help Center: How to manage your Muse data](https://www.meta.com/help/superintelligence/2225571704857152/)
 
 - [Home Assistant: Create your own wake word](https://www.home-assistant.io/voice_control/create_wake_word/)
 

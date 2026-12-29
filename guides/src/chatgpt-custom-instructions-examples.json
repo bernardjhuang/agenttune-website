@@ -1,15 +1,15 @@
 {
   "slug": "chatgpt-custom-instructions-examples",
   "published": "2026-09-25",
-  "updated": "2026-12-22",
-  "title": "20 ChatGPT Custom Instructions Examples by Role",
-  "description": "Copy a short ChatGPT setup for your role. Includes downloadable files, three project templates and current character limits by plan.",
+  "updated": "2026-12-29",
+  "title": "ChatGPT Custom Instructions: 20 Best Examples to Copy",
+  "description": "Copy one of 20 short ChatGPT custom instructions by role, or a template for one project. Includes downloads and character limits by plan.",
   "pill": "Guide · ChatGPT",
   "scripts": [
     "/resources/tools/template-gallery.js"
   ],
-  "h1": "20 ChatGPT custom instructions examples",
-  "dek": "Copy a short ChatGPT setup for your role. Includes downloadable files, three project templates and current character limits by plan.",
+  "h1": "20 best ChatGPT custom instructions",
+  "dek": "Copy one of 20 short ChatGPT custom instructions by role, or a template for one project. Includes downloads and character limits by plan.",
   "lede": "Choose one role and copy the reply rules. Add a sentence about your work and save both in Custom Instructions. If the rules belong to just one project, use its project instructions.",
   "answer": "Choose one role and copy the reply rules. Add a sentence about your work and save both in Custom Instructions. If the rules belong to just one project, use its project instructions.",
   "sections": [
@@ -56,6 +56,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "note": "New headline."
+    },
     {
       "date": "2026-12-22",
       "note": "Linked 13 of the role examples to a longer version with an output format and limits."
@@ -107,7 +111,7 @@
   "promptModel": "gpt-astra",
   "promptDestination": "chatgpt-custom",
   "focus": {
-    "accent": "Custom Instructions",
+    "accent": "custom instructions",
     "sourceLabel": "OpenAI help",
     "steps": "<p><a href=\"#twenty-role-blocks\">Choose a role (20)</a> · <a href=\"#chatgpt-project-instruction-starters\">Rules for one project</a></p>"
   },

@@ -172,7 +172,7 @@
     var searchWrap = el('label', 'at-gallery-search-label', 'Filter templates');
     var searchInp = el('input');
     searchInp.type = 'search';
-    searchInp.placeholder = roles ? 'Try student, designer or scheduler' : 'Search by role or task';
+    searchInp.placeholder = 'Search by role or task';
     searchWrap.appendChild(searchInp);
     row.appendChild(searchWrap);
 

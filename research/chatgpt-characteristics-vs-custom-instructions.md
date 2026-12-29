@@ -9,9 +9,9 @@ Runs in your browser. Illustrations plus 32 archived API replies.
 
 ## Next
 
-- [How to change ChatGPT’s personality: presets, rules and voice](https://agent-tune.com/guides/chatgpt-personality-settings)
-- [20 ChatGPT custom instructions examples](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
-- [Custom instructions generator: your reply rules, ready to paste](https://agent-tune.com/tools/custom-instructions-generator)
+- [Change ChatGPT’s personality](https://agent-tune.com/guides/chatgpt-personality-settings)
+- [20 best ChatGPT custom instructions](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
+- [ChatGPT personality prompt generator](https://agent-tune.com/tools/custom-instructions-generator)
 
 ## Choose the control for the problem
 

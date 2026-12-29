@@ -1,17 +1,11 @@
 # How to change Claude Code's personality.
 
-> Answer: Run /output-style concise for shorter replies. For your own wording, save a Markdown file in ~/.claude/output-styles/ with keep-coding-instructions: true, restart Claude Code and pick it with /output-style. Keep ./CLAUDE.md for build and test commands.
+> Answer: Claude Code has four built-in styles besides Default. Type this in a session, or run `/output-style` with no name to see the list.
 
 Source: https://agent-tune.com/guides/claude-code-personality
 [Guides](https://agent-tune.com/guides/) / Guide · Claude Code
 
-[Save your own style](https://agent-tune.com/guides/claude-code-personality#save-an-output-style) · [Which file wins?](https://agent-tune.com/guides/claude-code-personality#four-instruction-layers) · [One-command install](https://agent-tune.com/guides/claude-code-personality#install-a-ready-made-style)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Claude Code docs ↗](https://code.claude.com/docs/en/output-styles)
-
 ## Try a built-in style first
-
-Claude Code has four built-in styles besides Default. Type this in a session, or run `/output-style` with no name to see the list.
 
 Paste into: a Claude Code session
 
@@ -27,6 +21,12 @@ Paste into: a Claude Code session
 | Learning | Adds the same notes and leaves small pieces of code for you to write. |
 
 The new style applies from your next message ([Claude Code docs](https://code.claude.com/docs/en/output-styles)). None of them fit? Save your own below.
+
+Run /output-style concise for shorter replies. For your own wording, save a Markdown file in ~/.claude/output-styles/ with keep-coding-instructions: true, restart Claude Code and pick it with /output-style. Keep ./CLAUDE.md for build and test commands.
+
+[Save your own style](https://agent-tune.com/guides/claude-code-personality#save-an-output-style) · [Which file wins?](https://agent-tune.com/guides/claude-code-personality#four-instruction-layers) · [One-command install](https://agent-tune.com/guides/claude-code-personality#install-a-ready-made-style)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Claude Code docs ↗](https://code.claude.com/docs/en/output-styles)
 
 ## Save this output style for Claude Code
 

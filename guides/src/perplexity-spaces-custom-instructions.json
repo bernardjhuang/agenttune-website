@@ -5,7 +5,7 @@
   "title": "Perplexity Spaces Are Now Projects: Custom Instructions",
   "description": "Perplexity renamed Spaces to Projects. Set Project instructions (8,000 characters) and personal custom instructions, plus 5 copy-paste citation templates.",
   "pill": "Guide · Perplexity Projects",
-  "h1": "Perplexity Projects (formerly Spaces) custom instructions: setup, citation rules & 5 templates.",
+  "h1": "Perplexity Projects: 5 instruction templates",
   "dek": "Set how Perplexity ranks primary sources, flags conflicting citations, and formats answers globally or per Project.",
   "lede": "Perplexity pairs live web search with AI answers, so without guidance it often leans on thin blog posts or pads replies with generic intros. Set everyday tone in <strong>Settings → Personalization → Custom instructions</strong>, and put source-quality rules in each <strong>Project’s instructions</strong> (up to 8,000 characters). Perplexity used to call Projects Spaces.",
   "answer": "Put everyday tone and formatting rules in Perplexity Settings → Personalization → Custom instructions, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) in a Project's instructions: open the project, then See all settings → General → Instructions (up to 8,000 characters). Perplexity used to call Projects Spaces.",

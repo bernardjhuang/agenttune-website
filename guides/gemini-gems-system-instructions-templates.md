@@ -1,15 +1,31 @@
-# Gemini Gems are now skills: 20 templates to paste.
+# Gemini Gems are now skills: 20 templates
 
-> Answer: Google removed Gems for personal accounts on December 17, 2026 and recreated them as skills. To make one, choose Customize → Skills → Create → Create manually, then paste a template below as the skill's instructions. For everyday rules, use Settings → Personal Intelligence → Instructions for Gemini. Work accounts keep Gems until March 2027 and school accounts until June 2027; the same templates work there as Gem instructions.
+> Answer: Google turned personal Gems into skills. Yours are under Customize → Skills on gemini.google.com. To make a new skill, choose Create → Create manually and paste a template below.
 
 Source: https://agent-tune.com/guides/gemini-gems-system-instructions-templates
 Guide · Gemini
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 29, 2026
 
-## Quick pick: Top Gemini skills & Saved Info downloads.
+## Where did my Gemini Gems go?
 
-Google [moved personal accounts from Gems to skills](https://support.google.com/gemini/answer/18560919). To make a skill, open gemini.google.com and choose Customize in the sidebar (look under More if it is missing). Then choose Skills → Create → Create manually, add a name and a description, paste a template below as the instructions and choose Create. On a work or school account that still has Gems, paste the same text as the Gem's instructions. More in the [setup steps](https://agent-tune.com/guides/gemini-personality#skills-and-gems).
+For personal accounts (18 and over), Google removed Gems on December 17, 2026 and [recreated them as skills](https://support.google.com/gemini/answer/18560919).
+
+**Find them:** open gemini.google.com and choose **Customize → Skills** in the sidebar. No Customize? Look under **More**. In a chat, type `/` and pick the skill. Some accounts use `@`.
+
+**If one is missing or not working:**
+
+- Check that you’re signed in to the Google Account that had the Gem.
+- A Gem someone shared with you appears under **All** as inactive. Review and accept it.
+- If a skill is off, open it and choose **More → Activate** ([Google’s steps](https://support.google.com/gemini/answer/17094296)).
+- Some Gem files did not move: audio, video, zip and other compressed files, GitHub files and old Office files (.doc, .xls, .ppt). If a Gem had more than 100 MB of files, the largest were left out. Kept a copy? [Google explains how to add files to a skill](https://support.google.com/gemini/answer/18560919).
+- Still gone? Make a new skill and paste in your old instructions or a template below.
+
+**Work and school accounts** keep Gems for now: until March 2027 for work and nonprofit accounts, and June 2027 for school accounts. Under 18? Your Gems move later, on a date Google has not given.
+
+## Quick pick: top Gemini skills and Saved Info downloads
+
+To make a skill, open gemini.google.com and choose Customize in the sidebar (look under More if it is missing). Then choose Skills → Create → Create manually, add a name and a description, paste a template below as the instructions and choose Create. On a work or school account that still has Gems, paste the same text as the Gem's instructions. More in the [setup steps](https://agent-tune.com/guides/gemini-personality#skills-and-gems).
 
 **Not sure where to start?** Use template 1 for every chat. Add template 2 if you check facts in Gemini, or template 3 if you review code. Test one before you add the next.
 
@@ -21,11 +37,7 @@ Google [moved personal accounts from Gems to skills](https://support.google.com/
 | Workspace GEMINI.md | `Gemini CLI` | [View](https://agent-tune.com/guides/gemini-gems-system-instructions-templates#4-workspace-gemini-md) · [.md](https://agent-tune.com/resources/gemini/gemini-md-workspace.md) |
 | 16 more skills & rules | Docs, Gmail, Study & SQL | [Jump ↓](https://agent-tune.com/guides/gemini-gems-system-instructions-templates#sixteen-more-gemini-gems-and-rules) |
 
-Next step
-
-[How to change Gemini's personality (app vs AI Overview) →](https://agent-tune.com/guides/gemini-personality)
-
-## 1. Saved Info Global Default (Personal Intelligence).
+## 1. Saved Info Global Default (Personal Intelligence)
 
 Paste into: Gemini → Settings → Personal Intelligence → Instructions for Gemini
 
@@ -42,7 +54,7 @@ Paste into: Gemini → Settings → Personal Intelligence → Instructions for G
 Explain whether HTTP/3 requires TCP, in under 60 words.
 ```
 
-## 2. No-Fluff Search & Fact Brief (skill).
+## 2. No-Fluff Search & Fact Brief (skill)
 
 Paste into: Gemini → Customize → Skills → Create → Instructions
 
@@ -59,7 +71,7 @@ Direct research assistant for fast fact-checking without padding.
 
 [Download .md](https://agent-tune.com/resources/gemini/gem-no-fluff-search-brief.md)
 
-## 3. Senior Code & Architecture Reviewer (skill).
+## 3. Senior Code & Architecture Reviewer (skill)
 
 Paste into: Gemini → Customize → Skills → Create → Instructions
 
@@ -76,7 +88,7 @@ Pragmatic staff engineer reviewing code, SQL, and architecture.
 
 [Download .md](https://agent-tune.com/resources/gemini/gem-senior-code-reviewer.md)
 
-## 4. Workspace GEMINI.md (Gemini CLI & Code Assist).
+## 4. Workspace GEMINI.md (Gemini CLI & Code Assist)
 
 Paste into: GEMINI.md in your project
 
@@ -93,7 +105,7 @@ Paste into: GEMINI.md in your project
 
 [Download .md](https://agent-tune.com/resources/gemini/gemini-md-workspace.md)
 
-## Sixteen more Gemini skills & Saved Info presets.
+## Sixteen more Gemini skills & Saved Info presets
 
 ### 5. Docs & Drive Synthesizer (skill)
 
@@ -209,6 +221,8 @@ Yes. Work accounts keep Gems until March 2027 and school accounts until June 202
 
 ## What changed
 
+- December 29, 2026 Added where Gems went and what to check if one is missing.
+
 - December 22, 2026 Added a short note on which template to try first.
 
 - December 21, 2026 Google removed personal Gems on December 17, 2026. Rewrote the steps and labels for skills (Customize → Skills → Create → Create manually). Gem instructions still apply to work and school accounts.
@@ -218,6 +232,8 @@ Yes. Work accounts keep Gems until March 2027 and school accounts until June 202
 ## Sources
 
 - [Google Gemini Help: moving from Gems to skills](https://support.google.com/gemini/answer/18560919)
+
+- [Google Gemini Help: create and manage skills](https://support.google.com/gemini/answer/17094296)
 
 - [Google Gemini Help: Personal Intelligence](https://support.google.com/gemini/answer/16598625)
 

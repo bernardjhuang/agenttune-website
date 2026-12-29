@@ -1,17 +1,11 @@
-# How to change ChatGPT’s personality: presets, rules and voice
+# Change ChatGPT’s personality
 
-> Answer: Open Settings → Personalization → Base style and tone to choose a preset. Use Custom Instructions for everyday reply preferences and project instructions for one project.
+> Answer: Paste into: ChatGPT → Settings → Personalization → Custom instructions · limit 1,500 characters (Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education)
 
 Source: https://agent-tune.com/guides/chatgpt-personality-settings
 [Guides](https://agent-tune.com/guides/) / Guide · OpenAI ChatGPT
 
-[Compare the 7 presets](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-personality-presets) · [Pick a role template](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
-
 ## Paste this into ChatGPT Custom Instructions
-
-Paste into: ChatGPT → Settings → Personalization → Custom instructions · limit 1,500 characters (Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education)
 
 ```markdown
 - Give the recommendation in your first sentence, then the main reason.
@@ -32,6 +26,12 @@ Should I rewrite our small internal app in Rust?
 ```
 
 **Expect:** the first sentence is a yes, no or conditional recommendation, there is no compliment or "Would you like me to" closer, and assumptions are labelled. If not, see [why a saved rule has no effect](https://agent-tune.com/guides/chatgpt-personality-settings#writing-samples-and-projects-override).
+
+Open Settings → Personalization → Base style and tone to choose a preset. Use Custom Instructions for everyday reply preferences and project instructions for one project.
+
+[Compare the 7 presets](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-personality-presets) · [Make it brutally honest](https://agent-tune.com/guides/chatgpt-personality-settings#brutally-honest-or-rude) · [Pick a role template](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 ## The 7 ChatGPT personality presets
 
@@ -58,6 +58,18 @@ On the same Personalization page, set [warmth, enthusiasm, headers and lists, or
 Next step
 
 [Which AI Model Matches Your Style? (25 families) →](https://agent-tune.com/tests/which-ai-matches-you)
+
+## How to make ChatGPT brutally honest or rude
+
+For honest feedback, pick **Candid**: OpenAI calls it direct and encouraging. For attitude, pick **Cynical**: sarcastic and dry, with teasing that isn’t hostile. Set either one under **Settings → Personalization → Base style and tone**.
+
+For harsher feedback on your work, add the rule below. We haven’t tested it.
+
+Paste into: ChatGPT → Settings → Personalization → Custom instructions
+
+```markdown
+Be brutally honest about my work. Start with the biggest problem, in plain words. No compliments, softening or pep talk. Say how to fix it. If something is good, say so in one line. Criticize the work, never me.
+```
 
 ## Which setting should you change?
 
@@ -162,6 +174,8 @@ OpenAI does not label any voice as British. It says more English voices, includi
 Try saving “End after answering my question. Only ask a follow-up if you need more information to answer.”
 
 ## What changed
+
+- December 29, 2026 Added how to make ChatGPT brutally honest or rude, with a rule to paste.
 
 - December 22, 2026 Added a table of the seven presets and a section on Characteristics. Matched the voice descriptions to OpenAI’s page. Noted that presets do not apply to Live voice.
 

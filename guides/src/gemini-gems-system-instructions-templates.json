@@ -1,46 +1,51 @@
 {
   "slug": "gemini-gems-system-instructions-templates",
   "published": "2026-11-23",
-  "updated": "2026-12-22",
+  "updated": "2026-12-29",
   "title": "Gemini Gems Are Now Skills: 20 Prompt Templates",
-  "h1": "Gemini Gems are now skills: 20 templates to paste.",
+  "h1": "Gemini Gems are now skills: 20 templates",
   "dek": "Google turned personal Gems into skills in December 2026. Here are 20 copy-paste templates for skills, Instructions for Gemini and Gemini CLI, plus 4 .md downloads.",
   "description": "Personal Gems became skills in Dec 2026. Get 20 copy-paste templates for Gemini skills, Instructions for Gemini and GEMINI.md, with .md downloads.",
   "pill": "Guide · Gemini",
-  "lede": "Google removed Gems for personal accounts on December 17, 2026 and recreated them as skills. To make one, choose Customize → Skills → Create → Create manually, then paste a template below as the skill's instructions. For everyday rules, use Settings → Personal Intelligence → Instructions for Gemini. Work accounts keep Gems until March 2027 and school accounts until June 2027; the same templates work there as Gem instructions.",
-  "answer": "Google removed Gems for personal accounts on December 17, 2026 and recreated them as skills. To make one, choose Customize → Skills → Create → Create manually, then paste a template below as the skill's instructions. For everyday rules, use Settings → Personal Intelligence → Instructions for Gemini. Work accounts keep Gems until March 2027 and school accounts until June 2027; the same templates work there as Gem instructions.",
+  "lede": "Google turned personal Gems into skills. Yours are under Customize → Skills on gemini.google.com. To make a new skill, choose Create → Create manually and paste a template below.",
+  "answer": "Google turned personal Gems into skills. Yours are under Customize → Skills on gemini.google.com. To make a new skill, choose Create → Create manually and paste a template below.",
   "scripts": [
     "/resources/tools/template-gallery.js"
   ],
   "sections": [
     {
+      "id": "where-did-my-gemini-gems-go",
+      "h2": "Where did my Gemini Gems go?",
+      "html": "<p>For personal accounts (18 and over), Google removed Gems on December 17, 2026 and <a href=\"https://support.google.com/gemini/answer/18560919\">recreated them as skills</a>.</p><p><strong>Find them:</strong> open gemini.google.com and choose <strong>Customize → Skills</strong> in the sidebar. No Customize? Look under <strong>More</strong>. In a chat, type <code>/</code> and pick the skill. Some accounts use <code>@</code>.</p><p><strong>If one is missing or not working:</strong></p><ul><li>Check that you’re signed in to the Google Account that had the Gem.</li><li>A Gem someone shared with you appears under <strong>All</strong> as inactive. Review and accept it.</li><li>If a skill is off, open it and choose <strong>More → Activate</strong> (<a href=\"https://support.google.com/gemini/answer/17094296\">Google’s steps</a>).</li><li>Some Gem files did not move: audio, video, zip and other compressed files, GitHub files and old Office files (.doc, .xls, .ppt). If a Gem had more than 100 MB of files, the largest were left out. Kept a copy? <a href=\"https://support.google.com/gemini/answer/18560919\">Google explains how to add files to a skill</a>.</li><li>Still gone? Make a new skill and paste in your old instructions or a template below.</li></ul><p><strong>Work and school accounts</strong> keep Gems for now: until March 2027 for work and nonprofit accounts, and June 2027 for school accounts. Under 18? Your Gems move later, on a date Google has not given.</p>"
+    },
+    {
       "id": "gemini-picker-table",
-      "h2": "Quick pick: Top Gemini skills & Saved Info downloads.",
-      "html": "<p>Google <a href=\"https://support.google.com/gemini/answer/18560919\">moved personal accounts from Gems to skills</a>. To make a skill, open gemini.google.com and choose Customize in the sidebar (look under More if it is missing). Then choose Skills → Create → Create manually, add a name and a description, paste a template below as the instructions and choose Create. On a work or school account that still has Gems, paste the same text as the Gem's instructions. More in the <a href=\"/guides/gemini-personality#skills-and-gems\">setup steps</a>.</p><p><strong>Not sure where to start?</strong> Use template 1 for every chat. Add template 2 if you check facts in Gemini, or template 3 if you review code. Test one before you add the next.</p><div id=\"at-template-gallery-meta\" data-platform=\"gemini\" data-generator=\"/tools/custom-instructions-generator#target=gemini-gems\" hidden></div><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Template</th><th scope=\"col\">Surface</th><th scope=\"col\">Jump / Download</th></tr></thead><tbody><tr><th scope=\"row\">Saved Info Global Default</th><td><code>Personal Intelligence</code></td><td><a href=\"#1-saved-info-global-default\">View</a> · <a href=\"/resources/gemini/saved-info-concise-default.md\" download>.md</a></td></tr><tr><th scope=\"row\">No-Fluff Search Brief skill</th><td><code>Skill</code></td><td><a href=\"#2-no-fluff-search-brief-gem\">View</a> · <a href=\"/resources/gemini/gem-no-fluff-search-brief.md\" download>.md</a></td></tr><tr><th scope=\"row\">Senior Code Reviewer skill</th><td><code>Skill</code></td><td><a href=\"#3-senior-code-reviewer-gem\">View</a> · <a href=\"/resources/gemini/gem-senior-code-reviewer.md\" download>.md</a></td></tr><tr><th scope=\"row\">Workspace GEMINI.md</th><td><code>Gemini CLI</code></td><td><a href=\"#4-workspace-gemini-md\">View</a> · <a href=\"/resources/gemini/gemini-md-workspace.md\" download>.md</a></td></tr><tr><th scope=\"row\">16 more skills &amp; rules</th><td>Docs, Gmail, Study &amp; SQL</td><td><a href=\"#sixteen-more-gemini-gems-and-rules\">Jump ↓</a></td></tr></tbody></table></div>"
+      "h2": "Quick pick: top Gemini skills and Saved Info downloads",
+      "html": "<p>To make a skill, open gemini.google.com and choose Customize in the sidebar (look under More if it is missing). Then choose Skills → Create → Create manually, add a name and a description, paste a template below as the instructions and choose Create. On a work or school account that still has Gems, paste the same text as the Gem's instructions. More in the <a href=\"/guides/gemini-personality#skills-and-gems\">setup steps</a>.</p><p><strong>Not sure where to start?</strong> Use template 1 for every chat. Add template 2 if you check facts in Gemini, or template 3 if you review code. Test one before you add the next.</p><div id=\"at-template-gallery-meta\" data-platform=\"gemini\" data-generator=\"/tools/custom-instructions-generator#target=gemini-gems\" hidden></div><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Template</th><th scope=\"col\">Surface</th><th scope=\"col\">Jump / Download</th></tr></thead><tbody><tr><th scope=\"row\">Saved Info Global Default</th><td><code>Personal Intelligence</code></td><td><a href=\"#1-saved-info-global-default\">View</a> · <a href=\"/resources/gemini/saved-info-concise-default.md\" download>.md</a></td></tr><tr><th scope=\"row\">No-Fluff Search Brief skill</th><td><code>Skill</code></td><td><a href=\"#2-no-fluff-search-brief-gem\">View</a> · <a href=\"/resources/gemini/gem-no-fluff-search-brief.md\" download>.md</a></td></tr><tr><th scope=\"row\">Senior Code Reviewer skill</th><td><code>Skill</code></td><td><a href=\"#3-senior-code-reviewer-gem\">View</a> · <a href=\"/resources/gemini/gem-senior-code-reviewer.md\" download>.md</a></td></tr><tr><th scope=\"row\">Workspace GEMINI.md</th><td><code>Gemini CLI</code></td><td><a href=\"#4-workspace-gemini-md\">View</a> · <a href=\"/resources/gemini/gemini-md-workspace.md\" download>.md</a></td></tr><tr><th scope=\"row\">16 more skills &amp; rules</th><td>Docs, Gmail, Study &amp; SQL</td><td><a href=\"#sixteen-more-gemini-gems-and-rules\">Jump ↓</a></td></tr></tbody></table></div>"
     },
     {
       "id": "1-saved-info-global-default",
-      "h2": "1. Saved Info Global Default (Personal Intelligence).",
+      "h2": "1. Saved Info Global Default (Personal Intelligence)",
       "html": "<p class=\"guide-snippet-dest\">Paste into: Gemini → Settings → Personal Intelligence → Instructions for Gemini</p><div class=\"guide-snippet\" data-dest=\"Gemini → Settings → Personal Intelligence → Instructions for Gemini\" data-app=\"Gemini\">- Start with a direct recommendation or takeaway in the first two lines.\n- Skip small talk, disclaimers, and trailing 'Would you like me to...' offers.\n- Correct flawed assumptions and say when you don't know instead of guessing.\n- Use tables or 1-line bullets only when comparing 3+ items.</div><p><a href=\"/resources/gemini/saved-info-concise-default.md\" download>Download .md</a> · Test prompt:</p><div class=\"guide-snippet\" data-guide-kind=\"question\">Explain whether HTTP/3 requires TCP, in under 60 words.</div>"
     },
     {
       "id": "2-no-fluff-search-brief-gem",
-      "h2": "2. No-Fluff Search & Fact Brief (skill).",
+      "h2": "2. No-Fluff Search & Fact Brief (skill)",
       "html": "<p class=\"guide-snippet-dest\">Paste into: Gemini → Customize → Skills → Create → Instructions</p><div class=\"guide-snippet\" data-dest=\"Gemini → Customize → Skills → Create → Instructions\" data-app=\"Gemini\">## Role\nDirect research assistant for fast fact-checking without padding.\n\n## Instructions\n1. Lead with a direct Yes/No or numeric answer in sentence one.\n2. Give exact dates, versions, and caveats in 3 to 5 tight bullets.\n3. Flag conflicting sources or missing data clearly.\n4. Stay under 160 words unless asked for detail.</div><p><a href=\"/resources/gemini/gem-no-fluff-search-brief.md\" download>Download .md</a></p>"
     },
     {
       "id": "3-senior-code-reviewer-gem",
-      "h2": "3. Senior Code & Architecture Reviewer (skill).",
+      "h2": "3. Senior Code & Architecture Reviewer (skill)",
       "html": "<p class=\"guide-snippet-dest\">Paste into: Gemini → Customize → Skills → Create → Instructions</p><div class=\"guide-snippet\" data-dest=\"Gemini → Customize → Skills → Create → Instructions\" data-app=\"Gemini\">## Role\nPragmatic staff engineer reviewing code, SQL, and architecture.\n\n## Instructions\n1. Catch correctness bugs, security flaws, race conditions, and N+1 queries before style.\n2. Cite exact lines and give a minimal fix for each issue.\n3. Note untested edge cases or unverified assumptions.\n4. Skip generic praise and closing filler.</div><p><a href=\"/resources/gemini/gem-senior-code-reviewer.md\" download>Download .md</a></p>"
     },
     {
       "id": "4-workspace-gemini-md",
-      "h2": "4. Workspace GEMINI.md (Gemini CLI & Code Assist).",
+      "h2": "4. Workspace GEMINI.md (Gemini CLI & Code Assist)",
       "html": "<p class=\"guide-snippet-dest\">Paste into: GEMINI.md in your project</p><div class=\"guide-snippet\" data-dest=\"GEMINI.md in your project\" data-app=\"Gemini CLI\">## Engineering Workflow\n- Read existing files, schemas, and tests before editing.\n- Keep changes focused; preserve unrelated comments and contracts.\n- Run test and lint checks after your final edit and report exact results.\n\n## Communication\n- Lead with changed files, root cause fixed, and test status.\n- Flag ambiguity or missing setup right away.</div><p><a href=\"/resources/gemini/gemini-md-workspace.md\" download>Download .md</a></p>"
     },
     {
       "id": "sixteen-more-gemini-gems-and-rules",
-      "h2": "Sixteen more Gemini skills & Saved Info presets.",
+      "h2": "Sixteen more Gemini skills & Saved Info presets",
       "html": "<h3>8. Plain-English Science Explainer (Saved Info)</h3><div class=\"guide-snippet\">Explain technical terms simply on first use. Separate lab/animal studies from human trials; cite sample sizes and limits.</div><h3>9. Voice Mode Concise Companion (Saved Info)</h3><div class=\"guide-snippet\">Keep answers spoken-friendly: under 75 words, short sentences, no URLs read aloud, no Markdown symbols.</div><h3>10. Spreadsheet Formula Helper (skill)</h3><div class=\"guide-snippet\">Give the working Sheets/Excel formula first (XLOOKUP, FILTER, QUERY over nested IFs), note blank/error cases, and show one sample row.</div><h3>11. YouTube Transcript Clipper (skill)</h3><div class=\"guide-snippet\">Pull the top 5 useful claims with timestamps. Separate real demos from sponsor reads or opinions.</div><h3>12. Natural Bilingual Translator (skill)</h3><div class=\"guide-snippet\">Translate meaning and tone naturally, not literally. Give the clean translation first, plus up to 2 short nuance notes.</div><h3>13. Finance &amp; Fee Checker (skill)</h3><div class=\"guide-snippet\">Break down recurring fees, effective APR, and break-even dates in plain numbers. Ask for missing tax or timeline inputs instead of guessing.</div><h3>14. Exam &amp; Flashcard Coach (skill)</h3><div class=\"guide-snippet\">Quiz me one concept at a time. Check my answer for missing cause-and-effect, give 1 hint if needed, and track missed topics.</div><h3>15. Travel &amp; Transit Planner (skill)</h3><div class=\"guide-snippet\">Compare hotel and transit picks by commute time, cancellation rules, and total post-fee price in a compact table.</div><h3>16. Meeting Pre-Read Condenser (skill)</h3><div class=\"guide-snippet\">Turn rough notes into a 1-page brief: Context (2 lines), Decision Needed, Options Table, Recommended Path.</div><h3>17. Android Quick Voice Rules (Saved Info)</h3><div class=\"guide-snippet\">For hands-free questions, give the exact fact or unit conversion in the first phrase with no follow-up trivia.</div><h3>18. Accessibility &amp; Contrast Checker (skill)</h3><div class=\"guide-snippet\">Audit HTML/CSS for WCAG AA contrast, focus rings, label bindings, and 44px tap targets. List CSS fixes first.</div><h3>19. Post-Mortem Analyst (skill)</h3><div class=\"guide-snippet\">Separate Triggering Change, Underlying Conditions, Detection Delay, and Durable Fix without blame.</div><h3>20. Weekly Review Mirror (skill)</h3><div class=\"guide-snippet\">Ask at most three sharp questions, compare finished work vs. Monday goals, and pick one thing to drop next week.</div>",
       "lead": "<h3>5. Docs &amp; Drive Synthesizer (skill)</h3><div class=\"guide-snippet\">Extract Decision Reached, Open Questions, Owners, and Deadlines in a 4-row table. Never invent action items not in the doc.</div><h3>6. Gmail Inbox Triage (skill)</h3><div class=\"guide-snippet\">Output Sender &amp; Urgency, Core Request (1 sentence), Missing Info, and a 3-sentence Draft Reply in plain English.</div><h3>7. Strategy Devil's Advocate (skill)</h3><div class=\"guide-snippet\">Name the 3 likeliest ways this plan fails before suggesting tweaks. Propose one cheap 48-hour test.</div>",
       "collapse": "Show 13 more skills and rules"
@@ -66,6 +71,10 @@
       "href": "https://support.google.com/gemini/answer/18560919"
     },
     {
+      "label": "Google Gemini Help: create and manage skills",
+      "href": "https://support.google.com/gemini/answer/17094296"
+    },
+    {
       "label": "Google Gemini Help: Personal Intelligence",
       "href": "https://support.google.com/gemini/answer/16598625"
     }
@@ -89,6 +98,10 @@
   ],
   "changelog": [
     {
+      "date": "2026-12-29",
+      "note": "Added where Gems went and what to check if one is missing."
+    },
+    {
       "date": "2026-12-22",
       "note": "Added a short note on which template to try first."
     },
@@ -100,10 +113,5 @@
       "date": "2026-11-23",
       "note": "Created 20-template Gemini Saved Info, Custom Gems, and GEMINI.md gallery with No-Fluff Search Brief starter and .md downloads."
     }
-  ],
-  "nextStep": {
-    "label": "How to change Gemini's personality (app vs AI Overview)",
-    "href": "/guides/gemini-personality",
-    "kicker": "Next step"
-  }
+  ]
 }

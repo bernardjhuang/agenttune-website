@@ -1,17 +1,17 @@
-# Custom instructions character limits: will your text fit?
+# Custom instructions limits: will your text fit?
 
-> Answer: ChatGPT allows 1,500 characters on Free and Go, or 5,000 on Plus, Pro, Business, Enterprise and Education. Codex uses a combined 32 KiB budget by default.
+> Answer: Counting happens in your browser.
 
 Source: https://agent-tune.com/guides/ai-custom-instructions-character-limits
 [Guides](https://agent-tune.com/guides/) / Character counter
 
-[Compare limits](https://agent-tune.com/guides/ai-custom-instructions-character-limits#platform-character-limits-table) · [Try a short template](https://agent-tune.com/guides/ai-custom-instructions-character-limits#universal-580-char-template)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
-
 ## Check your draft
 
-Counting happens in your browser.
+ChatGPT allows 1,500 characters on Free and Go, or 5,000 on Plus, Pro, Business, Enterprise and Education. Codex uses a combined 32 KiB budget by default.
+
+[Compare limits](https://agent-tune.com/guides/ai-custom-instructions-character-limits#platform-character-limits-table) · [Try a short template](https://agent-tune.com/guides/ai-custom-instructions-character-limits#universal-580-char-template)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 ## Which limit applies?
 
@@ -23,9 +23,11 @@ Counting happens in your browser.
 
 Checked December 22, 2026 against [OpenAI’s plan limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions) and the [Codex file guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
 
-**Using another field?** Custom GPTs, Projects, Claude, Perplexity, Gemini, Muse, Grok and Cursor have different editors. Perplexity Projects (formerly Spaces) allow up to 8,000 characters under Project settings → General. Choose “My own limit” and enter the character count shown in that editor. If you see no limit, try the short template below before adding rules.
+**Using another field?** Projects, Claude, Perplexity, Gemini, Muse, Grok and Cursor have different editors. Perplexity Projects (formerly Spaces) allow up to 8,000 characters under Project settings → General. Choose “My own limit” and enter the character count shown in that editor. If you see no limit, try the short template below before adding rules.
 
-We found no character limit on the help pages for [Claude’s Instructions](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features) or [Instructions for Gemini](https://support.google.com/gemini/answer/16598625?hl=en). If you use the same rules everywhere, 1,500 characters fits every ChatGPT plan.
+**Had a custom GPT?** OpenAI [retired custom GPTs](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq) on December 11, 2026. Some Enterprise and FedRAMP workspaces have until February 28, 2027. Put your instructions in a [ChatGPT project](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) instead: open it, then ••• → **Project settings** → **Instructions**.
+
+We found no character limit on the help pages for [Claude’s Instructions](https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features) or [Instructions for Gemini](https://support.google.com/gemini/answer/16598625?hl=en). If you use the same rules everywhere, 1,500 characters fits every ChatGPT plan.
 
 Next step
 
@@ -84,9 +86,9 @@ Want proof that wording matters? [Compare the two deadline replies](https://agen
 
 Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000.
 
-### What is the character limit for Custom GPTs and ChatGPT Projects?
+### What is the character limit for ChatGPT Projects and custom GPTs?
 
-Check the counter in the project or GPT editor. The plan limits above apply to the Custom Instructions field.
+We found no limit for project instructions on OpenAI’s help page, so go by the box in your app. OpenAI retired custom GPTs on December 11, 2026. Some Enterprise and FedRAMP workspaces have until February 28, 2027.
 
 ### What is the byte limit for OpenAI Codex AGENTS.md?
 
@@ -97,6 +99,8 @@ The default combined limit is 32,768 UTF-8 bytes. Check project_doc_max_bytes fo
 Start with one or two rules that apply in every chat. Move project details to the relevant project or conversation.
 
 ## What changed
+
+- December 29, 2026 OpenAI retired custom GPTs, so this page now points to projects.
 
 - December 22, 2026 Added a before-and-after example of trimming a draft, with character counts. Rechecked the ChatGPT limits against OpenAI’s page.
 
@@ -112,9 +116,13 @@ Start with one or two rules that apply in every chat. Move project details to th
 
 - [ChatGPT & Codex Docs: AGENTS.md configuration](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
-- [Anthropic Help Center: Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)
+- [OpenAI Help: Custom GPT retirement and migration FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)
 
-- [Meta Help Center: Personalize your assistant in Meta Muse](https://www.meta.com/help/superintelligence/2225571704857152/)
+- [OpenAI Help: Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
+
+- [Anthropic Help Center: Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features)
+
+- [Meta Help Center: How to manage your Muse data](https://www.meta.com/help/superintelligence/2225571704857152/)
 
 ## Keep going
 

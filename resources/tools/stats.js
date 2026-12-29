@@ -71,6 +71,11 @@
   }
   for (const t of document.querySelectorAll('.st-embed textarea')) t.addEventListener('focus', () => t.select());
   for (const d of document.querySelectorAll('.st-embed')) d.addEventListener('toggle', () => { if (d.open) { track('stats_embed'); d.querySelector('textarea').focus(); } });
+  // "Copy with source" under the byline; without this script the link goes to the citation.
+  for (const a of document.querySelectorAll('[data-copy-text]')) a.addEventListener('click', (e) => { e.preventDefault(); copy(a.dataset.copyText, 'Quote and source copied'); track('stats_copy'); });
+  // Drop the "swipe sideways" hint from any table that already fits.
+  const swipes = () => { for (const p of document.querySelectorAll('[data-swipe]')) { const w = p.nextElementSibling; p.hidden = w.scrollWidth <= w.clientWidth + 1; } };
+  if (document.querySelector('[data-swipe]')) { swipes(); addEventListener('resize', swipes); }
   const cite = document.querySelector('[data-cite]');
   if (cite) { const x = el('button', { type: 'button', className: 'st-action', textContent: 'Copy citation' }); x.addEventListener('click', () => { copy(cite.textContent.trim(), 'Citation copied'); track('stats_cite'); }); cite.after(x); }
 

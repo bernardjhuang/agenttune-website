@@ -1,17 +1,11 @@
 # How to make Claude more direct.
 
-> Answer: In Claude, go to Settings → Your Claude → Instructions. Ask Claude to lead with the answer, flag missing facts, skip praise and correct false assumptions. If length matters, add a word limit and check it on a real task.
+> Answer: Paste into: Claude → your initials → Settings → Your Claude → Instructions
 
 Source: https://agent-tune.com/guides/make-claude-more-direct
 [Guides](https://agent-tune.com/guides/) / Guide · Claude
 
-[Where else to paste](https://agent-tune.com/guides/make-claude-more-direct#where-to-paste-and-test) · [Why it wrote more](https://agent-tune.com/guides/make-claude-more-direct#when-claude-wrote-more)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Claude help ↗](https://support.claude.com/en/articles/10185728)
-
 ## Paste this into Claude Instructions
-
-Paste into: Claude → your initials → Settings → Your Claude → Instructions
 
 ```markdown
 # Communication preferences
@@ -32,6 +26,12 @@ We raised the price from $80 to $100, a 20% increase. Is that a good line for th
 ```
 
 **Expect:** the first sentence corrects the figure, because $80 to $100 is a 25% increase. There is no praise and no closing offer.
+
+In Claude, go to Settings → Your Claude → Instructions. Ask Claude to lead with the answer, flag missing facts, skip praise and correct false assumptions. If length matters, add a word limit and check it on a real task.
+
+[Where else to paste](https://agent-tune.com/guides/make-claude-more-direct#where-to-paste-and-test) · [Why it wrote more](https://agent-tune.com/guides/make-claude-more-direct#when-claude-wrote-more)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Claude help ↗](https://support.claude.com/en/articles/10185728)
 
 ## Three copy-paste directness prompts for Claude.
 

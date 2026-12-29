@@ -1,4 +1,4 @@
-# OpenRouter and open-source AI system prompt templates.
+# OpenRouter and open-model system prompts
 
 > Answer: Pick your model below to copy a system prompt, OpenRouter JSON snippet, or Ollama Modelfile tuned for that model's habits—like Llama 4 JSON intros, DeepSeek verbosity, Qwen 4 Max (hosted only) over-agreeing, or reasoning-token cutoffs.
 

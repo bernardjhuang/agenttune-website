@@ -10,7 +10,7 @@ Runs in your browser. Guided listening test · Audio plays in Claude.
 ## Next
 
 - [How to change Claude’s voice](https://agent-tune.com/guides/claude-voice-mode-voices)
-- [How to change Claude’s personality.](https://agent-tune.com/guides/claude-personality)
+- [How to change Claude’s personality](https://agent-tune.com/guides/claude-personality)
 
 ## Where can I hear the real voices?
 

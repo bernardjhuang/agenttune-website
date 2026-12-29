@@ -123,13 +123,14 @@ test('MCP serves the comparison as a separate resource and marks estimates and e
   }
 });
 
-test('three-app guide opens with the unrun Muse protocol and preserves tested task wording and section links', () => {
+test('three-app guide says the Muse protocol is unrun and preserves tested task wording and section links', () => {
   const html = read('guides/muse-vs-chatgpt-vs-claude-personality.html');
   const kit = JSON.parse(read('resources/research/muse-persistence-kit.json'));
   assert.equal(kit.status, 'protocol_not_run');
   assert.equal(kit.results.length, 0);
   assert.ok(html.indexOf('real-app Muse trial is still pending') > 0);
-  assert.ok(html.indexOf('real-app Muse trial is still pending') < html.indexOf(kit.tasks[0].prompt));
+  // The pending note sits with the methods, after the task itself, not in the opening.
+  assert.ok(html.indexOf('real-app Muse trial is still pending') > html.indexOf('id="default-personality-benchmarks"'));
   for (const text of [kit.tasks[0].prompt, kit.soul_addition, kit.tasks[2].prompt]) {
     assert.ok(html.includes('>' + text + '</div>'));
   }

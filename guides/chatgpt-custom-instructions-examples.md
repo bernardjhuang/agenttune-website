@@ -1,17 +1,11 @@
-# 20 ChatGPT custom instructions examples
+# 20 best ChatGPT custom instructions
 
-> Answer: Choose one role and copy the reply rules. Add a sentence about your work and save both in Custom Instructions. If the rules belong to just one project, use its project instructions.
+> Answer: Paste into: ChatGPT → Settings → Personalization → Custom instructions · limit 1,500 characters (Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education)
 
 Source: https://agent-tune.com/guides/chatgpt-custom-instructions-examples
 [Guides](https://agent-tune.com/guides/) / Guide · ChatGPT
 
-[Choose a role (20)](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks) · [Rules for one project](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
-
 ## Paste this into ChatGPT Custom Instructions
-
-Paste into: ChatGPT → Settings → Personalization → Custom instructions · limit 1,500 characters (Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education)
 
 ```markdown
 Lead with the answer or recommendation, then the key reason. Keep routine answers short; expand when asked or when detail changes the choice. State what you don't know in one line, skip praise and closing offers, and correct flawed premises upfront.
@@ -29,6 +23,12 @@ I plan to cache every API response for 24 hours. Is that fine?
 ```
 
 **Expect:** a one-line verdict first, any wrong premise named before the explanation, and no praise or closing offer. If two rules pull apart, run the text through the [instruction checker](https://agent-tune.com/tools/instruction-checker). To stop em dashes, emojis or closing questions, add [one of seven tested rules](https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis).
+
+Choose one role and copy the reply rules. Add a sentence about your work and save both in Custom Instructions. If the rules belong to just one project, use its project instructions.
+
+[Choose a role (20)](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks) · [Rules for one project](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 ## Four downloads with context and reply rules
 
@@ -260,6 +260,8 @@ Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business 
 Yes. Saved changes apply to new replies, including those in existing chats. Use a fresh chat to test without the influence of earlier messages.
 
 ## What changed
+
+- December 29, 2026 New headline.
 
 - December 22, 2026 Linked 13 of the role examples to a longer version with an output format and limits.
 

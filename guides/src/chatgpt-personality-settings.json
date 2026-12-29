@@ -1,11 +1,11 @@
 {
   "slug": "chatgpt-personality-settings",
   "published": "2026-11-16",
-  "updated": "2026-12-22",
+  "updated": "2026-12-29",
   "title": "Change ChatGPT's Personality: Settings, Prompts & Voices",
   "description": "See what each ChatGPT personality preset does, paste ready-made Custom Instructions and compare the nine main voices. Steps for web and phone.",
   "pill": "Guide · OpenAI ChatGPT",
-  "h1": "How to change ChatGPT’s personality: presets, rules and voice",
+  "h1": "Change ChatGPT’s personality",
   "dek": "See what each ChatGPT personality preset does, paste ready-made Custom Instructions and compare the nine main voices. Steps for web and phone.",
   "lede": "Open Settings → Personalization → Base style and tone to choose a preset. Use Custom Instructions for everyday reply preferences and project instructions for one project.",
   "answer": "Open Settings → Personalization → Base style and tone to choose a preset. Use Custom Instructions for everyday reply preferences and project instructions for one project.",
@@ -21,6 +21,11 @@
       "id": "chatgpt-personality-presets",
       "h2": "The 7 ChatGPT personality presets",
       "html": "<p>Open <strong>Settings → Personalization → Base style and tone</strong> and pick one. It applies to all your chats, including existing ones.</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Preset</th><th scope=\"col\">How it sounds</th><th scope=\"col\">Try it for</th></tr></thead><tbody><tr><th scope=\"row\">Default</th><td>Clear and neutral</td><td>Testing your own rules</td></tr><tr><th scope=\"row\">Professional</th><td>Polished, precise and formal</td><td>Client emails and reports</td></tr><tr><th scope=\"row\">Friendly</th><td>Warm and chatty</td><td>Everyday questions</td></tr><tr><th scope=\"row\">Candid</th><td>Direct but encouraging</td><td>Feedback on a plan</td></tr><tr><th scope=\"row\">Quirky</th><td>Playful and imaginative</td><td>Brainstorming</td></tr><tr><th scope=\"row\">Efficient</th><td>Short and plain</td><td>Quick answers at work</td></tr><tr><th scope=\"row\">Cynical</th><td>Dry and sarcastic</td><td>Blunt help with some humor</td></tr></tbody></table></div><p>The middle column sums up <a href=\"https://help.openai.com/en/articles/11899719-customizing-your-chatgpt-personality\">OpenAI’s descriptions</a>. The last column is our suggestion. A preset changes tone only. It may not carry over to an email or code you ask ChatGPT to write.</p><h3 id=\"chatgpt-characteristics\">Fine-tune with Characteristics</h3><p>On the same Personalization page, set <a href=\"https://help.openai.com/en/articles/20001038-characteristics-in-chatgpt\">warmth, enthusiasm, headers and lists, or emojis</a> to <strong>More</strong>, <strong>Default</strong> or <strong>Less</strong>. These work alongside your preset and Custom Instructions.</p><p><strong>See the difference:</strong> ask one question in a new chat on Default. Switch the preset, open another new chat and ask it again.</p>"
+    },
+    {
+      "id": "brutally-honest-or-rude",
+      "h2": "How to make ChatGPT brutally honest or rude",
+      "html": "<p>For honest feedback, pick <strong>Candid</strong>: OpenAI calls it direct and encouraging. For attitude, pick <strong>Cynical</strong>: sarcastic and dry, with teasing that isn’t hostile. Set either one under <strong>Settings → Personalization → Base style and tone</strong>.</p><p>For harsher feedback on your work, add the rule below. We haven’t tested it.</p><p class=\"guide-snippet-dest\">Paste into: ChatGPT → Settings → Personalization → Custom instructions</p><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-app=\"ChatGPT\" data-dest=\"ChatGPT → Settings → Personalization → Custom instructions\" data-limit=\"1500\" data-limit-note=\"Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education\">Be brutally honest about my work. Start with the biggest problem, in plain words. No compliments, softening or pep talk. Say how to fix it. If something is good, say so in one line. Criticize the work, never me.</div>"
     },
     {
       "id": "chatgpt-personalization-layers",
@@ -67,6 +72,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "note": "Added how to make ChatGPT brutally honest or rude, with a rule to paste."
+    },
     {
       "date": "2026-12-22",
       "note": "Added a table of the seven presets and a section on Characteristics. Matched the voice descriptions to OpenAI’s page. Noted that presets do not apply to Live voice."
@@ -134,7 +143,7 @@
   "focus": {
     "accent": "personality",
     "sourceLabel": "OpenAI help",
-    "steps": "<p><a href=\"#chatgpt-personality-presets\">Compare the 7 presets</a> · <a href=\"/guides/chatgpt-custom-instructions-examples#twenty-role-blocks\">Pick a role template</a></p>"
+    "steps": "<p><a href=\"#chatgpt-personality-presets\">Compare the 7 presets</a> · <a href=\"#brutally-honest-or-rude\">Make it brutally honest</a> · <a href=\"/guides/chatgpt-custom-instructions-examples#twenty-role-blocks\">Pick a role template</a></p>"
   },
   "nextStep": {
     "label": "Which AI Model Matches Your Style? (25 families)",

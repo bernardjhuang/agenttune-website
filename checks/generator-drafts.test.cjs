@@ -11,6 +11,10 @@ function tool(name) {
   return fs.readFileSync(path.join(ROOT,'tools',name + '.html'),'utf8');
 }
 
+function listPrompts(html) {
+  return [...html.matchAll(/<div class="guide-snippet"[^>]*\bid="prompt-([a-z]+)"[^>]*>([\s\S]*?)<\/div>/g)].map(m => [m[1],m[2]]);
+}
+
 function quickBuilder({records, handoff} = {}) {
   const html = tool('custom-instructions-generator');
   const f = fixture(html), $ = id => f.ids.get(id);
@@ -22,6 +26,7 @@ function quickBuilder({records, handoff} = {}) {
   }
   f.document.querySelectorAll = query => query === '[data-quick]' ? Object.values(buttons) : [];
   $('quick-draft').defaultValue = html.match(/<textarea id="quick-draft"[^>]*>([\s\S]*?)<\/textarea>/)[1];
+  for (const [id,text] of listPrompts(html)) $('prompt-' + id).textContent = text;
   $('quick-app').value = 'chatgpt';
   if (records) for (const [key,value] of records) f.storage.set(key,value);
   f.ctx.history = {replaceState() {}};
@@ -42,7 +47,7 @@ test('quick drafts survive style switches and reload, including intentionally em
   first.edit('My rules');
   first.buttons.editor.click();
   first.edit('');
-  first.buttons.concise.click();
+  first.buttons.straight.click();
   assert.equal(first.$('quick-draft').value,'My rules');
   const next = quickBuilder({records:first.storage});
   assert.equal(next.$('quick-draft').value,'My rules');
@@ -51,9 +56,52 @@ test('quick drafts survive style switches and reload, including intentionally em
   assert.equal(next.$('quick-copy').disabled,true);
   next.buttons.blank.click();
   next.edit('Custom draft');
-  next.buttons.concise.click();
+  next.buttons.straight.click();
   next.buttons.blank.click();
   assert.equal(next.$('quick-draft').value,'Custom draft');
+});
+
+test('the list on the page is the one source of the tool text: eight prompts of 40 to 90 words', () => {
+  const html = tool('custom-instructions-generator');
+  const prompts = new Map(listPrompts(html));
+  assert.deepEqual([...prompts.keys()], ['straight','coach','skeptic','wit','concise','editor','tutor','reviewer']);
+  for (const [id,text] of prompts) {
+    const words = text.split(/\s+/).filter(word => word && word !== '-').length;
+    assert.ok(words >= 40 && words <= 90, id + ' has ' + words + ' words');
+    assert.doesNotMatch(text, /[<&]|act as|world-class/i, id);
+  }
+  // Shown before the script runs, so it must match the list.
+  const f = quickBuilder();
+  assert.equal(f.$('quick-draft').defaultValue, prompts.get('straight'));
+  for (const id of ['straight','coach','skeptic','wit','concise','editor']) {
+    f.buttons[id].click();
+    assert.equal(f.$('quick-draft').value, prompts.get(id), id);
+    assert.equal(f.$('quick-count').textContent, prompts.get(id).length + ' of 1,500 characters');
+  }
+});
+
+test('role and avoid are added to whichever prompt shows, survive reload and leave drafts clean', () => {
+  const first = quickBuilder();
+  const straight = first.$('quick-draft').value;
+  const type = (f,id,value) => { f.$(id).value = value; f.$(id).fire('input'); };
+  type(first,'quick-role','Nurse');
+  type(first,'quick-avoid','Sports metaphors');
+  assert.equal(first.$('quick-draft').value, straight + '\n- About me: Nurse\n- Always avoid: Sports metaphors');
+  assert.equal(first.$('quick-reset').disabled, true);
+  first.buttons.coach.click();
+  assert.match(first.$('quick-draft').value, /patient coach[\s\S]*About me: Nurse\n- Always avoid: Sports metaphors$/);
+  const next = quickBuilder({records:first.storage});
+  assert.equal(next.$('quick-role').value, 'Nurse');
+  assert.match(next.$('quick-draft').value, /About me: Nurse/);
+  type(next,'quick-role','');
+  type(next,'quick-avoid','');
+  next.buttons.straight.click();
+  assert.equal(next.$('quick-draft').value, straight);
+  assert.equal(next.storage.size, 0);
+  next.edit('Mine\n- Always avoid: lists');
+  assert.equal(next.$('quick-avoid').value, 'lists');
+  type(next,'quick-avoid','');
+  assert.equal(next.$('quick-draft').value, 'Mine');
 });
 
 test('imported text copies verbatim, stays out of local storage, and can be reset without touching existing work', async () => {
@@ -76,7 +124,7 @@ test('imported text copies verbatim, stays out of local storage, and can be rese
   imported.$('quick-reset').click();
   assert.equal(imported.$('quick-draft').value,handoff.text);
   assert.deepEqual(imported.storage,f.storage);
-  imported.buttons.concise.click();
+  imported.buttons.straight.click();
   assert.equal(imported.$('quick-draft').value,'Existing');
 });
 

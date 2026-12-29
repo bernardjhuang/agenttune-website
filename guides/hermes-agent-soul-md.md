@@ -1,19 +1,13 @@
-# Hermes Agent SOUL.md: templates, location and /personality
+# Hermes SOUL.md: 6 examples to copy
 
-> Answer: Hermes Agent reads its personality from ~/.hermes/SOUL.md. Paste a template there and start a new session. For a style that lasts one session, use /personality instead.
+> Answer: Paste into: ~/.hermes/SOUL.md
 
 Source: https://agent-tune.com/guides/hermes-agent-soul-md
 [Guides](https://agent-tune.com/guides/) / Hermes Agent · SOUL.md
 
-[Six templates ↓](https://agent-tune.com/guides/hermes-agent-soul-md#templates) · [File location ↓](https://agent-tune.com/guides/hermes-agent-soul-md#where-is-soul-md) · [/personality presets ↓](https://agent-tune.com/guides/hermes-agent-soul-md#personality-command)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Hermes docs ↗](https://hermesagent.com/docs/user-guide/features/personality)
-
 ## Copy a SOUL.md template
 
 ### Pragmatic engineer
-
-Paste into: ~/.hermes/SOUL.md
 
 ```markdown
 # Identity
@@ -123,6 +117,12 @@ nano ~/.hermes/SOUL.md
 ```markdown
 Quote the Style and Avoid sections of your current instructions word for word.
 ```
+
+Hermes Agent reads its personality from ~/.hermes/SOUL.md. Paste a template there and start a new session. For a style that lasts one session, use /personality instead.
+
+[Six templates ↓](https://agent-tune.com/guides/hermes-agent-soul-md#templates) · [File location ↓](https://agent-tune.com/guides/hermes-agent-soul-md#where-is-soul-md) · [/personality presets ↓](https://agent-tune.com/guides/hermes-agent-soul-md#personality-command)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Hermes docs ↗](https://hermesagent.com/docs/user-guide/features/personality)
 
 ## Where SOUL.md is and when it loads
 

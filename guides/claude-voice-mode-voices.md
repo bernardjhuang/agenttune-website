@@ -1,17 +1,11 @@
 # How to change Claude’s voice
 
-> Answer: In Voice Mode, open the gear and choose a voice and speed. On the web or desktop, open Settings → Capabilities → Voice settings.
+> Answer: · **Voice names:** Buttery, Airy, Mellow, Glassy and Rounded ([reported for English](https://agent-tune.com/guides/claude-voice-mode-voices#which-claude-voices)).
 
 Source: https://agent-tune.com/guides/claude-voice-mode-voices
 [Guides](https://agent-tune.com/guides/) / Claude · Voice Mode
 
-[See the voice names ↓](https://agent-tune.com/guides/claude-voice-mode-voices#which-claude-voices) · [Get shorter spoken replies ↓](https://agent-tune.com/guides/claude-voice-mode-voices#spoken-voice-vs-written-tone)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Claude help ↗](https://support.claude.com/en/articles/11101966-use-voice-mode)
-
 ## Choose your device
-
-·
 
 ### iPhone or Android
 
@@ -23,13 +17,19 @@ Open **Settings → Capabilities → Voice settings**. Select a voice to hear it
 
 ### Another language
 
-Each language has its own voices. On a phone, open **Settings → Voice and dictation → Language**. On the web or desktop, use **Settings → Capabilities → Voice → Spoken language**.
+Each language has its own voices. On a phone, open **Settings → Voice and dictation → Language**. On the web or desktop, use **Settings → Capabilities → Voice → Spoken language**. If Voice isn’t there, look under **Settings → General**.
+
+Claude’s voices: Buttery, Airy, Mellow, Glassy and Rounded, as Engadget reported for English. Anthropic’s help page doesn’t label any voice female or male, so preview each one and choose by ear.
+
+[See the voice names ↓](https://agent-tune.com/guides/claude-voice-mode-voices#which-claude-voices) · [Get shorter spoken replies ↓](https://agent-tune.com/guides/claude-voice-mode-voices#spoken-voice-vs-written-tone)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Claude help ↗](https://support.claude.com/en/articles/11101966-use-voice-mode)
 
 ## Which voices does Claude have?
 
 [Anthropic’s help page](https://support.claude.com/en/articles/11101966-use-voice-mode) does not name its voices. [Engadget](https://www.engadget.com/2231293/how-to-use-claude-voice-mode/) listed five English voices on August 9, 2026: **Buttery, Airy, Mellow, Glassy and Rounded**. [Tom’s Guide](https://www.tomsguide.com/ai/claudes-free-voice-mode-has-landed-heres-how-to-access-it) lists the same five. If your app shows other names, trust your app.
 
-Looking for a female, male or British voice? Those articles and Anthropic’s page do not describe any voice that way, so preview each one and choose by ear.
+Looking for a female, male or British voice? Neither those articles nor Anthropic’s page describes any voice that way, so choose by ear. To preview one on the web or desktop, open the voice settings and click a voice. On a phone, tap the gear in Voice Mode, pick a voice and say something to hear it.
 
 ### Compare two voices in a minute
 
@@ -78,6 +78,8 @@ Start Voice Mode and open its gear menu. Engadget lists three speeds: Slow, Norm
 No. You can switch the speaking voice without choosing a different model. Anthropic says Claude Fable is not currently available in voice mode.
 
 ## What changed
+
+- December 29, 2026 Put the reported voice names at the top and added how to preview each voice.
 
 - December 22, 2026 Brought back the voice names, with the press reports they come from. Added a one-minute way to compare two voices, the language setting and a note that Claude Fable is not available in voice mode.
 

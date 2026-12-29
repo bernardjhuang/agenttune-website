@@ -555,7 +555,10 @@
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
   dlg.addEventListener('close',()=>{if(lastFocus&&lastFocus.focus)lastFocus.focus();});
  }
- function score(entry,words){const hay=(entry[1]+' '+entry[2]+' '+(entry[3]||'')+' '+entry[0]).toLowerCase();let s=0;for(const w of words){const i=hay.indexOf(w);if(i<0)return -1;s+=i===0?3:(entry[1].toLowerCase().includes(w)?2:1);}return s;}
+ function score(entry,words){const hay=(entry[1]+' '+entry[2]+' '+(entry[3]||'')+' '+entry[0]).toLowerCase();let s=0;for(const w of words){const i=hay.indexOf(w);if(i<0)return -1;s+=i===0?3:(entry[1].toLowerCase().includes(w)?2:1);}
+  // A guide named for what was typed comes before tasks and other pages.
+  if(entry[0]==='Guide'&&words.every(w=>entry[1].toLowerCase().includes(w)))s+=2*words.length;
+  return s;}
  function render(reason){
   if (reason !== 'catalog') navigated = false;
   // A slow catalog response must not change where Enter will take a keyboard user.
@@ -733,4 +736,37 @@
    });
   }catch{}
  }
+})();
+
+/* Long guides on a phone: an "On this page" button, so a reader can jump without scrolling back up. */
+(function(){
+ if(!location.pathname?.startsWith('/guides/'))return;
+ const main=document.querySelector?.('main.guide-prose');
+ if(!main)return;
+ const headings=[...main.querySelectorAll('h2[id]')];
+ if(headings.length<3)return;
+ const box=document.createElement('div'),button=document.createElement('button'),list=document.createElement('nav');
+ box.className='page-jump';box.hidden=true;
+ button.type='button';button.textContent='On this page';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','page-jump-list');
+ list.id='page-jump-list';list.setAttribute('aria-label','On this page');list.hidden=true;
+ headings.forEach(h=>{const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent.trim();list.append(a);});
+ box.append(list,button);document.body.append(box);
+ function open(on){list.hidden=!on;button.setAttribute('aria-expanded',String(on));}
+ let queued=false;
+ function update(){
+  queued=false;
+  const long=document.documentElement.scrollHeight>innerHeight*8;
+  // Stay out of the way of a copy button near the bottom of the screen.
+  const covering=[...main.querySelectorAll('.guide-snippet-copy')].some(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>innerHeight-140;});
+  box.hidden=!long||scrollY<innerHeight*2||(covering&&list.hidden);
+  if(box.hidden)open(false);
+ }
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(update);}}
+ button.addEventListener('click',()=>open(list.hidden));
+ list.addEventListener('click',e=>{if(e.target.closest('a'))open(false);});
+ document.addEventListener('click',e=>{if(!box.contains(e.target))open(false);});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){open(false);button.focus();}});
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',schedule);
+ update();
 })();

@@ -1,19 +1,11 @@
-# Microsoft Copilot custom instructions, saved memories, and tone settings.
+# Copilot custom instructions, memory and tone
 
-> Answer: In Microsoft 365 Copilot Chat, open Settings and more (…) → Chat settings → Personalization → Custom instructions → Edit instructions, paste a 5–8 line rules block, and save. Manage saved facts under Personalization → Saved memories → Manage saved memories. Turning Saved memories off stops Copilot using them but does…
+> Answer: Paste into: Copilot → Settings and more (…) → Chat settings → Personalization → Custom instructions
 
 Source: https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory
 [Guides](https://agent-tune.com/guides/) / Guide · Microsoft Copilot
 
-In Microsoft 365 Copilot Chat, open Settings and more (…) → Chat settings → Personalization → Custom instructions → Edit instructions, paste a 5–8 line rules block, and save. Manage saved facts under Personalization → Saved memories → Manage saved memories. Turning Saved memories off stops Copilot using them but does not delete them, so delete old style notes if they clash. These steps are for a work or school account. The free Copilot app puts Saved memories under Settings → Personalization.
-
-[Where each setting lives](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory#copilot-menu-paths) · [Saved memories fight Custom Instructions?](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory#memory-hygiene)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Microsoft Support ↗](https://support.microsoft.com/en-us/microsoft-365-copilot/customize-how-microsoft-365-copilot-responds-to-you)
-
 ## Paste this into Copilot Custom Instructions
-
-Paste into: Copilot → Settings and more (…) → Chat settings → Personalization → Custom instructions
 
 ```markdown
 - Put the decision or bottom line in the first sentence.
@@ -34,6 +26,12 @@ Summarize this Teams thread for me.
 ```
 
 **Expect:** three headed sections (Decisions, Blockers, Action Items with owner and due date), facts separated from assumptions, no closing offer.
+
+In Microsoft 365 Copilot Chat, open Settings and more (…) → Chat settings → Personalization → Custom instructions → Edit instructions, paste a 5–8 line rules block, and save. Manage saved facts under Personalization → Saved memories → Manage saved memories. Turning Saved memories off stops Copilot using them but does not delete them, so delete old style notes if they clash. These steps are for a work or school account. The free Copilot app puts Saved memories under Settings → Personalization.
+
+[Where each setting lives](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory#copilot-menu-paths) · [Saved memories fight Custom Instructions?](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory#memory-hygiene)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Microsoft Support ↗](https://support.microsoft.com/en-us/microsoft-365-copilot/customize-how-microsoft-365-copilot-responds-to-you)
 
 ## Where Copilot personalization lives.
 

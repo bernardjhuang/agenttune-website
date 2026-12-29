@@ -1,4 +1,4 @@
-# Character AI prompts using the 85/15 rule-plus-voice recipe.
+# Character AI prompts with an 85/15 recipe
 
 > Answer: Put the work rules first: how the character thinks, checks facts and formats answers. Then add one short voice note with no *asterisk* stage actions. Use the 16 prompts or the mixer below, and keep stronger voices inside a Project, a Gemini skill or Meta Muse Soul.md.
 

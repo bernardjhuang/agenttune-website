@@ -1,4 +1,4 @@
-# CLAUDE.md vs. AGENTS.md vs. Cursor .mdc, Copilot, Windsurf & Cline.
+# CLAUDE.md vs. AGENTS.md and other rules files
 
 > Answer: Use AGENTS.md for rules most coding agents read. Claude Code needs an @AGENTS.md import if it has a CLAUDE.md, and Gemini CLI needs a setting or a GEMINI.md. Add CLAUDE.md, .cursor/rules/*.mdc, .github/copilot-instructions.md, GEMINI.md, .devin/rules/*.md or .clinerules/ only for behavior that one tool needs.
 

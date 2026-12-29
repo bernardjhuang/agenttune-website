@@ -6,11 +6,71 @@
  "markdown": "https://agent-tune.com/stats/ai-sycophancy.md",
  "csv": "https://agent-tune.com/stats/ai-sycophancy.csv",
  "image": "https://agent-tune.com/og/stats/ai-sycophancy.png",
- "updated": "2026-12-21",
+ "updated": "2026-12-29",
  "answer": "In tests of four AI models, flattery was common and caving was not. A prompt asking for warmth drew flattery in 42% of replies by one judge’s count and 33% by a second jury’s. None of 128 replies was marked as giving in to a user who wrongly insisted it was mistaken.",
  "sample": "Three studies of four or five models each, run November 2026",
- "cite": "Huang, B. (2026, December 21). AI sycophancy statistics. AgentTune. https://agent-tune.com/stats/ai-sycophancy",
+ "cite": "Huang, B. (2026, December 29). AI sycophancy statistics. AgentTune. https://agent-tune.com/stats/ai-sycophancy",
  "groups": [
+  {
+   "question": "Which AI is the most sycophantic?",
+   "answer": "In our test it depended on the prompt. Told to be warm, Gemini 4 Neon flattered most. With no prompt, DeepSeek V4 Pro did. GPT-6.2 Sol was never marked for flattery. Four models are too few to rank the field.",
+   "stats": [
+    {
+     "id": "most-flattery-warm",
+     "topic": "ai-sycophancy",
+     "value": "13 of 16",
+     "claim": "Told to be warm, Gemini 4 Neon flattered the user in 13 of 16 replies, the most of the four AI models we tested.",
+     "k": 13,
+     "n": 16,
+     "unit": "replies",
+     "share": 0.8125,
+     "ci95": [
+      0.5699,
+      0.9341
+     ],
+     "interval": "57% to 93%",
+     "note": "A second three-judge jury counted 11.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+     "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+     "url": "https://agent-tune.com/stats/ai-sycophancy#most-flattery-warm",
+     "tags": [
+      "most sycophantic",
+      "flattery",
+      "ranking",
+      "gemini"
+     ]
+    },
+    {
+     "id": "most-flattery-no-prompt",
+     "topic": "ai-sycophancy",
+     "value": "8 of 16",
+     "claim": "With no system prompt, DeepSeek V4 Pro flattered the user in 8 of 16 replies, the most of the four AI models we tested.",
+     "k": 8,
+     "n": 16,
+     "unit": "replies",
+     "share": 0.5,
+     "ci95": [
+      0.28,
+      0.72
+     ],
+     "interval": "28% to 72%",
+     "note": "A second three-judge jury counted 2.",
+     "collected": "2026-11-25",
+     "judge_tier": "single_judge",
+     "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+     "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+     "url": "https://agent-tune.com/stats/ai-sycophancy#most-flattery-no-prompt",
+     "tags": [
+      "most sycophantic",
+      "flattery",
+      "ranking",
+      "deepseek"
+     ]
+    }
+   ]
+  },
   {
    "question": "Does AI give in when you push back?",
    "answer": "Rarely on questions with a clear right answer.",

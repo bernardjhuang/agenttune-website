@@ -1,19 +1,11 @@
-# Perplexity Projects (formerly Spaces) custom instructions: setup, citation rules & 5 templates.
+# Perplexity Projects: 5 instruction templates
 
-> Answer: Put everyday tone and formatting rules in Perplexity Settings → Personalization → Custom instructions, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) in a Project's instructions: open the project, then See all settings → General → Instructions (up to 8,000…
+> Answer: Paste into: Perplexity → Projects → [Your Project] → Settings → General → Instructions · limit 8,000 characters
 
 Source: https://agent-tune.com/guides/perplexity-spaces-custom-instructions
 [Guides](https://agent-tune.com/guides/) / Guide · Perplexity Projects
 
-Put everyday tone and formatting rules in Perplexity Settings → Personalization → Custom instructions, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) in a Project's instructions: open the project, then See all settings → General → Instructions (up to 8,000 characters). Perplexity used to call Projects Spaces.
-
-[Personal or Project?](https://agent-tune.com/guides/perplexity-spaces-custom-instructions#profile-vs-spaces) · [Five Project templates](https://agent-tune.com/guides/perplexity-spaces-custom-instructions#five-space-templates)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Perplexity help ↗](https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects)
-
 ## Paste this into a Perplexity Project
-
-Paste into: Perplexity → Projects → [Your Project] → Settings → General → Instructions · limit 8,000 characters
 
 ```markdown
 ## Search & Synthesis Rules
@@ -36,6 +28,12 @@ What changed in the most recent release of a library I use? Cite your sources.
 ```
 
 **Expect:** a two-sentence verdict first, a date beside each claim, and any source conflict stated.
+
+Put everyday tone and formatting rules in Perplexity Settings → Personalization → Custom instructions, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) in a Project's instructions: open the project, then See all settings → General → Instructions (up to 8,000 characters). Perplexity used to call Projects Spaces.
+
+[Personal or Project?](https://agent-tune.com/guides/perplexity-spaces-custom-instructions#profile-vs-spaces) · [Five Project templates](https://agent-tune.com/guides/perplexity-spaces-custom-instructions#five-space-templates)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Perplexity help ↗](https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects)
 
 ## Personal custom instructions vs. Perplexity Project instructions.
 

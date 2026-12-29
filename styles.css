@@ -6990,6 +6990,8 @@ select::picker-icon {
   font: 1.05rem/1.4 var(--font-serif);
 }
 .cmdk-input:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* The dialog has its own close button; the browser's clear button would be a second x beside it. */
+.cmdk-input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
 .cmdk-list { list-style: none; margin: 0; padding: 0.35rem 0; overflow-y: auto; flex: 1 1 auto; }
 .cmdk-item a {
   display: grid;
@@ -7773,6 +7775,8 @@ select::picker-icon {
 .home-study td:last-child {font-weight:600;color:var(--green)}
 .home-study thead th {font-size:14px;color:var(--muted)}
 .hp2 .home-study .home-meta {margin-top:10px}
+.hp2 main .home-new {display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px;margin-top:4px}
+.hp2 main .home-new a {display:inline-block;padding-block:6px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .home-explore {display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:28px}
 .hp2 .home-explore h3 {margin-bottom:10px}
 .home-explore a {display:flex;align-items:center;min-height:44px;padding:5px 0;border-bottom:1px solid var(--border-soft);text-decoration:none}
@@ -8031,6 +8035,13 @@ main:has(.resource-filter) :is(.type-card,.hub-article-card):hover {border-color
 .hub-header .hub-actions .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
 .hub-header .hub-link { font: 500 0.95rem/1.4 var(--font-sans); color: var(--ink); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 0.2em; }
 .hub-header .hub-link:hover { color: var(--accent); text-decoration-color: currentColor; }
+/* The "New guides" row on /guides/ (filled by tools/build-guides.js). */
+.new-guides { margin: 1.25rem 0 1.5rem; font: 500 0.95rem/1.35 var(--font-sans); }
+.new-guides-label { margin: 0 0 0.25rem; font: 600 0.85rem/1.4 var(--font-sans); color: var(--muted); }
+.new-guides ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+.new-guides a { display: flex; align-items: center; min-height: 44px; padding: 0.35rem 0; color: var(--ink); border-bottom: 1px solid var(--border); text-underline-offset: 0.2em; }
+.new-guides a:hover { color: var(--accent); }
+@media (max-width: 720px) { .new-guides ul { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) {
   .hub-header { padding-top: 1rem; }
   .hub-header .hub-actions .btn { width: 100%; justify-content: center; }
@@ -8115,4 +8126,8 @@ main:has(.resource-filter) :is(.type-card,.hub-article-card):hover {border-color
   .research-chart-scroll:has(> .research-chart[data-phone]) { overflow: visible; }
   .research-chart-scroll:has(> .research-chart[data-phone]) > .research-chart:not([data-phone]) { display: none; }
   .research-chart-scroll > .research-chart[data-phone] { display: block; min-width: 0; width: 100%; max-width: 480px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

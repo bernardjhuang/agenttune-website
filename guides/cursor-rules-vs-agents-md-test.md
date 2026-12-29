@@ -9,7 +9,7 @@ Runs in your browser. 18 local inspections · Grok Build TUI 2.0.21.
 
 ## Next
 
-- [CLAUDE.md vs. AGENTS.md vs. Cursor .mdc, Copilot, Windsurf & Cline.](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
+- [CLAUDE.md vs. AGENTS.md and other rules files](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
 - [Set up AGENTS.md in Codex](https://agent-tune.com/guides/codex-agents-md-guide)
 - [CLAUDE.md generator: your project rules, ready to commit](https://agent-tune.com/tools/claude-md-generator)
 

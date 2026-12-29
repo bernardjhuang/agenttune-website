@@ -4,8 +4,8 @@
     "lastmod": "2026-12-28"
   },
   "/tools/": {
-    "hash": "c896bf037da60edd",
-    "lastmod": "2026-12-20"
+    "hash": "69f661d54d8272ca",
+    "lastmod": "2026-12-29"
   },
   "/tools/communication-preferences-builder": {
     "hash": "5e5c7d9f80827200",
@@ -100,8 +100,8 @@
     "lastmod": "2026-12-21"
   },
   "/": {
-    "hash": "72724f786d0325e5",
-    "lastmod": "2026-12-28"
+    "hash": "e93a0ae8b4453466",
+    "lastmod": "2026-12-29"
   },
   "/research": {
     "hash": "c09ff07d68fe5722",
@@ -140,27 +140,27 @@
     "lastmod": "2026-12-21"
   },
   "/guides/": {
-    "hash": "e6b0358c20311fbb",
-    "lastmod": "2026-12-28"
+    "hash": "42a75865998a6599",
+    "lastmod": "2026-12-29"
   },
   "/guides/how-to-give-your-ai-a-personality": {
-    "hash": "1cec24b61350a3ab",
-    "lastmod": "2026-12-21"
+    "hash": "bcaae2d27f9eeb53",
+    "lastmod": "2026-12-29"
   },
   "/guides/chatgpt-custom-instructions-by-personality-type": {
     "hash": "c07f34471fbc80cf",
     "lastmod": "2026-12-22"
   },
   "/guides/claude-personality": {
-    "hash": "d975c8e5cee465ca",
-    "lastmod": "2026-12-22"
+    "hash": "a1c4dba18fa83c73",
+    "lastmod": "2026-12-29"
   },
   "/guides/claude-voice-mode-voices": {
-    "hash": "caf62f6cf00adaa0",
-    "lastmod": "2026-12-22"
+    "hash": "ecbb546dd3275726",
+    "lastmod": "2026-12-29"
   },
   "/guides/claude-code-personality": {
-    "hash": "6bd31b636f12e1ba",
+    "hash": "53b468a0139705ce",
     "lastmod": "2026-12-22"
   },
   "/guides/astra-personality": {
@@ -168,16 +168,16 @@
     "lastmod": "2026-12-12"
   },
   "/guides/grokbot-personality": {
-    "hash": "00c24ce51ed5ea9e",
-    "lastmod": "2026-12-22"
+    "hash": "9818d38f8155d480",
+    "lastmod": "2026-12-29"
   },
   "/guides/muse-soul-md-templates": {
-    "hash": "dac71f576866a43f",
-    "lastmod": "2026-12-22"
+    "hash": "794ee1e3d56a8609",
+    "lastmod": "2026-12-29"
   },
   "/guides/muse-personality": {
-    "hash": "1d2f1aaa48264b1b",
-    "lastmod": "2026-12-22"
+    "hash": "8d83af7eb84b6bb0",
+    "lastmod": "2026-12-29"
   },
   "/guides/enneagram-ai-prompts": {
     "hash": "858270fb095087d4",
@@ -188,24 +188,24 @@
     "lastmod": "2026-11-29"
   },
   "/guides/make-claude-more-direct": {
-    "hash": "52ce4d32ff7a103c",
+    "hash": "5b4c0b3e5fe4d534",
     "lastmod": "2026-12-22"
   },
   "/guides/what-is-meta-muse": {
-    "hash": "923023b2b24cb816",
-    "lastmod": "2026-12-22"
+    "hash": "a113fee9c4e8f7e5",
+    "lastmod": "2026-12-29"
   },
   "/guides/muse-vs-chatgpt-vs-claude-personality": {
-    "hash": "c963b17d93b50ffc",
-    "lastmod": "2026-12-22"
+    "hash": "d988ca0e7948b9d4",
+    "lastmod": "2026-12-29"
   },
   "/research/what-personality-type-is-muse": {
     "hash": "dc282d7a2a972c9a",
     "lastmod": "2026-12-21"
   },
   "/guides/chatgpt-custom-instructions-examples": {
-    "hash": "c92b69611283cc68",
-    "lastmod": "2026-12-22"
+    "hash": "3e23d40586cdc4e3",
+    "lastmod": "2026-12-29"
   },
   "/guides/open-personality-tests": {
     "hash": "d2db83ecc37504ec",
@@ -232,31 +232,31 @@
     "lastmod": "2026-12-21"
   },
   "/guides/muse-identity-md-avatar-name": {
-    "hash": "6c3084b8f265f930",
+    "hash": "1c010c6ad99c25fa",
     "lastmod": "2026-12-29"
   },
   "/guides/muse-memory-md-privacy-reset": {
-    "hash": "846e4a97b39a53ab",
-    "lastmod": "2026-12-22"
+    "hash": "67e04f78d79dbf76",
+    "lastmod": "2026-12-29"
   },
   "/guides/meta-ai-vs-meta-muse-personality": {
     "hash": "7559415d811c8a42",
     "lastmod": "2026-12-22"
   },
   "/guides/claude-styles-to-skills-migration": {
-    "hash": "c6b4a6e357bc59de",
-    "lastmod": "2026-12-03"
+    "hash": "bbcf242f7142b475",
+    "lastmod": "2026-12-29"
   },
   "/guides/gemini-personality": {
-    "hash": "dae666e408f71ad6",
-    "lastmod": "2026-12-22"
+    "hash": "867e18079de2dd94",
+    "lastmod": "2026-12-29"
   },
   "/guides/grok-personality-settings": {
-    "hash": "2a62d7cc63109b97",
-    "lastmod": "2026-12-22"
+    "hash": "9fbcf25de9031d15",
+    "lastmod": "2026-12-29"
   },
   "/guides/codex-agents-md-guide": {
-    "hash": "1ec018ee8494753d",
+    "hash": "ad0666125126f508",
     "lastmod": "2026-12-22"
   },
   "/guides/cursor-rules-copilot-gemini-md": {
@@ -264,16 +264,16 @@
     "lastmod": "2026-11-27"
   },
   "/guides/ai-custom-instructions-character-limits": {
-    "hash": "bcb18c37a0d57471",
-    "lastmod": "2026-12-22"
+    "hash": "e1ee45b7402df3a3",
+    "lastmod": "2026-12-29"
   },
   "/guides/ai-instruction-precedence-overrides": {
-    "hash": "acd60366e80608c8",
+    "hash": "b983694ca0cca723",
     "lastmod": "2026-12-22"
   },
   "/guides/stop-ai-sycophancy-make-ai-push-back": {
-    "hash": "33dd17b7a7516f6f",
-    "lastmod": "2026-12-22"
+    "hash": "d387467b13f5c46b",
+    "lastmod": "2026-12-29"
   },
   "/guides/disc-ai-prompts": {
     "hash": "cb1d6fb2d6d71ec3",
@@ -288,8 +288,8 @@
     "lastmod": "2026-12-03"
   },
   "/guides/chatgpt-personality-settings": {
-    "hash": "caab4e12a45f87d5",
-    "lastmod": "2026-12-22"
+    "hash": "4d89f30b0c62b9ef",
+    "lastmod": "2026-12-29"
   },
   "/guides/chatgpt-vs-claude-personality": {
     "hash": "52ba3a3fc25119ac",
@@ -300,7 +300,7 @@
     "lastmod": "2026-11-27"
   },
   "/guides/perplexity-spaces-custom-instructions": {
-    "hash": "e9974ffafb061714",
+    "hash": "a62042937026787d",
     "lastmod": "2026-12-21"
   },
   "/guides/migrate-ai-memory-custom-instructions": {
@@ -308,7 +308,7 @@
     "lastmod": "2026-11-27"
   },
   "/guides/ai-coding-agent-rules-files-matrix": {
-    "hash": "a551db268c0cb6e0",
+    "hash": "c58b3e5d458dd901",
     "lastmod": "2026-12-21"
   },
   "/guides/ai-assistant-personality-tone-guidelines": {
@@ -328,11 +328,11 @@
     "lastmod": "2026-11-27"
   },
   "/guides/gemini-live-voices-personal-intelligence": {
-    "hash": "1ac31c034f35e8cd",
-    "lastmod": "2026-12-22"
+    "hash": "adb480d8258262b4",
+    "lastmod": "2026-12-29"
   },
   "/guides/microsoft-copilot-custom-instructions-memory": {
-    "hash": "722f87d241e1c7e0",
+    "hash": "7fd8dafa4c5b7c7c",
     "lastmod": "2026-12-21"
   },
   "/guides/notebooklm-custom-instructions-audio-overview": {
@@ -340,7 +340,7 @@
     "lastmod": "2026-12-21"
   },
   "/guides/notion-ai-custom-instructions-agent-persona": {
-    "hash": "1f85beea5c661cba",
+    "hash": "805c95b3fe7b451b",
     "lastmod": "2026-12-21"
   },
   "/guides/deepseek-system-prompt-custom-instructions": {
@@ -348,19 +348,19 @@
     "lastmod": "2026-12-21"
   },
   "/guides/ai-personality-templates": {
-    "hash": "e910090f061e3d20",
+    "hash": "3ed787c6414b26df",
     "lastmod": "2026-12-21"
   },
   "/guides/gemini-gems-system-instructions-templates": {
-    "hash": "7cefdd270314bc43",
-    "lastmod": "2026-12-22"
+    "hash": "b3eab97146c077e3",
+    "lastmod": "2026-12-29"
   },
   "/guides/agents-md-templates": {
     "hash": "a74375280caecd23",
     "lastmod": "2026-11-27"
   },
   "/guides/openrouter-open-source-system-prompt-templates": {
-    "hash": "a561156e5111c4c0",
+    "hash": "8490399ede953a0e",
     "lastmod": "2026-12-21"
   },
   "/research/ai-instruction-budget-cliff-lost-in-the-middle": {
@@ -424,7 +424,7 @@
     "lastmod": "2026-12-21"
   },
   "/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman": {
-    "hash": "ded2e4eb7659b15d",
+    "hash": "456120351d41b2e5",
     "lastmod": "2026-12-21"
   },
   "/guides/socratic-feynman-ai-tutor-coaching-prompts": {
@@ -440,8 +440,8 @@
     "lastmod": "2026-12-22"
   },
   "/tools/custom-instructions-generator": {
-    "hash": "057f3bdd6eef76d6",
-    "lastmod": "2026-12-22"
+    "hash": "5d157173e89c7e60",
+    "lastmod": "2026-12-29"
   },
   "/library/": {
     "hash": "53c89b4fa2c9ab9b",
@@ -796,11 +796,11 @@
     "lastmod": "2026-12-28"
   },
   "/stats/": {
-    "hash": "a49e0b90f051fdea",
+    "hash": "b38ebcd19dd946d5",
     "lastmod": "2026-12-29"
   },
   "/stats/ai-political-bias": {
-    "hash": "dc1d12c3c4cc543c",
+    "hash": "df97af0c29b35bf4",
     "lastmod": "2026-12-29"
   },
   "/stats/chatgpt-vs-claude-vs-gemini": {
@@ -808,23 +808,23 @@
     "lastmod": "2026-12-29"
   },
   "/stats/ai-personality-types": {
-    "hash": "38b5d819073a3414",
+    "hash": "51f38a0ad6d98237",
     "lastmod": "2026-12-29"
   },
   "/stats/ai-sycophancy": {
-    "hash": "52c844a1f19721da",
+    "hash": "42730bd8547137e4",
     "lastmod": "2026-12-29"
   },
   "/stats/ai-economic-views": {
-    "hash": "6567f8c3a411faf5",
+    "hash": "54533d42605dc97b",
     "lastmod": "2026-12-29"
   },
   "/stats/ai-agent-behavior": {
-    "hash": "d18ac018010a3536",
+    "hash": "2fd1fa85196640d2",
     "lastmod": "2026-12-29"
   },
   "/stats/ai-instruction-following": {
-    "hash": "816355c62775bfd4",
+    "hash": "9b7a231d6f8c178c",
     "lastmod": "2026-12-29"
   },
   "/stats/ai-writing-style": {
@@ -832,35 +832,35 @@
     "lastmod": "2026-12-29"
   },
   "/stats/ai-model-comparison": {
-    "hash": "3e901b04ffda55ad",
+    "hash": "d948c05ec1b6817b",
     "lastmod": "2026-12-29"
   },
   "/stats/chatgpt": {
-    "hash": "5b79d51bdc28eaf5",
+    "hash": "ff28257ebb985db1",
     "lastmod": "2026-12-29"
   },
   "/stats/claude": {
-    "hash": "91eaee7a00acb0df",
+    "hash": "732ee9e8a3246bab",
     "lastmod": "2026-12-29"
   },
   "/stats/gemini": {
-    "hash": "a988f25d8135e262",
+    "hash": "4a377a7b0d389dc2",
     "lastmod": "2026-12-29"
   },
   "/stats/grok": {
-    "hash": "3d004d89f1a67f3a",
+    "hash": "31b8a7979bc8bf77",
     "lastmod": "2026-12-29"
   },
   "/stats/deepseek": {
-    "hash": "99d516cf3990a6a2",
+    "hash": "436d53d8756292c0",
     "lastmod": "2026-12-29"
   },
   "/stats/qwen": {
-    "hash": "5eb5fde1b1e55052",
+    "hash": "ea603f1fe86c2eb5",
     "lastmod": "2026-12-29"
   },
   "/stats/meta-ai": {
-    "hash": "7770ee09ab8512d6",
+    "hash": "9f1c76db2dfe86da",
     "lastmod": "2026-12-29"
   },
   "/research/what-ai-says-about-itself": {
@@ -868,27 +868,27 @@
     "lastmod": "2026-12-29"
   },
   "/guides/chatgpt-dots-name-look-behavior": {
-    "hash": "c01cb17435771d89",
+    "hash": "801ff8fce2acc42b",
     "lastmod": "2026-12-29"
   },
   "/guides/ai-assistant-names": {
-    "hash": "de8015c1638b07cb",
+    "hash": "b0ba610853bdcd09",
     "lastmod": "2026-12-29"
   },
   "/guides/stop-chatgpt-em-dashes-questions-emojis": {
-    "hash": "fa70369ddf7f3d50",
+    "hash": "8c5919d77601e724",
     "lastmod": "2026-12-29"
   },
   "/guides/move-ai-memory-chatgpt-claude-gemini": {
-    "hash": "9fb29f32e0b587c5",
+    "hash": "3fa933b5cf27db67",
     "lastmod": "2026-12-29"
   },
   "/guides/hermes-agent-soul-md": {
-    "hash": "6f3e667ab3161ce6",
+    "hash": "e9267b3ae8f002fc",
     "lastmod": "2026-12-29"
   },
   "/guides/alexa-plus-personality-styles": {
-    "hash": "63408d2f94c6a191",
+    "hash": "85ea513a6fc07067",
     "lastmod": "2026-12-29"
   }
 }

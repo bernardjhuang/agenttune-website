@@ -1,13 +1,8 @@
 # AI personality and system prompt templates.
 
-> Answer: Start with one change. Pick a task for an editable prompt, or find the right place to paste your existing rules.
 
 Source: https://agent-tune.com/guides/ai-personality-templates
 [Guides](https://agent-tune.com/guides/) / Directory · Templates
-
-[Find my app ↓](https://agent-tune.com/guides/ai-personality-templates#platform-directory) · [Browse specialist roles](https://agent-tune.com/library/roles/)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Research ↗](https://agent-tune.com/research)
 
 ## What would help today?
 
@@ -20,6 +15,12 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2
 [Review code](https://agent-tune.com/library/#find-task=code) starting with issues that could block a release.
 
 [Browse all 68 templates →](https://agent-tune.com/library/)
+
+Start with one change. Pick a task for an editable prompt, or find the right place to paste your existing rules.
+
+[Find my app ↓](https://agent-tune.com/guides/ai-personality-templates#platform-directory) · [Browse specialist roles](https://agent-tune.com/library/roles/)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Research ↗](https://agent-tune.com/research)
 
 ## Template galleries by AI app, voice style & role.
 

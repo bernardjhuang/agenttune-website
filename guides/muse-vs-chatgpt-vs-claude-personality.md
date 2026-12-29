@@ -1,17 +1,11 @@
 # Meta Muse vs. ChatGPT vs. Claude
 
-> Answer: Meta Muse keeps style rules in Soul.md, ChatGPT in Custom Instructions and Claude in Instructions. Save the same short rule in the app you use most, then ask the same question in a new chat to check that it carried over.
+> Answer: Use the app you already talk to most. Save the same short rule there, then ask the same question before and after.
 
 Source: https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality
 [Guides](https://agent-tune.com/guides/) / Personality & memory
 
-[Find each setting](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality#where-the-rules-go) · [Compare memory](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality#what-each-one-remembers)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
-
 ## Use the setting of the app you already use
-
-Use the app you already talk to most. Save the same short rule there, then run the same question in a new chat.
 
 | Use this app's setting if | Where the rule goes | Template |
 | --- | --- | --- |
@@ -21,7 +15,11 @@ Use the app you already talk to most. Save the same short rule there, then run t
 
 Not sure which app suits you? [Take the 2-minute quiz](https://agent-tune.com/tests/which-ai-matches-you). To write one set of rules for all three, use the [custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator).
 
-The steps and the shared test rule follow. As of December 22, 2026, our real-app Muse trial is still pending, so this page has no result for how long a saved Muse rule lasts.
+Meta Muse keeps style rules in Soul.md, ChatGPT in Custom Instructions and Claude in Instructions. Ask a question, save one short rule, then ask it again. In Muse, a new chat is not a blank slate.
+
+[Find each setting](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality#where-the-rules-go) · [Compare memory](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality#what-each-one-remembers)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 ## Try the same task in each app
 
@@ -32,6 +30,8 @@ Help me plan a 30-minute weekly review for a small project.
 ```
 
 Now [save the rule below](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality#one-rule-block-three-destinations). Repeat the question in three new chats per app without mentioning the rule. Compare each app with its own earlier replies.
+
+In Muse, new chats and Side Chats are not blank slates. [Meta says](https://www.meta.com/help/superintelligence/1331373868832401/) Muse stays aware across the main chat and side chats, so earlier replies can carry over. Read its results as before and after, not as a clean test.
 
 Give separate marks for exactly three headings in order, fewer than 120 words, and a useful plan that fits 30 minutes. Record the date, app, account scope, model label if shown, raw replies and every missed check. A single task cannot rank the apps.
 
@@ -66,11 +66,11 @@ The [Muse persistence kit](https://agent-tune.com/resources/research/muse-persis
 | Control | Meta Muse | ChatGPT | Claude |
 | --- | --- | --- | --- |
 | Where rules live | `Soul.md` (Assistant icon → Identity → Soul) | Settings → Personalization → Custom Instructions | Instructions in Settings → Your Claude; Project Instructions |
-| Scope | Check Main Chat, Side Chats and Tasks separately | Account settings, with project-specific instructions | Account preferences, with project instructions and skills |
+| Scope | Muse stays aware across Main and Side Chats. Check Tasks separately | Account settings, with project-specific instructions | Account preferences, with project instructions and skills |
 | Voice & look | `Identity.md` for name, tagline and look | Style presets, sliders & Voice Mode | Skills and Voice Mode |
 | Undo | Delete your section in `Soul.md` | Edit or toggle off Custom Instructions | Edit or clear Instructions |
 
-## Memory & privacy controls compared.
+## Memory and privacy controls compared
 
 | Control | Meta Muse | ChatGPT | Claude |
 | --- | --- | --- | --- |
@@ -83,6 +83,8 @@ See [which rules win when layers clash](https://agent-tune.com/guides/ai-instruc
 ## What the surveys and prompt study measured
 
 The [November 23, 2026 study of 540 replies](https://agent-tune.com/research/does-personality-tuning-change-ai-answers) compared three prompts on GPT-6.2 Sol, Claude Fable 5.2 and DeepSeek V4 Pro. It used 20 tasks with three repeats per condition. It did not include Muse or test whether saved app preferences persist. [See the exact prompts and counts](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json).
+
+As of December 22, 2026, our real-app Muse trial is still pending, so this page has no result for how long a saved Muse rule lasts.
 
 The chart uses our November 2026 questionnaires, with 50 fresh chats for each model through an API. See the scores for [Muse Wonder](https://agent-tune.com/models/muse-wonder), [GPT Sol](https://agent-tune.com/models/gpt-sol) and [Claude Fable](https://agent-tune.com/models/claude-fable).
 
@@ -106,9 +108,11 @@ The memory panels let you review saved information. They may not show every infl
 
 ### Can I move the same rules between Meta Muse, ChatGPT, and Claude?
 
-You can copy the same text into each app. Check it in fresh chats and again the next day. The real-app Muse persistence trial is still pending.
+You can copy the same text into each app. Ask the same question before and after, and again the next day. In Muse, a new chat may still remember earlier talk. The real-app Muse persistence trial is still pending.
 
 ## What changed
+
+- December 29, 2026 A new chat is no longer described as a clean test in Muse. The note that our Muse app trial is pending moved to the methods section.
 
 - December 22, 2026 The answer now says where each app keeps style rules. The survey chart shows Muse Wonder, GPT-6.2 Sol and Claude Fable 5.2 from the same November test, in place of the older Muse Spark 1.3 report.
 
@@ -129,6 +133,8 @@ You can copy the same text into each app. Check it in fresh chats and again the 
 - [Claude Help Center: Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728)
 
 - [Meta Help Center: How to customize Muse's personality and memories](https://www.meta.com/help/superintelligence/995796179982326/)
+
+- [Meta Help Center: How to get started with Muse](https://www.meta.com/help/superintelligence/1331373868832401/)
 
 ## Keep going
 

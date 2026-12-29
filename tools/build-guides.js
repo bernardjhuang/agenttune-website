@@ -11,8 +11,9 @@
  * consistent with the research-page layout. Run after editing any spec:
  *   node tools/build-guides.js
  *
- * The guides hub (guides/index.html) is hand-maintained — this script only
- * builds the article pages.
+ * The guides hub (guides/index.html) is hand-maintained, except two things this
+ * script fills from the specs: the "New guides" row between the new-guides
+ * comments, and the guide names in its search data.
  */
 "use strict";
 const fs = require("fs");
@@ -317,8 +318,27 @@ function buildPage(spec, dates) {
     }))
   } : null;
 
+  // Tables with four or more columns stack on phones, so each cell carries its column heading.
+  const labelCells = (html) => html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/g, (table) => {
+    const head = /<thead\b[^>]*>[\s\S]*?<\/thead>/.exec(table)?.[0] || "";
+    const names = [...head.matchAll(/<t[hd](?=[\s>])[^>]*>([\s\S]*?)<\/t[hd]>/g)].map((m) => stripTags(m[1]));
+    if (names.length < 4) return table;
+    return table.replace(/^<table\b([^>]*)>/, (m, attrs) => /\bclass="/.test(attrs)
+      ? `<table${attrs.replace(/\bclass="/, 'class="guide-stack ')}>`
+      : `<table class="guide-stack"${attrs}>`)
+      .replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/g, (row) => {
+        let column = 0;
+        return row.replace(/<(th|td)(?=[\s>])([^>]*)>/g, (cell, tag, attrs) => {
+          // The first cell names the row, so it needs no label.
+          const name = column ? names[column] : "";
+          column += Number(/\bcolspan="(\d+)"/.exec(attrs)?.[1] || 1);
+          return tag === "td" && name ? `<td${attrs} data-label="${escAttr(name).replace(/&amp;(#?\w+;)/g, "&$1")}">` : cell;
+        });
+      });
+  });
+  const isGuide = section === "guides";
   let tableIndex = 0;
-  const tableHtml = section => section.html.replace(/<div class="guide-table-wrap">(\s*<table[^>]*>\s*<caption>([\s\S]*?)<\/caption>)?/g, (m, tbl, cap) => {
+  const tableHtml = section => (isGuide ? labelCells(section.html) : section.html).replace(/<div class="guide-table-wrap">(\s*<table[^>]*>\s*<caption>([\s\S]*?)<\/caption>)?/g, (m, tbl, cap) => {
     const label = cap ? cap.replace(/<[^>]*>/g, '').trim() : `${section.h2.replace(/<[^>]*>/g, '')}: table ${tableIndex + 1}`;
     tableIndex++;
     return `<div class="guide-table-wrap" role="region" aria-label="${escAttr(label)}" tabindex="0">${tbl || ''}`;
@@ -559,13 +579,15 @@ ${focus ? `
         <header class="guide-intro">
           <p class="page-eyebrow"><a href="/guides/">Guides</a> / ${escHtml(spec.pill)}</p>
           <h1 class="h-hero h-research-hero">${heading}</h1>
-          <p class="guide-summary">${escHtml(spec.answer)}</p>
-          ${focus.steps || ""}
-          <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="${dates.updated}">${escHtml(longDate(dates.updated))}</time> · <a href="${escAttr(spec.sources[0].href)}">${escHtml(focus.sourceLabel)} ↗</a></p>
         </header>
         <div class="guide-action">
           <h2 id="${escAttr(firstStep.id)}">${firstStep.h2}${firstStep.html.includes("data-guide-choices") ? '<svg class="at-signal" viewBox="0 0 104 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 19v4M7.5 17v8M13 13.5v15M18.5 16v10M24 8v26M29.5 13v16M35 3v36M40.5 9v24M46 17v8M51.5 12.5v17M57 5.5v31M62.5 1v40M68 10v22M73.5 16v10M79 13v16M84.5 17.5v7M90 19v4"/></svg>' : ""}</h2>
           ${tableHtml(firstStep)}
+        </div>
+        <div class="guide-more">
+          <p class="guide-summary">${escHtml(spec.answer)}</p>
+          ${focus.steps || ""}
+          <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="${dates.updated}">${escHtml(longDate(dates.updated))}</time> · <a href="${escAttr(spec.sources[0].href)}">${escHtml(focus.sourceLabel)} ↗</a></p>
         </div>
       </section><!--action-end-->` : `
 
@@ -595,7 +617,30 @@ ${relatedHtml}${ev ? EV.revisionsHtml(ev) : ""}${research ? (() => { const { cit
 `;
 }
 
-module.exports = { buildPage, datesFor, RESEARCH_SERIES, estimateReadMinutes, buildResearchCiteAndTrail, parseStatStrip, keyFindingsHtml, tryThisHtml };
+// The six most recently published guides, for the row on the guides hub.
+function newGuidesHtml(specs, dateOf) {
+  const newest = specs
+    .filter((s) => !s.noindex && (!s.route || s.route.startsWith("/guides/")) && s.section !== "research" && s.section !== "models")
+    .map((s) => ({ spec: s, published: s.published || dateOf(s).published }))
+    .sort((a, b) => b.published.localeCompare(a.published) || a.spec.slug.localeCompare(b.spec.slug))
+    .slice(0, 6);
+  return `<nav class="new-guides" aria-label="New guides">
+        <p class="new-guides-label">New guides</p>
+        <ul>
+${newest.map(({ spec }) => `          <li><a href="${escAttr(spec.route || `/guides/${spec.slug}`)}">${escHtml(stripTags(spec.h1).replace(/\.$/, ""))}</a></li>`).join("\n")}
+        </ul>
+      </nav>`;
+}
+function fillHub(hub, row, specs) {
+  const marked = /(<!--new-guides-->)[\s\S]*?(<!--\/new-guides-->)/;
+  if (!marked.test(hub)) throw new Error("guides/index.html lost its new-guides comments");
+  const titles = new Map(specs.map((s) => [`${SITE}${s.route || `/guides/${s.slug}`}`, s.title.replace(/\s*\|\s*AgentTune$/, "")]));
+  return hub
+    .replace(marked, (m, start, end) => `${start}\n      ${row}\n      ${end}`)
+    .replace(/("url":"([^"]+)","name":)"(?:[^"\\]|\\.)*"/g, (m, head, url) => titles.has(url) ? head + jsonInline(titles.get(url)) : m);
+}
+
+module.exports = { newGuidesHtml, fillHub, buildPage, datesFor, RESEARCH_SERIES, estimateReadMinutes, buildResearchCiteAndTrail, parseStatStrip, keyFindingsHtml, tryThisHtml };
 if (require.main === module) {
 const selected = process.argv.slice(2);
 const specs = fs.readdirSync(SRC).filter((f) => f.endsWith(".json") && (!selected.length || selected.includes(f.replace(/\.json$/, ""))));
@@ -605,6 +650,9 @@ for (const f of specs) {
   fs.writeFileSync(path.join(OUT, `${spec.slug}.html`), html);
   console.log(`guides/${spec.slug}.html ← ${f}`);
 }
+const all = fs.readdirSync(SRC).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(fs.readFileSync(path.join(SRC, f), "utf8")));
+const hubFile = path.join(OUT, "index.html");
+fs.writeFileSync(hubFile, fillHub(fs.readFileSync(hubFile, "utf8"), newGuidesHtml(all, (s) => datesFor(s, path.join("guides", "src", `${s.slug}.json`))), all));
 console.log(`${specs.length} guide pages built.`);
 
 }

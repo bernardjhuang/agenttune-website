@@ -1,19 +1,19 @@
 {
   "slug": "gemini-live-voices-personal-intelligence",
   "published": "2026-11-20",
-  "updated": "2026-12-22",
+  "updated": "2026-12-29",
   "title": "How to Change Gemini Live Voices: Names, Accents & Speed",
-  "description": "Change Gemini Live’s voice on Android or iPhone. See the ten US English voice names, the newer regional accents and how to set the speaking speed.",
+  "description": "Gemini Live voices: Ursa, Flare, Polaris, Glow, Koda, Horizon and more. Change the voice, accent and speed on Android or iPhone.",
   "pill": "Gemini · Live",
-  "h1": "How to change Gemini Live’s voice, accent and speed",
-  "dek": "Change Gemini Live’s voice on Android or iPhone. See the ten US English voice names, the newer regional accents and how to set the speaking speed.",
+  "h1": "Change Gemini Live’s voice, accent and speed",
+  "dek": "Gemini Live voices: Ursa, Flare, Polaris, Glow, Koda, Horizon and more. Change the voice, accent and speed on Android or iPhone.",
   "lede": "In the Gemini mobile app, open Menu → Settings → Voice → Gemini’s Voice. Swipe through the voices, set the speed and tap Confirm.",
   "answer": "In the Gemini mobile app, open Menu → Settings → Voice → Gemini’s Voice. Swipe through the voices, set the speed and tap Confirm.",
   "sections": [
     {
       "id": "gemini-live-voice-list",
       "h2": "Android and iPhone",
-      "html": "<h3>Find the voice menu</h3><p>The steps are the same on Android and iPhone. Open the Gemini app. At the left, tap <strong>Menu</strong>, then open <strong>Settings → Voice → Gemini’s Voice</strong>.</p><h3>Preview and save</h3><p>Swipe through the voices to hear a sample of each. Stop on the one you like and select <strong>Confirm</strong> to save it. You’ll hear it in Gemini Live and when you tap Listen on a written reply.</p><h3 id=\"gemini-voice-speed\">Change the speed</h3><p>The speed slider is on the same screen. <a href=\"https://9to5google.com/2026/12/17/gemini-live-voice-speed/\">9to5Google</a> reports a range of 0.75x to 2x. Move it, listen to the sample and tap <strong>Confirm</strong>.</p><p>Missing the setting? <a href=\"https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en\">Google</a> offers voice selection only in the mobile app, and the number of voices depends on your language.</p>"
+      "html": "<p><strong>Voice names (US English):</strong> Ursa, Flare, Polaris, Glow, Koda, Horizon, Mist, Eris, Axis and Equinox, as <a href=\"https://9to5google.com/2026/12/17/gemini-live-voice-speed/\">9to5Google listed them</a> on December 17, 2026.</p><h3>Find the voice menu</h3><p>The steps are the same on Android and iPhone. Open the Gemini app. At the left, tap <strong>Menu</strong>, then open <strong>Settings → Voice → Gemini’s Voice</strong>.</p><h3>Preview and save</h3><p>Swipe through the voices to hear a sample of each. Stop on the one you like and select <strong>Confirm</strong> to save it. You’ll hear it in Gemini Live and when you tap Listen on a written reply.</p><h3 id=\"gemini-voice-speed\">Change the speed</h3><p>The speed slider is on the same screen. <a href=\"https://9to5google.com/2026/12/17/gemini-live-voice-speed/\">9to5Google</a> reports a range of 0.75x to 2x. Move it, listen to the sample and tap <strong>Confirm</strong>.</p><p>Missing the setting? <a href=\"https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en\">Google</a> offers voice selection only in the mobile app, and the number of voices depends on your language.</p>"
     },
     {
       "id": "gemini-voice-names",
@@ -50,6 +50,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "note": "Put the ten voice names at the top. Checked the menu path against Google’s help page."
+    },
     {
       "date": "2026-12-22",
       "note": "Replaced an out-of-date list of voice names with the ten reported in December 2026. Added regional accents and the speed range. Removed notes on which voices sound calm or deep, because no source supports them."

@@ -67,7 +67,65 @@
     });
   }
 
+  // On a phone the bar sits at the bottom of the screen. It steps aside while a
+  // copy button is down there, and comes back afterwards. This only moves the
+  // bar: the choice, and what loads before it, stay the same.
+  var stopDodging = function () {};
+
+  function isCopyButton(button) {
+    var names = [button.className, button.id, button.textContent].concat(Array.prototype.map.call(button.attributes || [], function (a) {
+      return a.name.indexOf("data-") === 0 ? a.name : "";
+    }));
+    return /copy|copied/i.test(names.join(" "));
+  }
+
+  function dodgeCopyButtons(bar) {
+    stopDodging();
+    if (typeof IntersectionObserver !== "function" || !window.matchMedia || !window.matchMedia("(max-width: 480px)").matches) return;
+    var observer, low = new Set();
+    function update() {
+      low.forEach(function (button) { if (!button.isConnected) low.delete(button); });
+      bar.classList.toggle("is-away", low.size > 0);
+    }
+    function scan() {
+      document.querySelectorAll("button").forEach(function (button) {
+        if (!bar.contains(button) && isCopyButton(button)) observer.observe(button);
+      });
+      update();
+    }
+    function watch() {
+      if (observer) observer.disconnect();
+      low.clear();
+      // The watched area is only the bottom 130 px of the screen.
+      observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) low.add(entry.target);
+          else low.delete(entry.target);
+        });
+        update();
+      }, { rootMargin: "-" + Math.max(0, window.innerHeight - 130) + "px 0px 0px 0px" });
+      scan();
+    }
+    // Some pages add their copy buttons after the bar is already showing.
+    var queued = false;
+    var changes = typeof MutationObserver === "function" ? new MutationObserver(function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; if (bar.isConnected) scan(); });
+    }) : null;
+    watch();
+    if (changes) changes.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("resize", watch);
+    stopDodging = function () {
+      observer.disconnect();
+      if (changes) changes.disconnect();
+      window.removeEventListener("resize", watch);
+      stopDodging = function () {};
+    };
+  }
+
   function removeBanner() {
+    stopDodging();
     var el = document.getElementById("at-consent");
     if (el) el.remove();
   }
@@ -105,6 +163,7 @@
     const slot = document.getElementById("lab-consent");
     if (slot) el.setAttribute("role", "region");
     (slot || document.body).appendChild(el);
+    if (!slot) dodgeCopyButtons(el);
   }
 
   function injectStyle() {
@@ -121,7 +180,10 @@
       "#at-consent button{font:inherit;font-size:13px;min-height:44px;padding:7px 14px;border-radius:7px;cursor:pointer}" +
       "#at-consent .at-allow{background:var(--ink,#2a2a26);color:var(--bg,#f6f3ef);border:1px solid var(--ink,#2a2a26)}" +
       "#at-consent .at-decline{background:transparent;color:inherit;border:1px solid var(--border,#ddd6cb)}" +
-      "@media (max-width:480px){#at-consent{left:0;right:0;bottom:0;max-width:none;border-radius:0;border-left:0;border-right:0;border-bottom:0;padding:8px 12px;font-size:13px;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}body:has(#at-consent){padding-bottom:72px}#at-consent p{margin:0;flex:1 1 125px}#at-consent .at-consent-row{flex:0 0 auto;gap:6px}#at-consent button{font-size:12px;padding:6px 10px;min-height:44px}}";
+      "@media (max-width:480px){#at-consent{left:0;right:0;bottom:0;max-width:none;border-radius:0;border-left:0;border-right:0;border-bottom:0;padding:8px 12px;font-size:13px;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}body:has(#at-consent){padding-bottom:72px}#at-consent p{margin:0;flex:1 1 125px}#at-consent .at-consent-row{flex:0 0 auto;gap:6px}#at-consent button{font-size:12px;padding:6px 10px;min-height:44px}" +
+      "#at-consent{transition:transform .2s,visibility 0s}#at-consent.is-away{transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility 0s .2s}" +
+      "body:has(#at-consent:not(.is-away)) .st-toast{bottom:5.5rem;z-index:10000}}" +
+      "@media (prefers-reduced-motion:reduce){#at-consent,#at-consent.is-away{transition:none}}";
     document.head.appendChild(style);
   }
 

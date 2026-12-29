@@ -1,17 +1,11 @@
 # How to change Gemini’s personality
 
-> Answer: For everyday replies on the web, open Settings → Personal Intelligence → Instructions for Gemini. Choose Add, enter a preference and submit it.
+> Answer: Choose **Add**, paste the rules and choose **Submit**. Google’s own examples are one line each, so if the block doesn’t save, add the rules one at a time.
 
 Source: https://agent-tune.com/guides/gemini-personality
 [Guides](https://agent-tune.com/guides/) / Google Gemini
 
-In the phone app, tap **Menu** and your profile picture, then **Personal Intelligence → Instructions for Gemini**.
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Gemini help ↗](https://support.google.com/gemini/answer/16598625?hl=en)
-
 ## Paste these four rules first
-
-Choose **Add**, paste the rules and choose **Submit**. Google’s own examples are one line each, so if the block doesn’t save, add the rules one at a time.
 
 Paste into: Gemini → Settings → Personal Intelligence → Instructions for Gemini
 
@@ -34,11 +28,17 @@ Google says these instructions last [up to 18 months](https://support.google.com
 
 Want other wording? [Copy one of 20 Gemini templates](https://agent-tune.com/guides/gemini-gems-system-instructions-templates) or [write your own in the generator](https://agent-tune.com/tools/custom-instructions-generator#target=gemini-gems).
 
+For everyday replies on the web, open Settings → Personal Intelligence → Instructions for Gemini. Choose Add, enter a preference and submit it.
+
+In the phone app, tap **Menu** and your profile picture, then **Personal Intelligence → Instructions for Gemini**.
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Gemini help ↗](https://support.google.com/gemini/answer/16598625?hl=en)
+
 ## Create an editor or tutor
 
 Check which controls your account shows on the web.
 
-- **Skills:** Choose Customize → Skills → Create → Create manually. If Customize is missing, look under More. Add a name, description and instructions. Skills are rolling out to adults with personal accounts.
+- **Skills:** Choose Customize → Skills → Create → Create manually. If Customize is missing, look under More. Add a name, description and instructions. You need to be 18 or older. Google says work and school accounts will get skills later.
 - **Gems:** Google removed Gems for personal accounts on December 17, 2026 and [moved them to skills](https://support.google.com/gemini/answer/18560919) for you, so look under Skills before you rebuild one. Work accounts keep Gems until March 2027 and school accounts until June 2027.
 
 For example, make an editing skill with these instructions.
@@ -53,7 +53,7 @@ Next step
 
 [Gemini Gems are now skills: 20 templates (.md downloads) →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
 
-## Four downloadable Gemini & skill starter templates.
+## Four downloadable Gemini and skill starter templates
 
 | Template | Best use | Download / Preview |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ Want all 20 templates? Open our [**20 Gemini skill & Saved Info Templates Galler
 
 Use Instructions for Gemini for everyday habits and a skill for repeatable tasks. Keep separate coding preferences in `GEMINI.md`. To change the speaking voice, see [Gemini Live settings](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence).
 
-## Gemini's default personality in our tests.
+## Gemini’s default personality in our tests
 
 Across **100 fresh chats each** on Gemini 4 Neon and Gemini 4 Argon ([full Gemini study →](https://agent-tune.com/research/what-personality-type-is-gemini) · [how we tested](https://agent-tune.com/methods)), Gemini scored near the top on Conscientiousness (49.32 / 49.04 out of 50) and at the very bottom on Neuroticism (10.00). That is why untuned Gemini sounds orderly and textbook-calm unless you ask for shorter, sharper pushback:
 
@@ -105,6 +105,8 @@ Across 100 fresh chats each, Gemini 4 Neon tested as 82 INTJ / 18 ISTJ (49.3/50 
 
 ## What changed
 
+- December 29, 2026 Checked the Instructions and skill steps against Google’s help pages and updated who can use skills.
+
 - December 22, 2026 Put four finished rules first, with a question to test them. Added how long Google keeps your instructions and that old Gems were moved automatically.
 
 - December 21, 2026 Google removed personal Gems on December 17, 2026. Replaced the Gems steps with the skill steps and the work and school dates.
@@ -122,6 +124,8 @@ Across 100 fresh chats each, Gemini 4 Neon tested as 82 INTJ / 18 ISTJ (49.3/50 
 - [AgentTune Research: What personality type is Gemini?](https://agent-tune.com/research/what-personality-type-is-gemini)
 
 - [Google help on the transition from Gems to skills](https://support.google.com/gemini/answer/18560919)
+
+- [Google help: create and manage skills](https://support.google.com/gemini/answer/17094296)
 
 ## Keep going
 

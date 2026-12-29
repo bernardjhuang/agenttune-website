@@ -1,42 +1,53 @@
-# How to change Grok’s personality on X and grok.com.
+# Change Grok’s personality: 8 prompts
 
-> Answer: On X or grok.com, open Settings → Customize Grok. Paste the rules you want in new chats, save them and try a question you’ve asked before.
+> Answer: Paste into: X or grok.com → Settings → Customize Grok
 
 Source: https://agent-tune.com/guides/grok-personality-settings
 [Guides](https://agent-tune.com/guides/) / Grok
 
-[Browse 8 prompts ↓](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts) · [Switch voices](https://agent-tune.com/guides/grok-personality-settings#grok-voice-mode-and-starters)
-
-For a character with a specific job, [create a Grok Bot](https://agent-tune.com/guides/grokbot-personality).
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Grok FAQ ↗](https://docs.grok.com/grok/faq)
-
-## Start with a neutral tone
+## Pick a tone and copy it
 
 ### Skip the banter
-
-Paste into: X or grok.com → Settings → Customize Grok
 
 ```markdown
 Lead with the direct answer. Use plain language and skip jokes, slang and sarcastic asides. Flag anything you can’t verify.
 ```
 
-Keep a copy of your original settings. To undo the change, restore that text and save.
+### Add some dry wit
 
-Want something warmer, more critical or shorter? [Choose one of the 8 prompts below](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts).
+```markdown
+Answer first. Then add one short, dry remark if something is funny. Never joke at my expense. Stay serious about health, money, legal questions and bad news.
+```
+
+### Be blunt
+
+```markdown
+Give me your honest verdict first, without cushioning it. Name the biggest problem in my idea and say how to fix it. Criticize the work, not me.
+```
+
+Save a copy of your old settings first, so you can put them back. [See all 8 prompts](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts).
+
+On X or grok.com, open Settings → Customize Grok. Paste the rules you want in new chats, save them and try a question you’ve asked before.
+
+[Browse 8 prompts ↓](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts) · [Switch voices](https://agent-tune.com/guides/grok-personality-settings#grok-voice-mode-and-starters)
+
+For a character with a specific job, [create a Grok Bot](https://agent-tune.com/guides/grokbot-personality).
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Grok FAQ ↗](https://docs.grok.com/grok/faq)
 
 ## 8 prompts to change Grok’s personality
 
 These prompts set preferences for your account. Pick one or [write your own instructions](https://agent-tune.com/tools/custom-instructions-generator#model=grok&target=grok). To change a single bot, tell it in chat or, for a Team Bot, edit its description ([Grok Bot guide](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles)). The Settings → Customize Grok path comes from the apps on X and grok.com. We found no Grok help page that covers it.
 
-### 1. Neutral Technical Editor
+### 1. Dry Wit
 
 Paste into: X or grok.com → Settings → Customize Grok
 
 ```markdown
-- Plain, neutral technical prose. No jokes, slang, emojis, or snark.
-- Cite exact commands or primary docs; flag anything unverified.
-- Put the fix in paragraph one, then explain why.
+- Give the useful answer first, in plain words.
+- Then add at most one dry, understated joke, if the topic earns it.
+- Aim jokes at the situation or at yourself, never at me or other people.
+- No jokes about health, money, legal trouble or bad news.
 ```
 
 ### 2. Live X & News Fact-Checker
@@ -158,6 +169,8 @@ No. Grok’s FAQ says the companions Ani, Valentine, Rudi and Mika have been ret
 
 ## What changed
 
+- December 29, 2026 The first box now offers neutral, dry wit and blunt. A dry wit prompt replaced the Neutral Technical Editor, which repeated the neutral starter.
+
 - December 22, 2026 Added two prompts, one that stops invented facts and one for voice mode, and moved the full list closer to the top. The voice table now uses the descriptions in Grok’s own docs, which give no gender. Added what happened to the companions.
 
 - December 21, 2026 Added the missing paste destination to prompt 2, said where the Customize Grok path comes from, and fixed the Grok Bot link text: a personal Bot has no profile description.
@@ -184,7 +197,7 @@ No. Grok’s FAQ says the companions Ani, Valentine, Rudi and Mika have been ret
 
 - [Guide: How to give a Grok Bot a personality](https://agent-tune.com/guides/grokbot-personality)
 - [Model profile: Grok — 4.7, 4.6 & 4.3 data & analysis](https://agent-tune.com/models/grok)
-- [Guide: How to make AI push back and stop agreeing with you](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)
+- [Guide: Make AI stop agreeing with everything](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)
 
 ## Try it yourself
 

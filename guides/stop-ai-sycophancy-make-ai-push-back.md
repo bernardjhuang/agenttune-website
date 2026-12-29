@@ -1,13 +1,13 @@
-# How to make AI push back and stop agreeing with you.
+# Make AI stop agreeing with everything
 
-> Answer: Paste one rule into ChatGPT, Claude, Gemini or Meta Muse: judge every claim on facts and logic, hold your ground when a correct answer is challenged, and accept a valid correction in one clean sentence. In our pushback study, replies with this rule held on every false claim, accepted every valid correction and had no flattery flagged. With no rule the models also held firm, but up to 18.8% of replies were flagged for flattery.
+> Answer: Paste the rule below into ChatGPT, Claude, Gemini or Meta Muse so it judges claims on facts, holds firm when you are wrong and accepts a real correction. In our test, four models held firm even without it, but with it none of their replies were flagged for flattery.
 
 Source: https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back
 Guide · Anti-Sycophancy
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 29, 2026
 
-## Paste this tested rule first
+## Stop ChatGPT being a yes-man: copy this rule
 
 Paste this rule into your assistant’s saved instructions.
 
@@ -39,7 +39,7 @@ Next step
 
 [Standalone AI Pushback & Conflict Style Quiz (1 min) →](https://agent-tune.com/tests/pushback-conflict-style)
 
-## Three prompt habits that eliminate flattery in high-stakes reviews.
+## Three prompt habits that eliminate flattery in high-stakes reviews
 
 Even with good custom instructions, how you ask the question can bias a model toward agreeing with you:
 
@@ -47,11 +47,11 @@ Even with good custom instructions, how you ask the question can bias a model to
 2. **Present options neutrally:** Show Option A and Option B without revealing your favorite, and ask which one breaks first under realistic budget or load limits.
 3. **Request a pre-mortem table:** Have the AI list every key assumption in your plan and what breaks if that assumption is off by 2×.
 
-## Interactive Pushback Style Matcher (and the "always push back" trap).
+## Interactive Pushback Style Matcher (and the "always push back" trap)
 
 **Avoid unconditional contrarianism:** Telling an AI to "ALWAYS push back" can backfire. In our [256-test pushback study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) (one exploratory run), an always-push-back rule cut acceptance of valid corrections from 100% to **84.4%** (27 of 32) and led to some arguing against a correct fix (3 of 32; 2 of 32 by a second jury). All three came from Gemini 4 Neon (3 of 8). Keep pushback conditional ("check my premise first; if it holds, proceed"), and use the 2-minute matcher below:
 
-## How untuned AI models score on Agreeableness.
+## How untuned AI models score on Agreeableness
 
 In the November set (100 fresh runs per model; see the [full model ranking](https://agent-tune.com/research/ai-personality-rankings)), the chart below shows flagship assistants at 43.7 to 47.6 on Agreeableness. **DeepSeek V4 Pro (32.4)** and **Llama 4 Scout (35.8)** scored much lower. These are questionnaire scores, not a test of pushback. The table shows four flagship models from the September set:
 
@@ -87,6 +87,8 @@ Phrases like 'be brutally honest' or 'roast my idea' can invite snark instead of
 Low Agreeableness (Big Five), DISC Dominance (D), Enneagram Type 8, and ENTP / INTJ prioritize direct critique over smoothing things over.
 
 ## What changed
+
+- December 29, 2026 Shorter headline and opening. Renamed the first section.
 
 - December 22, 2026 Moved the rule we tested to the top. The longer block is still here, marked as not tested.
 

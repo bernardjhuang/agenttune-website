@@ -1,17 +1,11 @@
-# How to change Alexa’s personality with Alexa+ styles
+# Change Alexa’s personality with Alexa+ styles
 
-> Answer: Say “Alexa, change your personality style.” Or open the Alexa app, choose your Echo, then Device Settings → Alexa’s Personality Style. The choice applies to that one device.
+> Answer: Say “Alexa, change your personality style.”
 
 Source: https://agent-tune.com/guides/alexa-plus-personality-styles
 [Guides](https://agent-tune.com/guides/) / Voice assistants · Alexa+
 
-[Four styles ↓](https://agent-tune.com/guides/alexa-plus-personality-styles#styles) · [Shorter replies ↓](https://agent-tune.com/guides/alexa-plus-personality-styles#shorter-replies) · [What about Siri? ↓](https://agent-tune.com/guides/alexa-plus-personality-styles#siri-personality)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Amazon ↗](https://www.aboutamazon.com/news/devices/alexa-plus-personality-styles)
-
 ## Pick a style
-
-Say “Alexa, change your personality style.”
 
 | Style | How it talks | Good for |
 | --- | --- | --- |
@@ -22,6 +16,12 @@ Say “Alexa, change your personality style.”
 | Original | Alexa’s usual upbeat voice | Going back to normal |
 
 The descriptions are ours, from Amazon’s post. It was published on February 25, 2026 and last updated on March 12.
+
+Say “Alexa, change your personality style.” Or open the Alexa app, choose your Echo, then Device Settings → Alexa’s Personality Style. The choice applies to that one device.
+
+[Four styles ↓](https://agent-tune.com/guides/alexa-plus-personality-styles#styles) · [Shorter replies ↓](https://agent-tune.com/guides/alexa-plus-personality-styles#shorter-replies) · [What about Siri? ↓](https://agent-tune.com/guides/alexa-plus-personality-styles#siri-personality)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Amazon ↗](https://www.aboutamazon.com/news/devices/alexa-plus-personality-styles)
 
 ## Change it in the Alexa app
 

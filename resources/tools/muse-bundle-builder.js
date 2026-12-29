@@ -277,7 +277,7 @@
 
       var soul = '<!-- agenttune:preferences:start -->\n' +
         '## How to work with me — ' + k.label + '\n' +
-        '*(Append this section below Muse’s default Core Truths and Boundaries in Soul.md)*\n\n' +
+        '*(Append this section below your existing text in Soul.md)*\n\n' +
         brevLine + '\n' +
         dirLine + '\n' +
         k.rules.map(function (r) { return '- ' + r; }).join('\n') + '\n' +

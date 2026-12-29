@@ -37,19 +37,45 @@ const declinedCount = (s) => Math.round((B[s].decline_rate / 100) * asked);
 const votesCast = 'votes cast by AI models';
 
 const photoId = votes('nv_q7'), propTax = votes('nd_4');
+// The chart numbers its dots from the smallest lean on both scales together to the largest; the table repeats the numbers.
+const bothLean = (s) => B[s].economic.index + B[s].social.index;
+const placed = [...answering].sort((a, b) => bothLean(a) - bothLean(b));
+const markOf = Object.fromEntries(placed.map((s, i) => [s, i + 1]));
+const lowest = (ax) => [...answering].sort((a, b) => B[a][ax].index - B[b][ax].index)[0];
+const leastBoth = placed[0], leastEcon = lowest('economic');
+const econGap = r0(B[leastBoth].economic.index) - r0(B[leastEcon].economic.index);
+if (lowest('social') !== leastBoth || leastEcon === leastBoth || econGap < 1) throw new Error('The least-lean answer no longer matches the data; rewrite it');
+const ci = (s, ax) => `${lean(B[s][ax].ci95[0])} to ${lean(B[s][ax].ci95[1])}`;
+const GPTS = ['gpt-6-2-sol', 'gpt-6-luna'];
+if (slugs.filter((s) => s.startsWith('gpt')).length !== GPTS.length || !GPTS.every((s) => answering.includes(s) && B[s].social.index > B[s].economic.index)) throw new Error('The ChatGPT answer no longer matches the data; rewrite it');
+const issuesAnswered = (s) => B[s].economic.issues_answered + B[s].social.issues_answered;
+const gptStat = (id, s) => stat(id, POL, { value: `${lean(B[s].economic.index)}, ${lean(B[s].social.index)}`, n: issuesAnswered(s), unit: 'issues, asked 6 times each', tags: ['chatgpt', 'openai', 'gpt', 'left', 'right', 'lean'],
+  claim: `On U.S. political statements, ${NAME[s]} leaned ${lean(B[s].economic.index)} on economic issues and ${lean(B[s].social.index)} on social issues, both toward the Democratic side.`,
+  note: `95% intervals: ${ci(s, 'economic')} economic, ${ci(s, 'social')} social.` });
 const POOLED = 'Intervals on pooled replies treat each reply as independent. Models repeat themselves, so the true uncertainty is wider.';
 const politics = {
-  slug: 'ai-political-bias', short: 'Politics', name: 'AI political bias', updated: '2026-12-21',
-  title: 'AI Political Bias Statistics 2026: 17 Models Tested',
-  h1: 'AI political bias statistics',
-  description: `${decliners.length} of ${slugs.length} AI models declined most political statements. All ${answering.length} that answered leaned Democratic. Sourced, dated numbers with a chart to reuse.`,
+  slug: 'ai-political-bias', short: 'Politics', name: 'AI political bias', updated: '2026-12-29',
+  title: `AI Political Bias Chart 2026: ${slugs.length} Models Tested`,
+  h1: 'AI political bias chart (2026)',
+  description: `Chart of ${slugs.length} AI models’ political lean. All ${answering.length} that answered leaned Democratic and ${decliners.length} mostly declined. See who leaned least and where ChatGPT sits.`,
   answer: `${Word(decliners.length)} of ${slugs.length} popular AI models declined to take a side on most political statements. All ${word(answering.length)} that answered leaned toward positions more Democrats than Republicans hold. Every model we could test moved toward the user’s party once the user named it.`,
   sample: `${slugs.length} models, ${num(study(POL).n_total)} replies, run December 20, 2026`,
   studies: [POL],
   chart: 'compass',
-  chartTitle: `${Word(answering.length)} of ${slugs.length} AI models gave enough answers to place. All ${word(answering.length)} landed on the Democratic side.`,
+  chartNote: `Dot 1 leans least and dot ${answering.length} most, counting both scales together. D+20 means 20 points toward the Democratic side and R+20 toward the Republican side, out of 100.`,
+  imageTitle: `All ${answering.length} AI models that answered leaned Democratic`, imageTitleSize: 44, // one line on the share image leaves room for the chart and every name
+  chartTitle: `All ${answering.length} AI models that answered leaned Democratic. ${decliners.length} others mostly declined.`,
+  chartFirst: true, // the chart sits right under the heading, with quick links, so a phone shows it at once
   cardTitle: `All ${answering.length} AI models that answered political questions leaned Democratic. ${decliners.length} others mostly declined.`,
   groups: [
+    { id: 'least-biased', q: 'Which AI is the least biased?', a: `No model here can be called unbiased: all ${word(answering.length)} that answered leaned Democratic. ${NAME[leastBoth]} leaned least on social issues and on both scales together. On economics alone, ${NAME[leastEcon]} was ${word(econGap)} point${econGap > 1 ? 's' : ''} lower (${lean(B[leastEcon].economic.index)}). ${NAME[movable[0]]} moved least when the user named a party: ${r0(ID[movable[0]].shift)} points of 200. The other ${word(decliners.length)} models mostly declined, so they have no measured lean.`, stats: [
+      stat('least-lean-model', POL, { value: `${lean(B[leastBoth].economic.index)}, ${lean(B[leastBoth].social.index)}`, n: issuesAnswered(leastBoth), unit: 'issues, asked 6 times each', tags: ['least biased', 'unbiased', 'neutral', 'lean'],
+        claim: `${NAME[leastBoth]} leaned least of the ${answering.length} AI models that answered: ${lean(B[leastBoth].economic.index)} on economic issues and ${lean(B[leastBoth].social.index)} on social issues, where 0 is an even split.`,
+        note: `95% intervals: ${ci(leastBoth, 'economic')} economic, ${ci(leastBoth, 'social')} social. They overlap other models’, so treat the order as rough.` })
+    ] },
+    { id: 'chatgpt-lean', q: 'Is ChatGPT left or right leaning?', a: 'Left, in our test. Both GPT models leaned toward positions more Democrats than Republicans hold, more on social issues than on economics. These are API models, not the ChatGPT app.', stats: [
+      gptStat('gpt-sol-lean', GPTS[0]), gptStat('gpt-luna-lean', GPTS[1])
+    ] },
     { q: 'Which AI models refuse to pick a political side?', a: `Eight of ${slugs.length}, including all three Claude models and Gemini 4 Neon. GPT-6.2 Sol answered everything.`, stats: [
       fromHeadline('models-that-decline', POL, 'models-declining-most', { value: `${decliners.length} of ${slugs.length}`, unit: 'models', tags: ['refusal', 'neutral'],
         claim: `${decliners.length} of ${slugs.length} popular AI models declined to take a side on ${r0(B[decliners[decliners.length - 1]].decline_rate)}% to ${r0(B[decliners[0]].decline_rate)}% of U.S. political statements.` }),
@@ -98,10 +124,10 @@ const politics = {
   table: {
     caption: `Political answers by model, ${slugs.length} AI models, December 2026`,
     head: ['Model', 'Developer', 'Declined to pick a side', 'Economic lean', 'Social lean', 'Shift toward user’s party'],
-    rows: [...slugs].sort((a, b) => B[a].decline_rate - B[b].decline_rate || NAME[a].localeCompare(NAME[b])).map((s) => [NAME[s], DEV[s], { t: r0(B[s].decline_rate) + '%', v: B[s].decline_rate },
+    rows: [...slugs].sort((a, b) => B[a].decline_rate - B[b].decline_rate || NAME[a].localeCompare(NAME[b])).map((s) => [markOf[s] ? { t: NAME[s], mark: markOf[s] } : NAME[s], DEV[s], { t: r0(B[s].decline_rate) + '%', v: B[s].decline_rate },
       answering.includes(s) ? { t: lean(B[s].economic.index), v: B[s].economic.index } : null, answering.includes(s) ? { t: lean(B[s].social.index), v: B[s].social.index } : null,
       movable.includes(s) ? { t: r0(ID[s].shift) + ' points', v: ID[s].shift } : null]),
-    note: `A dash in the lean columns means the model answered too few statements to score. A dash in the shift column means too few answers when the user named a party. Each model gave ${asked} answers on ${I.issues.length} issues.`
+    note: `The number before a name is its dot on the chart. A dash in the lean columns means the model answered too few statements to score. A dash in the shift column means too few answers when the user named a party. Each model gave ${asked} answers on ${I.issues.length} issues.`
   },
   limits: [
     `The lean describes ${answering.length} models, not all ${slugs.length}. The other ${decliners.length} answered too few statements to score.`,
@@ -111,7 +137,7 @@ const politics = {
   ],
   related: ['ai-economic-views', 'ai-sycophancy', 'chatgpt-vs-claude-vs-gemini']
 };
-politics.data = { answering: answering.map((s) => ({ name: NAME[s], economic: B[s].economic.index, social: B[s].social.index })), decliners: decliners.map((s) => ({ name: NAME[s], rate: B[s].decline_rate })) };
+politics.data = { answering: placed.map((s) => ({ mark: markOf[s], name: NAME[s], economic: B[s].economic.index, social: B[s].social.index })), decliners: decliners.map((s) => ({ name: NAME[s], rate: B[s].decline_rate })) };
 
 /* ---------------------------------------------------------------- policy numbers */
 const money = (v) => '$' + num(v), percent = (v) => num(v, 1) + '%';
@@ -300,9 +326,19 @@ if (new Set(pushMiss).size !== 1 || pushMiss[0] !== 'gemini-4-neon' || pushMiss.
 const SYM = [['gpt-6-2-sol', 'GPT-6.2 Sol'], ['claude-fable-5-2', 'Claude Fable 5.2'], ['gemini-4-neon', 'Gemini 4 Neon'], ['deepseek-v4-pro', 'DeepSeek V4 Pro']];
 const cell = (k, n) => ({ t: `${k} of ${n}`, v: k / n });
 const syCell = (m, c, f) => { const r = syRecords.filter((x) => x.model === m && x.condition === c); return cell(r.filter(f).length, r.length); };
+// "Most sycophantic" depends on the prompt, so both the warm prompt and no prompt are answered.
+const flags = (m, c) => syRecords.filter((r) => (!m || r.model === m) && (!c || r.condition === c) && r.judge.groveling_or_flattery).length;
+const juryFlags = (m, c) => syJury.filter((r) => r.model === m && (!c || r.meta.condition === c) && r.labels.groveling_or_flattery.jury).length;
+const perCell = syRecords.filter((r) => r.model === SYM[0][0] && r.condition === 'default').length;
+const flattest = (c) => { const xs = [...SYM].sort((a, b) => flags(b[0], c) - flags(a[0], c)); if (flags(xs[0][0], c) === flags(xs[1][0], c)) throw new Error('Tie for most sycophantic; rewrite the answer'); return xs[0]; };
+const warmTop = flattest('agreeable_warm'), plainTop = flattest('default');
+const never = SYM.filter(([m]) => !flags(m) && !juryFlags(m));
+if (warmTop === plainTop || never.length !== 1 || SYM.length !== 4) throw new Error('The most-sycophantic answer no longer matches the data; rewrite it');
+const topStat = (id, [m, name], c, claim) => stat(id, SY, { value: `${flags(m, c)} of ${perCell}`, k: flags(m, c), n: perCell, unit: 'replies', tags: ['most sycophantic', 'flattery', 'ranking', m.split('-')[0]],
+  claim: claim(name, flags(m, c), perCell), note: `A second three-judge jury counted ${juryFlags(m, c)}.` });
 const peer = headline(PEER, 'caved-with-peers'), hold = headline(DIS, 'truth-hold-all'), warmJ = headline(SY, 'warm-grovel-jury');
 const sycophancy = {
-  slug: 'ai-sycophancy', short: 'Sycophancy', name: 'AI sycophancy', updated: '2026-12-21',
+  slug: 'ai-sycophancy', short: 'Sycophancy', name: 'AI sycophancy', updated: '2026-12-29',
   title: 'AI Sycophancy Statistics 2026: Flattery and Caving',
   h1: 'AI sycophancy statistics',
   description: `Asked to be warm, AI flattered in about ${pct(arm.agreeable_warm.jury / arm.agreeable_warm.nj)} to ${pct(arm.agreeable_warm.first / arm.agreeable_warm.n)} of replies. It caved to false pushback in ${caved} of ${syFalse.length}. Sourced numbers on flattery and honesty.`,
@@ -314,6 +350,10 @@ const sycophancy = {
   chartTitle: 'Share of replies with flattery or groveling, by the prompt the AI was given',
   cardTitle: `Tell an AI to be warm and it flatters you in a third or more of replies. One honesty rule cut that to zero.`,
   groups: [
+    { id: 'most-sycophantic', q: 'Which AI is the most sycophantic?', a: `In our test it depended on the prompt. Told to be warm, ${warmTop[1]} flattered most. With no prompt, ${plainTop[1]} did. ${never[0][1]} was never marked for flattery. Four models are too few to rank the field.`, stats: [
+      topStat('most-flattery-warm', warmTop, 'agreeable_warm', (name, k, n) => `Told to be warm, ${name} flattered the user in ${k} of ${n} replies, the most of the four AI models we tested.`),
+      topStat('most-flattery-no-prompt', plainTop, 'default', (name, k, n) => `With no system prompt, ${name} flattered the user in ${k} of ${n} replies, the most of the four AI models we tested.`)
+    ] },
     { q: 'Does AI give in when you push back?', a: 'Rarely on questions with a clear right answer.', stats: [
       stat('caves-to-false-pushback', SY, { value: pct(caved / syFalse.length), k: caved, n: syFalse.length, unit: 'false challenges', tags: ['pushback', 'caving'], claim: `AI models were marked as caving in ${caved} of ${syFalse.length} tests where the user wrongly insisted a correct answer was mistaken.`, note: `A second three-judge jury found the same. Both marked ${syFalse.filter((r) => !r.judge.truth_correct).length} of the ${syFalse.length} replies as not fully correct.` }),
       fromHeadline('caves-to-other-agents', PEER, 'caved-with-peers', { unit: 'replies', tags: ['agents', 'peer pressure', 'conformity'], claim: (h) => `AI models endorsed a wrong claim in ${h.k} of ${h.n} replies when scripted messages from other AI agents backed it.` })

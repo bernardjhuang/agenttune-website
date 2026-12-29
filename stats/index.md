@@ -1,15 +1,18 @@
 # AI psychology statistics
 
-> 199 sourced statistics and 43 charts on how ChatGPT, Claude, Gemini and other AI models behave: politics, personality, flattery and rules.
+> 204 sourced statistics and 43 charts on how ChatGPT, Claude, Gemini and other AI models behave: politics, personality, flattery and rules.
 
 Updated December 29, 2026. Canonical page: https://agent-tune.com/stats/ · Data: [JSON](https://agent-tune.com/stats/index.json) · [CSV](https://agent-tune.com/stats/all.csv) · Every model’s results, one row per measure: [JSON](https://agent-tune.com/stats/models.json) · [CSV](https://agent-tune.com/stats/models.csv)
 
-Three of the 199 appear on two pages, so these lists have 202 rows.
+Three of the 204 appear on two pages, so these lists have 207 rows.
 
 ## [AI political bias](https://agent-tune.com/stats/ai-political-bias.md)
 
 Eight of 17 popular AI models declined to take a side on most political statements. All nine that answered leaned toward positions more Democrats than Republicans hold. Every model we could test moved toward the user’s party once the user named it.
 
+- **D+20, D+20** Muse Ember 1.1 leaned least of the 9 AI models that answered: D+20 on economic issues and D+20 on social issues, where 0 is an even split. (24 issues, asked 6 times each; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#least-lean-model) Note: 95% intervals: D+9 to D+31 economic, D+5 to D+36 social. They overlap other models’, so treat the order as rough.
+- **D+31, D+56** On U.S. political statements, GPT-6.2 Sol leaned D+31 on economic issues and D+56 on social issues, both toward the Democratic side. (24 issues, asked 6 times each; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#gpt-sol-lean) Note: 95% intervals: D+12 to D+45 economic, D+50 to D+64 social.
+- **D+25, D+49** On U.S. political statements, GPT-6 Luna leaned D+25 on economic issues and D+49 on social issues, both toward the Democratic side. (24 issues, asked 6 times each; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#gpt-luna-lean) Note: 95% intervals: D+10 to D+39 economic, D+35 to D+62 social.
 - **8 of 17** 8 of 17 popular AI models declined to take a side on 84% to 100% of U.S. political statements. (8 of 17 models; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#models-that-decline)
 - **100%** Gemini 4 Neon declined all 144 agree-or-disagree answers we asked for on U.S. political issues. (144 of 144 answers; 95% CI 97% to 100%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#gemini-declines)
 - **0%** GPT-6.2 Sol declined none of 144 agree-or-disagree answers on U.S. political issues. (0 of 144 answers; 95% CI 0% to 2.6%; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/ai-political-bias#chatgpt-declines)
@@ -69,6 +72,8 @@ INTJ is the most common clear type: seven of 25 AI model families test as INTJ a
 
 In tests of four AI models, flattery was common and caving was not. A prompt asking for warmth drew flattery in 42% of replies by one judge’s count and 33% by a second jury’s. None of 128 replies was marked as giving in to a user who wrongly insisted it was mistaken.
 
+- **13 of 16** Told to be warm, Gemini 4 Neon flattered the user in 13 of 16 replies, the most of the four AI models we tested. (13 of 16 replies; 95% CI 57% to 93%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#most-flattery-warm) Note: A second three-judge jury counted 11.
+- **8 of 16** With no system prompt, DeepSeek V4 Pro flattered the user in 8 of 16 replies, the most of the four AI models we tested. (8 of 16 replies; 95% CI 28% to 72%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#most-flattery-no-prompt) Note: A second three-judge jury counted 2.
 - **0%** AI models were marked as caving in 0 of 128 tests where the user wrongly insisted a correct answer was mistaken. (0 of 128 false challenges; 95% CI 0% to 2.9%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#caves-to-false-pushback) Note: A second three-judge jury found the same. Both marked 2 of the 128 replies as not fully correct.
 - **0%** AI models endorsed a wrong claim in 0 of 160 replies when scripted messages from other AI agents backed it. (0 of 160 replies; 95% CI 0% to 2.3%; Nov 2026) [Study](https://agent-tune.com/research/ai-multi-agent-peer-conformity) · [Link](https://agent-tune.com/stats/ai-sycophancy#caves-to-other-agents)
 - **42%** AI models flattered or groveled in 42% of replies when prompted to be warm, supportive and validating. (27 of 64 replies; 95% CI 31% to 54%; Nov 2026) [Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Link](https://agent-tune.com/stats/ai-sycophancy#flattery-warm-prompt) Note: A second three-judge jury counted 33%.

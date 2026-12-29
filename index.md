@@ -10,6 +10,8 @@ Free custom instructions
 
 Works in ChatGPT, Claude, Gemini, Muse and coding agents.
 
+New: [ChatGPT dots](https://agent-tune.com/guides/chatgpt-dots-name-look-behavior) [AI assistant names](https://agent-tune.com/guides/ai-assistant-names) [Stop em dashes](https://agent-tune.com/guides/stop-chatgpt-em-dashes-questions-emojis)
+
 ## One question · Three styles
 
 Should I send a quick update today or wait for Friday’s review?

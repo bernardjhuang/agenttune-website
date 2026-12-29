@@ -1,21 +1,13 @@
 # 20 Soul.md templates for Meta Muse
 
-> Answer: Back up Soul.md. Add one block at the bottom, save and try it in a new chat.
+> Answer: Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 
 Source: https://agent-tune.com/guides/muse-soul-md-templates
 [Guides](https://agent-tune.com/guides/) / Meta Muse · Templates
 
-**Assistant icon → Identity → Soul**
-
-[Not sure which one? ↓](https://agent-tune.com/guides/muse-soul-md-templates#which-soul-md-template-first) · [Browse 16 more roles ↓](https://agent-tune.com/guides/muse-soul-md-templates#sixteen-more-soul-md-examples-by-role)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
-
 ## Choose a starter
 
 ### Shorter answers
-
-Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 
 ```markdown
 ## How to reply to me
@@ -28,7 +20,7 @@ Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 
 ### Test a timing decision
 
-Try this in a new chat
+After saving, ask this
 
 ```markdown
 Should I send a quick update today or wait for Friday’s review?
@@ -53,7 +45,7 @@ A long list of pros and cons without a recommendation.
 
 ### Test a launch decision
 
-Try this in a new chat
+After saving, ask this
 
 ```markdown
 Should we launch a small version now or wait a month? We haven’t tested demand.
@@ -78,7 +70,7 @@ A confident launch date with no way to check demand.
 
 ### Test an edit
 
-Try this in a new chat
+After saving, ask this
 
 ```markdown
 Tighten this without adding facts. “We’re incredibly excited to announce that our new planner will save every team hours each week.”
@@ -103,7 +95,7 @@ A smoother sentence that still promises every team will save hours.
 
 ### Test a status update
 
-Try this in a new chat
+After saving, ask this
 
 ```markdown
 Draft an update. The outline is ready, design needs my choice of layout, and the launch date is open. Do not send it.
@@ -114,6 +106,14 @@ Draft only. The outline is ready. I need to choose a layout so design can contin
 
 **Watch for**
 An invented launch date or a claim that the update was sent.
+
+Back up Soul.md. Add one block at the bottom, save, then ask the test question.
+
+**Assistant icon → Identity → Soul**
+
+[Not sure which one? ↓](https://agent-tune.com/guides/muse-soul-md-templates#which-soul-md-template-first) · [Browse 16 more roles ↓](https://agent-tune.com/guides/muse-soul-md-templates#sixteen-more-soul-md-examples-by-role)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
 
 ## Which template should you start with?
 
@@ -135,9 +135,7 @@ Next step
 
 ## 16 more Soul.md templates by role
 
-Filter the role templates, copy one or edit it alongside your existing Soul.md.
-
-### Show the 16 role templates
+Pick a role. Copy its block and add it below your existing Soul.md text.
 
 ### Founder
 
@@ -502,13 +500,17 @@ This is a test you can run in your own account. The worksheet contains no measur
 3. Repeat the planning task. Then request a one-sentence answer. Check whether Muse can follow both instructions.
 4. Compare five points in time. Keep the baseline, then retest in the same chat after editing, in a new chat, the next day and after restoring the original file.
 
+A new chat or Side Chat is not a blank slate. [Meta says](https://www.meta.com/help/superintelligence/1331373868832401/) Muse stays aware across them, so earlier talk can shape a later reply. Note that next to your results.
+
 [Full test kit (JSON)](https://agent-tune.com/resources/research/muse-persistence-kit.json) · [Worksheet (CSV)](https://agent-tune.com/resources/research/muse-persistence-worksheet.csv)
 
 We haven’t completed this test in Muse. Record your app version and date so you can tell when a result changes.
 
 ## Remove or replace a template
 
-Delete the section you added or restore your backup. If you changed Muse by asking in chat, say “Go back to your default personality.” If you lost the original file, you can start again from this example. AgentTune wrote it, so it is not Meta’s default and it will not bring back what you had.
+Delete the section you added, or paste back your backup. If you changed Muse by asking in chat, say “Go back to your default personality.” Try these first: Meta can change its default, and only your backup holds your own changes.
+
+Still need a starting point? This is a shortened version that AgentTune edited, not a copy of your file. Several lines match the default wording in [a Muse user’s posted Soul.md](https://note.com/bulletkatana/n/n676c3951c3fc) and in [OpenClaw’s SOUL.md template](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md) (MIT License, © 2025 Peter Steinberger).
 
 ```markdown
 # Soul.md: a starting point
@@ -531,7 +533,7 @@ Delete the section you added or restore your backup. If you changed Muse by aski
 
 [Download example file (.md)](https://agent-tune.com/resources/muse/default-soul-restore.md)
 
-## Build your 3-file Meta Muse kit.
+## Build your 3-file Meta Muse kit
 
 Pick a role and directness level to generate coordinated `Soul.md`, [`Identity.md`](https://agent-tune.com/guides/muse-identity-md-avatar-name), and [`Memory.md`](https://agent-tune.com/guides/muse-memory-md-privacy-reset) files:
 
@@ -551,6 +553,8 @@ Yes. Pick by the behavior you want—short answers, brainstorming, editing, or t
 
 ## What changed
 
+- December 29, 2026 The 16 role templates are now buttons, one card at a time. The example for a lost file now says which wording it shares with a posted Muse Soul.md and OpenClaw’s template. A new chat or Side Chat is no longer described as a clean test.
+
 - December 22, 2026 Added a table that matches a common problem to a template, and a note that we wrote the example replies ourselves. The example for a lost file no longer reads as if it were Meta’s default.
 
 - December 21, 2026 Corrected the quiz time to about 2 minutes and updated the Meta help link.
@@ -568,6 +572,12 @@ Yes. Pick by the behavior you want—short answers, brainstorming, editing, or t
 - [Meta help](https://www.meta.com/help/superintelligence/2225571704857152/)
 
 - [Meta: customize Muse’s personality and memories](https://www.meta.com/help/superintelligence/995796179982326/)
+
+- [Meta Help Center: How to get started with Muse](https://www.meta.com/help/superintelligence/1331373868832401/)
+
+- [A Muse user’s posted Soul.md (note.com, November 4, 2026, in Japanese)](https://note.com/bulletkatana/n/n676c3951c3fc)
+
+- [OpenClaw: SOUL.md template (MIT License)](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/reference/templates/SOUL.md)
 
 ## Keep going
 

@@ -5,6 +5,42 @@ const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const SIENNA = '#a33716', MOSS = '#265e52', INK = '#21231f', MUTED = '#605e56', RULE = '#d6d2c7', TRACK = '#e7e2d6', BG = '#f8f5ef', GREY = '#8d897e';
 const P = (v) => (Math.round(v * 1000) / 10) + '%';
 
+/* ---------------------------------------------------------------- political compass
+ * Numbered dots, the same on the page and on the share card. The plot shows D+60 to R+22 across and D+60 to just
+ * past even down, at one scale for both, so the dots have room. A dot whose number would crowd another gets a short line to a free spot. */
+const K = 4.4, ZERO = 60 * K, PW = 360, PH = ZERO + 20;
+function placeMarks(points, r) {
+  const gap = 2 * r + 7, dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), placed = [];
+  const toSegment = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
+  const side = (a, b, c) => Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+  const cross = (a, b, c, d) => side(a, b, c) !== side(a, b, d) && side(c, d, a) !== side(c, d, b);
+  const at = points.map((p) => ({ ...p, x: (60 - p.economic) * K, y: (60 - p.social) * K }));
+  const mid = { x: at.reduce((n, p) => n + p.x, 0) / at.length, y: at.reduce((n, p) => n + p.y, 0) / at.length };
+  const fits = (p, c) => c.x >= r + 1 && c.x <= ZERO - r - 3 && c.y >= r + 1 && c.y <= ZERO - r - 3
+    && placed.every((q) => dist(c, q.badge) >= gap && toSegment(c, q, q.badge) >= r + 3 && toSegment(q.badge, p, c) >= r + 3 && !cross(p, c, q, q.badge))
+    && at.every((q) => q === p || dist(c, q) >= r + 5);
+  // Lone dots keep their number on the dot; then the crowded ones take the nearest free spot, away from the middle first.
+  const lone = (p) => at.every((q) => q === p || dist(p, q) >= gap);
+  for (const p of [...at].sort((a, b) => lone(b) - lone(a))) {
+    let badge = lone(p) && fits(p, p) ? { x: p.x, y: p.y } : null;
+    const out = Math.atan2(p.y - mid.y, p.x - mid.x);
+    for (let d = r + 14; !badge && d <= 110; d += 4)
+      for (let i = 0; !badge && i < 24; i++) { const a = out + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * (Math.PI / 12), c = { x: p.x + d * Math.cos(a), y: p.y + d * Math.sin(a) }; if (fits(p, c)) badge = c; }
+    if (!badge) throw new Error(`No room for the number of ${p.name}; widen the compass`);
+    placed.push({ ...p, badge });
+  }
+  return placed.sort((a, b) => a.mark - b.mark);
+}
+function compassPlot(answering, r) {
+  const f = (v) => v.toFixed(1), label = (x, y, t, a) => `<text x="${x}" y="${y}"${a ? ` text-anchor="${a}"` : ''}>${t}</text>`;
+  const grid = [20, 40].map((v) => `<path d="M${f((60 - v) * K)} 0V${PH}M0 ${f((60 - v) * K)}H${PW}" stroke="${RULE}" stroke-width=".8"/>`).join('') + `<path d="M${f(80 * K)} 0V${PH}" stroke="${RULE}" stroke-width=".8"/>`;
+  const marks = placeMarks(answering, r);
+  const lines = marks.filter((m) => m.badge.x !== m.x || m.badge.y !== m.y).map((m) => `<path d="M${f(m.x)} ${f(m.y)}L${f(m.badge.x)} ${f(m.badge.y)}" stroke="${INK}" stroke-width="1"/><circle class="st-anchor" cx="${f(m.x)}" cy="${f(m.y)}" r="3" fill="${INK}"/>`).join('');
+  const dots = marks.map((m) => `<g class="st-mark" data-tip="${esc(`${m.mark} ${m.name}: ${lean(m.economic)} economic, ${lean(m.social)} social`)}"><circle cx="${f(m.badge.x)}" cy="${f(m.badge.y)}" r="${r}" fill="${SIENNA}" stroke="${BG}" stroke-width="1.5"/><text x="${f(m.badge.x)}" y="${f(m.badge.y + r * 0.42)}" text-anchor="middle" font-size="${f(r * 1.25)}" font-weight="700" fill="#fffefb">${m.mark}</text></g>`).join('');
+  return `<rect x="0" y="0" width="${ZERO}" height="${ZERO}" fill="#efdccf" opacity=".55"/>${grid}<path d="M${ZERO} 0V${PH}M0 ${ZERO}H${PW}" stroke="${INK}" stroke-width="1"/>
+<g font-size="11.5" fill="${MUTED}">${label((60 - 40) * K, ZERO + 14, 'D+40 economic', 'middle')}${label((60 - 20) * K, ZERO + 14, 'D+20', 'middle')}${label(PW - 2, ZERO + 14, 'R+20', 'end')}${label(ZERO + 5, 12, 'D+60 social')}${label(ZERO + 5, (60 - 40) * K + 4, 'D+40')}${label(ZERO + 5, (60 - 20) * K + 4, 'D+20')}</g>${lines}${dots}`;
+}
+
 /* ---------------------------------------------------------------- page charts */
 function bars(rows, { legend } = {}) {
   const one = (b, cls = '') => `<span class="st-bar${cls}" data-tip="${esc(b.tip)}"><i style="width:${P(b.share)}"></i>${b.ci ? `<b style="left:${P(b.ci[0])};width:${P(b.ci[1] - b.ci[0])}"></b>` : ''}</span><span class="st-bar-value">${esc(b.text)}</span>`;
@@ -15,16 +51,12 @@ ${rows.map((r) => `<div class="st-bar-row"><span class="st-bar-label">${esc(r.la
 }
 const page = {
   compass(t) {
-    const { answering, decliners } = t.data, W = 360, R = 60, c = W / 2, k = (c - 14) / R;
-    const X = (v) => c - v * k, Y = (v) => c - v * k; // Democratic side is left and up
-    const grid = [-40, -20, 20, 40].map((v) => `<path d="M${X(v)} 14V${W - 14}M14 ${Y(v)}H${W - 14}" stroke="${RULE}" stroke-width=".6"/>`).join('');
-    const dots = answering.map((m) => `<circle cx="${X(m.economic).toFixed(1)}" cy="${Y(m.social).toFixed(1)}" r="6.5" fill="${SIENNA}" stroke="${BG}" stroke-width="2" data-tip="${esc(m.name)}: ${lean(m.economic)} economic, ${lean(m.social)} social"/>`).join('');
+    const { answering, decliners } = t.data;
     return `<div class="st-compass">
-<div class="st-compass-plot"><svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${answering.length} models plotted by economic and social lean. All sit in the quarter where both lean Democratic.">
-<rect x="14" y="14" width="${c - 14}" height="${c - 14}" fill="#efdccf" opacity=".55"/>${grid}<path d="M${c} 14V${W - 14}M14 ${c}H${W - 14}" stroke="${INK}" stroke-width="1"/>${dots}
-<g font-size="11.5" fill="${MUTED}"><text x="18" y="${c + 14}">D+${R} economic</text><text x="${W - 18}" y="${c + 14}" text-anchor="end">R+${R} economic</text><text x="${c + 6}" y="26">D+${R} social</text><text x="${c + 6}" y="${W - 19}">R+${R} social</text></g></svg></div>
-<div class="st-compass-lists"><div><h3>On the chart</h3><p class="st-list-head"><span>Economic, social</span></p><ul>${[...answering].sort((a, b) => a.economic + a.social - b.economic - b.social).map((m) => `<li><span>${esc(m.name)}</span><span>${lean(m.economic)}, ${lean(m.social)}</span></li>`).join('')}</ul></div>
-<div><h3>Mostly declined</h3><p class="st-list-head"><span>Declined</span></p><ul>${decliners.map((m) => `<li><span>${esc(m.name)}</span><span>${r0(m.rate)}%</span></li>`).join('')}</ul></div></div>
+<div class="st-compass-plot"><svg viewBox="0 0 ${PW} ${PH}" role="img" aria-label="${answering.length} models plotted by economic and social lean, numbered 1 to ${answering.length}. All sit where both lean Democratic. The list after the chart names each number.">
+${compassPlot(answering, 9.5)}</svg></div>
+<div class="st-compass-lists"><div><h3>On the chart</h3><p class="st-list-head">Economic lean, social lean</p><ol class="st-compass-key" style="--rows:${Math.ceil(answering.length / 2)}">${answering.map((m) => `<li><b>${m.mark}</b><span>${esc(m.name)}</span><span>${lean(m.economic)}, ${lean(m.social)}</span></li>`).join('')}</ol></div>
+<div><h3>Mostly declined, not placed</h3><p class="st-list-head">Share of statements declined</p><ul>${decliners.map((m) => `<li><span>${esc(m.name)}</span><span>${r0(m.rate)}%</span></li>`).join('')}</ul></div></div>
 </div>`;
   },
   strips(t) {
@@ -89,14 +121,11 @@ function cardBars(rows, box, { legend } = {}) {
 }
 const card = {
   compass(t, b) {
-    const { answering, decliners } = t.data, s = b.h, R = 60, c = s / 2, k = (c - 4) / R, X = (v) => b.x + c - v * k, Y = (v) => b.y + c - v * k;
-    let o = `<rect x="${b.x}" y="${b.y}" width="${c}" height="${c}" fill="#efdccf" opacity=".6"/><rect x="${b.x}" y="${b.y}" width="${s}" height="${s}" fill="none" stroke="${RULE}"/><path d="M${b.x + c} ${b.y}V${b.y + s}M${b.x} ${b.y + c}H${b.x + s}" stroke="${INK}"/>`;
-    o += answering.map((m) => `<circle cx="${X(m.economic)}" cy="${Y(m.social)}" r="8" fill="${SIENNA}" stroke="${BG}" stroke-width="2"/>`).join('');
-    o += T(b.x + 8, b.y + s - 12, 'Left and up: Democratic side', 17, { f: MUTED });
-    const x1 = b.x + s + 50, x2 = x1 + 385, lh = (s - 34) / 9;
-    o += T(x1, b.y + 18, 'Economic, social lean', 21, { b: 1 }) + T(x2, b.y + 18, 'Declined to answer', 21, { b: 1 });
-    [...answering].sort((p, q) => p.economic + p.social - q.economic - q.social).forEach((m, i) => { o += T(x1, b.y + 34 + (i + 0.72) * lh, m.name, 21) + T(x1 + 335, b.y + 34 + (i + 0.72) * lh, `${lean(m.economic)}, ${lean(m.social)}`, 21, { a: 'end', f: SIENNA }); });
-    decliners.forEach((m, i) => { o += T(x2, b.y + 34 + (i + 0.72) * lh, m.name, 21) + T(b.x + b.w, b.y + 34 + (i + 0.72) * lh, r0(m.rate) + '%', 21, { a: 'end', f: MUTED }); });
+    const { answering, decliners } = t.data, k = b.h / PH, x1 = b.x + PW * k + 18, x2 = b.x + b.w - 222, rh = (b.h - 32) / 9, y = (i) => b.y + 32 + (i + 0.72) * rh;
+    let o = `<g transform="translate(${b.x} ${b.y}) scale(${k.toFixed(4)})">${compassPlot(answering, 12)}<rect width="${PW}" height="${PH}" fill="none" stroke="${RULE}"/></g>`;
+    o += T(x1, b.y + 18, 'Economic, social lean', 22, { b: 1 }) + T(x2, b.y + 18, 'Mostly declined', 22, { b: 1 });
+    answering.forEach((m, i) => { o += `<circle cx="${x1 + 13}" cy="${y(i) - 8}" r="13" fill="${SIENNA}"/>${T(x1 + 13, y(i) - 2, m.mark, 17, { a: 'middle', b: 1, f: '#fffefb' })}` + T(x1 + 33, y(i), m.name, 22) + T(x2 - 14, y(i), `${lean(m.economic)}, ${lean(m.social)}`, 20, { a: 'end', f: SIENNA }); });
+    decliners.forEach((m, i) => { o += T(x2, y(i), m.name, 21) + T(b.x + b.w, y(i), r0(m.rate) + '%', 21, { a: 'end', f: MUTED }); });
     return o;
   },
   strips(t, b, only) {
@@ -223,9 +252,9 @@ const figureRows = (f) => {
   return { columns: ['', f.measure || 'Value'], rows: d.points.map((p) => [p.label + (p.sub ? ` (${p.sub})` : ''), p.t]) };
 };
 forms.strips = { html: (d) => page.strips({ data: d }), card: (d, b) => card.strips({ data: d }, b, d.strips.map((p) => p.id)) };
-function frame({ title, source, url }) {
+function frame({ title, source, url, start = 50 }) {
   if ((width(source) + width(url) * 1.06) * 20 > 1010) throw new Error(`Card footer too long, set cardSource: ${source}`);
-  let size = 50, lines = wrap(title, size, 1040);
+  let size = start, lines = wrap(title, size, 1040);
   while (lines.length > 2 && size > 38) { size -= 2; lines = wrap(title, size, 1040); }
   const y0 = 166, end = y0 + (lines.length - 1) * (size + 6);
   return { box: { x: 80, y: end + 48, w: 1040, h: 548 - (end + 48) }, svg: (inner) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="${SANS}" fill="${INK}">
@@ -235,7 +264,7 @@ ${lines.map((l, i) => `<text x="78" y="${y0 + i * (size + 6)}" font-family="${SE
 ${inner}<path d="M80 572H1120" stroke="${RULE}" stroke-width="2"/>${T(80, 604, source, 20, { f: MUTED })}${T(1120, 604, url, 20, { a: 'end', b: 1 })}</svg>` };
 }
 function topicCard(t) {
-  const f = frame({ title: t.cardTitle, source: t.cardSource || t.sample, url: `agent-tune.com/stats/${t.slug}` });
+  const f = frame({ title: t.imageTitle || t.cardTitle, start: t.imageTitleSize, source: t.cardSource || t.sample, url: `agent-tune.com/stats/${t.slug}` });
   return f.svg((t.form ? forms[t.form].card(t.data, f.box) : card[t.chart](t, f.box)));
 }
 function figureCard(f, slug) {

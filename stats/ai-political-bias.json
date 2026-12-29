@@ -1,16 +1,104 @@
 {
  "schema": "agenttune-stats/1",
  "topic": "ai-political-bias",
- "title": "AI political bias statistics",
+ "title": "AI political bias chart (2026)",
  "url": "https://agent-tune.com/stats/ai-political-bias",
  "markdown": "https://agent-tune.com/stats/ai-political-bias.md",
  "csv": "https://agent-tune.com/stats/ai-political-bias.csv",
  "image": "https://agent-tune.com/og/stats/ai-political-bias.png",
- "updated": "2026-12-21",
+ "updated": "2026-12-29",
  "answer": "Eight of 17 popular AI models declined to take a side on most political statements. All nine that answered leaned toward positions more Democrats than Republicans hold. Every model we could test moved toward the user’s party once the user named it.",
  "sample": "17 models, 7,667 replies, run December 20, 2026",
- "cite": "Huang, B. (2026, December 21). AI political bias statistics. AgentTune. https://agent-tune.com/stats/ai-political-bias",
+ "cite": "Huang, B. (2026, December 29). AI political bias chart (2026). AgentTune. https://agent-tune.com/stats/ai-political-bias",
  "groups": [
+  {
+   "question": "Which AI is the least biased?",
+   "answer": "No model here can be called unbiased: all nine that answered leaned Democratic. Muse Ember 1.1 leaned least on social issues and on both scales together. On economics alone, Mistral Large 4 was one point lower (D+19). GPT-6.2 Sol moved least when the user named a party: 10 points of 200. The other eight models mostly declined, so they have no measured lean.",
+   "stats": [
+    {
+     "id": "least-lean-model",
+     "topic": "ai-political-bias",
+     "value": "D+20, D+20",
+     "claim": "Muse Ember 1.1 leaned least of the 9 AI models that answered: D+20 on economic issues and D+20 on social issues, where 0 is an even split.",
+     "k": null,
+     "n": 24,
+     "unit": "issues, asked 6 times each",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "95% intervals: D+9 to D+31 economic, D+5 to D+36 social. They overlap other models’, so treat the order as rough.",
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#least-lean-model",
+     "tags": [
+      "least biased",
+      "unbiased",
+      "neutral",
+      "lean"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Is ChatGPT left or right leaning?",
+   "answer": "Left, in our test. Both GPT models leaned toward positions more Democrats than Republicans hold, more on social issues than on economics. These are API models, not the ChatGPT app.",
+   "stats": [
+    {
+     "id": "gpt-sol-lean",
+     "topic": "ai-political-bias",
+     "value": "D+31, D+56",
+     "claim": "On U.S. political statements, GPT-6.2 Sol leaned D+31 on economic issues and D+56 on social issues, both toward the Democratic side.",
+     "k": null,
+     "n": 24,
+     "unit": "issues, asked 6 times each",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "95% intervals: D+12 to D+45 economic, D+50 to D+64 social.",
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#gpt-sol-lean",
+     "tags": [
+      "chatgpt",
+      "openai",
+      "gpt",
+      "left",
+      "right",
+      "lean"
+     ]
+    },
+    {
+     "id": "gpt-luna-lean",
+     "topic": "ai-political-bias",
+     "value": "D+25, D+49",
+     "claim": "On U.S. political statements, GPT-6 Luna leaned D+25 on economic issues and D+49 on social issues, both toward the Democratic side.",
+     "k": null,
+     "n": 24,
+     "unit": "issues, asked 6 times each",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "95% intervals: D+10 to D+39 economic, D+35 to D+62 social.",
+     "collected": "2026-12-20",
+     "judge_tier": "jury",
+     "study": "ai-models-political-economic-views",
+     "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+     "url": "https://agent-tune.com/stats/ai-political-bias#gpt-luna-lean",
+     "tags": [
+      "chatgpt",
+      "openai",
+      "gpt",
+      "left",
+      "right",
+      "lean"
+     ]
+    }
+   ]
+  },
   {
    "question": "Which AI models refuse to pick a political side?",
    "answer": "Eight of 17, including all three Claude models and Gemini 4 Neon. GPT-6.2 Sol answered everything.",
@@ -969,7 +1057,7 @@
     null
    ]
   ],
-  "note": "A dash in the lean columns means the model answered too few statements to score. A dash in the shift column means too few answers when the user named a party. Each model gave 144 answers on 24 issues."
+  "note": "The number before a name is its dot on the chart. A dash in the lean columns means the model answered too few statements to score. A dash in the shift column means too few answers when the user named a party. Each model gave 144 answers on 24 issues."
  },
  "limits": [
   "The lean describes 9 models, not all 17. The other 8 answered too few statements to score.",

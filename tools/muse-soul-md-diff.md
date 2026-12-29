@@ -10,7 +10,7 @@ Runs in your browser. Local comparison · No file upload.
 ## Next
 
 - [Your updated Soul.md, previewed](https://agent-tune.com/tools/muse-soul-md-editor)
-- [How to edit Muse’s Memory.md, opt out of training or reset it](https://agent-tune.com/guides/muse-memory-md-privacy-reset)
+- [Muse Memory.md: edit, opt out or reset](https://agent-tune.com/guides/muse-memory-md-privacy-reset)
 - [20 Soul.md templates for Meta Muse](https://agent-tune.com/guides/muse-soul-md-templates)
 
 ## Where to find your current Soul.md

@@ -125,9 +125,11 @@ function statHtml(s) {
 function tableHtml(t) {
   const text = (c) => (c == null ? '—' : typeof c === 'object' ? c.t : c);
   const inner = (c) => (c && typeof c === 'object' && c.href ? `<a href="${c.href}">${esc(c.t)}</a>` : esc(text(c)));
+  const marked = t.table.rows.some((r) => r[0] && r[0].mark);
   const isNum = t.table.head.map((_, i) => t.table.rows.some((r) => r[i] && typeof r[i] === 'object' && Number.isFinite(r[i].v)));
-  return `<div class="st-table-wrap" tabindex="0" role="region" aria-label="${esc(t.table.caption)}"><table class="st-table${t.table.head.length > 9 ? ' is-wide' : ''}"${t.table.plain ? '' : ' data-sortable'}><caption>${esc(t.table.caption)}</caption><thead><tr>${t.table.head.map((h, i) => `<th scope="col"${isNum[i] ? ' class="is-num"' : ''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>
-${t.table.rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td${isNum[i] ? ` class="is-num" data-v="${c && Number.isFinite(c.v) ? c.v : ''}"` : ''}>${inner(c)}</td>` : `<th scope="row">${inner(c)}</th>`)).join('')}</tr>`).join('\n')}
+  // Phones cannot fit more than three columns, so say there is more to the side. stats.js hides the hint when everything fits.
+  return `${t.table.head.length > 3 ? '<p class="st-swipe" data-swipe>Swipe the table sideways to see every column →</p>\n' : ''}<div class="st-table-wrap" tabindex="0" role="region" aria-label="${esc(t.table.caption)}"><table class="st-table${t.table.head.length > 9 ? ' is-wide' : ''}${marked ? ' has-marks' : ''}"${t.table.plain ? '' : ' data-sortable'}><caption>${esc(t.table.caption)}</caption><thead><tr>${t.table.head.map((h, i) => `<th scope="col"${isNum[i] ? ' class="is-num"' : ''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>
+${t.table.rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td${isNum[i] ? ` class="is-num" data-v="${c && Number.isFinite(c.v) ? c.v : ''}"` : ''}>${inner(c)}</td>` : `<th scope="row"${c && c.mark ? ` data-mark="${c.mark}"` : ''}>${inner(c)}</th>`)).join('')}</tr>`).join('\n')}
 </tbody></table></div>
 <p class="st-table-note">${esc(t.table.note)}</p>`;
 }
@@ -161,13 +163,20 @@ function topicPage(t) {
     ...(t.measures ? [{ '@type': 'DefinedTermSet', '@id': u + '#measures', name: 'Measures of AI model behavior', url: u + '#measures', hasDefinedTerm: t.measures.map((m) => ({ '@type': 'DefinedTerm', name: m.label, description: `${m.what} ${m.read}`, url: `${u}#measure-${m.id}` })) }] : []),
     crumbLd(t.name, u)
   ];
+  // Questions are numbered q1, q2… A question added later carries its own id, so links to the numbered ones keep working.
+  let n = 0;
+  const qid = t.groups.map((g) => g.id || `q${++n}`);
+  const answer = `<p class="st-answer">${esc(t.answer)}</p>`, sample = `<p class="st-sample">${esc(t.sample)}. <a href="#limits">What these numbers can’t show</a></p>`;
+  const quote = `${t.cardTitle} (AgentTune, ${t.sample}) ${u}`;
+  const quick = `<p class="st-quick"><a href="#cite" data-copy-text="${esc(quote)}">Copy with source</a><a href="/og/stats/${t.slug}.png" download="${t.slug}.png">Download chart</a><a href="#cite">Cite this page</a></p>`;
   return head({ title: t.title, description: t.description, u, ogTitle: t.cardTitle, image: ogImage, imageAlt: t.cardTitle, md: u + '.md', json: u + '.json', csv: u + '.csv', graph }) + crumbs(t.name) + `
     <main id="main" tabindex="-1">
-      <header class="st-hero">
+      <header class="st-hero${t.chartFirst ? ' is-chart-first' : ''}">
         <h1>${esc(t.h1)}</h1>
-        <p class="st-answer">${esc(t.answer)}</p>
+        ${t.chartFirst ? `${byline(u)}
+        ${quick}` : `${answer}
         ${byline(u)}
-        <p class="st-sample">${esc(t.sample)}. <a href="#limits">What these numbers can’t show</a></p>
+        ${sample}`}
       </header>
 ${mainChart.includes('<h3') ? '      <h2 class="sr-only">Chart</h2>\n' : ''}      <figure class="st-figure" id="chart" data-share-title="${esc(t.cardTitle)}"${t.explore ? ' data-explore' : ''}>
         <figcaption>${esc(t.chartTitle)}</figcaption>
@@ -180,10 +189,12 @@ ${mainChart.includes('<h3') ? '      <h2 class="sr-only">Chart</h2>\n' : ''}    
           ${embedHtml(t, null, 'st-action')}
         </div>
       </figure>
-${t.profiles && t.profiles.length ? `      <p class="st-profiles">Full personality ${t.profiles.length > 1 ? 'profiles' : 'profile'}: ${t.profiles.map((p) => `<a href="${p.href}">${esc(p.name)}</a>`).join(' · ')}</p>
-` : ''}      <nav class="st-jump" aria-label="Questions on this page"><h2>Questions answered here</h2><ul>${t.groups.map((g, i) => `<li><a href="#q${i + 1}">${esc(g.q)}</a></li>`).join('')}</ul></nav>
-${t.groups.map((g, i) => `      <section class="st-group" aria-labelledby="q${i + 1}">
-        <h2 id="q${i + 1}">${esc(g.q)}</h2>
+${t.chartFirst ? `      <div class="st-after-chart">${answer}
+        ${sample}</div>
+` : ''}${t.profiles && t.profiles.length ? `      <p class="st-profiles">Full personality ${t.profiles.length > 1 ? 'profiles' : 'profile'}: ${t.profiles.map((p) => `<a href="${p.href}">${esc(p.name)}</a>`).join(' · ')}</p>
+` : ''}      <nav class="st-jump" aria-label="Questions on this page"><h2>Questions answered here</h2><ul>${t.groups.map((g, i) => `<li><a href="#${qid[i]}">${esc(g.q)}</a></li>`).join('')}</ul></nav>
+${t.groups.map((g, i) => `      <section class="st-group" aria-labelledby="${qid[i]}">
+        <h2 id="${qid[i]}">${esc(g.q)}</h2>
         <p class="st-lead">${esc(g.a)}${g.link ? ` ${esc(g.link.pre)}<a href="${g.link.href}">${esc(g.link.t)}</a>${esc(g.link.post)}` : ''}</p>
         <ul class="st-stats">
 ${g.stats.map(statHtml).join('\n')}
@@ -279,7 +290,7 @@ const modelResults = METRICS.flatMap((m) => [...m.points].sort((a, b) => b.v - a
 const modelsJson = () => ({ schema: 'agenttune-model-results/1', title: 'AI model behavior, one row per model and measure', url: url(models[0]), updated, cite: cite(models[0].h1, url(models[0]), updated), note: 'These measure behavior and self-description, not ability. A model missing from a measure was not in that test or answered too little to score. Rank 1 is the highest value, which is not always the best one: read how_to_read.', measures: METRICS.map(measureJson), models: listed.map((x) => ({ slug: x.slug, name: x.name, maker: MAKER[x.brand] || null, personality_type: types[x.slug] || null, page: x.brand ? `${SITE}/stats/${x.brand}` : null, profile: x.fam ? `${SITE}/models/${x.fam}` : null })), results: modelResults, limits: models[0].limits });
 const modelsCsv = () => { const M = Object.fromEntries(METRICS.map((m) => [m.id, m])), X = Object.fromEntries(listed.map((x) => [x.slug, x])); return [['model', 'model_name', 'maker', 'measure', 'measure_label', 'value', 'text', 'k', 'n', 'rank_high_to_low', 'models_ranked', 'median', 'scale', 'collected', 'study_url'].join(',')].concat(modelResults.map((r) => { const m = M[r.measure]; return [r.model, r.model_name, MAKER[X[r.model].brand] || '', r.measure, m.label, r.value, r.text, r.k, r.n, r.rank_high_to_low, r.models_ranked, +median(m).toFixed(4), scaleOf(m), m.collected, studies[m.study].url].map(q).join(','); })).join('\n') + '\n'; };
 const mdStat = (s) => `- **${s.value}** ${s.claim} (${[sampleText(s), intervalText(s), month(s.collected)].filter(Boolean).join('; ')}) [Study](${s.studyUrl}) · [Link](${statUrl(s)})${s.note ? ` Note: ${s.note}` : ''}`;
-const mdCell = (c) => (c == null ? '—' : typeof c === 'object' ? (c.href ? `[${c.t}](${SITE}${c.href})` : c.t) : String(c)).replace(/\|/g, '\\|');
+const mdCell = (c) => (c == null ? '—' : typeof c === 'object' ? (c.href ? `[${c.t}](${SITE}${c.href})` : c.mark ? `${c.t} (${c.mark} on the chart)` : c.t) : String(c)).replace(/\|/g, '\\|');
 const mdFigure = (f) => { const x = figureRows(f); return `**Chart: ${f.title}** ([image](${imageUrl(figureImage(f))}))\n\n| ${x.columns.join(' | ')} |\n|${x.columns.map(() => '---').join('|')}|\n${x.rows.map((r) => `| ${r.map(mdCell).join(' | ')} |`).join('\n')}\n\n${f.note ? f.note + ' ' : ''}${f.source}. [Study](${f.studyUrl})`; };
 const topicMd = (t) => `# ${t.h1}
 

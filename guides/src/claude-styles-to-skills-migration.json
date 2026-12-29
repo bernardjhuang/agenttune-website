@@ -1,45 +1,45 @@
 {
   "slug": "claude-styles-to-skills-migration",
   "published": "2026-11-05",
-  "updated": "2026-12-03",
+  "updated": "2026-12-29",
   "title": "Claude Styles Moved to Skills: How to Migrate (2026 Guide)",
-  "description": "Anthropic is moving Claude's per-chat Styles into Skills. Check Customize → Skills first, then use Instructions for tone. Copy-paste migration steps.",
+  "description": "Where did Claude Styles go? Custom styles became Skills, switched off. Turn them on, or paste your tone rules into Instructions.",
   "pill": "Guide · Claude Migration",
-  "h1": "Claude Styles are moving to Skills: how to migrate.",
-  "dek": "Anthropic is moving the per-chat Styles picker in Claude into Skills. Here is where your custom voices and presets belong now.",
-  "lede": "Anthropic is moving the per-chat <strong>Claude Styles</strong> dropdown into Skills. Three places now do its job: <strong>Instructions</strong> (once called personal preferences) for everyday tone, <strong>Skills</strong> for repeatable document formats, and <strong><code>/output-style</code></strong> in Claude Code.",
+  "h1": "Claude Styles moved to Skills",
+  "dek": "Claude’s Styles menu became Skills. Here is where your custom voices and presets belong now.",
+  "lede": "Anthropic moved <strong>Claude Styles</strong> into Skills. Three places now do its job: <strong>Instructions</strong> (once called personal preferences) for everyday tone, <strong>Skills</strong> for repeatable document formats, and <strong><code>/output-style</code></strong> in Claude Code.",
   "answer": "Move everyday tone and brevity rules into Settings → Your Claude → Instructions. Move task-specific formats (memos, changelogs, newsletters) into Claude Skills or Project Instructions. In Claude Code, keep using ~/.claude/output-styles/ with /output-style.",
   "sections": [
     {
+      "id": "step-0-check-your-skills",
+      "h2": "Where did Claude Styles go?",
+      "html": "<p>They became Skills. Your own styles were moved for you, but <strong>switched off</strong>.</p><ul><li><strong>Find them:</strong> open <a href=\"https://claude.ai/customize/skills\">your Claude skills</a> (<strong>Customize → Skills</strong>, if your sidebar has Customize) and turn on the ones you want.</li><li><strong>Use one in a chat:</strong> type <code>/</code>, then the style’s name with <code>-style</code> on the end. “Concise Pirate” becomes <code>/concise-pirate-style</code>.</li><li><strong>Concise, Explanatory or Formal missing?</strong> Those built-in styles were removed. <a href=\"#step-1-personal-preferences\">Paste your rule into Instructions</a> instead. Learning became a skill you can add.</li><li><strong>Your own style missing?</strong> Write its rules again in Instructions or a new skill.</li></ul><p>Source: Anthropic’s help article “Styles are moving to skills”. It has since been taken down, so this links to <a href=\"https://web.archive.org/web/20260710101210/https://support.claude.com/en/articles/10181068-styles-are-moving-to-skills\">an archived copy</a>.</p>"
+    },
+    {
       "id": "why-styles-split",
-      "h2": "Where each old Claude Style belongs now.",
+      "h2": "Where each old Claude Style belongs now",
       "html": "<div class=\"guide-table-wrap guide-decision\"><table><thead><tr><th scope=\"col\">Your old Style did this</th><th scope=\"col\">Move it to</th><th scope=\"col\">Step</th></tr></thead><tbody><tr><th scope=\"row\">Always-on tone or brevity</th><td>Settings → Your Claude → Instructions</td><td><a href=\"#step-1-personal-preferences\">Step 1</a></td></tr><tr><th scope=\"row\">A format for one deliverable (memo, changelog, newsletter)</th><td>A Claude Skill or Project Instructions</td><td><a href=\"#step-2-claude-skill\">Step 2</a></td></tr><tr><th scope=\"row\">Coding-session voice in the terminal</th><td>~/.claude/output-styles/ with /output-style</td><td><a href=\"#step-3-claude-code-output-style\">Step 3</a></td></tr></tbody></table></div><p>The old Styles menu mixed two different jobs: always-on habits like <em>\"skip filler\"</em> and task formats like <em>\"weekly changelog.\"</em> Splitting them stops you from flipping a dropdown between chats:</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">What you had in Styles</th><th scope=\"col\">Where to move it</th><th scope=\"col\">Why it works better</th></tr></thead><tbody><tr><th scope=\"row\">Everyday tone, brevity &amp; pushback</th><td><strong>Settings → Your Claude → Instructions</strong></td><td>Runs automatically in every new chat</td></tr><tr><th scope=\"row\">Repeatable document formats or brand voice</th><td><strong>Claude Skills</strong> (<code>SKILL.md</code>)</td><td>Loads only when the task needs that format</td></tr><tr><th scope=\"row\">Client or repo rules</th><td><strong>Claude Project Instructions</strong></td><td>Scoped to one workspace with uploaded files</td></tr><tr><th scope=\"row\">Terminal CLI style</th><td><strong>Claude Code</strong> <code>~/.claude/output-styles/</code></td><td>Keeps coding rules via <code>keep-coding-instructions: true</code></td></tr></tbody></table></div>"
     },
     {
-      "id": "step-0-check-your-skills",
-      "h2": "Step 0: Check Customize → Skills first.",
-      "html": "<p>Anthropic converted your custom styles into Skills and switched them off. Open <strong>Customize → Skills</strong> and turn on any you still want. The built-in Concise, Explanatory and Formal styles were removed. Learning became a Skill. The old Styles menu goes away once the move is done.</p>"
-    },
-    {
       "id": "step-1-personal-preferences",
-      "h2": "Step 1: Move always-on tone rules to Instructions.",
+      "h2": "Step 1: Move always-on tone rules to Instructions",
       "html": "<p>If you used the old <em>Concise</em> or <em>Formal</em> Style just to stop over-explaining, paste these rules once into <strong>Settings → Your Claude → Instructions</strong> (older layout: Settings → Account → Instructions for Claude):</p><div class=\"guide-snippet\" data-tuning-prompt>## How to communicate with me\n\n- Lead with the direct answer or conclusion in the first sentence.\n- Match length to complexity; keep routine replies under 150 words.\n- Use clear prose by default; switch to lists or tables when comparing options.\n- Skip conversational padding, flattery, and generic closing offers.\n- Challenge flawed assumptions before executing the request.</div><p>See more starters in our <a href=\"/guides/claude-personality\">Claude personality guide</a>.</p>"
     },
     {
       "id": "step-2-claude-skill",
-      "h2": "Step 2: Turn task-specific writing voices into a Skill.",
+      "h2": "Step 2: Turn task-specific writing voices into a Skill",
       "html": "<p>If your old Style formatted a specific deliverable—like an RFC or newsletter—move it into a <strong>Skill</strong> so it doesn't bleed into ordinary chats:</p><div class=\"guide-snippet\">---\nname: technical-memo-voice\ndescription: Use when drafting architecture memos, postmortems, or engineering proposals.\n---\n\n# Technical Memo Voice\n\n1. Open with a three-line Status / Decision / Impact summary.\n2. Write in plain, active prose without marketing fluff.\n3. Name the rejected alternative and constraint in every trade-off.\n4. Keep paragraphs under four sentences.</div>"
     },
     {
       "id": "step-3-claude-code-output-style",
-      "h2": "Step 3: Keep using /output-style in Claude Code.",
+      "h2": "Step 3: Keep using /output-style in Claude Code",
       "html": "<p>In the terminal, <strong>Claude Code</strong> keeps <code>/output-style</code> backed by files in <code>~/.claude/output-styles/</code>. Always set <code>keep-coding-instructions: true</code> in YAML frontmatter (<a href=\"/guides/claude-code-personality\">Claude Code guide →</a>).</p>"
     }
   ],
   "faq": [
     {
-      "q": "Why is Anthropic moving Styles into Skills in Claude?",
-      "a": "Anthropic is moving Styles into Skills (reusable task formats). Account-wide tone now lives in your Instructions, so you don't need to toggle presets manually."
+      "q": "What happened to Claude Styles?",
+      "a": "Anthropic turned Styles into Skills. Your custom styles were migrated switched off. The built-in Concise, Explanatory and Formal styles were removed."
     },
     {
       "q": "How do I replace the old Concise preset in Claude?",
@@ -56,6 +56,10 @@
   ],
   "changelog": [
     {
+      "date": "2026-12-29",
+      "note": "Put “Where did Claude Styles go?” first. Anthropic has taken down its help article on the move, so the source is now an archived copy."
+    },
+    {
       "date": "2026-12-03",
       "note": "Updated Claude Settings → Profile path and streamlined migration steps."
     },
@@ -66,12 +70,16 @@
   ],
   "sources": [
     {
-      "label": "Anthropic Help Center: Understanding Claude's personalization features",
-      "href": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+      "label": "Anthropic Help Center: Use Claude’s personalization features",
+      "href": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features"
     },
     {
-      "label": "Anthropic Help Center: Styles are moving to skills",
-      "href": "https://support.claude.com/en/articles/10181068-styles-are-moving-to-skills"
+      "label": "Anthropic Help Center: Styles are moving to skills (archived July 10, 2026)",
+      "href": "https://web.archive.org/web/20260710101210/https://support.claude.com/en/articles/10181068-styles-are-moving-to-skills"
+    },
+    {
+      "label": "Anthropic Help Center: Use skills in Claude",
+      "href": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
     },
     {
       "label": "Claude Code Docs: Output styles",

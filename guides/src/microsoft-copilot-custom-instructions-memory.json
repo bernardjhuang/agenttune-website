@@ -8,7 +8,7 @@
   "title": "Microsoft Copilot Custom Instructions & Saved Memories",
   "description": "Where to find Custom Instructions in Microsoft Copilot & M365 Copilot, how to keep saved memories from clashing, and 5 copy-paste work tone prompts.",
   "pill": "Guide · Microsoft Copilot",
-  "h1": "Microsoft Copilot custom instructions, saved memories, and tone settings.",
+  "h1": "Copilot custom instructions, memory and tone",
   "dek": "Where Custom Instructions live in Copilot Chat and Microsoft 365 Copilot, how saved memories interact with them, and 5 copy-paste tone blocks.",
   "lede": "Microsoft Copilot splits personal settings into two places: <strong>Custom instructions</strong> (how Copilot phrases answers) and <strong>Saved memories</strong> (facts it saves across chats). Setting up both stops Copilot from defaulting to stiff corporate memos.",
   "answer": "In Microsoft 365 Copilot Chat, open Settings and more (…) → Chat settings → Personalization → Custom instructions → Edit instructions, paste a 5–8 line rules block, and save. Manage saved facts under Personalization → Saved memories → Manage saved memories. Turning Saved memories off stops Copilot using them but does not delete them, so delete old style notes if they clash. These steps are for a work or school account. The free Copilot app puts Saved memories under Settings → Personalization.",

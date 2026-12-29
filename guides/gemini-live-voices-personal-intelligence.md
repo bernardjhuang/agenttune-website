@@ -1,19 +1,15 @@
-# How to change Gemini Live’s voice, accent and speed
+# Change Gemini Live’s voice, accent and speed
 
-> Answer: In the Gemini mobile app, open Menu → Settings → Voice → Gemini’s Voice. Swipe through the voices, set the speed and tap Confirm.
+> Answer: The steps are the same on Android and iPhone. Open the Gemini app. At the left, tap **Menu**, then open **Settings → Voice → Gemini’s Voice**.
 
 Source: https://agent-tune.com/guides/gemini-live-voices-personal-intelligence
 [Guides](https://agent-tune.com/guides/) / Gemini · Live
 
-[See the voice names ↓](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence#gemini-voice-names) · [Find a British or regional accent ↓](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence#gemini-regional-accents)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Google help ↗](https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en)
-
 ## Android and iPhone
 
-### Find the voice menu
+**Voice names (US English):** Ursa, Flare, Polaris, Glow, Koda, Horizon, Mist, Eris, Axis and Equinox, as [9to5Google listed them](https://9to5google.com/2026/12/17/gemini-live-voice-speed/) on December 17, 2026.
 
-The steps are the same on Android and iPhone. Open the Gemini app. At the left, tap **Menu**, then open **Settings → Voice → Gemini’s Voice**.
+### Find the voice menu
 
 ### Preview and save
 
@@ -24,6 +20,12 @@ Swipe through the voices to hear a sample of each. Stop on the one you like and 
 The speed slider is on the same screen. [9to5Google](https://9to5google.com/2026/12/17/gemini-live-voice-speed/) reports a range of 0.75x to 2x. Move it, listen to the sample and tap **Confirm**.
 
 Missing the setting? [Google](https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en) offers voice selection only in the mobile app, and the number of voices depends on your language.
+
+In the Gemini mobile app, open Menu → Settings → Voice → Gemini’s Voice. Swipe through the voices, set the speed and tap Confirm.
+
+[See the voice names ↓](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence#gemini-voice-names) · [Find a British or regional accent ↓](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence#gemini-regional-accents)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Google help ↗](https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en)
 
 ## Which voices does Gemini have?
 
@@ -91,6 +93,8 @@ Google puts this setting in the mobile app. Choose a voice there while signed in
 Yes. Use the speed slider under Menu → Settings → Voice → Gemini’s Voice, then tap Confirm.
 
 ## What changed
+
+- December 29, 2026 Put the ten voice names at the top. Checked the menu path against Google’s help page.
 
 - December 22, 2026 Replaced an out-of-date list of voice names with the ten reported in December 2026. Added regional accents and the speed range. Removed notes on which voices sound calm or deep, because no source supports them.
 

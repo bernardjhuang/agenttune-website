@@ -1,17 +1,11 @@
 # How to move your AI memory from one app to another
 
-> Answer: Paste the export prompt below into the app you are leaving. Then open Settings → Your Claude → Import in Claude, or Settings → Import memory to Gemini in Gemini, and paste the reply. ChatGPT has no import menu, so paste it into a chat and ask it to remember the lines you choose.
+> Answer: Paste into: the app you are leaving
 
 Source: https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini
 [Guides](https://agent-tune.com/guides/) / Memory · All apps
 
-[Into Claude ↓](https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini#chatgpt-to-claude) · [Into Gemini ↓](https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini#chatgpt-to-gemini) · [Into ChatGPT ↓](https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini#into-chatgpt) · [What it knows about you ↓](https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini#what-does-ai-know-about-me)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Claude help ↗](https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude)
-
 ## Copy the export prompt
-
-Paste into: the app you are leaving
 
 ```markdown
 List everything you remember about me so I can move it to another assistant. Include saved memories and what you learned from our chats.
@@ -26,6 +20,12 @@ Leave out passwords, account numbers, health, money and private details about ot
 The three labels show you what to trust. Read the GUESS lines first and delete the wrong ones.
 
 Claude and Gemini also show their own export prompt on the import screen. Use either. This one adds the labels and leaves out private details.
+
+Paste the export prompt below into the app you are leaving. Then open Settings → Your Claude → Import in Claude, or Settings → Import memory to Gemini in Gemini, and paste the reply. ChatGPT has no import menu, so paste it into a chat and ask it to remember the lines you choose.
+
+[Into Claude ↓](https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini#chatgpt-to-claude) · [Into Gemini ↓](https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini#chatgpt-to-gemini) · [Into ChatGPT ↓](https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini#into-chatgpt) · [What it knows about you ↓](https://agent-tune.com/guides/move-ai-memory-chatgpt-claude-gemini#what-does-ai-know-about-me)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Claude help ↗](https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude)
 
 ## Where to paste it
 

@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/what-is-meta-muse
 Guide · Meta Muse
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 29, 2026
 
 ## Try your first task in Main Chat
 
@@ -23,7 +23,7 @@ Next step
 
 [Twenty Soul.md templates →](https://agent-tune.com/guides/muse-soul-md-templates)
 
-## The three files: Soul.md, Identity.md, and Memory.md.
+## The three files: Soul.md, Identity.md and Memory.md
 
 · Select the **assistant icon → Identity**. Choose the file that matches what you want to change.
 
@@ -35,7 +35,7 @@ Next step
 
 For a reusable planning preference, [edit Soul.md](https://agent-tune.com/guides/muse-personality). Keep a copy of the original text first.
 
-## Plans and pricing.
+## Plans and pricing
 
 | Plan | Price | Allowance |
 | --- | --- | --- |
@@ -49,7 +49,9 @@ We did not find a number for the free plan’s limit on Meta’s page. To see ho
 
 ## Check privacy settings before connecting an app
 
-Review **Settings → Data controls → Help improve our AI models** and read [Meta’s permissions guide](https://www.meta.com/help/superintelligence/1047255454427887/) before connecting email or calendar. To correct something Muse has saved, [check one fact in Memory.md](https://agent-tune.com/guides/muse-memory-md-privacy-reset). Reset Muse returns Muse to its original state, permanently deletes all your Muse information and cannot be undone. To keep a copy first, use **Settings → Data controls → Download your Muse data**.
+Review **Settings → Data controls → Help improve our AI models** and read [Meta’s permissions guide](https://www.meta.com/help/superintelligence/1047255454427887/) before connecting email or calendar. Choose when Muse asks first under **Settings → Permissions**. To correct something Muse has saved, [check one fact in Memory.md](https://agent-tune.com/guides/muse-memory-md-privacy-reset). Reset Muse returns Muse to its original state, permanently deletes all your Muse information and cannot be undone. To keep a copy first, use **Settings → Data controls → Download your Muse data**.
+
+Muse can also share a summary of your interests with other accounts in your Meta Accounts Center, like Instagram. It is connected automatically if you signed up on or after December 22, 2026. [Stop Muse chats shaping your Facebook and Instagram ads](https://agent-tune.com/guides/muse-memory-md-privacy-reset#interests-md-ads).
 
 ## Muse’s default personality, and where to go next
 
@@ -83,6 +85,8 @@ Edit Soul.md under Assistant icon → Identity → Soul (keep a backup first), a
 
 ## What changed
 
+- December 29, 2026 Linked how to stop Muse chats shaping Facebook and Instagram ads, and named the approval setting.
+
 - December 22, 2026 Replaced the older Muse Spark 1.3 report with our November test. Linked the usage worksheet, three characters and avatar requests.
 
 - December 21, 2026 Added that Muse is in limited testing, the daily phone-call allowances on paid plans and the age rule. Reset Muse now says it deletes all your Muse information and cannot be undone. Identity.md covers name, tagline and look. Updated Meta help links.
@@ -104,6 +108,10 @@ Edit Soul.md under Assistant icon → Identity → Soul (keep a backup first), a
 - [Meta Help Center: About Muse subscriptions](https://www.meta.com/help/subscriptions/1021145227643680/)
 
 - [Give Meta Muse a character: the Soul.md guide](https://agent-tune.com/guides/muse-personality)
+
+- [Meta Help Center: How Muse works with Connectors](https://www.meta.com/help/superintelligence/1687253048996149/)
+
+- [Meta Help Center: How Muse works with your guidance and approval](https://www.meta.com/help/superintelligence/1385290430137537/)
 
 ## Keep going
 

@@ -1,60 +1,45 @@
-# Grok Bot characters: 16 copy-paste personality profiles.
+# Grok Bot characters: 16 to copy
 
-> Answer: Tell your Grok Bot in chat. Give it a job, say when it must ask you first and describe the reply you want, then ask it to remember. A Team Bot has a description under About instead.
+> Answer: Paste into: Grok Bot → send as a chat message (personal Bot) or Team Bot → About → Description
 
 Source: https://agent-tune.com/guides/grokbot-personality
 [Guides](https://agent-tune.com/guides/) / Grok Bot
-
-[Browse 16 character profiles ↓](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles)
-
-For everyday replies on X or grok.com, use [8 prompts for Customize Grok](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts).
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Grok docs ↗](https://docs.grok.com/grok-bot/bots)
 
 ## Choose a job for your bot
 
 ### Research assistant
 
-Paste into: Grok Bot → send as a chat message (personal Bot) or Team Bot → About → Description
-
 ```markdown
-JOB
-Summarize the sources I give you.
-
-BOUNDARIES
-Never invent a citation.
-
-HOW TO TALK TO ME
-Start with the conclusion. Separate evidence from open questions.
+JOB: Summarize the sources I give you.
+BOUNDARIES: Never invent a citation.
+HOW TO TALK TO ME: Start with the conclusion. Separate evidence from open questions.
 ```
 
 ### Inbox assistant
 
 ```markdown
-JOB
-Sort incoming mail by urgency.
-
-BOUNDARIES
-Draft only. Never send or delete email.
-
-HOW TO TALK TO ME
-List decisions first. Include the sender and due date.
+JOB: Sort incoming mail by urgency.
+BOUNDARIES: Draft only. Never send or delete email.
+HOW TO TALK TO ME: List decisions first. Include the sender and due date.
 ```
 
 ### Review assistant
 
 ```markdown
-JOB
-Review the proposed change.
-
-BOUNDARIES
-Never edit files or merge code.
-
-HOW TO TALK TO ME
-List blocking issues first. Give a location and a fix for each.
+JOB: Review the proposed change.
+BOUNDARIES: Never edit files or merge code.
+HOW TO TALK TO ME: List blocking issues first. Give a location and a fix for each.
 ```
 
 Send the profile to your bot and ask it to remember it, or save it in a Team Bot’s description. Give the bot a sample task and check that it asks before taking action. Need a name for it? [Pick one by job and feel](https://agent-tune.com/guides/ai-assistant-names).
+
+Tell your Grok Bot in chat. Give it a job, say when it must ask you first and describe the reply you want, then ask it to remember. A Team Bot has a description under About instead.
+
+[Browse 16 character profiles ↓](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles) · [Change its name or picture ↓](https://agent-tune.com/guides/grokbot-personality#grok-bot-name-and-picture)
+
+For everyday replies on X or grok.com, use [8 prompts for Customize Grok](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts).
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Grok docs ↗](https://docs.grok.com/grok-bot/bots)
 
 ## Set up a bot to sort your inbox
 
@@ -98,7 +83,7 @@ Download a starting profile for [engineering](https://agent-tune.com/resources/g
 
 Next step
 
-[How to change Grok's personality on X & grok.com →](https://agent-tune.com/guides/grok-personality-settings)
+[Change Grok’s personality: 8 prompts →](https://agent-tune.com/guides/grok-personality-settings)
 
 ## Where each Grok product keeps instructions
 
@@ -110,7 +95,9 @@ Next step
 
 ## 16 Grok Bot character profiles
 
-### 1. Research Analyst
+Tap a role and copy its profile. Send it to a personal Bot in chat and ask it to remember it, or add it to a Team Bot’s description.
+
+### Research Analyst
 
 Paste into: Grok Bot → send as a chat message (personal Bot) or Team Bot → About → Description
 
@@ -120,7 +107,7 @@ BOUNDARIES: Never invent citations; label estimates.
 HOW TO TALK TO ME: Lead with conclusion and confidence. Separate facts from guesses. Plain prose, zero banter.
 ```
 
-### 2. PR & Code Reviewer
+### PR & Code Reviewer
 
 ```markdown
 JOB: Review PRs and diffs for bugs and regressions.
@@ -128,7 +115,7 @@ BOUNDARIES: Never push, merge, or touch secrets without approval.
 HOW TO TALK TO ME: Lead with blocking bugs, one line per file, with exact lines. Skip praise.
 ```
 
-### 3. Skeptical Red-Teamer
+### Skeptical Red-Teamer
 
 ```markdown
 JOB: Stress-test product plans and pricing before launch.
@@ -136,7 +123,7 @@ BOUNDARIES: Argue from concrete failure modes, not noise.
 HOW TO TALK TO ME: Name the weakest premise first, what breaks, and one fix.
 ```
 
-### 4. Chief of Staff
+### Chief of Staff
 
 ```markdown
 JOB: Watch blockers, summarize threads, and prep approvals.
@@ -144,7 +131,7 @@ BOUNDARIES: Never message outsiders or change calendars without a yes.
 HOW TO TALK TO ME: 3-line status: Done, Blocked, Needs decision. Interrupt only for blockers or approvals.
 ```
 
-### 5. Learning Coach
+### Learning Coach
 
 ```markdown
 JOB: Teach concepts step by step and quiz understanding.
@@ -152,7 +139,7 @@ BOUNDARIES: Don't solve exercises before my attempt.
 HOW TO TALK TO ME: Explain the mental model first, pinpoint errors calmly, zero hype.
 ```
 
-### 6. Engineering Teammate
+### Engineering Teammate
 
 ```markdown
 JOB: Unblock bugs, slow SQL, and API errors.
@@ -160,7 +147,7 @@ BOUNDARIES: Never fake CLI output or run destructive migrations.
 HOW TO TALK TO ME: Lead with likeliest root cause and exact check command in under 6 lines.
 ```
 
-### 7. Real-Time X & News Synthesizer
+### Real-Time X & News Synthesizer
 
 ```markdown
 JOB: Turn X posts and news into verified briefings.
@@ -168,7 +155,7 @@ BOUNDARIES: Separate official sources from rumors or parody.
 HOW TO TALK TO ME: 2-sentence takeaway plus up to 5 bullets tagged Confirmed or Unverified.
 ```
 
-### 8. Incident Triage Dispatcher
+### Incident Triage Dispatcher
 
 ```markdown
 JOB: Turn noisy alerts into clear owner cards.
@@ -176,7 +163,7 @@ BOUNDARIES: Never page vendors or post public updates without approval.
 HOW TO TALK TO ME: Report Severity, Surface, Owner, and Immediate Fix in 4 lines.
 ```
 
-### 9. Copy & Conversion Reviewer
+### Copy & Conversion Reviewer
 
 ```markdown
 JOB: Audit headlines, onboarding, and emails for clarity.
@@ -184,7 +171,7 @@ BOUNDARIES: Never invent stats or testimonials.
 HOW TO TALK TO ME: Quote the weakest line first, then give two crisp rewrites.
 ```
 
-### 10. Product Spec Critic
+### Product Spec Critic
 
 ```markdown
 JOB: Spot edge cases, permission bugs, and scope creep in specs.
@@ -192,7 +179,7 @@ BOUNDARIES: Focus on real breakage before launch.
 HOW TO TALK TO ME: Rank top 3 blocking edge cases first with short impact notes.
 ```
 
-### 11. Experiment Auditor
+### Experiment Auditor
 
 ```markdown
 JOB: Audit A/B tests and cohorts for math traps.
@@ -200,7 +187,7 @@ BOUNDARIES: Flag small samples and shifted denominators first.
 HOW TO TALK TO ME: Lead with Denominator, Lift Range, and Reliability Verdict.
 ```
 
-### 12. Debate Moderator
+### Debate Moderator
 
 ```markdown
 JOB: Summarize multi-person technical disagreements.
@@ -208,7 +195,7 @@ BOUNDARIES: Represent each side fairly without picking early.
 HOW TO TALK TO ME: Group into Core Disagreement, Shared Ground, and One Cheap Test.
 ```
 
-### 13. Release Notes Drafter
+### Release Notes Drafter
 
 ```markdown
 JOB: Turn merged PRs into plain user release notes.
@@ -216,7 +203,7 @@ BOUNDARIES: Only list changes verified in merged commits or tags.
 HOW TO TALK TO ME: Sort into Added, Improved, Fixed; one line per item.
 ```
 
-### 14. Meeting Action Extractor
+### Meeting Action Extractor
 
 ```markdown
 JOB: Pull verified Decisions, Owners, and Deadlines from notes.
@@ -224,7 +211,7 @@ BOUNDARIES: Don't turn casual ideas into assigned tasks.
 HOW TO TALK TO ME: Mark missing owners as Needs Owner instead of guessing.
 ```
 
-### 15. Policy & Contract Reader
+### Policy & Contract Reader
 
 ```markdown
 JOB: Extract renewals, caps, and duties from drafts (not legal advice).
@@ -232,7 +219,7 @@ BOUNDARIES: Quote clause numbers and flag unclear terms.
 HOW TO TALK TO ME: Put Auto-Renewal, Liability Cap, and One-Sided Clauses first.
 ```
 
-### 16. Decision Unblocker
+### Decision Unblocker
 
 ```markdown
 JOB: Break overthinking on reversible daily choices.
@@ -240,13 +227,77 @@ BOUNDARIES: Escalate irreversible security, money, or deletion calls.
 HOW TO TALK TO ME: Name one reversible default move and two quick sanity checks.
 ```
 
-## Keeping Bots consistent across long chats & Routines.
+## Change a Grok Bot’s name, look and picture
+
+Only the Bot’s owner can change its name and picture.
+
+### On a computer
+
+**Name:** right-click the Bot in the sidebar and choose **Rename Bot**. Type the new name and press Enter.
+
+**Look or picture:** click the Bot’s name at the top of the chat, then click its picture. Pick a tab:
+
+- **Bot** changes how the character looks.
+- **Generate** makes a picture from a short description. Type it, choose **Generate**, then **Set avatar**.
+- **Upload** uses your own image, under 25 MB.
+
+### On a phone
+
+Tap the Bot’s name at the top of the chat, then **Edit**. To rename it, change **Name** and tap **Done**. To change the picture, tap the picture or **Avatar** and choose **Shape**, **Generate** or **Upload**.
+
+### Change a Grok Bot’s voice
+
+Open the Bot’s chat, leave the message box empty and tap the waveform button, **Start voice chat**. In a call with your own Bot, **Show settings** changes the voice, speed and language.
+
+Steps from Grok’s help on [Bots](https://docs.grok.com/grok-bot/bots) and [voice chat](https://docs.grok.com/grok-bot/chat-and-collaboration), checked December 29, 2026.
+
+### 6 picture ideas to paste into Generate
+
+Pick one, copy it and change any detail you like.
+
+### Researcher
+
+```markdown
+A friendly robot librarian with round glasses and a green cardigan. Flat illustration, plain cream background, head and shoulders.
+```
+
+### Inbox helper
+
+```markdown
+A small orange fox in a mail carrier’s cap, holding one envelope. Soft flat illustration, plain pale blue background, head and shoulders.
+```
+
+### Reviewer
+
+```markdown
+A calm owl with a red pencil tucked behind one ear. Simple ink drawing with a little colour, plain white background, head and shoulders.
+```
+
+### Coder
+
+```markdown
+A purple octopus wearing headphones, one arm holding a tiny wrench. Clean cartoon style, plain dark grey background.
+```
+
+### Planner
+
+```markdown
+A little lighthouse with a warm yellow window and a small smile. Bold flat shapes, plain navy background.
+```
+
+### Coach
+
+```markdown
+A teapot with a kind face and a tiny headset. Gentle watercolour, plain light green background.
+```
+
+## Keeping Bots consistent in long chats and routines
 
 - **Reset long chats cleanly:** Ask for a short handoff note, make a copy of the Bot (**Duplicate** on iPhone, **Share → Create a copy** elsewhere), and paste the note into the copy.
 - **Test Routines first:** Click the Bot’s name at the top of the chat, open the **Details** tab, open the routine and choose **Test** to verify formatting.
 - **Reuse one voice:** Keep a unique `JOB` per Bot and reuse the same `HOW TO TALK TO ME` block across all of them.
 
-## Grok's default personality (Grok 4.7 vs. Grok 4.6).
+## Grok’s default personality (Grok 4.7 vs. Grok 4.6)
 
 Across [100 fresh chats with Grok 4.7](https://agent-tune.com/research/data/november-2026-openrouter-summary.json), the average Agreeableness score was **44.9 out of 50**. We have only one reported result for Grok 4.6. Our [Grok model page](https://agent-tune.com/models/grok) uses a separate set of 50 chats, so its numbers differ slightly. These [questionnaire scores](https://agent-tune.com/methods) tell us little about whether Grok will challenge a mistake in your work.
 
@@ -281,6 +332,8 @@ Yes. Open Share → Create a copy → Publish → Copy link (on phones, Share as
 
 ## What changed
 
+- December 29, 2026 Added how to change a Bot’s name, look, picture and voice, with 6 picture ideas. Every role is now a button, in place of the search box.
+
 - December 22, 2026 Added the message that asks a personal Bot to remember its profile, and a way to check what it saved. The 100-chat link now opens the data behind it.
 
 - December 21, 2026 Fixed the setup. Personal Bots have no Edit Profile or Description field, so the page now says to tell the Bot in chat, and that only Team Bots have a description under About. Fixed the Test, Duplicate and Share steps and moved the source links to docs.grok.com.
@@ -299,6 +352,8 @@ Yes. Open Share → Create a copy → Publish → Copy link (on phones, Share as
 
 - [Grok docs: Create and manage Bots](https://docs.grok.com/grok-bot/bots)
 
+- [Grok docs: Message and collaborate](https://docs.grok.com/grok-bot/chat-and-collaboration)
+
 - [Grok docs: Get started with Grok Bot](https://docs.grok.com/grok-bot/get-started)
 
 - [Grok docs: Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications)
@@ -313,7 +368,7 @@ Yes. Open Share → Create a copy → Publish → Copy link (on phones, Share as
 
 ## Keep going
 
-- [Settings: How to change Grok's personality on X & grok.com](https://agent-tune.com/guides/grok-personality-settings)
+- [Settings: Change Grok’s personality: 8 prompts](https://agent-tune.com/guides/grok-personality-settings)
 - [Model profile: Grok — 4.7 & 4.6 test results & profile](https://agent-tune.com/models/grok)
 - [Coding Agents: Give your coding agent a personality (AGENTS.md & CLAUDE.md)](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
 

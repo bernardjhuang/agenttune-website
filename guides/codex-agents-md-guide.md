@@ -1,17 +1,11 @@
 # Set up AGENTS.md in Codex
 
-> Answer: Put a short AGENTS.md in your repository root to give Codex project instructions. Open a new session in the project and check what it picked up.
+> Answer: Back up your existing file. Add this short section and save.
 
 Source: https://agent-tune.com/guides/codex-agents-md-guide
 [Guides](https://agent-tune.com/guides/) / Codex
 
-[Which file wins?](https://agent-tune.com/guides/codex-agents-md-guide#agents-md-discovery-merge-order) · [Count UTF-8 bytes](https://agent-tune.com/guides/ai-custom-instructions-character-limits#check-your-text) · [Check for duplicate rules](https://agent-tune.com/tools/instruction-checker)
-
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Codex docs ↗](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
-
 ## Start with one testable rule
-
-Back up your existing file. Add this short section and save.
 
 Paste into: AGENTS.md in your repository root
 
@@ -28,6 +22,12 @@ Without editing anything, what must you do before adding a dependency here? Whic
 ```
 
 Look for the approval step and the correct file path. If either is missing, check the folder, overrides and combined size below.
+
+Put a short AGENTS.md in your repository root to give Codex project instructions. Open a new session in the project and check what it picked up.
+
+[Which file wins?](https://agent-tune.com/guides/codex-agents-md-guide#agents-md-discovery-merge-order) · [Count UTF-8 bytes](https://agent-tune.com/guides/ai-custom-instructions-character-limits#check-your-text) · [Check for duplicate rules](https://agent-tune.com/tools/instruction-checker)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Codex docs ↗](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
 ## How Codex discovers and merges AGENTS.md files.
 

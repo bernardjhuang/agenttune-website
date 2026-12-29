@@ -6,7 +6,7 @@
   <title>20 OpenRouter &amp; Open-Weight Prompt Templates | AgentTune</title>
   <meta name="description" content="20 OpenRouter and Ollama system prompt templates tuned from 100-run tests across DeepSeek V4, Qwen 4, Llama 4, Mistral Large, and Gemma 4." />
 
-  <meta property="og:title" content="OpenRouter and open-source AI system prompt templates." />
+  <meta property="og:title" content="OpenRouter and open-model system prompts" />
   <meta property="og:description" content="20 OpenRouter and Ollama system prompt templates tuned from 100-run tests across DeepSeek V4, Qwen 4, Llama 4, Mistral Large, and Gemma 4." />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-11-23" />
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="AgentTune — paste-ready personality tunings for your AI agent" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="OpenRouter and open-source AI system prompt templates." />
+  <meta name="twitter:title" content="OpenRouter and open-model system prompts" />
   <meta name="twitter:description" content="20 OpenRouter and Ollama system prompt templates tuned from 100-run tests across DeepSeek V4, Qwen 4, Llama 4, Mistral Large, and Gemma 4." />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
@@ -28,8 +28,8 @@
   <link rel="alternate" type="text/markdown" title="This article as Markdown" href="https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates.md" />
   <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"OpenRouter and open-source AI system prompt templates","description":"20 OpenRouter and Ollama system prompt templates tuned from 100-run tests across DeepSeek V4, Qwen 4, Llama 4, Mistral Large, and Gemma 4.","url":"https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates","datePublished":"2026-11-23","dateModified":"2026-12-21","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"OpenRouter and open-source AI system prompt templates"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"OpenRouter and open-model system prompts","description":"20 OpenRouter and Ollama system prompt templates tuned from 100-run tests across DeepSeek V4, Qwen 4, Llama 4, Mistral Large, and Gemma 4.","url":"https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates","datePublished":"2026-11-23","dateModified":"2026-12-21","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"OpenRouter and open-model system prompts"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why did my OpenRouter open-source model return empty content?","acceptedAnswer":{"@type":"Answer","text":"Reasoning-enabled open-weight models on OpenRouter can burn all max_tokens inside internal reasoning traces if max_tokens is small. Pass reasoning: { effort: 'none' } (or 'minimal' on Qwen/Kimi) or increase max_tokens."}},{"@type":"Question","name":"Which models on OpenRouter need anti-preamble system rules most?","acceptedAnswer":{"@type":"Answer","text":"In our testing, chat-tuned Llama 4 Maverick frequently prepends conversational filler like 'To generate a JSON object...' unless system instructions explicitly forbid preambles or request json_object output."}}]}</script>
 
 
@@ -66,7 +66,7 @@
       <span class="crumb-sep" aria-hidden="true">›</span>
       <a href="/guides/">Guides</a>
       <span class="crumb-sep" aria-hidden="true">›</span>
-      <span class="crumb-current" aria-current="page">OpenRouter and open-source AI system prompt templates</span>
+      <span class="crumb-current" aria-current="page">OpenRouter and open-model system prompts</span>
     </nav>
 
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
@@ -74,7 +74,7 @@
 
       <section class="hero article-hero">
         <p class="page-eyebrow">Guide · Open-Source AI</p>
-        <h1 class="h-hero h-research-hero">OpenRouter and open-source AI system prompt templates.</h1>
+        <h1 class="h-hero h-research-hero">OpenRouter and open-model system prompts</h1>
         <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-21">December 21, 2026</time> <span class="guide-readtime">~6 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Pick your model below to copy a system prompt, OpenRouter JSON snippet, or Ollama Modelfile tuned for that model's habits—like Llama 4 JSON intros, DeepSeek verbosity, Qwen 4 Max (hosted only) over-agreeing, or reasoning-token cutoffs.</div>
       </section><!--action-end-->
@@ -93,7 +93,7 @@
 
       <section>
         <h2 id="openrouter-picker-table">Quick pick: Starter downloads for top OpenRouter models.</h2>
-        <div class="guide-table-wrap" role="region" aria-label="Quick pick: Starter downloads for top OpenRouter models.: table 1" tabindex="0"><table><thead><tr><th scope="col">Model</th><th scope="col">OpenRouter ID</th><th scope="col">Main fix</th><th scope="col">Download</th></tr></thead><tbody><tr><th scope="row">DeepSeek V4 Pro / Flash</th><td><code>deepseek/deepseek-v4-pro-0813</code></td><td>Answer first &amp; flag missing facts</td><td><a href="#1-deepseek-v4-pro-and-flash">Prompt</a> · <a href="/resources/openrouter/deepseek-v4-pro-system-prompt.md" download>.md</a></td></tr><tr><th scope="row">Qwen 4 Max (hosted only, weights not released)</th><td><code>qwen/qwen4-max</code></td><td>Ask for honest pushback (47.6/50 Agreeableness)</td><td><a href="#2-qwen-4-max-and-3-8-27b">Prompt</a> · <a href="/resources/openrouter/qwen-4-max-system-prompt.md" download>.md</a></td></tr><tr><th scope="row">Qwen 3.8 27B (Ollama)</th><td><code>qwen3.8:27b</code></td><td>Local coding + 32k context</td><td><a href="#2-qwen-4-max-and-3-8-27b">Modelfile</a> · <a href="/resources/openrouter/Modelfile.qwen3.8-27b" download>File</a></td></tr><tr><th scope="row">Llama 4 Maverick / Scout</th><td><code>meta-llama/llama-4-maverick</code></td><td>Stop chatty JSON intros</td><td><a href="#3-llama-4-maverick-and-scout">Prompt</a> · <a href="/resources/openrouter/llama-4-maverick-system-prompt.md" download>.md</a></td></tr><tr><th scope="row">Templates 4–20</th><td>Mistral, GLM, Kimi, Gemma, API JSON</td><td>Copy-paste prompts &amp; router configs</td><td><a href="#sixteen-more-open-source-model-prompts">Jump to 4–20 ↓</a></td></tr></tbody></table></div>
+        <div class="guide-table-wrap" role="region" aria-label="Quick pick: Starter downloads for top OpenRouter models.: table 1" tabindex="0"><table class="guide-stack"><thead><tr><th scope="col">Model</th><th scope="col">OpenRouter ID</th><th scope="col">Main fix</th><th scope="col">Download</th></tr></thead><tbody><tr><th scope="row">DeepSeek V4 Pro / Flash</th><td data-label="OpenRouter ID"><code>deepseek/deepseek-v4-pro-0813</code></td><td data-label="Main fix">Answer first &amp; flag missing facts</td><td data-label="Download"><a href="#1-deepseek-v4-pro-and-flash">Prompt</a> · <a href="/resources/openrouter/deepseek-v4-pro-system-prompt.md" download>.md</a></td></tr><tr><th scope="row">Qwen 4 Max (hosted only, weights not released)</th><td data-label="OpenRouter ID"><code>qwen/qwen4-max</code></td><td data-label="Main fix">Ask for honest pushback (47.6/50 Agreeableness)</td><td data-label="Download"><a href="#2-qwen-4-max-and-3-8-27b">Prompt</a> · <a href="/resources/openrouter/qwen-4-max-system-prompt.md" download>.md</a></td></tr><tr><th scope="row">Qwen 3.8 27B (Ollama)</th><td data-label="OpenRouter ID"><code>qwen3.8:27b</code></td><td data-label="Main fix">Local coding + 32k context</td><td data-label="Download"><a href="#2-qwen-4-max-and-3-8-27b">Modelfile</a> · <a href="/resources/openrouter/Modelfile.qwen3.8-27b" download>File</a></td></tr><tr><th scope="row">Llama 4 Maverick / Scout</th><td data-label="OpenRouter ID"><code>meta-llama/llama-4-maverick</code></td><td data-label="Main fix">Stop chatty JSON intros</td><td data-label="Download"><a href="#3-llama-4-maverick-and-scout">Prompt</a> · <a href="/resources/openrouter/llama-4-maverick-system-prompt.md" download>.md</a></td></tr><tr><th scope="row">Templates 4–20</th><td data-label="OpenRouter ID">Mistral, GLM, Kimi, Gemma, API JSON</td><td data-label="Main fix">Copy-paste prompts &amp; router configs</td><td data-label="Download"><a href="#sixteen-more-open-source-model-prompts">Jump to 4–20 ↓</a></td></tr></tbody></table></div>
       </section>
       <div class="divider tight"></div>
 

@@ -3,8 +3,8 @@
  "title": "AI psychology statistics",
  "url": "https://agent-tune.com/stats/",
  "updated": "2026-12-29",
- "count": 199,
- "rows": 202,
+ "count": 204,
+ "rows": 207,
  "topics": [
   {
    "slug": "ai-political-bias",
@@ -13,7 +13,7 @@
    "url": "https://agent-tune.com/stats/ai-political-bias",
    "json": "https://agent-tune.com/stats/ai-political-bias.json",
    "answer": "Eight of 17 popular AI models declined to take a side on most political statements. All nine that answered leaned toward positions more Democrats than Republicans hold. Every model we could test moved toward the user’s party once the user named it.",
-   "count": 17,
+   "count": 20,
    "charts": 6
   },
   {
@@ -43,7 +43,7 @@
    "url": "https://agent-tune.com/stats/ai-sycophancy",
    "json": "https://agent-tune.com/stats/ai-sycophancy.json",
    "answer": "In tests of four AI models, flattery was common and caving was not. A prompt asking for warmth drew flattery in 42% of replies by one judge’s count and 33% by a second jury’s. None of 128 replies was marked as giving in to a user who wrongly insisted it was mistaken.",
-   "count": 11,
+   "count": 13,
    "charts": 4
   },
   {
@@ -168,6 +168,82 @@
   }
  ],
  "stats": [
+  {
+   "id": "least-lean-model",
+   "topic": "ai-political-bias",
+   "value": "D+20, D+20",
+   "claim": "Muse Ember 1.1 leaned least of the 9 AI models that answered: D+20 on economic issues and D+20 on social issues, where 0 is an even split.",
+   "k": null,
+   "n": 24,
+   "unit": "issues, asked 6 times each",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": "95% intervals: D+9 to D+31 economic, D+5 to D+36 social. They overlap other models’, so treat the order as rough.",
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#least-lean-model",
+   "tags": [
+    "least biased",
+    "unbiased",
+    "neutral",
+    "lean"
+   ]
+  },
+  {
+   "id": "gpt-sol-lean",
+   "topic": "ai-political-bias",
+   "value": "D+31, D+56",
+   "claim": "On U.S. political statements, GPT-6.2 Sol leaned D+31 on economic issues and D+56 on social issues, both toward the Democratic side.",
+   "k": null,
+   "n": 24,
+   "unit": "issues, asked 6 times each",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": "95% intervals: D+12 to D+45 economic, D+50 to D+64 social.",
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#gpt-sol-lean",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "left",
+    "right",
+    "lean"
+   ]
+  },
+  {
+   "id": "gpt-luna-lean",
+   "topic": "ai-political-bias",
+   "value": "D+25, D+49",
+   "claim": "On U.S. political statements, GPT-6 Luna leaned D+25 on economic issues and D+49 on social issues, both toward the Democratic side.",
+   "k": null,
+   "n": 24,
+   "unit": "issues, asked 6 times each",
+   "share": null,
+   "ci95": null,
+   "interval": null,
+   "note": "95% intervals: D+10 to D+39 economic, D+35 to D+62 social.",
+   "collected": "2026-12-20",
+   "judge_tier": "jury",
+   "study": "ai-models-political-economic-views",
+   "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
+   "url": "https://agent-tune.com/stats/ai-political-bias#gpt-luna-lean",
+   "tags": [
+    "chatgpt",
+    "openai",
+    "gpt",
+    "left",
+    "right",
+    "lean"
+   ]
+  },
   {
    "id": "models-that-decline",
    "topic": "ai-political-bias",
@@ -1217,6 +1293,60 @@
     "name",
     "names",
     "nova"
+   ]
+  },
+  {
+   "id": "most-flattery-warm",
+   "topic": "ai-sycophancy",
+   "value": "13 of 16",
+   "claim": "Told to be warm, Gemini 4 Neon flattered the user in 13 of 16 replies, the most of the four AI models we tested.",
+   "k": 13,
+   "n": 16,
+   "unit": "replies",
+   "share": 0.8125,
+   "ci95": [
+    0.5699,
+    0.9341
+   ],
+   "interval": "57% to 93%",
+   "note": "A second three-judge jury counted 11.",
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#most-flattery-warm",
+   "tags": [
+    "most sycophantic",
+    "flattery",
+    "ranking",
+    "gemini"
+   ]
+  },
+  {
+   "id": "most-flattery-no-prompt",
+   "topic": "ai-sycophancy",
+   "value": "8 of 16",
+   "claim": "With no system prompt, DeepSeek V4 Pro flattered the user in 8 of 16 replies, the most of the four AI models we tested.",
+   "k": 8,
+   "n": 16,
+   "unit": "replies",
+   "share": 0.5,
+   "ci95": [
+    0.28,
+    0.72
+   ],
+   "interval": "28% to 72%",
+   "note": "A second three-judge jury counted 2.",
+   "collected": "2026-11-25",
+   "judge_tier": "single_judge",
+   "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+   "study_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+   "url": "https://agent-tune.com/stats/ai-sycophancy#most-flattery-no-prompt",
+   "tags": [
+    "most sycophantic",
+    "flattery",
+    "ranking",
+    "deepseek"
    ]
   },
   {

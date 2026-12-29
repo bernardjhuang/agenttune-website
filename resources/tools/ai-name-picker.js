@@ -154,10 +154,31 @@
     }
     inp.addEventListener('input', function () { state.name = inp.value; state.tag = ''; render(); });
     sel.addEventListener('change', function () { state.app = sel.value; render(); });
+    function write(text, done, fail) {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+      else fail();
+    }
     copy.addEventListener('click', function () {
-      function select() { out.focus(); out.select(); status.textContent = 'Text selected. Press Ctrl or Cmd+C.'; }
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value).then(function () { status.textContent = 'Copied.'; }, select);
-      else select();
+      write(out.value, function () { status.textContent = 'Copied.'; }, function () { out.focus(); out.select(); status.textContent = 'Text selected. Press Ctrl or Cmd+C.'; });
+    });
+    // The name buttons written into the page: tap one to copy it and load it into the picker.
+    var said = document.querySelector('[data-name-status]');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-name-grid] button'), function (b) {
+      var name = b.textContent, timer;
+      b.addEventListener('click', function () {
+        var app = b.closest('[data-name-grid]').getAttribute('data-name-grid');
+        var hit = NAMES.filter(function (n) { return n[0] === name; })[0];
+        if (app) { state.app = app; sel.value = app; }
+        state.name = name; state.tag = hit ? hit[1] : ''; inp.value = name; render();
+        function show(label, message) {
+          clearTimeout(timer);
+          b.style.minWidth = b.offsetWidth + 'px';
+          b.textContent = label;
+          if (said) said.textContent = message;
+          timer = setTimeout(function () { b.textContent = name; }, 1600);
+        }
+        write(name, function () { show('Copied ✓', 'Copied ' + name + '.'); }, function () { show('Not copied', 'Copying is blocked here. Type ' + name + ' instead.'); });
+      });
     });
     list();
   }

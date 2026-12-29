@@ -1,11 +1,11 @@
 {
   "slug": "ai-custom-instructions-character-limits",
   "published": "2026-11-05",
-  "updated": "2026-12-22",
+  "updated": "2026-12-29",
   "title": "ChatGPT & Codex Custom Instructions Limits & Counter",
   "description": "Count characters for ChatGPT Free, Go and paid plans or measure UTF-8 bytes for Codex AGENTS.md. Check your draft locally and try a shorter template.",
   "pill": "Character counter",
-  "h1": "Custom instructions character limits: will your text fit?",
+  "h1": "Custom instructions limits: will your text fit?",
   "dek": "Check a draft against ChatGPT and Codex limits, or enter the limit shown in your app.",
   "lede": "ChatGPT allows 1,500 characters on Free and Go, or 5,000 on Plus, Pro, Business, Enterprise and Education. Codex uses a combined 32 KiB budget by default.",
   "answer": "ChatGPT allows 1,500 characters on Free and Go, or 5,000 on Plus, Pro, Business, Enterprise and Education. Codex uses a combined 32 KiB budget by default.",
@@ -18,7 +18,7 @@
     {
       "id": "platform-character-limits-table",
       "h2": "Which limit applies?",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Where you paste</th><th scope=\"col\">Limit</th></tr></thead><tbody><tr><th scope=\"row\">ChatGPT Free and Go</th><td>1,500 characters in Custom Instructions</td></tr><tr><th scope=\"row\">ChatGPT Plus, Pro, Business, Enterprise and Education</th><td>5,000 characters in Custom Instructions</td></tr><tr><th scope=\"row\">Codex project instructions</th><td>32,768 bytes by default across the active instruction files. Your project_doc_max_bytes setting can change this.</td></tr></tbody></table></div><p>Checked December 22, 2026 against <a href=\"https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions\">OpenAI’s plan limits</a> and the <a href=\"https://learn.chatgpt.com/docs/agent-configuration/agents-md\">Codex file guide</a>.</p><p><strong>Using another field?</strong> Custom GPTs, Projects, Claude, Perplexity, Gemini, Muse, Grok and Cursor have different editors. Perplexity Projects (formerly Spaces) allow up to 8,000 characters under Project settings → General. Choose “My own limit” and enter the character count shown in that editor. If you see no limit, try the short template below before adding rules.</p><p>We found no character limit on the help pages for <a href=\"https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features\">Claude’s Instructions</a> or <a href=\"https://support.google.com/gemini/answer/16598625?hl=en\">Instructions for Gemini</a>. If you use the same rules everywhere, 1,500 characters fits every ChatGPT plan.</p>"
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Where you paste</th><th scope=\"col\">Limit</th></tr></thead><tbody><tr><th scope=\"row\">ChatGPT Free and Go</th><td>1,500 characters in Custom Instructions</td></tr><tr><th scope=\"row\">ChatGPT Plus, Pro, Business, Enterprise and Education</th><td>5,000 characters in Custom Instructions</td></tr><tr><th scope=\"row\">Codex project instructions</th><td>32,768 bytes by default across the active instruction files. Your project_doc_max_bytes setting can change this.</td></tr></tbody></table></div><p>Checked December 22, 2026 against <a href=\"https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions\">OpenAI’s plan limits</a> and the <a href=\"https://learn.chatgpt.com/docs/agent-configuration/agents-md\">Codex file guide</a>.</p><p><strong>Using another field?</strong> Projects, Claude, Perplexity, Gemini, Muse, Grok and Cursor have different editors. Perplexity Projects (formerly Spaces) allow up to 8,000 characters under Project settings → General. Choose “My own limit” and enter the character count shown in that editor. If you see no limit, try the short template below before adding rules.</p><p><strong>Had a custom GPT?</strong> OpenAI <a href=\"https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq\">retired custom GPTs</a> on December 11, 2026. Some Enterprise and FedRAMP workspaces have until February 28, 2027. Put your instructions in a <a href=\"https://help.openai.com/en/articles/10169521-projects-in-chatgpt\">ChatGPT project</a> instead: open it, then ••• → <strong>Project settings</strong> → <strong>Instructions</strong>.</p><p>We found no character limit on the help pages for <a href=\"https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features\">Claude’s Instructions</a> or <a href=\"https://support.google.com/gemini/answer/16598625?hl=en\">Instructions for Gemini</a>. If you use the same rules everywhere, 1,500 characters fits every ChatGPT plan.</p>"
     },
     {
       "id": "universal-580-char-template",
@@ -42,8 +42,8 @@
       "a": "Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000."
     },
     {
-      "q": "What is the character limit for Custom GPTs and ChatGPT Projects?",
-      "a": "Check the counter in the project or GPT editor. The plan limits above apply to the Custom Instructions field."
+      "q": "What is the character limit for ChatGPT Projects and custom GPTs?",
+      "a": "We found no limit for project instructions on OpenAI’s help page, so go by the box in your app. OpenAI retired custom GPTs on December 11, 2026. Some Enterprise and FedRAMP workspaces have until February 28, 2027."
     },
     {
       "q": "What is the byte limit for OpenAI Codex AGENTS.md?",
@@ -55,6 +55,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "note": "OpenAI retired custom GPTs, so this page now points to projects."
+    },
     {
       "date": "2026-12-22",
       "note": "Added a before-and-after example of trimming a draft, with character counts. Rechecked the ChatGPT limits against OpenAI’s page."
@@ -82,11 +86,19 @@
       "href": "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
     },
     {
-      "label": "Anthropic Help Center: Understanding Claude's personalization features",
-      "href": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+      "label": "OpenAI Help: Custom GPT retirement and migration FAQ",
+      "href": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq"
     },
     {
-      "label": "Meta Help Center: Personalize your assistant in Meta Muse",
+      "label": "OpenAI Help: Projects in ChatGPT",
+      "href": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt"
+    },
+    {
+      "label": "Anthropic Help Center: Understanding Claude's personalization features",
+      "href": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features"
+    },
+    {
+      "label": "Meta Help Center: How to manage your Muse data",
       "href": "https://www.meta.com/help/superintelligence/2225571704857152/"
     }
   ],

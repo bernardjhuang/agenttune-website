@@ -1,4 +1,4 @@
-# Why AI ignores custom instructions: precedence, overrides & fixes.
+# Why AI ignores custom instructions
 
 > Answer: Across ChatGPT, Claude, OpenAI Codex, Claude Code, and Meta Muse, narrower scope beats broader scope: current chat prompt > Project/Skill/repo file > global account preferences and Saved Memory. ChatGPT Projects override global Custom Instructions inside that Project, and nested Codex AGENTS.md files override ~/.codex/AGENTS.md.
 
@@ -122,7 +122,7 @@ Check three places: whether you are inside a Project with its own rules, whether
 
 - [ChatGPT & Codex Docs: AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
-- [Anthropic Help Center: Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)
+- [Anthropic Help Center: Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features)
 
 ## Keep going
 
