@@ -1,6 +1,6 @@
 # Grok Bot characters: 16 to copy
 
-> Answer: Paste into: Grok Bot → send as a chat message (personal Bot) or Team Bot → About → Description
+> Answer: Paste into: a chat with your Bot. Team Bot: About → Description
 
 Source: https://agent-tune.com/guides/grokbot-personality
 [Guides](https://agent-tune.com/guides/) / Grok Bot
@@ -15,6 +15,8 @@ BOUNDARIES: Never invent a citation.
 HOW TO TALK TO ME: Start with the conclusion. Separate evidence from open questions.
 ```
 
+[All 16 ↓](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles)
+
 ### Inbox assistant
 
 ```markdown
@@ -23,6 +25,8 @@ BOUNDARIES: Draft only. Never send or delete email.
 HOW TO TALK TO ME: List decisions first. Include the sender and due date.
 ```
 
+[All 16 ↓](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles)
+
 ### Review assistant
 
 ```markdown
@@ -30,6 +34,8 @@ JOB: Review the proposed change.
 BOUNDARIES: Never edit files or merge code.
 HOW TO TALK TO ME: List blocking issues first. Give a location and a fix for each.
 ```
+
+[All 16 ↓](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles)
 
 Send the profile to your bot and ask it to remember it, or save it in a Team Bot’s description. Give the bot a sample task and check that it asks before taking action. To undo, say “Forget that” and name the rule, or restore your old description. Need a name for it? [Pick one by job and feel](https://agent-tune.com/guides/ai-assistant-names).
 
@@ -45,7 +51,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2
 
 With a personal Bot, paste the block into a message, then [ask it to remember it](https://agent-tune.com/guides/grokbot-personality#make-it-stick). With a Team Bot, click the Bot’s name at the top of the chat and edit the description under **About**. Keep a copy of any current description first, then adapt this example.
 
-Paste into: Grok Bot → send as a chat message (personal Bot) or Team Bot → About → Description
+Paste into: a chat with your Bot. Team Bot: About → Description
 
 ```markdown
 JOB
@@ -99,7 +105,7 @@ Tap a role and copy its profile. Send it to a personal Bot in chat and ask it to
 
 ### Research Analyst
 
-Paste into: Grok Bot → send as a chat message (personal Bot) or Team Bot → About → Description
+Paste into: a chat with your Bot. Team Bot: About → Description
 
 ```markdown
 JOB: Turn primary docs into cited decision briefs.

@@ -13,17 +13,23 @@ Source: https://agent-tune.com/guides/claude-personality
 Give me your recommendation first. Explain the main reason in one sentence. If you’re unsure, say what would change your answer.
 ```
 
+[All 7 ↓](https://agent-tune.com/guides/claude-personality#five-claude-personality-setups-to-try)
+
 ### Keep my writing voice
 
 ```markdown
 Return the edited paragraph first. Keep my voice and meaning. Flag claims that need a source.
 ```
 
+[All 7 ↓](https://agent-tune.com/guides/claude-personality#five-claude-personality-setups-to-try)
+
 ### Ask for pushback
 
 ```markdown
 Name the weakest assumption in my plan. Give one reason it might fail and a small test I can run before committing.
 ```
+
+[All 7 ↓](https://agent-tune.com/guides/claude-personality#five-claude-personality-setups-to-try)
 
 In our test, one set of brevity rules made Claude Fable 5.2 write more. [See what made replies shorter](https://agent-tune.com/guides/make-claude-more-direct#when-claude-wrote-more).
 

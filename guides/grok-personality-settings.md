@@ -13,6 +13,8 @@ Source: https://agent-tune.com/guides/grok-personality-settings
 Lead with the direct answer. Use plain language and skip jokes, slang and sarcastic asides. Flag anything you can’t verify.
 ```
 
+[All 8 ↓](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts)
+
 ### Add some dry wit
 
 ```markdown
@@ -22,17 +24,19 @@ Lead with the direct answer. Use plain language and skip jokes, slang and sarcas
 - No jokes about health, money, legal trouble or bad news.
 ```
 
+[All 8 ↓](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts)
+
 ### Be blunt
 
 ```markdown
 Give me your honest verdict first, without cushioning it. Name the biggest problem in my idea and say how to fix it. Criticize the work, not me.
 ```
 
-In the phone app or on X, look for Customize in Settings; we haven’t confirmed it there. xAI has no help page for this screen, so the grok.com path comes from two independent 2026 guides ([LaunchDock](https://launchdock.app/en/articles/set-system-prompt/) and [How Do I Use AI](https://www.howdoiuseai.com/blog/2026-08-15-how-to-actually-use-grok-4-5-not-just-chat-with-it)). They also report ready-made styles there, such as Concise and Formal.
+[All 8 ↓](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts)
 
-Save a copy of your old settings first, so you can put them back. [See all 8 prompts](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts).
+Save a copy of your old settings first. To undo, paste that copy back, or clear the box and save.
 
-To undo, paste your saved copy back, or clear the box and save.
+xAI has no help page for this screen. The path comes from two independent 2026 guides ([LaunchDock](https://launchdock.app/en/articles/set-system-prompt/) and [How Do I Use AI](https://www.howdoiuseai.com/blog/2026-08-15-how-to-actually-use-grok-4-5-not-just-chat-with-it)), which also report ready-made styles such as Concise and Formal. We haven’t confirmed it in the phone app or on X; look for Customize in Settings there.
 
 On grok.com, click your picture, then Settings → Customize. Stay on Custom, paste your rules and save. They apply to new chats.
 
