@@ -515,6 +515,18 @@
       "help": "Review in Muse’s Assistant Identity settings. Soul.md describes communication style; keep personal facts in Memory.md."
     },
     {
+      "id": "gemini",
+      "name": "Gemini · Instructions for Gemini",
+      "filename": "gemini-instructions.md",
+      "help": "On the web, open Settings → Personal Intelligence → Instructions for Gemini. Choose Add, enter your rules and choose Submit. If a block does not save, add the rules one at a time."
+    },
+    {
+      "id": "grok",
+      "name": "Grok · Customize Grok",
+      "filename": "grok-instructions.md",
+      "help": "On X or grok.com, open Settings → Customize Grok. Paste, save and try a question you have asked before."
+    },
+    {
       "id": "claude-code",
       "name": "Claude Code · CLAUDE.md",
       "filename": "CLAUDE.md",

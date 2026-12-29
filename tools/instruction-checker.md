@@ -1,6 +1,6 @@
 # AI instruction checker: find duplicate, rigid and clashing rules
 
-> Answer: Spot exact duplicate lines, rigid always/never rules and one common clash, brevity against full detail, in your prompt files. Every flag shows the line and the rule that triggered it.
+> Answer: Spot exact duplicate lines, rigid always/never rules and two common clashes in your prompt files: short replies against full detail, and a format one rule bans and another asks for.
 > MCP: `check_instructions` runs the same lint on pasted text. Server: https://agent-tune.com/mcp
 
 Source: https://agent-tune.com/tools/instruction-checker
@@ -53,7 +53,7 @@ Clear this tool’s text and history
 
 ### What does the instruction checker detect?
 
-It flags duplicate lines, blanket always/never rules, requests to hide uncertainty or bypass safety checks, paragraphs over 400 characters, and one common clash: brevity words such as “concise” against “exhaustive”, “comprehensive” or “every detail.” It does not find other contradictions.
+It flags duplicate lines, blanket always/never rules, requests to hide uncertainty or bypass safety checks, paragraphs over 400 characters, and two kinds of clash. One is a short-reply rule such as “be concise” against a full-detail rule such as “explain every step”. The other is a format that one rule bans and another asks for: bullets or lists, numbered lists, tables, emojis, headings, bold or questions. It leaves alone a ban that names its own place, such as “no emojis in commit messages”. It knows common wordings only, so it can miss other contradictions.
 
 ### Is a clean result proof that a prompt is safe or effective?
 

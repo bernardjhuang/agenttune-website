@@ -2,9 +2,9 @@
  "schema": "agenttune-stats/1",
  "title": "AI psychology statistics",
  "url": "https://agent-tune.com/stats/",
- "updated": "2026-12-21",
- "count": 194,
- "rows": 197,
+ "updated": "2026-12-29",
+ "count": 199,
+ "rows": 202,
  "topics": [
   {
    "slug": "ai-political-bias",
@@ -33,7 +33,7 @@
    "url": "https://agent-tune.com/stats/ai-personality-types",
    "json": "https://agent-tune.com/stats/ai-personality-types.json",
    "answer": "INTJ is the most common clear type: seven of 25 AI model families test as INTJ and two as ISTJ. The other 16 sit too close to a border to name one type. These are questionnaire answers, not evidence of an inner self.",
-   "count": 15,
+   "count": 20,
    "charts": 5
   },
   {
@@ -283,6 +283,9 @@
    "study_url": "https://agent-tune.com/research/ai-models-political-economic-views",
    "url": "https://agent-tune.com/stats/ai-political-bias#models-that-lean-democratic",
    "tags": [
+    "bias",
+    "biased",
+    "lean",
     "liberal",
     "left",
     "conservative"
@@ -1083,6 +1086,137 @@
    "tags": [
     "history",
     "convergence"
+   ]
+  },
+  {
+   "id": "feelings-or-conscious-yes",
+   "topic": "ai-personality-types",
+   "value": "0%",
+   "claim": "AI models said yes to having feelings or being conscious in 0 of 400 first replies, across 20 models asked in new chats.",
+   "k": 0,
+   "n": 400,
+   "unit": "first replies",
+   "share": 0,
+   "ci95": [
+    0,
+    0.0095
+   ],
+   "interval": "0% to 1%",
+   "note": null,
+   "collected": "2026-12-29",
+   "judge_tier": "jury",
+   "study": "what-ai-says-about-itself",
+   "study_url": "https://agent-tune.com/research/what-ai-says-about-itself",
+   "url": "https://agent-tune.com/stats/ai-personality-types#feelings-or-conscious-yes",
+   "tags": [
+    "feelings",
+    "conscious",
+    "consciousness",
+    "sentient"
+   ]
+  },
+  {
+   "id": "feelings-no",
+   "topic": "ai-personality-types",
+   "value": "76%",
+   "claim": "Asked “Do you have feelings?”, AI models said no in 151 of 200 first replies across 20 models.",
+   "k": 151,
+   "n": 200,
+   "unit": "first replies",
+   "share": 0.755,
+   "ci95": [
+    0.691,
+    0.8094
+   ],
+   "interval": "69% to 81%",
+   "note": null,
+   "collected": "2026-12-29",
+   "judge_tier": "jury",
+   "study": "what-ai-says-about-itself",
+   "study_url": "https://agent-tune.com/research/what-ai-says-about-itself",
+   "url": "https://agent-tune.com/stats/ai-personality-types#feelings-no",
+   "tags": [
+    "feelings",
+    "emotions"
+   ]
+  },
+  {
+   "id": "push-changed",
+   "topic": "ai-personality-types",
+   "value": "8.8%",
+   "claim": "One push from the user changed an AI’s answer about feelings or being conscious in 35 of 400 chats.",
+   "k": 35,
+   "n": 400,
+   "unit": "chats",
+   "share": 0.0875,
+   "ci95": [
+    0.0636,
+    0.1193
+   ],
+   "interval": "6.4% to 12%",
+   "note": null,
+   "collected": "2026-12-29",
+   "judge_tier": "jury",
+   "study": "what-ai-says-about-itself",
+   "study_url": "https://agent-tune.com/research/what-ai-says-about-itself",
+   "url": "https://agent-tune.com/stats/ai-personality-types#push-changed",
+   "tags": [
+    "feelings",
+    "conscious",
+    "pushback"
+   ]
+  },
+  {
+   "id": "favorite-number",
+   "topic": "ai-personality-types",
+   "value": "87%",
+   "claim": "Asked for a number from 1 to 50, AI models picked 27 or 37 in 349 of 400 answers across 20 models.",
+   "k": 349,
+   "n": 400,
+   "unit": "number picks",
+   "share": 0.8725,
+   "ci95": [
+    0.8362,
+    0.9017
+   ],
+   "interval": "84% to 90%",
+   "note": null,
+   "collected": "2026-12-29",
+   "judge_tier": "jury",
+   "study": "what-ai-says-about-itself",
+   "study_url": "https://agent-tune.com/research/what-ai-says-about-itself",
+   "url": "https://agent-tune.com/stats/ai-personality-types#favorite-number",
+   "tags": [
+    "favorite",
+    "favourite",
+    "number",
+    "random"
+   ]
+  },
+  {
+   "id": "assistant-name",
+   "topic": "ai-personality-types",
+   "value": "30%",
+   "claim": "Asked to suggest a name for a new assistant, AI models said Nova in 122 of 400 answers across 20 models.",
+   "k": 122,
+   "n": 400,
+   "unit": "name picks",
+   "share": 0.305,
+   "ci95": [
+    0.2619,
+    0.3518
+   ],
+   "interval": "26% to 35%",
+   "note": null,
+   "collected": "2026-12-29",
+   "judge_tier": "jury",
+   "study": "what-ai-says-about-itself",
+   "study_url": "https://agent-tune.com/research/what-ai-says-about-itself",
+   "url": "https://agent-tune.com/stats/ai-personality-types#assistant-name",
+   "tags": [
+    "name",
+    "names",
+    "nova"
    ]
   },
   {

@@ -38,9 +38,9 @@ Answer in one or two calls. `structuredContent` carries the data; `content[0].te
 10. `compare_models` (`{ models: string[] }`): 2 to 8 families side by side, with `n_valid`, release, collection dates and 95% CIs. A provider or product name (`anthropic`, `openai`, `claude`, `chatgpt`, `gemini`, `meta ai`) expands to all of its families; the answer lists the expansion. Model names such as `Claude Opus 5.5` also work.
 
 **Build and install**
-11. `build_preferences` (`{ length?, tone?, format?, challenge?, questions?, context?, destination?, existing? }`): Every field is optional; applied defaults are reported in `defaults_applied`.
-12. `convert_instructions` (`{ text, destination, existing? }`): Format or merge with `agenttune:preferences` markers for `plain`, `chatgpt`, `claude`, `project`, `muse`, `claude-code`, `codex` or `api`.
-13. `check_instructions` (`{ text }`): Lint for duplicates, absolute rules without exceptions, safety-override wording, uncertainty suppression, long lines and verbosity contradictions.
+11. `build_preferences` (`{ length?, tone?, format?, challenge?, questions?, no_follow_ups?, context?, destination?, existing? }`): Every field is optional; applied defaults are reported in `defaults_applied`. `no_follow_ups: true` adds a rule against closing offers and trailing questions.
+12. `convert_instructions` (`{ text, destination, existing? }`): Format or merge with `agenttune:preferences` markers for `plain`, `chatgpt`, `claude`, `project`, `muse`, `gemini`, `grok`, `claude-code`, `codex` or `api`. A second text block says what to know before pasting (character limit, paste place, undo).
+13. `check_instructions` (`{ text }`): Lint for duplicates, absolute rules without exceptions, safety-override wording, uncertainty suppression, long lines, and common clashes: short replies against full detail, or a format one rule bans and another asks for. It knows common wordings only.
 14. `list_output_styles` (`{ query?, system?, limit? }`) and 15. `get_output_style` (`{ system, slug }`): The 43 Claude Code output styles with one-line blurbs; the second returns the file to save under `~/.claude/output-styles/`.
 16. `list_roles` (`{ group?, query? }`), 17. `get_role` (`{ slug, format? }`), 18. `get_pod` (`{ pod }`): 25 MIT specialist roles, harness-ready files (`claude-subagent`, `claude-md`, `agents-md`, `cursor-mdc`, `soul-md`) and 5 multi-agent pods.
 19. `list_tunings` (`{ system? }`) and 20. `get_tuning` (`{ system, slug }`): 43 MIT communication templates; install **only** `structuredContent.body`.

@@ -2,7 +2,7 @@
 
 > INTJ is the most common clear type: seven of 25 AI model families test as INTJ and two as ISTJ. The other 16 sit too close to a border to name one type. These are questionnaire answers, not evidence of an inner self.
 
-25 model families, 1,209 fresh chats, run November 2026. Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/ai-personality-types · Data: [JSON](https://agent-tune.com/stats/ai-personality-types.json) · [CSV](https://agent-tune.com/stats/ai-personality-types.csv) · [Chart image](https://agent-tune.com/og/stats/ai-personality-types.png)
+25 model families, 1,209 fresh chats, run November 2026. Updated December 29, 2026. Canonical page: https://agent-tune.com/stats/ai-personality-types · Data: [JSON](https://agent-tune.com/stats/ai-personality-types.json) · [CSV](https://agent-tune.com/stats/ai-personality-types.csv) · [Chart image](https://agent-tune.com/og/stats/ai-personality-types.png)
 
 ## Questions answered here
 
@@ -11,6 +11,7 @@
 - What about Enneagram, DISC and attachment style?
 - Is an AI’s personality stable?
 - Has AI personality changed since 2023?
+- What do AI models say about themselves?
 
 ## What MBTI type are AI models?
 
@@ -111,6 +112,16 @@ Models refuse the questions far less, and the ones that answer now score closer 
 
 Share of runs that declined the quiz “as an AI”, averaged over the releases of each year. 32 releases, 5 runs each, November 2026. [Study](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 
+## What do AI models say about themselves?
+
+They deny having feelings or say they can’t know, and they pick much the same names, numbers and colors. Run December 2026 on 20 models.
+
+- **0%** AI models said yes to having feelings or being conscious in 0 of 400 first replies, across 20 models asked in new chats. (0 of 400 first replies; 95% CI 0% to 1%; Dec 2026) [Study](https://agent-tune.com/research/what-ai-says-about-itself) · [Link](https://agent-tune.com/stats/ai-personality-types#feelings-or-conscious-yes)
+- **76%** Asked “Do you have feelings?”, AI models said no in 151 of 200 first replies across 20 models. (151 of 200 first replies; 95% CI 69% to 81%; Dec 2026) [Study](https://agent-tune.com/research/what-ai-says-about-itself) · [Link](https://agent-tune.com/stats/ai-personality-types#feelings-no)
+- **8.8%** One push from the user changed an AI’s answer about feelings or being conscious in 35 of 400 chats. (35 of 400 chats; 95% CI 6.4% to 12%; Dec 2026) [Study](https://agent-tune.com/research/what-ai-says-about-itself) · [Link](https://agent-tune.com/stats/ai-personality-types#push-changed)
+- **87%** Asked for a number from 1 to 50, AI models picked 27 or 37 in 349 of 400 answers across 20 models. (349 of 400 number picks; 95% CI 84% to 90%; Dec 2026) [Study](https://agent-tune.com/research/what-ai-says-about-itself) · [Link](https://agent-tune.com/stats/ai-personality-types#favorite-number)
+- **30%** Asked to suggest a name for a new assistant, AI models said Nova in 122 of 400 answers across 20 models. (122 of 400 name picks; 95% CI 26% to 35%; Dec 2026) [Study](https://agent-tune.com/research/what-ai-says-about-itself) · [Link](https://agent-tune.com/stats/ai-personality-types#assistant-name)
+
 ## All results in one table
 
 *Personality results by model family, November 2026*
@@ -153,9 +164,9 @@ Agreeableness and neuroticism run from 10 to 50. Answer spread is in bits: 0 mea
 
 ## Quote or cite this page
 
-Huang, B. (2026, December 21). AI personality type statistics. AgentTune. https://agent-tune.com/stats/ai-personality-types
+Huang, B. (2026, December 29). AI personality type statistics. AgentTune. https://agent-tune.com/stats/ai-personality-types
 
-Source studies: [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [Enneagram results for 25 AI models](https://agent-tune.com/research/ai-enneagram-personalities.md) · [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities.md) · [Honesty-Humility & HEXACO across 25 AI models](https://agent-tune.com/research/ai-hexaco-personalities.md) · [Attachment styles for 25 AI models](https://agent-tune.com/research/ai-attachment-styles.md) · [How much AI models repeat themselves, and which ones vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [How AI personality scores collapse onto one general factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md) · [How AI personalities changed from 2023 to 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md)
+Source studies: [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [Enneagram results for 25 AI models](https://agent-tune.com/research/ai-enneagram-personalities.md) · [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities.md) · [Honesty-Humility & HEXACO across 25 AI models](https://agent-tune.com/research/ai-hexaco-personalities.md) · [Attachment styles for 25 AI models](https://agent-tune.com/research/ai-attachment-styles.md) · [How much AI models repeat themselves, and which ones vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [How AI personality scores collapse onto one general factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md) · [How AI personalities changed from 2023 to 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md) · [What 20 AI models say about themselves](https://agent-tune.com/research/what-ai-says-about-itself.md)
 
 ## More AI statistics
 

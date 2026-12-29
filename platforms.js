@@ -105,6 +105,8 @@ const fileDestinations=[
 {id:'claude',name:'Claude · account instructions',filename:'claude-instructions.md',help:'Review in Settings → Your Claude → Instructions. Use project instructions instead for project-specific context.'},
 {id:'project',name:'ChatGPT or Claude · project instructions',filename:'project-instructions.md',help:'Add to the selected project’s instructions. Preserve the project’s existing context and requirements.'},
 {id:'muse',name:'Muse · Soul.md',filename:'Soul.md',help:'Review in Muse’s Assistant Identity settings. Soul.md describes communication style; keep personal facts in Memory.md.'},
+{id:'gemini',name:'Gemini · Instructions for Gemini',filename:'gemini-instructions.md',help:'On the web, open Settings → Personal Intelligence → Instructions for Gemini. Choose Add, enter your rules and choose Submit. If a block does not save, add the rules one at a time.'},
+{id:'grok',name:'Grok · Customize Grok',filename:'grok-instructions.md',help:'On X or grok.com, open Settings → Customize Grok. Paste, save and try a question you have asked before.'},
 {id:'claude-code',name:'Claude Code · CLAUDE.md',filename:'CLAUDE.md',help:'Merge into the intended project’s CLAUDE.md. Keep existing repository instructions. Review scope before saving.'},
 {id:'codex',name:'Codex · AGENTS.md',filename:'AGENTS.md',help:'Merge into AGENTS.md at the intended scope. A project file and personal instructions have different reach.'},
 {id:'api',name:'API · JSON instruction payload',filename:'instructions.json',help:'Generic JSON with an instructions field. Adapt to your provider’s documented request schema; this is not a complete API request.'}

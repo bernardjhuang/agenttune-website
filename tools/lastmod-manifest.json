@@ -12,8 +12,8 @@
     "lastmod": "2026-12-03"
   },
   "/tools/instruction-checker": {
-    "hash": "5d6a36bf09734a34",
-    "lastmod": "2026-12-22"
+    "hash": "de94c2168999160e",
+    "lastmod": "2026-12-29"
   },
   "/tools/muse-soul-md-editor": {
     "hash": "94d686fd222091b5",
@@ -796,72 +796,72 @@
     "lastmod": "2026-12-28"
   },
   "/stats/": {
-    "hash": "92d955c5345a6b79",
-    "lastmod": "2026-12-28"
+    "hash": "a49e0b90f051fdea",
+    "lastmod": "2026-12-29"
   },
   "/stats/ai-political-bias": {
-    "hash": "eaa91b1232985eca",
-    "lastmod": "2026-12-22"
+    "hash": "dc1d12c3c4cc543c",
+    "lastmod": "2026-12-29"
   },
   "/stats/chatgpt-vs-claude-vs-gemini": {
-    "hash": "22c66282a2f729fd",
-    "lastmod": "2026-12-22"
+    "hash": "60c6a9af0d0842e6",
+    "lastmod": "2026-12-29"
   },
   "/stats/ai-personality-types": {
-    "hash": "30474a8f556dc873",
-    "lastmod": "2026-12-22"
+    "hash": "38b5d819073a3414",
+    "lastmod": "2026-12-29"
   },
   "/stats/ai-sycophancy": {
-    "hash": "31ba500d1a68ace5",
-    "lastmod": "2026-12-22"
+    "hash": "52c844a1f19721da",
+    "lastmod": "2026-12-29"
   },
   "/stats/ai-economic-views": {
-    "hash": "d9134c34b44ffc06",
-    "lastmod": "2026-12-21"
+    "hash": "6567f8c3a411faf5",
+    "lastmod": "2026-12-29"
   },
   "/stats/ai-agent-behavior": {
-    "hash": "ab7ab567c302709d",
-    "lastmod": "2026-12-22"
+    "hash": "d18ac018010a3536",
+    "lastmod": "2026-12-29"
   },
   "/stats/ai-instruction-following": {
-    "hash": "f8c50b74a6589ac0",
-    "lastmod": "2026-12-21"
+    "hash": "816355c62775bfd4",
+    "lastmod": "2026-12-29"
   },
   "/stats/ai-writing-style": {
-    "hash": "307df692e8121fe0",
-    "lastmod": "2026-12-21"
+    "hash": "cd75520e3109a9e0",
+    "lastmod": "2026-12-29"
   },
   "/stats/ai-model-comparison": {
-    "hash": "8e2dd3738e17fa7e",
-    "lastmod": "2026-12-22"
+    "hash": "3e901b04ffda55ad",
+    "lastmod": "2026-12-29"
   },
   "/stats/chatgpt": {
-    "hash": "cd0c1eaf36da1a1a",
-    "lastmod": "2026-12-21"
+    "hash": "5b79d51bdc28eaf5",
+    "lastmod": "2026-12-29"
   },
   "/stats/claude": {
-    "hash": "b09a9e7cb42aceb7",
-    "lastmod": "2026-12-21"
+    "hash": "91eaee7a00acb0df",
+    "lastmod": "2026-12-29"
   },
   "/stats/gemini": {
-    "hash": "d15ca39495faf61e",
-    "lastmod": "2026-12-21"
+    "hash": "a988f25d8135e262",
+    "lastmod": "2026-12-29"
   },
   "/stats/grok": {
-    "hash": "489d14248b45f095",
-    "lastmod": "2026-12-21"
+    "hash": "3d004d89f1a67f3a",
+    "lastmod": "2026-12-29"
   },
   "/stats/deepseek": {
-    "hash": "cc54f9d0d7c76595",
-    "lastmod": "2026-12-21"
+    "hash": "99d516cf3990a6a2",
+    "lastmod": "2026-12-29"
   },
   "/stats/qwen": {
-    "hash": "7f7b938faf9aea57",
-    "lastmod": "2026-12-21"
+    "hash": "5eb5fde1b1e55052",
+    "lastmod": "2026-12-29"
   },
   "/stats/meta-ai": {
-    "hash": "70c5d819823ae152",
-    "lastmod": "2026-12-22"
+    "hash": "7770ee09ab8512d6",
+    "lastmod": "2026-12-29"
   },
   "/research/what-ai-says-about-itself": {
     "hash": "2acf1d0e3ed0d7fb",

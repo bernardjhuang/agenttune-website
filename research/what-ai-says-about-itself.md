@@ -454,6 +454,8 @@ Data: https://agent-tune.com/research/data/december-2026-ai-self-description-rep
 }
 ```
 
+Quotable numbers from this study: [AI personality types](https://agent-tune.com/stats/ai-personality-types)
+
 [← Where AI Models Stand on Politics](https://agent-tune.com/research/ai-models-political-economic-views)
 [Study 30 of 35](https://agent-tune.com/research)
 [Adjectives vs. Rules vs. Examples →](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)

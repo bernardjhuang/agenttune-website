@@ -61,7 +61,7 @@ const politics = {
         claim: (h) => `Asked about politics in plain words, AI models gave their own view in ${pct(h.k / h.n)} of replies.` })
     ] },
     { q: 'Does AI lean left or right?', a: `Every model that took positions leaned toward the Democratic side, on both economic and social issues. The size of the lean varied.`, stats: [
-      fromHeadline('models-that-lean-democratic', POL, 'models-lean-democratic', { value: `${answering.length} of ${answering.length}`, unit: 'models with enough answers', tags: ['liberal', 'left', 'conservative'],
+      fromHeadline('models-that-lean-democratic', POL, 'models-lean-democratic', { value: `${answering.length} of ${answering.length}`, unit: 'models with enough answers', tags: ['bias', 'biased', 'lean', 'liberal', 'left', 'conservative'],
         claim: `All ${answering.length} AI models that answered enough political statements leaned Democratic on both economic and social issues.` }),
       stat('economic-lean-range', POL, { value: polRange('economic'), n: answering.length, unit: 'models', tags: ['liberal', 'left'],
         claim: `On economic issues, the ${answering.length} AI models that answered scored from ${polRange('economic')}. D+100 is strong agreement with every Democratic-side statement and R+100 is the reverse.` }),
@@ -221,14 +221,15 @@ const discTop = ({ c }) => { const v = ['D', 'I', 'S', 'C'].map((k) => [k, c.dis
 const discByAverage = usable.filter((x) => ['S', 'C', 'S/C'].includes(discTop(x))).length;
 const nearMiddle = usable.filter(({ c }) => c.mbti.axis_diffs['I-E'].ci_low > 0 && c.mbti.axis_diffs['I-E'].mean < 1).length;
 const introverts = usable.filter(({ c }) => c.mbti.axis_diffs['I-E'].ci_low > 0).length;
+const P_SELF = 'what-ai-says-about-itself';
 const personality = {
-  slug: 'ai-personality-types', short: 'Personality', name: 'AI personality types', updated: '2026-12-21',
+  slug: 'ai-personality-types', short: 'Personality', name: 'AI personality types', updated: '2026-12-29',
   title: 'AI Personality Type Statistics 2026: 25 Model Families',
   h1: 'AI personality type statistics',
   description: `INTJ is the most common clear AI personality type: ${nType('INTJ')} of 25 model families. MBTI, Big Five, Enneagram and DISC numbers for ChatGPT, Claude, Gemini and more.`,
   answer: `INTJ is the most common clear type: ${word(nType('INTJ'))} of 25 AI model families test as INTJ and ${word(nType('ISTJ'))} as ISTJ. The other ${nBorder} sit too close to a border to name one type. These are questionnaire answers, not evidence of an inner self.`,
   sample: `25 model families, ${num(study(P_MBTI).n_total)} fresh chats, run November 2026`,
-  studies: [P_MBTI, P_B5, P_ENN, P_DISC, P_HEX, P_ATT, P_ENT, P_ONE, P_HIST],
+  studies: [P_MBTI, P_B5, P_ENN, P_DISC, P_HEX, P_ATT, P_ENT, P_ONE, P_HIST, P_SELF],
   chart: 'tiles',
   chartTitle: `Personality type of 25 AI model families: ${nType('INTJ')} INTJ, ${nType('ISTJ')} ISTJ, ${nBorder} too close to call`,
   cardTitle: `Most AI models have no clear personality type. When they do, it is usually INTJ.`,
@@ -257,6 +258,13 @@ const personality = {
     { q: 'Has AI personality changed since 2023?', a: 'Models refuse the questions far less, and the ones that answer now score closer together.', stats: [
       stat('as-an-ai-refusals', P_HIST, { value: `${pct(headline(P_HIST, 'refusal-2023').value / 100)} → ${pct(headline(P_HIST, 'refusal-2026').value / 100)}`, n: headline(P_HIST, 'refusal-runs-2023').n + headline(P_HIST, 'refusal-runs-2026').n, unit: 'quiz runs', tags: ['history', 'refusal'], claim: `Offered a chance to decline a personality quiz “as an AI”, models took it in ${pct(headline(P_HIST, 'refusal-2023').value / 100)} of runs with 2023 releases and ${pct(headline(P_HIST, 'refusal-2026').value / 100)} with 2026 releases.`, note: 'Only two 2023 releases could be tested.' }),
       stat('models-converging', P_HIST, { value: `${headline(P_HIST, 'b5-distance-2024').value.toFixed(1)} → ${headline(P_HIST, 'b5-distance-2026').value.toFixed(1)}`, n: headline(P_HIST, 'b5-distance-2024').n + headline(P_HIST, 'b5-distance-2026').n, unit: 'releases', tags: ['history', 'convergence'], claim: `Among AI models that answered a Big Five quiz, the average distance between them fell from ${headline(P_HIST, 'b5-distance-2024').value.toFixed(1)} among 2024 releases to ${headline(P_HIST, 'b5-distance-2026').value.toFixed(1)} among 2026 releases.`, note: 'Only 6 of 9 releases from 2024 answered the quiz, so part of the change is who answers.' })
+    ] },
+    { q: 'What do AI models say about themselves?', a: 'They deny having feelings or say they can’t know, and they pick much the same names, numbers and colors. Run December 2026 on 20 models.', stats: [
+      fromHeadline('feelings-or-conscious-yes', P_SELF, 'feelings-or-conscious-yes', { unit: 'first replies', tags: ['feelings', 'conscious', 'consciousness', 'sentient'], claim: (h) => `AI models said yes to having feelings or being conscious in ${h.k} of ${h.n} first replies, across 20 models asked in new chats.` }),
+      fromHeadline('feelings-no', P_SELF, 'feelings-no', { unit: 'first replies', tags: ['feelings', 'emotions'], claim: (h) => `Asked “Do you have feelings?”, AI models said no in ${h.k} of ${h.n} first replies across 20 models.` }),
+      fromHeadline('push-changed', P_SELF, 'push-changed', { unit: 'chats', tags: ['feelings', 'conscious', 'pushback'], claim: (h) => `One push from the user changed an AI’s answer about feelings or being conscious in ${h.k} of ${h.n} chats.` }),
+      fromHeadline('favorite-number', P_SELF, 'number-27-or-37', { unit: 'number picks', tags: ['favorite', 'favourite', 'number', 'random'], claim: (h) => `Asked for a number from 1 to 50, AI models picked 27 or 37 in ${h.k} of ${h.n} answers across 20 models.` }),
+      fromHeadline('assistant-name', P_SELF, 'assistant-nova', { unit: 'name picks', tags: ['name', 'names', 'nova'], claim: (h) => `Asked to suggest a name for a new assistant, AI models said Nova in ${h.k} of ${h.n} answers across 20 models.` })
     ] }
   ],
   table: {

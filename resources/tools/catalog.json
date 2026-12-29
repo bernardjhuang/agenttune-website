@@ -14,7 +14,7 @@
       "id": "checker",
       "name": "Instruction checker",
       "url": "https://agent-tune.com/tools/instruction-checker",
-      "description": "Check custom instructions, CLAUDE.md or AGENTS.md for duplicate lines, always/never rules and one common clash: brevity against full detail.",
+      "description": "Check custom instructions, CLAUDE.md or AGENTS.md for duplicate lines, always/never rules and two common clashes: length and format.",
       "guide": "https://agent-tune.com/guides/how-to-give-your-ai-a-personality"
     },
     {
@@ -92,6 +92,18 @@
       "name": "Muse · Soul.md",
       "filename": "Soul.md",
       "help": "Review in Muse’s Assistant Identity settings. Soul.md describes communication style; keep personal facts in Memory.md."
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini · Instructions for Gemini",
+      "filename": "gemini-instructions.md",
+      "help": "On the web, open Settings → Personal Intelligence → Instructions for Gemini. Choose Add, enter your rules and choose Submit. If a block does not save, add the rules one at a time."
+    },
+    {
+      "id": "grok",
+      "name": "Grok · Customize Grok",
+      "filename": "grok-instructions.md",
+      "help": "On X or grok.com, open Settings → Customize Grok. Paste, save and try a question you have asked before."
     },
     {
       "id": "claude-code",

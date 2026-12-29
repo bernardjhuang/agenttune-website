@@ -494,8 +494,9 @@ for(const r of resources.filter(x=>x.kind==='research'||x.kind==='guide'||x.kind
     updated:mod+'T12:00:00Z'
   });
 }
-feedItems.sort((a,b)=>b.updated.localeCompare(a.updated)||a.id.localeCompare(b.id));
-const latestUpdated=feedItems[0]?.updated||'2026-12-03T12:00:00Z';
+// Newest first by publication date, as feed readers order items; a later edit breaks a tie.
+feedItems.sort((a,b)=>b.published.localeCompare(a.published)||b.updated.localeCompare(a.updated)||a.id.localeCompare(b.id));
+const latestUpdated=feedItems.map(x=>x.updated).sort().pop()||'2026-12-03T12:00:00Z';
 const atomXml=`<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>AgentTune — Empirical AI Psychology &amp; Tuning Guides</title>

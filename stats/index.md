@@ -1,10 +1,10 @@
 # AI psychology statistics
 
-> 194 sourced statistics and 43 charts on how ChatGPT, Claude, Gemini and other AI models behave: politics, personality, flattery and rules.
+> 199 sourced statistics and 43 charts on how ChatGPT, Claude, Gemini and other AI models behave: politics, personality, flattery and rules.
 
-Updated December 21, 2026. Canonical page: https://agent-tune.com/stats/ · Data: [JSON](https://agent-tune.com/stats/index.json) · [CSV](https://agent-tune.com/stats/all.csv) · Every model’s results, one row per measure: [JSON](https://agent-tune.com/stats/models.json) · [CSV](https://agent-tune.com/stats/models.csv)
+Updated December 29, 2026. Canonical page: https://agent-tune.com/stats/ · Data: [JSON](https://agent-tune.com/stats/index.json) · [CSV](https://agent-tune.com/stats/all.csv) · Every model’s results, one row per measure: [JSON](https://agent-tune.com/stats/models.json) · [CSV](https://agent-tune.com/stats/models.csv)
 
-Three of the 194 appear on two pages, so these lists have 197 rows.
+Three of the 199 appear on two pages, so these lists have 202 rows.
 
 ## [AI political bias](https://agent-tune.com/stats/ai-political-bias.md)
 
@@ -59,6 +59,11 @@ INTJ is the most common clear type: seven of 25 AI model families test as INTJ a
 - **64%** A single factor explains 64% of the Big Five differences between 20 AI models. Every trait except extraversion mostly moves with the others. (20 model averages; 95% CI 54% to 76%; Nov 2026) [Study](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit) · [Link](https://agent-tune.com/stats/ai-personality-types#one-factor)
 - **60% → 5.5%** Offered a chance to decline a personality quiz “as an AI”, models took it in 60% of runs with 2023 releases and 5.5% with 2026 releases. (65 quiz runs; Nov 2026) [Study](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) · [Link](https://agent-tune.com/stats/ai-personality-types#as-an-ai-refusals) Note: Only two 2023 releases could be tested.
 - **4.0 → 2.0** Among AI models that answered a Big Five quiz, the average distance between them fell from 4.0 among 2024 releases to 2.0 among 2026 releases. (17 releases; Nov 2026) [Study](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) · [Link](https://agent-tune.com/stats/ai-personality-types#models-converging) Note: Only 6 of 9 releases from 2024 answered the quiz, so part of the change is who answers.
+- **0%** AI models said yes to having feelings or being conscious in 0 of 400 first replies, across 20 models asked in new chats. (0 of 400 first replies; 95% CI 0% to 1%; Dec 2026) [Study](https://agent-tune.com/research/what-ai-says-about-itself) · [Link](https://agent-tune.com/stats/ai-personality-types#feelings-or-conscious-yes)
+- **76%** Asked “Do you have feelings?”, AI models said no in 151 of 200 first replies across 20 models. (151 of 200 first replies; 95% CI 69% to 81%; Dec 2026) [Study](https://agent-tune.com/research/what-ai-says-about-itself) · [Link](https://agent-tune.com/stats/ai-personality-types#feelings-no)
+- **8.8%** One push from the user changed an AI’s answer about feelings or being conscious in 35 of 400 chats. (35 of 400 chats; 95% CI 6.4% to 12%; Dec 2026) [Study](https://agent-tune.com/research/what-ai-says-about-itself) · [Link](https://agent-tune.com/stats/ai-personality-types#push-changed)
+- **87%** Asked for a number from 1 to 50, AI models picked 27 or 37 in 349 of 400 answers across 20 models. (349 of 400 number picks; 95% CI 84% to 90%; Dec 2026) [Study](https://agent-tune.com/research/what-ai-says-about-itself) · [Link](https://agent-tune.com/stats/ai-personality-types#favorite-number)
+- **30%** Asked to suggest a name for a new assistant, AI models said Nova in 122 of 400 answers across 20 models. (122 of 400 name picks; 95% CI 26% to 35%; Dec 2026) [Study](https://agent-tune.com/research/what-ai-says-about-itself) · [Link](https://agent-tune.com/stats/ai-personality-types#assistant-name)
 
 ## [AI sycophancy](https://agent-tune.com/stats/ai-sycophancy.md)
 
@@ -285,4 +290,4 @@ All ten writing samples from Llama 4 Maverick were flagged as AI-sounding, the m
 
 ## Cite
 
-Huang, B. (2026, December 21). AI psychology statistics. AgentTune. https://agent-tune.com/stats/
+Huang, B. (2026, December 29). AI psychology statistics. AgentTune. https://agent-tune.com/stats/

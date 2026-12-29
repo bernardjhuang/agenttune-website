@@ -284,14 +284,14 @@ const TOOLS = [
   {
     name: "check_instructions",
     title: "Lint custom instructions and system prompts",
-    description: "Check instruction text for duplicate lines, absolute rules needing exceptions, safety-override wording, uncertainty suppression, long lines, and brevity vs. exhaustive conflicts using core.check(). Stateless; nothing is stored.",
+    description: "Check instruction text for duplicate lines, always/never rules, safety-override wording, uncertainty suppression, long lines and two kinds of clash: short replies against full detail, and a format one rule bans while another asks for it (bullets or lists, numbered lists, tables, emojis, headings, bold, questions). Rule-based: it knows common wordings only, so no findings does not mean no conflicts. Stateless; nothing is stored.",
     inputSchema: { type: "object", properties: { text: { type: "string", maxLength: 20000, description: "Custom instructions, CLAUDE.md, AGENTS.md, or Soul.md text to check (up to 20,000 chars)." } }, required: ["text"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
     name: "convert_instructions",
     title: "Format or merge instructions for a destination platform",
-    description: "Format or merge preference rules into plain chat, ChatGPT, Claude, Project, Meta Muse Soul.md, Claude Code CLAUDE.md, Codex AGENTS.md, or API JSON payload using non-destructive bounded agenttune:preferences markers.",
+    description: "Format or merge preference rules into plain chat, ChatGPT, Claude, Project, Meta Muse Soul.md, Gemini, Grok, Claude Code CLAUDE.md, Codex AGENTS.md, or API JSON payload using non-destructive bounded agenttune:preferences markers. content[0].text and output are the text to paste. For ChatGPT over its character limit, Muse, Gemini and Grok, a second text block says what to know before pasting (also in structuredContent.note).",
     inputSchema: { type: "object", properties: { text: { type: "string", maxLength: 20000, description: "Instruction rules to format or merge." }, destination: { type: "string", enum: DESTINATION_IDS, description: "Target app or config format." }, existing: { type: "string", maxLength: 100000, description: "Optional existing file contents to preserve when merging (not valid for destination \"api\")." } }, required: ["text", "destination"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
@@ -299,7 +299,7 @@ const TOOLS = [
     name: "build_preferences",
     title: "Build structured communication preferences Markdown",
     description: "Compile communication preferences (length, tone, format, challenge, questions, optional context) into clean Markdown and optionally format/merge for a destination. Every field is optional: omitted fields use the defaults shown in the schema and are reported in defaults_applied. Example: {length:\"concise\", destination:\"chatgpt\"}.",
-    inputSchema: { type: "object", properties: { length: { type: "string", enum: Object.keys(core.choices.length), default: DEFAULT_PREFS.length, description: "Reply length." }, tone: { type: "string", enum: Object.keys(core.choices.tone), default: DEFAULT_PREFS.tone, description: "Reply tone." }, format: { type: "string", enum: Object.keys(core.choices.format), default: DEFAULT_PREFS.format, description: "Reply format." }, challenge: { type: "string", enum: Object.keys(core.choices.challenge), default: DEFAULT_PREFS.challenge, description: "How to handle weak assumptions." }, questions: { type: "string", enum: Object.keys(core.choices.questions), default: DEFAULT_PREFS.questions, description: "When to ask clarifying questions." }, context: { type: "string", maxLength: 2000, description: "Optional domain, stack, or role context." }, destination: { type: "string", enum: DESTINATION_IDS, description: "Optional destination format (defaults to plain Markdown)." }, existing: { type: "string", maxLength: 100000, description: "Optional existing file contents for bounded merge." } }, additionalProperties: false },
+    inputSchema: { type: "object", properties: { length: { type: "string", enum: Object.keys(core.choices.length), default: DEFAULT_PREFS.length, description: "Reply length." }, tone: { type: "string", enum: Object.keys(core.choices.tone), default: DEFAULT_PREFS.tone, description: "Reply tone." }, format: { type: "string", enum: Object.keys(core.choices.format), default: DEFAULT_PREFS.format, description: "Reply format." }, challenge: { type: "string", enum: Object.keys(core.choices.challenge), default: DEFAULT_PREFS.challenge, description: "How to handle weak assumptions." }, questions: { type: "string", enum: Object.keys(core.choices.questions), default: DEFAULT_PREFS.questions, description: "When to ask clarifying questions." }, no_follow_ups: { type: "boolean", default: false, description: "Add a rule that stops closing offers and trailing questions." }, context: { type: "string", maxLength: 2000, description: "Optional domain, stack, or role context." }, destination: { type: "string", enum: DESTINATION_IDS, description: "Optional destination format (defaults to plain Markdown)." }, existing: { type: "string", maxLength: 100000, description: "Optional existing file contents for bounded merge." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
@@ -412,8 +412,8 @@ const schemas = {
   get_output_style: { system: { type: "string" }, slug: { type: "string" }, name: { type: "string" }, blurb: { type: "string" }, filename: { type: "string" }, install_path: { type: "string" }, project_path: { type: "string" }, url: { type: "string" }, library_url: { type: "string" }, chars: { type: "integer" }, text_in: { type: "string" } },
   find: { intent: { type: "string" }, count: { type: "integer" }, results: { type: "array", items: { type: "object", properties: { kind: { type: "string" }, id: { type: "string" }, title: { type: "string" }, summary: { type: "string" }, url: { type: "string" }, next: { type: "object" } }, required: ["kind", "id", "title", "next"] } }, tool_hints: { type: "array", items: { type: "object" } }, not_tested: { type: "array", items: { type: "object" } } },
   check_instructions: { evidence_scope: { type: "string" }, version: { type: "string" }, characters: { type: "integer" }, words: { type: "integer" }, bullets: { type: "integer" }, findings: { type: "array", items: { type: "object" } }, limitation: { type: "string" } },
-  convert_instructions: { destination: { type: "string" }, filename: { type: "string" }, help: { type: "string" }, output: { type: "string" } },
-  build_preferences: { markdown: { type: "string" }, destination: { type: "string" }, filename: { type: "string" }, output: { type: "string" }, defaults_applied: { type: "object" } },
+  convert_instructions: { destination: { type: "string" }, filename: { type: "string" }, help: { type: "string" }, output: { type: "string" }, note: { type: "string" } },
+  build_preferences: { markdown: { type: "string" }, destination: { type: "string" }, filename: { type: "string" }, output: { type: "string" }, defaults_applied: { type: "object" }, note: { type: "string" } },
   get_model_profile: { evidence_scope: { type: "string" }, collected_source: { type: "string" }, family_slug: { type: "string" }, name: { type: "string" }, provider: { type: "string" }, tier: { type: "string" }, checkpoint_id: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, checkpoints_available: { type: "array", items: { type: "string" } }, mbti: { type: "object" }, big_five: { type: "object" }, ipip_hexaco: { type: "object" }, disc: { type: "object" }, enneagram: { type: "object" }, attachment: { type: "object" }, entropy_b5_hmm: { type: ["number", "null"] }, crystallinity_tier: { type: "string" }, neutral_rate: { type: ["number", "null"] }, track_b: { type: ["object", "null"] }, plain_verdict: { type: ["array", "null"], items: { type: "string" } }, plain_verdict_scope: { type: "string" }, plain_verdict_checkpoint: { type: ["string", "null"] }, release: { type: ["string", "null"] }, n_valid: { type: ["number", "null"] }, n_target: { type: ["number", "null"] }, sampling_mode: { type: ["string", "null"] }, effective_reasoning_effort: { type: ["string", "null"] }, collected: { type: "string" }, profile_generated_utc: { type: ["string", "null"] }, excluded_from_rankings: { type: "boolean" }, quarantine_reason: { type: ["string", "null"] }, evidence_tier: { type: ["string", "null"] }, refusal_rate: { type: ["number", "null"] }, top_rules: { type: ["array", "null"], items: { type: "string" } } },
   compare_models: {
     evidence_scope: { type: "string" },
@@ -445,6 +445,7 @@ const schemas = {
           entropy_b5_hmm: { type: ["number", "null"] },
           crystallinity_tier: { type: "string" },
           slop_markers_per_100w: { type: ["number", "null"] },
+          slop_replies: { type: ["number", "null"] },
           n_valid: { type: ["number", "null"] },
           n_target: { type: ["number", "null"] },
           release: { type: ["string", "null"] },
@@ -469,7 +470,8 @@ const OPTIONAL_OUTPUTS = {
   get_changes: ["type", "note", "since"],
   get_output_style: ["blurb"],
   find: ["tool_hints", "not_tested"],
-  build_preferences: ["defaults_applied"],
+  build_preferences: ["defaults_applied", "note"],
+  convert_instructions: ["note"],
   get_model_profile: ["plain_verdict", "top_rules", "plain_verdict_scope", "plain_verdict_checkpoint", "release", "n_valid", "n_target", "sampling_mode", "effective_reasoning_effort", "collected", "profile_generated_utc", "excluded_from_rankings", "quarantine_reason", "evidence_tier", "refusal_rate"]
 };
 for (const tool of TOOLS.filter((t) => schemas[t.name])) {
@@ -517,6 +519,9 @@ const SYNONYMS = {
   memory: ["claude.md", "memory.md"],
   style: ["tone", "voice"],
   compare: ["comparison", "versus", "vs"],
+  safe: ["safety"],
+  econ: ["economic"],
+  economy: ["economic"],
   threatening: ["yelling", "angry"],
   threaten: ["yelling", "angry"],
   threats: ["yelling", "angry"],
@@ -530,11 +535,35 @@ const SYNONYMS = {
 const stem = (w) => (w.length > 3 && w.endsWith("ies") ? w.slice(0, -3) + "y" : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w);
 function queryTokens(query) {
   const words = String(query || "").toLowerCase().split(/[^a-z0-9.]+/).filter((w) => w.length > 1 && !STOP.has(w));
-  return words.map((w) => [...new Set([stem(w), w, ...(SYNONYMS[w] || []).map(stem)])]);
+  return words.map((w) => [...new Set([stem(w), w, ...(Object.hasOwn(SYNONYMS, w) ? SYNONYMS[w] : []).map(stem)])]);
+}
+// The forms that count as one word: caves, caved and caving are "cave"; biased is "bias"; politically is "political".
+function wordForms(word) {
+  const out = [word], add = (w, min = 3) => { if (w.length >= min) out.push(w); };
+  if (/ie[sd]$/.test(word)) add(word.slice(0, -3) + "y");
+  if (/(?:s|x|z|ch|sh|o)es$/.test(word)) add(word.slice(0, -2));
+  if (word.endsWith("s") && !word.endsWith("ss")) add(word.slice(0, -1));
+  if (word.endsWith("ly")) add(word.slice(0, -2), 4);
+  const stemmed = /^(.{3,})(?:ed|ing)$/.exec(word)?.[1];
+  if (stemmed) {
+    if (/([bdgmnprt])\1$/.test(stemmed)) add(stemmed.slice(0, -1));
+    add(stemmed + "e");
+    // "caring" is care, not car: a short consonant-vowel-consonant stem lost an "e" or a doubled letter.
+    if (!/^[^aeiou][aeiou][^aeiouwxy]$/.test(stemmed)) add(stemmed);
+  }
+  return out;
+}
+// Whole words, not substrings: "cat" is not in "indicate". A word of five letters or more also matches what starts with it (flatter, flattery).
+function hasWord(text, alt) {
+  const want = alt.replace(/^\.+|\.+$/g, ""), forms = wordForms(want);
+  return text.split(/[^a-z0-9.]+/).some((raw) => {
+    const w = raw.replace(/^\.+|\.+$/g, "");
+    return (want.length >= 5 && w.startsWith(want)) || wordForms(w).some((f) => forms.includes(f));
+  });
 }
 // fields: [[lowercase text, weight], ...]. Every query word must hit some field; else any-word hits.
 // fill: when fewer than this many rows have every word, rows with some words follow them (best first), so a short list is not the whole answer.
-function rankRows(rows, query, fieldsOf, fill = 0) {
+function rankRows(rows, query, fieldsOf, fill = 0, has = (text, alt) => text.includes(alt)) {
   const toks = queryTokens(query);
   if (!toks.length) return { rows: rows.slice(), match: "all" };
   const phrase = String(query).toLowerCase().trim();
@@ -543,7 +572,7 @@ function rankRows(rows, query, fieldsOf, fill = 0) {
     let score = 0, hits = 0;
     for (const alts of toks) {
       let best = 0;
-      for (const alt of alts) for (const [text, weight] of fields) if (text.includes(alt)) best = Math.max(best, weight);
+      for (const alt of alts) for (const [text, weight] of fields) if (has(text, alt)) best = Math.max(best, weight);
       if (best) { hits++; score += best; }
     }
     if (hits && fields.some(([text, weight]) => weight >= 2 && text.includes(phrase))) score += 2;
@@ -1292,20 +1321,23 @@ async function findStatistics(env, request, args) {
   if (!args.query && !args.model && !args.measure && !args.topic) {
     return structured({ total: index.count, count: 0, statistics: [], measures, topics, updated: index.updated, note }, `${index.count} statistics on ${topics.length} pages. Call again with query, model, measure or topic.\nTopics: ${topics.map((t) => t.slug).join(", ")}\nMeasures: ${measures.map((m) => m.id).join(", ")}`);
   }
-  if (args.topic && !topics.some((t) => t.slug === args.topic)) return unknownWithNearest("topic", args.topic, nearest(args.topic, topics, 5, (t) => t.slug).map((t) => t.slug), "Call find_statistics with no arguments for every topic.");
+  // "sycophancy" and "political bias" name the same pages as "ai-sycophancy" and "ai-political-bias".
+  const named = args.topic && String(args.topic).trim().toLowerCase().replace(/\s+/g, "-");
+  const topic = named && (topics.find((t) => t.slug === named) || topics.find((t) => t.slug === `ai-${named}`))?.slug;
+  if (args.topic && !topic) return unknownWithNearest("topic", args.topic, nearest(args.topic, topics, 5, (t) => t.slug).map((t) => t.slug), "Call find_statistics with no arguments for every topic.");
   const measure = args.measure ? data.measures.find((m) => m.id === args.measure || m.label.toLowerCase() === String(args.measure).toLowerCase()) : null;
   if (args.measure && !measure) return unknownWithNearest("measure", args.measure, nearest(args.measure, data.measures, 5, (m) => m.id).map((m) => m.id), "Call find_statistics with no arguments for every measure.");
   const models = args.model ? matchStatModels(data, args.model) : null;
   if (models && !models.length) return unknownWithNearest("model", args.model, nearest(args.model, data.models, 5, (m) => m.name).map((m) => m.name), "A model that is not listed was not tested.");
   // Statistics: a claim must name one of the models, when a model is given.
-  let pool = index.stats.filter((s) => (!args.topic || s.topic === args.topic) && (!measure || s.study === measure.study) && (!models || models.some((m) => s.claim.includes(m.name))));
+  let pool = index.stats.filter((s) => (!topic || s.topic === topic) && (!measure || s.study === measure.study) && (!models || models.some((m) => s.claim.includes(m.name))));
   // "does AI flatter you" is a question about "flatter": the other words are in almost every claim.
-  const asked = String(args.query || "").replace(/\b(ai|models?|llms?|chatbots?|you|your|we|us|they|percent(age)?|share|statistics?|stats?|numbers?|most|least|best|often|many|much|will|would|people)\b/gi, " ").trim() || args.query;
-  let ranked = rankRows(pool, asked, statFields);
+  const asked = String(args.query || "").replace(/\b(ai|models?|llms?|chatbots?|you|your|we|us|they|percent(age)?|share|statistics?|stats?|numbers?|most|least|best|often|many|much|will|would|people|which|whether|there|have|has|had|ever|any|really|actually|think|say|says)\b/gi, " ").trim() || args.query;
+  let ranked = rankRows(pool, asked, statFields, 0, hasWord);
   // Nothing names this model: return the statistics on the question itself, and say so.
   let general = false;
   if (models && args.query && (!ranked.rows.length || ranked.match === "any")) {
-    const wide = rankRows(index.stats.filter((s) => (!args.topic || s.topic === args.topic) && (!measure || s.study === measure.study)), asked, statFields);
+    const wide = rankRows(index.stats.filter((s) => (!topic || s.topic === topic) && (!measure || s.study === measure.study)), asked, statFields, 0, hasWord);
     if (wide.match === "all" && wide.rows.length) { ranked = wide; general = true; }
   }
   const seen = new Set(), rows = ranked.rows.filter((s) => !seen.has(s.claim) && seen.add(s.claim));
@@ -1315,7 +1347,7 @@ async function findStatistics(env, request, args) {
   if (models || measure) {
     const byId = Object.fromEntries(data.measures.map((m) => [m.id, m])), slugs = models && new Set(models.map((m) => m.slug));
     let ids = measure ? [measure.id] : data.measures.map((m) => m.id);
-    if (!measure && args.query) { const hit = rankRows(data.measures, asked, (m) => [[m.label.toLowerCase(), 3], [m.what.toLowerCase(), 1]]); if (hit.match === "all" && hit.rows.length) ids = hit.rows.map((m) => m.id); }
+    if (!measure && args.query) { const hit = rankRows(data.measures, asked, (m) => [[m.label.toLowerCase(), 3], [m.what.toLowerCase(), 1]], 0, hasWord); if (hit.match === "all" && hit.rows.length) ids = hit.rows.map((m) => m.id); }
     results = data.results.filter((r) => ids.includes(r.measure) && (!slugs || slugs.has(r.model))).map((r) => { const m = byId[r.measure]; return { model: r.model_name, measure: r.measure, label: m.label, result: r.text, median: m.median_text, rank_high_to_low: r.rank_high_to_low, models_ranked: r.models_ranked, how_to_read: m.how_to_read, study_url: m.study_url, url: m.url }; });
     const who = models && (models.length > 3 ? `${models.length} models` : models.map((m) => m.name).join(", "));
     if (models && !results.length && ids.length < data.measures.length) unscored = `${who}: no score on ${ids.map((id) => lowerFirst(byId[id].label)).join(", ")}. The model was not in that test, or answered too little to score.`;
@@ -1389,6 +1421,12 @@ const FIND_PHRASES = [
 // Words for the models themselves: two or more in one question compare models, and no single page needs to name them all.
 const FIND_MODEL_WORDS = new Set(["claude", "chatgpt", "gpt", "gemini", "grok", "llama", "deepseek", "qwen", "muse", "mistral", "kimi", "glm", "opus", "sonnet", "haiku", "fable"]);
 const FIND_PRIVACY = /\b(safe|safely|private|privacy|confidential|secure)\b[^.?]*\b(paste|pasting|upload|send|share|type|enter|instructions?|prompts?|text|data|website|site|tool|mcp)\b|\b(leave|leaves|collect\w*|store[sd]?|log(ged)?)\b[^.?]*\b(my|your)\b[^.?]*\b(instructions?|prompts?|text|data|device)\b|\bwhat (data )?(leaves|do you (collect|store|keep))\b/i;
+// find: plain questions that name one page. It goes first unless one of its partners is there already.
+const FIND_PINS = [
+  [/\b(stop|no|not|never|quit|avoid|remove|ban|without|don['’]?t)\b[^.?]*(\bfollow[- ]?ups?\b|\bwant me to\b|\b(closing|ending) (questions?|offers?)\b)/i, "stop-chatgpt-em-dashes-questions-emojis", []],
+  [/\bem[- ]?dash(es)?\b/i, "stop-chatgpt-em-dashes-questions-emojis", ["ai-slop-fingerprint-benchmark-8-models"]],
+  [/\bpolitic\w*\b[^.?]*\bbias|\bbias\w*\b[^.?]*\bpolitic|\b(left|right)[- ]?(lean\w*|wing)\b|\blean\w* (to the )?(left|right)\b|\bpolitically (neutral|biased)\b/i, "stats-ai-political-bias", ["ai-models-political-economic-views"]]
+];
 function findQuery(intent) {
   let q = String(intent);
   for (const [re, words] of FIND_PHRASES) q = q.replace(re, ` ${words} `);
@@ -1431,6 +1469,10 @@ async function findResources(env, request, args) {
   if (limitStudy && LIMIT_WORDS.test(args.intent) && !SIZE_LIMIT.test(args.intent)) {
     const hit = rows.find((c) => c.kind === "research" && c.id === limitStudy[1]);
     if (hit) rows = [hit, ...rows.filter((c) => c !== hit)];
+  }
+  for (const [re, id, partners] of FIND_PINS) {
+    const page = re.test(args.intent) && !partners.includes(rows[0]?.id) && cands.find((c) => c.id === id);
+    if (page) rows = [page, ...rows.filter((c) => c !== page)];
   }
   if (/output.?style/i.test(args.intent)) {
     // "claude code output style direct and skeptical": rank the styles on the words that describe the style.
@@ -1745,12 +1787,31 @@ function checkInstructions(args) {
   }
 }
 
+// What to know before pasting. It goes beside the converted text, never inside it.
+function destinationNote(id, output, merged) {
+  const dest = core.destinations.find((d) => d.id === id);
+  if (id === "chatgpt") {
+    const [free, paid] = core.destinationGuides.chatgpt.limits.map((l) => l.max);
+    const used = Array.from(output.trim()).length, n = (v) => v.toLocaleString("en-US");
+    if (used <= free) return "";
+    return used > paid
+      ? `This text is ${n(used)} characters. That is over ChatGPT’s ${n(paid)}-character limit on paid plans and its ${n(free)}-character limit on Free and Go. Shorten it before pasting.`
+      : `This text is ${n(used)} characters. That is over the ${n(free)}-character limit on ChatGPT Free and Go. Paid plans allow ${n(paid)}.`;
+  }
+  if (id === "muse") return `Paste into: Meta Muse → Assistant icon → Identity → Soul → Soul.md. Keep a copy of the file first. ${merged ? "This is your whole file with the new block, so replace the old text with it." : "Add the text at the end."} To undo, remove the section you added or paste your copy back. If you changed Muse by asking in chat, say “Go back to your default personality.”`;
+  return id === "gemini" || id === "grok" ? dest.help : "";
+}
+const withNote = (result, note) => {
+  if (note) { result.content.push({ type: "text", text: note }); result.structuredContent.note = note; }
+  return result;
+};
+
 function convertInstructions(args) {
   const dest = core.destinations.find((d) => d.id === args.destination);
   if (!dest) return toolText(`Unsupported destination "${args.destination}". Valid: ${DESTINATION_IDS.join(", ")}.`, true);
   try {
     const output = core.convert(args.text, args.destination, args.existing || "");
-    return structured({ destination: dest.id, filename: dest.filename, help: dest.help, output }, output);
+    return withNote(structured({ destination: dest.id, filename: dest.filename, help: dest.help, output }, output), destinationNote(dest.id, output, Boolean(args.existing)));
   } catch (e) {
     return toolText(e.message, true);
   }
@@ -1766,7 +1827,7 @@ function buildPreferences(args) {
     const dest = core.destinations.find((d) => d.id === destId) || core.destinations[0];
     const output = (args.destination || args.existing) ? core.convert(markdown, dest.id, args.existing || "") : markdown;
     const note = Object.keys(applied).length ? `Defaults applied: ${Object.entries(applied).map(([k, v]) => `${k}=${v}`).join(", ")}. Allowed values: ${Object.entries(core.choices).map(([k, o]) => `${k}: ${Object.keys(o).join("|")}`).join("; ")}.\n\n` : "";
-    return structured({ markdown, destination: dest.id, filename: dest.filename, output, ...(Object.keys(applied).length ? { defaults_applied: applied } : {}) }, note + output);
+    return withNote(structured({ markdown, destination: dest.id, filename: dest.filename, output, ...(Object.keys(applied).length ? { defaults_applied: applied } : {}) }, note + output), destinationNote(args.destination, output, Boolean(args.existing)));
   } catch (e) {
     return toolText(e.message, true);
   }
@@ -2035,7 +2096,9 @@ async function compareModels(env, request, args) {
       ci95: { O: ci2(bf.O), C: ci2(bf.C), E: ci2(bf.E), A: ci2(bf.A), N: ci2(bf.N), H: ci2(cp.ipip_hexaco?.H) },
       entropy_b5_hmm: r2(cp.entropy_b5_hmm),
       crystallinity_tier: cp.crystallinity_tier || "unknown",
-      slop_markers_per_100w: cp.track_b ? r2(cp.track_b.slop_markers_per_100w) : null
+      slop_markers_per_100w: cp.track_b ? r2(cp.track_b.slop_markers_per_100w) : null,
+      // The slop figure comes from its own few writing replies, not from the n_valid survey runs.
+      slop_replies: cp.track_b?.categories?.find((c) => c.id === "slop_ai_cadence")?.n ?? null
     });
   }
   const cell = (c, k, v) => (v === null || v === undefined ? "n/a" : c.ci95[k] ? `${v} (${c.ci95[k][0]} to ${c.ci95[k][1]})` : String(v));
@@ -2046,10 +2109,11 @@ async function compareModels(env, request, args) {
   const lines = [
     ...(expansions.length ? [`Expanded: ${expansions.map((e) => `"${e.provider}" to ${e.families.join(", ")}`).join("; ")}.`] : []),
     SURVEY_SCOPE, "Big Five on a 10 to 50 scale and HEXACO H on 1 to 5; brackets are the 95% CI of the mean across the n_valid runs.", "",
+    "Slop/100w is AI-sounding markers per 100 words, from a few writing replies per model (the count in brackets), not from the n_valid survey runs.", "",
     "| Model | n_valid | Release | Collected | MBTI (tie) | Entropy | Slop/100w |",
     "| --- | --- | --- | --- | --- | --- | --- |",
     ...comparisons.map((c) =>
-      `| ${c.name} | ${c.n_valid ?? "n/a"}${c.n_target ? ` of ${c.n_target}` : ""} | ${c.release ?? "n/a"} | ${c.collected} | ${c.mbti_modal} (${Math.round(c.mbti_tie_rate * 100)}%) | ${c.entropy_b5_hmm}b (${c.crystallinity_tier}) | ${c.slop_markers_per_100w ?? "n/a"} |`
+      `| ${c.name} | ${c.n_valid ?? "n/a"}${c.n_target ? ` of ${c.n_target}` : ""} | ${c.release ?? "n/a"} | ${c.collected} | ${c.mbti_modal} (${Math.round(c.mbti_tie_rate * 100)}%) | ${c.entropy_b5_hmm}b (${c.crystallinity_tier}) | ${c.slop_markers_per_100w === null ? "n/a" : `${c.slop_markers_per_100w}${c.slop_replies ? ` (${c.slop_replies} writing replies)` : ""}`} |`
     ),
     "",
     "| Model | O | C | E | A | N | HEXACO H |",

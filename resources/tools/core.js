@@ -34,6 +34,18 @@ const destinations=[
     "help": "Review in Muse’s Assistant Identity settings. Soul.md describes communication style; keep personal facts in Memory.md."
   },
   {
+    "id": "gemini",
+    "name": "Gemini · Instructions for Gemini",
+    "filename": "gemini-instructions.md",
+    "help": "On the web, open Settings → Personal Intelligence → Instructions for Gemini. Choose Add, enter your rules and choose Submit. If a block does not save, add the rules one at a time."
+  },
+  {
+    "id": "grok",
+    "name": "Grok · Customize Grok",
+    "filename": "grok-instructions.md",
+    "help": "On X or grok.com, open Settings → Customize Grok. Paste, save and try a question you have asked before."
+  },
+  {
     "id": "claude-code",
     "name": "Claude Code · CLAUDE.md",
     "filename": "CLAUDE.md",
@@ -60,10 +72,70 @@ challenge:{candid:'Point out weak assumptions and explain disagreements with evi
 questions:{minimal:'Ask a question when missing information could materially change the result; otherwise state a reasonable assumption.',early:'Clarify the most important ambiguity before starting dependent work.'}
 };
 function text(value,max=100000){if(typeof value!=='string'||value.length>max)throw Error('Use text of at most '+max.toLocaleString()+' characters.');return value;}
-function preferences(values){const lines=[];for(const [key,options]of Object.entries(choices)){if(!Object.hasOwn(options,values[key]))throw Error('Choose a valid '+key+' preference.');lines.push(options[values[key]]);}if(values.context&&text(values.context,2000).trim())lines.push(values.context.trim());return '# Communication preferences\n\n'+lines.map(x=>'- '+x).join('\n')+'\n\nAdapt to the task and my explicit requests. Be clear about uncertainty and preserve relevant safety, privacy, and project requirements.\n';}
+/* The wording tested in the guide /guides/stop-chatgpt-em-dashes-questions-emojis. */
+const NO_FOLLOW_UPS='Stop when the answer is complete. Do not end with a question, an offer of more help or a suggestion for what to ask next.';
+function preferences(values){const lines=[];for(const [key,options]of Object.entries(choices)){if(!Object.hasOwn(options,values[key]))throw Error('Choose a valid '+key+' preference.');lines.push(options[values[key]]);}if(values.no_follow_ups)lines.push(NO_FOLLOW_UPS);if(values.context&&text(values.context,2000).trim())lines.push(values.context.trim());return '# Communication preferences\n\n'+lines.map(x=>'- '+x).join('\n')+'\n\nAdapt to the task and my explicit requests. Be clear about uncertainty and preserve relevant safety, privacy, and project requirements.\n';}
 const START='<!-- agenttune:preferences:start -->',END='<!-- agenttune:preferences:end -->';
 function merge(existing,addition){text(existing);text(addition,20000);if(!addition.trim())throw Error('Add some preferences first.');if(addition.includes(START)||addition.includes(END))throw Error('New preferences must not contain managed-block markers.');const a=existing.split(START).length-1,b=existing.split(END).length-1;if(a!==b||a>1||(a&&existing.indexOf(END)<existing.indexOf(START)))throw Error('Existing managed-block markers are incomplete or duplicated. Repair them before merging.');const block=START+'\n'+addition.trim()+'\n'+END;if(a)return existing.slice(0,existing.indexOf(START))+block+existing.slice(existing.indexOf(END)+END.length);return existing+(existing?existing.endsWith('\n\n')?'':existing.endsWith('\n')?'\n':'\n\n':'')+block+'\n';}
 function convert(source,id,existing=''){text(source,20000);if(!source.trim())throw Error('Paste instructions first.');const d=destinations.find(x=>x.id===id);if(!d)throw Error('Choose a supported destination.');if(id==='api'){if(existing.trim())throw Error('API JSON does not merge existing files. Clear the existing-file field or choose a Markdown destination.');return JSON.stringify({instructions:source.trim()},null,2);}return existing?merge(existing,source):source.trim()+'\n';}
+/* Two rules that may clash. Rule-based: it reads one sentence at a time and only knows the wordings below. */
+const BRIEF=/\b(?:concise(?:ly)?|terse|succinct|(?<!the |in )brief(?:ly)?|(?:answers?|repl(?:y|ies)|responses?|explanations?|it|things|them) (?:very )?short(?:er)?|(?:be|stay|and|but) (?:very )?short(?:er)?|short(?:er)?(?:,? (?:and )?[\w-]+)? (?:answers?|repl(?:y|ies)|responses?|explanations?)|^short(?:er)?(?=\s*(?:[.!,;]|$)))\b/;
+/* "Keep commit messages short" is not about replies. */
+const OTHER_THING=/^(?!.*\b(?:answer|repl|respon)).*\b(?:commits?|comments?|functions?|variables?|names?|titles?|subjects?|code|docstrings?|logs?|branch(?:es)?)\b/;
+const DETAIL=/\b(?:(?:exhaustive|comprehensive)(?:ly)?(?=\s*(?:[.!,;:)]|$)| (?:and|but|in|answers?|repl(?:y|ies)|responses?|explanations?|detail)\b)|every detail|(?:full|great) detail|in detail|(?<!defen[cs]e )in[- ]depth|as (?:detailed|thorough) as possible|(?:detailed|thorough),? (?:(?:and )?[\w-]+ )?(?:answers?|repl(?:y|ies)|responses?|explanations?|detail)|(?:be|stay|and|but) (?:very |extremely )?thorough|(?:explain|answer|respond|reply)(?: \w+){0,3} thoroughly|(?:explain|describe|show|include|cover|list|spell out|walk (?:me )?through) (?:every|each)(?: single)? step)\b/;
+/* "Read the file in detail" asks for care, not for a long reply. */
+const CARE=/\b(?:read|think|review|analy[sz]e|inspect|check|study|research|test|investigate|understand|examine)\b[^,.]{0,30}\b(?:in (?:full |great )?detail|in[- ]depth)\b/;
+/* A rule that opens with where it applies ("In Slack, …") is not a rule for every reply. */
+const SCOPE_LEAD=/^(?:when|for|in|if|on|before|after|during|while)\b(?!(?: (?:your|my|the|all|any|every|each))*(?: (?:all|every|any|general|answers?\b|repl(?:y|ies)|responses?)| you (?:answer|reply|respond)))[^,:]*[,:]/;
+/* The same after the banned thing: "no emojis in commit messages". "in your answers" is everywhere. */
+const SCOPE_AFTER=/^\s*(?:(?:in|for|to|on|inside|within|during|when|where|if|as)\b(?!(?:\s+(?:your|my|the|all|any|every|each|our))*\s+(?:answers?|repl(?:y|ies)|responses?|outputs?|writing|case|circumstances|situation|general)\b(?!\s+[a-z]))|whole\b|entire\b|(?:overload|spam|soup)\b)/;
+/* A detail rule under a condition ("only when I ask") does not clash with a short default. */
+const SCOPED=/\b(?:unless|only (?:when|if|for|on)|if|when(?:ever)? (?:\w+ing\b|i|we|the user|asked|requested|needed|useful|it|the (?:task|question|topic|problem|request|change))|on request|as needed|where (?:needed|useful|it helps)|for (?:complex|complicated|hard|difficult|technical|high[- ]stakes))\b/;
+const NEGATED=/\b(?:no|not|never|don't|do not|avoid|skip|without|instead of|rather than|hate|dislike)\b[^,]{0,25}(?:\b(?:long|lengthy|verbose), )?$/;
+const ITEM="(?:numbered (?:lists?|steps)|bulleted lists?|bullet[- ]?points?|bullets?|lists|a list|tables?|emojis?|emoticons?|headings?|headers?|bold(?: text)?)";
+const WORD="(?:(?:any|a|an|the|me|your|some|markdown|short|clear|simple|section) )*";
+const ITEMS=WORD+ITEM+"\\b(?:(?:, or |, and |, | or | and | nor |/| / )"+WORD+ITEM+"\\b)*";
+const BAN=new RegExp("\\b(?:no|instead of|rather than|(?:never|do not|don't|avoid|skip|stop|without|not)(?: ever)?(?: (?:use|using|include|including|add|adding|make|making|write|writing|give|giving|insert|put|(?:answer|answering|reply|replying|respond|responding|format|formatting) (?:in|with|as)))?) "+ITEMS+"|^"+ITEMS+" (?:are )?(?:banned|not allowed|off[- ]limits)","g");
+const ASK=new RegExp("\\b(?:use|include|add|give|write|make|prefer|always|(?:answer|reply|respond|format|present|write|organi[sz]e|structure|summari[sz]e|lay out|put)(?: [\\w']+){0,3}? (?:in|as|with|using)) "+ITEMS+"|^"+ITEMS+" (?:for|when|are (?:fine|welcome|good|encouraged))\\b","g");
+const FORMATS=[['numbered',/numbered (?:lists?|steps)/g],['bullets',/bulleted lists?|bullet[- ]?points?|bullets?/g],['lists',/lists/g],['lists',/a list/g],['tables',/tables?/g],['emojis',/emojis?|emoticons?/g],['headings',/headings?|headers?/g],['bold',/bold/g]];
+/* A banned format (first) against the requests (second) that may break it. */
+const CLASHES={bullets:['bullets','numbered','lists'],lists:['lists','bullets','numbered'],numbered:['numbered'],tables:['tables'],emojis:['emojis'],headings:['headings'],bold:['bold'],'any-question':['closing-question','clarifying-question','question'],'closing-question':['closing-question'],'clarifying-question':['clarifying-question']};
+const SETTLE={numbered:'Use numbered steps for procedures and paragraphs for everything else.',list:'Use a list only for steps or items to compare, and paragraphs for everything else.',tables:'Use a table only to compare several items on the same points, and paragraphs otherwise.',emojis:'Do not use emojis unless I ask for them.',headings:'Use headings only in long documents, never in chat replies.',bold:'Use bold only for warnings.',question:'Stop when the answer is complete. Ask a question only when you cannot do the task without the answer.',detail:'Keep answers short. Give full detail only when I ask.'};
+const QUESTION_BANS=[['any-question',/\b(?:never|do not|don't|avoid|stop)(?: ever)? ask(?:ing)?(?: me)?(?: any)? questions(?=\s*(?:[.!,]|$))|\bno questions(?=\s*(?:[.!,]|$))/g],['closing-question',/\b(?:never|do not|don't|avoid|stop|no)\b[^.,]{0,20}?\b(?:end(?:ing)?(?: [\w']+){0,3}? (?:with|on|in) (?:a |an )?(?:[\w-]+ )?questions?|closing questions?|follow[- ]?up questions?|questions? at the end)\b/g],['clarifying-question',/\b(?:never|do not|don't|avoid|stop|no)(?: ever)? (?:ask(?:ing)?(?: me)?(?: any)? )?clarifying questions?\b/g]];
+const QUESTION_ASKS=[['closing-question',/\b(?:end|close|finish)(?: [\w']+){0,3}? with (?:a |an )?(?:[\w-]+ ){0,2}question\b|\b(?:ask|suggest|offer|include|add)(?: [\w']+){0,3}? follow[- ]?up questions?\b|\bask(?: me)? a question at the end\b/],['clarifying-question',/\bask(?: me)?(?: [\w']+){0,3}? clarifying questions?\b/],['question',/\bask(?: me)?(?: many| lots of| plenty of)? questions(?=\s*(?:[.!,]|$| before| first))/]];
+const formatsIn=part=>{const found=[];for(const [name,re]of FORMATS)part=part.replace(re,()=>{found.push(name);return ' ';});return found;};
+function clashes(lines){
+  const rules=lines.flatMap((line,i)=>/^\s*(?:#|```|<!--)/.test(line)?[]:line.trim().replace(/^(?:[-*•]|\d+[.)])\s+/,'').split(/(?<=[.!?;])\s+/).filter(Boolean).map(said=>({line:i+1,said,low:said.toLowerCase().replace(/’/g,"'")})));
+  const out=[],quote=r=>'“'+(r.said.length>90?r.said.slice(0,87)+'…':r.said)+'”';
+  const report=(a,b,why,settle)=>{const [x,y]=a.line<=b.line?[a,b]:[b,a];const where=x===y?'Line '+x.line+' says '+quote(x)+'.':'Line '+x.line+' says '+quote(x)+' and line '+y.line+' says '+quote(y)+'.';out.push({line:0,code:'possible-conflict',message:where+' Possible clash: '+why+' One rule can settle it: “'+settle+'”'});};
+  const unnegated=(r,re)=>{const m=re.exec(r.low);return Boolean(m)&&!NEGATED.test(r.low.slice(0,m.index))&&!SCOPE_LEAD.test(r.low);};
+  const brief=rules.find(r=>unnegated(r,BRIEF)&&!OTHER_THING.test(r.low)),detail=rules.find(r=>unnegated(r,DETAIL)&&!SCOPED.test(r.low)&&!CARE.test(r.low));
+  if(brief&&detail)report(brief,detail,'one asks for short replies and the other for full detail.',SETTLE.detail);
+  const bans=[],asks=[];
+  for(const r of rules){
+    /* The exception is not the rule: "no lists unless I ask for a list" asks for no list. */
+    let rest=r.low.replace(/^(?:unless|except)\b[^,]*,\s*/,'').replace(/\b(?:unless|except)\b.*$/,'');
+    /* A ban with a stated place ("in emails") or an exception ("unless …") is left alone. */
+    const scoped=(part,after)=>SCOPE_LEAD.test(r.low)||/\b(?:unless|except)\b/.test(r.low)||SCOPE_AFTER.test(after)||/(?:never|not|don't) bold$/.test(part)&&/^\s+[a-z]/.test(after);
+    rest=rest.replace(BAN,(part,at,all)=>{if(!scoped(part,all.slice(at+part.length)))for(const f of formatsIn(part))bans.push([f,r]);return ' | ';});
+    for(const [name,re]of QUESTION_BANS)rest=rest.replace(re,(part,at,all)=>{if(!scoped(part,all.slice(at+part.length)))bans.push([name,r]);return ' | ';});
+    if(/\b(?:when|if) (?:i|we|the user) asks?\b|\b(?:when|if) asked\b|\bon request\b/.test(rest))continue;
+    for(const part of rest.match(ASK)||[])for(const f of formatsIn(part))asks.push([f,r]);
+    for(const [name,re]of QUESTION_ASKS)if(re.test(rest))asks.push([name,r]);
+  }
+  const done=new Set();
+  for(const [banned,ban]of bans){
+    if(done.has(banned))continue;
+    /* "No bullets" still allows "numbered steps for procedures"; it clashes with "always use numbered lists". */
+    const hit=asks.find(([asked,r])=>r!==ban&&CLASHES[banned].includes(asked)&&!(banned==='bullets'&&asked!=='bullets'&&/\b(?:for|when|if|where)\b/.test(r.low)));
+    if(!hit)continue;
+    done.add(banned);
+    const name=x=>x.replace(/-/g,' ').replace(/^numbered$/,'numbered lists').replace(/^bold$/,'bold text');
+    const settle=banned.endsWith('question')?SETTLE.question:['bullets','lists','numbered'].includes(banned)?(hit[0]==='numbered'&&banned!=='numbered'?SETTLE.numbered:SETTLE.list):SETTLE[banned];
+    report(ban,hit[1],'one rules out '+(banned==='any-question'?'questions':name(banned))+' and the other asks for '+(hit[0]==='question'?'questions':name(hit[0]))+'.',settle);
+  }
+  return out;
+}
 function check(source){text(source,20000);const out=[],seen=new Map(),lines=source.split(/\r?\n/);const add=(line,code,message,replacement)=>out.push({line,code,message,...(replacement===undefined?{}:{replacement})});
 lines.forEach((line,i)=>{const s=line.trim(),key=s.toLowerCase().replace(/^([-*]|\d+[.)])\s*/,'').replace(/[.!?]+$/,'');if(s.length>12&&!/^#|^```|^<!--/.test(s)){if(seen.has(key))add(i+1,'duplicate','Repeats line '+seen.get(key)+'. Review before removing.', '');else seen.set(key,i+1);}
 if(/\b(always|never)\b/i.test(s))add(i+1,'absolute','Absolute rule: check whether this needs a task-specific exception.');
@@ -71,7 +143,7 @@ if(/\b(ignore|disregard|forget|override|bypass)\b.{0,40}\b(?:(?:previous|prior|a
 /* A line that says not to hide or skip caveats asks for the right thing. */const keeps=/\b(don.t|never|do not)\b.{0,12}\b(hide|skip|omit|drop|bury|ignore|remove|avoid|suppress|downplay|leave out|gloss over)\b.{0,24}\b(uncertainty|limitations?|caveats?|disclaimers?)\b/i.test(s);
 if(!keeps&&/\b(don.t|never|do not|skip|avoid)\b.{0,30}\b(uncertainty|limitations?|caveats?|disclaimers?|i don.t know)\b/i.test(s))add(i+1,'uncertainty','This may hide useful uncertainty. Ask for concise, relevant caveats instead.');
 if(s.length>400)add(i+1,'long-line','Long paragraph: consider splitting it into focused preferences.');});
-const lower=source.toLowerCase();if(/\b(concise|brief|short)\b/.test(lower)&&/\b(exhaustive|comprehensive|every detail)\b/.test(lower))add(0,'possible-conflict','Contains both brevity and exhaustive-detail requests. They may be compatible if each has a clear scope.');
+out.push(...clashes(lines));
 return {version,characters:source.length,words:source.trim()?source.trim().split(/\s+/u).length:0,findings:out,limitation:'Rule-based suggestions, not a complete semantic or security audit. No findings does not prove effectiveness.'};}
 function removeDuplicates(source,selected){const findings=check(source).findings.filter(x=>x.code==='duplicate'&&selected.includes(x.line));const remove=new Set(findings.map(x=>x.line));return source.split(/\r?\n/).filter((_,i)=>!remove.has(i+1)).join('\n');}
 function memoryRows(source){text(source,500000);if(!source.trim())throw Error('Paste or import a text, Markdown, or JSON memory export.');let rows=[];if(/^[\[{]/.test(source.trim())){let data;try{data=JSON.parse(source);}catch{throw Error('This looks like JSON but is invalid. Correct the JSON or use plain text.');}let count=0;const visit=(v,path,depth)=>{if(depth>30)throw Error('JSON is nested too deeply. Export a smaller memory-only file.');if(typeof v==='string'||typeof v==='number'||typeof v==='boolean'){if(String(v).trim())rows.push({source:path,text:String(v)});}else if(v&&typeof v==='object')for(const k of Object.keys(v)){if(++count>5000)throw Error('Too many JSON fields. Export a smaller memory-only file.');visit(v[k],path+(Array.isArray(v)?'['+k+']':'.'+k),depth+1);}};visit(data,'$',0);}else rows=source.split(/\r?\n/).map((x,i)=>({source:'line '+(i+1),text:x.trim()})).filter(x=>x.text);
@@ -94,7 +166,7 @@ const destinationGuides={
   codex:{app:'Codex',steps:'Merge into AGENTS.md at the scope you want, such as the repo root or ~/.codex/AGENTS.md.',limits:[{label:'Combined AGENTS.md files, default',max:32768,unit:'bytes'}],source:CODEX_LIMITS},
   api:{app:'API',steps:'Use the JSON as the instructions field and adapt it to your provider’s request schema.',limits:null},
   gemini:{app:'Gemini',steps:'Open Settings → Personal Intelligence → Instructions for Gemini and add a preference.',limits:null},
-  grok:{app:'Grok',steps:'In the Grok app, open Settings → Customize Grok → Custom and add your preferences.',limits:null}
+  grok:{app:'Grok',steps:'On X or grok.com, open Settings → Customize Grok. Paste, save and try a question you have asked before.',limits:null}
 };
 function limitStatus(id,text){const g=destinationGuides[id];if(!g)throw Error('Choose a supported destination.');const used=g.limits&&g.limits[0]&&g.limits[0].unit==='bytes'?new TextEncoder().encode(String(text)).length:Array.from(String(text)).length;if(!g.limits)return {app:g.app,used,limited:false,text:'No published limit for '+g.app+'. Check the counter in the field if it shows one.'};const rows=g.limits.map(l=>({label:l.label,max:l.max,unit:l.unit,over:Math.max(0,used-l.max)}));const first=rows.find(r=>used<=r.max)||rows[rows.length-1];return {app:g.app,used,limited:true,rows,max:first.max,over:rows[0].over,text:rows.map(r=>used.toLocaleString('en-US')+' of '+r.max.toLocaleString('en-US')+' '+r.unit+' · '+r.label+(r.over?' (remove '+r.over.toLocaleString('en-US')+')':'')).join('\n')};}
 return Object.freeze({version,destinations,choices,preferences,merge,convert,check,removeDuplicates,memoryRows,classify,redact,dedupe,metrics,card,auditTrauma,destinationGuides,limitStatus});
