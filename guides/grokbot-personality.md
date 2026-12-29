@@ -235,7 +235,7 @@ HOW TO TALK TO ME: Name one reversible default move and two quick sanity checks.
 
 ## Change a Grok Bot’s name, look and picture
 
-Only the Bot’s owner can change its name and picture.
+Only the owner can change a personal Bot’s name and picture. For a Team Bot, a Manager can too, from Slack.
 
 ### On a computer
 
@@ -253,7 +253,7 @@ Tap the Bot’s name at the top of the chat, then **Edit**. To rename it, change
 
 ### Change a Grok Bot’s voice
 
-Open the Bot’s chat, leave the message box empty and tap the waveform button, **Start voice chat**. In a call with your own Bot, **Show settings** changes the voice, speed and language.
+Open the Bot’s chat, leave the message box empty and tap the call button, **Start voice chat**. It shows a phone handset or a waveform, depending on your version of the app. In a call with your own Bot, **Show settings** changes the voice, speed and language.
 
 Steps from Grok’s help on [Bots](https://docs.grok.com/grok-bot/bots) and [voice chat](https://docs.grok.com/grok-bot/chat-and-collaboration), checked December 29, 2026.
 
@@ -322,7 +322,7 @@ Grok 4.7 averages from 100 chats alongside one reported Grok 4.6 result. The two
 
 ### Does Grok Bot have custom instructions?
 
-Yes, but how you set them depends on the Bot. A personal Bot has no description or settings page: tell it the rule in chat and ask it to remember. A Team Bot has a description under About, which its owner edits. Keep one-off tasks in chat.
+Yes, but how you set them depends on the Bot. A personal Bot has no description or settings page: tell it the rule in chat and ask it to remember. A Team Bot has a description under About, which its owner or a Manager edits. Keep one-off tasks in chat.
 
 ### Is Grok Bot the same as Grok on X or grok.com?
 
@@ -338,7 +338,7 @@ Yes. Open Share → Create a copy → Publish → Copy link (on phones, Share as
 
 ## What changed
 
-- December 29, 2026 Added how to change a Bot’s name, look, picture and voice, with 6 picture ideas. Every role is now a button, in place of the search box. Updated the rename steps for computers and added how to undo a profile.
+- December 29, 2026 Added how to change a Bot’s name, look, picture and voice, with 6 picture ideas. Every role is now a button, in place of the search box. Updated the rename steps for computers and added how to undo a profile. Corrected who can change a Team Bot’s name, picture and description, and what the call button looks like.
 
 - December 22, 2026 Added the message that asks a personal Bot to remember its profile, and a way to check what it saved. The 100-chat link now opens the data behind it.
 

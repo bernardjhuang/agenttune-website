@@ -62,7 +62,7 @@
     { id: "claude-subagent", name: "Claude Code · subagent", sub: ".claude/agents/agenttune.md", badge: "Coding",
       steps: 'Save this file in <code>.claude/agents/agenttune.md</code> (or browse 25 role-specific subagents on <a href="/library/roles/">Specialist Roles →</a>), preserving existing project agents.' },
     { id: "grok", name: "Grok · chat or Bot", sub: "A chat prompt, or a message your Bot remembers.", badge: "Chat",
-      steps: 'Paste this in a new Grok chat, or send it to your Grok Bot in its own chat, starting with “From now on, …”, and ask it to remember it. For a team Bot, the owner can add it to the Bot’s description under About. A prompt cannot switch models. <a href="/guides/grokbot-personality">Grok Bot setup guide →</a>' },
+      steps: 'Paste this in a new Grok chat, or send it to your Grok Bot in its own chat, starting with “From now on, …”, and ask it to remember it. For a team Bot, the owner or a Manager can add it to the Bot’s description under About. A prompt cannot switch models. <a href="/guides/grokbot-personality">Grok Bot setup guide →</a>' },
     { id: "cursor", name: "Cursor · project rule", sub: ".cursor/rules/agenttune.mdc", badge: "Coding",
       steps: 'Save this in <code>.cursor/rules/agenttune.mdc</code>. Merge with any existing file. This always-on project rule can be shared with collaborators, so use preferences appropriate for the project.' },
     { id: "windsurf", name: "Devin Desktop (formerly Windsurf) · workspace rule", sub: ".devin/rules/agenttune.md", badge: "Coding",

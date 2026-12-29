@@ -1,7 +1,7 @@
 {
   "slug": "astra-personality",
   "published": "2026-09-19",
-  "updated": "2026-12-12",
+  "updated": "2026-12-29",
   "title": "GPT-6.2 Astra & Pro Personality: ChatGPT & AGENTS.md Setup",
   "description": "Change GPT-6.2 Astra and GPT-6 Pro's personality in ChatGPT Custom Instructions, Codex ~/.codex/AGENTS.md, and the API—with copy-paste rules and benchmarks.",
   "pill": "Guide · GPT-6.2 Astra",
@@ -18,7 +18,7 @@
     {
       "id": "work-and-codex-your-personal-agents-md",
       "h2": "Work & Codex: ~/.codex/AGENTS.md and the retired picker.",
-      "html": "<p>Codex reads <code>~/.codex/AGENTS.md</code> first, then repo root <code>AGENTS.md</code>, then nested folders down to your current directory—files closer to your working folder win conflicts. An <code>AGENTS.override.md</code> replaces its sibling <code>AGENTS.md</code>, and loading stops at <code>project_doc_max_bytes</code> (<strong>32 KiB</strong> default; see our <a href=\"/guides/codex-agents-md-guide\">Codex guide</a>).</p><p><strong>What happened to Friendly / Pragmatic?</strong> Codex 0.155.x retired that selector, and Astra never had those presets. Avoid setting <code>personality = \"none\"</code> in <code>~/.codex/config.toml</code>, which also strips Astra's built-in technical-writing rules. Putting 6–8 clear lines in <code>~/.codex/AGENTS.md</code> is safer.</p>"
+      "html": "<p>Codex reads <code>~/.codex/AGENTS.md</code> first, then repo root <code>AGENTS.md</code>, then nested folders down to your current directory—files closer to your working folder win conflicts. An <code>AGENTS.override.md</code> replaces its sibling <code>AGENTS.md</code>, and loading stops at <code>project_doc_max_bytes</code> (<strong>32 KiB</strong> default; see our <a href=\"/guides/codex-agents-md-guide\">Codex guide</a>).</p><p><strong>What happened to Friendly / Pragmatic?</strong> Codex 0.156.0 retired that selector, and Astra never had those presets. Avoid setting <code>personality = \"none\"</code> in <code>~/.codex/config.toml</code>, which also strips Astra's built-in technical-writing rules. Putting 6–8 clear lines in <code>~/.codex/AGENTS.md</code> is safer.</p>"
     },
     {
       "id": "ordinary-chat-custom-instructions-for-gpt-6-pro",
@@ -55,6 +55,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "note": "Corrected the Codex version that retired the Friendly and Pragmatic selector."
+    },
     {
       "date": "2026-12-03",
       "note": "Streamlined AGENTS.md setup, GPT-6 Pro chat settings, literal-compliance tips, and benchmarks."

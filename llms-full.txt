@@ -349,7 +349,7 @@ Save this as ~/.claude/output-styles/agenttune.md and select it with /output-sty
 Save this file in .claude/agents/agenttune.md (or browse 25 role-specific subagents on Specialist Roles →), preserving existing project agents.
 
 ### Grok · chat or Bot
-Paste this in a new Grok chat, or send it to your Grok Bot in its own chat, starting with “From now on, …”, and ask it to remember it. For a team Bot, the owner can add it to the Bot’s description under About. A prompt cannot switch models. Grok Bot setup guide →
+Paste this in a new Grok chat, or send it to your Grok Bot in its own chat, starting with “From now on, …”, and ask it to remember it. For a team Bot, the owner or a Manager can add it to the Bot’s description under About. A prompt cannot switch models. Grok Bot setup guide →
 
 ### Cursor · project rule
 Save this in .cursor/rules/agenttune.mdc. Merge with any existing file. This always-on project rule can be shared with collaborators, so use preferences appropriate for the project.

@@ -27,7 +27,7 @@ Put a short AGENTS.md in your repository root to give Codex project instructions
 
 [Which file wins?](https://agent-tune.com/guides/codex-agents-md-guide#agents-md-discovery-merge-order) · [Count UTF-8 bytes](https://agent-tune.com/guides/ai-custom-instructions-character-limits#check-your-text) · [Check for duplicate rules](https://agent-tune.com/tools/instruction-checker)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 22, 2026 · [Codex docs ↗](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2026 · [Codex docs ↗](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
 ## How Codex discovers and merges AGENTS.md files.
 
@@ -117,7 +117,7 @@ Export synced files for Codex, Claude Code, Cursor, and Copilot in our [Coding R
 
 ## Watch out for personality = "none" in config.toml.
 
-Codex 0.155.x retired the Friendly/Pragmatic selector ([Astra guide](https://agent-tune.com/guides/astra-personality) · [GPT Sol profile](https://agent-tune.com/models/gpt-sol)). Setting `personality = "none"` in `~/.codex/config.toml` also strips Astra's built-in technical-writing rules. Leaving `config.toml` at default and using 6–8 clear lines in `~/.codex/AGENTS.md` is safer.
+Codex 0.156.0 retired the Friendly/Pragmatic selector ([Astra guide](https://agent-tune.com/guides/astra-personality) · [GPT Sol profile](https://agent-tune.com/models/gpt-sol)). Setting `personality = "none"` in `~/.codex/config.toml` also strips Astra's built-in technical-writing rules. Leaving `config.toml` at default and using 6–8 clear lines in `~/.codex/AGENTS.md` is safer.
 
 ## Questions people ask
 
@@ -139,6 +139,8 @@ Codex loads AGENTS.md once at session startup—start a fresh session after edit
 
 ## What changed
 
+- December 29, 2026 Corrected the Codex version that retired the Friendly and Pragmatic selector.
+
 - December 22, 2026 Linked the Instruction Checker, which flags duplicate and absolute rules in an AGENTS.md.
 
 - December 3, 2026 Streamlined 6 stack templates alongside the 32 KiB cap and AGENTS.override.md guide.
@@ -154,6 +156,8 @@ Codex loads AGENTS.md once at session startup—start a fresh session after edit
 - [AgentTune: How to give GPT-6.2 Astra a personality](https://agent-tune.com/guides/astra-personality)
 
 - [AgentTune: GPT Sol model personality profile](https://agent-tune.com/models/gpt-sol)
+
+- [openai/codex: release notes for 0.156.0](https://github.com/openai/codex/releases/tag/rust-v0.156.0)
 
 ## Keep going
 

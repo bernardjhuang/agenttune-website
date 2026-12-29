@@ -1416,7 +1416,7 @@ function buildOutputStylesPage(contacts) {
         <h3 class="lb-h3">How is this different from a reply style on the library?</h3>
         <p>Same rules, packaged as a Claude Code output style file with a header. Each library page also has a Claude Code tab with this file.</p>
         <h3 class="lb-h3">Will it change how Claude Code writes code?</h3>
-        <p>No. The header sets <code>keep-coding-instructions: true</code>, so Claude Code keeps its coding behaviour and only the communication changes.</p>
+        <p>It is written to change only how Claude talks. On older models the header's <code>keep-coding-instructions: true</code> also keeps Claude Code's built-in engineering rules. Newer models leave that section out by default, so the flag does nothing there.</p>
         <h3 class="lb-h3">Where is the machine catalog?</h3>
         <p><a href="/output-styles/index.json">/output-styles/index.json</a> lists every file with its library page.</p>
       </div>

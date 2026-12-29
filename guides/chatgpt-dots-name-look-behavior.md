@@ -88,7 +88,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2
 | Name | Select the dot’s name or picture → pencil → type a name → save | Same: name or picture → pencil |
 | Look | Same pencil → shape, color, eyes, glasses and accessories, or pick a character or a pet | Same pencil → pick a character or a pet |
 | Behavior | Tell the dot in its chat what to do alone and when to ask | Sidebar → Customize → Behavior → your dot’s tab, if you see tabs → “How [name] handles tasks” → checkmark |
-| Voice call | OpenAI lists no web option | Phone button in the dot’s chat. Apple Watch calls since December 17, 2026 |
+| Voice call | Phone button in the dot’s chat, in a desktop browser or the desktop app | Phone button in the dot’s chat. Apple Watch calls since December 17, 2026 |
 | Memory | Ask the dot what it remembers | Ask the dot. Customize → Memory shows what ChatGPT remembers, not the dot’s own memories |
 | Email | Ask the dot in chat, or dot’s profile → Customize → Contact info → Set up next to Email. Plus, Pro and Business; still rolling out on Plus. Enterprise: off by default during the preview; an admin turns it on, and the dot takes email only from you | Ask the dot in chat |
 | Delete | Dot’s profile → ••• → Delete | Same |
@@ -142,7 +142,7 @@ Open the dot’s profile → ••• → **Delete** → confirm. You can’t u
 | The tone of normal ChatGPT chats | [Base style and tone](https://agent-tune.com/guides/chatgpt-personality-settings) in Personalization |
 | Rules for every normal chat, such as length or format | [Custom instructions](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) |
 
-OpenAI doesn’t say whether your ChatGPT personality or custom instructions also shape the dot. If a rule matters, give it to the dot directly.
+OpenAI says your dot’s instructions are separate from your ChatGPT custom instructions. It doesn’t say whether your ChatGPT personality also shapes the dot. If a rule matters, give it to the dot directly.
 
 ## Who can use a dot
 
@@ -172,7 +172,7 @@ No. Your main chat with the dot is archived, and your other chats and files stay
 
 ## What changed
 
-- December 29, 2026 First published. Menu names come from OpenAI’s help pages and its dots walkthrough.
+- December 29, 2026 First published. Menu names come from OpenAI’s help pages and its dots walkthrough. Corrected the voice call row for computers and what OpenAI says about custom instructions.
 
 ## Sources
 
@@ -191,6 +191,10 @@ No. Your main chat with the dot is archived, and your other chats and files stay
 - [OpenAI Help: ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)
 
 - [OpenAI forum: dot calls ignore the selected voice](https://community.openai.com/t/dot-calls-ignore-the-selected-voice-on-android-and-windows/1402373)
+
+- [ChatGPT docs: Message your dot](https://learn.chatgpt.com/docs/dots/channels)
+
+- [ChatGPT docs: Control your dot](https://learn.chatgpt.com/docs/dots/controls)
 
 ## Keep going
 

@@ -1,7 +1,7 @@
 {
   "slug": "codex-agents-md-guide",
   "published": "2026-11-05",
-  "updated": "2026-12-22",
+  "updated": "2026-12-29",
   "title": "Codex AGENTS.md Guide: 32 KiB Limit, Overrides & Templates",
   "description": "How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.",
   "pill": "Codex",
@@ -33,7 +33,7 @@
     {
       "id": "config-toml-personality-flag",
       "h2": "Watch out for personality = \"none\" in config.toml.",
-      "html": "<p>Codex 0.155.x retired the Friendly/Pragmatic selector (<a href=\"/guides/astra-personality\">Astra guide</a> · <a href=\"/models/gpt-sol\">GPT Sol profile</a>). Setting <code>personality = \"none\"</code> in <code>~/.codex/config.toml</code> also strips Astra's built-in technical-writing rules. Leaving <code>config.toml</code> at default and using 6–8 clear lines in <code>~/.codex/AGENTS.md</code> is safer.</p>"
+      "html": "<p>Codex 0.156.0 retired the Friendly/Pragmatic selector (<a href=\"/guides/astra-personality\">Astra guide</a> · <a href=\"/models/gpt-sol\">GPT Sol profile</a>). Setting <code>personality = \"none\"</code> in <code>~/.codex/config.toml</code> also strips Astra's built-in technical-writing rules. Leaving <code>config.toml</code> at default and using 6–8 clear lines in <code>~/.codex/AGENTS.md</code> is safer.</p>"
     }
   ],
   "faq": [
@@ -55,6 +55,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "note": "Corrected the Codex version that retired the Friendly and Pragmatic selector."
+    },
     {
       "date": "2026-12-22",
       "note": "Linked the Instruction Checker, which flags duplicate and absolute rules in an AGENTS.md."
@@ -84,6 +88,10 @@
     {
       "label": "AgentTune: GPT Sol model personality profile",
       "href": "https://agent-tune.com/models/gpt-sol"
+    },
+    {
+      "label": "openai/codex: release notes for 0.156.0",
+      "href": "https://github.com/openai/codex/releases/tag/rust-v0.156.0"
     }
   ],
   "related": [

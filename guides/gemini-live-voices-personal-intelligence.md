@@ -72,7 +72,7 @@ Changing the voice controls how Gemini sounds. To change how much it says, try s
 Give me the answer in two sentences. Start with the main point, then give one reason. Wait for me to ask for details.
 ```
 
-Try asking, “What’s the difference between weather and climate?” If the answer still runs long, ask for just the main point. For written chats, see [how to set Gemini’s reply style](https://agent-tune.com/guides/gemini-personality). Using ChatGPT too? [Compare its nine voices](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices). On an Echo, [pick an Alexa+ style](https://agent-tune.com/guides/alexa-plus-personality-styles).
+Try asking, “What’s the difference between weather and climate?” If the answer still runs long, ask for just the main point. For written chats, see [how to set Gemini’s reply style](https://agent-tune.com/guides/gemini-personality). Using ChatGPT too? [Compare its voices](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices). On an Echo, [pick an Alexa+ style](https://agent-tune.com/guides/alexa-plus-personality-styles).
 
 ## Questions people ask
 
@@ -94,7 +94,7 @@ Yes. Use the speed slider under Menu → Settings → Voice → Gemini’s Voice
 
 ## What changed
 
-- December 29, 2026 Put the ten voice names at the top. Checked the menu path against Google’s help page. Added how to change back and what to do on a computer.
+- December 29, 2026 Put the ten voice names at the top. Checked the menu path against Google’s help page. Added how to change back and what to do on a computer. Corrected the mention of ChatGPT’s voice count.
 
 - December 22, 2026 Replaced an out-of-date list of voice names with the ten reported in December 2026. Added regional accents and the speed range. Removed notes on which voices sound calm or deep, because no source supports them.
 

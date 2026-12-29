@@ -160,15 +160,15 @@
     "lastmod": "2026-12-29"
   },
   "/guides/claude-code-personality": {
-    "hash": "761323b8f0f8a7e0",
+    "hash": "1d8d3420e513bcd1",
     "lastmod": "2026-12-29"
   },
   "/guides/astra-personality": {
-    "hash": "e0710479ec8eba74",
-    "lastmod": "2026-12-12"
+    "hash": "2df03031690fe8f5",
+    "lastmod": "2026-12-29"
   },
   "/guides/grokbot-personality": {
-    "hash": "d663852b70ed8dda",
+    "hash": "cb65cdf07fe0127b",
     "lastmod": "2026-12-29"
   },
   "/guides/muse-soul-md-templates": {
@@ -244,11 +244,11 @@
     "lastmod": "2026-12-22"
   },
   "/guides/claude-styles-to-skills-migration": {
-    "hash": "bbcf242f7142b475",
+    "hash": "518ad160ba51da20",
     "lastmod": "2026-12-29"
   },
   "/guides/gemini-personality": {
-    "hash": "73918abe1ebd5991",
+    "hash": "a18defde248cf86d",
     "lastmod": "2026-12-29"
   },
   "/guides/grok-personality-settings": {
@@ -256,8 +256,8 @@
     "lastmod": "2026-12-29"
   },
   "/guides/codex-agents-md-guide": {
-    "hash": "ad0666125126f508",
-    "lastmod": "2026-12-22"
+    "hash": "0529eb790dc77325",
+    "lastmod": "2026-12-29"
   },
   "/guides/cursor-rules-copilot-gemini-md": {
     "hash": "205b858e431a8f6d",
@@ -268,8 +268,8 @@
     "lastmod": "2026-12-29"
   },
   "/guides/ai-instruction-precedence-overrides": {
-    "hash": "a876ae7646076840",
-    "lastmod": "2026-12-22"
+    "hash": "465666111e4b2133",
+    "lastmod": "2026-12-29"
   },
   "/guides/stop-ai-sycophancy-make-ai-push-back": {
     "hash": "d8112a61ecc17f5e",
@@ -328,7 +328,7 @@
     "lastmod": "2026-11-27"
   },
   "/guides/gemini-live-voices-personal-intelligence": {
-    "hash": "82cbcab951cdf194",
+    "hash": "35858c00be470752",
     "lastmod": "2026-12-29"
   },
   "/guides/microsoft-copilot-custom-instructions-memory": {
@@ -784,8 +784,8 @@
     "lastmod": "2026-12-21"
   },
   "/output-styles/": {
-    "hash": "31a4ec94c22feaa8",
-    "lastmod": "2026-12-21"
+    "hash": "846306c794c55443",
+    "lastmod": "2026-12-29"
   },
   "/research/studies": {
     "hash": "87646a45dd7702db",
@@ -868,11 +868,11 @@
     "lastmod": "2026-12-29"
   },
   "/guides/chatgpt-dots-name-look-behavior": {
-    "hash": "91a95b214bb352ca",
+    "hash": "a7f7bd54ce1eac6f",
     "lastmod": "2026-12-29"
   },
   "/guides/ai-assistant-names": {
-    "hash": "fd9e3c282927cf94",
+    "hash": "21602d1a4a401a52",
     "lastmod": "2026-12-29"
   },
   "/guides/stop-chatgpt-em-dashes-questions-emojis": {

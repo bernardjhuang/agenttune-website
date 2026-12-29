@@ -951,11 +951,35 @@
       ]
     },
     {
+      "id": "https://agent-tune.com/guides/ai-instruction-precedence-overrides",
+      "url": "https://agent-tune.com/guides/ai-instruction-precedence-overrides",
+      "external_url": "https://agent-tune.com/guides/ai-instruction-precedence-overrides.md",
+      "title": "Why AI Ignores Custom Instructions: Precedence & Overrides",
+      "summary": "Which rule wins when Custom Instructions, Projects, Skills, AGENTS.md, and Saved Memory clash across ChatGPT, Claude, Codex & Meta Muse—plus how to fix it.",
+      "date_published": "2026-11-05T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "guide"
+      ]
+    },
+    {
       "id": "https://agent-tune.com/guides/claude-styles-to-skills-migration",
       "url": "https://agent-tune.com/guides/claude-styles-to-skills-migration",
       "external_url": "https://agent-tune.com/guides/claude-styles-to-skills-migration.md",
       "title": "Claude Styles Moved to Skills: How to Migrate (2026 Guide)",
       "summary": "Where did Claude Styles go? Custom styles became Skills, switched off. Turn them on, or paste your tone rules into Instructions.",
+      "date_published": "2026-11-05T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "guide"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/guides/codex-agents-md-guide",
+      "url": "https://agent-tune.com/guides/codex-agents-md-guide",
+      "external_url": "https://agent-tune.com/guides/codex-agents-md-guide.md",
+      "title": "Codex AGENTS.md Guide: 32 KiB Limit, Overrides & Templates",
+      "summary": "How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.",
       "date_published": "2026-11-05T12:00:00Z",
       "date_modified": "2026-12-29T12:00:00Z",
       "tags": [
@@ -1018,30 +1042,6 @@
       "summary": "Stop ChatGPT, Claude, Gemini & Meta Muse from agreeing with flawed ideas: copy-paste anti-sycophancy prompts, 3 bias-free patterns, and benchmark data.",
       "date_published": "2026-11-05T12:00:00Z",
       "date_modified": "2026-12-29T12:00:00Z",
-      "tags": [
-        "guide"
-      ]
-    },
-    {
-      "id": "https://agent-tune.com/guides/ai-instruction-precedence-overrides",
-      "url": "https://agent-tune.com/guides/ai-instruction-precedence-overrides",
-      "external_url": "https://agent-tune.com/guides/ai-instruction-precedence-overrides.md",
-      "title": "Why AI Ignores Custom Instructions: Precedence & Overrides",
-      "summary": "Which rule wins when Custom Instructions, Projects, Skills, AGENTS.md, and Saved Memory clash across ChatGPT, Claude, Codex & Meta Muse—plus how to fix it.",
-      "date_published": "2026-11-05T12:00:00Z",
-      "date_modified": "2026-12-22T12:00:00Z",
-      "tags": [
-        "guide"
-      ]
-    },
-    {
-      "id": "https://agent-tune.com/guides/codex-agents-md-guide",
-      "url": "https://agent-tune.com/guides/codex-agents-md-guide",
-      "external_url": "https://agent-tune.com/guides/codex-agents-md-guide.md",
-      "title": "Codex AGENTS.md Guide: 32 KiB Limit, Overrides & Templates",
-      "summary": "How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.",
-      "date_published": "2026-11-05T12:00:00Z",
-      "date_modified": "2026-12-22T12:00:00Z",
       "tags": [
         "guide"
       ]
@@ -1215,6 +1215,18 @@
       ]
     },
     {
+      "id": "https://agent-tune.com/guides/astra-personality",
+      "url": "https://agent-tune.com/guides/astra-personality",
+      "external_url": "https://agent-tune.com/guides/astra-personality.md",
+      "title": "GPT-6.2 Astra & Pro Personality: ChatGPT & AGENTS.md Setup",
+      "summary": "Change GPT-6.2 Astra and GPT-6 Pro's personality in ChatGPT Custom Instructions, Codex ~/.codex/AGENTS.md, and the API—with copy-paste rules and benchmarks.",
+      "date_published": "2026-09-19T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "tags": [
+        "guide"
+      ]
+    },
+    {
       "id": "https://agent-tune.com/guides/claude-code-personality",
       "url": "https://agent-tune.com/guides/claude-code-personality",
       "external_url": "https://agent-tune.com/guides/claude-code-personality.md",
@@ -1246,18 +1258,6 @@
       "summary": "Give Meta Muse a character in Soul.md. Copy a short character or set of rules, try it with a test question, and undo it any time.",
       "date_published": "2026-09-19T12:00:00Z",
       "date_modified": "2026-12-29T12:00:00Z",
-      "tags": [
-        "guide"
-      ]
-    },
-    {
-      "id": "https://agent-tune.com/guides/astra-personality",
-      "url": "https://agent-tune.com/guides/astra-personality",
-      "external_url": "https://agent-tune.com/guides/astra-personality.md",
-      "title": "GPT-6.2 Astra & Pro Personality: ChatGPT & AGENTS.md Setup",
-      "summary": "Change GPT-6.2 Astra and GPT-6 Pro's personality in ChatGPT Custom Instructions, Codex ~/.codex/AGENTS.md, and the API—with copy-paste rules and benchmarks.",
-      "date_published": "2026-09-19T12:00:00Z",
-      "date_modified": "2026-12-12T12:00:00Z",
       "tags": [
         "guide"
       ]

@@ -38,7 +38,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 29, 2
 
 Check which controls your account shows on the web.
 
-- **Skills:** Choose Customize → Skills → Create → Create manually. If Customize is missing, look under More. Add a name, description and instructions. You need to be 18 or older. Google says work and school accounts will get skills later.
+- **Skills:** Choose Customize → Skills → Create → Create manually. If Customize is missing, look under More. Add a name, description and instructions. Personal accounts need to be 18 or older. Work and school accounts have skills in the Gemini app too.
 - **Gems:** Google removed Gems for personal accounts on December 17, 2026 and [moved them to skills](https://support.google.com/gemini/answer/18560919) for you, so look under Skills before you rebuild one. Work accounts keep Gems until at least March 2027 and school accounts until at least June 2027.
 
 For example, make an editing skill with these instructions.
@@ -107,7 +107,7 @@ Across 100 fresh chats each, Gemini 4 Neon tested as 82 INTJ / 18 ISTJ (49.3/50 
 
 ## What changed
 
-- December 29, 2026 Checked the Instructions and skill steps against Google’s help pages and updated who can use skills.
+- December 29, 2026 Checked the Instructions and skill steps against Google’s help pages and updated who can use skills. Corrected skills for work and school accounts, which have them now.
 
 - December 22, 2026 Put four finished rules first, with a question to test them. Added how long Google keeps your instructions and that old Gems were moved automatically.
 
@@ -128,6 +128,8 @@ Across 100 fresh chats each, Gemini 4 Neon tested as 82 INTJ / 18 ISTJ (49.3/50 
 - [Google help on the transition from Gems to skills](https://support.google.com/gemini/answer/18560919)
 
 - [Google help: create and manage skills](https://support.google.com/gemini/answer/17094296)
+
+- [Google Workspace help: About the transition from Gems to skills](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills)
 
 ## Keep going
 

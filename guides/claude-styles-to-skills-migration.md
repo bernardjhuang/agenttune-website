@@ -37,7 +37,7 @@ The old Styles menu mixed two different jobs: always-on habits like "skip filler
 | Everyday tone, brevity & pushback | Settings → Your Claude → Instructions | Runs automatically in every new chat |
 | Repeatable document formats or brand voice | Claude Skills (`SKILL.md`) | Loads only when the task needs that format |
 | Client or repo rules | Claude Project Instructions | Scoped to one workspace with uploaded files |
-| Terminal CLI style | Claude Code `~/.claude/output-styles/` | Keeps coding rules via `keep-coding-instructions: true` |
+| Terminal CLI style | Claude Code `~/.claude/output-styles/` | Applies to every reply in the session |
 
 ## Step 1: Move always-on tone rules to Instructions
 
@@ -97,7 +97,7 @@ No. Claude Code still supports ~/.claude/output-styles/*.md selected via /output
 
 ## What changed
 
-- December 29, 2026 Put “Where did Claude Styles go?” first. Anthropic has taken down its help article on the move, so the source is now an archived copy.
+- December 29, 2026 Put “Where did Claude Styles go?” first. Anthropic has taken down its help article on the move, so the source is now an archived copy. Removed a line that said keep-coding-instructions keeps coding rules on every model.
 
 - December 3, 2026 Updated Claude Settings → Profile path and streamlined migration steps.
 

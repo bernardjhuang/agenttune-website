@@ -1,19 +1,19 @@
 {
   "slug": "ai-instruction-precedence-overrides",
   "published": "2026-11-05",
-  "updated": "2026-12-22",
+  "updated": "2026-12-29",
   "title": "Why AI Ignores Custom Instructions: Precedence & Overrides",
   "description": "Which rule wins when Custom Instructions, Projects, Skills, AGENTS.md, and Saved Memory clash across ChatGPT, Claude, Codex & Meta Muse—plus how to fix it.",
   "pill": "Reference · Precedence & Scope",
   "h1": "Why AI ignores custom instructions",
   "dek": "When global rules, Projects, Skills, AGENTS.md, and Saved Memory clash, the layer closest to your current task wins.",
   "lede": "Most AI apps read instructions from several layers at once: account settings, saved memory, project or repo files, and your live prompt. When an AI ignores a rule you saved, a more specific layer or a hidden contradiction is usually overriding it. Here is the override order and five fast fixes.",
-  "answer": "Across ChatGPT, Claude, OpenAI Codex, Claude Code, and Meta Muse, narrower scope beats broader scope: current chat prompt > Project/Skill/repo file > global account preferences and Saved Memory. ChatGPT Projects override global Custom Instructions inside that Project, and nested Codex AGENTS.md files override ~/.codex/AGENTS.md.",
+  "answer": "Across ChatGPT, Claude, OpenAI Codex, and Meta Muse, narrower scope beats broader scope: current chat prompt > Project/Skill/repo file > global account preferences and Saved Memory. ChatGPT Projects override global Custom Instructions inside that Project, and nested Codex AGENTS.md files override ~/.codex/AGENTS.md. Claude Code loads all your CLAUDE.md files together. If two conflict, Claude may follow either one.",
   "sections": [
     {
       "id": "precedence-hierarchy-table",
       "h2": "Which layer wins on each platform.",
-      "html": "<span id=\"precedence-hierarchy-across-major-ai-platforms\"></span><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Platform</th><th scope=\"col\">Broadest (loses conflicts)</th><th scope=\"col\">Workspace layer</th><th scope=\"col\">Closest (wins conflicts)</th></tr></thead><tbody><tr><th scope=\"row\">ChatGPT</th><td>Saved Memory &amp; global Custom Instructions</td><td><strong>Project Instructions</strong> (overrides global inside that Project)</td><td>Current chat prompt</td></tr><tr><th scope=\"row\">OpenAI Codex</th><td>Personal <code>~/.codex/AGENTS.md</code></td><td>Repo root <code>AGENTS.md</code></td><td>Subfolder <code>AGENTS.md</code> closest to cwd, then prompt</td></tr><tr><th scope=\"row\">Claude</th><td>Account Instructions</td><td>Project Instructions &amp; active Skills</td><td>Current chat prompt</td></tr><tr><th scope=\"row\">Claude Code</th><td><code>~/.claude/CLAUDE.md</code> &amp; <code>/output-style</code></td><td>Repo <code>CLAUDE.md</code></td><td>Subfolder <code>CLAUDE.md</code> &amp; current command</td></tr><tr><th scope=\"row\">Meta Muse</th><td><code>Identity.md</code> &amp; <code>Memory.md</code></td><td>Rules in <code>Soul.md</code></td><td>Current chat turn</td></tr></tbody></table></div>"
+      "html": "<span id=\"precedence-hierarchy-across-major-ai-platforms\"></span><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Platform</th><th scope=\"col\">Broadest (loses conflicts)</th><th scope=\"col\">Workspace layer</th><th scope=\"col\">Closest (wins conflicts)</th></tr></thead><tbody><tr><th scope=\"row\">ChatGPT</th><td>Saved Memory &amp; global Custom Instructions</td><td><strong>Project Instructions</strong> (overrides global inside that Project)</td><td>Current chat prompt</td></tr><tr><th scope=\"row\">OpenAI Codex</th><td>Personal <code>~/.codex/AGENTS.md</code></td><td>Repo root <code>AGENTS.md</code></td><td>Subfolder <code>AGENTS.md</code> closest to cwd, then prompt</td></tr><tr><th scope=\"row\">Claude</th><td>Account Instructions</td><td>Project Instructions &amp; active Skills</td><td>Current chat prompt</td></tr><tr><th scope=\"row\">Meta Muse</th><td><code>Identity.md</code> &amp; <code>Memory.md</code></td><td>Rules in <code>Soul.md</code></td><td>Current chat turn</td></tr></tbody></table></div><p>Claude Code loads all your <code>CLAUDE.md</code> files together. If two conflict, Claude may follow either one.</p>"
     },
     {
       "id": "five-cause-conflict-audit",
@@ -56,6 +56,10 @@
   ],
   "changelog": [
     {
+      "date": "2026-12-29",
+      "note": "Corrected how Claude Code handles conflicting CLAUDE.md files: no file is sure to win."
+    },
+    {
       "date": "2026-12-22",
       "note": "Added a worked example: five saved rules, what the Instruction Checker reports and one way to fix them."
     },
@@ -88,6 +92,10 @@
     {
       "label": "Anthropic Help Center: Use Claude's personalization features",
       "href": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features"
+    },
+    {
+      "label": "Claude Code docs: Memory and CLAUDE.md",
+      "href": "https://code.claude.com/docs/en/memory"
     }
   ],
   "related": [

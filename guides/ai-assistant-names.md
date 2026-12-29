@@ -222,7 +222,7 @@ This applies to home-built voice assistants. Home Assistant advises three or fou
 | --- | --- |
 | ChatGPT dot | Select the dot’s name or picture → pencil → type → Save. The handle changes too. [Dots guide](https://agent-tune.com/guides/chatgpt-dots-name-look-behavior) |
 | Meta Muse | Ask in chat, or edit Identity.md. [Muse guide](https://agent-tune.com/guides/muse-identity-md-avatar-name) |
-| Grok Bot | Computer: click the Bot’s name at the top of the chat, then click the name in its details and type the new one. Phone: tap its name → Edit. Only the owner can. [Grok Bot guide](https://agent-tune.com/guides/grokbot-personality) |
+| Grok Bot | Computer: click the Bot’s name at the top of the chat, then click the name in its details and type the new one. Phone: tap its name → Edit. Only the owner can. For a Team Bot, a Manager can too, from Slack. [Grok Bot guide](https://agent-tune.com/guides/grokbot-personality) |
 | OpenClaw | The Name line in `IDENTITY.md`. [OpenClaw guide](https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md) |
 | Hermes Agent | The Identity section of `~/.hermes/SOUL.md`. [Hermes guide](https://agent-tune.com/guides/hermes-agent-soul-md) |
 | Normal ChatGPT, Claude or Gemini chats | No name setting. Put it in custom instructions |
@@ -271,7 +271,7 @@ You can rename a ChatGPT dot. Normal ChatGPT chats have no name setting, but you
 
 ## What changed
 
-- December 29, 2026 First published with 48 names, the picker and a test of the names 20 AI models suggest.
+- December 29, 2026 First published with 48 names, the picker and a test of the names 20 AI models suggest. Corrected who can rename a Grok Team Bot.
 
 ## Sources
 

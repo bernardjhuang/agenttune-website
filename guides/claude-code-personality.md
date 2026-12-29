@@ -48,7 +48,7 @@ These rules change how you talk, not how you engineer:
 - Skip openers, prompt recaps, and closing offers.
 ```
 
-1. Create **~/.claude/output-styles/straight-answers.md** and paste the block, front matter included. Keep `keep-coding-instructions: true` so coding behavior stays on.
+1. Create **~/.claude/output-styles/straight-answers.md** and paste the block, front matter included. Keep `keep-coding-instructions: true`. It keeps the built-in coding rules on older models and does nothing on newer ones.
 2. Restart Claude Code.
 3. Activate the style with **/output-style** or **/config**.
 4. Keep build and test commands in **./CLAUDE.md**, not in the style.
@@ -97,7 +97,7 @@ Because an output style stays at the system level, it holds up better in long co
 
 ## Writing a custom output style (don't forget this flag).
 
-Custom styles in `~/.claude/output-styles/` default to `keep-coding-instructions: false`, which strips Claude Code's built-in engineering rules. Always include `keep-coding-instructions: true` so "be decisive" never turns into "skip the tests":
+On older models (Haiku 4.5, Sonnet 5, Opus 4.7 and earlier), a custom style drops Claude Code's built-in engineering rules unless you set `keep-coding-instructions: true`. Newer models, including Opus 5.6 and Sonnet 5.6, use a shorter system prompt by default. It has no such section, so the flag does nothing there. Put rules such as "run the tests" in `CLAUDE.md`, and keep the flag in your file:
 
 Paste into: ~/.claude/output-styles/NAME.md
 
@@ -190,7 +190,7 @@ An output style shapes system-level communication rules on every turn; CLAUDE.md
 
 ### Why did my custom output style make Claude Code worse at coding?
 
-Custom styles default to keep-coding-instructions: false, which turns off Claude Code's built-in engineering rules. Set keep-coding-instructions: true in frontmatter and restart.
+On older models (Haiku 4.5, Sonnet 5, Opus 4.7 and earlier), a custom style drops Claude Code's built-in engineering rules unless its front matter has keep-coding-instructions: true. Add it and restart. On newer models the flag has no effect by default, so check your style's own wording, or set CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT=0 to use the full prompt.
 
 ### Where do custom output styles live?
 
@@ -198,7 +198,7 @@ In ~/.claude/output-styles/ for all repos, or .claude/output-styles/ inside a si
 
 ## What changed
 
-- December 29, 2026 Added where to put rules Claude Code must follow.
+- December 29, 2026 Added where to put rules Claude Code must follow. Corrected what keep-coding-instructions does: it has no effect on newer models by default.
 
 - December 22, 2026 Put the four built-in output styles first, with what each one changes. Corrected the count, which said five.
 

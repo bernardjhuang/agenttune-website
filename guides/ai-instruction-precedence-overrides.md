@@ -1,11 +1,11 @@
 # Why AI ignores custom instructions
 
-> Answer: Across ChatGPT, Claude, OpenAI Codex, Claude Code, and Meta Muse, narrower scope beats broader scope: current chat prompt > Project/Skill/repo file > global account preferences and Saved Memory. ChatGPT Projects override global Custom Instructions inside that Project, and nested Codex AGENTS.md files override ~/.codex/AGENTS.md.
+> Answer: Across ChatGPT, Claude, OpenAI Codex, and Meta Muse, narrower scope beats broader scope: current chat prompt > Project/Skill/repo file > global account preferences and Saved Memory. ChatGPT Projects override global Custom Instructions inside that Project, and nested Codex AGENTS.md files override ~/.codex/AGENTS.md. Claude Code loads all your CLAUDE.md files together. If two conflict, Claude may follow either one.
 
 Source: https://agent-tune.com/guides/ai-instruction-precedence-overrides
 Reference · Precedence & Scope
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 29, 2026
 
 ## Which layer wins on each platform.
 
@@ -14,8 +14,9 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 | ChatGPT | Saved Memory & global Custom Instructions | Project Instructions (overrides global inside that Project) | Current chat prompt |
 | OpenAI Codex | Personal `~/.codex/AGENTS.md` | Repo root `AGENTS.md` | Subfolder `AGENTS.md` closest to cwd, then prompt |
 | Claude | Account Instructions | Project Instructions & active Skills | Current chat prompt |
-| Claude Code | `~/.claude/CLAUDE.md` & `/output-style` | Repo `CLAUDE.md` | Subfolder `CLAUDE.md` & current command |
 | Meta Muse | `Identity.md` & `Memory.md` | Rules in `Soul.md` | Current chat turn |
+
+Claude Code loads all your `CLAUDE.md` files together. If two conflict, Claude may follow either one.
 
 Next step
 
@@ -106,6 +107,8 @@ Check three places: whether you are inside a Project with its own rules, whether
 
 ## What changed
 
+- December 29, 2026 Corrected how Claude Code handles conflicting CLAUDE.md files: no file is sure to win.
+
 - December 22, 2026 Added a worked example: five saved rules, what the Instruction Checker reports and one way to fix them.
 
 - December 21, 2026 Renamed Claude's Personal preferences box to Instructions and updated its menu path.
@@ -123,6 +126,8 @@ Check three places: whether you are inside a Project with its own rules, whether
 - [ChatGPT & Codex Docs: AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
 - [Anthropic Help Center: Use Claude's personalization features](https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features)
+
+- [Claude Code docs: Memory and CLAUDE.md](https://code.claude.com/docs/en/memory)
 
 ## Keep going
 

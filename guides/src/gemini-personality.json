@@ -18,7 +18,7 @@
     {
       "id": "skills-and-gems",
       "h2": "Create an editor or tutor",
-      "html": "<p>Check which controls your account shows on the web.</p><ul><li><strong>Skills:</strong> Choose Customize → Skills → Create → Create manually. If Customize is missing, look under More. Add a name, description and instructions. You need to be 18 or older. Google says work and school accounts will get skills later.</li><li><strong>Gems:</strong> Google removed Gems for personal accounts on December 17, 2026 and <a href=\"https://support.google.com/gemini/answer/18560919\">moved them to skills</a> for you, so look under Skills before you rebuild one. Work accounts keep Gems until at least March 2027 and school accounts until at least June 2027.</li></ul><p>For example, make an editing skill with these instructions.</p><p class=\"guide-snippet-dest\">Paste into: Gemini → Customize → Skills → Create → Create manually → Instructions</p><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-dest=\"Gemini → Customize → Skills → Create → Create manually → Instructions\" data-app=\"Gemini\">Keep my tone. Return a revised draft and flag any new factual claims.</div>"
+      "html": "<p>Check which controls your account shows on the web.</p><ul><li><strong>Skills:</strong> Choose Customize → Skills → Create → Create manually. If Customize is missing, look under More. Add a name, description and instructions. Personal accounts need to be 18 or older. Work and school accounts have skills in the Gemini app too.</li><li><strong>Gems:</strong> Google removed Gems for personal accounts on December 17, 2026 and <a href=\"https://support.google.com/gemini/answer/18560919\">moved them to skills</a> for you, so look under Skills before you rebuild one. Work accounts keep Gems until at least March 2027 and school accounts until at least June 2027.</li></ul><p>For example, make an editing skill with these instructions.</p><p class=\"guide-snippet-dest\">Paste into: Gemini → Customize → Skills → Create → Create manually → Instructions</p><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-dest=\"Gemini → Customize → Skills → Create → Create manually → Instructions\" data-app=\"Gemini\">Keep my tone. Return a revised draft and flag any new factual claims.</div>"
     },
     {
       "id": "gemini-quick-pick-starters",
@@ -57,7 +57,7 @@
   "changelog": [
     {
       "date": "2026-12-29",
-      "note": "Checked the Instructions and skill steps against Google’s help pages and updated who can use skills."
+      "note": "Checked the Instructions and skill steps against Google’s help pages and updated who can use skills. Corrected skills for work and school accounts, which have them now."
     },
     {
       "date": "2026-12-22",
@@ -96,6 +96,10 @@
     {
       "label": "Google help: create and manage skills",
       "href": "https://support.google.com/gemini/answer/17094296"
+    },
+    {
+      "label": "Google Workspace help: About the transition from Gems to skills",
+      "href": "https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills"
     }
   ],
   "related": [

@@ -10,7 +10,7 @@
   <meta property="og:description" content="How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack." />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-11-05" />
-  <meta property="article:modified_time" content="2026-12-22" />
+  <meta property="article:modified_time" content="2026-12-29" />
   <meta property="og:url" content="https://agent-tune.com/guides/codex-agents-md-guide" />
   <meta property="og:site_name" content="AgentTune" />
   <meta property="og:image" content="https://agent-tune.com/og/og-card.png" />
@@ -28,7 +28,7 @@
   <link rel="alternate" type="text/markdown" title="This article as Markdown" href="https://agent-tune.com/guides/codex-agents-md-guide.md" />
   <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Set up AGENTS.md in Codex","description":"How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.","url":"https://agent-tune.com/guides/codex-agents-md-guide","datePublished":"2026-11-05","dateModified":"2026-12-22","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Set up AGENTS.md in Codex","description":"How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.","url":"https://agent-tune.com/guides/codex-agents-md-guide","datePublished":"2026-11-05","dateModified":"2026-12-29","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"Set up AGENTS.md in Codex"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the max size for AGENTS.md in OpenAI Codex?","acceptedAnswer":{"@type":"Answer","text":"Codex reads up to 32 KiB (32,768 bytes) combined across all AGENTS.md and AGENTS.override.md files, controlled by project_doc_max_bytes in ~/.codex/config.toml."}},{"@type":"Question","name":"What is the difference between AGENTS.md and AGENTS.override.md?","acceptedAnswer":{"@type":"Answer","text":"When AGENTS.override.md exists in a folder, Codex loads it instead of the sibling AGENTS.md in that folder."}},{"@type":"Question","name":"Which wins when ~/.codex/AGENTS.md and the repo's AGENTS.md conflict?","acceptedAnswer":{"@type":"Answer","text":"The repo's AGENTS.md (and any subfolder file closer to your working directory) loads later and wins conflicts."}},{"@type":"Question","name":"Why didn't Codex pick up my edits to AGENTS.md?","acceptedAnswer":{"@type":"Answer","text":"Codex loads AGENTS.md once at session startup—start a fresh session after editing."}}]}</script>
 
@@ -85,7 +85,7 @@ After an edit, report which checks ran and which you skipped.</div><p>Ask in the
         <div class="guide-more">
           <p class="guide-summary">Put a short AGENTS.md in your repository root to give Codex project instructions. Open a new session in the project and check what it picked up.</p>
           <p><a href="#agents-md-discovery-merge-order">Which file wins?</a> · <a href="/guides/ai-custom-instructions-character-limits#check-your-text">Count UTF-8 bytes</a> · <a href="/tools/instruction-checker">Check for duplicate rules</a></p>
-          <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="2026-12-22">December 22, 2026</time> · <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex docs ↗</a></p>
+          <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="2026-12-29">December 29, 2026</time> · <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex docs ↗</a></p>
         </div>
       </section><!--action-end-->
 
@@ -135,7 +135,7 @@ After an edit, report which checks ran and which you skipped.</div><p>Ask in the
 
       <section>
         <h2 id="config-toml-personality-flag">Watch out for personality = "none" in config.toml.</h2>
-        <p>Codex 0.155.x retired the Friendly/Pragmatic selector (<a href="/guides/astra-personality">Astra guide</a> · <a href="/models/gpt-sol">GPT Sol profile</a>). Setting <code>personality = "none"</code> in <code>~/.codex/config.toml</code> also strips Astra's built-in technical-writing rules. Leaving <code>config.toml</code> at default and using 6–8 clear lines in <code>~/.codex/AGENTS.md</code> is safer.</p>
+        <p>Codex 0.156.0 retired the Friendly/Pragmatic selector (<a href="/guides/astra-personality">Astra guide</a> · <a href="/models/gpt-sol">GPT Sol profile</a>). Setting <code>personality = "none"</code> in <code>~/.codex/config.toml</code> also strips Astra's built-in technical-writing rules. Leaving <code>config.toml</code> at default and using 6–8 clear lines in <code>~/.codex/AGENTS.md</code> is safer.</p>
       </section>
 
       <div class="divider tight"></div>
@@ -165,6 +165,7 @@ After an edit, report which checks ran and which you skipped.</div><p>Ask in the
       <section>
         <h2>What changed</h2>
         <ul class="guide-changelog">
+          <li><time datetime="2026-12-29">December 29, 2026</time> Corrected the Codex version that retired the Friendly and Pragmatic selector.</li>
           <li><time datetime="2026-12-22">December 22, 2026</time> Linked the Instruction Checker, which flags duplicate and absolute rules in an AGENTS.md.</li>
           <li><time datetime="2026-12-03">December 3, 2026</time> Streamlined 6 stack templates alongside the 32 KiB cap and AGENTS.override.md guide.</li>
           <li><time datetime="2026-11-05">November 5, 2026</time> First published with the 32 KiB merge order and AGENTS.override.md precedence table.</li>
@@ -179,6 +180,7 @@ After an edit, report which checks ran and which you skipped.</div><p>Ask in the
           <li><a href="https://learn.chatgpt.com/docs/personalize" target="_blank" rel="noopener">ChatGPT Docs: Personalize ChatGPT (Work and Codex)</a></li>
           <li><a href="https://agent-tune.com/guides/astra-personality" target="_blank" rel="noopener">AgentTune: How to give GPT-6.2 Astra a personality</a></li>
           <li><a href="https://agent-tune.com/models/gpt-sol" target="_blank" rel="noopener">AgentTune: GPT Sol model personality profile</a></li>
+          <li><a href="https://github.com/openai/codex/releases/tag/rust-v0.156.0" target="_blank" rel="noopener">openai/codex: release notes for 0.156.0</a></li>
         </ul>
       </section>
 

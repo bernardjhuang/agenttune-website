@@ -17,7 +17,7 @@
     {
       "id": "where-each-setting-is",
       "h2": "Where to change each thing",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">What</th><th scope=\"col\">Web or desktop app</th><th scope=\"col\">iPhone or Android</th></tr></thead><tbody><tr><th scope=\"row\">Name</th><td>Select the dot’s name or picture → pencil → type a name → save</td><td>Same: name or picture → pencil</td></tr><tr><th scope=\"row\">Look</th><td>Same pencil → shape, color, eyes, glasses and accessories, or pick a character or a pet</td><td>Same pencil → pick a character or a pet</td></tr><tr><th scope=\"row\">Behavior</th><td>Tell the dot in its chat what to do alone and when to ask</td><td>Sidebar → <strong>Customize</strong> → <strong>Behavior</strong> → your dot’s tab, if you see tabs → “How [name] handles tasks” → checkmark</td></tr><tr><th scope=\"row\">Voice call</th><td>OpenAI lists no web option</td><td>Phone button in the dot’s chat. Apple Watch calls since December 17, 2026</td></tr><tr><th scope=\"row\">Memory</th><td>Ask the dot what it remembers</td><td>Ask the dot. <strong>Customize</strong> → <strong>Memory</strong> shows what ChatGPT remembers, not the dot’s own memories</td></tr><tr><th scope=\"row\">Email</th><td>Ask the dot in chat, or dot’s profile → <strong>Customize</strong> → <strong>Contact info</strong> → <strong>Set up</strong> next to <strong>Email</strong>. Plus, Pro and Business; still rolling out on Plus. Enterprise: off by default during the preview; an admin turns it on, and the dot takes email only from you</td><td>Ask the dot in chat</td></tr><tr><th scope=\"row\">Delete</th><td>Dot’s profile → ••• → <strong>Delete</strong></td><td>Same</td></tr></tbody></table></div><p>Set up your first dot at <a href=\"https://chatgpt.com/dots\">chatgpt.com/dots</a> on a computer, in the desktop app, or from the Dots entry in the phone app. OpenAI says phone browsers aren’t supported.</p><h3 id=\"handle\">Renaming also changes the handle</h3><p>In OpenAI’s own example, renaming Alex to Ginger turns the handle <code>@alex-dot</code> into <code>@alex-ginger</code>. Tell anyone who messages your dot by its handle.</p>"
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">What</th><th scope=\"col\">Web or desktop app</th><th scope=\"col\">iPhone or Android</th></tr></thead><tbody><tr><th scope=\"row\">Name</th><td>Select the dot’s name or picture → pencil → type a name → save</td><td>Same: name or picture → pencil</td></tr><tr><th scope=\"row\">Look</th><td>Same pencil → shape, color, eyes, glasses and accessories, or pick a character or a pet</td><td>Same pencil → pick a character or a pet</td></tr><tr><th scope=\"row\">Behavior</th><td>Tell the dot in its chat what to do alone and when to ask</td><td>Sidebar → <strong>Customize</strong> → <strong>Behavior</strong> → your dot’s tab, if you see tabs → “How [name] handles tasks” → checkmark</td></tr><tr><th scope=\"row\">Voice call</th><td>Phone button in the dot’s chat, in a desktop browser or the desktop app</td><td>Phone button in the dot’s chat. Apple Watch calls since December 17, 2026</td></tr><tr><th scope=\"row\">Memory</th><td>Ask the dot what it remembers</td><td>Ask the dot. <strong>Customize</strong> → <strong>Memory</strong> shows what ChatGPT remembers, not the dot’s own memories</td></tr><tr><th scope=\"row\">Email</th><td>Ask the dot in chat, or dot’s profile → <strong>Customize</strong> → <strong>Contact info</strong> → <strong>Set up</strong> next to <strong>Email</strong>. Plus, Pro and Business; still rolling out on Plus. Enterprise: off by default during the preview; an admin turns it on, and the dot takes email only from you</td><td>Ask the dot in chat</td></tr><tr><th scope=\"row\">Delete</th><td>Dot’s profile → ••• → <strong>Delete</strong></td><td>Same</td></tr></tbody></table></div><p>Set up your first dot at <a href=\"https://chatgpt.com/dots\">chatgpt.com/dots</a> on a computer, in the desktop app, or from the Dots entry in the phone app. OpenAI says phone browsers aren’t supported.</p><h3 id=\"handle\">Renaming also changes the handle</h3><p>In OpenAI’s own example, renaming Alex to Ginger turns the handle <code>@alex-dot</code> into <code>@alex-ginger</code>. Tell anyone who messages your dot by its handle.</p>"
     },
     {
       "id": "name-ideas",
@@ -32,7 +32,7 @@
     {
       "id": "dot-or-chatgpt-personality",
       "h2": "Dot, ChatGPT personality or custom instructions?",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">You want to change</th><th scope=\"col\">Use</th></tr></thead><tbody><tr><th scope=\"row\">How the dot works on tasks and when it messages you</th><td>The dot’s behavior rules, above</td></tr><tr><th scope=\"row\">The tone of normal ChatGPT chats</th><td><a href=\"/guides/chatgpt-personality-settings\">Base style and tone</a> in Personalization</td></tr><tr><th scope=\"row\">Rules for every normal chat, such as length or format</th><td><a href=\"/guides/chatgpt-custom-instructions-examples\">Custom instructions</a></td></tr></tbody></table></div><p>OpenAI doesn’t say whether your ChatGPT personality or custom instructions also shape the dot. If a rule matters, give it to the dot directly.</p>"
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">You want to change</th><th scope=\"col\">Use</th></tr></thead><tbody><tr><th scope=\"row\">How the dot works on tasks and when it messages you</th><td>The dot’s behavior rules, above</td></tr><tr><th scope=\"row\">The tone of normal ChatGPT chats</th><td><a href=\"/guides/chatgpt-personality-settings\">Base style and tone</a> in Personalization</td></tr><tr><th scope=\"row\">Rules for every normal chat, such as length or format</th><td><a href=\"/guides/chatgpt-custom-instructions-examples\">Custom instructions</a></td></tr></tbody></table></div><p>OpenAI says your dot’s instructions are separate from your ChatGPT custom instructions. It doesn’t say whether your ChatGPT personality also shapes the dot. If a rule matters, give it to the dot directly.</p>"
     },
     {
       "id": "who-can-use-dots",
@@ -65,7 +65,7 @@
   "changelog": [
     {
       "date": "2026-12-29",
-      "note": "First published. Menu names come from OpenAI’s help pages and its dots walkthrough."
+      "note": "First published. Menu names come from OpenAI’s help pages and its dots walkthrough. Corrected the voice call row for computers and what OpenAI says about custom instructions."
     }
   ],
   "sources": [
@@ -100,6 +100,14 @@
     {
       "label": "OpenAI forum: dot calls ignore the selected voice",
       "href": "https://community.openai.com/t/dot-calls-ignore-the-selected-voice-on-android-and-windows/1402373"
+    },
+    {
+      "label": "ChatGPT docs: Message your dot",
+      "href": "https://learn.chatgpt.com/docs/dots/channels"
+    },
+    {
+      "label": "ChatGPT docs: Control your dot",
+      "href": "https://learn.chatgpt.com/docs/dots/controls"
     }
   ],
   "related": [

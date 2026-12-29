@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/astra-personality
 Guide · GPT-6.2 Astra
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 29, 2026
 
 ## Where to put your rules (and a block to copy).
 
@@ -40,7 +40,7 @@ Next step
 
 Codex reads `~/.codex/AGENTS.md` first, then repo root `AGENTS.md`, then nested folders down to your current directory—files closer to your working folder win conflicts. An `AGENTS.override.md` replaces its sibling `AGENTS.md`, and loading stops at `project_doc_max_bytes` (**32 KiB** default; see our [Codex guide](https://agent-tune.com/guides/codex-agents-md-guide)).
 
-**What happened to Friendly / Pragmatic?** Codex 0.155.x retired that selector, and Astra never had those presets. Avoid setting `personality = "none"` in `~/.codex/config.toml`, which also strips Astra's built-in technical-writing rules. Putting 6–8 clear lines in `~/.codex/AGENTS.md` is safer.
+**What happened to Friendly / Pragmatic?** Codex 0.156.0 retired that selector, and Astra never had those presets. Avoid setting `personality = "none"` in `~/.codex/config.toml`, which also strips Astra's built-in technical-writing rules. Putting 6–8 clear lines in `~/.codex/AGENTS.md` is safer.
 
 ## Regular chat (GPT-6 Pro), Projects, Skills & the API.
 
@@ -96,6 +96,8 @@ Use ~/.codex/AGENTS.md for ChatGPT Work and Codex, Settings → Personalization 
 Codex reads AGENTS.md once when a session starts. Open a fresh session after saving changes.
 
 ## What changed
+
+- December 29, 2026 Corrected the Codex version that retired the Friendly and Pragmatic selector.
 
 - December 3, 2026 Streamlined AGENTS.md setup, GPT-6 Pro chat settings, literal-compliance tips, and benchmarks.
 

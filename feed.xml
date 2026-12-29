@@ -791,6 +791,16 @@
     <summary>Count characters for ChatGPT Free, Go and paid plans or measure UTF-8 bytes for Codex AGENTS.md. Check your draft locally and try a shorter template.</summary>
   </entry>
   <entry>
+    <title>Why AI Ignores Custom Instructions: Precedence &amp; Overrides</title>
+    <link href="https://agent-tune.com/guides/ai-instruction-precedence-overrides" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/ai-instruction-precedence-overrides.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/ai-instruction-precedence-overrides</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Which rule wins when Custom Instructions, Projects, Skills, AGENTS.md, and Saved Memory clash across ChatGPT, Claude, Codex &amp; Meta Muse—plus how to fix it.</summary>
+  </entry>
+  <entry>
     <title>Claude Styles Moved to Skills: How to Migrate (2026 Guide)</title>
     <link href="https://agent-tune.com/guides/claude-styles-to-skills-migration" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/claude-styles-to-skills-migration.md" rel="alternate" type="text/markdown"/>
@@ -799,6 +809,16 @@
     <updated>2026-12-29T12:00:00Z</updated>
     <category term="guide"/>
     <summary>Where did Claude Styles go? Custom styles became Skills, switched off. Turn them on, or paste your tone rules into Instructions.</summary>
+  </entry>
+  <entry>
+    <title>Codex AGENTS.md Guide: 32 KiB Limit, Overrides &amp; Templates</title>
+    <link href="https://agent-tune.com/guides/codex-agents-md-guide" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/codex-agents-md-guide.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/codex-agents-md-guide</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.</summary>
   </entry>
   <entry>
     <title>How to Change Gemini’s Personality: 4 Rules to Copy</title>
@@ -849,26 +869,6 @@
     <updated>2026-12-29T12:00:00Z</updated>
     <category term="guide"/>
     <summary>Stop ChatGPT, Claude, Gemini &amp; Meta Muse from agreeing with flawed ideas: copy-paste anti-sycophancy prompts, 3 bias-free patterns, and benchmark data.</summary>
-  </entry>
-  <entry>
-    <title>Why AI Ignores Custom Instructions: Precedence &amp; Overrides</title>
-    <link href="https://agent-tune.com/guides/ai-instruction-precedence-overrides" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/ai-instruction-precedence-overrides.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/ai-instruction-precedence-overrides</id>
-    <published>2026-11-05T12:00:00Z</published>
-    <updated>2026-12-22T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Which rule wins when Custom Instructions, Projects, Skills, AGENTS.md, and Saved Memory clash across ChatGPT, Claude, Codex &amp; Meta Muse—plus how to fix it.</summary>
-  </entry>
-  <entry>
-    <title>Codex AGENTS.md Guide: 32 KiB Limit, Overrides &amp; Templates</title>
-    <link href="https://agent-tune.com/guides/codex-agents-md-guide" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/codex-agents-md-guide.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/codex-agents-md-guide</id>
-    <published>2026-11-05T12:00:00Z</published>
-    <updated>2026-12-22T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.</summary>
   </entry>
   <entry>
     <title>How to Change Meta AI&apos;s Personality (vs. Meta Muse Soul.md)</title>
@@ -1011,6 +1011,16 @@
     <summary>Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.</summary>
   </entry>
   <entry>
+    <title>GPT-6.2 Astra &amp; Pro Personality: ChatGPT &amp; AGENTS.md Setup</title>
+    <link href="https://agent-tune.com/guides/astra-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/astra-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/astra-personality</id>
+    <published>2026-09-19T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Change GPT-6.2 Astra and GPT-6 Pro&apos;s personality in ChatGPT Custom Instructions, Codex ~/.codex/AGENTS.md, and the API—with copy-paste rules and benchmarks.</summary>
+  </entry>
+  <entry>
     <title>Claude Code Personality: /output-style &amp; CLAUDE.md Guide</title>
     <link href="https://agent-tune.com/guides/claude-code-personality" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/claude-code-personality.md" rel="alternate" type="text/markdown"/>
@@ -1039,16 +1049,6 @@
     <updated>2026-12-29T12:00:00Z</updated>
     <category term="guide"/>
     <summary>Give Meta Muse a character in Soul.md. Copy a short character or set of rules, try it with a test question, and undo it any time.</summary>
-  </entry>
-  <entry>
-    <title>GPT-6.2 Astra &amp; Pro Personality: ChatGPT &amp; AGENTS.md Setup</title>
-    <link href="https://agent-tune.com/guides/astra-personality" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/astra-personality.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/astra-personality</id>
-    <published>2026-09-19T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Change GPT-6.2 Astra and GPT-6 Pro&apos;s personality in ChatGPT Custom Instructions, Codex ~/.codex/AGENTS.md, and the API—with copy-paste rules and benchmarks.</summary>
   </entry>
   <entry>
     <title>How to Change Claude&apos;s Personality: 7 Copy-Paste Prompts</title>

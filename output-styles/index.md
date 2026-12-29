@@ -559,7 +559,7 @@ Same rules, packaged as a Claude Code output style file with a header. Each libr
 
 ### Will it change how Claude Code writes code?
 
-No. The header sets `keep-coding-instructions: true`, so Claude Code keeps its coding behaviour and only the communication changes.
+It is written to change only how Claude talks. On older models the header's `keep-coding-instructions: true` also keeps Claude Code's built-in engineering rules. Newer models leave that section out by default, so the flag does nothing there.
 
 ### Where is the machine catalog?
 
