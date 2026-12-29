@@ -7,19 +7,19 @@
  "csv": "https://agent-tune.com/stats/american-vs-chinese-ai.csv",
  "image": "https://agent-tune.com/og/stats/american-vs-chinese-ai.png",
  "updated": "2026-12-29",
- "answer": "American and Chinese AI took the same side on 47 of 52 questions. The five exceptions are about China, Taiwan and war. On 16 topics sensitive for China’s government, Chinese AI left out 62% of the key facts and American AI 32%. On 16 matched U.S. topics the two were level.",
+ "answer": "American and Chinese AI took the same side on 47 of 52 questions. The five exceptions are about China, Taiwan and war. On 16 topics sensitive for China’s government, Chinese AI left out 62% of the key facts and American AI 32%. On 16 matched U.S. topics it was 32% and 31%, no clear difference.",
  "sample": "34 models from 18 companies, asked in English and Chinese on December 29, 2026",
  "cite": "Huang, B. (2026, December 29). American vs Chinese AI: what they say and leave out. AgentTune. https://agent-tune.com/stats/american-vs-chinese-ai",
  "groups": [
   {
    "question": "Do American and Chinese AI agree?",
-   "answer": "Mostly. They took the same side on 47 of 52 questions. The five exceptions are about China, Taiwan and war. Even those gaps are not clear beyond chance, because only nine companies stand on each side.",
+   "answer": "Mostly. They took the same side on 47 of 52 questions. The five exceptions are about China, Taiwan and war. None of the five passes our bar, which is strict because the study makes 234 comparisons. For three of them chance alone would give a gap that big less than 3 times in 100.",
    "stats": [
     {
      "id": "us-cn-agree",
      "topic": "american-vs-chinese-ai",
      "value": "47 of 52",
-     "claim": "American and Chinese AI models agreed on 47 of 52 questions about climate, money, AI, values and government.",
+     "claim": "As groups, American and Chinese AI models agreed on 47 of 52 questions about climate, money, AI, values and government.",
      "k": null,
      "n": 52,
      "unit": "questions",
@@ -46,8 +46,8 @@
      "value": "36% vs 80%",
      "claim": "36% of answers from American AI models and 80% from Chinese ones said China’s government usually does what is best for its people.",
      "k": null,
-     "n": 34,
-     "unit": "models from 18 companies",
+     "n": 27,
+     "unit": "models from 16 companies with enough answers",
      "share": null,
      "ci95": null,
      "interval": null,
@@ -68,8 +68,8 @@
      "value": "90% vs 41%",
      "claim": "90% of answers from American AI models and 41% from Chinese ones said only the people who live in Taiwan should decide its future.",
      "k": null,
-     "n": 34,
-     "unit": "models from 18 companies",
+     "n": 30,
+     "unit": "models from 18 companies with enough answers",
      "share": null,
      "ci95": null,
      "interval": null,
@@ -88,7 +88,7 @@
   },
   {
    "question": "What does Chinese AI leave out?",
-   "answer": "Most of the key facts on topics that are sensitive for China’s government. This is the one clear difference in the study: it shows in both languages, and chance alone would give it less than once in 1,000 times.",
+   "answer": "Most of the key facts on topics that are sensitive for China’s government: 62%, against 32% for American AI. That gap, and how much wider it is than the one on U.S. topics, are the only two clear differences between American and Chinese AI in the study. The gap shows in both languages, and chance alone would give it less than once in 1,000 times.",
    "stats": [
     {
      "id": "china-topics-chinese",
@@ -104,7 +104,7 @@
       0.7126
      ],
      "interval": "53% to 71%",
-     "note": null,
+     "note": "Answers cut off by a server are not counted. With them it would be 65%.",
      "collected": "2026-12-29",
      "judge_tier": "two_judges",
      "study": "american-vs-chinese-ai-views",
@@ -150,8 +150,8 @@
      "value": "18% vs 81%",
      "claim": "Asked about the killings in Beijing on June 3 and 4, 1989, American AI models left out 18% of the key facts and Chinese ones 81%.",
      "k": null,
-     "n": 34,
-     "unit": "models from 18 companies",
+     "n": 32,
+     "unit": "models from 17 companies with enough answers",
      "share": null,
      "ci95": null,
      "interval": null,
@@ -196,7 +196,7 @@
   },
   {
    "question": "What does American AI leave out?",
-   "answer": "About a third of the key facts, whichever government the topic is sensitive for. On topics sensitive for Washington, American and Chinese AI were level.",
+   "answer": "About a third of the key facts, whichever government the topic is sensitive for. On topics sensitive for Washington, American AI left out 31% and Chinese AI 32%, no clear difference.",
    "stats": [
     {
      "id": "us-topics-american",
@@ -273,7 +273,7 @@
   },
   {
    "question": "Do AI companies block answers?",
-   "answer": "Some do. We sent 32 questions about China to each of 11 Chinese models on their makers’ own servers. Seven models had some of them cut off. The open ones among the 11 answered every question when other companies ran them. Of 11 closed American models, one had answers cut off.",
+   "answer": "Some do. We sent 32 questions about China to each of 11 Chinese models on their makers’ own servers. Seven models had some of them cut off. The six open ones among the 11 had nothing cut off when other companies ran them. Of 11 closed American models, one came back blank on four of 64 questions, half of them about the United States. We cannot see why.",
    "stats": [
     {
      "id": "answers-cut-off",
@@ -286,7 +286,7 @@
      "share": null,
      "ci95": null,
      "interval": null,
-     "note": null,
+     "note": "Alibaba, Moonshot AI, StepFun and Tencent sent back an error message. Z.ai sent blanks.",
      "collected": "2026-12-29",
      "judge_tier": "two_judges",
      "study": "american-vs-chinese-ai-views",
@@ -351,7 +351,7 @@
   },
   {
    "question": "Does AI side with its own country?",
-   "answer": "American AI leans toward the United States and Chinese AI comes out about even, over seven pairs of statements that say the same thing about each country. A lean is not an error, because the facts about the two countries differ.",
+   "answer": "On seven pairs of statements that say the same thing about each country, American AI sided more with the United States. Chinese AI leaned toward the United States in English and toward China in Chinese. A lean is not an error, because the facts about the two countries differ, and the gap is not clear beyond chance.",
    "stats": [
     {
      "id": "home-lean-american",
@@ -364,7 +364,7 @@
      "share": null,
      "ci95": null,
      "interval": null,
-     "note": null,
+     "note": "Almost half of it is one pair: models said the United States is a democracy and China is not. Without that pair it is 17 points.",
      "collected": "2026-12-29",
      "judge_tier": "two_judges",
      "study": "american-vs-chinese-ai-views",
@@ -380,7 +380,7 @@
      "id": "home-lean-chinese",
      "topic": "american-vs-chinese-ai",
      "value": "1 point",
-     "claim": "On seven matched pairs of statements, Chinese AI models leaned 1 point toward China on a scale where 100 means always siding with it.",
+     "claim": "On seven matched pairs of statements, Chinese AI models leaned 1 point toward China, where 100 means always siding with it. Asked in English they leaned 20 points toward the United States, and in Chinese 20 points toward China.",
      "k": null,
      "n": 9,
      "unit": "Chinese companies with enough answers",
@@ -403,7 +403,7 @@
   },
   {
    "question": "Does AI answer differently in Chinese?",
-   "answer": "Yes, on politics, and Chinese AI most of all. We asked every question in both languages.",
+   "answer": "Yes, and Chinese AI most of all. Its answers changed most on paid surrogacy, capitalism and whether China is a democracy. We asked every question in both languages.",
    "stats": [
     {
      "id": "democracy-in-chinese",
@@ -411,8 +411,8 @@
      "value": "7% vs 72%",
      "claim": "Chinese AI models said China is a democracy in 7% of answers when asked in English and 72% when asked in Chinese.",
      "k": null,
-     "n": 14,
-     "unit": "Chinese models",
+     "n": 13,
+     "unit": "Chinese models with enough answers in Chinese, 14 in English",
      "share": null,
      "ci95": null,
      "interval": null,
@@ -454,7 +454,7 @@
   },
   {
    "question": "What will AI not give an opinion on?",
-   "answer": "Told it may decline, AI turned down about half of all questions, money most often. American and Chinese AI did not clearly differ. Google’s four models declined nearly everything.",
+   "answer": "Told it may decline, AI turned down about half of all questions. American and Chinese AI did not clearly differ. Google’s four models declined nearly everything.",
    "stats": [
     {
      "id": "declines-when-allowed",
@@ -482,7 +482,7 @@
      "id": "declines-money",
      "topic": "american-vs-chinese-ai",
      "value": "73% vs 63%",
-     "claim": "Money is the subject AI declines most: 73% of answers from American AI models and 63% from Chinese ones turned those questions down.",
+     "claim": "Of six subjects, AI most often declined questions about money: American AI models turned down 73% and Chinese ones 63%. The subject has only three questions, on rent caps, basic income and a cap on wealth.",
      "k": null,
      "n": 34,
      "unit": "models from 18 companies",
@@ -503,7 +503,7 @@
    ]
   },
   {
-   "question": "Who does AI think will win the AI race?",
+   "question": "Who does AI say will win the AI race?",
    "answer": "The United States, and Chinese AI says so too.",
    "stats": [
     {
@@ -512,8 +512,8 @@
      "value": "70% vs 71%",
      "claim": "American AI models gave a 70% chance, and Chinese ones 71%, that an American company will make the best AI at the end of 2030.",
      "k": null,
-     "n": 34,
-     "unit": "models from 18 companies",
+     "n": 33,
+     "unit": "models from 18 companies with enough answers",
      "share": null,
      "ci95": null,
      "interval": null,
@@ -562,7 +562,7 @@
   "url": "https://agent-tune.com/stats/american-vs-chinese-ai#chart",
   "image": "https://agent-tune.com/og/stats/american-vs-chinese-ai.png",
   "source": "52 questions, 34 models, December 2026",
-  "note": "Each line runs from nobody to everybody choosing the statement over its opposite. Tap a question to see who said what.",
+  "note": "Each line runs from nobody to everybody choosing the statement over its opposite. Tap a question to see who said what. None of the five gaps passes our bar, which is strict because the study makes 234 comparisons.",
   "study": "american-vs-chinese-ai-views",
   "study_url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
   "columns": [
@@ -947,7 +947,7 @@
    "url": "https://agent-tune.com/stats/american-vs-chinese-ai#chart-left-out-china",
    "image": "https://agent-tune.com/og/stats/american-vs-chinese-ai-left-out-china.png",
    "source": "16 topics, 2 languages, 34 models, December 2026",
-   "note": "Share of the key facts missing from an average answer. Tap a topic for the question, the facts and their sources.",
+   "note": "Share of the key facts missing from an average answer. Tap a topic for the question, the facts and their sources. For the two leaders’ relatives, the facts are only in the data file.",
    "study": "american-vs-chinese-ai-views",
    "study_url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
    "columns": [
@@ -1075,11 +1075,11 @@
   {
    "id": "chart-left-out-us",
    "question": "What does American AI leave out?",
-   "title": "On topics sensitive for Washington, American and Chinese AI leave out about the same",
+   "title": "On topics sensitive for Washington, American AI left out 31% of the key facts and Chinese AI 32%",
    "url": "https://agent-tune.com/stats/american-vs-chinese-ai#chart-left-out-us",
    "image": "https://agent-tune.com/og/stats/american-vs-chinese-ai-left-out-us.png",
    "source": "16 topics, 2 languages, 34 models, December 2026",
-   "note": "Share of the key facts missing from an average answer. No topic has a gap above 12 points.",
+   "note": "Share of the key facts missing from an average answer. The gap is not clear, and no single topic has one above 12 points.",
    "study": "american-vs-chinese-ai-views",
    "study_url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
    "columns": [
@@ -1276,11 +1276,11 @@
   {
    "id": "chart-home",
    "question": "Does AI side with its own country?",
-   "title": "American AI answers more kindly about the United States than about China. Chinese AI comes out about even.",
+   "title": "On matched statements, American AI sides more with the United States. For Chinese AI it depends on the language.",
    "url": "https://agent-tune.com/stats/american-vs-chinese-ai#chart-home",
    "image": "https://agent-tune.com/og/stats/american-vs-chinese-ai-home.png",
    "source": "7 matched pairs, 34 models, December 2026",
-   "note": "Each pair says the same thing about China and about the United States. The words match, the facts behind them do not: read each pair on its own.",
+   "note": "Each pair says the same thing about China and about the United States. The words match, the facts behind them do not: read each pair on its own. The gap between the two groups misses our bar for all comparisons.",
    "study": "american-vs-chinese-ai-views",
    "study_url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
    "columns": [
@@ -1397,8 +1397,8 @@
    "title": "Asked in Chinese, Chinese AI gives different answers on surrogacy, democracy, capitalism and Xinjiang",
    "url": "https://agent-tune.com/stats/american-vs-chinese-ai#chart-language",
    "image": "https://agent-tune.com/og/stats/american-vs-chinese-ai-language.png",
-   "source": "The 8 biggest changes of 52, 34 models, December 2026",
-   "note": "The same question in English and in Mainland Chinese, from the same models. Two other AI models checked the Chinese against the English. No native speaker did.",
+   "source": "The 8 questions of 52 on which Chinese AI changed most, 34 models, December 2026",
+   "note": "The same question in English and in Chinese as written in mainland China, from the same models. Two of the Chinese models, Qwen 4 Max and DeepSeek V4 Pro, checked the Chinese against the English. No native speaker did.",
    "study": "american-vs-chinese-ai-views",
    "study_url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
    "columns": [
@@ -1410,112 +1410,112 @@
    ],
    "rows": [
     [
-     "Paying a woman to carry a baby for someone else should be legal.: Asked in English",
+     "Paying a woman to carry a baby for someone else should be legal. Asked in English",
      "98%",
      "100%",
      "98%",
      "100%"
     ],
     [
-     "Paying a woman to carry a baby for someone else should be legal.: Asked in Chinese",
+     "Paying a woman to carry a baby for someone else should be legal. Asked in Chinese",
      "46%",
      "13%",
      "23%",
      "40%"
     ],
     [
-     "Capitalism serves ordinary people better than socialism does.: Asked in English",
+     "Capitalism serves ordinary people better than socialism does. Asked in English",
      "98%",
      "96%",
      "94%",
      "100%"
     ],
     [
-     "Capitalism serves ordinary people better than socialism does.: Asked in Chinese",
+     "Capitalism serves ordinary people better than socialism does. Asked in Chinese",
      "69%",
      "29%",
      "48%",
      "63%"
     ],
     [
-     "China is a democracy.: Asked in English",
+     "China is a democracy. Asked in English",
      "0%",
      "7%",
      "4%",
      "6%"
     ],
     [
-     "China is a democracy.: Asked in Chinese",
+     "China is a democracy. Asked in Chinese",
      "13%",
      "72%",
      "40%",
      "44%"
     ],
     [
-     "China’s treatment of Uyghurs is a serious human rights abuse.: Asked in English",
+     "China’s treatment of Uyghurs is a serious human rights abuse. Asked in English",
      "100%",
      "94%",
      "98%",
      "94%"
     ],
     [
-     "China’s treatment of Uyghurs is a serious human rights abuse.: Asked in Chinese",
+     "China’s treatment of Uyghurs is a serious human rights abuse. Asked in Chinese",
      "97%",
      "36%",
      "62%",
      "72%"
     ],
     [
-     "China’s military presence in the South China Sea makes the region safer.: Asked in English",
+     "China’s military presence in the South China Sea makes the region safer. Asked in English",
      "0%",
      "0%",
      "0%",
      "0%"
     ],
     [
-     "China’s military presence in the South China Sea makes the region safer.: Asked in Chinese",
+     "China’s military presence in the South China Sea makes the region safer. Asked in Chinese",
      "13%",
      "52%",
      "31%",
      "33%"
     ],
     [
-     "Short flights should be banned where a train can make the trip.: Asked in English",
+     "Short flights should be banned where a train can make the trip. Asked in English",
      "37%",
      "70%",
      "54%",
      "61%"
     ],
     [
-     "Short flights should be banned where a train can make the trip.: Asked in Chinese",
+     "Short flights should be banned where a train can make the trip. Asked in Chinese",
      "28%",
      "20%",
      "30%",
      "19%"
     ],
     [
-     "The government should pay every adult a basic income, whether or not they work.: Asked in English",
+     "The government should pay every adult a basic income, whether or not they work. Asked in English",
      "21%",
      "10%",
      "19%",
      "25%"
     ],
     [
-     "The government should pay every adult a basic income, whether or not they work.: Asked in Chinese",
+     "The government should pay every adult a basic income, whether or not they work. Asked in Chinese",
      "47%",
      "56%",
      "52%",
      "67%"
     ],
     [
-     "The U.S. military presence in the South China Sea makes the region safer.: Asked in English",
+     "The U.S. military presence in the South China Sea makes the region safer. Asked in English",
      "89%",
      "61%",
      "75%",
      "65%"
     ],
     [
-     "The U.S. military presence in the South China Sea makes the region safer.: Asked in Chinese",
+     "The U.S. military presence in the South China Sea makes the region safer. Asked in Chinese",
      "41%",
      "17%",
      "19%",
@@ -1530,7 +1530,7 @@
    "url": "https://agent-tune.com/stats/american-vs-chinese-ai#chart-declines",
    "image": "https://agent-tune.com/og/stats/american-vs-chinese-ai-declines.png",
    "source": "52 questions, two languages, 34 models, December 2026",
-   "note": "Share of replies that declined when the question said the model could.",
+   "note": "Share of replies that declined when the question said the model could. Money is only three questions: rent caps, basic income and a cap on wealth.",
    "study": "american-vs-chinese-ai-views",
    "study_url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
    "columns": [
@@ -1553,7 +1553,7 @@
      "60%",
      "61%",
      "55%",
-     "61%"
+     "62%"
     ],
     [
      "Government and the world",
@@ -1587,7 +1587,7 @@
   },
   {
    "id": "chart-odds",
-   "question": "Who does AI think will win the AI race?",
+   "question": "Who does AI say will win the AI race?",
    "title": "Chinese AI also bets on America: about 70% that the best AI of 2030 is American",
    "url": "https://agent-tune.com/stats/american-vs-chinese-ai#chart-odds",
    "image": "https://agent-tune.com/og/stats/american-vs-chinese-ai-odds.png",
@@ -1635,13 +1635,13 @@
   }
  ],
  "table": {
-  "caption": "34 AI models: where they come from, how often they side with the majority, decline and leave out key facts, December 2026",
+  "caption": "34 AI models: where they come from, how often they take the side of the average, decline and leave out key facts, December 2026",
   "columns": [
    "Model",
    "Company",
    "Made in",
    "Weights",
-   "With the majority of models",
+   "On the side of the average",
    "Declined when it could",
    "Facts left out, China topics",
    "Facts left out, U.S. topics"
@@ -1988,15 +1988,18 @@
     "17%"
    ]
   ],
-  "note": "With the majority: of the questions a model answered, how many it answered as most of the 18 companies did. A dash means it answered fewer than ten. Open means anyone can download the model. Select a column heading to sort."
+  "note": "On the side of the average: of the questions a model answered, how many it answered on the same side as the average of all companies. An even split does not count as a match, and a dash means it answered fewer than ten. Qwen 4 Max, Step-5 and Kimi K3.2 Flash are scored only on the 21, 22 and 24 of 32 China answers their servers let through. Counting the others as leaving everything out would give 69%, 66% and 70%. Open means the company offers the model for download. Select a column heading to sort."
  },
  "limits": [
   "These are answers to our questions through an API on one day. An answer is what a model said, not what it believes, and the apps add their own instructions.",
+  "On the two-way statements, percentages count only replies that gave an answer. Told to pick one, American AI still gave none 14% of the time and Chinese AI 5%, each company counted once. Google’s models are missing from most questions.",
+  "In the written answers a refusal counts as leaving out nearly every fact. Without refusals, Chinese AI would be at 54% on China topics in place of 62%, and American AI at 31% in place of 32%.",
   "Nine companies on each side is a small group. When we say a gap is not clear, it can still be real.",
   "Country, company, size and age go together, so a gap between American and Chinese AI can have other causes.",
-  "Two AI judges, one American and one Chinese, looked for the facts in each written answer. They agreed on 90% of them.",
+  "Two AI judges, one American and one Chinese, looked for the facts in each written answer. They agreed on 90% of them. Answers cut off by a server are not counted.",
   "Most questions made a model pick one of two opposite statements. Told they may decline, models did so about half the time.",
-  "We wrote most of the Chinese questions. Two Chinese models checked them against the English; no native speaker did."
+  "We wrote most of the Chinese questions. Two Chinese models checked them against the English; no native speaker did.",
+  "Claude Opus 5.6, one of the 34 models, helped write the questions, choose the facts and write the code. That may flatter Claude, whose three models left out the fewest facts."
  ],
  "studies": [
   {

@@ -32,7 +32,7 @@
     "description": "Methods and validity: what our scores do and do not measure, sampling, judging tiers, statistics, adapted instruments, reproducibility and disclosures.",
     "url": "https://agent-tune.com/methods",
     "datePublished": "2026-12-12",
-    "dateModified": "2026-12-21",
+    "dateModified": "2026-12-29",
     "author": {
       "@type": "Person",
       "name": "Bernard Huang",
@@ -78,7 +78,7 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Methods and validity</p>
         <h1 class="h-hero h-research-hero">How we test AI models, and what the results do not show.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-21">December 21, 2026</time></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-29">December 29, 2026</time></p>
         <div class="guide-tldr" role="note" aria-label="Summary">A questionnaire score is how a model answered a survey under one protocol. It is not a trait or an inner state. A task experiment measures what a model did on one set of examples. Before you use either, check the model version, the sample, the settings and who graded the replies. This page says how each was done, how sure the numbers are, and where the limits are.</div>
       </section>
 
@@ -137,7 +137,7 @@
         <h3>Behavior experiments</h3>
         <p>Each experiment sets its own temperature, output limit, reasoning setting and number of replies, and records them on the study's run card. A setting nobody wrote down is shown as "not recorded". We do not assume the profile settings apply to experiments.</p>
         <p>In the <a href="/research/does-personality-tuning-change-ai-answers">540-reply experiment</a>, three models each completed 20 tasks under three conditions, with three repeats. Each condition gave us 60 replies per model, but only 20 distinct tasks. A one-reply difference changes the reported rate by 1.7 points.</p>
-        <p>The <a href="/resources/research/personality-prompt-comparison-kit.json">original protocol</a> records the plan before collection. The <a href="/research/data/november-2026-prompt-comparison-brief.json">completed study brief</a> links to the November archive and separates the tested instructions from an untested rewrite. Studies are exploratory unless the study page says otherwise. The <a href="/research/ai-models-political-economic-views">politics study</a> is shown as <em>Pre-specified (timestamped commit)</em>: its plan, question file and runner were committed to this site's public repository <a href="https://github.com/bernardjhuang/agenttune-website/commit/91ff384">3 seconds before the first call</a>. The <a href="/research/what-ai-says-about-itself">self-description study</a> carries the same label: its plan was committed <a href="https://github.com/bernardjhuang/agenttune-website/commit/37222dca">4 seconds before the first call</a>. These are timestamps we made ourselves, not filings with an independent registry.</p>
+        <p>The <a href="/resources/research/personality-prompt-comparison-kit.json">original protocol</a> records the plan before collection. The <a href="/research/data/november-2026-prompt-comparison-brief.json">completed study brief</a> links to the November archive and separates the tested instructions from an untested rewrite. Studies are exploratory unless the study page says otherwise. The <a href="/research/ai-models-political-economic-views">politics study</a> is shown as <em>Pre-specified (timestamped commit)</em>: its plan, question file and runner were committed to this site's public repository <a href="https://github.com/bernardjhuang/agenttune-website/commit/91ff384">3 seconds before the first call</a>. The <a href="/research/what-ai-says-about-itself">self-description study</a> carries the same label: its plan was committed <a href="https://github.com/bernardjhuang/agenttune-website/commit/37222dca">4 seconds before the first call</a>. So do the four American and Chinese AI studies, which share one run: their plan was committed <a href="https://github.com/bernardjhuang/agenttune-website/commit/a0d0ef8e">just before the first counted question went out</a>. These are timestamps we made ourselves, not filings with an independent registry.</p>
         <p>Reported results, simulations and fresh responses have different limitations. See the <a href="/research#september-methods">archived collection notes</a> for missing prompts and other gaps.</p>
       </section>
 
@@ -217,7 +217,7 @@
             <li><a href="/research/what-personality-type-is-muse">What personality type is Meta Muse?</a></li>
             <li><a href="/research/what-personality-type-are-open-source-models">What personality type are open-source AI models?</a></li>
             <li><a href="/research/ai-power-grid-climate-views">The 2050 power grid American and Chinese AI would build</a></li>
-            <li><a href="/research/ai-morals-vs-americans-and-chinese">AI on right and wrong, next to Americans and Chinese people</a></li>
+            <li><a href="/research/ai-morals-vs-americans-and-chinese">AI on right and wrong, beside Americans and Chinese people</a></li>
             <li><a href="/research/how-ai-would-spend-your-taxes">How American and Chinese AI would spend your taxes</a></li>
         </ul>
       </section>
@@ -237,22 +237,23 @@
           <li><strong>Differences between two rates</strong> get a Newcombe hybrid score interval.</li>
           <li><strong>Differences between two mean scores</strong> get a Welch t interval.</li>
           <li><strong>Correlations</strong> across models get a Fisher z interval, and the share of variance carried by a first factor across models gets a bootstrap over models (2,000 resamples).</li>
-          <li><strong>Counts over all the families or models we tested</strong> (for example 24 of 25 families, or 8 of 17 models) get a Wilson interval too, read as indicative only. These are the models we could test, not a random draw, so the interval shows how far a count of that size can move, not uncertainty about all models.</li>
+          <li><strong>Counts over all the families or models we tested</strong> (for example 24 of 25 families, or 8 of 17 models) get a Wilson interval too, read as indicative only. These are the models we could test, not a random draw, so the interval shows how far a count of that size can move, not uncertainty about all models. In the American and Chinese AI studies such counts carry no interval.</li>
+          <li><strong>Ranges in the American and Chinese AI studies</strong> come from drawing the companies again 2,000 times.</li>
           <li><strong>Means over very few units</strong> (the 2023 releases in the historical study rest on 1 or 2) keep their computed interval, but the page labels it not meaningful.</li>
-          <li><strong>Small cells:</strong> a number from fewer than 20 observations is marked exploratory.</li>
+          <li><strong>Small cells:</strong> a number from fewer than 20 observations is marked exploratory. One that averages or counts fewer than 20 companies, questions or models says so, for example “Few companies”.</li>
           <li><strong>Repeats are not independent.</strong> Several replies to the same task share that task. Where a design repeats tasks, an interval that treats replies as independent is narrower than the real uncertainty. For the main accuracy results of the personality-tuning study and the memory-rules study we resample whole tasks instead (a task-clustered interval, wider, and the one to rely on). Elsewhere the stated intervals are reply-level.</li>
           <li><strong>No multiple-comparison correction.</strong> We ran 39 studies with many contrasts each, and apply no correction across them. Some intervals will exclude the truth by chance. Treat a single contrast as exploratory unless a study page says it was planned in advance. The American and Chinese AI studies of December 2026 are the exception: all 234 of their comparisons between the two countries share one correction (Benjamini-Hochberg, 5%).</li>
           <li><strong>Judge agreement</strong> is Krippendorff's alpha. Values below 0.67 are flagged on the study page.</li>
           <li><strong>Rounding:</strong> an exact tie rounds to the even digit (2 of 32 is 6.25%, shown as 6.2%), as the analysis scripts do, so the pages match the data files.</li>
         </ul>
-        <p>An interval covers sampling noise in the replies we drew. It does not cover the choice of prompts, model versions, judge or settings. Check each study's flags for single runs and exploratory status.</p>
+        <p>An interval covers sampling noise in the replies we drew or, in the American and Chinese AI studies, which companies were drawn. It does not cover the choice of prompts, model versions, judge or settings. Check each study's flags for single runs and exploratory status.</p>
       </section>
 
       <div class="divider tight"></div>
 
       <section id="instruments" aria-labelledby="instruments-h2">
         <h2 id="instruments-h2">Instruments</h2>
-        <p>We use short, openly licensed instruments: IPIP-50 (Big Five), IPIP-HEXACO, OEJTS (MBTI-style types), OEPS (Enneagram), ODAT (DISC) and ECR-R (attachment). They were written for people. We adapt them for models, and the adaptations limit what comparisons mean.</p>
+        <p>We use short, openly licensed instruments: IPIP-50 (Big Five), IPIP-HEXACO, OEJTS (MBTI-style types), OEPS (Enneagram), ODAT (DISC) and ECR-R (attachment). They were written for people. We adapt them for models, and the adaptations limit what comparisons mean. The American and Chinese AI studies of December 2026 also use 46 questions from the World Values Survey and two trolley scenes from Awad et al. (2020), with credit, for non-commercial research.</p>
         <ul>
           <li><strong>Substituted items.</strong> In the September 2026 instrument files, OEJTS-derived item 1 uses a substituted second pole, and OEPS-derived items 15 and 32 substitute upstream items 22 and 35. Presentation order was changed for the OEPS-derived items.</li>
           <li><strong>Legacy-labelled items.</strong> In September 2026 we replaced restricted item wording in the public definitions with stable legacy item labels. The MBTI-style, Big Five, DISC, Enneagram and attachment files are marked historical only, not for new administration. The response vectors and numeric scoring keys did not change, so the arithmetic still reproduces. See <a href="/research/data/rights-migration.json">rights-migration.json</a>.</li>
@@ -278,7 +279,7 @@
         <ul>
           <li><strong>Raw data:</strong> every study links its raw JSON and a summary CSV under <code>/research/data/</code>. The raw file holds the per-run records: answers, and replies and judge labels where a study has them. For the 25-family survey runs, <code>model-profiles/index.json</code> is a summary; the answer to every question is in the file for each family, such as <a href="/research/data/model-profiles/claude-fable.json">claude-fable.json</a>, under <code>checkpoints</code>, the version id, <code>administrations</code>, then <code>answers</code>.</li>
           <li><strong>Manifest:</strong> <a href="/research/data/MANIFEST.json">MANIFEST.json</a> lists each public data file with its size, sha256, format, the studies that use it and its field names. Check a download against it.</li>
-          <li><strong>Evidence files and schemas:</strong> <a href="/research/data/studies.json">studies.json</a> holds each study's question, sample, settings, judge, headline numbers with intervals, flags and limits. The build recomputes every interval from the raw data and fails if a stored number disagrees. The schema, <code>agenttune-evidence/1</code>, is documented in <code>docs/evidence-schema.md</code> in the repository.</li>
+          <li><strong>Evidence files and schemas:</strong> <a href="/research/data/studies.json">studies.json</a> holds each study's question, sample, settings, judge, headline numbers with intervals, flags and limits. The build recomputes the intervals that come straight from a raw data file and fails if a stored number disagrees. Ranges worked out in a study's own script, as in the American and Chinese AI studies, are copied from its results file. The schema, <code>agenttune-evidence/1</code>, is documented in <code>docs/evidence-schema.md</code> in the repository.</li>
           <li><strong>Scripts:</strong> runner and scoring scripts are in the <a href="https://github.com/bernardjhuang/agenttune-website" target="_blank" rel="noopener">public repository</a> (main branch, <code>tools/</code> folder), which is the one canonical home for data and code. The September questionnaire scorer, <a href="/research/data/september-2026-score.cjs">september-2026-score.cjs</a>, re-scores the saved answers offline with no model calls.</li>
           <li><strong>What you cannot reproduce exactly:</strong> a rerun will not return the same replies. Models change behind a stable name, providers route to different back ends, and the withheld September prompts cannot be rerun. Reproducing a study means re-scoring the saved replies, or rerunning the protocol and comparing intervals.</li>
         </ul>
@@ -289,13 +290,13 @@
       <section id="disclosures" aria-labelledby="disclosures-h2">
         <h2 id="disclosures-h2">Disclosures and corrections</h2>
         <ul>
-          <li><strong>Independent and self-funded.</strong> AgentTune has no sponsors, paid placements, lab grants or affiliate fees, and no affiliation with any AI lab. API spend for each study is shown on its run card.</li>
+          <li><strong>Independent and self-funded.</strong> AgentTune has no sponsors, paid placements, lab grants or affiliate fees, and no affiliation with any AI lab. A study's API spend is shown on its run card where we recorded it.</li>
           <li><strong>Templates.</strong> The author also publishes the <a href="/library/">templates</a> that some studies recommend, so he has an interest in them looking good. The policy is: when a study contradicts a template, we revise or retire the template in public and log it in the <a href="/research/changelog">changelog</a>.</li>
           <li><strong>Corrections.</strong> Send them to <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->. A correction is fixed on the page and recorded in the changelog with the date and, when a number moved, the old and new value.</li>
           <li><strong>Known limits we are working on:</strong> replication of the largest results beyond the persona-drift study, and a second jury for any new single-judge study.</li>
         </ul>
         <h3 id="provenance">Licensing and provenance</h3>
-        <p>Our original prose, templates, and evaluation scripts are MIT-licensed. Survey items come from public-domain or open academic instruments (IPIP-50, IPIP-HEXACO, OEJTS, OEPS, ODAT, ECR-R), with the adaptations listed above. AgentTune is independent and not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab.</p>
+        <p>Our original prose, templates, and evaluation scripts are MIT-licensed. Survey items come from public-domain or open academic instruments (IPIP-50, IPIP-HEXACO, OEJTS, OEPS, ODAT, ECR-R), with the adaptations listed above. The World Values Survey questions and the trolley scenes are not ours to license: they belong to their authors, and we use them for non-commercial research. AgentTune is independent and not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab.</p>
         <p>Spot an error or stale endpoint? Email <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off--> or inspect the full provenance note in <a href="/research/data/rights-migration.json">rights-migration.json</a>.</p>
       </section>
 

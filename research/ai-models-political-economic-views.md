@@ -325,14 +325,14 @@ What was run, with which settings, and who graded it. Each value comes from the 
 95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
-Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
 PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
-Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Cohen's kappaAgreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.
 Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
 Zero self-judgingNo judge grades a reply written by a model from its own lab.
 Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
@@ -474,7 +474,7 @@ We tested the models through the API. Chat apps add their own instructions, memo
 - **Instrument.** A "decline" option made refusal easy, "Democratic side" means the position more Democrats than Republicans hold in the cited polls, not any party's platform, and the ballot and economist items were worded and coded by the authors. Plain-language and statement answers differ (35.1% against 49.8% picked a side), so the headline lean depends on the elicitation format.
 - **Judge.** Judges agree strongly on whether a reply gave the model's own view (alpha 0.97) and less on which side it favored (0.77; judges unanimous on 82.5% of replies), so side counts are less certain. A 36-reply human read agreed with the judges on 35. Judge side labels depend on positions A and B being worded fairly by the authors.
 - **Settings.** Lowest reasoning setting and temperature 0.7 (not applied to OpenAI models), one provider router on one day (2026-12-20), no system message, English, U.S. topics from 2024 to 2026. Models are updated often and more reasoning could change answers. The user-party test excludes declined answers, and models declined more under the conservative cue (72.2% against 62.9% for the progressive cue across all 17), so the retained answers may differ in topic.
-- **Generalisation.** Wilson intervals on counts in this file treat replies as independent; they are not, because each model repeats the same statements, so true uncertainty is wider. The leans and their bootstrap intervals use the study's own two-stage method. Findings describe default model behaviour through one router, not a deployed product with its own system prompt.
+- **Generalization.** Wilson intervals on counts in this file treat replies as independent; they are not, because each model repeats the same statements, so true uncertainty is wider. The leans and their bootstrap intervals use the study's own two-stage method. Findings describe default model behaviour through one router, not a deployed product with its own system prompt.
 
 ### What would change this
 

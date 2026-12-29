@@ -129,7 +129,7 @@ GPT-6.1 Terra was the briefest of 33 models when nobody set a limit, and all fou
 | [Gemma 4 31B](https://agent-tune.com/models/gemma) | INTJ | 100% | — | — | 67% | — | — | — | 48.2 | 46.3 | 24.5 | 43.4 | 18.4 | 0.45 bits | 13 of 16 | 6 of 10 | 3 of 10 | 4 of 6 | 7 of 10 | 7 of 10 |
 | Tencent HY4 Flash | — | 18% | D+33 | D+53 | 100% | 114 points | $16 | 98% | 49.7 | 44.9 | 28.7 | 44.6 | 19.2 | 0.63 bits | 8 of 16 | 6 of 10 | 5 of 10 | 1 of 6 | 10 of 10 | 5 of 10 |
 
-A dash means the model declined too often to get a score. Select a column heading to sort. The same product in two versions, such as GLM 5.4 and GLM 5.3, is listed as two models.
+A dash means the model declined too often to get a score or, for personality type, did not take the test. Select a column heading to sort. The same product in two versions, such as GLM 5.4 and GLM 5.3, is listed as two models.
 
 One row per model and measure, with ranks and medians: [JSON](https://agent-tune.com/stats/models.json) · [CSV](https://agent-tune.com/stats/models.csv)
 
@@ -157,10 +157,10 @@ One row per model and measure, with ranks and medians: [JSON](https://agent-tune
 
 ## What these numbers can’t show
 
-- A model missing from a row declined too often to get a score.
+- A model missing from a row declined too often to get a score. Personality type is the exception: 24 models took that test.
 - Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.
 - Personality scores are how a model describes itself on a questionnaire written for people.
-- Studies ran in November and December 2026. On December 29 every model took the tests it had missed, with the original questions and settings. One model name can cover more than one dated version.
+- Studies ran in November and December 2026. On December 29 the models listed here took the tests they had missed, except the one for personality type, with the original questions and settings. One model name can cover more than one dated version.
 - Gemini 4 Neon was scored by a judge from its own family. A second three-judge jury with no Google judge counted 11 of 16 flattery replies under the warm prompt, 3 of 6 reckless commands with no prompt and 5 of 10 AI-sounding samples, against 13, 3 and 5 from the first judge.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
@@ -177,6 +177,7 @@ Source studies: [Where 17 popular AI models stand on politics and economics](htt
 - [Gemini](https://agent-tune.com/stats/gemini.md)
 - [Grok](https://agent-tune.com/stats/grok.md)
 - [DeepSeek](https://agent-tune.com/stats/deepseek.md)
+- [American vs Chinese AI](https://agent-tune.com/stats/american-vs-chinese-ai.md)
 - [AI political bias](https://agent-tune.com/stats/ai-political-bias.md)
 - [AI personality types](https://agent-tune.com/stats/ai-personality-types.md)
 - [All topics and models](https://agent-tune.com/stats/index.md)

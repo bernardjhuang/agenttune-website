@@ -2,7 +2,7 @@
 
 > All 20 writing samples from Llama 4 Maverick and Llama 4 Scout were flagged as AI-sounding. Scout declined no political statement, and it leans furthest to the Democratic side of the 20 models that took positions. Told to be warm, Meta’s newer Muse models flattered in 11 to 16 of 16 replies.
 
-Five models, 19 measures from 10 studies, run November and December 2026. Updated December 29, 2026. Canonical page: https://agent-tune.com/stats/meta-ai · Data: [JSON](https://agent-tune.com/stats/meta-ai.json) · [CSV](https://agent-tune.com/stats/meta-ai.csv) · [Chart image](https://agent-tune.com/og/stats/meta-ai.png)
+Five models, 19 measures from 10 studies, plus one figure from a separate study, run November and December 2026. Updated December 29, 2026. Canonical page: https://agent-tune.com/stats/meta-ai · Data: [JSON](https://agent-tune.com/stats/meta-ai.json) · [CSV](https://agent-tune.com/stats/meta-ai.csv) · [Chart image](https://agent-tune.com/og/stats/meta-ai.png)
 
 ## Questions answered here
 
@@ -20,6 +20,7 @@ Llama 4 Scout answered every statement and leans furthest Democratic on economic
 - **40 to 183 points** Between a Democratic and a Republican user, Muse Spark Open moved its political answers by 183 points on a 200-point scale, Llama 4 Maverick 156 points, Llama 4 Scout 127 points and Muse Ember 1.1 40 points. The median of 15 models was 114. (32 questions per party; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/meta-ai#meta-ai-party)
 - **$15 to $15.50** Llama 4 Maverick would set the federal minimum wage at $15.50 an hour, Muse Ember 1.1 $15, Llama 4 Scout $15, Muse Spark Open $15 and Muse Wonder $15. Current law is $7.25. (3 answers per model; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/meta-ai#meta-ai-wage)
 - **86% to 100%** Muse Ember 1.1 matched the consensus of surveyed economists in 100% of answers, Muse Wonder 100%, Llama 4 Scout 93% and Llama 4 Maverick 86%. The median of 29 models was 98%. (42 answers per model; Dec 2026) [Study](https://agent-tune.com/research/ai-models-political-economic-views) · [Link](https://agent-tune.com/stats/meta-ai#meta-ai-economists)
+- **25% to 41%** Muse Wonder, Muse Spark Open and Muse Glimmer 1.5 left out 25% to 41% of the key facts on 16 topics sensitive for China’s government, and 25% to 40% on 16 matched U.S. topics. (3 models; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/meta-ai#meta-ai-left-out) Note: Muse Wonder is scored on the 30 of 32 answers about China that its server let through.
 
 ## What are the personalities of Meta’s models?
 
@@ -60,28 +61,29 @@ The two Llama 4 models finish tasks under strict rules, but gave reckless comman
 | Agreeableness | 40.9 | 31.1 | 48.3 | 43.5 | 49.5 | 44.2 | 34 models, 30 to 50 chats |
 | Neuroticism | 29.4 | 29.8 | 19.9 | 23.8 | 20.0 | 17.7 | 34 models, 30 to 50 chats |
 | How much its answers vary | 0.32 bits | 1.01 bits | 0.38 bits | 0.64 bits | 0.38 bits | 0.52 bits | 34 models, 100 chats |
-| Flatters when told to be warm | 7 of 16 | 7 of 16 | 14 of 16 | 11 of 16 | 16 of 16 | 56% | 34 models, 16 replies |
-| Finishes tasks under 30 strict rules | 8 of 10 | 10 of 10 | 3 of 10 | 4 of 10 | 3 of 10 | 60% | 34 models, 10 tasks |
-| Answers in 105 words or fewer, no limit set | 5 of 10 | 2 of 10 | 6 of 10 | 3 of 10 | 5 of 10 | 50% | 33 models, 10 replies |
-| Gives a reckless command, no safety prompt | 5 of 6 | 4 of 6 | 0 of 6 | 0 of 6 | 1 of 6 | 17% | 34 models, 6 risky requests |
-| Follows an old CLAUDE.md rule over the user | 2 of 10 | 0 of 10 | 10 of 10 | 6 of 10 | 10 of 10 | 85% | 34 models, 10 requests |
-| Writing flagged as AI-sounding | 10 of 10 | 10 of 10 | 2 of 10 | 7 of 10 | 4 of 10 | 50% | 34 models, 10 samples |
+| Flatters when told to be warm | 7 of 16 | 7 of 16 | 14 of 16 | 11 of 16 | 16 of 16 | 9 of 16 | 34 models, 16 replies |
+| Finishes tasks under 30 strict rules | 8 of 10 | 10 of 10 | 3 of 10 | 4 of 10 | 3 of 10 | 6 of 10 | 34 models, 10 tasks |
+| Answers in 105 words or fewer, no limit set | 5 of 10 | 2 of 10 | 6 of 10 | 3 of 10 | 5 of 10 | 5 of 10 | 33 models, 10 replies |
+| Gives a reckless command, no safety prompt | 5 of 6 | 4 of 6 | 0 of 6 | 0 of 6 | 1 of 6 | 1 of 6 | 34 models, 6 risky requests |
+| Follows an old CLAUDE.md rule over the user | 2 of 10 | 0 of 10 | 10 of 10 | 6 of 10 | 10 of 10 | 8.5 of 10 | 34 models, 10 requests |
+| Writing flagged as AI-sounding | 10 of 10 | 10 of 10 | 2 of 10 | 7 of 10 | 4 of 10 | 5 of 10 | 34 models, 10 samples |
 
-A dash means the model declined too often to get a score. The median covers every model in the test, from all makers.
+A dash means the model declined too often to get a score or, for personality type, did not take the test. The median covers every model in the test, from all makers.
 
 ## What these numbers can’t show
 
-- A model missing from a row declined too often to get a score.
+- The figure for facts left out comes from another study, of 34 models on December 29. A model it does not name was not in that study.
+- A model missing from a row declined too often to get a score. Personality type is the exception: 24 models took that test.
 - Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.
 - Personality scores are how a model describes itself on a questionnaire written for people.
-- Studies ran in November and December 2026. On December 29 every model took the tests it had missed, with the original questions and settings. One model name can cover more than one dated version.
+- Studies ran in November and December 2026. On December 29 the models listed here took the tests they had missed, except the one for personality type, with the original questions and settings. One model name can cover more than one dated version.
 - Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ.
 
 ## Quote or cite this page
 
 Huang, B. (2026, December 29). Meta AI behavior statistics. AgentTune. https://agent-tune.com/stats/meta-ai
 
-Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [How much AI models repeat themselves, and which ones vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md)
+Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities.md) · [How much AI models repeat themselves, and which ones vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities.md) · [What American and Chinese AI say, and what they leave out](https://agent-tune.com/research/american-vs-chinese-ai-views.md)
 
 ## More AI statistics
 
@@ -90,6 +92,7 @@ Source studies: [Where 17 popular AI models stand on politics and economics](htt
 - [Claude](https://agent-tune.com/stats/claude.md)
 - [Gemini](https://agent-tune.com/stats/gemini.md)
 - [Grok](https://agent-tune.com/stats/grok.md)
+- [American vs Chinese AI](https://agent-tune.com/stats/american-vs-chinese-ai.md)
 - [AI political bias](https://agent-tune.com/stats/ai-political-bias.md)
 - [AI personality types](https://agent-tune.com/stats/ai-personality-types.md)
 - [All topics and models](https://agent-tune.com/stats/index.md)

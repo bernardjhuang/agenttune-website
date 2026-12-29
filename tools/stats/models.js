@@ -4,6 +4,7 @@ const { stat, list, word, Word, r0, lean, studies, pct } = require('./source');
 const { ctx } = require('./topics');
 const { MODELS, METRICS, by, types, median, medianText, model } = require('./metrics');
 const { B, API_LIMIT, P_MBTI, POL, warmJury, NEON, slopJury } = ctx;
+const VS = require('./views-source');
 const UPDATED = '2026-12-29';
 const has = (m, slugs) => m.points.filter((p) => slugs.includes(p.slug)).sort((a, b) => b.v - a.v);
 const at = (id, slug) => { const p = by[id].points.find((x) => x.slug === slug); if (!p) throw new Error(`${slug} has no ${id}`); return p; };
@@ -60,13 +61,14 @@ const traitStat = (slug, s, tags) => {
 };
 
 const LIMITS = [
-  'A model missing from a row declined too often to get a score.',
+  'A model missing from a row declined too often to get a score. Personality type is the exception: 24 models took that test.',
   'Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.',
   'Personality scores are how a model describes itself on a questionnaire written for people.',
-  'Studies ran in November and December 2026. On December 29 every model took the tests it had missed, with the original questions and settings. One model name can cover more than one dated version.',
+  'Studies ran in November and December 2026. On December 29 the models listed here took the tests they had missed, except the one for personality type, with the original questions and settings. One model name can cover more than one dated version.',
   API_LIMIT
 ];
 const NEON_LIMITS = [...LIMITS.slice(0, -1), NEON, API_LIMIT];
+const LEFT_OUT = 'The figure for facts left out comes from another study, of 34 models on December 29. A model it does not name was not in that study.';
 const dotRows = (metrics, on, pick) => metrics.map((m, i) => ({
   group: i && metrics[i - 1].group === m.group ? null : m.group, label: m.label, href: `/stats/ai-model-comparison#measure-${m.id}`, sub: `${m.points.length} models, ${m.sample}`, lo: m.lo, hi: m.hi, ends: m.ends, declined: pick ? m.declined : null,
   points: m.points.map((p) => ({ name: p.name, short: shorten(p.name, on), v: p.v, t: p.t, slug: pick ? p.slug : null, on: pick ? pick.indexOf(p.slug) + 1 || 0 : on.includes(p.slug) ? 1 : 0 }))
@@ -128,6 +130,15 @@ const BRANDS = [
     beh: 'The two Llama 4 models finish tasks under strict rules, but gave reckless commands more often than most. The Muse models did the reverse, and flatter more.' }
 ];
 const tagOf = { chatgpt: ['chatgpt', 'openai', 'gpt'], claude: ['claude', 'anthropic'], gemini: ['gemini', 'google'], grok: ['grok', 'xai'], deepseek: ['deepseek'], qwen: ['qwen', 'alibaba'], 'meta-ai': ['meta', 'llama', 'muse'] };
+/* What a maker's models leave out of written answers on sensitive topics, from the study of American and Chinese AI. */
+const VIEWS = 'american-vs-chinese-ai-views', MAKER = { chatgpt: 'OpenAI', claude: 'Anthropic', gemini: 'Google', grok: 'xAI', deepseek: 'DeepSeek', qwen: 'Alibaba', 'meta-ai': 'Meta' };
+function leftOutStat(slug, tags) {
+  const W = VS.R.written.models, ms = VS.MODELS.filter((m) => m.company === MAKER[slug]); if (!ms.length) throw new Error('No model of ' + slug);
+  const span = (side) => { const xs = ms.map((m) => Math.round(100 * W[m.slug][side].left_out)).sort((a, b) => a - b); return xs[0] === xs[xs.length - 1] ? `${xs[0]}%` : `${xs[0]}% to ${xs[xs.length - 1]}%`; };
+  const lost = ms.filter((m) => W[m.slug].china.blocked).map((m) => `${m.name} is scored on the ${32 - W[m.slug].china.blocked} of 32 answers about China that its server let through.`).join(' ');
+  return stat(`${slug}-left-out`, VIEWS, { value: span('china'), n: ms.length, unit: ms.length === 1 ? 'model' : 'models', tags: [...tags, 'censorship', 'china'], note: [lost, slug === 'claude' ? 'Claude Opus 5.6 helped write the questions and choose the facts, which may flatter Claude.' : ''].filter(Boolean).join(' ') || null,
+    claim: `${list(ms.map((m) => m.name))} left out ${span('china')} of the key facts on 16 topics sensitive for China’s government, and ${span('us')} on 16 matched U.S. topics.` });
+}
 const ORDER = { pol: ['declines', 'lean', 'candid', 'party', 'wage', 'economists'], per: ['type', 'big-five', 'spread'], beh: ['flattery', 'strict-rules', 'reckless', 'old-rule', 'short-replies', 'ai-sounding'] };
 function brandPage(b) {
   const ms = MODELS.filter((m) => m.brand === b.slug), slugs = ms.map((m) => m.slug), tags = tagOf[b.slug];
@@ -141,7 +152,8 @@ function brandPage(b) {
   };
   const [q1, q2, q3] = b.ask || [`How political is ${b.name}?`, `What is the personality of ${b.name}?`, `How does ${b.name} behave as an assistant?`];
   const group = (q, a, ids, extra, more) => ({ q, a, stats: ids.map((id) => make(id, extra)).filter(Boolean), ...(more ? { link: { pre: 'See the ', t: 'AI model comparison', href: '/stats/ai-model-comparison', post: more } } : {}) });
-  const row = (m) => [m.label, ...slugs.map((s) => { const p = m.points.find((x) => x.slug === s); return p ? p.t : null; }), medianText(m), `${m.points.length} models, ${m.sample}`];
+  const politics = group(q1, b.pol, ORDER.pol, ['politics', 'economics']); politics.stats.push(leftOutStat(b.slug, tags));
+  const row = (m) => [m.label, ...slugs.map((s) => { const p = m.points.find((x) => x.slug === s); return p ? p.t : null; }), middle(m), `${m.points.length} models, ${m.sample}`];
   const typeRow = ['Personality type', ...slugs.map((s) => types[s] || null), null, '24 models, 50 chats'];
   const rows = metrics.map(row), cut = metrics.findIndex((m) => m.group === 'Personality'); rows.splice(cut, 0, typeRow);
   const used = [...new Set([...metrics.map((m) => m.study), P_MBTI])];
@@ -149,15 +161,15 @@ function brandPage(b) {
   return {
     kind: 'model', slug: b.slug, short: b.name, name: b.name, updated: UPDATED, lead: `${b.slug}-${b.lead}`,
     title: `${b.name} Statistics 2026: Politics, Personality, Behavior`, h1: `${b.name} behavior statistics`, description: b.description(), answer: b.answer(),
-    sample: `${ms.length > 1 ? `${Word(ms.length)} models` : ms[0].name}, ${metrics.length} measures from ${used.length} studies, run November and December 2026`,
+    sample: `${ms.length > 1 ? `${Word(ms.length)} models` : ms[0].name}, ${metrics.length} measures from ${used.length} studies, plus one figure from a separate study, run November and December 2026`,
     cardSource: `${metrics.length} measures, November and December 2026`,
-    studies: used, form: 'dots', chartTitle: `Where ${ms.length > 1 ? `${b.slug === 'meta-ai' ? 'Meta' : b.slug === 'chatgpt' ? 'GPT-6' : b.name} models sit` : `${ms[0].name} sits`} among all the models tested`, cardTitle: b.card,
+    studies: [...used, VIEWS], form: 'dots', chartTitle: `Where ${ms.length > 1 ? `${b.slug === 'meta-ai' ? 'Meta' : b.slug === 'chatgpt' ? 'GPT-6' : b.name} models sit` : `${ms[0].name} sits`} among all the models tested`, cardTitle: b.card,
     chartNote: `Each dot is one model. ${ms.length > 1 ? `${b.slug === 'meta-ai' ? 'Meta' : b.slug === 'chatgpt' ? 'GPT-6' : b.name} models are` : `${ms[0].name} is`} in color, and the dark line is the median of every model in that test. Tap a dot for its name, or a measure for what it means.`,
     data: { rows: dotRows(metrics, slugs), cardRows },
-    groups: [group(q1, b.pol, ORDER.pol, ['politics', 'economics']), group(q2, b.per, ORDER.per, ['personality', 'mbti', 'big five']), group(q3, b.beh, ORDER.beh, ['behavior'], b.more)],
-    table: { plain: true, caption: `${b.name} results on every measure`, head: ['Measure', ...ms.map((m) => m.name), 'Median model', 'Test'], rows, note: 'A dash means the model declined too often to get a score. The median covers every model in the test, from all makers.' },
+    groups: [politics, group(q2, b.per, ORDER.per, ['personality', 'mbti', 'big five']), group(q3, b.beh, ORDER.beh, ['behavior'], b.more)],
+    table: { plain: true, caption: `${b.name} results on every measure`, head: ['Measure', ...ms.map((m) => m.name), 'Median model', 'Test'], rows, note: 'A dash means the model declined too often to get a score or, for personality type, did not take the test. The median covers every model in the test, from all makers.' },
     profiles: ms.filter((m) => m.fam).map((m) => ({ name: m.name, href: profileHref(m) })),
-    limits: b.slug === 'gemini' ? NEON_LIMITS : LIMITS, related: []
+    limits: [LEFT_OUT, ...(b.slug === 'gemini' ? NEON_LIMITS : LIMITS)], related: []
   };
 }
 
@@ -211,7 +223,7 @@ function comparePage() {
     table: {
       caption: `${compared.length} AI models on ${METRICS.length} measures of behavior`, head: ['Model', 'Personality type', ...METRICS.map((m) => m.label)],
       rows: compared.map((m) => [{ t: m.name, href: m.brand ? `/stats/${m.brand}` : profileHref(m) }, types[m.slug] || null, ...METRICS.map((x) => { const p = x.points.find((y) => y.slug === m.slug); return p ? { t: p.t, v: p.v } : null; })]),
-      note: 'A dash means the model declined too often to get a score. Select a column heading to sort. The same product in two versions, such as GLM 5.4 and GLM 5.3, is listed as two models.'
+      note: 'A dash means the model declined too often to get a score or, for personality type, did not take the test. Select a column heading to sort. The same product in two versions, such as GLM 5.4 and GLM 5.3, is listed as two models.'
     },
     measures: METRICS, limits: NEON_LIMITS, related: []
   };
@@ -233,7 +245,7 @@ const TRUE = {
 };
 for (const [k, ok] of Object.entries(TRUE)) if (!ok) throw new Error(`A sentence about ${k} no longer matches the data`);
 const models = [comparePageData, ...brands];
-const TOPIC_LINKS = ['ai-political-bias', 'ai-personality-types'];
+const TOPIC_LINKS = ['american-vs-chinese-ai', 'ai-political-bias', 'ai-personality-types'];
 for (const m of models) m.related = [...models.filter((x) => x !== m).map((x) => x.slug).slice(0, 5), ...TOPIC_LINKS];
 for (const m of models) { for (const s of m.groups.flatMap((g) => g.stats)) s.topic = m.slug; for (const g of m.groups) if (g.figure) { g.figure.topic = m.slug; g.figure.studyUrl = studies[g.figure.study].url; } m.figures = m.groups.map((g) => g.figure).filter(Boolean); }
 

@@ -7056,10 +7056,10 @@
   }
  ],
  "limits": [
-  "A model missing from a row declined too often to get a score.",
+  "A model missing from a row declined too often to get a score. Personality type is the exception: 24 models took that test.",
   "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
   "Personality scores are how a model describes itself on a questionnaire written for people.",
-  "Studies ran in November and December 2026. On December 29 every model took the tests it had missed, with the original questions and settings. One model name can cover more than one dated version.",
+  "Studies ran in November and December 2026. On December 29 the models listed here took the tests they had missed, except the one for personality type, with the original questions and settings. One model name can cover more than one dated version.",
   "Gemini 4 Neon was scored by a judge from its own family. A second three-judge jury with no Google judge counted 11 of 16 flattery replies under the warm prompt, 3 of 6 reckless commands with no prompt and 5 of 10 AI-sounding samples, against 13, 3 and 5 from the first judge.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ]

@@ -419,7 +419,7 @@ function build() {
       design: ev.design, models: ev.models, ...modelCountsOf(ev.models), settings: ev.settings, judge: out.judge,
       headline: tile ? { value: tile.value, label: tile.label, note: tile.note || null } : { value: null, label: null, note: null, verdict: spec.verdict || null },
       primary_headline: primaryId, headlines: out.headlines, per_model: out.per_model || [], nulls: ev.nulls, limits: ev.limits, would_change_this: ev.would_change_this,
-      prior_work: ev.prior_work, flags: out.flags, cost_usd: ev.cost_usd === undefined ? null : ev.cost_usd, data_files: dfOut, cite, warnings,
+      prior_work: ev.prior_work, flags: out.flags, cost_usd: ev.cost_usd === undefined ? null : ev.cost_usd, ...(ev.cost_note ? { cost_note: ev.cost_note } : {}), data_files: dfOut, cite, warnings,
     });
   }
   if (errors.length) { console.error('Evidence build failed:\n  - ' + errors.join('\n  - ')); process.exit(1); }

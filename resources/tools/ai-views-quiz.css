@@ -25,6 +25,7 @@
 .avq-run button:disabled { cursor: default; }
 .avq-top { display: flex; justify-content: space-between; align-items: center; }
 .avq-back { min-height: 2.75rem; margin-left: -.6rem; padding: 0 .6rem; border: 0; background: none; font-size: 1rem; font-weight: 500; color: var(--ink); }
+.avq-done { min-height: 2.75rem; margin-left: auto; padding: 0 .6rem; border: 0; background: none; font-size: 1rem; font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: .22em; }
 .avq-count { min-width: 5rem; font: 500 1rem/1 var(--font-sans); font-variant-numeric: tabular-nums; text-align: right; }
 .avq-run .quiz-progress-track { height: 4px; }
 .avq-ask { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem 1.5rem; margin: 1.75rem 0 .9rem; }
@@ -48,7 +49,7 @@
 .avq-hint { max-width: 46rem; margin: 1rem 0 0; font: 400 .95rem/1.55 var(--font-sans); color: var(--muted); }
 .avq-hint kbd { font-size: .85rem; }
 @media (hover: hover) {
-  .avq-back:hover { color: var(--accent); }
+  .avq-back:hover, .avq-done:hover { color: var(--accent); }
   .avq-pick:not([aria-pressed="true"]):hover { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
   .avq-star:hover, .avq-else button:hover { border-color: var(--ink); }
 }

@@ -8086,6 +8086,8 @@ main:has(.resource-filter) :is(.type-card,.hub-article-card):hover {border-color
 .evidence-kind { color: var(--ink); }
 .evidence-limits, .evidence-nulls { padding-left: 1.2rem; }
 .evidence-limits li, .evidence-nulls li { margin: 0.35rem 0; }
+.evidence-table .evidence-changes { margin: 0.35rem 0 0; padding-left: 1.1rem; font: inherit; }
+.evidence-table .evidence-changes li { margin: 0.3rem 0; font: inherit; }
 .evidence-badge { display: inline-block; padding: 0.05rem 0.5rem; border: 1px solid var(--ink); border-radius: 2px; font: 600 0.78rem/1.5 var(--font-sans); white-space: nowrap; }
 .evidence-badge-contradicts { border-style: dashed; border-width: 2px; }
 .evidence-badge-agrees { background: var(--green-wash); }

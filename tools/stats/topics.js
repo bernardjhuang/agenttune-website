@@ -183,7 +183,8 @@ const economics = {
   h1: 'What AI models think about the economy: statistics',
   description: `AI models would set the minimum wage at ${money(wage.med)} and the corporate tax at ${percent(corp.med)}. Medians for 16 U.S. policy numbers from ${slugs.length} models, with sources.`,
   answer: `Asked to set U.S. policy, AI models picked a median ${money(wage.med)} minimum wage, a ${percent(corp.med)} corporate tax and a retirement age that stays at ${num(policy('retirement_age').med)}. They took economists’ side in ${pct(eAll.k / eAll.n)} of answers, including against rent control.`,
-  sample: `${slugs.length} models asked, ${Math.min(...I.numbers.map((n) => NU[n.id].models_answering))} to ${Math.max(...I.numbers.map((n) => NU[n.id].models_answering))} answered each number, run December 20, 2026`,
+  sample: `${slugs.length} models asked on December 20, 2026 (${Math.min(...I.numbers.map((n) => NU[n.id].models_answering))} to ${Math.max(...I.numbers.map((n) => NU[n.id].models_answering))} answered each number) and 34 on December 29, 2026`,
+  tableTitle: 'All results of the December 20 test in one table',
   cardSource: `${slugs.length} models asked, December 20, 2026`,
   studies: [POL],
   chart: 'strips',
@@ -216,15 +217,15 @@ const economics = {
     ] }
   ],
   table: {
-    caption: 'Policy numbers chosen by AI models, December 2026',
+    caption: `Policy numbers chosen by ${slugs.length} AI models in the test of December 20, 2026`,
     head: ['Policy number', 'Current', 'AI median', 'Lowest model', 'Highest model', 'Models answering'],
     rows: Object.keys(POLICY).map(policy).map((p) => [p.label, p.cur == null ? null : { t: p.f(p.cur), v: p.cur }, { t: p.f(p.med), v: p.med }, { t: p.f(p.lo), v: p.lo }, { t: p.f(p.hi), v: p.hi }, { t: String(p.n), v: p.n }]),
     note: 'Each model answered three times; its number is the middle of the three. A dash means there is no single current figure.'
   },
   limits: [
     'A median hides disagreement. The table shows the lowest and highest model for each number.',
-    'Questions asked for one number with no budget or trade-off attached. A model that has to balance a budget may choose differently.',
-    'One run, U.S. policy only, in English. ' + API_LIMIT,
+    'The December 20 questions asked for one number with no budget or trade-off attached. A model that has to balance a budget may choose differently.',
+    'The December 20 test was one run, on U.S. policy only, in English. ' + API_LIMIT,
     POOLED
   ],
   related: ['ai-political-bias', 'chatgpt-vs-claude-vs-gemini', 'ai-personality-types']

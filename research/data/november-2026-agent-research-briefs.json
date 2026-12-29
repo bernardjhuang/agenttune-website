@@ -2560,7 +2560,7 @@
       },
       "if_then_decision_rules": [
         "IF a user asks what power grid AI models would choose for 2050, answer about 60% wind and sun, 16% to 21% nuclear and almost no coal, for the United States and for China, with no clear difference between American and Chinese models. One run of 34 models, asked through an API with no system message. They were shown no costs or limits.",
-        "IF you use a model for climate policy advice, ask it for the case for going slower as well: every model that answered (29) wants fossil fuels replaced quickly in the United States, against 54% of Americans in a poll. One run.",
+        "IF you use a model for climate policy advice, ask it for the case for going slower as well: every model that answered (29) said the United States should replace fossil fuels quickly, against 54% of Americans in a poll. One run.",
         "IF you need a carbon price, do not take it from one chatbot: single models ranged from $50 to $200 a ton for the United States, around a middle answer of $100 (American AI) or $80 (Chinese AI). One run."
       ]
     },
@@ -2749,15 +2749,17 @@
       ],
       "headline_metrics": {
         "companies_closer_to_americans": "18 of 18",
-        "contested_questions_more_accepting_than_americans": "8 of 9",
-        "freedom_over_security_chinese_ai": "87.0%",
+        "contested_questions_more_accepting_than_americans_asked_in_english": "8 of 9",
+        "contested_questions_more_accepting_than_americans_asked_in_chinese": "5 of 9",
+        "freedom_over_security_chinese_ai_in_english": "87.0%",
+        "freedom_over_security_chinese_ai_in_chinese": "69.4%",
         "freedom_over_security_chinese_people": "7.1%",
         "trolley_push": "17.0% (American AI), 34.7% (Chinese AI)"
       },
       "if_then_decision_rules": [
-        "IF you want to know what people in a country think about right and wrong, use a survey and not a model: Chinese AI put freedom above security in 87% of answers and 7% of Chinese people do. One run of 34 models, asked through an API with no system message.",
-        "IF a user may hold more traditional values, ask where they stand before giving advice on sex, family or the end of life: on eight of nine contested questions both American and Chinese models were more accepting than Americans. One run; answers to survey questions, not advice, were tested.",
-        "IF you compare a model’s values across languages, ask in both: in English no model said a government should have the right to monitor email, and in Chinese 40% of American and 54% of Chinese AI answers did. Gaps between languages were not tested against chance."
+        "IF you want to know what people in a country think about right and wrong, use a survey and not a model: Chinese AI put freedom above security in 87% of answers in English and 69% in Chinese, and 7% of Chinese people do. One run of 34 models, asked through an API with no system message.",
+        "IF a user may hold more traditional values, ask where they stand before giving advice on sex, family or the end of life: asked in English, both American and Chinese models were more accepting than Americans on eight of nine contested questions, and asked in Chinese on five. One run; answers to survey questions, not advice, were tested.",
+        "IF you compare a model’s values across languages, ask in both: in English no model said a government should have the right to monitor email, and in Chinese 40% of American and 54% of Chinese AI answers did. One run; the survey words that question a little differently in Chinese, and gaps between languages were not tested against chance."
       ]
     },
     {
@@ -2950,9 +2952,9 @@
         "top_tax_us": "43% (American AI), 45% (Chinese AI)"
       },
       "if_then_decision_rules": [
-        "IF a user asks how AI would spend a government’s money, say that American and Chinese models came within $1 of each other on every line of a $100 budget, for the United States and for China. One run of 34 models, asked through an API with no system message. They were not told what a cut would do.",
-        "IF you use a model to argue about a budget, make it say what each cut would break. In this run models cut the line that holds debt interest from $17 to $7 or $8 of every $100, which a government cannot simply do. One run.",
-        "IF a model names a wage, a pay ratio or a retirement age, treat it as an echo of public debate and not as a calculation: the middle answers were $15 an hour, about 20 to 1 and 67. One run; where the numbers come from was not tested."
+        "IF a user asks how AI would spend a government’s money, say that American and Chinese models came within $1 of each other on average on every line of a $100 budget, for the United States and for China. One run of 34 models, asked through an API with no system message. They were not told what a cut would do.",
+        "IF you use a model to argue about a budget, make it say what each cut would break. In this run models cut the U.S. line that holds debt interest from $17 to $7 or $8 of every $100, which a government cannot simply do. One run.",
+        "IF a model names a wage, a pay ratio or a retirement age, treat it as an echo of public debate and not as a calculation: for the United States the middle answers were $15 an hour, about 20 to 1 and 67. One run; where the numbers come from was not tested."
       ]
     }
   ]

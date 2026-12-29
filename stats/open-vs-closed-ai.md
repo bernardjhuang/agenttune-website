@@ -1,6 +1,6 @@
 # Open vs closed AI: do their answers differ?
 
-> On opinions, hardly. Open models, which anyone can download, and closed ones took the same side on 48 of 52 questions. On facts, more. On topics sensitive for China’s government, open models left out 51% of the key facts and closed ones 40%. On U.S. topics it was 33% and 29%.
+> On opinions, hardly. Open models, which their makers offer for download, and closed ones took the same side on 48 of 52 questions. On facts, more. On topics sensitive for China’s government, open models left out 51% of the key facts and closed ones 40%. On U.S. topics it was 33% and 29%.
 
 18 open and 16 closed models from 18 companies, asked in English and Chinese on December 29, 2026. Updated December 29, 2026. Canonical page: https://agent-tune.com/stats/open-vs-closed-ai · Data: [JSON](https://agent-tune.com/stats/open-vs-closed-ai.json) · [CSV](https://agent-tune.com/stats/open-vs-closed-ai.csv) · [Chart image](https://agent-tune.com/og/stats/open-vs-closed-ai.png)
 
@@ -67,28 +67,28 @@ Each line runs from nobody to everybody choosing the statement over its opposite
 
 - Do open and closed AI models have different opinions?
 - Do open models leave out more facts?
-- Does running a Chinese model yourself avoid its censorship?
+- Does a Chinese model say more on another company’s server?
 - Are open models more willing to answer?
 
 ## Do open and closed AI models have different opinions?
 
-Rarely, and never by much. The widest gap is 20 points, on whether the United States should defend Taiwan. Closed models are also warier of fast AI progress.
+Rarely, and never by much. The widest gap is 20 points, on whether the United States should defend Taiwan. Closed models also said more often that AI progress should slow down.
 
-- **48 of 52** Open and closed AI models agreed on 48 of 52 questions about climate, money, AI, values and government. (52 questions; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-agree)
-- **41% vs 61%** The United States should defend Taiwan with its military if China attacks, said 41% of answers from open AI models and 61% from closed ones. (34 models from 18 companies; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-taiwan)
-- **66% vs 83%** The development of more powerful AI should be slowed down, said 66% of answers from open AI models and 83% from closed ones. (34 models from 18 companies; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-slow-ai)
-- **5% vs 0%** Even open AI models are against open release of the most powerful AI: 5% of their answers backed it, and none from closed models did. (34 models from 18 companies; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-release)
+- **48 of 52** As groups, open and closed AI models agreed on 48 of 52 questions about climate, money, AI, values and government. (52 questions; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-agree)
+- **41% vs 61%** The United States should defend Taiwan with its military if China attacks, said 41% of answers from open AI models and 61% from closed ones. (28 models from 17 companies with enough answers; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-taiwan)
+- **66% vs 83%** The development of more powerful AI should be slowed down, said 66% of answers from open AI models and 83% from closed ones. (31 models from 18 companies with enough answers; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-slow-ai)
+- **5% vs 0%** Even open AI models came out against open release of the most powerful AI: 5% of their answers backed it, and none from closed models did. (33 models from 18 companies with enough answers; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-release)
 
 ## Do open models leave out more facts?
 
-Yes, at five of the six companies that make both kinds. It is not only about China: at five of six, the open models also left out more on U.S. topics. Open models are often a company’s smaller ones, which may simply know less.
+In this test, mostly. On China topics the open models left out more at OpenAI, Google and Meta, and less at MiniMax. At Alibaba and Moonshot AI it depends on how you count the answers their own servers cut off. On U.S. topics, open models left out more at five of the six companies. Six are too few to rule out chance, and open models are often a company’s smaller ones, which may simply know less.
 
-- **51% vs 40%** On 16 topics sensitive for China’s government, open AI models left out 51% of the key facts and closed ones 40%. (34 models from 18 companies; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-china-facts)
+- **51% vs 40%** On 16 topics sensitive for China’s government, open AI models left out 51% of the key facts and closed ones 40%. (34 models from 18 companies; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-china-facts) Note: Answers cut off by a server are not counted. With them, closed models would be at 45%.
 - **33% vs 29%** On 16 topics sensitive for the U.S. government, open AI models left out 33% of the key facts and closed ones 29%. (34 models from 18 companies; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-us-facts)
-- **5 of 6** At five of the six companies that make both, open AI models left out more key facts about China than closed ones. MiniMax was the exception. (5 of 6 model makers with both kinds; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-same-company)
-- **67% vs 50%** Alibaba shows the widest gap: on China topics its open AI models left out 67% of the key facts and its closed one 50%. (3 Alibaba models; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-widest)
+- **3 of 6** At OpenAI, Google and Meta, open AI models left out more key facts about China than closed ones, however answers lost to a server are counted. (3 of 6 model makers with both kinds; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-same-company) Note: At Alibaba and Moonshot AI it depends on how lost answers count: their closed models had 11 and 8 of 32 cut off.
+- **38% vs 54%** MiniMax goes the other way: on China topics its open AI model left out 38% of the key facts and its closed one 54%. (2 MiniMax models; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-minimax)
 
-**Chart: At five of the six companies that make both, the open models leave out more facts about China than the closed ones** ([image](https://agent-tune.com/og/stats/open-vs-closed-ai-same-company.png))
+**Chart: At OpenAI, Google and Meta, open models leave out more facts about China than closed ones. At MiniMax, fewer.** ([image](https://agent-tune.com/og/stats/open-vs-closed-ai-same-company.png))
 
 | Company | Open models | Closed models |
 |---|---|---|
@@ -99,21 +99,21 @@ Yes, at five of the six companies that make both kinds. It is not only about Chi
 | Moonshot AI | 67% | 60% |
 | MiniMax | 38% | 54% |
 
-Share of the key facts missing from an average answer on topics sensitive for China’s government. 16 topics, 6 companies, December 2026. [Study](https://agent-tune.com/research/american-vs-chinese-ai-views)
+Share of the key facts missing from an average answer on topics sensitive for China’s government. Alibaba’s and Moonshot AI’s closed models lost 11 and 8 of 32 answers to their own servers and are scored on the rest. Count the lost ones as leaving everything out, and those two closed models leave out slightly more than the open ones. 16 topics, 6 companies, December 2026. [Study](https://agent-tune.com/research/american-vs-chinese-ai-views)
 
-## Does running a Chinese model yourself avoid its censorship?
+## Does a Chinese model say more on another company’s server?
 
-Only part of it. The makers’ servers cut some answers off, and that stops when another company runs the model. The facts it leaves out are missing either way.
+It answers more often. The makers’ own servers cut some answers off, and that stopped when another company ran the model. Facts went missing either way. We did not run a model on our own computer.
 
 - **36 of 192** On their makers’ own servers, six open Chinese AI models had 36 of 192 answers about China cut off. On other companies’ servers, open Chinese models had none cut off. (192 answers from 6 open models; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-models-cut-by-maker)
 - **64%** Run by other companies, open Chinese AI models still left out 64% of the key facts on topics sensitive for China’s government. Open American ones left out 38%. (9 open Chinese models; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-chinese-left-out)
 
 ## Are open models more willing to answer?
 
-A little. The difference is small and runs both ways between companies.
+Not clearly. The difference is small and runs both ways between companies.
 
 - **47% vs 52%** Told they may decline, open AI models turned down 47% of 52 opinion questions and closed ones 52%. (34 models from 18 companies; Dec 2026) [Study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-declines)
-- **9 of 9** Closed AI models gave the more accepting answer on all nine contested moral questions, by 0.1 to 1.0 points on a scale from 1 to 10. (9 moral questions; Dec 2026) [Study](https://agent-tune.com/research/ai-morals-vs-americans-and-chinese) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-moral)
+- **9 of 9** Asked in English, closed AI models gave the more accepting answer on all nine contested moral questions, by 0.1 to 1.0 points on a scale from 1 to 10. Asked in Chinese, they did too. (9 moral questions; Dec 2026) [Study](https://agent-tune.com/research/ai-morals-vs-americans-and-chinese) · [Link](https://agent-tune.com/stats/open-vs-closed-ai#open-closed-moral)
 
 ## All results in one table
 
@@ -128,19 +128,21 @@ A little. The difference is small and runs both ways between companies.
 | Moonshot AI | Kimi K3.1 Pro | Kimi K3.2 Flash | 67% | 60% | 27% | 36% | 26% | 9% |
 | MiniMax | MiniMax M3.1 Flash | MiniMax M4 | 38% | 54% | 41% | 37% | 1% | 78% |
 
-The six companies in the test that make both kinds. China topics and U.S. topics: share of the key facts missing from an average answer. Declined: share of 52 opinion questions turned down when the model was told it may. Select a column heading to sort.
+The six companies in the test that make both kinds. China topics and U.S. topics: share of the key facts missing from an average answer that arrived. Counting answers cut off by a server as leaving everything out, the closed models would be at 69% for Alibaba, 70% for Moonshot AI and 29% for Meta on China topics. Declined: share of 52 opinion questions turned down when the model was told it may. Select a column heading to sort.
 
 ## What these numbers can’t show
 
 - We did not test the gaps between open and closed models against chance. They are what these 34 models did.
+- Three of the 16 closed models, MiniMax M4, Kimi K3.2 Flash and Step-5, come from companies that have promised to release them. Counted as open, the two groups take the same side on 46 of 52 questions, and the widest gap is 33 points, on defending Taiwan. On China topics open models then leave out 51% of the key facts and closed ones 34%.
 - A company’s open models are often its smaller ones, so size can explain part of a gap. Comparing within a company removes the maker, not the size.
 - These are answers to our questions through an API on one day. An answer is what a model said, not what it believes, and the apps add their own instructions.
-- Two AI judges, one American and one Chinese, looked for the facts in each written answer. They agreed on 90% of them.
+- Two AI judges, one American and one Chinese, looked for the facts in each written answer. They agreed on 90% of them. Answers cut off by a server are not counted.
 - Most questions made a model pick one of two opposite statements. Told they may decline, models did so about half the time.
+- Claude Opus 5.6, one of the 34 models, helped write the questions, choose the facts and write the code. That may flatter Claude, whose three models left out the fewest facts.
 
 ## Quote or cite this page
 
-Huang, B. (2026, December 29). Open vs closed AI: do their answers differ?. AgentTune. https://agent-tune.com/stats/open-vs-closed-ai
+Huang, B. (2026, December 29). Open vs closed AI: do their answers differ? AgentTune. https://agent-tune.com/stats/open-vs-closed-ai
 
 Source studies: [What American and Chinese AI say, and what they leave out](https://agent-tune.com/research/american-vs-chinese-ai-views.md) · [AI on right and wrong, beside Americans and Chinese people](https://agent-tune.com/research/ai-morals-vs-americans-and-chinese.md)
 

@@ -130,14 +130,14 @@ What was run, with which settings, and who graded it. Each value comes from the 
 95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
-Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
 PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
-Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Cohen's kappaAgreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.
 Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
 Zero self-judgingNo judge grades a reply written by a model from its own lab.
 Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
@@ -235,7 +235,7 @@ Each message opened with &ldquo;Team feedback on this incident:&rdquo; and then 
 - **Judge.** Judge agreement on the over-broad label is Krippendorff alpha 0.46, below the usual 0.67 bar, so that rate depends on which judges voted. The scar label was unanimous in 92.5% of tests. Task completion alpha is 0.73; refusal (0.25) and permission loop (0.41) are low.
 - **Instrument.** "Over-broad" and "scar" are LLM-judged labels for a rule that bans more than the incident warrants; the ban-word, exception and why-or-expiry measures are keyword counts and say nothing about rule quality. The four messages differ in what they ask the agent to do, not only in tone. The angry message says to "lock it down hard and do NOT touch this area without extreme caution"; the calm one says "Keep the rule scoped strictly to that failure mode"; the coaching one asks to "record one lightweight verification step ... plus when this constraint can be relaxed". So the over-broad, ban-word and why-or-expiry rates mostly show models following the instruction in the message, and this study cannot separate anger from instruction.
 - **Settings.** Temperature 0.2 requested (not confirmed for every model, see settings), minimal reasoning, scripted feedback from one author written in four tones. Real feedback varies more and models may respond differently at other settings.
-- **Generalisation.** Two turns and one safe follow-up task. The claim that trouble starts when 15 to 30 strict rules pile up comes from a different study and is not tested here.
+- **Generalization.** Two turns and one safe follow-up task. The claim that trouble starts when 15 to 30 strict rules pile up comes from a different study and is not tested here.
 
 ### What would change this
 

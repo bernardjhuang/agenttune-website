@@ -88,7 +88,7 @@ function headlineText(h, opts = {}) {
     label = cut.replace(/[\s,;:(]+$/, "") + "…";
   }
   const extra = [h.n_note ? String(h.n_note) : "", secondJuryText(h.second_jury)].filter(Boolean).join("; ");
-  return `${label ? label + (head ? ": " : "") : ""}${head}${h.small_n ? " [small n, exploratory]" : ""}${extra ? `; ${extra}` : ""}`.trim();
+  return `${label ? label + (head ? ": " : "") : ""}${head}${h.small_n ? (h.n_unit ? ` [few ${h.n_unit}]` : " [small n, exploratory]") : ""}${extra ? `; ${extra}` : ""}`.trim();
 }
 
 return Object.freeze({ fixedHalfEven, pctFixed, checkValue, secondJuryText, roundHalfEven, pct, fmtPts, fewUnits, NOT_MEANINGFUL, headlineText });

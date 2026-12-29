@@ -167,7 +167,7 @@ function keyFindingsHtml(findings, ev = null) {
   if (findings.length > 4) throw new Error(`A page shows four key findings; the fifth would be dropped: ${findings[4].value} ${findings[4].label}`);
   return `
         <div class="key-findings" role="list" aria-label="Key findings">
-${findings.map((f, i) => `          <div class="key-finding" role="listitem"><p class="key-finding-num">${f.value}</p><p class="key-finding-label">${f.label}${f.note ? ` <span class="key-finding-note">${f.note}</span>` : ""}${f.href ? ` <a class="key-finding-proof" href="${escAttr(f.href)}">${escHtml(f.hrefLabel || "Evidence")}<span aria-hidden="true"> ↓</span></a>` : ""}</p>${ev ? EV.tileEvidenceHtml(ev, i) : ""}</div>`).join("\n")}
+${findings.map((f, i) => `          <div class="key-finding" role="listitem"><p class="key-finding-num">${f.value}</p><p class="key-finding-label">${f.label}${f.note ? ` <span class="key-finding-note">${f.note}</span>` : ""}${f.href ? ` <a class="key-finding-proof" href="${escAttr(f.href)}">${escHtml(f.hrefLabel || "Evidence")}<span aria-hidden="true"> ↓</span></a>` : ""}</p>${ev ? EV.tileEvidenceHtml(ev, i, f.value) : ""}</div>`).join("\n")}
         </div>`;
 }
 

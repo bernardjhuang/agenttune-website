@@ -168,11 +168,11 @@ const FLAG_TEXT = {
   not_pre_specified: "Exploratory, not pre-specified",
   one_run: "One run, not replicated",
   ceiling_effect: "Most cells at 0% or 100%",
-  self_report_instrument: "Questionnaire answers, not behaviour",
+  self_report_instrument: "Questionnaire answers, not behavior",
   legacy_instrument: "Adapted or substituted items",
   mixed_sampling: "Settings differ across models"
 };
-const LIMIT_KIND = { sample: "Sample", judge: "Judge", settings: "Settings", generalisation: "Generalisation", instrument: "Instrument" };
+const LIMIT_KIND = { sample: "Sample", judge: "Judge", settings: "Settings", generalisation: "Generalization", instrument: "Instrument" };
 const RELATION = { agrees: "Agrees", extends: "Extends", contradicts: "Contradicts", context: "Context" };
 const METRIC_NAME = {
   krippendorff_alpha: "Krippendorff's alpha",
@@ -212,7 +212,7 @@ function tooFewUnits(h) {
 }
 function headlineText(h) {
   const m = h.metric || "rate";
-  const few = tooFewUnits(h);
+  const few = tooFewUnits(h), size = h.n != null ? `n = ${h.n}${h.n_unit ? ` ${h.n_unit}` : ""}` : "";
   const ci = !few && Array.isArray(h.ci95) && h.ci95.length === 2 ? h.ci95 : null;
   const noCi = few ? " · interval not meaningful with fewer than 5 units" : "";
   if (m === "rate" && h.k != null && h.n != null) {
@@ -220,27 +220,30 @@ function headlineText(h) {
   }
   if (m === "difference") {
     const pts = (x) => `${x > 0 ? "+" : ""}${pctFixed(x, 1)}`;
-    return `${pts(h.value)} points${ci ? ` · 95% CI ${pts(ci[0])} to ${pts(ci[1])} points` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
+    return `${pts(h.value)} points${ci ? ` · 95% CI ${pts(ci[0])} to ${pts(ci[1])} points` : noCi}${size && ` · ${size}`}`;
   }
   const unit = h.unit ? ` ${h.unit}` : "";
-  if (h.value == null) return h.n != null ? `n = ${h.n}` : "";
-  if (h.scale === "percent") return `${h.metric === "mean" && /\bchange in\b/i.test(h.label || "") && Number(h.value) > 0 ? "+" : ""}${pct1(h.value)}${ci ? ` · 95% CI ${pct1(ci[0])} to ${pct1(ci[1])}` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
+  if (h.value == null) return size;
+  if (h.scale === "percent") return `${h.metric === "mean" && /\bchange in\b/i.test(h.label || "") && Number(h.value) > 0 ? "+" : ""}${pct1(h.value)}${ci ? ` · 95% CI ${pct1(ci[0])} to ${pct1(ci[1])}` : noCi}${size && ` · ${size}`}`;
   // A year or a price reads as one: 2055 and $90, not 2,055.0 and 90.0.
   if (h.scale === "year" || h.scale === "usd") {
     const g = (x) => { const v = Number(fixedHalfEven(x, h.scale === "year" ? 1 : 2)); return h.scale === "year" ? String(v) : `$${v.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(v) ? 0 : 2 })}`; };
-    return `${g(h.value)}${unit}${ci ? ` · 95% CI ${g(ci[0])} to ${g(ci[1])}${unit}` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
+    return `${g(h.value)}${unit}${ci ? ` · 95% CI ${g(ci[0])} to ${g(ci[1])}${unit}` : noCi}${size && ` · ${size}`}`;
   }
   const dp = Math.abs(Number(h.value)) >= 10 ? 1 : 2;
   const f = (x) => Number(fixedHalfEven(x, dp)).toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
-  return `${f(h.value)}${unit}${ci ? ` · 95% CI ${f(ci[0])} to ${f(ci[1])}${unit}` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
+  return `${f(h.value)}${unit}${ci ? ` · 95% CI ${f(ci[0])} to ${f(ci[1])}${unit}` : noCi}${size && ` · ${size}`}`;
 }
 // n_note, when the file has one, says what the unit of n is where that is not the study's own unit ("17 models (9 with a lean)").
-const smallNTag = (h) => (h.small_n ? ` <span class="evidence-tag">Exploratory (n &lt; 20${h.n_note ? `: ${esc(h.n_note)}` : ""})</span>` : "");
+// n_unit does the same inside the line: "n = 9 companies". Each company stands for many replies, so its tag names companies.
+const smallNTag = (h) => (!h.small_n ? "" : ` <span class="evidence-tag">${h.n_unit ? `Few ${esc(h.n_unit)}` : `Exploratory (n &lt; 20${h.n_note ? `: ${esc(h.n_note)}` : ""})`}</span>`);
 
-// One quiet block for a tile: every headline (and per-model result) whose `finding` is this tile's index.
-function tileEvidenceHtml(ev, index) {
+// One quiet block for a tile: every headline (and per-model result) whose `finding` is this tile's index. A line with a unit of
+// its own (n_unit) that only repeats the tile's big number is left out.
+function tileEvidenceHtml(ev, index, big = "") {
   if (!ev) return "";
-  const rows = [...(ev.headlines || []), ...(ev.per_model || [])].filter((h) => h.finding === index);
+  const said = String(big).replace(/<[^>]*>/g, "").trim();
+  const rows = [...(ev.headlines || []), ...(ev.per_model || [])].filter((h) => h.finding === index && !(h.n_unit && headlineText(h) === said));
   if (!rows.length) return "";
   const multi = rows.length > 1;
   const lines = rows.map((h) => `<span class="kf-line">${multi && h.label ? `${esc(h.label)}: ` : ""}${esc(headlineText(h))}${smallNTag(h)}</span>`);
@@ -285,6 +288,8 @@ const modelLabel = (ev, id) => {
   return m ? m.label : id;
 };
 const code = (s) => `<code>${esc(s)}</code>`;
+// Numbers that count companies or models carry their own tag, explained in place of the one about single replies.
+const glossaryFor = (ev) => { const units = [...new Set([...(ev.headlines || []), ...(ev.per_model || [])].filter((h) => h.small_n).map((h) => h.n_unit || ""))]; return units.length && units.every(Boolean) ? GLOSSARY.replace(/<dt>Exploratory \(n &lt; 20\)<\/dt><dd>[^<]*<\/dd>/, units.map((u) => `<dt>Few ${esc(u)}</dt><dd>${u === "companies" ? "The number rests on fewer than 20 companies. One company can move it a lot." : `The number counts fewer than 20 ${esc(u)}. One of them can move it a lot.`}</dd>`).join("")) : GLOSSARY; };
 
 // ---------- plain-language glossary ----------
 // One short disclosure in every run card, so the terms in the tables are explained where they are used.
@@ -292,14 +297,14 @@ const GLOSSARY = `<details class="evidence-glossary" id="how-to-read"><summary>H
 <dt>95% interval (95% CI)</dt><dd>The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.</dd>
 <dt>Wilson interval</dt><dd>The interval for a rate such as 27 of 32. It stays between 0% and 100%.</dd>
 <dt>Newcombe interval</dt><dd>The interval for the difference between two rates.</dd>
-<dt>Bootstrap interval</dt><dd>Re-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.</dd>
+<dt>Bootstrap interval</dt><dd>Re-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.</dd>
 <dt>Welch interval</dt><dd>The interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.</dd>
 <dt>Fisher z interval</dt><dd>The interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.</dd>
 <dt>Task-clustered</dt><dd>Re-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.</dd>
 <dt>Points</dt><dd>Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.</dd>
 <dt>Exploratory (n &lt; 20)</dt><dd>A number from fewer than 20 observations. One reply moves it a lot.</dd>
 <dt>Krippendorff's alpha</dt><dd>How far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.</dd>
-<dt>Cohen's kappa</dt><dd>Agreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.</dd>
+<dt>Cohen's kappa</dt><dd>Agreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.</dd>
 <dt>Mixed judging</dt><dd>Some checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.</dd>
 <dt>Zero self-judging</dt><dd>No judge grades a reply written by a model from its own lab.</dd>
 <dt>Floor effect</dt><dd>Nearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.</dd>
@@ -459,6 +464,13 @@ function rejudgeBlock(ev, root = ROOT) {
 }
 
 // ---------- run card ----------
+/** Changes to the plan: a list with the date said once when three or more fall on one day, else one after another. */
+function amendmentsText(xs) {
+  if (!xs.length) return "";
+  const ended = (x) => (/[.!?]$/.test(x) ? x : `${x}.`), parts = xs.map((x) => /^(\d{4}-\d\d-\d\d): ([\s\S]+)$/.exec(x));
+  if (xs.length > 2 && parts.every((p) => p && p[1] === parts[0][1])) return `. Changes and corrections, all on ${shortDate(parts[0][1])}: <ul class="evidence-changes">${parts.map((p) => `<li>${esc(ended(p[2]))}</li>`).join(" ")}</ul>`;
+  return `. Amendments: ${esc(xs.map(ended).join(" "))}`;
+}
 function runCardSection(ev, root = ROOT) {
   if (!ev) return null;
   const rows = [];
@@ -469,13 +481,13 @@ function runCardSection(ev, root = ROOT) {
     rows.push(["Collected", esc(e && e !== s ? `${shortDate(s)} to ${shortDate(e)}` : shortDate(s))]);
   }
   if (ev.n_total != null) rows.push(["Sample", `${esc(Number(ev.n_total).toLocaleString("en-US"))}${ev.unit ? " " + esc(pluralUnit(ev.unit, ev.n_total)) : ""}`]);
-  if (ev.cost_usd != null && Number.isFinite(Number(ev.cost_usd))) rows.push(["Cost", `$${Number(ev.cost_usd).toFixed(2)} in model calls`]);
+  if (ev.cost_usd != null && Number.isFinite(Number(ev.cost_usd))) rows.push(["Cost", `$${Number(ev.cost_usd).toFixed(2)} in model calls${ev.cost_note ? `, ${esc(ev.cost_note)}` : ""}`]);
   if (ev.preregistration && ev.preregistration.url) {
-    rows.push(["Pre-specified plan", `<a href="${escAttr(ev.preregistration.url)}">${esc(ev.preregistration.date ? `Committed ${shortDate(ev.preregistration.date)}` : "Plan")}</a>${(ev.preregistration.amendments || []).length ? `. Amendments: ${esc(ev.preregistration.amendments.map((x) => (/[.!?]$/.test(x) ? x : `${x}.`)).join(" "))}` : ""}`]);
+    rows.push(["Pre-specified plan", `<a href="${escAttr(ev.preregistration.url)}">${esc(ev.preregistration.date ? `Committed ${shortDate(ev.preregistration.date)}` : "Plan")}</a>${amendmentsText(ev.preregistration.amendments || [])}`]);
   }
   const parts = [];
   parts.push(`<p>What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".</p>`);
-  parts.push(GLOSSARY);
+  parts.push(glossaryFor(ev));
   if (rows.length) parts.push(table("Run card", ["Item", "Detail"], rows));
 
   if ((ev.models || []).length) {
@@ -504,9 +516,11 @@ function runCardSection(ev, root = ROOT) {
     const jrows = [];
     if (tier && TIER_TEXT[tier]) jrows.push(["Tier", `${esc(TIER_TEXT[tier])} (<a href="/methods#judging">how studies are judged</a>)`]);
     jrows.push(["Type", esc(JUDGE_TYPE[j.type] || humanize(j.type) || "not recorded")]);
+    // A study scored by code alone has no judge to describe: no blinding, no family, no agreement.
+    const noJudge = j.type === "deterministic" && !(j.models || []).length && !(j.reliability || []).length;
     if ((j.models || []).length) jrows.push([j.models.length > 1 ? "Judge models" : "Judge model", j.models.map((m) => code(m)).join(", ")]);
-    jrows.push(["Blind to model and arm", j.blind === true ? "Yes" : j.blind === false ? "No" : "not recorded"]);
-    jrows.push(["Shares a family with a tested model", (j.family_overlap || []).length ? esc(j.family_overlap.map((id) => modelLabel(ev, id)).join(", ")) : (j.models || []).length > 1 ? "No judge graded a reply from its own developer" : "No tested model shares the judge's family"]);
+    if (!noJudge) jrows.push(["Blind to model and arm", j.blind === true ? "Yes" : j.blind === false ? "No" : "not recorded"]);
+    if (!noJudge) jrows.push(["Shares a family with a tested model", (j.family_overlap || []).length ? esc(j.family_overlap.map((id) => modelLabel(ev, id)).join(", ")) : (j.models || []).length > 1 ? "No judge graded a reply from its own developer" : "No tested model shares the judge's family"]);
     parts.push(table("Judge", ["Item", "Detail"], jrows));
     if ((j.reliability || []).length) {
       parts.push(table("Judge agreement as published by the study", ["Label", "Metric", "Value", "Units rated"], j.reliability.map((r) => [
@@ -520,6 +534,7 @@ function runCardSection(ev, root = ROOT) {
     if (!(j.reliability || []).length) {
       parts.push(rj
         ? `<p>The original run did not measure how well its judge agrees with other graders. A second jury has since re-graded the same replies:</p>`
+        : noJudge ? `<p>No AI judge was used. Code read and counted every answer${j.exception ? `, with one exception. ${esc(j.exception)}` : "."}</p>`
         : `<p>This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.</p>`);
     }
     if (rj) parts.push(rj);

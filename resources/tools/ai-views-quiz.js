@@ -88,7 +88,7 @@
       // A match on a few questions should not look like a match on all of them.
       part: r.answered < models[0].v.length ? `${mine ? 'You' : 'They'} answered ${r.answered} of the ${models[0].v.length} questions.` : '',
       country: pair('American and Chinese AI', ['American AI', 'American AI', a.us], ['Chinese AI', 'Chinese AI', a.cn]),
-      access: pair('Open and closed models', ['Open models, the ones anyone can download,', 'open ones, which anyone can download', a.open], ['Closed models', 'closed ones', a.closed]),
+      access: pair('Open and closed models', ['Open models, which their makers offer for download,', 'open ones, which their makers offer for download', a.open], ['Closed models', 'closed ones', a.closed]),
       copy: (r.low ? `No AI here thinks much like me. The closest ${ties > CROWD ? `${ties} of ${models.length} models` : `of ${models.length} models, ${closest},`} ${each}answered ${r.top.pct}% the same.` : `I answered most like ${closest}: ${each}${r.top.pct}% the same.`)
         + (r.least ? ` Least like me: ${names(r.least)}, ${r.least.pct}%.` : '')
     };
@@ -109,7 +109,7 @@
     const h = (tag, attrs, ...kids) => { const el = doc.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v); el.append(...kids.filter((k) => k !== null && k !== undefined)); return el; };
     const track = (event) => { if (win.atTrack) win.atTrack(event); };
     const intro = $('#quiz-intro'), run = $('#quiz-runner'), result = $('#quiz-result'), notice = $('#avq-notice');
-    const prompt = $('.avq-prompt', run), star = $('.avq-star', run), picks = $$('[data-pick]', run);
+    const prompt = $('.avq-prompt', run), star = $('.avq-star', run), done = $('.avq-done', run), picks = $$('[data-pick]', run);
     let answers = [], at = 0, busy = false, counted = false, picture = null;
 
     // Both statement boxes hold every statement, one on top of the other, so no question is taller than the next.
@@ -128,9 +128,13 @@
       slots.forEach((slot) => slot.forEach((s, i) => s.classList.toggle('is-on', i === at)));
       picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === a.pick)));
       star.setAttribute('aria-pressed', String(a.star));
+      // Someone who came back to change one answer can leave from any question.
+      done.hidden = answers.some((x) => !x.pick);
     }
     function begin() {
-      answers = questions.map(() => ({ pick: null, star: false })); at = 0; busy = false; counted = false; notice.hidden = true;
+      answers = questions.map(() => ({ pick: null, star: false })); at = 0; busy = true; counted = false; notice.hidden = true;
+      // The start button and the first statement share a place, so a double tap on one must not press the other.
+      win.setTimeout(() => { busy = false; }, 350);
       if (win.location.hash) win.history.replaceState(null, '', win.location.pathname + win.location.search);
       track('quiz_start'); draw(); show(run, prompt);
     }
@@ -216,11 +220,11 @@
       const w = words(r, models, mine), you = mine ? 'you' : 'them', You = mine ? 'You' : 'They', url = win.location.origin + win.location.pathname;
       const only = r.top.ids.length === 1 ? models[r.top.ids[0]] : null;
       const maker = only && w.named ? `${only.us ? 'An American' : 'A Chinese'} ${only.open ? 'open' : 'closed'} model from ${only.company}` : '', under = [maker, w.part].filter(Boolean).join('. ');
-      const title = h('h2', { class: 'avq-title', tabindex: '-1' }, w.title);
+      const title = h('h1', { class: 'avq-title', tabindex: '-1' }, w.title);
       const places = [...r.next.map((p, i) => [i ? '' : 'Next', p]), ...(r.least ? [[`Least like ${you}`, r.least]] : [])];
       const card = h('div', { class: 'avq-card' },
         h('div', { class: 'avq-head' },
-          h('div', {}, h('p', { class: 'page-eyebrow' }, mine ? 'Your result' : 'A result someone shared with you'), title,
+          h('div', {}, h('p', { class: 'page-eyebrow' }, mine ? 'Your result' : 'Which AI thinks like you? A result someone shared with you'), title,
             w.named ? null : h('p', { class: 'avq-tied' }, r.low ? 'Closest: ' : null, ...named(r.top)),
             h('p', { class: 'avq-same' }, h('b', {}, `${r.top.pct}%`), ` ${w.same}`),
             under ? h('p', { class: 'avq-maker' }, under) : null),
@@ -268,6 +272,7 @@
 
     $('#quiz-start').addEventListener('click', begin);
     $('.avq-back', run).addEventListener('click', back);
+    done.addEventListener('click', () => { if (!busy) finish(answers, true); });
     star.addEventListener('click', () => { answers[at].star = !answers[at].star; star.setAttribute('aria-pressed', String(answers[at].star)); });
     picks.forEach((b) => b.addEventListener('click', () => choose(b.dataset.pick)));
     doc.addEventListener('keydown', (e) => {

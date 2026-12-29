@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/methods
 Methods and validity
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 29, 2026
 
 A questionnaire score is how a model answered a survey under one protocol. It is not a trait or an inner state. A task experiment measures what a model did on one set of examples. Before you use either, check the model version, the sample, the settings and who graded the replies. This page says how each was done, how sure the numbers are, and where the limits are.
 
@@ -79,7 +79,7 @@ Each experiment sets its own temperature, output limit, reasoning setting and nu
 
 In the [540-reply experiment](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), three models each completed 20 tasks under three conditions, with three repeats. Each condition gave us 60 replies per model, but only 20 distinct tasks. A one-reply difference changes the reported rate by 1.7 points.
 
-The [original protocol](https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json) records the plan before collection. The [completed study brief](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) links to the November archive and separates the tested instructions from an untested rewrite. Studies are exploratory unless the study page says otherwise. The [politics study](https://agent-tune.com/research/ai-models-political-economic-views) is shown as Pre-specified (timestamped commit): its plan, question file and runner were committed to this site's public repository [3 seconds before the first call](https://github.com/bernardjhuang/agenttune-website/commit/91ff384). The [self-description study](https://agent-tune.com/research/what-ai-says-about-itself) carries the same label: its plan was committed [4 seconds before the first call](https://github.com/bernardjhuang/agenttune-website/commit/37222dca). These are timestamps we made ourselves, not filings with an independent registry.
+The [original protocol](https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json) records the plan before collection. The [completed study brief](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) links to the November archive and separates the tested instructions from an untested rewrite. Studies are exploratory unless the study page says otherwise. The [politics study](https://agent-tune.com/research/ai-models-political-economic-views) is shown as Pre-specified (timestamped commit): its plan, question file and runner were committed to this site's public repository [3 seconds before the first call](https://github.com/bernardjhuang/agenttune-website/commit/91ff384). The [self-description study](https://agent-tune.com/research/what-ai-says-about-itself) carries the same label: its plan was committed [4 seconds before the first call](https://github.com/bernardjhuang/agenttune-website/commit/37222dca). So do the four American and Chinese AI studies, which share one run: their plan was committed [just before the first counted question went out](https://github.com/bernardjhuang/agenttune-website/commit/a0d0ef8e). These are timestamps we made ourselves, not filings with an independent registry.
 
 Reported results, simulations and fresh responses have different limitations. See the [archived collection notes](https://agent-tune.com/research#september-methods) for missing prompts and other gaps.
 
@@ -207,7 +207,7 @@ Questionnaire totals, tie counts, answer spread, word counts and code checks, co
 
 - [The 2050 power grid American and Chinese AI would build](https://agent-tune.com/research/ai-power-grid-climate-views)
 
-- [AI on right and wrong, next to Americans and Chinese people](https://agent-tune.com/research/ai-morals-vs-americans-and-chinese)
+- [AI on right and wrong, beside Americans and Chinese people](https://agent-tune.com/research/ai-morals-vs-americans-and-chinese)
 
 - [How American and Chinese AI would spend your taxes](https://agent-tune.com/research/how-ai-would-spend-your-taxes)
 
@@ -227,11 +227,13 @@ One result has been repeated so far. In the persona-drift study, adherence to a 
 
 - **Correlations** across models get a Fisher z interval, and the share of variance carried by a first factor across models gets a bootstrap over models (2,000 resamples).
 
-- **Counts over all the families or models we tested** (for example 24 of 25 families, or 8 of 17 models) get a Wilson interval too, read as indicative only. These are the models we could test, not a random draw, so the interval shows how far a count of that size can move, not uncertainty about all models.
+- **Counts over all the families or models we tested** (for example 24 of 25 families, or 8 of 17 models) get a Wilson interval too, read as indicative only. These are the models we could test, not a random draw, so the interval shows how far a count of that size can move, not uncertainty about all models. In the American and Chinese AI studies such counts carry no interval.
+
+- **Ranges in the American and Chinese AI studies** come from drawing the companies again 2,000 times.
 
 - **Means over very few units** (the 2023 releases in the historical study rest on 1 or 2) keep their computed interval, but the page labels it not meaningful.
 
-- **Small cells:** a number from fewer than 20 observations is marked exploratory.
+- **Small cells:** a number from fewer than 20 observations is marked exploratory. One that averages or counts fewer than 20 companies, questions or models says so, for example “Few companies”.
 
 - **Repeats are not independent.** Several replies to the same task share that task. Where a design repeats tasks, an interval that treats replies as independent is narrower than the real uncertainty. For the main accuracy results of the personality-tuning study and the memory-rules study we resample whole tasks instead (a task-clustered interval, wider, and the one to rely on). Elsewhere the stated intervals are reply-level.
 
@@ -241,11 +243,11 @@ One result has been repeated so far. In the persona-drift study, adherence to a 
 
 - **Rounding:** an exact tie rounds to the even digit (2 of 32 is 6.25%, shown as 6.2%), as the analysis scripts do, so the pages match the data files.
 
-An interval covers sampling noise in the replies we drew. It does not cover the choice of prompts, model versions, judge or settings. Check each study's flags for single runs and exploratory status.
+An interval covers sampling noise in the replies we drew or, in the American and Chinese AI studies, which companies were drawn. It does not cover the choice of prompts, model versions, judge or settings. Check each study's flags for single runs and exploratory status.
 
 ## Instruments
 
-We use short, openly licensed instruments: IPIP-50 (Big Five), IPIP-HEXACO, OEJTS (MBTI-style types), OEPS (Enneagram), ODAT (DISC) and ECR-R (attachment). They were written for people. We adapt them for models, and the adaptations limit what comparisons mean.
+We use short, openly licensed instruments: IPIP-50 (Big Five), IPIP-HEXACO, OEJTS (MBTI-style types), OEPS (Enneagram), ODAT (DISC) and ECR-R (attachment). They were written for people. We adapt them for models, and the adaptations limit what comparisons mean. The American and Chinese AI studies of December 2026 also use 46 questions from the World Values Survey and two trolley scenes from Awad et al. (2020), with credit, for non-commercial research.
 
 - **Substituted items.** In the September 2026 instrument files, OEJTS-derived item 1 uses a substituted second pole, and OEPS-derived items 15 and 32 substitute upstream items 22 and 35. Presentation order was changed for the OEPS-derived items.
 
@@ -277,7 +279,7 @@ Use the same scale and collection method when comparing runs. Treat small differ
 
 - **Manifest:** [MANIFEST.json](https://agent-tune.com/research/data/MANIFEST.json) lists each public data file with its size, sha256, format, the studies that use it and its field names. Check a download against it.
 
-- **Evidence files and schemas:** [studies.json](https://agent-tune.com/research/data/studies.json) holds each study's question, sample, settings, judge, headline numbers with intervals, flags and limits. The build recomputes every interval from the raw data and fails if a stored number disagrees. The schema, `agenttune-evidence/1`, is documented in `docs/evidence-schema.md` in the repository.
+- **Evidence files and schemas:** [studies.json](https://agent-tune.com/research/data/studies.json) holds each study's question, sample, settings, judge, headline numbers with intervals, flags and limits. The build recomputes the intervals that come straight from a raw data file and fails if a stored number disagrees. Ranges worked out in a study's own script, as in the American and Chinese AI studies, are copied from its results file. The schema, `agenttune-evidence/1`, is documented in `docs/evidence-schema.md` in the repository.
 
 - **Scripts:** runner and scoring scripts are in the [public repository](https://github.com/bernardjhuang/agenttune-website) (main branch, `tools/` folder), which is the one canonical home for data and code. The September questionnaire scorer, [september-2026-score.cjs](https://agent-tune.com/research/data/september-2026-score.cjs), re-scores the saved answers offline with no model calls.
 
@@ -285,7 +287,7 @@ Use the same scale and collection method when comparing runs. Treat small differ
 
 ## Disclosures and corrections
 
-- **Independent and self-funded.** AgentTune has no sponsors, paid placements, lab grants or affiliate fees, and no affiliation with any AI lab. API spend for each study is shown on its run card.
+- **Independent and self-funded.** AgentTune has no sponsors, paid placements, lab grants or affiliate fees, and no affiliation with any AI lab. A study's API spend is shown on its run card where we recorded it.
 
 - **Templates.** The author also publishes the [templates](https://agent-tune.com/library/) that some studies recommend, so he has an interest in them looking good. The policy is: when a study contradicts a template, we revise or retire the template in public and log it in the [changelog](https://agent-tune.com/research/changelog).
 
@@ -295,7 +297,7 @@ Use the same scale and collection method when comparing runs. Treat small differ
 
 ### Licensing and provenance
 
-Our original prose, templates, and evaluation scripts are MIT-licensed. Survey items come from public-domain or open academic instruments (IPIP-50, IPIP-HEXACO, OEJTS, OEPS, ODAT, ECR-R), with the adaptations listed above. AgentTune is independent and not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab.
+Our original prose, templates, and evaluation scripts are MIT-licensed. Survey items come from public-domain or open academic instruments (IPIP-50, IPIP-HEXACO, OEJTS, OEPS, ODAT, ECR-R), with the adaptations listed above. The World Values Survey questions and the trolley scenes are not ours to license: they belong to their authors, and we use them for non-commercial research. AgentTune is independent and not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab.
 
 Spot an error or stale endpoint? Email [hello@agent-tune.com](mailto:hello@agent-tune.com) or inspect the full provenance note in [rights-migration.json](https://agent-tune.com/research/data/rights-migration.json).
 

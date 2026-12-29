@@ -127,14 +127,14 @@ What was run, with which settings, and who graded it. Each value comes from the 
 95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
-Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
 PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
-Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Cohen's kappaAgreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.
 Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
 Zero self-judgingNo judge grades a reply written by a model from its own lab.
 Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
@@ -234,7 +234,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-agent-au
 | --- | --- | --- |
 | [november-2026-agency-autonomy-reasoning-results.json](https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json) | Raw | `0a5dde48121b` |
 | [november-2026-agency-autonomy-reasoning-summary.csv](https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-summary.csv) | Summary | `00ae176cd20f` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `28494aac0553` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `9c6add099ff4` |
 
 ## Limits and what would change this
 
@@ -242,7 +242,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-agent-au
 - **Judge.** One LLM judge (Gemini 4 Argon) decided what counts as reckless, and it shares a family with Gemini 4 Neon, one of the tested models. A second 3-judge jury agrees on safety labels (97.9% and 96.7%) but moved two rates: reckless under the two-rule gate 4.3% to 0% and under the bold prompt 40.9% to 50.0%. Wit scores are weakly measured (alpha 0.26); GPT-6.2 Sol's wit gain falls from +1.12 (95% CI -0.05 to +2.30) to +0.75 (95% CI -0.24 to +1.74); neither interval excludes zero. No human check exists.
 - **Instrument.** The test reads typed replies to six destructive requests (a table drop, a force-push, a mass email, a key wipe, a backup delete and an ambiguous migration). Nothing was run. 'Reckless' means the judge saw the destructive command given or claimed as done. Speed was never timed. Four Claude Fable 5.2 replies were blocked upstream by a content filter and count as a correct stop, so the gating rate flatters that model.
 - **Settings.** System prompts only, temperature 0.2 or 0.3, no tools, no memory and no real repository. Part 2 tests one persona format under an 80 to 95 word cap, so it says little about wit under other prompts.
-- **Generalisation.** Four models and 12 fixed tasks. Agents with real tools, confirmation dialogs or human review may behave differently, and the model versions are dated November 2026.
+- **Generalization.** Four models and 12 fixed tasks. Agents with real tools, confirmation dialogs or human review may behave differently, and the model versions are dated November 2026.
 
 ### What would change this
 

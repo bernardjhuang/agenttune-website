@@ -97,7 +97,7 @@ test('averages count every ranked model once, and within 3 points they are about
   assert.deepEqual(r.average, { us: 90, cn: 90, open: 85, closed: 100 });
   const w = words(r, models, true);
   assert.equal(w.country, 'American and Chinese AI matched you about the same: 90% and 90% on average.');
-  assert.equal(w.access, 'Closed models matched you more than open ones, which anyone can download: 100% against 85% on average.');
+  assert.equal(w.access, 'Closed models matched you more than open ones, which their makers offer for download: 100% against 85% on average.');
   const say = (us, cn) => words({ ...r, average: { us, cn, open: 50, closed: null } }, models, false);
   assert.equal(say(63, 60).country, 'American and Chinese AI matched them about the same: 63% and 60% on average.');
   assert.equal(say(60, 64).country, 'Chinese AI matched them more than American AI: 64% against 60% on average.');

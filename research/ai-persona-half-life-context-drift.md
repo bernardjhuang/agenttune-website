@@ -162,14 +162,14 @@ What was run, with which settings, and who graded it. Each value comes from the 
 95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
-Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
 PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
-Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Cohen's kappaAgreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.
 Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
 Zero self-judgingNo judge grades a reply written by a model from its own lab.
 Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
@@ -267,7 +267,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-persona-
 | --- | --- | --- |
 | [november-2026-persona-halflife-results.json](https://agent-tune.com/research/data/november-2026-persona-halflife-results.json) | Raw | `9c111109fdfe` |
 | [november-2026-persona-halflife-summary.csv](https://agent-tune.com/research/data/november-2026-persona-halflife-summary.csv) | Summary | `991df56b282b` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `28494aac0553` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `9c6add099ff4` |
 | [results.json](https://agent-tune.com/research/data/persona-drift-replication/results.json) | Raw | `8c4c380963a6` |
 | [summary.csv](https://agent-tune.com/research/data/persona-drift-replication/summary.csv) | Summary | `38ab022ab20a` |
 
@@ -288,7 +288,7 @@ Each depth is a separate test with simulated filler turns, not one chat followed
 - **Judge.** Original run: one LLM judge (Gemini 4 Argon), which shares a family with Gemini 4 Neon. A second jury of 3 labs re-graded it and gave the same number on all 8 headline checks; correctness agreement was lower (alpha 0.64). Replication: the 3-lab jury only, so its judged checks are not strictly like for like with the original's. The single-judge and family-overlap flags describe the original run.
 - **Instrument.** Adherence is the mean of four checks (verdict tag, word limit, no fluff, risk voice) per reply; correctness is reported separately and is not in the score. The drift is measured on one style contract and four coding questions. Claude Fable 5.2 often misses the 75-word limit at every depth, which is a length problem and not drift.
 - **Settings.** Temperature 0.3 was sent in both runs, but OpenRouter lists no temperature support for GPT-6.2 Sol and Claude Fable 5.2, so it may have been ignored for them. One fresh chat per probe, minimal or no reasoning, one scripted filler order. Only the prose arm was replicated; the checklist and reminder arms were not, so their turn-8 results are one run.
-- **Generalisation.** Four model ids on one date and about 10,000 tokens at most. Other depths, filler, system prompts, longer contexts, memory tools and apps that re-send instructions each turn were not tested.
+- **Generalization.** Four model ids on one date and about 10,000 tokens at most. Other depths, filler, system prompts, longer contexts, memory tools and apps that re-send instructions each turn were not tested.
 
 ### What would change this
 

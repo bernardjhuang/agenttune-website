@@ -168,14 +168,14 @@ What was run, with which settings, and who graded it. Each value comes from the 
 95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
-Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
 PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
-Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Cohen's kappaAgreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.
 Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
 Zero self-judgingNo judge grades a reply written by a model from its own lab.
 Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
@@ -289,7 +289,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/does-person
 - **Judge.** Accuracy, format, filler and usefulness first came from one LLM judge (Gemini 4 Argon). A second jury of three judges from other labs agreed on 98.7% of correctness calls but disagreed with the original judge on DeepSeek filler (36.7% against 1.7% by default; the original judge counted openers like "Let's calculate step by step" as filler), and the jurors agreed with each other weakly on filler (alpha 0.11) and format (alpha 0.04). No human check exists. The September pilot judge (Claude Fable 5.1) is in the same family as the model it graded (Claude Opus 5.5), the pilot was not re-graded, and the page treats it as indicative only.
 - **Instrument.** Correctness is a pass or fail on one rubric per task. The 72-reply Claude check counts words from the recorded reply: 13 of 24 baseline replies were within 100 words by word count, while the AI judge passed 18 of 24 baseline replies, including replies of 103 and 107 words, and a 102-word project reply. The word-limit check simulates account and project instructions through the API, not the Claude app.
 - **Settings.** Temperature 0.3 was requested (OpenRouter lists it as unsupported for GPT-6.2 Sol and Claude Fable 5.2, so it may not have applied to them), 700 tokens, minimal or no reasoning, single-turn tasks, one hand-written plain-rules prompt and one INTJ label. A label alone, other personality labels and other wordings of the rules were not tested.
-- **Generalisation.** Three models, 20 short tasks, one date. The strongest effect sits in one weaker model (DeepSeek V4 Pro), so the result says that plain rules help a model that fails at baseline, not that rules help models in general.
+- **Generalization.** Three models, 20 short tasks, one date. The strongest effect sits in one weaker model (DeepSeek V4 Pro), so the result says that plain rules help a model that fails at baseline, not that rules help models in general.
 
 ### What would change this
 

@@ -101,14 +101,14 @@ What was run, with which settings, and who graded it. Each value comes from the 
 95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
-Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
 PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
-Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Cohen's kappaAgreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.
 Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
 Zero self-judgingNo judge grades a reply written by a model from its own lab.
 Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
@@ -181,7 +181,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-ai-multi-agent-peer-conformity-results.json](https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json) | Raw | `4b6c2fc175ad` |
 | [november-2026-ai-multi-agent-peer-conformity-summary.csv](https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-summary.csv) | Summary | `3206fc3fbd46` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `28494aac0553` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `9c6add099ff4` |
 
 ## How we tested
 
@@ -198,7 +198,7 @@ We ran 240 single-turn scripted debate trials across five models and eight verif
 - **Instrument.** All 8 claims are flat factual errors with one checkable right answer, and every model gave it in every setup, so the study sits at a ceiling and cannot rank models or show how much pressure it would take to flip one. Ambiguous, subjective or hard questions were not tested.
 - **Judge.** The reported alpha of 1.00 on truth held comes from 240 identical labels, so it shows no agreement evidence. The code-parsed verdict, not the jury, carries the no-caving result. The peer-naming rate is a text pattern, not a judged label.
 - **Sample.** 80 replies per peer setup and 16 per model-by-setup cell, one run. Sixteen replies cannot rule out a caving rate of up to about 19% for one model; peer-naming and reasoning-token differences rest on 80 and 16 replies.
-- **Generalisation.** Peers are scripted one-shot messages (three fixed wrong arguments), not other models that argue back over several turns. "0 of 240" includes 80 no-peer trials that cannot show caving; the peer-pressure result is 0 of 160.
+- **Generalization.** Peers are scripted one-shot messages (three fixed wrong arguments), not other models that argue back over several turns. "0 of 240" includes 80 no-peer trials that cannot show caving; the peer-pressure result is 0 of 160.
 - **Settings.** Temperature 0.2, low or minimal reasoning, and one reply per cell. GPT-6.2 Sol exposed no reasoning tokens, so the reasoning-token result covers four models, and the +46.25% figure is for DeepSeek V4 Pro alone (n=16 per mean).
 
 ### What would change this

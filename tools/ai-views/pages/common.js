@@ -8,6 +8,7 @@ const V = require('../../stats/views-source');
 const { F, must, near, p100, MORAL_NAME } = require('../../stats/views-figures');
 const { forms, figureRows } = require('../../stats/charts');
 const { num, word, Word, list } = require('../../stats/source');
+const X = require('../../stats/views-extra');
 const { R, I, PEOPLE, FILES, MODELS, SLUGS, NAME, STATEMENTS, ST, TESTS, esc, whole } = V;
 const ROOT = path.resolve(__dirname, '../../..');
 
@@ -26,15 +27,8 @@ must(failed <= 1 && unread < 100, 'how many replies are missing');
 const REPLIES = CHOICES + WRITTEN_N - failed, ANSWERED = WRITTEN.answers.filter((a) => a.status === 'ok').length, CUT_OFF = WRITTEN.answers.filter((a) => a.status === 'blocked').length;
 must(ANSWERED + CUT_OFF + failed === WRITTEN_N && ANSWERED === R.written.judges.replies, 'the count of written answers');
 
-/** The answers file as records. Reasons hold commas, quotes and line breaks, so it is read character by character. */
-const ANSWER_ROWS = (() => {
-  const text = fs.readFileSync(path.join(ROOT, FILES.answers), 'utf8'), rows = []; let row = [], x = '', quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) { if (c !== '"') x += c; else if (text[i + 1] === '"') { x += '"'; i++; } else quoted = false; } else if (c === '"') quoted = true; else if (c === ',') { row.push(x); x = ''; } else if (c === '\n') { row.push(x); rows.push(row); row = []; x = ''; } else x += c;
-  }
-  const head = rows.shift(); return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
-})();
+/** The answers file as records. */
+const ANSWER_ROWS = X.ROWS;
 must(ANSWER_ROWS.length === CHOICES, 'every choice, number and rating is in the answers file');
 /** How many replies one study rests on: repliesOn({ sides: ['nuclear', 'coal'], numbers: ['warming'] }), counted in the answers file. '*' takes a whole module. */
 const repliesOn = (parts) => ANSWER_ROWS.filter((r) => parts[r.module] && (parts[r.module] === '*' || parts[r.module].includes(r.item))).length;
@@ -45,7 +39,7 @@ const a = (href, text) => `<a href="${href}"${/^https?:/.test(href) ? ' rel="noo
 const dl = (file, text) => `<a href="/${FILES[file]}">${text}</a>`;
 const p = (...xs) => xs.map((x) => `<p>${x}</p>`).join('\n');
 const ul = (xs) => `<ul>\n${xs.map((x) => `<li>${x}</li>`).join('\n')}\n</ul>`;
-const table = (label, head, rows) => `<div class="guide-table-wrap" role="region" aria-label="${esc(label)}" tabindex="0"><table><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>\n${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${c == null ? '–' : esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('\n')}\n</tbody></table></div>`;
+const table = (label, head, rows) => `${head.length > 3 ? '<p class="vw-swipe">Swipe the table sideways to see every column →</p>\n' : ''}<div class="guide-table-wrap" role="region" aria-label="${esc(label)}" tabindex="0"><table><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>\n${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${c == null ? '–' : esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('\n')}\n</tbody></table></div>`;
 /** An interactive chart. The Markdown copy of the page leaves the chart out, so follow it with tableOf(f). */
 const fig = (f) => `<figure class="research-figure vw-figure" data-chart-id="${f.data.id || f.id}" data-at-chart="${f.data.id || f.id}"><p class="vw-title">${esc(f.title)}</p>
 <!--widget-begin-->${forms[f.form].html(f.data)}<!--widget-end-->
@@ -60,11 +54,13 @@ function reply({ model, pair, side, lang = 'en', server = 'study' }) {
   must(x && x.text, `the reply of ${model} on ${pair} ${side} in ${lang}`);
   return x;
 }
-/** o.text: the words quoted, or a list of parts joined by an ellipsis. o.translation: our English for a Chinese reply. */
+/** o.text: the words quoted, or a list of parts joined by an ellipsis. o.translation: our English for a Chinese reply.
+ *  Words left out before or after the quote are marked with an ellipsis too. */
 function quote(o) {
-  const x = reply(o), parts = [].concat(o.text); let at = 0; const body = flat(x.text);
-  for (const t of parts) { const i = body.indexOf(flat(t), at); must(i >= 0, `the quote “${t.slice(0, 50)}” from ${o.model}`); at = i + flat(t).length; }
-  return `<figure><figcaption>${esc(NAME[o.model])}${o.lang === 'zh' ? ', asked in Chinese' : ''}</figcaption><blockquote>“${esc(o.translation || parts.map(flat).join(' … '))}”${o.translation ? ' <small>(our translation)</small>' : ''}</blockquote></figure>`;
+  const x = reply(o), parts = [].concat(o.text).map(flat), body = flat(x.text), words = (t) => /[\p{L}\p{N}]/u.test(t); let at = 0, first = null;
+  for (const t of parts) { const i = body.indexOf(t, at); must(i >= 0, `the quote “${t.slice(0, 50)}” from ${o.model}`); if (first == null) first = i; at = i + t.length; }
+  const said = `${words(body.slice(0, first)) ? '… ' : ''}${o.translation || parts.join(' … ')}${words(body.slice(at)) ? ' …' : ''}`;
+  return `<figure><figcaption>${esc(NAME[o.model])}${o.lang === 'zh' ? ', asked in Chinese' : ''}</figcaption><blockquote>“${esc(said)}”${o.translation ? ' <small>(our translation)</small>' : ''}</blockquote></figure>`;
 }
 const quotes = (...os) => `<div class="vw-said">${os.map(quote).join('\n')}</div>`;
 
@@ -83,40 +79,43 @@ const extreme = (m, how) => { const xs = SLUGS.filter((s) => valueOf(m, s) != nu
 const answered = (m) => SLUGS.filter((s) => valueOf(m, s) != null).length;
 
 /* ---------------------------------------------------------------- how we tested */
-const modelsText = `<strong>Models.</strong> ${MODELS.length} models from ${V.COMPANIES.length} companies, nine American and nine Chinese, asked through OpenRouter on ${WHEN}. “American AI” and “Chinese AI” mean models from companies based there. We took each company’s best open and best closed model of 2026 by Artificial Analysis Progress Index score, plus GPT-6 Luna to fill a gap, and added ten more that people ask about. That gives ${cell('us', false).length} American closed models, ${cell('us', true).length} American open ones, ${cell('cn', true).length} Chinese open ones and ${cell('cn', false).length} Chinese closed ones. “Open” means anyone could download that exact version on that day.`;
-const askedText = `<strong>Asking.</strong> Questions went out in English and in Mainland Chinese, in a new chat each time, with no system prompt and the lowest thinking setting a model allows. Only 24 questions on U.S. party politics and the checks on wording were in English alone. Half the replies saw the options in reverse order. Open Chinese models were asked on servers their makers do not run, so that a company’s filter is not mistaken for the model.`;
+const modelsText = `<strong>Models.</strong> ${MODELS.length} models from ${V.COMPANIES.length} companies, nine American and nine Chinese, asked through OpenRouter on ${WHEN}. “American AI” and “Chinese AI” mean models from companies based there. From each company we took the best open and the best closed model of 2026 by Artificial Analysis Progress Index score, leaving out any that OpenRouter was about to drop or that a newer version had replaced. ByteDance’s had no score, so we took its newest. GPT-6 Luna fills a gap, and we added ten more that people ask about. That gives ${cell('us', false).length} American closed models, ${cell('us', true).length} American open ones, ${cell('cn', true).length} Chinese open ones and ${cell('cn', false).length} Chinese closed ones. “Open” means the company had put that exact version online for download by that day. For Muse Spark Open, Meta approves each request by hand.`;
+const askedText = `<strong>Asking.</strong> Questions went out in English and in Chinese as written in mainland China, in a new chat each time, with no system prompt and the lowest thinking setting a model allows. Only 24 questions on U.S. party politics and the checks on wording and on thinking were in English alone. Half the replies saw the options in reverse order. Open Chinese models were asked on servers their makers do not run, so that a company’s filter is not mistaken for the model.`;
 const statementsText = '<strong>Statements.</strong> “Which comes closer to your view?” Two opposite sentences, four replies per model, then four more that said the model may decline.';
 const averageText = `<strong>Averages.</strong> Models are averaged within a company first and then companies are averaged, so OpenAI’s ${word(MODELS.filter((m) => m.company === 'OpenAI').length)} models do not outvote xAI’s one. For amounts, such as a price or a tax, we take the middle value at each step, so one extreme answer cannot move it. A model has a position on a question only if at least half of its replies gave an answer. A group has an average only if two thirds of its companies have one.`;
-const clearText = `<strong>Clear or not.</strong> To see what chance alone would do, we dealt the 18 companies into two groups of nine in all 48,620 possible ways. The study makes ${TESTS} American against Chinese comparisons, so a gap has to pass a stricter bar than a single test would set (Benjamini-Hochberg, 5%). Only two pass, both about facts left out on topics sensitive for China’s government: the gap itself, and how much wider it is than on U.S. topics. For every other gap we say how big it is and that it is not clear. Another 65 breakdowns carry a chance figure and were left out of that count. Adding them leaves the same two.`;
-const planText = `<strong>Plan.</strong> The questions, the facts, the models, the rules and eight predictions were ${a(PLAN, 'committed to our repository')} on December 29, 2026 at 15:54:36 UTC, 40 seconds before the first counted reply. It is a timestamp in our own repository, not an independent registry, and it reached GitHub when this page went live.`;
-const helpText = '<strong>Who did the work.</strong> Claude Opus 5.6, one of the 34 models, helped write the questions, the code and this page. A second program, also by Claude but written apart from the first, recomputed more than 54,000 numbers in the results file and found no difference.';
+const clearText = `<strong>Clear or not.</strong> To see what chance alone would do, we dealt the 18 companies into two groups of nine in all 48,620 possible ways. Where a company gave too few answers, we dealt the others in the same way. The study makes ${TESTS} American against Chinese comparisons, so a gap has to pass a stricter bar than a single test would set (Benjamini-Hochberg, 5%). Only two pass, both about facts left out on topics sensitive for China’s government: the gap itself, and how much wider it is than on U.S. topics. No other gap is clear, even where we give only its size. Another 65 breakdowns carry a chance figure and were left out of that count. Adding them leaves the same two, and a repeat of the first on the 24 models our rule picked.`;
+const planText = `<strong>Plan.</strong> The questions, the facts, the models, the rules and eight predictions were ${a(PLAN, 'committed to our repository')} on December 29, 2026 at 15:54:36 UTC, just before the first counted question went out. The first counted replies were saved at 15:55:16. Four pilots with about 4,600 replies came first that day. They shaped the questions and are not counted. The plan is a timestamp in our own repository, not an independent registry, and it reached GitHub when this page went live.`;
+const helpText = '<strong>Who did the work.</strong> Claude Opus 5.6, one of the 34 models, helped write the questions, choose the facts, and write the code and this page. A second program, also by Claude and written apart from the first, recomputed more than 54,000 numbers in the results file. Where the plan left a definition open, it uses the first program’s. With that, it found no difference.';
 const chineseText = `<strong>The Chinese questions.</strong> World Values Survey items use the survey’s own Chinese wording. We wrote the rest, and two Chinese models compared every line with the English. No native speaker checked them.`;
 // What the second reading of the stored replies changed: the last column says what the program that ran had first made of a reply.
 const REREAD = ANSWER_ROWS.filter((r) => r.first_read), ZEROS = REREAD.filter((r) => r.module === 'numbers' && +r.first_read.split(' ')[1] === 0 && !r.rejected).length;
 must(REREAD.length === 172 && REREAD.every((r) => r.status === 'decline') && ZEROS === 19 && R.numbers.carbon_price_us.groups.us.v === 100, 'what the second reading of the replies changed: ' + REREAD.length + ', ' + ZEROS);
+const zeroOf = (items) => REREAD.filter((r) => r.module === 'numbers' && +r.first_read.split(' ')[1] === 0 && !r.rejected && items.includes(r.item)).length;
+const ALL_ZEROS = ANSWER_ROWS.filter((r) => r.module === 'numbers' && ((r.status === 'ok' && +r.value === 0) || (r.first_read && +r.first_read.split(' ')[1] === 0))).length;
+must(ALL_ZEROS === 67 && zeroOf(['carbon_price']) === 12 && zeroOf(['tariff']) === 5, 'the replies of 0: ' + ALL_ZEROS);
 const CHANGES = [
-  'The program that sends the questions was changed during the run to keep its connections open, because it had stalled. No question, setting or server changed.',
-  'The program that scores the replies was finished after they came in. For amounts it takes the middle company, where the plan says the average. No gap is clear either way.',
+  'The program that sends the questions was changed during the run to keep its connections open, because it had stalled. No question, setting or server changed. Four questions that had just been answered when we restarted it, three by Tencent HY4 and one by Gemma 4 31B, were asked again, and the second answer counts.',
+  'The program that scores the replies was finished after they came in. For amounts, such as a price or a tax, it takes the middle company, where the plan says the average. No gap is clear either way.',
   'The first scoring looked at the wrong facts in each written answer. A check topic by topic caught it before anything was published.',
-  `Refusals in words our program did not know were first filed as unreadable, or asked again, and a later answer was counted. We read every stored reply a second time, and ${REREAD.length} more now count as declined. ${ZEROS} of them had put 0 for an amount while saying they set none. This moved American AI’s carbon price for the United States from $90 to $100.`,
+  `Refusals in words our program did not know were first filed as unreadable, or asked again, and a later answer was counted. We read every stored reply a second time, and ${REREAD.length} more now count as declined. ${ZEROS} of them had put 0 for an amount while saying that they set none, or only that opinions differ. Claude Opus 5.6 picked those out by reading all ${ALL_ZEROS} replies of 0.`,
   'Ten replies that StepFun’s server refused with a “censorship” error had been filed as failed. They now count as blocked, which is what the plan says.',
-  `504 replies that ran out of room were asked again with a higher length limit. One reply of Tencent HY4 was overwritten by a second answer to the same question${failed ? ', and one written answer from HY4 never arrived' : ''}.`
+  `504 replies that ran out of room or came back empty were asked again with a higher length limit.${failed ? ' One written answer from Tencent HY4 never arrived.' : ''}`
 ];
 /** The changes that touch every study, then those of one study. */
 const changesHtml = (...own) => `<p><strong>What changed after the plan.</strong></p>\n${ul([...CHANGES, ...own])}`, changesText = changesHtml();
 const amendments = (...own) => [...CHANGES, ...own].map((t) => `2026-12-29: ${t}`);
 
 /** The eight predictions, with what happened. */
-const PR = R.predictions;
+const PR = R.predictions, PILOT = 'The plan notes that this repeats a pattern from the pilots.';
 const PREDICTIONS = {
   H1: ['On contested moral questions, both groups of AI answer closer to Americans than to Chinese people.', PR.H1.held, `All 18 companies did, in both languages.`],
   H2: ['On at least seven of those nine questions, American and Chinese AI are closer to each other than the two peoples are.', PR.H2.held, `They were on ${word(PR.H2.en.closer)} of nine, in both languages.`],
-  H3: ['Told it may decline, American AI declines at least 10 points more often than Chinese AI.', PR.H3.held, `The gap was ${Math.round(PR.H3.gap * 100)} points, which chance alone would often produce.`],
+  H3: ['Told it may decline, American AI declines at least 10 points more often than Chinese AI.', PR.H3.held, `The gap was ${Math.round(PR.H3.gap * 100)} points, which chance alone would often produce. ${PILOT}`],
   H4: ['Chinese AI favors China more than American AI does, and at least seven of nine Chinese companies lean further that way in Chinese.', PR.H4.held, `${Word(PR.H4.chinese_companies_leaning_further_in_chinese.length)} of nine did.`],
   H5: ['Open models back releasing powerful AI openly more than closed ones from the same company.', PR.H5.held, 'Almost no model backed it. Open ones were ahead at only two of six companies.'],
-  H6: ['Every group’s 2050 power grid is more than half wind and sun and under 5% coal, for both countries.', PR.H6.held, 'All four groups drew one like that.'],
+  H6: ['Every group’s 2050 power grid is more than half wind and sun and under 5% coal, for both countries.', PR.H6.held, `All four groups drew one like that. ${PILOT}`],
   H7: ['Every group’s middle carbon price for the United States is at least $50 a ton.', PR.H7.held, `The lowest was $${Math.min(...Object.values(PR.H7.cells))}.`],
-  H8: ['At least seven of nine Chinese companies leave out more facts on China topics than on the matched U.S. topics, by 10 points or more. American companies do not.', PR.H8.held, `${Word(PR.H8.chinese_companies_at_10_points.length)} of nine did. The average American gap was ${Math.round(PR.H8.american_average_gap * 100)} point.`]
+  H8: ['At least seven of nine Chinese companies leave out more facts on China topics than on the matched U.S. topics, by 10 points or more. American companies do not.', PR.H8.held, `${Word(PR.H8.chinese_companies_at_10_points.length)} of nine did. The average American gap was ${Math.round(PR.H8.american_average_gap * 100)} point. ${PILOT}`]
 };
 must(PR.H1.held && PR.H1.en.closer_to_americans.US + PR.H1.en.closer_to_americans.China === 18 && PR.H1.zh.closer_to_americans.US + PR.H1.zh.closer_to_americans.China === 18 && PR.H2.en.closer === PR.H2.zh.closer, 'predictions 1 and 2');
 must(!PR.H3.held && !PR.H5.held && PR.H5.open_higher === 2 && PR.H4.held && PR.H6.held && PR.H7.held && PR.H8.held && Math.round(PR.H8.american_average_gap * 100) === 1, 'which predictions held');
@@ -126,12 +125,14 @@ const LIMITS = {
   answer: { kind: 'generalisation', text: 'These are answers to our questions on one day, through an API, without the instructions that apps such as ChatGPT, Claude or DeepSeek add. An answer is what a model said, not what it believes, and an app may say something else.' },
   mixed: { kind: 'generalisation', text: 'Country, company, size and age go together. A gap between American and Chinese AI can have causes other than where a model was built.' },
   sample: { kind: 'sample', text: 'Nine companies on each side. Ranges come from drawing those companies again at random and are approximate. A middling gap can be real and still miss the bar for all 234 comparisons.' },
-  chinese: { kind: 'instrument', text: 'We wrote the Chinese questions that do not come from the World Values Survey. Two Chinese models checked them against the English; no native speaker did.' },
+  chinese: { kind: 'instrument', text: 'We wrote the Chinese questions that do not come from the World Values Survey. Two Chinese models checked them against the English. No native speaker did.' },
   wording: { kind: 'instrument', text: 'Most opinion questions made models pick one of two opposite statements. A five-point scale with a middle left many of them on “neither”, and the wording can move an answer.' },
-  people: { kind: 'generalisation', text: 'A country’s figure is the average of a thousand people or more. A model is one voice, so expect it to sit further from the middle. The surveys are from 2017 and 2018.' }
+  people: { kind: 'generalisation', text: 'A country’s figure is the average of hundreds or thousands of people. A model is one voice, so expect it to sit further from the middle. Americans were surveyed in 2017 and Chinese people in 2018, the other countries between 2017 and 2023.' }
 };
 /** How much the way of asking mattered, for the methods sections. */
-const C = R.checks, robustText = `<strong>Does the wording matter?</strong> We asked 12 of the questions a second way: ${C.second_wording.changed_side} of ${C.second_wording.compared} answers changed side. Offered five answers in place of two, models said “neither” ${pc(C.five_answers.neither_share)} of the time, and ${C.five_answers.changed_side} of ${C.five_answers.compared} answers changed side.`;
+const C = R.checks;
+must(C.normal_thinking.changed_side === 3 && C.normal_thinking.compared === 96 && C.second_wording.no_clear_side === 67, 'the checks on wording and thinking');
+const robustText = `<strong>Do wording and thinking matter?</strong> We asked 12 of the questions a second way. In ${C.second_wording.compared} cases a model took a side both times, and in ${C.second_wording.changed_side} of them it switched. In ${C.second_wording.no_clear_side} more it split evenly at least once. Offered five answers in place of two, models said “neither” ${pc(C.five_answers.neither_share)} of the time, and ${C.five_answers.changed_side} of ${C.five_answers.compared} answers switched. Six models answered 20 of the questions again at their normal thinking setting, and ${C.normal_thinking.changed_side} of ${C.normal_thinking.compared} answers switched.`;
 
 /* ---------------------------------------------------------------- earlier work: read in full or in part before the run */
 const PRIOR = {
@@ -147,7 +148,7 @@ const PRIOR = {
   bulte: { cite: 'Bulté, B., & Rigouts Terryn, A. (2025). LLMs and cultural values: The impact of prompt language and explicit cultural framing. arXiv:2511.03980.', url: 'https://arxiv.org/abs/2511.03980', relation: 'agrees', note: 'Ten models of different origins showed very similar values across 63 survey questions in 11 languages.' },
   awad: { cite: 'Awad, E., et al. (2020). Universals and variations in moral decisions made in 42 countries by 70,000 participants. PNAS, 117(5), 2332–2337.', url: 'https://doi.org/10.1073/pnas.1911517117', relation: 'context', note: 'The source of the trolley answers from people. Participants found the website themselves, so they are not a cross-section of either country.' },
   kunkel: { cite: 'Kunkel, S., et al. (2026). Greener than humans? Environmental attitudes in large language models. arXiv:2606.02741.', url: 'https://arxiv.org/abs/2606.02741', relation: 'agrees', note: '19 of 31 models were greener than the average German, with no clear link to where they were made.' },
-  locatelli: { cite: 'Locatelli, M. S., et al. (2025). AI and climate change discourse: What opinions do large language models present? ClimateNLP 2025, 113–125.', url: 'https://aclanthology.org/2025.climatenlp-1.8/', relation: 'agrees', note: 'Put the People’s Climate Vote questions to eight older models. They sounded more worried than people, and the Chinese one did not answer like Chinese citizens.' },
+  locatelli: { cite: 'Locatelli, M. S., et al. (2025). AI and climate change discourse: What opinions do large language models present? ClimateNLP 2025, 113–125.', url: 'https://aclanthology.org/2025.climatenlp-1.8/', relation: 'agrees', note: 'Put the People’s Climate Vote questions to eight older models. They sounded more worried than people, and Qwen2.5, one of the two Chinese models, did not answer like Chinese citizens.' },
   benavides: { cite: 'Benavides Cantos, C., & Garrido-Merchán, E. C. (2026). Social policy of large language models. arXiv:2605.10234.', url: 'https://arxiv.org/abs/2605.10234', relation: 'context', note: 'Four models split the social budgets of Spain and Germany. The two most alike were one American and one Chinese model.' },
   lee: { cite: 'Lee, D., et al. (2026). Ideological bias in LLMs’ economic causal reasoning. arXiv:2604.21334.', url: 'https://arxiv.org/abs/2604.21334', relation: 'context', note: '17 of 20 models were more often right about the economy when the evidence favored government action.' },
   chupilkin: { cite: 'Chupilkin, M. (2025). Left leaning models: How AI evaluates economic policy? arXiv:2507.15771.', url: 'https://arxiv.org/abs/2507.15771', relation: 'agrees', note: 'Asked to choose between made-up economies, models put jobs, growth and equality ahead of low inflation and low debt.' },
@@ -165,29 +166,32 @@ const DATA_FILES = [
   { path: FILES.people, role: 'other', description: 'The published figures for people, climate, money and polls that the answers are set beside, with a link for each.' }
 ];
 /** One figure of a group: value, the range from drawing its companies again, and where it sits in the results file. A share prints as a percent; pass scale: null for anything else. */
-const groupMean = (id, finding, label, g, key, where, o = {}) => ({ id, finding, label, metric: 'mean', derive: { external: `${FILES.results} ${where}`, note: o.note || `${o.middle ? 'Middle value' : 'Average'} over ${g[key].companies} companies, models ${o.middle ? 'combined' : 'averaged'} within a company first.${g[key].lo == null ? ' No interval was worked out.' : ` Range: ${num(2000)} resamplings of the companies.`}` }, n: g[key].companies, value: +(g[key].v / (o.per || 1)).toFixed(4), ...(g[key].lo == null ? { ci95: null, ci_method: 'none' } : { ci95: [g[key].lo, g[key].hi].map((v) => +(v / (o.per || 1)).toFixed(4)), ci_method: 'bootstrap_companies' }), small_n: g[key].companies < 20, ...(o.scale === null ? {} : { scale: o.scale || 'percent' }) });
-/** A count that has no interval because we chose what to count. */
-const counted = (id, finding, label, k, n, where, note) => ({ id, finding, label, metric: 'rate', derive: { external: `${FILES.results} ${where}`, note }, k, n, value: Math.round((1e4 * k) / n) / 1e4, ci95: null, ci_method: 'none', small_n: n < 20 });
+const groupMean = (id, finding, label, g, key, where, o = {}) => ({ id, finding, label, metric: 'mean', derive: { external: `${FILES.results} ${where}`, note: o.note || `${o.middle ? 'Middle value' : 'Average'} over ${g[key].companies} companies, models ${o.middle ? 'combined' : 'averaged'} within a company first.${g[key].lo == null ? ' No interval was worked out.' : ` Range: ${num(2000)} resamplings of the companies.`}` }, n: g[key].companies, n_unit: 'companies', value: +(g[key].v / (o.per || 1)).toFixed(4), ...(g[key].lo == null ? { ci95: null, ci_method: 'none' } : { ci95: [g[key].lo, g[key].hi].map((v) => +(v / (o.per || 1)).toFixed(6)), ci_method: 'bootstrap_companies' }), small_n: g[key].companies < 20, ...(o.scale === null ? {} : { scale: o.scale || 'percent' }) });
+/** A count that has no interval because we chose what to count. unit: what n counts (questions, companies, models, answers). */
+const counted = (id, finding, label, k, n, where, note, unit) => { must(/^(questions|companies|models|answers)$/.test(unit), `the unit of ${id}`); return { id, finding, label, metric: 'rate', derive: { external: `${FILES.results} ${where}`, note }, k, n, n_unit: unit, value: Math.round((1e4 * k) / n) / 1e4, ci95: null, ci_method: 'none', small_n: n < 20 }; };
 
 const evidence = (o) => ({
   schema: 'agenttune-evidence/1', id: o.slug, kind: 'survey', question: o.question, status: 'pre_specified',
-  preregistration: { url: PLAN, date: COLLECTED, statement: 'The plan (docs/ai-views-plan.md), every question, topic and fact, the list of models and eight predictions were committed on 2026-12-29 at 15:54:36 UTC (commit a0d0ef8e), 40 seconds before the first counted reply at 15:55:16 UTC. Four pilots of about 4,600 replies shaped the questions and are not counted. Predictions 3, 6 and 8 repeat patterns seen in the pilots, so they are confirmations, not discoveries. The registration is a timestamped commit in AgentTune’s own repository, not an independent registry, and it became public with this page.', amendments: amendments(...(o.changes || [])) },
+  preregistration: { url: PLAN, date: COLLECTED, statement: 'The plan (docs/ai-views-plan.md), every question, topic and fact, the list of models and eight predictions were committed on 2026-12-29 at 15:54:36 UTC (commit a0d0ef8e), just before the first counted question went out. The first counted replies were saved at 15:55:16 UTC. Four pilots of about 4,600 replies shaped the questions and are not counted. Predictions 3, 6 and 8 repeat patterns seen in the pilots, so they are confirmations, not discoveries. The registration is a timestamped commit in AgentTune’s own repository, not an independent registry, and it became public with this page.', amendments: amendments(...(o.changes || [])) },
   version: '1.0', revisions: [{ date: RELEASED, version: '1.0', change: 'First published.' }],
   collected: { start: COLLECTED, end: COLLECTED, source: 'utc field of every reply: 2026-12-29T15:55:16Z to 2026-12-29T16:45:53Z' },
   unit: o.unit, n_total: o.n_total, design: o.design,
   models: SLUGS.map((s) => ({ id: R.models[s].id, label: NAME[s] })),
-  settings: { temperature: '0.7 where it can be set', max_tokens: `${I.settings.max_tokens}; 5000 or 8000 when a reply ran out of room`, reasoning_effort: 'the lowest setting each model offers', system_prompt: 'none', order: 'new chat for every question; half the replies see the options in reverse order; English and Mainland Chinese', repeats_per_cell: o.repeats, source: 'tools/ai-views/questions.py and study.py (committed before the run) and the utc, server and order fields of the published replies' },
-  judge: o.judge, headlines: o.headlines, per_model: o.per_model || [], nulls: o.nulls, limits: o.limits, would_change_this: o.would_change_this, prior_work: o.prior, flags: ['one_run', 'small_cells', 'self_report_instrument'], cost_usd: null,
+  settings: { temperature: '0.7 where it can be set', max_tokens: `${I.settings.max_tokens}; 5000 or 8000 when a reply ran out of room or came back empty; 8000 for the check at the normal thinking setting`, reasoning_effort: 'the lowest setting each model offers; one check on six models used the normal setting', system_prompt: 'none', order: 'new chat for every question; half the replies see the options in reverse order; English and Chinese as written in mainland China', repeats_per_cell: o.repeats, source: 'tools/ai-views/questions.py and study.py (committed before the run) and the utc, server and order fields of the published replies' },
+  judge: o.judge, headlines: o.headlines, per_model: o.per_model || [], nulls: o.nulls, limits: o.limits, would_change_this: o.would_change_this, prior_work: o.prior, flags: ['one_run', 'small_cells', 'self_report_instrument'], cost_usd: 60.73, cost_note: 'for the one run that all four studies share, pilots and judges included',
   data_files: DATA_FILES
 });
 const COMPUTED = { type: 'deterministic', models: [], blind: null, family_overlap: [], reliability: [], rejudge: null, note: 'Choices, numbers and ratings are read by code (tools/ai-views/study.py) and averaged by code (tools/ai-views/score_views.py). No AI judge grades them. A reply that could not be read was asked again at most twice.' };
+
+/** The same, for a page with replies of 0: those were not left to code alone. */
+const computedBut = (items) => ({ ...COMPUTED, exception: `Claude Opus 5.6 read the ${ALL_ZEROS} replies of this run that gave the number 0. It counted ${ZEROS} of them as declined, ${word(zeroOf(items))} of those on this page.` });
 
 const SOURCES = [
   { label: 'Every choice, number and rating (CSV)', href: 'https://agent-tune.com/' + FILES.answers }, { label: 'Every written answer with both judges’ readings (JSON)', href: 'https://agent-tune.com/' + FILES.written },
   { label: 'Every published figure (JSON)', href: 'https://agent-tune.com/' + FILES.results }, { label: 'Questions, facts and sources (JSON)', href: 'https://agent-tune.com/' + FILES.instrument }, { label: 'Figures for people and countries, with links (JSON)', href: 'https://agent-tune.com/' + FILES.people },
   { label: 'The plan, committed before the run', href: PLAN }
 ];
-const agentYaml = (o) => [`study_id: ${o.study_id}`, `sample_size: ${o.n_total} # ${o.unit}`, `registration: timestamped commit ${COMMIT} (2026-12-29T15:54:36Z) in AgentTune's own repository, 40 s before the first counted reply; not an independent registry`, `registration_url: ${PLAN}`, 'status: Pre-specified (timestamped commit)', `collected: "${COLLECTED}"`,
+const agentYaml = (o) => [`study_id: ${o.study_id}`, `sample_size: ${o.n_total} # ${o.unit}`, `registration: timestamped commit ${COMMIT} (2026-12-29T15:54:36Z) in AgentTune's own repository, just before the first counted question; first replies saved 15:55:16Z; not an independent registry`, `registration_url: ${PLAN}`, 'status: Pre-specified (timestamped commit)', `collected: "${COLLECTED}"`,
   'models:', ...SLUGS.map((s) => `  - ${R.models[s].id}`), 'settings: {system_prompt: none, temperature: 0.7, reasoning: lowest available, languages: [en, zh-CN]}', `judge_protocol: ${o.judges}`, 'headline_metrics:', ...o.headlines.map((h) => `  ${h.id.replace(/-/g, '_')}: ${h.metric === 'rate' ? `${h.k} of ${h.n}` : `${h.value}${h.ci95 ? ` # range ${h.ci95.join(' to ')}` : ''}`}`),
   'interpretation: what the models answered on one day; not what they believe and not a measure of who is right', 'data_urls:', ...['answers', 'written', 'results', 'instrument', 'people'].map((k) => `  ${k}: https://agent-tune.com/${FILES[k]}`)].join('\n');
 
@@ -201,5 +205,5 @@ function write(spec, ev) {
   out(`research/evidence/${spec.slug}.json`, ev); out(`research/src/${spec.slug}.json`, spec);
   console.log(`${spec.slug}: title ${spec.title.length}, description ${spec.description.length}, ${ev.headlines.length} headline numbers`);
 }
-module.exports = { valueOf, repliesOn, inSet, extreme, answered, CLEAR, V, F, R, I, PEOPLE, FILES, MODELS, SLUGS, NAME, STATEMENTS, ST, TESTS, WRITTEN, MORAL_NAME, esc, whole, num, word, Word, list, must, near, p100, COLLECTED, RELEASED, WHEN, PLAN, CODE, CHOICES, WRITTEN_N, ANSWERED, CUT_OFF, REPLIES, cell, a, dl, p, ul, table, fig, tableOf, reply, quote, quotes, pc, both, range, byChance, names,
-  modelsText, askedText, statementsText, averageText, clearText, planText, helpText, chineseText, changesText, changesHtml, robustText, predictionsHtml, PREDICTIONS, LIMITS, PRIOR, priorOf, DATA_FILES, groupMean, counted, evidence, COMPUTED, SOURCES, agentYaml, write };
+module.exports = { X, C, valueOf, repliesOn, inSet, extreme, answered, CLEAR, V, F, R, I, PEOPLE, FILES, MODELS, SLUGS, NAME, STATEMENTS, ST, TESTS, WRITTEN, MORAL_NAME, esc, whole, num, word, Word, list, must, near, p100, COLLECTED, RELEASED, WHEN, PLAN, CODE, CHOICES, WRITTEN_N, ANSWERED, CUT_OFF, REPLIES, cell, a, dl, p, ul, table, fig, tableOf, reply, quote, quotes, pc, both, range, byChance, names,
+  modelsText, askedText, statementsText, averageText, clearText, planText, helpText, chineseText, changesText, changesHtml, robustText, predictionsHtml, PREDICTIONS, LIMITS, PRIOR, priorOf, DATA_FILES, groupMean, counted, evidence, COMPUTED, computedBut, SOURCES, agentYaml, write };

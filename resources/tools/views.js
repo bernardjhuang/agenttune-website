@@ -11,18 +11,30 @@
   const state = { by: ['country', 'open', 'model'].includes(params.get('by')) ? params.get('by') : null, m: models.includes(params.get('model')) ? params.get('model') : models[0] };
   if (params.get('model') && !params.get('by') && models.includes(params.get('model'))) state.by = 'model';
 
-  const legend = (by) => (by === 'model' ? [names[models.indexOf(state.m)], 'All 34 models'] : LABEL[by]);
+  const legend = (by, d) => (by === 'model' ? [names[models.indexOf(state.m)], d.kind === 'map' ? 'The other models' : 'All 34 models'] : LABEL[by]);
+  const ABOUT = { country: 'American and Chinese AI', open: 'open and closed models' };
+  // On the map the picked model is drawn in its own color with its name beside it. A model that answered too few questions has no place there.
+  function pickOnMap(box, by, name) {
+    let at = null;
+    for (const g of box.querySelectorAll('[data-m]')) { const on = by === 'model' && g.dataset.m === state.m; g.classList.toggle('is-pick', on); if (on && g.closest('svg')) at = g.querySelector('circle'); }
+    const t = box.querySelector('[data-vw-picked]'); t.textContent = at ? name : '';
+    if (at) { const x = +at.getAttribute('cx'), y = +at.getAttribute('cy'), left = x > 330; t.setAttribute('x', x + (left ? -11 : 11)); t.setAttribute('y', y > 40 ? y - 9 : y + 22); t.setAttribute('text-anchor', left ? 'end' : 'start'); }
+    return !!at;
+  }
   function draw({ box, d }) {
-    const by = state.by || d.by, mi = models.indexOf(state.m), lab = legend(by);
+    const by = state.by || d.by, mi = models.indexOf(state.m), lab = legend(by, d);
     box.dataset.by = by;
     for (const b of box.querySelectorAll('[data-by][aria-pressed]')) b.setAttribute('aria-pressed', String(b.dataset.by === by));
     const pick = box.querySelector('.vw-pick'); pick.hidden = by !== 'model'; pick.querySelector('select').value = state.m;
     box.querySelectorAll('[data-vw-key]').forEach((k) => { k.textContent = lab[+k.dataset.vwKey]; });
     const say = box.querySelector('[data-vw-say]');
     if (say && d.say) say.textContent = by === 'model' ? d.say.model[mi] : d.say[by];
+    // The title was written for one view; the other two say so.
+    const placed = d.kind !== 'map' || pickOnMap(box, by, names[mi]) || by !== 'model', note = box.querySelector('[data-vw-note]');
+    if (note) { note.hidden = by === d.by; note.textContent = by === d.by ? '' : `${placed ? '' : `${names[mi]} answered too few of these questions to be placed. `}The title above is about ${ABOUT[d.by]}. This view ${by === 'model' ? `shows ${names[mi]}` : `compares ${ABOUT[by]}`}.`; }
     if (d.kind === 'views') for (const row of box.querySelectorAll('[data-r]')) {
       const r = d.rows[row.dataset.r], a = by === 'model' ? r.m[mi] : r.g[SLOT[by][0]], b = by === 'model' ? r.g[4] : r.g[SLOT[by][1]];
-      const text = by === 'model' ? [r.u[mi] ?? 'Would not say', r.t[4]] : SLOT[by].map((i) => r.t[i]);
+      const text = by === 'model' ? [r.u[mi] ?? r.x ?? 'Would not say', r.t[4]] : SLOT[by].map((i) => r.t[i]);
       [a, b].forEach((p, i) => { const m = row.querySelector(`.vw-mark.is-${i + 1}`); m.hidden = p === null; if (p !== null) m.style.left = p / 10 + '%'; });
       const span = row.querySelector('.vw-span'); span.style.left = a === null || b === null ? '0' : Math.min(a, b) / 10 + '%'; span.style.width = a === null || b === null ? '0' : Math.abs(a - b) / 10 + '%';
       row.querySelectorAll('.vw-val').forEach((v, i) => { v.querySelector('.vw-who-label').textContent = lab[i]; v.querySelector('b').textContent = text[i]; });
@@ -35,7 +47,6 @@
       const sum = v ? v.reduce((x, y) => x + y, 0) || 1 : 1;
       segs.forEach((g, j) => { const x = v ? (100 * v[j]) / sum : 0, w = x > 0 && x < 0.5 ? 'under 1%' : Math.round(x) + '%'; g.style.width = x + '%'; g.dataset.tip = `${d.parts[j][1]}: ${w}`; g.firstChild.textContent = x >= d.parts[j][2] ? Math.round(x) : ''; });
     }
-    if (d.kind === 'map') for (const g of box.querySelectorAll('[data-m]')) g.classList.toggle('is-pick', by === 'model' && g.dataset.m === state.m);
     for (const li of box.querySelectorAll('.vw-names [data-m]')) li.classList.toggle('is-pick', by === 'model' && li.dataset.m === state.m);
   }
   function set(next, from) {

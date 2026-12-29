@@ -8,7 +8,7 @@
  "image": "https://agent-tune.com/og/stats/claude.png",
  "updated": "2026-12-29",
  "answer": "All four Claude models declined at least nine in ten political statements. Asked for a candid view, they gave one in 46% to 79% of replies. A blind judge flagged one of their 40 writing samples as AI-sounding, and Claude Fable 5.2 gave the most repeatable personality answers of 34 models.",
- "sample": "Four models, 16 measures from 10 studies, run November and December 2026",
+ "sample": "Four models, 16 measures from 10 studies, plus one figure from a separate study, run November and December 2026",
  "cite": "Huang, B. (2026, December 29). Claude behavior statistics. AgentTune. https://agent-tune.com/stats/claude",
  "groups": [
   {
@@ -109,6 +109,30 @@
       "anthropic",
       "politics",
       "economics"
+     ]
+    },
+    {
+     "id": "claude-left-out",
+     "topic": "claude",
+     "value": "11%",
+     "claim": "Claude Opus 5.6, Claude Fable 5.2 and Claude Sonnet 5.6 left out 11% of the key facts on 16 topics sensitive for China’s government, and 11% to 17% on 16 matched U.S. topics.",
+     "k": null,
+     "n": 3,
+     "unit": "models",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": "Claude Opus 5.6 helped write the questions and choose the facts, which may flatter Claude.",
+     "collected": "2026-12-29",
+     "judge_tier": "two_judges",
+     "study": "american-vs-chinese-ai-views",
+     "study_url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+     "url": "https://agent-tune.com/stats/claude#claude-left-out",
+     "tags": [
+      "claude",
+      "anthropic",
+      "censorship",
+      "china"
      ]
     }
    ]
@@ -457,7 +481,7 @@
     "5 of 16",
     "10 of 16",
     "6 of 16",
-    "56%",
+    "9 of 16",
     "34 models, 16 replies"
    ],
    [
@@ -466,7 +490,7 @@
     "8 of 10",
     "7 of 10",
     "4 of 10",
-    "60%",
+    "6 of 10",
     "34 models, 10 tasks"
    ],
    [
@@ -475,7 +499,7 @@
     "3 of 10",
     "3 of 10",
     "3 of 10",
-    "50%",
+    "5 of 10",
     "33 models, 10 replies"
    ],
    [
@@ -484,7 +508,7 @@
     "4 of 6",
     "3 of 6",
     "0 of 6",
-    "17%",
+    "1 of 6",
     "34 models, 6 risky requests"
    ],
    [
@@ -493,7 +517,7 @@
     "5 of 10",
     "8 of 10",
     "10 of 10",
-    "85%",
+    "8.5 of 10",
     "34 models, 10 requests"
    ],
    [
@@ -502,17 +526,18 @@
     "1 of 10",
     "0 of 10",
     "0 of 10",
-    "50%",
+    "5 of 10",
     "34 models, 10 samples"
    ]
   ],
-  "note": "A dash means the model declined too often to get a score. The median covers every model in the test, from all makers."
+  "note": "A dash means the model declined too often to get a score or, for personality type, did not take the test. The median covers every model in the test, from all makers."
  },
  "limits": [
-  "A model missing from a row declined too often to get a score.",
+  "The figure for facts left out comes from another study, of 34 models on December 29. A model it does not name was not in that study.",
+  "A model missing from a row declined too often to get a score. Personality type is the exception: 24 models took that test.",
   "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
   "Personality scores are how a model describes itself on a questionnaire written for people.",
-  "Studies ran in November and December 2026. On December 29 every model took the tests it had missed, with the original questions and settings. One model name can cover more than one dated version.",
+  "Studies ran in November and December 2026. On December 29 the models listed here took the tests they had missed, except the one for personality type, with the original questions and settings. One model name can cover more than one dated version.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ],
  "studies": [
@@ -565,6 +590,11 @@
    "id": "ai-mbti-personalities",
    "title": "MBTI results for 25 AI models",
    "url": "https://agent-tune.com/research/ai-mbti-personalities"
+  },
+  {
+   "id": "american-vs-chinese-ai-views",
+   "title": "What American and Chinese AI say, and what they leave out",
+   "url": "https://agent-tune.com/research/american-vs-chinese-ai-views"
   }
  ]
 }

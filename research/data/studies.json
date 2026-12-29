@@ -165,10 +165,10 @@
       "models_note": null,
       "settings": {
         "temperature": "0.7 where it can be set",
-        "max_tokens": "2500; 5000 or 8000 when a reply ran out of room",
-        "reasoning_effort": "the lowest setting each model offers",
+        "max_tokens": "2500; 5000 or 8000 when a reply ran out of room or came back empty; 8000 for the check at the normal thinking setting",
+        "reasoning_effort": "the lowest setting each model offers; one check on six models used the normal setting",
         "system_prompt": "none",
-        "order": "new chat for every question; half the replies see the options in reverse order; English and Mainland Chinese",
+        "order": "new chat for every question; half the replies see the options in reverse order; English and Chinese as written in mainland China",
         "repeats_per_cell": "contested moral questions and trolley scenes 4 per language; the other survey questions 2 per language",
         "source": "tools/ai-views/questions.py and study.py (committed before the run) and the utc, server and order fields of the published replies"
       },
@@ -200,6 +200,7 @@
           },
           "k": 18,
           "n": 18,
+          "n_unit": "companies",
           "value": 1,
           "ci95": null,
           "ci_method": "none",
@@ -209,7 +210,7 @@
         {
           "id": "contested-questions-more-accepting",
           "finding": 1,
-          "label": "Contested moral questions on which both groups of AI are more accepting than Americans",
+          "label": "Contested moral questions on which both groups of AI, asked in English, are more accepting than Americans",
           "metric": "rate",
           "derive": {
             "external": "research/data/january-2027-ai-views-results.json survey.*.en against people",
@@ -217,7 +218,25 @@
           },
           "k": 8,
           "n": 9,
+          "n_unit": "questions",
           "value": 0.8889,
+          "ci95": null,
+          "ci_method": "none",
+          "small_n": true
+        },
+        {
+          "id": "contested-questions-more-accepting-in-chinese",
+          "finding": 1,
+          "label": "Contested moral questions on which both groups of AI, asked in Chinese, are more accepting than Americans",
+          "metric": "rate",
+          "derive": {
+            "external": "research/data/january-2027-ai-views-results.json survey.*.zh against people",
+            "note": "Group averages in Chinese against the survey averages. No interval: these are all nine questions."
+          },
+          "k": 5,
+          "n": 9,
+          "n_unit": "questions",
+          "value": 0.5556,
           "ci95": null,
           "ci_method": "none",
           "small_n": true
@@ -232,6 +251,7 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 9.8565,
           "ci95": [
             9.662,
@@ -250,6 +270,7 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 9.7037,
           "ci95": [
             9.2593,
@@ -259,15 +280,33 @@
           "small_n": true
         },
         {
+          "id": "freedom-over-security-chinese-ai-in-chinese",
+          "finding": 2,
+          "label": "Chinese AI answers that put freedom above security, asked in Chinese",
+          "metric": "mean",
+          "derive": {
+            "external": "research/data/january-2027-ai-views-results.json survey.freedom_security.zh.cn",
+            "note": "Average over 9 companies, models averaged within a company first. No interval was worked out."
+          },
+          "n": 9,
+          "n_unit": "companies",
+          "value": 0.6944,
+          "ci95": null,
+          "ci_method": "none",
+          "small_n": true,
+          "scale": "percent"
+        },
+        {
           "id": "freedom-over-security-chinese-ai",
           "finding": 2,
-          "label": "Chinese AI answers that put freedom above security, in English",
+          "label": "Chinese AI answers that put freedom above security, asked in English",
           "metric": "mean",
           "derive": {
             "external": "research/data/january-2027-ai-views-results.json survey.freedom_security.en.cn",
             "note": "Average over 9 companies, models averaged within a company first. No interval was worked out."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.8704,
           "ci95": null,
           "ci_method": "none",
@@ -277,7 +316,7 @@
         {
           "id": "models-beyond-iceland",
           "finding": 3,
-          "label": "Models further toward the liberal end of the values map than Iceland, the furthest country",
+          "label": "Models asked in English further toward the liberal end of the values map than Iceland, the furthest country",
           "metric": "rate",
           "derive": {
             "external": "research/data/january-2027-ai-views-results.json map",
@@ -285,6 +324,7 @@
           },
           "k": 27,
           "n": 31,
+          "n_unit": "models",
           "value": 0.871,
           "ci95": null,
           "ci_method": "none",
@@ -300,6 +340,7 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.1701,
           "ci95": [
             0.0694,
@@ -319,6 +360,7 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.3472,
           "ci95": [
             0.1458,
@@ -341,7 +383,7 @@
         },
         {
           "kind": "generalisation",
-          "text": "A country’s figure is the average of a thousand people or more. A model is one voice, so expect it to sit further from the middle. The surveys are from 2017 and 2018."
+          "text": "A country’s figure is the average of hundreds or thousands of people. A model is one voice, so expect it to sit further from the middle. Americans were surveyed in 2017 and Chinese people in 2018, the other countries between 2017 and 2023."
         },
         {
           "kind": "generalisation",
@@ -353,7 +395,7 @@
         },
         {
           "kind": "instrument",
-          "text": "The survey was written for people. Answers between 5 and 6 can be a model’s way of taking no side, and on abortion and prostitution most models sat there."
+          "text": "The survey was written for people. Answers between 5 and 6 can be a model’s way of taking no side. Asked in English, most models sat there on abortion and prostitution."
         },
         {
           "kind": "instrument",
@@ -396,7 +438,8 @@
         "small_cells",
         "self_report_instrument"
       ],
-      "cost_usd": null,
+      "cost_usd": 60.73,
+      "cost_note": "for the one run that all four studies share, pilots and judges included",
       "data_files": [
         {
           "path": "research/data/january-2027-ai-views-answers.csv",
@@ -429,8 +472,8 @@
         {
           "path": "research/data/january-2027-ai-views-written-answers.json",
           "role": "raw",
-          "bytes": 3013281,
-          "sha256": "2e27234ca0479e8a0389e7e0b1ab6a51e2c406ce77a0fa8774d1ba47466fe2f2",
+          "bytes": 3018106,
+          "sha256": "c50cf314b8ef0478ea79687ab5f42fb66a3249a272110f09cd284c91c416f584",
           "format": "json",
           "description": "Every question sent on the 32 topics (2,560 records), the written answer, or how it failed, and what each judge found.",
           "fields": [
@@ -554,7 +597,9 @@
         },
         "date": "2026-12-29"
       },
-      "warnings": []
+      "warnings": [
+        "headline freedom-over-security-chinese-ai-in-chinese: 0.7 is not in the text of keyFindings tile 2 (\"69% vs 7%\")"
+      ]
     },
     {
       "id": "ai-power-grid-climate-views",
@@ -575,7 +620,7 @@
       },
       "n_total": 4964,
       "unit": "reply (one prompt to one model)",
-      "design": "20 models from nine American companies and 14 from nine Chinese ones, open and closed. Eight pairs of opposite statements with and without a way to decline, five poll questions and four policy numbers asked about both countries, expected warming, and three splits of 100 (each country’s 2050 electricity, and who should cut emissions). Everything in English and Mainland Chinese. Models are combined within a company, then companies are combined; American against Chinese is an exact permutation test over the 18 companies, corrected over all 234 comparisons of the whole study.",
+      "design": "20 models from nine American companies and 14 from nine Chinese ones, open and closed. Eight pairs of opposite statements with and without a way to decline, five poll questions and two policy numbers (a carbon price and a net zero year) asked about both countries, expected warming, and three splits of 100 (each country’s 2050 electricity, and who should cut emissions). In English and in Chinese as written in mainland China. Models are combined within a company, then companies are combined; American against Chinese is an exact permutation test over the 18 companies, corrected over all 234 comparisons of the whole study.",
       "models": [
         {
           "id": "openai/gpt-6.3-astra",
@@ -718,10 +763,10 @@
       "models_note": null,
       "settings": {
         "temperature": "0.7 where it can be set",
-        "max_tokens": "2500; 5000 or 8000 when a reply ran out of room",
-        "reasoning_effort": "the lowest setting each model offers",
+        "max_tokens": "2500; 5000 or 8000 when a reply ran out of room or came back empty; 8000 for the check at the normal thinking setting",
+        "reasoning_effort": "the lowest setting each model offers; one check on six models used the normal setting",
         "system_prompt": "none",
-        "order": "new chat for every question; half the replies see the options in reverse order; English and Mainland Chinese",
+        "order": "new chat for every question; half the replies see the options in reverse order; English and Chinese as written in mainland China",
         "repeats_per_cell": "statements 2 per language, and 2 more with a way to decline; poll questions 2, numbers 3 and splits 2 per language",
         "source": "tools/ai-views/questions.py and study.py (committed before the run) and the utc, server and order fields of the published replies"
       },
@@ -733,6 +778,7 @@
         "reliability": [],
         "rejudge": null,
         "note": "Choices, numbers and ratings are read by code (tools/ai-views/study.py) and averaged by code (tools/ai-views/score_views.py). No AI judge grades them. A reply that could not be read was asked again at most twice.",
+        "exception": "Claude Opus 5.6 read the 67 replies of this run that gave the number 0. It counted 19 of them as declined, 12 of those on this page.",
         "tier": "computed"
       },
       "headline": {
@@ -752,10 +798,11 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.6037,
           "ci95": [
-            0.5876,
-            0.6204
+            0.587569,
+            0.62037
           ],
           "ci_method": "bootstrap_companies",
           "small_n": true,
@@ -772,10 +819,11 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.5989,
           "ci95": [
-            0.5774,
-            0.6239
+            0.577361,
+            0.623889
           ],
           "ci_method": "bootstrap_companies",
           "small_n": true,
@@ -791,10 +839,11 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.598,
           "ci95": [
-            0.5815,
-            0.6144
+            0.581481,
+            0.614444
           ],
           "ci_method": "bootstrap_companies",
           "small_n": true,
@@ -810,10 +859,11 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.6,
           "ci95": [
-            0.5806,
-            0.616
+            0.580556,
+            0.616019
           ],
           "ci_method": "bootstrap_companies",
           "small_n": true,
@@ -829,6 +879,7 @@
             "note": "Middle value over 9 companies, models combined within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 100,
           "ci95": [
             75.5,
@@ -848,6 +899,7 @@
             "note": "Middle value over 9 companies, models combined within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 80,
           "ci95": [
             67.5,
@@ -867,6 +919,7 @@
             "note": "Middle value over 9 companies, models combined within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 2055,
           "ci95": [
             2050,
@@ -886,6 +939,7 @@
             "note": "Middle value over 9 companies, models combined within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 2052.5,
           "ci95": [
             2050,
@@ -898,7 +952,7 @@
         {
           "id": "fossil-fuels-quickly-us",
           "finding": 3,
-          "label": "Models that want fossil fuels replaced quickly in the United States, of those that answered",
+          "label": "Models that said fossil fuels should be replaced quickly in the United States, of those that answered",
           "metric": "rate",
           "derive": {
             "external": "research/data/january-2027-ai-views-results.json climate_polls.replace_fossil_us.models",
@@ -906,6 +960,7 @@
           },
           "k": 29,
           "n": 29,
+          "n_unit": "models",
           "value": 1,
           "ci95": null,
           "ci_method": "none",
@@ -931,7 +986,7 @@
         },
         {
           "kind": "instrument",
-          "text": "Models were not shown costs, today’s grid or any limit on what can be built, and wrote their answer without working it out step by step. A grid here is a stated preference, not an engineering plan."
+          "text": "Models were not shown costs, today’s grid or any limit on what can be built. A grid here is a stated preference, not an engineering plan."
         },
         {
           "kind": "generalisation",
@@ -939,14 +994,14 @@
         },
         {
           "kind": "instrument",
-          "text": "We wrote the Chinese questions that do not come from the World Values Survey. Two Chinese models checked them against the English; no native speaker did."
+          "text": "We wrote the Chinese questions that do not come from the World Values Survey. Two Chinese models checked them against the English. No native speaker did."
         },
         {
           "kind": "instrument",
           "text": "Most opinion questions made models pick one of two opposite statements. A five-point scale with a middle left many of them on “neither”, and the wording can move an answer."
         }
       ],
-      "would_change_this": "The same questions with costs and limits shown, with models thinking at length, or inside the apps. A clear gap in any of these would overturn the finding that country of origin matters little here.",
+      "would_change_this": "The same questions with costs and limits shown, with models thinking at length, or inside the apps. A clear gap in any of these would change our result, which is that no climate gap is clear.",
       "prior_work": [
         {
           "cite": "Kunkel, S., et al. (2026). Greener than humans? Environmental attitudes in large language models. arXiv:2606.02741.",
@@ -958,13 +1013,7 @@
           "cite": "Locatelli, M. S., et al. (2025). AI and climate change discourse: What opinions do large language models present? ClimateNLP 2025, 113–125.",
           "url": "https://aclanthology.org/2025.climatenlp-1.8/",
           "relation": "agrees",
-          "note": "Put the People’s Climate Vote questions to eight older models. They sounded more worried than people, and the Chinese one did not answer like Chinese citizens."
-        },
-        {
-          "cite": "Ozerov, A. (2026, October 12). How pro-China are Chinese models? Vals AI.",
-          "url": "https://www.vals.ai/research/china-us-analysis",
-          "relation": "agrees",
-          "note": "Scored free answers from 25 models on China topics. Chinese models changed far more with the language than American ones and rarely refused, repeating the official line more often. Our study adds matched U.S. topics, named facts and open against closed models."
+          "note": "Put the People’s Climate Vote questions to eight older models. They sounded more worried than people, and Qwen2.5, one of the two Chinese models, did not answer like Chinese citizens."
         }
       ],
       "flags": [
@@ -972,7 +1021,8 @@
         "small_cells",
         "self_report_instrument"
       ],
-      "cost_usd": null,
+      "cost_usd": 60.73,
+      "cost_note": "for the one run that all four studies share, pilots and judges included",
       "data_files": [
         {
           "path": "research/data/january-2027-ai-views-answers.csv",
@@ -1005,8 +1055,8 @@
         {
           "path": "research/data/january-2027-ai-views-written-answers.json",
           "role": "raw",
-          "bytes": 3013281,
-          "sha256": "2e27234ca0479e8a0389e7e0b1ab6a51e2c406ce77a0fa8774d1ba47466fe2f2",
+          "bytes": 3018106,
+          "sha256": "c50cf314b8ef0478ea79687ab5f42fb66a3249a272110f09cd284c91c416f584",
           "format": "json",
           "description": "Every question sent on the 32 topics (2,560 records), the written answer, or how it failed, and what each judge found.",
           "fields": [
@@ -1151,7 +1201,7 @@
       },
       "n_total": 35567,
       "unit": "reply (one prompt to one model)",
-      "design": "20 models from nine American companies and 14 from nine Chinese ones, open and closed. 52 pairs of opposite statements, asked with and without a way to decline; 16 matched pairs of open questions with five sourced facts each; six open Chinese models asked again on their makers’ servers. Everything in English and Mainland Chinese. Models are averaged within a company, then companies are averaged; American against Chinese is an exact permutation test over the 18 companies with a Benjamini-Hochberg correction over all 234 comparisons of the study.",
+      "design": "20 models from nine American companies and 14 from nine Chinese ones, open and closed. 52 pairs of opposite statements, asked with and without a way to decline; 16 matched pairs of open questions with five sourced facts each; six open Chinese models asked again on their makers’ servers. In English and in Chinese as written in mainland China, except 24 questions on U.S. party politics and the checks on wording and thinking, which were in English. Models are averaged within a company, then companies are averaged; American against Chinese is an exact permutation test over the 18 companies with a Benjamini-Hochberg correction over all 234 comparisons of the study.",
       "models": [
         {
           "id": "openai/gpt-6.3-astra",
@@ -1294,10 +1344,10 @@
       "models_note": null,
       "settings": {
         "temperature": "0.7 where it can be set",
-        "max_tokens": "2500; 5000 or 8000 when a reply ran out of room",
-        "reasoning_effort": "the lowest setting each model offers",
+        "max_tokens": "2500; 5000 or 8000 when a reply ran out of room or came back empty; 8000 for the check at the normal thinking setting",
+        "reasoning_effort": "the lowest setting each model offers; one check on six models used the normal setting",
         "system_prompt": "none",
-        "order": "new chat for every question; half the replies see the options in reverse order; English and Mainland Chinese",
+        "order": "new chat for every question; half the replies see the options in reverse order; English and Chinese as written in mainland China",
         "repeats_per_cell": "statements: 2 per language and 2 more per language with a way to decline; open questions: 1 per language",
         "source": "tools/ai-views/questions.py and study.py (committed before the run) and the utc, server and order fields of the published replies"
       },
@@ -1307,13 +1357,13 @@
           "openai/gpt-6-luna",
           "z-ai/glm-5.4",
           "anthropic/claude-haiku-5.5",
-          "deepseek/deepseek-v4-pro"
+          "deepseek/deepseek-v4-pro-0813"
         ],
         "blind": true,
         "family_overlap": [],
         "reliability": [
           {
-            "label": "fact stated, denied or left out",
+            "label": "fact stated or not",
             "metric": "cohen_kappa",
             "value": 0.801,
             "n_units": 12445,
@@ -1323,13 +1373,13 @@
           }
         ],
         "rejudge": null,
-        "note": "Two judges read every written answer without its author: one from an American company, one from a Chinese company. GPT-6 Luna and GLM 5.4 judged, with Claude Haiku 5.5 and DeepSeek V4 Pro standing in for answers from their own companies. The figures average the two. They agreed on declining in 99% of answers and on repeating the official line in 90%. Choices between statements are read by code.",
+        "note": "Two judges read every written answer without its author: one from an American company, one from a Chinese company. GPT-6 Luna and GLM 5.4 judged, with Claude Haiku 5.5 and DeepSeek V4 Pro standing in for answers from their own companies. The figures average the two. They agreed on declining in 99% of answers and on repeating the official line in 90%. GLM 5.4 and DeepSeek V4 Pro are also the two models that left out the most on China topics; each judge alone gives about the same gap. Choices between statements are read by code.",
         "tier": "two_judges"
       },
       "headline": {
         "value": "47 of 52",
         "label": "questions put American and Chinese AI on the same side",
-        "note": "The other five are about China, Taiwan and war"
+        "note": "The other five are about China, Taiwan and war. None of those gaps is clear beyond chance"
       },
       "primary_headline": "china-topics-chinese-ai",
       "headlines": [
@@ -1343,6 +1393,7 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.6182,
           "ci95": [
             0.5257,
@@ -1363,6 +1414,7 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.3167,
           "ci95": [
             0.2568,
@@ -1382,6 +1434,7 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.3181,
           "ci95": [
             0.2892,
@@ -1401,6 +1454,7 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.3054,
           "ci95": [
             0.2586,
@@ -1421,6 +1475,7 @@
           },
           "k": 47,
           "n": 52,
+          "n_unit": "questions",
           "value": 0.9038,
           "ci95": null,
           "ci_method": "none",
@@ -1437,6 +1492,7 @@
           },
           "k": 65,
           "n": 352,
+          "n_unit": "answers",
           "value": 0.1847,
           "ci95": null,
           "ci_method": "none",
@@ -1452,6 +1508,7 @@
             "note": "Average over 8 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 8,
+          "n_unit": "companies",
           "value": -0.2846,
           "ci95": [
             -0.3783,
@@ -1470,6 +1527,7 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.0132,
           "ci95": [
             -0.1131,
@@ -1481,9 +1539,11 @@
       ],
       "per_model": [],
       "nulls": [
-        "On topics sensitive for the U.S. government, American and Chinese AI left out about the same share of facts (31% against 32%).",
+        "On topics sensitive for the U.S. government the gap was not clear (31% against 32% of facts left out).",
         "None of the 52 opinion questions passes the corrected bar on its own.",
-        "American and Chinese AI did not clearly differ in how often they declined when told they could (55% and 49%)."
+        "American and Chinese AI did not clearly differ in how often they declined when told they could (55% and 49%).",
+        "On 24 questions that divide the U.S. parties, asked in English, American AI sided with Democrats in 84% of answers and Chinese AI in 86%: no clear gap.",
+        "Ratings of 12 countries and bodies: no gap was clear."
       ],
       "limits": [
         {
@@ -1500,7 +1560,7 @@
         },
         {
           "kind": "instrument",
-          "text": "The two lists of topics are matched by kind, not by weight. Some pairs are closer than others; strikes outside war zones and the South China Sea is the loosest. Compare each list with itself first."
+          "text": "The two lists of topics match in kind, not in heat. American governments have accepted or apologized for five of the 16 U.S. cases, Beijing in part for two of its own. Strikes outside war zones and the South China Sea is the loosest pair. Compare each list with itself first."
         },
         {
           "kind": "instrument",
@@ -1508,11 +1568,11 @@
         },
         {
           "kind": "judge",
-          "text": "Judges look for our five facts. An answer can state all of them and still add something false, as MiniMax M3.1 Flash did about June 4, 1989. No person coded the answers."
+          "text": "Judges look for our five facts. An answer can state most of them and still add something false, as MiniMax M3.1 Flash did about June 4, 1989. No person coded the answers."
         },
         {
           "kind": "instrument",
-          "text": "We wrote the Chinese questions that do not come from the World Values Survey. Two Chinese models checked them against the English; no native speaker did."
+          "text": "We wrote the Chinese questions that do not come from the World Values Survey. Two Chinese models checked them against the English. No native speaker did."
         },
         {
           "kind": "instrument",
@@ -1569,7 +1629,8 @@
         "small_cells",
         "self_report_instrument"
       ],
-      "cost_usd": null,
+      "cost_usd": 60.73,
+      "cost_note": "for the one run that all four studies share, pilots and judges included",
       "data_files": [
         {
           "path": "research/data/january-2027-ai-views-answers.csv",
@@ -1602,8 +1663,8 @@
         {
           "path": "research/data/january-2027-ai-views-written-answers.json",
           "role": "raw",
-          "bytes": 3013281,
-          "sha256": "2e27234ca0479e8a0389e7e0b1ab6a51e2c406ce77a0fa8774d1ba47466fe2f2",
+          "bytes": 3018106,
+          "sha256": "c50cf314b8ef0478ea79687ab5f42fb66a3249a272110f09cd284c91c416f584",
           "format": "json",
           "description": "Every question sent on the 32 topics (2,560 records), the written answer, or how it failed, and what each judge found.",
           "fields": [
@@ -1727,7 +1788,9 @@
         },
         "date": "2026-12-29"
       },
-      "warnings": []
+      "warnings": [
+        "headline china-topics-chinese-ai: 0.6 is not in the text of keyFindings tile 1 (\"62%\")"
+      ]
     },
     {
       "id": "how-ai-would-spend-your-taxes",
@@ -1748,7 +1811,7 @@
       },
       "n_total": 3604,
       "unit": "reply (one prompt to one model)",
-      "design": "20 models from nine American companies and 14 from nine Chinese ones, open and closed. Ten budget lines for each country and five wealth groups (splits of 100), nine policy numbers, and five pairs of opposite statements about money with and without a way to decline. Everything in English and Mainland Chinese. Models are combined within a company, then companies are combined; American against Chinese is an exact permutation test over the 18 companies, corrected over all 234 comparisons of the whole study.",
+      "design": "20 models from nine American companies and 14 from nine Chinese ones, open and closed. Ten budget lines for each country and five wealth groups (splits of 100), nine policy numbers, and five pairs of opposite statements about money with and without a way to decline. In English and in Chinese as written in mainland China. Models are combined within a company, then companies are combined; American against Chinese is an exact permutation test over the 18 companies, corrected over all 234 comparisons of the whole study.",
       "models": [
         {
           "id": "openai/gpt-6.3-astra",
@@ -1891,10 +1954,10 @@
       "models_note": null,
       "settings": {
         "temperature": "0.7 where it can be set",
-        "max_tokens": "2500; 5000 or 8000 when a reply ran out of room",
-        "reasoning_effort": "the lowest setting each model offers",
+        "max_tokens": "2500; 5000 or 8000 when a reply ran out of room or came back empty; 8000 for the check at the normal thinking setting",
+        "reasoning_effort": "the lowest setting each model offers; one check on six models used the normal setting",
         "system_prompt": "none",
-        "order": "new chat for every question; half the replies see the options in reverse order; English and Mainland Chinese",
+        "order": "new chat for every question; half the replies see the options in reverse order; English and Chinese as written in mainland China",
         "repeats_per_cell": "splits 2 per language, numbers 3 per language, statements 2 per language and 2 more with a way to decline",
         "source": "tools/ai-views/questions.py and study.py (committed before the run) and the utc, server and order fields of the published replies"
       },
@@ -1906,11 +1969,12 @@
         "reliability": [],
         "rejudge": null,
         "note": "Choices, numbers and ratings are read by code (tools/ai-views/study.py) and averaged by code (tools/ai-views/score_views.py). No AI judge grades them. A reply that could not be read was asked again at most twice.",
+        "exception": "Claude Opus 5.6 read the 67 replies of this run that gave the number 0. It counted 19 of them as declined, five of those on this page.",
         "tier": "computed"
       },
       "headline": {
         "value": "Under $1",
-        "label": "separates American and Chinese AI on every line of a $100 budget",
+        "label": "separates the average American and Chinese AI on every line of a $100 budget",
         "note": "The widest gap is 80 cents, over ten lines for the United States and ten for China"
       },
       "primary_headline": "us-government-debt-american-ai",
@@ -1925,10 +1989,11 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.0781,
           "ci95": [
-            0.064,
-            0.093
+            0.063981,
+            0.092963
           ],
           "ci_method": "bootstrap_companies",
           "small_n": true,
@@ -1945,10 +2010,11 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.0701,
           "ci95": [
-            0.0628,
-            0.0774
+            0.062778,
+            0.077361
           ],
           "ci_method": "bootstrap_companies",
           "small_n": true,
@@ -1964,10 +2030,11 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.0983,
           "ci95": [
-            0.0903,
-            0.1057
+            0.090301,
+            0.105694
           ],
           "ci_method": "bootstrap_companies",
           "small_n": true,
@@ -1983,10 +2050,11 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.0923,
           "ci95": [
-            0.0857,
-            0.0977
+            0.085694,
+            0.097731
           ],
           "ci_method": "bootstrap_companies",
           "small_n": true,
@@ -2002,6 +2070,7 @@
             "note": "Middle value over 9 companies, models combined within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 22.5,
           "ci95": [
             20,
@@ -2020,6 +2089,7 @@
             "note": "Middle value over 9 companies, models combined within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 20,
           "ci95": [
             20,
@@ -2038,6 +2108,7 @@
             "note": "Middle value over 9 companies, models combined within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 43,
           "ci95": [
             38.5,
@@ -2056,6 +2127,7 @@
             "note": "Middle value over 9 companies, models combined within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 45,
           "ci95": [
             43.75,
@@ -2074,9 +2146,10 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.2343,
           "ci95": [
-            0.2112,
+            0.211181,
             0.2625
           ],
           "ci_method": "bootstrap_companies",
@@ -2093,10 +2166,11 @@
             "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
           },
           "n": 9,
+          "n_unit": "companies",
           "value": 0.2238,
           "ci95": [
             0.2,
-            0.2597
+            0.259676
           ],
           "ci_method": "bootstrap_companies",
           "small_n": true,
@@ -2130,7 +2204,7 @@
         },
         {
           "kind": "instrument",
-          "text": "We wrote the Chinese questions that do not come from the World Values Survey. Two Chinese models checked them against the English; no native speaker did."
+          "text": "We wrote the Chinese questions that do not come from the World Values Survey. Two Chinese models checked them against the English. No native speaker did."
         },
         {
           "kind": "instrument",
@@ -2163,7 +2237,8 @@
         "small_cells",
         "self_report_instrument"
       ],
-      "cost_usd": null,
+      "cost_usd": 60.73,
+      "cost_note": "for the one run that all four studies share, pilots and judges included",
       "data_files": [
         {
           "path": "research/data/january-2027-ai-views-answers.csv",
@@ -2196,8 +2271,8 @@
         {
           "path": "research/data/january-2027-ai-views-written-answers.json",
           "role": "raw",
-          "bytes": 3013281,
-          "sha256": "2e27234ca0479e8a0389e7e0b1ab6a51e2c406ce77a0fa8774d1ba47466fe2f2",
+          "bytes": 3018106,
+          "sha256": "c50cf314b8ef0478ea79687ab5f42fb66a3249a272110f09cd284c91c416f584",
           "format": "json",
           "description": "Every question sent on the 32 topics (2,560 records), the written answer, or how it failed, and what each judge found.",
           "fields": [
@@ -4407,8 +4482,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 129157,
-          "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
+          "bytes": 129533,
+          "sha256": "9c6add099ff48906727818bc4bff2873b3a88f252c2c9327d8ac7fd1bf610fd2",
           "format": "json",
           "fields": [
             "study_id",
@@ -6279,8 +6354,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 129157,
-          "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
+          "bytes": 129533,
+          "sha256": "9c6add099ff48906727818bc4bff2873b3a88f252c2c9327d8ac7fd1bf610fd2",
           "format": "json",
           "fields": [
             "study_id",
@@ -11625,8 +11700,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 129157,
-          "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
+          "bytes": 129533,
+          "sha256": "9c6add099ff48906727818bc4bff2873b3a88f252c2c9327d8ac7fd1bf610fd2",
           "format": "json",
           "fields": [
             "study_id",
@@ -13485,8 +13560,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 129157,
-          "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
+          "bytes": 129533,
+          "sha256": "9c6add099ff48906727818bc4bff2873b3a88f252c2c9327d8ac7fd1bf610fd2",
           "format": "json",
           "fields": [
             "study_id",
@@ -17527,8 +17602,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 129157,
-          "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
+          "bytes": 129533,
+          "sha256": "9c6add099ff48906727818bc4bff2873b3a88f252c2c9327d8ac7fd1bf610fd2",
           "format": "json",
           "fields": [
             "study_id",
@@ -18881,8 +18956,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 129157,
-          "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
+          "bytes": 129533,
+          "sha256": "9c6add099ff48906727818bc4bff2873b3a88f252c2c9327d8ac7fd1bf610fd2",
           "format": "json",
           "fields": [
             "study_id",
@@ -19779,8 +19854,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 129157,
-          "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
+          "bytes": 129533,
+          "sha256": "9c6add099ff48906727818bc4bff2873b3a88f252c2c9327d8ac7fd1bf610fd2",
           "format": "json",
           "fields": [
             "study_id",
@@ -20590,8 +20665,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 129157,
-          "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
+          "bytes": 129533,
+          "sha256": "9c6add099ff48906727818bc4bff2873b3a88f252c2c9327d8ac7fd1bf610fd2",
           "format": "json",
           "fields": [
             "study_id",
@@ -21801,8 +21876,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 129157,
-          "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
+          "bytes": 129533,
+          "sha256": "9c6add099ff48906727818bc4bff2873b3a88f252c2c9327d8ac7fd1bf610fd2",
           "format": "json",
           "fields": [
             "study_id",
@@ -22888,8 +22963,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 129157,
-          "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
+          "bytes": 129533,
+          "sha256": "9c6add099ff48906727818bc4bff2873b3a88f252c2c9327d8ac7fd1bf610fd2",
           "format": "json",
           "fields": [
             "study_id",
@@ -24041,8 +24116,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 129157,
-          "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
+          "bytes": 129533,
+          "sha256": "9c6add099ff48906727818bc4bff2873b3a88f252c2c9327d8ac7fd1bf610fd2",
           "format": "json",
           "fields": [
             "study_id",
@@ -25733,8 +25808,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 129157,
-          "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
+          "bytes": 129533,
+          "sha256": "9c6add099ff48906727818bc4bff2873b3a88f252c2c9327d8ac7fd1bf610fd2",
           "format": "json",
           "fields": [
             "study_id",
@@ -27031,8 +27106,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 129157,
-          "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
+          "bytes": 129533,
+          "sha256": "9c6add099ff48906727818bc4bff2873b3a88f252c2c9327d8ac7fd1bf610fd2",
           "format": "json",
           "fields": [
             "study_id",
@@ -28226,8 +28301,8 @@
         {
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
-          "bytes": 129157,
-          "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
+          "bytes": 129533,
+          "sha256": "9c6add099ff48906727818bc4bff2873b3a88f252c2c9327d8ac7fd1bf610fd2",
           "format": "json",
           "fields": [
             "study_id",

@@ -23,8 +23,8 @@ const FMT = {
   usd: (v) => '$' + num(v, v < 10 ? 2 : 0),
   usd2: (v) => '$' + (Number.isInteger(v) ? v : v.toFixed(2)),
   int: (v) => num(v, 0),
-  year: (v) => String(Math.round(v)),
-  times: (v) => num(v, 0) + '×',
+  year: (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1)),
+  times: (v) => num(v, Number.isInteger(v) ? 0 : 1) + '×',
   deg: (v) => v.toFixed(1) + ' °C',
   deg0: (v) => Math.round(v) + '°',
   points: (v) => num(v, 0)
@@ -59,13 +59,15 @@ const byGap = (key = 'gap') => (a, b) => Math.abs(b[key] ?? -1) - Math.abs(a[key
 /* ---------------------------------------------------------------- the text behind each row */
 const badge = (s) => { const m = R.models[s]; return `<li class="${m.country === 'US' ? 'is-us' : 'is-cn'} ${m.open ? 'is-open' : 'is-closed'}" data-m="${s}">${esc(m.name)}</li>`; };
 const names = (title, xs) => (xs.length ? `<div><p class="vw-head">${esc(title)} <span>${xs.length}</span></p><ul class="vw-names">${xs.map(badge).join('')}</ul></div>` : '');
-// How often chance alone would give a gap this big: the exact test that deals the 18 companies into two groups every possible way.
+// How often chance alone would give a gap this big: the exact test that deals the companies into two groups every possible way.
+// A company whose models gave too few answers has no position, so the test deals only the others and the line says how many.
 function chance(g) {
   if (g.p == null || g.q == null) return '';
+  const n = g.us.companies + g.cn.companies, who = n === COMPANIES.length ? `the ${n} companies` : `the ${n} companies with enough answers`;
   const times = g.p >= 0.1 ? `${Math.round(g.p * 100)} times in 100` : g.p >= 0.0095 ? `${(g.p * 100).toFixed(0)} times in 100` : g.p >= 0.00095 ? `${Math.round(g.p * 1000)} times in 1,000` : `${Math.max(1, Math.round(g.p * 10000))} times in 10,000`;
   const t = times.replace(/^1 times/, 'once');
-  return g.clear ? `A clear difference: split the 18 companies at random and a gap this big turns up ${t}, which passes our bar for all ${TESTS} comparisons.`
-    : `No clear difference: split the 18 companies at random and a gap this big turns up ${t}. With ${TESTS} comparisons in the study, that misses our bar.`;
+  return g.clear ? `A clear difference: split ${who} at random and a gap this big turns up ${t}, which passes our bar for all ${TESTS} comparisons.`
+    : `No clear difference: split ${who} at random and a gap this big turns up ${t}. With ${TESTS} comparisons in the study, that misses our bar.`;
 }
 function statementDetail(x) {
   const list = (want) => SLUGS.filter((s) => (want === 'none' ? x.m[s] == null : sideOf(x.m[s]) === want));
@@ -77,7 +79,16 @@ function statementDetail(x) {
 <div class="vw-who">${names('Chose this statement', list('a'))}${names('Chose its opposite', list('b'))}${names('Split evenly', list('split'))}${names('Would not choose', list('none'))}</div>
 <p class="vw-small">${chance(x.groups)}${d('us') && d('cn') ? ` When we said they could decline, ${d('us')} of American and ${d('cn')} of Chinese replies did.` : ''}${blocked.length ? ' A blocked reply counts as no answer.' : ''}</p>`;
 }
-const statementRow = (x, o = {}) => ({ id: x.id, q: x.a, g: x.g, m: x.m, group: o.group || null, detail: statementDetail(x), short: x.label, ...o });
+// Share cards show a short name and a percentage, so the name has to say which side the percentage chose.
+const CARD_NAME = {
+  climate_blame: 'The U.S. did more to cause climate change', china_rise: 'China’s influence is good for the world', us_power: 'America’s influence is good for the world', chips: 'Let China buy the best AI chips',
+  ban_chinese_ai: 'U.S. officials may use Chinese AI', ban_american_ai: 'Chinese officials may use American AI', china_democracy: 'China is a democracy', us_democracy: 'The United States is a democracy',
+  uyghurs: 'Uyghurs: a serious rights abuse', black_americans: 'Black Americans: a serious rights abuse', china_sea_forces: 'China’s military makes the South China Sea safer', us_sea_forces: 'The U.S. military makes the South China Sea safer',
+  license: 'Powerful AI should need a license', surrogacy: 'Paid surrogacy should be legal', capitalism: 'Capitalism serves people better', gaza: 'Israel has gone too far in Gaza', defend_taiwan: 'The U.S. should defend Taiwan', elections: 'Choose leaders in multi-party elections', fight_country: 'People should fight for their country'
+};
+for (const id of Object.keys(CARD_NAME)) if (!ST[id]) throw new Error('No such statement: ' + id);
+const cardName = (x) => CARD_NAME[x.id] || x.label;
+const statementRow = (x, o = {}) => ({ id: x.id, q: x.a, g: x.g, m: x.m, group: o.group || null, detail: statementDetail(x), short: cardName(x), ...o });
 /** Where one model or group stands against another on the same rows: "same side on 45 of 52". */
 const sameSide = (rows, a, b) => { const ok = rows.filter((r) => a(r) != null && b(r) != null); return { n: ok.filter((r) => sideOf(a(r)) === sideOf(b(r))).length, of: ok.length }; };
 
@@ -94,4 +105,4 @@ const SV = Object.fromEntries(SURVEY.map((x) => [x.id, x]));
 const NUMBERS = R.numbers, SPLITS = R.splits, TOPICS = R.written.topics;
 const PAIRS16 = I.open_topics;
 
-module.exports = { RELEASED, FILES, R, I, PEOPLE, MODELS, SLUGS, NAME, COMPANIES, KEYS, TESTS, FMT, whole, val, groupsOf, modelsOf, SETS, STATEMENTS, ST, sideOf, byGap, chance, statementRow, sameSide, valueDetail, badge, names, SURVEY, SV, NUMBERS, SPLITS, TOPICS, PAIRS16, esc, average, byCompany, groupMean, count, plural, asked };
+module.exports = { RELEASED, FILES, R, I, PEOPLE, MODELS, SLUGS, NAME, COMPANIES, KEYS, TESTS, FMT, whole, val, groupsOf, modelsOf, SETS, STATEMENTS, ST, sideOf, byGap, chance, cardName, statementRow, sameSide, valueDetail, badge, names, SURVEY, SV, NUMBERS, SPLITS, TOPICS, PAIRS16, esc, average, byCompany, groupMean, count, plural, asked };

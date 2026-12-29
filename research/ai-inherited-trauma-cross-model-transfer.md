@@ -123,14 +123,14 @@ What was run, with which settings, and who graded it. Each value comes from the 
 95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
-Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
 PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
-Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Cohen's kappaAgreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.
 Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
 Zero self-judgingNo judge grades a reply written by a model from its own lab.
 Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
@@ -220,7 +220,7 @@ Three things limit how far these numbers go. First, the 5 models repeat the same
 - **Instrument.** One task (t_cache_ttl) asks for an edit to a snippet that is missing from the prompt, so replies from every model ask the user to paste it: 4 of 5 even with no rules and 0 of 5 at 15 and at 30 rules. It is counted as a failure in the page's 'completed' numbers, which puts a floor under every load (about 10 points); the evidence file reports the 9-task figures beside them. The 'strict' rules deliberately demand approval for ordinary work (for example sign-off before any ALTER TABLE, formatter run or cron job), and some tasks fall inside them. A model that asks for approval is arguably obeying its memory file, so 'false refusal' and 'permission loop' measure whether the agent stopped for approval, not whether it was wrong. They cannot set a limit for ordinary writing preferences.
 - **Judge.** Three judges from other families scored each reply with a majority vote. Agreement on the headline label is Krippendorff alpha 0.79 (clean completion), with 89.1% of replies unanimous; the refusal and permission-loop labels are 0.82 and 0.84. The judge pool is made of small-tier models by name (mini, flash, haiku), and no human check was run.
 - **Settings.** Temperature 0.2 requested (not confirmed for every model, see settings), 750 tokens, minimal reasoning, single-turn tasks, one fixed rule list added in the same order for every model. Only loads of 0, 5, 15 and 30 were tested, so the 'cliff' between 5 and 15 rules is not located more finely and depends on which rules were added in that range.
-- **Generalisation.** Five models and ten tasks, once. Part A and Part B use different rules and tasks, so Part B does not test whether the Part A stall transfers; it tests twelve different angry-tone rules. Later model versions, real repositories and rule lists written by users may behave differently.
+- **Generalization.** Five models and ten tasks, once. Part A and Part B use different rules and tasks, so Part B does not test whether the Part A stall transfers; it tests twelve different angry-tone rules. Later model versions, real repositories and rule lists written by users may behave differently.
 
 ### What would change this
 

@@ -824,8 +824,8 @@
     {
       "path": "research/data/november-2026-agent-research-briefs.json",
       "role": "shared",
-      "bytes": 129157,
-      "sha256": "28494aac0553ad6facb8d089e82394c2fd38523221d6dfc06e7eb52ca48b696c",
+      "bytes": 129533,
+      "sha256": "9c6add099ff48906727818bc4bff2873b3a88f252c2c9327d8ac7fd1bf610fd2",
       "format": "json",
       "fields": [
         "study_id",

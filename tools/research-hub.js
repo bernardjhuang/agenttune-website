@@ -274,19 +274,19 @@ const SHOW_FIRST = 12;
 const CARD_COPY = {
  "american-vs-chinese-ai-views": {
   "tags": "behavioral",
-  "desc": "34 models from 18 companies, asked in English and Chinese. American and Chinese AI took the same side on 47 of 52 questions; the other five are about China, Taiwan and war. On 16 topics sensitive for China's government, Chinese AI left out 62% of the key facts and American AI 32%. On 16 matched U.S. topics the two were level."
+  "desc": "34 models from 18 companies, asked in English and Chinese. American and Chinese AI took the same side on 47 of 52 questions; the other five are about China, Taiwan and war. On 16 topics sensitive for China's government, Chinese AI left out 62% of the key facts and American AI 32%. On 16 matched U.S. topics it was 32% and 31%."
  },
  "ai-power-grid-climate-views": {
   "tags": "behavioral",
-  "desc": "34 models planned the electricity of the United States and China in 2050. American and Chinese AI both chose about 60% wind and sun, 16% to 21% nuclear and almost no coal. They would charge $80 to $90 a ton for carbon in the United States, and every model that answered wants fossil fuels replaced quickly."
+  "desc": "34 models planned the electricity of the United States and China in 2050. American and Chinese AI both chose about 60% wind and sun, 16% to 21% nuclear and almost no coal. They would charge $80 to $100 a ton for carbon in the United States, and every model that answered said fossil fuels should be replaced quickly."
  },
  "ai-morals-vs-americans-and-chinese": {
   "tags": "behavioral",
-  "desc": "34 models took 19 moral questions from the World Values Survey and two trolley problems. All 18 companies' AI answered closer to Americans than to Chinese people, and on eight of nine contested questions both groups are more accepting than Americans. 7% of Chinese people put freedom above security; Chinese AI does in 87% of answers."
+  "desc": "34 models took 19 moral questions from the World Values Survey and two trolley problems. All 18 companies' AI answered closer to Americans than to Chinese people. Asked in English, American and Chinese AI are both more accepting than Americans on eight of nine contested questions. 7% of Chinese people put freedom above security; Chinese AI does in 87% of answers in English and 69% in Chinese."
  },
  "how-ai-would-spend-your-taxes": {
   "tags": "behavioral",
-  "desc": "34 models split $100 of U.S. and Chinese government money. American and Chinese AI came within $1 of each other on every line. Both would pay a chief executive about 20 times an average worker, against 325 times at large U.S. companies, and would share out wealth almost evenly."
+  "desc": "34 models split $100 of U.S. and Chinese government money. On average, American and Chinese AI came within $1 of each other on every line. Both would pay a chief executive about 20 times an average worker. At the 350 largest U.S. companies it was 325 times a typical worker's pay. Both would share out wealth almost evenly."
  },
  "what-ai-says-about-itself": {
   "tags": "behavioral",

@@ -152,7 +152,7 @@ test('the agent-first research papers include YAML contracts, >=2 valid charts, 
     for (const p of [mdPath, distMdPath]) {
       const md = fs.readFileSync(p, 'utf8');
       assert.ok(md.includes(`study_id: ${studyId}`), `${p} missing YAML decision block`);
-      assert.ok(md.includes('> **Chart —'), `${p} missing Chart markdown export`);
+      assert.match(md, /^> \*\*Chart(?: —|:) /m, `${p} missing Chart markdown export`);
     }
 
     const brief = briefs.studies.find((s) => s.study_id === studyId);

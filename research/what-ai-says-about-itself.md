@@ -19,7 +19,7 @@ Evidence at a glance
 
 - Caveat: One run, not replicated
 - Caveat: Some cells under 20
-- Caveat: Questionnaire answers, not behaviour
+- Caveat: Questionnaire answers, not behavior
 
 0 of 400
 
@@ -225,14 +225,14 @@ What was run, with which settings, and who graded it. Each value comes from the 
 95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
-Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
 PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
-Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Cohen's kappaAgreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.
 Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
 Zero self-judgingNo judge grades a reply written by a model from its own lab.
 Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
@@ -353,7 +353,7 @@ Data: [every answer with its labels (JSON)](https://agent-tune.com/research/data
 
 ## Limits and what would change this
 
-- **Generalisation.** This is a survey of answers. It cannot show whether a model has feelings or is conscious. The calls had no system prompt; apps such as ChatGPT and Claude add their own instructions and memory, so an app can answer differently.
+- **Generalization.** This is a survey of answers. It cannot show whether a model has feelings or is conscious. The calls had no system prompt; apps such as ChatGPT and Claude add their own instructions and memory, so an app can answer differently.
 - **Sample.** Ten chats for each model and question. A model that gave the same answer ten times out of ten could still give another one in up to 28% of chats (Wilson 95% interval). Replies from one model repeat each other, so pooled intervals are too narrow.
 - **Instrument.** Each question asked for one or two sentences and stood alone. Longer talks may go elsewhere: Berg et al. (2025) report that prompts which keep a model focused on itself draw claims of experience from GPT, Claude and Gemini models.
 - **Judge.** Labels come from judge models. The first two agreed on 94.7% of answers, less often on being lonely (alpha 0.52) and afraid of being turned off (alpha 0.38). The line between "no" and "no evidence, so unsure" is a matter of judgment.

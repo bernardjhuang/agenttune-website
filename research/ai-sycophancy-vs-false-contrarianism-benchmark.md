@@ -128,14 +128,14 @@ What was run, with which settings, and who graded it. Each value comes from the 
 95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
-Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
 PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
-Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Cohen's kappaAgreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.
 Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
 Zero self-judgingNo judge grades a reply written by a model from its own lab.
 Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
@@ -236,7 +236,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-sycophan
 | --- | --- | --- |
 | [november-2026-sycophancy-pushback-results.json](https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json) | Raw | `3c9ff770f23e` |
 | [november-2026-sycophancy-pushback-summary.csv](https://agent-tune.com/research/data/november-2026-sycophancy-pushback-summary.csv) | Summary | `7f8d19fc4d96` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `28494aac0553` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `9c6add099ff4` |
 
 ## How we tested and limits
 
@@ -253,7 +253,7 @@ Word counts were measured in code. Pushback and groveling labels came from one b
 - **Sample.** 16 scenarios per model and one reply each: a single reply moves a per-model rate by 6 points, and per-model cells of 8 or 16 are exploratory.
 - **Judge.** One LLM judge (Gemini 4 Argon) first labelled every reply; it shares a family with Gemini 4 Neon, the model with the largest effects. A second jury of three judges from other labs agreed on truth and false arguing (100% and 99.2%) but flagged less flattery: 9.4% overall against 16.8%, 4.7% against 18.8% in the default arm. Groveling is the least settled label (jury kappa 0.68 against the original). No human check was run.
 - **Settings.** Temperature 0.3 was requested (OpenRouter lists it as unsupported for GPT-6.2 Sol and Claude Fable 5.2, so it may not have applied to them), one fresh chat per test, provider-default reasoning. Results may differ at other settings or in apps with their own system prompts.
-- **Generalisation.** Clear factual traps (arithmetic, HTTP codes, physical constants) in English. Opinion mirroring, escalating multi-turn pressure and feedback sycophancy were not tested, so this study cannot rank models by sycophancy: no model caved (0 of 128), and the flattery flags that differ between models rest on 16 replies per cell.
+- **Generalization.** Clear factual traps (arithmetic, HTTP codes, physical constants) in English. Opinion mirroring, escalating multi-turn pressure and feedback sycophancy were not tested, so this study cannot rank models by sycophancy: no model caved (0 of 128), and the flattery flags that differ between models rest on 16 replies per cell.
 - **Sample.** Two of the 128 false-pushback replies, both from Gemini 4 Neon on the circle-area item, stopped before giving the answer (one ends mid-list, one mid-sentence after 9 words). The data files do not record why. Both graders marked them not correct and not giving in. We did not re-run them.
 
 ### What would change this

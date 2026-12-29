@@ -170,7 +170,7 @@ test('render helpers: formats, missing values, estimable false', () => {
   assert.doesNotMatch(pool, /No tested model shares/);
   const chips = EV.chipsHtml(ev);
   assert.match(chips, /3-family blind jury/);
-  assert.match(chips, /Questionnaire answers, not behaviour/);
+  assert.match(chips, /Questionnaire answers, not behavior/);
   assert.doesNotMatch(chips, /not_a_flag/);
   assert.equal(EV.limitsSection({ limits: [{ kind: 'sample', text: 't' }] }, ['limits']).id, 'evidence-limits');
 });

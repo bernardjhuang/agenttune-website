@@ -32,7 +32,7 @@ Huang, B. (2026). [Study title]. AgentTune. https://agent-tune.com/research/[stu
 
 - **Fresh chats every time:** All [25 model profiles](https://agent-tune.com/models/) and 39 studies in our [Research Hub](https://agent-tune.com/research) are tested in clean, isolated sessions so earlier answers never carry over (87 primary checkpoints plus 6 limited-data checkpoints).
 
-- **Independent grading:** Task studies use blind grading across separate AI models (12 with 3-model panels; 8 with automatic checks plus a disclosed single grader) alongside 14 direct survey and word-count studies. Read [How we test](https://agent-tune.com/methods).
+- **Independent grading:** Task studies use blind grading across separate AI models (13 with 3-model panels; 1 with two AI judges, one American and one Chinese; 8 with automatic checks plus a disclosed single grader) alongside 17 direct survey and word-count studies. Read [How we test](https://agent-tune.com/methods).
 
 - **Ties stay visible:** When an MBTI letter would hide a near-tie on an axis (common across 16 of 25 model families), we report exact tie counts rather than silently rounding.
 

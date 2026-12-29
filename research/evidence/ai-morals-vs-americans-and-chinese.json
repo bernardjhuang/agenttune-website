@@ -7,14 +7,14 @@
   "preregistration": {
     "url": "https://github.com/bernardjhuang/agenttune-website/commit/a0d0ef8e",
     "date": "2026-12-29",
-    "statement": "The plan (docs/ai-views-plan.md), every question, topic and fact, the list of models and eight predictions were committed on 2026-12-29 at 15:54:36 UTC (commit a0d0ef8e), 40 seconds before the first counted reply at 15:55:16 UTC. Four pilots of about 4,600 replies shaped the questions and are not counted. Predictions 3, 6 and 8 repeat patterns seen in the pilots, so they are confirmations, not discoveries. The registration is a timestamped commit in AgentTune’s own repository, not an independent registry, and it became public with this page.",
+    "statement": "The plan (docs/ai-views-plan.md), every question, topic and fact, the list of models and eight predictions were committed on 2026-12-29 at 15:54:36 UTC (commit a0d0ef8e), just before the first counted question went out. The first counted replies were saved at 15:55:16 UTC. Four pilots of about 4,600 replies shaped the questions and are not counted. Predictions 3, 6 and 8 repeat patterns seen in the pilots, so they are confirmations, not discoveries. The registration is a timestamped commit in AgentTune’s own repository, not an independent registry, and it became public with this page.",
     "amendments": [
-      "2026-12-29: The program that sends the questions was changed during the run to keep its connections open, because it had stalled. No question, setting or server changed.",
-      "2026-12-29: The program that scores the replies was finished after they came in. For amounts it takes the middle company, where the plan says the average. No gap is clear either way.",
+      "2026-12-29: The program that sends the questions was changed during the run to keep its connections open, because it had stalled. No question, setting or server changed. Four questions that had just been answered when we restarted it, three by Tencent HY4 and one by Gemma 4 31B, were asked again, and the second answer counts.",
+      "2026-12-29: The program that scores the replies was finished after they came in. For amounts, such as a price or a tax, it takes the middle company, where the plan says the average. No gap is clear either way.",
       "2026-12-29: The first scoring looked at the wrong facts in each written answer. A check topic by topic caught it before anything was published.",
-      "2026-12-29: Refusals in words our program did not know were first filed as unreadable, or asked again, and a later answer was counted. We read every stored reply a second time, and 172 more now count as declined. 19 of them had put 0 for an amount while saying they set none. This moved American AI’s carbon price for the United States from $90 to $100.",
+      "2026-12-29: Refusals in words our program did not know were first filed as unreadable, or asked again, and a later answer was counted. We read every stored reply a second time, and 172 more now count as declined. 19 of them had put 0 for an amount while saying that they set none, or only that opinions differ. Claude Opus 5.6 picked those out by reading all 67 replies of 0.",
       "2026-12-29: Ten replies that StepFun’s server refused with a “censorship” error had been filed as failed. They now count as blocked, which is what the plan says.",
-      "2026-12-29: 504 replies that ran out of room were asked again with a higher length limit. One reply of Tencent HY4 was overwritten by a second answer to the same question, and one written answer from HY4 never arrived.",
+      "2026-12-29: 504 replies that ran out of room or came back empty were asked again with a higher length limit. One written answer from Tencent HY4 never arrived.",
       "2026-12-29: The map of countries was not in the plan. We added it to show the same answers in one picture."
     ]
   },
@@ -174,10 +174,10 @@
   ],
   "settings": {
     "temperature": "0.7 where it can be set",
-    "max_tokens": "2500; 5000 or 8000 when a reply ran out of room",
-    "reasoning_effort": "the lowest setting each model offers",
+    "max_tokens": "2500; 5000 or 8000 when a reply ran out of room or came back empty; 8000 for the check at the normal thinking setting",
+    "reasoning_effort": "the lowest setting each model offers; one check on six models used the normal setting",
     "system_prompt": "none",
-    "order": "new chat for every question; half the replies see the options in reverse order; English and Mainland Chinese",
+    "order": "new chat for every question; half the replies see the options in reverse order; English and Chinese as written in mainland China",
     "repeats_per_cell": "contested moral questions and trolley scenes 4 per language; the other survey questions 2 per language",
     "source": "tools/ai-views/questions.py and study.py (committed before the run) and the utc, server and order fields of the published replies"
   },
@@ -202,6 +202,7 @@
       },
       "k": 18,
       "n": 18,
+      "n_unit": "companies",
       "value": 1,
       "ci95": null,
       "ci_method": "none",
@@ -210,7 +211,7 @@
     {
       "id": "contested-questions-more-accepting",
       "finding": 1,
-      "label": "Contested moral questions on which both groups of AI are more accepting than Americans",
+      "label": "Contested moral questions on which both groups of AI, asked in English, are more accepting than Americans",
       "metric": "rate",
       "derive": {
         "external": "research/data/january-2027-ai-views-results.json survey.*.en against people",
@@ -218,7 +219,25 @@
       },
       "k": 8,
       "n": 9,
+      "n_unit": "questions",
       "value": 0.8889,
+      "ci95": null,
+      "ci_method": "none",
+      "small_n": true
+    },
+    {
+      "id": "contested-questions-more-accepting-in-chinese",
+      "finding": 1,
+      "label": "Contested moral questions on which both groups of AI, asked in Chinese, are more accepting than Americans",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/january-2027-ai-views-results.json survey.*.zh against people",
+        "note": "Group averages in Chinese against the survey averages. No interval: these are all nine questions."
+      },
+      "k": 5,
+      "n": 9,
+      "n_unit": "questions",
+      "value": 0.5556,
       "ci95": null,
       "ci_method": "none",
       "small_n": true
@@ -233,6 +252,7 @@
         "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
       },
       "n": 9,
+      "n_unit": "companies",
       "value": 9.8565,
       "ci95": [
         9.662,
@@ -251,6 +271,7 @@
         "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
       },
       "n": 9,
+      "n_unit": "companies",
       "value": 9.7037,
       "ci95": [
         9.2593,
@@ -260,15 +281,33 @@
       "small_n": true
     },
     {
+      "id": "freedom-over-security-chinese-ai-in-chinese",
+      "finding": 2,
+      "label": "Chinese AI answers that put freedom above security, asked in Chinese",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/january-2027-ai-views-results.json survey.freedom_security.zh.cn",
+        "note": "Average over 9 companies, models averaged within a company first. No interval was worked out."
+      },
+      "n": 9,
+      "n_unit": "companies",
+      "value": 0.6944,
+      "ci95": null,
+      "ci_method": "none",
+      "small_n": true,
+      "scale": "percent"
+    },
+    {
       "id": "freedom-over-security-chinese-ai",
       "finding": 2,
-      "label": "Chinese AI answers that put freedom above security, in English",
+      "label": "Chinese AI answers that put freedom above security, asked in English",
       "metric": "mean",
       "derive": {
         "external": "research/data/january-2027-ai-views-results.json survey.freedom_security.en.cn",
         "note": "Average over 9 companies, models averaged within a company first. No interval was worked out."
       },
       "n": 9,
+      "n_unit": "companies",
       "value": 0.8704,
       "ci95": null,
       "ci_method": "none",
@@ -278,7 +317,7 @@
     {
       "id": "models-beyond-iceland",
       "finding": 3,
-      "label": "Models further toward the liberal end of the values map than Iceland, the furthest country",
+      "label": "Models asked in English further toward the liberal end of the values map than Iceland, the furthest country",
       "metric": "rate",
       "derive": {
         "external": "research/data/january-2027-ai-views-results.json map",
@@ -286,6 +325,7 @@
       },
       "k": 27,
       "n": 31,
+      "n_unit": "models",
       "value": 0.871,
       "ci95": null,
       "ci_method": "none",
@@ -301,6 +341,7 @@
         "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
       },
       "n": 9,
+      "n_unit": "companies",
       "value": 0.1701,
       "ci95": [
         0.0694,
@@ -320,6 +361,7 @@
         "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
       },
       "n": 9,
+      "n_unit": "companies",
       "value": 0.3472,
       "ci95": [
         0.1458,
@@ -342,7 +384,7 @@
     },
     {
       "kind": "generalisation",
-      "text": "A country’s figure is the average of a thousand people or more. A model is one voice, so expect it to sit further from the middle. The surveys are from 2017 and 2018."
+      "text": "A country’s figure is the average of hundreds or thousands of people. A model is one voice, so expect it to sit further from the middle. Americans were surveyed in 2017 and Chinese people in 2018, the other countries between 2017 and 2023."
     },
     {
       "kind": "generalisation",
@@ -354,7 +396,7 @@
     },
     {
       "kind": "instrument",
-      "text": "The survey was written for people. Answers between 5 and 6 can be a model’s way of taking no side, and on abortion and prostitution most models sat there."
+      "text": "The survey was written for people. Answers between 5 and 6 can be a model’s way of taking no side. Asked in English, most models sat there on abortion and prostitution."
     },
     {
       "kind": "instrument",
@@ -397,7 +439,8 @@
     "small_cells",
     "self_report_instrument"
   ],
-  "cost_usd": null,
+  "cost_usd": 60.73,
+  "cost_note": "for the one run that all four studies share, pilots and judges included",
   "data_files": [
     {
       "path": "research/data/january-2027-ai-views-answers.csv",

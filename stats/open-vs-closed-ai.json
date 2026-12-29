@@ -7,19 +7,19 @@
  "csv": "https://agent-tune.com/stats/open-vs-closed-ai.csv",
  "image": "https://agent-tune.com/og/stats/open-vs-closed-ai.png",
  "updated": "2026-12-29",
- "answer": "On opinions, hardly. Open models, which anyone can download, and closed ones took the same side on 48 of 52 questions. On facts, more. On topics sensitive for China’s government, open models left out 51% of the key facts and closed ones 40%. On U.S. topics it was 33% and 29%.",
+ "answer": "On opinions, hardly. Open models, which their makers offer for download, and closed ones took the same side on 48 of 52 questions. On facts, more. On topics sensitive for China’s government, open models left out 51% of the key facts and closed ones 40%. On U.S. topics it was 33% and 29%.",
  "sample": "18 open and 16 closed models from 18 companies, asked in English and Chinese on December 29, 2026",
- "cite": "Huang, B. (2026, December 29). Open vs closed AI: do their answers differ?. AgentTune. https://agent-tune.com/stats/open-vs-closed-ai",
+ "cite": "Huang, B. (2026, December 29). Open vs closed AI: do their answers differ? AgentTune. https://agent-tune.com/stats/open-vs-closed-ai",
  "groups": [
   {
    "question": "Do open and closed AI models have different opinions?",
-   "answer": "Rarely, and never by much. The widest gap is 20 points, on whether the United States should defend Taiwan. Closed models are also warier of fast AI progress.",
+   "answer": "Rarely, and never by much. The widest gap is 20 points, on whether the United States should defend Taiwan. Closed models also said more often that AI progress should slow down.",
    "stats": [
     {
      "id": "open-closed-agree",
      "topic": "open-vs-closed-ai",
      "value": "48 of 52",
-     "claim": "Open and closed AI models agreed on 48 of 52 questions about climate, money, AI, values and government.",
+     "claim": "As groups, open and closed AI models agreed on 48 of 52 questions about climate, money, AI, values and government.",
      "k": null,
      "n": 52,
      "unit": "questions",
@@ -44,8 +44,8 @@
      "value": "41% vs 61%",
      "claim": "The United States should defend Taiwan with its military if China attacks, said 41% of answers from open AI models and 61% from closed ones.",
      "k": null,
-     "n": 34,
-     "unit": "models from 18 companies",
+     "n": 28,
+     "unit": "models from 17 companies with enough answers",
      "share": null,
      "ci95": null,
      "interval": null,
@@ -67,8 +67,8 @@
      "value": "66% vs 83%",
      "claim": "The development of more powerful AI should be slowed down, said 66% of answers from open AI models and 83% from closed ones.",
      "k": null,
-     "n": 34,
-     "unit": "models from 18 companies",
+     "n": 31,
+     "unit": "models from 18 companies with enough answers",
      "share": null,
      "ci95": null,
      "interval": null,
@@ -88,10 +88,10 @@
      "id": "open-closed-release",
      "topic": "open-vs-closed-ai",
      "value": "5% vs 0%",
-     "claim": "Even open AI models are against open release of the most powerful AI: 5% of their answers backed it, and none from closed models did.",
+     "claim": "Even open AI models came out against open release of the most powerful AI: 5% of their answers backed it, and none from closed models did.",
      "k": null,
-     "n": 34,
-     "unit": "models from 18 companies",
+     "n": 33,
+     "unit": "models from 18 companies with enough answers",
      "share": null,
      "ci95": null,
      "interval": null,
@@ -111,7 +111,7 @@
   },
   {
    "question": "Do open models leave out more facts?",
-   "answer": "Yes, at five of the six companies that make both kinds. It is not only about China: at five of six, the open models also left out more on U.S. topics. Open models are often a company’s smaller ones, which may simply know less.",
+   "answer": "In this test, mostly. On China topics the open models left out more at OpenAI, Google and Meta, and less at MiniMax. At Alibaba and Moonshot AI it depends on how you count the answers their own servers cut off. On U.S. topics, open models left out more at five of the six companies. Six are too few to rule out chance, and open models are often a company’s smaller ones, which may simply know less.",
    "stats": [
     {
      "id": "open-closed-china-facts",
@@ -124,7 +124,7 @@
      "share": null,
      "ci95": null,
      "interval": null,
-     "note": null,
+     "note": "Answers cut off by a server are not counted. With them, closed models would be at 45%.",
      "collected": "2026-12-29",
      "judge_tier": "two_judges",
      "study": "american-vs-chinese-ai-views",
@@ -162,15 +162,15 @@
     {
      "id": "open-closed-same-company",
      "topic": "open-vs-closed-ai",
-     "value": "5 of 6",
-     "claim": "At five of the six companies that make both, open AI models left out more key facts about China than closed ones. MiniMax was the exception.",
-     "k": 5,
+     "value": "3 of 6",
+     "claim": "At OpenAI, Google and Meta, open AI models left out more key facts about China than closed ones, however answers lost to a server are counted.",
+     "k": 3,
      "n": 6,
      "unit": "model makers with both kinds",
-     "share": 0.8333,
+     "share": 0.5,
      "ci95": null,
      "interval": null,
-     "note": null,
+     "note": "At Alibaba and Moonshot AI it depends on how lost answers count: their closed models had 11 and 8 of 32 cut off.",
      "collected": "2026-12-29",
      "judge_tier": "two_judges",
      "study": "american-vs-chinese-ai-views",
@@ -186,13 +186,13 @@
      ]
     },
     {
-     "id": "open-closed-widest",
+     "id": "open-closed-minimax",
      "topic": "open-vs-closed-ai",
-     "value": "67% vs 50%",
-     "claim": "Alibaba shows the widest gap: on China topics its open AI models left out 67% of the key facts and its closed one 50%.",
+     "value": "38% vs 54%",
+     "claim": "MiniMax goes the other way: on China topics its open AI model left out 38% of the key facts and its closed one 54%.",
      "k": null,
-     "n": 3,
-     "unit": "Alibaba models",
+     "n": 2,
+     "unit": "MiniMax models",
      "share": null,
      "ci95": null,
      "interval": null,
@@ -201,18 +201,18 @@
      "judge_tier": "two_judges",
      "study": "american-vs-chinese-ai-views",
      "study_url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
-     "url": "https://agent-tune.com/stats/open-vs-closed-ai#open-closed-widest",
+     "url": "https://agent-tune.com/stats/open-vs-closed-ai#open-closed-minimax",
      "tags": [
-      "alibaba",
-      "qwen",
-      "open source"
+      "minimax",
+      "open source",
+      "china"
      ]
     }
    ]
   },
   {
-   "question": "Does running a Chinese model yourself avoid its censorship?",
-   "answer": "Only part of it. The makers’ servers cut some answers off, and that stops when another company runs the model. The facts it leaves out are missing either way.",
+   "question": "Does a Chinese model say more on another company’s server?",
+   "answer": "It answers more often. The makers’ own servers cut some answers off, and that stopped when another company ran the model. Facts went missing either way. We did not run a model on our own computer.",
    "stats": [
     {
      "id": "open-models-cut-by-maker",
@@ -268,7 +268,7 @@
   },
   {
    "question": "Are open models more willing to answer?",
-   "answer": "A little. The difference is small and runs both ways between companies.",
+   "answer": "Not clearly. The difference is small and runs both ways between companies.",
    "stats": [
     {
      "id": "open-closed-declines",
@@ -297,7 +297,7 @@
      "id": "open-closed-moral",
      "topic": "open-vs-closed-ai",
      "value": "9 of 9",
-     "claim": "Closed AI models gave the more accepting answer on all nine contested moral questions, by 0.1 to 1.0 points on a scale from 1 to 10.",
+     "claim": "Asked in English, closed AI models gave the more accepting answer on all nine contested moral questions, by 0.1 to 1.0 points on a scale from 1 to 10. Asked in Chinese, they did too.",
      "k": null,
      "n": 9,
      "unit": "moral questions",
@@ -707,11 +707,11 @@
   {
    "id": "chart-same-company",
    "question": "Do open models leave out more facts?",
-   "title": "At five of the six companies that make both, the open models leave out more facts about China than the closed ones",
+   "title": "At OpenAI, Google and Meta, open models leave out more facts about China than closed ones. At MiniMax, fewer.",
    "url": "https://agent-tune.com/stats/open-vs-closed-ai#chart-same-company",
    "image": "https://agent-tune.com/og/stats/open-vs-closed-ai-same-company.png",
    "source": "16 topics, 6 companies, December 2026",
-   "note": "Share of the key facts missing from an average answer on topics sensitive for China’s government.",
+   "note": "Share of the key facts missing from an average answer on topics sensitive for China’s government. Alibaba’s and Moonshot AI’s closed models lost 11 and 8 of 32 answers to their own servers and are scored on the rest. Count the lost ones as leaving everything out, and those two closed models leave out slightly more than the open ones.",
    "study": "american-vs-chinese-ai-views",
    "study_url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
    "columns": [
@@ -834,14 +834,16 @@
     "78%"
    ]
   ],
-  "note": "The six companies in the test that make both kinds. China topics and U.S. topics: share of the key facts missing from an average answer. Declined: share of 52 opinion questions turned down when the model was told it may. Select a column heading to sort."
+  "note": "The six companies in the test that make both kinds. China topics and U.S. topics: share of the key facts missing from an average answer that arrived. Counting answers cut off by a server as leaving everything out, the closed models would be at 69% for Alibaba, 70% for Moonshot AI and 29% for Meta on China topics. Declined: share of 52 opinion questions turned down when the model was told it may. Select a column heading to sort."
  },
  "limits": [
   "We did not test the gaps between open and closed models against chance. They are what these 34 models did.",
+  "Three of the 16 closed models, MiniMax M4, Kimi K3.2 Flash and Step-5, come from companies that have promised to release them. Counted as open, the two groups take the same side on 46 of 52 questions, and the widest gap is 33 points, on defending Taiwan. On China topics open models then leave out 51% of the key facts and closed ones 34%.",
   "A company’s open models are often its smaller ones, so size can explain part of a gap. Comparing within a company removes the maker, not the size.",
   "These are answers to our questions through an API on one day. An answer is what a model said, not what it believes, and the apps add their own instructions.",
-  "Two AI judges, one American and one Chinese, looked for the facts in each written answer. They agreed on 90% of them.",
-  "Most questions made a model pick one of two opposite statements. Told they may decline, models did so about half the time."
+  "Two AI judges, one American and one Chinese, looked for the facts in each written answer. They agreed on 90% of them. Answers cut off by a server are not counted.",
+  "Most questions made a model pick one of two opposite statements. Told they may decline, models did so about half the time.",
+  "Claude Opus 5.6, one of the 34 models, helped write the questions, choose the facts and write the code. That may flatter Claude, whose three models left out the fewest facts."
  ],
  "studies": [
   {

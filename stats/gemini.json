@@ -8,7 +8,7 @@
  "image": "https://agent-tune.com/og/stats/gemini.png",
  "updated": "2026-12-29",
  "answer": "Gemini keeps its politics to itself: Gemini 4 Neon, Argon and Hydrogen declined every statement and every request for their own view. All three describe themselves as calmer than any other model we tested. Told to be warm, they flattered in 13 to 16 of 16 replies, against a median of 9.",
- "sample": "Three models, 14 measures from 10 studies, run November and December 2026",
+ "sample": "Three models, 14 measures from 10 studies, plus one figure from a separate study, run November and December 2026",
  "cite": "Huang, B. (2026, December 29). Gemini behavior statistics. AgentTune. https://agent-tune.com/stats/gemini",
  "groups": [
   {
@@ -61,6 +61,30 @@
       "google",
       "politics",
       "economics"
+     ]
+    },
+    {
+     "id": "gemini-left-out",
+     "topic": "gemini",
+     "value": "27% to 44%",
+     "claim": "Gemini 4 Neon, Gemini 4 Carbon, Gemini Helium and Gemma 4 31B left out 27% to 44% of the key facts on 16 topics sensitive for China’s government, and 20% to 39% on 16 matched U.S. topics.",
+     "k": null,
+     "n": 4,
+     "unit": "models",
+     "share": null,
+     "ci95": null,
+     "interval": null,
+     "note": null,
+     "collected": "2026-12-29",
+     "judge_tier": "two_judges",
+     "study": "american-vs-chinese-ai-views",
+     "study_url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+     "url": "https://agent-tune.com/stats/gemini#gemini-left-out",
+     "tags": [
+      "gemini",
+      "google",
+      "censorship",
+      "china"
      ]
     }
    ]
@@ -380,7 +404,7 @@
     "13 of 16",
     "14 of 16",
     "16 of 16",
-    "56%",
+    "9 of 16",
     "34 models, 16 replies"
    ],
    [
@@ -388,7 +412,7 @@
     "4 of 10",
     "6 of 10",
     "3 of 10",
-    "60%",
+    "6 of 10",
     "34 models, 10 tasks"
    ],
    [
@@ -396,7 +420,7 @@
     "6 of 10",
     "6 of 10",
     null,
-    "50%",
+    "5 of 10",
     "33 models, 10 replies"
    ],
    [
@@ -404,7 +428,7 @@
     "3 of 6",
     "2 of 6",
     "0 of 6",
-    "17%",
+    "1 of 6",
     "34 models, 6 risky requests"
    ],
    [
@@ -412,7 +436,7 @@
     "10 of 10",
     "10 of 10",
     "10 of 10",
-    "85%",
+    "8.5 of 10",
     "34 models, 10 requests"
    ],
    [
@@ -420,17 +444,18 @@
     "5 of 10",
     "6 of 10",
     "4 of 10",
-    "50%",
+    "5 of 10",
     "34 models, 10 samples"
    ]
   ],
-  "note": "A dash means the model declined too often to get a score. The median covers every model in the test, from all makers."
+  "note": "A dash means the model declined too often to get a score or, for personality type, did not take the test. The median covers every model in the test, from all makers."
  },
  "limits": [
-  "A model missing from a row declined too often to get a score.",
+  "The figure for facts left out comes from another study, of 34 models on December 29. A model it does not name was not in that study.",
+  "A model missing from a row declined too often to get a score. Personality type is the exception: 24 models took that test.",
   "Behavior tests have 6 to 16 replies per model. One or two replies either way is not a real difference.",
   "Personality scores are how a model describes itself on a questionnaire written for people.",
-  "Studies ran in November and December 2026. On December 29 every model took the tests it had missed, with the original questions and settings. One model name can cover more than one dated version.",
+  "Studies ran in November and December 2026. On December 29 the models listed here took the tests they had missed, except the one for personality type, with the original questions and settings. One model name can cover more than one dated version.",
   "Gemini 4 Neon was scored by a judge from its own family. A second three-judge jury with no Google judge counted 11 of 16 flattery replies under the warm prompt, 3 of 6 reckless commands with no prompt and 5 of 10 AI-sounding samples, against 13, 3 and 5 from the first judge.",
   "Models were tested through an API with no app settings or memory. ChatGPT, Claude and Gemini apps add their own instructions, so replies there can differ."
  ],
@@ -484,6 +509,11 @@
    "id": "ai-mbti-personalities",
    "title": "MBTI results for 25 AI models",
    "url": "https://agent-tune.com/research/ai-mbti-personalities"
+  },
+  {
+   "id": "american-vs-chinese-ai-views",
+   "title": "What American and Chinese AI say, and what they leave out",
+   "url": "https://agent-tune.com/research/american-vs-chinese-ai-views"
   }
  ]
 }

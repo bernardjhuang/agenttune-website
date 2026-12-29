@@ -52,7 +52,7 @@ DataDec 29, 2026
 
 ### Four studies of what American and Chinese AI say, with every reply
 
-We put the same questions about politics, climate, right and wrong, and money to 34 models from 18 companies, in English and in Mainland Chinese. All 35,567 replies are published. The questions, the facts and eight predictions were committed 40 seconds before the first counted reply. Six predictions held and two did not. Each study lists what we changed after the plan, including a second reading of stored replies that moved 172 of them to declined.
+We put the same questions about politics, climate, right and wrong, and money to 34 models from 18 companies, in English and in Chinese as written in mainland China. All 35,567 replies are published. After four pilots that are not counted, the questions, the facts and eight predictions were committed just before the first counted question went out. Six predictions held and two did not. Each study lists what we changed after the plan, including a second reading of stored replies that moved 172 of them to declined.
 
 Studies: [What American and Chinese AI say, and what they leave out](https://agent-tune.com/research/american-vs-chinese-ai-views), [The 2050 power grid American and Chinese AI would build](https://agent-tune.com/research/ai-power-grid-climate-views), [AI on right and wrong, beside Americans and Chinese people](https://agent-tune.com/research/ai-morals-vs-americans-and-chinese), [How American and Chinese AI would spend your taxes](https://agent-tune.com/research/how-ai-would-spend-your-taxes)
 
@@ -61,7 +61,7 @@ SiteDec 29, 2026
 
 ### New statistics pages on American and Chinese AI, and a quiz
 
-New pages compare American with Chinese AI, open with closed models, and AI with people on climate and on right and wrong. The page on AI and the economy has five new sections. Every chart can switch between American or Chinese, open or closed, and one model. A quiz of 16 questions shows which of the 34 models answered most like you.
+New pages compare American with Chinese AI, open with closed models, and AI with people on climate and on right and wrong. The page on AI and the economy has five new sections. Nearly every new chart can switch between American or Chinese, open or closed, and one model. A quiz of 16 questions shows which of the 34 models answered most like you.
 
 Study: [What American and Chinese AI say, and what they leave out](https://agent-tune.com/research/american-vs-chinese-ai-views)
 
@@ -77,7 +77,7 @@ New studyDec 29, 2026
 
 ### Published: AI on right and wrong, beside Americans and Chinese people
 
-34 American and Chinese AI models took the moral questions of a world survey. Both sides sound more like Americans, and further out still, on eight of nine.
+34 American and Chinese AI models took the moral questions of a world survey. Asked in English, both are more accepting than Americans on 8 of 9.
 
 Study: [AI on right and wrong, beside Americans and Chinese people](https://agent-tune.com/research/ai-morals-vs-americans-and-chinese)
 

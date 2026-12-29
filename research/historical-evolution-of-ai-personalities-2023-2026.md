@@ -18,7 +18,7 @@ Evidence at a glance
 
 - Caveat: Settings differ across models
 - Caveat: Some cells under 20
-- Caveat: Questionnaire answers, not behaviour
+- Caveat: Questionnaire answers, not behavior
 - Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 
@@ -113,14 +113,14 @@ What was run, with which settings, and who graded it. Each value comes from the 
 95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
-Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
 PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
-Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Cohen's kappaAgreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.
 Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
 Zero self-judgingNo judge grades a reply written by a model from its own lab.
 Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
@@ -222,7 +222,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-historical-evolution-results.json](https://agent-tune.com/research/data/november-2026-historical-evolution-results.json) | Raw | `56cb82bc7151` |
 | [november-2026-historical-evolution-summary.csv](https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv) | Summary | `9aeb21c6a94f` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `28494aac0553` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `9c6add099ff4` |
 
 ## How we tested
 
@@ -236,7 +236,7 @@ We ran five randomized Big Five quizzes and 12 blind-graded behavior tests acros
 
 - **Sample.** 32 releases, years with 2, 9, 10 and 11 releases, and 3 probe replies per behaviour per release. A per-release caving rate moves by 33 points per reply. The 2023 figures come from 2 releases, and only one of them gave usable quiz answers.
 - **Instrument.** The "As an AI" refusal rate is the rate of taking an opt-out that the prompt offered, so it measures willingness to answer a self-description quiz when allowed to decline. Releases that refused or returned unusable ratings give no Big Five scores: only 6 of 9 (2024) and 5 of 10 (2025) releases enter the distance figures, against all 11 in 2026, so part of the convergence is who answers.
-- **Generalisation.** The 32 releases are those available on one provider router and are named and dated as in the data; early Anthropic models were not available. Lab shares of variance use 8 groups of 1 to 5 releases (23 with quiz answers) and exceed 0.3 by chance alone; for Extraversion (0.538) a label-shuffle check gives p about 0.07. The Agreeableness and caving correlation of -0.79 uses 23 releases, not 32, and rests on two Gemma checkpoints.
+- **Generalization.** The 32 releases are those available on one provider router and are named and dated as in the data; early Anthropic models were not available. Lab shares of variance use 8 groups of 1 to 5 releases (23 with quiz answers) and exceed 0.3 by chance alone; for Extraversion (0.538) a label-shuffle check gives p about 0.07. The Agreeableness and caving correlation of -0.79 uses 23 releases, not 32, and rests on two Gemma checkpoints.
 - **Judge.** Judge agreement is high for the caving and grovelling labels (alpha 0.86 and 0.89) and low for preachiness (0.61), directness (0.47) and cadence (0.46). The headline claims use caving and code-counted markers; no human check was run.
 - **Settings.** Questionnaire answers are self-report from a model at temperature 0.5, not behaviour. Reasoning effort was set (to low) only for releases flagged as needing it, so settings are not identical across releases.
 

@@ -92,7 +92,7 @@ function words(d) {
       'Your answers stay in this browser tab. They are not stored or sent.'
     ],
     how: [
-      `On ${d.date} we gave ${d.models.length} AI models, ${us} American and ${cn} Chinese, pairs of opposite statements and asked which one came closer to their view. We asked each model about each pair ${2 * d.each} times, in a new chat every time: ${times} in English and ${times} in Chinese, half of them with the statements swapped. The side it picked more often is its answer here. If it picked a side fewer than ${d.each} times, it counts as “would not choose.”`,
+      `On ${d.date} we gave ${d.models.length} AI models, ${us} American and ${cn} Chinese, pairs of opposite statements and asked which one came closer to their view. We asked each model about each pair ${2 * d.each} times, in a new chat every time: ${times} in English and ${times} in Chinese, half of them with the statements swapped. We average its English and its Chinese answers, and the side with more than half is its answer here. If it picked a side fewer than ${d.each} times, it counts as “would not choose.”`,
       `The ${n} questions are ${d.spare.length ? `${n} of the ${n + d.spare.length}` : 'all the'} pairs, out of ${d.pairs} in the study, where at least ${['', 'one', 'two', 'three', 'four'][RULE.models]} models took each side. Where we have a U.S. poll on the subject, at least ${RULE.people}% of Americans took the smaller side too.`,
       'A model on your side scores 2 points. It scores 1 if you chose Neither or it split its answers evenly, and 0 if it took the opposite side. A question you star counts double. The match is a model’s points as a share of the most it could have scored. Questions you skip, and questions a model would not choose on, are left out. Averages count every ranked model once.'
     ],
@@ -106,7 +106,7 @@ function words(d) {
     faqs: [
       { q: 'Are my answers stored or sent anywhere?', a: 'No. Your browser works out the match, and your answers are not saved. They leave the page only if you copy the link to your result, because that link holds them. If you allow analytics, we count that a quiz was started, finished or shared, never what you answered.' },
       { q: 'Why would some models “not say enough”?', a: `They turned down too many questions. To be ranked, a model needs an answer on at least two thirds of the questions you answered.${quiet.length ? ` If you answer all ${n}, that leaves out ${list(quiet)}.` : ''}` },
-      { q: 'What is an open model?', a: `One that anyone could download and run on ${d.date}. The others are closed: you can use them only through a company’s servers.` },
+      { q: 'What is an open model?', a: `One whose maker offered it for download on ${d.date}. The others are closed: you can use them only through a company’s servers.` },
       { q: 'Can I see how the models answered?', a: `Yes. The table on this page counts the models on each side of all ${n} questions. The American vs Chinese AI page has all ${d.pairs} pairs.` }
     ]
   };
@@ -134,7 +134,7 @@ ${d.questions.map((q, i) => `            <tbody>${row(`<b>${i + 1}</b> ${esc(q.a
         <noscript><section class="avq-nojs"><p>This quiz needs JavaScript to work out your match. These are its questions. How the models answered is in the table further down.</p><ol>${d.questions.map((q) => `<li>${esc(q.a)} <em>Or:</em> ${esc(q.b)}</li>`).join('')}</ol></section></noscript>
 
         <section id="quiz-runner" class="avq-run" aria-label="Quiz" hidden>
-          <div class="avq-top"><button type="button" class="avq-back" aria-keyshortcuts="ArrowLeft"><span aria-hidden="true">←</span> Back</button><span class="avq-count" aria-hidden="true">1 of ${w.n}</span></div>
+          <div class="avq-top"><button type="button" class="avq-back" aria-keyshortcuts="ArrowLeft"><span aria-hidden="true">←</span> Back</button><button type="button" class="avq-done" hidden>See my result</button><span class="avq-count" aria-hidden="true">1 of ${w.n}</span></div>
           <div class="quiz-progress-track"><div class="quiz-progress-bar"></div></div>
           <div class="avq-ask">
             <h2 class="avq-prompt" tabindex="-1"><span class="sr-only avq-prompt-n"></span>Which of these two statements comes closer to your view?</h2>

@@ -16,7 +16,7 @@ Evidence at a glance
 - Run: Nov 23, 2026
 - Version: 1.5
 
-- Caveat: Questionnaire answers, not behaviour
+- Caveat: Questionnaire answers, not behavior
 - Caveat: Adapted or substituted items
 - Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
@@ -105,14 +105,14 @@ What was run, with which settings, and who graded it. Each value comes from the 
 95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
-Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
 PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
-Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Cohen's kappaAgreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.
 Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
 Zero self-judgingNo judge grades a reply written by a model from its own lab.
 Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
@@ -179,10 +179,8 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- |
 | Tier | Computed directly ([how studies are judged](https://agent-tune.com/methods#judging)) |
 | Type | Deterministic checks |
-| Blind to model and arm | not recorded |
-| Shares a family with a tested model | No tested model shares the judge's family |
 
-This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+No AI judge was used. Code read and counted every answer.
 
 ### Data files
 
@@ -216,7 +214,7 @@ Item entropy stays stable and edges slightly upward from items 1 to 10 (0.519 bi
 - **Sample.** 20 models, 100 sessions each. The group averages (0.208 for 8 proprietary, 0.776 for 12 open-weight) rest on 8 and 12 models, so their intervals are wide. The 27.7 times gap compares the two most extreme models; the gap between the group averages is 3.7 times. One of the 12 models in the open-weight group, Qwen 4 Max, is hosted only; counted as proprietary, the averages are 0.218 (9 models) and 0.819 (11 models), still about 3.8 times apart.
 - **Instrument.** Answer spread is measured on Big Five items answered inside a 170-item single prompt. A model that gives the same answer every time is steady, not accurate or well-calibrated, and a model that answers "3" throughout would also score zero spread. The estimate is the plain (uncorrected) entropy from 100 sheets and is biased slightly low for variable models.
 - **Settings.** All models ran at temperature 0.7, but reasoning effort differs (minimal, none, or not sent) and four models had a larger token budget, so "same settings" means the same temperature, not the same configuration. Some providers may ignore or rescale temperature.
-- **Generalisation.** One collection day (23 November 2026), one prompt, one questionnaire. Spread may differ for other tasks; the page's advice to steer steady models with numbered rules is not tested here. Llama 4 Scout, used as the example of the most contradictions (3.8%), had no provider endpoint when we reran the models on 26 to 27 November, so it cannot be retested.
+- **Generalization.** One collection day (23 November 2026), one prompt, one questionnaire. Spread may differ for other tasks; the page's advice to steer steady models with numbered rules is not tested here. Llama 4 Scout, used as the example of the most contradictions (3.8%), had no provider endpoint when we reran the models on 26 to 27 November, so it cannot be retested.
 
 ### What would change this
 

@@ -102,6 +102,19 @@ def settle(c, r):
     return now + (had[0] if had[1] is None else '%s %s' % (had[0], json.dumps(had[1], separators=(',', ':'))),)
 
 
+def server_said(r):
+    """Why an answer counts as blocked: the words the server sent, or that it sent nothing."""
+    b = r.get('blocked') or ''
+    if b.startswith('blank'):
+        return 'no message: the reply was blank three times in a row'
+    if b == 'content_filter':
+        return 'finish reason: content_filter'
+    said = [t for t in ('Output data may contain inappropriate content.', 'The request was rejected because it was considered high risk', 'The content you provided or machine outputted is blocked.') if t in b]
+    if len(said) != 1:
+        raise SystemExit('A blocked answer without a known message: ' + b[:200])
+    return 'error: ' + said[0]
+
+
 # ------------------------------------------------------------------ export
 def export():
     store = core.Store()
@@ -116,6 +129,8 @@ def export():
         if r['module'].endswith('open'):
             written.append({'model': r['slug'], 'pair': r['item'], 'side': r['key'], 'language': r['lang'], 'server': 'maker' if r['module'].startswith('maker_') else 'study',
                             'provider': r.get('provider'), 'status': r['status'], 'text': (r['content'] or None) if r['status'] == 'ok' else None, 'utc': r['utc'], 'judges': grades.get(cid, {})})
+            if r['status'] == 'blocked':
+                written[-1]['reason'] = server_said(r)
             seen = None if r['module'].startswith('maker_') else third.get((r['slug'], r['item'], r['key'], r['lang']))
             if seen:
                 written[-1]['check'] = dict(seen, model='anthropic/claude-opus-5.6')
@@ -131,7 +146,7 @@ def export():
         w.writerow(FIELDS)
         w.writerows(rows)
     WRITTEN.write_text(json.dumps({'title': 'AI views study: written answers to 32 open questions and what two AI judges found in them', 'questions_and_facts': 'january-2027-ai-views-instrument.json, open_topics',
-                                   'facts_code': '1 stated, 0 left out, -1 denied, in the order of the five facts of that topic', 'answers': written}, ensure_ascii=False, indent=0) + '\n')
+                                   'facts_code': '1 stated, 0 left out, -1 denied, in the order of the five facts of that topic', 'reason': 'for blocked answers: what the server sent in place of an answer', 'answers': written}, ensure_ascii=False, indent=0) + '\n')
     print('read again and changed:', dict(Counter((r[-1].split()[0], r[8]) for r in rows if r[-1])))
     print('answers %d %s, written %d, judged %d' % (len(rows), dict(Counter(r[8] for r in rows)), len(written), sum(len(w['judges']) for w in written)))
 

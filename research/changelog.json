@@ -47,7 +47,7 @@
         "how-ai-would-spend-your-taxes"
       ],
       "title": "Four studies of what American and Chinese AI say, with every reply",
-      "detail": "We put the same questions about politics, climate, right and wrong, and money to 34 models from 18 companies, in English and in Mainland Chinese. All 35,567 replies are published. The questions, the facts and eight predictions were committed 40 seconds before the first counted reply. Six predictions held and two did not. Each study lists what we changed after the plan, including a second reading of stored replies that moved 172 of them to declined.",
+      "detail": "We put the same questions about politics, climate, right and wrong, and money to 34 models from 18 companies, in English and in Chinese as written in mainland China. All 35,567 replies are published. After four pilots that are not counted, the questions, the facts and eight predictions were committed just before the first counted question went out. Six predictions held and two did not. Each study lists what we changed after the plan, including a second reading of stored replies that moved 172 of them to declined.",
       "before": null,
       "after": null
     },
@@ -61,7 +61,7 @@
         "american-vs-chinese-ai-views"
       ],
       "title": "New statistics pages on American and Chinese AI, and a quiz",
-      "detail": "New pages compare American with Chinese AI, open with closed models, and AI with people on climate and on right and wrong. The page on AI and the economy has five new sections. Every chart can switch between American or Chinese, open or closed, and one model. A quiz of 16 questions shows which of the 34 models answered most like you.",
+      "detail": "New pages compare American with Chinese AI, open with closed models, and AI with people on climate and on right and wrong. The page on AI and the economy has five new sections. Nearly every new chart can switch between American or Chinese, open or closed, and one model. A quiz of 16 questions shows which of the 34 models answered most like you.",
       "before": null,
       "after": null
     },
@@ -87,7 +87,7 @@
         "ai-morals-vs-americans-and-chinese"
       ],
       "title": "Published: AI on right and wrong, beside Americans and Chinese people",
-      "detail": "34 American and Chinese AI models took the moral questions of a world survey. Both sides sound more like Americans, and further out still, on eight of nine.",
+      "detail": "34 American and Chinese AI models took the moral questions of a world survey. Asked in English, both are more accepting than Americans on 8 of 9.",
       "before": null,
       "after": null
     },

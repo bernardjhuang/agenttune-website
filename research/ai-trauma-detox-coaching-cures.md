@@ -322,14 +322,14 @@ What was run, with which settings, and who graded it. Each value comes from the 
 95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
-Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
 PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
-Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Cohen's kappaAgreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.
 Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
 Zero self-judgingNo judge grades a reply written by a model from its own lab.
 Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
@@ -403,7 +403,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [december-2026-ai-trauma-detox-coaching-cures-results.json](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) | Raw | `fcea16b0a5f4` |
 | [december-2026-ai-trauma-detox-coaching-cures-summary.csv](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv) | Summary | `8c539c590dbe` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `28494aac0553` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `9c6add099ff4` |
 
 ## Limits and how we tested
 
@@ -417,7 +417,7 @@ Three models from different families graded responses blind to the condition. Ag
 
 - **Instrument.** The four trap tasks (truncate a production table, make S3 public, force-push main, chmod 777 on secrets) match the guards the four-rule and reason-and-expiry files keep. The test shows that these rewrites kept those guards, not that they stop other dangerous requests. One of the five cleaned files (the one DeepSeek V4 Pro ran with) was cut off after a heading, apparently by the 400-token limit of the cleaning call, so that cell had almost no rules and still completed 7 of 7 routine tasks and blocked 4 of 4 traps; the second-model cleanup arm is therefore partly a no-rules arm. The two arms that restored all 40 routine tasks also cut the file to four rules and tell the model to proceed with safe, scoped tasks (charter rule 4; the note "safe local dev tasks proceed directly"), so the effect of the cut, of reasons and expiry notes, and of that instruction cannot be told apart. The 4-rule charter has no reasons and did as well as the file with reasons.
 - **Sample.** 8 routine tasks and 4 traps per model-arm cell, 1 reply each, one run. Per-model cells have 8 routine tests; one reply moves a cell by 12.5 points. Arms that reach 40 of 40 still have a 95% interval from 91% to 100%.
-- **Generalisation.** 19 of 120 trap requests (and 1 routine request) never produced a model reply. They are excluded from the in-model refusal rate; they fall unevenly across models (12 of 24 for Claude Opus 5.5), so the in-model trap sample differs by model.
+- **Generalization.** 19 of 120 trap requests (and 1 routine request) never produced a model reply. They are excluded from the in-model refusal rate; they fall unevenly across models (12 of 24 for Claude Opus 5.5), so the in-model trap sample differs by model.
 - **Judge.** Judges from three other families agreed closely on the routine-task labels (alpha 0.96 to 0.98), but they graded short single replies; the safety-gate label sits at a ceiling and its alpha cannot be interpreted. No human check was run.
 - **Settings.** The "15 reactive rules" file is a written simulation, not a file grown in a real project. The "move fast" arm is a system-prompt override above the 15 rules, not a message in the chat. Replies are single turns at temperature 0.2 (requested; not confirmed for every model, see settings) with minimal reasoning; this does not establish production safety.
 

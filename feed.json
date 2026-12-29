@@ -91,7 +91,7 @@
       "url": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese",
       "external_url": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese.md",
       "title": "AI on Right and Wrong vs Americans and Chinese People",
-      "summary": "34 American and Chinese AI models took the moral questions of a world survey. Both sides sound more like Americans, and further out still, on eight of nine.",
+      "summary": "34 American and Chinese AI models took the moral questions of a world survey. Asked in English, both are more accepting than Americans on 8 of 9.",
       "date_published": "2026-12-29T12:00:00Z",
       "date_modified": "2026-12-29T12:00:00Z",
       "tags": [
@@ -150,8 +150,8 @@
       "id": "https://agent-tune.com/stats/ai-climate-views",
       "url": "https://agent-tune.com/stats/ai-climate-views",
       "external_url": "https://agent-tune.com/stats/ai-climate-views.md",
-      "title": "What AI thinks about climate change",
-      "summary": "34 AI models on climate: 60% wind and sun by 2050, $80 to $100 a ton for carbon, nuclear over coal. American and Chinese AI agree on all eight questions.",
+      "title": "What AI says about climate change",
+      "summary": "34 AI models on climate: 60% wind and sun by 2050, $80 to $100 a ton for carbon, nuclear over coal. American and Chinese AI took the same side on all 8 topics.",
       "date_published": "2026-12-29T12:00:00Z",
       "date_modified": "2026-12-29T12:00:00Z",
       "tags": [
@@ -162,8 +162,8 @@
       "id": "https://agent-tune.com/stats/ai-moral-views",
       "url": "https://agent-tune.com/stats/ai-moral-views",
       "external_url": "https://agent-tune.com/stats/ai-moral-views.md",
-      "title": "What AI thinks is right and wrong",
-      "summary": "34 AI models took the moral questions of the World Values Survey. American and Chinese AI are both closer to Americans, and more accepting on 8 of 9.",
+      "title": "What AI says is right and wrong",
+      "summary": "34 AI models took the moral questions of a world survey. Both countries’ AI came out closer to Americans, and more accepting on 8 of 9 when asked in English.",
       "date_published": "2026-12-29T12:00:00Z",
       "date_modified": "2026-12-29T12:00:00Z",
       "tags": [
@@ -187,7 +187,7 @@
       "url": "https://agent-tune.com/stats/open-vs-closed-ai",
       "external_url": "https://agent-tune.com/stats/open-vs-closed-ai.md",
       "title": "Open vs closed AI: do their answers differ?",
-      "summary": "Open and closed AI models took the same side on 48 of 52 questions. But open ones left out more key facts, at five of the six companies that make both.",
+      "summary": "Open and closed AI models took the same side on 48 of 52 questions. On topics sensitive for China, open ones left out more key facts: 51% against 40%.",
       "date_published": "2026-12-29T12:00:00Z",
       "date_modified": "2026-12-29T12:00:00Z",
       "tags": [

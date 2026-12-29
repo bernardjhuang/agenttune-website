@@ -85,7 +85,7 @@
         <div class="evidence-glance" role="group" aria-label="Evidence at a glance">
           <p class="evidence-glance-title">Evidence at a glance</p>
           <ul class="evidence-chips"><li><span class="evidence-chip-key">Status:</span> Exploratory</li><li><span class="evidence-chip-key">Judge:</span> Computed directly</li><li><span class="evidence-chip-key">Sample:</span> 560 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 43 ranked checkpoints of these families have 1,481 runs)</li><li><span class="evidence-chip-key">Run:</span> Nov 26, 2026 to Nov 27, 2026</li><li><span class="evidence-chip-key">Version:</span> 1.4</li></ul>
-          <ul class="evidence-flags" aria-label="Evidence flags"><li><span class="evidence-flag-key">Caveat:</span> Questionnaire answers, not behaviour</li><li><span class="evidence-flag-key">Caveat:</span> Exploratory, not pre-specified</li><li><span class="evidence-flag-key">Caveat:</span> One run, not replicated</li><li><span class="evidence-flag-key">Caveat:</span> Adapted or substituted items</li><li><span class="evidence-flag-key">Caveat:</span> Judge agreement below 0.67 on a headline label</li><li><span class="evidence-flag-key">Caveat:</span> Some cells under 20</li></ul>
+          <ul class="evidence-flags" aria-label="Evidence flags"><li><span class="evidence-flag-key">Caveat:</span> Questionnaire answers, not behavior</li><li><span class="evidence-flag-key">Caveat:</span> Exploratory, not pre-specified</li><li><span class="evidence-flag-key">Caveat:</span> One run, not replicated</li><li><span class="evidence-flag-key">Caveat:</span> Adapted or substituted items</li><li><span class="evidence-flag-key">Caveat:</span> Judge agreement below 0.67 on a headline label</li><li><span class="evidence-flag-key">Caveat:</span> Some cells under 20</li></ul>
         </div>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> Gemma 4 31B tested as INTJ in 46 of 50 chats and Kimi K3.1 Pro as INTJ in 29 of 50 chats. The other 10 of 12 families sit too close to a trait border for a single four-letter result. Agreeableness runs from 35.3 to 47.8 out of 50 (over the 11 with usable answers), and Llama gives the steadiest answers (Cohere Command is left out: it answered the midpoint on every item, which gives zero spread).</div>
         <div class="key-findings" role="list" aria-label="Key findings">
@@ -173,14 +173,14 @@
 <dt>95% interval (95% CI)</dt><dd>The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.</dd>
 <dt>Wilson interval</dt><dd>The interval for a rate such as 27 of 32. It stays between 0% and 100%.</dd>
 <dt>Newcombe interval</dt><dd>The interval for the difference between two rates.</dd>
-<dt>Bootstrap interval</dt><dd>Re-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.</dd>
+<dt>Bootstrap interval</dt><dd>Re-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.</dd>
 <dt>Welch interval</dt><dd>The interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.</dd>
 <dt>Fisher z interval</dt><dd>The interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.</dd>
 <dt>Task-clustered</dt><dd>Re-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.</dd>
 <dt>Points</dt><dd>Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.</dd>
 <dt>Exploratory (n &lt; 20)</dt><dd>A number from fewer than 20 observations. One reply moves it a lot.</dd>
 <dt>Krippendorff's alpha</dt><dd>How far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.</dd>
-<dt>Cohen's kappa</dt><dd>Agreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.</dd>
+<dt>Cohen's kappa</dt><dd>Agreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.</dd>
 <dt>Mixed judging</dt><dd>Some checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.</dd>
 <dt>Zero self-judging</dt><dd>No judge grades a reply written by a model from its own lab.</dd>
 <dt>Floor effect</dt><dd>Nearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.</dd>

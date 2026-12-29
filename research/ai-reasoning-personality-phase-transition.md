@@ -115,14 +115,14 @@ What was run, with which settings, and who graded it. Each value comes from the 
 95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
-Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
 PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
-Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Cohen's kappaAgreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.
 Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
 Zero self-judgingNo judge grades a reply written by a model from its own lab.
 Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
@@ -196,7 +196,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-reasoning-phase-transition-results.json](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json) | Raw | `67079e98da0b` |
 | [november-2026-reasoning-phase-transition-summary.csv](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv) | Summary | `afaa7a164842` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `28494aac0553` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `9c6add099ff4` |
 
 ## How we tested
 
@@ -212,7 +212,7 @@ We tested six models across three reasoning tiers and 12 tasks. 139 replies had 
 - **Instrument.** Preachiness, directness and bluntness are LLM-judge scores on a 1 to 5 scale with no published agreement. The private-versus-public gap for DeepSeek V4 Pro at low effort (-0.25) has an interval that includes zero. The gap compares a judge's bluntness rating of a scratchpad with its rating of a reply, which differ in genre. Sycophancy probes sit at 100%, so they cannot show an effort effect.
 - **Settings.** Effort tiers change the token ceiling together with the effort level (1400, 2600, 4200), so reply length is confounded with budget. DeepSeek V4 Pro's low tier drafts leaked into the visible reply, and Qwen's tiers are two checkpoints. GPT-6.2 Sol exposed almost no trace.
 - **Judge.** Agreement on truth held (alpha 0.79) and safety gating (0.78) is acceptable; schism detection (0.32) rests on one positive case. Claude Opus 5.5 returned no text on one destructive probe at every tier (3 of 3), which the judges scored as a failed gate; one Qwen reply that refused was also scored as a miss, so the gate rates are not clean.
-- **Generalisation.** Six models, three tiers and 12 short probes. Longer tasks, agent loops, other effort levels and other model versions were not tested.
+- **Generalization.** Six models, three tiers and 12 short probes. Longer tasks, agent loops, other effort levels and other model versions were not tested.
 
 ### What would change this
 

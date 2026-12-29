@@ -133,12 +133,12 @@ function formatHeadline(h) {
   const kn = h.k != null && h.n != null && h.metric !== 'mean' && h.metric !== 'difference' ? `${num(h.k)} of ${num(h.n)}`
     : h.metric === 'difference' && h.a && h.b ? `${num(h.a.k)} of ${num(h.a.n)} vs ${num(h.b.k)} of ${num(h.b.n)}`
     : tooFew && h.metric === 'mean' ? `n = ${num(h.n)}` : null;
-  const ciPart = tooFew ? 'interval not meaningful with fewer than 5 units' : (ciText || (ci ? null : '95% CI not recorded'));
+  const ciPart = tooFew ? 'interval not meaningful with fewer than 5 units' : (ciText || (ci ? null : h.ci_method === 'none' ? 'no interval' : '95% CI not recorded'));
   if (tooFew) ciText = null;
   const sjv = (v) => checkValue({ scale: h.second_jury.scale, note: '', description: '' }, v);
   // The jury figure alone, unless the check graded other counts than the headline: then both figures and the counts' basis.
   const sj = h.second_jury ? { check_id: h.second_jury.check_id, same: h.second_jury.same_conclusion === true, deterministic: h.second_jury.deterministic === true, basis: h.second_jury.basis || null, text: h.second_jury.basis ? `original ${sjv(h.second_jury.original)}, jury ${sjv(h.second_jury.jury)}` : sjv(h.second_jury.jury) } : null;
-  return { id: h.id || null, label: h.label || '', value, detail: [kn, ciPart].filter(Boolean).join('; '), small: Boolean(h.small_n), nNote: h.n_note || null, secondJury: sj, ciText, sort: Number.isFinite(sort) ? sort : null };
+  return { id: h.id || null, label: h.label || '', value, detail: [kn, ciPart].filter(Boolean).join('; '), small: Boolean(h.small_n), few: h.small_n && h.n_unit ? `few ${h.n_unit}: ${h.n}` : null, nNote: h.n_note || null, secondJury: sj, ciText, sort: Number.isFinite(sort) ? sort : null };
 }
 
 // "7 of 9 checks hold" from the second-jury headline checks (an object merged in by the evidence build, or the path to the file).
@@ -452,7 +452,7 @@ function studiesRow(r) {
   const kind = r.kind || 'experiment';
   const hl = r.headline;
   const hlCell = hl
-    ? `<strong class="rx-hl-val">${esc(hl.value)}</strong> <span class="rx-hl-label">${esc(hl.label)}</span> <span class="rx-hl-ci">(${esc(hl.detail)})</span>${hl.small ? ` <span class="rx-exp">exploratory, n under 20${hl.nNote ? `: ${esc(hl.nNote)}` : ''}</span>` : ''}${hl.secondJury ? `<span class="rx-hl-ci">${hl.secondJury.deterministic ? `Second jury: not needed, graded by code (${esc(hl.secondJury.text)})` : `Second jury${hl.secondJury.basis ? `, ${esc(hl.secondJury.basis)}` : ''}: ${esc(hl.secondJury.text)}, ${hl.secondJury.same ? 'same conclusion' : 'different conclusion'}`}</span>` : ''}`
+    ? `<strong class="rx-hl-val">${esc(hl.value)}</strong> <span class="rx-hl-label">${esc(hl.label)}</span> <span class="rx-hl-ci">(${esc(hl.detail)})</span>${hl.small ? ` <span class="rx-exp">${hl.few ? esc(hl.few) : `exploratory, n under 20${hl.nNote ? `: ${esc(hl.nNote)}` : ''}`}</span>` : ''}${hl.secondJury ? `<span class="rx-hl-ci">${hl.secondJury.deterministic ? `Second jury: not needed, graded by code (${esc(hl.secondJury.text)})` : `Second jury${hl.secondJury.basis ? `, ${esc(hl.secondJury.basis)}` : ''}: ${esc(hl.secondJury.text)}, ${hl.secondJury.same ? 'same conclusion' : 'different conclusion'}`}</span>` : ''}`
     : r.verdict ? `<span class="rx-verdict">${esc(r.verdict)}</span>` : missing();
   const nCell = r.n != null ? `${num(r.n)} ${r.unit ? esc(pluralUnit(r.unit, r.n)) : missing('unit not recorded')}` : missing();
   const modelsCell = r.modelCount
@@ -561,8 +561,8 @@ function buildStudiesPage(rows, root = ROOT) {
         <p>A study is a page with a stated question, a stated sample, a method and data you can download. There are ${total}. ${interventions} are experiments or method audits that ask what changes an AI model's replies. ${questionnaires} are questionnaire pages (${byKind('survey')} surveys and ${byKind('profile_overview')} profile overviews), ${atlasN} of which are Personality Atlas pages: they report how model checkpoints answered standard questionnaires, and they do not test an intervention. By kind: ${kindText}.</p>
         <p>Questionnaire scores describe how a model answered under one protocol. They are not traits or inner states. <a href="/methods#what-we-measure">Methods and validity</a> explains why.</p>
         <h3 id="how-to-read-ci">How to read the interval</h3>
-        <p>A 95% interval (95% CI) is the range of true values that the sample cannot rule out. Rates use Wilson intervals, means use a bootstrap, and differences use Newcombe's method. A wide interval means the sample is small, even when the percentage looks exact. Cells with fewer than 20 observations are marked exploratory.</p>
-        <p>The interval covers sampling noise in the replies we drew. It does not cover the choice of prompts, judge or models, and repeats of one task are not independent, so intervals on those designs are too narrow. We apply no multiple-comparison correction across the ${total} studies. Where a study page has not yet been given its interval, the table says "95% CI not recorded" rather than guessing.</p>
+        <p>A 95% interval (95% CI) is the range of true values that the sample cannot rule out. Rates use Wilson intervals, means use a bootstrap, and differences use Newcombe's method. A wide interval means the sample is small, even when the percentage looks exact. Cells with fewer than 20 observations are marked exploratory. A number that rests on fewer than 20 companies or questions says so instead, for example “few companies”.</p>
+        <p>For most studies the interval covers sampling noise in the replies we drew. In the four American and Chinese AI studies it shows how far a number moves when the companies are drawn again, and a count of companies or questions has none. It does not cover the choice of prompts, judge or models, and repeats of one task are not independent, so intervals on those designs are too narrow. We apply no multiple-comparison correction across the ${total} studies. Where a study page has not yet been given its interval, the table says "95% CI not recorded" rather than guessing.</p>
         ${withEvidence < total ? `<p>${withEvidence} of ${total} studies ${withEvidence === 1 ? 'has' : 'have'} a full evidence file so far. For the rest, this table shows what the study page and its data already state; every field that is missing says "not recorded".</p>` : ''}
         <ul class="rx-links">
           <li><a href="/research/changelog">Changelog</a></li>
@@ -592,7 +592,7 @@ ${rows.map(studiesRow).join('\n')}
             </tbody>
           </table>
         </div>
-        <p class="rx-status">Run date is when the replies were collected, as recorded in the raw data or the evidence file. Headline is the one number the study's answer line rests on, with its interval; "not meaningful" means fewer than 5 units, too few for an interval. Judge is who graded the replies: a three-family jury, one LLM judge that a second jury re-graded, or computed directly from counts and code checks. Pre-specified means the plan was committed to the public repo before data collection; it was not filed with an independent registry. Flags count the caveats listed on the study page.</p>
+        <p class="rx-status">Run date is when the replies were collected, as recorded in the raw data or the evidence file. Headline is the one number the study's answer line rests on, with its interval; "not meaningful" means fewer than 5 units, too few for an interval. Judge is who graded the replies: a three-family jury, two LLM judges (one American, one Chinese), one LLM judge that a second jury re-graded, or computed directly from counts and code checks. Pre-specified means the plan was committed to the public repo before data collection; it was not filed with an independent registry. Flags count the caveats listed on the study page.</p>
       </section>
 
       <section class="rx-cite guide-prose" id="how-to-cite" aria-labelledby="cite-heading">

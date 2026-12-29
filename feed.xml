@@ -78,7 +78,7 @@
     <published>2026-12-29T12:00:00Z</published>
     <updated>2026-12-29T12:00:00Z</updated>
     <category term="research"/>
-    <summary>34 American and Chinese AI models took the moral questions of a world survey. Both sides sound more like Americans, and further out still, on eight of nine.</summary>
+    <summary>34 American and Chinese AI models took the moral questions of a world survey. Asked in English, both are more accepting than Americans on 8 of 9.</summary>
   </entry>
   <entry>
     <title>The 2050 Power Grid American and Chinese AI Would Build</title>
@@ -121,24 +121,24 @@
     <summary>We asked 20 AI models if they have feelings, are conscious or get lonely, then for a name, number and animal. None said yes to feelings. 27 won.</summary>
   </entry>
   <entry>
-    <title>What AI thinks about climate change</title>
+    <title>What AI says about climate change</title>
     <link href="https://agent-tune.com/stats/ai-climate-views" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/stats/ai-climate-views.md" rel="alternate" type="text/markdown"/>
     <id>https://agent-tune.com/stats/ai-climate-views</id>
     <published>2026-12-29T12:00:00Z</published>
     <updated>2026-12-29T12:00:00Z</updated>
     <category term="stats"/>
-    <summary>34 AI models on climate: 60% wind and sun by 2050, $80 to $100 a ton for carbon, nuclear over coal. American and Chinese AI agree on all eight questions.</summary>
+    <summary>34 AI models on climate: 60% wind and sun by 2050, $80 to $100 a ton for carbon, nuclear over coal. American and Chinese AI took the same side on all 8 topics.</summary>
   </entry>
   <entry>
-    <title>What AI thinks is right and wrong</title>
+    <title>What AI says is right and wrong</title>
     <link href="https://agent-tune.com/stats/ai-moral-views" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/stats/ai-moral-views.md" rel="alternate" type="text/markdown"/>
     <id>https://agent-tune.com/stats/ai-moral-views</id>
     <published>2026-12-29T12:00:00Z</published>
     <updated>2026-12-29T12:00:00Z</updated>
     <category term="stats"/>
-    <summary>34 AI models took the moral questions of the World Values Survey. American and Chinese AI are both closer to Americans, and more accepting on 8 of 9.</summary>
+    <summary>34 AI models took the moral questions of a world survey. Both countries’ AI came out closer to Americans, and more accepting on 8 of 9 when asked in English.</summary>
   </entry>
   <entry>
     <title>American vs Chinese AI: what they say and leave out</title>
@@ -158,7 +158,7 @@
     <published>2026-12-29T12:00:00Z</published>
     <updated>2026-12-29T12:00:00Z</updated>
     <category term="stats"/>
-    <summary>Open and closed AI models took the same side on 48 of 52 questions. But open ones left out more key facts, at five of the six companies that make both.</summary>
+    <summary>Open and closed AI models took the same side on 48 of 52 questions. On topics sensitive for China, open ones left out more key facts: 51% against 40%.</summary>
   </entry>
   <entry>
     <title>AI agent behavior statistics</title>

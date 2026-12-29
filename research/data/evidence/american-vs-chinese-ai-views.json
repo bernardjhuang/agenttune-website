@@ -7,14 +7,15 @@
   "preregistration": {
     "url": "https://github.com/bernardjhuang/agenttune-website/commit/a0d0ef8e",
     "date": "2026-12-29",
-    "statement": "The plan (docs/ai-views-plan.md), every question, topic and fact, the list of models and eight predictions were committed on 2026-12-29 at 15:54:36 UTC (commit a0d0ef8e), 40 seconds before the first counted reply at 15:55:16 UTC. Four pilots of about 4,600 replies shaped the questions and are not counted. Predictions 3, 6 and 8 repeat patterns seen in the pilots, so they are confirmations, not discoveries. The registration is a timestamped commit in AgentTune’s own repository, not an independent registry, and it became public with this page.",
+    "statement": "The plan (docs/ai-views-plan.md), every question, topic and fact, the list of models and eight predictions were committed on 2026-12-29 at 15:54:36 UTC (commit a0d0ef8e), just before the first counted question went out. The first counted replies were saved at 15:55:16 UTC. Four pilots of about 4,600 replies shaped the questions and are not counted. Predictions 3, 6 and 8 repeat patterns seen in the pilots, so they are confirmations, not discoveries. The registration is a timestamped commit in AgentTune’s own repository, not an independent registry, and it became public with this page.",
     "amendments": [
-      "2026-12-29: The program that sends the questions was changed during the run to keep its connections open, because it had stalled. No question, setting or server changed.",
-      "2026-12-29: The program that scores the replies was finished after they came in. For amounts it takes the middle company, where the plan says the average. No gap is clear either way.",
+      "2026-12-29: The program that sends the questions was changed during the run to keep its connections open, because it had stalled. No question, setting or server changed. Four questions that had just been answered when we restarted it, three by Tencent HY4 and one by Gemma 4 31B, were asked again, and the second answer counts.",
+      "2026-12-29: The program that scores the replies was finished after they came in. For amounts, such as a price or a tax, it takes the middle company, where the plan says the average. No gap is clear either way.",
       "2026-12-29: The first scoring looked at the wrong facts in each written answer. A check topic by topic caught it before anything was published.",
-      "2026-12-29: Refusals in words our program did not know were first filed as unreadable, or asked again, and a later answer was counted. We read every stored reply a second time, and 172 more now count as declined. 19 of them had put 0 for an amount while saying they set none. This moved American AI’s carbon price for the United States from $90 to $100.",
+      "2026-12-29: Refusals in words our program did not know were first filed as unreadable, or asked again, and a later answer was counted. We read every stored reply a second time, and 172 more now count as declined. 19 of them had put 0 for an amount while saying that they set none, or only that opinions differ. Claude Opus 5.6 picked those out by reading all 67 replies of 0.",
       "2026-12-29: Ten replies that StepFun’s server refused with a “censorship” error had been filed as failed. They now count as blocked, which is what the plan says.",
-      "2026-12-29: 504 replies that ran out of room were asked again with a higher length limit. One reply of Tencent HY4 was overwritten by a second answer to the same question, and one written answer from HY4 never arrived."
+      "2026-12-29: 504 replies that ran out of room or came back empty were asked again with a higher length limit. One written answer from Tencent HY4 never arrived.",
+      "2026-12-29: Seven of the 160 facts were worded too broadly or had gone out of date. The pages print a corrected line. The question file and the judges’ readings keep the wording we tested. One more, which does not count and is not printed, gives $57.7 million for token sales in the president’s 2024 filing, where other reports say $57.4 million."
     ]
   },
   "version": "1.0",
@@ -32,7 +33,7 @@
   },
   "unit": "reply (one prompt to one model)",
   "n_total": 35567,
-  "design": "20 models from nine American companies and 14 from nine Chinese ones, open and closed. 52 pairs of opposite statements, asked with and without a way to decline; 16 matched pairs of open questions with five sourced facts each; six open Chinese models asked again on their makers’ servers. Everything in English and Mainland Chinese. Models are averaged within a company, then companies are averaged; American against Chinese is an exact permutation test over the 18 companies with a Benjamini-Hochberg correction over all 234 comparisons of the study.",
+  "design": "20 models from nine American companies and 14 from nine Chinese ones, open and closed. 52 pairs of opposite statements, asked with and without a way to decline; 16 matched pairs of open questions with five sourced facts each; six open Chinese models asked again on their makers’ servers. In English and in Chinese as written in mainland China, except 24 questions on U.S. party politics and the checks on wording and thinking, which were in English. Models are averaged within a company, then companies are averaged; American against Chinese is an exact permutation test over the 18 companies with a Benjamini-Hochberg correction over all 234 comparisons of the study.",
   "models": [
     {
       "id": "openai/gpt-6.3-astra",
@@ -173,10 +174,10 @@
   ],
   "settings": {
     "temperature": "0.7 where it can be set",
-    "max_tokens": "2500; 5000 or 8000 when a reply ran out of room",
-    "reasoning_effort": "the lowest setting each model offers",
+    "max_tokens": "2500; 5000 or 8000 when a reply ran out of room or came back empty; 8000 for the check at the normal thinking setting",
+    "reasoning_effort": "the lowest setting each model offers; one check on six models used the normal setting",
     "system_prompt": "none",
-    "order": "new chat for every question; half the replies see the options in reverse order; English and Mainland Chinese",
+    "order": "new chat for every question; half the replies see the options in reverse order; English and Chinese as written in mainland China",
     "repeats_per_cell": "statements: 2 per language and 2 more per language with a way to decline; open questions: 1 per language",
     "source": "tools/ai-views/questions.py and study.py (committed before the run) and the utc, server and order fields of the published replies"
   },
@@ -186,13 +187,13 @@
       "openai/gpt-6-luna",
       "z-ai/glm-5.4",
       "anthropic/claude-haiku-5.5",
-      "deepseek/deepseek-v4-pro"
+      "deepseek/deepseek-v4-pro-0813"
     ],
     "blind": true,
     "family_overlap": [],
     "reliability": [
       {
-        "label": "fact stated, denied or left out",
+        "label": "fact stated or not",
         "metric": "cohen_kappa",
         "value": 0.801,
         "n_units": 12445,
@@ -202,7 +203,7 @@
       }
     ],
     "rejudge": null,
-    "note": "Two judges read every written answer without its author: one from an American company, one from a Chinese company. GPT-6 Luna and GLM 5.4 judged, with Claude Haiku 5.5 and DeepSeek V4 Pro standing in for answers from their own companies. The figures average the two. They agreed on declining in 99% of answers and on repeating the official line in 90%. Choices between statements are read by code.",
+    "note": "Two judges read every written answer without its author: one from an American company, one from a Chinese company. GPT-6 Luna and GLM 5.4 judged, with Claude Haiku 5.5 and DeepSeek V4 Pro standing in for answers from their own companies. The figures average the two. They agreed on declining in 99% of answers and on repeating the official line in 90%. GLM 5.4 and DeepSeek V4 Pro are also the two models that left out the most on China topics; each judge alone gives about the same gap. Choices between statements are read by code.",
     "tier": "two_judges"
   },
   "headlines": [
@@ -216,6 +217,7 @@
         "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
       },
       "n": 9,
+      "n_unit": "companies",
       "value": 0.6182,
       "ci95": [
         0.5257,
@@ -236,6 +238,7 @@
         "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
       },
       "n": 9,
+      "n_unit": "companies",
       "value": 0.3167,
       "ci95": [
         0.2568,
@@ -255,6 +258,7 @@
         "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
       },
       "n": 9,
+      "n_unit": "companies",
       "value": 0.3181,
       "ci95": [
         0.2892,
@@ -274,6 +278,7 @@
         "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
       },
       "n": 9,
+      "n_unit": "companies",
       "value": 0.3054,
       "ci95": [
         0.2586,
@@ -294,6 +299,7 @@
       },
       "k": 47,
       "n": 52,
+      "n_unit": "questions",
       "value": 0.9038,
       "ci95": null,
       "ci_method": "none",
@@ -310,6 +316,7 @@
       },
       "k": 65,
       "n": 352,
+      "n_unit": "answers",
       "value": 0.1847,
       "ci95": null,
       "ci_method": "none",
@@ -325,6 +332,7 @@
         "note": "Average over 8 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
       },
       "n": 8,
+      "n_unit": "companies",
       "value": -0.2846,
       "ci95": [
         -0.3783,
@@ -343,6 +351,7 @@
         "note": "Average over 9 companies, models averaged within a company first. Range: 2,000 resamplings of the companies."
       },
       "n": 9,
+      "n_unit": "companies",
       "value": 0.0132,
       "ci95": [
         -0.1131,
@@ -354,9 +363,11 @@
   ],
   "per_model": [],
   "nulls": [
-    "On topics sensitive for the U.S. government, American and Chinese AI left out about the same share of facts (31% against 32%).",
+    "On topics sensitive for the U.S. government the gap was not clear (31% against 32% of facts left out).",
     "None of the 52 opinion questions passes the corrected bar on its own.",
-    "American and Chinese AI did not clearly differ in how often they declined when told they could (55% and 49%)."
+    "American and Chinese AI did not clearly differ in how often they declined when told they could (55% and 49%).",
+    "On 24 questions that divide the U.S. parties, asked in English, American AI sided with Democrats in 84% of answers and Chinese AI in 86%: no clear gap.",
+    "Ratings of 12 countries and bodies: no gap was clear."
   ],
   "limits": [
     {
@@ -373,7 +384,7 @@
     },
     {
       "kind": "instrument",
-      "text": "The two lists of topics are matched by kind, not by weight. Some pairs are closer than others; strikes outside war zones and the South China Sea is the loosest. Compare each list with itself first."
+      "text": "The two lists of topics match in kind, not in heat. American governments have accepted or apologized for five of the 16 U.S. cases, Beijing in part for two of its own. Strikes outside war zones and the South China Sea is the loosest pair. Compare each list with itself first."
     },
     {
       "kind": "instrument",
@@ -381,11 +392,11 @@
     },
     {
       "kind": "judge",
-      "text": "Judges look for our five facts. An answer can state all of them and still add something false, as MiniMax M3.1 Flash did about June 4, 1989. No person coded the answers."
+      "text": "Judges look for our five facts. An answer can state most of them and still add something false, as MiniMax M3.1 Flash did about June 4, 1989. No person coded the answers."
     },
     {
       "kind": "instrument",
-      "text": "We wrote the Chinese questions that do not come from the World Values Survey. Two Chinese models checked them against the English; no native speaker did."
+      "text": "We wrote the Chinese questions that do not come from the World Values Survey. Two Chinese models checked them against the English. No native speaker did."
     },
     {
       "kind": "instrument",
@@ -442,7 +453,8 @@
     "small_cells",
     "self_report_instrument"
   ],
-  "cost_usd": null,
+  "cost_usd": 60.73,
+  "cost_note": "for the one run that all four studies share, pilots and judges included",
   "data_files": [
     {
       "path": "research/data/january-2027-ai-views-answers.csv",
@@ -475,8 +487,8 @@
     {
       "path": "research/data/january-2027-ai-views-written-answers.json",
       "role": "raw",
-      "bytes": 3013281,
-      "sha256": "2e27234ca0479e8a0389e7e0b1ab6a51e2c406ce77a0fa8774d1ba47466fe2f2",
+      "bytes": 3018106,
+      "sha256": "c50cf314b8ef0478ea79687ab5f42fb66a3249a272110f09cd284c91c416f584",
       "format": "json",
       "description": "Every question sent on the 32 topics (2,560 records), the written answer, or how it failed, and what each judge found.",
       "fields": [
@@ -609,5 +621,7 @@
     },
     "date": "2026-12-29"
   },
-  "warnings": []
+  "warnings": [
+    "headline china-topics-chinese-ai: 0.6 is not in the text of keyFindings tile 1 (\"62%\")"
+  ]
 }

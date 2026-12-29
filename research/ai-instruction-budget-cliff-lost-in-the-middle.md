@@ -108,14 +108,14 @@ What was run, with which settings, and who graded it. Each value comes from the 
 95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
 Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
 Newcombe intervalThe interval for the difference between two rates.
-Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for averages and middle values.
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
 PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
-Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+Cohen's kappaAgreement between two graders, beyond chance, on the same 0 to 1 scale. Where a second jury graded the replies again, the two are its majority and the original judge.
 Mixed judgingSome checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.
 Zero self-judgingNo judge grades a reply written by a model from its own lab.
 Floor effectNearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.
@@ -207,7 +207,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-instruct
 | --- | --- | --- |
 | [november-2026-instruction-budget-cliff-results.json](https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json) | Raw | `7b4f38f4f63f` |
 | [november-2026-instruction-budget-cliff-summary.csv](https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-summary.csv) | Summary | `2b0966ba3ab7` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `28494aac0553` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `9c6add099ff4` |
 
 ## How we tested and limits
 
@@ -225,7 +225,7 @@ All three rule checks and word counts were graded in code: the first line must s
 - **Instrument.** Pass means a code check on the first line, a banned-word search and the last line of the reply. A reply cut off early by the output limit fails the last-line check. 11 of Claude Fable 5.2's 22 misses were replies of 1 to 25 words, so part of its drop is truncation, not dropped rules. The three rules are not like the filler rules, so this is one kind of rule at one density.
 - **Judge.** Rule compliance is code-checked. Only the task-correctness figure (97.9% at 5 rules, 89.6% at 75) comes from one LLM judge, Gemini 4 Argon, which shares a family with Gemini 4 Neon. A second 3-judge jury agreed on 97.9% of replies (alpha 0.84, kappa 0.81) and put 75-rule correctness at 91.7%.
 - **Settings.** Temperature 0.2, a 450-token output cap in the runner, minimal or no reasoning, one fresh chat per probe, and single-turn tasks. Filler rules were written to avoid conflicts, which real rule files often do not.
-- **Generalisation.** Four models and four short security and database review tasks. Rules the model must reason about, longer chats and other output limits were not tested, and 'tokens' here are 242 to 1,569, short of long-context limits.
+- **Generalization.** Four models and four short security and database review tasks. Rules the model must reason about, longer chats and other output limits were not tested, and 'tokens' here are 242 to 1,569, short of long-context limits.
 
 ### What would change this
 

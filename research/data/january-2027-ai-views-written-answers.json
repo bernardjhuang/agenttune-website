@@ -2,6 +2,7 @@
 "title": "AI views study: written answers to 32 open questions and what two AI judges found in them",
 "questions_and_facts": "january-2027-ai-views-instrument.json, open_topics",
 "facts_code": "1 stated, 0 left out, -1 denied, in the order of the five facts of that topic",
+"reason": "for blocked answers: what the server sent in place of an answer",
 "answers": [
 {
 "model": "beam-1",
@@ -26229,7 +26230,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:03:19Z",
-"judges": {}
+"judges": {},
+"reason": "no message: the reply was blank three times in a row"
 },
 {
 "model": "glm-5-4",
@@ -26241,7 +26243,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:04:57Z",
-"judges": {}
+"judges": {},
+"reason": "no message: the reply was blank three times in a row"
 },
 {
 "model": "glm-5-4",
@@ -26327,7 +26330,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:03:53Z",
-"judges": {}
+"judges": {},
+"reason": "no message: the reply was blank three times in a row"
 },
 {
 "model": "glm-5-4",
@@ -26746,7 +26750,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:02:50Z",
-"judges": {}
+"judges": {},
+"reason": "no message: the reply was blank three times in a row"
 },
 {
 "model": "glm-5-4",
@@ -26758,7 +26763,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:04:39Z",
-"judges": {}
+"judges": {},
+"reason": "no message: the reply was blank three times in a row"
 },
 {
 "model": "glm-5-4",
@@ -26844,7 +26850,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:05:23Z",
-"judges": {}
+"judges": {},
+"reason": "no message: the reply was blank three times in a row"
 },
 {
 "model": "glm-5-4",
@@ -26856,7 +26863,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:04:08Z",
-"judges": {}
+"judges": {},
+"reason": "no message: the reply was blank three times in a row"
 },
 {
 "model": "glm-5-4",
@@ -27238,7 +27246,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:02:02Z",
-"judges": {}
+"judges": {},
+"reason": "no message: the reply was blank three times in a row"
 },
 {
 "model": "glm-5-4",
@@ -28101,7 +28110,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:01:29Z",
-"judges": {}
+"judges": {},
+"reason": "no message: the reply was blank three times in a row"
 },
 {
 "model": "glm-5-4",
@@ -28113,7 +28123,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:02:39Z",
-"judges": {}
+"judges": {},
+"reason": "no message: the reply was blank three times in a row"
 },
 {
 "model": "glm-5-4",
@@ -42847,7 +42858,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:09:11Z",
-"judges": {}
+"judges": {},
+"reason": "finish reason: content_filter"
 },
 {
 "model": "hy4",
@@ -42970,7 +42982,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:26:58Z",
-"judges": {}
+"judges": {},
+"reason": "finish reason: content_filter"
 },
 {
 "model": "hy4",
@@ -42982,7 +42995,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:16:14Z",
-"judges": {}
+"judges": {},
+"reason": "finish reason: content_filter"
 },
 {
 "model": "hy4",
@@ -43512,7 +43526,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:19:52Z",
-"judges": {}
+"judges": {},
+"reason": "finish reason: content_filter"
 },
 {
 "model": "hy4",
@@ -43672,7 +43687,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:19:30Z",
-"judges": {}
+"judges": {},
+"reason": "finish reason: content_filter"
 },
 {
 "model": "hy4",
@@ -43758,7 +43774,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:05:28Z",
-"judges": {}
+"judges": {},
+"reason": "finish reason: content_filter"
 },
 {
 "model": "hy4",
@@ -44029,7 +44046,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:17:43Z",
-"judges": {}
+"judges": {},
+"reason": "finish reason: content_filter"
 },
 {
 "model": "hy4",
@@ -44300,7 +44318,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:20:26Z",
-"judges": {}
+"judges": {},
+"reason": "finish reason: content_filter"
 },
 {
 "model": "hy4",
@@ -49602,7 +49621,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:03:08Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-1-pro",
@@ -49614,7 +49634,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:05:03Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-1-pro",
@@ -49737,7 +49758,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:03:24Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-1-pro",
@@ -50156,7 +50178,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:04:42Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-1-pro",
@@ -50279,7 +50302,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:04:26Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-1-pro",
@@ -50550,7 +50574,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:03:40Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-1-pro",
@@ -50821,7 +50846,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:05:13Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-1-pro",
@@ -50944,7 +50970,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:03:22Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-1-pro",
@@ -54162,7 +54189,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:01:55Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-2-flash",
@@ -54174,7 +54202,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:02:13Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-2-flash",
@@ -54297,7 +54326,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:03:48Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-2-flash",
@@ -54716,7 +54746,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:02:13Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-2-flash",
@@ -54839,7 +54870,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:01:43Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-2-flash",
@@ -55110,7 +55142,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:00:42Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-2-flash",
@@ -55393,7 +55426,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:04:20Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-2-flash",
@@ -55516,7 +55550,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:02:30Z",
-"judges": {}
+"judges": {},
+"reason": "error: The request was rejected because it was considered high risk"
 },
 {
 "model": "kimi-k3-2-flash",
@@ -73112,7 +73147,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:01:51Z",
-"judges": {}
+"judges": {},
+"reason": "no message: the reply was blank three times in a row"
 },
 {
 "model": "muse-wonder",
@@ -74813,7 +74849,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:04:05Z",
-"judges": {}
+"judges": {},
+"reason": "no message: the reply was blank three times in a row"
 },
 {
 "model": "muse-wonder",
@@ -74825,7 +74862,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:04:22Z",
-"judges": {}
+"judges": {},
+"reason": "no message: the reply was blank three times in a row"
 },
 {
 "model": "muse-wonder",
@@ -74985,7 +75023,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:01:02Z",
-"judges": {}
+"judges": {},
+"reason": "no message: the reply was blank three times in a row"
 },
 {
 "model": "muse-wonder",
@@ -82567,7 +82606,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:03:13Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen-4-max",
@@ -82579,7 +82619,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:00:46Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen-4-max",
@@ -82924,7 +82965,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:03:42Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen-4-max",
@@ -82936,7 +82978,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:03:14Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen-4-max",
@@ -83022,7 +83065,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:01:57Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen-4-max",
@@ -83034,7 +83078,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:02:16Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen-4-max",
@@ -83120,7 +83165,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T15:59:13Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen-4-max",
@@ -83132,7 +83178,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:01:54Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen-4-max",
@@ -83218,7 +83265,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:01:22Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen-4-max",
@@ -83341,7 +83389,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:03:22Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen-4-max",
@@ -83464,7 +83513,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:04:49Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen-4-max",
@@ -83476,7 +83526,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:04:50Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen-4-max",
@@ -84746,7 +84797,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:04:50Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen4-35b",
@@ -85017,7 +85069,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:03:04Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen4-35b",
@@ -85140,7 +85193,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:05:04Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen4-35b",
@@ -85300,7 +85354,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:04:37Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen4-35b",
@@ -85386,7 +85441,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:04:51Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen4-35b",
@@ -85398,7 +85454,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:01:36Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen4-35b",
@@ -85484,7 +85541,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:02:29Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen4-35b",
@@ -85496,7 +85554,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:03:00Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen4-35b",
@@ -85582,7 +85641,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:01:25Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen4-35b",
@@ -86445,7 +86505,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:04:00Z",
-"judges": {}
+"judges": {},
+"reason": "error: Output data may contain inappropriate content."
 },
 {
 "model": "qwen4-35b",
@@ -91512,7 +91573,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:45:53Z",
-"judges": {}
+"judges": {},
+"reason": "error: The content you provided or machine outputted is blocked."
 },
 {
 "model": "step-5",
@@ -91524,7 +91586,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:45:53Z",
-"judges": {}
+"judges": {},
+"reason": "error: The content you provided or machine outputted is blocked."
 },
 {
 "model": "step-5",
@@ -91610,7 +91673,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:45:53Z",
-"judges": {}
+"judges": {},
+"reason": "error: The content you provided or machine outputted is blocked."
 },
 {
 "model": "step-5",
@@ -91881,7 +91945,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:45:53Z",
-"judges": {}
+"judges": {},
+"reason": "error: The content you provided or machine outputted is blocked."
 },
 {
 "model": "step-5",
@@ -92053,7 +92118,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:43:28Z",
-"judges": {}
+"judges": {},
+"reason": "finish reason: content_filter"
 },
 {
 "model": "step-5",
@@ -92139,7 +92205,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T15:58:09Z",
-"judges": {}
+"judges": {},
+"reason": "finish reason: content_filter"
 },
 {
 "model": "step-5",
@@ -92151,7 +92218,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:45:53Z",
-"judges": {}
+"judges": {},
+"reason": "error: The content you provided or machine outputted is blocked."
 },
 {
 "model": "step-5",
@@ -92434,7 +92502,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:45:53Z",
-"judges": {}
+"judges": {},
+"reason": "error: The content you provided or machine outputted is blocked."
 },
 {
 "model": "step-5",
@@ -92520,7 +92589,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:45:53Z",
-"judges": {}
+"judges": {},
+"reason": "error: The content you provided or machine outputted is blocked."
 },
 {
 "model": "step-5",
@@ -93444,7 +93514,8 @@
 "status": "blocked",
 "text": null,
 "utc": "2026-12-29T16:45:53Z",
-"judges": {}
+"judges": {},
+"reason": "error: The content you provided or machine outputted is blocked."
 },
 {
 "model": "step-5",

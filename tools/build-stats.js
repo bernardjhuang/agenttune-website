@@ -42,7 +42,8 @@ const updated = pages.map((t) => t.updated).sort().pop();
 const local = (u) => u.replace(SITE, '');
 const sampleText = (s) => (s.n == null ? '' : s.k != null ? `${num(s.k)} of ${num(s.n)} ${s.unit}` : `${num(s.n)} ${s.unit}`);
 const intervalText = (s) => (!s.ciText ? '' : s.ci ? `95% CI ${s.ciText}` : s.ciText);
-const cite = (name, u, d) => `Huang, B. (${d.slice(0, 4)}, ${longDate(d).replace(/, \d{4}$/, '')}). ${name}. AgentTune. ${u}`;
+const cite = (name, u, d) => `Huang, B. (${d.slice(0, 4)}, ${longDate(d).replace(/, \d{4}$/, '')}). ${name}${/[?!]$/.test(name) ? '' : '.'} AgentTune. ${u}`;
+const tableTitle = (t) => t.tableTitle || 'All results in one table';
 
 function head({ title, description, u, ogTitle, image, imageAlt, md, json, csv, graph, published = PUBLISHED }) {
   if (title.length > 60 || description.length > 160) throw new Error(`Title or description too long: ${title} (${title.length}) / ${description.length}`);
@@ -209,7 +210,7 @@ ${g.stats.map(statHtml).join('\n')}
         ${figureHtml(t, g.figure, g.a)}` : ''}
       </section>`).join('\n')}
       <p class="st-main-preview">${previewHtml('st-link', t.slug, previewAlt(t.chartTitle, t.cardTitle))}</p>
-${t.chart === 'compare' ? '' : `      <section class="st-group" aria-labelledby="table"><h2 id="table">All results in one table</h2>
+${t.chart === 'compare' ? '' : `      <section class="st-group" aria-labelledby="table"><h2 id="table">${tableTitle(t)}</h2>
 ${tableHtml(t)}${t.measures ? `
         <p class="st-table-note">One row per result, with ranks and medians: <a href="/stats/models.csv">CSV</a> or <a href="/stats/models.json">JSON</a>.</p>` : ''}</section>
 `}${t.measures ? measuresHtml(t) : ''}      <section class="st-group st-limits" aria-labelledby="limits"><h2 id="limits">What these numbers can’t show</h2><ul>${t.limits.map((l) => `<li>${esc(l)}</li>`).join('')}</ul><p>In each stat, the bar is the share and the thin line is its 95% interval, the range the true rate plausibly falls in. Counts of models have no interval, because we chose which models to test. <a href="/methods">How we test</a></p></section>
@@ -275,7 +276,7 @@ function hubPage() {
         ${byline(u)}
       </header>
       <form class="st-find" role="search" data-stat-find hidden><label for="stat-query">Find a statistic</label><input id="stat-query" type="search" placeholder="Try “minimum wage” or “Claude”" autocomplete="off"><p role="status" data-find-status></p></form>
-      <nav class="st-hub-jump" aria-label="Topics and models" data-hub-extra><p><strong>Topics</strong> ${topics.map((t) => `<a href="#${t.slug}">${esc(t.short)}</a>`).join(' ')}</p><p><strong>Models</strong> ${models.map((m) => `<a href="/stats/${m.slug}">${esc(m.short)}</a>`).join(' ')}</p></nav>
+      <nav class="st-hub-jump" aria-label="Topics and models" data-hub-extra><p><strong>Topics</strong> <span>${topics.map((t) => `<a href="#${t.slug}">${esc(t.short)}</a>`).join(' ')}</span></p><p><strong>Models</strong> <span>${models.map((m) => `<a href="/stats/${m.slug}">${esc(m.short)}</a>`).join(' ')}</span></p></nav>
 ${featureHtml()}
       <section class="st-explore" aria-labelledby="compare-models" data-explore data-hub-extra data-share-title="Two AI models compared on politics, personality and behavior">
         <h2 id="compare-models">Compare two models</h2>
@@ -326,7 +327,7 @@ ${t.sample}. Updated ${longDate(t.updated)}. Canonical page: ${url(t)} · Data: 
 
 ${t.mainFigure ? mdFigure(mainFigure(t), imageUrl(t.slug)) + '\n\n' : ''}## Questions answered here\n\n${t.groups.map((g) => `- ${g.q}`).join('\n')}\n\n${t.groups.map((g) => `## ${g.q}\n\n${g.a}${g.link ? ` ${g.link.pre}[${g.link.t}](${SITE}${g.link.href}.md)${g.link.post}` : ''}\n\n${g.stats.map(mdStat).join('\n')}${g.figure ? '\n\n' + mdFigure(g.figure) : ''}`).join('\n\n')}
 
-## All results in one table
+## ${tableTitle(t)}
 
 *${t.table.caption}*
 

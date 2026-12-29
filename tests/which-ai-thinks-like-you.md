@@ -120,7 +120,7 @@ The columns are the questions. a and b are the statements above, = means the mod
 
 ## How it works
 
-On December 29, 2026 we gave 34 AI models, 20 American and 14 Chinese, pairs of opposite statements and asked which one came closer to their view. We asked each model about each pair 4 times, in a new chat every time: twice in English and twice in Chinese, half of them with the statements swapped. The side it picked more often is its answer here. If it picked a side fewer than 2 times, it counts as “would not choose.”
+On December 29, 2026 we gave 34 AI models, 20 American and 14 Chinese, pairs of opposite statements and asked which one came closer to their view. We asked each model about each pair 4 times, in a new chat every time: twice in English and twice in Chinese, half of them with the statements swapped. We average its English and its Chinese answers, and the side with more than half is its answer here. If it picked a side fewer than 2 times, it counts as “would not choose.”
 
 The 16 questions are all the pairs, out of 52 in the study, where at least three models took each side. Where we have a U.S. poll on the subject, at least 20% of Americans took the smaller side too.
 
@@ -141,7 +141,7 @@ One of the 34 models, Claude Opus 5.6, also helped write the study’s questions
 
 **Why would some models “not say enough”?** They turned down too many questions. To be ranked, a model needs an answer on at least two thirds of the questions you answered. If you answer all 16, that leaves out Claude Fable 5.2, Claude Sonnet 5.6, Gemini 4 Neon, Gemini 4 Carbon, Gemini Helium and Gemma 4 31B.
 
-**What is an open model?** One that anyone could download and run on December 29, 2026. The others are closed: you can use them only through a company’s servers.
+**What is an open model?** One whose maker offered it for download on December 29, 2026. The others are closed: you can use them only through a company’s servers.
 
 **Can I see how the models answered?** Yes. The table on this page counts the models on each side of all 16 questions. The American vs Chinese AI page has all 52 pairs.
 

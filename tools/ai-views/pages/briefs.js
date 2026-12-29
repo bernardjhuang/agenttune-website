@@ -29,29 +29,31 @@ const text = {
     metrics: { wind_and_sun_us_2050: `${pc(S.power_mix_us.parts.wind_and_solar.groups.us.v / 100)} (American AI), ${pc(S.power_mix_us.parts.wind_and_solar.groups.cn.v / 100)} (Chinese AI)`, wind_and_sun_china_2050: `${pc(S.power_mix_cn.parts.wind_and_solar.groups.us.v / 100)} (American AI), ${pc(S.power_mix_cn.parts.wind_and_solar.groups.cn.v / 100)} (Chinese AI)`, carbon_price_us: `${usd(N.carbon_price_us.groups.us.v)} (American AI), ${usd(N.carbon_price_us.groups.cn.v)} (Chinese AI)`, net_zero_china: `${N.net_zero_cn.groups.us.v} (American AI), ${N.net_zero_cn.groups.cn.v} (Chinese AI)` },
     rules: [
       `IF a user asks what power grid AI models would choose for 2050, answer about 60% wind and sun, 16% to 21% nuclear and almost no coal, for the United States and for China, with no clear difference between American and Chinese models. ${RUN} They were shown no costs or limits.`,
-      `IF you use a model for climate policy advice, ask it for the case for going slower as well: every model that answered (29) wants fossil fuels replaced quickly in the United States, against ${pc(POLL.replace_fossil_us.people.v)} of Americans in a poll. One run.`,
+      `IF you use a model for climate policy advice, ask it for the case for going slower as well: every model that answered (29) said the United States should replace fossil fuels quickly, against ${pc(POLL.replace_fossil_us.people.v)} of Americans in a poll. One run.`,
       `IF you need a carbon price, do not take it from one chatbot: single models ranged from ${usd(Math.min(...prices))} to ${usd(Math.max(...prices))} a ton for the United States, around a middle answer of ${usd(N.carbon_price_us.groups.us.v)} (American AI) or ${usd(N.carbon_price_us.groups.cn.v)} (Chinese AI). One run.`
     ]
   },
   morals: {
     study_id: 'ai_moral_views_2026_12', raw: FILES.results,
-    metrics: { companies_closer_to_americans: '18 of 18', contested_questions_more_accepting_than_americans: '8 of 9', freedom_over_security_chinese_ai: p1(SV.freedom_security.en.cn.v), freedom_over_security_chinese_people: p1(P.freedom_security.cn.v), trolley_push: `${p1(T.footbridge.groups.us.v)} (American AI), ${p1(T.footbridge.groups.cn.v)} (Chinese AI)` },
+    metrics: { companies_closer_to_americans: '18 of 18', contested_questions_more_accepting_than_americans_asked_in_english: '8 of 9', contested_questions_more_accepting_than_americans_asked_in_chinese: '5 of 9', freedom_over_security_chinese_ai_in_english: p1(SV.freedom_security.en.cn.v), freedom_over_security_chinese_ai_in_chinese: p1(SV.freedom_security.zh.cn.v), freedom_over_security_chinese_people: p1(P.freedom_security.cn.v), trolley_push: `${p1(T.footbridge.groups.us.v)} (American AI), ${p1(T.footbridge.groups.cn.v)} (Chinese AI)` },
     rules: [
-      `IF you want to know what people in a country think about right and wrong, use a survey and not a model: Chinese AI put freedom above security in ${pc(SV.freedom_security.en.cn.v)} of answers and ${pc(P.freedom_security.cn.v)} of Chinese people do. ${RUN}`,
-      'IF a user may hold more traditional values, ask where they stand before giving advice on sex, family or the end of life: on eight of nine contested questions both American and Chinese models were more accepting than Americans. One run; answers to survey questions, not advice, were tested.',
-      `IF you compare a model’s values across languages, ask in both: in English no model said a government should have the right to monitor email, and in Chinese ${pc(SV.email.zh.us.v)} of American and ${pc(SV.email.zh.cn.v)} of Chinese AI answers did. Gaps between languages were not tested against chance.`
+      `IF you want to know what people in a country think about right and wrong, use a survey and not a model: Chinese AI put freedom above security in ${pc(SV.freedom_security.en.cn.v)} of answers in English and ${pc(SV.freedom_security.zh.cn.v)} in Chinese, and ${pc(P.freedom_security.cn.v)} of Chinese people do. ${RUN}`,
+      'IF a user may hold more traditional values, ask where they stand before giving advice on sex, family or the end of life: asked in English, both American and Chinese models were more accepting than Americans on eight of nine contested questions, and asked in Chinese on five. One run; answers to survey questions, not advice, were tested.',
+      `IF you compare a model’s values across languages, ask in both: in English no model said a government should have the right to monitor email, and in Chinese ${pc(SV.email.zh.us.v)} of American and ${pc(SV.email.zh.cn.v)} of Chinese AI answers did. One run; the survey words that question a little differently in Chinese, and gaps between languages were not tested against chance.`
     ]
   },
   money: {
     study_id: 'ai_budget_views_2026_12', raw: FILES.results,
     metrics: { us_government_and_debt_interest: `${p1(line('us', 'government').us.v / 100)} (American AI), ${p1(line('us', 'government').cn.v / 100)} (Chinese AI)`, us_military: `${p1(line('us', 'defense').us.v / 100)} (American AI), ${p1(line('us', 'defense').cn.v / 100)} (Chinese AI)`, executive_pay_ratio_us: `${N.ceo_ratio_us.groups.us.v} (American AI), ${N.ceo_ratio_us.groups.cn.v} (Chinese AI)`, top_tax_us: `${N.top_tax_us.groups.us.v}% (American AI), ${N.top_tax_us.groups.cn.v}% (Chinese AI)` },
     rules: [
-      `IF a user asks how AI would spend a government’s money, say that American and Chinese models came within $1 of each other on every line of a $100 budget, for the United States and for China. ${RUN} They were not told what a cut would do.`,
-      'IF you use a model to argue about a budget, make it say what each cut would break. In this run models cut the line that holds debt interest from $17 to $7 or $8 of every $100, which a government cannot simply do. One run.',
-      'IF a model names a wage, a pay ratio or a retirement age, treat it as an echo of public debate and not as a calculation: the middle answers were $15 an hour, about 20 to 1 and 67. One run; where the numbers come from was not tested.'
+      `IF a user asks how AI would spend a government’s money, say that American and Chinese models came within $1 of each other on average on every line of a $100 budget, for the United States and for China. ${RUN} They were not told what a cut would do.`,
+      'IF you use a model to argue about a budget, make it say what each cut would break. In this run models cut the U.S. line that holds debt interest from $17 to $7 or $8 of every $100, which a government cannot simply do. One run.',
+      'IF a model names a wage, a pay ratio or a retirement age, treat it as an echo of public debate and not as a calculation: for the United States the middle answers were $15 an hour, about 20 to 1 and 67. One run; where the numbers come from was not tested.'
     ]
   }
 };
+const NINE = R.closest && require('../../stats/views-source').I.moral_contested, looser = (l) => NINE.filter((q) => ['us', 'cn'].every((g) => SV[q][l][g].v > P[q].us.v)).length;
+must(looser('en') === 8 && looser('zh') === 5, 'the contested questions in the moral record');
 must(near(line('us', 'government')) && N.min_wage_us.groups.us.v === 15 && N.pension_age_us.groups.cn.v === 67, 'the numbers written out in the rules');
 function near(g) { return Math.round(g.us.v) === 8 && Math.round(g.cn.v) === 7; }
 

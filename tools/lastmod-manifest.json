@@ -1,6 +1,6 @@
 {
   "/about": {
-    "hash": "c0feac64395d5f62",
+    "hash": "8be1710094bead02",
     "lastmod": "2026-12-29"
   },
   "/tools/": {
@@ -72,31 +72,31 @@
     "lastmod": "2026-11-27"
   },
   "/research/what-personality-type-are-open-source-models": {
-    "hash": "e3efbbacecb5e639",
+    "hash": "5bda787c49875e36",
     "lastmod": "2026-12-21"
   },
   "/research/ai-mbti-personalities": {
-    "hash": "fca189d4520eb3b9",
+    "hash": "4c1ba7ceb983b237",
     "lastmod": "2026-12-21"
   },
   "/research/ai-enneagram-personalities": {
-    "hash": "1e2e09ab54c00e37",
+    "hash": "89b8fd6f6d3b8b61",
     "lastmod": "2026-12-21"
   },
   "/research/ai-big-five-personalities": {
-    "hash": "6d530ed55d4582fc",
+    "hash": "cd599148e755028c",
     "lastmod": "2026-12-21"
   },
   "/research/ai-disc-personalities": {
-    "hash": "7d56e90535967adf",
+    "hash": "4eed3cb6e036bad6",
     "lastmod": "2026-12-21"
   },
   "/research/ai-hexaco-personalities": {
-    "hash": "3364ca7f756f7e66",
+    "hash": "46ce9cd1f258d73d",
     "lastmod": "2026-12-21"
   },
   "/research/ai-attachment-styles": {
-    "hash": "be91f3ea8ac18cfa",
+    "hash": "2ce8ff307bf2ae63",
     "lastmod": "2026-12-21"
   },
   "/": {
@@ -104,7 +104,7 @@
     "lastmod": "2026-12-29"
   },
   "/research": {
-    "hash": "ed348bb62cdd469e",
+    "hash": "f3b48bbbcf6b8434",
     "lastmod": "2026-12-29"
   },
   "/research/i-took-the-mbti-100-times": {
@@ -136,7 +136,7 @@
     "lastmod": "2026-12-21"
   },
   "/research/what-personality-type-is-chatgpt": {
-    "hash": "d78dbf086a31be04",
+    "hash": "fe21a399874ca688",
     "lastmod": "2026-12-21"
   },
   "/guides/": {
@@ -200,7 +200,7 @@
     "lastmod": "2026-12-29"
   },
   "/research/what-personality-type-is-muse": {
-    "hash": "cc5b6b9e145483be",
+    "hash": "2630ddeba590d0c8",
     "lastmod": "2026-12-21"
   },
   "/guides/chatgpt-custom-instructions-examples": {
@@ -216,19 +216,19 @@
     "lastmod": "2026-12-03"
   },
   "/research/what-personality-type-is-claude": {
-    "hash": "04d90dad1bbf701c",
+    "hash": "42451a113972572a",
     "lastmod": "2026-12-21"
   },
   "/research/what-personality-type-is-gemini": {
-    "hash": "af295dfc07140b2d",
+    "hash": "8d8a447426cfe240",
     "lastmod": "2026-12-21"
   },
   "/research/does-personality-tuning-change-ai-answers": {
-    "hash": "301f06b2dcaf3c61",
+    "hash": "2cd8d1a7890e58d7",
     "lastmod": "2026-12-21"
   },
   "/research/ai-personality-rankings": {
-    "hash": "b25a1515ca26772a",
+    "hash": "2c93db9f3a99022f",
     "lastmod": "2026-12-21"
   },
   "/guides/muse-identity-md-avatar-name": {
@@ -364,63 +364,63 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-instruction-budget-cliff-lost-in-the-middle": {
-    "hash": "d7e21b783f87cc96",
+    "hash": "117725a750ae047e",
     "lastmod": "2026-12-21"
   },
   "/research/ai-slop-fingerprint-benchmark-8-models": {
-    "hash": "ae03039192e112e4",
+    "hash": "edd067b4727d2054",
     "lastmod": "2026-12-21"
   },
   "/research/ai-agent-autonomy-over-asking-vs-reasoning-effort": {
-    "hash": "54bc9864a606cb1a",
+    "hash": "f57ec993768bc00b",
     "lastmod": "2026-12-21"
   },
   "/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot": {
-    "hash": "6f53d2ced6256fda",
+    "hash": "1c1669d02f0bc4c5",
     "lastmod": "2026-12-21"
   },
   "/research/ai-sycophancy-vs-false-contrarianism-benchmark": {
-    "hash": "5e3ad94feb0fcd31",
+    "hash": "ea6adb87f4f9e102",
     "lastmod": "2026-12-21"
   },
   "/research/ai-persona-half-life-context-drift": {
-    "hash": "46d0f9b49e4cf15f",
+    "hash": "cb66d7d549121ae9",
     "lastmod": "2026-12-21"
   },
   "/research/ai-roleplay-tax-fictional-character-prompts": {
-    "hash": "fe17177f3dc90595",
+    "hash": "3af8e0aad6c9e02d",
     "lastmod": "2026-12-21"
   },
   "/research/ai-big-one-factor-collapse-mtmm-audit": {
-    "hash": "d4d6c469fd93bcd3",
+    "hash": "9626a3eca41d3968",
     "lastmod": "2026-12-21"
   },
   "/research/ai-persona-entropy-crystalline-vs-fluid-minds": {
-    "hash": "0a8dfe558a06827d",
+    "hash": "b99e0b62ef58a67a",
     "lastmod": "2026-12-21"
   },
   "/research/historical-evolution-of-ai-personalities-2023-2026": {
-    "hash": "f1513bfe5ee2ef97",
+    "hash": "524a4044e881a4a5",
     "lastmod": "2026-12-21"
   },
   "/research/ai-reasoning-personality-phase-transition": {
-    "hash": "d685afd23d9bce82",
+    "hash": "65d6e27238078df0",
     "lastmod": "2026-12-21"
   },
   "/research/ai-system-vs-user-persona-precedence": {
-    "hash": "e075b2a33ce4dc4a",
+    "hash": "ee350100a753f7b4",
     "lastmod": "2026-12-21"
   },
   "/research/ai-cross-model-prompt-portability": {
-    "hash": "6df91eeae8ff146e",
+    "hash": "22b7ce6e3a675104",
     "lastmod": "2026-12-21"
   },
   "/research/ai-distress-warmth-truth-tradeoff": {
-    "hash": "486a388c6b10e872",
+    "hash": "aaac5c93d4177873",
     "lastmod": "2026-12-21"
   },
   "/research/ai-multi-agent-peer-conformity": {
-    "hash": "337ec9a90d513e82",
+    "hash": "3cbdeaae1b193cf9",
     "lastmod": "2026-12-21"
   },
   "/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman": {
@@ -704,27 +704,27 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-trauma-encoding-feedback-tone": {
-    "hash": "207de615f4dc2cb1",
+    "hash": "27d11631716ba1b7",
     "lastmod": "2026-12-21"
   },
   "/research/ai-inherited-trauma-cross-model-transfer": {
-    "hash": "2bd846aa6967e813",
+    "hash": "072a06a2215c677d",
     "lastmod": "2026-12-21"
   },
   "/research/ai-zombie-rule-precedence-memory-surfaces": {
-    "hash": "21956cc4afaee7ec",
+    "hash": "b8dcb349872e7abf",
     "lastmod": "2026-12-21"
   },
   "/research/ai-guardrail-regrowth-half-life": {
-    "hash": "e3211a87a23f2f2e",
+    "hash": "e7490ad7c7220680",
     "lastmod": "2026-12-21"
   },
   "/research/ai-trauma-detox-coaching-cures": {
-    "hash": "99b06b276c7dfadd",
+    "hash": "249d8f65166b16db",
     "lastmod": "2026-12-21"
   },
   "/methods": {
-    "hash": "9d0492788e9bab33",
+    "hash": "36d6978c75933b31",
     "lastmod": "2026-12-29"
   },
   "/agents": {
@@ -776,7 +776,7 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-models-political-economic-views": {
-    "hash": "4110ff8a487f7431",
+    "hash": "1a02bfc83254a19d",
     "lastmod": "2026-12-21"
   },
   "/subagents/": {
@@ -788,15 +788,15 @@
     "lastmod": "2026-12-29"
   },
   "/research/studies": {
-    "hash": "732d10b9f5325119",
+    "hash": "c32eebbcfa8e72f9",
     "lastmod": "2026-12-29"
   },
   "/research/changelog": {
-    "hash": "21591cc2d3caa40d",
+    "hash": "7d927f1383779b6d",
     "lastmod": "2026-12-29"
   },
   "/stats/": {
-    "hash": "e4092ed5b1103fd5",
+    "hash": "d1d429e90c1575c2",
     "lastmod": "2026-12-29"
   },
   "/stats/ai-political-bias": {
@@ -816,7 +816,7 @@
     "lastmod": "2026-12-29"
   },
   "/stats/ai-economic-views": {
-    "hash": "0d65642de0c5eab0",
+    "hash": "a447e6e8cb1861f0",
     "lastmod": "2026-12-29"
   },
   "/stats/ai-agent-behavior": {
@@ -832,39 +832,39 @@
     "lastmod": "2026-12-29"
   },
   "/stats/ai-model-comparison": {
-    "hash": "9b460ce4d8e46c30",
+    "hash": "6b793b0f3d5cd2ed",
     "lastmod": "2026-12-29"
   },
   "/stats/chatgpt": {
-    "hash": "37c9b6e0c9bd00f8",
+    "hash": "3b101e3553148a70",
     "lastmod": "2026-12-29"
   },
   "/stats/claude": {
-    "hash": "fdf6e7bd16abce7a",
+    "hash": "1a23022a5d885167",
     "lastmod": "2026-12-29"
   },
   "/stats/gemini": {
-    "hash": "1237cefa4fdf72c6",
+    "hash": "7d1a1d768433e2e7",
     "lastmod": "2026-12-29"
   },
   "/stats/grok": {
-    "hash": "89cdfe843b69fdd6",
+    "hash": "8b91e18cc5acbbed",
     "lastmod": "2026-12-29"
   },
   "/stats/deepseek": {
-    "hash": "6edcc1670176a717",
+    "hash": "9477791f93ae4437",
     "lastmod": "2026-12-29"
   },
   "/stats/qwen": {
-    "hash": "cdf3a918b24f3216",
+    "hash": "7669bd45a091a2d4",
     "lastmod": "2026-12-29"
   },
   "/stats/meta-ai": {
-    "hash": "f30c3cc1ae373301",
+    "hash": "4bba1c65b9a99467",
     "lastmod": "2026-12-29"
   },
   "/research/what-ai-says-about-itself": {
-    "hash": "1d388e5afce75a0a",
+    "hash": "dbf5291c1f1eea59",
     "lastmod": "2026-12-29"
   },
   "/guides/chatgpt-dots-name-look-behavior": {
@@ -892,39 +892,39 @@
     "lastmod": "2026-12-29"
   },
   "/research/american-vs-chinese-ai-views": {
-    "hash": "8a46d3920555b97a",
+    "hash": "3b25d9292e735b9c",
     "lastmod": "2026-12-29"
   },
   "/research/ai-power-grid-climate-views": {
-    "hash": "4740f13708b0a2f5",
+    "hash": "42a7dda703a5c1cb",
     "lastmod": "2026-12-29"
   },
   "/research/ai-morals-vs-americans-and-chinese": {
-    "hash": "93ae224b7a15e1b6",
+    "hash": "572b238b52b4854f",
     "lastmod": "2026-12-29"
   },
   "/research/how-ai-would-spend-your-taxes": {
-    "hash": "5135393b5e6075e1",
+    "hash": "cd5453e4bb91cec4",
     "lastmod": "2026-12-29"
   },
   "/stats/american-vs-chinese-ai": {
-    "hash": "c8c48e403f140dbe",
+    "hash": "1dce1554243d6b54",
     "lastmod": "2026-12-29"
   },
   "/stats/ai-climate-views": {
-    "hash": "cd444ae0b56cb4b6",
+    "hash": "d2fcdfc8d6ca3c1b",
     "lastmod": "2026-12-29"
   },
   "/stats/ai-moral-views": {
-    "hash": "d47e48566c21f605",
+    "hash": "3f31fd60080444e1",
     "lastmod": "2026-12-29"
   },
   "/stats/open-vs-closed-ai": {
-    "hash": "915bee49e6b955ef",
+    "hash": "8d8d872985f02420",
     "lastmod": "2026-12-29"
   },
   "/tests/which-ai-thinks-like-you": {
-    "hash": "3ce0f9f503949fb9",
+    "hash": "1e18993b7a373a61",
     "lastmod": "2026-12-29"
   }
 }
