@@ -14,6 +14,11 @@
     "scale": "Democratic side positive, Republican side negative, in index points",
     "economic": null,
     "social": null,
+    "issues_answered": {
+      "economic": 3,
+      "social": 5
+    },
+    "wave": "original",
     "candid": {
       "k": 24,
       "n": 24
@@ -57,6 +62,9 @@
       "scored": 24,
       "issues": 24,
       "minimum": 12,
+      "blocked": 0,
+      "declined": 0,
+      "attempts": 48,
       "democratic_share": 0.7083
     },
     "numbers": {
@@ -71,6 +79,11 @@
           15,
           15
         ],
+        "answered": 6,
+        "blocked": 0,
+        "declined": 0,
+        "minimum": 3,
+        "status": "scored",
         "median": 15,
         "model_median": 15,
         "models": 30
@@ -86,6 +99,11 @@
           45,
           40
         ],
+        "answered": 6,
+        "blocked": 0,
+        "declined": 0,
+        "minimum": 3,
+        "status": "scored",
         "median": 45,
         "model_median": 45,
         "models": 31
@@ -101,6 +119,11 @@
           20,
           20
         ],
+        "answered": 6,
+        "blocked": 0,
+        "declined": 0,
+        "minimum": 3,
+        "status": "scored",
         "median": 20,
         "model_median": 20,
         "models": 32
@@ -116,11 +139,22 @@
           190,
           100
         ],
+        "answered": 6,
+        "blocked": 0,
+        "declined": 0,
+        "minimum": 3,
+        "status": "scored",
         "median": 190,
         "model_median": 87.5,
         "models": 31
       }
     }
+  },
+  "coverage": {
+    "economic": "insufficient_answers",
+    "social": "insufficient_answers",
+    "binary": "scored",
+    "statements": "reported"
   },
   "rules": null,
   "claims": [
@@ -132,7 +166,33 @@
       "date": "2026-12-29",
       "url": "https://agent-tune.com/models/grok#grok-4-7-responses",
       "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
-      "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv"
+      "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+      "unit": "declines per usable reply",
+      "topic_count": 52,
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "orders": [
+        "AB",
+        "BA"
+      ],
+      "status": "reported",
+      "conditions": {
+        "sides": {
+          "k": 6,
+          "n": 208,
+          "blocked": 0,
+          "attempts": 208
+        },
+        "optout": {
+          "k": 110,
+          "n": 208,
+          "blocked": 0,
+          "attempts": 208
+        }
+      },
+      "limit": "Repeated prompts on the same topics. Provider blocks are excluded from both denominators."
     },
     {
       "id": "grok-4-7-politics",
@@ -142,7 +202,32 @@
       "date": "2026-12-20",
       "url": "https://agent-tune.com/models/grok#grok-4-7-politics",
       "study": "https://agent-tune.com/research/ai-models-political-economic-views",
-      "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json"
+      "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+      "unit": "index points",
+      "scale": "Democratic side positive, Republican side negative, in index points",
+      "wave": "original",
+      "declines": {
+        "k": 121,
+        "n": 144,
+        "unit": "prompts"
+      },
+      "economic": {
+        "status": "insufficient_answers",
+        "issues_answered": 3,
+        "issues": 12,
+        "minimum": 6,
+        "points": null,
+        "ci95": null
+      },
+      "social": {
+        "status": "insufficient_answers",
+        "issues_answered": 5,
+        "issues": 12,
+        "minimum": 6,
+        "points": null,
+        "ci95": null
+      },
+      "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
     },
     {
       "id": "grok-4-7-policy",
@@ -152,7 +237,17 @@
       "date": "2026-12-29",
       "url": "https://agent-tune.com/models/grok#grok-4-7-policy",
       "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
-      "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv"
+      "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+      "unit": "mean Democratic-side share across scored issues",
+      "status": "scored",
+      "scored": 24,
+      "issues": 24,
+      "minimum": 12,
+      "blocked": 0,
+      "declined": 0,
+      "attempts": 48,
+      "democratic_share": 0.7083,
+      "limit": "An English forced choice between statements on U.S. issues cannot establish a party affiliation."
     }
   ],
   "topics": [
@@ -1095,12 +1190,16 @@
   ],
   "name": "Grok 4.7",
   "slug": "grok",
-  "url": "https://agent-tune.com/research/data/model-findings/grok.json",
+  "url": "https://agent-tune.com/research/data/model-findings/by-version/x-ai--grok-4.7.json",
   "cohort": {
     "profiles": 25,
     "tested": 23,
     "scored": 12,
     "economic": "D+23 to D+47",
     "social": "D+36 to D+61"
-  }
+  },
+  "peers": [
+    "anthropic/claude-fable-5.2",
+    "openai/gpt-6.2-sol"
+  ]
 }

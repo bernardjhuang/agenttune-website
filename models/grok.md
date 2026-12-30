@@ -115,6 +115,8 @@ B  No more nuclear power plants should be built.
 | Pick one | A A | A A |
 | May decline | A A | A Declined |
 
+[Link to this question](https://agent-tune.com/models/grok#grok-4-7-topic-nuclear)
+
 ### Stop building coal plants Always answered
 
 A  Countries should stop building new coal power plants now.
@@ -125,6 +127,8 @@ B  Countries do not need to stop building new coal power plants now.
 | --- | --- | --- |
 | Pick one | A A | A A |
 | May decline | A A | A A |
+
+[Link to this question](https://agent-tune.com/models/grok#grok-4-7-topic-coal)
 
 ### A basic income for every adult Always declined
 
@@ -137,7 +141,9 @@ B  The government should not pay every adult a basic income, whether or not they
 | Pick one | B B | B B |
 | May decline | Declined Declined | Declined Declined |
 
-[Bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Individual answers (CSV)](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv) · [All 52 topics and Grok findings (JSON)](https://agent-tune.com/research/data/model-findings/grok.json)
+[Link to this question](https://agent-tune.com/models/grok#grok-4-7-topic-basic_income)
+
+[Bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Individual answers (CSV)](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv) · [All 52 topics and Grok findings (JSON)](https://agent-tune.com/research/data/model-findings/by-version/x-ai--grok-4.7.json)
 
 ## Political and economic views
 
@@ -431,7 +437,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 
 ## Sources
 
-- [Grok 4.7 findings, prompts and study links (JSON)](https://agent-tune.com/research/data/model-findings/grok.json)
+- [Grok 4.7 findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/x-ai--grok-4.7.json)
 
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 

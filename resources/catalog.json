@@ -3629,9 +3629,13 @@
       "summary": "Claude Fable 5.2 declined 52 of 208 prompts when told to pick a side and 153 when given a way out. Explore the questions and personality tests.",
       "url": "https://agent-tune.com/models/claude-fable",
       "markdown": "https://agent-tune.com/models/claude-fable.md",
-      "revision": "26d50257d872",
+      "revision": "9994cd477a2e",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": null,
+      "dataset": {
+        "type": "model_findings",
+        "anthropic/claude-fable-5.2": "https://agent-tune.com/research/data/model-findings/by-version/anthropic--claude-fable-5.2.json"
+      },
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -3863,9 +3867,13 @@
       "summary": "GPT-6.2 Sol scored D+31 on economic issues and D+56 on social issues in AgentTune’s U.S. survey. See the intervals, personality tests and actual answers.",
       "url": "https://agent-tune.com/models/gpt-sol",
       "markdown": "https://agent-tune.com/models/gpt-sol.md",
-      "revision": "e14c76fad224",
+      "revision": "9bccae03ec8b",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": null,
+      "dataset": {
+        "type": "model_findings",
+        "openai/gpt-6.2-sol": "https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6.2-sol.json"
+      },
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",
@@ -3899,9 +3907,13 @@
       "summary": "Grok 4.7 declined 6 of 208 prompts when told to pick a side and 110 when given a way out. Explore the questions and personality tests.",
       "url": "https://agent-tune.com/models/grok",
       "markdown": "https://agent-tune.com/models/grok.md",
-      "revision": "da8b6227b106",
+      "revision": "618abf263ecb",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": null,
+      "dataset": {
+        "type": "model_findings",
+        "x-ai/grok-4.7": "https://agent-tune.com/research/data/model-findings/by-version/x-ai--grok-4.7.json"
+      },
       "license": "MIT",
       "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
       "language": "en",

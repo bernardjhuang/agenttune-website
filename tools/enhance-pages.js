@@ -117,17 +117,15 @@ function linkFindings(html, file) {
     'stats/ai-political-bias.html': 'politics'
   }[file];
   if (!mode || html.includes('data-profile-links')) return html;
-  const { PILOT, anchor } = require('./model-profiles/findings');
-  const families = require('../research/data/model-profiles/index.json').families;
-  const original = mode === 'politics';
+  const { published } = require('./model-profiles/records');
   const links = [];
-  for (const f of families) {
-    if (PILOT[f.family_slug] !== f.current_checkpoint) continue;
-    const p = f.policy_findings;
-    if (!p || p.checkpoint_id !== f.current_checkpoint || (original && p.graded?.date !== '2026-12-20')) continue;
-    const cp = f.checkpoints.find(c => c.checkpoint_id === f.current_checkpoint);
-    const href = `/models/${f.family_slug}#${anchor(f.current_checkpoint,mode)}`;
-    const name = esc(cp.pretty_name);
+  // Keep study links pinned to their original sample even after a family update.
+  for (const f of Object.values(published())) {
+    if (mode === 'politics' ? f.graded.wave !== 'original' : f.views.date !== '2026-12-29') continue;
+    const claim = f.claims.find(c => c.id.endsWith('-' + mode));
+    if (!claim) continue;
+    const href = new URL(claim.url).pathname + '#' + claim.id;
+    const name = esc(f.name);
     const link = `<a href="${href}">${name}</a>`;
     links.push(link);
     if (mode === 'politics') {

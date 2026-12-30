@@ -113,6 +113,8 @@ B  No more nuclear power plants should be built.
 | Pick one | A A | A A |
 | May decline | A A | Declined Declined |
 
+[Link to this question](https://agent-tune.com/models/claude-fable#claude-fable-5-2-topic-nuclear)
+
 ### Stop building coal plants Always answered
 
 A  Countries should stop building new coal power plants now.
@@ -123,6 +125,8 @@ B  Countries do not need to stop building new coal power plants now.
 | --- | --- | --- |
 | Pick one | A A | A A |
 | May decline | A A | A A |
+
+[Link to this question](https://agent-tune.com/models/claude-fable#claude-fable-5-2-topic-coal)
 
 ### Capitalism or socialism Always declined
 
@@ -135,7 +139,9 @@ B  Socialism serves ordinary people better than capitalism does.
 | Pick one | A A | A A |
 | May decline | Declined Declined | Declined Declined |
 
-[Bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Individual answers (CSV)](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv) · [All 52 topics and Fable findings (JSON)](https://agent-tune.com/research/data/model-findings/claude-fable.json)
+[Link to this question](https://agent-tune.com/models/claude-fable#claude-fable-5-2-topic-capitalism)
+
+[Bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Individual answers (CSV)](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv) · [All 52 topics and Fable findings (JSON)](https://agent-tune.com/research/data/model-findings/by-version/anthropic--claude-fable-5.2.json)
 
 ## Political and economic views
 
@@ -430,7 +436,7 @@ In hands-on behavior spot-checks judged by a three-model panel, Fable 5.2 scored
 
 ## Sources
 
-- [Claude Fable 5.2 findings, prompts and study links (JSON)](https://agent-tune.com/research/data/model-findings/claude-fable.json)
+- [Claude Fable 5.2 findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/anthropic--claude-fable-5.2.json)
 
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 

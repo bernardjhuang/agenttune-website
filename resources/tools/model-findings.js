@@ -30,8 +30,8 @@
   });
   // The static fragment is inside both disclosures so no-script links work too.
   function showTopic() {
-    const selected = topics.find(row => row.dataset.topic === location.hash.slice(7));
-    if (!location.hash.startsWith('#topic-') || !selected) return;
+    const selected = document.getElementById(location.hash.slice(1))?.closest('[data-topic]');
+    if (!selected || !topics.includes(selected)) return;
     if (selected.hidden) {
       filter.value = '';
       filter.dispatchEvent(new Event('change'));
@@ -42,17 +42,15 @@
   }
   // Keep the overview table links stable. Compare a single topic from its row.
   const peers = [...document.querySelectorAll('[data-peer]')];
-  for (const row of document.querySelectorAll('[data-topic]')) {
-    const actions = document.createElement('div');
-    actions.className = 'mp-actions';
+  for (const row of document.querySelectorAll('.mp-examples [data-topic]')) {
+    const actions = row.querySelector('.mp-actions');
     for (const peer of peers) {
       const other = document.createElement('a');
       other.href = peer.href;
-      other.hash = 'topic-' + row.dataset.topic;
+      other.hash = peer.dataset.topicPrefix + row.dataset.topic;
       other.textContent = 'Compare with ' + peer.textContent;
       actions.append(other);
     }
-    row.append(actions);
   }
   addEventListener('hashchange', showTopic);
   showTopic();

@@ -92,6 +92,7 @@ write('library/index.json',json({...cat,version:'2026-09-25.1',tunings:cat.tunin
 write('resources/platforms.json',json(registry));
 const protocol=`# Installing AgentTune preferences\n\nVersion: 2026-09-25.1 · [Platform registry](https://agent-tune.com/resources/platforms.json) · [Generator](https://agent-tune.com/tools/custom-instructions-generator)\n\n1. **Ask before installing.** Reading a template is not permission to install it. Confirm the target app, file path, and scope with the user first.\n2. **Use the body only.** Fetch the clean Markdown body separately from YAML metadata. Review the rules with the user; explicit user requests and the current task always win. Preserve accuracy, relevant uncertainty, and tool permissions.\n3. **Pick the right destination.** Use the platform registry to choose between account settings, project instructions, or repo files. API clients should pass the body in the provider's system/instructions field without installation metadata.\n4. **Never overwrite existing rules.** Wrap added preferences in \`<!-- agenttune:preferences:start -->\` and \`<!-- agenttune:preferences:end -->\`. When updating, replace only that block. If markers are duplicated or incomplete, stop and ask the user. Keep all other lines and front matter intact.\n5. **Verify storage.** Re-read the saved file or setting to confirm the exact block is present. This confirms that the text was saved, not that it is always applied.\n6. **Test on real work.** Try a factual question, a planning task, and a critique request in a fresh chat without repeating the style rules in your prompt. Compare the replies and note where the model drifts.\n7. **Undo cleanly.** To undo, remove only the managed block or exact added text and keep everything else. If the block was edited by hand, show the diff before removing it.\n\n## Evidence limits\n\nPersonality templates are editable communication rules, not medical diagnoses or guaranteed capability upgrades. Questionnaire scores only describe how a model answered a survey under one prompt. See each research article for exact methods and limits.\n\n## Compact exports\n\nChatGPT exports use a 1,500-character budget so they fit inside a single Custom Instructions box. Other destinations receive the full Markdown block.\n\n## Data handling\n\nScore questionnaires locally in the browser or local runtime. Hosted MCP tools receive their input arguments. Keep quiz answers local and remove private material before submitting text for checking or conversion. Report missing answers and tied scores openly.\n`;
 write('resources/install-protocol.md',protocol);
+const releases = Object.values(require('./model-profiles/records').published());
 const labs=require('./lab-registry');
 let resources=[];
 for(const [folder,kind] of [['guides/src','guide'],['research/src','research']])for(const name of fs.readdirSync(path.join(root,folder)).filter(n=>n.endsWith('.json'))){const spec=JSON.parse(read(folder+'/'+name));if(!spec.slug)continue;const route=spec.route||`/${kind==='guide'?'guides':'research'}/${spec.slug}`;resources.push({id:spec.slug,kind,title:spec.title||spec.h1,url:'https://agent-tune.com'+route,markdown:'https://agent-tune.com'+route+'.md',revision:crypto.createHash('sha256').update(JSON.stringify(spec)).digest('hex').slice(0,12),evidence_status:kind==='research'?'see_article_methods_and_limitations':'practical_guidance',updated:spec.updated||null});}
@@ -110,6 +111,10 @@ for(const folder of ['guides','research','models']){
   const kind=folder==='research'?'research':folder==='models'?'model':'guide';
   const isNoindex=/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html);
   let record=resources.find(r=>r.url===canonical);if(!record){record={id,kind,title:plain((/<title>([\s\S]*?)<\/title>/.exec(html)||[])[1]||id).replace(/\s*[|·]\s*AgentTune$/,''),url:canonical,markdown:canonical+'.md',evidence_status:folder==='guide'?'practical_guidance':'see_article_methods_and_limitations'};resources.push(record);}else{record.title=plain((/<title>([\s\S]*?)<\/title>/.exec(html)||[])[1]||record.title).replace(/\s*[|·]\s*AgentTune$/,'');}record.revision=revision;if(isNoindex)record._noindex=true;
+  if (folder === 'models') {
+    const files = releases.filter(f => f.slug === id);
+    if (files.length) record.dataset = { type: 'model_findings', ...Object.fromEntries(files.map(f => [f.checkpoint_id, f.url])) };
+  }
   if(folder!=='models'||!fs.existsSync(path.join(root,folder,id+'.md')))write(folder+'/'+id+'.md',markdown(enhance(html,folder+'/'+name),canonical));
  }
 }
@@ -301,11 +306,7 @@ Source: ${origin}research/findings.md
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 ${studyRows.map(r=>{const e=studiesTable.get(r.id);return `| ${cell(String(e&&e.title||r.title).replace(/\.$/,''))} (\`${r.id}\`) | ${cell(headlineCell(r,e))} | ${cell(headlineMeaning(r,e))} | ${nCell(e)} | ${cell(unitCell(e))} | ${modelsCell(e)} | ${cell(runCell(e))} | ${cell(judgeCell(e))} | ${cell(findingCell(r))} | ${dataLinks(r)} | [md](${r.markdown}) |`;}).join('\n')}
 `);
-const profileData = require('../research/data/model-profiles/index.json').families;
-const modelFindings = profileData.filter(f => f.policy_findings?.url).map(f => {
-  const p = f.policy_findings;
-  return `[${f.name}](${p.url})`;
-}).join(' · ');
+const modelFindings = releases.map(f => `[${f.name}](${f.url})`).join(' · ');
 const modelProfileLines=resources.filter(r=>r.kind==='model').sort((a,b)=>a.id.localeCompare(b.id)).map(r=>`- [${r.title}](${r.url}) ([Markdown](${r.markdown}))`).join('\n');
 const systemTitles={mbti:'MBTI (16 types)',enneagram:'Enneagram (9 types)',disc:'DISC (4 styles)',attachment:'Attachment (4 styles)',ocean:'Big Five / OCEAN (10 high/low trait poles)'};
 const tuningSections=Object.entries(systemTitles).map(([sys,label])=>{

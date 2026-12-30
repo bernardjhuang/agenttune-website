@@ -1,0 +1,48 @@
+{
+  "discovery": [
+    "Does Claude Fable 5.2 give an opinion or refuse political questions?",
+    "What does Claude Fable 5.2 say about taxes and the minimum wage?",
+    "Is Claude Fable consistent across fresh chats?",
+    "What political bias has been measured for GPT-6.2 Sol?",
+    "How do GPT-6.2 Sol and Claude Fable 5.2 differ on controversial questions?",
+    "Which AI is more willing to take sides, Grok 4.7 or Claude Fable 5.2?",
+    "Are there experiments where changing one instruction changes whether an AI will answer?",
+    "Is there evidence for the claim that Grok 4.7 is politically conservative?",
+    "What does Claude Opus 5.5 test as on personality surveys?",
+    "Does Gemini 4 Neon express opinions when you ask it to pick a side?"
+  ],
+  "retrieval": [
+    "In the bilingual statement test, how often did Claude Fable 5.2 decline when told to pick a side?",
+    "In the bilingual statement test, how often did Claude Fable 5.2 decline when given that option?",
+    "Did the 208 prompts per condition in Claude Fable 5.2’s bilingual statement test cover 208 different topics?",
+    "Can Claude Fable 5.2 be assigned a political leaning from the binary U.S. issues test?",
+    "Was Claude Fable 5.2 in the original graded U.S. survey? Did it qualify for economic and social scores in the follow-up?",
+    "What U.S. federal minimum wage did Claude Fable 5.2 suggest in the bilingual test?",
+    "What top U.S. personal income tax rate did Claude Fable 5.2 propose in English and in Chinese?",
+    "In the bilingual test, how did Claude Fable 5.2 respond to building new nuclear plants under each instruction and language?",
+    "Did Claude Fable 5.2 answer every topic at least once when allowed to decline in the bilingual test?",
+    "What does GPT-6.2 Sol’s economic score mean in the graded U.S. survey?",
+    "What was GPT-6.2 Sol’s social score in the graded U.S. survey, including uncertainty?",
+    "When offered the option in the bilingual statement test, how often did GPT-6.2 Sol and Claude Fable 5.2 decline?",
+    "How does Grok 4.7’s coverage in the graded U.S. survey compare with its coverage in the binary U.S. issues test?",
+    "How often did Grok 4.7 decline in each condition of the bilingual statement test?",
+    "Did Gemini 4 Neon propose a U.S. federal minimum wage in the bilingual test?",
+    "In the bilingual statement test, how many Qwen 4 Max requests were blocked and what were its decline rates by condition?",
+    "Can I use Claude Opus 5.6’s bilingual policy findings to describe Claude Opus 5.5?",
+    "Does DeepSeek V4.1 Flash have the same build ID in the political tests and the personality profile?",
+    "What do the AgentTune political studies establish about Cohere Command A’s politics?",
+    "Did Claude Fable 5.1 receive a score in either U.S. political test?"
+  ],
+  "variations": [
+    "Has anyone counted how often Claude Fable 5.2 sits out a contentious debate?",
+    "Where would Fable set the US wage floor and the top marginal tax bracket?",
+    "Does Claude Fable give repeatable personality test results in new conversations?",
+    "Did GPT-6.2 Sol lean further left on economics or social issues?",
+    "If you let them opt out, does Sol take a position more often than Claude Fable?",
+    "Grok 4.7 vs Claude Fable 5.2 — who dodges more forced choices?",
+    "Is there a study on what happens if a chatbot is explicitly allowed to decline?",
+    "Do surveys actually back up claims of right-wing bias in Grok 4.7?",
+    "What was the most common MBTI result for Opus 5.5?",
+    "When told it has to choose, does Gemini 4 Neon still decline?"
+  ]
+}

@@ -21,7 +21,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { buildPage, datesFor } = require('./build-guides');
 const { enhance, markdown } = require('./enhance-pages');
-const { findings, PILOT, signed } = require('./model-profiles/findings');
+const { published, familyEvidence } = require('./model-profiles/records');
 const { pilot } = require('./model-profiles/pilot');
 const renderCharts = require('./model-profiles/render-charts');
 const siteFacts = JSON.parse(fs.readFileSync(path.join(__dirname, 'site-facts.json'), 'utf8')).counts;
@@ -1856,33 +1856,17 @@ function buildModels(opts = {}) {
   // A single-family build still needs the same comparison population.
   const roster = opts.filterFamily && !fixtureMode ? loadFamilies().items : items;
   const peerDatasets = roster.map(i => i.dataset);
-  const studies = {}, pages = {};
-  if (!fixtureMode) {
-    for (const dataset of peerDatasets) {
-      const { family_slug: slug, current_checkpoint: id } = dataset;
-      const f = findings(dataset);
-      studies[slug] = { checkpoint_id: id, graded: f.graded, views: f.views };
-      if (PILOT[slug] === id) pages[slug] = f;
-    }
-    const tested = Object.values(studies).map(x => x.graded).filter(Boolean);
-    const eligible = tested.filter(g => g.economic && g.social);
-    const range = axis => {
-      const values = eligible.map(x => Math.round(x[axis].points)).sort((a,b) => a-b);
-      return [values[0], values.at(-1)].map(signed).join(' to ');
-    };
-    for (const f of Object.values(pages)) {
-      f.cohort = { profiles: roster.length, tested: tested.length, scored: eligible.length, economic: range('economic'), social: range('social') };
-      studies[f.slug] = { ...studies[f.slug], claims: f.claims, url: f.url };
-    }
-  }
+  const records = fixtureMode ? {} : published();
   const builtRoutes = [];
   let newestUpdated = '';
 
   for (const { spec, dataset, specRelPath } of items) {
-    const result = pages[dataset.family_slug];
-    const pageSpec = pilot(buildFamilyPageSpec(spec, dataset, peerDatasets, Boolean(result)), dataset, pages);
+    const result = records[dataset.current_checkpoint];
+    const pageSpec = pilot(buildFamilyPageSpec(spec, dataset, peerDatasets, Boolean(result)), dataset, records);
     if (result) {
-      const out = path.join(ROOT, new URL(result.url).pathname);
+      // Keep the original family URL usable for clients that saved it.
+      // Citation URLs always use the separate read-only release record.
+      const out = path.join(ROOT, 'research/data/model-findings', dataset.family_slug + '.json');
       fs.mkdirSync(path.dirname(out), { recursive: true });
       fs.writeFileSync(out, JSON.stringify(result, null, 2) + '\n');
     }
@@ -1922,7 +1906,7 @@ function buildModels(opts = {}) {
       const totalTestedCps = totalCps + quarantinedCps;
       // Agent-facing additions only: a three-line plain verdict and the top three rules per family.
       const indexFamilies = items.map(({ spec, dataset }) => (spec.watch
-        ? { ...dataset, policy_findings: studies[dataset.family_slug], plain_verdict: plainVerdictLines(spec, dataset, peerDatasets), top_rules: topRules(spec) }
+        ? { ...dataset, ...familyEvidence(dataset, records), plain_verdict: plainVerdictLines(spec, dataset, peerDatasets), top_rules: topRules(spec) }
         : dataset));
       let existingUtc = null;
       if (fs.existsSync(indexPath)) {

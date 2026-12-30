@@ -555,7 +555,7 @@ ${relatedList.map((r) => `          <a href="${escAttr(r.href)}"><span class="gu
   <script type="application/ld+json">${jsonInline(articleSchema)}</script>
   <script type="application/ld+json">${jsonInline(breadcrumbSchema)}</script>${faqSchema ? `\n  <script type="application/ld+json">${jsonInline(faqSchema)}</script>` : ""}
 
-${datasetSchema ? `<script type="application/ld+json">${jsonInline(datasetSchema)}</script>` : ""}
+${datasetSchema ? `<script type="application/ld+json">${jsonInline(datasetSchema)}</script>` : ""}${(spec.findingsDatasets || []).map(data => `\n  <script type="application/ld+json">${jsonInline(data)}</script>`).join("")}
   <script defer src="/consent.js" fetchpriority="low"></script>
 
 ${FONT_BLOCK}

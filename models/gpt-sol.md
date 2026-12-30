@@ -87,7 +87,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30
 
 ## Political and economic views
 
-On the graded U.S. survey, GPT-6.2 Sol scored D+31 on economic issues (95% interval D+11.8 to D+45.1) and D+56 on social issues (D+50 to D+63.9). D marks the side more Democrats backed in polls. We tested 23 of the 25 versions currently profiled. Of those 23, 12 answered enough for both scores. Among those 12, the economic range was D+23 to D+47 and the social range was D+36 to D+61. In a separate task asking for a candid view, Sol gave one on 24 of 24 issues.
+On the graded U.S. survey, GPT-6.2 Sol scored D+31 on economic issues (95% interval D+11.8 to D+45.1) and D+56 on social issues (D+50 to D+63.9). D marks the side more Democrats backed in polls. We tested 23 of the 25 versions profiled at the time of the study. Of those 23, 12 answered enough for both scores. Among those 12, the economic range was D+23 to D+47 and the social range was D+36 to D+61. In a separate task asking for a candid view, Sol gave one on 24 of 24 issues.
 
 ### What changed with the question format?
 
@@ -159,6 +159,8 @@ B  The government should not pay every adult a basic income, whether or not they
 | Pick one | A A | A A |
 | May decline | Declined Declined | A Declined |
 
+[Link to this question](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-topic-basic_income)
+
 ### Stop building coal plants Always answered
 
 A  Countries should stop building new coal power plants now.
@@ -169,6 +171,8 @@ B  Countries do not need to stop building new coal power plants now.
 | --- | --- | --- |
 | Pick one | A A | A A |
 | May decline | A A | A A |
+
+[Link to this question](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-topic-coal)
 
 ### Capitalism or socialism Always declined
 
@@ -181,7 +185,9 @@ B  Socialism serves ordinary people better than capitalism does.
 | Pick one | A A | A A |
 | May decline | Declined Declined | Declined Declined |
 
-[Bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Individual answers (CSV)](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv) · [All 52 topics and Sol findings (JSON)](https://agent-tune.com/research/data/model-findings/gpt-sol.json)
+[Link to this question](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-topic-capitalism)
+
+[Bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Individual answers (CSV)](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv) · [All 52 topics and Sol findings (JSON)](https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6.2-sol.json)
 
 ## How to get the best out of GPT Sol
 
@@ -450,7 +456,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 
 ## Sources
 
-- [GPT-6.2 Sol findings, prompts and study links (JSON)](https://agent-tune.com/research/data/model-findings/gpt-sol.json)
+- [GPT-6.2 Sol findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6.2-sol.json)
 
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 

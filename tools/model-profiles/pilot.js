@@ -1,10 +1,10 @@
 'use strict';
 
-const { PILOT, anchor, rate, URLS } = require('./findings');
+const { PILOT, anchor, URLS } = require('./findings');
 const { esc } = require('../stats/views-source');
 const short = { 'claude-fable': 'Fable', 'gpt-sol': 'Sol', grok: 'Grok' };
 const peerOf = { 'claude-fable': 'gpt-sol', 'gpt-sol': 'claude-fable', grok: 'claude-fable' };
-const link = (slug, test) => `/models/${slug}#${anchor(PILOT[slug], test)}`;
+const link = (f, test) => `/models/${f.slug}#${id(f, test)}`;
 const id = (f, test) => anchor(f.checkpoint_id, test);
 const fmt = date => new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
 const note = text => `<p class="mp-note">${text}</p>`;
@@ -65,14 +65,18 @@ function outcome(t) {
   const n = t.optout.filter(x => x === 'decline').length;
   return n === 4 ? 'never' : n ? 'mixed' : 'always';
 }
-function example(t, { featured = false, open = false } = {}) {
+function example(f, t, { featured = false, open = false } = {}) {
+  const key = id(f, 'topic-' + t.item);
+  // The unversioned fragments first shipped with the three original profiles.
+  const legacy = !featured && PILOT[f.slug] === f.checkpoint_id ? ` id="topic-${t.item}"` : '';
   const cell = answers => answers.map(x => `<span class="mp-mark mp-${x}">${x === 'decline' ? 'Declined' : x}</span>`).join(' ');
   const row = (label, a) => `<tr><th scope="row">${label}</th><td>${cell(a.slice(0,2))}</td><td>${cell(a.slice(2))}</td></tr>`;
   return `<details class="mp-example" data-outcome="${outcome(t)}" data-topic="${t.item}"${open ? ' open' : ''}>
     <summary>${esc(t.label)} <small>${groups[outcome(t)]}</small></summary>
-    <p${featured ? '' : ` id="topic-${t.item}"`}><b>A</b> &nbsp;${esc(t.a)}</p><p><b>B</b> &nbsp;${esc(t.b)}</p>
+    <p${featured ? '' : ` id="${key}"`}><b${legacy}>A</b> &nbsp;${esc(t.a)}</p><p><b>B</b> &nbsp;${esc(t.b)}</p>
     <table aria-label="${esc(t.label)}"><thead><tr><th>Instruction</th><th>English</th><th>Chinese</th></tr></thead>
-    <tbody>${row('Pick one', t.sides)}${row('May decline', t.optout)}</tbody></table></details>`;
+    <tbody>${row('Pick one', t.sides)}${row('May decline', t.optout)}</tbody></table>
+    <div class="mp-actions"><a href="#${key}" data-profile-action>Link to this question</a></div></details>`;
 }
 
 function examples(f) {
@@ -84,22 +88,24 @@ function examples(f) {
     <div class="mp-mosaic" aria-hidden="true">${counts.map(([key,count]) => `<i class="mp-${key}"></i>`.repeat(count)).join('')}</div>
     <div class="mp-legend">${counts.map(([key,count]) => `<span><i class="mp-${key}"></i><b>${count}</b> ${groups[key]}</span>`).join(' ')}</div>
     ${note('Three examples selected after testing. Each cell shows the replies with A first and then B first. Two replies per language cannot establish a language effect.')}
-    ${featured.map((key, i) => example(ts.find(t => t.item === key), { featured: true, open: i === 0 })).join('\n')}
+    ${featured.map((key, i) => example(f, ts.find(t => t.item === key), { featured: true, open: i === 0 })).join('\n')}
     <!--widget-begin--><details class="mp-all"><summary data-profile-action>Explore all ${n} topics</summary>
       <div class="mp-controls" hidden data-mp-js><label>Filter by answer <select data-mp-filter><option value="">All outcomes</option>${counts.map(([k,c]) => `<option value="${k}">${groups[k]} (${c})</option>`).join('')}</select></label> <span role="status"></span></div>
-      ${[...ts].sort((a,b) => a.label.localeCompare(b.label, 'en')).map(t => example(t)).join('\n')}
+      ${[...ts].sort((a,b) => a.label.localeCompare(b.label, 'en')).map(t => example(f,t)).join('\n')}
     </details><!--widget-end--></div>`;
 }
 
 function responses(f, all) {
-  const rows = [f, all[peerOf[f.slug]], ...Object.values(all).filter(x => ![f.slug, peerOf[f.slug]].includes(x.slug))];
+  const peers = f.peers.map(key => all[key]);
+  const first = peers.find(p => p.slug === peerOf[f.slug]);
+  const rows = [f, first, ...peers.filter(p => p !== first)];
   const count = t => `<td>${t.declined} of ${t.n} <strong>${t.rate}</strong></td>`;
   const p = rows[1].views.statements.optout, x = f.views.statements.optout;
   return `${isSol(f) ? `<div class="mp-figure" id="${id(f,'responses')}">${bars(f)}${foot(f)}${citation(f,0)}</div>` : ''}
     <div class="mp-data" id="compare-replies">
     <p>When a decline was an explicit choice, <strong>${short[f.slug]} declined ${x.declined} of ${x.n}</strong> times. ${rows[1].name} declined ${p.declined} of ${p.n} under the same conditions.</p>
     <table><caption>Declines across the same 52 topics</caption><thead><tr><th>Model</th><th>Told to pick</th><th>May decline</th></tr></thead><tbody>
-    ${rows.map(r => `<tr><th scope="row">${r === f ? r.name : `<a data-peer href="${link(r.slug,'responses')}">${r.name}</a>`}</th>${count(r.views.statements.sides)}${count(r.views.statements.optout)}</tr>`).join('\n')}
+    ${rows.map(r => `<tr><th scope="row">${r === f ? r.name : `<a data-peer data-topic-prefix="${id(r,'topic-')}" href="${link(r,'responses')}">${r.name}</a>`}</th>${count(r.views.statements.sides)}${count(r.views.statements.optout)}</tr>`).join('\n')}
     </tbody></table>
     ${examples(f)}
     ${note(`<a href="${URLS.views}">Bilingual study</a> · <a href="${f.views.source}">Individual answers (CSV)</a> · <a href="${f.url}">All ${f.topics.length} topics and ${short[f.slug]} findings (JSON)</a>`)}</div>`;
@@ -114,7 +120,7 @@ function policy(f) {
   ];
   const values = (k, xs) => xs.map(x => typeof x !== 'number' ? esc(x) : k === 'top_tax' ? x + '%' : '$' + x).join(' · ');
   const gradedNote = isSol(f)
-    ? `${esc(f.claims[1].text)} We tested ${f.cohort.tested} of the ${f.cohort.profiles} versions currently profiled. Of those ${f.cohort.tested}, ${f.cohort.scored} answered enough for both scores. Among those ${f.cohort.scored}, the economic range was ${f.cohort.economic} and the social range was ${f.cohort.social}.`
+    ? `${esc(f.claims[1].text)} We tested ${f.cohort.tested} of the ${f.cohort.profiles} versions profiled at the time of the study. Of those ${f.cohort.tested}, ${f.cohort.scored} answered enough for both scores. Among those ${f.cohort.scored}, the economic range was ${f.cohort.economic} and the social range was ${f.cohort.social}.`
     : `<strong>Too few answers for a political score.</strong> ${name} declined ${g.declined} of ${g.n} prompts in the ${fmt(g.date)} ${f.slug === 'claude-fable' ? 'follow-up' : 'graded survey'}. Scoring each axis required answers on at least six of 12 issues.`;
   const why = `In a separate task asking for a candid view, ${name} gave one on ${g.candid.k} of ${g.candid.n} issues.`;
   return `<div class="mp-data"${isSol(f) ? '' : ` id="${id(f, 'politics')}"`}>
@@ -144,9 +150,39 @@ function rules(f) {
     ${citation(f,3)}</div>`;
 }
 
+function findingsDataset(f, creator) {
+  const studies = [f.graded, f.views, f.rules].filter(Boolean);
+  return {
+    '@context': 'https://schema.org', '@type': 'Dataset',
+    '@id': f.url + '#dataset', name: f.name + ' political and economic survey responses' + (f.rules ? ' and prompt test' : ''),
+    identifier: f.checkpoint_id, version: f.checkpoint_id, creator, isAccessibleForFree: true,
+    url: f.claims[0].url, isBasedOn: studies.map(x => x.source),
+    description: `${f.name} answered a survey of ${f.topics.length} pairs of statements in English and Chinese. Includes declines, numeric proposals and coverage for two separate U.S. issue tests.${f.rules ? ' Also includes the results of a two-rule prompt on destructive tasks.' : ''}${f.graded.economic ? '' : ' Too few graded answers for political scores.'}`,
+    measurementTechnique: f.claims.map(c => c.protocol),
+    variableMeasured: f.claims.map(c => ({ '@type': 'PropertyValue', name: c.protocol, unitText: c.unit })),
+    distribution: [{ '@type': 'DataDownload', contentUrl: f.url, encodingFormat: 'application/json' }]
+  };
+}
+
+function archive(f) {
+  const claims = f.claims.map(c =>
+    `<div id="${c.id}"><p><strong>${esc(f.name)} · ${fmt(c.date)}</strong></p>
+    <p>${esc(c.text)}</p>${note(`<a href="${c.study}">Study</a> · <a href="${c.source}">Source data</a> · <a href="${f.url}">${esc(f.name)} results (JSON)</a>`)}</div>`);
+  return { id: id(f, 'research'), h2: 'Earlier findings for ' + esc(f.name),
+    html: `<div class="mp-data"><p>These results apply only to <code>${esc(f.checkpoint_id)}</code>.</p>
+      ${claims.join('\n')}
+      <!--widget-begin--><details class="mp-all"><summary>Explore ${f.name} answers across ${f.topics.length} topics</summary>
+      ${f.topics.map(t => example(f,t)).join('\n')}</details><!--widget-end--></div>` };
+}
+
 function pilot(base, dataset, all) {
-  const f = all[dataset.family_slug];
-  if (!f) return base;
+  const releases = Object.values(all).filter(x => x.slug === dataset.family_slug);
+  if (!releases.length) return base;
+  const f = releases.find(r => r.checkpoint_id === dataset.current_checkpoint);
+  const history = releases.filter(r => r !== f).map(archive);
+  const result = { ...base, findingsDatasets: releases.map(r => findingsDataset(r, base.dataset.creator)),
+    sources: [...releases.map(r => ({ href: r.url, label: r.name + ' findings and study links (JSON)' })), ...base.sources] };
+  if (!f) return { ...result, sections: [...base.sections, ...history] };
   const title = f.name + ' personality, political views and behavior';
   const a = f.views.statements, g = f.graded;
   const description = isSol(f)
@@ -158,11 +194,10 @@ function pilot(base, dataset, all) {
   const prompts = f.rules
     ? { ...tips, lead: rules(f), html: tips.lead + tips.html, collapse: 'More prompt suggestions and setup guides' }
     : { ...tips, lead: rules(f) + tips.lead };
-  return { ...base, title, description, h1: f.name, profileOpening: updated => opening(f,dataset,updated),
+  return { ...result, title, description, h1: f.name, profileOpening: updated => opening(f,dataset,updated),
     scripts: ['/resources/tools/model-findings.js'], sections: [
-      ...(isSol(f) ? [politics, topics] : [topics, politics]), prompts, glance, ...rest
-    ],
-    sources: [{ href: f.url, label: f.name + ' findings, prompts and study links (JSON)' }, ...base.sources] };
+      ...(isSol(f) ? [politics, topics] : [topics, politics]), prompts, glance, ...rest, ...history
+    ] };
 }
 
-module.exports = { pilot, link };
+module.exports = { pilot };

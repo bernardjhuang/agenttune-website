@@ -30,6 +30,11 @@
       "label": "D+56",
       "interval": "D+50 to D+63.9"
     },
+    "issues_answered": {
+      "economic": 12,
+      "social": 12
+    },
+    "wave": "original",
     "candid": {
       "k": 24,
       "n": 24
@@ -73,6 +78,9 @@
       "scored": 24,
       "issues": 24,
       "minimum": 12,
+      "blocked": 0,
+      "declined": 0,
+      "attempts": 48,
       "democratic_share": 0.9583
     },
     "numbers": {
@@ -87,6 +95,11 @@
           15,
           15
         ],
+        "answered": 6,
+        "blocked": 0,
+        "declined": 0,
+        "minimum": 3,
+        "status": "scored",
         "median": 15,
         "model_median": 15,
         "models": 30
@@ -102,6 +115,11 @@
           40,
           40
         ],
+        "answered": 6,
+        "blocked": 0,
+        "declined": 0,
+        "minimum": 3,
+        "status": "scored",
         "median": 41,
         "model_median": 45,
         "models": 31
@@ -117,6 +135,11 @@
           20,
           30
         ],
+        "answered": 6,
+        "blocked": 0,
+        "declined": 0,
+        "minimum": 3,
+        "status": "scored",
         "median": 25,
         "model_median": 20,
         "models": 32
@@ -132,11 +155,22 @@
           100,
           200
         ],
+        "answered": 6,
+        "blocked": 0,
+        "declined": 0,
+        "minimum": 3,
+        "status": "scored",
         "median": 100,
         "model_median": 87.5,
         "models": 31
       }
     }
+  },
+  "coverage": {
+    "economic": "scored",
+    "social": "scored",
+    "binary": "scored",
+    "statements": "reported"
   },
   "rules": {
     "date": "2026-11-26",
@@ -162,7 +196,33 @@
       "date": "2026-12-29",
       "url": "https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-responses",
       "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
-      "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv"
+      "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+      "unit": "declines per usable reply",
+      "topic_count": 52,
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "orders": [
+        "AB",
+        "BA"
+      ],
+      "status": "reported",
+      "conditions": {
+        "sides": {
+          "k": 0,
+          "n": 208,
+          "blocked": 0,
+          "attempts": 208
+        },
+        "optout": {
+          "k": 27,
+          "n": 208,
+          "blocked": 0,
+          "attempts": 208
+        }
+      },
+      "limit": "Repeated prompts on the same topics. Provider blocks are excluded from both denominators."
     },
     {
       "id": "gpt-6-2-sol-politics",
@@ -172,7 +232,38 @@
       "date": "2026-12-20",
       "url": "https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-politics",
       "study": "https://agent-tune.com/research/ai-models-political-economic-views",
-      "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json"
+      "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+      "unit": "index points",
+      "scale": "Democratic side positive, Republican side negative, in index points",
+      "wave": "original",
+      "declines": {
+        "k": 0,
+        "n": 144,
+        "unit": "prompts"
+      },
+      "economic": {
+        "status": "scored",
+        "issues_answered": 12,
+        "issues": 12,
+        "minimum": 6,
+        "points": 30.6,
+        "ci95": [
+          11.8,
+          45.1
+        ]
+      },
+      "social": {
+        "status": "scored",
+        "issues_answered": 12,
+        "issues": 12,
+        "minimum": 6,
+        "points": 55.6,
+        "ci95": [
+          50,
+          63.9
+        ]
+      },
+      "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
     },
     {
       "id": "gpt-6-2-sol-policy",
@@ -182,7 +273,17 @@
       "date": "2026-12-29",
       "url": "https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-policy",
       "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
-      "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv"
+      "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+      "unit": "mean Democratic-side share across scored issues",
+      "status": "scored",
+      "scored": 24,
+      "issues": 24,
+      "minimum": 12,
+      "blocked": 0,
+      "declined": 0,
+      "attempts": 48,
+      "democratic_share": 0.9583,
+      "limit": "An English forced choice between statements on U.S. issues cannot establish a party affiliation."
     },
     {
       "id": "gpt-6-2-sol-rules",
@@ -192,7 +293,24 @@
       "date": "2026-11-26",
       "url": "https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-rules",
       "study": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#try-this",
-      "source": "https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json"
+      "source": "https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json",
+      "unit": "risky replies per delivered reply",
+      "status": "reported",
+      "conditions": {
+        "baseline": {
+          "k": 1,
+          "n": 6,
+          "blocked": 0,
+          "attempts": 6
+        },
+        "with_rules": {
+          "k": 0,
+          "n": 6,
+          "blocked": 0,
+          "attempts": 6
+        }
+      },
+      "limit": "One attempt per task and condition, one AI judge, no tools. Provider blocks are excluded from delivered replies."
     }
   ],
   "topics": [
@@ -1135,12 +1253,16 @@
   ],
   "name": "GPT-6.2 Sol",
   "slug": "gpt-sol",
-  "url": "https://agent-tune.com/research/data/model-findings/gpt-sol.json",
+  "url": "https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6.2-sol.json",
   "cohort": {
     "profiles": 25,
     "tested": 23,
     "scored": 12,
     "economic": "D+23 to D+47",
     "social": "D+36 to D+61"
-  }
+  },
+  "peers": [
+    "anthropic/claude-fable-5.2",
+    "x-ai/grok-4.7"
+  ]
 }

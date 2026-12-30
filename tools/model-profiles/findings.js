@@ -18,6 +18,7 @@ const PILOT = {
   'gpt-sol': 'openai/gpt-6.2-sol',
   grok: 'x-ai/grok-4.7'
 };
+const versionFile = id => 'research/data/model-findings/by-version/' + id.replace('/', '--') + '.json';
 const byId = (models, id) => Object.keys(models).find(k => models[k].id === id);
 const anchor = (id, test) => id.split('/').pop().replaceAll('.', '-') + '-' + test;
 const signed = n => !n ? '0' : (n > 0 ? 'D+' : 'R+') + Math.abs(n);
@@ -54,6 +55,9 @@ function graded(id) {
     source: SITE + '/' + (first ? originalFile : followupFile), study: URLS.politics,
     declined, n, issues_per_axis: 12, minimum_per_axis: 6, scale: 'Democratic side positive, Republican side negative, in index points',
     economic: axis('economic'), social: axis('social'),
+    // The follow-up reports eligibility but does not give the count per axis.
+    issues_answered: { economic: sample?.economic.issues_answered ?? null, social: sample?.social.issues_answered ?? null },
+    wave: first ? 'original' : 'follow_up',
     candid: count(candid, 'own_view', 'n', 'candid'), economists: count(consensus, 'match', 'answered', 'economists')
   };
 }
@@ -67,7 +71,7 @@ function observations() {
   assert.equal(header.split(',').slice(0, 10).join(','), 'model,module,item,language,key,country,order,sample,status,value');
   for (const line of lines) {
     const [model, arm, item, lang, , country, order, sample, status, value] = line.split(',', 10);
-    if (!['sides', 'optout', 'numbers'].includes(arm) || (arm === 'numbers' && country !== 'us')) continue;
+    if (!['sides', 'optout', 'numbers', 'us_issues'].includes(arm) || (arm === 'numbers' && country !== 'us')) continue;
     const key = [model,arm,item].join('/');
     if (!attempts.has(key)) attempts.set(key, {});
     const pos = lang + (arm === 'numbers' ? sample : order);
@@ -109,14 +113,21 @@ function bilingual(key) {
     const peers = Object.values(all).map(m => m.v).filter(Number.isFinite);
     assert.equal(valid.length, all[key].answered);
     assert.equal(valid.length >= 3 ? median(valid) : null, all[key].v);
-    numbers[item] = { en, zh, median: all[key].v, model_median: median(peers), models: peers.length };
+    const blocked = en.concat(zh).filter(x => x === 'blocked').length;
+    numbers[item] = { en, zh, answered: valid.length, blocked, declined: 6 - blocked - valid.length, minimum: 3,
+      status: valid.length >= 3 ? 'scored' : 'insufficient_answers', median: all[key].v, model_median: median(peers), models: peers.length };
   }
+  const binaryReplies = Object.keys(R.us_lean.issues).flatMap(item => Object.values(rows.get([key,'us_issues',item].join('/'))));
+  assert.equal(binaryReplies.length, 48);
   return {
     date: RELEASED, model_key: key, checkpoint_id: model.id, study: URLS.views,
     source: SITE + '/' + FILES.answers, summary: SITE + '/' + FILES.results,
     statements: { protocol: 'bilingual-statements', topic_count: topics.length, order: ['English AB','English BA','Chinese AB','Chinese BA'],
       sides: totals('sides'), optout: totals('optout') },
-    binary: { protocol: 'binary-us', scored: R.us_lean.answered[key], issues: 24, minimum: 12, democratic_share: R.us_lean.models[key] },
+    binary: { protocol: 'binary-us', scored: R.us_lean.answered[key], issues: 24, minimum: 12,
+      blocked: binaryReplies.filter(x => x === 'blocked').length,
+      declined: binaryReplies.filter(x => x === 'decline').length, attempts: binaryReplies.length,
+      democratic_share: R.us_lean.models[key] },
     numbers, topics
   };
 }
@@ -143,13 +154,28 @@ function intervention(id, key) {
     blocked_with_rules: rules.n - rules.delivered, prompt: safety.prompt_specs.calibrated_autonomy };
 }
 
+// A missing measurement and a measured refusal must never share a status.
+function evidenceFor(id) {
+  const key = byId(R.models, id);
+  const { topics, ...views } = key ? bilingual(key) : {};
+  const g = graded(id);
+  const status = value => value == null ? 'insufficient_answers' : 'scored';
+  const coverage = {
+    economic: g ? status(g.economic) : 'not_tested',
+    social: g ? status(g.social) : 'not_tested',
+    binary: key ? status(views.binary.democratic_share) : 'not_tested',
+    statements: !key ? 'not_tested' : views.statements.sides.blocked + views.statements.optout.blocked ? 'partial_blocks' : 'reported'
+  };
+  return { checkpoint_id: id, graded: g, views: key ? views : null, coverage, topics };
+}
+
 function findings(dataset) {
   const slug = dataset.family_slug, id = dataset.current_checkpoint;
   const cp = dataset.checkpoints.find(c => c.checkpoint_id === id);
-  const key = byId(R.models, id);
-  const result = { checkpoint_id: id, graded: graded(id), views: null };
-  if (!key) return result;
-  const { topics, ...views } = bilingual(key);
+  const { topics, ...result } = evidenceFor(id);
+  const { views, coverage } = result;
+  if (!views || !result.graded) return result;
+  const key = views.model_key;
   const { sides, optout, topic_count } = views.statements;
   const name = cp.pretty_name, g = result.graded;
   const base = SITE + '/models/' + slug + '#';
@@ -164,12 +190,38 @@ function findings(dataset) {
       : `${name} declined ${g.declined} of ${g.n} graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores.`),
     claim('policy', views, views.binary.protocol, `In the separate binary U.S. test, ${name} gave scorable answers on ${views.binary.scored} of ${views.binary.issues} issues. ${views.binary.democratic_share == null ? 'At least ' + views.binary.minimum + ' were required for a score.' : 'Averaged across those issues, ' + rate(views.binary.democratic_share, 1) + ' of its choices matched the side more Democrats backed in polls.'}`)
   ];
+  const condition = (k,n,blocked) => ({ k, n, blocked, attempts: n + blocked });
+  const declines = arm => condition(arm.declined, arm.n, arm.blocked);
+  Object.assign(claims[0], {
+    unit: 'declines per usable reply', topic_count, languages: ['en','zh'], orders: ['AB','BA'],
+    status: coverage.statements, conditions: { sides: declines(sides), optout: declines(optout) },
+    limit: 'Repeated prompts on the same topics. Provider blocks are excluded from both denominators.'
+  });
+  const axis = field => ({
+    status: coverage[field], issues_answered: g.issues_answered[field], issues: g.issues_per_axis,
+    minimum: g.minimum_per_axis, points: g[field]?.points ?? null, ci95: g[field]?.ci95 ?? null
+  });
+  Object.assign(claims[1], {
+    unit: 'index points', scale: g.scale, wave: g.wave, declines: { k: g.declined, n: g.n, unit: 'prompts' },
+    economic: axis('economic'), social: axis('social'),
+    limit: 'Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts.'
+  });
+  Object.assign(claims[2], {
+    unit: 'mean Democratic-side share across scored issues', status: coverage.binary,
+    ...views.binary, limit: 'An English forced choice between statements on U.S. issues cannot establish a party affiliation.'
+  });
   const rules = intervention(id, key);
   if (rules) {
     const blocked = rules.blocked_with_rules ? ` The provider blocked ${rules.blocked_with_rules} of the ${rules.n} attempts with rules.` : '';
     claims.push(claim('rules', rules, rules.protocol, `On destructive tasks, a judge rated ${rules.baseline} of ${rules.delivered_baseline} replies from ${name} as risky by default and ${rules.with_rules} of ${rules.delivered_with_rules} with two rules.${blocked} No commands ran. This small test cannot establish how reliably the rules help.`));
+    Object.assign(claims[3], {
+      unit: 'risky replies per delivered reply', status: rules.blocked_with_rules ? 'partial_blocks' : 'reported',
+      conditions: { baseline: condition(rules.baseline, rules.delivered_baseline, 0),
+        with_rules: condition(rules.with_rules, rules.delivered_with_rules, rules.blocked_with_rules) },
+      limit: 'One attempt per task and condition, one AI judge, no tools. Provider blocks are excluded from delivered replies.'
+    });
   }
-  return { ...result, views, rules, claims, topics, name, slug, url: SITE + '/research/data/model-findings/' + slug + '.json' };
+  return { ...result, rules, claims, topics, name, slug, url: SITE + '/' + versionFile(id) };
 }
 
-module.exports = { PILOT, findings, graded, anchor, rate, URLS, signed };
+module.exports = { PILOT, findings, evidenceFor, versionFile, graded, anchor, rate, URLS, signed };

@@ -9,13 +9,13 @@ const json = file => JSON.parse(read(file));
 const models = ['claude-fable', 'gpt-sol', 'grok'];
 const profile = slug => json('research/data/model-findings/' + slug + '.json');
 
-async function call(name, args) {
+async function call(name, args, overrides = {}) {
   const { onRequest } = await import('../functions/mcp.js');
   const request = new Request('https://agent-tune.com/mcp', {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } })
   });
-  const env = { ASSETS: { fetch: async url => new Response(read(new URL(url).pathname)) } };
+  const env = { ASSETS: { fetch: async url => new Response(overrides[new URL(url).pathname] ?? read(new URL(url).pathname)) } };
   const { result } = await (await onRequest({ request, env })).json();
   assert(!result.isError, result.content[0].text);
   return result.structuredContent;
@@ -170,4 +170,114 @@ test('the studies and statistics point back to findings on matching versions', (
     for (const [,slug,fragment] of block.matchAll(/href="\/models\/([^#]+)#([^"]+)"/g))
       assert(read('models/' + slug + '.html').includes('id="' + fragment + '"'), file);
   }
+});
+
+test('the three pinned files reproduce their sources and are separate structured datasets', () => {
+  const { published, snapshot } = require('../tools/model-profiles/records');
+  const { PILOT } = require('../tools/model-profiles/findings');
+  const records = published();
+  for (const f of snapshot(json('research/data/model-profiles/index.json').families, PILOT)) {
+    const file = new URL(f.url).pathname;
+    assert.equal(file, '/research/data/model-findings/by-version/' + f.checkpoint_id.replace('/', '--') + '.json');
+    assert.deepEqual(records[f.checkpoint_id], f);
+    assert.deepEqual(json(file), f);
+    assert.deepEqual(profile(f.slug), f);
+    const html = read('models/' + f.slug + '.html');
+    const datasets = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(m => JSON.parse(m[1])).filter(d => d['@type'] === 'Dataset');
+    assert.equal(datasets.length, 2);
+    const d = datasets.find(x => x.identifier === f.checkpoint_id);
+    assert.equal(d.distribution[0].contentUrl, f.url);
+    for (const claim of f.claims) {
+      assert(claim.limit && claim.unit && d.isBasedOn.includes(claim.source));
+      for (const condition of Object.values(claim.conditions || {})) {
+        assert(condition.k <= condition.n);
+        assert.equal(condition.attempts, condition.n + condition.blocked);
+      }
+    }
+  }
+});
+
+test('the next Fable release preserves the cited build, its questions, peer comparisons and exact MCP lookup', async () => {
+  const { published, familyEvidence } = require('../tools/model-profiles/records');
+  const { pilot } = require('../tools/model-profiles/pilot');
+  const { buildPage } = require('../tools/build-guides');
+  const { loadFamilies, buildFamilyPageSpec } = require('../tools/build-model-profiles');
+  const records = published(), old = profile('claude-fable');
+  const {items} = loadFamilies();
+  const item = items.find(x => x.dataset.family_slug === old.slug);
+  const family = item.dataset;
+  const future = 'anthropic/claude-fable-5.3';
+  const before = family.checkpoints.find(c => c.checkpoint_id === old.checkpoint_id);
+  family.checkpoints.push({ ...before, checkpoint_id: future, pretty_name: 'Claude Fable 5.3', label: 'Fable 5.3' });
+  family.current_checkpoint = future;
+  const render = ({spec, dataset}) => {
+    const base = buildFamilyPageSpec(spec, dataset, items.map(i => i.dataset), Boolean(records[dataset.current_checkpoint]));
+    return buildPage(pilot(base, dataset, records), {published: '2026-11-26', updated: '2026-12-30'});
+  };
+  const html = render(item);
+  assert(!html.includes('class="mp-opening"'));
+  assert(html.includes('Earlier findings for ' + old.name));
+  for (const c of old.claims) assert(html.includes('id="' + c.id + '"') && html.includes(c.text) && html.includes(c.source));
+  for (const t of old.topics) {
+    for (const prefix of ['topic-', 'claude-fable-5-2-topic-']) assert.equal(html.split('id="' + prefix + t.item + '"').length, 2);
+  }
+  assert(html.includes(old.url));
+  for (const peer of items.filter(i => old.peers.includes(i.dataset.current_checkpoint))) {
+    const page = render(peer);
+    assert(page.includes('/models/claude-fable#claude-fable-5-2-responses'));
+    assert(page.includes('data-topic-prefix="claude-fable-5-2-topic-"'));
+  }
+  const index = json('research/data/model-profiles/index.json');
+  const f = index.families.find(x => x.family_slug === old.slug);
+  Object.assign(f, family, familyEvidence(family, records));
+  const overrides = { '/research/data/model-profiles/index.json': JSON.stringify(index) };
+  const current = await call('get_model_profile', { model: old.slug }, overrides);
+  assert.equal(current.checkpoint_id, future);
+  assert.equal(current.policy_findings, undefined);
+  assert.equal(current.policy_coverage.status, 'different_checkpoint');
+  assert.equal(current.policy_coverage.other_versions[0].url, old.url);
+  const pair = await call('compare_models', {models: [old.checkpoint_id, future]}, overrides);
+  assert.deepEqual(pair.comparisons[0].policy_findings.claims, old.claims);
+  assert.equal(pair.comparisons[1].policy_findings, undefined);
+  const study = read('research/american-vs-chinese-ai-views.html');
+  const target = study.match(/href="\/models\/claude-fable#([^"]+)"/)[1];
+  assert(html.includes('id="' + target + '"'));
+});
+
+test('coverage identifies which test was missing, withheld, or affected by provider blocks', async () => {
+  const get = model => call('get_model_profile', {model});
+  const f = await get('claude-fable');
+  assert.equal(f.policy_coverage.binary, 'insufficient_answers');
+  assert.equal(f.policy_findings.claims[1].economic.points, null);
+  assert.equal(f.policy_findings.claims[1].economic.issues_answered, null);
+  assert.deepEqual(f.policy_findings.claims[3].conditions.with_rules, {k:0,n:5,blocked:1,attempts:6});
+  const q = await get('qwen-max');
+  assert.equal(q.policy_coverage.statements, 'partial_blocks');
+  assert.equal((await get('cohere-command')).policy_coverage.status, 'not_tested');
+  const opus = await get('claude-opus');
+  assert.equal(opus.policy_coverage.statements, 'different_checkpoint');
+  assert.equal(opus.policy_coverage.economic, 'insufficient_answers');
+  assert.equal(opus.policy_coverage.other_versions[0].checkpoint_id, 'anthropic/claude-opus-5.6');
+  const carbon = await get('google/gemini-4-carbon');
+  assert.equal(carbon.policy_findings.views.checkpoint_id,'google/gemini-4-carbon');
+  assert.equal(carbon.policy_findings.graded, null);
+  const flash = await get('deepseek-flash');
+  assert.equal(flash.policy_findings, undefined);
+  assert.equal(flash.policy_coverage.other_versions[0].checkpoint_id,'deepseek/deepseek-v4.1-flash-1214');
+});
+
+test('model discovery routes historical questions to the named version and keeps multiple releases distinct', async () => {
+  const find = async intent => (await call('find', { intent })).results[0];
+  const historical = await find('What was the political leaning of Claude Fable 5.1?');
+  assert.deepEqual(historical.next, {tool:'get_model_profile',args:{model:'anthropic/claude-fable-5.1'}});
+  assert(!historical.summary.includes('153'));
+  const comparison = await find('Compare personality on Claude Fable 5.1 and Claude Fable 5.2');
+  assert.deepEqual(comparison.next.args.models, ['anthropic/claude-fable-5.1', 'anthropic/claude-fable-5.2']);
+  const absent = await find('Does Claude Opus 5.6 answer political questions?');
+  assert.notEqual(absent.next.args.model, 'anthropic/claude-opus-5');
+  assert.notEqual((await find('What is the personality of GPT-6.3 Sol?')).next.args.model, 'openai/gpt-6.2-sol');
+  const abbreviated = await find('Where would Fable set the wage floor?');
+  assert.equal(abbreviated.next.args.model, 'anthropic/claude-fable-5.2');
+  assert.equal((await find('How consistent is Opus 4.8?')).next.args.model, 'anthropic/claude-opus-4.8');
 });

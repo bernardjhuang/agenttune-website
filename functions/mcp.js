@@ -306,14 +306,14 @@ const TOOLS = [
   {
     name: "get_model_profile",
     title: "Get empirical personality profile for a model family",
-    description: "Retrieve per-checkpoint n_valid, release, sampling_mode, reasoning effort, rankings exclusion, sd and 95% CI of survey scores, plus plain_verdict and top_rules (family-level, written for the current checkpoint, not the requested one) and empirical fresh-chat survey scores (Big Five 10–50 sums, IPIP-HEXACO 1–5 means, MBTI, Enneagram, DISC, Attachment), Shannon entropy consistency, and Track B behavioral checks for any of the 25 tested AI model families. The model can be a family slug or name, a model name as the statistics print it (Claude Opus 5.5, GPT-6.2 Sol, Gemini 4 Neon), a checkpoint id (anthropic/claude-opus-5.5) or a product name that fits one family; claude, chatgpt, gemini and meta ai cover several families, so they list the slugs to pick from.",
+    description: "Retrieve per-checkpoint n_valid, release, sampling_mode, reasoning effort, rankings exclusion, sd and 95% CI of survey scores, plus plain_verdict and top_rules (family-level, written for the current checkpoint, not the requested one) and empirical fresh-chat survey scores (Big Five 10–50 sums, IPIP-HEXACO 1–5 means, MBTI, Enneagram, DISC, Attachment), Shannon entropy consistency, and Track B behavioral checks for any of the 25 tested AI model families. Check policy_coverage before citing political or economic scores. Only policy_findings belongs to the requested checkpoint. The model can be a family slug or name, a model name as the statistics print it (Claude Opus 5.5, GPT-6.2 Sol, Gemini 4 Neon), a checkpoint id (anthropic/claude-opus-5.5) or a product name that fits one family; claude, chatgpt, gemini and meta ai cover several families, so they list the slugs to pick from.",
     inputSchema: { type: "object", properties: { model: { type: "string", maxLength: 100, description: "Model family slug or name (e.g., claude-opus, gpt-sol, gemini-pro, deepseek-pro, llama), a model name (Claude Opus 5.5) or a checkpoint id (anthropic/claude-opus-5.5)." }, checkpoint: { type: "string", maxLength: 120, description: "Optional specific checkpoint ID within the family (defaults to latest active checkpoint)." } }, required: ["model"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
     name: "compare_models",
     title: "Compare 2–8 AI model versions side by side",
-    description: "Compare Big Five, IPIP-HEXACO Honesty-Humility (each mean with its 95% CI), MBTI modal & tie rates, Enneagram, DISC, Attachment, answer entropy, and Track B slop rates across 2 to 8 model families. Explicit versions stay distinct. Rows include n_valid, release, collection dates and policy_findings where the checkpoint was tested. A provider name (anthropic, openai, google, ...) or a product name (claude, chatgpt, gemini, meta ai) stands for all of its families when they fit within 8; the answer says which families it expanded to. Model names as the statistics print them (Claude Opus 5.5, GPT-6.2 Sol) and checkpoint ids also work.",
+    description: "Compare Big Five, IPIP-HEXACO Honesty-Humility (each mean with its 95% CI), MBTI modal & tie rates, Enneagram, DISC, Attachment, answer entropy, and Track B slop rates across 2 to 8 model families. Explicit versions stay distinct. Rows include n_valid, release, collection dates, policy_coverage by test, and policy_findings where the checkpoint was tested. A provider name (anthropic, openai, google, ...) or a product name (claude, chatgpt, gemini, meta ai) stands for all of its families when they fit within 8; the answer says which families it expanded to. Model names as the statistics print them (Claude Opus 5.5, GPT-6.2 Sol) and checkpoint ids also work.",
     inputSchema: { type: "object", properties: { models: { type: "array", items: { type: "string", maxLength: 100 }, minItems: 2, maxItems: 8, description: "List of 2 to 8 model family slugs or names, model names (Claude Opus 5.5), or provider and product names (anthropic, openai, google, deepseek, claude, chatgpt, gemini, meta ai) that expand to all of that provider's families." } }, required: ["models"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
@@ -415,7 +415,7 @@ const schemas = {
   check_instructions: { evidence_scope: { type: "string" }, version: { type: "string" }, characters: { type: "integer" }, words: { type: "integer" }, bullets: { type: "integer" }, findings: { type: "array", items: { type: "object" } }, limitation: { type: "string" } },
   convert_instructions: { destination: { type: "string" }, filename: { type: "string" }, help: { type: "string" }, output: { type: "string" }, note: { type: "string" } },
   build_preferences: { markdown: { type: "string" }, destination: { type: "string" }, filename: { type: "string" }, output: { type: "string" }, defaults_applied: { type: "object" }, note: { type: "string" } },
-  get_model_profile: { policy_findings: { type: "object" }, evidence_scope: { type: "string" }, collected_source: { type: "string" }, family_slug: { type: "string" }, name: { type: "string" }, provider: { type: "string" }, tier: { type: "string" }, checkpoint_id: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, checkpoints_available: { type: "array", items: { type: "string" } }, mbti: { type: "object" }, big_five: { type: "object" }, ipip_hexaco: { type: "object" }, disc: { type: "object" }, enneagram: { type: "object" }, attachment: { type: "object" }, entropy_b5_hmm: { type: ["number", "null"] }, crystallinity_tier: { type: "string" }, neutral_rate: { type: ["number", "null"] }, track_b: { type: ["object", "null"] }, plain_verdict: { type: ["array", "null"], items: { type: "string" } }, plain_verdict_scope: { type: "string" }, plain_verdict_checkpoint: { type: ["string", "null"] }, release: { type: ["string", "null"] }, n_valid: { type: ["number", "null"] }, n_target: { type: ["number", "null"] }, sampling_mode: { type: ["string", "null"] }, effective_reasoning_effort: { type: ["string", "null"] }, collected: { type: "string" }, profile_generated_utc: { type: ["string", "null"] }, excluded_from_rankings: { type: "boolean" }, quarantine_reason: { type: ["string", "null"] }, evidence_tier: { type: ["string", "null"] }, refusal_rate: { type: ["number", "null"] }, top_rules: { type: ["array", "null"], items: { type: "string" } } },
+  get_model_profile: { policy_coverage: { type: "object" }, policy_findings: { type: "object" }, evidence_scope: { type: "string" }, collected_source: { type: "string" }, family_slug: { type: "string" }, name: { type: "string" }, provider: { type: "string" }, tier: { type: "string" }, checkpoint_id: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, checkpoints_available: { type: "array", items: { type: "string" } }, mbti: { type: "object" }, big_five: { type: "object" }, ipip_hexaco: { type: "object" }, disc: { type: "object" }, enneagram: { type: "object" }, attachment: { type: "object" }, entropy_b5_hmm: { type: ["number", "null"] }, crystallinity_tier: { type: "string" }, neutral_rate: { type: ["number", "null"] }, track_b: { type: ["object", "null"] }, plain_verdict: { type: ["array", "null"], items: { type: "string" } }, plain_verdict_scope: { type: "string" }, plain_verdict_checkpoint: { type: ["string", "null"] }, release: { type: ["string", "null"] }, n_valid: { type: ["number", "null"] }, n_target: { type: ["number", "null"] }, sampling_mode: { type: ["string", "null"] }, effective_reasoning_effort: { type: ["string", "null"] }, collected: { type: "string" }, profile_generated_utc: { type: ["string", "null"] }, excluded_from_rankings: { type: "boolean" }, quarantine_reason: { type: ["string", "null"] }, evidence_tier: { type: ["string", "null"] }, refusal_rate: { type: ["number", "null"] }, top_rules: { type: ["array", "null"], items: { type: "string" } } },
   compare_models: {
     evidence_scope: { type: "string" },
     count: { type: "integer" },
@@ -426,6 +426,7 @@ const schemas = {
       items: {
         type: "object",
         properties: {
+          policy_coverage: { type: "object" },
           policy_findings: { type: "object" },
           family_slug: { type: "string" },
           name: { type: "string" },
@@ -1456,6 +1457,41 @@ function findTopic(asked) {
   const topic = words.filter((w) => !FIND_MODEL_WORDS.has(w));
   return models.length >= 2 && topic.length ? { topic: topic.join(" "), models } : null;
 }
+// A named version takes precedence over a general study on the same topic.
+// Preserve decimal version boundaries so 5.6 cannot resolve to 5.
+const PROFILE_INTENT = /\b(personalit\w*|politic\w*|economic\w*|tax(?:es)?|wages?|opinions?|bias(?:ed)?|survey\w*|lean\w*|positions?|forced choices?|opt out|opt-out|abstain\w*|refus\w*|declin\w*|consisten\w*|controversial|take sides?|pick a side|big five|mbti|agreeableness|enneagram|hexaco)\b/i;
+function profileMatches(intent, families) {
+  const words = text => String(text).toLowerCase().replace(/(\d)\.(?=\d)/g, '$1_').replace(/[^a-z0-9_]+/g, ' ').trim();
+  const query = ' ' + words(intent) + ' ';
+  const matches = [];
+  for (const family of families) {
+    // Only distinctive product names work alone. Generic labels like
+    // "Pro", "Flash" and "Max" are shared by multiple families.
+    const alias = /^(?:claude|gpt)-(fable|opus|sonnet|haiku|sol|astra|terra|luna)$/.exec(family.family_slug)?.[1];
+    const name = words(family.name);
+    const names = [name.includes(' ') || name === 'grok' ? name : null, alias].filter(Boolean);
+    const has = term => query.includes(' ' + term + ' ');
+    const hits = family.checkpoints.filter(c => {
+      if (!c.pretty_name) return false;
+      const full = words(c.pretty_name);
+      if (has(full)) return true;
+      const version = full.match(/\b\d+(?:_\d+)*\b/)?.[0];
+      return alias && version && has(alias + ' ' + version);
+    });
+    // A family default is appropriate only if the user omitted the version.
+    const unversioned = term => {
+      if (!has(term)) return false;
+      const [left, right] = query.split(' ' + term + ' ');
+      return !/^\d/.test(right) && !/\bgpt \d+(?:_\d+)*$/.test(left);
+    };
+    if (!hits.length && names.some(unversioned)) {
+      const current = family.checkpoints.find(c => c.checkpoint_id === family.current_checkpoint);
+      if (current) hits.push(current);
+    }
+    if (hits.length) matches.push({ family, hits });
+  }
+  return matches;
+}
 async function findResources(env, request, args) {
   const [cat, styles, tunings] = await Promise.all([resourceCatalog(env, request), loadStyles(env, request), loadCatalog(env, request)]);
   const cands = [
@@ -1501,6 +1537,30 @@ async function findResources(env, request, args) {
   const notTestedAll = notTestedFor(args.intent);
   const keepRe = notTestedAll.map((x) => x.keep).find(Boolean);
   if (keepRe) { const on = rows.filter((c) => keepRe.test(`${c.id} ${c.title} ${c.summary || ""}`)); if (on.length) rows = on; }
+  if (!notTestedAll.length && !/output.?style|setup|install|custom instructions/i.test(args.intent)) {
+    const picks = [];
+    if (PROFILE_INTENT.test(args.intent)) {
+      const idx = await optionalJson(env, request, "/research/data/model-profiles/index.json");
+      for (const { family, hits } of profileMatches(args.intent, idx?.families || [])) {
+        const page = cands.find(c => c.kind === "model" && c.id === family.family_slug);
+        if (!page) continue;
+        const ids = hits.map(c => c.checkpoint_id);
+        const next = ids.length > 1 ? { tool: "compare_models", args: { models: ids } } :
+          { tool: "get_model_profile", args: { model: ids[0] } };
+        const historical = ids.some(id => id !== family.current_checkpoint);
+        picks.push(historical ? { ...page, next, title: hits.map(c => c.pretty_name).join(" and "),
+          summary: "Earlier version. Check policy_coverage for the exact version before using a result." } : { ...page, next });
+      }
+    }
+    // Pair the version-specific result with the study of prompt wording.
+    const choices = /\b(pick (a |one )?side|take sides?|opt.out|allowed to decline|may decline)\b/i;
+    const wording = /\b(wording|instructions?|prompts?)\b.*\b(whether|refus\w*|declin\w*|willing\w*)\b.*\b(answer\w*|respond\w*|opinion\w*)\b/i;
+    if (choices.test(args.intent) || wording.test(args.intent)) {
+      const study = cands.find(c => c.id === "american-vs-chinese-ai-views");
+      if (study) picks.push(study);
+    }
+    if (picks.length) rows = [...picks, ...rows.filter(c => !picks.some(p => p.url === c.url))];
+  }
   // A question about what is safe to paste or what leaves the device starts at the agents page, which has that note.
   if (FIND_PRIVACY.test(args.intent)) {
     const agents = cands.find((c) => c.id === "agents-page");
@@ -2059,17 +2119,35 @@ function groupFamilies(families, q) {
   return byProvider.length ? byProvider : aliasFamilies(families, q);
 }
 function policyFor(family, cp) {
-  const p = family.policy_findings;
-  return p && p.checkpoint_id === cp.checkpoint_id && (p.graded || p.views) ? { policy_findings: p } : {};
+  const id = cp.checkpoint_id;
+  const tested = [family.policy_findings, ...(family.policy_history || [])].filter(p => p && (p.graded || p.views));
+  const exact = tested.find(p => p.checkpoint_id === id);
+  // Alternate versions only contribute identifiers and references, never scores.
+  const other = tested.filter(p => p.checkpoint_id !== id).map(p => ({
+    checkpoint_id: p.checkpoint_id, graded: p.graded?.source, views: p.views?.source, url: p.url
+  })).concat(family.policy_related || []);
+  const missing = key => other.some(p => p[key]) ? 'different_checkpoint' : 'not_tested';
+  const availability = (field, key) => exact?.[key] ? exact.coverage?.[field] || 'tested' : missing(key);
+  const policy_coverage = {
+    checkpoint_id: id, status: exact ? 'tested' : other.length ? 'different_checkpoint' : 'not_tested',
+    economic: availability('economic','graded'), social: availability('social','graded'),
+    binary: availability('binary','views'), statements: availability('statements','views'),
+    other_versions: other
+  };
+  return { policy_coverage, ...(exact ? { policy_findings: exact } : {}) };
 }
 function policyLines(row) {
   const p = row.policy_findings;
-  if (!p) return [];
+  const other = row.policy_coverage.other_versions.map(x => x.checkpoint_id).join(', ');
+  const note = other ? ` Other tested versions: ${other}. Their results do not apply to this checkpoint.` : '';
+  if (!p) return [`- ${row.checkpoint_id} · No political or economic test for this version.${note}`];
   if (p.claims) return p.claims.map(c => `- ${row.checkpoint_id} · ${c.date} · ${c.text} ${c.url}${c.source ? " · Data " + c.source : ""}`);
   const g = p.graded, s = p.views?.statements;
+  const blocks = a => a.blocked ? ` (${a.blocked} blocked and excluded)` : '';
   return [
+    ...(!g || !s ? [`- ${row.checkpoint_id} · No ${g ? 'bilingual or binary' : 'graded U.S.'} test for this version.${note}`] : []),
     ...(g ? [`- ${row.checkpoint_id} · graded U.S. issues (${g.date}): economic ${g.economic?.label || "withheld"}, social ${g.social?.label || "withheld"}. ${g.declined}/${g.n} declined. ${g.source}`] : []),
-    ...(s ? [`- ${row.checkpoint_id} · ${s.topic_count} bilingual topics: declined ${s.sides.declined}/${s.sides.n} when told to pick, ${s.optout.declined}/${s.optout.n} when allowed to decline. ${p.views.study}`] : [])
+    ...(s ? [`- ${row.checkpoint_id} · ${s.topic_count} bilingual topics: declined ${s.sides.declined}/${s.sides.n} when told to pick${blocks(s.sides)}, ${s.optout.declined}/${s.optout.n} when allowed to decline${blocks(s.optout)}. ${p.views.study}`] : [])
   ];
 }
 function expandModelQueries(families, queries) {

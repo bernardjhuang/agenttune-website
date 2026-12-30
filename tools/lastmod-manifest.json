@@ -452,7 +452,7 @@
     "lastmod": "2026-12-28"
   },
   "/models/claude-fable": {
-    "hash": "083300cfdda455d0",
+    "hash": "c045a24f33a3a4d7",
     "lastmod": "2026-12-30"
   },
   "/models/claude-opus": {
@@ -468,11 +468,11 @@
     "lastmod": "2026-12-22"
   },
   "/models/gpt-sol": {
-    "hash": "aa65096b2b3b1f1a",
+    "hash": "a6681694e7b001be",
     "lastmod": "2026-12-30"
   },
   "/models/grok": {
-    "hash": "b811c64aace567de",
+    "hash": "097f3e353c8c2fad",
     "lastmod": "2026-12-30"
   },
   "/models/muse-spark": {

@@ -199,7 +199,7 @@ A missing .md or .json file returns HTTP status 404, so check the status code, n
 - [Qwen Coder Personality Test Results](https://agent-tune.com/models/qwen-coder) ([Markdown](https://agent-tune.com/models/qwen-coder.md))
 - [Qwen Max Personality Test Results (2.5 to 4)](https://agent-tune.com/models/qwen-max) ([Markdown](https://agent-tune.com/models/qwen-max.md))
 
-Version-specific political and economic findings (JSON) · [Claude Fable](https://agent-tune.com/research/data/model-findings/claude-fable.json) · [GPT Sol](https://agent-tune.com/research/data/model-findings/gpt-sol.json) · [Grok](https://agent-tune.com/research/data/model-findings/grok.json)
+Version-specific political and economic findings (JSON) · [Claude Fable 5.2](https://agent-tune.com/research/data/model-findings/by-version/anthropic--claude-fable-5.2.json) · [GPT-6.2 Sol](https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6.2-sol.json) · [Grok 4.7](https://agent-tune.com/research/data/model-findings/by-version/x-ai--grok-4.7.json)
 - [Atlas CSVs](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv): Per-survey CSV exports at `/research/data/model-profiles/atlas-{overview,mbti,enneagram,big-five,disc,attachment,hexaco}.csv`.
 
 ## Setup & Platform Guides (45 Indexed Guides)
