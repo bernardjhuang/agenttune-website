@@ -449,7 +449,10 @@ function build() {
     const known = infoByPath.get(p);
     const profile = p.startsWith('research/data/model-findings/') ? readJson(path.join(ROOT, p)) : null;
     const note = profile ? {
-      description: `${profile.name} policy results by tested version. Includes ${profile.topics.length} bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.`,
+      description: profile.views
+        ? `${profile.name} policy results by tested version. Includes ${profile.topics.length} bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.`
+        : profile.graded ? `${profile.name} graded U.S. survey results, scoring thresholds, coverage and sources.`
+        : `${profile.name} writing checks with prompt counts and source links. No policy test on this version.`,
       studies: [profile.views, profile.graded, profile.rules].filter(Boolean).map(x => new URL(x.study).pathname.split('/').pop())
     } : FILE_NOTES[p];
     let role = profile ? 'derived' : known ? known.role : null;

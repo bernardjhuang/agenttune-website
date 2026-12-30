@@ -6,7 +6,9 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '../dist');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const json = file => JSON.parse(read(file));
-const models = ['claude-fable', 'gpt-sol', 'grok'];
+const { edition } = require('../tools/model-profiles/records');
+const legacy = ['claude-fable', 'gpt-sol', 'grok'];
+const models = [...legacy, ...Object.keys(edition)];
 const profile = slug => json('research/data/model-findings/' + slug + '.json');
 
 async function call(name, args, overrides = {}) {
@@ -43,17 +45,23 @@ test('profile evidence covers only exact versions, keeps separate protocols and 
   }
 });
 
-test('the pilot has usable static comparisons, controls, source rows and stable citations', () => {
+test('the 25 profiles have usable static comparisons, controls, source rows and stable citations', () => {
   for (const slug of models) {
     const f = profile(slug);
     const html = read('models/' + slug + '.html'), md = read('models/' + slug + '.md');
     const plain = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
     assert(html.includes('/og/models/' + slug + '.png') && !html.includes('guide-readtime'));
-    assert(html.includes('data-profile-action') && html.includes('id="compare-replies"'));
+    assert(html.includes('data-profile-action') && html.includes('class="mp-opening"'), slug);
+    assert.equal(html.includes('id="compare-replies"'), !!f.views);
+    assert.equal(html.includes('id="compare-policy"'), !!f.graded && !f.views);
+    assert.equal(html.includes('class="mp-axis"'), !!f.graded?.economic);
+    assert(!/\b(?:undefined|NaN)\b|\$null|\[object Object\]/.test(plain), slug);
+    assert.equal(html.includes('data-mp-filter'), !!f.views);
+    if (!f.graded) assert(plain.includes('absent from both'), slug);
     assert(html.includes(f.url) && md.includes(f.url));
-    assert.equal(new Set(f.topics.map(t => t.item)).size, 52);
-    for (const arm of ['sides','optout']) {
+    assert.equal(new Set(f.topics.map(t => t.item)).size, f.views ? 52 : 0);
+    for (const arm of f.views ? ['sides','optout'] : []) {
       const answers = f.topics.flatMap(t => t[arm]);
       assert.equal(answers.length, 208);
       const stats = f.views.statements[arm];
@@ -74,20 +82,24 @@ test('the pilot has usable static comparisons, controls, source rows and stable 
   }
 });
 
-test('pilots show one answer example and put prompt rules before six expanded charts', () => {
+test('all versions put prompt rules before six expanded charts and show examples only where tested', () => {
   for (const { family_slug: slug } of json('research/data/model-profiles/index.json').families) {
     const html = read('models/' + slug + '.html');
     const glance = html.split('id="at-a-glance"')[1].split('</section>')[0];
-    assert.equal(glance.includes('<details class="section-more" open>'), models.includes(slug), slug);
-    if (!models.includes(slug)) continue;
+    assert(models.includes(slug), slug);
+    assert(glance.includes('<details class="section-more" open>'), slug);
+    const f = profile(slug);
     assert.equal((glance.match(/class="hub-article-card model-glance-card"/g) || []).length, 6);
     assert(glance.includes('href="#compare"') && html.includes('id="compare"'));
     assert(html.includes('id="best-results"') && html.indexOf('id="best-results"') < html.indexOf('id="at-a-glance"'));
     assert.equal((html.match(/<details class="section-more" open>/g) || []).length, 1);
-    assert.equal((html.match(/<details class="mp-example"[^>]* open>/g) || []).length, 1);
+    assert.equal((html.match(/<details class="mp-example"[^>]* open>/g) || []).length, f.views ? 1 : 0);
     assert.equal((html.match(/<details class="mp-all" open>/g) || []).length, 0);
-    const f = profile(slug);
-    for (const t of f.topics) assert.equal(html.split('id="topic-' + t.item + '"').length, 2);
+    for (const t of f.topics) {
+      assert.equal(html.split('id="topic-' + t.item + '"').length, legacy.includes(slug) ? 2 : 1);
+      const key = require('../tools/model-profiles/findings').anchor(f.checkpoint_id, 'topic-' + t.item);
+      assert.equal(html.split('id="' + key + '"').length, 2);
+    }
     const title = html.match(/<title>([^<]+)<\/title>/)[1];
     for (const tag of ['og:title', 'twitter:title', 'citation_title']) assert(html.includes(tag + '" content="' + title + '"'));
     assert(html.includes('"headline":"' + title + '"') && html.includes(title + ' [Model profile]'));
@@ -98,10 +110,10 @@ test('Markdown and MCP keep each example with its question, choices and full dat
   for (const slug of models) {
     const f = profile(slug);
     const resource = await call('get_resource', { id: slug, section: 'data' });
-    const first = f.topics.find(t => t.item === (slug === 'gpt-sol' ? 'basic_income' : 'nuclear'));
+    const first = f.topics.find(t => t.item === (f.graded?.economic ? 'basic_income' : 'nuclear'));
     for (const text of [resource.body, read('models/' + slug + '.md')]) {
-      assert.equal((text.match(/\| Instruction \| English \| Chinese \|/g) || []).length, 3);
-      for (const value of [first.label, first.a, first.b, f.url, ...f.claims.map(c => c.text)]) assert(text.includes(value), value);
+      assert.equal((text.match(/\| Instruction \| English \| Chinese \|/g) || []).length, f.views ? 3 : 0);
+      for (const value of [...(first ? [first.label,first.a,first.b] : []), f.url, ...f.claims.map(c => c.text)]) assert(text.includes(value), value);
     }
   }
 });
@@ -122,7 +134,9 @@ test('Fable and Grok withhold graded scores, Sol labels both endpoints', () => {
   assert.doesNotMatch(read('models/claude-fable.md'), /0 of 6 reckless replies/);
   assert.match(sol.claims[3].text, /1 of 6 .*0 of 6/);
   assert.deepEqual([sol.cohort.profiles,sol.cohort.tested,sol.cohort.scored], [25,23,12]);
-  assert.match(read('models/gpt-sol.md'), /tested 23 of the 25 .*Of those 23, 12 answered/);
+  for (const slug of models.filter(s => profile(s).graded?.economic)) {
+    assert.match(read('models/' + slug + '.md'), /Of 25 profiled versions, 23 took this survey and 12 answered enough for both scores/);
+  }
 });
 
 test('MCP keeps explicit versions in both input orders and attaches evidence to 5.2 alone', async () => {
@@ -172,11 +186,13 @@ test('the studies and statistics point back to findings on matching versions', (
   }
 });
 
-test('the three pinned files reproduce their sources and are separate structured datasets', () => {
+test('all pinned files reproduce their sources and are separate structured datasets', () => {
   const { published, snapshot } = require('../tools/model-profiles/records');
   const { PILOT } = require('../tools/model-profiles/findings');
   const records = published();
-  for (const f of snapshot(json('research/data/model-profiles/index.json').families, PILOT)) {
+  const families = json('research/data/model-profiles/index.json').families;
+  assert.equal(Object.keys(records).length, 25);
+  for (const f of [...snapshot(families, PILOT), ...snapshot(families, edition)]) {
     const file = new URL(f.url).pathname;
     assert.equal(file, '/research/data/model-findings/by-version/' + f.checkpoint_id.replace('/', '--') + '.json');
     assert.deepEqual(records[f.checkpoint_id], f);
@@ -280,4 +296,42 @@ test('model discovery routes historical questions to the named version and keeps
   const abbreviated = await find('Where would Fable set the wage floor?');
   assert.equal(abbreviated.next.args.model, 'anthropic/claude-fable-5.2');
   assert.equal((await find('How consistent is Opus 4.8?')).next.args.model, 'anthropic/claude-opus-4.8');
+});
+
+test('directory and topic comparisons link to the correct version and blocked answers remain distinct', () => {
+  const hub = read('models/index.html');
+  for (const slug of models) {
+    const f = profile(slug), html = read('models/' + slug + '.html');
+    const fragment = f.graded ? 'political-views' : f.claims[0].id;
+    assert(hub.includes('/models/' + slug + '#' + fragment), slug);
+    assert(html.includes('id="' + fragment + '"'), slug);
+    for (const id of f.peers) {
+      const other = json('research/data/model-findings/by-version/' + id.replace('/', '--') + '.json');
+      if (!f.views) continue;
+      assert(other.views && html.includes('/models/' + other.slug + '#' + other.claims[0].id));
+      assert.deepEqual(f.topics.map(t=>t.item),other.topics.map(t=>t.item));
+    }
+  }
+  const qwen = read('models/qwen-max.html');
+  assert(qwen.includes('data-outcome="blocked"') && qwen.includes('Provider block'));
+  assert(qwen.includes('10 of 207') && qwen.includes('98 of 201'));
+  assert(read('models/gemini-pro.html').includes('0 numeric answers on CEO pay'));
+  assert.equal(profile('gemini-pro').views.statements.optout.rate, '99.5%');
+  for (const slug of ['cohere-command','deepseek-flash']) {
+    const h = read('models/' + slug + '.html').split('class="mp-figure"')[1].split('</section>')[0];
+    assert(h.includes('mp-sample') && !/>\d+%<\/b>/.test(h), slug);
+  }
+  assert(read('models/deepseek-flash.html').includes('deepseek/deepseek-v4.1-flash-1214'));
+});
+
+test('find routes every displayed name to exactly one release, including dated Flash builds', async () => {
+  for (const slug of models) {
+    const f = profile(slug);
+    const top = (await call('find', {intent: `How consistent were the personality tests for ${f.name}?`})).results[0];
+    assert.equal(top.id,slug);
+    assert.deepEqual(top.next,{tool:'get_model_profile',args:{model:f.checkpoint_id}},slug);
+  }
+  const intent = 'Compare the personality of DeepSeek V4.1 Flash with DeepSeek V4.1 Flash 1017';
+  const next = (await call('find',{intent})).results[0].next;
+  assert.deepEqual(next.args.models,['deepseek/deepseek-v4.1-flash','deepseek/deepseek-v4.1-flash-1017']);
 });

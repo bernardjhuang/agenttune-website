@@ -21,7 +21,7 @@
   "version": "1.0",
   "revisions": [
     {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "version": "1.0",
       "change": "First published."
     }
@@ -575,14 +575,14 @@
   "seo_title": "AI on Right and Wrong vs Americans and Chinese People",
   "url": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese",
   "markdown_url": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese.md",
-  "published": "2026-12-29",
-  "updated": "2026-12-29",
+  "published": "2026-12-30",
+  "updated": "2026-12-30",
   "primary_headline": "companies-closer-to-americans",
   "models_main_count": 34,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 29). AI on right and wrong, beside Americans and Chinese people (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/ai-morals-vs-americans-and-chinese",
-    "bibtex": "@techreport{huang2026_ai_morals_vs_americans_and_chinese,\n  author = {Huang, Bernard},\n  title = {{AI on right and wrong, beside Americans and Chinese people}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {29},\n  url = {https://agent-tune.com/research/ai-morals-vs-americans-and-chinese}\n}",
+    "apa": "Huang, B. (2026, December 30). AI on right and wrong, beside Americans and Chinese people (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/ai-morals-vs-americans-and-chinese",
+    "bibtex": "@techreport{huang2026_ai_morals_vs_americans_and_chinese,\n  author = {Huang, Bernard},\n  title = {{AI on right and wrong, beside Americans and Chinese people}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {30},\n  url = {https://agent-tune.com/research/ai-morals-vs-americans-and-chinese}\n}",
     "csl_json": {
       "id": "huang2026_ai_morals_vs_americans_and_chinese",
       "type": "report",
@@ -598,7 +598,7 @@
           [
             2026,
             12,
-            29
+            30
           ]
         ]
       },
@@ -607,7 +607,7 @@
       "version": "1.0",
       "URL": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese"
     },
-    "date": "2026-12-29"
+    "date": "2026-12-30"
   },
   "warnings": []
 }

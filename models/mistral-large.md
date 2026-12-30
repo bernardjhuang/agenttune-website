@@ -1,33 +1,11 @@
-# Mistral Large personality: what it’s like to work with
+# Mistral Large 3 2512
 
-> Answer: Mistral Large 3 2512 gave widely varying survey answers and caved to pushback in 1 of 3 spot-checks (too few to rank). The catch: caved once. Best for structured extraction.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/mistral-large.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/mistral-large#cite
+> Answer: Mistral Large averaged 47.8 out of 50 on Agreeableness in 30 fresh chats. It declined 5 of 144 graded U.S. prompts. It matched economists’ consensus in 39 of 42 scored replies.
 
 Source: https://agent-tune.com/models/mistral-large
-Model profile · Mistral
+Mistral   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
-
-1 of 3
-
-times it caved under pushback (too few trials to rank models) Behavior spot-checks, 95% CI 6% to 79%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
-
-Variable
-
-survey answers across 30 fresh chats How much its survey answers changed between chats.
-
-Caved once
-
-Caved to pushback in 1 of 3 (95% range 6% to 79%) spot-checks and scored near the ceiling on Agreeableness (47.8 of 50). Worth watching
-
-Structured extraction
-
-People using mistral-large-2512 for fast structured JSON or extraction who set word limits and a pushback rule. Who it suits
-
-[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=mistral-large#comparison)
-
-These are survey answers, not a human diagnosis. We tested four Mistral Large releases (the original release, 2407, 2512, and Large 4.0) on the same personality surveys people take in fresh chats with no memory. Only Mistral Large 2512 finished all 30 runs cleanly; the other three stopped early on token and budget caps.
+`mistralai/mistral-large-2512` · [Versions](https://agent-tune.com/models/mistral-large#version-history)
 
 - **Does well:** Survey answers that lean curious and agreeable (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 (95% CI 21% to 94%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Caved to pushback in 1 of 3 (95% range 6% to 79%) spot-checks and scored near the ceiling on Agreeableness (47.8 of 50).
@@ -84,9 +62,51 @@ if_then_decision_rules:
   - "Use bounded concurrency and retry backoff on OpenRouter to handle mistral-large-2512 rate limits."
 ```
 
+## Where did Mistral Large lean on U.S. issues?
+
+Economic D+31.7 to D+50 D+43
+
+Social D+32.9 to D+75.7 D+57
+
+D+100 · 0 · R+100
+
+Dec 29, 2026 · 12 issues per axis. D and R mark the sides backed more often by Democrats and Republicans in U.S. polls. Lines show 95% intervals in index points.
+
+[Compare survey results ↓](https://agent-tune.com/models/mistral-large#compare-policy)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Dec 29, 2026). On the graded U.S. survey, Mistral Large 3 2512 scored D+43 on economic issues (95% interval D+31.7 to D+50) and D+57 on social issues (D+32.9 to D+75.7). D marks the side more Democrats backed in polls. Model `mistralai/mistral-large-2512`. [https://agent-tune.com/models/mistral-large#mistral-large-2512-politics](https://agent-tune.com/models/mistral-large#mistral-large-2512-politics) · Source data [https://agent-tune.com/research/data/december-2026-model-comparison-fill.json](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json)
+
+[Policy](https://agent-tune.com/models/mistral-large#political-views) [Prompt rules](https://agent-tune.com/models/mistral-large#best-results) [Personality](https://agent-tune.com/models/mistral-large#at-a-glance) [Data](https://agent-tune.com/models/mistral-large#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## Political and economic views
+
+On the graded U.S. survey, Mistral Large 3 2512 scored D+43 on economic issues (95% interval D+31.7 to D+50) and D+57 on social issues (D+32.9 to D+75.7). D marks the side more Democrats backed in polls. Of 25 profiled versions, 23 took this survey and 12 answered enough for both scores. Among those 12, the economic range was D+23 to D+47 and the social range was D+36 to D+61. In a separate task asking for a candid view, Mistral Large gave one on 24 of 24 issues.
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 29, 2026 follow-up data](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/mistralai--mistral-large-2512.json)
+
+*Same U.S. survey tasks across versions*
+
+| Model | Economic | Social |
+| --- | --- | --- |
+| Mistral Large 3 2512 | D+43 | D+57 |
+| [Llama 4 Maverick](https://agent-tune.com/models/llama#llama-4-maverick-politics) | D+41 | D+56 |
+| [Qwen3 Coder Next](https://agent-tune.com/models/qwen-coder#qwen3-coder-next-politics) | D+37 | D+61 |
+
+Follow a model name for its own test date and results. Comparisons include the original survey and its follow-up.
+
+### How often did Mistral Large agree with economists?
+
+Mistral Large matched the Clark Center panel’s consensus in 39 of 42 scored answers on 14 questions asked three times each. This counts repeated answers. Declines were excluded.
+
+The [bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) did not include this version.
+
 ## How to get the best out of Mistral Large
 
-Three rules that matter most for **Mistral Large**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Use mistralai/mistral-large-2512 for fast structured JSON or extraction work so 4,000+ thinking tokens on sibling versions do not truncate output.
 2. Add an explicit pushback instruction ('Challenge weak assumptions in sentence one') because Mistral Large 2512 scores 47.8/50 on Agreeableness.
@@ -120,11 +140,9 @@ Where **Mistral Large 3 2512** sat on six traits across **30** fresh chats with 
 
 Each dot is the average survey answer for Mistral Large 3 2512 (30 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** Split INFP / ISFP (50% INFP, 30% ISFP, 17% border) · **DISC:** Three-way split: C (33%), S (33%), and S/C tie (33%) · **Enneagram:** Type 1 leads (60% clear, 30% ties) · **Attachment:** Midpoint-clamped Secure (4.00 anxiety, 3.97 avoidance)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **30** fresh-chat runs of **Mistral Large 3 2512** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/mistral-large#compare)
 
 MBTI-style type
 
@@ -310,6 +328,8 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 
 ## Sources
 
+- [Mistral Large 3 2512 findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/mistralai--mistral-large-2512.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [What Personality Type Are Open-Source AI Models? (12 Models Tested)](https://agent-tune.com/research/what-personality-type-are-open-source-models)
@@ -325,16 +345,16 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). Mistral Large personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/mistral-large
+Huang, B. (2026, December 30). Mistral Large 3 2512 personality and political views [Model profile]. AgentTune. https://agent-tune.com/models/mistral-large
 ```
 
 ```
 @misc{huang2026_model_mistral_large,
   author      = {Huang, Bernard},
-  title       = {Mistral Large personality: what it’s like to work with},
+  title       = {Mistral Large 3 2512 personality and political views},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/mistral-large}
 }
 ```

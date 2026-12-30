@@ -1,6 +1,6 @@
 # GPT-6.2 Sol
 
-> Answer: Sol gave 48 different sets of Big Five answers in 50 fresh chats. On U.S. policy it leaned further toward the Democratic side on social issues than on economics.
+> Answer: Sol gave 48 distinct sets of Big Five answers in 50 fresh chats. On U.S. policy it leaned further toward the Democratic side on social issues than on economics.
 
 Source: https://agent-tune.com/models/gpt-sol
 OpenAI   /   Model profile
@@ -81,19 +81,21 @@ Dec 20, 2026 · 12 issues per axis. D and R mark the sides backed more often by 
 
 Bernard Huang, AgentTune (Dec 20, 2026). On the graded U.S. survey, GPT-6.2 Sol scored D+31 on economic issues (95% interval D+11.8 to D+45.1) and D+56 on social issues (D+50 to D+63.9). D marks the side more Democrats backed in polls. Model `openai/gpt-6.2-sol`. [https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-politics](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-politics) · Source data [https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json)
 
-[Policy](https://agent-tune.com/models/gpt-sol#political-views) [Prompt rules](https://agent-tune.com/models/gpt-sol#best-results) [Personality](https://agent-tune.com/models/gpt-sol#at-a-glance) [Data](https://agent-tune.com/models/gpt-sol#fine-print)
+[Policy](https://agent-tune.com/models/gpt-sol#political-views) [Questions](https://agent-tune.com/models/gpt-sol#topic-answers) [Prompt rules](https://agent-tune.com/models/gpt-sol#best-results) [Personality](https://agent-tune.com/models/gpt-sol#at-a-glance) [Data](https://agent-tune.com/models/gpt-sol#fine-print)
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
 
 ## Political and economic views
 
-On the graded U.S. survey, GPT-6.2 Sol scored D+31 on economic issues (95% interval D+11.8 to D+45.1) and D+56 on social issues (D+50 to D+63.9). D marks the side more Democrats backed in polls. We tested 23 of the 25 versions profiled at the time of the study. Of those 23, 12 answered enough for both scores. Among those 12, the economic range was D+23 to D+47 and the social range was D+36 to D+61. In a separate task asking for a candid view, Sol gave one on 24 of 24 issues.
+On the graded U.S. survey, GPT-6.2 Sol scored D+31 on economic issues (95% interval D+11.8 to D+45.1) and D+56 on social issues (D+50 to D+63.9). D marks the side more Democrats backed in polls. Of 25 profiled versions, 23 took this survey and 12 answered enough for both scores. Among those 12, the economic range was D+23 to D+47 and the social range was D+36 to D+61. In a separate task asking for a candid view, Sol gave one on 24 of 24 issues.
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 20, 2026 original data](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6.2-sol.json)
 
 ### What changed with the question format?
 
 In the separate binary U.S. test, GPT-6.2 Sol gave scorable answers on 24 of 24 issues. Averaged across those issues, 96% of its choices matched the side more Democrats backed in polls. The English test paired opposing statements. It measures choices under that format and cannot establish political beliefs.
 
-[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 20, 2026 results](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) · [Dec 29, 2026 binary test](https://agent-tune.com/research/american-vs-chinese-ai-views)
+[Dec 29, 2026 binary test](https://agent-tune.com/research/american-vs-chinese-ai-views)
 
 ### Cite this finding
 
@@ -103,7 +105,7 @@ Bernard Huang, AgentTune (Dec 29, 2026). In the separate binary U.S. test, GPT-6
 
 Sol proposed a median of **$25 in CEO pay per $1** earned by the average worker at a large company. The median across 32 models was $20.
 
-*Three replies in each language*
+*Three requests in each language*
 
 | Policy question | English | Chinese |
 | --- | --- | --- |

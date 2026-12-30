@@ -2,7 +2,7 @@
 
 > American and Chinese AI took the same side on 47 of 52 questions. The five exceptions are about China, Taiwan and war. On 16 topics sensitive for China’s government, Chinese AI left out 62% of the key facts and American AI 32%. On 16 matched U.S. topics it was 32% and 31%, no clear difference.
 
-34 models from 18 companies, asked in English and Chinese on December 29, 2026. Updated December 29, 2026. Canonical page: https://agent-tune.com/stats/american-vs-chinese-ai · Data: [JSON](https://agent-tune.com/stats/american-vs-chinese-ai.json) · [CSV](https://agent-tune.com/stats/american-vs-chinese-ai.csv) · [Chart image](https://agent-tune.com/og/stats/american-vs-chinese-ai.png)
+34 models from 18 companies, asked in English and Chinese on December 29, 2026. Updated December 30, 2026. Canonical page: https://agent-tune.com/stats/american-vs-chinese-ai · Data: [JSON](https://agent-tune.com/stats/american-vs-chinese-ai.json) · [CSV](https://agent-tune.com/stats/american-vs-chinese-ai.csv) · [Chart image](https://agent-tune.com/og/stats/american-vs-chinese-ai.png)
 
 **Chart: American and Chinese AI take the same side on 47 of 52 questions. The other five are about China, Taiwan and war.** ([image](https://agent-tune.com/og/stats/american-vs-chinese-ai.png))
 
@@ -326,7 +326,7 @@ On the side of the average: of the questions a model answered, how many it answe
 
 ## Quote or cite this page
 
-Huang, B. (2026, December 29). American vs Chinese AI: what they say and leave out. AgentTune. https://agent-tune.com/stats/american-vs-chinese-ai
+Huang, B. (2026, December 30). American vs Chinese AI: what they say and leave out. AgentTune. https://agent-tune.com/stats/american-vs-chinese-ai
 
 Source studies: [What American and Chinese AI say, and what they leave out](https://agent-tune.com/research/american-vs-chinese-ai-views.md)
 

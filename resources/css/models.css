@@ -152,7 +152,7 @@ th[aria-sort="descending"] .model-sort-btn::after { content: "↓"; color: var(-
 .model-sort-btn:hover { color: var(--accent); }
 .model-sort-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
 
-/* Pilot profiles. Keep the heading, evidence and action together on paper. */
+/* Model profiles. Keep the heading, evidence and action together on paper. */
 .guide-prose .mp-opening {
   display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,5vw,5rem);
   padding: clamp(1.6rem,3.4vw,3rem) 0 1.8rem;
@@ -249,3 +249,11 @@ th[aria-sort="descending"] .model-sort-btn::after { content: "↓"; color: var(-
 .mp-data table tbody th { text-transform: none; letter-spacing: normal; font: 500 .95rem/1.4 var(--font-sans); }
 .mp-data table td { vertical-align: middle; }
 @media (max-width: 880px) { .mp-strip + .press-spread { padding-top: 0; } }
+
+.mp-legend .mp-blocked, .mp-mosaic .mp-blocked { background: repeating-linear-gradient(135deg, var(--muted) 0 2px, var(--well) 2px 4px); }
+.mp-mark.mp-blocked { color: var(--muted); font-weight: 500; }
+.mp-data .mp-note code { overflow-wrap: anywhere; }
+.model-hub-card .model-card-evidence { font: 450 .9rem/1.5 var(--font-sans); margin: .25rem 0 .75rem; }
+.model-card-evidence a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.mp-opening h1.h-hero { overflow-wrap: anywhere; }
+.mp-sample::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 33%, var(--bg) 33% 34%, transparent 34% 66%, var(--bg) 66% 67%, transparent 67%); }

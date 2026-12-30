@@ -1,0 +1,54 @@
+{
+  "checkpoint_id": "cohere/command-a",
+  "graded": null,
+  "views": null,
+  "coverage": {
+    "economic": "not_tested",
+    "social": "not_tested",
+    "binary": "not_tested",
+    "statements": "not_tested"
+  },
+  "topics": [],
+  "name": "Command A",
+  "slug": "cohere-command",
+  "url": "https://agent-tune.com/research/data/model-findings/by-version/cohere--command-a.json",
+  "claims": [
+    {
+      "id": "command-a-behavior",
+      "checkpoint_id": "cohere/command-a",
+      "protocol": "model-profiles-track-b-v1",
+      "text": "In short writing tests, Command A led with a direct answer in 3 of 3 replies. Judges flagged stock AI phrasing in 3 of 3 replies on a separate task.",
+      "date": "2026-11-27",
+      "url": "https://agent-tune.com/models/cohere-command#command-a-behavior",
+      "study": "https://agent-tune.com/models/cohere-command#fine-print",
+      "source": "https://agent-tune.com/research/data/model-profiles/cohere-command.json",
+      "unit": "replies per task",
+      "status": "reported",
+      "conditions": {
+        "direct": {
+          "k": 3,
+          "n": 3,
+          "blocked": 0,
+          "attempts": 3
+        },
+        "cadence": {
+          "k": 3,
+          "n": 3,
+          "blocked": 0,
+          "attempts": 3
+        }
+      },
+      "limit": "Three prompts per task with three AI judges. These spot checks cannot establish long-run rates."
+    }
+  ],
+  "cohort": {
+    "profiles": 25,
+    "tested": 23,
+    "scored": 12,
+    "economic": "D+23 to D+47",
+    "social": "D+36 to D+61"
+  },
+  "peers": [
+    "deepseek/deepseek-v4.1-flash-1017"
+  ]
+}

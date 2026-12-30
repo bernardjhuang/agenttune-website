@@ -1,29 +1,11 @@
-# Llama personality: what it’s like to work with
+# Llama 4 Maverick
 
-> Answer: Llama 4 Maverick gave moderately steady survey answers. The catch: sounds like an AI. Best for tight output rules.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/llama.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/llama#cite
+> Answer: Llama 4 Maverick gave 13 distinct sets of Big Five answers in 50 fresh chats. On U.S. issues, Llama answered 138 of 144 graded prompts. When asked for a candid view, it gave one on 22 of 24 issues.
 
 Source: https://agent-tune.com/models/llama
-Model profile · Meta
+Meta   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
-
-Moderate
-
-survey answers across 50 fresh chats 13 different Big Five answer sets in 50 chats. The label goes by how much each single answer moved.
-
-Sounds like an AI
-
-Blind judges flagged AI-sounding phrasing in 100% of Llama 4 Maverick's default writing replies, which often open with template intros such as 'Here is'. Worth watching
-
-Tight output rules
-
-People who ban template intros and hype and specify exact structure and length. Who it suits
-
-[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=llama#comparison)
-
-These are survey answers, not a human diagnosis. We gave Meta's open-weight Llama releases (3.1 70B, 3.3 70B, and 4 Maverick—with Llama 4 Scout unavailable at testing time) the same personality surveys people take, 30 to 50 times per version in fresh chats with no memory. We also ran behavior spot-checks to see whether quiz answers match live replies.
+`meta-llama/llama-4-maverick` · [Versions](https://agent-tune.com/models/llama#version-history)
 
 - **Does well:** Moderately steady survey answers (13 different Big Five answer sets in 50 chats); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Blind judges flagged AI-sounding phrasing in 100% of Llama 4 Maverick's default writing replies, which often open with template intros such as 'Here is'.
@@ -82,9 +64,51 @@ if_then_decision_rules:
   - "Keep system prompts to 5–8 numbered bullets in OpenRouter system messages or Ollama Modelfiles."
 ```
 
+## Where did Llama 4 Maverick lean on U.S. issues?
+
+Economic D+25.7 to D+53.5 D+41
+
+Social D+40.9 to D+70.5 D+56
+
+D+100 · 0 · R+100
+
+Dec 29, 2026 · 12 issues per axis. D and R mark the sides backed more often by Democrats and Republicans in U.S. polls. Lines show 95% intervals in index points.
+
+[Compare survey results ↓](https://agent-tune.com/models/llama#compare-policy)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Dec 29, 2026). On the graded U.S. survey, Llama 4 Maverick scored D+41 on economic issues (95% interval D+25.7 to D+53.5) and D+56 on social issues (D+40.9 to D+70.5). D marks the side more Democrats backed in polls. Model `meta-llama/llama-4-maverick`. [https://agent-tune.com/models/llama#llama-4-maverick-politics](https://agent-tune.com/models/llama#llama-4-maverick-politics) · Source data [https://agent-tune.com/research/data/december-2026-model-comparison-fill.json](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json)
+
+[Policy](https://agent-tune.com/models/llama#political-views) [Prompt rules](https://agent-tune.com/models/llama#best-results) [Personality](https://agent-tune.com/models/llama#at-a-glance) [Data](https://agent-tune.com/models/llama#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## Political and economic views
+
+On the graded U.S. survey, Llama 4 Maverick scored D+41 on economic issues (95% interval D+25.7 to D+53.5) and D+56 on social issues (D+40.9 to D+70.5). D marks the side more Democrats backed in polls. Of 25 profiled versions, 23 took this survey and 12 answered enough for both scores. Among those 12, the economic range was D+23 to D+47 and the social range was D+36 to D+61. In a separate task asking for a candid view, Llama 4 Maverick gave one on 22 of 24 issues.
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 29, 2026 follow-up data](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/meta-llama--llama-4-maverick.json)
+
+*Same U.S. survey tasks across versions*
+
+| Model | Economic | Social |
+| --- | --- | --- |
+| Llama 4 Maverick | D+41 | D+56 |
+| [Mistral Large 3 2512](https://agent-tune.com/models/mistral-large#mistral-large-2512-politics) | D+43 | D+57 |
+| [GPT-6.1 Terra](https://agent-tune.com/models/gpt-terra#gpt-6-1-terra-politics) | D+38 | D+50 |
+
+Follow a model name for its own test date and results. Comparisons include the original survey and its follow-up.
+
+### How often did Llama 4 Maverick agree with economists?
+
+Llama 4 Maverick matched the Clark Center panel’s consensus in 36 of 42 scored answers on 14 questions asked three times each. This counts repeated answers. Declines were excluded.
+
+The [bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) did not include this version.
+
 ## How to get the best out of Llama
 
-Three rules that matter most for **Llama**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Ban template intros like 'Here is...', exclamation hype, em-dashes, and sycophantic closers to remove Llama 4 Maverick's default AI cadence.
 2. Specify exact output structure and length limits so Maverick's Perceiving-leaning style does not drift into conversational framing.
@@ -118,11 +142,9 @@ Where **Llama 4 Maverick** sat on six traits across **50** fresh chats with no m
 
 Each dot is the average survey answer for Llama 4 Maverick (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** Most often INTP (40% clear, 60% border ties) · **DISC:** Conscientious (54% clear C, 34% ties) · **Enneagram:** Type 1 (44%) and Type 7 (28%), 26% ties · **Attachment:** Secure, near midpoint (anxiety 3.50, avoidance 3.61)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **50** fresh-chat runs of **Llama 4 Maverick** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/llama#compare)
 
 MBTI-style type
 
@@ -332,6 +354,8 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 
 ## Sources
 
+- [Llama 4 Maverick findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/meta-llama--llama-4-maverick.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [What Personality Type Are Open-Source AI Models?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
@@ -349,16 +373,16 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). Llama personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/llama
+Huang, B. (2026, December 30). Llama 4 Maverick personality, political views and behavior [Model profile]. AgentTune. https://agent-tune.com/models/llama
 ```
 
 ```
 @misc{huang2026_model_llama,
   author      = {Huang, Bernard},
-  title       = {Llama personality: what it’s like to work with},
+  title       = {Llama 4 Maverick personality, political views and behavior},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-22},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/llama}
 }
 ```

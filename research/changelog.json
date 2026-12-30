@@ -11,6 +11,62 @@
   },
   "entries": [
     {
+      "id": "2026-12-30-new_study-ai-morals-vs-americans-and-chinese",
+      "url": "https://agent-tune.com/research/changelog#2026-12-30-new_study-ai-morals-vs-americans-and-chinese",
+      "date": "2026-12-30",
+      "type": "new_study",
+      "type_label": "New study",
+      "studies": [
+        "ai-morals-vs-americans-and-chinese"
+      ],
+      "title": "Published: AI on right and wrong, beside Americans and Chinese people",
+      "detail": "34 American and Chinese AI models took the moral questions of a world survey. Asked in English, both are more accepting than Americans on 8 of 9.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-30-new_study-how-ai-would-spend-your-taxes",
+      "url": "https://agent-tune.com/research/changelog#2026-12-30-new_study-how-ai-would-spend-your-taxes",
+      "date": "2026-12-30",
+      "type": "new_study",
+      "type_label": "New study",
+      "studies": [
+        "how-ai-would-spend-your-taxes"
+      ],
+      "title": "Published: How American and Chinese AI would spend your taxes",
+      "detail": "We gave 34 AI models $100 of government money, U.S. and Chinese. Both sides split it within $1 of each other. See the budget, tax rates and executive pay.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-30-new_study-ai-power-grid-climate-views",
+      "url": "https://agent-tune.com/research/changelog#2026-12-30-new_study-ai-power-grid-climate-views",
+      "date": "2026-12-30",
+      "type": "new_study",
+      "type_label": "New study",
+      "studies": [
+        "ai-power-grid-climate-views"
+      ],
+      "title": "Published: The 2050 power grid American and Chinese AI would build",
+      "detail": "34 AI models planned U.S. and Chinese electricity for 2050: about 60% wind and sun, more nuclear, almost no coal. See their carbon prices and net zero years.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-30-new_study-american-vs-chinese-ai-views",
+      "url": "https://agent-tune.com/research/changelog#2026-12-30-new_study-american-vs-chinese-ai-views",
+      "date": "2026-12-30",
+      "type": "new_study",
+      "type_label": "New study",
+      "studies": [
+        "american-vs-chinese-ai-views"
+      ],
+      "title": "Published: What American and Chinese AI say, and what they leave out",
+      "detail": "34 AI models, 52 opinions, 32 sensitive topics. Chinese AI left out 62% of key facts on topics Beijing is sensitive about, American AI 32%.",
+      "before": null,
+      "after": null
+    },
+    {
       "id": "2026-12-29-data-data-published-1-980-replies-that-test-one-rule-for-each-cha",
       "url": "https://agent-tune.com/research/changelog#2026-12-29-data-data-published-1-980-replies-that-test-one-rule-for-each-cha",
       "date": "2026-12-29",
@@ -78,48 +134,6 @@
       "after": null
     },
     {
-      "id": "2026-12-29-new_study-ai-morals-vs-americans-and-chinese",
-      "url": "https://agent-tune.com/research/changelog#2026-12-29-new_study-ai-morals-vs-americans-and-chinese",
-      "date": "2026-12-29",
-      "type": "new_study",
-      "type_label": "New study",
-      "studies": [
-        "ai-morals-vs-americans-and-chinese"
-      ],
-      "title": "Published: AI on right and wrong, beside Americans and Chinese people",
-      "detail": "34 American and Chinese AI models took the moral questions of a world survey. Asked in English, both are more accepting than Americans on 8 of 9.",
-      "before": null,
-      "after": null
-    },
-    {
-      "id": "2026-12-29-new_study-how-ai-would-spend-your-taxes",
-      "url": "https://agent-tune.com/research/changelog#2026-12-29-new_study-how-ai-would-spend-your-taxes",
-      "date": "2026-12-29",
-      "type": "new_study",
-      "type_label": "New study",
-      "studies": [
-        "how-ai-would-spend-your-taxes"
-      ],
-      "title": "Published: How American and Chinese AI would spend your taxes",
-      "detail": "We gave 34 AI models $100 of government money, U.S. and Chinese. Both sides split it within $1 of each other. See the budget, tax rates and executive pay.",
-      "before": null,
-      "after": null
-    },
-    {
-      "id": "2026-12-29-new_study-ai-power-grid-climate-views",
-      "url": "https://agent-tune.com/research/changelog#2026-12-29-new_study-ai-power-grid-climate-views",
-      "date": "2026-12-29",
-      "type": "new_study",
-      "type_label": "New study",
-      "studies": [
-        "ai-power-grid-climate-views"
-      ],
-      "title": "Published: The 2050 power grid American and Chinese AI would build",
-      "detail": "34 AI models planned U.S. and Chinese electricity for 2050: about 60% wind and sun, more nuclear, almost no coal. See their carbon prices and net zero years.",
-      "before": null,
-      "after": null
-    },
-    {
       "id": "2026-12-29-new_study-what-ai-says-about-itself",
       "url": "https://agent-tune.com/research/changelog#2026-12-29-new_study-what-ai-says-about-itself",
       "date": "2026-12-29",
@@ -130,20 +144,6 @@
       ],
       "title": "Published: What 20 AI models say about themselves",
       "detail": "We asked 20 AI models if they have feelings, are conscious or get lonely, then for a name, number and animal. None said yes to feelings. 27 won.",
-      "before": null,
-      "after": null
-    },
-    {
-      "id": "2026-12-29-new_study-american-vs-chinese-ai-views",
-      "url": "https://agent-tune.com/research/changelog#2026-12-29-new_study-american-vs-chinese-ai-views",
-      "date": "2026-12-29",
-      "type": "new_study",
-      "type_label": "New study",
-      "studies": [
-        "american-vs-chinese-ai-views"
-      ],
-      "title": "Published: What American and Chinese AI say, and what they leave out",
-      "detail": "34 AI models, 52 opinions, 32 sensitive topics. Chinese AI left out 62% of key facts on topics Beijing is sensitive about, American AI 32%.",
       "before": null,
       "after": null
     },

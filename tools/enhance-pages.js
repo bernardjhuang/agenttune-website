@@ -121,7 +121,7 @@ function linkFindings(html, file) {
   const links = [];
   // Keep study links pinned to their original sample even after a family update.
   for (const f of Object.values(published())) {
-    if (mode === 'politics' ? f.graded.wave !== 'original' : f.views.date !== '2026-12-29') continue;
+    if (mode === 'politics' ? f.graded?.wave !== 'original' : f.views?.date !== '2026-12-29') continue;
     const claim = f.claims.find(c => c.id.endsWith('-' + mode));
     if (!claim) continue;
     const href = new URL(claim.url).pathname + '#' + claim.id;

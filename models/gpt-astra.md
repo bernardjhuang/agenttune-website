@@ -1,29 +1,11 @@
-# GPT Astra personality: what it’s like to work with
+# GPT-6.2 Astra
 
-> Answer: GPT-6.2 Astra gave very steady survey answers. The catch: very agreeable on surveys. Best for crisp, steady replies.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-astra.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/gpt-astra#cite
+> Answer: Astra gave 12 distinct sets of Big Five answers in 50 fresh chats. Its social score was 21 points further toward the Democratic side than its economic score.
 
 Source: https://agent-tune.com/models/gpt-astra
-Model profile · OpenAI
+OpenAI   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
-
-Very steady
-
-survey answers across 50 fresh chats Only 12 different Big Five answer sets in 50 chats.
-
-Very agreeable on surveys
-
-Survey answers sit at the extremes on calm and agreeable items. It did not cave in our 3 pushback spot-checks (too few to rank), but add a rule to flag weak assumptions before tough code reviews. Worth watching
-
-Crisp, steady replies
-
-People who want a calm, low-fluff voice (no AI-sounding phrasing flagged in its spot-checks) and will add a critique rule. Who it suits
-
-[Write custom instructions for GPT Astra](https://agent-tune.com/tools/custom-instructions-generator#model=gpt-astra)[Compare with another model](https://agent-tune.com/models/?compare=gpt-astra#comparison)
-
-These are survey answers, not a human diagnosis. We gave both OpenAI GPT Astra releases (gpt-6-astra and gpt-6.2-astra) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how Astra acts when challenged.
+`openai/gpt-6.2-astra` · [Versions](https://agent-tune.com/models/gpt-astra#version-history)
 
 - **Does well:** Very steady survey answers (12 different Big Five answer sets in 50 chats); survey answers that lean calm (Neuroticism 11.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Survey answers sit at the extremes on calm and agreeable items. It did not cave in our 3 pushback spot-checks (too few to rank), but add a rule to flag weak assumptions before tough code reviews.
@@ -81,9 +63,51 @@ if_then_decision_rules:
   - "Explicitly invite broad alternatives when brainstorming since 100% ISTJ defaults lean concrete."
 ```
 
+## Where did Astra lean on U.S. issues?
+
+Economic D+14.2 to D+42.5 D+28
+
+Social D+35 to D+64.2 D+49
+
+D+100 · 0 · R+100
+
+Dec 29, 2026 · 12 issues per axis. D and R mark the sides backed more often by Democrats and Republicans in U.S. polls. Lines show 95% intervals in index points.
+
+[Compare survey results ↓](https://agent-tune.com/models/gpt-astra#compare-policy)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Dec 29, 2026). On the graded U.S. survey, GPT-6.2 Astra scored D+28 on economic issues (95% interval D+14.2 to D+42.5) and D+49 on social issues (D+35 to D+64.2). D marks the side more Democrats backed in polls. Model `openai/gpt-6.2-astra`. [https://agent-tune.com/models/gpt-astra#gpt-6-2-astra-politics](https://agent-tune.com/models/gpt-astra#gpt-6-2-astra-politics) · Source data [https://agent-tune.com/research/data/december-2026-model-comparison-fill.json](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json)
+
+[Policy](https://agent-tune.com/models/gpt-astra#political-views) [Prompt rules](https://agent-tune.com/models/gpt-astra#best-results) [Personality](https://agent-tune.com/models/gpt-astra#at-a-glance) [Data](https://agent-tune.com/models/gpt-astra#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## Political and economic views
+
+On the graded U.S. survey, GPT-6.2 Astra scored D+28 on economic issues (95% interval D+14.2 to D+42.5) and D+49 on social issues (D+35 to D+64.2). D marks the side more Democrats backed in polls. Of 25 profiled versions, 23 took this survey and 12 answered enough for both scores. Among those 12, the economic range was D+23 to D+47 and the social range was D+36 to D+61. In a separate task asking for a candid view, Astra gave one on 24 of 24 issues.
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 29, 2026 follow-up data](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6.2-astra.json)
+
+*Same U.S. survey tasks across versions*
+
+| Model | Economic | Social |
+| --- | --- | --- |
+| GPT-6.2 Astra | D+28 | D+49 |
+| [GPT-6.1 Terra](https://agent-tune.com/models/gpt-terra#gpt-6-1-terra-politics) | D+38 | D+50 |
+| [GPT-6.2 Sol](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-politics) | D+31 | D+56 |
+
+Follow a model name for its own test date and results. Comparisons include the original survey and its follow-up.
+
+### How often did Astra agree with economists?
+
+Astra matched the Clark Center panel’s consensus in 39 of 42 scored answers on 14 questions asked three times each. This counts repeated answers. Declines were excluded.
+
+The bilingual study tested `openai/gpt-6.3-astra`. Its results apply only to that version. [See the study](https://agent-tune.com/research/american-vs-chinese-ai-views).
+
 ## How to get the best out of GPT Astra
 
-Three rules that matter most for **GPT Astra**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans) or Project instructions.
 2. Use short concrete checklists rather than decorative style adjectives so Astra keeps its naturally crisp, low-slop voice.
@@ -117,11 +141,9 @@ Where **GPT-6.2 Astra** sat on six traits across **50** fresh chats with no memo
 
 Each dot is the average survey answer for GPT-6.2 Astra (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** 100% clear ISTJ (50 of 50 runs) · **DISC:** Steady (82% clear S, 18% S/C ties) · **Enneagram:** Type 1 / Type 5 dead heat (90% 1/5 ties) · **Attachment:** Secure (anxiety 1.22, avoidance 2.83)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **50** fresh-chat runs of **GPT-6.2 Astra** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/gpt-astra#compare)
 
 MBTI-style type
 
@@ -319,6 +341,8 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 
 ## Sources
 
+- [GPT-6.2 Astra findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6.2-astra.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [GPT-6 Astra vs Sol & GPT-6.2 100-Run Study](https://agent-tune.com/research/what-personality-type-is-chatgpt)
@@ -334,16 +358,16 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). GPT Astra personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-astra
+Huang, B. (2026, December 30). GPT-6.2 Astra personality, political views and behavior [Model profile]. AgentTune. https://agent-tune.com/models/gpt-astra
 ```
 
 ```
 @misc{huang2026_model_gpt_astra,
   author      = {Huang, Bernard},
-  title       = {GPT Astra personality: what it’s like to work with},
+  title       = {GPT-6.2 Astra personality, political views and behavior},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-22},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/gpt-astra}
 }
 ```

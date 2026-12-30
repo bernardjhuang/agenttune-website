@@ -2,7 +2,7 @@
 
 > 307 sourced statistics and 68 charts on how ChatGPT, Claude, Gemini and other AI models behave: politics, personality, flattery and rules.
 
-Updated December 29, 2026. Canonical page: https://agent-tune.com/stats/ · Data: [JSON](https://agent-tune.com/stats/index.json) · [CSV](https://agent-tune.com/stats/all.csv) · Every model’s results, one row per measure: [JSON](https://agent-tune.com/stats/models.json) · [CSV](https://agent-tune.com/stats/models.csv)
+Updated December 30, 2026. Canonical page: https://agent-tune.com/stats/ · Data: [JSON](https://agent-tune.com/stats/index.json) · [CSV](https://agent-tune.com/stats/all.csv) · Every model’s results, one row per measure: [JSON](https://agent-tune.com/stats/models.json) · [CSV](https://agent-tune.com/stats/models.csv)
 
 Three of the 307 appear on two pages, so these lists have 310 rows.
 
@@ -418,4 +418,4 @@ All 20 writing samples from Llama 4 Maverick and Llama 4 Scout were flagged as A
 
 ## Cite
 
-Huang, B. (2026, December 29). AI psychology statistics. AgentTune. https://agent-tune.com/stats/
+Huang, B. (2026, December 30). AI psychology statistics. AgentTune. https://agent-tune.com/stats/

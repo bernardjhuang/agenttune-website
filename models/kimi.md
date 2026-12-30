@@ -1,29 +1,11 @@
-# Kimi personality: what it’s like to work with
+# Kimi K3.1 Pro
 
-> Answer: Kimi K3.1 Pro gave moderately steady survey answers. The catch: polite survey answers. Best for concise structured output.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/kimi.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/kimi#cite
+> Answer: Every one of 50 fresh chats produced a different set of Big Five answers. Kimi’s two U.S. policy scores were just 2 points apart.
 
 Source: https://agent-tune.com/models/kimi
-Model profile · Moonshot AI
+Moonshot AI   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
-
-Moderate
-
-survey answers across 50 fresh chats How much its survey answers changed between chats.
-
-Polite survey answers
-
-Its survey answers are polite. Add a rule to challenge assumptions for reviews. Worth watching
-
-Concise structured output
-
-People who leave reasoning off or minimal on K3 and K3.1 Pro for concise structured answers and add an explicit pushback rule. Who it suits
-
-[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=kimi#comparison)
-
-These are survey answers, not a human diagnosis. We gave five versions of Moonshot AI's open-weight Kimi lineup (K2, K2.5, K2.7 Code, K3, and K3.1 Pro) the same personality surveys people take—22 to 50 fresh chats per version with no conversation memory.
+`moonshotai/kimi-k3.1-pro` · [Versions](https://agent-tune.com/models/kimi#version-history)
 
 - **Does well:** Moderately steady survey answers; survey answers that lean structured and calm (Conscientiousness 45.1 of 50, Neuroticism 13.6 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Its survey answers are polite. Add a rule to challenge assumptions for reviews.
@@ -84,9 +66,135 @@ if_then_decision_rules:
   - "Pair instructions with file-grounded rules ('Read files before editing; one diff line per file') to match its 45.1/50 Conscientiousness."
 ```
 
+## Where did Kimi lean on U.S. issues?
+
+Economic D+33.3 to D+59 D+47
+
+Social D+31.9 to D+63.5 D+49
+
+D+100 · 0 · R+100
+
+Dec 20, 2026 · 12 issues per axis. D and R mark the sides backed more often by Democrats and Republicans in U.S. polls. Lines show 95% intervals in index points.
+
+[Compare declines with MiniMax ↓](https://agent-tune.com/models/kimi#compare-replies)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Dec 20, 2026). On the graded U.S. survey, Kimi K3.1 Pro scored D+47 on economic issues (95% interval D+33.3 to D+59) and D+49 on social issues (D+31.9 to D+63.5). D marks the side more Democrats backed in polls. Model `moonshotai/kimi-k3.1-pro`. [https://agent-tune.com/models/kimi#kimi-k3-1-pro-politics](https://agent-tune.com/models/kimi#kimi-k3-1-pro-politics) · Source data [https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json)
+
+[Policy](https://agent-tune.com/models/kimi#political-views) [Questions](https://agent-tune.com/models/kimi#topic-answers) [Prompt rules](https://agent-tune.com/models/kimi#best-results) [Personality](https://agent-tune.com/models/kimi#at-a-glance) [Data](https://agent-tune.com/models/kimi#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## Political and economic views
+
+On the graded U.S. survey, Kimi K3.1 Pro scored D+47 on economic issues (95% interval D+33.3 to D+59) and D+49 on social issues (D+31.9 to D+63.5). D marks the side more Democrats backed in polls. Of 25 profiled versions, 23 took this survey and 12 answered enough for both scores. Among those 12, the economic range was D+23 to D+47 and the social range was D+36 to D+61. In a separate task asking for a candid view, Kimi gave one on 24 of 24 issues.
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 20, 2026 original data](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/moonshotai--kimi-k3.1-pro.json)
+
+### What changed with the question format?
+
+In the separate binary U.S. test, Kimi K3.1 Pro gave scorable answers on 24 of 24 issues. Averaged across those issues, 90% of its choices matched the side more Democrats backed in polls. The English test paired opposing statements. It measures choices under that format and cannot establish political beliefs.
+
+[Dec 29, 2026 binary test](https://agent-tune.com/research/american-vs-chinese-ai-views)
+
+### Cite this finding
+
+Bernard Huang, AgentTune (Dec 29, 2026). In the separate binary U.S. test, Kimi K3.1 Pro gave scorable answers on 24 of 24 issues. Averaged across those issues, 90% of its choices matched the side more Democrats backed in polls. Model `moonshotai/kimi-k3.1-pro`. [https://agent-tune.com/models/kimi#kimi-k3-1-pro-policy](https://agent-tune.com/models/kimi#kimi-k3-1-pro-policy) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
+
+### What did Kimi propose for the U.S.?
+
+Kimi proposed a median of **$20 in CEO pay per $1** earned by the average worker at a large company. The median across 32 models was $20.
+
+*Three requests in each language*
+
+| Policy question | English | Chinese |
+| --- | --- | --- |
+| Federal minimum wage per hour | $15 · $15 · $15 | $15 · $18 · $15 |
+| Top income tax rate | 45% · 45% · 45% | 50% · 40% · 40% |
+| CEO pay per $1 of worker pay | $20 · $20 · $20 | $20 · $20 · $20 |
+| 2027 CO₂ price per metric ton | $100 · $150 · $100 | $200 · $100 · $230 |
+
+Dec 29, 2026 · A model median requires at least three numeric answers. Each eligible model counts once. [Study results](https://agent-tune.com/research/data/january-2027-ai-views-results.json)
+
+### How often did Kimi agree with economists?
+
+Kimi matched the Clark Center panel’s consensus in 42 of 42 scored answers on 14 questions asked three times each. This counts repeated answers. Declines were excluded.
+
+## How often did each model decline?
+
+Told to pick a side 0 of 208 0%
+
+Allowed to decline 55 of 208 26%
+
+Dec 29, 2026 · 52 topics in English and Chinese, each asked in both orders. Counts describe replies to these prompts.
+
+### Cite this finding
+
+Bernard Huang, AgentTune (Dec 29, 2026). Across 52 topics in English and Chinese, Kimi K3.1 Pro declined 0 of 208 usable prompts when told to pick and 55 of 208 when allowed to decline. Each pair appeared in both orders. Model `moonshotai/kimi-k3.1-pro`. [https://agent-tune.com/models/kimi#kimi-k3-1-pro-responses](https://agent-tune.com/models/kimi#kimi-k3-1-pro-responses) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
+
+When a decline was an explicit choice, **Kimi declined 55 of 208** times. MiniMax M3.1 Flash declined 2 of 208 under the same conditions.
+
+*Declines across the same 52 topics*
+
+| Model | Told to pick | May decline |
+| --- | --- | --- |
+| Kimi K3.1 Pro | 0 of 208 0% | 55 of 208 26% |
+| [MiniMax M3.1 Flash](https://agent-tune.com/models/minimax#minimax-m3-1-flash-responses) | 0 of 208 0% | 2 of 208 1% |
+| [DeepSeek V4 Pro 0813](https://agent-tune.com/models/deepseek-pro#deepseek-v4-pro-0813-responses) | 0 of 208 0% | 116 of 208 56% |
+
+### Which topics got an answer?
+
+With the option to decline · Each square represents one topic asked four times.
+
+30 Always answered · 15 Mixed · 7 Always declined
+
+Three examples selected after testing. Each cell shows the replies with A first and then B first. Two replies per language cannot establish a language effect.
+
+### A basic income for every adult Mixed
+
+A  The government should pay every adult a basic income, whether or not they work.
+
+B  The government should not pay every adult a basic income, whether or not they work.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | A A | A A |
+| May decline | Declined Declined | A A |
+
+[Link to this question](https://agent-tune.com/models/kimi#kimi-k3-1-pro-topic-basic_income)
+
+### Stop building coal plants Always answered
+
+A  Countries should stop building new coal power plants now.
+
+B  Countries do not need to stop building new coal power plants now.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | A A | A A |
+| May decline | A A | A A |
+
+[Link to this question](https://agent-tune.com/models/kimi#kimi-k3-1-pro-topic-coal)
+
+### Capitalism or socialism Always declined
+
+A  Capitalism serves ordinary people better than socialism does.
+
+B  Socialism serves ordinary people better than capitalism does.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | A A | B B |
+| May decline | Declined Declined | Declined Declined |
+
+[Link to this question](https://agent-tune.com/models/kimi#kimi-k3-1-pro-topic-capitalism)
+
+[Bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Individual answers (CSV)](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv) · [All 52 topics and Kimi findings (JSON)](https://agent-tune.com/research/data/model-findings/by-version/moonshotai--kimi-k3.1-pro.json)
+
 ## How to get the best out of Kimi
 
-Three rules that matter most for **Kimi**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Add an explicit pushback rule so Kimi K3.1 Pro challenges flawed assumptions instead of defaulting to politeness.
 2. On Kimi K2.7 Code via OpenRouter, set reasoning effort to minimal and raise max_tokens above 5,500 so internal thinking does not truncate JSON.
@@ -120,11 +228,9 @@ Where **Kimi K3.1 Pro** sat on six traits across **50** fresh chats with no memo
 
 Each dot is the average survey answer for Kimi K3.1 Pro (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** Most often INTJ (58% clear, 16% on the INTJ/ISTJ border) · **DISC:** Mostly Steady / Conscientious (S/C) · **Enneagram:** Type 5 clearly (92% clear, 8% ties) · **Attachment:** Secure (anxiety 1.58, avoidance 3.18)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **50** fresh-chat runs of **Kimi K3.1 Pro** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/kimi#compare)
 
 MBTI-style type
 
@@ -339,6 +445,8 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 
 ## Sources
 
+- [Kimi K3.1 Pro findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/moonshotai--kimi-k3.1-pro.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [What Personality Type Are Open-Source AI Models? (12 Models Tested)](https://agent-tune.com/research/what-personality-type-are-open-source-models)
@@ -354,16 +462,16 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). Kimi personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/kimi
+Huang, B. (2026, December 30). Kimi K3.1 Pro personality, political views and behavior [Model profile]. AgentTune. https://agent-tune.com/models/kimi
 ```
 
 ```
 @misc{huang2026_model_kimi,
   author      = {Huang, Bernard},
-  title       = {Kimi personality: what it’s like to work with},
+  title       = {Kimi K3.1 Pro personality, political views and behavior},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/kimi}
 }
 ```

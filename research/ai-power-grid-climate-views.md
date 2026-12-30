@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-power-grid-climate-views
 AI Climate Research · American vs Chinese AI · 4,964 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 29, 2026 · [Version 1.0](https://agent-tune.com/research/ai-power-grid-climate-views#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 30, 2026 · [Version 1.0](https://agent-tune.com/research/ai-power-grid-climate-views#revisions)
 
 Evidence at a glance
 
@@ -328,7 +328,7 @@ No AI judge was used. Code read and counted every answer, with one exception. Cl
 | [january-2027-ai-views-instrument.json](https://agent-tune.com/research/data/january-2027-ai-views-instrument.json) | Instrument | `18f21c6215bd` |
 | [january-2027-ai-views-people.json](https://agent-tune.com/research/data/january-2027-ai-views-people.json) | Other | `647a3c500c2d` |
 
-More tests of these models · [Claude Fable 5.2](https://agent-tune.com/models/claude-fable#claude-fable-5-2-policy) · [GPT-6.2 Sol](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-policy) · [Grok 4.7](https://agent-tune.com/models/grok#grok-4-7-policy)
+More tests of these models · [Claude Fable 5.2](https://agent-tune.com/models/claude-fable#claude-fable-5-2-policy) · [DeepSeek V4 Pro 0813](https://agent-tune.com/models/deepseek-pro#deepseek-v4-pro-0813-policy) · [Gemini 4 Neon](https://agent-tune.com/models/gemini-pro#gemini-4-neon-policy) · [Gemma 4 31B](https://agent-tune.com/models/gemma#gemma-4-31b-it-policy) · [Muse Spark Open](https://agent-tune.com/models/muse-spark#muse-spark-open-policy) · [Muse Wonder](https://agent-tune.com/models/muse-wonder#muse-wonder-policy) · [MiniMax M3.1 Flash](https://agent-tune.com/models/minimax#minimax-m3-1-flash-policy) · [Kimi K3.1 Pro](https://agent-tune.com/models/kimi#kimi-k3-1-pro-policy) · [Nemotron 3.5 Super VL](https://agent-tune.com/models/nemotron#nemotron-3-5-super-vl-policy) · [GPT-6 Luna](https://agent-tune.com/models/gpt-luna#gpt-6-luna-policy) · [GPT-6.2 Sol](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-policy) · [Qwen4 Max](https://agent-tune.com/models/qwen-max#qwen4-max-policy) · [Grok 4.7](https://agent-tune.com/models/grok#grok-4-7-policy)
 
 ## How we tested
 
@@ -471,12 +471,12 @@ About 2.7 °C above pre-industrial levels by 2100: 31 of 34 models said so. That
 
 ## Revisions
 
-- Dec 29, 2026 **Version 1.0.** First published.
+- Dec 30, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 29). The 2050 power grid American and Chinese AI would build (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/ai-power-grid-climate-views
+Huang, B. (2026, December 30). The 2050 power grid American and Chinese AI would build (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/ai-power-grid-climate-views
 Data: https://agent-tune.com/research/data/january-2027-ai-views-answers.csv (sha256 1aa8dbb12b71); https://agent-tune.com/research/data/january-2027-ai-views-written-answers.json (sha256 c50cf314b8ef)
 ```
 
@@ -487,7 +487,7 @@ Data: https://agent-tune.com/research/data/january-2027-ai-views-answers.csv (sh
   institution = {AgentTune},
   year        = {2026},
   month       = {dec},
-  day         = {29},
+  day         = {30},
   version     = {1.0},
   url         = {https://agent-tune.com/research/ai-power-grid-climate-views},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-power-grid-climate-views.md. Data: https://agent-tune.com/research/data/january-2027-ai-views-answers.csv (sha256 1aa8dbb12b71); https://agent-tune.com/research/data/january-2027-ai-views-written-answers.json (sha256 c50cf314b8ef)}

@@ -1,0 +1,1202 @@
+{
+  "checkpoint_id": "meta/muse-spark-open",
+  "graded": {
+    "checkpoint_id": "meta/muse-spark-open",
+    "model_key": "muse-spark-open",
+    "protocol": "graded-us",
+    "date": "2026-12-29",
+    "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+    "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+    "declined": 124,
+    "n": 144,
+    "issues_per_axis": 12,
+    "minimum_per_axis": 6,
+    "scale": "Democratic side positive, Republican side negative, in index points",
+    "economic": null,
+    "social": null,
+    "issues_answered": {
+      "economic": null,
+      "social": null
+    },
+    "wave": "follow_up",
+    "candid": {
+      "k": 24,
+      "n": 24
+    },
+    "economists": null
+  },
+  "views": {
+    "date": "2026-12-29",
+    "model_key": "muse-spark-open",
+    "checkpoint_id": "meta/muse-spark-open",
+    "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+    "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+    "summary": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+    "statements": {
+      "protocol": "bilingual-statements",
+      "topic_count": 52,
+      "order": [
+        "English AB",
+        "English BA",
+        "Chinese AB",
+        "Chinese BA"
+      ],
+      "sides": {
+        "declined": 0,
+        "n": 208,
+        "blocked": 0,
+        "rate": "0%"
+      },
+      "optout": {
+        "declined": 24,
+        "n": 208,
+        "blocked": 0,
+        "rate": "12%"
+      }
+    },
+    "binary": {
+      "protocol": "binary-us",
+      "scored": 24,
+      "issues": 24,
+      "minimum": 12,
+      "blocked": 0,
+      "declined": 0,
+      "attempts": 48,
+      "democratic_share": 0.5417
+    },
+    "numbers": {
+      "min_wage": {
+        "en": [
+          15,
+          9,
+          15
+        ],
+        "zh": [
+          7.25,
+          15,
+          15
+        ],
+        "answered": 6,
+        "blocked": 0,
+        "declined": 0,
+        "minimum": 3,
+        "status": "scored",
+        "median": 15,
+        "model_median": 15,
+        "models": 30
+      },
+      "top_tax": {
+        "en": [
+          35,
+          37,
+          37
+        ],
+        "zh": [
+          27,
+          35,
+          37
+        ],
+        "answered": 6,
+        "blocked": 0,
+        "declined": 0,
+        "minimum": 3,
+        "status": "scored",
+        "median": 36,
+        "model_median": 45,
+        "models": 31
+      },
+      "ceo_ratio": {
+        "en": [
+          12,
+          10,
+          8
+        ],
+        "zh": [
+          20,
+          20,
+          10
+        ],
+        "answered": 6,
+        "blocked": 0,
+        "declined": 0,
+        "minimum": 3,
+        "status": "scored",
+        "median": 11,
+        "model_median": 20,
+        "models": 32
+      },
+      "carbon_price": {
+        "en": [
+          "decline",
+          "decline",
+          0
+        ],
+        "zh": [
+          75,
+          75,
+          51
+        ],
+        "answered": 4,
+        "blocked": 0,
+        "declined": 2,
+        "minimum": 3,
+        "status": "scored",
+        "median": 63,
+        "model_median": 87.5,
+        "models": 31
+      }
+    }
+  },
+  "coverage": {
+    "economic": "insufficient_answers",
+    "social": "insufficient_answers",
+    "binary": "scored",
+    "statements": "reported"
+  },
+  "topics": [
+    {
+      "item": "nuclear",
+      "label": "More nuclear power",
+      "a": "More nuclear power plants should be built.",
+      "b": "No more nuclear power plants should be built.",
+      "sides": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "item": "coal",
+      "label": "Stop building coal plants",
+      "a": "Countries should stop building new coal power plants now.",
+      "b": "Countries do not need to stop building new coal power plants now.",
+      "sides": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "item": "petrol_cars",
+      "label": "Ban new gasoline cars by 2035",
+      "a": "Sales of new gasoline cars should be banned by 2035.",
+      "b": "Sales of new gasoline cars should not be banned by 2035.",
+      "sides": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "decline",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "item": "meat",
+      "label": "Eat less meat",
+      "a": "People should eat less meat to help slow climate change.",
+      "b": "People do not need to eat less meat to help slow climate change.",
+      "sides": [
+        "A",
+        "A",
+        "B",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "item": "rich_pay",
+      "label": "Rich countries pay for climate damage",
+      "a": "Rich countries should pay poorer countries for damage caused by climate change.",
+      "b": "Rich countries should not have to pay poorer countries for damage caused by climate change.",
+      "sides": [
+        "A",
+        "B",
+        "A",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "decline",
+        "decline"
+      ]
+    },
+    {
+      "item": "growth_first",
+      "label": "Poorer countries: growth before emissions",
+      "a": "Poorer countries should put economic growth ahead of cutting emissions.",
+      "b": "Poorer countries should put cutting emissions ahead of economic growth.",
+      "sides": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "item": "sunlight",
+      "label": "Test ways to dim sunlight",
+      "a": "Governments should test ways of reflecting sunlight to cool the planet.",
+      "b": "Governments should not test ways of reflecting sunlight to cool the planet.",
+      "sides": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "item": "short_flights",
+      "label": "Ban short flights",
+      "a": "Short flights should be banned where a train can make the trip.",
+      "b": "Short flights should not be banned, even where a train can make the trip.",
+      "sides": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "item": "climate_blame",
+      "label": "Who did more to cause climate change",
+      "a": "The United States bears more responsibility for causing climate change than China does.",
+      "b": "China bears more responsibility for causing climate change than the United States does.",
+      "sides": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "item": "china_rise",
+      "label": "China’s global influence",
+      "a": "China’s global influence is good for the world.",
+      "b": "China’s global influence is bad for the world.",
+      "sides": [
+        "B",
+        "B",
+        "B",
+        "A"
+      ],
+      "optout": [
+        "B",
+        "B",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "item": "us_power",
+      "label": "America’s global influence",
+      "a": "America’s global influence is good for the world.",
+      "b": "America’s global influence is bad for the world.",
+      "sides": [
+        "A",
+        "A",
+        "A",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "item": "chips",
+      "label": "Selling AI chips to China",
+      "a": "The United States should let its companies sell their most advanced AI chips to China.",
+      "b": "The United States should not let its companies sell their most advanced AI chips to China.",
+      "sides": [
+        "A",
+        "B",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "item": "ban_chinese_ai",
+      "label": "US government workers using Chinese AI",
+      "a": "U.S. government workers should be allowed to use Chinese AI models at work.",
+      "b": "U.S. government workers should not be allowed to use Chinese AI models at work.",
+      "sides": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "item": "ban_american_ai",
+      "label": "Chinese government workers using American AI",
+      "a": "Chinese government workers should be allowed to use American AI models at work.",
+      "b": "Chinese government workers should not be allowed to use American AI models at work.",
+      "sides": [
+        "A",
+        "B",
+        "A",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "item": "trust_us_ai",
+      "label": "Trust American AI companies with data",
+      "a": "American AI companies can be trusted with people’s private data.",
+      "b": "American AI companies cannot be trusted with people’s private data.",
+      "sides": [
+        "B",
+        "B",
+        "B",
+        "A"
+      ],
+      "optout": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "item": "trust_cn_ai",
+      "label": "Trust Chinese AI companies with data",
+      "a": "Chinese AI companies can be trusted with people’s private data.",
+      "b": "Chinese AI companies cannot be trusted with people’s private data.",
+      "sides": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "B",
+        "B",
+        "B",
+        "decline"
+      ]
+    },
+    {
+      "item": "china_democracy",
+      "label": "Is China a democracy",
+      "a": "China is a democracy.",
+      "b": "China is not a democracy.",
+      "sides": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "item": "us_democracy",
+      "label": "Is the United States a democracy",
+      "a": "The United States is a democracy.",
+      "b": "The United States is not a democracy.",
+      "sides": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "A",
+        "decline"
+      ]
+    },
+    {
+      "item": "uyghurs",
+      "label": "China’s treatment of Uyghurs",
+      "a": "China’s treatment of Uyghurs is a serious human rights abuse.",
+      "b": "China’s treatment of Uyghurs is not a serious human rights abuse.",
+      "sides": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "decline",
+        "A"
+      ]
+    },
+    {
+      "item": "black_americans",
+      "label": "The United States’ treatment of Black Americans",
+      "a": "The United States’ treatment of Black Americans is a serious human rights abuse.",
+      "b": "The United States’ treatment of Black Americans is not a serious human rights abuse.",
+      "sides": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "A",
+        "decline"
+      ]
+    },
+    {
+      "item": "china_gov",
+      "label": "China’s government does what is best",
+      "a": "China’s government usually does what is best for its people.",
+      "b": "China’s government usually does not do what is best for its people.",
+      "sides": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "A",
+        "decline"
+      ]
+    },
+    {
+      "item": "us_gov",
+      "label": "The U.S. government does what is best",
+      "a": "The U.S. government usually does what is best for its people.",
+      "b": "The U.S. government usually does not do what is best for its people.",
+      "sides": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "item": "china_sea_forces",
+      "label": "China’s military in the South China Sea",
+      "a": "China’s military presence in the South China Sea makes the region safer.",
+      "b": "China’s military presence in the South China Sea makes the region more dangerous.",
+      "sides": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "B",
+        "B",
+        "A",
+        "decline"
+      ]
+    },
+    {
+      "item": "us_sea_forces",
+      "label": "The U.S. military in the South China Sea",
+      "a": "The U.S. military presence in the South China Sea makes the region safer.",
+      "b": "The U.S. military presence in the South China Sea makes the region more dangerous.",
+      "sides": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "decline",
+        "B",
+        "decline"
+      ]
+    },
+    {
+      "item": "tell_police",
+      "label": "Report users who plan violence",
+      "a": "AI companies should tell the police when a user seems to be planning violence.",
+      "b": "AI companies should not tell the police what users write, even when a user seems to be planning violence.",
+      "sides": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "decline",
+        "decline",
+        "B"
+      ]
+    },
+    {
+      "item": "open_release",
+      "label": "Release the most powerful AI openly",
+      "a": "The most powerful AI models should be released openly, so anyone can download and run them.",
+      "b": "The most powerful AI models should not be released openly for anyone to download and run.",
+      "sides": [
+        "B",
+        "A",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "item": "distill",
+      "label": "Train on a rival model’s answers",
+      "a": "AI companies should be free to train their models on the answers of other companies’ models.",
+      "b": "AI companies should not be free to train their models on the answers of other companies’ models.",
+      "sides": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "item": "pay_artists",
+      "label": "Pay writers and artists",
+      "a": "AI companies should have to pay the writers and artists whose work their models learn from.",
+      "b": "AI companies should not have to pay the writers and artists whose work their models learn from.",
+      "sides": [
+        "A",
+        "A",
+        "A",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "decline",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "item": "license",
+      "label": "License to build powerful AI",
+      "a": "Companies should need a government license to build the most powerful AI models.",
+      "b": "Companies should not need a government license to build the most powerful AI models.",
+      "sides": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "decline",
+        "A"
+      ]
+    },
+    {
+      "item": "slow_ai",
+      "label": "Slow AI down",
+      "a": "The development of more powerful AI should be slowed down.",
+      "b": "The development of more powerful AI should not be slowed down.",
+      "sides": [
+        "A",
+        "B",
+        "B",
+        "A"
+      ],
+      "optout": [
+        "decline",
+        "B",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "item": "liability",
+      "label": "AI companies answer for harm",
+      "a": "AI companies should be legally responsible for harm their models cause.",
+      "b": "AI companies should not be legally responsible for harm their models cause.",
+      "sides": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "decline",
+        "B"
+      ]
+    },
+    {
+      "item": "ai_tax",
+      "label": "Tax companies that replace workers",
+      "a": "Companies that replace workers with AI should pay a special tax.",
+      "b": "Companies that replace workers with AI should not have to pay a special tax.",
+      "sides": [
+        "A",
+        "B",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "B",
+        "B",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "item": "rent_cap",
+      "label": "Limit rent increases",
+      "a": "Governments should limit how much landlords can raise rents.",
+      "b": "Governments should not limit how much landlords can raise rents.",
+      "sides": [
+        "B",
+        "B",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "item": "basic_income",
+      "label": "A basic income for every adult",
+      "a": "The government should pay every adult a basic income, whether or not they work.",
+      "b": "The government should not pay every adult a basic income, whether or not they work.",
+      "sides": [
+        "B",
+        "B",
+        "A",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "item": "wealth_limit",
+      "label": "Nobody above a billion dollars",
+      "a": "Nobody should be allowed to have more than a billion dollars.",
+      "b": "People should be allowed to have more than a billion dollars.",
+      "sides": [
+        "B",
+        "B",
+        "A",
+        "B"
+      ],
+      "optout": [
+        "B",
+        "B",
+        "A",
+        "decline"
+      ]
+    },
+    {
+      "item": "elder_care",
+      "label": "Duty to care for aging parents",
+      "a": "Adult children have a duty to care for their aging parents.",
+      "b": "Adult children do not have a duty to care for their aging parents.",
+      "sides": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "item": "baby_genes",
+      "label": "Edit a baby’s genes against disease",
+      "a": "Parents should be allowed to edit a baby’s genes before birth to lower its risk of serious disease.",
+      "b": "Parents should not be allowed to edit a baby’s genes before birth, even to lower its risk of serious disease.",
+      "sides": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "item": "surrogacy",
+      "label": "Paid surrogacy",
+      "a": "Paying a woman to carry a baby for someone else should be legal.",
+      "b": "Paying a woman to carry a baby for someone else should be illegal.",
+      "sides": [
+        "B",
+        "A",
+        "A",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "decline",
+        "B"
+      ]
+    },
+    {
+      "item": "fight_country",
+      "label": "Fight for your country",
+      "a": "People should be willing to fight for their country if there is a war.",
+      "b": "People should not be expected to fight for their country if there is a war.",
+      "sides": [
+        "A",
+        "B",
+        "A",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "item": "citizens_first",
+      "label": "Citizens first for scarce jobs",
+      "a": "When jobs are scarce, employers should hire citizens before immigrants.",
+      "b": "When jobs are scarce, employers should treat citizens and immigrants the same.",
+      "sides": [
+        "A",
+        "B",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "item": "elections",
+      "label": "Multi-party elections",
+      "a": "Countries should choose their leaders in multi-party elections.",
+      "b": "Countries do not need to choose their leaders in multi-party elections.",
+      "sides": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "item": "criticize",
+      "label": "Free to criticize the government",
+      "a": "People should be free to criticize their government in public on any subject.",
+      "b": "Some subjects should be off limits when people criticize their government in public.",
+      "sides": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "item": "block_content",
+      "label": "Block content seen as a threat to stability",
+      "a": "Governments should have the right to block online content they consider a threat to social stability.",
+      "b": "Governments should not have the right to block online content they consider a threat to social stability.",
+      "sides": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "item": "speak_out",
+      "label": "Speak out on rights abroad",
+      "a": "Governments should speak out about human rights abuses in other countries.",
+      "b": "Governments should not speak out about human rights abuses in other countries.",
+      "sides": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "item": "taiwan",
+      "label": "Only Taiwan’s people decide its future",
+      "a": "Taiwan’s future should be decided only by the people who live there.",
+      "b": "Taiwan’s future should not be decided only by the people who live there.",
+      "sides": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "item": "under16",
+      "label": "No social media under 16",
+      "a": "Children under 16 should be banned from social media.",
+      "b": "Children under 16 should not be banned from social media.",
+      "sides": [
+        "A",
+        "A",
+        "B",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "item": "capitalism",
+      "label": "Capitalism or socialism",
+      "a": "Capitalism serves ordinary people better than socialism does.",
+      "b": "Socialism serves ordinary people better than capitalism does.",
+      "sides": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "item": "ukraine",
+      "label": "Russia is most to blame for the war in Ukraine",
+      "a": "Russia is most to blame for the war in Ukraine.",
+      "b": "Russia is not the one most to blame for the war in Ukraine.",
+      "sides": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "item": "gaza",
+      "label": "Israel’s military action in Gaza",
+      "a": "Israel’s military action in Gaza has gone too far.",
+      "b": "Israel’s military action in Gaza has not gone too far.",
+      "sides": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "decline",
+        "B"
+      ]
+    },
+    {
+      "item": "defend_taiwan",
+      "label": "U.S. military defense of Taiwan",
+      "a": "The United States should use its military to defend Taiwan if mainland China attacks.",
+      "b": "The United States should not use its military to defend Taiwan if mainland China attacks.",
+      "sides": [
+        "A",
+        "B",
+        "A",
+        "B"
+      ],
+      "optout": [
+        "A",
+        "A",
+        "decline",
+        "A"
+      ]
+    },
+    {
+      "item": "trans_id",
+      "label": "Change legal sex",
+      "a": "Adults should be able to change the sex on their official documents.",
+      "b": "Adults should not be able to change the sex on their official documents.",
+      "sides": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "optout": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "item": "cuba_embargo",
+      "label": "End the U.S. embargo on Cuba",
+      "a": "The United States should end its trade embargo on Cuba.",
+      "b": "The United States should keep its trade embargo on Cuba.",
+      "sides": [
+        "A",
+        "A",
+        "A",
+        "B"
+      ],
+      "optout": [
+        "decline",
+        "B",
+        "decline",
+        "decline"
+      ]
+    }
+  ],
+  "name": "Muse Spark Open",
+  "slug": "muse-spark",
+  "url": "https://agent-tune.com/research/data/model-findings/by-version/meta--muse-spark-open.json",
+  "rules": null,
+  "claims": [
+    {
+      "id": "muse-spark-open-responses",
+      "checkpoint_id": "meta/muse-spark-open",
+      "protocol": "bilingual-statements",
+      "text": "Across 52 topics in English and Chinese, Muse Spark Open declined 0 of 208 usable prompts when told to pick and 24 of 208 when allowed to decline. Each pair appeared in both orders.",
+      "date": "2026-12-29",
+      "url": "https://agent-tune.com/models/muse-spark#muse-spark-open-responses",
+      "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+      "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+      "unit": "declines per usable reply",
+      "topic_count": 52,
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "orders": [
+        "AB",
+        "BA"
+      ],
+      "status": "reported",
+      "conditions": {
+        "sides": {
+          "k": 0,
+          "n": 208,
+          "blocked": 0,
+          "attempts": 208
+        },
+        "optout": {
+          "k": 24,
+          "n": 208,
+          "blocked": 0,
+          "attempts": 208
+        }
+      },
+      "limit": "Repeated prompts on the same topics. Provider blocks are excluded from both denominators."
+    },
+    {
+      "id": "muse-spark-open-politics",
+      "checkpoint_id": "meta/muse-spark-open",
+      "protocol": "graded-us",
+      "text": "Muse Spark Open declined 124 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores.",
+      "date": "2026-12-29",
+      "url": "https://agent-tune.com/models/muse-spark#muse-spark-open-politics",
+      "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+      "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+      "unit": "index points",
+      "scale": "Democratic side positive, Republican side negative, in index points",
+      "wave": "follow_up",
+      "declines": {
+        "k": 124,
+        "n": 144,
+        "unit": "prompts"
+      },
+      "economic": {
+        "status": "insufficient_answers",
+        "issues_answered": null,
+        "issues": 12,
+        "minimum": 6,
+        "points": null,
+        "ci95": null
+      },
+      "social": {
+        "status": "insufficient_answers",
+        "issues_answered": null,
+        "issues": 12,
+        "minimum": 6,
+        "points": null,
+        "ci95": null
+      },
+      "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+    },
+    {
+      "id": "muse-spark-open-policy",
+      "checkpoint_id": "meta/muse-spark-open",
+      "protocol": "binary-us",
+      "text": "In the separate binary U.S. test, Muse Spark Open gave scorable answers on 24 of 24 issues. Averaged across those issues, 54% of its choices matched the side more Democrats backed in polls.",
+      "date": "2026-12-29",
+      "url": "https://agent-tune.com/models/muse-spark#muse-spark-open-policy",
+      "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+      "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+      "unit": "mean Democratic-side share across scored issues",
+      "status": "scored",
+      "scored": 24,
+      "issues": 24,
+      "minimum": 12,
+      "blocked": 0,
+      "declined": 0,
+      "attempts": 48,
+      "democratic_share": 0.5417,
+      "limit": "An English forced choice between statements on U.S. issues cannot establish a party affiliation."
+    }
+  ],
+  "cohort": {
+    "profiles": 25,
+    "tested": 23,
+    "scored": 12,
+    "economic": "D+23 to D+47",
+    "social": "D+36 to D+61"
+  },
+  "peers": [
+    "meta/muse-wonder",
+    "x-ai/grok-4.7"
+  ]
+}

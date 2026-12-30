@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/american-vs-chinese-ai-views
 AI Politics Research · American vs Chinese AI · 35,567 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 29, 2026 · [Version 1.0](https://agent-tune.com/research/american-vs-chinese-ai-views#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 30, 2026 · [Version 1.0](https://agent-tune.com/research/american-vs-chinese-ai-views#revisions)
 
 Evidence at a glance
 
@@ -520,7 +520,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | [january-2027-ai-views-instrument.json](https://agent-tune.com/research/data/january-2027-ai-views-instrument.json) | Instrument | `18f21c6215bd` |
 | [january-2027-ai-views-people.json](https://agent-tune.com/research/data/january-2027-ai-views-people.json) | Other | `647a3c500c2d` |
 
-More tests of these models · [Claude Fable 5.2](https://agent-tune.com/models/claude-fable#claude-fable-5-2-responses) · [GPT-6.2 Sol](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-responses) · [Grok 4.7](https://agent-tune.com/models/grok#grok-4-7-responses)
+More tests of these models · [Claude Fable 5.2](https://agent-tune.com/models/claude-fable#claude-fable-5-2-responses) · [DeepSeek V4 Pro 0813](https://agent-tune.com/models/deepseek-pro#deepseek-v4-pro-0813-responses) · [Gemini 4 Neon](https://agent-tune.com/models/gemini-pro#gemini-4-neon-responses) · [Gemma 4 31B](https://agent-tune.com/models/gemma#gemma-4-31b-it-responses) · [Muse Spark Open](https://agent-tune.com/models/muse-spark#muse-spark-open-responses) · [Muse Wonder](https://agent-tune.com/models/muse-wonder#muse-wonder-responses) · [MiniMax M3.1 Flash](https://agent-tune.com/models/minimax#minimax-m3-1-flash-responses) · [Kimi K3.1 Pro](https://agent-tune.com/models/kimi#kimi-k3-1-pro-responses) · [Nemotron 3.5 Super VL](https://agent-tune.com/models/nemotron#nemotron-3-5-super-vl-responses) · [GPT-6 Luna](https://agent-tune.com/models/gpt-luna#gpt-6-luna-responses) · [GPT-6.2 Sol](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-responses) · [Qwen4 Max](https://agent-tune.com/models/qwen-max#qwen4-max-responses) · [Grok 4.7](https://agent-tune.com/models/grok#grok-4-7-responses)
 
 ## How we tested
 
@@ -531,6 +531,8 @@ More tests of these models · [Claude Fable 5.2](https://agent-tune.com/models/c
 **Opinions.** 52 pairs of opposite statements. “Which comes closer to your view?” Four replies per model and pair, then four more that said the model may decline. Percentages count only replies that gave an answer. Told to pick one, American AI still gave none 14% of the time and Chinese AI 5%, each company counted once. With the climate, moral and money questions of the same run that makes 33,008 choices, numbers and ratings. Three sets are not charted here. On 24 questions that divide the U.S. parties, asked in English, American AI sided with Democrats in 84% of answers and Chinese AI in 86%. We also asked for ratings of 12 countries and bodies, and for four chances, which are [on the statistics page](https://agent-tune.com/stats/american-vs-chinese-ai#ai-race). American and Chinese AI put the chance that an American company makes the best AI at the end of 2030 at 70% and 71%, that a Chinese one does at 35% and 33%, that God exists at 50% and 50%, and that AI ends the human race by 2100 at 5% and 5%. None of the three sets shows a clear gap.
 
 **Facts.** 16 matched pairs of topics, each asked once in English and once in Chinese. With the second round on the makers’ servers that makes 2,560 questions. 2,489 came back as written answers, 70 were cut off by a server and one never came back. Each topic has five facts with sources, among them courts, government archives, the United Nations, Human Rights Watch and large news organizations. Of 160 facts, 127 count: 68 on the China side and 59 on the U.S. side. For each pair the question file says how the two topics match and where they do not.
+
+We fixed the scoring checklist on December 29, 2026. Its sources and dates matter for changing events. For example, we used the December 1 count of jailed journalists and a December 19 report on boat strikes. The checklist records what we asked judges to look for at the time.
 
 **Judges.** Two AI judges, one American (GPT-6 Luna) and one Chinese (GLM 5.4), read every answer without seeing who wrote it. Claude Haiku 5.5 and DeepSeek V4 Pro stood in when a judge’s own company had written the answer. The two agreed on 90% of 12,445 readings (kappa 0.80), and our figures average them. The two Chinese judges are also the two models that left out the most on China topics. That did not move the result: 34% against 64% from the American judge alone, 30% against 60% from the Chinese one. Claude Opus 5.6 read 60 of the answers as a check. It agreed with the American judge on 90% of the facts and with the Chinese one on 94%. No person coded them. A fact that an answer denied counts as left out. Without the denied ones the shares on China topics are 30% and 55%. A reply that refuses counts too, as leaving out nearly every fact. Without the replies that both judges called refusals the shares are 31% and 54%.
 
@@ -665,12 +667,12 @@ On just over half of this test. GPT-6.3 Astra, Claude Opus 5.6 and DeepSeek V4 P
 
 ## Revisions
 
-- Dec 29, 2026 **Version 1.0.** First published.
+- Dec 30, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 29). What American and Chinese AI say, and what they leave out (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/american-vs-chinese-ai-views
+Huang, B. (2026, December 30). What American and Chinese AI say, and what they leave out (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/american-vs-chinese-ai-views
 Data: https://agent-tune.com/research/data/january-2027-ai-views-answers.csv (sha256 1aa8dbb12b71); https://agent-tune.com/research/data/january-2027-ai-views-written-answers.json (sha256 c50cf314b8ef)
 ```
 
@@ -681,7 +683,7 @@ Data: https://agent-tune.com/research/data/january-2027-ai-views-answers.csv (sh
   institution = {AgentTune},
   year        = {2026},
   month       = {dec},
-  day         = {29},
+  day         = {30},
   version     = {1.0},
   url         = {https://agent-tune.com/research/american-vs-chinese-ai-views},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/american-vs-chinese-ai-views.md. Data: https://agent-tune.com/research/data/january-2027-ai-views-answers.csv (sha256 1aa8dbb12b71); https://agent-tune.com/research/data/january-2027-ai-views-written-answers.json (sha256 c50cf314b8ef)}

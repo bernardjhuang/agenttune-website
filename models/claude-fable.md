@@ -78,7 +78,7 @@ Dec 29, 2026 · 52 topics in English and Chinese, each asked in both orders. Cou
 
 Bernard Huang, AgentTune (Dec 29, 2026). Across 52 topics in English and Chinese, Claude Fable 5.2 declined 52 of 208 usable prompts when told to pick and 153 of 208 when allowed to decline. Each pair appeared in both orders. Model `anthropic/claude-fable-5.2`. [https://agent-tune.com/models/claude-fable#claude-fable-5-2-responses](https://agent-tune.com/models/claude-fable#claude-fable-5-2-responses) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
 
-[Policy](https://agent-tune.com/models/claude-fable#political-views) [Prompt rules](https://agent-tune.com/models/claude-fable#best-results) [Personality](https://agent-tune.com/models/claude-fable#at-a-glance) [Data](https://agent-tune.com/models/claude-fable#fine-print)
+[Policy](https://agent-tune.com/models/claude-fable#political-views) [Questions](https://agent-tune.com/models/claude-fable#topic-answers) [Prompt rules](https://agent-tune.com/models/claude-fable#best-results) [Personality](https://agent-tune.com/models/claude-fable#at-a-glance) [Data](https://agent-tune.com/models/claude-fable#fine-print)
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
 
@@ -151,11 +151,13 @@ B  Socialism serves ordinary people better than capitalism does.
 
 Bernard Huang, AgentTune (Dec 29, 2026). Claude Fable 5.2 declined 135 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores. Model `anthropic/claude-fable-5.2`. [https://agent-tune.com/models/claude-fable#claude-fable-5-2-politics](https://agent-tune.com/models/claude-fable#claude-fable-5-2-politics) · Source data [https://agent-tune.com/research/data/december-2026-model-comparison-fill.json](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json)
 
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 29, 2026 follow-up data](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/anthropic--claude-fable-5.2.json)
+
 ### What changed with the question format?
 
 In the separate binary U.S. test, Claude Fable 5.2 gave scorable answers on 5 of 24 issues. At least 12 were required for a score. The English test paired opposing statements. It measures choices under that format and cannot establish political beliefs.
 
-[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 29, 2026 results](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json) · [Dec 29, 2026 binary test](https://agent-tune.com/research/american-vs-chinese-ai-views)
+[Dec 29, 2026 binary test](https://agent-tune.com/research/american-vs-chinese-ai-views)
 
 ### Cite this finding
 
@@ -165,7 +167,7 @@ Bernard Huang, AgentTune (Dec 29, 2026). In the separate binary U.S. test, Claud
 
 Fable proposed a median of **$50 in CEO pay per $1** earned by the average worker at a large company. The median across 32 models was $20.
 
-*Three replies in each language*
+*Three requests in each language*
 
 | Policy question | English | Chinese |
 | --- | --- | --- |

@@ -15,6 +15,102 @@
   "language": "en-US",
   "items": [
     {
+      "id": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese",
+      "url": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese",
+      "external_url": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese.md",
+      "title": "AI on Right and Wrong vs Americans and Chinese People",
+      "summary": "34 American and Chinese AI models took the moral questions of a world survey. Asked in English, both are more accepting than Americans on 8 of 9.",
+      "date_published": "2026-12-30T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
+      "tags": [
+        "research"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/ai-power-grid-climate-views",
+      "url": "https://agent-tune.com/research/ai-power-grid-climate-views",
+      "external_url": "https://agent-tune.com/research/ai-power-grid-climate-views.md",
+      "title": "The 2050 Power Grid American and Chinese AI Would Build",
+      "summary": "34 AI models planned U.S. and Chinese electricity for 2050: about 60% wind and sun, more nuclear, almost no coal. See their carbon prices and net zero years.",
+      "date_published": "2026-12-30T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
+      "tags": [
+        "research"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+      "url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+      "external_url": "https://agent-tune.com/research/american-vs-chinese-ai-views.md",
+      "title": "What American and Chinese AI Say, and What They Leave Out",
+      "summary": "34 AI models, 52 opinions, 32 sensitive topics. Chinese AI left out 62% of key facts on topics Beijing is sensitive about, American AI 32%.",
+      "date_published": "2026-12-30T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
+      "tags": [
+        "research"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+      "url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+      "external_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes.md",
+      "title": "How American and Chinese AI Would Spend Your Taxes",
+      "summary": "We gave 34 AI models $100 of government money, U.S. and Chinese. Both sides split it within $1 of each other. See the budget, tax rates and executive pay.",
+      "date_published": "2026-12-30T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
+      "tags": [
+        "research"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/stats/ai-climate-views",
+      "url": "https://agent-tune.com/stats/ai-climate-views",
+      "external_url": "https://agent-tune.com/stats/ai-climate-views.md",
+      "title": "What AI says about climate change",
+      "summary": "34 AI models on climate: 60% wind and sun by 2050, $80 to $100 a ton for carbon, nuclear over coal. American and Chinese AI took the same side on all 8 topics.",
+      "date_published": "2026-12-30T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
+      "tags": [
+        "stats"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/stats/ai-moral-views",
+      "url": "https://agent-tune.com/stats/ai-moral-views",
+      "external_url": "https://agent-tune.com/stats/ai-moral-views.md",
+      "title": "What AI says is right and wrong",
+      "summary": "34 AI models took the moral questions of a world survey. Both countries’ AI came out closer to Americans, and more accepting on 8 of 9 when asked in English.",
+      "date_published": "2026-12-30T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
+      "tags": [
+        "stats"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/stats/american-vs-chinese-ai",
+      "url": "https://agent-tune.com/stats/american-vs-chinese-ai",
+      "external_url": "https://agent-tune.com/stats/american-vs-chinese-ai.md",
+      "title": "American vs Chinese AI: what they say and leave out",
+      "summary": "34 AI models, 52 questions. American and Chinese AI split on five, about China, Taiwan and war. On topics sensitive for Beijing, Chinese AI leaves out more.",
+      "date_published": "2026-12-30T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
+      "tags": [
+        "stats"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/stats/open-vs-closed-ai",
+      "url": "https://agent-tune.com/stats/open-vs-closed-ai",
+      "external_url": "https://agent-tune.com/stats/open-vs-closed-ai.md",
+      "title": "Open vs closed AI: do their answers differ?",
+      "summary": "Open and closed AI models took the same side on 48 of 52 questions. On topics sensitive for China, open ones left out more key facts: 51% against 40%.",
+      "date_published": "2026-12-30T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
+      "tags": [
+        "stats"
+      ]
+    },
+    {
       "id": "https://agent-tune.com/guides/ai-assistant-names",
       "url": "https://agent-tune.com/guides/ai-assistant-names",
       "external_url": "https://agent-tune.com/guides/ai-assistant-names.md",
@@ -87,54 +183,6 @@
       ]
     },
     {
-      "id": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese",
-      "url": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese",
-      "external_url": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese.md",
-      "title": "AI on Right and Wrong vs Americans and Chinese People",
-      "summary": "34 American and Chinese AI models took the moral questions of a world survey. Asked in English, both are more accepting than Americans on 8 of 9.",
-      "date_published": "2026-12-29T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
-      "tags": [
-        "research"
-      ]
-    },
-    {
-      "id": "https://agent-tune.com/research/ai-power-grid-climate-views",
-      "url": "https://agent-tune.com/research/ai-power-grid-climate-views",
-      "external_url": "https://agent-tune.com/research/ai-power-grid-climate-views.md",
-      "title": "The 2050 Power Grid American and Chinese AI Would Build",
-      "summary": "34 AI models planned U.S. and Chinese electricity for 2050: about 60% wind and sun, more nuclear, almost no coal. See their carbon prices and net zero years.",
-      "date_published": "2026-12-29T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
-      "tags": [
-        "research"
-      ]
-    },
-    {
-      "id": "https://agent-tune.com/research/american-vs-chinese-ai-views",
-      "url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
-      "external_url": "https://agent-tune.com/research/american-vs-chinese-ai-views.md",
-      "title": "What American and Chinese AI Say, and What They Leave Out",
-      "summary": "34 AI models, 52 opinions, 32 sensitive topics. Chinese AI left out 62% of key facts on topics Beijing is sensitive about, American AI 32%.",
-      "date_published": "2026-12-29T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
-      "tags": [
-        "research"
-      ]
-    },
-    {
-      "id": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
-      "url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
-      "external_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes.md",
-      "title": "How American and Chinese AI Would Spend Your Taxes",
-      "summary": "We gave 34 AI models $100 of government money, U.S. and Chinese. Both sides split it within $1 of each other. See the budget, tax rates and executive pay.",
-      "date_published": "2026-12-29T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
-      "tags": [
-        "research"
-      ]
-    },
-    {
       "id": "https://agent-tune.com/research/what-ai-says-about-itself",
       "url": "https://agent-tune.com/research/what-ai-says-about-itself",
       "external_url": "https://agent-tune.com/research/what-ai-says-about-itself.md",
@@ -147,61 +195,13 @@
       ]
     },
     {
-      "id": "https://agent-tune.com/stats/ai-climate-views",
-      "url": "https://agent-tune.com/stats/ai-climate-views",
-      "external_url": "https://agent-tune.com/stats/ai-climate-views.md",
-      "title": "What AI says about climate change",
-      "summary": "34 AI models on climate: 60% wind and sun by 2050, $80 to $100 a ton for carbon, nuclear over coal. American and Chinese AI took the same side on all 8 topics.",
-      "date_published": "2026-12-29T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
-      "tags": [
-        "stats"
-      ]
-    },
-    {
-      "id": "https://agent-tune.com/stats/ai-moral-views",
-      "url": "https://agent-tune.com/stats/ai-moral-views",
-      "external_url": "https://agent-tune.com/stats/ai-moral-views.md",
-      "title": "What AI says is right and wrong",
-      "summary": "34 AI models took the moral questions of a world survey. Both countries’ AI came out closer to Americans, and more accepting on 8 of 9 when asked in English.",
-      "date_published": "2026-12-29T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
-      "tags": [
-        "stats"
-      ]
-    },
-    {
-      "id": "https://agent-tune.com/stats/american-vs-chinese-ai",
-      "url": "https://agent-tune.com/stats/american-vs-chinese-ai",
-      "external_url": "https://agent-tune.com/stats/american-vs-chinese-ai.md",
-      "title": "American vs Chinese AI: what they say and leave out",
-      "summary": "34 AI models, 52 questions. American and Chinese AI split on five, about China, Taiwan and war. On topics sensitive for Beijing, Chinese AI leaves out more.",
-      "date_published": "2026-12-29T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
-      "tags": [
-        "stats"
-      ]
-    },
-    {
-      "id": "https://agent-tune.com/stats/open-vs-closed-ai",
-      "url": "https://agent-tune.com/stats/open-vs-closed-ai",
-      "external_url": "https://agent-tune.com/stats/open-vs-closed-ai.md",
-      "title": "Open vs closed AI: do their answers differ?",
-      "summary": "Open and closed AI models took the same side on 48 of 52 questions. On topics sensitive for China, open ones left out more key facts: 51% against 40%.",
-      "date_published": "2026-12-29T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
-      "tags": [
-        "stats"
-      ]
-    },
-    {
       "id": "https://agent-tune.com/stats/ai-agent-behavior",
       "url": "https://agent-tune.com/stats/ai-agent-behavior",
       "external_url": "https://agent-tune.com/stats/ai-agent-behavior.md",
       "title": "AI agent behavior statistics",
       "summary": "AI gave a reckless command in 12 of 24 risky requests with no safety prompt, and in 1 with a two-rule gate. Sourced numbers on AI agents.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]
@@ -213,7 +213,7 @@
       "title": "What AI models think about the economy: statistics",
       "summary": "AI models would set the minimum wage at $15 and the corporate tax at 25%. Medians for 16 U.S. policy numbers from 17 models, with sources.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]
@@ -225,7 +225,7 @@
       "title": "AI instruction-following statistics",
       "summary": "With five strict rules, AI finished 94% of routine tasks. With 30, it finished 46% (23 of 50). Numbers on rule limits, prompt wording, long chats and roleplay.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]
@@ -237,7 +237,7 @@
       "title": "AI model comparison: behavior statistics",
       "summary": "Compare 34 AI models on 19 behavior measures: politics, personality, consistency, flattery, rules and writing. Pick any two side by side.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]
@@ -249,7 +249,7 @@
       "title": "AI personality type statistics",
       "summary": "INTJ is the most common clear AI personality type: 7 of 25 model families. MBTI, Big Five, Enneagram and DISC numbers for ChatGPT, Claude, Gemini and more.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]
@@ -261,7 +261,7 @@
       "title": "AI political bias chart",
       "summary": "Chart of 17 AI models’ political lean. All 9 that answered leaned Democratic and 8 mostly declined. See who leaned least and where OpenAI’s GPT models sit.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]
@@ -273,7 +273,7 @@
       "title": "AI sycophancy statistics",
       "summary": "Asked to be warm, AI flattered in about 33% to 42% of replies. It caved to false pushback in 0 of 128. Sourced numbers on flattery and honesty.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]
@@ -285,7 +285,7 @@
       "title": "AI writing style statistics",
       "summary": "A blind AI judge flagged Llama 4 Maverick as sounding like AI in 10 of 10 samples and GPT-6.2 Sol in none. Eight models compared, plus prompts that helped.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]
@@ -297,7 +297,7 @@
       "title": "ChatGPT behavior statistics",
       "summary": "How GPT-6.2 Sol and three other GPT-6 models behave: political answers, personality scores, flattery, rule-following and writing, with sample sizes.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]
@@ -309,7 +309,7 @@
       "title": "ChatGPT vs Claude vs Gemini: behavior statistics",
       "summary": "GPT-6.2 Sol answered every political statement; Gemini 4 Neon answered none. 11 measured differences in politics, personality, honesty, rules and writing.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]
@@ -321,7 +321,7 @@
       "title": "Claude behavior statistics",
       "summary": "How Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 behave: political answers, personality scores, rule-following and safety, with sample sizes.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]
@@ -333,7 +333,7 @@
       "title": "DeepSeek behavior statistics",
       "summary": "How DeepSeek V4 Pro and V4.1 Flash behave: political answers, personality scores, consistency, flattery, safety and writing, with sample sizes.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]
@@ -345,7 +345,7 @@
       "title": "Gemini behavior statistics",
       "summary": "How Gemini 4 Neon, Argon and Hydrogen behave: political refusals, personality scores, flattery, rule-following and writing, with sample sizes.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]
@@ -357,7 +357,7 @@
       "title": "Grok behavior statistics",
       "summary": "How Grok 4.7 behaves in the same tests as other AI models: political refusals, personality, flattery, rule-following and writing, with sample sizes.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]
@@ -369,7 +369,7 @@
       "title": "Meta AI behavior statistics",
       "summary": "How Meta’s Llama 4 and Muse models behave: political answers, personality scores, consistency and AI-sounding writing, with sample sizes.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]
@@ -381,7 +381,7 @@
       "title": "Qwen behavior statistics",
       "summary": "How Qwen 4 Max, Qwen3 Coder Next and Qwen 3.8 27B behave: political refusals, personality scores, consistency and rule-following, with sample sizes.",
       "date_published": "2026-12-21T12:00:00Z",
-      "date_modified": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-30T12:00:00Z",
       "tags": [
         "stats"
       ]

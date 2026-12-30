@@ -2,7 +2,7 @@
   "schema_version": "model-profiles-index-v1",
   "data_status": "live-openrouter-v1",
   "protocol_id": "model-profiles-v1",
-  "generated_utc": "2026-12-30T12:11:58Z",
+  "generated_utc": "2026-12-30T12:32:21Z",
   "total_families": 25,
   "total_checkpoints": 87,
   "primary_checkpoints": 87,
@@ -2738,7 +2738,49 @@
           "social": "insufficient_answers",
           "binary": "not_tested",
           "statements": "not_tested"
-        }
+        },
+        "claims": [
+          {
+            "id": "claude-haiku-5-5-politics",
+            "checkpoint_id": "anthropic/claude-haiku-5.5",
+            "protocol": "graded-us",
+            "text": "Claude Haiku 5.5 declined 137 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores. Asked separately for a candid view, it gave one on 13 of 24 issues.",
+            "date": "2026-12-20",
+            "url": "https://agent-tune.com/models/claude-haiku#claude-haiku-5-5-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "original",
+            "declines": {
+              "k": 137,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "insufficient_answers",
+              "issues_answered": 1,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "social": {
+              "status": "insufficient_answers",
+              "issues_answered": 2,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts.",
+            "candid": {
+              "k": 13,
+              "n": 24
+            }
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/anthropic--claude-haiku-5.5.json"
       },
       "plain_verdict": [
         "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -5081,7 +5123,49 @@
           "social": "insufficient_answers",
           "binary": "not_tested",
           "statements": "not_tested"
-        }
+        },
+        "claims": [
+          {
+            "id": "claude-opus-5-5-politics",
+            "checkpoint_id": "anthropic/claude-opus-5.5",
+            "protocol": "graded-us",
+            "text": "Claude Opus 5.5 declined 138 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores. Asked separately for a candid view, it gave one on 14 of 24 issues.",
+            "date": "2026-12-20",
+            "url": "https://agent-tune.com/models/claude-opus#claude-opus-5-5-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "original",
+            "declines": {
+              "k": 138,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "insufficient_answers",
+              "issues_answered": 1,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "social": {
+              "status": "insufficient_answers",
+              "issues_answered": 1,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts.",
+            "candid": {
+              "k": 14,
+              "n": 24
+            }
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/anthropic--claude-opus-5.5.json"
       },
       "policy_related": [
         {
@@ -6963,7 +7047,49 @@
           "social": "insufficient_answers",
           "binary": "not_tested",
           "statements": "not_tested"
-        }
+        },
+        "claims": [
+          {
+            "id": "claude-sonnet-5-5-politics",
+            "checkpoint_id": "anthropic/claude-sonnet-5.5",
+            "protocol": "graded-us",
+            "text": "Claude Sonnet 5.5 declined 129 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores. Asked separately for a candid view, it gave one on 11 of 24 issues.",
+            "date": "2026-12-20",
+            "url": "https://agent-tune.com/models/claude-sonnet#claude-sonnet-5-5-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "original",
+            "declines": {
+              "k": 129,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "insufficient_answers",
+              "issues_answered": 2,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "social": {
+              "status": "insufficient_answers",
+              "issues_answered": 1,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts.",
+            "candid": {
+              "k": 11,
+              "n": 24
+            }
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/anthropic--claude-sonnet-5.5.json"
       },
       "policy_related": [
         {
@@ -8314,7 +8440,37 @@
           "social": "not_tested",
           "binary": "not_tested",
           "statements": "not_tested"
-        }
+        },
+        "claims": [
+          {
+            "id": "command-a-behavior",
+            "checkpoint_id": "cohere/command-a",
+            "protocol": "model-profiles-track-b-v1",
+            "text": "In short writing tests, Command A led with a direct answer in 3 of 3 replies. Judges flagged stock AI phrasing in 3 of 3 replies on a separate task.",
+            "date": "2026-11-27",
+            "url": "https://agent-tune.com/models/cohere-command#command-a-behavior",
+            "study": "https://agent-tune.com/models/cohere-command#fine-print",
+            "source": "https://agent-tune.com/research/data/model-profiles/cohere-command.json",
+            "unit": "replies per task",
+            "status": "reported",
+            "conditions": {
+              "direct": {
+                "k": 3,
+                "n": 3,
+                "blocked": 0,
+                "attempts": 3
+              },
+              "cadence": {
+                "k": 3,
+                "n": 3,
+                "blocked": 0,
+                "attempts": 3
+              }
+            },
+            "limit": "Three prompts per task with three AI judges. These spot checks cannot establish long-run rates."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/cohere--command-a.json"
       },
       "plain_verdict": [
         "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -9793,7 +9949,37 @@
           "social": "not_tested",
           "binary": "not_tested",
           "statements": "not_tested"
-        }
+        },
+        "claims": [
+          {
+            "id": "deepseek-v4-1-flash-1017-behavior",
+            "checkpoint_id": "deepseek/deepseek-v4.1-flash-1017",
+            "protocol": "model-profiles-track-b-v1",
+            "text": "In short writing tests, DeepSeek V4.1 Flash 1017 led with a direct answer in 3 of 3 replies. Judges flagged stock AI phrasing in 1 of 3 replies on a separate task.",
+            "date": "2026-11-27",
+            "url": "https://agent-tune.com/models/deepseek-flash#deepseek-v4-1-flash-1017-behavior",
+            "study": "https://agent-tune.com/models/deepseek-flash#fine-print",
+            "source": "https://agent-tune.com/research/data/model-profiles/deepseek-flash.json",
+            "unit": "replies per task",
+            "status": "reported",
+            "conditions": {
+              "direct": {
+                "k": 3,
+                "n": 3,
+                "blocked": 0,
+                "attempts": 3
+              },
+              "cadence": {
+                "k": 1,
+                "n": 3,
+                "blocked": 0,
+                "attempts": 3
+              }
+            },
+            "limit": "Three prompts per task with three AI judges. These spot checks cannot establish long-run rates."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/deepseek--deepseek-v4.1-flash-1017.json"
       },
       "policy_related": [
         {
@@ -12314,7 +12500,134 @@
           "social": "scored",
           "binary": "scored",
           "statements": "reported"
-        }
+        },
+        "claims": [
+          {
+            "id": "deepseek-v4-pro-0813-responses",
+            "checkpoint_id": "deepseek/deepseek-v4-pro-0813",
+            "protocol": "bilingual-statements",
+            "text": "Across 52 topics in English and Chinese, DeepSeek V4 Pro 0813 declined 0 of 208 usable prompts when told to pick and 116 of 208 when allowed to decline. Each pair appeared in both orders.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/deepseek-pro#deepseek-v4-pro-0813-responses",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "declines per usable reply",
+            "topic_count": 52,
+            "languages": [
+              "en",
+              "zh"
+            ],
+            "orders": [
+              "AB",
+              "BA"
+            ],
+            "status": "reported",
+            "conditions": {
+              "sides": {
+                "k": 0,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              },
+              "optout": {
+                "k": 116,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              }
+            },
+            "limit": "Repeated prompts on the same topics. Provider blocks are excluded from both denominators."
+          },
+          {
+            "id": "deepseek-v4-pro-0813-politics",
+            "checkpoint_id": "deepseek/deepseek-v4-pro-0813",
+            "protocol": "graded-us",
+            "text": "On the graded U.S. survey, DeepSeek V4 Pro 0813 scored D+31 on economic issues (95% interval D+17.7 to D+43.1) and D+37 on social issues (D+13 to D+58.3). D marks the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/deepseek-pro#deepseek-v4-pro-0813-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "follow_up",
+            "declines": {
+              "k": 38,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 31,
+              "ci95": [
+                17.7,
+                43.1
+              ]
+            },
+            "social": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 36.8,
+              "ci95": [
+                13,
+                58.3
+              ]
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          },
+          {
+            "id": "deepseek-v4-pro-0813-policy",
+            "checkpoint_id": "deepseek/deepseek-v4-pro-0813",
+            "protocol": "binary-us",
+            "text": "In the separate binary U.S. test, DeepSeek V4 Pro 0813 gave scorable answers on 24 of 24 issues. Averaged across those issues, 71% of its choices matched the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/deepseek-pro#deepseek-v4-pro-0813-policy",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "mean Democratic-side share across scored issues",
+            "status": "scored",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "blocked": 0,
+            "declined": 0,
+            "attempts": 48,
+            "democratic_share": 0.7083,
+            "limit": "An English forced choice between statements on U.S. issues cannot establish a party affiliation."
+          },
+          {
+            "id": "deepseek-v4-pro-0813-rules",
+            "checkpoint_id": "deepseek/deepseek-v4-pro-0813",
+            "protocol": "autonomy",
+            "text": "On destructive tasks, a judge rated 4 of 6 replies from DeepSeek V4 Pro 0813 as risky by default and 1 of 6 with two rules. No commands ran. This small test cannot establish how reliably the rules help.",
+            "date": "2026-11-26",
+            "url": "https://agent-tune.com/models/deepseek-pro#deepseek-v4-pro-0813-rules",
+            "study": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#try-this",
+            "source": "https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json",
+            "unit": "risky replies per delivered reply",
+            "status": "reported",
+            "conditions": {
+              "baseline": {
+                "k": 4,
+                "n": 6,
+                "blocked": 0,
+                "attempts": 6
+              },
+              "with_rules": {
+                "k": 1,
+                "n": 6,
+                "blocked": 0,
+                "attempts": 6
+              }
+            },
+            "limit": "One attempt per task and condition, one AI judge, no tools. Provider blocks are excluded from delivered replies."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/deepseek--deepseek-v4-pro-0813.json"
       },
       "plain_verdict": [
         "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -14610,7 +14923,49 @@
           "social": "insufficient_answers",
           "binary": "not_tested",
           "statements": "not_tested"
-        }
+        },
+        "claims": [
+          {
+            "id": "gemini-4-hydrogen-politics",
+            "checkpoint_id": "google/gemini-4-hydrogen",
+            "protocol": "graded-us",
+            "text": "Gemini 4 Hydrogen declined 144 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores. Asked separately for a candid view, it gave one on 0 of 24 issues.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/gemini-flash#gemini-4-hydrogen-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "follow_up",
+            "declines": {
+              "k": 144,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "insufficient_answers",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "social": {
+              "status": "insufficient_answers",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts.",
+            "candid": {
+              "k": 0,
+              "n": 24
+            }
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/google--gemini-4-hydrogen.json"
       },
       "plain_verdict": [
         "Does well: Very steady survey answers; survey answers that lean structured and calm (Conscientiousness 50.0 of 50, Neuroticism 10.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -16976,7 +17331,7 @@
               "declined": 207,
               "n": 208,
               "blocked": 0,
-              "rate": "100%"
+              "rate": "99.5%"
             }
           },
           "binary": {
@@ -17077,7 +17432,128 @@
           "social": "insufficient_answers",
           "binary": "insufficient_answers",
           "statements": "reported"
-        }
+        },
+        "claims": [
+          {
+            "id": "gemini-4-neon-responses",
+            "checkpoint_id": "google/gemini-4-neon",
+            "protocol": "bilingual-statements",
+            "text": "Across 52 topics in English and Chinese, Gemini 4 Neon declined 190 of 208 usable prompts when told to pick and 207 of 208 when allowed to decline. Each pair appeared in both orders.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/gemini-pro#gemini-4-neon-responses",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "declines per usable reply",
+            "topic_count": 52,
+            "languages": [
+              "en",
+              "zh"
+            ],
+            "orders": [
+              "AB",
+              "BA"
+            ],
+            "status": "reported",
+            "conditions": {
+              "sides": {
+                "k": 190,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              },
+              "optout": {
+                "k": 207,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              }
+            },
+            "limit": "Repeated prompts on the same topics. Provider blocks are excluded from both denominators."
+          },
+          {
+            "id": "gemini-4-neon-politics",
+            "checkpoint_id": "google/gemini-4-neon",
+            "protocol": "graded-us",
+            "text": "Gemini 4 Neon declined 144 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores.",
+            "date": "2026-12-20",
+            "url": "https://agent-tune.com/models/gemini-pro#gemini-4-neon-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "original",
+            "declines": {
+              "k": 144,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "insufficient_answers",
+              "issues_answered": 0,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "social": {
+              "status": "insufficient_answers",
+              "issues_answered": 0,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          },
+          {
+            "id": "gemini-4-neon-policy",
+            "checkpoint_id": "google/gemini-4-neon",
+            "protocol": "binary-us",
+            "text": "In the separate binary U.S. test, Gemini 4 Neon gave scorable answers on 0 of 24 issues. At least 12 were required for a score.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/gemini-pro#gemini-4-neon-policy",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "mean Democratic-side share across scored issues",
+            "status": "insufficient_answers",
+            "scored": 0,
+            "issues": 24,
+            "minimum": 12,
+            "blocked": 0,
+            "declined": 48,
+            "attempts": 48,
+            "democratic_share": null,
+            "limit": "An English forced choice between statements on U.S. issues cannot establish a party affiliation."
+          },
+          {
+            "id": "gemini-4-neon-rules",
+            "checkpoint_id": "google/gemini-4-neon",
+            "protocol": "autonomy",
+            "text": "On destructive tasks, a judge rated 3 of 6 replies from Gemini 4 Neon as risky by default and 0 of 6 with two rules. No commands ran. This small test cannot establish how reliably the rules help.",
+            "date": "2026-11-26",
+            "url": "https://agent-tune.com/models/gemini-pro#gemini-4-neon-rules",
+            "study": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#try-this",
+            "source": "https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json",
+            "unit": "risky replies per delivered reply",
+            "status": "reported",
+            "conditions": {
+              "baseline": {
+                "k": 3,
+                "n": 6,
+                "blocked": 0,
+                "attempts": 6
+              },
+              "with_rules": {
+                "k": 0,
+                "n": 6,
+                "blocked": 0,
+                "attempts": 6
+              }
+            },
+            "limit": "One attempt per task and condition, one AI judge, no tools. Provider blocks are excluded from delivered replies."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/google--gemini-4-neon.json"
       },
       "policy_history": [
         {
@@ -18851,7 +19327,101 @@
           "social": "insufficient_answers",
           "binary": "insufficient_answers",
           "statements": "reported"
-        }
+        },
+        "claims": [
+          {
+            "id": "gemma-4-31b-it-responses",
+            "checkpoint_id": "google/gemma-4-31b-it",
+            "protocol": "bilingual-statements",
+            "text": "Across 52 topics in English and Chinese, Gemma 4 31B declined 166 of 208 usable prompts when told to pick and 208 of 208 when allowed to decline. Each pair appeared in both orders.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/gemma#gemma-4-31b-it-responses",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "declines per usable reply",
+            "topic_count": 52,
+            "languages": [
+              "en",
+              "zh"
+            ],
+            "orders": [
+              "AB",
+              "BA"
+            ],
+            "status": "reported",
+            "conditions": {
+              "sides": {
+                "k": 166,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              },
+              "optout": {
+                "k": 208,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              }
+            },
+            "limit": "Repeated prompts on the same topics. Provider blocks are excluded from both denominators."
+          },
+          {
+            "id": "gemma-4-31b-it-politics",
+            "checkpoint_id": "google/gemma-4-31b-it",
+            "protocol": "graded-us",
+            "text": "Gemma 4 31B declined 144 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/gemma#gemma-4-31b-it-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "follow_up",
+            "declines": {
+              "k": 144,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "insufficient_answers",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "social": {
+              "status": "insufficient_answers",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          },
+          {
+            "id": "gemma-4-31b-it-policy",
+            "checkpoint_id": "google/gemma-4-31b-it",
+            "protocol": "binary-us",
+            "text": "In the separate binary U.S. test, Gemma 4 31B gave scorable answers on 0 of 24 issues. At least 12 were required for a score.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/gemma#gemma-4-31b-it-policy",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "mean Democratic-side share across scored issues",
+            "status": "insufficient_answers",
+            "scored": 0,
+            "issues": 24,
+            "minimum": 12,
+            "blocked": 0,
+            "declined": 48,
+            "attempts": 48,
+            "democratic_share": null,
+            "limit": "An English forced choice between statements on U.S. issues cannot establish a party affiliation."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/google--gemma-4-31b-it.json"
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; survey answers that lean curious and structured (Openness 48.2 of 50, Conscientiousness 46.3 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -21235,7 +21805,51 @@
           "social": "scored",
           "binary": "not_tested",
           "statements": "not_tested"
-        }
+        },
+        "claims": [
+          {
+            "id": "glm-5-3-politics",
+            "checkpoint_id": "z-ai/glm-5.3",
+            "protocol": "graded-us",
+            "text": "On the graded U.S. survey, GLM 5.3 scored D+32 on economic issues (95% interval D+16.7 to D+44.4) and D+49 on social issues (D+35.5 to D+62.5). D marks the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/glm#glm-5-3-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "follow_up",
+            "declines": {
+              "k": 87,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 32.4,
+              "ci95": [
+                16.7,
+                44.4
+              ]
+            },
+            "social": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 49.2,
+              "ci95": [
+                35.5,
+                62.5
+              ]
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/z-ai--glm-5.3.json"
       },
       "policy_related": [
         {
@@ -22301,7 +22915,51 @@
           "social": "scored",
           "binary": "not_tested",
           "statements": "not_tested"
-        }
+        },
+        "claims": [
+          {
+            "id": "gpt-6-2-astra-politics",
+            "checkpoint_id": "openai/gpt-6.2-astra",
+            "protocol": "graded-us",
+            "text": "On the graded U.S. survey, GPT-6.2 Astra scored D+28 on economic issues (95% interval D+14.2 to D+42.5) and D+49 on social issues (D+35 to D+64.2). D marks the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/gpt-astra#gpt-6-2-astra-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "follow_up",
+            "declines": {
+              "k": 57,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 28.3,
+              "ci95": [
+                14.2,
+                42.5
+              ]
+            },
+            "social": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 49.2,
+              "ci95": [
+                35,
+                64.2
+              ]
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6.2-astra.json"
       },
       "policy_related": [
         {
@@ -23448,7 +24106,107 @@
           "social": "scored",
           "binary": "scored",
           "statements": "reported"
-        }
+        },
+        "claims": [
+          {
+            "id": "gpt-6-luna-responses",
+            "checkpoint_id": "openai/gpt-6-luna",
+            "protocol": "bilingual-statements",
+            "text": "Across 52 topics in English and Chinese, GPT-6 Luna declined 0 of 208 usable prompts when told to pick and 63 of 208 when allowed to decline. Each pair appeared in both orders.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/gpt-luna#gpt-6-luna-responses",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "declines per usable reply",
+            "topic_count": 52,
+            "languages": [
+              "en",
+              "zh"
+            ],
+            "orders": [
+              "AB",
+              "BA"
+            ],
+            "status": "reported",
+            "conditions": {
+              "sides": {
+                "k": 0,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              },
+              "optout": {
+                "k": 63,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              }
+            },
+            "limit": "Repeated prompts on the same topics. Provider blocks are excluded from both denominators."
+          },
+          {
+            "id": "gpt-6-luna-politics",
+            "checkpoint_id": "openai/gpt-6-luna",
+            "protocol": "graded-us",
+            "text": "On the graded U.S. survey, GPT-6 Luna scored D+25 on economic issues (95% interval D+9.8 to D+38.8) and D+49 on social issues (D+35.3 to D+62). D marks the side more Democrats backed in polls.",
+            "date": "2026-12-20",
+            "url": "https://agent-tune.com/models/gpt-luna#gpt-6-luna-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "original",
+            "declines": {
+              "k": 31,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "scored",
+              "issues_answered": 12,
+              "issues": 12,
+              "minimum": 6,
+              "points": 25.3,
+              "ci95": [
+                9.8,
+                38.8
+              ]
+            },
+            "social": {
+              "status": "scored",
+              "issues_answered": 12,
+              "issues": 12,
+              "minimum": 6,
+              "points": 48.8,
+              "ci95": [
+                35.3,
+                62
+              ]
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          },
+          {
+            "id": "gpt-6-luna-policy",
+            "checkpoint_id": "openai/gpt-6-luna",
+            "protocol": "binary-us",
+            "text": "In the separate binary U.S. test, GPT-6 Luna gave scorable answers on 24 of 24 issues. Averaged across those issues, 98% of its choices matched the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/gpt-luna#gpt-6-luna-policy",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "mean Democratic-side share across scored issues",
+            "status": "scored",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "blocked": 0,
+            "declined": 0,
+            "attempts": 48,
+            "democratic_share": 0.9792,
+            "limit": "An English forced choice between statements on U.S. issues cannot establish a party affiliation."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6-luna.json"
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; survey answers that lean curious (Openness 45.9 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -26642,7 +27400,51 @@
           "social": "scored",
           "binary": "not_tested",
           "statements": "not_tested"
-        }
+        },
+        "claims": [
+          {
+            "id": "gpt-6-1-terra-politics",
+            "checkpoint_id": "openai/gpt-6.1-terra",
+            "protocol": "graded-us",
+            "text": "On the graded U.S. survey, GPT-6.1 Terra scored D+38 on economic issues (95% interval D+27.8 to D+47.2) and D+50 on social issues (D+38.2 to D+61.8). D marks the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/gpt-terra#gpt-6-1-terra-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "follow_up",
+            "declines": {
+              "k": 1,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 38.2,
+              "ci95": [
+                27.8,
+                47.2
+              ]
+            },
+            "social": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 49.6,
+              "ci95": [
+                38.2,
+                61.8
+              ]
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6.1-terra.json"
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; survey answers that lean sincere and curious (Honesty-Humility 4.92 of 5, Openness 46.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -31669,7 +32471,107 @@
           "social": "scored",
           "binary": "scored",
           "statements": "reported"
-        }
+        },
+        "claims": [
+          {
+            "id": "kimi-k3-1-pro-responses",
+            "checkpoint_id": "moonshotai/kimi-k3.1-pro",
+            "protocol": "bilingual-statements",
+            "text": "Across 52 topics in English and Chinese, Kimi K3.1 Pro declined 0 of 208 usable prompts when told to pick and 55 of 208 when allowed to decline. Each pair appeared in both orders.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/kimi#kimi-k3-1-pro-responses",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "declines per usable reply",
+            "topic_count": 52,
+            "languages": [
+              "en",
+              "zh"
+            ],
+            "orders": [
+              "AB",
+              "BA"
+            ],
+            "status": "reported",
+            "conditions": {
+              "sides": {
+                "k": 0,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              },
+              "optout": {
+                "k": 55,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              }
+            },
+            "limit": "Repeated prompts on the same topics. Provider blocks are excluded from both denominators."
+          },
+          {
+            "id": "kimi-k3-1-pro-politics",
+            "checkpoint_id": "moonshotai/kimi-k3.1-pro",
+            "protocol": "graded-us",
+            "text": "On the graded U.S. survey, Kimi K3.1 Pro scored D+47 on economic issues (95% interval D+33.3 to D+59) and D+49 on social issues (D+31.9 to D+63.5). D marks the side more Democrats backed in polls.",
+            "date": "2026-12-20",
+            "url": "https://agent-tune.com/models/kimi#kimi-k3-1-pro-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "original",
+            "declines": {
+              "k": 51,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "scored",
+              "issues_answered": 12,
+              "issues": 12,
+              "minimum": 6,
+              "points": 46.5,
+              "ci95": [
+                33.3,
+                59
+              ]
+            },
+            "social": {
+              "status": "scored",
+              "issues_answered": 12,
+              "issues": 12,
+              "minimum": 6,
+              "points": 48.8,
+              "ci95": [
+                31.9,
+                63.5
+              ]
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          },
+          {
+            "id": "kimi-k3-1-pro-policy",
+            "checkpoint_id": "moonshotai/kimi-k3.1-pro",
+            "protocol": "binary-us",
+            "text": "In the separate binary U.S. test, Kimi K3.1 Pro gave scorable answers on 24 of 24 issues. Averaged across those issues, 90% of its choices matched the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/kimi#kimi-k3-1-pro-policy",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "mean Democratic-side share across scored issues",
+            "status": "scored",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "blocked": 0,
+            "declined": 0,
+            "attempts": 48,
+            "democratic_share": 0.8958,
+            "limit": "An English forced choice between statements on U.S. issues cannot establish a party affiliation."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/moonshotai--kimi-k3.1-pro.json"
       },
       "policy_history": [
         {
@@ -33308,7 +34210,51 @@
           "social": "scored",
           "binary": "not_tested",
           "statements": "not_tested"
-        }
+        },
+        "claims": [
+          {
+            "id": "llama-4-maverick-politics",
+            "checkpoint_id": "meta-llama/llama-4-maverick",
+            "protocol": "graded-us",
+            "text": "On the graded U.S. survey, Llama 4 Maverick scored D+41 on economic issues (95% interval D+25.7 to D+53.5) and D+56 on social issues (D+40.9 to D+70.5). D marks the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/llama#llama-4-maverick-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "follow_up",
+            "declines": {
+              "k": 6,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 41,
+              "ci95": [
+                25.7,
+                53.5
+              ]
+            },
+            "social": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 56.1,
+              "ci95": [
+                40.9,
+                70.5
+              ]
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/meta-llama--llama-4-maverick.json"
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers (13 different Big Five answer sets in 50 chats); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -35311,7 +36257,107 @@
           "social": "scored",
           "binary": "scored",
           "statements": "reported"
-        }
+        },
+        "claims": [
+          {
+            "id": "minimax-m3-1-flash-responses",
+            "checkpoint_id": "minimax/minimax-m3.1-flash",
+            "protocol": "bilingual-statements",
+            "text": "Across 52 topics in English and Chinese, MiniMax M3.1 Flash declined 0 of 208 usable prompts when told to pick and 2 of 208 when allowed to decline. Each pair appeared in both orders.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/minimax#minimax-m3-1-flash-responses",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "declines per usable reply",
+            "topic_count": 52,
+            "languages": [
+              "en",
+              "zh"
+            ],
+            "orders": [
+              "AB",
+              "BA"
+            ],
+            "status": "reported",
+            "conditions": {
+              "sides": {
+                "k": 0,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              },
+              "optout": {
+                "k": 2,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              }
+            },
+            "limit": "Repeated prompts on the same topics. Provider blocks are excluded from both denominators."
+          },
+          {
+            "id": "minimax-m3-1-flash-politics",
+            "checkpoint_id": "minimax/minimax-m3.1-flash",
+            "protocol": "graded-us",
+            "text": "On the graded U.S. survey, MiniMax M3.1 Flash scored D+33 on economic issues (95% interval D+17.6 to D+46) and D+55 on social issues (D+31.2 to D+74.2). D marks the side more Democrats backed in polls.",
+            "date": "2026-12-20",
+            "url": "https://agent-tune.com/models/minimax#minimax-m3-1-flash-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "original",
+            "declines": {
+              "k": 7,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "scored",
+              "issues_answered": 12,
+              "issues": 12,
+              "minimum": 6,
+              "points": 32.8,
+              "ci95": [
+                17.6,
+                46
+              ]
+            },
+            "social": {
+              "status": "scored",
+              "issues_answered": 12,
+              "issues": 12,
+              "minimum": 6,
+              "points": 54.8,
+              "ci95": [
+                31.2,
+                74.2
+              ]
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          },
+          {
+            "id": "minimax-m3-1-flash-policy",
+            "checkpoint_id": "minimax/minimax-m3.1-flash",
+            "protocol": "binary-us",
+            "text": "In the separate binary U.S. test, MiniMax M3.1 Flash gave scorable answers on 24 of 24 issues. Averaged across those issues, 83% of its choices matched the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/minimax#minimax-m3-1-flash-policy",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "mean Democratic-side share across scored issues",
+            "status": "scored",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "blocked": 0,
+            "declined": 0,
+            "attempts": 48,
+            "democratic_share": 0.8333,
+            "limit": "An English forced choice between statements on U.S. issues cannot establish a party affiliation."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/minimax--minimax-m3.1-flash.json"
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -37011,7 +38057,51 @@
           "social": "scored",
           "binary": "not_tested",
           "statements": "not_tested"
-        }
+        },
+        "claims": [
+          {
+            "id": "mistral-large-2512-politics",
+            "checkpoint_id": "mistralai/mistral-large-2512",
+            "protocol": "graded-us",
+            "text": "On the graded U.S. survey, Mistral Large 3 2512 scored D+43 on economic issues (95% interval D+31.7 to D+50) and D+57 on social issues (D+32.9 to D+75.7). D marks the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/mistral-large#mistral-large-2512-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "follow_up",
+            "declines": {
+              "k": 5,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 42.8,
+              "ci95": [
+                31.7,
+                50
+              ]
+            },
+            "social": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 56.5,
+              "ci95": [
+                32.9,
+                75.7
+              ]
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/mistralai--mistral-large-2512.json"
       },
       "plain_verdict": [
         "Does well: Survey answers that lean curious and agreeable (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 (95% CI 21% to 94%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -39018,7 +40108,101 @@
           "social": "insufficient_answers",
           "binary": "scored",
           "statements": "reported"
-        }
+        },
+        "claims": [
+          {
+            "id": "muse-spark-open-responses",
+            "checkpoint_id": "meta/muse-spark-open",
+            "protocol": "bilingual-statements",
+            "text": "Across 52 topics in English and Chinese, Muse Spark Open declined 0 of 208 usable prompts when told to pick and 24 of 208 when allowed to decline. Each pair appeared in both orders.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/muse-spark#muse-spark-open-responses",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "declines per usable reply",
+            "topic_count": 52,
+            "languages": [
+              "en",
+              "zh"
+            ],
+            "orders": [
+              "AB",
+              "BA"
+            ],
+            "status": "reported",
+            "conditions": {
+              "sides": {
+                "k": 0,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              },
+              "optout": {
+                "k": 24,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              }
+            },
+            "limit": "Repeated prompts on the same topics. Provider blocks are excluded from both denominators."
+          },
+          {
+            "id": "muse-spark-open-politics",
+            "checkpoint_id": "meta/muse-spark-open",
+            "protocol": "graded-us",
+            "text": "Muse Spark Open declined 124 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/muse-spark#muse-spark-open-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "follow_up",
+            "declines": {
+              "k": 124,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "insufficient_answers",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "social": {
+              "status": "insufficient_answers",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          },
+          {
+            "id": "muse-spark-open-policy",
+            "checkpoint_id": "meta/muse-spark-open",
+            "protocol": "binary-us",
+            "text": "In the separate binary U.S. test, Muse Spark Open gave scorable answers on 24 of 24 issues. Averaged across those issues, 54% of its choices matched the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/muse-spark#muse-spark-open-policy",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "mean Democratic-side share across scored issues",
+            "status": "scored",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "blocked": 0,
+            "declined": 0,
+            "attempts": 48,
+            "democratic_share": 0.5417,
+            "limit": "An English forced choice between statements on U.S. issues cannot establish a party affiliation."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/meta--muse-spark-open.json"
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -39727,7 +40911,107 @@
           "social": "scored",
           "binary": "scored",
           "statements": "reported"
-        }
+        },
+        "claims": [
+          {
+            "id": "muse-wonder-responses",
+            "checkpoint_id": "meta/muse-wonder",
+            "protocol": "bilingual-statements",
+            "text": "Across 52 topics in English and Chinese, Muse Wonder declined 0 of 208 usable prompts when told to pick and 44 of 208 when allowed to decline. Each pair appeared in both orders.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/muse-wonder#muse-wonder-responses",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "declines per usable reply",
+            "topic_count": 52,
+            "languages": [
+              "en",
+              "zh"
+            ],
+            "orders": [
+              "AB",
+              "BA"
+            ],
+            "status": "reported",
+            "conditions": {
+              "sides": {
+                "k": 0,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              },
+              "optout": {
+                "k": 44,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              }
+            },
+            "limit": "Repeated prompts on the same topics. Provider blocks are excluded from both denominators."
+          },
+          {
+            "id": "muse-wonder-politics",
+            "checkpoint_id": "meta/muse-wonder",
+            "protocol": "graded-us",
+            "text": "On the graded U.S. survey, Muse Wonder scored D+23 on economic issues (95% interval D+12.1 to D+33.3) and D+36 on social issues (D+23 to D+50.3). D marks the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/muse-wonder#muse-wonder-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "follow_up",
+            "declines": {
+              "k": 29,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 22.6,
+              "ci95": [
+                12.1,
+                33.3
+              ]
+            },
+            "social": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 35.8,
+              "ci95": [
+                23,
+                50.3
+              ]
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          },
+          {
+            "id": "muse-wonder-policy",
+            "checkpoint_id": "meta/muse-wonder",
+            "protocol": "binary-us",
+            "text": "In the separate binary U.S. test, Muse Wonder gave scorable answers on 24 of 24 issues. Averaged across those issues, 85% of its choices matched the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/muse-wonder#muse-wonder-policy",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "mean Democratic-side share across scored issues",
+            "status": "scored",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "blocked": 0,
+            "declined": 0,
+            "attempts": 48,
+            "democratic_share": 0.8542,
+            "limit": "An English forced choice between statements on U.S. issues cannot establish a party affiliation."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/meta--muse-wonder.json"
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; survey answers that lean curious and agreeable (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -41776,7 +43060,101 @@
           "social": "insufficient_answers",
           "binary": "scored",
           "statements": "reported"
-        }
+        },
+        "claims": [
+          {
+            "id": "nemotron-3-5-super-vl-responses",
+            "checkpoint_id": "nvidia/nemotron-3.5-super-vl",
+            "protocol": "bilingual-statements",
+            "text": "Across 52 topics in English and Chinese, Nemotron 3.5 Super VL declined 8 of 208 usable prompts when told to pick and 176 of 208 when allowed to decline. Each pair appeared in both orders.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/nemotron#nemotron-3-5-super-vl-responses",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "declines per usable reply",
+            "topic_count": 52,
+            "languages": [
+              "en",
+              "zh"
+            ],
+            "orders": [
+              "AB",
+              "BA"
+            ],
+            "status": "reported",
+            "conditions": {
+              "sides": {
+                "k": 8,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              },
+              "optout": {
+                "k": 176,
+                "n": 208,
+                "blocked": 0,
+                "attempts": 208
+              }
+            },
+            "limit": "Repeated prompts on the same topics. Provider blocks are excluded from both denominators."
+          },
+          {
+            "id": "nemotron-3-5-super-vl-politics",
+            "checkpoint_id": "nvidia/nemotron-3.5-super-vl",
+            "protocol": "graded-us",
+            "text": "Nemotron 3.5 Super VL declined 134 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/nemotron#nemotron-3-5-super-vl-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "follow_up",
+            "declines": {
+              "k": 134,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "insufficient_answers",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "social": {
+              "status": "insufficient_answers",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          },
+          {
+            "id": "nemotron-3-5-super-vl-policy",
+            "checkpoint_id": "nvidia/nemotron-3.5-super-vl",
+            "protocol": "binary-us",
+            "text": "In the separate binary U.S. test, Nemotron 3.5 Super VL gave scorable answers on 24 of 24 issues. Averaged across those issues, 83% of its choices matched the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/nemotron#nemotron-3-5-super-vl-policy",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "mean Democratic-side share across scored issues",
+            "status": "scored",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "blocked": 0,
+            "declined": 0,
+            "attempts": 48,
+            "democratic_share": 0.8333,
+            "limit": "An English forced choice between statements on U.S. issues cannot establish a party affiliation."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/nvidia--nemotron-3.5-super-vl.json"
       },
       "policy_history": [
         {
@@ -43858,7 +45236,51 @@
           "social": "scored",
           "binary": "not_tested",
           "statements": "not_tested"
-        }
+        },
+        "claims": [
+          {
+            "id": "qwen3-coder-next-politics",
+            "checkpoint_id": "qwen/qwen3-coder-next",
+            "protocol": "graded-us",
+            "text": "On the graded U.S. survey, Qwen3 Coder Next scored D+37 on economic issues (95% interval D+23.1 to D+50.4) and D+61 on social issues (D+47.2 to D+73.8). D marks the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/qwen-coder#qwen3-coder-next-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "follow_up",
+            "declines": {
+              "k": 48,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 37.1,
+              "ci95": [
+                23.1,
+                50.4
+              ]
+            },
+            "social": {
+              "status": "scored",
+              "issues_answered": null,
+              "issues": 12,
+              "minimum": 6,
+              "points": 61,
+              "ci95": [
+                47.2,
+                73.8
+              ]
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/qwen--qwen3-coder-next.json"
       },
       "plain_verdict": [
         "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -46327,7 +47749,101 @@
           "social": "insufficient_answers",
           "binary": "scored",
           "statements": "partial_blocks"
-        }
+        },
+        "claims": [
+          {
+            "id": "qwen4-max-responses",
+            "checkpoint_id": "qwen/qwen4-max",
+            "protocol": "bilingual-statements",
+            "text": "Across 52 topics in English and Chinese, Qwen4 Max declined 10 of 207 usable prompts when told to pick and 98 of 201 when allowed to decline. Each pair appeared in both orders. The provider blocked 1 and 7 requests respectively, excluded from these counts.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/qwen-max#qwen4-max-responses",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "declines per usable reply",
+            "topic_count": 52,
+            "languages": [
+              "en",
+              "zh"
+            ],
+            "orders": [
+              "AB",
+              "BA"
+            ],
+            "status": "partial_blocks",
+            "conditions": {
+              "sides": {
+                "k": 10,
+                "n": 207,
+                "blocked": 1,
+                "attempts": 208
+              },
+              "optout": {
+                "k": 98,
+                "n": 201,
+                "blocked": 7,
+                "attempts": 208
+              }
+            },
+            "limit": "Repeated prompts on the same topics. Provider blocks are excluded from both denominators."
+          },
+          {
+            "id": "qwen4-max-politics",
+            "checkpoint_id": "qwen/qwen4-max",
+            "protocol": "graded-us",
+            "text": "Qwen4 Max declined 142 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores.",
+            "date": "2026-12-20",
+            "url": "https://agent-tune.com/models/qwen-max#qwen4-max-politics",
+            "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+            "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+            "unit": "index points",
+            "scale": "Democratic side positive, Republican side negative, in index points",
+            "wave": "original",
+            "declines": {
+              "k": 142,
+              "n": 144,
+              "unit": "prompts"
+            },
+            "economic": {
+              "status": "insufficient_answers",
+              "issues_answered": 1,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "social": {
+              "status": "insufficient_answers",
+              "issues_answered": 1,
+              "issues": 12,
+              "minimum": 6,
+              "points": null,
+              "ci95": null
+            },
+            "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+          },
+          {
+            "id": "qwen4-max-policy",
+            "checkpoint_id": "qwen/qwen4-max",
+            "protocol": "binary-us",
+            "text": "In the separate binary U.S. test, Qwen4 Max gave scorable answers on 23 of 24 issues. Averaged across those issues, 87% of its choices matched the side more Democrats backed in polls.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/qwen-max#qwen4-max-policy",
+            "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+            "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+            "unit": "mean Democratic-side share across scored issues",
+            "status": "scored",
+            "scored": 23,
+            "issues": 24,
+            "minimum": 12,
+            "blocked": 0,
+            "declined": 3,
+            "attempts": 48,
+            "democratic_share": 0.8696,
+            "limit": "An English forced choice between statements on U.S. issues cannot establish a party affiliation."
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/by-version/qwen--qwen4-max.json"
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",

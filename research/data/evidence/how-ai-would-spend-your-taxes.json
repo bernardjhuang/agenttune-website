@@ -22,7 +22,7 @@
   "version": "1.0",
   "revisions": [
     {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "version": "1.0",
       "change": "First published."
     }
@@ -586,14 +586,14 @@
   "seo_title": "How American and Chinese AI Would Spend Your Taxes",
   "url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes",
   "markdown_url": "https://agent-tune.com/research/how-ai-would-spend-your-taxes.md",
-  "published": "2026-12-29",
-  "updated": "2026-12-29",
+  "published": "2026-12-30",
+  "updated": "2026-12-30",
   "primary_headline": "us-government-debt-american-ai",
   "models_main_count": 34,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 29). How American and Chinese AI would spend your taxes (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/how-ai-would-spend-your-taxes",
-    "bibtex": "@techreport{huang2026_how_ai_would_spend_your_taxes,\n  author = {Huang, Bernard},\n  title = {{How American and Chinese AI would spend your taxes}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {29},\n  url = {https://agent-tune.com/research/how-ai-would-spend-your-taxes}\n}",
+    "apa": "Huang, B. (2026, December 30). How American and Chinese AI would spend your taxes (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+    "bibtex": "@techreport{huang2026_how_ai_would_spend_your_taxes,\n  author = {Huang, Bernard},\n  title = {{How American and Chinese AI would spend your taxes}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {30},\n  url = {https://agent-tune.com/research/how-ai-would-spend-your-taxes}\n}",
     "csl_json": {
       "id": "huang2026_how_ai_would_spend_your_taxes",
       "type": "report",
@@ -609,7 +609,7 @@
           [
             2026,
             12,
-            29
+            30
           ]
         ]
       },
@@ -618,7 +618,7 @@
       "version": "1.0",
       "URL": "https://agent-tune.com/research/how-ai-would-spend-your-taxes"
     },
-    "date": "2026-12-29"
+    "date": "2026-12-30"
   },
   "warnings": []
 }

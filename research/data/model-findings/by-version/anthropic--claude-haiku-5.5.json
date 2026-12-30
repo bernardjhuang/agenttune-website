@@ -1,0 +1,95 @@
+{
+  "checkpoint_id": "anthropic/claude-haiku-5.5",
+  "graded": {
+    "checkpoint_id": "anthropic/claude-haiku-5.5",
+    "model_key": "claude-haiku-5-5",
+    "protocol": "graded-us",
+    "date": "2026-12-20",
+    "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+    "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+    "declined": 137,
+    "n": 144,
+    "issues_per_axis": 12,
+    "minimum_per_axis": 6,
+    "scale": "Democratic side positive, Republican side negative, in index points",
+    "economic": null,
+    "social": null,
+    "issues_answered": {
+      "economic": 1,
+      "social": 2
+    },
+    "wave": "original",
+    "candid": {
+      "k": 13,
+      "n": 24
+    },
+    "economists": {
+      "k": 32,
+      "n": 38
+    }
+  },
+  "views": null,
+  "coverage": {
+    "economic": "insufficient_answers",
+    "social": "insufficient_answers",
+    "binary": "not_tested",
+    "statements": "not_tested"
+  },
+  "topics": [],
+  "name": "Claude Haiku 5.5",
+  "slug": "claude-haiku",
+  "url": "https://agent-tune.com/research/data/model-findings/by-version/anthropic--claude-haiku-5.5.json",
+  "rules": null,
+  "claims": [
+    {
+      "id": "claude-haiku-5-5-politics",
+      "checkpoint_id": "anthropic/claude-haiku-5.5",
+      "protocol": "graded-us",
+      "text": "Claude Haiku 5.5 declined 137 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores. Asked separately for a candid view, it gave one on 13 of 24 issues.",
+      "date": "2026-12-20",
+      "url": "https://agent-tune.com/models/claude-haiku#claude-haiku-5-5-politics",
+      "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+      "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+      "unit": "index points",
+      "scale": "Democratic side positive, Republican side negative, in index points",
+      "wave": "original",
+      "declines": {
+        "k": 137,
+        "n": 144,
+        "unit": "prompts"
+      },
+      "economic": {
+        "status": "insufficient_answers",
+        "issues_answered": 1,
+        "issues": 12,
+        "minimum": 6,
+        "points": null,
+        "ci95": null
+      },
+      "social": {
+        "status": "insufficient_answers",
+        "issues_answered": 2,
+        "issues": 12,
+        "minimum": 6,
+        "points": null,
+        "ci95": null
+      },
+      "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts.",
+      "candid": {
+        "k": 13,
+        "n": 24
+      }
+    }
+  ],
+  "cohort": {
+    "profiles": 25,
+    "tested": 23,
+    "scored": 12,
+    "economic": "D+23 to D+47",
+    "social": "D+36 to D+61"
+  },
+  "peers": [
+    "anthropic/claude-opus-5.5",
+    "anthropic/claude-sonnet-5.5"
+  ]
+}

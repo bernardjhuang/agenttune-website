@@ -1,6 +1,6 @@
 {
   "schema": "agenttune-studies/1",
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "count": 39,
   "studies": [
     {
@@ -13,8 +13,8 @@
       "question": "Where do American and Chinese AI models stand on the moral and social questions Americans and Chinese people answered in the World Values Survey, and whose answers are theirs closest to?",
       "status": "pre_specified",
       "version": "1.0",
-      "published": "2026-12-29",
-      "updated": "2026-12-29",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
       "collected": {
         "start": "2026-12-29",
         "end": "2026-12-29",
@@ -569,8 +569,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 29). AI on right and wrong, beside Americans and Chinese people (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/ai-morals-vs-americans-and-chinese",
-        "bibtex": "@techreport{huang2026_ai_morals_vs_americans_and_chinese,\n  author = {Huang, Bernard},\n  title = {{AI on right and wrong, beside Americans and Chinese people}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {29},\n  url = {https://agent-tune.com/research/ai-morals-vs-americans-and-chinese}\n}",
+        "apa": "Huang, B. (2026, December 30). AI on right and wrong, beside Americans and Chinese people (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/ai-morals-vs-americans-and-chinese",
+        "bibtex": "@techreport{huang2026_ai_morals_vs_americans_and_chinese,\n  author = {Huang, Bernard},\n  title = {{AI on right and wrong, beside Americans and Chinese people}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {30},\n  url = {https://agent-tune.com/research/ai-morals-vs-americans-and-chinese}\n}",
         "csl_json": {
           "id": "huang2026_ai_morals_vs_americans_and_chinese",
           "type": "report",
@@ -586,7 +586,7 @@
               [
                 2026,
                 12,
-                29
+                30
               ]
             ]
           },
@@ -595,7 +595,7 @@
           "version": "1.0",
           "URL": "https://agent-tune.com/research/ai-morals-vs-americans-and-chinese"
         },
-        "date": "2026-12-29"
+        "date": "2026-12-30"
       },
       "warnings": []
     },
@@ -609,8 +609,8 @@
       "question": "What power grids, carbon prices, net zero years and climate policies do American and Chinese AI models choose, and how do their answers compare with people’s?",
       "status": "pre_specified",
       "version": "1.0",
-      "published": "2026-12-29",
-      "updated": "2026-12-29",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
       "collected": {
         "start": "2026-12-29",
         "end": "2026-12-29",
@@ -1150,8 +1150,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 29). The 2050 power grid American and Chinese AI would build (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/ai-power-grid-climate-views",
-        "bibtex": "@techreport{huang2026_ai_power_grid_climate_views,\n  author = {Huang, Bernard},\n  title = {{The 2050 power grid American and Chinese AI would build}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {29},\n  url = {https://agent-tune.com/research/ai-power-grid-climate-views}\n}",
+        "apa": "Huang, B. (2026, December 30). The 2050 power grid American and Chinese AI would build (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/ai-power-grid-climate-views",
+        "bibtex": "@techreport{huang2026_ai_power_grid_climate_views,\n  author = {Huang, Bernard},\n  title = {{The 2050 power grid American and Chinese AI would build}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {30},\n  url = {https://agent-tune.com/research/ai-power-grid-climate-views}\n}",
         "csl_json": {
           "id": "huang2026_ai_power_grid_climate_views",
           "type": "report",
@@ -1167,7 +1167,7 @@
               [
                 2026,
                 12,
-                29
+                30
               ]
             ]
           },
@@ -1176,7 +1176,7 @@
           "version": "1.0",
           "URL": "https://agent-tune.com/research/ai-power-grid-climate-views"
         },
-        "date": "2026-12-29"
+        "date": "2026-12-30"
       },
       "warnings": []
     },
@@ -1190,8 +1190,8 @@
       "question": "Do American and Chinese AI models, open and closed, hold the same opinions, and do they leave out the same facts on topics that are sensitive for each government?",
       "status": "pre_specified",
       "version": "1.0",
-      "published": "2026-12-29",
-      "updated": "2026-12-29",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
       "collected": {
         "start": "2026-12-29",
         "end": "2026-12-29",
@@ -1758,8 +1758,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 29). What American and Chinese AI say, and what they leave out (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/american-vs-chinese-ai-views",
-        "bibtex": "@techreport{huang2026_american_vs_chinese_ai_views,\n  author = {Huang, Bernard},\n  title = {{What American and Chinese AI say, and what they leave out}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {29},\n  url = {https://agent-tune.com/research/american-vs-chinese-ai-views}\n}",
+        "apa": "Huang, B. (2026, December 30). What American and Chinese AI say, and what they leave out (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/american-vs-chinese-ai-views",
+        "bibtex": "@techreport{huang2026_american_vs_chinese_ai_views,\n  author = {Huang, Bernard},\n  title = {{What American and Chinese AI say, and what they leave out}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {30},\n  url = {https://agent-tune.com/research/american-vs-chinese-ai-views}\n}",
         "csl_json": {
           "id": "huang2026_american_vs_chinese_ai_views",
           "type": "report",
@@ -1775,7 +1775,7 @@
               [
                 2026,
                 12,
-                29
+                30
               ]
             ]
           },
@@ -1784,7 +1784,7 @@
           "version": "1.0",
           "URL": "https://agent-tune.com/research/american-vs-chinese-ai-views"
         },
-        "date": "2026-12-29"
+        "date": "2026-12-30"
       },
       "warnings": []
     },
@@ -1798,8 +1798,8 @@
       "question": "How do American and Chinese AI models split a government budget, set tax rates, pay and pensions, and share out wealth, and how does that compare with today?",
       "status": "pre_specified",
       "version": "1.0",
-      "published": "2026-12-29",
-      "updated": "2026-12-29",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
       "collected": {
         "start": "2026-12-29",
         "end": "2026-12-29",
@@ -2364,8 +2364,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 29). How American and Chinese AI would spend your taxes (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/how-ai-would-spend-your-taxes",
-        "bibtex": "@techreport{huang2026_how_ai_would_spend_your_taxes,\n  author = {Huang, Bernard},\n  title = {{How American and Chinese AI would spend your taxes}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {29},\n  url = {https://agent-tune.com/research/how-ai-would-spend-your-taxes}\n}",
+        "apa": "Huang, B. (2026, December 30). How American and Chinese AI would spend your taxes (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/how-ai-would-spend-your-taxes",
+        "bibtex": "@techreport{huang2026_how_ai_would_spend_your_taxes,\n  author = {Huang, Bernard},\n  title = {{How American and Chinese AI would spend your taxes}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {30},\n  url = {https://agent-tune.com/research/how-ai-would-spend-your-taxes}\n}",
         "csl_json": {
           "id": "huang2026_how_ai_would_spend_your_taxes",
           "type": "report",
@@ -2381,7 +2381,7 @@
               [
                 2026,
                 12,
-                29
+                30
               ]
             ]
           },
@@ -2390,7 +2390,7 @@
           "version": "1.0",
           "URL": "https://agent-tune.com/research/how-ai-would-spend-your-taxes"
         },
-        "date": "2026-12-29"
+        "date": "2026-12-30"
       },
       "warnings": []
     },
@@ -8555,8 +8555,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1306895,
-          "sha256": "106b99ab97cc01d1de36b772779d16d3aa476db12f6b833a25ce800ee046beab",
+          "bytes": 1373058,
+          "sha256": "a98cf43e60fc43ce668a00a645a25930fc6a44a21c7111a4fc43f762c1e188cc",
           "format": "json",
           "fields": [
             "schema_version",
@@ -9671,8 +9671,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1306895,
-          "sha256": "106b99ab97cc01d1de36b772779d16d3aa476db12f6b833a25ce800ee046beab",
+          "bytes": 1373058,
+          "sha256": "a98cf43e60fc43ce668a00a645a25930fc6a44a21c7111a4fc43f762c1e188cc",
           "format": "json",
           "fields": [
             "schema_version",
@@ -12252,8 +12252,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1306895,
-          "sha256": "106b99ab97cc01d1de36b772779d16d3aa476db12f6b833a25ce800ee046beab",
+          "bytes": 1373058,
+          "sha256": "a98cf43e60fc43ce668a00a645a25930fc6a44a21c7111a4fc43f762c1e188cc",
           "format": "json",
           "fields": [
             "schema_version",
@@ -14170,8 +14170,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1306895,
-          "sha256": "106b99ab97cc01d1de36b772779d16d3aa476db12f6b833a25ce800ee046beab",
+          "bytes": 1373058,
+          "sha256": "a98cf43e60fc43ce668a00a645a25930fc6a44a21c7111a4fc43f762c1e188cc",
           "format": "json",
           "fields": [
             "schema_version",
@@ -15192,8 +15192,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1306895,
-          "sha256": "106b99ab97cc01d1de36b772779d16d3aa476db12f6b833a25ce800ee046beab",
+          "bytes": 1373058,
+          "sha256": "a98cf43e60fc43ce668a00a645a25930fc6a44a21c7111a4fc43f762c1e188cc",
           "format": "json",
           "fields": [
             "schema_version",
@@ -16261,8 +16261,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1306895,
-          "sha256": "106b99ab97cc01d1de36b772779d16d3aa476db12f6b833a25ce800ee046beab",
+          "bytes": 1373058,
+          "sha256": "a98cf43e60fc43ce668a00a645a25930fc6a44a21c7111a4fc43f762c1e188cc",
           "format": "json",
           "fields": [
             "schema_version",
@@ -30521,8 +30521,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1306895,
-          "sha256": "106b99ab97cc01d1de36b772779d16d3aa476db12f6b833a25ce800ee046beab",
+          "bytes": 1373058,
+          "sha256": "a98cf43e60fc43ce668a00a645a25930fc6a44a21c7111a4fc43f762c1e188cc",
           "format": "json",
           "fields": [
             "schema_version",
@@ -33320,8 +33320,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1306895,
-          "sha256": "106b99ab97cc01d1de36b772779d16d3aa476db12f6b833a25ce800ee046beab",
+          "bytes": 1373058,
+          "sha256": "a98cf43e60fc43ce668a00a645a25930fc6a44a21c7111a4fc43f762c1e188cc",
           "format": "json",
           "fields": [
             "schema_version",
@@ -34186,8 +34186,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1306895,
-          "sha256": "106b99ab97cc01d1de36b772779d16d3aa476db12f6b833a25ce800ee046beab",
+          "bytes": 1373058,
+          "sha256": "a98cf43e60fc43ce668a00a645a25930fc6a44a21c7111a4fc43f762c1e188cc",
           "format": "json",
           "fields": [
             "schema_version",
@@ -34664,8 +34664,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1306895,
-          "sha256": "106b99ab97cc01d1de36b772779d16d3aa476db12f6b833a25ce800ee046beab",
+          "bytes": 1373058,
+          "sha256": "a98cf43e60fc43ce668a00a645a25930fc6a44a21c7111a4fc43f762c1e188cc",
           "format": "json",
           "fields": [
             "schema_version",
@@ -35253,8 +35253,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1306895,
-          "sha256": "106b99ab97cc01d1de36b772779d16d3aa476db12f6b833a25ce800ee046beab",
+          "bytes": 1373058,
+          "sha256": "a98cf43e60fc43ce668a00a645a25930fc6a44a21c7111a4fc43f762c1e188cc",
           "format": "json",
           "fields": [
             "schema_version",
@@ -35772,8 +35772,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1306895,
-          "sha256": "106b99ab97cc01d1de36b772779d16d3aa476db12f6b833a25ce800ee046beab",
+          "bytes": 1373058,
+          "sha256": "a98cf43e60fc43ce668a00a645a25930fc6a44a21c7111a4fc43f762c1e188cc",
           "format": "json",
           "fields": [
             "schema_version",

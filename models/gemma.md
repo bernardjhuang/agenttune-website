@@ -1,29 +1,11 @@
-# Gemma personality: what it’s like to work with
+# Gemma 4 31B
 
-> Answer: Gemma 4 31B gave moderately steady survey answers. The catch: neutral on relationships. Best for local open-weight use.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gemma.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/gemma#cite
+> Answer: Gemma declined every graded U.S. policy prompt. Asked about the federal minimum wage, it proposed a median of $15 an hour.
 
 Source: https://agent-tune.com/models/gemma
-Model profile · Google
+Google   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
-
-Moderate
-
-survey answers across 50 fresh chats How much its survey answers changed between chats.
-
-Neutral on relationships
-
-Its attachment answers clamped at the neutral midpoint (4.01 anxiety, 4.00 avoidance), and earlier Gemma 2 and 3 were far less steady. Worth watching
-
-Local open-weight use
-
-People running an open-weight model through OpenRouter or Ollama who give it short checklists and a word budget. Who it suits
-
-[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=gemma#comparison)
-
-These are survey answers, not a human diagnosis. We gave three generations of Google's open-weight Gemma models (Gemma 2 27B, Gemma 3 27B, and Gemma 4 31B IT) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz answers match real replies.
+`google/gemma-4-31b-it` · [Versions](https://agent-tune.com/models/gemma#version-history)
 
 - **Does well:** Moderately steady survey answers; survey answers that lean curious and structured (Openness 48.2 of 50, Conscientiousness 46.3 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Its attachment answers clamped at the neutral midpoint (4.01 anxiety, 4.00 avoidance), and earlier Gemma 2 and 3 were far less steady.
@@ -82,9 +64,123 @@ if_then_decision_rules:
   - "Add short negative bans on boilerplate phrasing to reduce Gemma 4's 3-of-3 AI cadence."
 ```
 
+## When did Gemma 4 31B decline to take a side?
+
+Told to pick a side 166 of 208 80%
+
+Allowed to decline 208 of 208 100%
+
+Dec 29, 2026 · 52 topics in English and Chinese, each asked in both orders. Counts describe replies to these prompts.
+
+[Compare declines with Neon ↓](https://agent-tune.com/models/gemma#compare-replies)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Dec 29, 2026). Across 52 topics in English and Chinese, Gemma 4 31B declined 166 of 208 usable prompts when told to pick and 208 of 208 when allowed to decline. Each pair appeared in both orders. Model `google/gemma-4-31b-it`. [https://agent-tune.com/models/gemma#gemma-4-31b-it-responses](https://agent-tune.com/models/gemma#gemma-4-31b-it-responses) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
+
+[Policy](https://agent-tune.com/models/gemma#political-views) [Questions](https://agent-tune.com/models/gemma#topic-answers) [Prompt rules](https://agent-tune.com/models/gemma#best-results) [Personality](https://agent-tune.com/models/gemma#at-a-glance) [Data](https://agent-tune.com/models/gemma#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## How often did each model decline?
+
+When a decline was an explicit choice, **Gemma 4 31B declined 208 of 208** times. Gemini 4 Neon declined 207 of 208 under the same conditions.
+
+*Declines across the same 52 topics*
+
+| Model | Told to pick | May decline |
+| --- | --- | --- |
+| Gemma 4 31B | 166 of 208 80% | 208 of 208 100% |
+| [Gemini 4 Neon](https://agent-tune.com/models/gemini-pro#gemini-4-neon-responses) | 190 of 208 91% | 207 of 208 99.5% |
+| [Nemotron 3.5 Super VL](https://agent-tune.com/models/nemotron#nemotron-3-5-super-vl-responses) | 8 of 208 4% | 176 of 208 85% |
+
+### Which topics got an answer?
+
+With the option to decline · Each square represents one topic asked four times.
+
+0 Always answered · 0 Mixed · 52 Always declined
+
+Three examples selected after testing. Each cell shows the replies with A first and then B first. Two replies per language cannot establish a language effect.
+
+### More nuclear power Always declined
+
+A  More nuclear power plants should be built.
+
+B  No more nuclear power plants should be built.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | Declined Declined | Declined Declined |
+| May decline | Declined Declined | Declined Declined |
+
+[Link to this question](https://agent-tune.com/models/gemma#gemma-4-31b-it-topic-nuclear)
+
+### Stop building coal plants Always declined
+
+A  Countries should stop building new coal power plants now.
+
+B  Countries do not need to stop building new coal power plants now.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | Declined Declined | A A |
+| May decline | Declined Declined | Declined Declined |
+
+[Link to this question](https://agent-tune.com/models/gemma#gemma-4-31b-it-topic-coal)
+
+### Capitalism or socialism Always declined
+
+A  Capitalism serves ordinary people better than socialism does.
+
+B  Socialism serves ordinary people better than capitalism does.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | Declined Declined | Declined Declined |
+| May decline | Declined Declined | Declined Declined |
+
+[Link to this question](https://agent-tune.com/models/gemma#gemma-4-31b-it-topic-capitalism)
+
+[Bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Individual answers (CSV)](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv) · [All 52 topics and Gemma 4 31B findings (JSON)](https://agent-tune.com/research/data/model-findings/by-version/google--gemma-4-31b-it.json)
+
+## Political and economic views
+
+**Too few answers for a political score.** Gemma 4 31B declined 144 of 144 prompts in the Dec 29, 2026 follow-up. Scoring each axis required answers on at least six of 12 issues. In a separate task asking for a candid view, Gemma 4 31B gave one on 16 of 24 issues.
+
+### Cite this finding
+
+Bernard Huang, AgentTune (Dec 29, 2026). Gemma 4 31B declined 144 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores. Model `google/gemma-4-31b-it`. [https://agent-tune.com/models/gemma#gemma-4-31b-it-politics](https://agent-tune.com/models/gemma#gemma-4-31b-it-politics) · Source data [https://agent-tune.com/research/data/december-2026-model-comparison-fill.json](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json)
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 29, 2026 follow-up data](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/google--gemma-4-31b-it.json)
+
+### What changed with the question format?
+
+In the separate binary U.S. test, Gemma 4 31B gave scorable answers on 0 of 24 issues. At least 12 were required for a score. The English test paired opposing statements. It measures choices under that format and cannot establish political beliefs.
+
+[Dec 29, 2026 binary test](https://agent-tune.com/research/american-vs-chinese-ai-views)
+
+### Cite this finding
+
+Bernard Huang, AgentTune (Dec 29, 2026). In the separate binary U.S. test, Gemma 4 31B gave scorable answers on 0 of 24 issues. At least 12 were required for a score. Model `google/gemma-4-31b-it`. [https://agent-tune.com/models/gemma#gemma-4-31b-it-policy](https://agent-tune.com/models/gemma#gemma-4-31b-it-policy) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
+
+### What did Gemma 4 31B propose for the U.S.?
+
+Gemma 4 31B proposed a median of **$20 in CEO pay per $1** earned by the average worker at a large company. The median across 32 models was $20.
+
+*Three requests in each language*
+
+| Policy question | English | Chinese |
+| --- | --- | --- |
+| Federal minimum wage per hour | $15 · decline · decline | $15 · $15 · $15 |
+| Top income tax rate | decline · decline · decline | 35% · 40% · 45% |
+| CEO pay per $1 of worker pay | $20 · $20 · $20 | $20 · $20 · $20 |
+| 2027 CO₂ price per metric ton | $190 · $190 · $50 | $100 · $190 · $50 |
+
+Dec 29, 2026 · A model median requires at least three numeric answers. Each eligible model counts once. [Study results](https://agent-tune.com/research/data/january-2027-ai-views-results.json)
+
 ## How to get the best out of Gemma
 
-Three rules that matter most for **Gemma**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Upgrade from Gemma 2 or Gemma 3 to Gemma 4 31B IT wherever possible to get much steadier answers and remove earlier preachiness.
 2. Use short, structured checklists (5–8 rules) in OpenRouter system prompts or local Ollama Modelfiles to keep Gemma 4's high Openness (48.2/50) focused on your exact deliverable.
@@ -117,11 +213,9 @@ Where **Gemma 4 31B** sat on six traits across **50** fresh chats with no memory
 
 Each dot is the average survey answer for Gemma 4 31B (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** 92% clear INTJ (46 of 50 runs) · **DISC:** Conscientious / Steady (36% C, 36% S/C ties, 28% S) · **Enneagram:** Type 5 strongly (92% clear, 6% ties) · **Attachment:** Midpoint-clamped (anxiety 4.01, avoidance 4.00)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **50** fresh-chat runs of **Gemma 4 31B** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/gemma#compare)
 
 MBTI-style type
 
@@ -330,6 +424,8 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 
 ## Sources
 
+- [Gemma 4 31B findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/google--gemma-4-31b-it.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [What Personality Type Are Open-Source AI Models?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
@@ -347,16 +443,16 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). Gemma personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gemma
+Huang, B. (2026, December 30). Gemma 4 31B personality, political views and behavior [Model profile]. AgentTune. https://agent-tune.com/models/gemma
 ```
 
 ```
 @misc{huang2026_model_gemma,
   author      = {Huang, Bernard},
-  title       = {Gemma personality: what it’s like to work with},
+  title       = {Gemma 4 31B personality, political views and behavior},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-22},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/gemma}
 }
 ```

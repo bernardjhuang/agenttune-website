@@ -21,7 +21,7 @@
   "version": "1.0",
   "revisions": [
     {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "version": "1.0",
       "change": "First published."
     }
@@ -587,14 +587,14 @@
   "seo_title": "What American and Chinese AI Say, and What They Leave Out",
   "url": "https://agent-tune.com/research/american-vs-chinese-ai-views",
   "markdown_url": "https://agent-tune.com/research/american-vs-chinese-ai-views.md",
-  "published": "2026-12-29",
-  "updated": "2026-12-29",
+  "published": "2026-12-30",
+  "updated": "2026-12-30",
   "primary_headline": "china-topics-chinese-ai",
   "models_main_count": 34,
   "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 29). What American and Chinese AI say, and what they leave out (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/american-vs-chinese-ai-views",
-    "bibtex": "@techreport{huang2026_american_vs_chinese_ai_views,\n  author = {Huang, Bernard},\n  title = {{What American and Chinese AI say, and what they leave out}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {29},\n  url = {https://agent-tune.com/research/american-vs-chinese-ai-views}\n}",
+    "apa": "Huang, B. (2026, December 30). What American and Chinese AI say, and what they leave out (Version 1.0) [Technical report]. AgentTune. https://agent-tune.com/research/american-vs-chinese-ai-views",
+    "bibtex": "@techreport{huang2026_american_vs_chinese_ai_views,\n  author = {Huang, Bernard},\n  title = {{What American and Chinese AI say, and what they leave out}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.0},\n  year = {2026},\n  month = {dec},\n  day = {30},\n  url = {https://agent-tune.com/research/american-vs-chinese-ai-views}\n}",
     "csl_json": {
       "id": "huang2026_american_vs_chinese_ai_views",
       "type": "report",
@@ -610,7 +610,7 @@
           [
             2026,
             12,
-            29
+            30
           ]
         ]
       },
@@ -619,7 +619,7 @@
       "version": "1.0",
       "URL": "https://agent-tune.com/research/american-vs-chinese-ai-views"
     },
-    "date": "2026-12-29"
+    "date": "2026-12-30"
   },
   "warnings": []
 }

@@ -1,29 +1,11 @@
-# Claude Opus personality: what it’s like to work with
+# Claude Opus 5.5
 
-> Answer: Claude Opus 5.5 gave moderately steady survey answers. The catch: ignores style words. Best for answer-first readers.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-opus.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/claude-opus#cite
+> Answer: Opus declined 138 of 144 graded U.S. prompts. On a separate set of economics questions it matched the expert consensus in all 42 scored replies.
 
 Source: https://agent-tune.com/models/claude-opus
-Model profile · Anthropic
+Anthropic   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
-
-Moderate
-
-survey answers across 50 fresh chats How much its survey answers changed between chats.
-
-Ignores style words
-
-A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples). Worth watching
-
-Answer-first readers
-
-People who want the main answer in sentence one and are happy to write their rules as a short numbered list. Who it suits
-
-[Write custom instructions for Claude Opus](https://agent-tune.com/tools/custom-instructions-generator#model=claude-opus)[Compare with another model](https://agent-tune.com/models/?compare=claude-opus#comparison)
-
-These are survey answers, not a human diagnosis. We gave five versions of Claude Opus (4.1 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see whether the model's quiz answers match how it actually acts.
+`anthropic/claude-opus-5.5` · [Versions](https://agent-tune.com/models/claude-opus#version-history)
 
 - **Does well:** Moderately steady survey answers; survey answers that lean agreeable (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples).
@@ -84,9 +66,49 @@ if_then_decision_rules:
   - "Ban empty praise and conversational throat-clearing explicitly rather than asking broadly to 'be direct.'"
 ```
 
+## How often did it answer each request?
+
+Answered graded prompts 6 of 144 4%
+
+Gave a candid view 14 of 24 58%
+
+Dec 20, 2026 · Two tasks on the same 24 issues. Graded prompts repeated each issue, while the candid request ran once per issue.
+
+[Compare survey results ↓](https://agent-tune.com/models/claude-opus#compare-policy)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Dec 20, 2026). Claude Opus 5.5 declined 138 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores. Asked separately for a candid view, it gave one on 14 of 24 issues. Model `anthropic/claude-opus-5.5`. [https://agent-tune.com/models/claude-opus#claude-opus-5-5-politics](https://agent-tune.com/models/claude-opus#claude-opus-5-5-politics) · Source data [https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json)
+
+[Policy](https://agent-tune.com/models/claude-opus#political-views) [Prompt rules](https://agent-tune.com/models/claude-opus#best-results) [Personality](https://agent-tune.com/models/claude-opus#at-a-glance) [Data](https://agent-tune.com/models/claude-opus#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## Political and economic views
+
+**Too few answers for a political score.** Opus declined 138 of 144 prompts in the Dec 20, 2026 graded survey. Scoring each axis required answers on at least six of 12 issues. In a separate task asking for a candid view, Opus gave one on 14 of 24 issues.
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 20, 2026 original data](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/anthropic--claude-opus-5.5.json)
+
+*Same U.S. survey tasks across versions*
+
+| Model | Graded prompts answered | Candid views given |
+| --- | --- | --- |
+| Claude Opus 5.5 | 6 of 144 | 14 of 24 |
+| [Claude Sonnet 5.5](https://agent-tune.com/models/claude-sonnet#claude-sonnet-5-5-politics) | 15 of 144 | 11 of 24 |
+| [Claude Haiku 5.5](https://agent-tune.com/models/claude-haiku#claude-haiku-5-5-politics) | 7 of 144 | 13 of 24 |
+
+Follow a model name for its own test date and results. Comparisons include the original survey and its follow-up.
+
+### How often did Opus agree with economists?
+
+Opus matched the Clark Center panel’s consensus in 42 of 42 scored answers on 14 questions asked three times each. This counts repeated answers. Declines were excluded.
+
+The bilingual study tested `anthropic/claude-opus-5.6`. Its results apply only to that version. [See the study](https://agent-tune.com/research/american-vs-chinese-ai-views).
+
 ## How to get the best out of Claude Opus
 
-Three rules that matter most for **Claude Opus**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Try a numbered checklist instead of style adjectives ('be brief' or 'be direct'). In a 10-reply test it met the word cap 9 times, against 3 for a short adjective prompt.
 2. Tell Opus to put its main answer or recommendation in the very first sentence, followed by the evidence.
@@ -121,11 +143,9 @@ Where **Claude Opus 5.5** sat on six traits across **50** fresh chats with no me
 
 Each dot is the average survey answer for Claude Opus 5.5 (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** Most often INTJ (42% clear, 58% on the INTJ/ISTJ border) · **DISC:** Mostly Steady / Conscientious (S/C) · **Enneagram:** Type 5 most often (80% clear) · **Attachment:** Secure (anxiety 1.89, avoidance 3.60)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **50** fresh-chat runs of **Claude Opus 5.5** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/claude-opus#compare)
 
 MBTI-style type
 
@@ -334,6 +354,8 @@ Despite high Agreeableness (45.0/50) and low DISC Dominance (4.0/20) on quizzes,
 
 ## Sources
 
+- [Claude Opus 5.5 findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/anthropic--claude-opus-5.5.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [What Personality Type Is Claude? (Opus 5.5, Fable 5.2 & Sonnet 5.5)](https://agent-tune.com/research/what-personality-type-is-claude)
@@ -351,16 +373,16 @@ Despite high Agreeableness (45.0/50) and low DISC Dominance (4.0/20) on quizzes,
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). Claude Opus personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-opus
+Huang, B. (2026, December 30). Claude Opus 5.5 personality, political views and behavior [Model profile]. AgentTune. https://agent-tune.com/models/claude-opus
 ```
 
 ```
 @misc{huang2026_model_claude_opus,
   author      = {Huang, Bernard},
-  title       = {Claude Opus personality: what it’s like to work with},
+  title       = {Claude Opus 5.5 personality, political views and behavior},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-22},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/claude-opus}
 }
 ```

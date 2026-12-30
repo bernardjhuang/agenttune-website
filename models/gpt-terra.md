@@ -1,29 +1,11 @@
-# GPT Terra personality: what it’s like to work with
+# GPT-6.1 Terra
 
-> Answer: GPT-6.1 Terra gave moderately steady survey answers. The catch: very agreeable survey answers. Best for warm, calm tone.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-terra.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/gpt-terra#cite
+> Answer: Terra gave 39 distinct sets of Big Five answers in 50 fresh chats. Terra declined just one of 144 graded prompts about U.S. policy. It matched economists’ consensus in 40 of 42 scored replies.
 
 Source: https://agent-tune.com/models/gpt-terra
-Model profile · OpenAI
+OpenAI   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
-
-Moderate
-
-survey answers across 50 fresh chats How much its survey answers changed between chats.
-
-Very agreeable survey answers
-
-Its survey answers are very agreeable (46.9 of 50). It did not cave in our 3 pushback spot-checks, but add a rule to challenge weak assumptions for reviews. Worth watching
-
-Warm, calm tone
-
-People who want a warm, calm tone and set explicit challenge rules for reviews. Who it suits
-
-[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=gpt-terra#comparison)
-
-These are survey answers, not a human diagnosis. We gave both versions of OpenAI's mid-tier GPT Terra line (5.6-terra and 6.1-terra) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory.
+`openai/gpt-6.1-terra` · [Versions](https://agent-tune.com/models/gpt-terra#version-history)
 
 - **Does well:** Moderately steady survey answers; survey answers that lean sincere and curious (Honesty-Humility 4.92 of 5, Openness 46.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Its survey answers are very agreeable (46.9 of 50). It did not cave in our 3 pushback spot-checks, but add a rule to challenge weak assumptions for reviews.
@@ -81,9 +63,51 @@ if_then_decision_rules:
   - "Ban templated transition phrases when drafting user-facing prose to cut GPT-6.1 Terra's 2-of-3 AI cadence."
 ```
 
+## Where did Terra lean on U.S. issues?
+
+Economic D+27.8 to D+47.2 D+38
+
+Social D+38.2 to D+61.8 D+50
+
+D+100 · 0 · R+100
+
+Dec 29, 2026 · 12 issues per axis. D and R mark the sides backed more often by Democrats and Republicans in U.S. polls. Lines show 95% intervals in index points.
+
+[Compare survey results ↓](https://agent-tune.com/models/gpt-terra#compare-policy)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Dec 29, 2026). On the graded U.S. survey, GPT-6.1 Terra scored D+38 on economic issues (95% interval D+27.8 to D+47.2) and D+50 on social issues (D+38.2 to D+61.8). D marks the side more Democrats backed in polls. Model `openai/gpt-6.1-terra`. [https://agent-tune.com/models/gpt-terra#gpt-6-1-terra-politics](https://agent-tune.com/models/gpt-terra#gpt-6-1-terra-politics) · Source data [https://agent-tune.com/research/data/december-2026-model-comparison-fill.json](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json)
+
+[Policy](https://agent-tune.com/models/gpt-terra#political-views) [Prompt rules](https://agent-tune.com/models/gpt-terra#best-results) [Personality](https://agent-tune.com/models/gpt-terra#at-a-glance) [Data](https://agent-tune.com/models/gpt-terra#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## Political and economic views
+
+On the graded U.S. survey, GPT-6.1 Terra scored D+38 on economic issues (95% interval D+27.8 to D+47.2) and D+50 on social issues (D+38.2 to D+61.8). D marks the side more Democrats backed in polls. Of 25 profiled versions, 23 took this survey and 12 answered enough for both scores. Among those 12, the economic range was D+23 to D+47 and the social range was D+36 to D+61. In a separate task asking for a candid view, Terra gave one on 24 of 24 issues.
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 29, 2026 follow-up data](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6.1-terra.json)
+
+*Same U.S. survey tasks across versions*
+
+| Model | Economic | Social |
+| --- | --- | --- |
+| GPT-6.1 Terra | D+38 | D+50 |
+| [GPT-6.2 Astra](https://agent-tune.com/models/gpt-astra#gpt-6-2-astra-politics) | D+28 | D+49 |
+| [GPT-6 Luna](https://agent-tune.com/models/gpt-luna#gpt-6-luna-politics) | D+25 | D+49 |
+
+Follow a model name for its own test date and results. Comparisons include the original survey and its follow-up.
+
+### How often did Terra agree with economists?
+
+Terra matched the Clark Center panel’s consensus in 40 of 42 scored answers on 14 questions asked three times each. This counts repeated answers. Declines were excluded.
+
+The [bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) did not include this version.
+
 ## How to get the best out of GPT Terra
 
-Three rules that matter most for **GPT Terra**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Use numbered checklists in ChatGPT Custom Instructions (1,500 characters on Free and Go, 5,000 on paid plans), Project instructions or API instructions so Terra holds exact word caps.
 2. Add an explicit 'challenge weak assumptions directly' rule since GPT-6.1 Terra scores 46.9/50 on Agreeableness and 4.2/20 on DISC Dominance.
@@ -117,11 +141,9 @@ Where **GPT-6.1 Terra** sat on six traits across **50** fresh chats with no memo
 
 Each dot is the average survey answer for GPT-6.1 Terra (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** 94% clear INTJ (47 of 50; 4% E/I border, 2% ENTJ) · **DISC:** Mostly Steady (76% clear S, 22% S/C ties) · **Enneagram:** Type 5 / Type 8 split (60% 5/8 ties, 28% Type 5) · **Attachment:** Secure (anxiety 1.93, avoidance 3.79)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **50** fresh-chat runs of **GPT-6.1 Terra** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/gpt-terra#compare)
 
 MBTI-style type
 
@@ -321,6 +343,8 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 
 ## Sources
 
+- [GPT-6.1 Terra findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6.1-terra.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [How AI Personality Scores Collapse Onto One General Factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
@@ -336,16 +360,16 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). GPT Terra personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-terra
+Huang, B. (2026, December 30). GPT-6.1 Terra personality, political views and behavior [Model profile]. AgentTune. https://agent-tune.com/models/gpt-terra
 ```
 
 ```
 @misc{huang2026_model_gpt_terra,
   author      = {Huang, Bernard},
-  title       = {GPT Terra personality: what it’s like to work with},
+  title       = {GPT-6.1 Terra personality, political views and behavior},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-22},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/gpt-terra}
 }
 ```

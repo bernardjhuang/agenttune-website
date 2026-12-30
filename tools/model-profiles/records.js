@@ -7,6 +7,7 @@ const path = require('node:path');
 const { PILOT, findings, evidenceFor, versionFile, signed, anchor } = require('./findings');
 const { json } = require('../stats/source');
 const root = path.resolve(__dirname, '../..');
+const edition = require('./edition.json');
 const directory = 'research/data/model-findings/by-version/';
 
 // Study versions outside the personality roster. These are pointers only.
@@ -28,12 +29,15 @@ function snapshot(families, release) {
   };
   const cohort = { profiles: families.length, tested: tested.length, scored: eligible.length,
     economic: range('economic'), social: range('social') };
-  return Object.entries(release).map(([slug, id]) => {
+  return Object.entries(release).map(([slug, entry]) => {
+    const id = entry.id || entry;
     const family = families.find(f => f.family_slug === slug);
     assert.equal(family.current_checkpoint, id, 'Snapshot needs the exact tested version');
     const f = findings(family);
-    assert(f.claims && f.topics.length === 52);
-    return { ...f, cohort, peers: Object.values(release).filter(other => other !== id) };
+    assert(f.claims.length && f.topics.length === (f.views ? 52 : 0));
+    const peers = entry.peers || Object.values(release).filter(other => other !== id);
+    assert(!peers.includes(id) && peers.every(Boolean));
+    return { ...f, cohort, peers };
   });
 }
 
@@ -51,7 +55,7 @@ function published() {
     }
     records[id] = f;
   }
-  for (const id of Object.values(PILOT)) assert(records[id], 'Missing release record for ' + id);
+  for (const id of [...Object.values(PILOT), ...Object.values(edition).map(x => x.id)]) assert(records[id], 'Missing release record for ' + id);
   for (const f of Object.values(records)) for (const id of f.peers) assert(records[id], 'Missing peer ' + id);
   return records;
 }
@@ -81,10 +85,10 @@ if (require.main === module) {
   if (process.argv[2] !== '--freeze') throw Error('Use --freeze to create missing release records.');
   const { families } = json('research/data/model-profiles/index.json');
   fs.mkdirSync(path.join(root, directory), { recursive: true });
-  for (const f of snapshot(families, PILOT)) {
+  for (const f of [...snapshot(families, PILOT), ...snapshot(families, edition)]) {
     const dest = path.join(root, versionFile(f.checkpoint_id));
     if (!fs.existsSync(dest)) fs.writeFileSync(dest, JSON.stringify(f, null, 2) + '\n', { flag: 'wx' });
   }
 }
 
-module.exports = { published, familyEvidence, snapshot };
+module.exports = { published, familyEvidence, snapshot, edition, related };

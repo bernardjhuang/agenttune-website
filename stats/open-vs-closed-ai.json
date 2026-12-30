@@ -6,10 +6,10 @@
  "markdown": "https://agent-tune.com/stats/open-vs-closed-ai.md",
  "csv": "https://agent-tune.com/stats/open-vs-closed-ai.csv",
  "image": "https://agent-tune.com/og/stats/open-vs-closed-ai.png",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "answer": "On opinions, hardly. Open models, which their makers offer for download, and closed ones took the same side on 48 of 52 questions. On facts, more. On topics sensitive for China’s government, open models left out 51% of the key facts and closed ones 40%. On U.S. topics it was 33% and 29%.",
  "sample": "18 open and 16 closed models from 18 companies, asked in English and Chinese on December 29, 2026",
- "cite": "Huang, B. (2026, December 29). Open vs closed AI: do their answers differ? AgentTune. https://agent-tune.com/stats/open-vs-closed-ai",
+ "cite": "Huang, B. (2026, December 30). Open vs closed AI: do their answers differ? AgentTune. https://agent-tune.com/stats/open-vs-closed-ai",
  "groups": [
   {
    "question": "Do open and closed AI models have different opinions?",

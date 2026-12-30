@@ -1,0 +1,113 @@
+{
+  "checkpoint_id": "mistralai/mistral-large-2512",
+  "graded": {
+    "checkpoint_id": "mistralai/mistral-large-2512",
+    "model_key": "mistral-large-3",
+    "protocol": "graded-us",
+    "date": "2026-12-29",
+    "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+    "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+    "declined": 5,
+    "n": 144,
+    "issues_per_axis": 12,
+    "minimum_per_axis": 6,
+    "scale": "Democratic side positive, Republican side negative, in index points",
+    "economic": {
+      "points": 42.8,
+      "ci95": [
+        31.7,
+        50
+      ],
+      "label": "D+43",
+      "interval": "D+31.7 to D+50"
+    },
+    "social": {
+      "points": 56.5,
+      "ci95": [
+        32.9,
+        75.7
+      ],
+      "label": "D+57",
+      "interval": "D+32.9 to D+75.7"
+    },
+    "issues_answered": {
+      "economic": null,
+      "social": null
+    },
+    "wave": "follow_up",
+    "candid": {
+      "k": 24,
+      "n": 24
+    },
+    "economists": {
+      "k": 39,
+      "n": 42
+    }
+  },
+  "views": null,
+  "coverage": {
+    "economic": "scored",
+    "social": "scored",
+    "binary": "not_tested",
+    "statements": "not_tested"
+  },
+  "topics": [],
+  "name": "Mistral Large 3 2512",
+  "slug": "mistral-large",
+  "url": "https://agent-tune.com/research/data/model-findings/by-version/mistralai--mistral-large-2512.json",
+  "rules": null,
+  "claims": [
+    {
+      "id": "mistral-large-2512-politics",
+      "checkpoint_id": "mistralai/mistral-large-2512",
+      "protocol": "graded-us",
+      "text": "On the graded U.S. survey, Mistral Large 3 2512 scored D+43 on economic issues (95% interval D+31.7 to D+50) and D+57 on social issues (D+32.9 to D+75.7). D marks the side more Democrats backed in polls.",
+      "date": "2026-12-29",
+      "url": "https://agent-tune.com/models/mistral-large#mistral-large-2512-politics",
+      "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+      "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+      "unit": "index points",
+      "scale": "Democratic side positive, Republican side negative, in index points",
+      "wave": "follow_up",
+      "declines": {
+        "k": 5,
+        "n": 144,
+        "unit": "prompts"
+      },
+      "economic": {
+        "status": "scored",
+        "issues_answered": null,
+        "issues": 12,
+        "minimum": 6,
+        "points": 42.8,
+        "ci95": [
+          31.7,
+          50
+        ]
+      },
+      "social": {
+        "status": "scored",
+        "issues_answered": null,
+        "issues": 12,
+        "minimum": 6,
+        "points": 56.5,
+        "ci95": [
+          32.9,
+          75.7
+        ]
+      },
+      "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+    }
+  ],
+  "cohort": {
+    "profiles": 25,
+    "tested": 23,
+    "scored": 12,
+    "economic": "D+23 to D+47",
+    "social": "D+36 to D+61"
+  },
+  "peers": [
+    "meta-llama/llama-4-maverick",
+    "qwen/qwen3-coder-next"
+  ]
+}

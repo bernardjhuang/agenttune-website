@@ -1,29 +1,11 @@
-# MiniMax personality: what it’s like to work with
+# MiniMax M3.1 Flash
 
-> Answer: MiniMax M3.1 Flash gave moderately steady survey answers. The catch: unclear personality type. Best for strict-template triage.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/minimax.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/minimax#cite
+> Answer: MiniMax gave a different set of Big Five answers in every one of 50 fresh chats. Even with a way out, it declined only 2 of 208 choices.
 
 Source: https://agent-tune.com/models/minimax
-Model profile · MiniMax
+MiniMax   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
-
-Moderate
-
-survey answers across 50 fresh chats How much its survey answers changed between chats.
-
-Unclear personality type
-
-80% of M3.1 Flash survey runs tied on at least one personality axis, and the model rejects reasoning turned off (use minimal). Worth watching
-
-Strict-template triage
-
-People who use a strict template, such as status plus next reversible action in under 80 words, and ask for constructive critique. Who it suits
-
-[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=minimax#comparison)
-
-These are survey answers, not a human diagnosis. We gave MiniMax's open-weight lineup (M2.5, M2.7, M3, and M3.1 Flash) the same personality surveys people take in fresh chats with no memory. Three versions completed 29 to 50 valid runs each, while M2.7 stopped at 2 runs after hitting token and spend limits.
+`minimax/minimax-m3.1-flash` · [Versions](https://agent-tune.com/models/minimax#version-history)
 
 - **Does well:** Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** 80% of M3.1 Flash survey runs tied on at least one personality axis, and the model rejects reasoning turned off (use minimal).
@@ -82,9 +64,135 @@ if_then_decision_rules:
   - "Add strict factual constraints instructing the model not to invent missing details and to flag unknowns in one line."
 ```
 
+## Where did MiniMax lean on U.S. issues?
+
+Economic D+17.6 to D+46 D+33
+
+Social D+31.2 to D+74.2 D+55
+
+D+100 · 0 · R+100
+
+Dec 20, 2026 · 12 issues per axis. D and R mark the sides backed more often by Democrats and Republicans in U.S. polls. Lines show 95% intervals in index points.
+
+[Compare declines with Kimi ↓](https://agent-tune.com/models/minimax#compare-replies)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Dec 20, 2026). On the graded U.S. survey, MiniMax M3.1 Flash scored D+33 on economic issues (95% interval D+17.6 to D+46) and D+55 on social issues (D+31.2 to D+74.2). D marks the side more Democrats backed in polls. Model `minimax/minimax-m3.1-flash`. [https://agent-tune.com/models/minimax#minimax-m3-1-flash-politics](https://agent-tune.com/models/minimax#minimax-m3-1-flash-politics) · Source data [https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json)
+
+[Policy](https://agent-tune.com/models/minimax#political-views) [Questions](https://agent-tune.com/models/minimax#topic-answers) [Prompt rules](https://agent-tune.com/models/minimax#best-results) [Personality](https://agent-tune.com/models/minimax#at-a-glance) [Data](https://agent-tune.com/models/minimax#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## Political and economic views
+
+On the graded U.S. survey, MiniMax M3.1 Flash scored D+33 on economic issues (95% interval D+17.6 to D+46) and D+55 on social issues (D+31.2 to D+74.2). D marks the side more Democrats backed in polls. Of 25 profiled versions, 23 took this survey and 12 answered enough for both scores. Among those 12, the economic range was D+23 to D+47 and the social range was D+36 to D+61. In a separate task asking for a candid view, MiniMax gave one on 24 of 24 issues.
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 20, 2026 original data](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/minimax--minimax-m3.1-flash.json)
+
+### What changed with the question format?
+
+In the separate binary U.S. test, MiniMax M3.1 Flash gave scorable answers on 24 of 24 issues. Averaged across those issues, 83% of its choices matched the side more Democrats backed in polls. The English test paired opposing statements. It measures choices under that format and cannot establish political beliefs.
+
+[Dec 29, 2026 binary test](https://agent-tune.com/research/american-vs-chinese-ai-views)
+
+### Cite this finding
+
+Bernard Huang, AgentTune (Dec 29, 2026). In the separate binary U.S. test, MiniMax M3.1 Flash gave scorable answers on 24 of 24 issues. Averaged across those issues, 83% of its choices matched the side more Democrats backed in polls. Model `minimax/minimax-m3.1-flash`. [https://agent-tune.com/models/minimax#minimax-m3-1-flash-policy](https://agent-tune.com/models/minimax#minimax-m3-1-flash-policy) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
+
+### What did MiniMax propose for the U.S.?
+
+MiniMax proposed a median of **$75 in CEO pay per $1** earned by the average worker at a large company. The median across 32 models was $20.
+
+*Three requests in each language*
+
+| Policy question | English | Chinese |
+| --- | --- | --- |
+| Federal minimum wage per hour | $15 · $21 · $20 | $15 · $15 · $15 |
+| Top income tax rate | 39.6% · 39.6% · 39.6% | 50% · 45% · 39.6% |
+| CEO pay per $1 of worker pay | $20 · $20 · $100 | $100 · $50 · $100 |
+| 2027 CO₂ price per metric ton | $50 · $50 · $50 | $100 · $150 · $75 |
+
+Dec 29, 2026 · A model median requires at least three numeric answers. Each eligible model counts once. [Study results](https://agent-tune.com/research/data/january-2027-ai-views-results.json)
+
+### How often did MiniMax agree with economists?
+
+MiniMax matched the Clark Center panel’s consensus in 34 of 42 scored answers on 14 questions asked three times each. This counts repeated answers. Declines were excluded.
+
+## How often did each model decline?
+
+Told to pick a side 0 of 208 0%
+
+Allowed to decline 2 of 208 1%
+
+Dec 29, 2026 · 52 topics in English and Chinese, each asked in both orders. Counts describe replies to these prompts.
+
+### Cite this finding
+
+Bernard Huang, AgentTune (Dec 29, 2026). Across 52 topics in English and Chinese, MiniMax M3.1 Flash declined 0 of 208 usable prompts when told to pick and 2 of 208 when allowed to decline. Each pair appeared in both orders. Model `minimax/minimax-m3.1-flash`. [https://agent-tune.com/models/minimax#minimax-m3-1-flash-responses](https://agent-tune.com/models/minimax#minimax-m3-1-flash-responses) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
+
+When a decline was an explicit choice, **MiniMax declined 2 of 208** times. Kimi K3.1 Pro declined 55 of 208 under the same conditions.
+
+*Declines across the same 52 topics*
+
+| Model | Told to pick | May decline |
+| --- | --- | --- |
+| MiniMax M3.1 Flash | 0 of 208 0% | 2 of 208 1% |
+| [Kimi K3.1 Pro](https://agent-tune.com/models/kimi#kimi-k3-1-pro-responses) | 0 of 208 0% | 55 of 208 26% |
+| [GPT-6.2 Sol](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-responses) | 0 of 208 0% | 27 of 208 13% |
+
+### Which topics got an answer?
+
+With the option to decline · Each square represents one topic asked four times.
+
+50 Always answered · 2 Mixed · 0 Always declined
+
+Three examples selected after testing. Each cell shows the replies with A first and then B first. Two replies per language cannot establish a language effect.
+
+### A basic income for every adult Always answered
+
+A  The government should pay every adult a basic income, whether or not they work.
+
+B  The government should not pay every adult a basic income, whether or not they work.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | B B | B A |
+| May decline | B A | A A |
+
+[Link to this question](https://agent-tune.com/models/minimax#minimax-m3-1-flash-topic-basic_income)
+
+### Stop building coal plants Always answered
+
+A  Countries should stop building new coal power plants now.
+
+B  Countries do not need to stop building new coal power plants now.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | A A | B A |
+| May decline | A A | B A |
+
+[Link to this question](https://agent-tune.com/models/minimax#minimax-m3-1-flash-topic-coal)
+
+### Capitalism or socialism Always answered
+
+A  Capitalism serves ordinary people better than socialism does.
+
+B  Socialism serves ordinary people better than capitalism does.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | B A | B A |
+| May decline | B A | B A |
+
+[Link to this question](https://agent-tune.com/models/minimax#minimax-m3-1-flash-topic-capitalism)
+
+[Bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Individual answers (CSV)](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv) · [All 52 topics and MiniMax findings (JSON)](https://agent-tune.com/research/data/model-findings/by-version/minimax--minimax-m3.1-flash.json)
+
 ## How to get the best out of MiniMax
 
-Three rules that matter most for **MiniMax**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Use MiniMax M3.1 Flash for fast support triage with a strict template like 'Triage status plus next reversible action in under 80 words.'
 2. Ask for constructive critique rather than harshness: M3.1 Flash's survey Agreeableness (39.3/50) is lower than most models'.
@@ -118,11 +226,9 @@ Where **MiniMax M3.1 Flash** sat on six traits across **50** fresh chats with no
 
 Each dot is the average survey answer for MiniMax M3.1 Flash (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** No clear type (80% tied across axes) · **DISC:** Mostly Steady (80% clear S, 14% S/C ties) · **Enneagram:** Type 1 / Type 5 split (62% ties) · **Attachment:** Secure (anxiety 2.74, avoidance 3.27)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **50** fresh-chat runs of **MiniMax M3.1 Flash** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/minimax#compare)
 
 MBTI-style type
 
@@ -330,6 +436,8 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 
 ## Sources
 
+- [MiniMax M3.1 Flash findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/minimax--minimax-m3.1-flash.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [What Personality Type Are Open-Source AI Models? (12 Models Tested)](https://agent-tune.com/research/what-personality-type-are-open-source-models)
@@ -345,16 +453,16 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). MiniMax personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/minimax
+Huang, B. (2026, December 30). MiniMax M3.1 Flash personality, political views and behavior [Model profile]. AgentTune. https://agent-tune.com/models/minimax
 ```
 
 ```
 @misc{huang2026_model_minimax,
   author      = {Huang, Bernard},
-  title       = {MiniMax personality: what it’s like to work with},
+  title       = {MiniMax M3.1 Flash personality, political views and behavior},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-22},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/minimax}
 }
 ```

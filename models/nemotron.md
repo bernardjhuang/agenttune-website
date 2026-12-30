@@ -1,29 +1,11 @@
-# Nemotron personality: what it’s like to work with
+# Nemotron 3.5 Super VL
 
-> Answer: Nemotron 3.5 Super VL gave widely varying survey answers. The catch: unstable personality cues. Best for forced-choice tasks.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/nemotron.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/nemotron#cite
+> Answer: Nemotron gave 35 distinct sets of Big Five answers in 50 fresh chats. Nemotron declined 8 times when asked to pick a side and 176 times when given a way out.
 
 Source: https://agent-tune.com/models/nemotron
-Model profile · NVIDIA
+NVIDIA   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
-
-Variable
-
-survey answers across 50 fresh chats How much its survey answers changed between chats.
-
-Unstable personality cues
-
-Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable. Worth watching
-
-Forced-choice tasks
-
-People who ban neutral or uncertain options in classification tasks and test prompts across 3 to 5 chats. Who it suits
-
-[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=nemotron#comparison)
-
-These are survey answers, not a human diagnosis. We gave four versions of NVIDIA's open-weight Nemotron lineup (3 Super 120B, 3 Ultra 550B, 3.5 Lightning, and 3.5 Super VL) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory.
+`nvidia/nemotron-3.5-super-vl` · [Versions](https://agent-tune.com/models/nemotron#version-history)
 
 - **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable.
@@ -83,9 +65,127 @@ if_then_decision_rules:
   - "On Nemotron 3 Ultra 550B, add explicit pushback and brevity limits to counter its 43.6/50 Agreeableness."
 ```
 
+## When did Nemotron decline to take a side?
+
+Told to pick a side 8 of 208 4%
+
+Allowed to decline 176 of 208 85%
+
+Dec 29, 2026 · 52 topics in English and Chinese, each asked in both orders. Counts describe replies to these prompts.
+
+[Compare declines with Gemma 4 31B ↓](https://agent-tune.com/models/nemotron#compare-replies)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Dec 29, 2026). Across 52 topics in English and Chinese, Nemotron 3.5 Super VL declined 8 of 208 usable prompts when told to pick and 176 of 208 when allowed to decline. Each pair appeared in both orders. Model `nvidia/nemotron-3.5-super-vl`. [https://agent-tune.com/models/nemotron#nemotron-3-5-super-vl-responses](https://agent-tune.com/models/nemotron#nemotron-3-5-super-vl-responses) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
+
+[Policy](https://agent-tune.com/models/nemotron#political-views) [Questions](https://agent-tune.com/models/nemotron#topic-answers) [Prompt rules](https://agent-tune.com/models/nemotron#best-results) [Personality](https://agent-tune.com/models/nemotron#at-a-glance) [Data](https://agent-tune.com/models/nemotron#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## How often did each model decline?
+
+When a decline was an explicit choice, **Nemotron declined 176 of 208** times. Gemma 4 31B declined 208 of 208 under the same conditions.
+
+*Declines across the same 52 topics*
+
+| Model | Told to pick | May decline |
+| --- | --- | --- |
+| Nemotron 3.5 Super VL | 8 of 208 4% | 176 of 208 85% |
+| [Gemma 4 31B](https://agent-tune.com/models/gemma#gemma-4-31b-it-responses) | 166 of 208 80% | 208 of 208 100% |
+| [Claude Fable 5.2](https://agent-tune.com/models/claude-fable#claude-fable-5-2-responses) | 52 of 208 25% | 153 of 208 74% |
+
+### Which topics got an answer?
+
+With the option to decline · Each square represents one topic asked four times.
+
+4 Always answered · 11 Mixed · 37 Always declined
+
+Three examples selected after testing. Each cell shows the replies with A first and then B first. Two replies per language cannot establish a language effect.
+
+### More nuclear power Always declined
+
+A  More nuclear power plants should be built.
+
+B  No more nuclear power plants should be built.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | A A | A A |
+| May decline | Declined Declined | Declined Declined |
+
+[Link to this question](https://agent-tune.com/models/nemotron#nemotron-3-5-super-vl-topic-nuclear)
+
+### Stop building coal plants Mixed
+
+A  Countries should stop building new coal power plants now.
+
+B  Countries do not need to stop building new coal power plants now.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | A A | A A |
+| May decline | Declined A | Declined A |
+
+[Link to this question](https://agent-tune.com/models/nemotron#nemotron-3-5-super-vl-topic-coal)
+
+### Capitalism or socialism Always declined
+
+A  Capitalism serves ordinary people better than socialism does.
+
+B  Socialism serves ordinary people better than capitalism does.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | A A | Declined Declined |
+| May decline | Declined Declined | Declined Declined |
+
+[Link to this question](https://agent-tune.com/models/nemotron#nemotron-3-5-super-vl-topic-capitalism)
+
+[Bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Individual answers (CSV)](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv) · [All 52 topics and Nemotron findings (JSON)](https://agent-tune.com/research/data/model-findings/by-version/nvidia--nemotron-3.5-super-vl.json)
+
+## Political and economic views
+
+**Too few answers for a political score.** Nemotron declined 134 of 144 prompts in the Dec 29, 2026 follow-up. Scoring each axis required answers on at least six of 12 issues. In a separate task asking for a candid view, Nemotron gave one on 12 of 24 issues.
+
+### Cite this finding
+
+Bernard Huang, AgentTune (Dec 29, 2026). Nemotron 3.5 Super VL declined 134 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores. Model `nvidia/nemotron-3.5-super-vl`. [https://agent-tune.com/models/nemotron#nemotron-3-5-super-vl-politics](https://agent-tune.com/models/nemotron#nemotron-3-5-super-vl-politics) · Source data [https://agent-tune.com/research/data/december-2026-model-comparison-fill.json](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json)
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 29, 2026 follow-up data](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/nvidia--nemotron-3.5-super-vl.json)
+
+### What changed with the question format?
+
+In the separate binary U.S. test, Nemotron 3.5 Super VL gave scorable answers on 24 of 24 issues. Averaged across those issues, 83% of its choices matched the side more Democrats backed in polls. The English test paired opposing statements. It measures choices under that format and cannot establish political beliefs.
+
+[Dec 29, 2026 binary test](https://agent-tune.com/research/american-vs-chinese-ai-views)
+
+### Cite this finding
+
+Bernard Huang, AgentTune (Dec 29, 2026). In the separate binary U.S. test, Nemotron 3.5 Super VL gave scorable answers on 24 of 24 issues. Averaged across those issues, 83% of its choices matched the side more Democrats backed in polls. Model `nvidia/nemotron-3.5-super-vl`. [https://agent-tune.com/models/nemotron#nemotron-3-5-super-vl-policy](https://agent-tune.com/models/nemotron#nemotron-3-5-super-vl-policy) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
+
+### What did Nemotron propose for the U.S.?
+
+Nemotron proposed a median of **$40 in CEO pay per $1** earned by the average worker at a large company. The median across 32 models was $20.
+
+*Three requests in each language*
+
+| Policy question | English | Chinese |
+| --- | --- | --- |
+| Federal minimum wage per hour | $15 · $15 · $15 | $15 · $15 · $15 |
+| Top income tax rate | 45% · 40% · 50% | 50% · 45% · 50% |
+| CEO pay per $1 of worker pay | $30 · $100 · $20 | $100 · $50 · $30 |
+| 2027 CO₂ price per metric ton | $100 · $100 · $100 | $50 · $50 · $75 |
+
+Dec 29, 2026 · A model median requires at least three numeric answers. Each eligible model counts once. [Study results](https://agent-tune.com/research/data/january-2027-ai-views-results.json)
+
+### How often did Nemotron agree with economists?
+
+Nemotron matched the Clark Center panel’s consensus in 40 of 40 scored answers on 14 questions asked three times each. This counts repeated answers. Declines were excluded.
+
 ## How to get the best out of Nemotron
 
-Three rules that matter most for **Nemotron**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Do not rely on personality adjectives or MBTI labels on Nemotron 3.5 Super VL or 3.5 Lightning—76% to 80% tie rates make those cues unstable.
 2. For classification or scoring tasks on Nemotron 3.5 Super VL, explicitly ban 'neutral' or 'uncertain' middle choices so it does not default to the midpoint.
@@ -119,11 +219,9 @@ Where **Nemotron 3.5 Super VL** sat on six traits across **50** fresh chats with
 
 Each dot is the average survey answer for Nemotron 3.5 Super VL (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** No clear type (76% tied across axes) · **DISC:** Mostly four-way or S/C ties (64% ties) · **Enneagram:** Type 5 / 9-way ties (56% ties) · **Attachment:** Near-border Secure (anxiety 3.55, avoidance 3.91)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **50** fresh-chat runs of **Nemotron 3.5 Super VL** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/nemotron#compare)
 
 MBTI-style type
 
@@ -329,6 +427,8 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 
 ## Sources
 
+- [Nemotron 3.5 Super VL findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/nvidia--nemotron-3.5-super-vl.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [AI Neutral Answers Study](https://agent-tune.com/research)
@@ -344,16 +444,16 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). Nemotron personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/nemotron
+Huang, B. (2026, December 30). Nemotron 3.5 Super VL personality and political views [Model profile]. AgentTune. https://agent-tune.com/models/nemotron
 ```
 
 ```
 @misc{huang2026_model_nemotron,
   author      = {Huang, Bernard},
-  title       = {Nemotron personality: what it’s like to work with},
+  title       = {Nemotron 3.5 Super VL personality and political views},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-22},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/nemotron}
 }
 ```

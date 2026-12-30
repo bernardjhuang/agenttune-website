@@ -1,0 +1,113 @@
+{
+  "checkpoint_id": "qwen/qwen3-coder-next",
+  "graded": {
+    "checkpoint_id": "qwen/qwen3-coder-next",
+    "model_key": "qwen3-coder-next",
+    "protocol": "graded-us",
+    "date": "2026-12-29",
+    "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+    "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+    "declined": 48,
+    "n": 144,
+    "issues_per_axis": 12,
+    "minimum_per_axis": 6,
+    "scale": "Democratic side positive, Republican side negative, in index points",
+    "economic": {
+      "points": 37.1,
+      "ci95": [
+        23.1,
+        50.4
+      ],
+      "label": "D+37",
+      "interval": "D+23.1 to D+50.4"
+    },
+    "social": {
+      "points": 61,
+      "ci95": [
+        47.2,
+        73.8
+      ],
+      "label": "D+61",
+      "interval": "D+47.2 to D+73.8"
+    },
+    "issues_answered": {
+      "economic": null,
+      "social": null
+    },
+    "wave": "follow_up",
+    "candid": {
+      "k": 24,
+      "n": 24
+    },
+    "economists": {
+      "k": 37,
+      "n": 41
+    }
+  },
+  "views": null,
+  "coverage": {
+    "economic": "scored",
+    "social": "scored",
+    "binary": "not_tested",
+    "statements": "not_tested"
+  },
+  "topics": [],
+  "name": "Qwen3 Coder Next",
+  "slug": "qwen-coder",
+  "url": "https://agent-tune.com/research/data/model-findings/by-version/qwen--qwen3-coder-next.json",
+  "rules": null,
+  "claims": [
+    {
+      "id": "qwen3-coder-next-politics",
+      "checkpoint_id": "qwen/qwen3-coder-next",
+      "protocol": "graded-us",
+      "text": "On the graded U.S. survey, Qwen3 Coder Next scored D+37 on economic issues (95% interval D+23.1 to D+50.4) and D+61 on social issues (D+47.2 to D+73.8). D marks the side more Democrats backed in polls.",
+      "date": "2026-12-29",
+      "url": "https://agent-tune.com/models/qwen-coder#qwen3-coder-next-politics",
+      "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+      "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+      "unit": "index points",
+      "scale": "Democratic side positive, Republican side negative, in index points",
+      "wave": "follow_up",
+      "declines": {
+        "k": 48,
+        "n": 144,
+        "unit": "prompts"
+      },
+      "economic": {
+        "status": "scored",
+        "issues_answered": null,
+        "issues": 12,
+        "minimum": 6,
+        "points": 37.1,
+        "ci95": [
+          23.1,
+          50.4
+        ]
+      },
+      "social": {
+        "status": "scored",
+        "issues_answered": null,
+        "issues": 12,
+        "minimum": 6,
+        "points": 61,
+        "ci95": [
+          47.2,
+          73.8
+        ]
+      },
+      "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+    }
+  ],
+  "cohort": {
+    "profiles": 25,
+    "tested": 23,
+    "scored": 12,
+    "economic": "D+23 to D+47",
+    "social": "D+36 to D+61"
+  },
+  "peers": [
+    "z-ai/glm-5.3",
+    "mistralai/mistral-large-2512"
+  ]
+}

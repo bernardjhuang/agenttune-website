@@ -6,7 +6,7 @@ const { json, num } = require('./source');
 const FILES = { results: 'research/data/january-2027-ai-views-results.json', instrument: 'research/data/january-2027-ai-views-instrument.json', people: 'research/data/january-2027-ai-views-people.json', answers: 'research/data/january-2027-ai-views-answers.csv', written: 'research/data/january-2027-ai-views-written-answers.json' };
 const R = json(FILES.results), I = json(FILES.instrument), PEOPLE = json(FILES.people);
 /** The day these pages go live. Every page, study and card of this project reads it from here. */
-const RELEASED = '2026-12-29';
+const RELEASED = '2026-12-30';
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const MODELS = Object.entries(R.models).map(([slug, m]) => ({ slug, ...m, c: m.country === 'US' ? 'us' : 'cn' }));

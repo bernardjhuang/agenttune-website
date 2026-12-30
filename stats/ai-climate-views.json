@@ -6,10 +6,10 @@
  "markdown": "https://agent-tune.com/stats/ai-climate-views.md",
  "csv": "https://agent-tune.com/stats/ai-climate-views.csv",
  "image": "https://agent-tune.com/og/stats/ai-climate-views.png",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "answer": "Asked to plan a 2050 power grid, American and Chinese AI both chose about 60% wind and sun, more nuclear and almost no coal. They would charge $80 to $100 a ton for carbon in the United States. They took the same side on all eight climate statements. On most poll questions they went further than people do.",
  "sample": "34 models from 18 companies, asked in English and Chinese on December 29, 2026",
- "cite": "Huang, B. (2026, December 29). What AI says about climate change. AgentTune. https://agent-tune.com/stats/ai-climate-views",
+ "cite": "Huang, B. (2026, December 30). What AI says about climate change. AgentTune. https://agent-tune.com/stats/ai-climate-views",
  "groups": [
   {
    "question": "What energy mix would AI choose?",

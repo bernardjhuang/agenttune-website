@@ -22,38 +22,42 @@
   }
 
   const filter = document.querySelector('[data-mp-filter]');
-  const list = filter.closest('details');
-  const topics = [...list.querySelectorAll('[data-topic]')];
-  filter.addEventListener('change', () => {
-    for (const row of topics) row.hidden = !!filter.value && row.dataset.outcome !== filter.value;
-    list.querySelector('[role="status"]').textContent = topics.filter(row => !row.hidden).length + ' topics';
-  });
-  // The static fragment is inside both disclosures so no-script links work too.
-  function showTopic() {
-    const selected = document.getElementById(location.hash.slice(1))?.closest('[data-topic]');
-    if (!selected || !topics.includes(selected)) return;
-    if (selected.hidden) {
-      filter.value = '';
-      filter.dispatchEvent(new Event('change'));
+  if (filter) initTopics(filter);
+  function initTopics(filter) {
+    const list = filter.closest('details');
+    const topics = [...list.querySelectorAll('[data-topic]')];
+    filter.addEventListener('change', () => {
+      for (const row of topics) row.hidden = !!filter.value && row.dataset.outcome !== filter.value;
+      list.querySelector('[role="status"]').textContent = topics.filter(row => !row.hidden).length + ' topics';
+    });
+    // The static fragment is inside both disclosures so no-script links work too.
+    function showTopic() {
+      const selected = document.getElementById(location.hash.slice(1))?.closest('[data-topic]');
+      if (!selected || !topics.includes(selected)) return;
+      if (selected.hidden) {
+        filter.value = '';
+        filter.dispatchEvent(new Event('change'));
+      }
+      list.open = selected.open = true;
+      selected.scrollIntoView({ block: 'center' });
+      selected.querySelector('summary').focus({ preventScroll: true });
     }
-    list.open = selected.open = true;
-    selected.scrollIntoView({ block: 'center' });
-    selected.querySelector('summary').focus({ preventScroll: true });
-  }
-  // Keep the overview table links stable. Compare a single topic from its row.
-  const peers = [...document.querySelectorAll('[data-peer]')];
-  for (const row of document.querySelectorAll('.mp-examples [data-topic]')) {
-    const actions = row.querySelector('.mp-actions');
-    for (const peer of peers) {
-      const other = document.createElement('a');
-      other.href = peer.href;
-      other.hash = peer.dataset.topicPrefix + row.dataset.topic;
-      other.textContent = 'Compare with ' + peer.textContent;
-      actions.append(other);
+    // Keep the overview table links stable. Compare a single topic from its row.
+    const peers = [...document.querySelectorAll('[data-peer]')];
+    for (const row of document.querySelectorAll('.mp-examples [data-topic]')) {
+      const actions = row.querySelector('.mp-actions');
+      for (const peer of peers) {
+        const other = document.createElement('a');
+        other.href = peer.href;
+        other.hash = peer.dataset.topicPrefix + row.dataset.topic;
+        other.textContent = 'Compare with ' + peer.textContent;
+        actions.append(other);
+      }
     }
+    addEventListener('hashchange', showTopic);
+    showTopic();
+
   }
-  addEventListener('hashchange', showTopic);
-  showTopic();
 
   // Draw from the rendered figure so downloaded labels, intervals and underlying
   // proportions stay in sync. No external images, requests or clipboard access.
@@ -91,8 +95,8 @@
       print(label.firstChild.textContent.trim(), 84, y, '36px sans-serif');
       const value = label.querySelector('span');
       const score = value.querySelector('b').textContent;
-      const detail = value.firstChild.textContent.trim();
-      print(score + (axis ? '   (' + detail + ')' : '   ·   ' + detail), 1516, y, '42px sans-serif', color, 'right');
+      const detail = value.firstChild.nodeType === Node.TEXT_NODE ? value.firstChild.textContent.trim() : '';
+      print(score + (!detail ? '' : axis ? '   (' + detail + ')' : '   ·   ' + detail), 1516, y, '42px sans-serif', color, 'right');
       const line = row.querySelector('i');
       if (axis) {
         rect(84, y+45, 1432, 3, '#b8b0a4');

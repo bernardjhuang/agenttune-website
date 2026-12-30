@@ -196,7 +196,7 @@
     <loc>https://agent-tune.com/research</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <!-- All studies table -->
@@ -204,14 +204,14 @@
     <loc>https://agent-tune.com/research/studies</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/research/changelog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <!-- Tests catalog -->
@@ -791,28 +791,28 @@
     <loc>https://agent-tune.com/research/american-vs-chinese-ai-views</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/research/ai-power-grid-climate-views</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/research/ai-morals-vs-americans-and-chinese</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/research/how-ai-would-spend-your-taxes</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <!-- December 2026 guides -->
@@ -1099,7 +1099,7 @@
     <loc>https://agent-tune.com/stats/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/index.png</image:loc></image:image>
   </url>
 
@@ -1107,7 +1107,7 @@
     <loc>https://agent-tune.com/stats/american-vs-chinese-ai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/american-vs-chinese-ai.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/american-vs-chinese-ai-left-out-china.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/american-vs-chinese-ai-left-out-us.png</image:loc></image:image>
@@ -1122,7 +1122,7 @@
     <loc>https://agent-tune.com/stats/ai-political-bias</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-political-bias.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-political-bias-declines.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-political-bias-issues.png</image:loc></image:image>
@@ -1135,7 +1135,7 @@
     <loc>https://agent-tune.com/stats/ai-economic-views</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-wage.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-economic-views-taxes.png</image:loc></image:image>
@@ -1151,7 +1151,7 @@
     <loc>https://agent-tune.com/stats/ai-climate-views</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-climate-views.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-climate-views-carbon-price.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-climate-views-net-zero.png</image:loc></image:image>
@@ -1164,7 +1164,7 @@
     <loc>https://agent-tune.com/stats/ai-moral-views</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-moral-views.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-moral-views-map.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-moral-views-values.png</image:loc></image:image>
@@ -1175,7 +1175,7 @@
     <loc>https://agent-tune.com/stats/open-vs-closed-ai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/open-vs-closed-ai.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/open-vs-closed-ai-same-company.png</image:loc></image:image>
   </url>
@@ -1184,7 +1184,7 @@
     <loc>https://agent-tune.com/stats/chatgpt-vs-claude-vs-gemini</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/chatgpt-vs-claude-vs-gemini.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/chatgpt-vs-claude-vs-gemini-personality.png</image:loc></image:image>
   </url>
@@ -1193,7 +1193,7 @@
     <loc>https://agent-tune.com/stats/ai-personality-types</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-personality-types.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-personality-types-big-five.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-personality-types-types.png</image:loc></image:image>
@@ -1205,7 +1205,7 @@
     <loc>https://agent-tune.com/stats/ai-sycophancy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-sycophancy.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-sycophancy-flattery-models.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-sycophancy-corrections.png</image:loc></image:image>
@@ -1216,7 +1216,7 @@
     <loc>https://agent-tune.com/stats/ai-agent-behavior</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-agent-behavior.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-agent-behavior-reckless-models.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-agent-behavior-old-rules.png</image:loc></image:image>
@@ -1228,7 +1228,7 @@
     <loc>https://agent-tune.com/stats/ai-instruction-following</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-instruction-following.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-instruction-following-rules-models.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-instruction-following-word-cap.png</image:loc></image:image>
@@ -1240,7 +1240,7 @@
     <loc>https://agent-tune.com/stats/ai-writing-style</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-writing-style.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-writing-style-fixes.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-writing-style-effort.png</image:loc></image:image>
@@ -1250,7 +1250,7 @@
     <loc>https://agent-tune.com/stats/ai-model-comparison</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-model-comparison.png</image:loc></image:image>
     <image:image><image:loc>https://agent-tune.com/og/stats/ai-model-comparison-agreeable-neurotic.png</image:loc></image:image>
   </url>
@@ -1259,7 +1259,7 @@
     <loc>https://agent-tune.com/stats/chatgpt</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/chatgpt.png</image:loc></image:image>
   </url>
 
@@ -1267,7 +1267,7 @@
     <loc>https://agent-tune.com/stats/claude</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/claude.png</image:loc></image:image>
   </url>
 
@@ -1275,7 +1275,7 @@
     <loc>https://agent-tune.com/stats/gemini</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/gemini.png</image:loc></image:image>
   </url>
 
@@ -1283,7 +1283,7 @@
     <loc>https://agent-tune.com/stats/grok</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/grok.png</image:loc></image:image>
   </url>
 
@@ -1291,7 +1291,7 @@
     <loc>https://agent-tune.com/stats/deepseek</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/deepseek.png</image:loc></image:image>
   </url>
 
@@ -1299,7 +1299,7 @@
     <loc>https://agent-tune.com/stats/qwen</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/qwen.png</image:loc></image:image>
   </url>
 
@@ -1307,7 +1307,7 @@
     <loc>https://agent-tune.com/stats/meta-ai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://agent-tune.com/og/stats/meta-ai.png</image:loc></image:image>
   </url>
 
@@ -1316,7 +1316,7 @@
     <loc>https://agent-tune.com/models/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
@@ -1330,21 +1330,21 @@
     <loc>https://agent-tune.com/models/claude-opus</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/claude-sonnet</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/gpt-astra</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
@@ -1365,133 +1365,133 @@
     <loc>https://agent-tune.com/models/muse-spark</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/muse-wonder</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/claude-haiku</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/gpt-terra</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/gpt-luna</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/gemini-pro</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/gemini-flash</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/llama</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/deepseek-pro</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/deepseek-flash</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/qwen-max</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/qwen-coder</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/kimi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/glm</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/minimax</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/mistral-large</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/gemma</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/nemotron</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/models/cohere-command</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
   <!-- Library type pages — 4 indexed profiles (39 noindex, follow) -->

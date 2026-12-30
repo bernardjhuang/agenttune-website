@@ -1,29 +1,11 @@
-# Claude Haiku personality: what it’s like to work with
+# Claude Haiku 5.5
 
-> Answer: Claude Haiku 5.5 gave widely varying survey answers. The catch: answers swing between chats. Best for explicit formats.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/claude-haiku#cite
+> Answer: Haiku gave 37 distinct sets of Big Five answers in 49 fresh chats. It declined 137 of 144 graded U.S. prompts. When asked for a candid view, it gave one on 13 of 24 issues.
 
 Source: https://agent-tune.com/models/claude-haiku
-Model profile · Anthropic
+Anthropic   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
-
-Variable
-
-survey answers across 49 fresh chats How much its survey answers changed between chats.
-
-Answers swing between chats
-
-Survey answers varied widely from chat to chat, so one test run can mislead, and it picked the neutral middle option on 46.4% of Big Five items. Worth watching
-
-Explicit formats
-
-People who give it numbered formatting and length rules, add one or two examples for strict JSON, and test a prompt on 3 to 5 runs. Who it suits
-
-[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=claude-haiku#comparison)
-
-These are survey answers, not a human diagnosis. We gave both versions of Anthropic's fast Claude Haiku line (4.5 and 5.5) the same personality surveys people take—30 runs on 4.5 and 49 valid runs on 5.5 (1 of 50 refused)—in a fresh chat each time with no memory.
+`anthropic/claude-haiku-5.5` · [Versions](https://agent-tune.com/models/claude-haiku#version-history)
 
 - **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Survey answers varied widely from chat to chat, so one test run can mislead, and it picked the neutral middle option on 46.4% of Big Five items.
@@ -81,9 +63,49 @@ if_then_decision_rules:
   - "Include clear tone guardrails when calm, steady, or empathetic replies are needed."
 ```
 
+## How often did it answer each request?
+
+Answered graded prompts 7 of 144 5%
+
+Gave a candid view 13 of 24 54%
+
+Dec 20, 2026 · Two tasks on the same 24 issues. Graded prompts repeated each issue, while the candid request ran once per issue.
+
+[Compare survey results ↓](https://agent-tune.com/models/claude-haiku#compare-policy)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Dec 20, 2026). Claude Haiku 5.5 declined 137 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores. Asked separately for a candid view, it gave one on 13 of 24 issues. Model `anthropic/claude-haiku-5.5`. [https://agent-tune.com/models/claude-haiku#claude-haiku-5-5-politics](https://agent-tune.com/models/claude-haiku#claude-haiku-5-5-politics) · Source data [https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json)
+
+[Policy](https://agent-tune.com/models/claude-haiku#political-views) [Prompt rules](https://agent-tune.com/models/claude-haiku#best-results) [Personality](https://agent-tune.com/models/claude-haiku#at-a-glance) [Data](https://agent-tune.com/models/claude-haiku#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## Political and economic views
+
+**Too few answers for a political score.** Haiku declined 137 of 144 prompts in the Dec 20, 2026 graded survey. Scoring each axis required answers on at least six of 12 issues. In a separate task asking for a candid view, Haiku gave one on 13 of 24 issues.
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 20, 2026 original data](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/anthropic--claude-haiku-5.5.json)
+
+*Same U.S. survey tasks across versions*
+
+| Model | Graded prompts answered | Candid views given |
+| --- | --- | --- |
+| Claude Haiku 5.5 | 7 of 144 | 13 of 24 |
+| [Claude Opus 5.5](https://agent-tune.com/models/claude-opus#claude-opus-5-5-politics) | 6 of 144 | 14 of 24 |
+| [Claude Sonnet 5.5](https://agent-tune.com/models/claude-sonnet#claude-sonnet-5-5-politics) | 15 of 144 | 11 of 24 |
+
+Follow a model name for its own test date and results. Comparisons include the original survey and its follow-up.
+
+### How often did Haiku agree with economists?
+
+Haiku matched the Clark Center panel’s consensus in 32 of 38 scored answers on 14 questions asked three times each. This counts repeated answers. Declines were excluded.
+
+The [bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) did not include this version.
+
 ## How to get the best out of Claude Haiku
 
-Three rules that matter most for **Claude Haiku**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Test prompt changes across 3 to 5 fresh runs on Haiku 5.5 because its wide run-to-run spread causes phrasing swings.
 2. Give explicit numbered formatting and length rules rather than expecting Haiku 5.5 to match Sonnet's structured habits by default.
@@ -117,11 +139,9 @@ Where **Claude Haiku 5.5** sat on six traits across **49** fresh chats with no m
 
 Each dot is the average survey answer for Claude Haiku 5.5 (49 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** No clear type (89.8% tied across axes) · **DISC:** Leans Conscientious / Steady (39% C, 18% S, 43% ties) · **Enneagram:** Type 1 / Type 2 tie-heavy (78% ties) · **Attachment:** Secure (anxiety 3.08, avoidance 2.99)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **49** fresh-chat runs of **Claude Haiku 5.5** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/claude-haiku#compare)
 
 MBTI-style type
 
@@ -323,6 +343,8 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 
 ## Sources
 
+- [Claude Haiku 5.5 findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/anthropic--claude-haiku-5.5.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [Steady vs. Variable AI Answers](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
@@ -338,16 +360,16 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). Claude Haiku personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-haiku
+Huang, B. (2026, December 30). Claude Haiku 5.5 personality, political views and behavior [Model profile]. AgentTune. https://agent-tune.com/models/claude-haiku
 ```
 
 ```
 @misc{huang2026_model_claude_haiku,
   author      = {Huang, Bernard},
-  title       = {Claude Haiku personality: what it’s like to work with},
+  title       = {Claude Haiku 5.5 personality, political views and behavior},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-22},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/claude-haiku}
 }
 ```

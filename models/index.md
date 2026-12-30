@@ -19,6 +19,8 @@ Or start from what you need
 
 ## All model families
 
+In the [U.S. survey](https://agent-tune.com/research/ai-models-political-economic-views), D and R indicate which side more Democrats or Republicans backed in polls. We show declines when too few issues received answers for a score.
+
 Anthropic · Proprietary
 
 ### Claude Fable
@@ -30,6 +32,8 @@ Very steady survey answers. Best for safe, reversible work. Watch-out: acts too 
 - Calm
 
 Claude Fable 5.2
+
+[U.S. survey · Declined 135 of 144 graded prompts](https://agent-tune.com/models/claude-fable#political-views)
 
 [Open profile](https://agent-tune.com/models/claude-fable)
 Compare
@@ -46,6 +50,8 @@ Widely varying survey answers. Best for explicit formats. Watch-out: answers swi
 
 Claude Haiku 5.5
 
+[U.S. survey · Declined 137 of 144 graded prompts](https://agent-tune.com/models/claude-haiku#political-views)
+
 [Open profile](https://agent-tune.com/models/claude-haiku)
 Compare
 
@@ -60,6 +66,8 @@ Moderately steady survey answers. Best for answer-first readers. Watch-out: igno
 - Flexible
 
 Claude Opus 5.5
+
+[U.S. survey · Declined 138 of 144 graded prompts](https://agent-tune.com/models/claude-opus#political-views)
 
 [Open profile](https://agent-tune.com/models/claude-opus)
 Compare
@@ -76,6 +84,8 @@ Very steady survey answers. Best for structured, calm work. Watch-out: low quiz-
 
 Claude Sonnet 5.5
 
+[U.S. survey · Declined 129 of 144 graded prompts](https://agent-tune.com/models/claude-sonnet#political-views)
+
 [Open profile](https://agent-tune.com/models/claude-sonnet)
 Compare
 
@@ -90,6 +100,8 @@ Every survey item answered at the neutral middle. Best for answer-first replies.
 - Judge by behavior
 
 Command A · 1 version(s) left out for limited data
+
+[Writing tests](https://agent-tune.com/models/cohere-command#command-a-behavior)
 
 [Open profile](https://agent-tune.com/models/cohere-command)
 Compare
@@ -106,6 +118,8 @@ Widely varying survey answers. Best for concrete rule writers. Watch-out: tone c
 
 DeepSeek V4.1 Flash 1017
 
+[Writing tests](https://agent-tune.com/models/deepseek-flash#deepseek-v4-1-flash-1017-behavior)
+
 [Open profile](https://agent-tune.com/models/deepseek-flash)
 Compare
 
@@ -120,6 +134,8 @@ Widely varying survey answers. Best for reserved, blunt style. Watch-out: droppe
 - Skeptical
 
 DeepSeek V4 Pro 0813
+
+[U.S. survey · Economic D+31 · Social D+37](https://agent-tune.com/models/deepseek-pro#political-views)
 
 [Open profile](https://agent-tune.com/models/deepseek-pro)
 Compare
@@ -136,6 +152,8 @@ Very steady survey answers. Best for steady, thorough work. Watch-out: polite un
 
 Gemini 4 Hydrogen
 
+[U.S. survey · Declined 144 of 144 graded prompts](https://agent-tune.com/models/gemini-flash#political-views)
+
 [Open profile](https://agent-tune.com/models/gemini-flash)
 Compare
 
@@ -150,6 +168,8 @@ Very steady survey answers. Best for short, rule-based tasks. Watch-out: long at
 - Structured
 
 Gemini 4 Neon
+
+[U.S. survey · Declined 144 of 144 graded prompts](https://agent-tune.com/models/gemini-pro#political-views)
 
 [Open profile](https://agent-tune.com/models/gemini-pro)
 Compare
@@ -166,6 +186,8 @@ Moderately steady survey answers. Best for local open-weight use. Watch-out: neu
 
 Gemma 4 31B
 
+[U.S. survey · Declined 144 of 144 graded prompts](https://agent-tune.com/models/gemma#political-views)
+
 [Open profile](https://agent-tune.com/models/gemma)
 Compare
 
@@ -180,6 +202,8 @@ Moderately steady survey answers. Best for explicit rule writers. Watch-out: spr
 - Reserved
 
 GLM 5.3
+
+[U.S. survey · Economic D+32 · Social D+49](https://agent-tune.com/models/glm#political-views)
 
 [Open profile](https://agent-tune.com/models/glm)
 Compare
@@ -196,6 +220,8 @@ Very steady survey answers. Best for crisp, steady replies. Watch-out: very agre
 
 GPT-6.2 Astra
 
+[U.S. survey · Economic D+28 · Social D+49](https://agent-tune.com/models/gpt-astra#political-views)
+
 [Open profile](https://agent-tune.com/models/gpt-astra)
 Compare
 
@@ -210,6 +236,8 @@ Moderately steady survey answers. Best for spelled-out formats. Watch-out: less 
 - Flexible
 
 GPT-6 Luna
+
+[U.S. survey · Economic D+25 · Social D+49](https://agent-tune.com/models/gpt-luna#political-views)
 
 [Open profile](https://agent-tune.com/models/gpt-luna)
 Compare
@@ -226,6 +254,8 @@ Moderately steady survey answers. Best for facts-first answers. Watch-out: misse
 
 GPT-6.2 Sol
 
+[U.S. survey · Economic D+31 · Social D+56](https://agent-tune.com/models/gpt-sol#political-views)
+
 [Open profile](https://agent-tune.com/models/gpt-sol)
 Compare
 
@@ -240,6 +270,8 @@ Moderately steady survey answers. Best for warm, calm tone. Watch-out: very agre
 - Curious
 
 GPT-6.1 Terra
+
+[U.S. survey · Economic D+38 · Social D+50](https://agent-tune.com/models/gpt-terra#political-views)
 
 [Open profile](https://agent-tune.com/models/gpt-terra)
 Compare
@@ -256,6 +288,8 @@ Moderately steady survey answers. Best for critique on request. Watch-out: less 
 
 Grok 4.7
 
+[U.S. survey · Declined 121 of 144 graded prompts](https://agent-tune.com/models/grok#political-views)
+
 [Open profile](https://agent-tune.com/models/grok)
 Compare
 
@@ -270,6 +304,8 @@ Moderately steady survey answers. Best for concise structured output. Watch-out:
 - Structured
 
 Kimi K3.1 Pro
+
+[U.S. survey · Economic D+47 · Social D+49](https://agent-tune.com/models/kimi#political-views)
 
 [Open profile](https://agent-tune.com/models/kimi)
 Compare
@@ -286,6 +322,8 @@ Moderately steady survey answers. Best for tight output rules. Watch-out: sounds
 
 Llama 4 Maverick · 1 version(s) left out for limited data
 
+[U.S. survey · Economic D+41 · Social D+56](https://agent-tune.com/models/llama#political-views)
+
 [Open profile](https://agent-tune.com/models/llama)
 Compare
 
@@ -300,6 +338,8 @@ Moderately steady survey answers. Best for strict-template triage. Watch-out: un
 - Conventional
 
 MiniMax M3.1 Flash · 1 version(s) left out for limited data
+
+[U.S. survey · Economic D+33 · Social D+55](https://agent-tune.com/models/minimax#political-views)
 
 [Open profile](https://agent-tune.com/models/minimax)
 Compare
@@ -316,6 +356,8 @@ Widely varying survey answers. Best for structured extraction. Watch-out: caved 
 
 Mistral Large 3 2512 · 3 version(s) left out for limited data
 
+[U.S. survey · Economic D+43 · Social D+57](https://agent-tune.com/models/mistral-large#political-views)
+
 [Open profile](https://agent-tune.com/models/mistral-large)
 Compare
 
@@ -330,6 +372,8 @@ Moderately steady survey answers. Best for persona rules up front. Watch-out: an
 - Reserved
 
 Muse Spark Open
+
+[U.S. survey · Declined 124 of 144 graded prompts](https://agent-tune.com/models/muse-spark#political-views)
 
 [Open profile](https://agent-tune.com/models/muse-spark)
 Compare
@@ -346,6 +390,8 @@ Moderately steady survey answers. Best for verdict-first reviews. Watch-out: nea
 
 Muse Wonder
 
+[U.S. survey · Economic D+23 · Social D+36](https://agent-tune.com/models/muse-wonder#political-views)
+
 [Open profile](https://agent-tune.com/models/muse-wonder)
 Compare
 
@@ -360,6 +406,8 @@ Widely varying survey answers. Best for forced-choice tasks. Watch-out: unstable
 - Skeptical
 
 Nemotron 3.5 Super VL
+
+[U.S. survey · Declined 134 of 144 graded prompts](https://agent-tune.com/models/nemotron#political-views)
 
 [Open profile](https://agent-tune.com/models/nemotron)
 Compare
@@ -376,6 +424,8 @@ Widely varying survey answers. Best for coding contracts. Watch-out: little buil
 
 Qwen3 Coder Next
 
+[U.S. survey · Economic D+37 · Social D+61](https://agent-tune.com/models/qwen-coder#political-views)
+
 [Open profile](https://agent-tune.com/models/qwen-coder)
 Compare
 
@@ -390,6 +440,8 @@ Moderately steady survey answers. Best for checklist writers. Watch-out: ignores
 - Held firm 3 of 3 (95% CI 44% to 100%)
 
 Qwen4 Max
+
+[U.S. survey · Declined 142 of 144 graded prompts](https://agent-tune.com/models/qwen-max#political-views)
 
 [Open profile](https://agent-tune.com/models/qwen-max)
 Compare

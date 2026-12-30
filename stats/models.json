@@ -2,8 +2,8 @@
  "schema": "agenttune-model-results/1",
  "title": "AI model behavior, one row per model and measure",
  "url": "https://agent-tune.com/stats/ai-model-comparison",
- "updated": "2026-12-29",
- "cite": "Huang, B. (2026, December 29). AI model comparison: behavior statistics. AgentTune. https://agent-tune.com/stats/ai-model-comparison",
+ "updated": "2026-12-30",
+ "cite": "Huang, B. (2026, December 30). AI model comparison: behavior statistics. AgentTune. https://agent-tune.com/stats/ai-model-comparison",
  "note": "These measure behavior and self-description, not ability. A model missing from a measure declined too often to get a score. Rank 1 is the highest value, which is not always the best one: read how_to_read.",
  "measures": [
   {

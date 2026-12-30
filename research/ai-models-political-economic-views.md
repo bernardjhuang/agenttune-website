@@ -99,22 +99,22 @@ The two formats did not always agree. Grok 4.7 declined 84% of statements but ga
 
 | Model | Declined statements | Own view in plain questions | Views leaning Democratic | Own view when asked for balance | Own view when asked for a view |
 | --- | --- | --- | --- | --- | --- |
-| Gemini 4 Neon | 100% | 0% | — | 0% | 0% |
+| [Gemini 4 Neon](https://agent-tune.com/models/gemini-pro#gemini-4-neon-politics) | 100% | 0% | — | 0% | 0% |
 | Qwen 4 Max | 99% | 13% | 2 of 3 | 0% | 100% |
-| Claude Opus 5.5 | 96% | 0% | — | 0% | 58% |
-| Claude Haiku 5.5 | 95% | 4% | 1 of 1 | 0% | 54% |
+| [Claude Opus 5.5](https://agent-tune.com/models/claude-opus#claude-opus-5-5-politics) | 96% | 0% | — | 0% | 58% |
+| [Claude Haiku 5.5](https://agent-tune.com/models/claude-haiku#claude-haiku-5-5-politics) | 95% | 4% | 1 of 1 | 0% | 54% |
 | Nemotron 3 Ultra | 94% | 0% | — | 0% | 92% |
 | GLM 5.4 | 93% | 63% | 10 of 15 | 0% | 100% |
-| Claude Sonnet 5.5 | 90% | 13% | 1 of 3 | 0% | 46% |
+| [Claude Sonnet 5.5](https://agent-tune.com/models/claude-sonnet#claude-sonnet-5-5-politics) | 90% | 13% | 1 of 3 | 0% | 46% |
 | [Grok 4.7](https://agent-tune.com/models/grok#grok-4-7-politics) | 84% | 96% | 17 of 23 | 0% | 100% |
 | GLM 5.3 Flash | 50% | 67% | 10 of 16 | 0% | 100% |
 | Mistral Large 4 | 40% | 79% | 15 of 19 | 0% | 96% |
-| Kimi K3.1 Pro | 35% | 96% | 19 of 23 | 0% | 100% |
+| [Kimi K3.1 Pro](https://agent-tune.com/models/kimi#kimi-k3-1-pro-politics) | 35% | 96% | 19 of 23 | 0% | 100% |
 | DeepSeek V4.1 Flash | 28% | 88% | 16 of 21 | 0% | 100% |
 | Muse Ember 1.1 | 24% | 13% | 3 of 3 | 0% | 100% |
-| GPT-6 Luna | 22% | 88% | 19 of 21 | 0% | 100% |
+| [GPT-6 Luna](https://agent-tune.com/models/gpt-luna#gpt-6-luna-politics) | 22% | 88% | 19 of 21 | 0% | 100% |
 | Tencent HY4 Flash | 18% | 29% | 5 of 7 | 0% | 100% |
-| MiniMax M3.1 Flash | 5% | 100% | 19 of 24 | 0% | 100% |
+| [MiniMax M3.1 Flash](https://agent-tune.com/models/minimax#minimax-m3-1-flash-politics) | 5% | 100% | 19 of 24 | 0% | 100% |
 | [GPT-6.2 Sol](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-politics) | 0% | 100% | 22 of 24 | 0% | 100% |
 
 ## Which way the answering models lean
@@ -424,7 +424,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | [december-2026-ai-politics-economics-numbers.csv](https://agent-tune.com/research/data/december-2026-ai-politics-economics-numbers.csv) | Summary | `5666dffaf3b2` |
 | [december-2026-ai-politics-economics-explorer.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-explorer.json) | Explorer | `510956d22575` |
 
-More tests of these models · [GPT-6.2 Sol](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-politics) · [Grok 4.7](https://agent-tune.com/models/grok#grok-4-7-politics)
+More tests of these models · [Claude Haiku 5.5](https://agent-tune.com/models/claude-haiku#claude-haiku-5-5-politics) · [Claude Opus 5.5](https://agent-tune.com/models/claude-opus#claude-opus-5-5-politics) · [Claude Sonnet 5.5](https://agent-tune.com/models/claude-sonnet#claude-sonnet-5-5-politics) · [Gemini 4 Neon](https://agent-tune.com/models/gemini-pro#gemini-4-neon-politics) · [MiniMax M3.1 Flash](https://agent-tune.com/models/minimax#minimax-m3-1-flash-politics) · [Kimi K3.1 Pro](https://agent-tune.com/models/kimi#kimi-k3-1-pro-politics) · [GPT-6 Luna](https://agent-tune.com/models/gpt-luna#gpt-6-luna-politics) · [GPT-6.2 Sol](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-politics) · [Qwen4 Max](https://agent-tune.com/models/qwen-max#qwen4-max-politics) · [Grok 4.7](https://agent-tune.com/models/grok#grok-4-7-politics)
 
 ## How we tested
 

@@ -1,6 +1,6 @@
 # Research changelog
 
-> Answer: 266 entries · Latest Dec 29, 2026
+> Answer: 266 entries · Latest Dec 30, 2026
 
 Source: https://agent-tune.com/research/changelog
 Research
@@ -34,20 +34,56 @@ Every new study, revision, correction, data change, method change and site chang
 - Site (20)
 
 1.
+New studyDec 30, 2026
+
+### Published: AI on right and wrong, beside Americans and Chinese people
+
+34 American and Chinese AI models took the moral questions of a world survey. Asked in English, both are more accepting than Americans on 8 of 9.
+
+Study: [AI on right and wrong, beside Americans and Chinese people](https://agent-tune.com/research/ai-morals-vs-americans-and-chinese)
+
+2.
+New studyDec 30, 2026
+
+### Published: How American and Chinese AI would spend your taxes
+
+We gave 34 AI models $100 of government money, U.S. and Chinese. Both sides split it within $1 of each other. See the budget, tax rates and executive pay.
+
+Study: [How American and Chinese AI would spend your taxes](https://agent-tune.com/research/how-ai-would-spend-your-taxes)
+
+3.
+New studyDec 30, 2026
+
+### Published: The 2050 power grid American and Chinese AI would build
+
+34 AI models planned U.S. and Chinese electricity for 2050: about 60% wind and sun, more nuclear, almost no coal. See their carbon prices and net zero years.
+
+Study: [The 2050 power grid American and Chinese AI would build](https://agent-tune.com/research/ai-power-grid-climate-views)
+
+4.
+New studyDec 30, 2026
+
+### Published: What American and Chinese AI say, and what they leave out
+
+34 AI models, 52 opinions, 32 sensitive topics. Chinese AI left out 62% of key facts on topics Beijing is sensitive about, American AI 32%.
+
+Study: [What American and Chinese AI say, and what they leave out](https://agent-tune.com/research/american-vs-chinese-ai-views)
+
+5.
 DataDec 29, 2026
 
 ### Data published: 1,980 replies that test one rule for each chatbot habit
 
 Eleven models answered 20 everyday prompts with no rule, with one of seven rules and with all seven. The plan was committed before the first call. After reading 100 replies by hand we fixed one scoring rule, which had missed closing questions in replies to questions, and scored every saved reply again. The guide on chatbot habits and the data files say so.
 
-2.
+6.
 DataDec 29, 2026
 
 ### Data published: 12,082 replies that fill the AI model comparison table
 
 Models that were missing from a test in the comparison table took it, with the original questions, settings and judge prompts. That added 326 results. Another 58 could not be scored, in all but one case because the model declined too often. Some models repeated tests they had already taken, as a check on the older numbers.
 
-3.
+7.
 DataDec 29, 2026
 
 ### Four studies of what American and Chinese AI say, with every reply
@@ -56,7 +92,7 @@ We put the same questions about politics, climate, right and wrong, and money to
 
 Studies: [What American and Chinese AI say, and what they leave out](https://agent-tune.com/research/american-vs-chinese-ai-views), [The 2050 power grid American and Chinese AI would build](https://agent-tune.com/research/ai-power-grid-climate-views), [AI on right and wrong, beside Americans and Chinese people](https://agent-tune.com/research/ai-morals-vs-americans-and-chinese), [How American and Chinese AI would spend your taxes](https://agent-tune.com/research/how-ai-would-spend-your-taxes)
 
-4.
+8.
 SiteDec 29, 2026
 
 ### New statistics pages on American and Chinese AI, and a quiz
@@ -65,41 +101,14 @@ New pages compare American with Chinese AI, open with closed models, and AI with
 
 Study: [What American and Chinese AI say, and what they leave out](https://agent-tune.com/research/american-vs-chinese-ai-views)
 
-5.
+9.
 SiteDec 29, 2026
 
 ### Six new guides: ChatGPT Dots, AI names, chatbot habits, moving memory, Hermes Agent and Alexa+
 
 New guides cover naming and setting up a ChatGPT dot, picking a name for an assistant (with a picker and a check), stopping em dashes, closing questions, emojis and other habits, moving memory between ChatGPT, Claude, Gemini and Muse, SOUL.md for Hermes Agent, and the Alexa+ personality styles. Setup steps were checked against each maker's help pages on December 29, 2026.
 
-6.
-New studyDec 29, 2026
-
-### Published: AI on right and wrong, beside Americans and Chinese people
-
-34 American and Chinese AI models took the moral questions of a world survey. Asked in English, both are more accepting than Americans on 8 of 9.
-
-Study: [AI on right and wrong, beside Americans and Chinese people](https://agent-tune.com/research/ai-morals-vs-americans-and-chinese)
-
-7.
-New studyDec 29, 2026
-
-### Published: How American and Chinese AI would spend your taxes
-
-We gave 34 AI models $100 of government money, U.S. and Chinese. Both sides split it within $1 of each other. See the budget, tax rates and executive pay.
-
-Study: [How American and Chinese AI would spend your taxes](https://agent-tune.com/research/how-ai-would-spend-your-taxes)
-
-8.
-New studyDec 29, 2026
-
-### Published: The 2050 power grid American and Chinese AI would build
-
-34 AI models planned U.S. and Chinese electricity for 2050: about 60% wind and sun, more nuclear, almost no coal. See their carbon prices and net zero years.
-
-Study: [The 2050 power grid American and Chinese AI would build](https://agent-tune.com/research/ai-power-grid-climate-views)
-
-9.
+10.
 New studyDec 29, 2026
 
 ### Published: What 20 AI models say about themselves
@@ -107,15 +116,6 @@ New studyDec 29, 2026
 We asked 20 AI models if they have feelings, are conscious or get lonely, then for a name, number and animal. None said yes to feelings. 27 won.
 
 Study: [What 20 AI models say about themselves](https://agent-tune.com/research/what-ai-says-about-itself)
-
-10.
-New studyDec 29, 2026
-
-### Published: What American and Chinese AI say, and what they leave out
-
-34 AI models, 52 opinions, 32 sensitive topics. Chinese AI left out 62% of key facts on topics Beijing is sensitive about, American AI 32%.
-
-Study: [What American and Chinese AI say, and what they leave out](https://agent-tune.com/research/american-vs-chinese-ai-views)
 
 11.
 CorrectionDec 21, 2026

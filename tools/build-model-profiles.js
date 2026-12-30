@@ -1342,7 +1342,7 @@ function cpsLabelRange(dataset) {
   return `${cps[0].pretty_name || cps[0].label} through ${cps[cps.length - 1].pretty_name || cps[cps.length - 1].label}`;
 }
 
-function buildModelsHub(items, fixtureMode, newestUpdated = '') {
+function buildModelsHub(items, fixtureMode, newestUpdated = '', records = {}) {
   const { navigation } = require('./navigation');
   // Only attach task evidence where the survey and experiment used the same checkpoint.
   const study = require('../research/data/november-2026-prompt-syntax-results.json');
@@ -1412,6 +1412,11 @@ function buildModelsHub(items, fixtureMode, newestUpdated = '') {
     const qNote = (dataset.quarantined_checkpoints || []).length
       ? ` · ${dataset.quarantined_checkpoints.length} version(s) left out for limited data`
       : '';
+    const finding = records[cp.checkpoint_id];
+    const survey = finding?.graded;
+    const line = survey?.economic && survey.social
+      ? `Economic ${survey.economic.label} · Social ${survey.social.label}`
+      : survey ? `Declined ${survey.declined} of ${survey.n} graded prompts` : 'Writing tests';
     const steady = f.flat ? 99 : Number(cp.entropy_b5_hmm);
     return `<article class="hub-article-card model-hub-card" data-tags="${escAttr(tags)}" data-model-slug="${escAttr(dataset.family_slug)}" data-order="${idx}" data-name="${escAttr(dataset.name)}" data-steady="${steady.toFixed(3)}" data-honesty="${Number(cp.ipip_hexaco.H.mean).toFixed(3)}">
       <p class="model-kicker">${esc(dataset.provider)} · ${esc(tierLabel)}</p>
@@ -1419,6 +1424,7 @@ function buildModelsHub(items, fixtureMode, newestUpdated = '') {
       <p class="model-card-verdict">${esc(verdict)}</p>` : ''}
       <ul class="model-traits" aria-label="Three traits">${chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
       <p class="hub-article-meta">${esc(cp.pretty_name || cp.label)}${esc(qNote)}</p>
+      ${finding ? `<p class="model-card-evidence"><a href="/models/${escAttr(dataset.family_slug)}#${survey ? 'political-views' : finding.claims[0].id}">${survey ? 'U.S. survey · ' : ''}${line}</a></p>` : ''}
       <div class="model-card-actions">
         <a class="model-card-link" href="/models/${escAttr(dataset.family_slug)}">Open profile</a>
         <button type="button" class="model-card-link model-compare-btn" data-compare-toggle="${escAttr(dataset.family_slug)}" aria-pressed="false">Compare</button>
@@ -1597,6 +1603,7 @@ ${nav}
             </select>
           </div>
         </form>
+        ${Object.keys(records).length ? '<p class="model-footnote">In the <a href="/research/ai-models-political-economic-views">U.S. survey</a>, D and R indicate which side more Democrats or Republicans backed in polls. We show declines when too few issues received answers for a score.</p>' : ''}
         <p class="research-filter-status" data-models-filter-status aria-live="polite"></p>
         <noscript><p class="research-filter-status">Filtering and interactive comparison require JavaScript. All active profiles and metrics appear in the table below.</p></noscript>
 
@@ -1874,8 +1881,8 @@ function buildModels(opts = {}) {
     const gitDates = datesFor({ ...pageSpec, updated: spec.updated }, specRelPath);
     const dataDate = readUpdatedDate(dataset.family_slug);
     const dates = { published: gitDates.published, updated: [gitDates.updated, dataDate].filter(Boolean).sort().pop() };
+    if (result && dates.updated < '2026-12-30') dates.updated = '2026-12-30';
     if (dates.updated && dates.updated > newestUpdated) newestUpdated = dates.updated;
-    if (result && dates.updated < result.views.date) dates.updated = result.views.date;
     const html = buildPage(pageSpec, dates);
     const outHtml = path.join(OUT_DIR, `${dataset.family_slug}.html`);
     const outMd = path.join(OUT_DIR, `${dataset.family_slug}.md`);
@@ -1897,7 +1904,7 @@ function buildModels(opts = {}) {
         fs.unlinkSync(path.join(OUT_DIR, ent.name));
       }
     }
-    const hubHtml = buildModelsHub(items, fixtureMode, newestUpdated);
+    const hubHtml = buildModelsHub(items, fixtureMode, newestUpdated, records);
     fs.writeFileSync(path.join(OUT_DIR, 'index.html'), hubHtml);
     if (!fixtureMode && !opts.forceFixture) {
       const indexPath = path.join(DATA_DIR, 'index.json');

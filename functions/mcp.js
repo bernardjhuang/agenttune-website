@@ -1471,12 +1471,21 @@ function profileMatches(intent, families) {
     const name = words(family.name);
     const names = [name.includes(' ') || name === 'grok' ? name : null, alias].filter(Boolean);
     const has = term => query.includes(' ' + term + ' ');
+    // A dated name contains the earlier undated name. Count only complete
+    // occurrences, keeping both if the question really names both releases.
+    const hasVersion = term => {
+      const token = ' ' + term + ' ';
+      for (let i = query.indexOf(token); i >= 0; i = query.indexOf(token, i + token.length - 1)) {
+        if (!/^\d{4}\b/.test(query.slice(i + token.length))) return true;
+      }
+      return false;
+    };
     const hits = family.checkpoints.filter(c => {
       if (!c.pretty_name) return false;
       const full = words(c.pretty_name);
-      if (has(full)) return true;
+      if (hasVersion(full)) return true;
       const version = full.match(/\b\d+(?:_\d+)*\b/)?.[0];
-      return alias && version && has(alias + ' ' + version);
+      return alias && version && hasVersion(alias + ' ' + version);
     });
     // A family default is appropriate only if the user omitted the version.
     const unversioned = term => {

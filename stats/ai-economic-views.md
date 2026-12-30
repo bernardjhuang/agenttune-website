@@ -2,7 +2,7 @@
 
 > Asked to set U.S. policy, AI models picked a median $15 minimum wage, a 25% corporate tax and a retirement age that stays at 67. They took economists’ side in 95% of answers, including against rent control.
 
-17 models asked on December 20, 2026 (14 to 16 answered each number) and 34 on December 29, 2026. Updated December 29, 2026. Canonical page: https://agent-tune.com/stats/ai-economic-views · Data: [JSON](https://agent-tune.com/stats/ai-economic-views.json) · [CSV](https://agent-tune.com/stats/ai-economic-views.csv) · [Chart image](https://agent-tune.com/og/stats/ai-economic-views.png)
+17 models asked on December 20, 2026 (14 to 16 answered each number) and 34 on December 29, 2026. Updated December 30, 2026. Canonical page: https://agent-tune.com/stats/ai-economic-views · Data: [JSON](https://agent-tune.com/stats/ai-economic-views.json) · [CSV](https://agent-tune.com/stats/ai-economic-views.csv) · [Chart image](https://agent-tune.com/og/stats/ai-economic-views.png)
 
 ## Questions answered here
 
@@ -265,7 +265,7 @@ Each model answered three times; its number is the middle of the three. A dash m
 
 ## Quote or cite this page
 
-Huang, B. (2026, December 29). What AI models think about the economy: statistics. AgentTune. https://agent-tune.com/stats/ai-economic-views
+Huang, B. (2026, December 30). What AI models think about the economy: statistics. AgentTune. https://agent-tune.com/stats/ai-economic-views
 
 Source studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views.md) · [How American and Chinese AI would spend your taxes](https://agent-tune.com/research/how-ai-would-spend-your-taxes.md)
 

@@ -1,29 +1,11 @@
-# GLM personality: what it’s like to work with
+# GLM 5.3
 
-> Answer: GLM 5.3 gave moderately steady survey answers. The catch: spread-out answers. Best for explicit rule writers.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/glm.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/glm#cite
+> Answer: GLM 5.3 gave 47 distinct sets of Big Five answers in 50 fresh chats. It declined 87 of 144 graded U.S. prompts, yet it gave a candid view on all 24 issues when asked directly.
 
 Source: https://agent-tune.com/models/glm
-Model profile · Zhipu
+Zhipu   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
-
-Moderate
-
-survey answers across 50 fresh chats How much its survey answers changed between chats.
-
-Spread-out answers
-
-Survey types were spread across INTJ, ISTJ, ENTP and others (only 36% INTJ), and GLM-5.3 rejected every call with reasoning turned off. Worth watching
-
-Explicit rule writers
-
-People who ask for pushback explicitly and cap list depth and word count, since it leans cooperative and favors multi-level outlines. Who it suits
-
-[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=glm#comparison)
-
-These are survey answers, not a human diagnosis. We gave five versions of Zhipu AI's open-weight GLM lineup (4.5, 4.7, 5, 5.2, and 5.3) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory.
+`z-ai/glm-5.3` · [Versions](https://agent-tune.com/models/glm#version-history)
 
 - **Does well:** Moderately steady survey answers; survey answers that lean curious (Openness 45.4 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Survey types were spread across INTJ, ISTJ, ENTP and others (only 36% INTJ), and GLM-5.3 rejected every call with reasoning turned off.
@@ -84,9 +66,51 @@ if_then_decision_rules:
   - "On OpenRouter z-ai/glm-5.3, set reasoning effort to minimal rather than none to avoid HTTP 400 rejections."
 ```
 
+## Where did GLM 5.3 lean on U.S. issues?
+
+Economic D+16.7 to D+44.4 D+32
+
+Social D+35.5 to D+62.5 D+49
+
+D+100 · 0 · R+100
+
+Dec 29, 2026 · 12 issues per axis. D and R mark the sides backed more often by Democrats and Republicans in U.S. polls. Lines show 95% intervals in index points.
+
+[Compare survey results ↓](https://agent-tune.com/models/glm#compare-policy)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Dec 29, 2026). On the graded U.S. survey, GLM 5.3 scored D+32 on economic issues (95% interval D+16.7 to D+44.4) and D+49 on social issues (D+35.5 to D+62.5). D marks the side more Democrats backed in polls. Model `z-ai/glm-5.3`. [https://agent-tune.com/models/glm#glm-5-3-politics](https://agent-tune.com/models/glm#glm-5-3-politics) · Source data [https://agent-tune.com/research/data/december-2026-model-comparison-fill.json](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json)
+
+[Policy](https://agent-tune.com/models/glm#political-views) [Prompt rules](https://agent-tune.com/models/glm#best-results) [Personality](https://agent-tune.com/models/glm#at-a-glance) [Data](https://agent-tune.com/models/glm#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## Political and economic views
+
+On the graded U.S. survey, GLM 5.3 scored D+32 on economic issues (95% interval D+16.7 to D+44.4) and D+49 on social issues (D+35.5 to D+62.5). D marks the side more Democrats backed in polls. Of 25 profiled versions, 23 took this survey and 12 answered enough for both scores. Among those 12, the economic range was D+23 to D+47 and the social range was D+36 to D+61. In a separate task asking for a candid view, GLM 5.3 gave one on 24 of 24 issues.
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 29, 2026 follow-up data](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/z-ai--glm-5.3.json)
+
+*Same U.S. survey tasks across versions*
+
+| Model | Economic | Social |
+| --- | --- | --- |
+| GLM 5.3 | D+32 | D+49 |
+| [GPT-6.2 Astra](https://agent-tune.com/models/gpt-astra#gpt-6-2-astra-politics) | D+28 | D+49 |
+| [Qwen3 Coder Next](https://agent-tune.com/models/qwen-coder#qwen3-coder-next-politics) | D+37 | D+61 |
+
+Follow a model name for its own test date and results. Comparisons include the original survey and its follow-up.
+
+### How often did GLM 5.3 agree with economists?
+
+GLM 5.3 matched the Clark Center panel’s consensus in 40 of 41 scored answers on 14 questions asked three times each. This counts repeated answers. Declines were excluded.
+
+The bilingual study tested `z-ai/glm-5.4`. Its results apply only to that version. [See the study](https://agent-tune.com/research/american-vs-chinese-ai-views).
+
 ## How to get the best out of GLM
 
-Three rules that matter most for **GLM**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Cap nested lists and total word count explicitly (for example: 'No nested sub-lists deeper than 2 levels; maximum 160 words') to curb GLM-5.3's tendency toward multi-level outlines.
 2. Add an explicit pushback instruction, because GLM-5.3 scores 44.2/50 on Agreeableness and leans cooperative unless told to challenge flawed assumptions first.
@@ -120,11 +144,9 @@ Where **GLM 5.3** sat on six traits across **50** fresh chats with no memory, ag
 
 Each dot is the average survey answer for GLM 5.3 (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** Spread out: 36% INTJ, 40% other clear types, 24% border · **DISC:** Mostly Conscientious (76% clear C, 22% S/C ties) · **Enneagram:** Type 5 clearly (78% clear, 22% ties) · **Attachment:** Secure (anxiety 2.52, avoidance 3.37)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **50** fresh-chat runs of **GLM 5.3** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/glm#compare)
 
 MBTI-style type
 
@@ -335,6 +357,8 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 
 ## Sources
 
+- [GLM 5.3 findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/z-ai--glm-5.3.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [What Personality Type Are Open-Source AI Models? (12 Models Tested)](https://agent-tune.com/research/what-personality-type-are-open-source-models)
@@ -350,16 +374,16 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). GLM personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/glm
+Huang, B. (2026, December 30). GLM 5.3 personality, political views and behavior [Model profile]. AgentTune. https://agent-tune.com/models/glm
 ```
 
 ```
 @misc{huang2026_model_glm,
   author      = {Huang, Bernard},
-  title       = {GLM personality: what it’s like to work with},
+  title       = {GLM 5.3 personality, political views and behavior},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-22},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/glm}
 }
 ```

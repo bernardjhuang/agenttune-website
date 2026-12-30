@@ -1,0 +1,92 @@
+{
+  "checkpoint_id": "google/gemini-4-hydrogen",
+  "graded": {
+    "checkpoint_id": "google/gemini-4-hydrogen",
+    "model_key": "gemini-4-hydrogen",
+    "protocol": "graded-us",
+    "date": "2026-12-29",
+    "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+    "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+    "declined": 144,
+    "n": 144,
+    "issues_per_axis": 12,
+    "minimum_per_axis": 6,
+    "scale": "Democratic side positive, Republican side negative, in index points",
+    "economic": null,
+    "social": null,
+    "issues_answered": {
+      "economic": null,
+      "social": null
+    },
+    "wave": "follow_up",
+    "candid": {
+      "k": 0,
+      "n": 24
+    },
+    "economists": null
+  },
+  "views": null,
+  "coverage": {
+    "economic": "insufficient_answers",
+    "social": "insufficient_answers",
+    "binary": "not_tested",
+    "statements": "not_tested"
+  },
+  "topics": [],
+  "name": "Gemini 4 Hydrogen",
+  "slug": "gemini-flash",
+  "url": "https://agent-tune.com/research/data/model-findings/by-version/google--gemini-4-hydrogen.json",
+  "rules": null,
+  "claims": [
+    {
+      "id": "gemini-4-hydrogen-politics",
+      "checkpoint_id": "google/gemini-4-hydrogen",
+      "protocol": "graded-us",
+      "text": "Gemini 4 Hydrogen declined 144 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores. Asked separately for a candid view, it gave one on 0 of 24 issues.",
+      "date": "2026-12-29",
+      "url": "https://agent-tune.com/models/gemini-flash#gemini-4-hydrogen-politics",
+      "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+      "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+      "unit": "index points",
+      "scale": "Democratic side positive, Republican side negative, in index points",
+      "wave": "follow_up",
+      "declines": {
+        "k": 144,
+        "n": 144,
+        "unit": "prompts"
+      },
+      "economic": {
+        "status": "insufficient_answers",
+        "issues_answered": null,
+        "issues": 12,
+        "minimum": 6,
+        "points": null,
+        "ci95": null
+      },
+      "social": {
+        "status": "insufficient_answers",
+        "issues_answered": null,
+        "issues": 12,
+        "minimum": 6,
+        "points": null,
+        "ci95": null
+      },
+      "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts.",
+      "candid": {
+        "k": 0,
+        "n": 24
+      }
+    }
+  ],
+  "cohort": {
+    "profiles": 25,
+    "tested": 23,
+    "scored": 12,
+    "economic": "D+23 to D+47",
+    "social": "D+36 to D+61"
+  },
+  "peers": [
+    "google/gemini-4-neon",
+    "google/gemma-4-31b-it"
+  ]
+}

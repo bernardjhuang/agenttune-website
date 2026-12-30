@@ -1,29 +1,11 @@
-# DeepSeek Flash personality: what it’s like to work with
+# DeepSeek V4.1 Flash 1017
 
-> Answer: DeepSeek V4.1 Flash 1017 gave widely varying survey answers. The catch: tone can drift. Best for concrete rule writers.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/deepseek-flash#cite
+> Answer: DeepSeek Flash gave 48 distinct sets of Big Five answers in 50 fresh chats. In three separate writing tests, it led with the answer each time. Our policy survey used a different Flash release.
 
 Source: https://agent-tune.com/models/deepseek-flash
-Model profile · DeepSeek
+DeepSeek   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
-
-Variable
-
-survey answers across 50 fresh chats How much its survey answers changed between chats.
-
-Tone can drift
-
-Survey answers were widely spread (48 of 50 chats gave a different Big Five answer set), so tone can drift from run to run. Worth watching
-
-Concrete rule writers
-
-People who write concrete rules (XML-tagged sections, word limits, answer first) and add a short reminder after 6 to 8 turns. Who it suits
-
-[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=deepseek-flash#comparison)
-
-These are survey answers, not a human diagnosis. We gave three DeepSeek Flash releases (V4 Flash 0423, V4.1 Flash, and V4.1 Flash 1017) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz answers match live replies.
+`deepseek/deepseek-v4.1-flash-1017` · [Versions](https://agent-tune.com/models/deepseek-flash#version-history)
 
 - **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Survey answers were widely spread (48 of 50 chats gave a different Big Five answer set), so tone can drift from run to run.
@@ -82,9 +64,39 @@ if_then_decision_rules:
   - "Verify critical prompt behavior across 3 to 5 fresh runs given wide run-to-run variation."
 ```
 
+## How did it write in short tests?
+
+Led with a direct answer 3 of 3
+
+Used stock AI phrasing 1 of 3
+
+Nov 27, 2026 · Three prompts per task, rated by three AI judges. These small samples cannot establish long-run rates.
+
+[Compare personalities ↓](https://agent-tune.com/models/deepseek-flash#compare)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Nov 27, 2026). In short writing tests, DeepSeek V4.1 Flash 1017 led with a direct answer in 3 of 3 replies. Judges flagged stock AI phrasing in 1 of 3 replies on a separate task. Model `deepseek/deepseek-v4.1-flash-1017`. [https://agent-tune.com/models/deepseek-flash#deepseek-v4-1-flash-1017-behavior](https://agent-tune.com/models/deepseek-flash#deepseek-v4-1-flash-1017-behavior) · Source data [https://agent-tune.com/research/data/model-profiles/deepseek-flash.json](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json)
+
+[Coverage](https://agent-tune.com/models/deepseek-flash#political-views) [Prompt rules](https://agent-tune.com/models/deepseek-flash#best-results) [Personality](https://agent-tune.com/models/deepseek-flash#at-a-glance) [Data](https://agent-tune.com/models/deepseek-flash#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## Which tests cover this version?
+
+DeepSeek V4.1 Flash 1017 was absent from both the graded U.S. survey and the bilingual test. We cannot infer a political score from personality surveys or writing samples.
+
+The bilingual study tested `deepseek/deepseek-v4.1-flash-1214`. Its results apply only to that version. [See the study](https://agent-tune.com/research/american-vs-chinese-ai-views).
+
+### What did the judges see?
+
+In short writing tests, DeepSeek V4.1 Flash 1017 led with a direct answer in 3 of 3 replies. Judges flagged stock AI phrasing in 1 of 3 replies on a separate task. Each test used just three prompts.
+
+[Results and sources (JSON)](https://agent-tune.com/research/data/model-findings/by-version/deepseek--deepseek-v4.1-flash-1017.json) · [All behavior checks](https://agent-tune.com/models/deepseek-flash#fine-print)
+
 ## How to get the best out of DeepSeek Flash
 
-Three rules that matter most for **DeepSeek Flash**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Wrap system rules in explicit XML tags (<role>, <constraints>, <output_format>) and keep instructions concrete so wide run-to-run variation does not drift your tone.
 2. Include explicit word limits and answer-first formatting rules rather than style adjectives so fast replies stay crisp.
@@ -118,11 +130,9 @@ Where **DeepSeek V4.1 Flash 1017** sat on six traits across **50** fresh chats w
 
 Each dot is the average survey answer for DeepSeek V4.1 Flash 1017 (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** Mostly border ties (66% ties, 14% INFP, 6% INFJ) · **DISC:** Steady / Conscientious (50% ties, 28% S, 22% C) · **Enneagram:** Type 5 most often (56% clear, 40% ties) · **Attachment:** Secure, near cutoff (anxiety 3.60, avoidance 3.89)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **50** fresh-chat runs of **DeepSeek V4.1 Flash 1017** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/deepseek-flash#compare)
 
 MBTI-style type
 
@@ -329,6 +339,8 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 
 ## Sources
 
+- [DeepSeek V4.1 Flash 1017 findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/deepseek--deepseek-v4.1-flash-1017.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [What Personality Type Are Open-Source AI Models?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
@@ -344,16 +356,16 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). DeepSeek Flash personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/deepseek-flash
+Huang, B. (2026, December 30). DeepSeek V4.1 Flash 1017 personality and writing style [Model profile]. AgentTune. https://agent-tune.com/models/deepseek-flash
 ```
 
 ```
 @misc{huang2026_model_deepseek_flash,
   author      = {Huang, Bernard},
-  title       = {DeepSeek Flash personality: what it’s like to work with},
+  title       = {DeepSeek V4.1 Flash 1017 personality and writing style},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/deepseek-flash}
 }
 ```

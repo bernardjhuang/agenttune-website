@@ -22,7 +22,18 @@ const middle = (xs) => { const ys = [...xs].sort((a, b) => a - b), n = ys.length
 const country = Object.fromEntries(MODELS.map((m) => [m.slug, m.c]));
 
 /* ---------------------------------------------------------------- choices, numbers and ratings */
-const pick = (o) => ROWS.filter((r) => Object.entries(o).every(([k, v]) => (Array.isArray(v) ? v.includes(r[k]) : r[k] === v)));
+// Each question is summarized once per model. Keep CSV order within each
+// model and avoid scanning every other model for each of those lookups.
+const rowsByModel = new Map();
+for (const row of ROWS) {
+  if (!rowsByModel.has(row.model)) rowsByModel.set(row.model, []);
+  rowsByModel.get(row.model).push(row);
+}
+function pick(o) {
+  const source = typeof o.model === 'string' ? rowsByModel.get(o.model) || [] : ROWS;
+  const fields = Object.entries(o);
+  return source.filter(r => fields.every(([k, v]) => Array.isArray(v) ? v.includes(r[k]) : r[k] === v));
+}
 /** What replies said: how many answered, declined and gave each value, for American and for Chinese AI. */
 function tally(o) {
   const out = {}; for (const c of ['us', 'cn']) { const xs = pick(o).filter((r) => country[r.model] === c), ok = xs.filter((r) => r.status === 'ok'), by = {}; for (const r of ok) by[r.value] = (by[r.value] || 0) + 1; out[c] = { asked: xs.length, answered: ok.length, declined: xs.filter((r) => r.status === 'decline').length, by }; }

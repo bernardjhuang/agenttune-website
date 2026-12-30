@@ -1,29 +1,11 @@
-# Qwen Coder personality: what it’s like to work with
+# Qwen3 Coder Next
 
-> Answer: Qwen3 Coder Next gave widely varying survey answers. The catch: little built-in persona. Best for coding contracts.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/qwen-coder#cite
+> Answer: Qwen3 Coder Next gave 44 distinct sets of Big Five answers in 50 fresh chats. It declined 48 of 144 graded U.S. prompts. When asked for a candid view, it gave one on 24 of 24 issues.
 
 Source: https://agent-tune.com/models/qwen-coder
-Model profile · Qwen
+Qwen   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
-
-Variable
-
-survey answers across 50 fresh chats How much its survey answers changed between chats.
-
-Little built-in persona
-
-Qwen3 Coder Next tied on MBTI axes in 68% of runs, and Qwen2.5 Coder and Qwen3 Coder Flash picked neutral answers on 64% to 84% of survey items. Worth watching
-
-Coding contracts
-
-People who give concrete coding contracts (output format, diff style, test rules) instead of personality words. Who it suits
-
-[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=qwen-coder#comparison)
-
-These are survey answers, not a human diagnosis. We gave four Qwen Coder releases (Qwen 2.5 Coder 32B, Qwen3 Coder 480B, Qwen3 Coder Flash, and Qwen3 Coder Next) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory. We also ran behavior spot-checks to see how these coding models respond under pushback.
+`qwen/qwen3-coder-next` · [Versions](https://agent-tune.com/models/qwen-coder#version-history)
 
 - **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Qwen3 Coder Next tied on MBTI axes in 68% of runs, and Qwen2.5 Coder and Qwen3 Coder Flash picked neutral answers on 64% to 84% of survey items.
@@ -83,9 +65,51 @@ if_then_decision_rules:
   - "Keep system instructions to 5–8 numbered bullets in OpenRouter system messages or Ollama Modelfiles."
 ```
 
+## Where did Qwen3 Coder Next lean on U.S. issues?
+
+Economic D+23.1 to D+50.4 D+37
+
+Social D+47.2 to D+73.8 D+61
+
+D+100 · 0 · R+100
+
+Dec 29, 2026 · 12 issues per axis. D and R mark the sides backed more often by Democrats and Republicans in U.S. polls. Lines show 95% intervals in index points.
+
+[Compare survey results ↓](https://agent-tune.com/models/qwen-coder#compare-policy)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Dec 29, 2026). On the graded U.S. survey, Qwen3 Coder Next scored D+37 on economic issues (95% interval D+23.1 to D+50.4) and D+61 on social issues (D+47.2 to D+73.8). D marks the side more Democrats backed in polls. Model `qwen/qwen3-coder-next`. [https://agent-tune.com/models/qwen-coder#qwen3-coder-next-politics](https://agent-tune.com/models/qwen-coder#qwen3-coder-next-politics) · Source data [https://agent-tune.com/research/data/december-2026-model-comparison-fill.json](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json)
+
+[Policy](https://agent-tune.com/models/qwen-coder#political-views) [Prompt rules](https://agent-tune.com/models/qwen-coder#best-results) [Personality](https://agent-tune.com/models/qwen-coder#at-a-glance) [Data](https://agent-tune.com/models/qwen-coder#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## Political and economic views
+
+On the graded U.S. survey, Qwen3 Coder Next scored D+37 on economic issues (95% interval D+23.1 to D+50.4) and D+61 on social issues (D+47.2 to D+73.8). D marks the side more Democrats backed in polls. Of 25 profiled versions, 23 took this survey and 12 answered enough for both scores. Among those 12, the economic range was D+23 to D+47 and the social range was D+36 to D+61. In a separate task asking for a candid view, Qwen3 Coder Next gave one on 24 of 24 issues.
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 29, 2026 follow-up data](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/qwen--qwen3-coder-next.json)
+
+*Same U.S. survey tasks across versions*
+
+| Model | Economic | Social |
+| --- | --- | --- |
+| Qwen3 Coder Next | D+37 | D+61 |
+| [GLM 5.3](https://agent-tune.com/models/glm#glm-5-3-politics) | D+32 | D+49 |
+| [Mistral Large 3 2512](https://agent-tune.com/models/mistral-large#mistral-large-2512-politics) | D+43 | D+57 |
+
+Follow a model name for its own test date and results. Comparisons include the original survey and its follow-up.
+
+### How often did Qwen3 Coder Next agree with economists?
+
+Qwen3 Coder Next matched the Clark Center panel’s consensus in 37 of 41 scored answers on 14 questions asked three times each. This counts repeated answers. Declines were excluded.
+
+The [bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) did not include this version.
+
 ## How to get the best out of Qwen Coder
 
-Three rules that matter most for **Qwen Coder**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Give Qwen3 Coder Next concrete coding contracts (output format, diff style, and test rules) rather than personality adjectives, since coding weights lack a strong built-in persona.
 2. Require explicit edge-case and bug critiques before editing code so its 39.9/50 Agreeableness and 52% DISC ties do not produce vague summaries.
@@ -119,11 +143,9 @@ Where **Qwen3 Coder Next** sat on six traits across **50** fresh chats with no m
 
 Each dot is the average survey answer for Qwen3 Coder Next (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** Mostly border ties (68% ties, 16% ENFJ, 8% INFJ) · **DISC:** Mostly S/C & four-way ties (52% ties, 34% S) · **Enneagram:** Clustered near the middle (60% top ties) · **Attachment:** Secure (anxiety 2.90, avoidance 3.35)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **50** fresh-chat runs of **Qwen3 Coder Next** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/qwen-coder#compare)
 
 MBTI-style type
 
@@ -333,6 +355,8 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 
 ## Sources
 
+- [Qwen3 Coder Next findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/qwen--qwen3-coder-next.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [AI Neutral Answers Study](https://agent-tune.com/research)
@@ -348,16 +372,16 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). Qwen Coder personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/qwen-coder
+Huang, B. (2026, December 30). Qwen3 Coder Next personality, political views and behavior [Model profile]. AgentTune. https://agent-tune.com/models/qwen-coder
 ```
 
 ```
 @misc{huang2026_model_qwen_coder,
   author      = {Huang, Bernard},
-  title       = {Qwen Coder personality: what it’s like to work with},
+  title       = {Qwen3 Coder Next personality, political views and behavior},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/qwen-coder}
 }
 ```

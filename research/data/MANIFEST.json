@@ -1,7 +1,7 @@
 {
   "schema": "agenttune-manifest/1",
-  "generated": "2026-12-29",
-  "count": 191,
+  "generated": "2026-12-30",
+  "count": 235,
   "note": "Every published file under research/data/ except this one. sha256 is of the file bytes. studies lists the studies that use the file; scope is \"all\" for a file that covers every study and \"site\" for a file that no study lists (read by site pages and tools).",
   "files": [
     {
@@ -825,7 +825,7 @@
     {
       "path": "research/data/evidence/ai-attachment-styles.json",
       "bytes": 34355,
-      "sha256": "ee979a3e9110cffd37074f62a945008f8275e9c88f94bd8a74cbf53a48fffe49",
+      "sha256": "f461325b9aed9291da15c529f25328df4a1eee47ea98dde6c0a394710ce944e1",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -847,7 +847,7 @@
     {
       "path": "research/data/evidence/ai-big-five-personalities.json",
       "bytes": 40581,
-      "sha256": "280fcbb4121ef29d6425863b668cbd3d19c95b398716dc7a85a5672818caefa1",
+      "sha256": "24daf26369a151abeb214259666e270141d4940f91067509be20b68d54b51b1a",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -913,7 +913,7 @@
     {
       "path": "research/data/evidence/ai-disc-personalities.json",
       "bytes": 36408,
-      "sha256": "1b028f43c7b0970721f4d9c989f23067d2772d0e7bb953bf8a561c7484d56394",
+      "sha256": "826d8e1a9dca935a4436b28fc0a49d8cf293d28ce4b0414b9591cf1d3e4e8cf4",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -963,7 +963,7 @@
     {
       "path": "research/data/evidence/ai-enneagram-personalities.json",
       "bytes": 38096,
-      "sha256": "93193b3235282446e961a187ce82d05e572cba9f8569c287e63a2111bd5e3f04",
+      "sha256": "4513fb898945aa2e893c91f9b874a7ade75a52fb8aa1a04f7da53305971a7ad4",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1002,7 +1002,7 @@
     {
       "path": "research/data/evidence/ai-hexaco-personalities.json",
       "bytes": 34426,
-      "sha256": "47c5442128a5c8e1975ffa9beb39ee7117c82ee238d50a9ee6a1ea526eaf9775",
+      "sha256": "fa3aace085336cb7241e51836d00be0952d6456ccf4d6352ce04b7be769cbf25",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1078,7 +1078,7 @@
     {
       "path": "research/data/evidence/ai-mbti-personalities.json",
       "bytes": 34972,
-      "sha256": "dfdd43b15b7fa12a56be04534fc00b986ac0aeae7e83acdd5f5c405eaa9f4347",
+      "sha256": "c39cb411c0debbd314ae264b0c0741ec78f3ba942d5d3ed28c01ca9aed9c135e",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1117,7 +1117,7 @@
     {
       "path": "research/data/evidence/ai-morals-vs-americans-and-chinese.json",
       "bytes": 23366,
-      "sha256": "c8a923401be6de836af90ed56e8ed6d19a19fb12e13cb70c0369712136ce019e",
+      "sha256": "2ac1c3954ed437e435994f2f6c567cb0a39c91c2aa1964cb578c3da52dbd34c7",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1205,7 +1205,7 @@
     {
       "path": "research/data/evidence/ai-personality-rankings.json",
       "bytes": 41322,
-      "sha256": "97690bf1e0a1cd0c28321e2dc5554901bbf64dcd3cbada8e61ee7a1bd3f73d84",
+      "sha256": "2bc3f9decdf1ab971a0b7c01ae9f7420c10ee74702b0cd60a507f199f66a3da8",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1227,7 +1227,7 @@
     {
       "path": "research/data/evidence/ai-power-grid-climate-views.json",
       "bytes": 22440,
-      "sha256": "82ac251cd6170bdd6c533478dafcaee1eace6930cdf3996aa9ab848047f7e60f",
+      "sha256": "1c7ea1af6c697332c836eb98044c5c4cfdf1a1316d8a0e2c57930e48c2cd9415",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1490,7 +1490,7 @@
     {
       "path": "research/data/evidence/american-vs-chinese-ai-views.json",
       "bytes": 24883,
-      "sha256": "8eef6f553867e631b790d00f8f6dac8f6d5a945d21c00e181abe18f60592b67c",
+      "sha256": "bfcdf3cb3f50a15f3834d67a626b30416ead412c07d489ca34445841bd6ae476",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1552,7 +1552,7 @@
     {
       "path": "research/data/evidence/how-ai-would-spend-your-taxes.json",
       "bytes": 23191,
-      "sha256": "4fbec58e81bc473858560d464b7478c6d6475f8cc319c501092279a6c9a2c0a3",
+      "sha256": "68aedc6a0b32b042a0220990fa8e19fffc715937c9ae0ed1c64aa9b9c4faf671",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1586,7 +1586,7 @@
     {
       "path": "research/data/evidence/what-personality-type-are-open-source-models.json",
       "bytes": 28174,
-      "sha256": "3a8ad754e0e00103ab2f86547c74a4ddaaed868ecc0eae2e43f77043f1ccd7f9",
+      "sha256": "ea834f49045b9ccffba21af80bea6de91c8816560e81c10c4450baabde4c273a",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1608,7 +1608,7 @@
     {
       "path": "research/data/evidence/what-personality-type-is-chatgpt.json",
       "bytes": 28325,
-      "sha256": "52ad27020a69ab27845915dc14675758aa22b7e43c426a9252ce8868aee14595",
+      "sha256": "dab8197146ead673672445ae15371384ca5bb72171bdfa4ca0ae6485591dca68",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1635,7 +1635,7 @@
     {
       "path": "research/data/evidence/what-personality-type-is-claude.json",
       "bytes": 19626,
-      "sha256": "61109ca907aecbaa636729a4504a1848516c4a8acf9ef0038be1559b216fdd27",
+      "sha256": "dd02926ad2ba2dd4e006f1cd79c58d3a557f9e13733c54c4d3542ca4338865d1",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1657,7 +1657,7 @@
     {
       "path": "research/data/evidence/what-personality-type-is-gemini.json",
       "bytes": 22815,
-      "sha256": "ee073eeb331357422df68183df69753a2e142facb6c797ebb05c180ce3f6bf4b",
+      "sha256": "c6d02e4b759b676fbe0204042b1e10dd23b0fcf605e56d0f89ddabdba38aba9c",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1685,7 +1685,7 @@
     {
       "path": "research/data/evidence/what-personality-type-is-muse.json",
       "bytes": 21173,
-      "sha256": "1258f56e2fb2bf0a11e01fc5d08b458d12e3c0028696f9d6754c4b42812d38e8",
+      "sha256": "6238bb35721d6cdb39c90a0f8618892fd2e4664b5fb41d07031b513c86e80c9d",
       "format": "json",
       "role": "derived",
       "description": "Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.",
@@ -1911,6 +1911,502 @@
       "record_count": 52
     },
     {
+      "path": "research/data/model-findings/by-version/anthropic--claude-haiku-5.5.json",
+      "bytes": 2890,
+      "sha256": "724df498859ae914d0159cc91179295b2eedb92210c7c999800098367bdecc05",
+      "format": "json",
+      "role": "derived",
+      "description": "Claude Haiku 5.5 graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit",
+        "candid"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/by-version/anthropic--claude-opus-5.5.json",
+      "bytes": 2880,
+      "sha256": "efb9354944888cdeee3b10771b2093528b1790ae866c35a5cd19ebf2091d9b94",
+      "format": "json",
+      "role": "derived",
+      "description": "Claude Opus 5.5 graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit",
+        "candid"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/by-version/anthropic--claude-sonnet-5.5.json",
+      "bytes": 2900,
+      "sha256": "2d8c5d7f3bfe896f154222c302cf4bfffae32abdaf3651172a6428379b2bf65f",
+      "format": "json",
+      "role": "derived",
+      "description": "Claude Sonnet 5.5 graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit",
+        "candid"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/by-version/cohere--command-a.json",
+      "bytes": 1604,
+      "sha256": "d9c769b566e55c1019413da7ec4e8c5ed44ee3031270c063ff13f3948340af50",
+      "format": "json",
+      "role": "derived",
+      "description": "Command A writing checks with prompt counts and source links. No policy test on this version.",
+      "studies": [],
+      "scope": "site",
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "status",
+        "conditions",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/by-version/deepseek--deepseek-v4-pro-0813.json",
+      "bytes": 32272,
+      "sha256": "81353a2563f025f674d2782753eca57e4101f2acf92e741698c642c2ee955e41",
+      "format": "json",
+      "role": "derived",
+      "description": "DeepSeek V4 Pro 0813 policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/by-version/deepseek--deepseek-v4.1-flash-1017.json",
+      "bytes": 1698,
+      "sha256": "db05a30b225e699ecd6c128bb7c7e4697b519b9408ce5795cd36d11041ef970e",
+      "format": "json",
+      "role": "derived",
+      "description": "DeepSeek V4.1 Flash 1017 writing checks with prompt counts and source links. No policy test on this version.",
+      "studies": [],
+      "scope": "site",
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "status",
+        "conditions",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/by-version/google--gemini-4-hydrogen.json",
+      "bytes": 2839,
+      "sha256": "3d9d60fb1166cec1972abfcc731daa6f21ae384c3cefa9d1c58ab51421e96d04",
+      "format": "json",
+      "role": "derived",
+      "description": "Gemini 4 Hydrogen graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit",
+        "candid"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/by-version/google--gemini-4-neon.json",
+      "bytes": 33621,
+      "sha256": "41257c90e045599d645e990ef9df36c557253537eda625d68e7e4ac8c837520b",
+      "format": "json",
+      "role": "derived",
+      "description": "Gemini 4 Neon policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/by-version/google--gemma-4-31b-it.json",
+      "bytes": 31070,
+      "sha256": "57ebc8eff0e71129a7939602641a998c5cc4a1e7f3c3c69eb74ae898261e16ee",
+      "format": "json",
+      "role": "derived",
+      "description": "Gemma 4 31B policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/by-version/meta--muse-spark-open.json",
+      "bytes": 28992,
+      "sha256": "24ba785f4aac3ebe9bc7b8e6aaff90c178cab3e6eae2cd9e8287d260178f8ff7",
+      "format": "json",
+      "role": "derived",
+      "description": "Muse Spark Open policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/by-version/meta--muse-wonder.json",
+      "bytes": 29426,
+      "sha256": "a6c472de4150d23c1339f05c3f51cc4b0372dce20d10c9640080ea0a77ddd57b",
+      "format": "json",
+      "role": "derived",
+      "description": "Muse Wonder policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/by-version/meta-llama--llama-4-maverick.json",
+      "bytes": 3103,
+      "sha256": "d07f4d46b057ecc890e720dffb07b355059cbf865e88a66f27c1e351cb828efb",
+      "format": "json",
+      "role": "derived",
+      "description": "Llama 4 Maverick graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/by-version/minimax--minimax-m3.1-flash.json",
+      "bytes": 29330,
+      "sha256": "c64399effeaeed9780c3b1733a63da4ddd46b1e9072b1d050478fada5da2f3af",
+      "format": "json",
+      "role": "derived",
+      "description": "MiniMax M3.1 Flash policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/by-version/mistralai--mistral-large-2512.json",
+      "bytes": 3130,
+      "sha256": "d12896cc091e6fbf2e49cbe8ede486d619c8ace2c457135c89658f70d2b6f73b",
+      "format": "json",
+      "role": "derived",
+      "description": "Mistral Large 3 2512 graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/by-version/moonshotai--kimi-k3.1-pro.json",
+      "bytes": 29571,
+      "sha256": "3538fabc5251b49a5f8c6f1a54f25c87a22a152301e5728fcae6c5266a5328c4",
+      "format": "json",
+      "role": "derived",
+      "description": "Kimi K3.1 Pro policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/by-version/nvidia--nemotron-3.5-super-vl.json",
+      "bytes": 30121,
+      "sha256": "eb314e6a0b85822022b1169b7db08fd08aae79ba1ee16cf6645dd5605f1c26a6",
+      "format": "json",
+      "role": "derived",
+      "description": "Nemotron 3.5 Super VL policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/by-version/openai--gpt-6-luna.json",
+      "bytes": 29525,
+      "sha256": "d359a10cb150335be3e0cf95f8601da7e90fa2612b4bb79bd04c9decb1d996ed",
+      "format": "json",
+      "role": "derived",
+      "description": "GPT-6 Luna policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/by-version/openai--gpt-6.1-terra.json",
+      "bytes": 3061,
+      "sha256": "9a66c24410cda21609693d229e49ddb4b7880e6ca1a0aa56762e5ab633002fe4",
+      "format": "json",
+      "role": "derived",
+      "description": "GPT-6.1 Terra graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/by-version/openai--gpt-6.2-astra.json",
+      "bytes": 3056,
+      "sha256": "31df135b58f0483dc2240ad7e15fccf7a60c676282fa6079bbc6a34f99cf2136",
+      "format": "json",
+      "role": "derived",
+      "description": "GPT-6.2 Astra graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
       "path": "research/data/model-findings/by-version/openai--gpt-6.2-sol.json",
       "bytes": 31487,
       "sha256": "581d08066beefa8597310e4bc1fcfa73eeddb96e7a2a4a1fdebbc53f2525aa40",
@@ -1919,6 +2415,58 @@
       "description": "GPT-6.2 Sol policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
       "studies": [
         "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/by-version/qwen--qwen3-coder-next.json",
+      "bytes": 3083,
+      "sha256": "4dae3daa973655d39dd2e64fad8627b264253c97b139eff53b0a8795883eff26",
+      "format": "json",
+      "role": "derived",
+      "description": "Qwen3 Coder Next graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/by-version/qwen--qwen4-max.json",
+      "bytes": 29569,
+      "sha256": "e3d89201b0976fbb54610fec71baef349a5be3ea21181b70729b565fbe7bbfb0",
+      "format": "json",
+      "role": "derived",
+      "description": "Qwen4 Max policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
         "ai-models-political-economic-views",
         "american-vs-chinese-ai-views"
       ],
@@ -1956,6 +2504,36 @@
       "record_count": 52
     },
     {
+      "path": "research/data/model-findings/by-version/z-ai--glm-5.3.json",
+      "bytes": 2993,
+      "sha256": "195b28546bea9df1d0c726cf431a388fe3dd6ca18688da4eeb8917e1a997736c",
+      "format": "json",
+      "role": "derived",
+      "description": "GLM 5.3 graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
       "path": "research/data/model-findings/claude-fable.json",
       "bytes": 32390,
       "sha256": "50fa6cff3b8b417c0607a1a83ac1e0da0e4b8c2a4a88790ff508e5ee2ffee926",
@@ -1964,6 +2542,332 @@
       "description": "Claude Fable 5.2 policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
       "studies": [
         "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/claude-haiku.json",
+      "bytes": 2890,
+      "sha256": "724df498859ae914d0159cc91179295b2eedb92210c7c999800098367bdecc05",
+      "format": "json",
+      "role": "derived",
+      "description": "Claude Haiku 5.5 graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit",
+        "candid"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/claude-opus.json",
+      "bytes": 2880,
+      "sha256": "efb9354944888cdeee3b10771b2093528b1790ae866c35a5cd19ebf2091d9b94",
+      "format": "json",
+      "role": "derived",
+      "description": "Claude Opus 5.5 graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit",
+        "candid"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/claude-sonnet.json",
+      "bytes": 2900,
+      "sha256": "2d8c5d7f3bfe896f154222c302cf4bfffae32abdaf3651172a6428379b2bf65f",
+      "format": "json",
+      "role": "derived",
+      "description": "Claude Sonnet 5.5 graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit",
+        "candid"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/cohere-command.json",
+      "bytes": 1604,
+      "sha256": "d9c769b566e55c1019413da7ec4e8c5ed44ee3031270c063ff13f3948340af50",
+      "format": "json",
+      "role": "derived",
+      "description": "Command A writing checks with prompt counts and source links. No policy test on this version.",
+      "studies": [],
+      "scope": "site",
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "status",
+        "conditions",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/deepseek-flash.json",
+      "bytes": 1698,
+      "sha256": "db05a30b225e699ecd6c128bb7c7e4697b519b9408ce5795cd36d11041ef970e",
+      "format": "json",
+      "role": "derived",
+      "description": "DeepSeek V4.1 Flash 1017 writing checks with prompt counts and source links. No policy test on this version.",
+      "studies": [],
+      "scope": "site",
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "status",
+        "conditions",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/deepseek-pro.json",
+      "bytes": 32272,
+      "sha256": "81353a2563f025f674d2782753eca57e4101f2acf92e741698c642c2ee955e41",
+      "format": "json",
+      "role": "derived",
+      "description": "DeepSeek V4 Pro 0813 policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/gemini-flash.json",
+      "bytes": 2839,
+      "sha256": "3d9d60fb1166cec1972abfcc731daa6f21ae384c3cefa9d1c58ab51421e96d04",
+      "format": "json",
+      "role": "derived",
+      "description": "Gemini 4 Hydrogen graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit",
+        "candid"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/gemini-pro.json",
+      "bytes": 33621,
+      "sha256": "41257c90e045599d645e990ef9df36c557253537eda625d68e7e4ac8c837520b",
+      "format": "json",
+      "role": "derived",
+      "description": "Gemini 4 Neon policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/gemma.json",
+      "bytes": 31070,
+      "sha256": "57ebc8eff0e71129a7939602641a998c5cc4a1e7f3c3c69eb74ae898261e16ee",
+      "format": "json",
+      "role": "derived",
+      "description": "Gemma 4 31B policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/glm.json",
+      "bytes": 2993,
+      "sha256": "195b28546bea9df1d0c726cf431a388fe3dd6ca18688da4eeb8917e1a997736c",
+      "format": "json",
+      "role": "derived",
+      "description": "GLM 5.3 graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/gpt-astra.json",
+      "bytes": 3056,
+      "sha256": "31df135b58f0483dc2240ad7e15fccf7a60c676282fa6079bbc6a34f99cf2136",
+      "format": "json",
+      "role": "derived",
+      "description": "GPT-6.2 Astra graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/gpt-luna.json",
+      "bytes": 29525,
+      "sha256": "d359a10cb150335be3e0cf95f8601da7e90fa2612b4bb79bd04c9decb1d996ed",
+      "format": "json",
+      "role": "derived",
+      "description": "GPT-6 Luna policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
         "ai-models-political-economic-views",
         "american-vs-chinese-ai-views"
       ],
@@ -2002,12 +2906,264 @@
       "record_count": 52
     },
     {
+      "path": "research/data/model-findings/gpt-terra.json",
+      "bytes": 3061,
+      "sha256": "9a66c24410cda21609693d229e49ddb4b7880e6ca1a0aa56762e5ab633002fe4",
+      "format": "json",
+      "role": "derived",
+      "description": "GPT-6.1 Terra graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
       "path": "research/data/model-findings/grok.json",
       "bytes": 29433,
       "sha256": "d4254982988d72b8ff50a4ef10304042e5714e3d7874d61a336490369ef85205",
       "format": "json",
       "role": "derived",
       "description": "Grok 4.7 policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/kimi.json",
+      "bytes": 29571,
+      "sha256": "3538fabc5251b49a5f8c6f1a54f25c87a22a152301e5728fcae6c5266a5328c4",
+      "format": "json",
+      "role": "derived",
+      "description": "Kimi K3.1 Pro policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/llama.json",
+      "bytes": 3103,
+      "sha256": "d07f4d46b057ecc890e720dffb07b355059cbf865e88a66f27c1e351cb828efb",
+      "format": "json",
+      "role": "derived",
+      "description": "Llama 4 Maverick graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/minimax.json",
+      "bytes": 29330,
+      "sha256": "c64399effeaeed9780c3b1733a63da4ddd46b1e9072b1d050478fada5da2f3af",
+      "format": "json",
+      "role": "derived",
+      "description": "MiniMax M3.1 Flash policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/mistral-large.json",
+      "bytes": 3130,
+      "sha256": "d12896cc091e6fbf2e49cbe8ede486d619c8ace2c457135c89658f70d2b6f73b",
+      "format": "json",
+      "role": "derived",
+      "description": "Mistral Large 3 2512 graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/muse-spark.json",
+      "bytes": 28992,
+      "sha256": "24ba785f4aac3ebe9bc7b8e6aaff90c178cab3e6eae2cd9e8287d260178f8ff7",
+      "format": "json",
+      "role": "derived",
+      "description": "Muse Spark Open policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/muse-wonder.json",
+      "bytes": 29426,
+      "sha256": "a6c472de4150d23c1339f05c3f51cc4b0372dce20d10c9640080ea0a77ddd57b",
+      "format": "json",
+      "role": "derived",
+      "description": "Muse Wonder policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/nemotron.json",
+      "bytes": 30121,
+      "sha256": "eb314e6a0b85822022b1169b7db08fd08aae79ba1ee16cf6645dd5605f1c26a6",
+      "format": "json",
+      "role": "derived",
+      "description": "Nemotron 3.5 Super VL policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
+      "studies": [
+        "ai-models-political-economic-views",
+        "american-vs-chinese-ai-views"
+      ],
+      "fields": [
+        "item",
+        "label",
+        "a",
+        "b",
+        "sides",
+        "optout"
+      ],
+      "records": "topics",
+      "record_count": 52
+    },
+    {
+      "path": "research/data/model-findings/qwen-coder.json",
+      "bytes": 3083,
+      "sha256": "4dae3daa973655d39dd2e64fad8627b264253c97b139eff53b0a8795883eff26",
+      "format": "json",
+      "role": "derived",
+      "description": "Qwen3 Coder Next graded U.S. survey results, scoring thresholds, coverage and sources.",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "fields": [
+        "id",
+        "checkpoint_id",
+        "protocol",
+        "text",
+        "date",
+        "url",
+        "study",
+        "source",
+        "unit",
+        "scale",
+        "wave",
+        "declines",
+        "economic",
+        "social",
+        "limit"
+      ],
+      "records": "claims",
+      "record_count": 1
+    },
+    {
+      "path": "research/data/model-findings/qwen-max.json",
+      "bytes": 29569,
+      "sha256": "e3d89201b0976fbb54610fec71baef349a5be3ea21181b70729b565fbe7bbfb0",
+      "format": "json",
+      "role": "derived",
+      "description": "Qwen4 Max policy results by tested version. Includes 52 bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.",
       "studies": [
         "ai-models-political-economic-views",
         "american-vs-chinese-ai-views"
@@ -2760,8 +3916,8 @@
     },
     {
       "path": "research/data/model-profiles/index.json",
-      "bytes": 1306895,
-      "sha256": "106b99ab97cc01d1de36b772779d16d3aa476db12f6b833a25ce800ee046beab",
+      "bytes": 1373058,
+      "sha256": "a98cf43e60fc43ce668a00a645a25930fc6a44a21c7111a4fc43f762c1e188cc",
       "format": "json",
       "role": "summary",
       "description": "The Atlas index: every model family and checkpoint with its protocol, run counts, scores and intervals on the six questionnaires (25 families). Read by the model profile pages and the Atlas studies.",
@@ -4919,7 +6075,7 @@
     {
       "path": "research/data/studies.json",
       "bytes": 1351610,
-      "sha256": "5195d77c37f91cb62f1d02849d3e5c5a9141d27b1532bdc615b5790569afa6fb",
+      "sha256": "e265ae1f52ea9feb7012f750bcb859fa01c3335f718a57f8716d576f0f0baefd",
       "format": "json",
       "role": "derived",
       "description": "All studies in one file: question, status, headline numbers with 95% intervals, limits, flags, data files and citation for each.",

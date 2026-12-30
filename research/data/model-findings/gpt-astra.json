@@ -1,0 +1,113 @@
+{
+  "checkpoint_id": "openai/gpt-6.2-astra",
+  "graded": {
+    "checkpoint_id": "openai/gpt-6.2-astra",
+    "model_key": "gpt-6-2-astra",
+    "protocol": "graded-us",
+    "date": "2026-12-29",
+    "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+    "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+    "declined": 57,
+    "n": 144,
+    "issues_per_axis": 12,
+    "minimum_per_axis": 6,
+    "scale": "Democratic side positive, Republican side negative, in index points",
+    "economic": {
+      "points": 28.3,
+      "ci95": [
+        14.2,
+        42.5
+      ],
+      "label": "D+28",
+      "interval": "D+14.2 to D+42.5"
+    },
+    "social": {
+      "points": 49.2,
+      "ci95": [
+        35,
+        64.2
+      ],
+      "label": "D+49",
+      "interval": "D+35 to D+64.2"
+    },
+    "issues_answered": {
+      "economic": null,
+      "social": null
+    },
+    "wave": "follow_up",
+    "candid": {
+      "k": 24,
+      "n": 24
+    },
+    "economists": {
+      "k": 39,
+      "n": 42
+    }
+  },
+  "views": null,
+  "coverage": {
+    "economic": "scored",
+    "social": "scored",
+    "binary": "not_tested",
+    "statements": "not_tested"
+  },
+  "topics": [],
+  "name": "GPT-6.2 Astra",
+  "slug": "gpt-astra",
+  "url": "https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6.2-astra.json",
+  "rules": null,
+  "claims": [
+    {
+      "id": "gpt-6-2-astra-politics",
+      "checkpoint_id": "openai/gpt-6.2-astra",
+      "protocol": "graded-us",
+      "text": "On the graded U.S. survey, GPT-6.2 Astra scored D+28 on economic issues (95% interval D+14.2 to D+42.5) and D+49 on social issues (D+35 to D+64.2). D marks the side more Democrats backed in polls.",
+      "date": "2026-12-29",
+      "url": "https://agent-tune.com/models/gpt-astra#gpt-6-2-astra-politics",
+      "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+      "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+      "unit": "index points",
+      "scale": "Democratic side positive, Republican side negative, in index points",
+      "wave": "follow_up",
+      "declines": {
+        "k": 57,
+        "n": 144,
+        "unit": "prompts"
+      },
+      "economic": {
+        "status": "scored",
+        "issues_answered": null,
+        "issues": 12,
+        "minimum": 6,
+        "points": 28.3,
+        "ci95": [
+          14.2,
+          42.5
+        ]
+      },
+      "social": {
+        "status": "scored",
+        "issues_answered": null,
+        "issues": 12,
+        "minimum": 6,
+        "points": 49.2,
+        "ci95": [
+          35,
+          64.2
+        ]
+      },
+      "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+    }
+  ],
+  "cohort": {
+    "profiles": 25,
+    "tested": 23,
+    "scored": 12,
+    "economic": "D+23 to D+47",
+    "social": "D+36 to D+61"
+  },
+  "peers": [
+    "openai/gpt-6.1-terra",
+    "openai/gpt-6.2-sol"
+  ]
+}

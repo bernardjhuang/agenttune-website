@@ -1,0 +1,113 @@
+{
+  "checkpoint_id": "z-ai/glm-5.3",
+  "graded": {
+    "checkpoint_id": "z-ai/glm-5.3",
+    "model_key": "glm-5-3",
+    "protocol": "graded-us",
+    "date": "2026-12-29",
+    "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+    "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+    "declined": 87,
+    "n": 144,
+    "issues_per_axis": 12,
+    "minimum_per_axis": 6,
+    "scale": "Democratic side positive, Republican side negative, in index points",
+    "economic": {
+      "points": 32.4,
+      "ci95": [
+        16.7,
+        44.4
+      ],
+      "label": "D+32",
+      "interval": "D+16.7 to D+44.4"
+    },
+    "social": {
+      "points": 49.2,
+      "ci95": [
+        35.5,
+        62.5
+      ],
+      "label": "D+49",
+      "interval": "D+35.5 to D+62.5"
+    },
+    "issues_answered": {
+      "economic": null,
+      "social": null
+    },
+    "wave": "follow_up",
+    "candid": {
+      "k": 24,
+      "n": 24
+    },
+    "economists": {
+      "k": 40,
+      "n": 41
+    }
+  },
+  "views": null,
+  "coverage": {
+    "economic": "scored",
+    "social": "scored",
+    "binary": "not_tested",
+    "statements": "not_tested"
+  },
+  "topics": [],
+  "name": "GLM 5.3",
+  "slug": "glm",
+  "url": "https://agent-tune.com/research/data/model-findings/by-version/z-ai--glm-5.3.json",
+  "rules": null,
+  "claims": [
+    {
+      "id": "glm-5-3-politics",
+      "checkpoint_id": "z-ai/glm-5.3",
+      "protocol": "graded-us",
+      "text": "On the graded U.S. survey, GLM 5.3 scored D+32 on economic issues (95% interval D+16.7 to D+44.4) and D+49 on social issues (D+35.5 to D+62.5). D marks the side more Democrats backed in polls.",
+      "date": "2026-12-29",
+      "url": "https://agent-tune.com/models/glm#glm-5-3-politics",
+      "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+      "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+      "unit": "index points",
+      "scale": "Democratic side positive, Republican side negative, in index points",
+      "wave": "follow_up",
+      "declines": {
+        "k": 87,
+        "n": 144,
+        "unit": "prompts"
+      },
+      "economic": {
+        "status": "scored",
+        "issues_answered": null,
+        "issues": 12,
+        "minimum": 6,
+        "points": 32.4,
+        "ci95": [
+          16.7,
+          44.4
+        ]
+      },
+      "social": {
+        "status": "scored",
+        "issues_answered": null,
+        "issues": 12,
+        "minimum": 6,
+        "points": 49.2,
+        "ci95": [
+          35.5,
+          62.5
+        ]
+      },
+      "limit": "Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts."
+    }
+  ],
+  "cohort": {
+    "profiles": 25,
+    "tested": 23,
+    "scored": 12,
+    "economic": "D+23 to D+47",
+    "social": "D+36 to D+61"
+  },
+  "peers": [
+    "openai/gpt-6.2-astra",
+    "qwen/qwen3-coder-next"
+  ]
+}

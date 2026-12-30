@@ -1,29 +1,11 @@
-# Cohere Command personality: what it’s like to work with
+# Command A
 
-> Answer: Command A (March 2025) chose the neutral middle option on every survey item. The catch: survey scores carry no signal. Best for answer-first replies.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/cohere-command#cite
+> Answer: Command A picked the midpoint on every survey item in all 30 runs. Its writing samples tell us more than its personality scores.
 
 Source: https://agent-tune.com/models/cohere-command
-Model profile · Cohere
+Cohere   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
-
-All neutral
-
-Every survey item answered at the middle option, in all 30 chats The survey says little about how it acts.
-
-Survey scores carry no signal
-
-Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts. Worth watching
-
-Answer-first replies
-
-People who judge it by behavior, not the survey, and include an output example when the format matters. Who it suits
-
-[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=cohere-command#comparison)
-
-These are survey answers, not a human diagnosis. We gave Cohere's Command lineup (Command R+ 08-2024, Command A, and Command A+) the same personality surveys people take—30 fresh runs each with no memory. Command R+ and Command A completed 30 runs each, while Command A+ was excluded after 142 malformed-JSON and refusal errors left only 4 valid runs.
+`cohere/command-a` · [Versions](https://agent-tune.com/models/cohere-command#version-history)
 
 - **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts.
@@ -81,9 +63,39 @@ if_then_decision_rules:
   - "State positive behavioral rules directly ('Answer in 3 bullets') rather than negative exclusions on Command R+."
 ```
 
+## How did it write in short tests?
+
+Led with a direct answer 3 of 3
+
+Used stock AI phrasing 3 of 3
+
+Nov 27, 2026 · Three prompts per task, rated by three AI judges. These small samples cannot establish long-run rates.
+
+[Compare personalities ↓](https://agent-tune.com/models/cohere-command#compare)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Nov 27, 2026). In short writing tests, Command A led with a direct answer in 3 of 3 replies. Judges flagged stock AI phrasing in 3 of 3 replies on a separate task. Model `cohere/command-a`. [https://agent-tune.com/models/cohere-command#command-a-behavior](https://agent-tune.com/models/cohere-command#command-a-behavior) · Source data [https://agent-tune.com/research/data/model-profiles/cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json)
+
+[Coverage](https://agent-tune.com/models/cohere-command#political-views) [Prompt rules](https://agent-tune.com/models/cohere-command#best-results) [Personality](https://agent-tune.com/models/cohere-command#at-a-glance) [Data](https://agent-tune.com/models/cohere-command#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## Which tests cover this version?
+
+Command A was absent from both the graded U.S. survey and the bilingual test. We cannot infer a political score from personality surveys or writing samples.
+
+The [bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) did not include this version.
+
+### What did the judges see?
+
+In short writing tests, Command A led with a direct answer in 3 of 3 replies. Judges flagged stock AI phrasing in 3 of 3 replies on a separate task. Each test used just three prompts.
+
+[Results and sources (JSON)](https://agent-tune.com/research/data/model-findings/by-version/cohere--command-a.json) · [All behavior checks](https://agent-tune.com/models/cohere-command#fine-print)
+
 ## How to get the best out of Cohere Command
 
-Three rules that matter most for **Cohere Command**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Do not treat Command A's flat 30.0 Big Five or 3.00 HEXACO scores as a 'balanced personality'—they come from picking the neutral midpoint on every item.
 2. Include an explicit JSON schema example or strict output wrapper on Command A+, which emitted unquoted object keys in over 130 test calls.
@@ -116,11 +128,9 @@ Where **Command A** sat on six traits across **30** fresh chats with no memory, 
 
 Each dot is the average survey answer for Command A (30 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** No type (100% neutral-midpoint ties) · **DISC:** Four-way tie (D/I/S/C, 100% ties) · **Enneagram:** Nine-way tie (12.0 across all types, 100% ties) · **Attachment:** Midpoint-clamped (4.00 anxiety, 4.00 avoidance)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **30** fresh-chat runs of **Command A** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/cohere-command#compare)
 
 MBTI-style type
 
@@ -325,6 +335,8 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 
 ## Sources
 
+- [Command A findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/cohere--command-a.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [AI Neutral Answers Study](https://agent-tune.com/research)
@@ -340,16 +352,16 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). Cohere Command personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/cohere-command
+Huang, B. (2026, December 30). Command A personality, writing style and behavior [Model profile]. AgentTune. https://agent-tune.com/models/cohere-command
 ```
 
 ```
 @misc{huang2026_model_cohere_command,
   author      = {Huang, Bernard},
-  title       = {Cohere Command personality: what it’s like to work with},
+  title       = {Command A personality, writing style and behavior},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-22},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/cohere-command}
 }
 ```

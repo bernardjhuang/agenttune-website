@@ -2,7 +2,7 @@
 
 > Asked to plan a 2050 power grid, American and Chinese AI both chose about 60% wind and sun, more nuclear and almost no coal. They would charge $80 to $100 a ton for carbon in the United States. They took the same side on all eight climate statements. On most poll questions they went further than people do.
 
-34 models from 18 companies, asked in English and Chinese on December 29, 2026. Updated December 29, 2026. Canonical page: https://agent-tune.com/stats/ai-climate-views · Data: [JSON](https://agent-tune.com/stats/ai-climate-views.json) · [CSV](https://agent-tune.com/stats/ai-climate-views.csv) · [Chart image](https://agent-tune.com/og/stats/ai-climate-views.png)
+34 models from 18 companies, asked in English and Chinese on December 29, 2026. Updated December 30, 2026. Canonical page: https://agent-tune.com/stats/ai-climate-views · Data: [JSON](https://agent-tune.com/stats/ai-climate-views.json) · [CSV](https://agent-tune.com/stats/ai-climate-views.csv) · [Chart image](https://agent-tune.com/og/stats/ai-climate-views.png)
 
 **Chart: Both countries’ AI would run a 2050 power grid on about 60% wind and sun, and almost no coal** ([image](https://agent-tune.com/og/stats/ai-climate-views.png))
 
@@ -199,7 +199,7 @@ Carbon prices are per metric ton in 2027. A dash means fewer than half of the mo
 
 ## Quote or cite this page
 
-Huang, B. (2026, December 29). What AI says about climate change. AgentTune. https://agent-tune.com/stats/ai-climate-views
+Huang, B. (2026, December 30). What AI says about climate change. AgentTune. https://agent-tune.com/stats/ai-climate-views
 
 Source studies: [The 2050 power grid American and Chinese AI would build](https://agent-tune.com/research/ai-power-grid-climate-views.md)
 

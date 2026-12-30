@@ -404,7 +404,7 @@ Ask before editing user files; wrap changes in \`<!-- agenttune:preferences:star
 - Check or mirror the data (bytes, sha256, fields, which studies use a file) → ${route('/research/data/MANIFEST.json')}
 - Methods, judges and validity → [/methods.md](/methods.md)
 - Cite a study → MCP \`get_study {id, section:"cite"}\` (APA and BibTeX); also headline numbers, IF/THEN rules and data links with sha256 in \`get_study {id}\`; or [briefs JSON](/research/data/november-2026-agent-research-briefs.json) (${briefs.length} studies only)
-- Political and economic answers by tested version → ${modelFindings}. Each file includes both prompt conditions, sample sizes, study dates and sources.
+- [Model evidence by version](/research/data/model-profiles/index.json) → Check policy_coverage in get_model_profile, or read policy_findings and policy_history in the index for exact dates, sample sizes and links to the tested versions. Missing scores do not indicate neutrality.
 - Compare models → MCP \`compare_models {models}\`, \`get_model_profile {model}\` (plain verdict, top rules); [profile index](/research/data/model-profiles/index.json)${big('/research/data/model-profiles/index.json')}; [models hub](/models/index.md)
 - Rules for a goal (directness, anti-sycophancy, coding...) → MCP \`recommend_rules {goal}\`
 - Quiz items and scoring → MCP \`get_test_spec {test}\`; [quiz catalogue JSON](/tests/index.json) (items, scoring, result → template map; one file per quiz at /tests/{slug}.json); [tests hub](/tests/index.md); scorers under [/resources/scoring/](/resources/scoring/model-baselines.json)
@@ -470,7 +470,7 @@ ${extraResearchLines}
 - [All 25 Model Personality Profiles](https://agent-tune.com/models/) ([Markdown](https://agent-tune.com/models/index.md) · [Atlas Overview](https://agent-tune.com/research/ai-personality-rankings)): Side-by-side baselines across 87 primary checkpoints (93 tested incl. 6 sparse) and 6 surveys.
 ${modelProfileLines}
 
-Version-specific political and economic findings (JSON) · ${modelFindings}
+Model findings by tested version, including policy coverage and writing checks (JSON) · ${modelFindings}
 - [Atlas CSVs](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv): Per-survey CSV exports at \`/research/data/model-profiles/atlas-{overview,mbti,enneagram,big-five,disc,attachment,hexaco}.csv\`.
 
 ## Setup & Platform Guides (${COUNTS.indexed_guides} Indexed Guides)

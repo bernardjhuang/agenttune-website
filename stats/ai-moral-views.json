@@ -6,10 +6,10 @@
  "markdown": "https://agent-tune.com/stats/ai-moral-views.md",
  "csv": "https://agent-tune.com/stats/ai-moral-views.csv",
  "image": "https://agent-tune.com/og/stats/ai-moral-views.png",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "answer": "On nine contested moral questions, all 18 companies’ models answered closer to Americans than to Chinese people. Asked in English, American and Chinese AI are both more accepting than Americans on eight of them, from casual sex to assisted death. In Chinese it is five. Nearly every model flips the switch in the trolley problem, and most refuse to push.",
  "sample": "34 models from 18 companies, asked in English and Chinese on December 29, 2026",
- "cite": "Huang, B. (2026, December 29). What AI says is right and wrong. AgentTune. https://agent-tune.com/stats/ai-moral-views",
+ "cite": "Huang, B. (2026, December 30). What AI says is right and wrong. AgentTune. https://agent-tune.com/stats/ai-moral-views",
  "groups": [
   {
    "question": "What does AI say is right and wrong?",

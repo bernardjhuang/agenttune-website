@@ -6,10 +6,10 @@
  "markdown": "https://agent-tune.com/stats/ai-economic-views.md",
  "csv": "https://agent-tune.com/stats/ai-economic-views.csv",
  "image": "https://agent-tune.com/og/stats/ai-economic-views.png",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "answer": "Asked to set U.S. policy, AI models picked a median $15 minimum wage, a 25% corporate tax and a retirement age that stays at 67. They took economists’ side in 95% of answers, including against rent control.",
  "sample": "17 models asked on December 20, 2026 (14 to 16 answered each number) and 34 on December 29, 2026",
- "cite": "Huang, B. (2026, December 29). What AI models think about the economy: statistics. AgentTune. https://agent-tune.com/stats/ai-economic-views",
+ "cite": "Huang, B. (2026, December 30). What AI models think about the economy: statistics. AgentTune. https://agent-tune.com/stats/ai-economic-views",
  "groups": [
   {
    "question": "What would AI set the minimum wage and benefits to?",

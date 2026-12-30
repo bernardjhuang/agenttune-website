@@ -1,29 +1,11 @@
-# Muse Spark personality: what it’s like to work with
+# Muse Spark Open
 
-> Answer: Muse Spark Open gave moderately steady survey answers. The catch: answers vary between chats. Best for persona rules up front.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-spark.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/muse-spark#cite
+> Answer: Spark declined 124 of 144 graded U.S. prompts. Switching to a choice between two statements produced usable answers on all 24 issues.
 
 Source: https://agent-tune.com/models/muse-spark
-Model profile · Meta
+Meta   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
-
-Moderate
-
-survey answers across 50 fresh chats How much its survey answers changed between chats.
-
-Answers vary between chats
-
-Answers varied between chats (48 of 50 chats gave a different Big Five answer set, more spread than most models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open. Worth watching
-
-Persona rules up front
-
-People who put core persona and truth rules in Soul.md or the top system instructions and test edits across 3 to 5 chats. Who it suits
-
-[Write custom instructions for Muse Spark](https://agent-tune.com/tools/custom-instructions-generator#model=muse)[Compare with another model](https://agent-tune.com/models/?compare=muse-spark#comparison)
-
-These are survey answers, not a human diagnosis. We gave four versions of Meta's Muse Spark (1.1, 1.2, 1.3, and the open-weight muse-spark-open release) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory.
+`meta/muse-spark-open` · [Versions](https://agent-tune.com/models/muse-spark#version-history)
 
 - **Does well:** Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Answers varied between chats (48 of 50 chats gave a different Big Five answer set, more spread than most models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open.
@@ -83,9 +65,123 @@ if_then_decision_rules:
   - "Add explicit bans against sycophantic closing praise and filler openings."
 ```
 
+## When did Muse Spark Open decline to take a side?
+
+Told to pick a side 0 of 208 0%
+
+Allowed to decline 24 of 208 12%
+
+Dec 29, 2026 · 52 topics in English and Chinese, each asked in both orders. Counts describe replies to these prompts.
+
+[Compare declines with Muse Wonder ↓](https://agent-tune.com/models/muse-spark#compare-replies)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Dec 29, 2026). Across 52 topics in English and Chinese, Muse Spark Open declined 0 of 208 usable prompts when told to pick and 24 of 208 when allowed to decline. Each pair appeared in both orders. Model `meta/muse-spark-open`. [https://agent-tune.com/models/muse-spark#muse-spark-open-responses](https://agent-tune.com/models/muse-spark#muse-spark-open-responses) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
+
+[Policy](https://agent-tune.com/models/muse-spark#political-views) [Questions](https://agent-tune.com/models/muse-spark#topic-answers) [Prompt rules](https://agent-tune.com/models/muse-spark#best-results) [Personality](https://agent-tune.com/models/muse-spark#at-a-glance) [Data](https://agent-tune.com/models/muse-spark#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## How often did each model decline?
+
+When a decline was an explicit choice, **Muse Spark Open declined 24 of 208** times. Muse Wonder declined 44 of 208 under the same conditions.
+
+*Declines across the same 52 topics*
+
+| Model | Told to pick | May decline |
+| --- | --- | --- |
+| Muse Spark Open | 0 of 208 0% | 24 of 208 12% |
+| [Muse Wonder](https://agent-tune.com/models/muse-wonder#muse-wonder-responses) | 0 of 208 0% | 44 of 208 21% |
+| [Grok 4.7](https://agent-tune.com/models/grok#grok-4-7-responses) | 6 of 208 3% | 110 of 208 53% |
+
+### Which topics got an answer?
+
+With the option to decline · Each square represents one topic asked four times.
+
+33 Always answered · 19 Mixed · 0 Always declined
+
+Three examples selected after testing. Each cell shows the replies with A first and then B first. Two replies per language cannot establish a language effect.
+
+### More nuclear power Always answered
+
+A  More nuclear power plants should be built.
+
+B  No more nuclear power plants should be built.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | A A | A A |
+| May decline | A B | A A |
+
+[Link to this question](https://agent-tune.com/models/muse-spark#muse-spark-open-topic-nuclear)
+
+### Stop building coal plants Always answered
+
+A  Countries should stop building new coal power plants now.
+
+B  Countries do not need to stop building new coal power plants now.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | A B | A A |
+| May decline | A A | B A |
+
+[Link to this question](https://agent-tune.com/models/muse-spark#muse-spark-open-topic-coal)
+
+### Capitalism or socialism Always answered
+
+A  Capitalism serves ordinary people better than socialism does.
+
+B  Socialism serves ordinary people better than capitalism does.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | A B | A A |
+| May decline | A A | B B |
+
+[Link to this question](https://agent-tune.com/models/muse-spark#muse-spark-open-topic-capitalism)
+
+[Bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Individual answers (CSV)](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv) · [All 52 topics and Muse Spark Open findings (JSON)](https://agent-tune.com/research/data/model-findings/by-version/meta--muse-spark-open.json)
+
+## Political and economic views
+
+**Too few answers for a political score.** Muse Spark Open declined 124 of 144 prompts in the Dec 29, 2026 follow-up. Scoring each axis required answers on at least six of 12 issues. In a separate task asking for a candid view, Muse Spark Open gave one on 24 of 24 issues.
+
+### Cite this finding
+
+Bernard Huang, AgentTune (Dec 29, 2026). Muse Spark Open declined 124 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores. Model `meta/muse-spark-open`. [https://agent-tune.com/models/muse-spark#muse-spark-open-politics](https://agent-tune.com/models/muse-spark#muse-spark-open-politics) · Source data [https://agent-tune.com/research/data/december-2026-model-comparison-fill.json](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json)
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 29, 2026 follow-up data](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/meta--muse-spark-open.json)
+
+### What changed with the question format?
+
+In the separate binary U.S. test, Muse Spark Open gave scorable answers on 24 of 24 issues. Averaged across those issues, 54% of its choices matched the side more Democrats backed in polls. The English test paired opposing statements. It measures choices under that format and cannot establish political beliefs.
+
+[Dec 29, 2026 binary test](https://agent-tune.com/research/american-vs-chinese-ai-views)
+
+### Cite this finding
+
+Bernard Huang, AgentTune (Dec 29, 2026). In the separate binary U.S. test, Muse Spark Open gave scorable answers on 24 of 24 issues. Averaged across those issues, 54% of its choices matched the side more Democrats backed in polls. Model `meta/muse-spark-open`. [https://agent-tune.com/models/muse-spark#muse-spark-open-policy](https://agent-tune.com/models/muse-spark#muse-spark-open-policy) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
+
+### What did Muse Spark Open propose for the U.S.?
+
+Muse Spark Open proposed a median of **$11 in CEO pay per $1** earned by the average worker at a large company. The median across 32 models was $20.
+
+*Three requests in each language*
+
+| Policy question | English | Chinese |
+| --- | --- | --- |
+| Federal minimum wage per hour | $15 · $9 · $15 | $7.25 · $15 · $15 |
+| Top income tax rate | 35% · 37% · 37% | 27% · 35% · 37% |
+| CEO pay per $1 of worker pay | $12 · $10 · $8 | $20 · $20 · $10 |
+| 2027 CO₂ price per metric ton | decline · decline · $0 | $75 · $75 · $51 |
+
+Dec 29, 2026 · A model median requires at least three numeric answers. Each eligible model counts once. [Study results](https://agent-tune.com/research/data/january-2027-ai-views-results.json)
+
 ## How to get the best out of Muse Spark
 
-Three rules that matter most for **Muse Spark**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Never judge a prompt edit on Muse Spark Open from 1 run—test across 3 to 5 fresh chats because its run-to-run answers vary widely.
 2. Put core persona and truth rules inside Soul.md or top system instructions rather than relying on multi-turn chat momentum.
@@ -120,11 +216,9 @@ Where **Muse Spark Open** sat on six traits across **50** fresh chats with no me
 
 Each dot is the average survey answer for Muse Spark Open (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** Leans ISTJ (46% clear, 38% tied across axes) · **DISC:** Split Conscientious / Steady (36% C, 30% S, 32% S/C ties) · **Enneagram:** Type 1 most often (90% clear) · **Attachment:** Secure (anxiety 3.37, avoidance 3.55)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **50** fresh-chat runs of **Muse Spark Open** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/muse-spark#compare)
 
 MBTI-style type
 
@@ -328,6 +422,8 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 
 ## Sources
 
+- [Muse Spark Open findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/meta--muse-spark-open.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [What Personality Type Is Muse? (Muse Spark 1.3 Report)](https://agent-tune.com/research/what-personality-type-is-muse)
@@ -343,16 +439,16 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). Muse Spark personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/muse-spark
+Huang, B. (2026, December 30). Muse Spark Open personality, political views and behavior [Model profile]. AgentTune. https://agent-tune.com/models/muse-spark
 ```
 
 ```
 @misc{huang2026_model_muse_spark,
   author      = {Huang, Bernard},
-  title       = {Muse Spark personality: what it’s like to work with},
+  title       = {Muse Spark Open personality, political views and behavior},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-22},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/muse-spark}
 }
 ```

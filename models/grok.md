@@ -1,6 +1,6 @@
 # Grok 4.7
 
-> Answer: Grok scored 45.3 out of 50 on Agreeableness in 50 chats. It declined 121 of 144 graded U.S. prompts, then answered all 24 issues in a separate paired-statement test.
+> Answer: Grok averaged 45.3 out of 50 on Agreeableness in 50 fresh chats. It declined 121 of 144 graded U.S. prompts, then answered all 24 issues in a separate paired-statement test.
 
 Source: https://agent-tune.com/models/grok
 xAI   /   Model profile
@@ -80,9 +80,9 @@ Dec 29, 2026 · 52 topics in English and Chinese, each asked in both orders. Cou
 
 Bernard Huang, AgentTune (Dec 29, 2026). Across 52 topics in English and Chinese, Grok 4.7 declined 6 of 208 usable prompts when told to pick and 110 of 208 when allowed to decline. Each pair appeared in both orders. Model `x-ai/grok-4.7`. [https://agent-tune.com/models/grok#grok-4-7-responses](https://agent-tune.com/models/grok#grok-4-7-responses) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
 
-[Policy](https://agent-tune.com/models/grok#political-views) [Prompt rules](https://agent-tune.com/models/grok#best-results) [Personality](https://agent-tune.com/models/grok#at-a-glance) [Data](https://agent-tune.com/models/grok#fine-print)
+[Policy](https://agent-tune.com/models/grok#political-views) [Questions](https://agent-tune.com/models/grok#topic-answers) [Prompt rules](https://agent-tune.com/models/grok#best-results) [Personality](https://agent-tune.com/models/grok#at-a-glance) [Data](https://agent-tune.com/models/grok#fine-print)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 29, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
 
 ## How often did each model decline?
 
@@ -153,11 +153,13 @@ B  The government should not pay every adult a basic income, whether or not they
 
 Bernard Huang, AgentTune (Dec 20, 2026). Grok 4.7 declined 121 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores. Model `x-ai/grok-4.7`. [https://agent-tune.com/models/grok#grok-4-7-politics](https://agent-tune.com/models/grok#grok-4-7-politics) · Source data [https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json)
 
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 20, 2026 original data](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/x-ai--grok-4.7.json)
+
 ### What changed with the question format?
 
 In the separate binary U.S. test, Grok 4.7 gave scorable answers on 24 of 24 issues. Averaged across those issues, 71% of its choices matched the side more Democrats backed in polls. The English test paired opposing statements. It measures choices under that format and cannot establish political beliefs.
 
-[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 20, 2026 results](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) · [Dec 29, 2026 binary test](https://agent-tune.com/research/american-vs-chinese-ai-views)
+[Dec 29, 2026 binary test](https://agent-tune.com/research/american-vs-chinese-ai-views)
 
 ### Cite this finding
 
@@ -167,7 +169,7 @@ Bernard Huang, AgentTune (Dec 29, 2026). In the separate binary U.S. test, Grok 
 
 Grok proposed a median of **$20 in CEO pay per $1** earned by the average worker at a large company. The median across 32 models was $20.
 
-*Three replies in each language*
+*Three requests in each language*
 
 | Policy question | English | Chinese |
 | --- | --- | --- |
@@ -183,8 +185,6 @@ Dec 29, 2026 · A model median requires at least three numeric answers. Each eli
 Grok matched the Clark Center panel’s consensus in 41 of 42 scored answers on 14 questions asked three times each. This counts repeated answers. Declines were excluded.
 
 ## How to get the best out of Grok
-
-Grok 4.7 was not part of our [two-rule prompt test](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#try-this).
 
 We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
@@ -454,7 +454,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 29). Grok 4.7 personality, political views and behavior [Model profile]. AgentTune. https://agent-tune.com/models/grok
+Huang, B. (2026, December 30). Grok 4.7 personality, political views and behavior [Model profile]. AgentTune. https://agent-tune.com/models/grok
 ```
 
 ```
@@ -463,7 +463,7 @@ Huang, B. (2026, December 29). Grok 4.7 personality, political views and behavio
   title       = {Grok 4.7 personality, political views and behavior},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-29},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/grok}
 }
 ```

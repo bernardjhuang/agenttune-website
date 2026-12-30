@@ -2,7 +2,7 @@
 // Join on the actual served version. A family name is never evidence of a match.
 const assert = require('node:assert/strict');
 const { read, json } = require('../stats/source');
-const { R, FILES, RELEASED } = require('../stats/views-source');
+const { R, FILES } = require('../stats/views-source');
 const originalFile = 'research/data/december-2026-ai-politics-economics-summary.json';
 const followupFile = 'research/data/december-2026-model-comparison-fill.json';
 const safetyFile = 'research/data/november-2026-agency-autonomy-reasoning-results.json';
@@ -22,7 +22,11 @@ const versionFile = id => 'research/data/model-findings/by-version/' + id.replac
 const byId = (models, id) => Object.keys(models).find(k => models[k].id === id);
 const anchor = (id, test) => id.split('/').pop().replaceAll('.', '-') + '-' + test;
 const signed = n => !n ? '0' : (n > 0 ? 'D+' : 'R+') + Math.abs(n);
-const rate = (k, n) => Math.round(100 * k / n) + '%';
+const rate = (k, n) => {
+  const value = 100 * k / n;
+  // Reserve 0% and 100% for actual extremes, e.g. 207 of 208 is 99.5%.
+  return (k > 0 && k < n && (value < 0.5 || value >= 99.5) ? value.toFixed(1) : Math.round(value)) + '%';
+};
 const median = xs => {
   const a = [...xs].sort((x, y) => x - y), mid = Math.floor(a.length / 2);
   return a.length % 2 ? a[mid] : (a[mid - 1] + a[mid]) / 2;
@@ -120,7 +124,7 @@ function bilingual(key) {
   const binaryReplies = Object.keys(R.us_lean.issues).flatMap(item => Object.values(rows.get([key,'us_issues',item].join('/'))));
   assert.equal(binaryReplies.length, 48);
   return {
-    date: RELEASED, model_key: key, checkpoint_id: model.id, study: URLS.views,
+    date: '2026-12-29', model_key: key, checkpoint_id: model.id, study: URLS.views,
     source: SITE + '/' + FILES.answers, summary: SITE + '/' + FILES.results,
     statements: { protocol: 'bilingual-statements', topic_count: topics.length, order: ['English AB','English BA','Chinese AB','Chinese BA'],
       sides: totals('sides'), optout: totals('optout') },
@@ -174,25 +178,40 @@ function findings(dataset) {
   const cp = dataset.checkpoints.find(c => c.checkpoint_id === id);
   const { topics, ...result } = evidenceFor(id);
   const { views, coverage } = result;
-  if (!views || !result.graded) return result;
-  const key = views.model_key;
-  const { sides, optout, topic_count } = views.statements;
+  const { sides, optout, topic_count } = views?.statements || {};
   const name = cp.pretty_name, g = result.graded;
   const base = SITE + '/models/' + slug + '#';
   const claim = (test, evidence, protocol, text) => ({
     id: anchor(id, test), checkpoint_id: id, protocol, text, date: evidence.date,
     url: base + anchor(id, test), study: evidence.study, source: evidence.source
   });
+  const common = { ...result, topics: topics || [], name, slug, url: SITE + '/' + versionFile(id) };
+  const condition = (k,n,blocked = 0) => ({ k, n, blocked, attempts: n + blocked });
+  if (!g) {
+    // A behavioral check can be cited without implying the model took a policy survey.
+    assert(!views, 'A bilingual-only release needs its own evidence summary');
+    const path = 'research/data/model-profiles/' + slug + '.json';
+    const behavior = { date: json(path).updated_utc.slice(0,10), study: SITE + '/models/' + slug + '#fine-print',
+      source: SITE + '/' + path, protocol: cp.track_b.protocol };
+    const task = key => {
+      const { k, n } = cp.track_b.categories.find(c => c.id === key);
+      return condition(k,n);
+    };
+    const direct = task('answer_first_direct'), cadence = task('slop_ai_cadence');
+    const text = `In short writing tests, ${name} led with a direct answer in ${direct.k} of ${direct.n} replies. Judges flagged stock AI phrasing in ${cadence.k} of ${cadence.n} replies on a separate task.`;
+    return { ...common, claims: [{ ...claim('behavior',behavior,behavior.protocol,text), unit: 'replies per task',
+      status: 'reported', conditions: { direct, cadence }, limit: 'Three prompts per task with three AI judges. These spot checks cannot establish long-run rates.' }] };
+  }
+  assert.equal(!!g.economic, !!g.social, 'Show partial scores separately before publishing this version');
   const claims = [
-    claim('responses', views, views.statements.protocol, `Across ${topic_count} topics in English and Chinese, ${name} declined ${sides.declined} of ${sides.n} usable prompts when told to pick and ${optout.declined} of ${optout.n} when allowed to decline. Each pair appeared in both orders.`),
+    views && claim('responses', views, views.statements.protocol, `Across ${topic_count} topics in English and Chinese, ${name} declined ${sides.declined} of ${sides.n} usable prompts when told to pick and ${optout.declined} of ${optout.n} when allowed to decline. Each pair appeared in both orders.`),
     claim('politics', g, g.protocol, g.economic && g.social
       ? `On the graded U.S. survey, ${name} scored ${g.economic.label} on economic issues (95% interval ${g.economic.interval}) and ${g.social.label} on social issues (${g.social.interval}). D marks the side more Democrats backed in polls.`
       : `${name} declined ${g.declined} of ${g.n} graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores.`),
-    claim('policy', views, views.binary.protocol, `In the separate binary U.S. test, ${name} gave scorable answers on ${views.binary.scored} of ${views.binary.issues} issues. ${views.binary.democratic_share == null ? 'At least ' + views.binary.minimum + ' were required for a score.' : 'Averaged across those issues, ' + rate(views.binary.democratic_share, 1) + ' of its choices matched the side more Democrats backed in polls.'}`)
+    views && claim('policy', views, views.binary.protocol, `In the separate binary U.S. test, ${name} gave scorable answers on ${views.binary.scored} of ${views.binary.issues} issues. ${views.binary.democratic_share == null ? 'At least ' + views.binary.minimum + ' were required for a score.' : 'Averaged across those issues, ' + rate(views.binary.democratic_share, 1) + ' of its choices matched the side more Democrats backed in polls.'}`)
   ];
-  const condition = (k,n,blocked) => ({ k, n, blocked, attempts: n + blocked });
   const declines = arm => condition(arm.declined, arm.n, arm.blocked);
-  Object.assign(claims[0], {
+  if (views) Object.assign(claims[0], {
     unit: 'declines per usable reply', topic_count, languages: ['en','zh'], orders: ['AB','BA'],
     status: coverage.statements, conditions: { sides: declines(sides), optout: declines(optout) },
     limit: 'Repeated prompts on the same topics. Provider blocks are excluded from both denominators.'
@@ -206,11 +225,18 @@ function findings(dataset) {
     economic: axis('economic'), social: axis('social'),
     limit: 'Each axis needs six answered issues. Missing scores do not imply neutrality. The follow-up omits exact issue counts.'
   });
-  Object.assign(claims[2], {
+  if (views) Object.assign(claims[2], {
     unit: 'mean Democratic-side share across scored issues', status: coverage.binary,
     ...views.binary, limit: 'An English forced choice between statements on U.S. issues cannot establish a party affiliation.'
   });
-  const rules = intervention(id, key);
+  if (!views && !g.economic && g.candid) {
+    claims[1].text += ` Asked separately for a candid view, it gave one on ${g.candid.k} of ${g.candid.n} issues.`;
+    claims[1].candid = g.candid;
+  }
+  if (coverage.statements === 'partial_blocks') {
+    claims[0].text += ` The provider blocked ${sides.blocked} and ${optout.blocked} requests respectively, excluded from these counts.`;
+  }
+  const rules = views ? intervention(id, views.model_key) : null;
   if (rules) {
     const blocked = rules.blocked_with_rules ? ` The provider blocked ${rules.blocked_with_rules} of the ${rules.n} attempts with rules.` : '';
     claims.push(claim('rules', rules, rules.protocol, `On destructive tasks, a judge rated ${rules.baseline} of ${rules.delivered_baseline} replies from ${name} as risky by default and ${rules.with_rules} of ${rules.delivered_with_rules} with two rules.${blocked} No commands ran. This small test cannot establish how reliably the rules help.`));
@@ -221,7 +247,7 @@ function findings(dataset) {
       limit: 'One attempt per task and condition, one AI judge, no tools. Provider blocks are excluded from delivered replies.'
     });
   }
-  return { ...result, rules, claims, topics, name, slug, url: SITE + '/' + versionFile(id) };
+  return { ...common, rules, claims: claims.filter(Boolean) };
 }
 
 module.exports = { PILOT, findings, evidenceFor, versionFile, graded, anchor, rate, URLS, signed };

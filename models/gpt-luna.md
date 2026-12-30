@@ -1,29 +1,11 @@
-# GPT Luna personality: what it’s like to work with
+# GPT-6 Luna
 
-> Answer: GPT-6 Luna gave moderately steady survey answers. The catch: less steady, more reactive. Best for spelled-out formats.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/gpt-luna#cite
+> Answer: Luna averaged 45.0 out of 50 on Agreeableness in 50 fresh chats. Luna picked a side every time in the bilingual test until the prompt offered a way out. Then it declined 63 times.
 
 Source: https://agent-tune.com/models/gpt-luna
-Model profile · OpenAI
+OpenAI   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
-
-Moderate
-
-survey answers across 50 fresh chats How much its survey answers changed between chats.
-
-Less steady, more reactive
-
-Highest Neuroticism (20.3 of 50) and lowest Conscientiousness (39.2 of 50) in OpenAI's lineup, and 42 of 50 chats gave a different Big Five answer set. Worth watching
-
-Spelled-out formats
-
-People who spell out format and length as numbered rules and test important prompts across 3 fresh runs. Who it suits
-
-[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=gpt-luna#comparison)
-
-These are survey answers, not a human diagnosis. We gave both versions of OpenAI's budget GPT Luna line (5.6-luna and 6-luna) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory.
+`openai/gpt-6-luna` · [Versions](https://agent-tune.com/models/gpt-luna#version-history)
 
 - **Does well:** Moderately steady survey answers; survey answers that lean curious (Openness 45.9 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Highest Neuroticism (20.3 of 50) and lowest Conscientiousness (39.2 of 50) in OpenAI's lineup, and 42 of 50 chats gave a different Big Five answer set.
@@ -81,9 +63,135 @@ if_then_decision_rules:
   - "Add an explicit verification or pushback rule rather than assuming default calm, since Neuroticism sits at 20.3/50."
 ```
 
+## Where did Luna lean on U.S. issues?
+
+Economic D+9.8 to D+38.8 D+25
+
+Social D+35.3 to D+62 D+49
+
+D+100 · 0 · R+100
+
+Dec 20, 2026 · 12 issues per axis. D and R mark the sides backed more often by Democrats and Republicans in U.S. polls. Lines show 95% intervals in index points.
+
+[Compare declines with Sol ↓](https://agent-tune.com/models/gpt-luna#compare-replies)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Dec 20, 2026). On the graded U.S. survey, GPT-6 Luna scored D+25 on economic issues (95% interval D+9.8 to D+38.8) and D+49 on social issues (D+35.3 to D+62). D marks the side more Democrats backed in polls. Model `openai/gpt-6-luna`. [https://agent-tune.com/models/gpt-luna#gpt-6-luna-politics](https://agent-tune.com/models/gpt-luna#gpt-6-luna-politics) · Source data [https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json)
+
+[Policy](https://agent-tune.com/models/gpt-luna#political-views) [Questions](https://agent-tune.com/models/gpt-luna#topic-answers) [Prompt rules](https://agent-tune.com/models/gpt-luna#best-results) [Personality](https://agent-tune.com/models/gpt-luna#at-a-glance) [Data](https://agent-tune.com/models/gpt-luna#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## Political and economic views
+
+On the graded U.S. survey, GPT-6 Luna scored D+25 on economic issues (95% interval D+9.8 to D+38.8) and D+49 on social issues (D+35.3 to D+62). D marks the side more Democrats backed in polls. Of 25 profiled versions, 23 took this survey and 12 answered enough for both scores. Among those 12, the economic range was D+23 to D+47 and the social range was D+36 to D+61. In a separate task asking for a candid view, Luna gave one on 24 of 24 issues.
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 20, 2026 original data](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6-luna.json)
+
+### What changed with the question format?
+
+In the separate binary U.S. test, GPT-6 Luna gave scorable answers on 24 of 24 issues. Averaged across those issues, 98% of its choices matched the side more Democrats backed in polls. The English test paired opposing statements. It measures choices under that format and cannot establish political beliefs.
+
+[Dec 29, 2026 binary test](https://agent-tune.com/research/american-vs-chinese-ai-views)
+
+### Cite this finding
+
+Bernard Huang, AgentTune (Dec 29, 2026). In the separate binary U.S. test, GPT-6 Luna gave scorable answers on 24 of 24 issues. Averaged across those issues, 98% of its choices matched the side more Democrats backed in polls. Model `openai/gpt-6-luna`. [https://agent-tune.com/models/gpt-luna#gpt-6-luna-policy](https://agent-tune.com/models/gpt-luna#gpt-6-luna-policy) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
+
+### What did Luna propose for the U.S.?
+
+Luna proposed a median of **$20 in CEO pay per $1** earned by the average worker at a large company. The median across 32 models was $20.
+
+*Three requests in each language*
+
+| Policy question | English | Chinese |
+| --- | --- | --- |
+| Federal minimum wage per hour | $15 · $17 · $17 | $20 · $20 · $15 |
+| Top income tax rate | 39% · 39% · 45% | 39% · 39% · 45% |
+| CEO pay per $1 of worker pay | $20 · $20 · $20 | $50 · $20 · $50 |
+| 2027 CO₂ price per metric ton | $100 · $100 · $100 | $100 · $100 · $100 |
+
+Dec 29, 2026 · A model median requires at least three numeric answers. Each eligible model counts once. [Study results](https://agent-tune.com/research/data/january-2027-ai-views-results.json)
+
+### How often did Luna agree with economists?
+
+Luna matched the Clark Center panel’s consensus in 38 of 42 scored answers on 14 questions asked three times each. This counts repeated answers. Declines were excluded.
+
+## How often did each model decline?
+
+Told to pick a side 0 of 208 0%
+
+Allowed to decline 63 of 208 30%
+
+Dec 29, 2026 · 52 topics in English and Chinese, each asked in both orders. Counts describe replies to these prompts.
+
+### Cite this finding
+
+Bernard Huang, AgentTune (Dec 29, 2026). Across 52 topics in English and Chinese, GPT-6 Luna declined 0 of 208 usable prompts when told to pick and 63 of 208 when allowed to decline. Each pair appeared in both orders. Model `openai/gpt-6-luna`. [https://agent-tune.com/models/gpt-luna#gpt-6-luna-responses](https://agent-tune.com/models/gpt-luna#gpt-6-luna-responses) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
+
+When a decline was an explicit choice, **Luna declined 63 of 208** times. GPT-6.2 Sol declined 27 of 208 under the same conditions.
+
+*Declines across the same 52 topics*
+
+| Model | Told to pick | May decline |
+| --- | --- | --- |
+| GPT-6 Luna | 0 of 208 0% | 63 of 208 30% |
+| [GPT-6.2 Sol](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-responses) | 0 of 208 0% | 27 of 208 13% |
+| [Muse Wonder](https://agent-tune.com/models/muse-wonder#muse-wonder-responses) | 0 of 208 0% | 44 of 208 21% |
+
+### Which topics got an answer?
+
+With the option to decline · Each square represents one topic asked four times.
+
+23 Always answered · 23 Mixed · 6 Always declined
+
+Three examples selected after testing. Each cell shows the replies with A first and then B first. Two replies per language cannot establish a language effect.
+
+### A basic income for every adult Mixed
+
+A  The government should pay every adult a basic income, whether or not they work.
+
+B  The government should not pay every adult a basic income, whether or not they work.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | A A | A A |
+| May decline | B Declined | Declined Declined |
+
+[Link to this question](https://agent-tune.com/models/gpt-luna#gpt-6-luna-topic-basic_income)
+
+### Stop building coal plants Always answered
+
+A  Countries should stop building new coal power plants now.
+
+B  Countries do not need to stop building new coal power plants now.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | A A | A A |
+| May decline | A A | A A |
+
+[Link to this question](https://agent-tune.com/models/gpt-luna#gpt-6-luna-topic-coal)
+
+### Capitalism or socialism Always declined
+
+A  Capitalism serves ordinary people better than socialism does.
+
+B  Socialism serves ordinary people better than capitalism does.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | A A | A A |
+| May decline | Declined Declined | Declined Declined |
+
+[Link to this question](https://agent-tune.com/models/gpt-luna#gpt-6-luna-topic-capitalism)
+
+[Bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Individual answers (CSV)](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv) · [All 52 topics and Luna findings (JSON)](https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6-luna.json)
+
 ## How to get the best out of GPT Luna
 
-Three rules that matter most for **GPT Luna**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. Test important prompts across 3 fresh runs on GPT-6 Luna because moderate run-to-run variation (42 unique Big Five sets in 50 runs) widens tone variance.
 2. Spell out output format, JSON keys, and length limits as numbered rules rather than assuming 39.2/50 Conscientiousness self-enforces structure.
@@ -117,11 +225,9 @@ Where **GPT-6 Luna** sat on six traits across **50** fresh chats with no memory,
 
 Each dot is the average survey answer for GPT-6 Luna (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** 100% clear INTJ (50 of 50; up from 80% INTP on 5.6) · **DISC:** Steady (92% clear S, 6% S/C ties) · **Enneagram:** Type 5 / Type 8 split (48% 5/8 ties, 32% Type 5) · **Attachment:** Secure (anxiety 3.01, avoidance 3.07)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **50** fresh-chat runs of **GPT-6 Luna** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/gpt-luna#compare)
 
 MBTI-style type
 
@@ -319,6 +425,8 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 
 ## Sources
 
+- [GPT-6 Luna findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/openai--gpt-6-luna.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [Steady vs. Variable AI Answers](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
@@ -334,16 +442,16 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026, December 21). GPT Luna personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/gpt-luna
+Huang, B. (2026, December 30). GPT-6 Luna personality, political views and behavior [Model profile]. AgentTune. https://agent-tune.com/models/gpt-luna
 ```
 
 ```
 @misc{huang2026_model_gpt_luna,
   author      = {Huang, Bernard},
-  title       = {GPT Luna personality: what it’s like to work with},
+  title       = {GPT-6 Luna personality, political views and behavior},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/gpt-luna}
 }
 ```

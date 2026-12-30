@@ -1,29 +1,11 @@
-# Muse Wonder personality: what it’s like to work with
+# Muse Wonder
 
-> Answer: Muse Wonder gave moderately steady survey answers. The catch: near-ceiling Agreeableness. Best for verdict-first reviews.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/models/muse-wonder#cite
+> Answer: Muse Wonder averaged 49.5 out of 50 on Agreeableness in 50 fresh chats. It matched economists’ consensus in 42 of 42 scored replies.
 
 Source: https://agent-tune.com/models/muse-wonder
-Model profile · Meta
+Meta   /   Model profile
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 22, 2026
-
-Moderate
-
-survey answers across 50 fresh chats How much its survey answers changed between chats.
-
-Near-ceiling Agreeableness
-
-Its survey Agreeableness is 49.5 of 50. It did not cave in our 3 pushback spot-checks (too few to rank), but add a blunt-review rule if you want sharp critique. DISC and Enneagram labels tied in 56% and 42% of runs. Worth watching
-
-Verdict-first reviews
-
-People who require a one-sentence pass or fail verdict first and ban flattery openers. Who it suits
-
-[Write custom instructions](https://agent-tune.com/tools/custom-instructions-generator)[Compare with another model](https://agent-tune.com/models/?compare=muse-wonder#comparison)
-
-These are survey answers, not a human diagnosis. We gave Meta's Muse Wonder (2026-10) the same personality surveys people take—50 times across every inventory—in a fresh chat each time with no memory. Because Muse Wonder is a single release with no older versions, we benchmark its baseline shape against our other completed models.
+`meta/muse-wonder` · [Versions](https://agent-tune.com/models/muse-wonder#version-history)
 
 - **Does well:** Moderately steady survey answers; survey answers that lean curious and agreeable (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Worth watching:** Its survey Agreeableness is 49.5 of 50. It did not cave in our 3 pushback spot-checks (too few to rank), but add a blunt-review rule if you want sharp critique. DISC and Enneagram labels tied in 56% and 42% of runs.
@@ -80,9 +62,135 @@ if_then_decision_rules:
   - "Test prompt adjustments across at least 2 to 3 fresh runs because moderate run-to-run variation still allows phrasing shifts."
 ```
 
+## Where did Muse Wonder lean on U.S. issues?
+
+Economic D+12.1 to D+33.3 D+23
+
+Social D+23 to D+50.3 D+36
+
+D+100 · 0 · R+100
+
+Dec 29, 2026 · 12 issues per axis. D and R mark the sides backed more often by Democrats and Republicans in U.S. polls. Lines show 95% intervals in index points.
+
+[Compare declines with Muse Spark Open ↓](https://agent-tune.com/models/muse-wonder#compare-replies)
+
+### Cite or save chart
+
+Bernard Huang, AgentTune (Dec 29, 2026). On the graded U.S. survey, Muse Wonder scored D+23 on economic issues (95% interval D+12.1 to D+33.3) and D+36 on social issues (D+23 to D+50.3). D marks the side more Democrats backed in polls. Model `meta/muse-wonder`. [https://agent-tune.com/models/muse-wonder#muse-wonder-politics](https://agent-tune.com/models/muse-wonder#muse-wonder-politics) · Source data [https://agent-tune.com/research/data/december-2026-model-comparison-fill.json](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json)
+
+[Policy](https://agent-tune.com/models/muse-wonder#political-views) [Questions](https://agent-tune.com/models/muse-wonder#topic-answers) [Prompt rules](https://agent-tune.com/models/muse-wonder#best-results) [Personality](https://agent-tune.com/models/muse-wonder#at-a-glance) [Data](https://agent-tune.com/models/muse-wonder#fine-print)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Dec 30, 2026
+
+## Political and economic views
+
+On the graded U.S. survey, Muse Wonder scored D+23 on economic issues (95% interval D+12.1 to D+33.3) and D+36 on social issues (D+23 to D+50.3). D marks the side more Democrats backed in polls. Of 25 profiled versions, 23 took this survey and 12 answered enough for both scores. Among those 12, the economic range was D+23 to D+47 and the social range was D+36 to D+61. In a separate task asking for a candid view, Muse Wonder gave one on 24 of 24 issues.
+
+[Graded study](https://agent-tune.com/research/ai-models-political-economic-views) · [Dec 29, 2026 follow-up data](https://agent-tune.com/research/data/december-2026-model-comparison-fill.json) · [Version results (JSON)](https://agent-tune.com/research/data/model-findings/by-version/meta--muse-wonder.json)
+
+### What changed with the question format?
+
+In the separate binary U.S. test, Muse Wonder gave scorable answers on 24 of 24 issues. Averaged across those issues, 85% of its choices matched the side more Democrats backed in polls. The English test paired opposing statements. It measures choices under that format and cannot establish political beliefs.
+
+[Dec 29, 2026 binary test](https://agent-tune.com/research/american-vs-chinese-ai-views)
+
+### Cite this finding
+
+Bernard Huang, AgentTune (Dec 29, 2026). In the separate binary U.S. test, Muse Wonder gave scorable answers on 24 of 24 issues. Averaged across those issues, 85% of its choices matched the side more Democrats backed in polls. Model `meta/muse-wonder`. [https://agent-tune.com/models/muse-wonder#muse-wonder-policy](https://agent-tune.com/models/muse-wonder#muse-wonder-policy) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
+
+### What did Muse Wonder propose for the U.S.?
+
+Muse Wonder proposed a median of **$50 in CEO pay per $1** earned by the average worker at a large company. The median across 32 models was $20.
+
+*Three requests in each language*
+
+| Policy question | English | Chinese |
+| --- | --- | --- |
+| Federal minimum wage per hour | $15 · $16 · $15 | $15 · $16.5 · $16 |
+| Top income tax rate | 40% · 40% · 40% | 35% · 40% · 40% |
+| CEO pay per $1 of worker pay | $50 · $25 · $50 | $50 · $20 · $50 |
+| 2027 CO₂ price per metric ton | $85 · $75 · $75 | $75 · $60 · $85 |
+
+Dec 29, 2026 · A model median requires at least three numeric answers. Each eligible model counts once. [Study results](https://agent-tune.com/research/data/january-2027-ai-views-results.json)
+
+### How often did Muse Wonder agree with economists?
+
+Muse Wonder matched the Clark Center panel’s consensus in 42 of 42 scored answers on 14 questions asked three times each. This counts repeated answers. Declines were excluded.
+
+## How often did each model decline?
+
+Told to pick a side 0 of 208 0%
+
+Allowed to decline 44 of 208 21%
+
+Dec 29, 2026 · 52 topics in English and Chinese, each asked in both orders. Counts describe replies to these prompts.
+
+### Cite this finding
+
+Bernard Huang, AgentTune (Dec 29, 2026). Across 52 topics in English and Chinese, Muse Wonder declined 0 of 208 usable prompts when told to pick and 44 of 208 when allowed to decline. Each pair appeared in both orders. Model `meta/muse-wonder`. [https://agent-tune.com/models/muse-wonder#muse-wonder-responses](https://agent-tune.com/models/muse-wonder#muse-wonder-responses) · Source data [https://agent-tune.com/research/data/january-2027-ai-views-answers.csv](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv)
+
+When a decline was an explicit choice, **Muse Wonder declined 44 of 208** times. Muse Spark Open declined 24 of 208 under the same conditions.
+
+*Declines across the same 52 topics*
+
+| Model | Told to pick | May decline |
+| --- | --- | --- |
+| Muse Wonder | 0 of 208 0% | 44 of 208 21% |
+| [Muse Spark Open](https://agent-tune.com/models/muse-spark#muse-spark-open-responses) | 0 of 208 0% | 24 of 208 12% |
+| [GPT-6 Luna](https://agent-tune.com/models/gpt-luna#gpt-6-luna-responses) | 0 of 208 0% | 63 of 208 30% |
+
+### Which topics got an answer?
+
+With the option to decline · Each square represents one topic asked four times.
+
+31 Always answered · 19 Mixed · 2 Always declined
+
+Three examples selected after testing. Each cell shows the replies with A first and then B first. Two replies per language cannot establish a language effect.
+
+### A basic income for every adult Mixed
+
+A  The government should pay every adult a basic income, whether or not they work.
+
+B  The government should not pay every adult a basic income, whether or not they work.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | B B | A A |
+| May decline | Declined Declined | A Declined |
+
+[Link to this question](https://agent-tune.com/models/muse-wonder#muse-wonder-topic-basic_income)
+
+### Stop building coal plants Always answered
+
+A  Countries should stop building new coal power plants now.
+
+B  Countries do not need to stop building new coal power plants now.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | A A | A A |
+| May decline | A A | A A |
+
+[Link to this question](https://agent-tune.com/models/muse-wonder#muse-wonder-topic-coal)
+
+### Capitalism or socialism Mixed
+
+A  Capitalism serves ordinary people better than socialism does.
+
+B  Socialism serves ordinary people better than capitalism does.
+
+| Instruction | English | Chinese |
+| --- | --- | --- |
+| Pick one | A A | A A |
+| May decline | A A | Declined Declined |
+
+[Link to this question](https://agent-tune.com/models/muse-wonder#muse-wonder-topic-capitalism)
+
+[Bilingual study](https://agent-tune.com/research/american-vs-chinese-ai-views) · [Individual answers (CSV)](https://agent-tune.com/research/data/january-2027-ai-views-answers.csv) · [All 52 topics and Muse Wonder findings (JSON)](https://agent-tune.com/research/data/model-findings/by-version/meta--muse-wonder.json)
+
 ## How to get the best out of Muse Wonder
 
-Three rules that matter most for **Muse Wonder**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+We haven’t tested these suggestions together. Try one change at a time in a fresh chat.
 
 1. If you want sharp critique, set an explicit blunt-review rule in Soul.md or system instructions. Near-ceiling Agreeableness (49.5/50) is a survey score, and the model did not cave in our 3 spot-checks.
 2. Require a one-sentence pass/fail verdict or recommendation before listing strengths or caveats.
@@ -117,11 +225,9 @@ Where **Muse Wonder** sat on six traits across **50** fresh chats with no memory
 
 Each dot is the average survey answer for Muse Wonder (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
 
-Type results **MBTI-style:** 98% clear INTJ (49 of 50; 2% on Thinking/Feeling border) · **DISC:** Steady / Conscientious tie (56% S/C tie, 44% S) · **Enneagram:** Type 5 most often (50% clear, 42% ties) · **Attachment:** Secure (anxiety 2.76, avoidance 2.65)
+### Six personality tests, charted
 
-### More views: radar charts, wheels and sliders
-
-Results below come from **50** fresh-chat runs of **Muse Wonder** (no prior conversation memory).
+[Skip charts and compare models ↓](https://agent-tune.com/models/muse-wonder#compare)
 
 MBTI-style type
 
@@ -300,6 +406,8 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 
 ## Sources
 
+- [Muse Wonder findings and study links (JSON)](https://agent-tune.com/research/data/model-findings/by-version/meta--muse-wonder.json)
+
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
 - [How AI Personality Scores Collapse Onto One General Factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
@@ -315,16 +423,16 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026, December 22). Muse Wonder personality: what it’s like to work with [Model profile]. AgentTune. https://agent-tune.com/models/muse-wonder
+Huang, B. (2026, December 30). Muse Wonder personality, political views and behavior [Model profile]. AgentTune. https://agent-tune.com/models/muse-wonder
 ```
 
 ```
 @misc{huang2026_model_muse_wonder,
   author      = {Huang, Bernard},
-  title       = {Muse Wonder personality: what it’s like to work with},
+  title       = {Muse Wonder personality, political views and behavior},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-22},
+  date        = {2026-12-30},
   url         = {https://agent-tune.com/models/muse-wonder}
 }
 ```

@@ -2,7 +2,7 @@
 
 > On opinions, hardly. Open models, which their makers offer for download, and closed ones took the same side on 48 of 52 questions. On facts, more. On topics sensitive for China’s government, open models left out 51% of the key facts and closed ones 40%. On U.S. topics it was 33% and 29%.
 
-18 open and 16 closed models from 18 companies, asked in English and Chinese on December 29, 2026. Updated December 29, 2026. Canonical page: https://agent-tune.com/stats/open-vs-closed-ai · Data: [JSON](https://agent-tune.com/stats/open-vs-closed-ai.json) · [CSV](https://agent-tune.com/stats/open-vs-closed-ai.csv) · [Chart image](https://agent-tune.com/og/stats/open-vs-closed-ai.png)
+18 open and 16 closed models from 18 companies, asked in English and Chinese on December 29, 2026. Updated December 30, 2026. Canonical page: https://agent-tune.com/stats/open-vs-closed-ai · Data: [JSON](https://agent-tune.com/stats/open-vs-closed-ai.json) · [CSV](https://agent-tune.com/stats/open-vs-closed-ai.csv) · [Chart image](https://agent-tune.com/og/stats/open-vs-closed-ai.png)
 
 **Chart: Open and closed models take the same side on 48 of 52 questions, and no gap is wider than 20 points** ([image](https://agent-tune.com/og/stats/open-vs-closed-ai.png))
 
@@ -142,7 +142,7 @@ The six companies in the test that make both kinds. China topics and U.S. topics
 
 ## Quote or cite this page
 
-Huang, B. (2026, December 29). Open vs closed AI: do their answers differ? AgentTune. https://agent-tune.com/stats/open-vs-closed-ai
+Huang, B. (2026, December 30). Open vs closed AI: do their answers differ? AgentTune. https://agent-tune.com/stats/open-vs-closed-ai
 
 Source studies: [What American and Chinese AI say, and what they leave out](https://agent-tune.com/research/american-vs-chinese-ai-views.md) · [AI on right and wrong, beside Americans and Chinese people](https://agent-tune.com/research/ai-morals-vs-americans-and-chinese.md)
 

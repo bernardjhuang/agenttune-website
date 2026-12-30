@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+# Keep the original design subset comparable to the saved development baseline.
 PILOTS = ('claude-fable', 'gpt-sol', 'grok')
 DOMAINS = {'agent-tune.com', 'www.agent-tune.com'}
 ROOT = Path(__file__).resolve().parents[2]
@@ -48,7 +49,7 @@ def search(directory):
     index = json.loads((ROOT / 'research/data/model-profiles/index.json').read_text())
     pilots = ['/models/' + slug for slug in PILOTS]
     profiles = ['/models/' + f['family_slug'] for f in index['families']]
-    groups = dict(pilot=pilots, other_profiles=[p for p in profiles if p not in pilots],
+    groups = dict(all_profiles=profiles, pilot=pilots, other_profiles=[p for p in profiles if p not in pilots],
                   directory=['/models/'], all_with_directory=profiles + ['/models/'])
     out = dict(start=periods[0], end=periods[-1], days=len(periods),
                groups={name: total(paths) for name, paths in groups.items()},
@@ -67,13 +68,16 @@ def search(directory):
 
 def visibility(rows):
     counts, labs, sources, pilot_hits = Counter(), defaultdict(Counter), [], Counter()
-    grades = Counter()
+    grades, profile_hits = Counter(), Counter()
+    families = json.loads((ROOT / 'research/data/model-profiles/index.json').read_text())['families']
+    roster = {f['family_slug'] for f in families}
     for i, row in enumerate(rows, start=1):
         lab = row['lab']
         text = row.get('text', '').strip()
         urls = sorted({url for key in ('urls', 'ours') for url in row.get(key, [])
                        if urlsplit(url).hostname in DOMAINS})
-        profiles = {match[1] for url in urls if (match := profile(url))}
+        profiles = {match[1] for url in urls if (match := profile(url))} & roster
+        profile_hits.update(profiles)
         pilots = profiles.intersection(PILOTS)
         category = ('pilot' if pilots else 'other_profile' if profiles else 'other_site' if urls
                     else 'mention_only' if row.get('named') else 'no_appearance')
@@ -102,6 +106,7 @@ def visibility(rows):
                 accuracy=grades['supported'] / judged if judged else None,
                 questions=len({r['q'] for r in rows}), counts=counts, by_assistant=labs,
                 profile_citing_assistants=sum(bool(x['profile_links']) for x in labs.values()),
+                per_profile={slug: profile_hits[slug] for slug in sorted(roster)},
                 per_pilot={slug: pilot_hits[slug] for slug in PILOTS}, profile_citations=sources)
 
 
