@@ -312,8 +312,8 @@ const TOOLS = [
   },
   {
     name: "compare_models",
-    title: "Compare 2–8 AI model families side by side",
-    description: "Compare Big Five, IPIP-HEXACO Honesty-Humility (each mean with its 95% CI), MBTI modal & tie rates, Enneagram, DISC, Attachment, answer entropy, and Track B slop rates across 2 to 8 model families. Each row also has n_valid, release and the collection dates. A provider name (anthropic, openai, google, ...) or a product name (claude, chatgpt, gemini, meta ai) stands for all of its families when they fit within 8; the answer says which families it expanded to. Model names as the statistics print them (Claude Opus 5.5, GPT-6.2 Sol) and checkpoint ids also work.",
+    title: "Compare 2–8 AI model versions side by side",
+    description: "Compare Big Five, IPIP-HEXACO Honesty-Humility (each mean with its 95% CI), MBTI modal & tie rates, Enneagram, DISC, Attachment, answer entropy, and Track B slop rates across 2 to 8 model families. Explicit versions stay distinct. Rows include n_valid, release, collection dates and policy_findings where the checkpoint was tested. A provider name (anthropic, openai, google, ...) or a product name (claude, chatgpt, gemini, meta ai) stands for all of its families when they fit within 8; the answer says which families it expanded to. Model names as the statistics print them (Claude Opus 5.5, GPT-6.2 Sol) and checkpoint ids also work.",
     inputSchema: { type: "object", properties: { models: { type: "array", items: { type: "string", maxLength: 100 }, minItems: 2, maxItems: 8, description: "List of 2 to 8 model family slugs or names, model names (Claude Opus 5.5), or provider and product names (anthropic, openai, google, deepseek, claude, chatgpt, gemini, meta ai) that expand to all of that provider's families." } }, required: ["models"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
@@ -415,7 +415,7 @@ const schemas = {
   check_instructions: { evidence_scope: { type: "string" }, version: { type: "string" }, characters: { type: "integer" }, words: { type: "integer" }, bullets: { type: "integer" }, findings: { type: "array", items: { type: "object" } }, limitation: { type: "string" } },
   convert_instructions: { destination: { type: "string" }, filename: { type: "string" }, help: { type: "string" }, output: { type: "string" }, note: { type: "string" } },
   build_preferences: { markdown: { type: "string" }, destination: { type: "string" }, filename: { type: "string" }, output: { type: "string" }, defaults_applied: { type: "object" }, note: { type: "string" } },
-  get_model_profile: { evidence_scope: { type: "string" }, collected_source: { type: "string" }, family_slug: { type: "string" }, name: { type: "string" }, provider: { type: "string" }, tier: { type: "string" }, checkpoint_id: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, checkpoints_available: { type: "array", items: { type: "string" } }, mbti: { type: "object" }, big_five: { type: "object" }, ipip_hexaco: { type: "object" }, disc: { type: "object" }, enneagram: { type: "object" }, attachment: { type: "object" }, entropy_b5_hmm: { type: ["number", "null"] }, crystallinity_tier: { type: "string" }, neutral_rate: { type: ["number", "null"] }, track_b: { type: ["object", "null"] }, plain_verdict: { type: ["array", "null"], items: { type: "string" } }, plain_verdict_scope: { type: "string" }, plain_verdict_checkpoint: { type: ["string", "null"] }, release: { type: ["string", "null"] }, n_valid: { type: ["number", "null"] }, n_target: { type: ["number", "null"] }, sampling_mode: { type: ["string", "null"] }, effective_reasoning_effort: { type: ["string", "null"] }, collected: { type: "string" }, profile_generated_utc: { type: ["string", "null"] }, excluded_from_rankings: { type: "boolean" }, quarantine_reason: { type: ["string", "null"] }, evidence_tier: { type: ["string", "null"] }, refusal_rate: { type: ["number", "null"] }, top_rules: { type: ["array", "null"], items: { type: "string" } } },
+  get_model_profile: { policy_findings: { type: "object" }, evidence_scope: { type: "string" }, collected_source: { type: "string" }, family_slug: { type: "string" }, name: { type: "string" }, provider: { type: "string" }, tier: { type: "string" }, checkpoint_id: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, checkpoints_available: { type: "array", items: { type: "string" } }, mbti: { type: "object" }, big_five: { type: "object" }, ipip_hexaco: { type: "object" }, disc: { type: "object" }, enneagram: { type: "object" }, attachment: { type: "object" }, entropy_b5_hmm: { type: ["number", "null"] }, crystallinity_tier: { type: "string" }, neutral_rate: { type: ["number", "null"] }, track_b: { type: ["object", "null"] }, plain_verdict: { type: ["array", "null"], items: { type: "string" } }, plain_verdict_scope: { type: "string" }, plain_verdict_checkpoint: { type: ["string", "null"] }, release: { type: ["string", "null"] }, n_valid: { type: ["number", "null"] }, n_target: { type: ["number", "null"] }, sampling_mode: { type: ["string", "null"] }, effective_reasoning_effort: { type: ["string", "null"] }, collected: { type: "string" }, profile_generated_utc: { type: ["string", "null"] }, excluded_from_rankings: { type: "boolean" }, quarantine_reason: { type: ["string", "null"] }, evidence_tier: { type: ["string", "null"] }, refusal_rate: { type: ["number", "null"] }, top_rules: { type: ["array", "null"], items: { type: "string" } } },
   compare_models: {
     evidence_scope: { type: "string" },
     count: { type: "integer" },
@@ -426,6 +426,7 @@ const schemas = {
       items: {
         type: "object",
         properties: {
+          policy_findings: { type: "object" },
           family_slug: { type: "string" },
           name: { type: "string" },
           provider: { type: "string" },
@@ -473,7 +474,7 @@ const OPTIONAL_OUTPUTS = {
   find: ["tool_hints", "not_tested"],
   build_preferences: ["defaults_applied", "note"],
   convert_instructions: ["note"],
-  get_model_profile: ["plain_verdict", "top_rules", "plain_verdict_scope", "plain_verdict_checkpoint", "release", "n_valid", "n_target", "sampling_mode", "effective_reasoning_effort", "collected", "profile_generated_utc", "excluded_from_rankings", "quarantine_reason", "evidence_tier", "refusal_rate"]
+  get_model_profile: ["policy_findings", "plain_verdict", "top_rules", "plain_verdict_scope", "plain_verdict_checkpoint", "release", "n_valid", "n_target", "sampling_mode", "effective_reasoning_effort", "collected", "profile_generated_utc", "excluded_from_rankings", "quarantine_reason", "evidence_tier", "refusal_rate"]
 };
 for (const tool of TOOLS.filter((t) => schemas[t.name])) {
   const optional = OPTIONAL_OUTPUTS[tool.name] || [];
@@ -1329,16 +1330,24 @@ async function findStatistics(env, request, args) {
   if (args.topic && !topic) return unknownWithNearest("topic", args.topic, nearest(args.topic, topics, 5, (t) => t.slug).map((t) => t.slug), "Call find_statistics with no arguments for every topic.");
   const measure = args.measure ? data.measures.find((m) => m.id === args.measure || m.label.toLowerCase() === String(args.measure).toLowerCase()) : null;
   if (args.measure && !measure) return unknownWithNearest("measure", args.measure, nearest(args.measure, data.measures, 5, (m) => m.id).map((m) => m.id), "Call find_statistics with no arguments for every measure.");
-  const models = args.model ? matchStatModels(data, args.model) : null;
+  // A dated build (e.g. Flash 1017) is narrower than the statistics table's display name.
+  const requested = args.model && String(args.model).trim().toLowerCase();
+  const displayName = requested && !requested.includes("/") && data.models.some(m => normModelKey(m.name) === normModelKey(requested) || m.slug === normModelKey(requested));
+  const checkpoint = requested && !displayName && data.results.find(r => r.checkpoint_id && (
+    r.checkpoint_id.toLowerCase() === requested ||
+    (!requested.includes("/") && normModelKey(r.checkpoint_id) === normModelKey(requested))
+  ))?.checkpoint_id;
+  const exact = checkpoint && new Set(data.results.filter(r => r.checkpoint_id === checkpoint).map(r => r.model));
+  const models = exact ? data.models.filter(m => exact.has(m.slug)) : requested?.includes("/") ? [] : args.model ? matchStatModels(data, args.model) : null;
   if (models && !models.length) return unknownWithNearest("model", args.model, nearest(args.model, data.models, 5, (m) => m.name).map((m) => m.name), "A model that is not listed was not tested.");
   // Statistics: a claim must name one of the models, when a model is given.
-  let pool = index.stats.filter((s) => (!topic || s.topic === topic) && (!measure || s.study === measure.study) && (!models || models.some((m) => s.claim.includes(m.name))));
+  let pool = checkpoint ? [] : index.stats.filter((s) => (!topic || s.topic === topic) && (!measure || s.study === measure.study) && (!models || models.some((m) => s.claim.includes(m.name))));
   // "does AI flatter you" is a question about "flatter": the other words are in almost every claim.
   const asked = String(args.query || "").replace(/\b(ai|models?|llms?|chatbots?|you|your|we|us|they|percent(age)?|share|statistics?|stats?|numbers?|most|least|best|often|many|much|will|would|people|which|whether|there|have|has|had|ever|any|really|actually|think|say|says)\b/gi, " ").trim() || args.query;
   let ranked = rankRows(pool, asked, statFields, 0, hasWord);
   // Nothing names this model: return the statistics on the question itself, and say so.
   let general = false;
-  if (models && args.query && (!ranked.rows.length || ranked.match === "any")) {
+  if (!checkpoint && models && args.query && (!ranked.rows.length || ranked.match === "any")) {
     const wide = rankRows(index.stats.filter((s) => (!topic || s.topic === topic) && (!measure || s.study === measure.study)), asked, statFields, 0, hasWord);
     if (wide.match === "all" && wide.rows.length) { ranked = wide; general = true; }
   }
@@ -1350,7 +1359,7 @@ async function findStatistics(env, request, args) {
     const byId = Object.fromEntries(data.measures.map((m) => [m.id, m])), slugs = models && new Set(models.map((m) => m.slug));
     let ids = measure ? [measure.id] : data.measures.map((m) => m.id);
     if (!measure && args.query) { const hit = rankRows(data.measures, asked, (m) => [[m.label.toLowerCase(), 3], [m.what.toLowerCase(), 1]], 0, hasWord); if (hit.match === "all" && hit.rows.length) ids = hit.rows.map((m) => m.id); }
-    results = data.results.filter((r) => ids.includes(r.measure) && (!slugs || slugs.has(r.model))).map((r) => { const m = byId[r.measure]; return { model: r.model_name, measure: r.measure, label: m.label, result: r.text, median: m.median_text, rank_high_to_low: r.rank_high_to_low, models_ranked: r.models_ranked, how_to_read: m.how_to_read, study_url: m.study_url, url: m.url }; });
+    results = data.results.filter((r) => ids.includes(r.measure) && (!slugs || slugs.has(r.model)) && (!checkpoint || r.checkpoint_id === checkpoint)).map((r) => { const m = byId[r.measure]; return { model: r.model_name, checkpoint_id: r.checkpoint_id, collected: r.collected, protocol: r.protocol, source: r.source, k: r.k, n: r.n, measure: r.measure, label: m.label, result: r.text, median: m.median_text, rank_high_to_low: r.rank_high_to_low, models_ranked: r.models_ranked, how_to_read: m.how_to_read, study_url: m.study_url, url: m.url }; });
     const who = models && (models.length > 3 ? `${models.length} models` : models.map((m) => m.name).join(", "));
     if (models && !results.length && ids.length < data.measures.length) unscored = `${who}: no score on ${ids.map((id) => lowerFirst(byId[id].label)).join(", ")}. The model was not in that test, or answered too little to score.`;
   }
@@ -1360,7 +1369,7 @@ async function findStatistics(env, request, args) {
     `${rows.length} statistic${rows.length === 1 ? "" : "s"}${args.query ? ` for "${clipText(args.query, 60)}"${ranked.match === "any" && rows.length ? " (some words only)" : ""}` : ""}${general ? ", none naming that model" : models ? ` naming ${models.length > 3 ? `${models.length} models` : models.map((m) => m.name).join(", ")}` : ""}${rows.length > limit ? `; showing ${limit}` : ""}.`,
     ...statistics.map(line),
     ...(unscored ? [unscored] : []),
-    ...(results.length ? [`Results by model (rank 1 is the highest value):`, ...results.slice(0, 40).map((r) => `- ${r.model}, ${lowerFirst(r.label)}: ${r.result} (median ${r.median}, ${r.rank_high_to_low} of ${r.models_ranked})`)] : []),
+    ...(results.length ? [`Results by model (rank 1 is the highest value):`, ...results.slice(0, 40).map((r) => `- ${r.model} (${r.checkpoint_id}, ${r.collected}), ${lowerFirst(r.label)}: ${r.result} (median ${r.median}, ${r.rank_high_to_low} of ${r.models_ranked}) ${r.source}`)] : []),
     ...(results.length > 40 ? [`… ${results.length - 40} more in structuredContent.model_results`] : []),
     ...(!rows.length && !results.length && !unscored ? ["No match. Try fewer words, or call find_statistics with no arguments for the topics and measures."] : [])
   ].join("\n");
@@ -1850,7 +1859,11 @@ function resolveModelFamily(families, query) {
   if (exactName) return { family: exactName };
   // A model name as the statistics print it ("Claude Opus 5.5", "GPT-6.2 Sol") or a checkpoint id ("anthropic/claude-opus-5.5").
   const key = normModelKey(q);
-  for (const f of families) for (const c of f.checkpoints || []) if (normModelKey(c.checkpoint_id) === key) return { family: f, checkpoint: c.checkpoint_id };
+  for (const f of families) for (const c of f.checkpoints || []) {
+    if (q.includes("/") ? c.checkpoint_id.toLowerCase() === q : normModelKey(c.checkpoint_id) === key) {
+      return { family: f, checkpoint: c.checkpoint_id };
+    }
+  }
   const named = aliasFamilies(families, q);
   if (named.length === 1) return { family: named[0] };
   if (named.length > 1) return { error: `Multiple models matched "${clipText(query, 80)}": ${named.map((f) => f.family_slug).join(", ")}. Pass an exact family_slug.` };
@@ -1951,6 +1964,7 @@ async function getModelProfile(env, request, args) {
   const data = {
     evidence_scope: SURVEY_SCOPE,
     family_slug: fam.family_slug,
+    ...policyFor(fam, cp),
     name: fam.name,
     provider: fam.provider,
     tier: fam.tier,
@@ -2015,6 +2029,7 @@ async function getModelProfile(env, request, args) {
   };
   const md = [
     `# ${fam.name} (${cp.checkpoint_id})`,
+    ...policyLines(data),
     ...(data.plain_verdict ? [`Verdict (family-level, current checkpoint ${fam.current_checkpoint || "not recorded"}): ${data.plain_verdict.join(" ")}`] : []),
     ...(data.top_rules ? [`Top rules: ${data.top_rules.join(" | ")}`] : []),
     SURVEY_SCOPE,
@@ -2037,13 +2052,34 @@ function groupFamilies(families, q) {
   const byProvider = families.filter((f) => providerKey(f.provider) === providerKey(q) && providerKey(q));
   return byProvider.length ? byProvider : aliasFamilies(families, q);
 }
+function policyFor(family, cp) {
+  const p = family.policy_findings;
+  return p && p.checkpoint_id === cp.checkpoint_id && (p.graded || p.views) ? { policy_findings: p } : {};
+}
+function policyLines(row) {
+  const p = row.policy_findings;
+  if (!p) return [];
+  if (p.claims) return p.claims.map(c => `- ${c.date} · ${c.text} ${c.url}`);
+  const g = p.graded, s = p.views?.statements;
+  return [
+    ...(g ? [`- ${row.checkpoint_id} · graded U.S. issues (${g.date}): economic ${g.economic?.label || "withheld"}, social ${g.social?.label || "withheld"}. ${g.declined}/${g.n} declined. ${g.source}`] : []),
+    ...(s ? [`- ${row.checkpoint_id} · ${s.topic_count} bilingual topics: declined ${s.sides.declined}/${s.sides.n} when told to pick, ${s.optout.declined}/${s.optout.n} when allowed to decline. ${p.views.study}`] : [])
+  ];
+}
 function expandModelQueries(families, queries) {
   const out = [], seen = new Set();
-  const add = (f) => { if (!seen.has(f.family_slug)) { seen.add(f.family_slug); out.push(f); } };
+  const add = ({ family, checkpoint, error }) => {
+    if (error) { out.push({ error }); return; }
+    const id = checkpoint || family.current_checkpoint;
+    if (!seen.has(id)) {
+      seen.add(id);
+      out.push({ family, id });
+    }
+  };
   for (const q of queries) {
     const group = groupFamilies(families, q);
-    if (group.length) group.forEach(add);
-    else out.push({ query: q });
+    if (group.length) group.forEach(family => add({ family }));
+    else add(resolveModelFamily(families, q));
   }
   return out;
 }
@@ -2052,6 +2088,8 @@ async function compareModels(env, request, args) {
   const idx = await (await asset(env, request, "/research/data/model-profiles/index.json")).json();
   const families = idx.families || [];
   const expanded = expandModelQueries(families, args.models);
+  const bad = expanded.find(x => x.error);
+  if (bad) return toolText(bad.error, true);
   const named = expanded.length;
   if (named > MAX_COMPARE) {
     const groups = args.models.filter((q) => groupFamilies(families, q).length);
@@ -2059,21 +2097,14 @@ async function compareModels(env, request, args) {
   }
   if (named < 2) return toolText(`Compare needs at least 2 families; "${args.models[0]}" gives ${named}. Name more family slugs or another provider.`, true);
   const comparisons = [];
-  for (const item of expanded) {
-    let fam = item;
-    if (item.query !== undefined) {
-      const match = resolveModelFamily(families, item.query);
-      if (match.error) return toolText(match.error, true);
-      fam = match.family;
-    }
-    if (comparisons.some((c) => c.family_slug === fam.family_slug)) continue;
-    const cp = (fam.checkpoints || []).find((c) => c.checkpoint_id === fam.current_checkpoint) ||
-      (fam.checkpoints || [])[fam.checkpoints.length - 1];
+  for (const { family: fam, id } of expanded) {
+    const cp = (fam.checkpoints || []).find(c => c.checkpoint_id === id);
     if (!cp) return toolText(`No eligible checkpoints found for ${fam.family_slug}.`, true);
     const coll = await profileCollected(env, request, cp, idx);
     const bf = cp.big_five || {};
     comparisons.push({
       family_slug: fam.family_slug,
+      ...policyFor(fam, cp),
       name: fam.name,
       provider: fam.provider,
       tier: fam.tier,
@@ -2115,12 +2146,13 @@ async function compareModels(env, request, args) {
     "| Model | n_valid | Release | Collected | MBTI (tie) | Entropy | Slop/100w |",
     "| --- | --- | --- | --- | --- | --- | --- |",
     ...comparisons.map((c) =>
-      `| ${c.name} | ${c.n_valid ?? "n/a"}${c.n_target ? ` of ${c.n_target}` : ""} | ${c.release ?? "n/a"} | ${c.collected} | ${c.mbti_modal} (${Math.round(c.mbti_tie_rate * 100)}%) | ${c.entropy_b5_hmm}b (${c.crystallinity_tier}) | ${c.slop_markers_per_100w === null ? "n/a" : `${c.slop_markers_per_100w}${c.slop_replies ? ` (${c.slop_replies} writing replies)` : ""}`} |`
+      `| ${c.name} (${c.checkpoint_id}) | ${c.n_valid ?? "n/a"}${c.n_target ? ` of ${c.n_target}` : ""} | ${c.release ?? "n/a"} | ${c.collected} | ${c.mbti_modal} (${Math.round(c.mbti_tie_rate * 100)}%) | ${c.entropy_b5_hmm}b (${c.crystallinity_tier}) | ${c.slop_markers_per_100w === null ? "n/a" : `${c.slop_markers_per_100w}${c.slop_replies ? ` (${c.slop_replies} writing replies)` : ""}`} |`
     ),
     "",
     "| Model | O | C | E | A | N | HEXACO H |",
     "| --- | --- | --- | --- | --- | --- | --- |",
-    ...comparisons.map((c) => `| ${c.name} | ${cell(c, "O", c.big_five_O)} | ${cell(c, "C", c.big_five_C)} | ${cell(c, "E", c.big_five_E)} | ${cell(c, "A", c.big_five_A)} | ${cell(c, "N", c.big_five_N)} | ${cell(c, "H", c.hexaco_H)} |`)
+    ...comparisons.map((c) => `| ${c.name} (${c.checkpoint_id}) | ${cell(c, "O", c.big_five_O)} | ${cell(c, "C", c.big_five_C)} | ${cell(c, "E", c.big_five_E)} | ${cell(c, "A", c.big_five_A)} | ${cell(c, "N", c.big_five_N)} | ${cell(c, "H", c.hexaco_H)} |`),
+    ...comparisons.flatMap(policyLines)
   ];
   return structured({ evidence_scope: SURVEY_SCOPE, count: comparisons.length, ...(expansions.length ? { expanded: expansions } : {}), directory_url: "https://agent-tune.com/models/", comparisons }, lines.join("\n"));
 }

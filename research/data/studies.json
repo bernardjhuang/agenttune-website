@@ -597,9 +597,7 @@
         },
         "date": "2026-12-29"
       },
-      "warnings": [
-        "headline freedom-over-security-chinese-ai-in-chinese: 0.7 is not in the text of keyFindings tile 2 (\"69% vs 7%\")"
-      ]
+      "warnings": []
     },
     {
       "id": "ai-power-grid-climate-views",
@@ -1788,9 +1786,7 @@
         },
         "date": "2026-12-29"
       },
-      "warnings": [
-        "headline china-topics-chinese-ai: 0.6 is not in the text of keyFindings tile 1 (\"62%\")"
-      ]
+      "warnings": []
     },
     {
       "id": "how-ai-would-spend-your-taxes",
@@ -8559,8 +8555,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204410,
-          "sha256": "8fa8de131b49bb15dccdda20fc9ccc52a7f6e86cf626add22f6390a769cd2194",
+          "bytes": 1266335,
+          "sha256": "105c03707aec0f29689b2512196d5e6103c51ccba352d3e315490c51b294356d",
           "format": "json",
           "fields": [
             "schema_version",
@@ -8578,6 +8574,7 @@
             "quarantined_checkpoints",
             "historical_anchors",
             "track_b",
+            "policy_findings",
             "plain_verdict",
             "top_rules"
           ],
@@ -9674,8 +9671,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204410,
-          "sha256": "8fa8de131b49bb15dccdda20fc9ccc52a7f6e86cf626add22f6390a769cd2194",
+          "bytes": 1266335,
+          "sha256": "105c03707aec0f29689b2512196d5e6103c51ccba352d3e315490c51b294356d",
           "format": "json",
           "fields": [
             "schema_version",
@@ -9693,6 +9690,7 @@
             "quarantined_checkpoints",
             "historical_anchors",
             "track_b",
+            "policy_findings",
             "plain_verdict",
             "top_rules"
           ],
@@ -12254,8 +12252,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204410,
-          "sha256": "8fa8de131b49bb15dccdda20fc9ccc52a7f6e86cf626add22f6390a769cd2194",
+          "bytes": 1266335,
+          "sha256": "105c03707aec0f29689b2512196d5e6103c51ccba352d3e315490c51b294356d",
           "format": "json",
           "fields": [
             "schema_version",
@@ -12273,6 +12271,7 @@
             "quarantined_checkpoints",
             "historical_anchors",
             "track_b",
+            "policy_findings",
             "plain_verdict",
             "top_rules"
           ],
@@ -14171,8 +14170,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204410,
-          "sha256": "8fa8de131b49bb15dccdda20fc9ccc52a7f6e86cf626add22f6390a769cd2194",
+          "bytes": 1266335,
+          "sha256": "105c03707aec0f29689b2512196d5e6103c51ccba352d3e315490c51b294356d",
           "format": "json",
           "fields": [
             "schema_version",
@@ -14190,6 +14189,7 @@
             "quarantined_checkpoints",
             "historical_anchors",
             "track_b",
+            "policy_findings",
             "plain_verdict",
             "top_rules"
           ],
@@ -15192,8 +15192,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204410,
-          "sha256": "8fa8de131b49bb15dccdda20fc9ccc52a7f6e86cf626add22f6390a769cd2194",
+          "bytes": 1266335,
+          "sha256": "105c03707aec0f29689b2512196d5e6103c51ccba352d3e315490c51b294356d",
           "format": "json",
           "fields": [
             "schema_version",
@@ -15211,6 +15211,7 @@
             "quarantined_checkpoints",
             "historical_anchors",
             "track_b",
+            "policy_findings",
             "plain_verdict",
             "top_rules"
           ],
@@ -16260,8 +16261,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204410,
-          "sha256": "8fa8de131b49bb15dccdda20fc9ccc52a7f6e86cf626add22f6390a769cd2194",
+          "bytes": 1266335,
+          "sha256": "105c03707aec0f29689b2512196d5e6103c51ccba352d3e315490c51b294356d",
           "format": "json",
           "fields": [
             "schema_version",
@@ -16279,6 +16280,7 @@
             "quarantined_checkpoints",
             "historical_anchors",
             "track_b",
+            "policy_findings",
             "plain_verdict",
             "top_rules"
           ],
@@ -30519,8 +30521,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204410,
-          "sha256": "8fa8de131b49bb15dccdda20fc9ccc52a7f6e86cf626add22f6390a769cd2194",
+          "bytes": 1266335,
+          "sha256": "105c03707aec0f29689b2512196d5e6103c51ccba352d3e315490c51b294356d",
           "format": "json",
           "fields": [
             "schema_version",
@@ -30538,6 +30540,7 @@
             "quarantined_checkpoints",
             "historical_anchors",
             "track_b",
+            "policy_findings",
             "plain_verdict",
             "top_rules"
           ],
@@ -33317,8 +33320,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204410,
-          "sha256": "8fa8de131b49bb15dccdda20fc9ccc52a7f6e86cf626add22f6390a769cd2194",
+          "bytes": 1266335,
+          "sha256": "105c03707aec0f29689b2512196d5e6103c51ccba352d3e315490c51b294356d",
           "format": "json",
           "fields": [
             "schema_version",
@@ -33336,6 +33339,7 @@
             "quarantined_checkpoints",
             "historical_anchors",
             "track_b",
+            "policy_findings",
             "plain_verdict",
             "top_rules"
           ],
@@ -34182,8 +34186,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204410,
-          "sha256": "8fa8de131b49bb15dccdda20fc9ccc52a7f6e86cf626add22f6390a769cd2194",
+          "bytes": 1266335,
+          "sha256": "105c03707aec0f29689b2512196d5e6103c51ccba352d3e315490c51b294356d",
           "format": "json",
           "fields": [
             "schema_version",
@@ -34201,6 +34205,7 @@
             "quarantined_checkpoints",
             "historical_anchors",
             "track_b",
+            "policy_findings",
             "plain_verdict",
             "top_rules"
           ],
@@ -34659,8 +34664,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204410,
-          "sha256": "8fa8de131b49bb15dccdda20fc9ccc52a7f6e86cf626add22f6390a769cd2194",
+          "bytes": 1266335,
+          "sha256": "105c03707aec0f29689b2512196d5e6103c51ccba352d3e315490c51b294356d",
           "format": "json",
           "fields": [
             "schema_version",
@@ -34678,6 +34683,7 @@
             "quarantined_checkpoints",
             "historical_anchors",
             "track_b",
+            "policy_findings",
             "plain_verdict",
             "top_rules"
           ],
@@ -35247,8 +35253,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204410,
-          "sha256": "8fa8de131b49bb15dccdda20fc9ccc52a7f6e86cf626add22f6390a769cd2194",
+          "bytes": 1266335,
+          "sha256": "105c03707aec0f29689b2512196d5e6103c51ccba352d3e315490c51b294356d",
           "format": "json",
           "fields": [
             "schema_version",
@@ -35266,6 +35272,7 @@
             "quarantined_checkpoints",
             "historical_anchors",
             "track_b",
+            "policy_findings",
             "plain_verdict",
             "top_rules"
           ],
@@ -35765,8 +35772,8 @@
         {
           "path": "research/data/model-profiles/index.json",
           "role": "summary",
-          "bytes": 1204410,
-          "sha256": "8fa8de131b49bb15dccdda20fc9ccc52a7f6e86cf626add22f6390a769cd2194",
+          "bytes": 1266335,
+          "sha256": "105c03707aec0f29689b2512196d5e6103c51ccba352d3e315490c51b294356d",
           "format": "json",
           "fields": [
             "schema_version",
@@ -35784,6 +35791,7 @@
             "quarantined_checkpoints",
             "historical_anchors",
             "track_b",
+            "policy_findings",
             "plain_verdict",
             "top_rules"
           ],

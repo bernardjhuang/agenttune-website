@@ -88,8 +88,8 @@
       bar.classList.toggle("is-away", low.size > 0);
     }
     function scan() {
-      document.querySelectorAll("button").forEach(function (button) {
-        if (!bar.contains(button) && isCopyButton(button)) observer.observe(button);
+      document.querySelectorAll("button, [data-profile-action]").forEach(function (button) {
+        if (!bar.contains(button) && (button.hasAttribute("data-profile-action") || isCopyButton(button))) observer.observe(button);
       });
       update();
     }

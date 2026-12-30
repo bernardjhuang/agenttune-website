@@ -621,7 +621,5 @@
     },
     "date": "2026-12-29"
   },
-  "warnings": [
-    "headline china-topics-chinese-ai: 0.6 is not in the text of keyFindings tile 1 (\"62%\")"
-  ]
+  "warnings": []
 }

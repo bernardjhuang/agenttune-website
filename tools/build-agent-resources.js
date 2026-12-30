@@ -301,6 +301,11 @@ Source: ${origin}research/findings.md
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 ${studyRows.map(r=>{const e=studiesTable.get(r.id);return `| ${cell(String(e&&e.title||r.title).replace(/\.$/,''))} (\`${r.id}\`) | ${cell(headlineCell(r,e))} | ${cell(headlineMeaning(r,e))} | ${nCell(e)} | ${cell(unitCell(e))} | ${modelsCell(e)} | ${cell(runCell(e))} | ${cell(judgeCell(e))} | ${cell(findingCell(r))} | ${dataLinks(r)} | [md](${r.markdown}) |`;}).join('\n')}
 `);
+const profileData = require('../research/data/model-profiles/index.json').families;
+const modelFindings = profileData.filter(f => f.policy_findings?.url).map(f => {
+  const p = f.policy_findings;
+  return `[${f.name}](${p.url})`;
+}).join(' · ');
 const modelProfileLines=resources.filter(r=>r.kind==='model').sort((a,b)=>a.id.localeCompare(b.id)).map(r=>`- [${r.title}](${r.url}) ([Markdown](${r.markdown}))`).join('\n');
 const systemTitles={mbti:'MBTI (16 types)',enneagram:'Enneagram (9 types)',disc:'DISC (4 styles)',attachment:'Attachment (4 styles)',ocean:'Big Five / OCEAN (10 high/low trait poles)'};
 const tuningSections=Object.entries(systemTitles).map(([sys,label])=>{
@@ -398,6 +403,7 @@ Ask before editing user files; wrap changes in \`<!-- agenttune:preferences:star
 - Check or mirror the data (bytes, sha256, fields, which studies use a file) → ${route('/research/data/MANIFEST.json')}
 - Methods, judges and validity → [/methods.md](/methods.md)
 - Cite a study → MCP \`get_study {id, section:"cite"}\` (APA and BibTeX); also headline numbers, IF/THEN rules and data links with sha256 in \`get_study {id}\`; or [briefs JSON](/research/data/november-2026-agent-research-briefs.json) (${briefs.length} studies only)
+- Political and economic answers by tested version → ${modelFindings}. Each file includes both prompt conditions, sample sizes, study dates and sources.
 - Compare models → MCP \`compare_models {models}\`, \`get_model_profile {model}\` (plain verdict, top rules); [profile index](/research/data/model-profiles/index.json)${big('/research/data/model-profiles/index.json')}; [models hub](/models/index.md)
 - Rules for a goal (directness, anti-sycophancy, coding...) → MCP \`recommend_rules {goal}\`
 - Quiz items and scoring → MCP \`get_test_spec {test}\`; [quiz catalogue JSON](/tests/index.json) (items, scoring, result → template map; one file per quiz at /tests/{slug}.json); [tests hub](/tests/index.md); scorers under [/resources/scoring/](/resources/scoring/model-baselines.json)
@@ -462,6 +468,8 @@ ${extraResearchLines}
 ## 25 Model-Family Personality Profiles
 - [All 25 Model Personality Profiles](https://agent-tune.com/models/) ([Markdown](https://agent-tune.com/models/index.md) · [Atlas Overview](https://agent-tune.com/research/ai-personality-rankings)): Side-by-side baselines across 87 primary checkpoints (93 tested incl. 6 sparse) and 6 surveys.
 ${modelProfileLines}
+
+Version-specific political and economic findings (JSON) · ${modelFindings}
 - [Atlas CSVs](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv): Per-survey CSV exports at \`/research/data/model-profiles/atlas-{overview,mbti,enneagram,big-five,disc,attachment,hexaco}.csv\`.
 
 ## Setup & Platform Guides (${COUNTS.indexed_guides} Indexed Guides)

@@ -21,6 +21,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { buildPage, datesFor } = require('./build-guides');
 const { enhance, markdown } = require('./enhance-pages');
+const { findings, PILOT, signed } = require('./model-profiles/findings');
+const { pilot } = require('./model-profiles/pilot');
 const renderCharts = require('./model-profiles/render-charts');
 const siteFacts = JSON.parse(fs.readFileSync(path.join(__dirname, 'site-facts.json'), 'utf8')).counts;
 
@@ -1845,17 +1847,44 @@ function injectMdYamlSummary(md, spec, dataset, jsonHref, peerDatasets) {
 function buildModels(opts = {}) {
   const { items, fixtureMode } = loadFamilies(opts);
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  const peerDatasets = items.map((i) => i.dataset);
+  // A single-family build still needs the same comparison population.
+  const roster = opts.filterFamily && !fixtureMode ? loadFamilies().items : items;
+  const peerDatasets = roster.map(i => i.dataset);
+  const studies = {}, pages = {};
+  if (!fixtureMode) {
+    for (const dataset of peerDatasets) {
+      const { family_slug: slug, current_checkpoint: id } = dataset;
+      const f = findings(dataset);
+      studies[slug] = { checkpoint_id: id, graded: f.graded, views: f.views };
+      if (PILOT[slug] === id) pages[slug] = f;
+    }
+    const eligible = Object.values(studies).map(x => x.graded).filter(g => g?.economic && g?.social);
+    const range = axis => {
+      const values = eligible.map(x => Math.round(x[axis].points)).sort((a,b) => a-b);
+      return [values[0], values.at(-1)].map(signed).join(' to ');
+    };
+    for (const f of Object.values(pages)) {
+      f.cohort = { profiles: roster.length, scored: eligible.length, economic: range('economic'), social: range('social') };
+      studies[f.slug] = { ...studies[f.slug], claims: f.claims, url: f.url };
+    }
+  }
   const builtRoutes = [];
   let newestUpdated = '';
 
   for (const { spec, dataset, specRelPath } of items) {
-    const pageSpec = buildFamilyPageSpec(spec, dataset, peerDatasets);
+    const pageSpec = pilot(buildFamilyPageSpec(spec, dataset, peerDatasets), dataset, pages);
+    const result = pages[dataset.family_slug];
+    if (result) {
+      const out = path.join(ROOT, new URL(result.url).pathname);
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(out, JSON.stringify(result, null, 2) + '\n');
+    }
     // "Updated" is the later of the dataset's own update stamp and the spec's last change.
     const gitDates = datesFor({ ...pageSpec, updated: spec.updated }, specRelPath);
     const dataDate = readUpdatedDate(dataset.family_slug);
     const dates = { published: gitDates.published, updated: [gitDates.updated, dataDate].filter(Boolean).sort().pop() };
     if (dates.updated && dates.updated > newestUpdated) newestUpdated = dates.updated;
+    if (result && dates.updated < result.views.date) dates.updated = result.views.date;
     const html = buildPage(pageSpec, dates);
     const outHtml = path.join(OUT_DIR, `${dataset.family_slug}.html`);
     const outMd = path.join(OUT_DIR, `${dataset.family_slug}.md`);
@@ -1886,7 +1915,7 @@ function buildModels(opts = {}) {
       const totalTestedCps = totalCps + quarantinedCps;
       // Agent-facing additions only: a three-line plain verdict and the top three rules per family.
       const indexFamilies = items.map(({ spec, dataset }) => (spec.watch
-        ? { ...dataset, plain_verdict: plainVerdictLines(spec, dataset, peerDatasets), top_rules: topRules(spec) }
+        ? { ...dataset, policy_findings: studies[dataset.family_slug], plain_verdict: plainVerdictLines(spec, dataset, peerDatasets), top_rules: topRules(spec) }
         : dataset));
       let existingUtc = null;
       if (fs.existsSync(indexPath)) {

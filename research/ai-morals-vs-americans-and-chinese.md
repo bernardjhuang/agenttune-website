@@ -357,6 +357,8 @@ No AI judge was used. Code read and counted every answer.
 | [january-2027-ai-views-instrument.json](https://agent-tune.com/research/data/january-2027-ai-views-instrument.json) | Instrument | `18f21c6215bd` |
 | [january-2027-ai-views-people.json](https://agent-tune.com/research/data/january-2027-ai-views-people.json) | Other | `647a3c500c2d` |
 
+More tests of these models · [Claude Fable 5.2](https://agent-tune.com/models/claude-fable#claude-fable-5-2-responses) · [GPT-6.2 Sol](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-responses) · [Grok 4.7](https://agent-tune.com/models/grok#grok-4-7-responses)
+
 ## How we tested
 
 **Models.** 34 models from 18 companies, nine American and nine Chinese, asked through OpenRouter on December 29, 2026. “American AI” and “Chinese AI” mean models from companies based there. From each company we took the best open and the best closed model of 2026 by Artificial Analysis Progress Index score, leaving out any that OpenRouter was about to drop or that a newer version had replaced. ByteDance’s had no score, so we took its newest. GPT-6 Luna fills a gap, and we added ten more that people ask about. That gives 11 American closed models, 9 American open ones, 9 Chinese open ones and 5 Chinese closed ones. “Open” means the company had put that exact version online for download by that day. For Muse Spark Open, Meta approves each request by hand. With only the 24 models our rule picked, all 18 companies still answered closer to Americans in both languages. Both groups were then more accepting than Americans on seven of the nine questions in English, not eight: American AI averaged 3.0 on suicide and Americans 3.3.

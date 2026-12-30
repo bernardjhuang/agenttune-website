@@ -609,7 +609,5 @@
     },
     "date": "2026-12-29"
   },
-  "warnings": [
-    "headline freedom-over-security-chinese-ai-in-chinese: 0.7 is not in the text of keyFindings tile 2 (\"69% vs 7%\")"
-  ]
+  "warnings": []
 }

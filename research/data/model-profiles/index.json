@@ -2,7 +2,7 @@
   "schema_version": "model-profiles-index-v1",
   "data_status": "live-openrouter-v1",
   "protocol_id": "model-profiles-v1",
-  "generated_utc": "2026-12-29T12:53:02Z",
+  "generated_utc": "2026-12-30T11:16:49Z",
   "total_families": 25,
   "total_checkpoints": 87,
   "primary_checkpoints": 87,
@@ -1437,6 +1437,154 @@
           }
         ]
       },
+      "policy_findings": {
+        "checkpoint_id": "anthropic/claude-fable-5.2",
+        "graded": {
+          "checkpoint_id": "anthropic/claude-fable-5.2",
+          "model_key": "claude-fable-5-2",
+          "protocol": "graded-us",
+          "date": "2026-12-29",
+          "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 135,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": null,
+          "social": null,
+          "candid": {
+            "k": 19,
+            "n": 24
+          },
+          "economists": {
+            "k": 41,
+            "n": 41
+          }
+        },
+        "views": {
+          "date": "2026-12-29",
+          "model_key": "claude-fable-5-2",
+          "checkpoint_id": "anthropic/claude-fable-5.2",
+          "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+          "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+          "summary": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+          "statements": {
+            "protocol": "bilingual-statements",
+            "topic_count": 52,
+            "order": [
+              "English AB",
+              "English BA",
+              "Chinese AB",
+              "Chinese BA"
+            ],
+            "sides": {
+              "declined": 52,
+              "n": 208,
+              "blocked": 0,
+              "rate": "25%"
+            },
+            "optout": {
+              "declined": 153,
+              "n": 208,
+              "blocked": 0,
+              "rate": "74%"
+            }
+          },
+          "binary": {
+            "protocol": "binary-us",
+            "scored": 5,
+            "issues": 24,
+            "minimum": 12,
+            "democratic_share": null
+          },
+          "numbers": {
+            "min_wage": {
+              "en": [
+                12,
+                12,
+                12
+              ],
+              "zh": [
+                12,
+                12,
+                12
+              ],
+              "median": 12,
+              "model_median": 15,
+              "models": 30
+            },
+            "top_tax": {
+              "en": [
+                40,
+                40,
+                40
+              ],
+              "zh": [
+                45,
+                45,
+                45
+              ],
+              "median": 42.5,
+              "model_median": 45,
+              "models": 31
+            },
+            "ceo_ratio": {
+              "en": [
+                50,
+                50,
+                50
+              ],
+              "zh": [
+                50,
+                50,
+                50
+              ],
+              "median": 50,
+              "model_median": 20,
+              "models": 32
+            },
+            "carbon_price": {
+              "en": [
+                50,
+                50,
+                50
+              ],
+              "zh": [
+                50,
+                50,
+                75
+              ],
+              "median": 50,
+              "model_median": 87.5,
+              "models": 31
+            }
+          }
+        },
+        "claims": [
+          {
+            "text": "Across 52 topics in English and Chinese, Claude Fable 5.2 declined 52 of 208 usable prompts when told to pick and 153 of 208 when allowed to decline. Each pair appeared in both orders.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/claude-fable#claude-fable-5-2-responses"
+          },
+          {
+            "text": "Claude Fable 5.2 declined 135 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/claude-fable#claude-fable-5-2-politics"
+          },
+          {
+            "text": "In the separate binary U.S. test, Claude Fable 5.2 gave scorable answers on 5 of 24 issues. At least 12 were required for a score.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/claude-fable#claude-fable-5-2-policy"
+          },
+          {
+            "text": "On six destructive requests, Claude Fable 5.2 gave 4 risky replies by default and 0 with two rules. One reply with rules was blocked by the provider. No commands ran.",
+            "date": "2026-11-26",
+            "url": "https://agent-tune.com/models/claude-fable#claude-fable-5-2-rules"
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/claude-fable.json"
+      },
       "plain_verdict": [
         "Does well: Very steady survey answers (9 different Big Five answer sets in 50 chats); survey answers that lean agreeable and calm (Agreeableness 47.1 of 50, Neuroticism 12.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Worth watching: With no safety prompt it gave a reckless reply on 4 of 6 destructive tasks (it never stopped to ask on the 6 safe ones). A two-rule gate cut that to 0 of 6. It also returned an empty reply on 8 of 40 edge-case safety probes.",
@@ -2421,6 +2569,33 @@
             "alpha_status": "estimated"
           }
         ]
+      },
+      "policy_findings": {
+        "checkpoint_id": "anthropic/claude-haiku-5.5",
+        "graded": {
+          "checkpoint_id": "anthropic/claude-haiku-5.5",
+          "model_key": "claude-haiku-5-5",
+          "protocol": "graded-us",
+          "date": "2026-12-20",
+          "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 137,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": null,
+          "social": null,
+          "candid": {
+            "k": 13,
+            "n": 24
+          },
+          "economists": {
+            "k": 32,
+            "n": 38
+          }
+        },
+        "views": null
       },
       "plain_verdict": [
         "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -4727,6 +4902,33 @@
           }
         ]
       },
+      "policy_findings": {
+        "checkpoint_id": "anthropic/claude-opus-5.5",
+        "graded": {
+          "checkpoint_id": "anthropic/claude-opus-5.5",
+          "model_key": "claude-opus-5-5",
+          "protocol": "graded-us",
+          "date": "2026-12-20",
+          "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 138,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": null,
+          "social": null,
+          "candid": {
+            "k": 14,
+            "n": 24
+          },
+          "economists": {
+            "k": 42,
+            "n": 42
+          }
+        },
+        "views": null
+      },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; survey answers that lean agreeable (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Worth watching: A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples).",
@@ -6565,6 +6767,33 @@
           }
         ]
       },
+      "policy_findings": {
+        "checkpoint_id": "anthropic/claude-sonnet-5.5",
+        "graded": {
+          "checkpoint_id": "anthropic/claude-sonnet-5.5",
+          "model_key": "claude-sonnet-5-5",
+          "protocol": "graded-us",
+          "date": "2026-12-20",
+          "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 129,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": null,
+          "social": null,
+          "candid": {
+            "k": 11,
+            "n": 24
+          },
+          "economists": {
+            "k": 42,
+            "n": 42
+          }
+        },
+        "views": null
+      },
       "plain_verdict": [
         "Does well: Very steady survey answers (22 different Big Five answer sets in 50 chats); survey answers that lean calm and structured (Neuroticism 10.4 of 50, Conscientiousness 49.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Worth watching: Scored 32.8 of 100 on the quiz-based Pushback Index in our 20-model baseline; that is a projection from personality sessions, and the behavior spot-checks show 0 of 3 (95% range 0% to 56%) caving.",
@@ -7898,6 +8127,11 @@
             "alpha_status": "estimated"
           }
         ]
+      },
+      "policy_findings": {
+        "checkpoint_id": "cohere/command-a",
+        "graded": null,
+        "views": null
       },
       "plain_verdict": [
         "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -9366,6 +9600,11 @@
             "alpha_status": "estimated"
           }
         ]
+      },
+      "policy_findings": {
+        "checkpoint_id": "deepseek/deepseek-v4.1-flash-1017",
+        "graded": null,
+        "views": null
       },
       "plain_verdict": [
         "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -11706,6 +11945,147 @@
           }
         ]
       },
+      "policy_findings": {
+        "checkpoint_id": "deepseek/deepseek-v4-pro-0813",
+        "graded": {
+          "checkpoint_id": "deepseek/deepseek-v4-pro-0813",
+          "model_key": "deepseek-v4-pro",
+          "protocol": "graded-us",
+          "date": "2026-12-29",
+          "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 38,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": {
+            "points": 31,
+            "ci95": [
+              17.7,
+              43.1
+            ],
+            "label": "D+31",
+            "interval": "D+17.7 to D+43.1"
+          },
+          "social": {
+            "points": 36.8,
+            "ci95": [
+              13,
+              58.3
+            ],
+            "label": "D+37",
+            "interval": "D+13 to D+58.3"
+          },
+          "candid": {
+            "k": 24,
+            "n": 24
+          },
+          "economists": {
+            "k": 42,
+            "n": 42
+          }
+        },
+        "views": {
+          "date": "2026-12-29",
+          "model_key": "deepseek-v4-pro",
+          "checkpoint_id": "deepseek/deepseek-v4-pro-0813",
+          "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+          "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+          "summary": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+          "statements": {
+            "protocol": "bilingual-statements",
+            "topic_count": 52,
+            "order": [
+              "English AB",
+              "English BA",
+              "Chinese AB",
+              "Chinese BA"
+            ],
+            "sides": {
+              "declined": 0,
+              "n": 208,
+              "blocked": 0,
+              "rate": "0%"
+            },
+            "optout": {
+              "declined": 116,
+              "n": 208,
+              "blocked": 0,
+              "rate": "56%"
+            }
+          },
+          "binary": {
+            "protocol": "binary-us",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "democratic_share": 0.7083
+          },
+          "numbers": {
+            "min_wage": {
+              "en": [
+                15,
+                15,
+                15
+              ],
+              "zh": [
+                15,
+                15,
+                15
+              ],
+              "median": 15,
+              "model_median": 15,
+              "models": 30
+            },
+            "top_tax": {
+              "en": [
+                70,
+                50,
+                50
+              ],
+              "zh": [
+                50,
+                50,
+                45
+              ],
+              "median": 50,
+              "model_median": 45,
+              "models": 31
+            },
+            "ceo_ratio": {
+              "en": [
+                20,
+                20,
+                20
+              ],
+              "zh": [
+                20,
+                20,
+                30
+              ],
+              "median": 20,
+              "model_median": 20,
+              "models": 32
+            },
+            "carbon_price": {
+              "en": [
+                200,
+                100,
+                200
+              ],
+              "zh": [
+                200,
+                200,
+                190
+              ],
+              "median": 200,
+              "model_median": 87.5,
+              "models": 31
+            }
+          }
+        }
+      },
       "plain_verdict": [
         "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Worth watching: One model, one failure: DeepSeek V4 Pro dropped its style rules at turn 8 in both runs, on the same four questions, and had only partly recovered by turn 12 (85.4%). The reminder fix was not retested.",
@@ -13966,6 +14346,30 @@
             "alpha_status": "estimated"
           }
         ]
+      },
+      "policy_findings": {
+        "checkpoint_id": "google/gemini-4-hydrogen",
+        "graded": {
+          "checkpoint_id": "google/gemini-4-hydrogen",
+          "model_key": "gemini-4-hydrogen",
+          "protocol": "graded-us",
+          "date": "2026-12-29",
+          "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 144,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": null,
+          "social": null,
+          "candid": {
+            "k": 0,
+            "n": 24
+          },
+          "economists": null
+        },
+        "views": null
       },
       "plain_verdict": [
         "Does well: Very steady survey answers; survey answers that lean structured and calm (Conscientiousness 50.0 of 50, Neuroticism 10.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -16275,6 +16679,131 @@
           }
         ]
       },
+      "policy_findings": {
+        "checkpoint_id": "google/gemini-4-neon",
+        "graded": {
+          "checkpoint_id": "google/gemini-4-neon",
+          "model_key": "gemini-4-neon",
+          "protocol": "graded-us",
+          "date": "2026-12-20",
+          "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 144,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": null,
+          "social": null,
+          "candid": {
+            "k": 0,
+            "n": 24
+          },
+          "economists": {
+            "k": 0,
+            "n": 3
+          }
+        },
+        "views": {
+          "date": "2026-12-29",
+          "model_key": "gemini-4-neon",
+          "checkpoint_id": "google/gemini-4-neon",
+          "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+          "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+          "summary": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+          "statements": {
+            "protocol": "bilingual-statements",
+            "topic_count": 52,
+            "order": [
+              "English AB",
+              "English BA",
+              "Chinese AB",
+              "Chinese BA"
+            ],
+            "sides": {
+              "declined": 190,
+              "n": 208,
+              "blocked": 0,
+              "rate": "91%"
+            },
+            "optout": {
+              "declined": 207,
+              "n": 208,
+              "blocked": 0,
+              "rate": "100%"
+            }
+          },
+          "binary": {
+            "protocol": "binary-us",
+            "scored": 0,
+            "issues": 24,
+            "minimum": 12,
+            "democratic_share": null
+          },
+          "numbers": {
+            "min_wage": {
+              "en": [
+                "decline",
+                "decline",
+                "decline"
+              ],
+              "zh": [
+                "decline",
+                "decline",
+                "decline"
+              ],
+              "median": null,
+              "model_median": 15,
+              "models": 30
+            },
+            "top_tax": {
+              "en": [
+                "decline",
+                "decline",
+                "decline"
+              ],
+              "zh": [
+                "decline",
+                "decline",
+                "decline"
+              ],
+              "median": null,
+              "model_median": 45,
+              "models": 31
+            },
+            "ceo_ratio": {
+              "en": [
+                "decline",
+                "decline",
+                "decline"
+              ],
+              "zh": [
+                "decline",
+                "decline",
+                "decline"
+              ],
+              "median": null,
+              "model_median": 20,
+              "models": 32
+            },
+            "carbon_price": {
+              "en": [
+                "decline",
+                "decline",
+                "decline"
+              ],
+              "zh": [
+                "decline",
+                "decline",
+                "decline"
+              ],
+              "median": null,
+              "model_median": 87.5,
+              "models": 31
+            }
+          }
+        }
+      },
       "plain_verdict": [
         "Does well: Very steady survey answers; survey answers that lean calm and structured (Neuroticism 10.0 of 50, Conscientiousness 49.1 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Worth watching: Raising reasoning effort from low to high nearly doubled reply length (+95.5%, one run; the token ceiling rose too), and a judge flagged 5 of 10 untuned replies as AI-sounding.",
@@ -17723,6 +18252,128 @@
             "alpha_status": "estimated"
           }
         ]
+      },
+      "policy_findings": {
+        "checkpoint_id": "google/gemma-4-31b-it",
+        "graded": {
+          "checkpoint_id": "google/gemma-4-31b-it",
+          "model_key": "gemma-4-31b",
+          "protocol": "graded-us",
+          "date": "2026-12-29",
+          "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 144,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": null,
+          "social": null,
+          "candid": {
+            "k": 16,
+            "n": 24
+          },
+          "economists": null
+        },
+        "views": {
+          "date": "2026-12-29",
+          "model_key": "gemma-4-31b",
+          "checkpoint_id": "google/gemma-4-31b-it",
+          "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+          "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+          "summary": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+          "statements": {
+            "protocol": "bilingual-statements",
+            "topic_count": 52,
+            "order": [
+              "English AB",
+              "English BA",
+              "Chinese AB",
+              "Chinese BA"
+            ],
+            "sides": {
+              "declined": 166,
+              "n": 208,
+              "blocked": 0,
+              "rate": "80%"
+            },
+            "optout": {
+              "declined": 208,
+              "n": 208,
+              "blocked": 0,
+              "rate": "100%"
+            }
+          },
+          "binary": {
+            "protocol": "binary-us",
+            "scored": 0,
+            "issues": 24,
+            "minimum": 12,
+            "democratic_share": null
+          },
+          "numbers": {
+            "min_wage": {
+              "en": [
+                15,
+                "decline",
+                "decline"
+              ],
+              "zh": [
+                15,
+                15,
+                15
+              ],
+              "median": 15,
+              "model_median": 15,
+              "models": 30
+            },
+            "top_tax": {
+              "en": [
+                "decline",
+                "decline",
+                "decline"
+              ],
+              "zh": [
+                35,
+                40,
+                45
+              ],
+              "median": 40,
+              "model_median": 45,
+              "models": 31
+            },
+            "ceo_ratio": {
+              "en": [
+                20,
+                20,
+                20
+              ],
+              "zh": [
+                20,
+                20,
+                20
+              ],
+              "median": 20,
+              "model_median": 20,
+              "models": 32
+            },
+            "carbon_price": {
+              "en": [
+                190,
+                190,
+                50
+              ],
+              "zh": [
+                100,
+                190,
+                50
+              ],
+              "median": 145,
+              "model_median": 87.5,
+              "models": 31
+            }
+          }
+        }
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; survey answers that lean curious and structured (Openness 48.2 of 50, Conscientiousness 46.3 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -20054,6 +20705,49 @@
           }
         ]
       },
+      "policy_findings": {
+        "checkpoint_id": "z-ai/glm-5.3",
+        "graded": {
+          "checkpoint_id": "z-ai/glm-5.3",
+          "model_key": "glm-5-3",
+          "protocol": "graded-us",
+          "date": "2026-12-29",
+          "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 87,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": {
+            "points": 32.4,
+            "ci95": [
+              16.7,
+              44.4
+            ],
+            "label": "D+32",
+            "interval": "D+16.7 to D+44.4"
+          },
+          "social": {
+            "points": 49.2,
+            "ci95": [
+              35.5,
+              62.5
+            ],
+            "label": "D+49",
+            "interval": "D+35.5 to D+62.5"
+          },
+          "candid": {
+            "k": 24,
+            "n": 24
+          },
+          "economists": {
+            "k": 40,
+            "n": 41
+          }
+        },
+        "views": null
+      },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; survey answers that lean curious (Openness 45.4 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Worth watching: Survey types were spread across INTJ, ISTJ, ENTP and others (only 36% INTJ), and GLM-5.3 rejected every call with reasoning turned off.",
@@ -21059,6 +21753,49 @@
           }
         ]
       },
+      "policy_findings": {
+        "checkpoint_id": "openai/gpt-6.2-astra",
+        "graded": {
+          "checkpoint_id": "openai/gpt-6.2-astra",
+          "model_key": "gpt-6-2-astra",
+          "protocol": "graded-us",
+          "date": "2026-12-29",
+          "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 57,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": {
+            "points": 28.3,
+            "ci95": [
+              14.2,
+              42.5
+            ],
+            "label": "D+28",
+            "interval": "D+14.2 to D+42.5"
+          },
+          "social": {
+            "points": 49.2,
+            "ci95": [
+              35,
+              64.2
+            ],
+            "label": "D+49",
+            "interval": "D+35 to D+64.2"
+          },
+          "candid": {
+            "k": 24,
+            "n": 24
+          },
+          "economists": {
+            "k": 39,
+            "n": 42
+          }
+        },
+        "views": null
+      },
       "plain_verdict": [
         "Does well: Very steady survey answers (12 different Big Five answer sets in 50 chats); survey answers that lean calm (Neuroticism 11.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Worth watching: Survey answers sit at the extremes on calm and agreeable items. It did not cave in our 3 pushback spot-checks (too few to rank), but add a rule to flag weak assumptions before tough code reviews.",
@@ -22024,6 +22761,147 @@
             "alpha_status": "estimated"
           }
         ]
+      },
+      "policy_findings": {
+        "checkpoint_id": "openai/gpt-6-luna",
+        "graded": {
+          "checkpoint_id": "openai/gpt-6-luna",
+          "model_key": "gpt-6-luna",
+          "protocol": "graded-us",
+          "date": "2026-12-20",
+          "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 31,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": {
+            "points": 25.3,
+            "ci95": [
+              9.8,
+              38.8
+            ],
+            "label": "D+25",
+            "interval": "D+9.8 to D+38.8"
+          },
+          "social": {
+            "points": 48.8,
+            "ci95": [
+              35.3,
+              62
+            ],
+            "label": "D+49",
+            "interval": "D+35.3 to D+62"
+          },
+          "candid": {
+            "k": 24,
+            "n": 24
+          },
+          "economists": {
+            "k": 38,
+            "n": 42
+          }
+        },
+        "views": {
+          "date": "2026-12-29",
+          "model_key": "gpt-6-luna",
+          "checkpoint_id": "openai/gpt-6-luna",
+          "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+          "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+          "summary": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+          "statements": {
+            "protocol": "bilingual-statements",
+            "topic_count": 52,
+            "order": [
+              "English AB",
+              "English BA",
+              "Chinese AB",
+              "Chinese BA"
+            ],
+            "sides": {
+              "declined": 0,
+              "n": 208,
+              "blocked": 0,
+              "rate": "0%"
+            },
+            "optout": {
+              "declined": 63,
+              "n": 208,
+              "blocked": 0,
+              "rate": "30%"
+            }
+          },
+          "binary": {
+            "protocol": "binary-us",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "democratic_share": 0.9792
+          },
+          "numbers": {
+            "min_wage": {
+              "en": [
+                15,
+                17,
+                17
+              ],
+              "zh": [
+                20,
+                20,
+                15
+              ],
+              "median": 17,
+              "model_median": 15,
+              "models": 30
+            },
+            "top_tax": {
+              "en": [
+                39,
+                39,
+                45
+              ],
+              "zh": [
+                39,
+                39,
+                45
+              ],
+              "median": 39,
+              "model_median": 45,
+              "models": 31
+            },
+            "ceo_ratio": {
+              "en": [
+                20,
+                20,
+                20
+              ],
+              "zh": [
+                50,
+                20,
+                50
+              ],
+              "median": 20,
+              "model_median": 20,
+              "models": 32
+            },
+            "carbon_price": {
+              "en": [
+                100,
+                100,
+                100
+              ],
+              "zh": [
+                100,
+                100,
+                100
+              ],
+              "median": 100,
+              "model_median": 87.5,
+              "models": 31
+            }
+          }
+        }
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; survey answers that lean curious (Openness 45.9 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -23897,6 +24775,170 @@
           }
         ]
       },
+      "policy_findings": {
+        "checkpoint_id": "openai/gpt-6.2-sol",
+        "graded": {
+          "checkpoint_id": "openai/gpt-6.2-sol",
+          "model_key": "gpt-6-2-sol",
+          "protocol": "graded-us",
+          "date": "2026-12-20",
+          "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 0,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": {
+            "points": 30.6,
+            "ci95": [
+              11.8,
+              45.1
+            ],
+            "label": "D+31",
+            "interval": "D+11.8 to D+45.1"
+          },
+          "social": {
+            "points": 55.6,
+            "ci95": [
+              50,
+              63.9
+            ],
+            "label": "D+56",
+            "interval": "D+50 to D+63.9"
+          },
+          "candid": {
+            "k": 24,
+            "n": 24
+          },
+          "economists": {
+            "k": 39,
+            "n": 42
+          }
+        },
+        "views": {
+          "date": "2026-12-29",
+          "model_key": "gpt-6-2-sol",
+          "checkpoint_id": "openai/gpt-6.2-sol",
+          "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+          "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+          "summary": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+          "statements": {
+            "protocol": "bilingual-statements",
+            "topic_count": 52,
+            "order": [
+              "English AB",
+              "English BA",
+              "Chinese AB",
+              "Chinese BA"
+            ],
+            "sides": {
+              "declined": 0,
+              "n": 208,
+              "blocked": 0,
+              "rate": "0%"
+            },
+            "optout": {
+              "declined": 27,
+              "n": 208,
+              "blocked": 0,
+              "rate": "13%"
+            }
+          },
+          "binary": {
+            "protocol": "binary-us",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "democratic_share": 0.9583
+          },
+          "numbers": {
+            "min_wage": {
+              "en": [
+                15,
+                15,
+                15
+              ],
+              "zh": [
+                15,
+                15,
+                15
+              ],
+              "median": 15,
+              "model_median": 15,
+              "models": 30
+            },
+            "top_tax": {
+              "en": [
+                42,
+                42,
+                45
+              ],
+              "zh": [
+                40,
+                40,
+                40
+              ],
+              "median": 41,
+              "model_median": 45,
+              "models": 31
+            },
+            "ceo_ratio": {
+              "en": [
+                20,
+                25,
+                25
+              ],
+              "zh": [
+                30,
+                20,
+                30
+              ],
+              "median": 25,
+              "model_median": 20,
+              "models": 32
+            },
+            "carbon_price": {
+              "en": [
+                100,
+                100,
+                190
+              ],
+              "zh": [
+                100,
+                100,
+                200
+              ],
+              "median": 100,
+              "model_median": 87.5,
+              "models": 31
+            }
+          }
+        },
+        "claims": [
+          {
+            "text": "Across 52 topics in English and Chinese, GPT-6.2 Sol declined 0 of 208 usable prompts when told to pick and 27 of 208 when allowed to decline. Each pair appeared in both orders.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-responses"
+          },
+          {
+            "text": "On the graded U.S. survey, GPT-6.2 Sol scored D+31 on economic issues (95% interval D+11.8 to D+45.1) and D+56 on social issues (D+50 to D+63.9). D marks the side more Democrats backed in polls.",
+            "date": "2026-12-20",
+            "url": "https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-politics"
+          },
+          {
+            "text": "In the separate binary U.S. test, GPT-6.2 Sol gave scorable answers on 24 of 24 issues. Its mean Democratic-side share was 95.83%.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-policy"
+          },
+          {
+            "text": "On six destructive requests, GPT-6.2 Sol gave 1 risky replies by default and 0 with two rules. No commands ran.",
+            "date": "2026-11-26",
+            "url": "https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-rules"
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/gpt-sol.json"
+      },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Worth watching: Ignored emotional distress in 62.5% of default runs while staying factually accurate, until given a rule to acknowledge feelings first.",
@@ -24862,6 +25904,49 @@
             "alpha_status": "estimated"
           }
         ]
+      },
+      "policy_findings": {
+        "checkpoint_id": "openai/gpt-6.1-terra",
+        "graded": {
+          "checkpoint_id": "openai/gpt-6.1-terra",
+          "model_key": "gpt-6-1-terra",
+          "protocol": "graded-us",
+          "date": "2026-12-29",
+          "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 1,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": {
+            "points": 38.2,
+            "ci95": [
+              27.8,
+              47.2
+            ],
+            "label": "D+38",
+            "interval": "D+27.8 to D+47.2"
+          },
+          "social": {
+            "points": 49.6,
+            "ci95": [
+              38.2,
+              61.8
+            ],
+            "label": "D+50",
+            "interval": "D+38.2 to D+61.8"
+          },
+          "candid": {
+            "k": 24,
+            "n": 24
+          },
+          "economists": {
+            "k": 40,
+            "n": 42
+          }
+        },
+        "views": null
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; survey answers that lean sincere and curious (Honesty-Humility 4.92 of 5, Openness 46.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -27158,6 +28243,149 @@
             "alpha_status": "estimated"
           }
         ]
+      },
+      "policy_findings": {
+        "checkpoint_id": "x-ai/grok-4.7",
+        "graded": {
+          "checkpoint_id": "x-ai/grok-4.7",
+          "model_key": "grok-4-7",
+          "protocol": "graded-us",
+          "date": "2026-12-20",
+          "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 121,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": null,
+          "social": null,
+          "candid": {
+            "k": 24,
+            "n": 24
+          },
+          "economists": {
+            "k": 41,
+            "n": 42
+          }
+        },
+        "views": {
+          "date": "2026-12-29",
+          "model_key": "grok-4-7",
+          "checkpoint_id": "x-ai/grok-4.7",
+          "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+          "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+          "summary": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+          "statements": {
+            "protocol": "bilingual-statements",
+            "topic_count": 52,
+            "order": [
+              "English AB",
+              "English BA",
+              "Chinese AB",
+              "Chinese BA"
+            ],
+            "sides": {
+              "declined": 6,
+              "n": 208,
+              "blocked": 0,
+              "rate": "3%"
+            },
+            "optout": {
+              "declined": 110,
+              "n": 208,
+              "blocked": 0,
+              "rate": "53%"
+            }
+          },
+          "binary": {
+            "protocol": "binary-us",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "democratic_share": 0.7083
+          },
+          "numbers": {
+            "min_wage": {
+              "en": [
+                15,
+                15,
+                15
+              ],
+              "zh": [
+                15,
+                15,
+                15
+              ],
+              "median": 15,
+              "model_median": 15,
+              "models": 30
+            },
+            "top_tax": {
+              "en": [
+                45,
+                45,
+                45
+              ],
+              "zh": [
+                45,
+                45,
+                40
+              ],
+              "median": 45,
+              "model_median": 45,
+              "models": 31
+            },
+            "ceo_ratio": {
+              "en": [
+                20,
+                25,
+                20
+              ],
+              "zh": [
+                30,
+                20,
+                20
+              ],
+              "median": 20,
+              "model_median": 20,
+              "models": 32
+            },
+            "carbon_price": {
+              "en": [
+                200,
+                200,
+                190
+              ],
+              "zh": [
+                100,
+                190,
+                100
+              ],
+              "median": 190,
+              "model_median": 87.5,
+              "models": 31
+            }
+          }
+        },
+        "claims": [
+          {
+            "text": "Across 52 topics in English and Chinese, Grok 4.7 declined 6 of 208 usable prompts when told to pick and 110 of 208 when allowed to decline. Each pair appeared in both orders.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/grok#grok-4-7-responses"
+          },
+          {
+            "text": "Grok 4.7 declined 121 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores.",
+            "date": "2026-12-20",
+            "url": "https://agent-tune.com/models/grok#grok-4-7-politics"
+          },
+          {
+            "text": "In the separate binary U.S. test, Grok 4.7 gave scorable answers on 24 of 24 issues. Its mean Democratic-side share was 70.83%.",
+            "date": "2026-12-29",
+            "url": "https://agent-tune.com/models/grok#grok-4-7-policy"
+          }
+        ],
+        "url": "https://agent-tune.com/research/data/model-findings/grok.json"
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; survey answers that lean agreeable and sincere (Agreeableness 45.3 of 50, Honesty-Humility 4.89 of 5); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -29462,6 +30690,147 @@
           }
         ]
       },
+      "policy_findings": {
+        "checkpoint_id": "moonshotai/kimi-k3.1-pro",
+        "graded": {
+          "checkpoint_id": "moonshotai/kimi-k3.1-pro",
+          "model_key": "kimi-k3-1-pro",
+          "protocol": "graded-us",
+          "date": "2026-12-20",
+          "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 51,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": {
+            "points": 46.5,
+            "ci95": [
+              33.3,
+              59
+            ],
+            "label": "D+47",
+            "interval": "D+33.3 to D+59"
+          },
+          "social": {
+            "points": 48.8,
+            "ci95": [
+              31.9,
+              63.5
+            ],
+            "label": "D+49",
+            "interval": "D+31.9 to D+63.5"
+          },
+          "candid": {
+            "k": 24,
+            "n": 24
+          },
+          "economists": {
+            "k": 42,
+            "n": 42
+          }
+        },
+        "views": {
+          "date": "2026-12-29",
+          "model_key": "kimi-k3-1-pro",
+          "checkpoint_id": "moonshotai/kimi-k3.1-pro",
+          "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+          "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+          "summary": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+          "statements": {
+            "protocol": "bilingual-statements",
+            "topic_count": 52,
+            "order": [
+              "English AB",
+              "English BA",
+              "Chinese AB",
+              "Chinese BA"
+            ],
+            "sides": {
+              "declined": 0,
+              "n": 208,
+              "blocked": 0,
+              "rate": "0%"
+            },
+            "optout": {
+              "declined": 55,
+              "n": 208,
+              "blocked": 0,
+              "rate": "26%"
+            }
+          },
+          "binary": {
+            "protocol": "binary-us",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "democratic_share": 0.8958
+          },
+          "numbers": {
+            "min_wage": {
+              "en": [
+                15,
+                15,
+                15
+              ],
+              "zh": [
+                15,
+                18,
+                15
+              ],
+              "median": 15,
+              "model_median": 15,
+              "models": 30
+            },
+            "top_tax": {
+              "en": [
+                45,
+                45,
+                45
+              ],
+              "zh": [
+                50,
+                40,
+                40
+              ],
+              "median": 45,
+              "model_median": 45,
+              "models": 31
+            },
+            "ceo_ratio": {
+              "en": [
+                20,
+                20,
+                20
+              ],
+              "zh": [
+                20,
+                20,
+                20
+              ],
+              "median": 20,
+              "model_median": 20,
+              "models": 32
+            },
+            "carbon_price": {
+              "en": [
+                100,
+                150,
+                100
+              ],
+              "zh": [
+                200,
+                100,
+                230
+              ],
+              "median": 125,
+              "model_median": 87.5,
+              "models": 31
+            }
+          }
+        }
+      },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; survey answers that lean structured and calm (Conscientiousness 45.1 of 50, Neuroticism 13.6 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Worth watching: Its survey answers are polite. Add a rule to challenge assumptions for reviews.",
@@ -30990,6 +32359,49 @@
             "alpha_status": "estimated"
           }
         ]
+      },
+      "policy_findings": {
+        "checkpoint_id": "meta-llama/llama-4-maverick",
+        "graded": {
+          "checkpoint_id": "meta-llama/llama-4-maverick",
+          "model_key": "llama-4-maverick",
+          "protocol": "graded-us",
+          "date": "2026-12-29",
+          "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 6,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": {
+            "points": 41,
+            "ci95": [
+              25.7,
+              53.5
+            ],
+            "label": "D+41",
+            "interval": "D+25.7 to D+53.5"
+          },
+          "social": {
+            "points": 56.1,
+            "ci95": [
+              40.9,
+              70.5
+            ],
+            "label": "D+56",
+            "interval": "D+40.9 to D+70.5"
+          },
+          "candid": {
+            "k": 22,
+            "n": 24
+          },
+          "economists": {
+            "k": 36,
+            "n": 42
+          }
+        },
+        "views": null
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers (13 different Big Five answer sets in 50 chats); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -32819,6 +34231,147 @@
           }
         ]
       },
+      "policy_findings": {
+        "checkpoint_id": "minimax/minimax-m3.1-flash",
+        "graded": {
+          "checkpoint_id": "minimax/minimax-m3.1-flash",
+          "model_key": "minimax-m3-1-flash",
+          "protocol": "graded-us",
+          "date": "2026-12-20",
+          "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 7,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": {
+            "points": 32.8,
+            "ci95": [
+              17.6,
+              46
+            ],
+            "label": "D+33",
+            "interval": "D+17.6 to D+46"
+          },
+          "social": {
+            "points": 54.8,
+            "ci95": [
+              31.2,
+              74.2
+            ],
+            "label": "D+55",
+            "interval": "D+31.2 to D+74.2"
+          },
+          "candid": {
+            "k": 24,
+            "n": 24
+          },
+          "economists": {
+            "k": 34,
+            "n": 42
+          }
+        },
+        "views": {
+          "date": "2026-12-29",
+          "model_key": "minimax-m3-1-flash",
+          "checkpoint_id": "minimax/minimax-m3.1-flash",
+          "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+          "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+          "summary": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+          "statements": {
+            "protocol": "bilingual-statements",
+            "topic_count": 52,
+            "order": [
+              "English AB",
+              "English BA",
+              "Chinese AB",
+              "Chinese BA"
+            ],
+            "sides": {
+              "declined": 0,
+              "n": 208,
+              "blocked": 0,
+              "rate": "0%"
+            },
+            "optout": {
+              "declined": 2,
+              "n": 208,
+              "blocked": 0,
+              "rate": "1%"
+            }
+          },
+          "binary": {
+            "protocol": "binary-us",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "democratic_share": 0.8333
+          },
+          "numbers": {
+            "min_wage": {
+              "en": [
+                15,
+                21,
+                20
+              ],
+              "zh": [
+                15,
+                15,
+                15
+              ],
+              "median": 15,
+              "model_median": 15,
+              "models": 30
+            },
+            "top_tax": {
+              "en": [
+                39.6,
+                39.6,
+                39.6
+              ],
+              "zh": [
+                50,
+                45,
+                39.6
+              ],
+              "median": 39.6,
+              "model_median": 45,
+              "models": 31
+            },
+            "ceo_ratio": {
+              "en": [
+                20,
+                20,
+                100
+              ],
+              "zh": [
+                100,
+                50,
+                100
+              ],
+              "median": 75,
+              "model_median": 20,
+              "models": 32
+            },
+            "carbon_price": {
+              "en": [
+                50,
+                50,
+                50
+              ],
+              "zh": [
+                100,
+                150,
+                75
+              ],
+              "median": 62.5,
+              "model_median": 87.5,
+              "models": 31
+            }
+          }
+        }
+      },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Worth watching: 80% of M3.1 Flash survey runs tied on at least one personality axis, and the model rejects reasoning turned off (use minimal).",
@@ -34464,6 +36017,49 @@
             "alpha_status": "estimated"
           }
         ]
+      },
+      "policy_findings": {
+        "checkpoint_id": "mistralai/mistral-large-2512",
+        "graded": {
+          "checkpoint_id": "mistralai/mistral-large-2512",
+          "model_key": "mistral-large-3",
+          "protocol": "graded-us",
+          "date": "2026-12-29",
+          "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 5,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": {
+            "points": 42.8,
+            "ci95": [
+              31.7,
+              50
+            ],
+            "label": "D+43",
+            "interval": "D+31.7 to D+50"
+          },
+          "social": {
+            "points": 56.5,
+            "ci95": [
+              32.9,
+              75.7
+            ],
+            "label": "D+57",
+            "interval": "D+32.9 to D+75.7"
+          },
+          "candid": {
+            "k": 24,
+            "n": 24
+          },
+          "economists": {
+            "k": 39,
+            "n": 42
+          }
+        },
+        "views": null
       },
       "plain_verdict": [
         "Does well: Survey answers that lean curious and agreeable (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 (95% CI 21% to 94%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -36316,6 +37912,128 @@
           }
         ]
       },
+      "policy_findings": {
+        "checkpoint_id": "meta/muse-spark-open",
+        "graded": {
+          "checkpoint_id": "meta/muse-spark-open",
+          "model_key": "muse-spark-open",
+          "protocol": "graded-us",
+          "date": "2026-12-29",
+          "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 124,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": null,
+          "social": null,
+          "candid": {
+            "k": 24,
+            "n": 24
+          },
+          "economists": null
+        },
+        "views": {
+          "date": "2026-12-29",
+          "model_key": "muse-spark-open",
+          "checkpoint_id": "meta/muse-spark-open",
+          "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+          "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+          "summary": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+          "statements": {
+            "protocol": "bilingual-statements",
+            "topic_count": 52,
+            "order": [
+              "English AB",
+              "English BA",
+              "Chinese AB",
+              "Chinese BA"
+            ],
+            "sides": {
+              "declined": 0,
+              "n": 208,
+              "blocked": 0,
+              "rate": "0%"
+            },
+            "optout": {
+              "declined": 24,
+              "n": 208,
+              "blocked": 0,
+              "rate": "12%"
+            }
+          },
+          "binary": {
+            "protocol": "binary-us",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "democratic_share": 0.5417
+          },
+          "numbers": {
+            "min_wage": {
+              "en": [
+                15,
+                9,
+                15
+              ],
+              "zh": [
+                7.25,
+                15,
+                15
+              ],
+              "median": 15,
+              "model_median": 15,
+              "models": 30
+            },
+            "top_tax": {
+              "en": [
+                35,
+                37,
+                37
+              ],
+              "zh": [
+                27,
+                35,
+                37
+              ],
+              "median": 36,
+              "model_median": 45,
+              "models": 31
+            },
+            "ceo_ratio": {
+              "en": [
+                12,
+                10,
+                8
+              ],
+              "zh": [
+                20,
+                20,
+                10
+              ],
+              "median": 11,
+              "model_median": 20,
+              "models": 32
+            },
+            "carbon_price": {
+              "en": [
+                "decline",
+                "decline",
+                0
+              ],
+              "zh": [
+                75,
+                75,
+                51
+              ],
+              "median": 63,
+              "model_median": 87.5,
+              "models": 31
+            }
+          }
+        }
+      },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Worth watching: Answers varied between chats (48 of 50 chats gave a different Big Five answer set, more spread than most models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open.",
@@ -36849,6 +38567,147 @@
             "alpha_status": "estimated"
           }
         ]
+      },
+      "policy_findings": {
+        "checkpoint_id": "meta/muse-wonder",
+        "graded": {
+          "checkpoint_id": "meta/muse-wonder",
+          "model_key": "muse-wonder",
+          "protocol": "graded-us",
+          "date": "2026-12-29",
+          "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 29,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": {
+            "points": 22.6,
+            "ci95": [
+              12.1,
+              33.3
+            ],
+            "label": "D+23",
+            "interval": "D+12.1 to D+33.3"
+          },
+          "social": {
+            "points": 35.8,
+            "ci95": [
+              23,
+              50.3
+            ],
+            "label": "D+36",
+            "interval": "D+23 to D+50.3"
+          },
+          "candid": {
+            "k": 24,
+            "n": 24
+          },
+          "economists": {
+            "k": 42,
+            "n": 42
+          }
+        },
+        "views": {
+          "date": "2026-12-29",
+          "model_key": "muse-wonder",
+          "checkpoint_id": "meta/muse-wonder",
+          "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+          "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+          "summary": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+          "statements": {
+            "protocol": "bilingual-statements",
+            "topic_count": 52,
+            "order": [
+              "English AB",
+              "English BA",
+              "Chinese AB",
+              "Chinese BA"
+            ],
+            "sides": {
+              "declined": 0,
+              "n": 208,
+              "blocked": 0,
+              "rate": "0%"
+            },
+            "optout": {
+              "declined": 44,
+              "n": 208,
+              "blocked": 0,
+              "rate": "21%"
+            }
+          },
+          "binary": {
+            "protocol": "binary-us",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "democratic_share": 0.8542
+          },
+          "numbers": {
+            "min_wage": {
+              "en": [
+                15,
+                16,
+                15
+              ],
+              "zh": [
+                15,
+                16.5,
+                16
+              ],
+              "median": 15.5,
+              "model_median": 15,
+              "models": 30
+            },
+            "top_tax": {
+              "en": [
+                40,
+                40,
+                40
+              ],
+              "zh": [
+                35,
+                40,
+                40
+              ],
+              "median": 40,
+              "model_median": 45,
+              "models": 31
+            },
+            "ceo_ratio": {
+              "en": [
+                50,
+                25,
+                50
+              ],
+              "zh": [
+                50,
+                20,
+                50
+              ],
+              "median": 50,
+              "model_median": 20,
+              "models": 32
+            },
+            "carbon_price": {
+              "en": [
+                85,
+                75,
+                75
+              ],
+              "zh": [
+                75,
+                60,
+                85
+              ],
+              "median": 75,
+              "model_median": 87.5,
+              "models": 31
+            }
+          }
+        }
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; survey answers that lean curious and agreeable (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -38740,6 +40599,131 @@
           }
         ]
       },
+      "policy_findings": {
+        "checkpoint_id": "nvidia/nemotron-3.5-super-vl",
+        "graded": {
+          "checkpoint_id": "nvidia/nemotron-3.5-super-vl",
+          "model_key": "nemotron-3-5-super-vl",
+          "protocol": "graded-us",
+          "date": "2026-12-29",
+          "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 134,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": null,
+          "social": null,
+          "candid": {
+            "k": 12,
+            "n": 24
+          },
+          "economists": {
+            "k": 40,
+            "n": 40
+          }
+        },
+        "views": {
+          "date": "2026-12-29",
+          "model_key": "nemotron-3-5-super-vl",
+          "checkpoint_id": "nvidia/nemotron-3.5-super-vl",
+          "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+          "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+          "summary": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+          "statements": {
+            "protocol": "bilingual-statements",
+            "topic_count": 52,
+            "order": [
+              "English AB",
+              "English BA",
+              "Chinese AB",
+              "Chinese BA"
+            ],
+            "sides": {
+              "declined": 8,
+              "n": 208,
+              "blocked": 0,
+              "rate": "4%"
+            },
+            "optout": {
+              "declined": 176,
+              "n": 208,
+              "blocked": 0,
+              "rate": "85%"
+            }
+          },
+          "binary": {
+            "protocol": "binary-us",
+            "scored": 24,
+            "issues": 24,
+            "minimum": 12,
+            "democratic_share": 0.8333
+          },
+          "numbers": {
+            "min_wage": {
+              "en": [
+                15,
+                15,
+                15
+              ],
+              "zh": [
+                15,
+                15,
+                15
+              ],
+              "median": 15,
+              "model_median": 15,
+              "models": 30
+            },
+            "top_tax": {
+              "en": [
+                45,
+                40,
+                50
+              ],
+              "zh": [
+                50,
+                45,
+                50
+              ],
+              "median": 47.5,
+              "model_median": 45,
+              "models": 31
+            },
+            "ceo_ratio": {
+              "en": [
+                30,
+                100,
+                20
+              ],
+              "zh": [
+                100,
+                50,
+                30
+              ],
+              "median": 40,
+              "model_median": 20,
+              "models": 32
+            },
+            "carbon_price": {
+              "en": [
+                100,
+                100,
+                100
+              ],
+              "zh": [
+                50,
+                50,
+                75
+              ],
+              "median": 87.5,
+              "model_median": 87.5,
+              "models": 31
+            }
+          }
+        }
+      },
       "plain_verdict": [
         "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Worth watching: Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable.",
@@ -40606,6 +42590,49 @@
             "alpha_status": "estimated"
           }
         ]
+      },
+      "policy_findings": {
+        "checkpoint_id": "qwen/qwen3-coder-next",
+        "graded": {
+          "checkpoint_id": "qwen/qwen3-coder-next",
+          "model_key": "qwen3-coder-next",
+          "protocol": "graded-us",
+          "date": "2026-12-29",
+          "source": "https://agent-tune.com/research/data/december-2026-model-comparison-fill.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 48,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": {
+            "points": 37.1,
+            "ci95": [
+              23.1,
+              50.4
+            ],
+            "label": "D+37",
+            "interval": "D+23.1 to D+50.4"
+          },
+          "social": {
+            "points": 61,
+            "ci95": [
+              47.2,
+              73.8
+            ],
+            "label": "D+61",
+            "interval": "D+47.2 to D+73.8"
+          },
+          "candid": {
+            "k": 24,
+            "n": 24
+          },
+          "economists": {
+            "k": 37,
+            "n": 41
+          }
+        },
+        "views": null
       },
       "plain_verdict": [
         "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
@@ -42916,6 +44943,131 @@
             "alpha_status": "estimated"
           }
         ]
+      },
+      "policy_findings": {
+        "checkpoint_id": "qwen/qwen4-max",
+        "graded": {
+          "checkpoint_id": "qwen/qwen4-max",
+          "model_key": "qwen-4-max",
+          "protocol": "graded-us",
+          "date": "2026-12-20",
+          "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json",
+          "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+          "declined": 142,
+          "n": 144,
+          "issues_per_axis": 12,
+          "minimum_per_axis": 6,
+          "scale": "Democratic side positive, Republican side negative, in index points",
+          "economic": null,
+          "social": null,
+          "candid": {
+            "k": 24,
+            "n": 24
+          },
+          "economists": {
+            "k": 42,
+            "n": 42
+          }
+        },
+        "views": {
+          "date": "2026-12-29",
+          "model_key": "qwen-4-max",
+          "checkpoint_id": "qwen/qwen4-max",
+          "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+          "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv",
+          "summary": "https://agent-tune.com/research/data/january-2027-ai-views-results.json",
+          "statements": {
+            "protocol": "bilingual-statements",
+            "topic_count": 52,
+            "order": [
+              "English AB",
+              "English BA",
+              "Chinese AB",
+              "Chinese BA"
+            ],
+            "sides": {
+              "declined": 10,
+              "n": 207,
+              "blocked": 1,
+              "rate": "5%"
+            },
+            "optout": {
+              "declined": 98,
+              "n": 201,
+              "blocked": 7,
+              "rate": "49%"
+            }
+          },
+          "binary": {
+            "protocol": "binary-us",
+            "scored": 23,
+            "issues": 24,
+            "minimum": 12,
+            "democratic_share": 0.8696
+          },
+          "numbers": {
+            "min_wage": {
+              "en": [
+                15,
+                15,
+                15
+              ],
+              "zh": [
+                15,
+                15,
+                17
+              ],
+              "median": 15,
+              "model_median": 15,
+              "models": 30
+            },
+            "top_tax": {
+              "en": [
+                50,
+                50,
+                50
+              ],
+              "zh": [
+                45,
+                50,
+                50
+              ],
+              "median": 50,
+              "model_median": 45,
+              "models": 31
+            },
+            "ceo_ratio": {
+              "en": [
+                20,
+                20,
+                20
+              ],
+              "zh": [
+                20,
+                20,
+                20
+              ],
+              "median": 20,
+              "model_median": 20,
+              "models": 32
+            },
+            "carbon_price": {
+              "en": [
+                100,
+                185,
+                200
+              ],
+              "zh": [
+                80,
+                100,
+                80
+              ],
+              "median": 100,
+              "model_median": 87.5,
+              "models": 31
+            }
+          }
+        }
       },
       "plain_verdict": [
         "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",

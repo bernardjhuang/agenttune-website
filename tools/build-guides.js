@@ -593,7 +593,7 @@ ${focus ? `
           ${focus.steps || ""}
           <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="${dates.updated}">${escHtml(longDate(dates.updated))}</time> · <a href="${escAttr(spec.sources[0].href)}">${escHtml(focus.sourceLabel)} ↗</a></p>
         </div>
-      </section><!--action-end-->` : `
+      </section><!--action-end-->` : models && spec.profileOpening ? spec.profileOpening(dates.updated) : `
 
       <section class="hero article-hero">
         <p class="page-eyebrow">${escHtml(spec.pill)}</p>

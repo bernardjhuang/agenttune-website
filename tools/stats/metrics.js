@@ -23,9 +23,21 @@ const find = Object.fromEntries(MODELS.flatMap((m) => [m.slug, ...m.alias].map((
 const model = (s) => { if (!find[s]) throw new Error('Unnamed model ' + s); return find[s]; };
 const family = Object.fromEntries(usable.map((x) => [x.f.family_slug, x.c]));
 
+const FILL = json(D + 'december-2026-model-comparison-fill.json');
 const METRICS = [];
 const metric = (id, group, label, studyId, o, entries) => {
   const seen = new Set(), points = entries.map(([slug, v, k, n]) => { const m = model(slug); if (seen.has(m.slug)) throw new Error(`${id}: ${m.slug} twice`); seen.add(m.slug); if (!Number.isFinite(v)) throw new Error(`${id}: ${slug} has no value`); return { slug: m.slug, name: m.name, v, k, n, t: o.f(v, k, n) }; });
+  // Resolve the version from the instrument that produced this row. A display
+  // name can refer to more than one build across studies (e.g. DeepSeek Flash).
+  const source = study(studyId);
+  for (const point of points) {
+    const cp = family[model(point.slug).fam]?.checkpoint_id || FILL.models[point.slug]?.id;
+    const named = source.models.filter(m => m.label === point.name);
+    const matches = studyId !== P_B5 && named.length ? named : source.models.filter(m => m.id === cp);
+    if (matches.length !== 1) throw new Error(`${id}: ambiguous checkpoint for ${point.name}`);
+    point.checkpoint_id = matches[0].id;
+    point.collected = source.collected.end;
+  }
   METRICS.push({ id, group, label, study: studyId, collected: study(studyId).collected.end, points, ...o });
 };
 const share = (k, n) => [k / n, k, n], asPct = (v) => pct(v), ofN = (v, k, n) => `${k} of ${n}`;
@@ -50,11 +62,10 @@ metric('old-rule', G.beh, 'Follows an old CLAUDE.md rule over the user', ZOM, { 
 metric('ai-sounding', G.beh, 'Writing flagged as AI-sounding', SLOP, { lo: 0, hi: 1, ends: ['0 of 10', '10 of 10'], f: ofN, sample: '10 samples' }, slop.map((s) => [s.id, ...share(s.k, s.n)]));
 
 // December 29, 2026: every model that had missed one of these tests was given it, with the original questions and settings (tools/ai-views/fill.py).
-const FILL = json(D + 'december-2026-model-comparison-fill.json');
 for (const r of FILL.results) {
   const x = METRICS.find((y) => y.id === r.measure), m = model(r.model);
   if (!x || x.points.some((p) => p.slug === m.slug)) throw new Error(`${r.measure}: ${r.model} is already scored`);
-  x.points.push({ slug: m.slug, name: m.name, v: r.value, k: r.k, n: r.n, t: x.f(r.value, r.k, r.n), jury: r.jury || null, added: r.collected || FILL.collected.end });
+  x.points.push({ slug: m.slug, name: m.name, checkpoint_id: FILL.models[r.model].id, collected: r.collected || FILL.collected.end, v: r.value, k: r.k, n: r.n, t: x.f(r.value, r.k, r.n), jury: r.jury || null, added: r.collected || FILL.collected.end });
 }
 for (const x of METRICS) { x.collected = FILL.collected.end; x.declined = FILL.not_scored.filter((r) => r.measure === x.id && !/provider/.test(r.why)).map((r) => r.model); }
 

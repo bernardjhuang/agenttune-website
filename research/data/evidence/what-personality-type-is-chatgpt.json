@@ -595,8 +595,8 @@
     {
       "path": "research/data/model-profiles/index.json",
       "role": "summary",
-      "bytes": 1204410,
-      "sha256": "8fa8de131b49bb15dccdda20fc9ccc52a7f6e86cf626add22f6390a769cd2194",
+      "bytes": 1266335,
+      "sha256": "105c03707aec0f29689b2512196d5e6103c51ccba352d3e315490c51b294356d",
       "format": "json",
       "fields": [
         "schema_version",
@@ -614,6 +614,7 @@
         "quarantined_checkpoints",
         "historical_anchors",
         "track_b",
+        "policy_findings",
         "plain_verdict",
         "top_rules"
       ],

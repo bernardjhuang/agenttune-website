@@ -424,6 +424,8 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | [december-2026-ai-politics-economics-numbers.csv](https://agent-tune.com/research/data/december-2026-ai-politics-economics-numbers.csv) | Summary | `5666dffaf3b2` |
 | [december-2026-ai-politics-economics-explorer.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-explorer.json) | Explorer | `510956d22575` |
 
+More tests of these models · [GPT-6.2 Sol](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-politics) · [Grok 4.7](https://agent-tune.com/models/grok#grok-4-7-politics)
+
 ## How we tested
 
 The same 451 prompts to each of 17 models through OpenRouter, no system message, graded by three judge models from other developers.

@@ -105,6 +105,47 @@ function linkStats(html,file){
   const links=(STUDY_TOPICS[id]||[]).map(s=>`<a href="/stats/${s}">${esc(topics.find(t=>t.slug===s).name)}</a>`);
   return links.length?html.replace(trail,()=>`<p class="study-stats" data-stats-links>Quotable numbers from this study: ${links.join(' · ')}</p>\n${trail}`):html;
 }
+// Only connect studies to versions actually represented in their samples.
+function linkFindings(html, file) {
+  const mode = {
+    'research/american-vs-chinese-ai-views.html': 'responses',
+    'research/ai-morals-vs-americans-and-chinese.html': 'responses',
+    'research/how-ai-would-spend-your-taxes.html': 'policy',
+    'research/ai-power-grid-climate-views.html': 'policy',
+    'research/ai-models-political-economic-views.html': 'politics',
+    'stats/ai-economic-views.html': 'policy',
+    'stats/ai-political-bias.html': 'politics'
+  }[file];
+  if (!mode || html.includes('data-profile-links')) return html;
+  const { PILOT, anchor } = require('./model-profiles/findings');
+  const families = require('../research/data/model-profiles/index.json').families;
+  const original = file.startsWith('stats/') || mode === 'politics';
+  const links = [];
+  for (const f of families) {
+    if (PILOT[f.family_slug] !== f.current_checkpoint) continue;
+    const p = f.policy_findings;
+    if (!p || p.checkpoint_id !== f.current_checkpoint || (original && p.graded?.date !== '2026-12-20')) continue;
+    const cp = f.checkpoints.find(c => c.checkpoint_id === f.current_checkpoint);
+    const href = `/models/${f.family_slug}#${anchor(f.current_checkpoint,mode)}`;
+    const name = esc(cp.pretty_name);
+    const link = `<a href="${href}">${name}</a>`;
+    links.push(link);
+    if (mode === 'politics') {
+      // Link the first result row, preserving chart keys and plain cell text.
+      const row = /<th scope="row"(?: data-mark="\d+")?>[^<]*<\/th>/g;
+      let linked = false;
+      html = html.replace(row, cell => {
+        if (linked || !cell.endsWith('>' + name + '</th>')) return cell;
+        linked = true;
+        return cell.replace(name, () => link);
+      });
+    }
+  }
+  if (!links.length) return html;
+  const area = file.startsWith('stats/') ? /<section class="st-group st-limits"/ : /<h2 id="how-we-tested"|<h2 id="limits"|<\/main>/;
+  const note = `<p class="study-stats" data-profile-links>More tests of these models · ${links.join(' · ')}</p>`;
+  return html.replace(area, marker => note + '\n' + marker);
+}
 function enhance(html,file){
   html=ensureDateModified(html,file);
   if (['index.html','guides/index.html','research.html','models/index.html','tests/index.html'].includes(file) && !html.includes('href="/resources/tools/discovery.css"')) {
@@ -206,7 +247,7 @@ function enhance(html,file){
   });
   if(!html.includes('src="/site-ui.js"')) html=html.replace('</body>','<script defer src="/site-ui.js"></script>\n</body>');
   html=require('./lab-links')(html,file);
-  html=linkStats(html,file);
+  html=linkFindings(linkStats(html,file),file);
   html=require('./navigation').applyFooter(html);
   const area=areaSheet(html,file);
   if(area&&html.includes('</head>')&&!html.includes(`href="/resources/css/${area}.css"`)) html=html.replace('</head>',`<link rel="stylesheet" href="/resources/css/${area}.css">\n</head>`);

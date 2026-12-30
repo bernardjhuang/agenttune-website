@@ -144,6 +144,11 @@ function tileWarnings(ev, spec) {
     const t = spec.keyFindings[h.finding]; if (!t) continue;
     const text = `${t.value} ${t.label} ${t.note || ''}`;
     const forms = numberForms(h);
+    // Some survey tiles print a whole percent. Require the percent sign
+    // so a sample count or a year cannot match a rounded proportion.
+    if (h.scale === 'percent' && Number.isFinite(h.value)) {
+      forms.push(fixedHalfEven(Math.abs(h.value), 0, 2) + '%');
+    }
     const kOfN = (h.metric === 'rate' && Number.isInteger(h.k) && Number.isInteger(h.n))
       ? new RegExp('(?<![\\d.])' + h.k + '\\s*(?:of|/)\\s*' + h.n + '(?![\\d])').test(text) : false;
     const found = kOfN || forms.some(f => new RegExp('(?<![\\d.])' + f.replace('.', '\\.') + '(?![\\d])').test(text));
@@ -442,8 +447,12 @@ function build() {
   for (const p of all.sort()) {
     if (p === 'research/data/MANIFEST.json' || !approved.has(p)) continue;
     const known = infoByPath.get(p);
-    const note = FILE_NOTES[p];
-    let role = known ? known.role : null;
+    const profile = p.startsWith('research/data/model-findings/') ? readJson(path.join(ROOT, p)) : null;
+    const note = profile ? {
+      description: `${profile.name} policy results by tested version. Includes ${profile.topics.length} bilingual statement pairs in both orders, numeric proposals, U.S. issue coverage and links to cite each finding.`,
+      studies: [profile.views, profile.graded, profile.rules].filter(Boolean).map(x => new URL(x.study).pathname.split('/').pop())
+    } : FILE_NOTES[p];
+    let role = profile ? 'derived' : known ? known.role : null;
     if (!role) {
       if (p === 'research/data/studies.json' || p.startsWith('research/data/evidence/')) role = 'derived';
       else if (p.startsWith('research/data/rejudge/')) role = 'rejudge';

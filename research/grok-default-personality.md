@@ -11,7 +11,7 @@ Runs in your browser. OpenRouter archive · November 26, 2026.
 
 - [Change Grok’s personality: 8 prompts](https://agent-tune.com/guides/grok-personality-settings)
 - [Grok Bot characters: 16 to copy](https://agent-tune.com/guides/grokbot-personality)
-- [Grok personality: what it’s like to work with](https://agent-tune.com/models/grok)
+- [Grok 4.7](https://agent-tune.com/models/grok)
 
 ## Is Grok sarcastic by default?
 
