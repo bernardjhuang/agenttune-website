@@ -96,7 +96,18 @@ npm run deploy          # runs npm test && npm run build && wrangler pages deplo
 git push origin main
 ```
 
-Every `301` redirect rule and `.md` rewrite is emitted deterministically into `_redirects` and `dist/_redirects` (with zero multi-hop chains verified by `checks/consolidation.test.js`).
+Path redirects and `.md` rewrites for Pages are emitted deterministically into `_redirects` and `dist/_redirects` (with zero multi-hop chains verified by `checks/consolidation.test.js`).
+
+### Production crawler checks
+
+Run `node tools/check-crawler-access.mjs` after publishing or changing Cloudflare rules. It checks the live crawler policy, sitemap, sample profiles, Markdown and redirects from all three alternate origins. For a sitemap URL requested as Markdown, middleware drops the standalone download’s `noindex` header. Direct `.md` files and excluded pages retain it. Use Cloudflare Analytics to check actual traffic by verified bot category, status and security action. The smoke test identifies itself as AgentTune. [Cloudflare Pages can reject generic Python clients with error 1010](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/).
+
+Only `http://www.agent-tune.com/*` uses the separate redirect Worker. Plain HTTP on that host previously returned 522 before reaching Pages. The Worker redirects directly to HTTPS on the apex, preserving path and query. HTTPS on www and HTTP on the apex already redirect at the edge. Deploy the Worker only when changing that route or its code.
+
+```sh
+npx wrangler deploy --config workers/www-redirect/wrangler.toml
+node tools/check-crawler-access.mjs
+```
 
 ## License
 

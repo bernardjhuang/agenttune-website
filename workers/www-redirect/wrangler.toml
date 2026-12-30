@@ -1,0 +1,8 @@
+name = "agent-tune-www-redirect"
+main = "index.mjs"
+compatibility_date = "2026-05-26"
+workers_dev = false
+preview_urls = false
+
+# HTTPS www already redirects at the edge. Only plain HTTP was reaching a 522.
+route = { pattern = "http://www.agent-tune.com/*", zone_name = "agent-tune.com" }

@@ -47,6 +47,28 @@ function withVaryAccept(headers) {
   return next;
 }
 
+// Only the standalone .md copy should inherit the download's noindex.
+// The Pages asset binding and its sitemap belong to the same deployment.
+const sitemapPaths = new WeakMap();
+
+async function isPublicPage(assets, url) {
+  if (url.origin !== 'https://agent-tune.com') return false;
+  let paths = sitemapPaths.get(assets);
+  if (!paths) {
+    try {
+      const sitemap = await assets.fetch(new Request(new URL('/sitemap.xml', url)));
+      if (!sitemap.ok) return false;
+      const xml = await sitemap.text();
+      paths = new Set(Array.from(xml.matchAll(/<loc>https:\/\/agent-tune\.com(\/[^<]*)<\/loc>/g), m => m[1]));
+      if (paths.size) sitemapPaths.set(assets, paths);
+    } catch {
+      // A failed sitemap lookup must not hide the content or expose an excluded page.
+      return false;
+    }
+  }
+  return paths.has(url.pathname);
+}
+
 export async function onRequest(context) {
   const { request, env, next } = context;
   const method = (request.method || 'GET').toUpperCase();
@@ -61,6 +83,9 @@ export async function onRequest(context) {
         const buf = await mdRes.arrayBuffer();
         const approxTokens = Math.max(1, Math.ceil(buf.byteLength / 4));
         const headers = withVaryAccept(mdRes.headers);
+        if (headers.get('x-robots-tag') === 'noindex' && await isPublicPage(env.ASSETS, url)) {
+          headers.delete('x-robots-tag');
+        }
         headers.set('content-type', 'text/markdown; charset=utf-8');
         headers.set('content-location', mdPath);
         headers.set('x-markdown-tokens', String(approxTokens));
