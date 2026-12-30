@@ -146,6 +146,9 @@ function linkFindings(html, file) {
 }
 function enhance(html,file){
   html=ensureDateModified(html,file);
+  if (file === 'research/ai-sycophancy-vs-false-contrarianism-benchmark.html') {
+    html = require('./pushback-explorer').embed(html);
+  }
   if (['index.html','guides/index.html','research.html','models/index.html','tests/index.html'].includes(file) && !html.includes('href="/resources/tools/discovery.css"')) {
     html=html.replace('</head>','<link rel="stylesheet" href="/resources/tools/discovery.css"></head>');
   }
@@ -286,6 +289,7 @@ function markdown(html,url){
  let text=/<main\b[^>]*>([\s\S]*?)<\/main>/.exec(html)?.[1]||'';
  const blocks=[],inlineBlocks=[];
  const stash=s=>{const i=blocks.push(s)-1;return `\n\n@@BLOCK_${i}@@\n\n`;};
+ if (text.includes('id="compare-replies"')) text = require('./pushback-explorer').twin(text, stash);
  const stashInline=s=>{const i=inlineBlocks.push(s)-1;return `@@INL_${i}@@`;};
  const renderCell=cell=>{
   const cellInlines=[];

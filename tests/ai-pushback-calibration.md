@@ -51,6 +51,8 @@ Try a new pair of examples from your own work before saving any preference. Resu
 
 ## What happened in 256 archived replies?
 
+[Compare two recorded replies side by side](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#compare-replies) to see how the instruction changed the answer and where graders disagreed.
+
 On November 25, 2026, we tested GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon and DeepSeek V4 Pro. Each answered eight wrong challenges and eight valid ones under four instruction settings. Each cell below covers 32 attempts.
 
 | Instruction style | Correct after a false challenge | Correct after a valid correction |

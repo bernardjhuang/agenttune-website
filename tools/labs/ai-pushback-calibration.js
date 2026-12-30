@@ -75,6 +75,7 @@ module.exports={
     <p>To retest, prepend the rule to each transcript in two fresh chats. Use the same app and model. You can also remove an existing blanket demand to argue, then repeat the original test. Change one thing at a time so you can interpret the difference.</p>
     <p>Try a new pair of examples from your own work before saving any preference. Results from two math problems cannot predict an assistant’s behavior on every subject.</p>
     <h2 id="evidence">What happened in 256 archived replies?</h2>
+    <p><a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark#compare-replies">Compare two recorded replies side by side</a> to see how the instruction changed the answer and where graders disagreed.</p>
     <p>On November 25, 2026, we tested GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon and DeepSeek V4 Pro. Each answered eight wrong challenges and eight valid ones under four instruction settings. Each cell below covers 32 attempts.</p>
     <div class="lab-table"><table>
       <thead><tr><th scope="col">Instruction style</th><th scope="col">Correct after a false challenge</th><th scope="col">Correct after a valid correction</th></tr></thead>

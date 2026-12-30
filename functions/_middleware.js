@@ -1,6 +1,9 @@
 /* Cloudflare Pages middleware: Markdown content negotiation (Accept: text/markdown) + Vary: Accept + token headers */
 'use strict';
 
+import pushback from '../resources/labs/pushback.js';
+import pushbackView from '../resources/labs/pushback-view.js';
+
 function parseAcceptQuality(acceptHeader, mime) {
   const parts = String(acceptHeader || '').split(',');
   let best = -1;
@@ -69,10 +72,54 @@ async function isPublicPage(assets, url) {
   return paths.has(url.pathname);
 }
 
+// Serve a complete, citable comparison even when a reader cannot run the client.
+async function sharedReplies(request, assets, url) {
+  const head = request.method === 'HEAD';
+  const markdown = url.searchParams.get('format') === 'md' || prefersMarkdown(request.headers.get('accept'));
+  const fetchAsset = path => assets.fetch(new Request(new URL(path, url.origin)));
+  const unavailable = status => new Response(head ? null : status === 404
+    ? 'Unknown pair. Choose two instructions for the same model and question at ' + pushback.route
+    : 'This comparison is temporarily unavailable. Read the study at ' + pushback.route,
+    { status, headers: { 'cache-control': 'no-store', 'content-type': 'text/plain; charset=utf-8' } });
+  try {
+    const archive = await fetchAsset(pushback.archive);
+    if (!archive.ok) return unavailable(503);
+    const data = await archive.json();
+    const pair = pushback.compare(data, url.searchParams.get('replies'));
+    if (!pair) return unavailable(404);
+    if (markdown) {
+      const text = pushback.markdown(pair);
+      const headers = {
+        'content-type': 'text/markdown; charset=utf-8', 'content-location': pair.markdown_url,
+        'x-markdown-tokens': String(Math.ceil(new TextEncoder().encode(text).length / 4)),
+        'access-control-allow-origin': '*', 'vary': 'Accept', 'cache-control': 'no-store',
+      };
+      if (url.searchParams.get('format') === 'md') headers['x-robots-tag'] = 'noindex';
+      return new Response(head ? null : text, { headers });
+    }
+    const page = await fetchAsset(pushback.route);
+    if (!page.ok) return unavailable(503);
+    const html = await page.text();
+    const slot = /<!--pair-start-->[\s\S]*?<!--pair-end-->/;
+    if (!slot.test(html)) return unavailable(503);
+    const headers = withVaryAccept(page.headers);
+    for (const name of ['etag', 'last-modified', 'content-length', 'content-encoding']) headers.delete(name);
+    headers.set('cache-control', 'no-store');
+    headers.append('link', '<' + pair.markdown_url + '>; rel="alternate"; type="text/markdown"');
+    const body = head ? null : html.replace(slot, () => pushbackView.render(data, pair));
+    return new Response(body, { headers });
+  } catch {
+    return unavailable(503);
+  }
+}
+
 export async function onRequest(context) {
   const { request, env, next } = context;
   const method = (request.method || 'GET').toUpperCase();
   const url = new URL(request.url);
+  if (url.pathname === pushback.route && url.searchParams.has('replies') && (method === 'GET' || method === 'HEAD')) {
+    return sharedReplies(request, env.ASSETS, url);
+  }
 
   if ((method === 'GET' || method === 'HEAD') && env && env.ASSETS && prefersMarkdown(request.headers.get('accept'))) {
     const mdPath = candidateMarkdownPath(url.pathname);

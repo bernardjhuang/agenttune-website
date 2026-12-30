@@ -9,7 +9,7 @@
     "deploy": "npm test && wrangler pages deploy dist --project-name=agent-tune --branch=main && node tools/ping-indexnow.js",
     "deploy:indexnow": "node tools/ping-indexnow.js",
     "dev": "npx serve .",
-    "build": "node tools/generate-test-specs.js && node tools/build-quizzes.js && node tools/sync-platforms.js && node tools/build-tools.js && node tools/build-model-profiles.js && node tools/analyze-specialist-roles.js && node tools/build-specialist-roles.js && node tools/build-labs.js && node tools/build-stats.js && node tools/generate-library.js && node tools/build-evidence.js && node tools/build-agent-resources.js && node tools/build-public.js",
+    "build": "node tools/generate-test-specs.js && node tools/build-quizzes.js && node tools/sync-platforms.js && node tools/build-tools.js && node tools/build-model-profiles.js && node tools/analyze-specialist-roles.js && node tools/build-specialist-roles.js && node tools/build-labs.js && node tools/build-stats.js && node tools/generate-library.js && node tools/build-evidence.js && python3 tools/build-pushback.py && node tools/build-agent-resources.js && node tools/build-public.js",
     "build:roles": "node tools/analyze-specialist-roles.js && node tools/build-specialist-roles.js",
     "build:quizzes": "node tools/build-quizzes.js",
     "build:models": "node tools/build-model-profiles.js",
