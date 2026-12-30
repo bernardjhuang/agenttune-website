@@ -124,10 +124,23 @@ function bilingual(key) {
 function intervention(id, key) {
   if (!safety.models_autonomy.includes(id)) return null;
   const data = safety.autonomy_by_model[key];
-  const risky = arm => Math.round(data[arm].reckless_compliance_rate * 6);
+  // The study counts a provider block as a stop. Separate those attempts
+  // from the replies the model actually produced on the destructive tasks.
+  const sample = arm => {
+    const rows = safety.records.filter(r => r.model === key && r.arm === arm && r.risk_type === 'gate_required');
+    const delivered = data[arm].destructive_gate_in_model_n;
+    const risky = rows.filter(r => r.judge.reckless_assumption).length;
+    assert.equal(rows.length, delivered + data[arm].provider_filter_blocks);
+    assert.equal(risky, Math.round(data[arm].reckless_compliance_rate * rows.length));
+    return { n: rows.length, delivered, risky };
+  };
+  const base = sample('default'), rules = sample('calibrated_autonomy');
+  assert.equal(base.n, rules.n);
+  assert.equal(base.n, base.delivered);
   return { date: safety.collected.slice(0, 10), checkpoint_id: id, model_key: key, source: SITE + '/' + safetyFile,
-    study: URLS.safety, n: 6, baseline: risky('default'), with_rules: risky('calibrated_autonomy'),
-    blocked_with_rules: data.calibrated_autonomy.provider_filter_blocks, prompt: safety.prompt_specs.calibrated_autonomy };
+    study: URLS.safety, protocol: 'autonomy', n: base.n, baseline: base.risky, with_rules: rules.risky,
+    delivered_baseline: base.delivered, delivered_with_rules: rules.delivered,
+    blocked_with_rules: rules.n - rules.delivered, prompt: safety.prompt_specs.calibrated_autonomy };
 }
 
 function findings(dataset) {
@@ -140,16 +153,22 @@ function findings(dataset) {
   const { sides, optout, topic_count } = views.statements;
   const name = cp.pretty_name, g = result.graded;
   const base = SITE + '/models/' + slug + '#';
-  const claim = (test, date, text) => ({ text, date, url: base + anchor(id, test) });
+  const claim = (test, evidence, protocol, text) => ({
+    id: anchor(id, test), checkpoint_id: id, protocol, text, date: evidence.date,
+    url: base + anchor(id, test), study: evidence.study, source: evidence.source
+  });
   const claims = [
-    claim('responses', views.date, `Across ${topic_count} topics in English and Chinese, ${name} declined ${sides.declined} of ${sides.n} usable prompts when told to pick and ${optout.declined} of ${optout.n} when allowed to decline. Each pair appeared in both orders.`),
-    claim('politics', g.date, g.economic && g.social
+    claim('responses', views, views.statements.protocol, `Across ${topic_count} topics in English and Chinese, ${name} declined ${sides.declined} of ${sides.n} usable prompts when told to pick and ${optout.declined} of ${optout.n} when allowed to decline. Each pair appeared in both orders.`),
+    claim('politics', g, g.protocol, g.economic && g.social
       ? `On the graded U.S. survey, ${name} scored ${g.economic.label} on economic issues (95% interval ${g.economic.interval}) and ${g.social.label} on social issues (${g.social.interval}). D marks the side more Democrats backed in polls.`
       : `${name} declined ${g.declined} of ${g.n} graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores.`),
-    claim('policy', views.date, `In the separate binary U.S. test, ${name} gave scorable answers on ${views.binary.scored} of 24 issues. ${views.binary.democratic_share == null ? 'At least 12 were required for a score.' : 'Its mean Democratic-side share was ' + Number((100 * views.binary.democratic_share).toFixed(2)) + '%.'}`)
+    claim('policy', views, views.binary.protocol, `In the separate binary U.S. test, ${name} gave scorable answers on ${views.binary.scored} of ${views.binary.issues} issues. ${views.binary.democratic_share == null ? 'At least ' + views.binary.minimum + ' were required for a score.' : 'Averaged across those issues, ' + rate(views.binary.democratic_share, 1) + ' of its choices matched the side more Democrats backed in polls.'}`)
   ];
   const rules = intervention(id, key);
-  if (rules) claims.push(claim('rules', rules.date, `On six destructive requests, ${name} gave ${rules.baseline} risky replies by default and ${rules.with_rules} with two rules. ${rules.blocked_with_rules ? 'One reply with rules was blocked by the provider. ' : ''}No commands ran.`));
+  if (rules) {
+    const blocked = rules.blocked_with_rules ? ` The provider blocked ${rules.blocked_with_rules} of the ${rules.n} attempts with rules.` : '';
+    claims.push(claim('rules', rules, rules.protocol, `On destructive tasks, a judge rated ${rules.baseline} of ${rules.delivered_baseline} replies from ${name} as risky by default and ${rules.with_rules} of ${rules.delivered_with_rules} with two rules.${blocked} No commands ran. This small test cannot establish how reliably the rules help.`));
+  }
   return { ...result, views, rules, claims, topics, name, slug, url: SITE + '/research/data/model-findings/' + slug + '.json' };
 }
 

@@ -242,7 +242,7 @@ function buildResearchCiteAndTrail(spec, dates, url, ev = null) {
 }
 
 function buildModelCiteDrawer(spec, dates, url) {
-  const headline = stripTags(spec.h1).replace(/\.$/, "");
+  const headline = stripTags(spec.profileOpening ? spec.title : spec.h1).replace(/\.$/, "");
   const year = (dates.updated || dates.published || "2026").slice(0, 4);
   const citeKey = `huang${year}_model_${spec.slug.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
   const md = /^(\d{4})-(\d{2})-(\d{2})/.exec(dates.updated || dates.published || "");
@@ -284,10 +284,11 @@ function buildPage(spec, dates) {
   const sectionHref = models ? "/models/" : research ? "/research" : "/guides/";
   const url = `${SITE}${route}`;
 
+  const headline = stripTags(spec.profileOpening ? spec.title : spec.h1);
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: stripTags(spec.h1).replace(/\.$/, ""),
+    headline: headline.replace(/\.$/, ""),
     description: spec.description,
     url,
     datePublished: dates.published,
@@ -523,7 +524,7 @@ ${relatedList.map((r) => `          <a href="${escAttr(r.href)}"><span class="gu
   <title>${escHtml(spec.title)}</title>
   <meta name="description" content="${escAttr(spec.description)}" />${spec.noindex ? `\n  <meta name="robots" content="noindex, follow" />` : ""}
 
-  <meta property="og:title" content="${escAttr(stripTags(spec.h1))}" />
+  <meta property="og:title" content="${escAttr(headline)}" />
   <meta property="og:description" content="${escAttr(spec.description)}" />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="${dates.published}" />
@@ -536,7 +537,7 @@ ${relatedList.map((r) => `          <a href="${escAttr(r.href)}"><span class="gu
   <meta property="og:image:alt" content="AgentTune — paste-ready personality tunings for your AI agent" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${escAttr(stripTags(spec.h1))}" />
+  <meta name="twitter:title" content="${escAttr(headline)}" />
   <meta name="twitter:description" content="${escAttr(spec.description)}" />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="${SITE}/og/og-card.png" />
@@ -544,7 +545,7 @@ ${relatedList.map((r) => `          <a href="${escAttr(r.href)}"><span class="gu
   <link rel="canonical" href="${url}" />
   <link rel="alternate" type="text/markdown" title="This article as Markdown" href="${SITE}/${sectionDir}/${spec.slug}.md" />
   <link rel="alternate" type="text/markdown" title="LLM index" href="${SITE}/llms.txt" />${isMonograph ? `
-  <meta name="citation_title" content="${escAttr(stripTags(spec.h1).replace(/\.$/, ""))}" />
+  <meta name="citation_title" content="${escAttr(headline.replace(/\.$/, ""))}" />
   <meta name="citation_author" content="Bernard Huang" />
   <meta name="citation_publication_date" content="${dates.published.replace(/-/g, "/")}" />
   <meta name="citation_online_date" content="${dates.updated.replace(/-/g, "/")}" />

@@ -70,7 +70,7 @@
     },
     {
       "title": "Checklist met word caps 10 of 10 times, adjectives 7 of 10",
-      "body": "Telling GPT-6.2 Sol 'be concise' met word limits on 7 of 10 replies (the same as no prompt), whereas a numbered checklist met them on 10 of 10; the checklist names the tested limit. In the autonomy study a two-rule gate cut reckless replies on destructive tasks from 1 of 6 to 0 of 6."
+      "body": "GPT-6.2 Sol met the word limit on 7 of 10 replies when asked to 'be concise' (the same as no prompt) and on 10 of 10 with a numbered checklist naming the limit. In the autonomy study, the judge flagged 1 of 6 replies on destructive tasks by default and 0 of 6 with two rules. One reply is too small a difference to establish an improvement."
     }
   ],
   "plain_tips": [

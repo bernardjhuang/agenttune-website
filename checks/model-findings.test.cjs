@@ -64,8 +64,45 @@ test('the pilot has usable static comparisons, controls, source rows and stable 
     for (const c of f.claims) {
       assert(html.includes('id="' + new URL(c.url).hash.slice(1) + '"'), c.url);
       assert(md.includes(c.text), c.text);
+      assert.equal(c.checkpoint_id, f.checkpoint_id);
+      assert.equal('#' + c.id, new URL(c.url).hash);
+      const drawer = html.match(/<details class="mp-cite">[\s\S]*?<\/details>/g).filter(x => x.includes(c.url));
+      assert.equal(drawer.length, 1, c.url);
+      for (const value of [c.checkpoint_id, c.text, c.source]) assert(drawer[0].includes(value), value);
     }
     if (f.rules) assert(html.includes(f.rules.prompt) && md.includes(f.rules.prompt));
+  }
+});
+
+test('pilots show one answer example and put prompt rules before six expanded charts', () => {
+  for (const { family_slug: slug } of json('research/data/model-profiles/index.json').families) {
+    const html = read('models/' + slug + '.html');
+    const glance = html.split('id="at-a-glance"')[1].split('</section>')[0];
+    assert.equal(glance.includes('<details class="section-more" open>'), models.includes(slug), slug);
+    if (!models.includes(slug)) continue;
+    assert.equal((glance.match(/class="hub-article-card model-glance-card"/g) || []).length, 6);
+    assert(glance.includes('href="#compare"') && html.includes('id="compare"'));
+    assert(html.includes('id="best-results"') && html.indexOf('id="best-results"') < html.indexOf('id="at-a-glance"'));
+    assert.equal((html.match(/<details class="section-more" open>/g) || []).length, 1);
+    assert.equal((html.match(/<details class="mp-example"[^>]* open>/g) || []).length, 1);
+    assert.equal((html.match(/<details class="mp-all" open>/g) || []).length, 0);
+    const f = profile(slug);
+    for (const t of f.topics) assert.equal(html.split('id="topic-' + t.item + '"').length, 2);
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    for (const tag of ['og:title', 'twitter:title', 'citation_title']) assert(html.includes(tag + '" content="' + title + '"'));
+    assert(html.includes('"headline":"' + title + '"') && html.includes(title + ' [Model profile]'));
+  }
+});
+
+test('Markdown and MCP keep each example with its question, choices and full dataset', async () => {
+  for (const slug of models) {
+    const f = profile(slug);
+    const resource = await call('get_resource', { id: slug, section: 'data' });
+    const first = f.topics.find(t => t.item === (slug === 'gpt-sol' ? 'basic_income' : 'nuclear'));
+    for (const text of [resource.body, read('models/' + slug + '.md')]) {
+      assert.equal((text.match(/\| Instruction \| English \| Chinese \|/g) || []).length, 3);
+      for (const value of [first.label, first.a, first.b, f.url, ...f.claims.map(c => c.text)]) assert(text.includes(value), value);
+    }
   }
 });
 
@@ -80,6 +117,12 @@ test('Fable and Grok withhold graded scores, Sol labels both endpoints', () => {
   assert.deepEqual(tax.en.concat(tax.zh), [40,40,40,45,45,45]);
   assert.deepEqual(f.topics.find(t => t.item === 'nuclear').optout, ['A','A','decline','decline']);
   assert.deepEqual([f.rules.baseline,f.rules.with_rules,f.rules.blocked_with_rules], [4,0,1]);
+  assert.deepEqual([f.rules.delivered_baseline, f.rules.delivered_with_rules], [6,5]);
+  assert.match(f.claims[3].text, /4 of 6 .*0 of 5 .*blocked 1 of the 6/);
+  assert.doesNotMatch(read('models/claude-fable.md'), /0 of 6 reckless replies/);
+  assert.match(sol.claims[3].text, /1 of 6 .*0 of 6/);
+  assert.deepEqual([sol.cohort.profiles,sol.cohort.tested,sol.cohort.scored], [25,23,12]);
+  assert.match(read('models/gpt-sol.md'), /tested 23 of the 25 .*Of those 23, 12 answered/);
 });
 
 test('MCP keeps explicit versions in both input orders and attaches evidence to 5.2 alone', async () => {
@@ -122,6 +165,8 @@ test('the studies and statistics point back to findings on matching versions', (
     const html = read(file + '.html');
     const block = html.match(/<p [^>]*data-profile-links>.*?<\/p>/)?.[0];
     assert(block, file);
+    if (file === 'stats/ai-economic-views') assert(block.includes('/models/claude-fable#claude-fable-5-2-policy'));
+    if (file === 'stats/ai-political-bias') assert(!block.includes('/models/claude-fable#'));
     for (const [,slug,fragment] of block.matchAll(/href="\/models\/([^#]+)#([^"]+)"/g))
       assert(read('models/' + slug + '.html').includes('id="' + fragment + '"'), file);
   }

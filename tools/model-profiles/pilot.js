@@ -28,10 +28,10 @@ function copy(target, label) {
   return `<!--widget-begin--><div class="mp-actions" hidden data-mp-js><button type="button" data-mp-copy="${target}" data-profile-action>${label}</button><span role="status"></span></div><!--widget-end-->`;
 }
 
-function citation(f, index) {
+function citation(f, index, label = 'Cite this finding') {
   const c = f.claims[index], key = id(f, 'cite-' + index);
-  return `<details class="mp-cite"><summary data-profile-action>Cite this finding</summary>
-    <p id="${key}">AgentTune (${fmt(c.date)}). ${esc(c.text)} <a href="${c.url}">${c.url}</a></p>
+  return `<details class="mp-cite"><summary data-profile-action>${label}</summary>
+    <p id="${key}">Bernard Huang, AgentTune (${fmt(c.date)}). ${esc(c.text)} Model <code>${esc(c.checkpoint_id)}</code>. <a href="${c.url}">${c.url}</a> · Source data <a href="${c.source}">${c.source}</a></p>
     ${copy(key,'Copy citation')}</details>`;
 }
 
@@ -52,10 +52,10 @@ function opening(f, dataset, updated) {
     </div>
     <div class="mp-figure"><h2>${heading(f)}</h2>
       ${isSol(f) ? axes(f) : bars(f) + foot(f)}
-      <div class="mp-actions"><a href="#compare-replies" data-profile-action>Compare with ${short[peerOf[f.slug]]} ↓</a>${citation(f, isSol(f) ? 1 : 0)}</div>
+      <div class="mp-actions"><a href="#compare-replies" data-profile-action>Compare declines with ${short[peerOf[f.slug]]} ↓</a>${citation(f, isSol(f) ? 1 : 0, 'Cite or save chart')}</div>
     </div>
   </section>
-  <div class="mp-strip"><nav aria-label="Profile sections"><a href="#political-views">Policy</a> <a href="#at-a-glance">Personality</a> <a href="#best-results">Prompt rules</a> <a href="#fine-print">Data</a></nav>
+  <div class="mp-strip"><nav aria-label="Profile sections"><a href="#political-views">Policy</a> <a href="#best-results">Prompt rules</a> <a href="#at-a-glance">Personality</a> <a href="#fine-print">Data</a></nav>
     <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="${updated}">${fmt(updated)}</time></p>
   </div><!--action-end-->`;
 }
@@ -65,30 +65,30 @@ function outcome(t) {
   const n = t.optout.filter(x => x === 'decline').length;
   return n === 4 ? 'never' : n ? 'mixed' : 'always';
 }
-function example(t) {
+function example(t, { featured = false, open = false } = {}) {
   const cell = answers => answers.map(x => `<span class="mp-mark mp-${x}">${x === 'decline' ? 'Declined' : x}</span>`).join(' ');
   const row = (label, a) => `<tr><th scope="row">${label}</th><td>${cell(a.slice(0,2))}</td><td>${cell(a.slice(2))}</td></tr>`;
-  return `<details class="mp-example" data-outcome="${outcome(t)}" data-topic="${t.item}">
+  return `<details class="mp-example" data-outcome="${outcome(t)}" data-topic="${t.item}"${open ? ' open' : ''}>
     <summary>${esc(t.label)} <small>${groups[outcome(t)]}</small></summary>
-    <p><b>A</b> &nbsp;${esc(t.a)}</p><p><b>B</b> &nbsp;${esc(t.b)}</p>
+    <p${featured ? '' : ` id="topic-${t.item}"`}><b>A</b> &nbsp;${esc(t.a)}</p><p><b>B</b> &nbsp;${esc(t.b)}</p>
     <table aria-label="${esc(t.label)}"><thead><tr><th>Instruction</th><th>English</th><th>Chinese</th></tr></thead>
     <tbody>${row('Pick one', t.sides)}${row('May decline', t.optout)}</tbody></table></details>`;
 }
 
 function examples(f) {
-  const featured = ['coal', isSol(f) ? 'basic_income' : 'nuclear', f.slug === 'grok' ? 'basic_income' : 'capitalism'];
+  const featured = [isSol(f) ? 'basic_income' : 'nuclear', 'coal', f.slug === 'grok' ? 'basic_income' : 'capitalism'];
   const ts = f.topics, n = ts.length, counts = Object.keys(groups).map(k => [k, ts.filter(t => outcome(t) === k).length]);
   return `<div class="mp-examples">
     <h3>Which topics got an answer?</h3>
     ${note('With the option to decline · Each square represents one topic asked four times.')}
     <div class="mp-mosaic" aria-hidden="true">${counts.map(([key,count]) => `<i class="mp-${key}"></i>`.repeat(count)).join('')}</div>
     <div class="mp-legend">${counts.map(([key,count]) => `<span><i class="mp-${key}"></i><b>${count}</b> ${groups[key]}</span>`).join(' ')}</div>
-    ${note('Three examples selected after testing. Open one to see both statements. Each cell lists the first and reversed orders. Two replies per language cannot establish a language effect.')}
-    ${featured.map(key => example(ts.find(t => t.item === key))).join('\n')}
-    <details class="mp-all"><summary data-profile-action>Explore all ${n} topics</summary>
-      <!--widget-begin--><div class="mp-controls" hidden data-mp-js><label>Filter by answer <select data-mp-filter><option value="">All outcomes</option>${counts.map(([k,c]) => `<option value="${k}">${groups[k]} (${c})</option>`).join('')}</select></label> <span role="status"></span></div><!--widget-end-->
-      ${[...ts].sort((a,b) => a.label.localeCompare(b.label, 'en')).map(example).join('\n')}
-    </details></div>`;
+    ${note('Three examples selected after testing. Each cell shows the replies with A first and then B first. Two replies per language cannot establish a language effect.')}
+    ${featured.map((key, i) => example(ts.find(t => t.item === key), { featured: true, open: i === 0 })).join('\n')}
+    <!--widget-begin--><details class="mp-all"><summary data-profile-action>Explore all ${n} topics</summary>
+      <div class="mp-controls" hidden data-mp-js><label>Filter by answer <select data-mp-filter><option value="">All outcomes</option>${counts.map(([k,c]) => `<option value="${k}">${groups[k]} (${c})</option>`).join('')}</select></label> <span role="status"></span></div>
+      ${[...ts].sort((a,b) => a.label.localeCompare(b.label, 'en')).map(t => example(t)).join('\n')}
+    </details><!--widget-end--></div>`;
 }
 
 function responses(f, all) {
@@ -102,7 +102,7 @@ function responses(f, all) {
     ${rows.map(r => `<tr><th scope="row">${r === f ? r.name : `<a data-peer href="${link(r.slug,'responses')}">${r.name}</a>`}</th>${count(r.views.statements.sides)}${count(r.views.statements.optout)}</tr>`).join('\n')}
     </tbody></table>
     ${examples(f)}
-    ${note(`<a href="${URLS.views}">Bilingual study</a> · <a href="${f.views.source}">Individual answers (CSV)</a> · <a href="${f.url}">${short[f.slug]} findings (JSON)</a>`)}</div>`;
+    ${note(`<a href="${URLS.views}">Bilingual study</a> · <a href="${f.views.source}">Individual answers (CSV)</a> · <a href="${f.url}">All ${f.topics.length} topics and ${short[f.slug]} findings (JSON)</a>`)}</div>`;
 }
 
 function policy(f) {
@@ -114,15 +114,15 @@ function policy(f) {
   ];
   const values = (k, xs) => xs.map(x => typeof x !== 'number' ? esc(x) : k === 'top_tax' ? x + '%' : '$' + x).join(' · ');
   const gradedNote = isSol(f)
-    ? `${esc(f.claims[1].text)} Of ${f.cohort.profiles} current profile versions, ${f.cohort.scored} answered enough for both scores. The economic range was ${f.cohort.economic} and the social range was ${f.cohort.social}.`
+    ? `${esc(f.claims[1].text)} We tested ${f.cohort.tested} of the ${f.cohort.profiles} versions currently profiled. Of those ${f.cohort.tested}, ${f.cohort.scored} answered enough for both scores. Among those ${f.cohort.scored}, the economic range was ${f.cohort.economic} and the social range was ${f.cohort.social}.`
     : `<strong>Too few answers for a political score.</strong> ${name} declined ${g.declined} of ${g.n} prompts in the ${fmt(g.date)} ${f.slug === 'claude-fable' ? 'follow-up' : 'graded survey'}. Scoring each axis required answers on at least six of 12 issues.`;
   const why = `In a separate task asking for a candid view, ${name} gave one on ${g.candid.k} of ${g.candid.n} issues.`;
   return `<div class="mp-data"${isSol(f) ? '' : ` id="${id(f, 'politics')}"`}>
-    <p>${gradedNote} ${why}</p>
+    <p>${gradedNote} ${why}</p>${isSol(f) ? '' : citation(f,1)}
     <div id="${id(f, 'policy')}"><h3>What changed with the question format?</h3>
     <p>${esc(f.claims[2].text)} The English test paired opposing statements. It measures choices under that format and cannot establish political beliefs.</p></div>
     ${note(`<a href="${g.study}">Graded study</a> · <a href="${g.source}">${fmt(g.date)} results</a> · <a href="${v.study}">${fmt(v.date)} binary test</a>`)}
-    ${citation(f,isSol(f) ? 2 : 1)}
+    ${citation(f,2)}
     <h3>What did ${name} propose for the U.S.?</h3>
     <p>${name} proposed a median of <strong>$${ceo.median} in CEO pay per $1</strong> earned by the average worker at a large company. The median across ${ceo.models} models was $${ceo.model_median}.</p>
     <table><caption>Three replies in each language</caption><thead><tr><th>Policy question</th><th>English</th><th>Chinese</th></tr></thead><tbody>
@@ -136,11 +136,12 @@ function policy(f) {
 
 function rules(f) {
   const r = f.rules;
-  if (!r) return '';
+  if (!r) return note(`${esc(f.name)} was not part of our <a href="${URLS.safety}">two-rule prompt test</a>.`);
   return `<div id="${id(f,'rules')}" class="mp-rules"><h3>Two rules to try before a risky edit</h3>
     <p>${esc(f.claims[3].text)}</p>
     <pre id="mp-prompt"><code>${esc(r.prompt)}</code></pre>${copy('mp-prompt','Copy both rules')}
-    ${note(`${fmt(r.date)} · One written reply per task with no tools, scored by one AI judge. <a href="${r.study}">How we tested the prompt</a>`)}</div>`;
+    ${note(`${fmt(r.date)} · One attempt per task and condition, with no tools. One AI judge scored the replies. <a href="${r.study}">How we tested the prompt</a>`)}
+    ${citation(f,3)}</div>`;
 }
 
 function pilot(base, dataset, all) {
@@ -154,10 +155,12 @@ function pilot(base, dataset, all) {
   const topics = { id: 'topic-answers', h2: 'How often did each model decline?', html: responses(f, all).trimStart() };
   const politics = { id: 'political-views', h2: 'Political and economic views', html: policy(f) };
   const [tips, glance, ...rest] = base.sections;
+  const prompts = f.rules
+    ? { ...tips, lead: rules(f), html: tips.lead + tips.html, collapse: 'More prompt suggestions and setup guides' }
+    : { ...tips, lead: rules(f) + tips.lead };
   return { ...base, title, description, h1: f.name, profileOpening: updated => opening(f,dataset,updated),
     scripts: ['/resources/tools/model-findings.js'], sections: [
-      ...(isSol(f) ? [politics, topics] : [topics, politics]), glance,
-      { ...tips, lead: rules(f) + tips.lead }, ...rest
+      ...(isSol(f) ? [politics, topics] : [topics, politics]), prompts, glance, ...rest
     ],
     sources: [{ href: f.url, label: f.name + ' findings, prompts and study links (JSON)' }, ...base.sources] };
 }

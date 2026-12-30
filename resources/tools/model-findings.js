@@ -28,8 +28,7 @@
     for (const row of topics) row.hidden = !!filter.value && row.dataset.outcome !== filter.value;
     list.querySelector('[role="status"]').textContent = topics.filter(row => !row.hidden).length + ' topics';
   });
-  // Native fragment targets also give each question a shareable address.
-  for (const row of topics) row.id = 'topic-' + row.dataset.topic;
+  // The static fragment is inside both disclosures so no-script links work too.
   function showTopic() {
     const selected = topics.find(row => row.dataset.topic === location.hash.slice(7));
     if (!location.hash.startsWith('#topic-') || !selected) return;
@@ -41,16 +40,19 @@
     selected.scrollIntoView({ block: 'center' });
     selected.querySelector('summary').focus({ preventScroll: true });
   }
-  function compareLinks(topic) {
-    document.querySelectorAll('[data-peer]').forEach(a => {
-      if (!a.dataset.initial) a.dataset.initial = a.hash;
-      a.hash = topic ? 'topic-' + topic : a.dataset.initial;
-    });
-  }
+  // Keep the overview table links stable. Compare a single topic from its row.
+  const peers = [...document.querySelectorAll('[data-peer]')];
   for (const row of document.querySelectorAll('[data-topic]')) {
-    row.addEventListener('toggle', () => {
-      if (row.open) compareLinks(row.dataset.topic);
-    });
+    const actions = document.createElement('div');
+    actions.className = 'mp-actions';
+    for (const peer of peers) {
+      const other = document.createElement('a');
+      other.href = peer.href;
+      other.hash = 'topic-' + row.dataset.topic;
+      other.textContent = 'Compare with ' + peer.textContent;
+      actions.append(other);
+    }
+    row.append(actions);
   }
   addEventListener('hashchange', showTopic);
   showTopic();

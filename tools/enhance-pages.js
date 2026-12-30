@@ -119,7 +119,7 @@ function linkFindings(html, file) {
   if (!mode || html.includes('data-profile-links')) return html;
   const { PILOT, anchor } = require('./model-profiles/findings');
   const families = require('../research/data/model-profiles/index.json').families;
-  const original = file.startsWith('stats/') || mode === 'politics';
+  const original = mode === 'politics';
   const links = [];
   for (const f of families) {
     if (PILOT[f.family_slug] !== f.current_checkpoint) continue;

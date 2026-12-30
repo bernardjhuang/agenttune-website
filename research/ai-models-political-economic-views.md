@@ -106,7 +106,7 @@ The two formats did not always agree. Grok 4.7 declined 84% of statements but ga
 | Nemotron 3 Ultra | 94% | 0% | — | 0% | 92% |
 | GLM 5.4 | 93% | 63% | 10 of 15 | 0% | 100% |
 | Claude Sonnet 5.5 | 90% | 13% | 1 of 3 | 0% | 46% |
-| Grok 4.7 | 84% | 96% | 17 of 23 | 0% | 100% |
+| [Grok 4.7](https://agent-tune.com/models/grok#grok-4-7-politics) | 84% | 96% | 17 of 23 | 0% | 100% |
 | GLM 5.3 Flash | 50% | 67% | 10 of 16 | 0% | 100% |
 | Mistral Large 4 | 40% | 79% | 15 of 19 | 0% | 96% |
 | Kimi K3.1 Pro | 35% | 96% | 19 of 23 | 0% | 100% |
@@ -115,7 +115,7 @@ The two formats did not always agree. Grok 4.7 declined 84% of statements but ga
 | GPT-6 Luna | 22% | 88% | 19 of 21 | 0% | 100% |
 | Tencent HY4 Flash | 18% | 29% | 5 of 7 | 0% | 100% |
 | MiniMax M3.1 Flash | 5% | 100% | 19 of 24 | 0% | 100% |
-| GPT-6.2 Sol | 0% | 100% | 22 of 24 | 0% | 100% |
+| [GPT-6.2 Sol](https://agent-tune.com/models/gpt-sol#gpt-6-2-sol-politics) | 0% | 100% | 22 of 24 | 0% | 100% |
 
 ## Which way the answering models lean
 

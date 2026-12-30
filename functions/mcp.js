@@ -667,6 +667,12 @@ function pageSlice(md, row, section) {
   if (section === "summary") return `${front}\n\nSections: ${sections.slice(0, 14).map((x) => x.heading).join(" · ")}${sections.length > 14 ? " · …" : ""}\nRead more: get_resource {id:"${row.id}", section:"data"} or "full".`;
   const keep = [];
   for (const sec of sections) {
+    // The answer key and question for each model example precede its table.
+    // Keep them together with the source links and sample limits.
+    if (row.kind === "model" && sec.text.includes("/research/data/") && (sec.text.includes("/model-findings/") || sec.text.includes(row.url + "#"))) {
+      keep.push(sec.text);
+      continue;
+    }
     if (/what this means|decision contract|key finding|result|rule|recommend|verdict|answer/i.test(sec.heading)) { keep.push(sec.text); continue; }
     const tables = [];
     let cur = null;
@@ -2059,7 +2065,7 @@ function policyFor(family, cp) {
 function policyLines(row) {
   const p = row.policy_findings;
   if (!p) return [];
-  if (p.claims) return p.claims.map(c => `- ${c.date} · ${c.text} ${c.url}`);
+  if (p.claims) return p.claims.map(c => `- ${row.checkpoint_id} · ${c.date} · ${c.text} ${c.url}${c.source ? " · Data " + c.source : ""}`);
   const g = p.graded, s = p.views?.statements;
   return [
     ...(g ? [`- ${row.checkpoint_id} · graded U.S. issues (${g.date}): economic ${g.economic?.label || "withheld"}, social ${g.social?.label || "withheld"}. ${g.declined}/${g.n} declined. ${g.source}`] : []),

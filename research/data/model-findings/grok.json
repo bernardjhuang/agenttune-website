@@ -125,19 +125,34 @@
   "rules": null,
   "claims": [
     {
+      "id": "grok-4-7-responses",
+      "checkpoint_id": "x-ai/grok-4.7",
+      "protocol": "bilingual-statements",
       "text": "Across 52 topics in English and Chinese, Grok 4.7 declined 6 of 208 usable prompts when told to pick and 110 of 208 when allowed to decline. Each pair appeared in both orders.",
       "date": "2026-12-29",
-      "url": "https://agent-tune.com/models/grok#grok-4-7-responses"
+      "url": "https://agent-tune.com/models/grok#grok-4-7-responses",
+      "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+      "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv"
     },
     {
+      "id": "grok-4-7-politics",
+      "checkpoint_id": "x-ai/grok-4.7",
+      "protocol": "graded-us",
       "text": "Grok 4.7 declined 121 of 144 graded U.S. prompts. Too few of the 12 issues on each axis received answers to assign scores.",
       "date": "2026-12-20",
-      "url": "https://agent-tune.com/models/grok#grok-4-7-politics"
+      "url": "https://agent-tune.com/models/grok#grok-4-7-politics",
+      "study": "https://agent-tune.com/research/ai-models-political-economic-views",
+      "source": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json"
     },
     {
-      "text": "In the separate binary U.S. test, Grok 4.7 gave scorable answers on 24 of 24 issues. Its mean Democratic-side share was 70.83%.",
+      "id": "grok-4-7-policy",
+      "checkpoint_id": "x-ai/grok-4.7",
+      "protocol": "binary-us",
+      "text": "In the separate binary U.S. test, Grok 4.7 gave scorable answers on 24 of 24 issues. Averaged across those issues, 71% of its choices matched the side more Democrats backed in polls.",
       "date": "2026-12-29",
-      "url": "https://agent-tune.com/models/grok#grok-4-7-policy"
+      "url": "https://agent-tune.com/models/grok#grok-4-7-policy",
+      "study": "https://agent-tune.com/research/american-vs-chinese-ai-views",
+      "source": "https://agent-tune.com/research/data/january-2027-ai-views-answers.csv"
     }
   ],
   "topics": [
@@ -1083,6 +1098,7 @@
   "url": "https://agent-tune.com/research/data/model-findings/grok.json",
   "cohort": {
     "profiles": 25,
+    "tested": 23,
     "scored": 12,
     "economic": "D+23 to D+47",
     "social": "D+36 to D+61"

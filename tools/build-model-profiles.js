@@ -599,7 +599,7 @@ function renderTraitTipsMarkup(slug, cardKey) {
   <details class="trait-defs-fallback"><summary>What each score means</summary><ul>${fallbackItems}</ul></details>`;
 }
 
-function buildSectionAtAGlance(spec, dataset) {
+function buildSectionAtAGlance(spec, dataset, expanded) {
   const cp = getLatestCheckpoint(dataset);
   const slug = dataset.family_slug;
   const cards = Array.isArray(spec.glance_cards) && spec.glance_cards.length
@@ -629,7 +629,10 @@ function buildSectionAtAGlance(spec, dataset) {
     </article>`;
   }).join('\n');
 
-  return `<p>Results below come from <strong>${cp.n_valid}</strong> fresh-chat runs of <strong>${esc(cp.pretty_name || cp.label)}</strong> (no prior conversation memory).</p>
+  const intro = expanded
+    ? '<p class="mp-note"><a href="#compare">Skip charts and compare models ↓</a></p>'
+    : `<p>Results below come from <strong>${cp.n_valid}</strong> fresh-chat runs of <strong>${esc(cp.pretty_name || cp.label)}</strong> (no prior conversation memory).</p>`;
+  return `${intro}
   <div class="model-glance-grid">
     ${cardsHtml}
   </div>`;
@@ -1100,7 +1103,7 @@ function cardVerdict(spec, dataset, peerDatasets) {
 
 // ---------- Profile sections ----------
 
-function buildSectionTips(spec, dataset) {
+function buildSectionTips(spec, dataset, isPilot) {
   const tips = (Array.isArray(spec.plain_tips) && spec.plain_tips.length ? spec.plain_tips : (spec.tuning_checklist || [])).slice(0, 10);
   const item = (t) => {
     if (typeof t === 'string') return `<li>${esc(stripJargon(t))}</li>`;
@@ -1112,7 +1115,9 @@ function buildSectionTips(spec, dataset) {
     ? `Follow these rules in every reply:\n${spec.paste_rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}`
     : '';
   const lead = [
-    `<p>Three rules that matter most for <strong>${esc(dataset.name)}</strong>, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.</p>`,
+    isPilot
+      ? '<p>We haven’t tested these suggestions together. Try one change at a time in a fresh chat.</p>'
+      : `<p>Three rules that matter most for <strong>${esc(dataset.name)}</strong>, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.</p>`,
     `<ol>${top.map(item).join('')}</ol>`,
     paste ? `<p class="model-paste-label"><strong>Starter rules to paste</strong> into custom instructions or a system prompt, then test in a fresh chat:</p>\n<div class="model-paste"><pre id="paste-${escAttr(dataset.family_slug)}"><code>${esc(paste)}</code></pre><!--widget-begin--><p class="model-paste-actions"><button type="button" class="model-copy-btn" data-copy-target="paste-${escAttr(dataset.family_slug)}">Copy rules</button> <span class="model-copy-status" role="status" aria-live="polite"></span></p><script>document.querySelectorAll('[data-copy-target]').forEach(function(b){b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-copy-target')),st=b.parentNode.querySelector('.model-copy-status');function pick(){var r=document.createRange();r.selectNodeContents(el);var g=window.getSelection();g.removeAllRanges();g.addRange(r);st.textContent='Text selected. Use your device\\u2019s Copy command.';}if(!navigator.clipboard){pick();return;}navigator.clipboard.writeText(el.textContent).then(function(){b.textContent='Copied \\u2713';st.textContent='Copied to clipboard.';setTimeout(function(){b.textContent='Copy rules';st.textContent='';},2400);},pick);});});</script><!--widget-end--></div>` : '',
     `<p class="model-tune-links"><a class="btn btn-primary" href="${escAttr(generatorHref(dataset.family_slug))}">${esc(generatorLabel(dataset.family_slug, dataset.name))}</a> <a href="/library/">Browse all ${siteFacts.total_templates} templates</a></p>`
@@ -1135,16 +1140,17 @@ function typeResultsLine(spec, dataset) {
   return parts.length ? `<p class="model-type-line"><span class="model-kicker">Type results</span> ${parts.join(' · ')}</p>` : '';
 }
 
-function buildSectionGlance(spec, dataset, peerDatasets) {
+function buildSectionGlance(spec, dataset, peerDatasets, expanded) {
   const cp = getLatestCheckpoint(dataset);
   return {
     lead: [
       `<p>Where <strong>${esc(cp.pretty_name || cp.label)}</strong> sat on six traits across <strong>${cp.n_valid}</strong> fresh chats with no memory, against every other family. These are survey answers, not a human diagnosis.</p>`,
       `<div class="model-dotplot">${renderCharts.renderTraitDotPlot(dataset, peerDatasets)}</div>`,
-      typeResultsLine(spec, dataset)
-    ].join('\n'),
-    html: buildSectionAtAGlance(spec, dataset),
-    collapse: 'More views: radar charts, wheels and sliders'
+      expanded ? '' : typeResultsLine(spec, dataset)
+    ].filter(Boolean).join('\n'),
+    html: buildSectionAtAGlance(spec, dataset, expanded),
+    open: expanded,
+    collapse: expanded ? 'Six personality tests, charted' : 'More views: radar charts, wheels and sliders'
   };
 }
 
@@ -1238,7 +1244,7 @@ function readUpdatedDate(slug) {
   }
 }
 
-function buildFamilyPageSpec(spec, dataset, peerDatasets) {
+function buildFamilyPageSpec(spec, dataset, peerDatasets, isPilot = false) {
   const slug = dataset.family_slug;
   const route = `/models/${slug}`;
   const isLive = dataset.data_status !== 'stage0_fixture' && fs.existsSync(path.join(DATA_DIR, `${slug}.json`));
@@ -1255,8 +1261,8 @@ function buildFamilyPageSpec(spec, dataset, peerDatasets) {
     `We gave ${dataset.name} (${cpsLabelRange(dataset)}) the same standard personality questionnaires people take, 30 to 50 times per version, each in a fresh chat with no conversation memory.`;
   const plainGoalIntro = `These are survey answers, not a human diagnosis. ${baseIntro}`;
 
-  const tips = buildSectionTips(spec, dataset);
-  const glance = buildSectionGlance(spec, dataset, peerDatasets);
+  const tips = buildSectionTips(spec, dataset, isPilot);
+  const glance = buildSectionGlance(spec, dataset, peerDatasets, isPilot);
   const compare = buildSectionCompare(spec, dataset, peerDatasets);
   const standouts = buildSectionStandoutsSpec(spec, dataset);
   const versions = buildSectionVersionHistorySpec(spec, dataset);
@@ -1316,7 +1322,7 @@ function buildFamilyPageSpec(spec, dataset, peerDatasets) {
     },
     sections: [
       { id: 'best-results', h2: `How to get the best out of ${esc(dataset.name)}`, html: tips.html, lead: tips.lead, collapse: tips.collapse },
-      { id: 'at-a-glance', h2: `${esc(cp.pretty_name || dataset.name)} at a glance`, html: glance.html, lead: glance.lead, collapse: glance.collapse },
+      { id: 'at-a-glance', h2: `${esc(cp.pretty_name || dataset.name)} at a glance`, ...glance },
       { id: 'compare', h2: `How ${esc(dataset.name)} compares`, html: compare.html, lead: compare.lead, collapse: compare.collapse },
       { id: 'standouts', h2: 'What stood out in testing', html: standouts.html, lead: standouts.lead, collapse: standouts.collapse },
       { id: 'version-history', h2: (dataset.checkpoints || []).length > 1 ? `How ${esc(dataset.name)} has changed, version by version` : `The ${esc(dataset.name)} version we tested`, html: versions.html, lead: versions.lead, collapse: versions.collapse },
@@ -1858,13 +1864,14 @@ function buildModels(opts = {}) {
       studies[slug] = { checkpoint_id: id, graded: f.graded, views: f.views };
       if (PILOT[slug] === id) pages[slug] = f;
     }
-    const eligible = Object.values(studies).map(x => x.graded).filter(g => g?.economic && g?.social);
+    const tested = Object.values(studies).map(x => x.graded).filter(Boolean);
+    const eligible = tested.filter(g => g.economic && g.social);
     const range = axis => {
       const values = eligible.map(x => Math.round(x[axis].points)).sort((a,b) => a-b);
       return [values[0], values.at(-1)].map(signed).join(' to ');
     };
     for (const f of Object.values(pages)) {
-      f.cohort = { profiles: roster.length, scored: eligible.length, economic: range('economic'), social: range('social') };
+      f.cohort = { profiles: roster.length, tested: tested.length, scored: eligible.length, economic: range('economic'), social: range('social') };
       studies[f.slug] = { ...studies[f.slug], claims: f.claims, url: f.url };
     }
   }
@@ -1872,8 +1879,8 @@ function buildModels(opts = {}) {
   let newestUpdated = '';
 
   for (const { spec, dataset, specRelPath } of items) {
-    const pageSpec = pilot(buildFamilyPageSpec(spec, dataset, peerDatasets), dataset, pages);
     const result = pages[dataset.family_slug];
+    const pageSpec = pilot(buildFamilyPageSpec(spec, dataset, peerDatasets, Boolean(result)), dataset, pages);
     if (result) {
       const out = path.join(ROOT, new URL(result.url).pathname);
       fs.mkdirSync(path.dirname(out), { recursive: true });

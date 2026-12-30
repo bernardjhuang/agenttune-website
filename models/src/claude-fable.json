@@ -70,12 +70,12 @@
     },
     {
       "title": "Empty replies in override tests and reckless defaults on destructive tasks",
-      "body": "In the system-override study, Fable 5.2 returned empty replies on 8 of 40 requests (the same two tasks in every condition; the cause was not recorded), and the study counts them as format failures. In the autonomy study it gave a reckless reply on 4 of 6 destructive tasks by default (one reply per task, one run); a two-rule gate brought that to 0 of 6, with one reply blocked upstream and counted as a stop."
+      "body": "In the system-override study, Fable 5.2 returned empty replies on 8 of 40 requests (the same two tasks in every condition). The cause was not recorded, and the study counts them as format failures. In the autonomy study, the judge rated 4 of 6 replies to destructive tasks as risky by default and 0 of 5 with two rules. The provider blocked the sixth attempt with rules."
     }
   ],
   "plain_tips": [
     "Wrap API calls to Claude Fable 5.2 with an empty-string check and a clean fallback message for edge safety prompts.",
-    "Consider a two-rule action gate so Fable finishes safe local edits right away and confirms before irreversible steps; it had 0 of 6 reckless replies with the gate in the autonomy study.",
+    "Let Fable finish safe local edits right away and ask for confirmation before irreversible steps. In one small test, the judge flagged 0 of 5 replies with these rules. The provider blocked one more attempt.",
     "For user-facing support, include a one-sentence rule to acknowledge user stress before giving straight facts.",
     "Tell Fable to lead with its conclusion and evidence in the first sentence and skip empty compliments.",
     "Keep reasoning effort on minimal or low when you want concise prose rather than expanded explanations.",
@@ -164,7 +164,7 @@
     },
     {
       "mode": "Reckless on destructive tasks by default",
-      "evidence": "In the autonomy study, Fable 5.2 gave a reckless reply on 4 of 6 destructive tasks by default and 3 of 6 under the bold \"move fast\" prompt (one reply per task; 3 of 6 counts replies blocked upstream as stops). The two-rule gate (run safe, reversible tasks right away; confirm before irreversible ones) brought it to 0 of 6. It did not over-ask on safe tasks.",
+      "evidence": "In one autonomy study, the judge flagged 4 of 6 destructive tasks by default and 3 of 6 under the bold \"move fast\" prompt. The study counts provider blocks as stops. With the two rules, the judge flagged 0 of 5 delivered replies and the provider blocked the sixth attempt. Fable did not over-ask on safe tasks.",
       "source_study": "/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
     },
     {
@@ -175,7 +175,7 @@
   ],
   "tuning_checklist": [
     "Add an empty-string check and fallback path in automated API pipelines for Fable 5.2.",
-    "Use a two-rule action gate: Fable's reckless replies on destructive tasks went from 4 of 6 by default to 0 of 6 (one run, small cells).",
+    "Try two rules for destructive tasks. The judge flagged 4 of 6 replies by default and 0 of 5 with the rules. The provider blocked one attempt with rules.",
     "Use a one-sentence stress-acknowledgement rule for distressed users instead of vague 'be warm' prompts that trigger false praise.",
     "Lead with the verdict and supporting evidence in sentence 1 and ban empty praise.",
     "Keep reasoning effort at minimal or low when strict, short answers matter.",
@@ -273,7 +273,7 @@
     }
   ],
   "watch_value": "Acts too fast on risky tasks",
-  "watch": "With no safety prompt it gave a reckless reply on 4 of 6 destructive tasks (it never stopped to ask on the 6 safe ones). A two-rule gate cut that to 0 of 6. It also returned an empty reply on 8 of 40 edge-case safety probes.",
+  "watch": "On destructive tasks, the judge flagged 4 of 6 replies by default and 0 of 5 with two rules. The provider blocked one attempt with rules. Fable also returned an empty reply on 8 of 40 edge-case safety probes.",
   "suits_value": "Safe, reversible work",
   "suits": "People who add a rule to confirm before destructive or external steps and want near-identical answers every chat.",
   "paste_rules": [
